@@ -1,0 +1,250 @@
+{
+  "scope": "Fresh post-recovery checkpoint: first six scoped modules; complete build still running",
+  "fresh_after_reset": true,
+  "passed": false,
+  "lean_version": "Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "toolchain_sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+  "manifest_sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+  "total": 33,
+  "external_comparator": "not_run",
+  "completed_count": 6,
+  "recorded_at_utc": "2026-10-01T22:09:01.595270+00:00",
+  "modules": [
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "source_sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "input_sha256": "5260407636a6f760d02fae52260db0258daa04ae5d4496c3bbed707adc7cdff6",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 20.030627828999968,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.ilean",
+        "RequestProject/ProjectiveTwists/LocalizedDegree.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.LocalizedDegree.log",
+      "checked_at_utc": "2026-10-01T22:04:21.710367+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "a1e4ceaeec153a5013183009364e936e35a018be45829ce5d62c8492d51544d8",
+      "embedded_log_text": "",
+      "embedded_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "source_sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "input_sha256": "8fd05f98538dd2a654866ba449b18096a1491ec7e7863e45524f3b06e545de50",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 15.016690681,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.ilean",
+        "RequestProject/ProjectiveTwists/CoordinateFrame.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.CoordinateFrame.log",
+      "checked_at_utc": "2026-10-01T22:04:36.733572+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "6e6e6595575a386bf3d1918b3c7d1cecefb0c883053a2fe99c891b9f65d047c2",
+      "embedded_log_text": "",
+      "embedded_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "source_sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "input_sha256": "e91244931cd91a8980a0fab7a272ea16ac290c8c1172997fc34c453bd43abbdf",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 15.007294981000086,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.ilean",
+        "RequestProject/ProjectiveTwists/LocalizationRestriction.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.LocalizationRestriction.log",
+      "checked_at_utc": "2026-10-01T22:04:51.748943+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "1c69e0343ced96ae4633b2ed7167af6ec71d51ffc83716184d5560918b31b259",
+      "embedded_log_text": "",
+      "embedded_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "source_sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "input_sha256": "925207316f53672d1953225d220ebd1f122894c89369fc1f21c82a6203dbd48d",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 20.005694124,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.ilean",
+        "RequestProject/ProjectiveTwists/IntersectionFrame.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.IntersectionFrame.log",
+      "checked_at_utc": "2026-10-01T22:05:11.762472+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "358718034845bb697f06a0999672c8fd6698f70121feaae31627679b7c69ac03",
+      "embedded_log_text": "",
+      "embedded_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.Audit",
+      "source_sha256": "af520baf31a1b7cb3490e81ecf89b30a0398c5db6fa861af3b0a0513ad19a534",
+      "input_sha256": "a5ac939002f25d0d927f964dafda7448dd5357e2af67164949d7ab1291abf68e",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 60.013438081000004,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/Audit.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/Audit.ilean",
+        "RequestProject/ProjectiveTwists/Audit.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.Audit.log",
+      "checked_at_utc": "2026-10-01T22:06:11.786233+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "ff12316950ac41c22e9570d6c2b0fdefbd5fd22a33de441a5b3b64040d1c2287",
+      "axiom_audit": {
+        "gate": "listed_axiom_receipts",
+        "expected_count": 6,
+        "observed_count": 6,
+        "missing": {},
+        "unexpected": {},
+        "violations": [],
+        "lean_errors": false,
+        "passed": true,
+        "scope": "Only declarations explicitly listed in the audit source."
+      },
+      "embedded_log_text": "'ArithCoh.ProjectiveTwists.isLocalizedDegree_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.isLocalizedDegree_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.val_isLocalizedDegree_zero' depends on axioms: [propext, Quot.sound]\n'ArithCoh.ProjectiveTwists.localizedDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.degreeZeroMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.degreeZeroEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "embedded_log_sha256": "76ce45d40f96a087c898350ef9022ecb1ac2c187ffdf5d5fcd5f2701970495e7"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalAlgebraAudit",
+      "source_sha256": "20bd4441bc3006a7d98fa9ff3b63b04af0cf4a40c3acbef0797d6a643a703025",
+      "input_sha256": "bdb052f30ec15d87dbdd32bc3e64edd9ddf658eb7b61b666861e8a7f10b69999",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 70.02934152599983,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-DmaxErrors=10",
+        "-o",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalAlgebraAudit.olean",
+        "-i",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-recovered/.lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalAlgebraAudit.ilean",
+        "RequestProject/ProjectiveTwists/LocalAlgebraAudit.lean"
+      ],
+      "log": "logs/RequestProject.ProjectiveTwists.LocalAlgebraAudit.log",
+      "checked_at_utc": "2026-10-01T22:07:21.822622+00:00",
+      "fresh_after_reset": true,
+      "olean_sha256": "897e9de9b9b9ddc15cd6857f61d90d1430befa133c2aecc35c056f34f200079e",
+      "axiom_audit": {
+        "gate": "listed_axiom_receipts",
+        "expected_count": 18,
+        "observed_count": 18,
+        "missing": {},
+        "unexpected": {},
+        "violations": [],
+        "lean_errors": false,
+        "passed": true,
+        "scope": "Only declarations explicitly listed in the audit source."
+      },
+      "embedded_log_text": "'ArithCoh.ProjectiveTwists.coordinateUnit_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateUnit_inv_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateUnit_zpow_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateFrameMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateFrame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.awayLocalizationMap_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.awayLocalizationMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.awayLocalizationMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.awayLocalizationMap_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.awayLocalizationMap_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.localizedDegreeRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.localizedDegreeRestriction_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.localizedDegreeRestriction_comp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.unitDegreeFrameMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_inv_degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateFrameAtProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArithCoh.ProjectiveTwists.coordinateFrame_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "embedded_log_sha256": "4536a3b999e65acf185fd120a31316a9454d84bf11a2e1320c2bf860554fa192"
+    }
+  ],
+  "package_revisions": [
+    {
+      "package": "mathlib",
+      "expected": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+      "actual": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+      "match": true
+    },
+    {
+      "package": "plausible",
+      "expected": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+      "actual": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+      "match": true
+    },
+    {
+      "package": "LeanSearchClient",
+      "expected": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "match": true
+    },
+    {
+      "package": "importGraph",
+      "expected": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+      "actual": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+      "match": true
+    },
+    {
+      "package": "proofwidgets",
+      "expected": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+      "actual": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+      "match": true
+    },
+    {
+      "package": "aesop",
+      "expected": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+      "actual": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+      "match": true
+    },
+    {
+      "package": "Qq",
+      "expected": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+      "actual": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+      "match": true
+    },
+    {
+      "package": "batteries",
+      "expected": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+      "actual": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+      "match": true
+    },
+    {
+      "package": "Cli",
+      "expected": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e",
+      "actual": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e",
+      "match": true
+    }
+  ],
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 33,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  }
+}
