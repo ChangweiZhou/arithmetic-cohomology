@@ -32,22 +32,21 @@ lemma coordinateRatioUnit_p1 : coordinateRatioUnit R 1 0 1 = P1Geom.xUnit R := b
 lemma coordinatePowerCocycle_p1 (n : ℤ) :
     (coordinatePowerCocycle R 1 n).transition 0 1 =
       (P1Geom.twistUnit R n : Γ(P1Proj R, U₀ R ⊓ U₁ R)) := by
-  change (↑(coordinateRatioUnit R 1 0 1 ^ n) : Γ(P1Proj R, U₀ R ⊓ U₁ R)) = _
+  change (coordinateRatioUnit R 1 0 1 ^ n).val = (P1Geom.xUnit R ^ n).val
   rw [coordinateRatioUnit_p1]
-  rfl
 
 /-- The canonical actual sheaf isomorphism to the established `P1Twist`,
 implemented by the two coordinate projections on every open. -/
 def coordinateGluingP1Iso (n : ℤ) :
     chartModule (standardOpen R 1) (coordinatePowerCocycle R 1 n) ≅ P1Geom.P1Twist R n :=
-  chartToTwoIso (coordinatePowerCocycle R 1 n) (P1Geom.twistUnit R n)
+  chartToTwoIso (coordinatePowerCocycle R 1 n) (P1Geom.twistUnit R n).val
     (coordinatePowerCocycle_p1 R n)
 
 /-- Explicit app formula, allowing all P1 chart compatibility to be checked. -/
 lemma coordinateGluingP1Iso_hom_app (n : ℤ) (W : (P1Proj R).Opens)
     (s : ChartSec (standardOpen R 1) (coordinatePowerCocycle R 1 n) W) :
     (coordinateGluingP1Iso R n).hom.app W s =
-      chartToTwoEquiv (coordinatePowerCocycle R 1 n) (P1Geom.twistUnit R n)
+      chartToTwoEquiv (coordinatePowerCocycle R 1 n) (P1Geom.twistUnit R n).val
         (coordinatePowerCocycle_p1 R n) W s := rfl
 
 /-- Exact preservation of the standard `X₀^n` frame on any subopen. -/
