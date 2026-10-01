@@ -1,0 +1,104 @@
+{
+  "scope": "projective geometry prerequisites only; not C7/F1 or full Stage I\u2013III",
+  "lean_version": "4.28.0",
+  "lean_commit": "7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "manifest_sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+  "compiled_modules": [
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean",
+        "-i",
+        ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.ilean",
+        "RequestProject/Round4E/GradedPieces.lean"
+      ],
+      "wall_seconds": 25.00812292098999
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean",
+        "-i",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.ilean",
+        "RequestProject/Round4E/ProjectiveSpaceCover.lean"
+      ],
+      "wall_seconds": 100.11500144004822
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean",
+        "-i",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.ilean",
+        "RequestProject/Round4E/ProjectiveCurve.lean"
+      ],
+      "wall_seconds": 120.13040924072266
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveGeometryAudit",
+      "path": "RequestProject/Round4E/ProjectiveGeometryAudit.lean",
+      "source_sha256": "b5d8d2878d59234e58d3ace88596c75b7a35d6e8f690da1345806507f10ba982",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-j1",
+        "-DmaxRecDepth=4000",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveGeometryAudit.olean",
+        "-i",
+        ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveGeometryAudit.ilean",
+        "RequestProject/Round4E/ProjectiveGeometryAudit.lean"
+      ],
+      "wall_seconds": 245.45650124549866
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 14,
+    "observed_count": 14,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "python_gate_unit_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "external_comparator": {
+    "status": "not_run",
+    "reason": "hardened runner prerequisite unresolved"
+  },
+  "full_original_baseline": "in_progress",
+  "source_gate": {
+    "scope": "all Lean files tracked in this iteration",
+    "files_scanned": 146,
+    "passed": true,
+    "findings": []
+  },
+  "recorded_at_utc": "2026-10-01T17:55:14.002991+00:00"
+}

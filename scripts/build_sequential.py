@@ -35,6 +35,7 @@ def main() -> int:
     if missing:
         raise ValueError(f'missing local import modules: {sorted(missing)}')
     order = list(graphlib.TopologicalSorter(graph).static_order())
+    frozen_sources = {m: sha(p) for m, p in modules.items()}
     destination = root / '.lake/build/lib/lean'
     logs = root / '.verification/logs'
     logs.mkdir(parents=True, exist_ok=True)
@@ -49,6 +50,8 @@ def main() -> int:
     for i, module in enumerate(order, 1):
         source = modules[module]
         relative = source.relative_to(root)
+        if sha(source) != frozen_sources[module]:
+            raise RuntimeError(f'Source changed after build snapshot: {relative}')
         target = destination / relative.with_suffix('.olean')
         target.parent.mkdir(parents=True, exist_ok=True)
         command = ['lean', '-j1', '-o', str(target), '-i', str(target.with_suffix('.ilean')), str(relative)]
@@ -57,14 +60,23 @@ def main() -> int:
         log = logs / (module + '.log')
         with log.open('w') as stream:
             completed = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT)
-        result['modules'].append({'module': module, 'source_sha256': sha(source),
+        source_unchanged = sha(source) == frozen_sources[module]
+        result['modules'].append({'module': module, 'source_sha256': frozen_sources[module],
+                                  'source_unchanged': source_unchanged,
                                   'command': command, 'exit_code': completed.returncode,
                                   'elapsed_seconds': round(time.monotonic() - start, 3),
                                   'log': str(log.relative_to(root))})
         status.write_text(json.dumps(result, indent=2) + '\n')
-        if completed.returncode:
+        if completed.returncode or not source_unchanged:
             print(log.read_text(), flush=True)
-            return completed.returncode
+            if not source_unchanged:
+                print(f'Source changed during compilation: {relative}', flush=True)
+            return completed.returncode or 1
+    if any(sha(p) != frozen_sources[m] for m, p in modules.items()):
+        raise RuntimeError('A source changed during the build; no complete pass claimed')
+    if (sha(root / 'lean-toolchain') != result['toolchain_sha256'] or
+            sha(root / 'lake-manifest.json') != result['manifest_sha256']):
+        raise RuntimeError('Toolchain or dependency lock changed during the build')
     result['passed'] = True
     status.write_text(json.dumps(result, indent=2) + '\n')
     print(f'All {len(order)} project modules compiled. Semantic comparator not run.', flush=True)

@@ -19,6 +19,10 @@ requirements. It has not yet been run. A Lean build or listed axiom audit is
 not a comparator pass. The immediate target is
 [geometric projective-curve finiteness](docs/ROUND4E_SPEC.md).
 
+The first checked new slice is [Round 4E-A projective geometry](docs/ROUND4E_A.md):
+three theorem modules and 14 fresh axiom receipts. It establishes prerequisites;
+projective-curve cohomology finiteness and the external comparator remain open.
+
 ## Reproduce
 
 The project pins Lean 4.28.0 and Mathlib in `lean-toolchain`, `lakefile.toml` and
@@ -31,6 +35,10 @@ python3 scripts/check_source.py
 lake env python3 scripts/build_sequential.py
 python3 scripts/check_axioms.py RequestProject/Audit.lean \
   .verification/logs/RequestProject.Audit.log
+if test -f RequestProject/Round4E/ProjectiveGeometryAudit.lean; then
+  python3 scripts/check_axioms.py RequestProject/Round4E/ProjectiveGeometryAudit.lean \
+    .verification/logs/RequestProject.Round4E.ProjectiveGeometryAudit.log
+fi
 if test -f RequestProject/Round4E/Audit.lean; then
   python3 scripts/check_axioms.py RequestProject/Round4E/Audit.lean \
     .verification/logs/RequestProject.Round4E.Audit.log

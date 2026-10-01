@@ -52,7 +52,7 @@ This is the next dependency, not a claim that its proof alone establishes F1.
 The subsequent route requires local-to-global generation and the actual higher
 cohomology bounds needed by dimension shifting, as specified in `ROUND4E_SPEC.md`.
 
-## Immediate candidates under validation
+## Scoped results and candidates
 
 - Canonical-base-ring-linear P¹ H⁰/H¹ finite-free coordinates
 - Finite polynomial graded pieces for any finite variable set
@@ -62,5 +62,11 @@ cohomology bounds needed by dimension shifting, as specified in `ROUND4E_SPEC.md
 - Identification of the P¹ gluing-defined base map with the actual Proj structure
   morphism, being prepared separately
 
-These candidates are not yet independently compiled. General projective-curve
-F1 and the requested no-finiteness-input principal endpoint remain unproved.
+Finite polynomial graded pieces, the actual finite affine standard cover of Pᴺ,
+and its proper structure morphism are now independently compiled, with 14 fresh
+axiom receipts for the corresponding geometry slice. See `ROUND4E_A.md` and
+`verification/round4e-geometry/`.
+
+The P¹ base-action/structure-map and actual-HR boundary candidates remain
+unverified. General projective-curve F1 and the requested no-finiteness-input
+principal endpoint remain unproved.
