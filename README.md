@@ -23,6 +23,19 @@ The first checked new slice is [Round 4E-A projective geometry](docs/ROUND4E_A.m
 three theorem modules and 14 fresh axiom receipts. It establishes prerequisites;
 projective-curve cohomology finiteness and the external comparator remain open.
 
+## Current stacked draft: projective twists
+
+The checked twisting-sheaf core is now available in `RequestProject/ProjectiveTwists`:
+actual `O(n)` on the existing Proj, genuine integer-degree localizations, coordinate
+frames, `O(0)`, and natural coordinate/product/triple section comparisons.
+
+[Iteration 2 status](docs/ITERATION_2_CORE_STATUS.md) distinguishes the recovered
+pre-interruption evidence from new checks. Fresh post-recovery checkpoints are
+under [verification/iteration-2-fresh](verification/iteration-2-fresh).
+The N=1 comparison, regressions, and complete endpoint axiom audit are still
+separate open gates until their fresh receipts pass. This does not establish C7
+or an external comparator pass.
+
 ## Reproduce
 
 The project pins Lean 4.28.0 and Mathlib in `lean-toolchain`, `lakefile.toml` and
