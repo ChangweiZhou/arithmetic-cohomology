@@ -21,8 +21,8 @@ def structureScalar (N : ℕ) : R →+* Γ(space R N, ⊤) :=
 /-- The N=1 comparison preserves the canonical action from the actual structure morphism. -/
 theorem PNTwist_p1_iso_structureScalar (n : ℤ) (W : (P1Proj R).Opens) (r : R)
     (s : Γ(PNTwist R 1 n, W)) :
-    (PNTwist_p1_iso R n).hom.app W (resO le_top (structureScalar R 1 r) • s) =
-      resO le_top (structureScalar R 1 r) • (PNTwist_p1_iso R n).hom.app W s :=
+    (PNTwist_p1_iso R n).hom.app W (resO (le_top : W ≤ ⊤) (structureScalar R 1 r) • s) =
+      resO (le_top : W ≤ ⊤) (structureScalar R 1 r) • (PNTwist_p1_iso R n).hom.app W s :=
   Scheme.Modules.Hom.app_smul _ _ _
 
 /-- New sheaf chart-zero section equivalence in the established polynomial coordinates. -/
@@ -58,8 +58,8 @@ theorem PNTwist_p1_res_zero (n : ℤ) (s : Γ(PNTwist R 1 n, U₀ R)) :
       Polynomial.toLaurent (PNTwistP1SecZero R n s) := by
   change secEquiv₀₁ R (twistChartSections R 1 n 0 inf_le_left
       ((PNTwist R 1 n).presheaf.map (homOfLE inf_le_left).op s)) = _
-  rw [twistChartSections_res R 1 n 0 le_rfl inf_le_left, secEquiv₀₁_res₀]
-  rfl
+  rw [twistChartSections_res R 1 n 0 le_rfl inf_le_left]
+  exact P1Geom.secEquiv₀₁_res₀ (twistChartSections R 1 n 0 le_rfl s)
 
 /-- Transport of the actual right restriction, including the correct n-dependent twist. -/
 theorem PNTwist_p1_res_one (n : ℤ) (s : Γ(PNTwist R 1 n, U₁ R)) :
