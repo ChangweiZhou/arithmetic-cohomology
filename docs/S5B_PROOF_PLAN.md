@@ -24,3 +24,11 @@ and the compatible ambient canonical-line formula. The determinant of the extra 
 This is the exact structural route, not a cited theorem. The smooth-ambient-change conormal sequence, canonical-line comparison and determinant cancellation/coherence all need checked maps. A proof of equal ranks, or a `Nonempty` of some line isomorphism, cannot replace them.
 
 The affine pullback comparison is constructed by adjunction uniqueness: actual affine pushforward/global sections equals restriction of scalars by ΓSpec naturality; tilde/pullback and scalar extension/tilde are then left adjoints to that same functor. This produces a canonical comparison map, rather than choosing an isomorphism by rank.
+
+## Checked global-line bridge and next comparison boundary
+
+The global determinant and inverse determinant now use the actual conormal transition matrices, with checked cocycle laws. `ChartTensor` proves multiplication is an isomorphism of the actual sheafified tensor product by proving the map is bijective on all subopens of each chart. `DeterminantDuality` consequently proves both evaluation isomorphisms to the structure module. This avoids assuming that the unsheafified tensor presheaf is already a sheaf.
+
+The prepared next chain derives scalar coordinates from genuine line-sheaf restriction frames, reconstructs the line as its own chart cocycle, and transports the actual tensor equivalence. This proves local rank one of the global `omegaAdj`. Separate prepared regressions treat the identity embedding, the local complete-intersection module with its dual-conormal convention, and the actual Jacobian determinant of coordinate differentials.
+
+The intrinsic comparison is a different theorem: for two projective regular immersions of the same arithmetic surface, construct an isomorphism of their adjunction lines, compatible with refinements and satisfying the three-embedding cocycle. The local presentation cotangent maps and homotopies in the pinned library are available ingredients. They do not yet furnish a sheaf-level determinant comparison or the required compatibility with the ambient canonical twist. This boundary must remain explicit when reporting progress.

@@ -43,3 +43,9 @@ No cohomological Serre duality, trace, two-dimensional adeles or analytic metric
 ## Additional reusable pinned algebraic bridge
 
 `LinearAlgebra/TensorProduct/Quotient.lean` supplies `TensorProduct.quotTensorEquivQuotSMul` and its generator equation. Applied to the ideal module it gives the actual algebraic equivalence `(B/I) ⊗_B I ≃ I/I²`. The scheme-level compatibility of this equivalence with pullback and affine tilde remains a distinct proof obligation.
+
+## Updated constructive bridges and remaining intrinsic comparison
+
+The affine pullback/tilde equivalence and its actual ideal-pullback I/I² specialization are now proved in `AffinePullback`, `AffineConormalComparison`, `AffineSourceConormal`, and `GlobalConormalCharts`. The earlier distinct scheme comparison obligation is therefore discharged. `ArithmeticConormalFrames` removes the auxiliary ideal-quasicoherence premise for the arithmetic surface and proves the global conormal is locally free of rank N−1.
+
+The pinned `RingTheory/Extension/Cotangent/Basic.lean` contains an actual presentation cotangent complex (`Algebra.Extension.cotangentComplex`) and homotopies between presentation maps (`Algebra.Extension.Hom.sub`). These are useful algebraic ingredients for independence, but do not supply a determinant-of-perfect-complex functor on module sheaves or a coherent comparison of the projective adjunction lines. Likewise `KaehlerDifferential.kerCotangentToTensor_toCotangent` gives the genuine differential of an equation class, and `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange` supplies right exactness. Neither by itself proves the intrinsic line comparison demanded by S5B.

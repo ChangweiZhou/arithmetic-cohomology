@@ -1,0 +1,80 @@
+{
+  "module": "RequestProject.RelativeCanonical.LocalIsomorphism",
+  "source": "RequestProject/RelativeCanonical/LocalIsomorphism.lean",
+  "source_sha256": "97d3f86e67905bff23161b757c07ca7a160330f3bcf58ad08e32e89cb7ae6da5",
+  "input_sha256": "8b8477845289e5f2702832ee357baf3ffa38aebbaa997688b22697bb58a92fc7",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/LocalIsomorphism.lean": "97d3f86e67905bff23161b757c07ca7a160330f3bcf58ad08e32e89cb7ae6da5",
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+    "RequestProject/RelativeCanonical/SheafTensor.lean": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/LocalIsomorphism-20261002T183920/LocalIsomorphism.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/LocalIsomorphism-20261002T183920/LocalIsomorphism.ilean",
+    "RequestProject/RelativeCanonical/LocalIsomorphism.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/LocalIsomorphism-20261002T183920.log",
+  "started_at_utc": "2026-10-02T18:39:20.326886+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5650579456,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T18:39:30.328135+00:00",
+  "elapsed_seconds": 20.006736040115356,
+  "log_bytes": 0,
+  "mem_available_bytes": 5278892032,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 3.51,
+      "cpu_system_seconds": 2.33,
+      "rss_bytes": 1618554880,
+      "minor_faults": 49963,
+      "major_faults": 8429,
+      "io": {
+        "rchar": 1342729,
+        "wchar": 1,
+        "syscr": 15082,
+        "syscw": 1,
+        "read_bytes": 2557947904,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.807184,
+    "system_seconds": 2.451237,
+    "peak_rss_bytes": 1642663936,
+    "major_faults": 8506,
+    "minor_faults": 53421
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T18:39:40.333539+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/LocalIsomorphism.olean.private": "83e308bb181a6980e049304a7dbbedc2ea90f7c7dbb2dbdbccd8bb3a7968419b",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/LocalIsomorphism.ir": "1e2bfa637398437cbedeb39d44f71200016a78a658af9886a7680bc8459c2154",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/LocalIsomorphism.olean": "2a2a3eef5499d364dfd1da74c0b57dcdbb7471e973ecde4cf6d0caf87cc33a57",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/LocalIsomorphism.olean.server": "0ccaf772895cc6ec9b7b2fbee9ffa6b40d4bd450b49883846a4ba41577512932",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/LocalIsomorphism.ilean": "97956d7286d8fdaa3418c55dfc28fa6587f4a04ce6373e940fab2f1db59b3dcb"
+  },
+  "olean_sha256": "2a2a3eef5499d364dfd1da74c0b57dcdbb7471e973ecde4cf6d0caf87cc33a57"
+}
