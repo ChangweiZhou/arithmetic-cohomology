@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.PNCohomology.ExtResolution",
+  "source": "RequestProject/PNCohomology/ExtResolution.lean",
+  "source_sha256": "39940abceab086e6577997e5bce380d321f86fbb74a602fd9433cc44997e7521",
+  "input_sha256": "13b2dc004f532bec23d6a794331193a1feef61c194b1fda9b12b3d724b6cadf8",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/PNCohomology/ExtResolution.lean": "39940abceab086e6577997e5bce380d321f86fbb74a602fd9433cc44997e7521",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/ExtResolution-20261002T075838/ExtResolution.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/ExtResolution-20261002T075838/ExtResolution.ilean",
+    "RequestProject/PNCohomology/ExtResolution.lean"
+  ],
+  "pid": 17,
+  "log": "verification/focused-runs/ExtResolution-20261002T075838.log",
+  "started_at_utc": "2026-10-02T07:58:38.221089+00:00",
+  "terminal": true,
+  "compiler_slot": 2,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5542825984,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T07:58:38.221110+00:00",
+  "elapsed_seconds": 10.002442836761475,
+  "log_bytes": 0,
+  "mem_available_bytes": 5537456128,
+  "process_samples": [
+    {
+      "pid": 17,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 131072,
+      "minor_faults": 47,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 6.595664,
+    "system_seconds": 0.9233889999999999,
+    "peak_rss_bytes": 2301337600,
+    "major_faults": 1,
+    "minor_faults": 62651
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T07:58:48.223390+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/PNCohomology/ExtResolution.ir": "6d5e4a053502934a2375bf5e36478cb91bcf28b803984066b65bb096b6f3cb15",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/ExtResolution.olean.server": "6248704ed94f7df2500db2dc572f6e969ffd0a1503ac31c522d9d35a022c297f",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/ExtResolution.olean.private": "99d5135c70656a8a8052db4b675ee96b3a90f7e02505257b6c35135a87a23340",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/ExtResolution.olean": "048e27e7f950850caa4768415602f0f523f3f985698ebaf0788730ab0c7f02c7",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/ExtResolution.ilean": "b04abc84d27ba8485136cd2e19a271084ce3383326e6f93efe9da4b75aa77e9b"
+  },
+  "olean_sha256": "048e27e7f950850caa4768415602f0f523f3f985698ebaf0788730ab0c7f02c7"
+}

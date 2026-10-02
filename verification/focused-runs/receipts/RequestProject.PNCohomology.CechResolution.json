@@ -1,0 +1,89 @@
+{
+  "module": "RequestProject.PNCohomology.CechResolution",
+  "source": "RequestProject/PNCohomology/CechResolution.lean",
+  "source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+  "input_sha256": "3fc34f50b4d0fb738156c8a3d528076e6d470ebf76c25eafb1fc718579bb2f58",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/PNCohomology/CechResolution.lean": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+    "RequestProject/SheafCohomology/MayerVietorisNaturality.lean": "b6a84f0576f716be6fa5741fa2a1586552bc276a78399edb38def17500c35906",
+    "RequestProject/SheafCohomology/MayerVietorisSections.lean": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+    "RequestProject/Geometry/MayerVietorisBridge.lean": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+    "RequestProject/SheafCohomology/TwoOpenSections.lean": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+    "RequestProject/SheafCohomology/CechCriterion.lean": "ddaf9a3f8d36005c8a324340c993ca53cc9b423fdfb3591d83245689c921d220",
+    "RequestProject/SheafCohomology/H1Criterion.lean": "9af575b6b31b06278f898eb522f1d5118ca3c7a99f91ad578faf31134e2e8ee0",
+    "RequestProject/SheafCohomology/H0Sections.lean": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+    "RequestProject/PNCohomology/SheafCech.lean": "7602076c9363fa4f8b29a9f813d4ea100394d9e7006968ef27a5c4d02acc549b",
+    "RequestProject/SheafCohomology/Flasque.lean": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+    "RequestProject/PNCohomology/CechSystem.lean": "2e876c1d5738468d1a830c362480f1e5082db8245641f5c0e218f7fe98b919fd",
+    "RequestProject/PNCohomology/ExtResolution.lean": "39940abceab086e6577997e5bce380d321f86fbb74a602fd9433cc44997e7521",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/CechResolution-20261002T080008/CechResolution.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/CechResolution-20261002T080008/CechResolution.ilean",
+    "RequestProject/PNCohomology/CechResolution.lean"
+  ],
+  "pid": 38,
+  "log": "verification/focused-runs/CechResolution-20261002T080008.log",
+  "started_at_utc": "2026-10-02T08:00:08.654734+00:00",
+  "terminal": true,
+  "compiler_slot": 2,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6238621696,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T08:00:58.664696+00:00",
+  "elapsed_seconds": 60.02617311477661,
+  "log_bytes": 0,
+  "mem_available_bytes": 5022830592,
+  "process_samples": [
+    {
+      "pid": 38,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 48.9,
+      "cpu_system_seconds": 1.1,
+      "rss_bytes": 3871375360,
+      "minor_faults": 122239,
+      "major_faults": 1,
+      "io": {
+        "rchar": 3078918,
+        "wchar": 1,
+        "syscr": 34696,
+        "syscw": 1,
+        "read_bytes": 45056,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 50.915416,
+    "system_seconds": 1.538288,
+    "peak_rss_bytes": 3886993408,
+    "major_faults": 1,
+    "minor_faults": 124673
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T08:01:08.680852+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/PNCohomology/CechResolution.ilean": "640cd8683d736d7ff1ca32bbaf03e1aecd945f906e90c563d3c262595d2220ce",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/CechResolution.olean": "319b1d65efe03b2edf2b5a0502c0beb1d6ae77f6e8fbf453e3c51b8df16b5ef9",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/CechResolution.ir": "a2abcf81b7a24f73876eeb9e090ad57fb547321c5898bf2c09d80da7bfb8f7e8",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/CechResolution.olean.private": "3270d5ef3662db8e931824395602976397ea8aeb85512637816805d45f4b7ba3",
+    ".lake/build/lib/lean/RequestProject/PNCohomology/CechResolution.olean.server": "7fcfa9be4dd570a5440ba928d406eb43a06694fc77473c543239addb1c7fbe2f"
+  },
+  "olean_sha256": "319b1d65efe03b2edf2b5a0502c0beb1d6ae77f6e8fbf453e3c51b8df16b5ef9"
+}

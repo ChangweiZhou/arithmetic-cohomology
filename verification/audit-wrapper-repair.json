@@ -1,0 +1,10 @@
+{
+  "source": "RequestProject/TwistGeneration/ProjectiveCoefficientAudit.lean",
+  "old_sha256": "d88d7ed335829f796ece1eb675ef03bbafe23b8f9f09a368012dddc50b99dc62",
+  "new_sha256": "2df9b7543b99ce145cadfb6dfb95b28be2e8a1036fc9e281fb320b760db9d7fa",
+  "original_snapshot": "verification/source-snapshots/ProjectiveCoefficientAudit-d88d7ed335829f796ece1eb675ef03bbafe23b8f9f09a368012dddc50b99dc62.lean",
+  "only_change": "Remove module header and public import modifier; retain all 16 #print axioms requests",
+  "new_content": "-- Audit wrapper intentionally has no module header: #print axioms requires command mode.\nimport RequestProject.TwistGeneration.ProjectiveCoefficients\n\n/-! Kernel dependency audit for the genuine finite-projective coefficient comparison. -/\n\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficient_self\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientTensorSections\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientTensorSections_restrict\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientTensorSections_osmul\n#print axioms ArithCoh.TwistGeneration.projectiveTensorPresheafIso\n#print axioms ArithCoh.TwistGeneration.projectiveTensorPresheaf_isSheaf\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientCohomology\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientCohomology_spec\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientCohomology_tensorWith\n#print axioms ArithCoh.TwistGeneration.projectiveCoefficientCohomology_naturality\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_tensorSections\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_tensorPresheafIso\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_tensor_isSheaf\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_cohomology\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_negative\n#print axioms ArithCoh.TwistGeneration.PNTwistProjectiveCoefficient_naturality\n",
+  "applied": true,
+  "applied_at_utc": "2026-10-02T10:38:49.133387+00:00"
+}
