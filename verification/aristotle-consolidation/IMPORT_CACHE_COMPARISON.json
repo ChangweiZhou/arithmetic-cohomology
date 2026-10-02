@@ -1,0 +1,48 @@
+{
+  "recorded_at_utc": "2026-10-02T01:09:56.227729+00:00",
+  "baseline_sample": {
+    "module": "RequestProject.Lattice.Defs",
+    "wall_seconds": 270.23836992500037,
+    "cpu_user_seconds": 29.83,
+    "cpu_system_seconds": 72.28,
+    "disk_reads_bytes": 26119282688,
+    "disk_read_rate_MB_per_second": 96.65275399362763
+  },
+  "trial_completed_modules": [
+    {
+      "module": "RequestProject.Arith.TwoTermCone",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "wall_seconds": 200.2678214760017,
+      "last_cpu_user_seconds": 82.19,
+      "last_cpu_system_seconds": 29.82,
+      "disk_reads_bytes": 10043031552,
+      "disk_read_sample_wall_seconds": 195.2610201940006,
+      "disk_read_rate_MB_per_second": 51.433878313356125
+    },
+    {
+      "module": "RequestProject.Arith.ReversedDual",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "wall_seconds": 180.3421799959997,
+      "last_cpu_user_seconds": 61.47,
+      "last_cpu_system_seconds": 28.02,
+      "disk_reads_bytes": 9619574784,
+      "disk_read_sample_wall_seconds": 170.32772874500006,
+      "disk_read_rate_MB_per_second": 56.47685702661835
+    },
+    {
+      "module": "RequestProject.Arith.ConeDuality",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "wall_seconds": 185.24558737900043,
+      "last_cpu_user_seconds": 85.75,
+      "last_cpu_system_seconds": 26.85,
+      "disk_reads_bytes": 9514459136,
+      "disk_read_sample_wall_seconds": 175.23881350599913,
+      "disk_read_rate_MB_per_second": 54.29424535377993
+    }
+  ],
+  "minimum_sampled_mem_available_bytes": 3846131712,
+  "limitation": "Different genuine pending modules, not a controlled same-module speed comparison. No redundant proof checks were run. The trial demonstrates successful unchanged-source checking with stable memory and lower observed disk-read rates; a causal speedup is not established."
+}
