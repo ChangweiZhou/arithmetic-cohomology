@@ -18,6 +18,6 @@ For a genuinely finite projective base module `P`, preserve the actual coefficie
 
     H^q(P^N_R, P ⊗ O(-m)) ≃ P ⊗_R H^q(P^N_R, O(-m))
 
-when constructing/using that coefficient generalization. Use genuine tensor/retract data; do not force a basis or assume `P ≃ R^r`. The current finite-free generating presentations do not make that false identification. Inspect the merged F2 implementation before claiming this comparison is available.
+This comparison is now implemented in `TwistGeneration.ProjectiveCoefficients` using actual tensor-section identification and the genuine finite-projective dual/retract construction; the final endpoint passed a focused check at 2026-10-02 08:17:53 UTC. It is natural in coefficient maps and uses canonical base actions. No basis of P or `Module.Free R P` is assumed. Fresh final audits/full build remain pending.
 
 C7 and any later duality/Quillen/DRR conclusions remain separate mathematical milestones; no such conclusion is claimed by the S3B partial-resolution construction alone.

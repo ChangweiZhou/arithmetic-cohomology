@@ -14,3 +14,19 @@ The supplied immutable archive is retained with its SHA256 and Library provenanc
 - S3B section VII's finite-projective coefficient comparison remains requested integration work. Current presentations are actual finite free sums; no basis is chosen for a nonfree projective module.
 
 After semantic integration and remaining required coefficient work, run the deferred full repository build, source scan, endpoint axiom audits and regressions.
+
+## Focused semantic integration result, 2026-10-02 08:09 UTC
+
+All 17 original non-audit PNCohomology modules now have successful current-source focused receipts, including `PNMain`, `P1Agreement`, and `TwistResolution`. The actual all-degree twist cohomology formulas, vanishing, finite/free results and ranks compile against the canonical sheaf and canonical base action. Generic Cech/affine constructions retain their original universe generality; projective endpoints specialize to the canonical Type-0 projective implementation. The only substantive interface bridge is `CanonicalAdapter`, deriving the archived section API from canonical product-localization sections. Imports were narrowed; endpoint conclusions and mathematical hypotheses were not weakened.
+
+`PNStructure.constZeroN` and `pnStruct` are abbreviations for canonical `Projective.constants` and `structureMap`. Thus `pnBase` uses the exact existing base action. The source of the alternative archived gluing implementation remains preserved in the original archive, not in the active target. The archive's root Audit additions are represented by the separate imported PNCohomology audit source; its RelativeCurve delta is documentation-only, with no changed mathematical declaration to reconcile.
+
+This is a focused semantic integration result, not the deferred full-build/audit receipt. The finite-projective coefficient extension and final acceptance checks remain pending.
+
+## Finite-projective coefficient comparison
+
+The five new ProjectiveCoefficient implementation leaves passed focused checks, finishing with ProjectiveCoefficients at 2026-10-02 08:17:53 UTC. They construct the actual tensor module sheaf and prove the canonical all-degree R-linear comparison and naturality without assuming freeness. P1LinearAgreement also passed, identifying the actual canonical R-linear map with the existing additive P1 comparison. Mathematical semantic integration is complete; final regression compilation, full Lake build and fresh audits remain pending.
+
+## Regression check
+
+Regressions passed at 2026-10-02 08:20:39 UTC with an empty compiler log and matched recursive inputs/artifacts. It covers O(n), one-generator negative twists, the mixed O plus O(-1) sum, six legacy P1 degrees, and an actual nonzero-kernel resolution over integers. Optional hyperplane coverage is unavailable. The full target build and fresh endpoint audits remain pending.
