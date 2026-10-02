@@ -1,6 +1,6 @@
 # Canonical consolidation of Aristotle archive (8)
 
-Status: integration verification in progress. The PN-twist closure has 33 successful source/import/artifact-matched post-recovery checks, including all 181 endpoint axiom receipts at 2026-10-02 00:36:29 UTC. Section multiplication and local perfect pairing compiled at 00:38:56 UTC and their 12-declaration standard-only audit passed at 00:45:52 UTC. P1 structure-map geometry and the canonical PN/P1 identities also compile. The projective-to-proper adapter also compiles, deriving properness from the closed embedding. Its separate audit wrapper needed the plain-import format required by Lean 4.28; that fix is being checked. The remaining independent Aristotle integration checks are pending. This document does not claim the semantic merge is complete.
+Status: integration verification in progress. The PN-twist closure has 33 successful source/import/artifact-matched post-recovery checks, including all 181 endpoint axiom receipts at 2026-10-02 00:36:29 UTC. Section multiplication and local perfect pairing compiled at 00:38:56 UTC and their 12-declaration standard-only audit passed at 00:45:52 UTC. P1 structure-map geometry and the canonical PN/P1 identities also compile. The projective-to-proper adapter also compiles, deriving properness from the closed embedding. Its dedicated eight-declaration audit passed at 2026-10-02 02:03:50 UTC with standard axioms only. The earlier Lean 4.28 audit-format error was fixed by using a plain-import audit file; the mathematical statements were unchanged. The remaining independent Aristotle integration checks are pending. This document does not claim the semantic merge is complete.
 
 Input: `358e1428-5d94-4cbc-acb8-d1514de27bae-aristotle (8).tar.gz`, SHA-256 `7780118ec5fe221f0dfc2fc9f9b432d4dac8f6d335649002cf78d261dfe7205d`. The original archive is retained unchanged. The separate alternative `RequestProject/PNTwist` implementation is not imported.
 
@@ -21,7 +21,7 @@ The P1 grading, scheme, coordinate opens, constants map, and structure morphism 
 ## Verification plan
 
 1. Completed: PN endpoint audit, 181/181 standard-only receipts; all 33 scoped modules pass. Matching artifacts are reused rather than recompiled.
-2. Check the small multiplication adapter and its dedicated standard-only axiom audit.
+2. Completed: multiplication adapter and its 12-declaration standard-only axiom audit.
 3. Restore missing artifacts in the scoped independent integration dependency DAG. Preserve valid historical checks of unchanged sources; this step rebuilds missing import artifacts.
 4. Compile all new Aristotle modules and the canonical geometry/curve adapters, then audit their actual endpoints. Use bounded parallelism only when resources permit.
 5. Run forbidden-source scan, record exact source/runtime/import/artifact hashes and compiler logs, and preserve a project-artifact backup. Report only successful matching receipts as checked.

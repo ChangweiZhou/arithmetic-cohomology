@@ -57,7 +57,7 @@ manifest = {'created_at_utc': created,
 manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
 files.add(manifest_path)
 args.output.parent.mkdir(parents=True, exist_ok=True)
-with tarfile.open(args.output, 'w:gz') as archive:
+with tarfile.open(args.output, 'w:gz', compresslevel=6) as archive:
     for p in sorted(files):
         archive.add(p, arcname=str(p.relative_to(root)), recursive=False)
 with tarfile.open(args.output, 'r:gz') as archive:
