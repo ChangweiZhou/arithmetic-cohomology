@@ -33,6 +33,8 @@ for row in checks['modules']:
     rows.append(row)
 for relative in ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json']:
     files.add(root / relative)
+files.update((root / 'RequestProject').rglob('*.lean'))
+files.update(p for p in (out / 'attempts').rglob('*') if p.is_file())
 files.update((root / 'scripts').glob('*.py'))
 files.update((root / 'docs').glob('*.md'))
 snapshot = out / 'ARTIFACT_CHECKPOINT.json'
@@ -42,7 +44,8 @@ files.update((root / 'verification/iteration-2-fresh').glob('*.json'))
 created = datetime.datetime.now(datetime.timezone.utc).isoformat()
 manifest_path = out / 'ARTIFACT_BACKUP_MANIFEST.json'
 manifest = {'created_at_utc': created,
-            'scope': 'Completed canonical arithmetic-integration project artifacts only; no Mathlib packages',
+            'scope': 'Scoped canonical integration sources plus only completed verified project artifacts; no Mathlib packages',
+            'source_files': len(list((root / 'RequestProject').rglob('*.lean'))),
             'completed_modules': len(rows), 'total_integration_scope': checks['total'],
             'integration_passed': checks['passed'],
             'lean': checks['lean_version'], 'mathlib': checks['mathlib_commit'],

@@ -1,9 +1,10 @@
-module
-
-public import RequestProject.Projective.ProjectiveCurveAdapter
+import RequestProject.Projective.ProjectiveCurveAdapter
 
 /-!
 # Canonical projective-curve adapter regression checks
+
+This audit deliberately uses a plain import file: Lean 4.28 forbids
+`#print axioms` commands in a file with a `module` header.
 
 The accompanying adapter is intended to be installed as
 `RequestProject.Projective.ProjectiveCurveAdapter`. These checks exercise
@@ -11,7 +12,6 @@ its actual base morphism, flatness, scheme-theoretic fibres, and properness from
 the closed projective embedding. They make no cohomology-finiteness claim.
 -/
 
-@[expose] public section
 noncomputable section
 open AlgebraicGeometry CategoryTheory NumberField
 
