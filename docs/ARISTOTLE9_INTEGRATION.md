@@ -30,3 +30,7 @@ The five new ProjectiveCoefficient implementation leaves passed focused checks, 
 ## Regression check
 
 Regressions passed at 2026-10-02 08:20:39 UTC with an empty compiler log and matched recursive inputs/artifacts. It covers O(n), one-generator negative twists, the mixed O plus O(-1) sum, six legacy P1 degrees, and an actual nonzero-kernel resolution over integers. Optional hyperplane coverage is unavailable. The full target build and fresh endpoint audits remain pending.
+
+## Final acceptance
+
+Final real-Lake, source-scan, 1,088-receipt axiom and source/dependency/artifact checks passed at 2026-10-02 10:52:33 UTC. See `FINAL_INTEGRATION_REPORT.md` and `verification/FINAL_ACCEPTANCE.json`. Earlier pending statements above describe the recorded integration stages.

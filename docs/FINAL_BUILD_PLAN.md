@@ -1,9 +1,30 @@
 # Final full-project acceptance
 
-Prepared 2026-10-02. **The full build and endpoint audits have not been run.**
-Finish the Aristotle semantic integration and finite-projective coefficient
-comparison before starting acceptance, then stop all source edits and let the
-existing focused compilers drain.
+Updated 2026-10-02 at the first full-run handoff. The first actual Lake run
+`verification/final-acceptance/20261002T082305478196` ended naturally with
+**exit 1: 268 successful project jobs and one failed audit wrapper**. Its only
+reported error was that `ProjectiveCoefficientAudit.lean` used `#print axioms`
+inside a `module` file. The separately preserved repair removes only the
+wrapper's module header/public import modifier; all 16 requests and proof
+statements are retained. The first whole-run failure is not being relabeled a pass.
+
+The corrected actual Lake run
+`verification/final-acceptance/20261002T103942936244` subsequently **passed all
+8,295 Lake jobs with exit 0**, including the repaired coefficient audit. Its
+supervisor was intentionally interrupted before final receipt processing, to
+install the narrowly scoped audit-log parser fix below and avoid redundant
+audit compilers. That outer process ended with exit 1; this is distinct from
+the already recorded successful Lake subprocess. The original partial
+`CHECKS.json` was preserved byte-for-byte, and terminal operational metadata
+was annotated from the observed process exit without changing the actual Lake
+exit-zero result or raw-log hash. Final acceptance metadata/hash processing
+remains a separate required step.
+
+The updated supervisor has been installed at SHA256
+`ba665ac0ad08163d89f88cd47c0af10749e1955b6205aa77204bf357fb87641c`.
+Shadow revalidation and the final cached acceptance run are separate steps;
+the completed corrected build does not by itself claim that final acceptance
+metadata processing has finished. Keep all proof sources frozen.
 
 ## Commands
 
@@ -17,9 +38,17 @@ python3 scripts/run_final_acceptance.py
 # Required again if the supervisor, wrapper or pinned configuration changes.
 python3 scripts/run_final_acceptance.py --validate-shadow
 
-# Only after semantic work is finished and all other compiler work has drained:
-python3 scripts/run_final_acceptance.py --run
+# Final cached full target plus exact audit evidence from both completed runs:
+python3 scripts/run_final_acceptance.py --run \
+  --reuse-lake-audits-from verification/final-acceptance/20261002T082305478196 \
+  --reuse-lake-audits-from verification/final-acceptance/20261002T103942936244
 ```
+
+Without the explicit reuse option, `--run` retains the original behavior of
+separately recompiling every listed audit after the real Lake phase. The reuse
+option is specific to the authorized integration-run handoff described below.
+Repeating it supplies additional exact evidence sources; it does not skip the
+final actual Lake target or any requested axiom check.
 
 The supervisor re-enumerates the actual current target. The checked configuration
 is one default library, `RequestProject`, with `globs = ["RequestProject.+"]`.
@@ -106,9 +135,11 @@ the selected compiler and supplies the original setup/argument vector.
 - Run the full source gate, then real Lake's complete default target
 - Visit every target source in dependency order and validate current proof
   artifact parts; reuse prior proof evidence only when fully matched
-- Recompile **every file containing an actual `#print axioms` command** through
-  the existing `.arithmetic-watchdog/run_focused.py`, slot 1, and parse each fresh
-  log with `scripts/check_axioms.py`. Previous successful audits are never reused
+- Check **every file containing an actual `#print axioms` command** with the
+  existing `scripts/check_axioms.py` parser. With the explicit reuse option,
+  use a matching successful fresh Lake audit from either supplied integration
+  run or the current run, as detailed below; otherwise recompile through the
+  existing `.arithmetic-watchdog/run_focused.py`, slot 1
 - Recheck the complete source set/configuration, compiler and packages, all
   accepted proof artifacts and evidence logs; rerun the source gate
 - Write final exact source and artifact hashes, including available project
@@ -136,17 +167,82 @@ and compilation do not substitute for the separate semantic comparison work.
 
 Each run has a new immutable-name directory under
 `verification/final-acceptance/`; prior attempts remain intact. `CHECKS.json`
-records actual Lake status, per-source evidence, fresh audit results and the
+records actual Lake status, per-source evidence, audit provenance/results and the
 terminal outcome. `.verification/final-acceptance-current.json` points to the
 active run. Failed, interrupted or admission-refused checks are not passes;
 the real Lake phase refreshes status every ten seconds with log size and the
 latest wrapper invocation (a latest invocation is not a claim its PID is live).
-restart the same explicit command after resolving the reason. The existing
+Restart the same explicit command after resolving the reason. The existing
 `.verification/stop_after_current` marker is honored and never removed by this
 supervisor. SIGINT/SIGTERM propagate to the active Lake process group or to the
 focused runner, which forwards them to its compiler group.
 
 ## Conservative receipt reuse
+
+### Authorized integration-run Lake audit reuse
+
+`--reuse-lake-audits-from` requires a terminal previous integration run with a
+recorded actual Lake exit code, exact raw-log hash, and matching compiler,
+configuration and pinned package identity. A nonzero whole-run exit does not
+invalidate an independently successful module, but is preserved explicitly.
+Before starting current Lake, the supervisor copies each supplied run's
+`CHECKS.json`, `LAKE_BUILD.log` and initial source hashes unchanged and records
+their SHA256 values. The original failed log is neither modified nor hidden.
+The second supplied run can be terminal because acceptance bookkeeping was
+intentionally paused while its recorded actual Lake build has exit zero.
+
+An eligible audit must have all of:
+
+- One fresh successful `Built` job for that exact module, plus its matching
+  guarded compiler invocation using the pinned executable and setup file
+- An unchanged exact recursive project-source/configuration closure
+- A complete raw-log diagnostic extraction, preserving wrapped continuation
+  lines until the next diagnostic or job boundary, that passes the existing
+  axiom parser for every request in the actual audit source
+- Identical messages in the genuine nonsynthetic native Lake trace, with no
+  errors, and output descriptors matching their native artifact-hash sidecars
+- SHA256 snapshots of the actual audit output/setup/trace files and recursive
+  project proof artifacts, still unchanged after the corrected build and at
+  final acceptance
+
+Failed wrappers, `Replayed` jobs without a fresh invocation, duplicate jobs,
+changed dependencies or missing evidence are ineligible. A valid source/axiom
+check remains required for every endpoint; nothing is accepted solely because
+an earlier overall build attempted that source.
+
+Fresh successful `Built` output from the current run is preferred and labeled
+`corrected_rerun`. Otherwise, exact unchanged evidence from a supplied run is
+labeled `prior_run`, with its **exact originating run path and whole-Lake exit
+code** retained in that audit's evidence. Later supplied runs take precedence
+only for genuinely fresh successful matching jobs; `Replayed` jobs replace
+nothing. Thus the ten unchanged audits come from the first run, while the
+repaired coefficient audit's fresh successful job and 16 standard-axiom
+receipts come from the successful corrected run. An audit
+without sufficient evidence falls back to the existing guarded focused check.
+No focused receipt or native Lake trace is fabricated. A corrected full-target
+exit zero, all 1,088 listed checks, the source gates and final identity/hash
+checks are still required. The reuse option cannot be combined with
+`--proof-only`.
+
+### Exact Lake-footer parser repair
+
+The original extractor retained wrapped Lean diagnostic continuation lines,
+but also retained the whole-build failure footer after the last successful
+audit job. This made `ConsolidationAudit`'s extracted text differ from its
+genuine native trace, despite all 36 requested axiom diagnostics matching.
+The extraction fix stops only at the three exact footer forms emitted by
+pinned `Lake/Build/Run.lean:279–294`:
+
+- `Some required targets logged failures:`
+- `Build completed successfully (N jobs).` (including singular `1 job`)
+- `All targets up-to-date (N jobs).` (including singular `1 job`)
+
+The same boundary handles the successful footer following the corrected
+coefficient audit. All wrapped axiom lines remain intact; raw logs, native
+traces, output files, proof statements and the allowed axiom set are unchanged.
+The failed-run footer remains present in the preserved original raw log.
+
+### Historical proof-artifact reuse
 
 Focused receipts must match the exact recursive local-source/configuration map,
 its documented digest, the validated compiler environment identity, successful
@@ -179,3 +275,10 @@ helpers were checked for the final receipt/log fields and changed-input/artifact
 rejection. Narrow shadow version/dependency
 probes passed. No final source gate, proof compile, endpoint audit or full
 repository build was launched during preparation.
+
+The subsequent staged reuse update was tested with syntax parsing and read-only
+helpers. Its multiline parser exactly reproduced the existing 64-endpoint F2
+extraction. Synthetic boundary/failure/replay/duplicate tests passed, and raw
+diagnostics matched native trace messages/output-hash sidecars for eight
+then-completed audit jobs, including the root audit. These helper tests were
+not additional compiler runs or claims of a corrected whole-target pass.

@@ -347,6 +347,10 @@ def lake_audit_extract(text, name, relative):
     output, taking = [], False
     location = re.compile(r"^(?:.*/)?" + re.escape(relative) + r":\d+:\d+:\s?(.*)$")
     for line in block["lines"]:
+        # Exact whole-build footer forms from pinned Lake/Build/Run.lean:279-294.
+        if line == "Some required targets logged failures:" or re.fullmatch(
+                r"(?:Build completed successfully|All targets up-to-date) \(\d+ jobs?\)\.", line):
+            break
         if match := DIAGNOSTIC.match(line):
             located = location.match(match[2])
             taking = bool(located and match[1] == "info")
@@ -458,8 +462,8 @@ def main():
     ap.add_argument("--proof-only", action="store_true", help="Explicitly omit actual Lake; report the gap")
     ap.add_argument("--validate-shadow", action="store_true", help="Only version/dependency probes; no proof compiles")
     ap.add_argument("--no-import-cache", action="store_true")
-    ap.add_argument("--reuse-lake-audits-from", type=Path,
-                    help="Reuse exact matched successful audit jobs from a terminal integration run")
+    ap.add_argument("--reuse-lake-audits-from", type=Path, action="append", default=[],
+                    help="Reuse matched fresh audits from a terminal integration run; repeat for additional runs")
     args = ap.parse_args()
     require(not (args.reuse_lake_audits_from and args.proof_only),
             "Lake-audit reuse requires a corrected full Lake target with exit zero")
@@ -527,25 +531,30 @@ def main():
             require(scan["passed"], "Initial source scan failed")
             bundles = legacy_bundles(root, ident)
             prior_audits = {}
-            if args.reuse_lake_audits_from:
-                previous = load_lake_audit_run(root, args.reuse_lake_audits_from, ident)
-                saved = out / "lake-audit-evidence/first-run"
+            for index, previous_path in enumerate(args.reuse_lake_audits_from):
+                previous = load_lake_audit_run(root, previous_path, ident)
+                saved = out / "lake-audit-evidence" / (f"prior-{index + 1}-" + previous["run"].name)
                 saved.mkdir(parents=True)
-                # Preserve the first failed whole-run evidence without editing it.
+                # Preserve each original whole-run outcome, including failures.
                 for filename in ("CHECKS.json", "LAKE_BUILD.log", "SOURCE_HASHES_INITIAL.json"):
                     (saved / filename).write_bytes((previous["run"] / filename).read_bytes())
-                result["prior_lake_run"] = {"path": str(previous["run"]),
+                summary = {"path": str(previous["run"]),
                     "whole_run_exit_code": previous["checks"]["literal_lake_build"]["exit_code"],
                     "log_sha256": previous["log_sha256"],
                     "preserved_files": {str(p): sha(p) for p in saved.iterdir()}, "rejected_audits": {}}
+                result.setdefault("prior_lake_runs", []).append(summary)
+                accepted = {}
                 digests = {}
                 for name in audits:
                     try:
-                        prior_audits[name] = lake_audit_candidate(root, previous, name, files[name].read_text(),
-                            inputs[name], ident, "first_run", saved, digests)
+                        accepted[name] = lake_audit_candidate(root, previous, name, files[name].read_text(),
+                            inputs[name], ident, "prior_run", saved, digests)
                     except (RuntimeError, OSError, KeyError, ValueError) as error:
-                        result["prior_lake_run"]["rejected_audits"][name] = str(error)
-                dump(saved / "AUDIT_EVIDENCE.json", prior_audits)
+                        summary["rejected_audits"][name] = str(error)
+                # Later supplied runs take precedence only for genuinely fresh,
+                # fully matched successful jobs; Replayed jobs replace nothing.
+                prior_audits.update(accepted)
+                dump(saved / "AUDIT_EVIDENCE.json", accepted)
                 persist()
             if not args.proof_only:
                 lake, wrapper, lake_env = shadow_environment(root)
@@ -609,7 +618,7 @@ def main():
                         audit_hit = prior_audits[name]
                     if audit_hit is not None:
                         row.update(audit_hit)
-                        row["reused"] = audit_hit["evidence"]["origin"] == "first_run"
+                        row["reused"] = audit_hit["evidence"]["origin"] == "prior_run"
                         print("Audited from " + audit_hit["evidence"]["origin"] + ": " + name, flush=True)
                 if audit_hit is not None:
                     pass
@@ -655,9 +664,9 @@ def main():
             unchanged()
             require(identity(root) == ident, "Pinned dependency/compiler identity changed")
             require(all(sha(Path(p)) == v for p, v in controls.items()), "Runner or gates changed")
-            if args.reuse_lake_audits_from:
-                require(all(sha(Path(p)) == h for p, h in result["prior_lake_run"]["preserved_files"].items()),
-                        "Preserved first-run failure evidence changed")
+            for previous in result.get("prior_lake_runs", []):
+                require(all(sha(Path(p)) == h for p, h in previous["preserved_files"].items()),
+                        "Preserved prior-run evidence changed")
             for row in result["modules"]:
                 require(artifact_hashes(root, row["module"], files[row["module"]].read_text())
                         == row["artifact_sha256"], "An accepted artifact was overwritten")
@@ -679,7 +688,7 @@ def main():
             result.update(passed=True, completed_at_utc=now(),
                           reused_count=sum(row["reused"] for row in result["modules"]),
                           fresh_focused_count=sum(row["evidence"]["kind"] == "fresh_focused" for row in result["modules"]),
-                          first_run_lake_audit_count=sum(row["evidence"].get("origin") == "first_run" for row in result["modules"]),
+                          prior_run_lake_audit_count=sum(row["evidence"].get("origin") == "prior_run" for row in result["modules"]),
                           corrected_run_lake_audit_count=sum(row["evidence"].get("origin") == "corrected_rerun" for row in result["modules"]),
                           lake_evidence_count=sum(row["evidence"]["kind"] == "actual_lake_target" for row in result["modules"]))
         except (Exception, KeyboardInterrupt) as error:

@@ -1,6 +1,6 @@
 # S3A: closed-immersion pushforward and cohomology transport
 
-Status: S3A mathematical implementation is complete, with the final arithmetic specialization focused-checked at 2026-10-02 06:25:44 UTC. Every new proof module has a source/dependency-matched successful focused receipt. This is scoped mathematical completion; the deferred full build, broad regressions, source scan, and endpoint axiom audit are not claimed.
+Status: Mathematical implementation and final acceptance passed at 2026-10-02 10:52:33 UTC. The real full target build covered all 269 project sources; all 1,088 listed axiom receipts and source/artifact identity checks passed. See [FINAL_INTEGRATION_REPORT.md](FINAL_INTEGRATION_REPORT.md).
 
 ## Canonical geometry and repository
 
