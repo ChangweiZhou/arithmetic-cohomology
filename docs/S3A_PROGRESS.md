@@ -16,3 +16,11 @@ All-q closed-immersion sheaf cohomology transport, full pushforward QC/FP and af
 For one needed module on the pinned Linux environment, run `python3 scripts/run_focused.py <relative Lean source>`. It invokes the pinned Lake environment by default and records exact focused receipts; optional validated environment/cache reuse is environment-specific. It does not start a full repository build.
 
 Current order: finish S3A; finish S3B; semantically merge newest Aristotle archive (9); full repository build at the end. Broad regressions/audits remain deferred. F2 belongs to Aristotle. See CURRENT_WORKFLOW.md and THIRD_PARTY_NOTICES.md.
+
+## Subsequent focused development
+
+- 2026-10-02 05:23 UTC: `AffinePresentation.lean` passed with matched source/dependencies. It proves the actual canonical tilde counit from a global presentation and finite actual affine sections from finite global generators.
+- The derived sheaf-cohomology wrapper, affine localization bridge, open base-change, and global coherence assembly remain under development. These are not completed CI4–CI7 claims.
+- Publication verified at commit `7ff82717abb145ad012949519aa0e8c419808200`: all eleven Git blobs matched the exact checkpoint payload.
+
+- 2026-10-02 05:35:44 UTC: `DerivedTransport.lean` passed without diagnostics, with exact source/import/artifact hashes. This establishes CI4 actual all-degree sheaf-cohomology transport and CI8 canonical scalar compatibility, including over-base linear equivalences. Global QC/FP and chart assembly remain unfinished.
