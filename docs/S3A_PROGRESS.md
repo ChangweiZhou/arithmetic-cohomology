@@ -24,3 +24,5 @@ Current order: finish S3A; finish S3B; semantically merge newest Aristotle archi
 - Publication verified at commit `7ff82717abb145ad012949519aa0e8c419808200`: all eleven Git blobs matched the exact checkpoint payload.
 
 - 2026-10-02 05:35:44 UTC: `DerivedTransport.lean` passed without diagnostics, with exact source/import/artifact hashes. This establishes CI4 actual all-degree sheaf-cohomology transport and CI8 canonical scalar compatibility, including over-base linear equivalences. Global QC/FP and chart assembly remain unfinished.
+
+- 2026-10-02 05:48 UTC: further focused checks passed for actual open base-change (`RestrictionPushforward`), affine localization/counit transport (`AffineLocalizing`), actual overlap cocycle (`ChartCompatibility`), and finite-presentation descent/over-site transfer (`CoherenceDescent`). Final affine QC and global arithmetic assembly remain pending.

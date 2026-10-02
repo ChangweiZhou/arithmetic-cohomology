@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+  "source": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+  "source_sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+  "input_sha256": "4d432761ce4649ad56f2233ab6e0ab1d86412beee1e8252461f270ce9947b29d",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+    "RequestProject/ClosedImmersion/AffineLocalization.lean": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/AffineLocalizing-20261002T053934/AffineLocalizing.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/AffineLocalizing-20261002T053934/AffineLocalizing.ilean",
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/AffineLocalizing-20261002T053934.log",
+  "started_at_utc": "2026-10-02T05:39:34.411202+00:00",
+  "terminal": true,
+  "compiler_slot": 2,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5306499072,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T05:40:14.420120+00:00",
+  "elapsed_seconds": 50.014604330062866,
+  "log_bytes": 0,
+  "mem_available_bytes": 4922306560,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 20.34,
+      "cpu_system_seconds": 8.09,
+      "rss_bytes": 942645248,
+      "minor_faults": 76206,
+      "major_faults": 27899,
+      "io": {
+        "rchar": 1384836,
+        "wchar": 1,
+        "syscr": 15492,
+        "syscw": 1,
+        "read_bytes": 3862110208,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 22.073969,
+    "system_seconds": 8.495191,
+    "peak_rss_bytes": 1242812416,
+    "major_faults": 28897,
+    "minor_faults": 86187
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T05:40:24.425564+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ir": "936e3f5f0279893558a387b47b54d89de3b3cd5b6bb7dc10ca15c5625337cc01",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ilean": "9795e5e121aa0d2d3ed85e3bdea19f2c019e2200d23320a034d39ead3a9a58ff",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.private": "9580b6b1f98f8d950ce69a5f60a88feb9df7b3591e7cc00cab77efc5a55ae019",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.server": "2c284f63df3a7a35db5dfb4e12688c7e80e9bdc4a91a9f9b4a1c85cb6d7e1465",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean": "3c164d9315fbb060bd5d3d6c33437c6897ec9985021befe91c7aed333d885dc3"
+  },
+  "olean_sha256": "3c164d9315fbb060bd5d3d6c33437c6897ec9985021befe91c7aed333d885dc3"
+}

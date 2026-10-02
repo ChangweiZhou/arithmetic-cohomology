@@ -68,6 +68,16 @@ with slot_path.open('a') as lock:
                     md=json.loads(mp.read_text()); peak=md.get('child_usage',{}).get('peak_rss_bytes',1<<60)
                     if peak<=1342177280 and all(input_hashes.get(k)==md.get('project_import_source_hashes',{}).get(k) for k in ['lean-toolchain','lake-manifest.json','lakefile.toml']):
                         required=4294967296; admission_profile='FinitePresentation-1.5GiB-increment-budget-with-measured-peak'; measurement={'receipt':str(mp.relative_to(root)),'peak_rss_bytes':peak}
+            imports=re.findall(r'^\s*(?:public\s+)?import\s+([^\n]+)',source.read_text(),re.M)
+            if a.cached_env and a.import_cache and imports==['RequestProject.ClosedImmersion.OpenRestriction']:
+                samples=[root/'verification/focused-runs/RestrictionPushforward-20261002T052954.json',root/'verification/focused-runs/RestrictionPushforward-20261002T053813.json']
+                if all(x.exists() for x in samples):
+                    measured=[json.loads(x.read_text()) for x in samples]
+                    peak=max(x.get('child_usage',{}).get('peak_rss_bytes',1<<60) for x in measured)
+                    keys=['RequestProject/ClosedImmersion/OpenRestriction.lean','lean-toolchain','lake-manifest.json','lakefile.toml']
+                    if peak<=1744830464 and all(input_hashes.get(k)==x.get('project_import_source_hashes',{}).get(k) for x in measured for k in keys):
+                        required=4563402752; admission_profile='OpenRestriction-only-1.75GiB-increment-budget-with-measured-peak'
+                        measurement={'receipts':[str(x.relative_to(root)) for x in samples],'peak_rss_bytes':peak,'increment_budget_bytes':1879048192,'reserve_bytes':2684354560}
             meta=home/('compiler-slot-2.json' if a.slot==1 else 'compiler-slot-1.json')
             try: recent=time.time()-json.loads(meta.read_text())['admitted_unix']<60
             except (OSError,KeyError,ValueError): recent=True
