@@ -1,0 +1,75 @@
+{
+  "module": "RequestProject.ClosedImmersion.OpenRestriction",
+  "source": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+  "source_sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+  "input_sha256": "69109df3781288815c2ee2b42555bc40fb4dc8514b71b4f5a7f8c1afedded9f6",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/OpenRestriction-20261002T045057/OpenRestriction.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/OpenRestriction-20261002T045057/OpenRestriction.ilean",
+    "RequestProject/ClosedImmersion/OpenRestriction.lean"
+  ],
+  "pid": 5,
+  "log": "verification/focused-runs/OpenRestriction-20261002T045057.log",
+  "started_at_utc": "2026-10-02T04:50:57.701756+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "admission_mem_available_bytes": 4852670464,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T04:51:47.723239+00:00",
+  "elapsed_seconds": 60.04527521133423,
+  "log_bytes": 0,
+  "mem_available_bytes": 4385734656,
+  "process_samples": [
+    {
+      "pid": 5,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 10.15,
+      "cpu_system_seconds": 11.24,
+      "rss_bytes": 550391808,
+      "minor_faults": 86917,
+      "major_faults": 52818,
+      "io": {
+        "rchar": 1345640,
+        "wchar": 1,
+        "syscr": 15073,
+        "syscw": 1,
+        "read_bytes": 8885219328,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 11.640993,
+    "system_seconds": 12.290288,
+    "peak_rss_bytes": 1297989632,
+    "major_faults": 56182,
+    "minor_faults": 94921
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T04:51:57.746996+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server": "f01b2dacd1c1099435a0de3aa7c6c6f0b32befe8ec23abed5b03c0b106bfb5cb",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private": "c812245d4c4a3dcf05a020e40ec33c07d043693833eca64ecce406a2c3c0a4b2",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ilean": "380834eb4b804661f7cf29562e50b33dbb05baf9f33f405813fad2586a4866d2",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95"
+  },
+  "olean_sha256": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95"
+}
