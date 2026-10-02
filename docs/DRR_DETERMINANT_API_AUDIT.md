@@ -21,6 +21,19 @@ Evidence legend used in this and the companion documents:
 
 ---
 
+## 0.1 Lean environment provenance (added after the network change)
+
+The audit above was first written without a compiler. A compiler was obtained afterwards:
+
+| Item | Value |
+|---|---|
+| Toolchain | official `leanprover/lean4` release `v4.28.0`, `lean-4.28.0-linux.zip` from GitHub releases (`release.lean-lang.org`, Reservoir and the Mathlib cache host were still denied by the egress policy, so elan could not be used) |
+| Archive SHA-256 | `b02b74bb23e93e5b05f03f51ad06274814337d107718a02b6f89dc4db1387416` |
+| `lean --version` | `Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)` |
+| Mathlib | the pinned rev `8f9d9cff…`, built **from source** (no cache); only the import closure each target needs |
+| ProofWidgets | `v0.0.87` prebuilt release archive fetched by Lake from GitHub releases (its JS target refuses to build inside a dependent package) |
+| Consequence for the S4 tree | `RequestProject.Lattice.Defs` and `Arith.Codifferent` import bare `Mathlib`, so **every S4-facing module needs the full Mathlib build**; modules importing only specific `Mathlib.*` files do not |
+
 ## 1. Pinned Mathlib
 
 | Need | Present [S] | Absent or unusable [S] | Consequence |
