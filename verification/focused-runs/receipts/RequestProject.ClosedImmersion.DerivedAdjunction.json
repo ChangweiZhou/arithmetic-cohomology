@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.ClosedImmersion.DerivedAdjunction",
+  "source": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+  "source_sha256": "749a11626881b87bf2bd5f65572e5928db7a53370683d1f98f262e0fffe56ff3",
+  "input_sha256": "ff3e127d29b0133f39cede6a794a12eb5a1c06afaf99fa12f92121e5deeb2ad6",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/ClosedImmersion/DerivedAdjunction.lean": "749a11626881b87bf2bd5f65572e5928db7a53370683d1f98f262e0fffe56ff3",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/DerivedAdjunction-20261002T050658/DerivedAdjunction.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/DerivedAdjunction-20261002T050658/DerivedAdjunction.ilean",
+    "RequestProject/ClosedImmersion/DerivedAdjunction.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/DerivedAdjunction-20261002T050658.log",
+  "started_at_utc": "2026-10-02T05:06:58.157925+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 4947582976,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T05:07:18.162516+00:00",
+  "elapsed_seconds": 30.023865938186646,
+  "log_bytes": 0,
+  "mem_available_bytes": 4572217344,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 3.51,
+      "cpu_system_seconds": 5.36,
+      "rss_bytes": 1023311872,
+      "minor_faults": 45709,
+      "major_faults": 11148,
+      "io": {
+        "rchar": 1115621,
+        "wchar": 1,
+        "syscr": 12494,
+        "syscw": 1,
+        "read_bytes": 1599700992,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 7.543952,
+    "system_seconds": 6.7975069999999995,
+    "peak_rss_bytes": 1089097728,
+    "major_faults": 15743,
+    "minor_faults": 52408
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T05:07:28.181656+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/DerivedAdjunction.ilean": "45545f174fcddf6a2126f4df826123a6afdbeaad18af80e08eb953b7d0604189",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/DerivedAdjunction.olean": "f37d49f165b40f45882d40fa4313fab13298d5be75eefa56c718f73f81cb7ae1",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/DerivedAdjunction.olean.server": "4c6dd3eb9e6e0be8caf4370a002fb99580b7d8444ec8108eefb924f6e3c4af4e",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/DerivedAdjunction.ir": "9e65353af0f3f9912839e22b829301961a95fa45b66db94dd3672ff8fdf72729",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/DerivedAdjunction.olean.private": "4d30e03b955b54d484102878c492896ee2cfc32db15fe0d038949a41096d3a51"
+  },
+  "olean_sha256": "f37d49f165b40f45882d40fa4313fab13298d5be75eefa56c718f73f81cb7ae1"
+}
