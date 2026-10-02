@@ -17,3 +17,11 @@ The generic signed module-dual differential and evaluation adjointness source is
 ## Ordinary cohomology consequence
 
 After the derived equivalence is proved, an ordinary Hom-valued perfect cohomology pairing is available under hypotheses that remove the Ext obstruction, such as the relevant cohomology modules being projective. Those hypotheses must be explicit in that corollary and may not be inserted silently into the general derived theorem.
+
+## Exact pinned totalization API located
+
+The pinned Mathlib has `HomologicalComplex₂.total` and `HomologicalComplex₂.totalFunctor` in `Mathlib/Algebra/Homology/TotalComplex.lean`, built from the actual coproducts on fixed total degree. Its integer cochain convention is horizontal differential plus (-1)^horizontal-degree times vertical differential. Taking the existing Cech degree as horizontal degree matches the convention above.
+
+The accepted project's Cech system/resolution files do not currently expose a `CochainComplex`/`HomologicalComplex` object for the coefficient cochains. Wrapping their already-proved differential into the categorical complex is new packaging; it must reuse their differential and square-zero theorem. This does not license constructing a second Cech resolution.
+
+A source search of pinned `Mathlib/Algebra/Homology` did not locate a ready-made theorem asserting that a rowwise quasi-isomorphism induces a quasi-isomorphism of a bounded total complex. That search is an API finding, not a proof that no equivalent theorem exists. The required bounded filtration/cone argument remains an explicit proof obligation.

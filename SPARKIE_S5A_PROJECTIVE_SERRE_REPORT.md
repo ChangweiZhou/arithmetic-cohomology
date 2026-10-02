@@ -25,12 +25,15 @@ Mathlib pin unchanged: 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
 - The perfect base-linear Serre equivalence for nonnegative twists is constructed from those explicit bases, and its underlying map equals the actual cup/trace pairing (`serreDualityPN_induced`).
 - The degree-zero cup product agrees with genuine multiplication of actual global sections.
 
+- SD2 is the canonical evaluation reversal of SD1, and its values equal the actual cup/trace pairing.
+- The packaged Serre equivalence is checked for every N, every integer twist, and every natural degree q≤N, using the true N=0 computation and the accepted middle/out-of-range vanishings. Explicit linear index transports retain the canonical base action.
+
 Focused receipts are in verification/focused-runs/receipts. Source/import unchanged guards and exact emitted-artifact hashes accompany each successful receipt. No final build or final endpoint audit has yet been run for this round.
 
 ## Statement corrections
 See docs/S5A_STATEMENT_AUDIT.md. Natural `N-q` requires q≤N. Arbitrary finite-complex cohomology need not be projective over a general base; SD3 therefore requires a derived formulation, not a false ordinary-Hom perfectness claim. These issues were communicated before implementing the affected endpoints.
 
 ## Work remaining
-All-degree packaging in the honest range q≤N; precise P1 residue comparison; coefficient naturality without bases of nonfree modules; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
+Precise P1 residue comparison; coefficient naturality without bases of nonfree modules; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
 
 The coordinate-duality module is deliberately named as such until actual multiplication comparison is checked. Equal ranks or arbitrary coordinate isomorphisms are not reported as canonical Serre duality.
