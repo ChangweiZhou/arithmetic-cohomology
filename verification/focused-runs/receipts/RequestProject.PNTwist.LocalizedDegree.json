@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.PNTwist.LocalizedDegree",
+  "source": "RequestProject/PNTwist/LocalizedDegree.lean",
+  "source_sha256": "15cf40421f19e8a38916d639de05e23f3f284adf02b0d64a6fb88090939f67b1",
+  "input_sha256": "5d350f62eabd499183492c0db37e91e4eb616700138c5eacb7a75af7f3803104",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/PNTwist/LocalizedDegree.lean": "15cf40421f19e8a38916d639de05e23f3f284adf02b0d64a6fb88090939f67b1",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/LocalizedDegree-20261002T080016/LocalizedDegree.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/LocalizedDegree-20261002T080016/LocalizedDegree.ilean",
+    "RequestProject/PNTwist/LocalizedDegree.lean"
+  ],
+  "pid": 7,
+  "log": "verification/focused-runs/LocalizedDegree-20261002T080016.log",
+  "started_at_utc": "2026-10-02T08:00:16.187498+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5532643328,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T08:00:36.192220+00:00",
+  "elapsed_seconds": 30.010374307632446,
+  "log_bytes": 0,
+  "mem_available_bytes": 5126320128,
+  "process_samples": [
+    {
+      "pid": 7,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 19.01,
+      "cpu_system_seconds": 1.0,
+      "rss_bytes": 2148122624,
+      "minor_faults": 65366,
+      "major_faults": 4,
+      "io": {
+        "rchar": 1734364,
+        "wchar": 1,
+        "syscr": 19425,
+        "syscw": 1,
+        "read_bytes": 471040,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 22.221516,
+    "system_seconds": 1.126187,
+    "peak_rss_bytes": 2177617920,
+    "major_faults": 4,
+    "minor_faults": 73380
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T08:00:46.197796+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/PNTwist/LocalizedDegree.olean.private": "beb8edba16315ec9fa0aa4b9fc4cd5a4b5b1e8b3d82c944c784bb576bb25a4e3",
+    ".lake/build/lib/lean/RequestProject/PNTwist/LocalizedDegree.olean": "e97edf351bdda0307aef62a5b4fe70a87542e20b6a9272d847daf0691da6c134",
+    ".lake/build/lib/lean/RequestProject/PNTwist/LocalizedDegree.ilean": "81975a1a2eb514767c65d6ef3460f4fadf797553695bec30f7f89f52493bd8e1",
+    ".lake/build/lib/lean/RequestProject/PNTwist/LocalizedDegree.olean.server": "0faac74a9ab420f82fe94d2efa169e2ec635d60f3bba2e4ecc074c07e9368b8f",
+    ".lake/build/lib/lean/RequestProject/PNTwist/LocalizedDegree.ir": "ca399c74a421368c995b6156248eb7f41b85eae65d6c4a5ebd1ab31fcb00dc54"
+  },
+  "olean_sha256": "e97edf351bdda0307aef62a5b4fe70a87542e20b6a9272d847daf0691da6c134"
+}
