@@ -1,0 +1,87 @@
+{
+  "module": "RequestProject.TwistGeneration.CoherentRestriction",
+  "source": "RequestProject/TwistGeneration/CoherentRestriction.lean",
+  "source_sha256": "e36a5a432f4f0013e073b75f4fc5c1e1b7b36ba1d4e04598006d3de2f980b4fe",
+  "input_sha256": "ebd220fb26932f8d5ce9c6c1fdade35ab795ec2355b0365300d96a3123c028e7",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/TwistGeneration/CoherentRestriction.lean": "e36a5a432f4f0013e073b75f4fc5c1e1b7b36ba1d4e04598006d3de2f980b4fe",
+    "RequestProject/TwistGeneration/AffineDenominators.lean": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+    "RequestProject/ClosedImmersion/CoherenceDescent.lean": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+    "RequestProject/ClosedImmersion/FinitePresentation.lean": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+    "RequestProject/ClosedImmersion/AffineQuasicoherent.lean": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+    "RequestProject/ClosedImmersion/AffineLocalization.lean": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+    "RequestProject/ClosedImmersion/AffinePresentation.lean": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+    "RequestProject/TwistGeneration/LocalFinitePresentation.lean": "6b223b8c7f49af9e77bdfc7be502748c28bc874b2ac6ef7c8e3fd2acd3bb3057",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/CoherentRestriction-20261002T065950/CoherentRestriction.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/CoherentRestriction-20261002T065950/CoherentRestriction.ilean",
+    "RequestProject/TwistGeneration/CoherentRestriction.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/CoherentRestriction-20261002T065950.log",
+  "started_at_utc": "2026-10-02T06:59:50.581287+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6263595008,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T06:59:50.581310+00:00",
+  "elapsed_seconds": 10.005157232284546,
+  "log_bytes": 0,
+  "mem_available_bytes": 6255648768,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 26,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 3.940913,
+    "system_seconds": 0.88052,
+    "peak_rss_bytes": 1871302656,
+    "major_faults": 0,
+    "minor_faults": 52351
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T07:00:00.586348+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/CoherentRestriction.ir": "4bf4b5759a9b36852f5e72c3b602a38b4d735d6abc5a2f23c886fe7f37ed9c01",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/CoherentRestriction.olean.server": "55e1ac848eef0f95df3ade460d5238308164313f46f1e519a42c4b9c5c1d0cfd",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/CoherentRestriction.olean": "c1b1f576cb3fcc248303762602b00bf30411d1924899c2bf92ae1602447eced3",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/CoherentRestriction.ilean": "a2e355e96b39e8f386672726f342a3cb002bc93365574604f4138aaec63915a8",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/CoherentRestriction.olean.private": "34e9257a2d95c382289e9fc47fe6ba109c23776ec2fe8e0c02c7e22b70ffed52"
+  },
+  "olean_sha256": "c1b1f576cb3fcc248303762602b00bf30411d1924899c2bf92ae1602447eced3"
+}

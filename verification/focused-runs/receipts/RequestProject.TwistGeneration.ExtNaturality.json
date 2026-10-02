@@ -1,0 +1,89 @@
+{
+  "module": "RequestProject.TwistGeneration.ExtNaturality",
+  "source": "RequestProject/TwistGeneration/ExtNaturality.lean",
+  "source_sha256": "206dfbe627d34e588048d09a9af9341a036ba421c359baf312c83243983bc148",
+  "input_sha256": "0af300537f3345b32cd737688fec66d22e51fb10d20e5d9bb30ce3d078331d9c",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/TwistGeneration/ExtNaturality.lean": "206dfbe627d34e588048d09a9af9341a036ba421c359baf312c83243983bc148",
+    "RequestProject/BaseLinear/CechNaturality.lean": "22ac535711b893ce08e259943fcb21723bba172d33bbb4fa3853673fceaa7b9f",
+    "RequestProject/SheafCohomology/MayerVietorisNaturality.lean": "b6a84f0576f716be6fa5741fa2a1586552bc276a78399edb38def17500c35906",
+    "RequestProject/SheafCohomology/MayerVietorisSections.lean": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+    "RequestProject/Geometry/MayerVietorisBridge.lean": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+    "RequestProject/SheafCohomology/TwoOpenSections.lean": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+    "RequestProject/SheafCohomology/CechCriterion.lean": "ddaf9a3f8d36005c8a324340c993ca53cc9b423fdfb3591d83245689c921d220",
+    "RequestProject/SheafCohomology/H1Criterion.lean": "9af575b6b31b06278f898eb522f1d5118ca3c7a99f91ad578faf31134e2e8ee0",
+    "RequestProject/SheafCohomology/H0Sections.lean": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+    "RequestProject/Curves/FiniteCech.lean": "34a6acb67e71bbdfbfbc236eb17f9ff09d18618bf7a0595812e6cae2367ddafb",
+    "RequestProject/SheafCohomology/Flasque.lean": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+    "RequestProject/Curves/H1Coker.lean": "39173d56a92b724d8e0876f523fc31c69c65c8492f355d5ce17dd26cafcbf372",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/ExtNaturality-20261002T072634/ExtNaturality.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/ExtNaturality-20261002T072634/ExtNaturality.ilean",
+    "RequestProject/TwistGeneration/ExtNaturality.lean"
+  ],
+  "pid": 7,
+  "log": "verification/focused-runs/ExtNaturality-20261002T072634.log",
+  "started_at_utc": "2026-10-02T07:26:34.188598+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6259335168,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T07:26:34.188617+00:00",
+  "elapsed_seconds": 10.008463382720947,
+  "log_bytes": 0,
+  "mem_available_bytes": 6249762816,
+  "process_samples": [
+    {
+      "pid": 7,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 26,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.059721,
+    "system_seconds": 1.465545,
+    "peak_rss_bytes": 3803557888,
+    "major_faults": 0,
+    "minor_faults": 104983
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T07:26:44.197059+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/ExtNaturality.ir": "317ad52d50e51804b3cd9ce324bd889025667fbd3c25fe4fbf0caa165a3e23bd",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/ExtNaturality.olean": "df774074cd23a6df9a48757aeb1730bd6cc2163f0e59de33db2b6f085e30f5c2",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/ExtNaturality.olean.private": "f3dcc28b35326d15b270116c9bd4c01058999f0e8a80ca2d38dceb9551669ad7",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/ExtNaturality.ilean": "dd31bb4250e06306ce6c45d8bff7210b0fe459b34914df231b0e529c47adb227",
+    ".lake/build/lib/lean/RequestProject/TwistGeneration/ExtNaturality.olean.server": "440b9688b172c0ff9f1c1a6da76bb9556ea563e0301ab8178539dd2a62291682"
+  },
+  "olean_sha256": "df774074cd23a6df9a48757aeb1730bd6cc2163f0e59de33db2b6f085e30f5c2"
+}
