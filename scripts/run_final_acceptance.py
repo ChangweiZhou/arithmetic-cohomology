@@ -97,8 +97,24 @@ def guarded_lean(arguments):
              "executable": str(exe), "executable_sha256": sha(exe), "arguments": arguments,
              "diagnostic": diagnostic, "reserved_both_compiler_slots": bool(held),
              "note": "Invocation record only; exit results are owned by the calling Lake process"}
+    run_env = dict(os.environ)
+    if not diagnostic and run_env.get("ARITHMETIC_FINAL_IMPORT_CACHE", "1") == "1":
+        cache = Path("/tmp/arithmetic-mathlib-exported-8f9d9cff")
+        manifest = cache / "MANIFEST.json"
+        expected_manifest = "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199"
+        require(sha(manifest) == expected_manifest, "Pinned exported Mathlib cache changed")
+        cm = read(manifest)
+        require(cm["mathlib_commit"] == "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+                and cm["lean_version"] == "4.28.0", "Exported cache identity differs")
+        actual = subprocess.check_output(
+            ["git", "-C", str(ROOT / ".lake/packages/mathlib"), "rev-parse", "HEAD"],
+            text=True).strip()
+        require(actual == cm["mathlib_commit"], "Mathlib checkout differs from exported cache")
+        run_env["LEAN_PATH"] = str(cache) + os.pathsep + run_env.get("LEAN_PATH", "")
+        entry["exported_cache_manifest_sha256"] = expected_manifest
+        entry["import_cache_note"] = "Same immutable export cache as validated focused checks; real Lake arguments and output paths unchanged"
     dump(logdir / (str(time.time_ns()) + "-" + str(os.getpid()) + ".json"), entry)
-    os.execve(exe, [str(exe), *arguments], os.environ)
+    os.execve(exe, [str(exe), *arguments], run_env)
 
 
 def shadow_environment(root):
@@ -565,6 +581,7 @@ def main():
                         and validation["lake_executable_sha256"] == sha(lake),
                         "Run --validate-shadow against this exact final supervisor first")
                 lake_env.update(ARITHMETIC_FINAL_ALLOW_COMPILE="1",
+                                ARITHMETIC_FINAL_IMPORT_CACHE="0" if args.no_import_cache else "1",
                                 ARITHMETIC_FINAL_INVOCATIONS=str(out / "lake-invocations"))
                 command = [str(lake), "--no-cache", "build", "RequestProject"]
                 result["active"] = "lake build RequestProject"
