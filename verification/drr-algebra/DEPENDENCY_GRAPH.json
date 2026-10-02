@@ -1,0 +1,87 @@
+{
+  "RequestProject.DRR.Lattice": [],
+  "RequestProject.DRR.DetSum": [
+    "RequestProject.DRR.Lattice"
+  ],
+  "RequestProject.DRR.Steinitz": [
+    "RequestProject.DRR.DetSum"
+  ],
+  "RequestProject.DRR.LambdaClass": [
+    "RequestProject.DRR.Steinitz"
+  ],
+  "RequestProject.DRR.ModuleDet": [
+    "RequestProject.DRR.LambdaClass"
+  ],
+  "RequestProject.DRR.Chart": [
+    "RequestProject.DRR.ModuleDet"
+  ],
+  "RequestProject.DRR.CauchyBinet": [],
+  "RequestProject.DRR.Duality": [
+    "RequestProject.DRR.Chart",
+    "RequestProject.DRR.CauchyBinet"
+  ],
+  "RequestProject.DRR.SteinitzDual": [
+    "RequestProject.DRR.Duality"
+  ],
+  "RequestProject.DRR.ReversedDual": [
+    "RequestProject.DRR.SteinitzDual"
+  ],
+  "RequestProject.Lattice.Defs": [],
+  "RequestProject.Lattice.CompactDuality": [
+    "RequestProject.Lattice.Defs"
+  ],
+  "RequestProject.Arith.Codifferent": [],
+  "RequestProject.Arith.RealChar": [
+    "RequestProject.Lattice.CompactDuality",
+    "RequestProject.Arith.Codifferent"
+  ],
+  "RequestProject.Arith.TwoTermCone": [
+    "RequestProject.Arith.RealChar"
+  ],
+  "RequestProject.Arith.ReversedDual": [
+    "RequestProject.Arith.TwoTermCone"
+  ],
+  "RequestProject.Arith.ConeDuality": [
+    "RequestProject.Arith.ReversedDual"
+  ],
+  "RequestProject.Arith.CodifferentDuality": [
+    "RequestProject.Arith.ConeDuality"
+  ],
+  "RequestProject.Arith.ConeNaturality": [
+    "RequestProject.Arith.CodifferentDuality"
+  ],
+  "RequestProject.Arith.ConeTopology": [
+    "RequestProject.Arith.TwoTermCone"
+  ],
+  "RequestProject.Arith.TwoTermQuasiIso": [
+    "RequestProject.Arith.ConeNaturality",
+    "RequestProject.Arith.ConeTopology"
+  ],
+  "RequestProject.Arith.CompactConeQuasiIso": [
+    "RequestProject.Arith.TwoTermQuasiIso"
+  ],
+  "RequestProject.Curves.PerfectModel": [
+    "RequestProject.Arith.CompactConeQuasiIso"
+  ],
+  "RequestProject.Curves.FiniteFreeModel": [
+    "RequestProject.Curves.PerfectModel"
+  ],
+  "RequestProject.BaseLinear.ProjectiveModel": [
+    "RequestProject.Curves.FiniteFreeModel"
+  ],
+  "RequestProject.DRR.ProjectAdapter": [
+    "RequestProject.DRR.ReversedDual",
+    "RequestProject.BaseLinear.ProjectiveModel"
+  ],
+  "RequestProject.DRR.StExamples": [
+    "RequestProject.DRR.Chart"
+  ],
+  "RequestProject.DRR.DualityRegressions": [
+    "RequestProject.DRR.ProjectAdapter",
+    "RequestProject.DRR.StExamples",
+    "RequestProject.Arith.ReversedDual"
+  ],
+  "RequestProject.DRR.AlgebraAudit": [
+    "RequestProject.DRR.DualityRegressions"
+  ]
+}

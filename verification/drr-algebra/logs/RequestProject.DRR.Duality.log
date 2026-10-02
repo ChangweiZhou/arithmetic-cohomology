@@ -1,0 +1,15 @@
+RequestProject/DRR/Duality.lean:90:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.DRR.exists_dual_family`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/DRR/Duality.lean:117:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.DRR.dualChart_apply`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
