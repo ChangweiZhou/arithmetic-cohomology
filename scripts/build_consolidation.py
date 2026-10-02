@@ -5,7 +5,7 @@ Run under `lake env`; --jobs is a bounded number of Lean processes. No Lake upda
 import argparse,datetime,fcntl,hashlib,json,os,pathlib,re,shutil,subprocess,sys,time
 from check_source import check,mask_comments_and_strings
 from check_axioms import check as audit
-ap=argparse.ArgumentParser();ap.add_argument('--jobs',type=int,default=1);args=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--jobs',type=int,default=1);ap.add_argument('--import-cache',type=pathlib.Path);args=ap.parse_args()
 assert 1<=args.jobs<=3
 root=pathlib.Path(__file__).resolve().parents[1];os.chdir(root)
 out=root/'verification/aristotle-consolidation';out.mkdir(parents=True,exist_ok=True)
@@ -42,6 +42,31 @@ def persist():
  dump(out/'CHECKS.json',result);dump(out/'SOURCE_HASHES.json',{str(files[n].relative_to(root)):frozen[n] for n in order})
 def artifact(n):return root/'.lake/build/lib/lean'/pathlib.Path(*n.split('.')).with_suffix('.olean')
 done=set();pending=[];failed=False;active={};env={**os.environ,'LEAN_NUM_THREADS':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
+cache_enabled=False;cache_manifest=None;cache_floor=2684354560;last_metrics={}
+def mem_available():
+ return int(dict(x.split(':',1) for x in pathlib.Path('/proc/meminfo').read_text().splitlines())['MemAvailable'].split()[0])*1024
+if args.import_cache:
+ assert args.jobs==1, 'Import-cache trial is single-compiler only'
+ assert args.import_cache.parent==pathlib.Path('/tmp') and args.import_cache.name=='arithmetic-mathlib-exported-8f9d9cff'
+ cache_manifest=json.loads((args.import_cache/'MANIFEST.json').read_text())
+ assert cache_manifest['mathlib_commit']==result['mathlib_commit'] and cache_manifest['lean_version']=='4.28.0'
+ assert mem_available()>cache_floor and shutil.disk_usage('/tmp').free>1610612736
+ cache_enabled=True
+ result['import_cache_trial']={k:v for k,v in cache_manifest.items() if k!='files'}
+ result['import_cache_trial']['manifest_sha256']=sha(args.import_cache/'MANIFEST.json')
+ result['import_cache_trial']['scope']='Byte-identical exported .olean copies; original private parts, toolchain, and proof sources unchanged'
+def compiler_env():
+ global cache_enabled
+ e=dict(env)
+ if cache_enabled and mem_available()<cache_floor:
+  cache_enabled=False
+  result['import_cache_trial']['disabled_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  result['import_cache_trial']['disabled_reason']='MemAvailable fell below 2.5 GiB; default imports restored'
+  assert not active, 'Single-compiler cache cleanup requires no active process'
+  shutil.rmtree(args.import_cache)
+ if cache_enabled:e['LEAN_PATH']=str(args.import_cache)+os.pathsep+e.get('LEAN_PATH','')
+ return e
+
 for n in order:
  o=artifact(n);hit=None
  for d in cache_dirs:
@@ -63,19 +88,21 @@ while pending or active:
   n=ready;pending.remove(n);p=files[n];o=artifact(n);o.parent.mkdir(parents=True,exist_ok=True)
   if sha(p)!=frozen[n]:raise RuntimeError('Source changed before compilation '+n)
   log=out/'logs'/(n+'.log');stream=log.open('w');cmd=['lean','-j1','-DmaxRecDepth=4000','-DmaxErrors=10','-o',str(o),'-i',str(o.with_suffix('.ilean')),str(p.relative_to(root))]
-  proc=subprocess.Popen(cmd,env=env,stdout=stream,stderr=subprocess.STDOUT);active[n]=(proc,stream,time.monotonic(),cmd,log)
+  run_env=compiler_env();proc=subprocess.Popen(cmd,env=run_env,stdout=stream,stderr=subprocess.STDOUT);active[n]=(proc,stream,time.monotonic(),cmd,log,cache_enabled)
   print('Compiling '+n,flush=True)
  heartbeat={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'supervisor_pid':os.getpid(),'completed':len(done),'total':len(order),'pending':len(pending),'failed':failed,'active':[]}
- for n,(proc,stream,start,cmd,log) in list(active.items()):
+ for n,(proc,stream,start,cmd,log,used_cache) in list(active.items()):
   rc=proc.poll()
   if rc is None:
-   h={'module':n,'pid':proc.pid,'seconds':time.monotonic()-start}
+   h={'module':n,'pid':proc.pid,'seconds':time.monotonic()-start,'import_cache_used':used_cache,'mem_available_bytes':mem_available()}
    try:
-    raw=pathlib.Path(f'/proc/{proc.pid}/stat').read_text();s=raw[raw.rfind(')')+2:].split();hz=os.sysconf('SC_CLK_TCK');h.update(state=s[0],cpu_user_seconds=int(s[11])/hz,cpu_system_seconds=int(s[12])/hz,rss_pages=int(s[21]));h['io']={k:int(v.strip()) for k,v in (x.split(':',1) for x in pathlib.Path(f'/proc/{proc.pid}/io').read_text().splitlines())}
+    raw=pathlib.Path(f'/proc/{proc.pid}/stat').read_text();s=raw[raw.rfind(')')+2:].split();hz=os.sysconf('SC_CLK_TCK');h.update(state=s[0],cpu_user_seconds=int(s[11])/hz,cpu_system_seconds=int(s[12])/hz,rss_pages=int(s[21]),minor_faults=int(s[7]),major_faults=int(s[9]));h['io']={k:int(v.strip()) for k,v in (x.split(':',1) for x in pathlib.Path(f'/proc/{proc.pid}/io').read_text().splitlines())}
    except (OSError,ValueError,IndexError) as e:h['metrics_error']=str(e)
-   heartbeat['active'].append(h);continue
+   last_metrics[n]=h;heartbeat['active'].append(h);continue
   stream.close();del active[n]
-  row={'module':n,'source_sha256':frozen[n],'input_sha256':inputs[n],'source_unchanged':sha(files[n])==frozen[n],'exit_code':rc,'seconds':time.monotonic()-start,'command':cmd,'log':str(log.relative_to(out)),'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fresh_after_reset':True}
+  row={'module':n,'source_sha256':frozen[n],'input_sha256':inputs[n],'source_unchanged':sha(files[n])==frozen[n],'exit_code':rc,'seconds':time.monotonic()-start,'command':cmd,'log':str(log.relative_to(out)),'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fresh_after_reset':True,'import_cache_used':used_cache}
+  if n in last_metrics:row['last_process_metrics']=last_metrics[n]
+  if used_cache:row['import_cache_manifest_sha256']=result['import_cache_trial']['manifest_sha256']
   if rc==0:row['olean_sha256']=sha(artifact(n))
   if '#print axioms' in files[n].read_text():row['axiom_audit']=audit(files[n].read_text(),log.read_text())
   dump(out/'receipts'/(n+'.json'),row);result['modules'].append(row)
@@ -84,6 +111,7 @@ while pending or active:
   else:done.add(n);print('Checked '+n,flush=True)
   persist()
  dump(state/'consolidation-current.json',heartbeat)
+ with (out/'PERFORMANCE_SAMPLES.jsonl').open('a') as perf:perf.write(json.dumps(heartbeat)+'\n')
  if not active:
   if failed:break
   if (state/'stop_after_current').exists():print('Paused after active checks; all successful receipts retained.',flush=True);break

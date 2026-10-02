@@ -1,6 +1,6 @@
 # Canonical consolidation of Aristotle archive (8)
 
-Status: integration verification in progress. The PN-twist closure has 33 successful source/import/artifact-matched post-recovery checks, including all 181 endpoint axiom receipts at 2026-10-02 00:36:29 UTC. Section multiplication and local perfect pairing compiled at 00:38:56 UTC; their dedicated audit and the remaining independent Aristotle integration checks are pending. This document does not claim the semantic merge is complete.
+Status: integration verification in progress. The PN-twist closure has 33 successful source/import/artifact-matched post-recovery checks, including all 181 endpoint axiom receipts at 2026-10-02 00:36:29 UTC. Section multiplication and local perfect pairing compiled at 00:38:56 UTC and their 12-declaration standard-only audit passed at 00:45:52 UTC. P1 structure-map geometry and the canonical PN/P1 identities also compile. The remaining independent Aristotle integration checks are pending. This document does not claim the semantic merge is complete.
 
 Input: `358e1428-5d94-4cbc-acb8-d1514de27bae-aristotle (8).tar.gz`, SHA-256 `7780118ec5fe221f0dfc2fc9f9b432d4dac8f6d335649002cf78d261dfe7205d`. The original archive is retained unchanged. The separate alternative `RequestProject/PNTwist` implementation is not imported.
 
