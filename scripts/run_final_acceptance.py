@@ -326,13 +326,143 @@ def reuse(root, name, expected, legacy_hash, artifacts, ident, bundles):
     return None
 
 
+JOB = re.compile(r"^\S+\s+\[\d+/\d+\]\s+(\w+)\s+(\S+)")
+DIAGNOSTIC = re.compile(r"^(info|warning|error|trace):\s*(.*)$")
+
+
+def lake_audit_extract(text, name, relative):
+    """Select one freshly Built job; preserve multiline Lean diagnostics."""
+    blocks, current = [], None
+    for number, line in enumerate(text.splitlines(), 1):
+        if match := JOB.match(line):
+            current = {"action": match[1], "module": match[2], "line": number,
+                       "header": line, "lines": []}
+            blocks.append(current)
+        elif current is not None:
+            current["lines"].append(line)
+    matching = [b for b in blocks if b["module"] == name]
+    require(len(matching) == 1 and matching[0]["action"] == "Built",
+            "No unique fresh Built job for " + name)
+    block = matching[0]
+    output, taking = [], False
+    location = re.compile(r"^(?:.*/)?" + re.escape(relative) + r":\d+:\d+:\s?(.*)$")
+    for line in block["lines"]:
+        if match := DIAGNOSTIC.match(line):
+            located = location.match(match[2])
+            taking = bool(located and match[1] == "info")
+            if located and match[1] == "error":
+                raise RuntimeError("Error in purported successful audit job: " + name)
+            if taking:
+                output.append(located[1])
+        elif taking:
+            output.append(line)
+    return "\n".join(output).strip() + "\n", {k: block[k] for k in ("line", "header")}
+
+
+def load_lake_audit_run(root, run, ident, *, current=False):
+    run = run.resolve()
+    require(run.parent == (root / "verification/final-acceptance").resolve(),
+            "Audit evidence must be an existing final-acceptance run")
+    checks = read(run / "CHECKS.json")
+    require(current or checks.get("terminal") is True, "Prior Lake run is not terminal")
+    require(checks.get("identity") == ident, "Prior audit compiler/config/package identity differs")
+    lake = checks.get("literal_lake_build")
+    require(isinstance(lake, dict) and isinstance(lake.get("exit_code"), int),
+            "Missing actual Lake exit evidence")
+    log = run / "LAKE_BUILD.log"
+    require(Path(lake["log"]).resolve() == log and sha(log) == lake["log_sha256"],
+            "Lake log path/hash differs from recorded exit evidence")
+    return {"run": run, "checks": checks, "sources": read(run / "SOURCE_HASHES_INITIAL.json"),
+            "log": log, "log_sha256": sha(log), "text": log.read_text(),
+            "invocations": [(p, read(p)) for p in sorted((run / "lake-invocations").glob("*.json"))]}
+
+
+def lake_audit_candidate(root, run, name, source, expected, ident, label, destination, digest_cache):
+    """Create genuine Lake-audit evidence, never a fabricated focused receipt."""
+    def digest(path):
+        key = str(path)
+        if key not in digest_cache:
+            digest_cache[key] = sha(path)
+        return digest_cache[key]
+
+    relative = name.replace(".", "/") + ".lean"
+    require(all(run["sources"].get(k) == v for k, v in expected.items()),
+            "Audit recursive source/config closure changed: " + name)
+    extracted, job = lake_audit_extract(run["text"], name, relative)
+    parsed = check_axioms(source, extracted)
+    require(parsed["passed"], "Lake audit parser failed for " + name + ": " + json.dumps(parsed))
+    matches = [(p, x) for p, x in run["invocations"]
+               if str(root / relative) in x.get("arguments", []) and not x.get("diagnostic")]
+    require(len(matches) == 1, "Audit has no unique fresh compiler invocation: " + name)
+    invocation, call = matches[0]
+    require(call.get("executable_sha256") == ident["lean_executable_sha256"]
+            and call.get("reserved_both_compiler_slots") is True and Path(call["cwd"]).resolve() == root,
+            "Audit compiler invocation identity differs: " + name)
+    base = root / ".lake/build/lib/lean" / name.replace(".", "/")
+    trace_path = Path(str(base) + ".trace")
+    trace = read(trace_path)
+    require(trace.get("synthetic") is False and not any(x.get("level") == "error" for x in trace["log"]),
+            "Audit requires a genuine successful native Lake trace: " + name)
+    location = re.compile(r"^(?:.*/)?" + re.escape(relative) + r":\d+:\d+:\s?(.*)$", re.S)
+    trace_text = "\n".join(match[1] for entry in trace["log"]
+                           if entry.get("level") == "info" and (match := location.match(entry["message"])))
+    require(trace_text.strip() == extracted.strip(), "Native trace/raw log audit differs: " + name)
+    support = {str(run["log"]): run["log_sha256"], str(invocation): digest(invocation),
+               str(run["run"] / "SOURCE_HASHES_INITIAL.json"): digest(run["run"] / "SOURCE_HASHES_INITIAL.json"),
+               str(trace_path): digest(trace_path)}
+    # Native Lake output descriptors must agree with their genuine hash sidecars.
+    # SHA256 freezes the actual bytes before the corrected run; no trace is written.
+    descriptors = [s for value in trace["outputs"].values()
+                   for s in (value if isinstance(value, list) else [value])]
+    for descriptor in descriptors:
+        native_hash, extension = descriptor.split(".", 1)
+        directory = "ir" if extension in ("c", "bc") else "lib/lean"
+        artifact = root / ".lake/build" / directory / (name.replace(".", "/") + "." + extension)
+        sidecar = Path(str(artifact) + ".hash")
+        require(sidecar.read_text().strip() == native_hash, "Native artifact/hash-sidecar mismatch: " + str(artifact))
+        support.update({str(artifact): digest(artifact), str(sidecar): digest(sidecar)})
+    setup = root / ".lake/build/ir" / (name.replace(".", "/") + ".setup.json")
+    argv = call["arguments"]
+    require("--setup" in argv and Path(argv[argv.index("--setup") + 1]).resolve() == setup.resolve(),
+            "Compiler setup path differs: " + name)
+    require(read(setup)["name"] == name, "Compiler setup module differs: " + name)
+    support[str(setup)] = digest(setup)
+    for rel in expected:
+        if rel.endswith(".lean"):
+            module = rel[:-5].replace("/", ".")
+            parts = artifact_hashes(root, module, (root / rel).read_text())
+            require(parts, "Missing recursive proof artifact: " + module)
+            support.update({str(root / p): h for p, h in parts.items()})
+    destination.mkdir(parents=True, exist_ok=True)
+    extract = destination / (name + ".txt")
+    extract.write_text(extracted)
+    support[str(extract)] = sha(extract)
+    evidence = {"kind": "lake_audit", "origin": label, "run": str(run["run"]),
+                "whole_run_exit_code": run["checks"]["literal_lake_build"]["exit_code"],
+                "log": str(run["log"]), "log_sha256": run["log_sha256"],
+                "built_job": job, "invocation": str(invocation), "audit_extract": str(extract),
+                "source_closure_sha256": expected, "supporting_sha256": support,
+                "artifact_capture_note": "Actual bytes captured from genuine successful Lake output before reuse; unchanged across corrected acceptance"}
+    proof = artifact_hashes(root, name, source)
+    return {"evidence": evidence, "axiom_audit": parsed, "artifact_sha256": proof}
+
+
+def lake_audit_still_matches(candidate):
+    return all(Path(p).is_file() and sha(Path(p)) == digest
+               for p, digest in candidate["evidence"]["supporting_sha256"].items())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run", action="store_true", help="Launch only after all semantic edits are complete")
     ap.add_argument("--proof-only", action="store_true", help="Explicitly omit actual Lake; report the gap")
     ap.add_argument("--validate-shadow", action="store_true", help="Only version/dependency probes; no proof compiles")
     ap.add_argument("--no-import-cache", action="store_true")
+    ap.add_argument("--reuse-lake-audits-from", type=Path,
+                    help="Reuse exact matched successful audit jobs from a terminal integration run")
     args = ap.parse_args()
+    require(not (args.reuse_lake_audits_from and args.proof_only),
+            "Lake-audit reuse requires a corrected full Lake target with exit zero")
     root = ROOT
     if args.validate_shadow:
         require(not args.run, "Keep shadow validation separate from acceptance")
@@ -396,6 +526,27 @@ def main():
             dump(out / "SOURCE_SCAN_INITIAL.json", scan)
             require(scan["passed"], "Initial source scan failed")
             bundles = legacy_bundles(root, ident)
+            prior_audits = {}
+            if args.reuse_lake_audits_from:
+                previous = load_lake_audit_run(root, args.reuse_lake_audits_from, ident)
+                saved = out / "lake-audit-evidence/first-run"
+                saved.mkdir(parents=True)
+                # Preserve the first failed whole-run evidence without editing it.
+                for filename in ("CHECKS.json", "LAKE_BUILD.log", "SOURCE_HASHES_INITIAL.json"):
+                    (saved / filename).write_bytes((previous["run"] / filename).read_bytes())
+                result["prior_lake_run"] = {"path": str(previous["run"]),
+                    "whole_run_exit_code": previous["checks"]["literal_lake_build"]["exit_code"],
+                    "log_sha256": previous["log_sha256"],
+                    "preserved_files": {str(p): sha(p) for p in saved.iterdir()}, "rejected_audits": {}}
+                digests = {}
+                for name in audits:
+                    try:
+                        prior_audits[name] = lake_audit_candidate(root, previous, name, files[name].read_text(),
+                            inputs[name], ident, "first_run", saved, digests)
+                    except (RuntimeError, OSError, KeyError, ValueError) as error:
+                        result["prior_lake_run"]["rejected_audits"][name] = str(error)
+                dump(saved / "AUDIT_EVIDENCE.json", prior_audits)
+                persist()
             if not args.proof_only:
                 lake, wrapper, lake_env = shadow_environment(root)
                 validation = read(root / ".verification/lake-shadow/VALIDATION.json")
@@ -435,6 +586,8 @@ def main():
                 persist()
                 require(rc == 0, "Actual Lake target failed; inspect LAKE_BUILD.log")
                 unchanged()
+            current_audit_run = load_lake_audit_run(root, out, ident, current=True) if args.reuse_lake_audits_from else None
+            current_digests = {}
             for name in order:
                 unchanged()
                 require(not (state / "stop_after_current").exists(), "Paused by stop_after_current")
@@ -445,7 +598,22 @@ def main():
                 row = {"module": name, "source_sha256": frozen[str(files[name].relative_to(root))],
                        "project_import_source_hashes": inputs[name], "artifact_sha256": arts,
                        "reused": bool(hit), "axiom_audit": None}
-                if hit:
+                audit_hit = None
+                if name in audits and current_audit_run:
+                    try:
+                        audit_hit = lake_audit_candidate(root, current_audit_run, name, source, inputs[name],
+                            ident, "corrected_rerun", out / "lake-audit-evidence/corrected-rerun", current_digests)
+                    except (RuntimeError, OSError, KeyError, ValueError) as error:
+                        row["current_lake_audit_not_reusable"] = str(error)
+                    if audit_hit is None and name in prior_audits and lake_audit_still_matches(prior_audits[name]):
+                        audit_hit = prior_audits[name]
+                    if audit_hit is not None:
+                        row.update(audit_hit)
+                        row["reused"] = audit_hit["evidence"]["origin"] == "first_run"
+                        print("Audited from " + audit_hit["evidence"]["origin"] + ": " + name, flush=True)
+                if audit_hit is not None:
+                    pass
+                elif hit:
                     row["evidence"] = hit
                     print("Reused " + name, flush=True)
                 elif not args.proof_only and name not in audits:
@@ -487,12 +655,17 @@ def main():
             unchanged()
             require(identity(root) == ident, "Pinned dependency/compiler identity changed")
             require(all(sha(Path(p)) == v for p, v in controls.items()), "Runner or gates changed")
+            if args.reuse_lake_audits_from:
+                require(all(sha(Path(p)) == h for p, h in result["prior_lake_run"]["preserved_files"].items()),
+                        "Preserved first-run failure evidence changed")
             for row in result["modules"]:
                 require(artifact_hashes(root, row["module"], files[row["module"]].read_text())
                         == row["artifact_sha256"], "An accepted artifact was overwritten")
                 ev = row["evidence"]
                 require(("receipt" not in ev or sha(Path(ev["receipt"])) == ev["receipt_sha256"])
                         and sha(Path(ev["log"])) == ev["log_sha256"], "Receipt/log changed")
+                if ev["kind"] == "lake_audit":
+                    require(lake_audit_still_matches(row), "Lake audit evidence/artifacts changed")
             scan = check_source(root)
             dump(out / "SOURCE_SCAN_FINAL.json", scan)
             require(scan["passed"], "Final source scan failed")
@@ -506,6 +679,8 @@ def main():
             result.update(passed=True, completed_at_utc=now(),
                           reused_count=sum(row["reused"] for row in result["modules"]),
                           fresh_focused_count=sum(row["evidence"]["kind"] == "fresh_focused" for row in result["modules"]),
+                          first_run_lake_audit_count=sum(row["evidence"].get("origin") == "first_run" for row in result["modules"]),
+                          corrected_run_lake_audit_count=sum(row["evidence"].get("origin") == "corrected_rerun" for row in result["modules"]),
                           lake_evidence_count=sum(row["evidence"]["kind"] == "actual_lake_target" for row in result["modules"]))
         except (Exception, KeyboardInterrupt) as error:
             result["error"] = f"{type(error).__name__}: {error}"

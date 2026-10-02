@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "validated_at_utc": "2026-10-02T10:38:54.409541+00:00",
+  "identity": {
+    "env_capture_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+    "lean_version": "Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
+    "lean_executable_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "config_hashes": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+    },
+    "packages": [
+      {
+        "name": "mathlib",
+        "rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+      },
+      {
+        "name": "plausible",
+        "rev": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+      },
+      {
+        "name": "importGraph",
+        "rev": "85b59af46828c029a9168f2f9c35119bd0721e6e"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "be3b2e63b1bbf496c478cef98b86972a37c1417d"
+      },
+      {
+        "name": "aesop",
+        "rev": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1"
+      },
+      {
+        "name": "Qq",
+        "rev": "b8f98e9087e02c8553945a2c5abf07cec8e798c3"
+      },
+      {
+        "name": "batteries",
+        "rev": "495c008c3e3f4fb4256ff5582ddb3abf3198026f"
+      },
+      {
+        "name": "Cli",
+        "rev": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e"
+      }
+    ]
+  },
+  "wrapper_sha256": "5948cc71d66564eaf89c47e63e5435a74b537fe3211c1bf75f24ea297bfd768d",
+  "script_sha256": "e286c1f40b7924adbd093b51ada84c80d556fd971afd4eb6424a70cdefb8c12f",
+  "lake_executable": "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lake",
+  "lake_executable_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+  "probes": {
+    "--version": {
+      "command": [
+        "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lake",
+        "env",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/.verification/lake-shadow/bin/lean",
+        "--version"
+      ],
+      "stdout_sha256": "d0a890c9f6191aaab54a6b17cfd9db21210d8159871ba2229daef837b3dd46b4",
+      "matches_original_after_sysroot_path_normalization": true
+    },
+    "--deps": {
+      "command": [
+        "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lake",
+        "env",
+        "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/.verification/lake-shadow/bin/lean",
+        "--deps",
+        "RequestProject/ClosedImmersion/OpenRestriction.lean"
+      ],
+      "stdout_sha256": "96d24dc797532b75258cb7d683164495ba7a26d51495e9fe9bb77a8b3fa1f130",
+      "matches_original_after_sysroot_path_normalization": true
+    }
+  },
+  "literal_lake_build": "not_run",
+  "proof_compiles": 0
+}

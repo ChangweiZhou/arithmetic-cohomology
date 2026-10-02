@@ -1,6 +1,5 @@
-module
-
-public import RequestProject.TwistGeneration.ProjectiveCoefficients
+-- Audit wrapper intentionally has no module header: #print axioms requires command mode.
+import RequestProject.TwistGeneration.ProjectiveCoefficients
 
 /-! Kernel dependency audit for the genuine finite-projective coefficient comparison. -/
 
