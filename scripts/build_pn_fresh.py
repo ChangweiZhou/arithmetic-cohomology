@@ -39,7 +39,7 @@ def persist():
 for i,n in enumerate(order,1):
  p=files[n];rel=p.relative_to(root);olean=root/'.lake/build/lib/lean'/rel.with_suffix('.olean');olean.parent.mkdir(parents=True,exist_ok=True)
  rp=out/'receipts'/(n+'.json');prior=json.loads(rp.read_text()) if rp.exists() else {}
- if prior.get('exit_code')==0 and prior.get('source_unchanged') and prior.get('source_sha256')==frozen[n] and prior.get('input_sha256')==inputs[n] and olean.exists() and prior.get('olean_sha256')==sha(olean):
+ if prior.get('exit_code')==0 and prior.get('source_unchanged') and prior.get('source_sha256')==frozen[n] and prior.get('input_sha256')==inputs[n] and olean.exists() and prior.get('olean_sha256')==sha(olean) and ('#print axioms' not in p.read_text() or prior.get('axiom_audit',{}).get('passed') is True):
   result['modules'].append(prior);persist();print(f'[{i}/{len(order)}] Reusing matching fresh receipt {n}',flush=True);continue
  if sha(p)!=frozen[n]:raise RuntimeError('Source changed before compilation '+n)
  cmd=['lean','-j1','-DmaxRecDepth=4000','-DmaxErrors=10','-o',str(olean),'-i',str(olean.with_suffix('.ilean')),str(rel)]
@@ -47,7 +47,13 @@ for i,n in enumerate(order,1):
  with log.open('w') as stream:
   proc=subprocess.Popen(cmd,env=env,stdout=stream,stderr=subprocess.STDOUT)
   while proc.poll() is None:
-   (root/'.verification/pn-fresh-current.json').write_text(json.dumps({'module':n,'pid':proc.pid,'seconds':time.monotonic()-start,'source_sha256':frozen[n]},indent=2)+'\n');time.sleep(5)
+   heartbeat={'module':n,'pid':proc.pid,'supervisor_pid':os.getpid(),'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'seconds':time.monotonic()-start,'source_sha256':frozen[n]}
+   try:
+    raw=pathlib.Path(f'/proc/{proc.pid}/stat').read_text();stat=raw[raw.rfind(')')+2:].split();hz=os.sysconf('SC_CLK_TCK')
+    heartbeat.update(child_state=stat[0],cpu_user_seconds=int(stat[11])/hz,cpu_system_seconds=int(stat[12])/hz,rss_pages=int(stat[21]),clock_ticks_per_second=hz)
+    heartbeat['io']={k:int(val.strip()) for k,val in (line.split(':',1) for line in pathlib.Path(f'/proc/{proc.pid}/io').read_text().splitlines())}
+   except (OSError,ValueError,IndexError) as exc:heartbeat['process_metrics_error']=str(exc)
+   (root/'.verification/pn-fresh-current.json').write_text(json.dumps(heartbeat,indent=2)+'\n');time.sleep(5)
  row={'module':n,'source_sha256':frozen[n],'input_sha256':inputs[n],'source_unchanged':sha(p)==frozen[n],'exit_code':proc.returncode,'seconds':time.monotonic()-start,'command':cmd,'log':str(log.relative_to(out)),'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fresh_after_reset':True}
  if proc.returncode==0:row['olean_sha256']=sha(olean)
  if '#print axioms' in p.read_text():row['axiom_audit']=audit(p.read_text(),log.read_text())
