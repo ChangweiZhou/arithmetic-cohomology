@@ -1,7 +1,6 @@
-module
-public import RequestProject.ProjectiveFiniteness.QuasicoherentH0
-public import RequestProject.ProjectiveFiniteness.Regressions
-public import RequestProject.ProjectiveFiniteness.SpecializedResolutionRegression
+import RequestProject.ProjectiveFiniteness.QuasicoherentH0
+import RequestProject.ProjectiveFiniteness.Regressions
+import RequestProject.ProjectiveFiniteness.SpecializedResolutionRegression
 
 /-! Fresh S4 endpoint axiom receipts. Run only as part of final acceptance. -/
 
