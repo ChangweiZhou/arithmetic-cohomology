@@ -6,10 +6,14 @@ Nothing here is machine checked** (no Lean toolchain in this session; see
 (arXiv 2509.05077v2, `DRR-arxiv.tex`, label given), **[T]** `zhou_arithmetic_cohomology.tex`,
 **[S]** repository or Mathlib source, **[D]** derived below, **[M]** recalled, not checked.
 
-Result in one line: **with the conventions of section 1 the exponent is `+6`**, the
+Result in one line: **with the conventions of section 1 the exponent is `+6`**; the
 introduction's `-6` in the preprint is inconsistent with the preprint's own detailed section and
-with its own first-Chern-class formula, and the correct statement for a morphism that is not
-smooth carries an extra third factor `⟨c₂(T_π)⟩` (section 5).
+with its own first-Chern-class formula; and, for the general arithmetic-surface setting, the formula
+without the third factor `⟨c₂(T_π)⟩ = 𝒪(Δ_π)` is not the correct theorem (section 5).
+
+> **Frozen target (project owner, after review of `4a73e6b`).**
+> `λ_π(L)^{12} ≃ 𝒪(Δ_π) ⊗ ⟨ω_π,ω_π⟩ ⊗ ⟨L, L⊗ω_π^{-1}⟩^{6}`; for smooth `π`, `Δ_π = 0`.
+> Authoritative statement of decisions: `docs/DRR_STAGE1_CONSTITUTION.md`.
 
 ---
 
@@ -112,8 +116,12 @@ differs.
   identities involve only `λ(L)^{12}` and `λ(L-𝒪)^2` (degrees `12χ(L)` and `2 deg L`), both even.
 
 **Policy for the Lean statements.**
-Level 0 (equations in `Pic(𝓞_K)` = `CommRing.Pic (𝓞 K)`): signs are irrelevant; this is a complete,
-non-vacuous statement because `Pic(𝓞_K) = Cl(K)` is finite but nontrivial.
+Level 0 (equations in `Pic(𝓞_K)` = `CommRing.Pic (𝓞 K)`): signs are irrelevant; this is a non-vacuous
+statement because `Pic(𝓞_K) = Cl(K)` is finite but nontrivial. **It is necessary but not sufficient for
+the final DRR endpoint**, which needs an actual canonical identification (equivalently, equality after a
+genuinely canonical identification of the ambient `K`-lines). The canonical-sublattice device is a tool
+for the determinant layer; it does not construct the generic-fibre identification that the Mumford step
+requires (that is part of `MUM-glob`).
 Level 1 (canonical isomorphisms): either carry the rank in the type and state coherence for the
 Koszul constraint, or state "canonical up to the sign `(-1)^{...}`" with the exponent given. No
 commutative diagram of ungraded isomorphisms may be claimed where a grading intervenes.
@@ -148,12 +156,14 @@ codifferent version `RHom(P_L, d_K^{-1})` changes `λ` by `(d_K^{-1})^{χ(L)}`.
 `λ_f(E) ≅ ⟨ch(E)·td(T_f)⟩`, where `T_f` is the *virtual* tangent complex. The curve formula
 `eq:DRRforcurvesgeneral` is stated only for **smooth** proper `f`, where `T_f` is a line bundle and
 `c₂(T_f) = 0`. For lci `f` that is not smooth, `td₂(T_f) = (c₁² + c₂(T_f))/12` has `c₂(T_f) ≠ 0`
-supported on the singular points of fibres. So for a regular (hence lci) arithmetic surface:
+supported on the singular points of fibres. So for an lci arithmetic surface (e.g. a regular one, via the lci data of `LCIArithmeticSurface`):
 
 `λ(L)^{12} ≅ ⟨ω,ω⟩ ⊗ ⟨L, L⊗ω^{-1}⟩^{6} ⊗ ⟨c₂(T_π)⟩`,
 
-and `⟨c₂(T_π)⟩ =: 𝒪(Δ_π)` is the discriminant line. This agrees with [T] F.03 (`𝒪(Δ_f)`,
-"not the reduced bad-prime divisor") and with Mumford's `κ₁ = 12λ - δ` on `M̄_g` [M].
+and `⟨c₂(T_π)⟩ =: 𝒪(Δ_π)` is the correction line. Its identification with local discriminant data
+(node counts in the semistable case, `-Art_p` in general, positivity) is a separate set of obligations
+(`DRR_MUMFORD_ROUTE_AUDIT.md`, 2.2), not part of the definition. The semistable case agrees with [T] F.03
+(`𝒪(Δ_f)`, "not the reduced bad-prime divisor") and with Mumford's `κ₁ = 12λ - δ` on `M̄_g` [M].
 
 > A remark on a sentence that circulates in the project's planning notes: "for a line bundle,
 > `c₂(L) = 0`, so the target collapses to the two Deligne-pairing factors". `c₂(L) = 0` is true and

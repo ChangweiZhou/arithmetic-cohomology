@@ -4,10 +4,13 @@
 toolchain in this session). Evidence tags as in `docs/DRR_DETERMINANT_API_AUDIT.md`:
 **[S]** source, **[P]** supplied preprint, **[T]** project TeX, **[D]** derived here, **[M]** recalled.
 
-Decision recorded (project owner): the proof is to be built from the existing machinery, **not** by
-reproducing the Eriksson–Freixas i Montplet construction. We therefore do **not** build virtual
-categories, universal Chern categories, line distributions, deformation to the normal cone, or
-projective-bundle compatibilities. The preprint is used only as a roadmap and as a sign cross-check.
+Decision history. (1) Initially the owner asked for a proof built from the existing machinery rather than a
+reproduction of the Eriksson–Freixas i Montplet construction, so Layers A–D below do **not** build virtual
+categories, universal Chern categories, line distributions, deformation to the normal cone or
+projective-bundle compatibilities. (2) After review of commit `4a73e6b` the owner **reopened** that
+prohibition for the separate MUM-global research round only (Layer E); see
+`docs/DRR_STAGE1_CONSTITUTION.md`, which is authoritative. The preprint remains a roadmap and a sign
+cross-check.
 
 ## 0. Principles
 
@@ -19,7 +22,9 @@ projective-bundle compatibilities. The preprint is used only as a roadmap and as
    (`H0_equiv`, `H1_equiv` [S]). Over a Dedekind base everything about `λ_π(L)` is a function of them.
 3. **Every geometric input is an explicit object**, never a `Prop` named after a theorem, never an
    axiom: a chain-level duality map, an lci presentation, a `MumfordIso` structure.
-4. **Do not state uncorrected M1** for any structure that admits singular fibres.
+4. **Do not state the formula without `Δ_π` as the general theorem** (frozen wording, constitution §2).
+5. **Never disguise `MUM-glob` as a hypothesis and declare DRR finished.** `MumfordIso` is an interface that
+   lets the other layers proceed; Stage 1 closes only when it is constructed in general.
 
 ## 1. The layers and their dependencies
 
@@ -30,7 +35,7 @@ projective-bundle compatibilities. The preprint is used only as a roadmap and as
  ├─ B  quadratic structure (CUBE)      needs G1, G7  ──┐
  ├─ C  Serre symmetry (consumes GD1)   needs DRR-B   ──┼─►  D  assembly: VAR1, VAR2 (class level, then canonical)
  │                                                     │
- └─ E  Mumford MumfordIso(X) (hypothesis-carrying)  ──┘     ► DRR(L) = VAR2 + MumfordIso
+ └─ E  MUM: OPEN global theorem; MumfordIso = interface ┘     ► DRR(L) = VAR2 + MUM (not finished until MUM is proved)
  F  regressions: ℙ¹, base twists, torsion, plane cubic, hyperelliptic
 ```
 
@@ -54,6 +59,10 @@ and a cheaper, choice-free track exists:
   `K`-linear isomorphism that maps one lattice onto the other. Coherence statements become
   equalities of sublattices of a common `K`-line plus functoriality of `K`-linear algebra (the sign
   issues are confined to the `K`-level wedge decomposition).
+* **Status: provisional, pending the compile probes of `docs/DRR_DETERMINANT_API_AUDIT.md` §5.** The pinned
+  Mathlib has no Fitting-ideal API; `Fitt₀(T)` above must be a **project-local characteristic ideal**
+  `charIdeal T` (audit §4.1: option C1, local lengths of primary components over `HeightOneSpectrum`),
+  identified with `Fitt₀` only later. The route is not to be called cheap before probes P1–P4 and P6 succeed.
 * Equivalent to the prompt's definition: for projective `P`, `Det(P) = Λ^r P` (the image of
   `Λ^r P → V(P)` is injective because `Λ^r P` is torsion-free); one proves this once as a comparison lemma.
 
@@ -146,7 +155,8 @@ residue/dualizing files (`Geometry/P1Residue.lean`, `P1Dualizing.lean` [S]) as a
 * `quadratic_serre_relative_drr` — class level: from `CUBE` + `SERRE`, `2•q L = b L L - b ω L` and
   `12•q L = 6•b L (L-ω)` in `Pic(𝓞_K)`. Reuses `Lattice/DeligneRR.lean` (`relative_drr`, `quad_zsmul`) [S] with
   `P := Pic X`, `G := Pic(𝓞_K)` (additively); no new mathematics.
-* `drr_of_mumford` — `λ(L)^{12} ≃ ⟨ω,ω⟩ ⊗ ⟨L,Lω^{-1}⟩^6 ⊗ 𝒪(Δ_π)` from `VAR2 + MumfordIso(X)`.
+* `drr_of_mumford` — `λ(L)^{12} ≃ ⟨ω,ω⟩ ⊗ ⟨L,Lω^{-1}⟩^6 ⊗ 𝒪(Δ_π)` from `VAR2 + MumfordIso(X)`. **Interface only:** it does not
+  complete Stage 1 (constitution §3).
 * Canonical versions: same statements as isomorphisms, with A7 sign bookkeeping; every "canonical" claim
   carries its diagram or uniqueness lemma (prompt X).
 
@@ -160,6 +170,7 @@ hyperelliptic (route E). See `DRR_NORMALIZATION_AUDIT.md` §6 and `DRR_MUMFORD_R
 
 | Step | What | Size | Blocking? |
 |---|---|---|---|
+| 0 | compile probes P1–P9 (API audit §5) and project-local `charIdeal` (G11) | small–medium | decides whether the route is cheap |
 | 1 | A1, A2 (COHFORM), A3 (DET1) | medium | no; first deliverable, testable on `p1OKModel` |
 | 2 | A5 twist, A6 duality, A7 | medium | no |
 | 3 | A4 exact sequences | medium–large | no |
@@ -169,15 +180,31 @@ hyperelliptic (route E). See `DRR_NORMALIZATION_AUDIT.md` §6 and `DRR_MUMFORD_R
 | 7 | Layer C interface + GD1 on `ℙ¹` | medium | DRR-B |
 | 8 | `LCIArithmeticSurface`, `ω`, node lemma, `MumfordIso(ℙ¹)` | large | DRR-B |
 
-Steps 1–5 give a complete, honest, **unconditional on Mumford** result for `ℙ¹` and a conditional
-class-level `VAR2` for general arithmetic surfaces. Steps 6–8 are the genuinely geometric work.
+Steps 1–5 give `VAR1`/`VAR2` for `ℙ¹` (a regression) and a conditional class-level `VAR2` for general
+arithmetic surfaces. Steps 6–8 are the genuinely geometric work. **None of this proves `MUM`.**
 
-## 8. Decisions requested from the project owner
+## 8. Decisions recorded (project owner, with qualifications)
 
-1. Approve the Dedekind-lattice track (section 2.1) as the primary route for Layer A, with `Λ^r P`
-   (prompt II) proved as a comparison lemma rather than a prerequisite.
-2. Approve stating M1 in the corrected form (`⊗ 𝒪(Δ_π)`, `MumfordIso` as a carried structure) and restricting the
-   unconditional claim to `VAR2`.
-3. Approve `LCIArithmeticSurface` as an extension structure (regular ⇒ lci is not derivable from the pin).
-4. Confirm that "canonical isomorphism" in Stage 1 means: equality of sublattices in a canonical `K`-line,
-   with signs tracked by the Koszul rule, over `Spec 𝓞_K` (not a ℚ-line-bundle statement).
+1. **Dedekind-lattice determinant route: approved provisionally.** Hidden engineering issue acknowledged:
+   no usable Fitting-ideal API in the pin, so a project-local characteristic ideal is defined first
+   (local lengths / prime factorisation), identified with `Fitt₀` later; a focused compile probe precedes any
+   claim that the route is cheap.
+2. **Corrected Mumford statement: approved. `MumfordIso` is *not* approved as the final solution.** It is an
+   interface; Stage 1 has not recovered DRR if it ends with "assuming `MumfordIso`". `ℙ¹`, plane cubics and
+   hyperelliptic curves are regressions and case studies.
+3. **`LCIArithmeticSurface`: approved as a temporary formal refinement.** The mathematical object remains a
+   regular projective flat arithmetic surface; eventually prove that such surfaces produce the structure or
+   package the missing Mathlib bridge explicitly. It must carry the local complete-intersection data needed
+   for `ω_π` and the cotangent defect, and must not carry duality.
+4. **Canonical-sublattice convention: partially approved.** Good for making equality rigid in the determinant
+   layer. Not sufficient for the final DRR endpoint, which needs an actual canonical identification (or equality
+   after a genuinely canonical identification of the ambient `K`-lines). This device does not solve the Mumford
+   normalisation; the canonical generic-fibre identification is part of `MUM-glob`.
+
+## 9. Division of labor
+
+| Round | Content |
+|---|---|
+| Sparkie (algebraic) | `charIdeal` → `Det` → COHFORM → model independence → exact-sequence multiplicativity → `VAR1`/`VAR2` conditional on `CUBE`, `SERRE` |
+| Aristotle (geometric) | `LCIArithmeticSurface` → `ω_π` → trace → Grothendieck duality → local discriminant / node calculation |
+| MUM-global (separate research round) | `MUM-glob` only: compare (i) a relative-dimension-one specialisation of Eriksson–Freixas i Montplet, (ii) a specialised Deligne/Mumford construction, (iii) a new local–global determinant proof |
