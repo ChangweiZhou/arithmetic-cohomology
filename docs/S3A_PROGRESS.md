@@ -1,7 +1,11 @@
 # S3A implementation checkpoint
 
-Canonical source base: history-preserving merge c9a7d84bcb1141da35ada928374cfea62b915d10 (PR4).
+Canonical base: history-preserving merge c9a7d84bcb1141da35ada928374cfea62b915d10 (PR4).
 
-The actual module-sheaf pushforward sections/restriction identities, global sections equivalence, canonical base-ring linearity, and the underlying abelian-sheaf/base-action commuting square compile in PushforwardSections.lean. The focused source/import/artifact-matched receipt is included.
+Focused compiler successes with source/import/artifact-matched receipts:
 
-Closed-embedding exactness, all-q derived cohomology transport and QC/finite presentation are still under development. No full S3A acceptance or end-to-end finiteness is claimed. Necessary focused compilation continues; broad regressions/audits and full-repository build are deferred until both S3A and S3B mathematical prompt work is done. Aristotle owns projective-space cohomology F2.
+- PushforwardSections: actual section/restriction identities, canonical base-ring-linear global sections and underlying abelian/base-action commuting square (CI1/CI3 groundwork)
+- ExactPushforward: actual closed-immersion module-sheaf pushforward exactness and short-exact preservation (CI2); closed-embedding abelian direct-image exactness, inverse-image left exactness and injective preservation
+- AffineLocalization: localization composition/restriction of scalars, basiswise sheaf-isomorphism criterion and finite compact basic-cover helpers
+
+All-q derived cohomology transport and QC/finite presentation/chart modules remain in development. No completed S3A acceptance or end-to-end finiteness claim. Broad regressions/audits/full-repository build are deferred until S3A/S3B mathematical prompt work is done; necessary focused development compilation continues. F2 belongs to Aristotle.
