@@ -1,6 +1,6 @@
 # Canonical consolidation of Aristotle archive (8)
 
-Status: integration verification in progress. The PN-twist closure has 33 successful source/import/artifact-matched post-recovery checks, including all 181 endpoint axiom receipts at 2026-10-02 00:36:29 UTC. Section multiplication and local perfect pairing compiled at 00:38:56 UTC and their 12-declaration standard-only audit passed at 00:45:52 UTC. P1 structure-map geometry and the canonical PN/P1 identities also compile. The projective-to-proper adapter also compiles, deriving properness from the closed embedding. Its dedicated eight-declaration audit passed at 2026-10-02 02:03:50 UTC with standard axioms only. The earlier Lean 4.28 audit-format error was fixed by using a plain-import audit file; the mathematical statements were unchanged. The remaining independent Aristotle integration checks are pending. This document does not claim the semantic merge is complete.
+Status: scoped canonical integration complete, 115/115 source/import/artifact-matched post-recovery module checks passed on 2026-10-02. Dedicated endpoint audits pass with standard axioms only: 181 PN-twist declarations, 12 multiplication/local-pairing declarations, eight curve-adapter declarations, and 36 canonical Aristotle integration declarations. All 115 source and artifact hashes were revalidated after the terminal successful run. This is the scoped integration closure, not a fresh full-repository build. The latter is deferred until after S3A and S3B per the user's latest instruction. The supplied Aristotle archive includes a historical full-build receipt; that is historical evidence, not a fresh certification of this canonical tree. No general projective-curve finiteness or external semantic-comparator pass is claimed.
 
 Input: `358e1428-5d94-4cbc-acb8-d1514de27bae-aristotle (8).tar.gz`, SHA-256 `7780118ec5fe221f0dfc2fc9f9b432d4dac8f6d335649002cf78d261dfe7205d`. The original archive is retained unchanged. The separate alternative `RequestProject/PNTwist` implementation is not imported.
 
@@ -22,9 +22,9 @@ The P1 grading, scheme, coordinate opens, constants map, and structure morphism 
 
 1. Completed: PN endpoint audit, 181/181 standard-only receipts; all 33 scoped modules pass. Matching artifacts are reused rather than recompiled.
 2. Completed: multiplication adapter and its 12-declaration standard-only axiom audit.
-3. Restore missing artifacts in the scoped independent integration dependency DAG. Preserve valid historical checks of unchanged sources; this step rebuilds missing import artifacts.
-4. Compile all new Aristotle modules and the canonical geometry/curve adapters, then audit their actual endpoints. Use bounded parallelism only when resources permit.
-5. Run forbidden-source scan, record exact source/runtime/import/artifact hashes and compiler logs, and preserve a project-artifact backup. Report only successful matching receipts as checked.
+3. Completed: restored missing artifacts in the scoped independent integration dependency DAG, reusing only exact matching successful receipts.
+4. Completed: all new Aristotle modules and canonical geometry/curve adapters compiled; actual endpoints passed the dedicated standard-only audits.
+5. Completed: forbidden-source scan passed; exact source/runtime/import/artifact hashes and compiler logs are embedded in FINAL_CHECKPOINT.json. A verified project-artifact archive is retained separately.
 
 No general PN twist cohomology, Serre vanishing, general C7, or geometric dualizing-sheaf theorem is asserted. Queued work begins only after canonical consolidation: S3A closed-immersion pushforward/cohomology transport, then S3B finite partial twist presentations. Aristotle independently owns F2, all-degree projective-space twist cohomology.
 

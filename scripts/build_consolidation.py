@@ -118,6 +118,7 @@ while pending or active:
    failed=True;print('FAILED '+n+'\n'+log.read_text(),flush=True)
   else:done.add(n);print('Checked '+n,flush=True)
   persist()
+ heartbeat.update(completed=len(done),pending=len(pending),failed=failed)
  dump(state/'consolidation-current.json',heartbeat)
  with (out/'PERFORMANCE_SAMPLES.jsonl').open('a') as perf:perf.write(json.dumps(heartbeat)+'\n')
  if not active:
@@ -125,6 +126,7 @@ while pending or active:
   if (state/'stop_after_current').exists():print('Paused after active checks; all successful receipts retained.',flush=True);break
   if pending and not any(deps[n]<=done for n in pending):raise RuntimeError('Unresolved dependency DAG')
  if active:time.sleep(5)
-result['passed']=not pending and not failed and all(sha(files[n])==frozen[n] for n in order);persist()
+result['passed']=not pending and not failed and all(sha(files[n])==frozen[n] for n in order) and sha(root/'lean-toolchain')==result['toolchain_sha256'] and sha(root/'lake-manifest.json')==result['manifest_sha256'];persist()
+dump(state/'consolidation-current.json',{'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'supervisor_pid':os.getpid(),'completed':len(done),'total':len(order),'pending':len(pending),'failed':failed,'active':[],'terminal':True,'passed':result['passed']})
 print(f'{len(done)}/{len(order)} completed; passed={result["passed"]}',flush=True)
 sys.exit(0 if result['passed'] else 1)
