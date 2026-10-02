@@ -159,22 +159,33 @@ C1 is the recommended definition (it matches the review's suggestion); it makes 
 `LinearEquiv.length_eq`, (b) a statement about exactness of primary components (available through the
 `isInternal_prime_power_torsion` decomposition or through localisation), and (d) a comparison with `cardQuot`.
 
-## 5. Compile probes to run **before** declaring the Dedekind-lattice route cheap
+## 5. Compile probes (run; results)
 
-Not run in this session (no toolchain). Each probe is a small standalone file importing only Mathlib; the
-outcome decides a design question. Names are those found by reading source and may need adjustment.
+Run with Lean 4.28.0 against the pinned Mathlib. Sources and outputs: `Probes/` (README has the table).
+**The route is cheap at the level of basic definitions; the real costs are further down (section 6).**
 
-| Probe | Goal | Decides |
+| Probe | Goal | Result |
 |---|---|---|
-| P1 | `example (R M) [CommRing R] [IsDedekindDomain R] [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.IsTorsion R M] : IsArtinian R M := by infer_instance`, and if it fails, whether `Module.length R M ≠ ⊤` is provable from `exists_isInternal_prime_power_torsion` | cost of C1 finiteness |
-| P2 | `Module.length R (R ⧸ 𝔭 ^ e) = e` for a maximal ideal `𝔭` of a Dedekind domain | cost of (c) |
-| P3 | `Module.Invertible R I` for `I : (Submodule R K)ˣ`, then for a lattice in an abstract `V` with `finrank K V = 1` by transport (G12); universe behaviour with `ModuleCat` | G12 and the shape of `Det` |
-| P4 | `FractionalIdeal R⁰ K` nonzero ⇒ unit of `Submodule R K` for Dedekind `R`: the exact route from `FractionalIdeal` to `(Submodule R K)ˣ` | how to apply `PicardGroup.lean:697` |
-| P5 | `Module.finrank K (⋀[K]^r V) = 1` for `finrank K V = r` (from `exteriorPower.finrank_eq`, field case) and `ιMulti_family_linearIndependent_field` | `V(M)` is a line |
-| P6 | the wedge map `⋀[K]^a V ⊗ ⋀[K]^b W → ⋀[K]^{a+b}(V × W)` via `ExteriorAlgebra.lift`/inclusions, bijectivity on top degree (A7) | A7 cost and sign convention |
-| P7 | `exteriorPower.map` of a linear equivalence is a linear equivalence; naturality squares for `ModuleCat.exteriorPower` | functoriality of `Det` |
-| P8 | `rankAtStalk` of a finite projective module over `𝓞 K` is constant (irreducible ⇒ preconnected ⇒ `apply_eq_of_preconnectedSpace`) | rank bookkeeping for P⁰, P¹ |
-| P9 | instantiate the S4 model `p1OKModel K n` and compute `ker d`, `coker d` as `Module.Free`/projective with the expected ranks | COHFORM on the benchmark |
+| P1 | finite length of f.g. torsion modules over `𝓞 K` | step 1 **compiles** (`exists_nonzero_smul_eq_zero`); step 2 waits for `Mathlib.LinearAlgebra.FreeModule.IdealQuotient` (not in the built closure); step 3 is `Module.length_ne_top` from `Finite M`. No general-Dedekind `IsArtinian` instance exists; for `𝓞 K` the route via finite quotients is short |
+| P2 | `length (R ⧸ p^e) = e` | elaborates; **needs `p ≠ ⊥`** (false for a field); proof not attempted (≈80–150 lines) |
+| P3 | invertibility of lattices | **all compile**: instance for `(Submodule R K)ˣ`; nonzero fractional ideal is a unit; nonzero f.g. `R`-submodule of `K` is invertible; same for a lattice in an abstract `K`-line given `K ≃ₗ[K] V` (G12 resolved) |
+| P4 | `FractionalIdeal` to units | **compiles** via `FractionalIdeal.coeSubmoduleHom` (a ring hom) and the `Semifield (FractionalIdeal A⁰ K)` instance |
+| P5 | top exterior power of a vector space is a line | **compiles** |
+| P6 | wedge of exterior powers as a bilinear map | **compiles** (needs `unfold exteriorPower` before `pow_add`) |
+| P7 | `exteriorPower.map` of an equivalence | **compiles** (`map_id` has `n` implicit) |
+| P8 | constant rank over `𝓞 K` | **compiles** |
+| P9 | `p1OKModel` | pending the full build |
 
-The route is called cheap only if P1–P4 and P6 go through without new infrastructure beyond the items
-already listed as G11, G12 and A7.
+## 6. What the probes say about cost
+
+* **Cheap (verified):** definitions of `Det` as a lattice, its invertibility (G12), the wedge bilinear map (A7 first
+  half), functoriality of `⋀^n` for equivalences, constant rank (P8).
+* **Characteristic ideal (G11):** option C2 (lattice index by a presentation, independence by Schanuel and a
+  fibre-product argument) avoids lengths, Artinian instances and Smith normal form altogether; option C1 needs P1
+  step 2 and P2 (each moderate). C2 is now preferred for the first milestone.
+* **Still expensive, not probed:** the product formula `Det(M × N) = Det M · Det N` (needs a Laplace-type expansion;
+  the cheapest route found is a reference-form formalism with `AlternatingMap.domCoprod`, where both inclusions
+  are immediate), the canonical `K`-level wedge calculus for short exact sequences (A7), and everything geometric.
+* **Mistakes found by the compiler in my own probe code** (kept as a record): `Module.IsTorsion` is a `Prop`
+  (not an instance binder); `⋀`-notation hides `pow_add` until `unfold exteriorPower`; `exteriorPower.map_id` has `n`
+  implicit; `Module.Invertible.congr` goes from an invertible module to anything equivalent to it.
