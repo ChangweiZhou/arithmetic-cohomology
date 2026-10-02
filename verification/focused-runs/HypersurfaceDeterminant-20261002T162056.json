@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.RelativeCanonical.HypersurfaceDeterminant",
+  "source": "RequestProject/RelativeCanonical/HypersurfaceDeterminant.lean",
+  "source_sha256": "aac7c6a735c9f05e73fcf448f21ab548da30c4294d7a626d78a05059d3abcb18",
+  "input_sha256": "0f95f048afea79f0ec4207f6435d4b374e2de454fe5e346cb0a3a40ef1a45367",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/HypersurfaceDeterminant.lean": "aac7c6a735c9f05e73fcf448f21ab548da30c4294d7a626d78a05059d3abcb18",
+    "RequestProject/RelativeCanonical/HypersurfaceConormal.lean": "b16bbef1410f90ecbb6190e00da6587d4ac254afc1ea3cd9e8e33f8055cc0afd",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/HypersurfaceDeterminant-20261002T162056/HypersurfaceDeterminant.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/HypersurfaceDeterminant-20261002T162056/HypersurfaceDeterminant.ilean",
+    "RequestProject/RelativeCanonical/HypersurfaceDeterminant.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/HypersurfaceDeterminant-20261002T162056.log",
+  "started_at_utc": "2026-10-02T16:20:56.042547+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5934616576,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T16:20:56.042573+00:00",
+  "elapsed_seconds": 10.002508401870728,
+  "log_bytes": 0,
+  "mem_available_bytes": 5924429824,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 26,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.384954,
+    "system_seconds": 1.550932,
+    "peak_rss_bytes": 1503268864,
+    "major_faults": 493,
+    "minor_faults": 47543
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T16:21:06.044933+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/HypersurfaceDeterminant.ir": "5ecb1a294c2575b24143cec34c5a305d77a507cf5e4e20422bfc4309e6163cb2",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/HypersurfaceDeterminant.olean.private": "155d18dd3bcaa3f3e2b99b28684378dfdbd9b2b59e4c8c9c5922a92aca2f0453",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/HypersurfaceDeterminant.ilean": "a6c5a087d9f2fe4c7f0fceff42e63ac9bcede120c938d7a0ef08b6a65b08a72a",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/HypersurfaceDeterminant.olean": "93856a5e32b90d11a927caf0dd0b04ee8704ef71197aa3f70c24595c2ebf1b16",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/HypersurfaceDeterminant.olean.server": "0ff1f17f4adfb5ef9039d462000b04d1aa55c3889e39254d162a5154b12d6e3f"
+  },
+  "olean_sha256": "93856a5e32b90d11a927caf0dd0b04ee8704ef71197aa3f70c24595c2ebf1b16"
+}

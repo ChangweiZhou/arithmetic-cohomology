@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.RelativeCanonical.RegularRelations",
+  "source": "RequestProject/RelativeCanonical/RegularRelations.lean",
+  "source_sha256": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+  "input_sha256": "ef6a2b0244c2f7921cefd02a858c52e4cfb262bac29b0a0b8eb4536b98548303",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/RegularRelations.lean": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/RegularRelations-20261002T163125/RegularRelations.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/RegularRelations-20261002T163125/RegularRelations.ilean",
+    "RequestProject/RelativeCanonical/RegularRelations.lean"
+  ],
+  "pid": 9,
+  "log": "verification/focused-runs/RegularRelations-20261002T163125.log",
+  "started_at_utc": "2026-10-02T16:31:25.567687+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6087081984,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T16:31:25.567711+00:00",
+  "elapsed_seconds": 10.002168655395508,
+  "log_bytes": 0,
+  "mem_available_bytes": 6078676992,
+  "process_samples": [
+    {
+      "pid": 9,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 26,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 2.487712,
+    "system_seconds": 0.678762,
+    "peak_rss_bytes": 1199632384,
+    "major_faults": 43,
+    "minor_faults": 45304
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T16:31:35.569744+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularRelations.olean.server": "4dfc70d6e9ac530997a0d4070f8e4842b1adc47707db5d67683553c4e61d9509",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularRelations.olean.private": "a21a7c1271eaf301c24372af267e908f04a8772445958a3429b55fad399c4548",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularRelations.olean": "0a99a07739bd44c34ec02e6d9021c163063159c87c239d7665be50ff21cc2991",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularRelations.ir": "d10489ffa7ff303e85fa2f9d7c57bd106de8148a1caf401506302d1bbdbf039a",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularRelations.ilean": "8532bf44a7519dc6b37909f23d4f2525de62b351976002b004c6bd653fccaaad"
+  },
+  "olean_sha256": "0a99a07739bd44c34ec02e6d9021c163063159c87c239d7665be50ff21cc2991"
+}

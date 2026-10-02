@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.RelativeCanonical.ConormalBasis",
+  "source": "RequestProject/RelativeCanonical/ConormalBasis.lean",
+  "source_sha256": "00a506a728286cda1d1d552456d0650ba70ba23095c3fff4b5fed1cc588fb8cd",
+  "input_sha256": "b9e39f328bf8904317b2f06fe8011776c4f5031b6c0c587346ada69e1deb2ca2",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/ConormalBasis.lean": "00a506a728286cda1d1d552456d0650ba70ba23095c3fff4b5fed1cc588fb8cd",
+    "RequestProject/RelativeCanonical/RegularRelations.lean": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/ConormalBasis-20261002T163142/ConormalBasis.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/ConormalBasis-20261002T163142/ConormalBasis.ilean",
+    "RequestProject/RelativeCanonical/ConormalBasis.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/ConormalBasis-20261002T163142.log",
+  "started_at_utc": "2026-10-02T16:31:42.402432+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6117781504,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T16:31:42.402455+00:00",
+  "elapsed_seconds": 10.005433559417725,
+  "log_bytes": 0,
+  "mem_available_bytes": 6108209152,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 27,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 3.142301,
+    "system_seconds": 0.6452439999999999,
+    "peak_rss_bytes": 1367093248,
+    "major_faults": 9,
+    "minor_faults": 45389
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T16:31:52.407775+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalBasis.ilean": "75f019a4240f45140768eab425565b386d19e0ac4241e68a4512e775c6b10380",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalBasis.olean": "5cda98d70b2c36605f478470324e215b03e1632ac41342b7adcca6d2dc76874c",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalBasis.olean.private": "01e403e154e225a3ab48956ca470c3b56a4355c29a265e588586730207559a21",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalBasis.olean.server": "54c3f2506fcb0f3da3b25f0054c484873ffe25920ac2028de1268ca5aeed4a5f",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalBasis.ir": "8b3089569f1f42f30a35039cae937083234372bf97cf0bc6a735816d370afda2"
+  },
+  "olean_sha256": "5cda98d70b2c36605f478470324e215b03e1632ac41342b7adcca6d2dc76874c"
+}

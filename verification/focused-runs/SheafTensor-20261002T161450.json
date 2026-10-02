@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.RelativeCanonical.SheafTensor",
+  "source": "RequestProject/RelativeCanonical/SheafTensor.lean",
+  "source_sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+  "input_sha256": "f2220014ab276ddcc7245feead6652ce0ca78738c410acc547e92a732bf9717f",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/SheafTensor.lean": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/SheafTensor-20261002T161450/SheafTensor.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/SheafTensor-20261002T161450/SheafTensor.ilean",
+    "RequestProject/RelativeCanonical/SheafTensor.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/SheafTensor-20261002T161450.log",
+  "started_at_utc": "2026-10-02T16:14:50.584079+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5977833472,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T16:15:00.584903+00:00",
+  "elapsed_seconds": 20.007569789886475,
+  "log_bytes": 0,
+  "mem_available_bytes": 5636444160,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 4.12,
+      "cpu_system_seconds": 2.15,
+      "rss_bytes": 1774833664,
+      "minor_faults": 51920,
+      "major_faults": 5258,
+      "io": {
+        "rchar": 1338255,
+        "wchar": 1,
+        "syscr": 15034,
+        "syscw": 1,
+        "read_bytes": 1093349376,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 8.053553,
+    "system_seconds": 2.158542,
+    "peak_rss_bytes": 1793011712,
+    "major_faults": 5278,
+    "minor_faults": 55278
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T16:15:10.591568+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/SheafTensor.ilean": "454d3377d24bc1a818537731d85fa3043a4bf564ded9f91a4d338739966b92ee",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/SheafTensor.olean.server": "4ad8f373a214f4e0b893def1fba2691454ecdc695ba43aab3681c18fd6c72390",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/SheafTensor.olean.private": "b29ab449ded8417ea1627ba60a8a3c1a033de576d7cc19e10d6b05fb5a75330d",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/SheafTensor.olean": "c7086a9e4dbcf31735a15a18b7e190ff624d35040e982f5f3950a5e19a17dffe",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/SheafTensor.ir": "d9cba2dc520c03c4db7f8ea163cd51d5e306e136e597d463275a982cbb47e32b"
+  },
+  "olean_sha256": "c7086a9e4dbcf31735a15a18b7e190ff624d35040e982f5f3950a5e19a17dffe"
+}

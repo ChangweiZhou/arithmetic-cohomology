@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.RelativeCanonical.RegularSequenceBridge",
+  "source": "RequestProject/RelativeCanonical/RegularSequenceBridge.lean",
+  "source_sha256": "b5eaba5ba7dd4a64b2b39d0dff52f2a2c605b2a1fdbac0ca86128caf0e54d00f",
+  "input_sha256": "08d318cf5b804931652ada7ec73c1e5628a5ba9123e60f5010ee0300d17f0a1d",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/RelativeCanonical/RegularSequenceBridge.lean": "b5eaba5ba7dd4a64b2b39d0dff52f2a2c605b2a1fdbac0ca86128caf0e54d00f",
+    "RequestProject/RelativeCanonical/RegularRelations.lean": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/RegularSequenceBridge-20261002T163241/RegularSequenceBridge.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s5b/verification/focused-runs/artifact-staging/RegularSequenceBridge-20261002T163241/RegularSequenceBridge.ilean",
+    "RequestProject/RelativeCanonical/RegularSequenceBridge.lean"
+  ],
+  "pid": 7,
+  "log": "verification/focused-runs/RegularSequenceBridge-20261002T163241.log",
+  "started_at_utc": "2026-10-02T16:32:41.884553+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "be44cd2992a25876c66b8d138e7316f25a48ef26e335385b120690d8655197fd",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 6091431936,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T16:32:41.884572+00:00",
+  "elapsed_seconds": 10.005819082260132,
+  "log_bytes": 0,
+  "mem_available_bytes": 6083403776,
+  "process_samples": [
+    {
+      "pid": 7,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 27,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 2.764143,
+    "system_seconds": 0.8451909999999999,
+    "peak_rss_bytes": 1375457280,
+    "major_faults": 1,
+    "minor_faults": 47795
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T16:32:51.890331+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularSequenceBridge.olean.private": "f34cb33b487beb06cb7181dbb5a850e9fd6230b887dd6f8f7100514825c30e2b",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularSequenceBridge.ir": "cfec9b9e62d444600e9d759f7fe1b6d4b7dde77b66d8b6b0e8ece32f98196f6d",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularSequenceBridge.olean.server": "ff06b99f157d9fc628db5e49b587b71614d72e610ad61a94b5afe9b06a77f9e9",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularSequenceBridge.ilean": "1061d9329d386365c19659a9e0e3e252e87f3733fefb57d31c4aae4f33d164a3",
+    ".lake/build/lib/lean/RequestProject/RelativeCanonical/RegularSequenceBridge.olean": "4653b336b3b4199a17634472d34681d8260fdd6b1564e93e89ce2bd7d26c0ccf"
+  },
+  "olean_sha256": "4653b336b3b4199a17634472d34681d8260fdd6b1564e93e89ce2bd7d26c0ccf"
+}
