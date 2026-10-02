@@ -1,14 +1,24 @@
 {
   "passed": true,
-  "completed_at_utc": "2026-10-02T10:52:33.951808+00:00",
-  "proof_source_checkpoint": "1c2dce227f294942e4c3dfdd73330c3e0287a475",
+  "scope": "Sparkie S4 C7",
+  "completed_at_utc": "2026-10-02T15:39:54.734161+00:00",
+  "proof_source_checkpoint": "97ee96adfef2ba5f5631688156936de84533f0aa",
+  "proof_source_tree": "b1dca7a1ca4aa1aa846615f6fcf438523b3afc18",
+  "accepted_PR7_base_commit": "8e3f76b77e114157018b90e70ad137ba8b0bdaae",
   "target": "lake --no-cache build RequestProject",
   "lake_exit_code": 0,
-  "lake_jobs": 8295,
-  "project_sources": 269,
-  "audit_files": 11,
-  "expected_axiom_receipts": 1088,
-  "observed_axiom_receipts": 1088,
+  "lake_jobs": 8308,
+  "project_sources": 282,
+  "retained_base_sources": 269,
+  "new_S4_sources": 13,
+  "audit_files": 12,
+  "expected_axiom_receipts": 1126,
+  "observed_axiom_receipts": 1126,
+  "fresh_focused_audit_files": 11,
+  "fresh_actual_lake_audit_files": 1,
+  "preserved_same_source_lake_audit_receipts": 38,
+  "reused_accepted_base_audit_receipts": 0,
+  "preserved_fresh_lake_audit_run": "verification/final-acceptance/20261002T142820993737",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -16,27 +26,36 @@
   ],
   "source_scans_passed": true,
   "source_dependency_artifact_identity_verified": true,
-  "acceptance_run": "verification/final-acceptance/20261002T104848772127",
+  "accepted_base_artifact_copies_verified": 3694,
+  "acceptance_run": "verification/final-acceptance/20261002T144405849745",
   "evidence_files": {
-    "verification/final-acceptance/20261002T104848772127/TARGET_DAG.json": "7c9d095f15bcc8ab1b22b88eb0884d0d8d0a22e59ebb6fae24ba5f9ba2871d61",
-    "verification/final-acceptance/20261002T104848772127/SOURCE_HASHES_INITIAL.json": "b925b5c8f3dbcbcc1e463f2c05d36e4568ced717bf69605b596874381c65b40e",
-    "verification/final-acceptance/20261002T104848772127/SOURCE_SCAN_INITIAL.json": "11ed173a01dc173fd3610b42f03c3676f8d6226b3e8162fa02a31996d0cc3c52",
-    "verification/final-acceptance/20261002T104848772127/SOURCE_SCAN_FINAL.json": "11ed173a01dc173fd3610b42f03c3676f8d6226b3e8162fa02a31996d0cc3c52",
-    "verification/final-acceptance/20261002T104848772127/LAKE_BUILD.log": "c927c10cff0947b84d24835ea08f173d6ceafe912fadb354327407737c79eb9a",
-    "verification/final-acceptance/20261002T104848772127/CHECKS.json": "d10c4d33af66a5ce0116160c19f3a8c84da1ac1cc49ade68e04a561962825592",
-    "verification/final-acceptance/20261002T104848772127/ARTIFACT_HASHES_FINAL.json": "d242e17b72f35e98dcc82b2fe5c2b6d8c2eebfd4394bc52217d7fc9a3b5b2dcc",
-    "verification/final-acceptance/20261002T104848772127/SOURCE_HASHES_FINAL.json": "b925b5c8f3dbcbcc1e463f2c05d36e4568ced717bf69605b596874381c65b40e"
+    "verification/final-acceptance/20261002T144405849745/CHECKS.json": "f43e7b76abd5d02dafc21ac5e6be4d6e7c870e52ca127f600f6233d2c8236c68",
+    "verification/final-acceptance/20261002T144405849745/TARGET_DAG.json": "ae0337f26a2df5bde98c5aeb2cb0fe4f1771e5d0b4058fa6cc98917eb148c613",
+    "verification/final-acceptance/20261002T144405849745/SOURCE_HASHES_INITIAL.json": "7fc2e769cf89bd040232ee12f51098e3fc8a7afd4f2e6ca3adee85cb7af610f1",
+    "verification/final-acceptance/20261002T144405849745/SOURCE_HASHES_FINAL.json": "7fc2e769cf89bd040232ee12f51098e3fc8a7afd4f2e6ca3adee85cb7af610f1",
+    "verification/final-acceptance/20261002T144405849745/ARTIFACT_HASHES_FINAL.json": "c7b537cd554c23142f7e6ba5024738c061b4639ac4d23e00fe3bac47078da16f",
+    "verification/final-acceptance/20261002T144405849745/SOURCE_SCAN_INITIAL.json": "fa4f27c2a336a6f51de7798785f93096671c876cd9b14c64892b89c8f38c1963",
+    "verification/final-acceptance/20261002T144405849745/SOURCE_SCAN_FINAL.json": "fa4f27c2a336a6f51de7798785f93096671c876cd9b14c64892b89c8f38c1963",
+    "verification/final-acceptance/20261002T144405849745/LAKE_BUILD.log": "ba6ebcc882c850ad371c5f88ae6e4bc18a1040e070dde75cc9f1a2763e30d308"
   },
-  "audit_origins": {
-    "verification/final-acceptance/20261002T082305478196": 10,
-    "verification/final-acceptance/20261002T103942936244": 1
+  "source_hash_manifest": "verification/final-acceptance/20261002T144405849745/SOURCE_HASHES_FINAL.json",
+  "artifact_hash_manifest": "verification/final-acceptance/20261002T144405849745/ARTIFACT_HASHES_FINAL.json",
+  "supervisor_and_gate_hashes": {
+    "/workspace/scratch/cbb599bc73b9/.arithmetic-watchdog/run_focused.py": "2dc04eea0f18e7e4c44650953cf2e0edeae5cd5b2c9ba693b1f4bfbe3141a00d",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s4/scripts/run_final_acceptance.py": "d6c6b6bb95043588a1cd42e5704da0e669b9be6a6c568e1cf0ab701a507210dd",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s4/scripts/check_source.py": "f2ec8bfa24139b07de5442e0265a65178855f6433ece642e56e98ddb02eb3b73",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s4/scripts/check_axioms.py": "3f6ad18fad3d0d58b6eaf1c144916aa714e0f01e674b0530e39d2b6cea8ac7ec"
   },
-  "known_limitations": [
-    "Optional hyperplane regression unavailable",
-    "Aristotle finite/free F2 endpoints retain N > 0",
-    "General C7/duality conclusions are not claimed"
+  "principal_endpoints": [
+    "ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite",
+    "ArithCoh.ProjectiveFiniteness.arithmeticCurve_Hq_finite",
+    "ArithCoh.ProjectiveFiniteness.arithmeticCurve_H0_finite",
+    "ArithCoh.ProjectiveFiniteness.arithmeticCurve_H1_finite",
+    "ArithCoh.ProjectiveFiniteness.projectiveCurve_OKModel",
+    "ArithCoh.ProjectiveFiniteness.projectiveCurve_OK_codifferentDuality",
+    "ArithCoh.ProjectiveFiniteness.projectiveCurve_OK_codifferentDuality_of_localFrames"
   ],
-  "initial_failure": "First full run had one audit-wrapper formatting error: module header with #print axioms. All 268 other jobs succeeded. Original source and failure log preserved.",
-  "repair": "Removed only the audit wrapper module/public-import syntax. All 16 endpoint requests and all proof statements unchanged.",
-  "receipt_processing": "Corrected Lake target passed. Its outer metadata reconciliation was intentionally paused to fix exact Lake-footer extraction; final reconciliation validated current-run source/dependency/artifact-matched audit evidence without redundant recompilation."
+  "scope_boundary": "Abstract codifferent duality only; no identification with a geometric dualizing-sheaf cohomology complex",
+  "preserved_failed_attempt": "verification/final-acceptance/20261002T142136691155",
+  "audit_packaging_fix": "Only removed module header and public import modifiers; all 38 new axiom requests unchanged"
 }

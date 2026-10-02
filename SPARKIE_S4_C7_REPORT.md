@@ -2,7 +2,7 @@
 
 ## Status
 
-The principal all-degree C7 theorem and unconditional geometric-model/abstract-duality integration have passed focused Lean checks. All mandatory focused regressions have also passed; final acceptance remains pending. This report is not yet an acceptance certificate: the full repository build, fresh source scan, fresh endpoint axiom audit and exact final source/artifact hashes remain pending.
+Accepted: the principal all-degree C7 theorem, unconditional geometric model, abstract codifferent duality, all mandatory regressions and full final acceptance passed.
 
 ## Accepted starting point
 
@@ -61,7 +61,25 @@ For item 4, `SpecializedResolutionRegression.lean` uses the explicit two-copy S3
 
 ## Acceptance evidence
 
-Pending final completion. Focused checkpoints are separately documented and do not substitute for the full build, fresh source scan, fresh endpoint audit or exact source/artifact verification.
+Final acceptance passed at `2026-10-02T15:39:54.734161+00:00`.
+
+- Real full repository target: `lake --no-cache build RequestProject`, exit 0, **8,308 jobs**
+- **282 Lean sources**, including all 269 unchanged accepted PR7 sources and 13 new S4 leaves
+- Fresh initial and final source scans: passed; no forbidden proof placeholders, user axioms, unsafe declarations or implementation bypasses
+- **12 audit files**, **1,126 requested and observed axiom receipts**: eleven fresh focused audits plus the 38 genuinely fresh S4 receipts from the successful same-source real Lake build, preserved with exact invocation/trace/dependency/artifact hashes; no accepted-base audit receipt reused
+- Only `propext`, `Classical.choice`, and `Quot.sound` appear in the requested endpoint audits
+- All frozen source/dependency, compiler/config/package, receipt/log and final artifact identities verified
+- All **3,694** copied accepted-base artifact files matched the frozen PR7 manifest before reuse
+
+Certificate: [`verification/FINAL_ACCEPTANCE.json`](verification/FINAL_ACCEPTANCE.json).
+
+Exact final Lean-source and configuration hashes: [`SOURCE_HASHES_FINAL.json`](verification/final-acceptance/20261002T144405849745/SOURCE_HASHES_FINAL.json), SHA256 `7fc2e769cf89bd040232ee12f51098e3fc8a7afd4f2e6ca3adee85cb7af610f1`.
+
+Exact final artifact hashes: [`ARTIFACT_HASHES_FINAL.json`](verification/final-acceptance/20261002T144405849745/ARTIFACT_HASHES_FINAL.json), SHA256 `c7b537cd554c23142f7e6ba5024738c061b4639ac4d23e00fe3bac47078da16f`.
+
+Complete checks: [`CHECKS.json`](verification/final-acceptance/20261002T144405849745/CHECKS.json), SHA256 `f43e7b76abd5d02dafc21ac5e6be4d6e7c870e52ca127f600f6233d2c8236c68`.
+
+The initial full attempt stopped solely because Lean forbids `#print axioms` in a `module` file. The original audit source and complete failed run were preserved. The correction adopted the existing non-module audit format, retaining all 38 requests verbatim. The complete full build then passed. Its 38 genuinely fresh S4 receipts were preserved through the supported evidence-reuse path to avoid compiling the same audit twice; the other eleven audit files were freshly checked. The final full target was run again with the same frozen sources, and all receipt/source/artifact identities were verified. No mathematical statement or proof was changed. Benign unused-variable/typeclass warnings remain.
 
 ## Scope boundary
 
