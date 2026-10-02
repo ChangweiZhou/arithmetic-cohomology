@@ -46,6 +46,9 @@ manifest = {'created_at_utc': created,
             'completed_modules': len(rows), 'total_integration_scope': checks['total'],
             'integration_passed': checks['passed'],
             'lean': checks['lean_version'], 'mathlib': checks['mathlib_commit'],
+            'lean_toolchain_sha256': checks['toolchain_sha256'],
+            'lake_manifest_sha256': checks['manifest_sha256'],
+            'restore_contract': 'Require matching pinned Lean and Mathlib, then validate every archive member SHA256. ARTIFACT_CHECKPOINT.json records each source hash, recursive project-import input hash and primary artifact hash. The build supervisor recomputes the import hashes before reuse; all compiled artifact parts are separately hashed below.',
             'sha256': {str(p.relative_to(root)): sha(p) for p in sorted(files)
                        if p != manifest_path}}
 manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
