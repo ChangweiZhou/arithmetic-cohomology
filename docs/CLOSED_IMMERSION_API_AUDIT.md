@@ -33,3 +33,5 @@ Each checked module has a source/dependency-matched successful receipt in `verif
 Checked at 05:47:07: `ChartCompatibility` constructs actual local-model overlap comparisons and proves their cocycle on common refinements. Checked at 05:48:22: `CoherenceDescent` proves finite-presentation bind/local-to-global and transports genuine presentations between the actual open subscheme and over site. These are focused development receipts, not the deferred global audit.
 
 At 06:00:40 UTC, `AffineQuasicoherent` passed: the actual affine QC-to-tilde bridge and affine direct-image QC preservation are proved on the pinned version. `LineBundleCoherence` (05:55:11), `FiniteLineBundleAtlas` (05:57:35), and `AffineBaseChange` (05:59:06) also passed. Only the later finite-chart/global assembly remains pending among these implementation steps.
+
+Final scoped assembly: ChartModules, ProjectiveChartModules, GlobalCoherence, SectionModuleComparison, and ProjectivePushforward all passed with exact receipts. The final arithmetic specialization completed at 06:25:44 UTC. This completes S3A mathematical work, while the requested broader audits/build remain deferred.

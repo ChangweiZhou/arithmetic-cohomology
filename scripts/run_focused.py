@@ -78,10 +78,17 @@ with slot_path.open('a') as lock:
                     if peak<=1744830464 and all(input_hashes.get(k)==x.get('project_import_source_hashes',{}).get(k) for x in measured for k in keys):
                         required=4563402752; admission_profile='OpenRestriction-only-1.75GiB-increment-budget-with-measured-peak'
                         measurement={'receipts':[str(x.relative_to(root)) for x in samples],'peak_rss_bytes':peak,'increment_budget_bytes':1879048192,'reserve_bytes':2684354560}
+            if a.source in ['RequestProject/ClosedImmersion/GlobalCoherence.lean','RequestProject/ClosedImmersion/SectionModuleComparison.lean']:
+                mp=(root/'verification/focused-runs/GlobalCoherence-20261002T061731.json') if source.stem=='GlobalCoherence' else sorted((root/'verification/focused-runs').glob('SectionModuleComparison-*.json'))[-1]
+                md=json.loads(mp.read_text()); peak=md.get('child_usage',{}).get('peak_rss_bytes',1<<60)
+                required=max(required,6979321856); admission_profile=source.stem+'-4GiB-increment-budget-with-measured-peak'
+                measurement={'receipt':str(mp.relative_to(root)),'peak_rss_bytes':peak,'increment_budget_bytes':4294967296,'reserve_bytes':2684354560}
             meta=home/('compiler-slot-2.json' if a.slot==1 else 'compiler-slot-1.json')
-            try: recent=time.time()-json.loads(meta.read_text())['admitted_unix']<60
-            except (OSError,KeyError,ValueError): recent=True
-            if recent: required+=2684354560
+            try:
+                other_meta=json.loads(meta.read_text()); recent=time.time()-other_meta['admitted_unix']<60
+                fresh_budget=4294967296 if other_meta.get('source') in ['RequestProject/ClosedImmersion/GlobalCoherence.lean','RequestProject/ClosedImmersion/SectionModuleComparison.lean'] else 2684354560
+            except (OSError,KeyError,ValueError): recent=True; fresh_budget=4294967296
+            if recent: required+=fresh_budget
         if available<required:
             raise SystemExit(f'No compiler launched: {available} available bytes below {required} admission threshold; retry after existing work drains.')
         (home/f'compiler-slot-{a.slot}.json').write_text(json.dumps({'admitted_unix':time.time(),'source':a.source,'available_bytes':available,'required_bytes':required}))

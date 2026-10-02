@@ -28,3 +28,7 @@ Current order: finish S3A; finish S3B; semantically merge newest Aristotle archi
 - 2026-10-02 05:48 UTC: further focused checks passed for actual open base-change (`RestrictionPushforward`), affine localization/counit transport (`AffineLocalizing`), actual overlap cocycle (`ChartCompatibility`), and finite-presentation descent/over-site transfer (`CoherenceDescent`). Final affine QC and global arithmetic assembly remain pending.
 
 - 2026-10-02 06:00:40 UTC: `AffineQuasicoherent.lean` passed without diagnostics. The canonical affine tilde–sections counit is now an isomorphism for genuine quasicoherent sheaves, and actual affine direct image preserves quasicoherence. `LineBundleCoherence`, `FiniteLineBundleAtlas`, and `AffineBaseChange` also passed; the final finite-section/chart and global arithmetic wrappers remain pending.
+
+## Scoped mathematical completion
+
+At 2026-10-02 06:25:44 UTC, the final ProjectivePushforward specialization passed without diagnostics. CI1–CI8 now hold for the actual geometric inputs, including pointwise local frames, derived finite atlas, actual finite chart/raw section modules, QC/FP pushforward, and all-degree canonical O_K-linear cohomology transport. All new proof leaves have source/dependency-matched focused receipts. Broad acceptance checks remain deferred until S3B and the newest Aristotle semantic merge are complete.
