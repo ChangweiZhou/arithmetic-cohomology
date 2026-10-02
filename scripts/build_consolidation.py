@@ -58,12 +58,16 @@ if args.import_cache:
 def compiler_env():
  global cache_enabled
  e=dict(env)
- if cache_enabled and mem_available()<cache_floor:
+ if cache_enabled and (mem_available()<cache_floor or shutil.disk_usage('/tmp').free<1610612736):
   cache_enabled=False
   result['import_cache_trial']['disabled_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
   result['import_cache_trial']['disabled_reason']='MemAvailable fell below 2.5 GiB; default imports restored'
-  assert not active, 'Single-compiler cache cleanup requires no active process'
-  shutil.rmtree(args.import_cache)
+  # The cache may be shared by another supervised Lean job. Only its owner may
+  # remove it after every consumer has drained; falling back never deletes it.
+  result['import_cache_trial']['cleanup_pending']='Shared cache retained pending coordinated consumer drain'
+  (state/'stop_after_current').write_text('Shared import-cache memory/disk floor reached; await coordinated cleanup before resuming\n')
+  print('PAUSED: shared import-cache safety floor reached; no new compiler dispatched',flush=True)
+  return None
  if cache_enabled:e['LEAN_PATH']=str(args.import_cache)+os.pathsep+e.get('LEAN_PATH','')
  return e
 
@@ -88,7 +92,10 @@ while pending or active:
   n=ready;pending.remove(n);p=files[n];o=artifact(n);o.parent.mkdir(parents=True,exist_ok=True)
   if sha(p)!=frozen[n]:raise RuntimeError('Source changed before compilation '+n)
   log=out/'logs'/(n+'.log');stream=log.open('w');cmd=['lean','-j1','-DmaxRecDepth=4000','-DmaxErrors=10','-o',str(o),'-i',str(o.with_suffix('.ilean')),str(p.relative_to(root))]
-  run_env=compiler_env();proc=subprocess.Popen(cmd,env=run_env,stdout=stream,stderr=subprocess.STDOUT);active[n]=(proc,stream,time.monotonic(),cmd,log,cache_enabled)
+  run_env=compiler_env()
+  if run_env is None:
+   pending.insert(0,n);stream.close();break
+  proc=subprocess.Popen(cmd,env=run_env,stdout=stream,stderr=subprocess.STDOUT);active[n]=(proc,stream,time.monotonic(),cmd,log,cache_enabled)
   print('Compiling '+n,flush=True)
  heartbeat={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'supervisor_pid':os.getpid(),'completed':len(done),'total':len(order),'pending':len(pending),'failed':failed,'active':[]}
  for n,(proc,stream,start,cmd,log,used_cache) in list(active.items()):
@@ -98,7 +105,8 @@ while pending or active:
    try:
     raw=pathlib.Path(f'/proc/{proc.pid}/stat').read_text();s=raw[raw.rfind(')')+2:].split();hz=os.sysconf('SC_CLK_TCK');h.update(state=s[0],cpu_user_seconds=int(s[11])/hz,cpu_system_seconds=int(s[12])/hz,rss_pages=int(s[21]),minor_faults=int(s[7]),major_faults=int(s[9]));h['io']={k:int(v.strip()) for k,v in (x.split(':',1) for x in pathlib.Path(f'/proc/{proc.pid}/io').read_text().splitlines())}
    except (OSError,ValueError,IndexError) as e:h['metrics_error']=str(e)
-   last_metrics[n]=h;heartbeat['active'].append(h);continue
+   if 'io' in h:h['io_sample_seconds']=h['seconds']
+   last_metrics[n]={**last_metrics.get(n,{}),**h};heartbeat['active'].append(h);continue
   stream.close();del active[n]
   row={'module':n,'source_sha256':frozen[n],'input_sha256':inputs[n],'source_unchanged':sha(files[n])==frozen[n],'exit_code':rc,'seconds':time.monotonic()-start,'command':cmd,'log':str(log.relative_to(out)),'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fresh_after_reset':True,'import_cache_used':used_cache}
   if n in last_metrics:row['last_process_metrics']=last_metrics[n]
