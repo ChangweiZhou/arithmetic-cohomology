@@ -28,12 +28,14 @@ Mathlib pin unchanged: 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
 - SD2 is the canonical evaluation reversal of SD1, and its values equal the actual cup/trace pairing.
 - The packaged Serre equivalence is checked for every N, every integer twist, and every natural degree q≤N, using the true N=0 computation and the accepted middle/out-of-range vanishings. Explicit linear index transports retain the canonical base action.
 
+- The finite-projective tensor-duality equivalence is checked without a coefficient-module basis, including evaluation on pure tensors, contraction, and contravariant naturality. Its application to actual coefficient sheaf cohomology is now checked in every degree q≤N and every integer twist, including actual naturality in coefficient maps. The positive-twist equivalence is also proved to equal evaluation on the real coefficient-sheaf morphism followed by the genuine twist cup/trace pairing on the spanning tensor-with classes.
+
 Focused receipts are in verification/focused-runs/receipts. Source/import unchanged guards and exact emitted-artifact hashes accompany each successful receipt. No final build or final endpoint audit has yet been run for this round.
 
 ## Statement corrections
 See docs/S5A_STATEMENT_AUDIT.md. Natural `N-q` requires q≤N. Arbitrary finite-complex cohomology need not be projective over a general base; SD3 therefore requires a derived formulation, not a false ordinary-Hom perfectness claim. These issues were communicated before implementing the affected endpoints.
 
 ## Work remaining
-Precise P1 residue comparison; coefficient naturality without bases of nonfree modules; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
+Precise P1 residue comparison; finite categorical sums of coefficient twists; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
 
 The coordinate-duality module is deliberately named as such until actual multiplication comparison is checked. Equal ranks or arbitrary coordinate isomorphisms are not reported as canonical Serre duality.
