@@ -26,3 +26,5 @@ Current order: finish S3A; finish S3B; semantically merge newest Aristotle archi
 - 2026-10-02 05:35:44 UTC: `DerivedTransport.lean` passed without diagnostics, with exact source/import/artifact hashes. This establishes CI4 actual all-degree sheaf-cohomology transport and CI8 canonical scalar compatibility, including over-base linear equivalences. Global QC/FP and chart assembly remain unfinished.
 
 - 2026-10-02 05:48 UTC: further focused checks passed for actual open base-change (`RestrictionPushforward`), affine localization/counit transport (`AffineLocalizing`), actual overlap cocycle (`ChartCompatibility`), and finite-presentation descent/over-site transfer (`CoherenceDescent`). Final affine QC and global arithmetic assembly remain pending.
+
+- 2026-10-02 06:00:40 UTC: `AffineQuasicoherent.lean` passed without diagnostics. The canonical affine tilde–sections counit is now an isomorphism for genuine quasicoherent sheaves, and actual affine direct image preserves quasicoherence. `LineBundleCoherence`, `FiniteLineBundleAtlas`, and `AffineBaseChange` also passed; the final finite-section/chart and global arithmetic wrappers remain pending.

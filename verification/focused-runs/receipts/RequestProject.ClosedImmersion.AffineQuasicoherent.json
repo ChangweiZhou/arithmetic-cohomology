@@ -1,0 +1,83 @@
+{
+  "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+  "source": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+  "source_sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+  "input_sha256": "a2436e93e8f289f1b31ba69b5452b429d0dbababfa4f1f0000b30afe69d3f97c",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/ClosedImmersion/AffineQuasicoherent.lean": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+    "RequestProject/ClosedImmersion/AffineLocalization.lean": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+    "RequestProject/ClosedImmersion/AffinePresentation.lean": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+    "RequestProject/ClosedImmersion/FinitePresentation.lean": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/lean-toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/AffineQuasicoherent-20261002T055950/AffineQuasicoherent.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/arithmetic-s3a/verification/focused-runs/artifact-staging/AffineQuasicoherent-20261002T055950/AffineQuasicoherent.ilean",
+    "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/AffineQuasicoherent-20261002T055950.log",
+  "started_at_utc": "2026-10-02T05:59:50.296211+00:00",
+  "terminal": true,
+  "compiler_slot": 2,
+  "cached_lake_env_sha256": "dc39a2d337c91ff8c6301dff386af5a9b1b45451db7d4997799213535af2071e",
+  "exported_cache_manifest_sha256": "1d2dc1bba22a82cc97dae97179355fa05d729857296267105f038ee1a9942199",
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 5412429824,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-02T06:00:30.332793+00:00",
+  "elapsed_seconds": 50.05107545852661,
+  "log_bytes": 0,
+  "mem_available_bytes": 5007187968,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 34.56,
+      "cpu_system_seconds": 3.07,
+      "rss_bytes": 1785511936,
+      "minor_faults": 67550,
+      "major_faults": 4058,
+      "io": {
+        "rchar": 1396034,
+        "wchar": 1,
+        "syscr": 15522,
+        "syscw": 1,
+        "read_bytes": 1015619584,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 35.383233,
+    "system_seconds": 3.212298,
+    "peak_rss_bytes": 1808392192,
+    "major_faults": 4088,
+    "minor_faults": 72718
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-02T06:00:40.347124+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean": "d65e0d519041b291f8b021bd14d75415248e904dbd481b4d110ea559a93d9377",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.server": "d4a0b9c55d101869ecdf1908f4a173be031a2048095c193069579bfd81841924",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.private": "6d90b7f6342686aca8147e6d8b4c282d133f7b9b5942fbeb5aa52209d96dbe0d",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ir": "9a062f29fd134790aca339a9e4a475fd824a924777673827664a038b099de6a0",
+    ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ilean": "11d146159c20a596542b489678537134f0637a16475c399310307109475898d9"
+  },
+  "olean_sha256": "d65e0d519041b291f8b021bd14d75415248e904dbd481b4d110ea559a93d9377"
+}
