@@ -89,10 +89,15 @@ with slot_path.open('a') as lock:
                     md=json.loads(mp.read_text()); peak=md.get('child_usage',{}).get('peak_rss_bytes')
                     required=max(required,7247757312); admission_profile='S3B-heavy-import-4.25GiB-increment-budget'
                     measurement={'receipt':str(mp.relative_to(root)),'peak_rss_bytes':peak,'increment_budget_bytes':4563402752,'reserve_bytes':2684354560,'reason':'conservative budget for same pinned heavy projective/affine dependency families'}
+            if 'RequestProject/TwistGeneration/TwistedModule.lean' in input_hashes:
+                mp=root/'verification/focused-runs/TwistedModule-20261002T070117.json'
+                md=json.loads(mp.read_text()); peak=md.get('child_usage',{}).get('peak_rss_bytes')
+                required=max(required,8589934592); admission_profile='actual-twisted-module-5.5GiB-increment-budget'
+                measurement={'receipt':str(mp.relative_to(root)),'peak_rss_bytes':peak,'increment_budget_bytes':5905580032,'reserve_bytes':2684354560}
             meta=home/('compiler-slot-2.json' if a.slot==1 else 'compiler-slot-1.json')
             try:
                 other_meta=json.loads(meta.read_text()); recent=time.time()-other_meta['admitted_unix']<60
-                fresh_budget=4563402752 if other_meta.get('source','').startswith('RequestProject/TwistGeneration/') else 4294967296 if other_meta.get('source') in ['RequestProject/ClosedImmersion/GlobalCoherence.lean','RequestProject/ClosedImmersion/SectionModuleComparison.lean'] else 2684354560
+                fresh_budget=5905580032 if other_meta.get('source','').startswith('RequestProject/TwistGeneration/') else 4294967296 if other_meta.get('source') in ['RequestProject/ClosedImmersion/GlobalCoherence.lean','RequestProject/ClosedImmersion/SectionModuleComparison.lean'] else 2684354560
             except (OSError,KeyError,ValueError): recent=True; fresh_budget=4294967296
             if recent: required+=fresh_budget
         if available<required:

@@ -18,3 +18,9 @@ Current source-matched focused proof successes:
 - ProjectiveExtension
 
 Each has a receipt in verification/focused-runs/receipts. These are focused development checks, not the deferred broad audit/full build. Order remains S3B completion, newest Aristotle semantic merge, then the full build/audits/regressions.
+
+## Constructed presentation and kernel closure
+
+FinitePresentationConstruction passed at 2026-10-02 07:13:46 UTC without diagnostics. It constructs finite standard-chart generators, a common twist, and an actual finite twist-sum epimorphism. The output FiniteTwistPresentation is constructed for every genuine FP sheaf, not assumed as input. General locally Noetherian kernel FP closure is also checked. Actual F(m) exists as a proved module sheaf with canonical chart comparisons; its finite-global-generation endpoint and arbitrary-depth exact partial complexes remain under assembly.
+
+The necessary finite-sum import collision was repaired only by uniquely naming three local instance aliases; the old exact source and prior receipts were preserved.
