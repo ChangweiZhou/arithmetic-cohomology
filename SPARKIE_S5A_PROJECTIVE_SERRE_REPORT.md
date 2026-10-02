@@ -13,7 +13,7 @@ Mathlib pin unchanged: 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
 - The normalized trace agrees exactly with the accepted actual top Cech-class map.
 - Positive-dimensional normalized base-linear trace, explicitly extracting the coefficient indexed by the all-zero complementary index (Laurent exponents all -1).
 - The normalized generator maps to one. The trace is a linear equivalence and is uniquely determined by that normalization.
-- N=0: all integer twists have the actual one-coordinate Laurent coefficient equivalence, including negative twists, and trace extracts X0^-1.
+- N=0: all integer twists have the actual one-coordinate Laurent coefficient equivalence, including negative twists; trace extracts X0^-1, and the resulting perfect pairing equals genuine multiplication followed by that trace.
 - Explicit complementary monomial-index duality and identity matrix on coordinate modules; the actual cup/trace pairing is now proved to have this same identity matrix.
 - Actual global sections induce O-linear multiplication sheaf morphisms and canonical-base-linear maps on every cohomological degree.
 - Genuine twist multiplication agrees with homogeneous localization multiplication and explicit Laurent convolution (not pointwise multiplication on coefficient Finsupp).
@@ -22,12 +22,15 @@ Mathlib pin unchanged: 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
 - The genuine H0-by-Hq cup product is base-linear in both inputs.
 - The ACTUAL cup/trace pairing has identity matrix in the H0 monomial and complementary top-Laurent bases, for every N>0 and nonnegative twist.
 
+- The perfect base-linear Serre equivalence for nonnegative twists is constructed from those explicit bases, and its underlying map equals the actual cup/trace pairing (`serreDualityPN_induced`).
+- The degree-zero cup product agrees with genuine multiplication of actual global sections.
+
 Focused receipts are in verification/focused-runs/receipts. Source/import unchanged guards and exact emitted-artifact hashes accompany each successful receipt. No final build or final endpoint audit has yet been run for this round.
 
 ## Statement corrections
 See docs/S5A_STATEMENT_AUDIT.md. Natural `N-q` requires q≤N. Arbitrary finite-complex cohomology need not be projective over a general base; SD3 therefore requires a derived formulation, not a false ordinary-Hom perfectness claim. These issues were communicated before implementing the affected endpoints.
 
 ## Work remaining
-Packaging the actual identity-matrix theorem as the perfect linear equivalence; zero-dimensional actual cup/trace duality; precise P1 residue comparison; coefficient naturality without bases of nonfree modules; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
+All-degree packaging in the honest range q≤N; precise P1 residue comparison; coefficient naturality without bases of nonfree modules; derived finite-complex duality and signed chain adjointness; mandatory regressions; final build, fresh source and endpoint audits, and final hashes.
 
 The coordinate-duality module is deliberately named as such until actual multiplication comparison is checked. Equal ranks or arbitrary coordinate isomorphisms are not reported as canonical Serre duality.
