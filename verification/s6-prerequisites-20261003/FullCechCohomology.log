@@ -1,0 +1,15 @@
+RequestProject/SerreLambda/FullCechCohomology.lean:42:47: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [HomologicalComplex.sc', sheafCechComplex, systemCechComplex, fullCechShortComplex,
+  ̲  ̲ ̲ ̲C̵o̵c̵h̵a̵i̵n̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵a̵s̵s̵o̵c̵]̵C̲o̲c̲h̲a̲i̲n̲C̲o̲m̲p̲l̲e̲x̲.̲o̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/FullCechCohomology.lean:106:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.fullCechSectionCocycle_bijective`:
+  [EnoughInjectives (Sh X)]
+  [HasExt (Sh X)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [EnoughInjectives (Sh X)] [HasExt (Sh X)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

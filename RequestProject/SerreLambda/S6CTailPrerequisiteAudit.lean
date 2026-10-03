@@ -1,0 +1,9 @@
+import RequestProject.SerreLambda.CoefficientDeterminantDuality
+import RequestProject.SerreLambda.FiniteSyzygyProjectivity
+import RequestProject.SerreLambda.AffineLineProjective
+#print axioms ArithCoh.SerreLambda.coefficientCohomologyFinite
+#print axioms ArithCoh.SerreLambda.coefficientCohomologyProjective
+#print axioms ArithCoh.SerreLambda.modDet_serreCoefficient
+#print axioms ArithCoh.SerreLambda.finiteSyzygy_projective
+#print axioms ArithCoh.SerreLambda.flat_sections_of_lineBundleAtlas
+#print axioms ArithCoh.SerreLambda.projective_sections_of_lineBundleAtlas

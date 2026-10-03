@@ -1,0 +1,28 @@
+import RequestProject.SerreLambda.NormalDeterminantComparison
+
+/-! Focused audit of the actual dual-conormal comparison only.
+This is not an audit of RI, sheaf Ext, or SERRE-lambda. -/
+
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_normalizedDualGenerator
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_apply
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_ιMulti
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_ιMulti_self
+#print axioms ArithCoh.SerreLambda.determinantFrame_symm_one
+#print axioms ArithCoh.SerreLambda.dualDeterminant_ext
+#print axioms ArithCoh.SerreLambda.eq_normalizedDualGenerator_iff
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_change_basis
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_change_basis
+#print axioms ArithCoh.SerreLambda.dual_eq_coordinate_smul_generator
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_comp_exteriorPower
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_comp_exteriorPower
+#print axioms ArithCoh.SerreLambda.equationDualGenerator
+#print axioms ArithCoh.SerreLambda.equationDualGenerator_normalization
+#print axioms ArithCoh.SerreLambda.eq_equationDualGenerator_iff
+#print axioms ArithCoh.SerreLambda.conormalDualExteriorFrame_transition
+#print axioms ArithCoh.SerreLambda.conormalDualExteriorFrame_cocycle
+#print axioms ArithCoh.SerreLambda.conormalDualGenerator_transition
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_coordinates
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_generator
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_independent

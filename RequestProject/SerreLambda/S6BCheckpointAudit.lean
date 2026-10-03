@@ -1,0 +1,107 @@
+import RequestProject.SerreLambda.NormalDeterminantComparison
+import RequestProject.SerreLambda.RegularSequenceProjectiveCoefficients
+import RequestProject.SerreLambda.RegularSequenceTopHom
+import RequestProject.SerreLambda.RegularSequenceExt
+
+/-! Exact checked-prerequisite checkpoint audit.
+The lower-Hom draft, top-Ext quotient draft, line-inverse draft, geometric trace
+and derived Serre endpoint are outside this checkpoint. -/
+
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_normalizedDualGenerator
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_apply
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_ιMulti
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_ιMulti_self
+#print axioms ArithCoh.SerreLambda.determinantFrame_symm_one
+#print axioms ArithCoh.SerreLambda.dualDeterminant_ext
+#print axioms ArithCoh.SerreLambda.eq_normalizedDualGenerator_iff
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_change_basis
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_change_basis
+#print axioms ArithCoh.SerreLambda.dual_eq_coordinate_smul_generator
+#print axioms ArithCoh.SerreLambda.normalizedDualGenerator_comp_exteriorPower
+#print axioms ArithCoh.SerreLambda.dualDeterminantFrame_comp_exteriorPower
+#print axioms ArithCoh.SerreLambda.equationDualGenerator
+#print axioms ArithCoh.SerreLambda.equationDualGenerator_normalization
+#print axioms ArithCoh.SerreLambda.eq_equationDualGenerator_iff
+#print axioms ArithCoh.SerreLambda.conormalDualExteriorFrame_transition
+#print axioms ArithCoh.SerreLambda.conormalDualExteriorFrame_cocycle
+#print axioms ArithCoh.SerreLambda.conormalDualGenerator_transition
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_coordinates
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_generator
+#print axioms ArithCoh.SerreLambda.normalDeterminantSectionEquiv_independent
+#print axioms ArithCoh.SerreLambda.EquationTerm
+#print axioms ArithCoh.SerreLambda.equationTermAddCommGroup
+#print axioms ArithCoh.SerreLambda.equationTermModule
+#print axioms ArithCoh.SerreLambda.equationTermFree
+#print axioms ArithCoh.SerreLambda.equationTermFinite
+#print axioms ArithCoh.SerreLambda.equationTerm_subsingleton
+#print axioms ArithCoh.SerreLambda.equationDifferential
+#print axioms ArithCoh.SerreLambda.equationDifferential_zero
+#print axioms ArithCoh.SerreLambda.equationDifferential_succ_zero
+#print axioms ArithCoh.SerreLambda.equationDifferential_succ_succ
+#print axioms ArithCoh.SerreLambda.equationDifferential_squared
+#print axioms ArithCoh.SerreLambda.equationZeroEquiv
+#print axioms ArithCoh.SerreLambda.equationBoundary
+#print axioms ArithCoh.SerreLambda.equationBoundary_succ
+#print axioms ArithCoh.SerreLambda.equationBoundary_mem_iff
+#print axioms ArithCoh.SerreLambda.equationBoundary_range
+#print axioms ArithCoh.SerreLambda.equationBoundary_differential
+#print axioms ArithCoh.SerreLambda.equationDifferential_exact
+#print axioms ArithCoh.SerreLambda.equationAugmentation
+#print axioms ArithCoh.SerreLambda.equationAugmentation_surjective
+#print axioms ArithCoh.SerreLambda.equationAugmentation_exact
+#print axioms ArithCoh.SerreLambda.weaklyRegular_equationDifferential_exact
+#print axioms ArithCoh.SerreLambda.EquationImage
+#print axioms ArithCoh.SerreLambda.equationImageRow
+#print axioms ArithCoh.SerreLambda.equationImageRow_shortExact
+#print axioms ArithCoh.SerreLambda.equationImage_top_subsingleton
+#print axioms ArithCoh.SerreLambda.equationImage_hasProjectiveDimensionLT
+#print axioms ArithCoh.SerreLambda.equationQuotientRow
+#print axioms ArithCoh.SerreLambda.equationQuotientRow_shortExact
+#print axioms ArithCoh.SerreLambda.equationQuotient_hasProjectiveDimensionLE
+#print axioms ArithCoh.SerreLambda.weaklyRegular_quotient_hasProjectiveDimensionLE
+#print axioms ArithCoh.SerreLambda.finitePower_hasProjectiveDimensionLT
+#print axioms ArithCoh.SerreLambda.finiteProjective_restrictScalars_retract
+#print axioms ArithCoh.SerreLambda.finiteProjective_restrictScalars_hasProjectiveDimensionLT
+#print axioms ArithCoh.SerreLambda.weaklyRegular_coefficient_hasProjectiveDimensionLE
+#print axioms ArithCoh.SerreLambda.EquationHomTerm
+#print axioms ArithCoh.SerreLambda.equationHomDifferential
+#print axioms ArithCoh.SerreLambda.equationHomDifferential_apply
+#print axioms ArithCoh.SerreLambda.equationHomDifferential_squared
+#print axioms ArithCoh.SerreLambda.equationHomDifferential_succ_zero
+#print axioms ArithCoh.SerreLambda.equationHomDifferential_succ_succ
+#print axioms ArithCoh.SerreLambda.equationHomTerm_subsingleton
+#print axioms ArithCoh.SerreLambda.equationTopEquiv
+#print axioms ArithCoh.SerreLambda.equationTopGenerator
+#print axioms ArithCoh.SerreLambda.equationTopEquiv_generator
+#print axioms ArithCoh.SerreLambda.equationTopGenerator_succ
+#print axioms ArithCoh.SerreLambda.equationTopHomEquiv
+#print axioms ArithCoh.SerreLambda.equationTopHomEquiv_apply
+#print axioms ArithCoh.SerreLambda.equationHomDifferential_top
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary_apply
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary_one
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary_succ
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary_mem_iff
+#print axioms ArithCoh.SerreLambda.equationTopCoboundary_range
+#print axioms ArithCoh.SerreLambda.EquationTopHomQuotient
+#print axioms ArithCoh.SerreLambda.equationTopHomQuotientEquiv
+#print axioms ArithCoh.SerreLambda.equationTopHomQuotientEquiv_mk
+#print axioms ArithCoh.SerreLambda.equationDifferential_top_injective
+#print axioms ArithCoh.SerreLambda.equationTopImageEquiv
+#print axioms ArithCoh.SerreLambda.equationSyzygy
+#print axioms ArithCoh.SerreLambda.equationResolutionProjection
+#print axioms ArithCoh.SerreLambda.equationResolutionInclusion
+#print axioms ArithCoh.SerreLambda.equationResolutionInclusion_projection
+#print axioms ArithCoh.SerreLambda.equationResolutionRow
+#print axioms ArithCoh.SerreLambda.equationResolutionRow_shortExact
+#print axioms ArithCoh.SerreLambda.equationExtension
+#print axioms ArithCoh.SerreLambda.equationExtensionMap
+#print axioms ArithCoh.SerreLambda.equationExtensionMap_apply
+#print axioms ArithCoh.SerreLambda.equationTerm_ext_eq_zero
+#print axioms ArithCoh.SerreLambda.equationRow_ext_shift_bijective
+#print axioms ArithCoh.SerreLambda.equationExtension_comp_bijective
+#print axioms ArithCoh.SerreLambda.equationExtensionMap_succ
+#print axioms ArithCoh.SerreLambda.equationExtensionMap_surjective
+#print axioms ArithCoh.SerreLambda.equationExtensionMap_eq_zero_iff

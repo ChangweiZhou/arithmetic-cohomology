@@ -1,0 +1,38 @@
+import RequestProject.SerreLambda.TwoAffineAmplitude
+import RequestProject.SerreLambda.ArithmeticAmplitudeRegression
+import RequestProject.SerreLambda.FullCechFlatness
+import RequestProject.SerreLambda.FlatReductionExactness
+import RequestProject.SerreLambda.FullCechCohomology
+import RequestProject.SerreLambda.CurveClosedComplement
+import RequestProject.SerreLambda.HomogeneousAvoidance
+
+/-! Named endpoint audit for checked S6A prerequisites only.
+General arithmetic amplitude, fibre base-change, and the actual derived S4
+model comparison are still open. No unchecked downstream draft is imported. -/
+
+#print axioms ArithCoh.SerreLambda.Hsucc_union_subsingleton
+#print axioms ArithCoh.SerreLambda.twoAffine_Hq_subsingleton
+#print axioms ArithCoh.SerreLambda.twoAffineCover_Hq_subsingleton
+#print axioms ArithCoh.SerreLambda.twoAffineCover_HR_subsingleton
+#print axioms ArithCoh.SerreLambda.arithmetic_dimensionOne_Hq_subsingleton
+#print axioms ArithCoh.SerreLambda.omegaAdj_dimensionOne_Hq_subsingleton
+#print axioms ArithCoh.SerreLambda.omegaAdj_tensor_dimensionOne_Hq_subsingleton
+#print axioms ArithCoh.SerreLambda.sectionFrameLinearEquiv
+#print axioms ArithCoh.SerreLambda.sectionModule_flat
+#print axioms ArithCoh.SerreLambda.affineCover_intersection_isAffine
+#print axioms ArithCoh.SerreLambda.fullAtlasCechComplex
+#print axioms ArithCoh.SerreLambda.fullAtlasCechComplex_term_flat
+#print axioms ArithCoh.SerreLambda.fullCechPositiveHomologyQuotient
+#print axioms ArithCoh.SerreLambda.fullCechPositiveHomologyEquiv
+#print axioms ArithCoh.SerreLambda.fullCechSectionCocycle_bijective
+#print axioms ArithCoh.SerreLambda.fullCechZeroHomologyEquiv
+#print axioms ArithCoh.SerreLambda.cycle_lift_of_reduction_exact
+#print axioms ArithCoh.SerreLambda.homology_smul_surjective_of_reduction_exact
+#print axioms ArithCoh.SerreLambda.finite_subsingleton_of_smul_surjective
+#print axioms ArithCoh.SerreLambda.exact_of_reduction_exact
+#print axioms ArithCoh.SerreLambda.no_three_irreducibleClosed_chain
+#print axioms ArithCoh.SerreLambda.finite_closed_of_avoids_generics
+#print axioms ArithCoh.SerreLambda.finite_compl_of_contains_generics
+#print axioms ArithCoh.SerreLambda.finite_homogeneous_prime_avoidance
+#print axioms ArithCoh.SerreLambda.finite_subset_Proj_basicAffine
+#print axioms ArithCoh.SerreLambda.finite_set_subset_Proj_basicAffine

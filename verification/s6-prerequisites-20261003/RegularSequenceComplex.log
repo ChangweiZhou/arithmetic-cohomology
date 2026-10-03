@@ -1,0 +1,13 @@
+RequestProject/SerreLambda/RegularSequenceComplex.lean:70:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.equationTerm_subsingleton`:
+  [CommRing B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/SerreLambda/RegularSequenceComplex.lean:119:43: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [ih, map_add, map_smul,̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
