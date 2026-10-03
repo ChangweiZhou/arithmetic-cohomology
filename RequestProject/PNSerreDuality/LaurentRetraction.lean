@@ -412,4 +412,266 @@ def harmonicIncl (n : ℤ) : (harmonicCx R N n).complex ⟶ (laurentCx R N n).co
   GradedCx.hom (harmonicCx R N n) (laurentCx R N n) (fun _ => LinearMap.id)
     (fun k _ hc => harmonicTerm_le_laurentTerm n k hc) (fun _ _ _ => rfl)
 
+/-! ### The projection onto the harmonic subcomplex -/
+
+variable (R N) in
+/-- The all-negative part of a Laurent sum, as a linear map. -/
+def negPartLin : L (Fin (N + 1)) R →ₗ[R] L (Fin (N + 1)) R where
+  toFun := negPart
+  map_add' p q := by
+    ext a
+    simp only [negPart_apply, Finsupp.add_apply]
+    split_ifs <;> simp
+  map_smul' r p := by
+    ext a
+    simp only [negPart_apply, Finsupp.smul_apply, RingHom.id_apply]
+    split_ifs <;> simp
+
+variable (R N) in
+/-- Degree-`0` projection: the constant cochain of the global section `(h c)_∅`. -/
+def proj0 : (constSys (Fin (N + 1)) R).Cochain →ₗ[R] (constSys (Fin (N + 1)) R).Cochain :=
+  (constCLin R N).comp
+    ((LinearMap.proj (R := R) (φ := (constSys (Fin (N + 1)) R).M) ∅).comp (homotopyLin R N))
+
+variable (R N) in
+/-- Degree-`N` projection: the all-negative part of the top component. -/
+def projN : (constSys (Fin (N + 1)) R).Cochain →ₗ[R] (constSys (Fin (N + 1)) R).Cochain :=
+  (topCLin R N).comp
+    ((negPartLin R N).comp (LinearMap.proj (R := R) (φ := (constSys (Fin (N + 1)) R).M) univ))
+
+@[simp] lemma proj0_apply (c : (constSys (Fin (N + 1)) R).Cochain) :
+    proj0 R N c = constC (homotopy c ∅) := rfl
+
+@[simp] lemma projN_apply (c : (constSys (Fin (N + 1)) R).Cochain) :
+    projN R N c = topC (negPart (c univ)) := rfl
+
+variable (R N) in
+/-- The degree-wise projection. -/
+def projFun (k : ℤ) : (constSys (Fin (N + 1)) R).Cochain →ₗ[R] (constSys (Fin (N + 1)) R).Cochain :=
+  if k = 0 then proj0 R N else if k = (N : ℤ) then projN R N else 0
+
+variable (R N) in
+/-- The degree-wise homotopy (switched off in degrees `≤ 0`). -/
+def hFun (k : ℤ) : (constSys (Fin (N + 1)) R).Cochain →ₗ[R] (constSys (Fin (N + 1)) R).Cochain :=
+  if 1 ≤ k then homotopyLin R N else 0
+
+lemma proj0_mem {n : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain} (hc : AdmC n c) :
+    proj0 R N c ∈ H0sub R N n := by
+  rw [proj0_apply]
+  refine constC_mem_H0sub fun a ha => ?_
+  obtain ⟨hs, hsub⟩ := homotopy_adm hc ∅ a ha
+  refine mem_polyFin.2 ⟨fun i => ?_, hs⟩
+  by_contra hlt
+  exact notMem_empty i (hsub (mem_neg.2 (not_le.1 hlt)))
+
+lemma projN_mem {n : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain} (hc : AdmC n c) :
+    projN R N c ∈ HNsub R N n := by
+  rw [projN_apply]
+  refine topC_mem_HNsub fun a ha => ?_
+  rw [Finsupp.mem_support_iff, negPart_apply] at ha
+  split_ifs at ha with hneg
+  · have hs := (hc univ a (Finsupp.mem_support_iff.2 ha)).1
+    refine mem_negFin.2 ⟨fun i => ?_, hs⟩
+    exact mem_neg.1 (hneg ▸ mem_univ i)
+  · exact absurd rfl ha
+
+lemma projFun_mem {n k : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain}
+    (hc : c ∈ laurentTerm R N n k) : projFun R N k c ∈ harmonicTerm R N n k := by
+  unfold projFun harmonicTerm
+  split_ifs
+  · exact proj0_mem hc.1
+  · exact projN_mem hc.1
+  · exact zero_mem _
+
+/-- The top component of a coboundary has no all-negative part. -/
+lemma negPart_d_univ {n : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain} (hc : AdmC n c) :
+    negPart ((constSys (Fin (N + 1)) R).d c univ) = 0 := by
+  ext a
+  rw [negPart_apply, Finsupp.zero_apply]
+  split_ifs with hneg
+  · rw [d_coeff]
+    refine sum_eq_zero fun i _ => ?_
+    rw [coeff_eq_zero_of_neg hc (fun h => notMem_erase i univ (by rw [h]; exact mem_univ i))
+      ((neg_eq_univ_iff a).1 hneg), smul_zero]
+  · rfl
+
+lemma projFun_d {n k : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain}
+    (hc : c ∈ laurentTerm R N n k) :
+    projFun R N (k + 1) ((constSys (Fin (N + 1)) R).d c) =
+      (constSys (Fin (N + 1)) R).d (projFun R N k c) := by
+  rw [LinearMap.mem_ker.1 (harmonicTerm_le_ker n k (projFun_mem hc))]
+  unfold projFun
+  split_ifs with h0 hN'
+  · rw [eq_zero_of_mem_laurentTerm_neg hc (by omega), map_zero, map_zero]
+  · rw [projN_apply, negPart_d_univ hc.1]
+    exact (topCLin R N).map_zero
+  · rfl
+
+lemma hFun_mem {n k : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain}
+    (hc : c ∈ laurentTerm R N n k) : hFun R N k c ∈ laurentTerm R N n (k - 1) := by
+  unfold hFun
+  split_ifs with hk
+  · refine ⟨homotopy_adm hc.1, fun I hI => ?_⟩
+    have hconc : (constSys (Fin (N + 1)) R).Conc (k.toNat + 1) c := fun I hI' =>
+      hc.2 I fun h => hI' (by omega)
+    exact homotopy_conc hconc I (fun h => hI ⟨by omega, by omega⟩)
+  · exact zero_mem _
+
+/-- **The retraction identity** `c = h (d c) + d (h c) + π c` on every Laurent term. -/
+theorem retraction_identity (hN : 0 < N) {n k : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain}
+    (hc : c ∈ laurentTerm R N n k) :
+    c = hFun R N (k + 1) ((constSys (Fin (N + 1)) R).d c) +
+      (constSys (Fin (N + 1)) R).d (hFun R N k c) + projFun R N k c := by
+  by_cases hk0 : k < 0
+  · rw [eq_zero_of_mem_laurentTerm_neg hc hk0]
+    simp
+  by_cases hkN : (N : ℤ) < k
+  · rw [eq_zero_of_mem_laurentTerm_gt hc hkN]
+    simp
+  push_neg at hk0 hkN
+  have hcard : ∀ I : Finset (Fin (N + 1)), (I.card : ℤ) ≠ k + 1 → c I = 0 :=
+    fun I hI => hc.2 I fun h => hI h.2
+  have hcuniv : k ≠ N → c univ = 0 := fun h => hcard univ (by
+    rw [card_univ, Fintype.card_fin]; push_cast; omega)
+  funext J
+  ext a
+  simp only [Pi.add_apply, Finsupp.add_apply]
+  rcases eq_or_lt_of_le hk0 with h0 | h0
+  · -- degree zero
+    subst h0
+    have hh1 : hFun R N (0 + 1) = homotopyLin R N := if_pos (by omega)
+    have hh0 : hFun R N 0 = 0 := if_neg (by omega)
+    have hp : projFun R N 0 = proj0 R N := if_pos rfl
+    rw [hh1, hh0, hp, LinearMap.zero_apply, map_zero, homotopyLin_apply, proj0_apply]
+    have hconc : (constSys (Fin (N + 1)) R).Conc (0 + 1) c := fun I hI =>
+      hcard I (by omega)
+    have hb : ∀ I : Finset (Fin (N + 1)), I ≠ ∅ → homotopy c I = 0 := fun I hI =>
+      homotopy_conc hconc I (fun h => hI (card_eq_zero.1 h))
+    by_cases ha : (pos a).Nonempty
+    · have key := d_homotopy_add c J a ha
+      rw [d_of_conc_empty hb] at key
+      simp only [Pi.zero_apply, Finsupp.zero_apply]
+      rw [← key]
+      ring
+    · have hJ : c J a = 0 := by
+        by_cases hJu : J = univ
+        · subst hJu
+          rw [hcuniv (by omega)]
+          rfl
+        · exact coeff_eq_zero_of_neg hc.1 hJu ha
+      simp only [Pi.zero_apply, Finsupp.zero_apply, homotopy_coeff_of_neg _ _ a ha, hJ]
+      simp only [constC]
+      split_ifs
+      · rw [homotopy_coeff_of_neg _ _ a ha]
+        ring
+      · simp
+  · -- positive degree
+    have hh1 : hFun R N (k + 1) = homotopyLin R N := if_pos (by omega)
+    have hh0 : hFun R N k = homotopyLin R N := if_pos (by omega)
+    rw [hh1, hh0, homotopyLin_apply, homotopyLin_apply]
+    by_cases hkN' : k = N
+    · have hp : projFun R N k = projN R N := by
+        unfold projFun; rw [if_neg (by omega), if_pos hkN']
+      rw [hp, projN_apply]
+      have hdc : (constSys (Fin (N + 1)) R).d c = 0 :=
+        eq_zero_of_mem_laurentTerm_gt (laurentTerm_d hc) (by omega)
+      by_cases ha : (pos a).Nonempty
+      · have key := d_homotopy_add c J a ha
+        have hneg : negPart (c univ) a = 0 := by
+          rw [negPart_apply, if_neg (fun h => ((neg_eq_univ_iff a).1 h) ha)]
+        have htop : topC (negPart (c univ)) J a = 0 := by
+          simp only [topC]
+          split_ifs
+          · exact hneg
+          · rfl
+        rw [htop, ← key]
+        ring
+      · rw [homotopy_coeff_of_neg _ _ a ha, d_homotopy_coeff_of_neg c J a ha]
+        simp only [topC]
+        split_ifs with hJ
+        · subst hJ
+          rw [negPart_apply, if_pos ((neg_eq_univ_iff a).2 ha)]
+          ring
+        · rw [coeff_eq_zero_of_neg hc.1 hJ ha]
+          simp
+    · have hp : projFun R N k = 0 := by
+        unfold projFun; rw [if_neg (by omega), if_neg hkN']
+      rw [hp, LinearMap.zero_apply]
+      by_cases ha : (pos a).Nonempty
+      · have key := d_homotopy_add c J a ha
+        simp only [Pi.zero_apply, Finsupp.zero_apply]
+        rw [← key]
+        ring
+      · rw [homotopy_coeff_of_neg _ _ a ha, d_homotopy_coeff_of_neg c J a ha]
+        have hJ : c J a = 0 := by
+          by_cases hJu : J = univ
+          · subst hJu
+            rw [hcuniv hkN']
+            rfl
+          · exact coeff_eq_zero_of_neg hc.1 hJu ha
+        rw [hJ]
+        simp
+
+variable (R N) in
+/-- The projection onto the harmonic subcomplex, as an actual chain map. -/
+def harmonicProj (n : ℤ) : (laurentCx R N n).complex ⟶ (harmonicCx R N n).complex :=
+  GradedCx.hom (laurentCx R N n) (harmonicCx R N n) (projFun R N)
+    (fun _ _ hc => projFun_mem hc) (fun _ _ hc => projFun_d hc)
+
+/-- On a global-section cochain the degree-`0` projection is the identity. -/
+lemma homotopy_constC_empty {p : L (Fin (N + 1)) R}
+    (hp : ∀ a ∈ p.support, (pos a).Nonempty) : homotopy (constC p) ∅ = p := by
+  ext a
+  rw [homotopy_apply, hCoeff]
+  split_ifs with ha
+  · simp only [System.cone, notMem_empty, if_false, sgn_empty, one_smul]
+    change constC p {(pos a).min' ha} a = p a
+    rw [constC_singleton]
+  · by_contra hne
+    exact ha (hp a (Finsupp.mem_support_iff.2 (Ne.symm hne)))
+
+lemma projFun_harmonic {n k : ℤ} {c : (constSys (Fin (N + 1)) R).Cochain}
+    (hc : c ∈ harmonicTerm R N n k) : projFun R N k c = c := by
+  unfold projFun
+  unfold harmonicTerm at hc
+  split_ifs at hc ⊢ with h0 hN'
+  · refine (LinearMap.eqOn_span' (f := proj0 R N) (g := LinearMap.id) ?_) hc
+    rintro _ ⟨β, rfl⟩
+    beta_reduce
+    rw [proj0_apply, LinearMap.id_apply, homotopy_constC_empty]
+    intro a ha
+    have ha := mem_singleton.1 (Finsupp.support_single_subset ha)
+    subst ha
+    exact ⟨0, (mem_filter.2 ⟨mem_univ _, (mem_polyFin.1 β.2).1 0⟩)⟩
+  · refine (LinearMap.eqOn_span' (f := projN R N) (g := LinearMap.id) ?_) hc
+    rintro _ ⟨α, rfl⟩
+    beta_reduce
+    rw [projN_apply, LinearMap.id_apply, topC_univ]
+    congr 1
+    ext a
+    rw [negPart_apply]
+    split_ifs with hneg
+    · rfl
+    · rw [Finsupp.single_apply, if_neg]
+      rintro rfl
+      apply hneg
+      rw [eq_univ_iff_forall]
+      exact fun i => mem_neg.2 ((mem_negFin.1 α.2).1 i)
+  · rw [Submodule.mem_bot] at hc
+    rw [hc, map_zero]
+
+variable (R N) in
+/-- **The Laurent Čech complex is homotopy equivalent to its harmonic subcomplex.** -/
+def laurentRetraction (hN : 0 < N) (n : ℤ) :
+    HomotopyEquiv (laurentCx R N n).complex (harmonicCx R N n).complex where
+  hom := harmonicProj R N n
+  inv := harmonicIncl R N n
+  homotopyHomInvId :=
+    (GradedCx.homotopy (laurentCx R N n) (L := laurentCx R N n)
+      (φ := 𝟙 _) (ψ := harmonicProj R N n ≫ harmonicIncl R N n) (hFun R N)
+      (fun _ _ hc => hFun_mem hc)
+      (fun _ x => retraction_identity hN x.2)).symm
+  homotopyInvHomId := Homotopy.ofEq (HomologicalComplex.hom_ext _ _ fun _ =>
+    ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext (projFun_harmonic x.2)))
+
 end ArithCoh.PNSerre
