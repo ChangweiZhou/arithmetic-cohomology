@@ -55,4 +55,10 @@ lemma quasiIso_τ₂ (h₁ : QuasiIso φ.τ₁) (h₃ : QuasiIso φ.τ₃) : Qua
   have := epi_homologyMap_τ₂ φ hS₁ hS₂ i inferInstance inferInstance inferInstance
   exact isIso_of_mono_of_epi _
 
+omit hS₁ hS₂ in
+/-- The same, with the short exact sequences given first. -/
+lemma quasiIso_τ₂_of (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂)
+    (h₁ : QuasiIso φ.τ₁) (h₃ : QuasiIso φ.τ₃) : QuasiIso φ.τ₂ :=
+  quasiIso_τ₂ φ hS₁ hS₂ h₁ h₃
+
 end ArithCoh.PNSerre
