@@ -100,4 +100,15 @@ theorem exists_twoTermHom_of_cohomology_equiv
     induction y using Submodule.Quotient.induction_on with | _ y =>
     simp [hu1']
 
+/-- The chain map of `exists_twoTermHom_of_cohomology_equiv` is a quasi-isomorphism. -/
+theorem exists_quasiIso_of_cohomology_equiv
+    (e0 : TwoTermH0 dP ≃ₗ[R] TwoTermH0 dQ) (e1 : TwoTermH1 dP ≃ₗ[R] TwoTermH1 dQ) :
+    ∃ u : TwoTermHom dP dQ, IsQuasiIso u := by
+  obtain ⟨u, hu0, hu1⟩ := exists_twoTermHom_of_cohomology_equiv e0 e1
+  refine ⟨u, ?_, ?_⟩
+  · rw [hu0]
+    exact e0.bijective
+  · rw [hu1]
+    exact e1.bijective
+
 end ArithCoh.DRR

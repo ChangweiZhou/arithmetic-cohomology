@@ -1,4 +1,4 @@
-# S6A: general arithmetic amplitude (AMP1) is closed
+# S6A: general arithmetic amplitude (AMP1) and the full-complex model comparison (AMP2)
 
 Status: **proved in Lean** against the pinned toolchain (Lean 4.28.0, the pinned Mathlib).
 The five new modules were built with `lake build` in the local pinned environment and
@@ -52,8 +52,28 @@ by an actual `TwoTermHom`. This is a purely algebraic bridge from module-level c
 isomorphisms to chain-level quasi-isomorphisms. It does not say that a chain map is canonical:
 only its maps on cohomology are prescribed.
 
+## AMP2: the two-term model computes the whole full Čech complex
+
+`ArithmeticModelComparison.lean` (module-level, after AMP1):
+
+* `fullAtlasTruncation C L 𝔘 = baseCechBoundary … 1`: the alternating two-term truncation
+  `C⁰ → Z¹` of the full atlas Čech complex.
+* `fullAtlasTruncationH0`, `fullAtlasTruncationH1`: `ker` and `coker` of the truncation are
+  canonically `H⁰(X, L)` and `H¹(X, L)` (`HR`), with the existing `𝓞_K`-structures.
+* `fullAtlas_homology_subsingleton`: the full complex has no homology above degree one
+  (AMP1 through the all-degree Čech comparison). So the truncation computes every cohomology
+  group of the full complex.
+* `exists_fullAtlasModel`: finite projective models of the truncation exist (kernel finite
+  and torsion-free by termwise flatness, cokernel finite).
+* `exists_quasiIso_altModel_to_ordModel`: any finite projective model of the alternating
+  truncation maps by an actual `TwoTermHom` quasi-isomorphism to any S4 `OKGeomModel`
+  (ordered complex) of the same atlas, via the Formality lemma.
+
+The formulation is at the level of cohomology and of chain maps between finite projective
+models. No categorical `QuasiIso` statement for `CochainComplex (ModuleCat R) ℕ` is claimed.
+
 ## What this does not do
 
-AMP2 (the S4 two-term model against the full alternating Čech complex), TAIL, the Ext gluing,
-the chosen-embedding derived Serre map and the canonical determinant-line isomorphism remain
-open. Nothing here proves duality; it removes the "amplitude" obstruction only.
+TAIL, the Ext gluing, the chosen-embedding derived Serre map and the canonical
+determinant-line isomorphism remain open. Nothing here proves duality; AMP1/AMP2 remove the
+"amplitude" and "which complex does the S4 model represent" obstructions only.
