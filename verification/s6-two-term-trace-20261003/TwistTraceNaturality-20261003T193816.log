@@ -1,0 +1,70 @@
+RequestProject/PNSerreDuality/TwistTraceNaturality.lean:30:20: error: don't know how to synthesize placeholder for argument `hk`
+context:
+R : Type
+inst✝ : CommRing R
+N : ℕ
+a b d : ℤ
+hd : d + a = b
+s : ↑Γ(PNTwist R N d, ⊤)
+x : ↑Γ(PNTwist R N a, ⊤)
+W : (space R N).Opens
+y : ↑Γ(PNTwist R N (-b - ↑N - 1), W)
+⊢ b + (-b - ↑N - 1) = -(↑N + 1)
+RequestProject/PNSerreDuality/TwistTraceNaturality.lean:26:25: error: don't know how to synthesize placeholder for argument `hk`
+context:
+R : Type
+inst✝ : CommRing R
+N : ℕ
+a b d : ℤ
+hd : d + a = b
+s : ↑Γ(PNTwist R N d, ⊤)
+x : ↑Γ(PNTwist R N a, ⊤)
+W : (space R N).Opens
+y : ↑Γ(PNTwist R N (-b - ↑N - 1), W)
+⊢ a + (-a - ↑N - 1) = -(↑N + 1)
+RequestProject/PNSerreDuality/TwistTraceNaturality.lean:24:38: error: unsolved goals
+case H.hf.h
+R : Type
+inst✝ : CommRing R
+N : ℕ
+a b d : ℤ
+hd : d + a = b
+s : ↑Γ(PNTwist R N d, ⊤)
+x : ↑Γ(PNTwist R N a, ⊤)
+W : (space R N).Opens
+y : ↑Γ(PNTwist R N (-b - ↑N - 1), W)
+⊢ (AddCommGrpCat.Hom.hom (Scheme.Modules.Hom.app (globalSectionMul R N ⋯ s ≫ globalSectionMul R N ⋯ x) W)) y =
+    (AddCommGrpCat.Hom.hom (Scheme.Modules.Hom.app (globalSectionMul R N ⋯ (((PNTwist_mul R N hd ⊤) s) x)) W)) y
+RequestProject/PNSerreDuality/TwistTraceNaturality.lean:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (H0AddEquiv (modAb (PNTwist ?R ?N ?k)) ⊤) ((twistCup0 ?R ?N ?hk 0 ?x) ?y)
+in the target expression
+  (globalSectionMulCohomology R N ⋯
+        ((H0AddEquiv (modAb (PNTwist R N b)) ⊤)
+          ((globalSectionMulCohomology R N hd ((H0AddEquiv (modAb (PNTwist R N d)) ⊤) s) 0) x))
+        N)
+      y =
+    (globalSectionMulCohomology R N ⋯ ((H0AddEquiv (modAb (PNTwist R N a)) ⊤) x) N)
+      ((globalSectionMulCohomology R N ⋯ ((H0AddEquiv (modAb (PNTwist R N d)) ⊤) s) N) y)
+
+case h.e_6.h
+R : Type
+inst✝ : CommRing R
+N : ℕ
+hN : 0 < N
+a b d : ℤ
+hd : d + a = b
+s : HR (pnBase R N) (PNTwist R N d) 0
+x : HR (pnBase R N) (PNTwist R N a) 0
+y : HR (pnBase R N) (PNTwist R N (-b - ↑N - 1)) N
+⊢ (globalSectionMulCohomology R N ⋯
+        ((H0AddEquiv (modAb (PNTwist R N b)) ⊤)
+          ((globalSectionMulCohomology R N hd ((H0AddEquiv (modAb (PNTwist R N d)) ⊤) s) 0) x))
+        N)
+      y =
+    (globalSectionMulCohomology R N ⋯ ((H0AddEquiv (modAb (PNTwist R N a)) ⊤) x) N)
+      ((globalSectionMulCohomology R N ⋯ ((H0AddEquiv (modAb (PNTwist R N d)) ⊤) s) N) y)
+RequestProject/PNSerreDuality/TwistTraceNaturality.lean:73:73: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

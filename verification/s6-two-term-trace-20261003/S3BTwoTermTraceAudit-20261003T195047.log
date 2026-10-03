@@ -1,0 +1,27 @@
+ArithCoh.PNSerre.s3bTwistDifferential (R : Type) [CommRing R] (N : ℕ) [IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [SheafOfModules.IsFinitePresentation F] (j : ℕ) :
+  ArithCoh.TwistGeneration.resolutionTerm R N F (j + 1) ⟶ ArithCoh.TwistGeneration.resolutionTerm R N F j
+ArithCoh.PNSerre.s3bTwoTermCech (R : Type) [CommRing R] (N : ℕ) [IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [SheafOfModules.IsFinitePresentation F] (j : ℕ) :
+  CochainComplex (ModuleCat R) ℤ
+ArithCoh.PNSerre.serrePairingPN_mul_natural (R : Type) [CommRing R] (N : ℕ) (hN : 0 < N) {a b d : ℤ} (hd : d + a = b)
+  (s : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N d) 0)
+  (x : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N a) 0)
+  (y : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N (-b - ↑N - 1)) N) :
+  ((ArithCoh.PNSerre.serrePairingPN R hN b) ((ArithCoh.PNSerre.twistCup0 R N hd 0 s) x)) y =
+    ((ArithCoh.PNSerre.serrePairingPN R hN a) x) ((ArithCoh.PNSerre.twistCup0 R N ⋯ N s) y)
+ArithCoh.PNSerre.p1X0_trace_transpose (R : Type) [CommRing R]
+  (x : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R 1) (ArithCoh.Projective.PNTwist R 1 0) 0)
+  (y : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R 1) (ArithCoh.Projective.PNTwist R 1 (-1 - ↑1 - 1)) 1) :
+  ((ArithCoh.PNSerre.serrePairingPN R ⋯ 1) ((ArithCoh.PNSerre.twistCup0 R 1 ⋯ 0 (ArithCoh.PNSerre.p1X0Class R)) x)) y =
+    ((ArithCoh.PNSerre.serrePairingPN R ⋯ 0) x) ((ArithCoh.PNSerre.twistCup0 R 1 ⋯ 1 (ArithCoh.PNSerre.p1X0Class R)) y)
+'ArithCoh.PNSerre.s3bTwistDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bTwistDifferential_comp_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bTermCech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bTwistCechDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bTwistCechDifferentialZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bTwoTermCech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.globalSectionMul_transpose_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.serrePairingPN_mul_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1X0Class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1X0_trace_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
