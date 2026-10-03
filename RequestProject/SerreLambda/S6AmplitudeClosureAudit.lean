@@ -1,6 +1,7 @@
 import RequestProject.SerreLambda.ArithmeticAmplitude
 import RequestProject.DRR.Formality
 import RequestProject.SerreLambda.ArithmeticModelComparison
+import RequestProject.SerreLambda.DualityInterface
 
 /-! Named endpoint audit for the general arithmetic amplitude theorem (AMP1)
 and the algebraic chain-map lemma that turns module-level cohomology
@@ -31,3 +32,7 @@ itself is not constructed here. -/
 #print axioms ArithCoh.SerreLambda.fullAtlas_homology_subsingleton
 #print axioms ArithCoh.SerreLambda.exists_fullAtlasModel
 #print axioms ArithCoh.SerreLambda.exists_quasiIso_altModel_to_ordModel
+#print axioms ArithCoh.DRR.dualD_ker_equiv
+#print axioms ArithCoh.DRR.exists_duality_qiso_of_cohomology_equivs
+#print axioms ArithCoh.DRR.lambdaClass_eq_of_cohomology_duality_equivs
+#print axioms ArithCoh.SerreLambda.modelLambdaClass_eq_of_duality_data

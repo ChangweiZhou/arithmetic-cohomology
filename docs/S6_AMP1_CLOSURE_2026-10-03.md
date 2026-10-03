@@ -1,8 +1,9 @@
 # S6A: general arithmetic amplitude (AMP1) and the full-complex model comparison (AMP2)
 
 Status: **proved in Lean** against the pinned toolchain (Lean 4.28.0, the pinned Mathlib).
-The five new modules were built with `lake build` in the local pinned environment and
-their eighteen named endpoints were audited: all use only `propext`, `Classical.choice`,
+The new modules (`CechPowerKilling`, `FibrePrincipalCover`, `ArithmeticAmplitude`,
+`ArithmeticModelComparison`, `DualityInterface`, and `DRR/Formality`) were built with `lake build` in the
+local pinned environment and their 28 named endpoints (`S6AmplitudeClosureAudit.lean`) were audited: all use only `propext`, `Classical.choice`,
 `Quot.sound`. No whole-repository build and no GitHub CI run is claimed for this delta.
 
 ## The theorem
