@@ -1,0 +1,25 @@
+import RequestProject.SerreLambda.ArithmeticFullComparison
+
+/-! Named closure audit for the actual strict-AMP2 maps and their AMP1 input. -/
+
+#check @ArithCoh.SerreLambda.arithmetic_HR_subsingleton
+#check @ArithCoh.SerreLambda.fullAtlasTruncationInclusion_quasiIso
+#check @ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag
+
+#print axioms ArithCoh.SerreLambda.arithmetic_HR_subsingleton
+#print axioms ArithCoh.DRR.exists_quasiIso_of_cohomology_equiv
+#print axioms ArithCoh.SerreLambda.fullCechTruncationInclusion
+#print axioms ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_zero
+#print axioms ArithCoh.SerreLambda.fullCechTruncationH1MapData
+#print axioms ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_one
+#print axioms ArithCoh.SerreLambda.fullCechTruncationComplex_exactAt
+#print axioms ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIso
+#print axioms ArithCoh.SerreLambda.twoTermCochainMap_quasiIso
+#print axioms ArithCoh.SerreLambda.fullCechTruncationH0MapData
+#print axioms ArithCoh.SerreLambda.fullCechTruncationH0MapData_hom
+#print axioms ArithCoh.SerreLambda.fullCechTruncationH1MapData_hom
+#print axioms ArithCoh.SerreLambda.fullAtlasTruncationInclusion_quasiIso
+#print axioms ArithCoh.SerreLambda.fullAtlasTruncationInclusion_H0_comparison
+#print axioms ArithCoh.SerreLambda.fullAtlasTruncationInclusion_H1_comparison
+#print axioms ArithCoh.SerreLambda.fullAtlasModelToFull_quasiIso
+#print axioms ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag

@@ -1,0 +1,40 @@
+@ArithCoh.SerreLambda.arithmetic_HR_subsingleton : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (q : ℕ), 2 ≤ q → Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L q)
+@ArithCoh.SerreLambda.fullAtlasTruncationInclusion_quasiIso : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) {L : C.X.Modules} {𝔘 : ArithCoh.Curves.FiniteAffineCover C.X}
+  [inst_2 : LinearOrder 𝔘.ι] [Fintype 𝔘.ι],
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (A : ArithCoh.Curves.LineBundleAtlas L 𝔘), QuasiIso (ArithCoh.SerreLambda.fullAtlasTruncationInclusion C L 𝔘)
+@ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) {L : C.X.Modules} {𝔘 : ArithCoh.Curves.FiniteAffineCover C.X}
+  [inst_2 : LinearOrder 𝔘.ι] [Fintype 𝔘.ι],
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (A : ArithCoh.Curves.LineBundleAtlas L 𝔘) (N : ArithCoh.Curves.OKGeomModel (ArithCoh.Curves.baseHom C.f) L 𝔘),
+      ∃ M u v, QuasiIso u ∧ QuasiIso v
+'ArithCoh.SerreLambda.arithmetic_HR_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.exists_quasiIso_of_cohomology_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationH1MapData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationComplex_exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.twoTermCochainMap_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationH0MapData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationH0MapData_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullCechTruncationH1MapData_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullAtlasTruncationInclusion_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.fullAtlasTruncationInclusion_H0_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.fullAtlasTruncationInclusion_H1_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.fullAtlasModelToFull_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
