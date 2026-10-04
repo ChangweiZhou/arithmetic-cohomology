@@ -1,0 +1,205 @@
+@ArithCoh.SerreLambda.sourceLineCoefficientFrame : {X Y : AlgebraicGeometry.Scheme} →
+  (i : X ⟶ Y) →
+    [AlgebraicGeometry.IsClosedImmersion i] →
+      (L : X.Modules) →
+        {U : X.Opens} →
+          (L.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf) →
+            (V : Y.Opens) →
+              AlgebraicGeometry.IsAffineOpen V →
+                (TopologicalSpace.Opens.map i.base).obj V ≤ U →
+                  (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op V))
+                      ↑(((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L).presheaf.obj (Opposite.op V)) ≅
+                    ModuleCat.of (↑(Y.presheaf.obj (Opposite.op V)))
+                      (↑(Y.presheaf.obj (Opposite.op V)) ⧸
+                        RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+'ArithCoh.SerreLambda.sourceLineCoefficientFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.sourceLineCoefficientFrame_apply : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {U : X.Opens}
+  (t : L.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (hVU : (TopologicalSpace.Opens.map i.base).obj V ≤ U)
+  (s : ↑(((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.sourceLineCoefficientFrame i L t V hV hVU).hom) s =
+    (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i V) ⋯).symm
+      (((ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso t).e ((TopologicalSpace.Opens.map i.base).obj V)
+          hVU)
+        ((ArithCoh.ClosedImmersion.sectionsEquiv i L V) s))
+'ArithCoh.SerreLambda.sourceLineCoefficientFrame_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.sourceLineCoefficientFrame_restrict : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {U : X.Opens}
+  (t : L.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (hVU : (TopologicalSpace.Opens.map i.base).obj V ≤ U) {V' : Y.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
+  (h : V' ≤ V) (s : ↑(((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.sourceLineCoefficientFrame i L t V' hV' ⋯).hom)
+      ((CategoryTheory.ConcreteCategory.hom
+          (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L).presheaf.map (CategoryTheory.homOfLE h).op))
+        s) =
+    (ArithCoh.SerreLambda.immersionQuotientRestriction i h)
+      ((CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.sourceLineCoefficientFrame i L t V hV hVU).hom) s)
+'ArithCoh.SerreLambda.sourceLineCoefficientFrame_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.omegaCoefficientFrame : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (V : (ArithCoh.Projective.space R N).Opens) →
+        (a : Fin (N + 1)) →
+          V ≤ ArithCoh.Projective.stdOpen R N a →
+            (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)) ≅
+              ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V)))
+'ArithCoh.SerreLambda.omegaCoefficientFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.omegaCoefficientFrame_restrict : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  (V : (ArithCoh.Projective.space R N).Opens) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a)
+  {V' : (ArithCoh.Projective.space R N).Opens} (h : V' ≤ V)
+  (s : ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.omegaCoefficientFrame R N V' a ⋯).hom)
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Projective.omegaPN R N).presheaf.map (CategoryTheory.homOfLE h).op))
+        s) =
+    (ArithCoh.Geom.resO h)
+      ((CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.omegaCoefficientFrame R N V a ha).hom) s)
+'ArithCoh.SerreLambda.omegaCoefficientFrame_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.quotientExt_precomp_quotientScalarHom : ∀ {B : Type u_1} [inst : CommRing B] (I : Ideal B)
+  (T : ModuleCat B) (q : ℕ) (a : B ⧸ I) (x : CategoryTheory.Abelian.Ext (ModuleCat.of B (B ⧸ I)) T q),
+  (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.quotientScalarHom I a)).comp x ⋯ = a • x
+'ArithCoh.SerreLambda.quotientExt_precomp_quotientScalarHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.framedExtEquiv : {B : Type u_1} →
+  [inst : CommRing B] →
+    (I : Ideal B) →
+      {M W : ModuleCat B} →
+        (M ≅ ModuleCat.of B (B ⧸ I)) →
+          (W ≅ ModuleCat.of B B) →
+            (q : ℕ) →
+              CategoryTheory.Abelian.Ext M W q ≃ₗ[B]
+                CategoryTheory.Abelian.Ext (ModuleCat.of B (B ⧸ I)) (ModuleCat.of B B) q
+'ArithCoh.SerreLambda.framedExtEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.framedExtEquiv_apply : ∀ {B : Type u_1} [inst : CommRing B] (I : Ideal B) {M W : ModuleCat B}
+  (eM : M ≅ ModuleCat.of B (B ⧸ I)) (eW : W ≅ ModuleCat.of B B) (q : ℕ) (x : CategoryTheory.Abelian.Ext M W q),
+  (ArithCoh.SerreLambda.framedExtEquiv I eM eW q) x =
+    ((CategoryTheory.Abelian.Ext.mk₀ eM.inv).comp x ⋯).comp (CategoryTheory.Abelian.Ext.mk₀ eW.hom) ⋯
+'ArithCoh.SerreLambda.framedExtEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.framedExtEquiv_naturality : ∀ {B : Type u_1} [inst : CommRing B] (I : Ideal B)
+  {M W M' W' : ModuleCat B} (eM : M ≅ ModuleCat.of B (B ⧸ I)) (eM' : M' ≅ ModuleCat.of B (B ⧸ I))
+  (eW : W ≅ ModuleCat.of B B) (eW' : W' ≅ ModuleCat.of B B) (s : M' ⟶ M) (t : W ⟶ W')
+  (s₀ : ModuleCat.of B (B ⧸ I) ⟶ ModuleCat.of B (B ⧸ I)) (t₀ : ModuleCat.of B B ⟶ ModuleCat.of B B),
+  CategoryTheory.CategoryStruct.comp s eM.hom = CategoryTheory.CategoryStruct.comp eM'.hom s₀ →
+    CategoryTheory.CategoryStruct.comp t eW'.hom = CategoryTheory.CategoryStruct.comp eW.hom t₀ →
+      ∀ (q : ℕ) (x : CategoryTheory.Abelian.Ext M W q),
+        (ArithCoh.SerreLambda.framedExtEquiv I eM' eW' q)
+            (((CategoryTheory.Abelian.Ext.mk₀ s).comp x ⋯).comp (CategoryTheory.Abelian.Ext.mk₀ t) ⋯) =
+          ((CategoryTheory.Abelian.Ext.mk₀ s₀).comp ((ArithCoh.SerreLambda.framedExtEquiv I eM eW q) x) ⋯).comp
+            (CategoryTheory.Abelian.Ext.mk₀ t₀) ⋯
+'ArithCoh.SerreLambda.framedExtEquiv_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.framedExtEquiv_frame_change : ∀ {B : Type u_1} [inst : CommRing B] (I : Ideal B)
+  {M W : ModuleCat B} (eM eM' : M ≅ ModuleCat.of B (B ⧸ I)) (eW eW' : W ≅ ModuleCat.of B B) (u : (B ⧸ I)ˣ) (v : B),
+  eM'.hom = CategoryTheory.CategoryStruct.comp eM.hom (ArithCoh.SerreLambda.quotientScalarHom I ↑u) →
+    eW'.hom = CategoryTheory.CategoryStruct.comp eW.hom (v • CategoryTheory.CategoryStruct.id (ModuleCat.of B B)) →
+      ∀ (q : ℕ) (x : CategoryTheory.Abelian.Ext M W q),
+        (ArithCoh.SerreLambda.framedExtEquiv I eM' eW' q) x =
+          ((Ideal.Quotient.mk I) v * ↑u⁻¹) • (ArithCoh.SerreLambda.framedExtEquiv I eM eW q) x
+'ArithCoh.SerreLambda.framedExtEquiv_frame_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.sourceLineTransitionUnit : {X Y : AlgebraicGeometry.Scheme} →
+  (i : X ⟶ Y) →
+    [AlgebraicGeometry.IsClosedImmersion i] →
+      (L : X.Modules) →
+        {U₀ U₁ : X.Opens} →
+          (L.restrict U₀.ι ≅ SheafOfModules.unit (↑U₀).ringCatSheaf) →
+            (L.restrict U₁.ι ≅ SheafOfModules.unit (↑U₁).ringCatSheaf) →
+              (V : Y.Opens) →
+                AlgebraicGeometry.IsAffineOpen V →
+                  (TopologicalSpace.Opens.map i.base).obj V ≤ U₀ →
+                    (TopologicalSpace.Opens.map i.base).obj V ≤ U₁ →
+                      (↑(Y.presheaf.obj (Opposite.op V)) ⧸
+                          RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))ˣ
+'ArithCoh.SerreLambda.sourceLineTransitionUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.sourceLineCoefficientFrame_change : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {U₀ U₁ : X.Opens}
+  (t₀ : L.restrict U₀.ι ≅ SheafOfModules.unit (↑U₀).ringCatSheaf)
+  (t₁ : L.restrict U₁.ι ≅ SheafOfModules.unit (↑U₁).ringCatSheaf) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (h₀ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₀) (h₁ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₁),
+  (ArithCoh.SerreLambda.sourceLineCoefficientFrame i L t₀ V hV h₀).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.sourceLineCoefficientFrame i L t₁ V hV h₁).hom
+      (ArithCoh.SerreLambda.quotientScalarHom (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+        ↑(ArithCoh.SerreLambda.sourceLineTransitionUnit i L t₀ t₁ V hV h₀ h₁))
+'ArithCoh.SerreLambda.sourceLineCoefficientFrame_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.sourceLineTransitionUnit_restrict : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {U₀ U₁ : X.Opens}
+  (t₀ : L.restrict U₀.ι ≅ SheafOfModules.unit (↑U₀).ringCatSheaf)
+  (t₁ : L.restrict U₁.ι ≅ SheafOfModules.unit (↑U₁).ringCatSheaf) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (h₀ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₀) (h₁ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₁)
+  {V' : Y.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V') (h : V' ≤ V),
+  (Units.map ↑(ArithCoh.SerreLambda.immersionQuotientRestriction i h))
+      (ArithCoh.SerreLambda.sourceLineTransitionUnit i L t₀ t₁ V hV h₀ h₁) =
+    ArithCoh.SerreLambda.sourceLineTransitionUnit i L t₀ t₁ V' hV' ⋯ ⋯
+'ArithCoh.SerreLambda.sourceLineTransitionUnit_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.omegaCoefficientFrame_change : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  (V : (ArithCoh.Projective.space R N).Opens) (a b : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a)
+  (hb : V ≤ ArithCoh.Projective.stdOpen R N b),
+  (ArithCoh.SerreLambda.omegaCoefficientFrame R N V a ha).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.omegaCoefficientFrame R N V b hb).hom
+      (ArithCoh.SerreLambda.omegaCoefficientTransition R N V a b ha hb •
+        CategoryTheory.CategoryStruct.id
+          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+            ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))))
+'ArithCoh.SerreLambda.omegaCoefficientFrame_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.framedEquationExtCoordinate_change : ∀ {B : Type} [inst : CommRing B] {n : ℕ} {M W : ModuleCat B}
+  (f g : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f)
+  (hg : ArithCoh.RelativeCanonical.RegularEquationFamily n g) (I : Ideal B)
+  (hfI : ArithCoh.RelativeCanonical.familyIdeal f = I) (hgI : ArithCoh.RelativeCanonical.familyIdeal g = I)
+  (a : Matrix (Fin n) (Fin n) B),
+  (∀ (b : Fin n), g b = ∑ d, a b d * f d) →
+    ∀ (eM eM' : M ≅ ModuleCat.of B (B ⧸ I)) (eW eW' : W ≅ ModuleCat.of B B) (u : (B ⧸ I)ˣ) (v : B),
+      eM'.hom = CategoryTheory.CategoryStruct.comp eM.hom (ArithCoh.SerreLambda.quotientScalarHom I ↑u) →
+        eW'.hom = CategoryTheory.CategoryStruct.comp eW.hom (v • CategoryTheory.CategoryStruct.id (ModuleCat.of B B)) →
+          ∀ (x : CategoryTheory.Abelian.Ext M W n),
+            ArithCoh.SerreLambda.framedEquationExtCoordinate g hg I hgI eM' eW' x =
+              (Ideal.Quotient.mk I) a.det * (Ideal.Quotient.mk I) v * ↑u⁻¹ *
+                ArithCoh.SerreLambda.framedEquationExtCoordinate f hf I hfI eM eW x
+'ArithCoh.SerreLambda.framedEquationExtCoordinate_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasLineTopExtCoordinate_transition : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j k : A.ι) {U₀ U₁ : X.Opens}
+  (t₀ : L.restrict U₀.ι ≅ SheafOfModules.unit (↑U₀).ringCatSheaf)
+  (t₁ : L.restrict U₁.ι ≅ SheafOfModules.unit (↑U₁).ringCatSheaf) {V : (ArithCoh.Projective.space R N).Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k)
+  (h₀ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₀) (h₁ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₁)
+  (a b : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (hb : V ≤ ArithCoh.Projective.stdOpen R N b)
+  (x :
+    CategoryTheory.Abelian.Ext
+      (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L).presheaf.obj (Opposite.op V)))
+      (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+        ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+      c),
+  ArithCoh.SerreLambda.atlasLineTopExtCoordinate i L A j t₀ hV hj h₀ a ha x =
+    (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+            (ArithCoh.SerreLambda.atlasEquationMatrix A j k hV hj hk).det *
+          (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+            (ArithCoh.SerreLambda.omegaCoefficientTransition R N V a b ha hb) *
+        ↑(ArithCoh.SerreLambda.sourceLineTransitionUnit i L t₀ t₁ V hV h₀ h₁)⁻¹ *
+      ArithCoh.SerreLambda.atlasLineTopExtCoordinate i L A k t₁ hV hk h₁ b hb x
+'ArithCoh.SerreLambda.atlasLineTopExtCoordinate_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate_transition : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules) {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) [inst_2 : IsNoetherianRing R]
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] (j k : A.ι)
+  {U₀ U₁ : X.Opens} (t₀ : L.restrict U₀.ι ≅ SheafOfModules.unit (↑U₀).ringCatSheaf)
+  (t₁ : L.restrict U₁.ι ≅ SheafOfModules.unit (↑U₁).ringCatSheaf) {V : (ArithCoh.Projective.space R N).Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k)
+  (h₀ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₀) (h₁ : (TopologicalSpace.Opens.map i.base).obj V ≤ U₁)
+  (r : Fin (N + 1)) (hr : V ≤ ArithCoh.Projective.stdOpen R N r) (a b : Fin (N + 1))
+  (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (hb : V ≤ ArithCoh.Projective.stdOpen R N b)
+  (z :
+    ↑(HomologicalComplex.homology
+        (ArithCoh.PNSerre.s3bAffineHomRow R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) V) c)),
+  ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate i L A j t₀ hV hj h₀ r hr a ha z =
+    (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+            (ArithCoh.SerreLambda.atlasEquationMatrix A j k hV hj hk).det *
+          (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+            (ArithCoh.SerreLambda.omegaCoefficientTransition R N V a b ha hb) *
+        ↑(ArithCoh.SerreLambda.sourceLineTransitionUnit i L t₀ t₁ V hV h₀ h₁)⁻¹ *
+      ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate i L A k t₁ hV hk h₁ r hr b hb z
+'ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

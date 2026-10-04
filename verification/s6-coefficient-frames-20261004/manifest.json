@@ -1,0 +1,187 @@
+{
+  "status": "focused-passed actual L/omegaPN coefficient frames and equation/frame transition on S3B Ext classes; cross-ring Hom/Ext naturality and global total comparison remain open",
+  "lean": "4.28.0",
+  "sources": [
+    {
+      "module": "RequestProject.SerreLambda.AffineLineCoefficientFrames",
+      "source": "RequestProject/SerreLambda/AffineLineCoefficientFrames.lean",
+      "source_sha256": "22abafa44dbef60c604fa5e86d32425151d2be6ca50cf4efe015b1606e8f77b3",
+      "receipt": "verification/s6-coefficient-frames-20261004/AffineLineCoefficientFrames.json",
+      "completed_at_utc": "2026-10-04T13:37:58.675576+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtFramedCoefficients",
+      "source": "RequestProject/SerreLambda/ExtFramedCoefficients.lean",
+      "source_sha256": "9f844989060b2d8e1787de4fa55fd484895919cfd3bcb85e218fa742582c6fba",
+      "receipt": "verification/s6-coefficient-frames-20261004/ExtFramedCoefficients.json",
+      "completed_at_utc": "2026-10-04T13:39:39.817372+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineLineFrameChanges",
+      "source": "RequestProject/SerreLambda/AffineLineFrameChanges.lean",
+      "source_sha256": "b4cadcdd1626821bb8d04ce4f8c732a9a23aae683ef2901428bfd618e5a21ab0",
+      "receipt": "verification/s6-coefficient-frames-20261004/AffineLineFrameChanges.json",
+      "completed_at_utc": "2026-10-04T13:50:27.792728+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtCoordinates",
+      "source": "RequestProject/SerreLambda/FramedEquationExtCoordinates.lean",
+      "source_sha256": "6f91e7e7a5ce7bd46e02dd33f97d90ffcb7472846123e3344f2698012771f4f1",
+      "receipt": "verification/s6-coefficient-frames-20261004/FramedEquationExtCoordinates.json",
+      "completed_at_utc": "2026-10-04T13:49:26.094384+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BFramedExtCoordinates",
+      "source": "RequestProject/SerreLambda/S3BFramedExtCoordinates.lean",
+      "source_sha256": "58dc4d177e5ba8f435073141749e9d336c8182fdf7e359d210acda7817eff75a",
+      "receipt": "verification/s6-coefficient-frames-20261004/S3BFramedExtCoordinates.json",
+      "completed_at_utc": "2026-10-04T13:56:49.464097+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BFramedExtAudit",
+      "source": "RequestProject/SerreLambda/S3BFramedExtAudit.lean",
+      "source_sha256": "3714ab64b71c4af782800233ae308f77cdfe4e96f53c3278cff0ce77288691cc",
+      "receipt": "verification/s6-coefficient-frames-20261004/S3BFramedExtAudit.json",
+      "completed_at_utc": "2026-10-04T14:02:06.183358+00:00"
+    }
+  ],
+  "named_closures": [
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineCoefficientFrame",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineCoefficientFrame_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineCoefficientFrame_restrict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.omegaCoefficientFrame",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.omegaCoefficientFrame_restrict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.quotientExt_precomp_quotientScalarHom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.framedExtEquiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.framedExtEquiv_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.framedExtEquiv_naturality",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.framedExtEquiv_frame_change",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineTransitionUnit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineCoefficientFrame_change",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.sourceLineTransitionUnit_restrict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.omegaCoefficientFrame_change",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.framedEquationExtCoordinate_change",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.atlasLineTopExtCoordinate_transition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate_transition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "validation_scope": "Direct focused Lean checks with exact recursive source/config hashes and artifacts; no full project build."
+}
