@@ -1,0 +1,30 @@
+import RequestProject.SerreLambda.ArithmeticS3BComparison
+import RequestProject.PNSerreDuality.FiniteModelShiftedDual
+
+/-! The actual common finite model, homotopy triangle, dual and negative-transpose interfaces. -/
+
+#check @ArithCoh.SerreLambda.exists_commonCechFiniteModel
+#check @ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#check @ArithCoh.PNSerre.finiteProjectiveModelComplex_isKProjective
+#check @ArithCoh.PNSerre.exists_finiteProjectiveModel_s3b_comparison
+#check @ArithCoh.SerreLambda.arithmeticCommonModelToCech_quasiIso
+#check @ArithCoh.SerreLambda.arithmeticS3BComparison
+#check @ArithCoh.SerreLambda.arithmeticS3BComparison_homotopy
+#check @ArithCoh.SerreLambda.arithmeticS3BComparison_quasiIso
+#check @ArithCoh.SerreLambda.arithmeticS3BComparison_dual_quasiIso
+#check @ArithCoh.SerreLambda.arithmeticS3BFiniteTrace_quasiIso
+#check @ArithCoh.SerreLambda.lciArithmeticS3BFiniteTrace_quasiIso
+#check @ArithCoh.PNSerre.finiteModelShiftedDual_d_eq_dualD
+
+#print axioms ArithCoh.SerreLambda.exists_commonCechFiniteModel
+#print axioms ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#print axioms ArithCoh.PNSerre.finiteProjectiveModelComplex_isKProjective
+#print axioms ArithCoh.PNSerre.exists_finiteProjectiveModel_s3b_comparison
+#print axioms ArithCoh.SerreLambda.arithmeticCommonModelToCech_quasiIso
+#print axioms ArithCoh.SerreLambda.arithmeticS3BComparison
+#print axioms ArithCoh.SerreLambda.arithmeticS3BComparison_homotopy
+#print axioms ArithCoh.SerreLambda.arithmeticS3BComparison_quasiIso
+#print axioms ArithCoh.SerreLambda.arithmeticS3BComparison_dual_quasiIso
+#print axioms ArithCoh.SerreLambda.arithmeticS3BFiniteTrace_quasiIso
+#print axioms ArithCoh.SerreLambda.lciArithmeticS3BFiniteTrace_quasiIso
+#print axioms ArithCoh.PNSerre.finiteModelShiftedDual_d_eq_dualD

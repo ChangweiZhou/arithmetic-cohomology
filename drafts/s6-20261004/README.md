@@ -1,3 +1,3 @@
-# Unchecked current source drafts
+# Historical source drafts
 
-These exact source snapshots have not been compiled. They are preserved outside the checked RequestProject tree for review. Their imports refer to the intended project module paths; no successful check or completed S6 assertion is claimed. See docs/S6_CURRENT_SITUATION_2026-10-04.md for the exact remaining endpoints.
+These unchanged copies were published as unchecked in a0285de6. Both subsequently passed focused compilation and the twelve-name S3BFiniteComparisonAudit, and are now promoted to their normal RequestProject module paths. The copies remain here to preserve the original review snapshot. See docs/S6_FINITE_MODEL_COMPARISON_2026-10-04.md for the verified scope and remaining S6 work.

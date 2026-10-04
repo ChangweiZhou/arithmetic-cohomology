@@ -1,14 +1,14 @@
 # S6 current situation
 
-This snapshot extends `f8cd9e6fa0f874e5de0dd4cf5bdbb4c2d217040f` on
+This promotion checkpoint extends `a0285de6cb0141c2804b6f97c7ec4596e2121586` on
 `iteration-10-sparkie-s6-serre-lambda`. It preserves Claude's commits and the
 previous AMP1, strict AMP2, all-column trace, actual S3B matrix identification,
 source K-projectivity, and concrete augmentation quasi-isomorphism.
 
 **S6 is not complete.** The actual ambient trace and arithmetic torsion
 regressions are checked. The common finite model and K-projective lifting core
-have also passed focused compilation. Their final geometric specialization is
-an unchecked draft. The geometric Ext transition/localization bridge and the
+and their final geometric specialization have passed focused compilation
+and the twelve-name comparison audit. The geometric Ext transition/localization bridge and the
 canonical integral determinant-line comparison remain missing.
 
 ## Checked results in this snapshot
@@ -56,7 +56,8 @@ canonical integral determinant-line comparison remain missing.
 
 ## Verification scope
 
-The thirteen new files under `RequestProject` passed focused checks with exact
+The preceding checkpoint's thirteen new files under `RequestProject`, and the
+three newly promoted/added checked modules in this checkpoint, passed focused checks with exact
 source, recursive-input, and artifact hashes recorded in the sanitized
 receipts. The already existing `KProjectiveDual` was checked as an actual new
 dependency; its source is unchanged from the preserved base.
@@ -64,25 +65,26 @@ dependency; its source is unchanged from the preserved base.
 `TwoTermActualTraceAudit` prints eighteen full interfaces and named axiom
 closures; `TorsionDerivedAudit` prints eight more. All twenty-six closures use
 only `propext`, `Classical.choice`, and `Quot.sound`. These audits seal the
-actual X0/torsion regression endpoints. The new K-projective comparison core
-and common finite-model endpoint have kernel passes but have not yet received
-their own named closure audit. No full project build or CI pass is claimed.
+actual X0/torsion regression endpoints. The common-model existence/map, K-projectivity, actual comparison and
+homotopy, both quasi-isomorphisms, transported ambient trace and integral
+negative-transpose coordinates now have twelve additional standard-only
+closures in `S3BFiniteComparisonAudit`. See
+`S6_FINITE_MODEL_COMPARISON_2026-10-04.md` for the exact scope. No full project build or CI pass is claimed.
 
-## Preserved unchecked drafts
+## Promotion of the preserved drafts
 
-Two current source drafts are saved under `drafts/s6-20261004/`, outside the
-project's checked module tree:
+The two exact source copies recorded as unchecked in a0285de6 have now passed
+focused compilation and the named comparison audit, without changing their
+bytes. `ArithmeticS3BComparison.lean` and `FiniteModelShiftedDual.lean` are
+promoted to their normal `RequestProject` module paths. The former draft copies
+remain as a historical record under `drafts/s6-20261004/`.
 
-1. `ArithmeticS3BComparison.lean` specializes the checked lifting core to the
-   newly constructed geometric common model. It names the actual comparison
-   map, its chain homotopy, and the ambient trace into the finite model's full
-   shifted dual. This final specialization has **not been compiled**.
-2. `FiniteModelShiftedDual.lean` identifies the terms in degrees `s-1,s` and
-   the integral negative-transpose differential with the existing `DRR.dualD`.
-   This general coordinate proof has **not been compiled**.
-
-These drafts are not completed S6 assertions and are not imported by the
-checked modules in this snapshot.
+The actual common P-to-S3B homotopy triangle, shifted-dual quasi-isomorphism,
+ambient trace into D_N(P), and integral negative-transpose differential are
+checked. This still does not supply the geometric Ext identification or the
+canonical determinant-line comparison below. The existing integral
+codifferent/compact-duality infrastructure and the remaining specific bridge
+are inventoried in `S6_CODIFFERENT_SQUARE_AUDIT_2026-10-04.md`.
 
 ## Exact remaining geometric Ext bridge
 
