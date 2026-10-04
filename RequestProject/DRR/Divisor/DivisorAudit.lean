@@ -7,6 +7,9 @@ import RequestProject.DRR.Divisor.TwistTensor
 import RequestProject.DRR.Divisor.CurveCrossEffect
 import RequestProject.DRR.Divisor.PositiveTwist
 import RequestProject.DRR.Divisor.NormMultiplicative
+import RequestProject.DRR.Divisor.PullbackChart
+import RequestProject.DRR.Divisor.AffineChartSections
+import RequestProject.DRR.Divisor.NormLineTensor
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -77,3 +80,47 @@ import RequestProject.DRR.Divisor.NormMultiplicative
 #print axioms ArithCoh.DRR.Divisor.normClass_congr
 #print axioms ArithCoh.DRR.Divisor.normClass_self
 #print axioms ArithCoh.DRR.Divisor.normClass_tensor
+#print axioms ArithCoh.DRR.Divisor.app_moduleRes
+#print axioms ArithCoh.DRR.Divisor.chartSections_chartUnitFrame
+#print axioms ArithCoh.DRR.Divisor.chartUnitFrame_compat
+#print axioms ArithCoh.DRR.Divisor.eq_smul_chartUnitFrame
+#print axioms ArithCoh.DRR.Divisor.chartModule_hom_ext
+#print axioms ArithCoh.DRR.Divisor.chartMap_app_chartUnitFrame
+#print axioms ArithCoh.DRR.Divisor.app_resO
+#print axioms ArithCoh.DRR.Divisor.pullbackCocycle
+#print axioms ArithCoh.DRR.Divisor.pullbackCocycle_product_transition
+#print axioms ArithCoh.DRR.Divisor.preimage_iSup_eq_top
+#print axioms ArithCoh.DRR.Divisor.pullbackFrameSection_compat
+#print axioms ArithCoh.DRR.Divisor.pullbackChartInv
+#print axioms ArithCoh.DRR.Divisor.pullbackChartHom
+#print axioms ArithCoh.DRR.Divisor.unit_comp_pullbackChartHom
+#print axioms ArithCoh.DRR.Divisor.pullbackChartIso
+#print axioms ArithCoh.DRR.Divisor.basicOpen_resTop
+#print axioms ArithCoh.DRR.Divisor.chartLoc
+#print axioms ArithCoh.DRR.Divisor.chart_res_eq_zero
+#print axioms ArithCoh.DRR.Divisor.chartLoc_exists_pow
+#print axioms ArithCoh.DRR.Divisor.chartLoc_surj
+#print axioms ArithCoh.DRR.Divisor.chartLoc_isLocalizedModule
+#print axioms ArithCoh.DRR.Divisor.chartMul
+#print axioms ArithCoh.DRR.Divisor.span_chartBasicSet
+#print axioms ArithCoh.DRR.Divisor.chartMul_bijective
+#print axioms ArithCoh.DRR.Divisor.appLinearEquiv
+#print axioms ArithCoh.DRR.Divisor.chartCocycle_ext
+#print axioms ArithCoh.DRR.Divisor.chartSecTrivEquiv
+#print axioms ArithCoh.DRR.Divisor.chartSec_invertible
+#print axioms ArithCoh.DRR.Divisor.affineCommonFrames
+#print axioms ArithCoh.DRR.Divisor.H0Sec_smul
+#print axioms ArithCoh.DRR.Divisor.H0LinearEquiv
+#print axioms ArithCoh.DRR.Divisor.unitSecEquiv
+#print axioms ArithCoh.DRR.Divisor.normLineClass_eq_normClass
+#print axioms ArithCoh.DRR.Divisor.chartSecEquiv
+#print axioms ArithCoh.DRR.Divisor.rs_chartSec_invertible
+#print axioms ArithCoh.DRR.Divisor.chartMulEquiv
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_congr
+#print axioms ArithCoh.DRR.Divisor.curve_sections_finite
+#print axioms ArithCoh.DRR.Divisor.curve_chart_finite
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_eq_normClass
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_tensor
+#print axioms ArithCoh.DRR.Divisor.crossB_twistUpUnit_eq_normLine
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_unit
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_twistUpUnit_mul_twistDownUnit

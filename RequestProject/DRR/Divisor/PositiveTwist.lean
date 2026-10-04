@@ -20,7 +20,8 @@ cover of `N` and `I`, with transition cocycles `n` and `h`:
   `B(𝒪(D), N) = N_{D/S}(N(D)|_D) · N_{D/S}(𝒪(D)|_D)⁻¹`.
 
 Turning the right-hand side into `N_{D/S}(N|_D)` needs two more inputs: pullback to `D` commutes
-with the tensor product, and the norm is multiplicative on `D`. Neither is proved here.
+with the tensor product, and the norm is multiplicative on `D`. Both are proved in
+`NormLineTensor`, which gives `B(𝒪(D), N) = N_{D/S}(N|_D)` (`crossB_twistUpUnit_eq_normLine`).
 -/
 
 @[expose] public section

@@ -6,6 +6,15 @@
 **CUBE-H**, not full CUBE: section 3 lists what is not claimed. No Čech complex is used, and no
 file of the S6 round was modified.
 
+**Update (CUBE-H4 to H6).** Both signs of horizontal CUBE are now sealed on projective flat curves,
+with the actual sheaf tensor product and no finiteness hypotheses:
+
+- `B(𝒪(-D), N) = N_{D/S}(N|_D)⁻¹` (`crossB_twistDownUnit`);
+- `B(𝒪(D), N) = N_{D/S}(N|_D)` (`crossB_twistUpUnit_eq_normLine`);
+- `N_{D/S}` is multiplicative on line bundles (`curveNormLine_tensor`).
+
+Items 1, 2 and 6 of section 3 are therefore closed.
+
 Setting: `R` is a Dedekind domain with fraction field `K`, `X : Scheme.{0}` lies over
 `S = Spec R` via `p`, and `λ(L) = Det H⁰(X, L) · (Det H¹(X, L))⁻¹ ∈ Pic R` (`lambdaClass`, the
 `R`-linear sheaf cohomology of `L`).
@@ -19,6 +28,13 @@ Setting: `R` is a Dedekind domain with fraction field `K`, `X : Scheme.{0}` lies
 | H2 | `DRR/Divisor/Insertion.lean` | `RelEffCartierDivisor p`; `insertionSequence_shortExact`; `restrictQuot_linearEquiv`; `RelEffCartierDivisor.restrictQuot_H_subsingleton`; `finite_restrict_H0`; **`lambdaClass_insertion`** |
 | H3 | `DRR/Divisor/NormLine.lean` | `twistDownUnitIso` (`𝒪(-D)` is the ideal sheaf of `D`); `locallyRankOne_twistDownUnit`; `normLineClass`; **`crossEffect_eq_normLine`** |
 | H3 (b) | `DRR/Divisor/NormLineProjective.lean` | `H0_isTorsionFree`, `H0_projective`; **`normLineClass_eq_stClass`** |
+| H4 | `DRR/Divisor/TwistTensor.lean` | **`twistDownTensorIso`**: `𝒪(-D) ⊗ N ≅ N(-D)` for a line bundle `N`; `locallyRankOne_twistDown` |
+| H5 | `DRR/Divisor/CurveCrossEffect.lean` | `crossB`, `curveNormLine`; **`crossB_twistDownUnit`**: `B(𝒪(-D), N) = N_{D/S}(N|_D)⁻¹` on a projective flat curve, with no finiteness hypothesis |
+| H6 (a) | `DRR/Divisor/PositiveTwist.lean` | `twistUpUnit = 𝒪(D)`, `twistUp = N(D)`, `twistUpTensorIso`; `crossB_twistUpUnit` (positive sign in norm form) |
+| H6 (b) | `DRR/Divisor/NormMultiplicative.lean` | **`modDet_tensor_mul`**: `Det_R(P ⊗_B Q) · Det_R(B) = Det_R(P) · Det_R(Q)` for invertible modules over a finite `R`-algebra `B`; `normClass_tensor` |
+| H6 (c1) | `DRR/Divisor/PullbackChart.lean` | **`pullbackChartIso`**: `f^* chartModule U g ≅ chartModule (f⁻¹ U) (f^♯ g)` for every morphism `f` |
+| H6 (c2) | `DRR/Divisor/AffineChartSections.lean` | `chartLoc_isLocalizedModule` (chart sections localize on an affine scheme); **`chartMul_bijective`**; `chartSec_invertible` |
+| H6 (c3) | `DRR/Divisor/NormLineTensor.lean` | `normLineClass_eq_normClass`; **`curveNormLine_tensor`**; **`crossB_twistUpUnit_eq_normLine`**; `curveNormLine_unit` |
 
 ## 2. Statements
 
@@ -57,26 +73,54 @@ where `N_{D/S}(L) := Det_R H⁰(D, L) · (Det_R H⁰(D, 𝒪_D))⁻¹` (`normLin
   `Hom_R(det_R π_* 𝒪_D, det_R π_* L)`.
 - Both conditions on `D` are used: finiteness for finiteness of `H⁰`, flatness for torsion-freeness.
 
-## 3. Not claimed (full CUBE)
+## 3. The positive sign and multiplicativity (H4 to H6)
 
-1. **`N(-D) ≅ 𝒪(-D) ⊗ N`** (with the project's `sheafTensor`). So far it is proved only for
-   `N = 𝒪_X` (`twistDownUnitIso`). Until then:
-   - the cross-effect is computed with `N(-D)` in place of the tensor product;
-   - `N(-D)` is not yet shown to be a line bundle for general `N`.
-2. **Finiteness hypotheses.** The finiteness of `H⁰`, `H¹` for `N(-D)` and `𝒪(-D)` is assumed as
-   instance hypotheses. For a projective flat curve it should follow from global finiteness, once
-   `N(-D)` is known to be a line bundle (item 1).
-3. **General line bundles.** No extension from effective relative Cartier divisors to arbitrary
-   line bundles. That needs a moving lemma: writing `M = 𝒪(D₁ - D₂)` with `Dᵢ` finite flat over `S`.
-4. **Pairing properties.** No biadditivity or symmetry of the cross-effect as a pairing.
-5. **Isomorphisms.** No statement at the level of isomorphisms of lines. Everything here is an
-   equality of classes in `Pic R`, not an isomorphism of lines. Over `𝓞_ℚ` it is therefore empty
-   (see the route memo).
-6. **Norms.** No multiplicativity `N(L ⊗ L') = N(L) · N(L')`, and no comparison with ideal norms.
+**Tensor form of the twist (H4).** For a line bundle `N`, multiplication `𝒪(-D) ⊗ N ⟶ N(-D)` is an
+isomorphism, with the project's `sheafTensor`. So `N(-D)` is a line bundle. On a projective flat
+curve every finiteness hypothesis of H2/H3 is then discharged by `arithmeticCurve_Hq_finite` (H5).
 
-## 4. Next steps
+**Norm multiplicativity (H6).** For line bundles `L`, `M` on the curve,
 
-- (a) `LocallyRankOne (twistDown ι N)`: restrict the insertion sequence to a trivialising open, using
-  exactness of restriction.
-- (b) `twistDown ι N ≅ sheafTensor (immersionIdealSheaf ι) N`.
-- (c) The moving lemma for relative curves over `Spec 𝓞_K`, then biadditivity.
+`N_{D/S}((L ⊗ M)|_D) = N_{D/S}(L|_D) · N_{D/S}(M|_D)` in `Pic 𝓞_K`.
+
+The proof has three parts.
+- *Pullback of chart bundles (c1).* On a finite affine common cover, `L`, `M` and `L ⊗ M` are the
+  chart line bundles of cocycles `g`, `h` and `g h`. Their pullbacks to `D` are the chart line
+  bundles of `ι^♯ g`, `ι^♯ h` and `ι^♯ (g h)`. The isomorphism is built from the gluing map
+  `chartMap` in both directions and the adjunction; no frame of a pullback is chosen.
+- *Affine algebra on `D` (c2).* With `B = Γ(D, 𝒪_D)`, the coordinatewise product
+  `Γ(ι^♯ g) ⊗_B Γ(ι^♯ h) ⟶ Γ(ι^♯ (g h))` is bijective, and each `Γ(ι^♯ g)` is an invertible
+  `B`-module. Chart sections localize at every `r` whose basic open lies in a chart. The local–global
+  principle `bijective_of_isLocalized_span` then applies.
+- *Finite norm (b).* For invertible `B`-modules, `Det_R(P ⊗_B Q) · Det_R(B) = Det_R(P) · Det_R(Q)`.
+  `Q` is an ideal `J` meeting `R` (Mathlib represents invertible modules over Noetherian rings by
+  ideals); `B ⧸ J` is Artinian, so `Pic(B ⧸ J)` is trivial; tensoring `0 ⟶ J ⟶ B ⟶ B ⧸ J ⟶ 0` with
+  `P` gives the identity. No flatness of `B` over `R` is needed for this step.
+
+The comparison `Γ(D, (L ⊗ M)|_D) ≅ Γ(D, L|_D) ⊗_B Γ(D, M|_D)` is a canonical isomorphism of
+`B`-modules. Only the final identity in `Pic 𝓞_K` is class-level.
+
+**Positive sign.** `B(𝒪(D), N) = N_{D/S}(N(D)|_D) · N_{D/S}(𝒪(D)|_D)⁻¹` (H6 (a)),
+`N(D) ≅ 𝒪(D) ⊗ N`, and multiplicativity together give `B(𝒪(D), N) = N_{D/S}(N|_D)`.
+`curveNormLine_twistUpUnit_mul_twistDownUnit` checks that the two signs are inverse to each other on
+`𝒪(±D)`.
+
+## 4. Not claimed (full CUBE)
+
+1. **General line bundles.** No extension from effective relative Cartier divisors to arbitrary
+   line bundles. That needs the global horizontal moving lemma `L ≅ 𝒪(H₁ - H₂)`
+   (`docs/MOVING_LEMMA_AUDIT_2026-10-04.md`: true with an elementary proof, but it needs Serre
+   vanishing on `X`, which the repository lacks).
+2. **Pairing properties.** No biadditivity or symmetry of `B` as a pairing on all line bundles; both
+   follow from item 1 together with the results above.
+3. **Isomorphisms of lines.** Everything is an equality of classes in `Pic 𝓞_K`, not a canonical
+   isomorphism of lines. That is the determinant-coherence work on the SERRE side.
+4. **Base change.** No compatibility of `N_{D/S}` with base change `𝓞_K ⟶ 𝓞_L`. It is not needed for
+   the class-level CUBE extension.
+5. **Ideal norms.** No comparison of `N_{D/S}` with ideal-theoretic norms.
+
+## 5. Next steps
+
+- Serre vanishing on `ℙᴺ_{𝓞_K}` and its transport to `X`.
+- Then the global horizontal moving lemma, with an explicit `S₁`-fibre hypothesis.
+- Then CUBE-class: biadditivity, symmetry, and identification with the Deligne pairing class.
