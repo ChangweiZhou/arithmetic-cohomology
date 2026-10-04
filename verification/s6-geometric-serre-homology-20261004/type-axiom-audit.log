@@ -1,0 +1,233 @@
+@ArithCoh.SerreLambda.serreTargetCoordinates_transition_on_preimage : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (t u : ArithCoh.SerreLambda.serreTargetIndex C)
+  (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens)
+  (ha : V ≤ ArithCoh.Projective.stdOpen (NumberField.RingOfIntegers K) C.dimension t.2.1)
+  (hb : V ≤ ArithCoh.Projective.stdOpen (NumberField.RingOfIntegers K) C.dimension u.2.1)
+  (ht : (TopologicalSpace.Opens.map C.embedding.base).obj V ≤ ArithCoh.SerreLambda.serreTargetCover C L hL t)
+  (hu : (TopologicalSpace.Opens.map C.embedding.base).obj V ≤ ArithCoh.SerreLambda.serreTargetCover C L hL u)
+  (s :
+    ↑((ArithCoh.SerreLambda.arithmeticSerreTarget C L hL).presheaf.obj
+        (Opposite.op ((TopologicalSpace.Opens.map C.embedding.base).obj V)))),
+  ((ArithCoh.SerreLambda.serreTargetCoordinates C L hL t).e ((TopologicalSpace.Opens.map C.embedding.base).obj V) ht)
+      s =
+    (ArithCoh.RelativeCanonical.frameTransitionMatrix (ArithCoh.RelativeCanonical.conormalCover C)
+              (ArithCoh.RelativeCanonical.conormalCoordinates C) u.1 t.1
+              ((TopologicalSpace.Opens.map C.embedding.base).obj V) ⋯ ⋯).det *
+          (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding V))
+            (ArithCoh.SerreLambda.omegaCoefficientTransition (NumberField.RingOfIntegers K) C.dimension V t.2.1 u.2.1 ha
+              hb) *
+        ArithCoh.RelativeCanonical.lineTransition (ArithCoh.SerreLambda.lineInverseOriginalCoordinates L hL u.2.2)
+          (ArithCoh.SerreLambda.lineInverseOriginalCoordinates L hL t.2.2)
+          ((TopologicalSpace.Opens.map C.embedding.base).obj V) ⋯ ⋯ *
+      ((ArithCoh.SerreLambda.serreTargetCoordinates C L hL u).e ((TopologicalSpace.Opens.map C.embedding.base).obj V)
+          hu)
+        s
+'ArithCoh.SerreLambda.serreTargetCoordinates_transition_on_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate_restriction : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [inst_2 : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j : A.ι) {T : X.Opens}
+  (t : L.restrict T.ι ≅ SheafOfModules.unit (↑T).ringCatSheaf) {U V : (ArithCoh.Projective.space R N).Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hj : U ≤ A.U j)
+  (hL : (TopologicalSpace.Opens.map i.base).obj U ≤ T) (h : V ≤ U) (a : Fin (N + 1))
+  (ha : U ≤ ArithCoh.Projective.stdOpen R N a)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) c).presheaf.obj
+        (Opposite.op U))),
+  (ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate i L A j t hV ⋯ ⋯ a ⋯)
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.PNSerre.s3bDualCycleSheaf R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)
+                  c).presheaf.map
+            (CategoryTheory.homOfLE h).op))
+        z) =
+    (ArithCoh.Geom.resO ⋯) ((ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate i L A j t hU hj hL a ha) z)
+'ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate_transition : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [inst_2 : AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j k : A.ι) {T T' : X.Opens}
+  (t : L.restrict T.ι ≅ SheafOfModules.unit (↑T).ringCatSheaf)
+  (t' : L.restrict T'.ι ≅ SheafOfModules.unit (↑T').ringCatSheaf) {V : (ArithCoh.Projective.space R N).Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k)
+  (hL : (TopologicalSpace.Opens.map i.base).obj V ≤ T) (hL' : (TopologicalSpace.Opens.map i.base).obj V ≤ T')
+  (a b : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (hb : V ≤ ArithCoh.Projective.stdOpen R N b)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) c).presheaf.obj
+        (Opposite.op V))),
+  (ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate i L A j t hV hj hL a ha) z =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+            (ArithCoh.SerreLambda.atlasEquationMatrix A j k hV hj hk).det *
+          (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+            (ArithCoh.SerreLambda.omegaCoefficientTransition R N V a b ha hb) *
+        ArithCoh.RelativeCanonical.lineTransition (ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso t')
+          (ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso t) ((TopologicalSpace.Opens.map i.base).obj V) hL'
+          hL *
+      (ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate i L A k t' hV hk hL' b hb) z
+'ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.ModuleBasisMap.hom_app : ∀ {Y : AlgebraicGeometry.Scheme} {I : Type} {B : I → Y.Opens}
+  (hB : TopologicalSpace.Opens.IsBasis (Set.range B)) {P Q : Y.Modules} (f : ArithCoh.SerreLambda.ModuleBasisMap B)
+  (i : I) (s : ↑(P.presheaf.obj (Opposite.op (B i)))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.ModuleBasisMap.hom hB f) (B i)))
+      s =
+    (f.app i) s
+'ArithCoh.SerreLambda.ModuleBasisMap.hom_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bSerreLocalMap_independent : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  [inst_2 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L)]
+  {V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens}
+  (d e : ArithCoh.SerreLambda.SerreAffineFrameData C L hL V)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf (NumberField.RingOfIntegers K) C.dimension
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) C.codimension).presheaf.obj
+        (Opposite.op V))),
+  (ArithCoh.SerreLambda.s3bSerreLocalMap C L hL d) z = (ArithCoh.SerreLambda.s3bSerreLocalMap C L hL e) z
+'ArithCoh.SerreLambda.s3bSerreLocalMap_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bSerreAdmissibleAffine_isBasis : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  TopologicalSpace.Opens.IsBasis {V | ArithCoh.SerreLambda.s3bSerreAdmissibleAffine C L hL V}
+'ArithCoh.SerreLambda.s3bSerreAdmissibleAffine_isBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            ArithCoh.PNSerre.s3bDualCycleSheaf (NumberField.RingOfIntegers K) C.dimension
+                ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) C.codimension ⟶
+              (AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj
+                (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+'ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap_coordinate : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  {V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens}
+  (d : ArithCoh.SerreLambda.SerreAffineFrameData C L hL V)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf (NumberField.RingOfIntegers K) C.dimension
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) C.codimension).presheaf.obj
+        (Opposite.op V))),
+  ((ArithCoh.SerreLambda.serreTargetCoordinates C L hL d.index).e ((TopologicalSpace.Opens.map C.embedding.base).obj V)
+        ⋯)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap C L hL) V))
+        z) =
+    (ArithCoh.SerreLambda.s3bDualCycleSourceCoordinate C.embedding L C.regularImmersion d.index.1
+        (ArithCoh.SerreLambda.lineInverseOriginalFrame L hL d.index.2.2) ⋯ ⋯ ⋯ d.index.2.1 ⋯)
+      z
+'ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.s3bDualCycleHomEquiv : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              (hV : AlgebraicGeometry.IsAffineOpen V) →
+                (a : Fin (N + 1)) →
+                  (ha : V ≤ ArithCoh.Projective.stdOpen R N a) →
+                    (q : ℕ) →
+                      ↑((ArithCoh.PNSerre.s3bDualCycleSheaf R N F q).presheaf.obj
+                            (Opposite.op V)) ≃ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                        ↥((ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).linearYonedaCocycles
+                            (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                              ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+                            q)
+'ArithCoh.SerreLambda.s3bDualCycleHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.s3bDualCycleExtMap_surjective : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (V : (ArithCoh.Projective.space R N).Opens)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (q : ℕ),
+  Function.Surjective ⇑(ArithCoh.PNSerre.s3bDualCycleExtMap R N F V hV a ha q)
+'ArithCoh.SerreLambda.s3bDualCycleExtMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.s3bDualCycleExtMap_ker_zero : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (V : (ArithCoh.Projective.space R N).Opens)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a),
+  (ArithCoh.PNSerre.s3bDualCycleExtMap R N F V hV a ha 0).ker = ⊥
+'ArithCoh.SerreLambda.s3bDualCycleExtMap_ker_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.s3bDualIncomingBoundarySheafMap_ι : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (q : ℕ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.s3bDualIncomingBoundarySheafMap R N F q)
+      (CategoryTheory.Limits.kernel.ι (ArithCoh.PNSerre.s3bDualSheafDifferential R N F q)) =
+    (ArithCoh.PNSerre.s3bDualSheafComplex R N F).d ((ComplexShape.up ℕ).prev q) q
+'ArithCoh.SerreLambda.s3bDualIncomingBoundarySheafMap_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.s3bDualIncomingBoundarySection_range : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (V : (ArithCoh.Projective.space R N).Opens)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (q : ℕ),
+  (ArithCoh.SerreLambda.s3bDualIncomingBoundarySection R N F V q).range =
+    (ArithCoh.PNSerre.s3bDualCycleExtMap R N F V hV a ha q).ker
+'ArithCoh.SerreLambda.s3bDualIncomingBoundarySection_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bSerreLocalMap_eq_extEquiv : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  [inst_2 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L)]
+  {V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens}
+  (d : ArithCoh.SerreLambda.SerreAffineFrameData C L hL V)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf (NumberField.RingOfIntegers K) C.dimension
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) C.codimension).presheaf.obj
+        (Opposite.op V))),
+  (ArithCoh.SerreLambda.s3bSerreLocalMap C L hL d) z =
+    (ArithCoh.SerreLambda.s3bSerreLocalExtEquiv C L hL d)
+      ((ArithCoh.PNSerre.s3bDualCycleExtMap (NumberField.RingOfIntegers K) C.dimension
+          ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) V ⋯ d.index.2.1 ⋯ C.codimension)
+        z)
+'ArithCoh.SerreLambda.s3bSerreLocalMap_eq_extEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bSerreCycleMap_eq_zero_iff_on_basis : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  [inst_2 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L)]
+  (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens)
+  (hV : ArithCoh.SerreLambda.s3bSerreAdmissibleAffine C L hL V) (a : Fin (C.dimension + 1))
+  (ha : V ≤ ArithCoh.Projective.stdOpen (NumberField.RingOfIntegers K) C.dimension a)
+  (z :
+    ↑((ArithCoh.PNSerre.s3bDualCycleSheaf (NumberField.RingOfIntegers K) C.dimension
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) C.codimension).presheaf.obj
+        (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.s3bSerreCycleMap C L hL) V))
+        z =
+      0 ↔
+    (ArithCoh.PNSerre.s3bDualCycleExtMap (NumberField.RingOfIntegers K) C.dimension
+          ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L) V ⋯ a ha C.codimension)
+        z =
+      0
+'ArithCoh.SerreLambda.s3bSerreCycleMap_eq_zero_iff_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bSerreCycleShortComplex_exact : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  [inst_2 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L)],
+  (ArithCoh.SerreLambda.s3bSerreCycleShortComplex C L hL).Exact
+'ArithCoh.SerreLambda.s3bSerreCycleShortComplex_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap_epi : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  CategoryTheory.Epi (ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap C L hL)
+'ArithCoh.SerreLambda.arithmeticS3BSerreCycleMap_epi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticS3BSerreHomologyIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            HomologicalComplex.homology
+                (ArithCoh.PNSerre.s3bDualSheafComplex (NumberField.RingOfIntegers K) C.dimension
+                  ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L))
+                C.codimension ≅
+              (AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj
+                (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+'ArithCoh.SerreLambda.arithmeticS3BSerreHomologyIso' depends on axioms: [propext, Classical.choice, Quot.sound]
