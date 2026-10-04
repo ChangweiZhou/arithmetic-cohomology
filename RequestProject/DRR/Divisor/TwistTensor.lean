@@ -17,8 +17,9 @@ Let `ι : D ⟶ X` be a closed immersion and `N` a line bundle on `X`. Write
 * `locallyRankOne_twistDown`: `N(-D)` is a line bundle when `N` is and `I_D` is.
 
 Ingredients:
-* `kernel_ι_app_injective`, `exists_kernel_section`: sections of a kernel of `𝒪_X`-modules are the
-  kernel of the map on sections.
+* `kernel_ι_app_injective`, `exists_kernel_section` (now in
+  `ProjectiveFiniteness/ModuleSections.lean`): sections of a kernel of `𝒪_X`-modules are the kernel
+  of the map on sections.
 * `unit_app_smul_eq_zero`: the unit kills `a • s` whenever `ι^♯ a = 0`, since `ι_* ι^* N` is an
   `𝒪_X`-module through `ι^♯`.
 * `app_coord_eq_zero_of_unit_app_eq_zero` (**frame lemma**). On an open `U` with
@@ -39,63 +40,13 @@ noncomputable section
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ArithCoh.RelativeCanonical
+open ArithCoh.RelativeCanonical ArithCoh.ProjectiveFiniteness
 
 namespace ArithCoh.DRR.Divisor
 
 set_option quotPrecheck false in
 /-- The unit `F ⟶ f_* f^* F` of the actual pullback/pushforward adjunction. -/
 local notation "η" f => (Scheme.Modules.pullbackPushforwardAdjunction f).unit
-
-section KernelSections
-
-variable {Y : Scheme.{u}} {M N : Y.Modules} (φ : M ⟶ N)
-
-/-- **Sections of a kernel inject into sections of the source.** -/
-theorem kernel_ι_app_injective (W : Y.Opens) : Function.Injective ((kernel.ι φ).app W) := by
-  let E := Scheme.Modules.toPresheafOfModules Y ⋙
-    PresheafOfModules.evaluation Y.ringCatSheaf.val (op W)
-  have h : E.map (kernel.ι φ) = (PreservesKernel.iso E φ).hom ≫ kernel.ι (E.map φ) := by
-    rw [PreservesKernel.iso_hom, kernelComparison_comp_ι]
-  have hι : Function.Injective (kernel.ι (E.map φ)) :=
-    (ModuleCat.mono_iff_injective _).mp inferInstance
-  intro a b hab
-  have hab' : (kernel.ι (E.map φ)) ((PreservesKernel.iso E φ).hom a) =
-      (kernel.ι (E.map φ)) ((PreservesKernel.iso E φ).hom b) := by
-    change ((PreservesKernel.iso E φ).hom ≫ kernel.ι (E.map φ)) a =
-      ((PreservesKernel.iso E φ).hom ≫ kernel.ι (E.map φ)) b
-    rw [← h]
-    exact hab
-  exact (ConcreteCategory.bijective_of_isIso (PreservesKernel.iso E φ).hom).1 (hι hab')
-
-/-- **A section killed by `φ` comes from the kernel.** -/
-theorem exists_kernel_section (W : Y.Opens) (x : Γ(M, W)) (hx : φ.app W x = 0) :
-    ∃ y : Γ(kernel φ, W), (kernel.ι φ).app W y = x := by
-  let E := Scheme.Modules.toPresheafOfModules Y ⋙
-    PresheafOfModules.evaluation Y.ringCatSheaf.val (op W)
-  have h : E.map (kernel.ι φ) = (PreservesKernel.iso E φ).hom ≫ kernel.ι (E.map φ) := by
-    rw [PreservesKernel.iso_hom, kernelComparison_comp_ι]
-  let z := (ModuleCat.kernelIsoKer (E.map φ)).inv (⟨x, hx⟩ : LinearMap.ker (E.map φ).hom)
-  have hz : kernel.ι (E.map φ) z = x := by
-    change ((ModuleCat.kernelIsoKer (E.map φ)).inv ≫ kernel.ι (E.map φ))
-      (⟨x, hx⟩ : LinearMap.ker (E.map φ).hom) = x
-    rw [ModuleCat.kernelIsoKer_inv_kernel_ι]
-    rfl
-  refine ⟨(PreservesKernel.iso E φ).inv z, ?_⟩
-  change (E.map (kernel.ι φ)) ((PreservesKernel.iso E φ).inv z) = x
-  rw [h]
-  change kernel.ι (E.map φ)
-    (((PreservesKernel.iso E φ).inv ≫ (PreservesKernel.iso E φ).hom) z) = x
-  rw [Iso.inv_hom_id]
-  exact hz
-
-/-- Sections of the kernel are killed by `φ`. -/
-theorem app_kernel_ι_app (W : Y.Opens) (y : Γ(kernel φ, W)) :
-    φ.app W ((kernel.ι φ).app W y) = 0 := by
-  rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, kernel.condition]
-  rfl
-
-end KernelSections
 
 section Smul
 

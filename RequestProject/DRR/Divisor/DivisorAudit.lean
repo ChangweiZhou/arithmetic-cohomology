@@ -19,8 +19,8 @@ import RequestProject.DRR.Divisor.NormLineTensor
 #print axioms ArithCoh.DRR.sheafLambdaClass_exact
 #print axioms ArithCoh.DRR.sheafLambdaClass_exact_of_H1_subsingleton
 #print axioms ArithCoh.DRR.modelLambdaClass_eq_sheafLambdaClass
-#print axioms ArithCoh.DRR.Divisor.epi_of_locally_surjective
-#print axioms ArithCoh.DRR.Divisor.locally_surjective_of_epi
+#print axioms ArithCoh.ProjectiveFiniteness.epi_of_locally_surjective
+#print axioms ArithCoh.ProjectiveFiniteness.locally_surjective_of_epi
 #print axioms ArithCoh.DRR.Divisor.epi_of_epi_restrict
 #print axioms ArithCoh.DRR.Divisor.structureSheafMap_epi
 #print axioms ArithCoh.DRR.Divisor.unit_app_unit_comp
@@ -50,8 +50,8 @@ import RequestProject.DRR.Divisor.NormLineTensor
 #print axioms ArithCoh.DRR.Divisor.H0_isTorsionFree
 #print axioms ArithCoh.DRR.Divisor.H0_projective
 #print axioms ArithCoh.DRR.Divisor.normLineClass_eq_stClass
-#print axioms ArithCoh.DRR.Divisor.kernel_ι_app_injective
-#print axioms ArithCoh.DRR.Divisor.exists_kernel_section
+#print axioms ArithCoh.ProjectiveFiniteness.kernel_ι_app_injective
+#print axioms ArithCoh.ProjectiveFiniteness.exists_kernel_section
 #print axioms ArithCoh.DRR.Divisor.unit_app_smul_eq_zero
 #print axioms ArithCoh.DRR.Divisor.app_coord_eq_zero_of_unit_app_eq_zero
 #print axioms ArithCoh.DRR.Divisor.idealMulKernel_app_bijective

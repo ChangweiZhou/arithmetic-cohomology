@@ -5,6 +5,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import RequestProject.ClosedImmersion.ExactPushforward
 public import RequestProject.RelativeCanonical.ConormalSheaf
 public import RequestProject.SerreLambda.PullbackUnitCoherence
+public import RequestProject.ProjectiveFiniteness.ModuleSections
 
 /-!
 # CUBE-H2 (a): restriction to a closed subscheme is an epimorphism
@@ -20,8 +21,9 @@ into the insertion sequence `0 → N(-D) → N → ι_* ι^* N → 0` (`DRR/Divi
 The proof uses only Mathlib's pullback (a left adjoint, with no explicit formula for its sections)
 and the existing restriction/pullback coherence lemmas.
 
-* `epi_of_locally_surjective`, `locally_surjective_of_epi`: a morphism of `𝒪_X`-modules is an
-  epimorphism iff it is locally surjective on sections.
+* `epi_of_locally_surjective`, `locally_surjective_of_epi` (now in
+  `ProjectiveFiniteness/ModuleSections.lean`): a morphism of `𝒪_X`-modules is an epimorphism iff it
+  is locally surjective on sections.
 * `structureSheafMap_epi`: `𝒪_X ⟶ ι_* 𝒪_D` is an epimorphism, because `Γ(U, 𝒪_X) → Γ(ι⁻¹U, 𝒪_D)`
   is surjective on affine opens `U`.
 * `unit_app_unit_epi`: hence `η_{𝒪_X}` is an epimorphism. It differs from `𝒪_X ⟶ ι_* 𝒪_D` by
@@ -39,7 +41,7 @@ noncomputable section
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ArithCoh.RelativeCanonical
+open ArithCoh.RelativeCanonical ArithCoh.ProjectiveFiniteness
 
 namespace ArithCoh.DRR.Divisor
 
@@ -59,31 +61,6 @@ local instance divisorHasWeakSheafify {C : Type u} [Category.{u} C]
 section LocalSurjectivity
 
 variable {X : Scheme.{u}}
-
-/-- **Locally surjective morphisms of `𝒪_X`-modules are epimorphisms.** -/
-theorem epi_of_locally_surjective {M N : X.Modules} (φ : M ⟶ N)
-    (h : ∀ (U : X.Opens) (t : Γ(N, U)) (x : X), x ∈ U →
-      ∃ (V : X.Opens) (hVU : V ≤ U), x ∈ V ∧
-        ∃ s : Γ(M, V), φ.app V s = N.presheaf.map (homOfLE hVU).op t) :
-    Epi φ := by
-  apply (SheafOfModules.toSheaf.{u} X.ringCatSheaf).epi_of_epi_map
-  apply (CategoryTheory.Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{u}
-    ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).map φ)).1
-  apply (TopCat.Presheaf.isLocallySurjective_iff _).2
-  intro U t x hx
-  obtain ⟨V, hVU, hxV, s, hs⟩ := h U t x hx
-  exact ⟨V, homOfLE hVU, ⟨s, hs⟩, hxV⟩
-
-/-- **Epimorphisms of `𝒪_X`-modules are locally surjective.** -/
-theorem locally_surjective_of_epi {M N : X.Modules} (φ : M ⟶ N) [Epi φ] (U : X.Opens)
-    (t : Γ(N, U)) (x : X) (hx : x ∈ U) :
-    ∃ (V : X.Opens) (hVU : V ≤ U), x ∈ V ∧
-      ∃ s : Γ(M, V), φ.app V s = N.presheaf.map (homOfLE hVU).op t := by
-  haveI := ArithCoh.ClosedImmersion.modulesToAb_preservesFiniteColimits X
-  have hφ : Epi ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).map φ) := inferInstance
-  have hls := (CategoryTheory.Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{u} _).2 hφ
-  obtain ⟨V, i, ⟨s, hs⟩, hxV⟩ := (TopCat.Presheaf.isLocallySurjective_iff _).1 hls U t x hx
-  exact ⟨V, leOfHom i, hxV, s, hs⟩
 
 /-- **Epimorphisms are local.** If every point has an open neighbourhood on which the restriction
 of `φ` is an epimorphism, then `φ` is an epimorphism. -/
