@@ -1,0 +1,32 @@
+import RequestProject.SerreLambda.ExtConormalOverlap
+import RequestProject.SerreLambda.ExtConormalRestriction
+
+/-! Focused actual equation-choice and restriction compatibility audit. -/
+
+#check ArithCoh.SerreLambda.ExtEquationChange.regularConormalBasisOfIdeal_toMatrix
+#check ArithCoh.SerreLambda.ExtEquationChange.signedNormalizedDualGenerator_equations
+#check ArithCoh.SerreLambda.equationExtGeneratorAtIdeal_matrix
+#check ArithCoh.SerreLambda.equationExtConormalAtIdeal_independent
+#check ArithCoh.SerreLambda.equationScalarIdentity_extendScalars
+#check ArithCoh.SerreLambda.equationExtRestriction
+#check ArithCoh.SerreLambda.equationExtRestriction_smul
+#check ArithCoh.SerreLambda.equationExtRestriction_generator
+#check ArithCoh.SerreLambda.equationExtTopGenerator_smul_surjective
+#check ArithCoh.SerreLambda.ExtEquationChange.equationConormalCoeffMap_eq_mapCotangent
+#check ArithCoh.SerreLambda.ExtEquationChange.equationConormalDualCoeffMap_wedge
+#check ArithCoh.SerreLambda.ExtEquationChange.equationConormalDualCoeffMap_generator
+#check ArithCoh.SerreLambda.equationExtConormalEquiv_restriction
+
+#print axioms ArithCoh.SerreLambda.ExtEquationChange.regularConormalBasisOfIdeal_toMatrix
+#print axioms ArithCoh.SerreLambda.ExtEquationChange.signedNormalizedDualGenerator_equations
+#print axioms ArithCoh.SerreLambda.equationExtGeneratorAtIdeal_matrix
+#print axioms ArithCoh.SerreLambda.equationExtConormalAtIdeal_independent
+#print axioms ArithCoh.SerreLambda.equationScalarIdentity_extendScalars
+#print axioms ArithCoh.SerreLambda.equationExtRestriction
+#print axioms ArithCoh.SerreLambda.equationExtRestriction_smul
+#print axioms ArithCoh.SerreLambda.equationExtRestriction_generator
+#print axioms ArithCoh.SerreLambda.equationExtTopGenerator_smul_surjective
+#print axioms ArithCoh.SerreLambda.ExtEquationChange.equationConormalCoeffMap_eq_mapCotangent
+#print axioms ArithCoh.SerreLambda.ExtEquationChange.equationConormalDualCoeffMap_wedge
+#print axioms ArithCoh.SerreLambda.ExtEquationChange.equationConormalDualCoeffMap_generator
+#print axioms ArithCoh.SerreLambda.equationExtConormalEquiv_restriction

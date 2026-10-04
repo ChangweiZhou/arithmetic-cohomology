@@ -1,0 +1,20 @@
+import RequestProject.SerreLambda.ExtEquationLocalizationTop
+
+/-! Focused types and axiom closures for the actual localization resolution
+comparison. The cross-category Ext fundamental-class transport is separate. -/
+
+#check ArithCoh.SerreLambda.equationTermCoeffMap_d
+#check ArithCoh.SerreLambda.equationTermBaseChange_top_generator
+#check ArithCoh.SerreLambda.equationTermExtendScalarsIso_d
+#check ArithCoh.SerreLambda.equationResolutionRowExtendScalarsIso
+#check ArithCoh.SerreLambda.equationFamily_regular_of_flat
+#check ArithCoh.SerreLambda.equationTopCoordinate_extendScalars
+#check ArithCoh.SerreLambda.equationTopSyzygyFunctional_extendScalars
+
+#print axioms ArithCoh.SerreLambda.equationTermCoeffMap_d
+#print axioms ArithCoh.SerreLambda.equationTermBaseChange_top_generator
+#print axioms ArithCoh.SerreLambda.equationTermExtendScalarsIso_d
+#print axioms ArithCoh.SerreLambda.equationResolutionRowExtendScalarsIso
+#print axioms ArithCoh.SerreLambda.equationFamily_regular_of_flat
+#print axioms ArithCoh.SerreLambda.equationTopCoordinate_extendScalars
+#print axioms ArithCoh.SerreLambda.equationTopSyzygyFunctional_extendScalars

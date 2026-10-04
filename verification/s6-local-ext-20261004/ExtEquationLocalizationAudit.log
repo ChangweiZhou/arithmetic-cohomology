@@ -1,0 +1,50 @@
+ArithCoh.SerreLambda.equationTermCoeffMap_d.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S) {n : ℕ}
+  (f : Fin n → B) (q : ℕ) (x : ArithCoh.SerreLambda.EquationTerm B n (q + 1)) :
+  (ArithCoh.SerreLambda.equationTermCoeffMap ρ n q) ((ArithCoh.SerreLambda.equationDifferential f q) x) =
+    (ArithCoh.SerreLambda.equationDifferential (⇑ρ ∘ f) q) ((ArithCoh.SerreLambda.equationTermCoeffMap ρ n (q + 1)) x)
+ArithCoh.SerreLambda.equationTermBaseChange_top_generator.{u} (B S : Type u) [CommRing B] [CommRing S] [Algebra B S]
+  (n : ℕ) :
+  (ArithCoh.SerreLambda.equationTermBaseChange B S n n) (1 ⊗ₜ[B] ArithCoh.SerreLambda.equationTopGenerator B n) =
+    ArithCoh.SerreLambda.equationTopGenerator S n
+ArithCoh.SerreLambda.equationTermExtendScalarsIso_d.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S) {n : ℕ}
+  (f : Fin n → B) (q : ℕ) :
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalars ρ).map (ModuleCat.ofHom (ArithCoh.SerreLambda.equationDifferential f q)))
+      (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ n q).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ n (q + 1)).hom
+      (ModuleCat.ofHom (ArithCoh.SerreLambda.equationDifferential (⇑ρ ∘ f) q))
+ArithCoh.SerreLambda.equationResolutionRowExtendScalarsIso.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (hρ : ρ.Flat) {n : ℕ} (f : Fin n → B) (q : ℕ) :
+  (ArithCoh.SerreLambda.equationResolutionRow f q).map (ModuleCat.extendScalars ρ) ≅
+    ArithCoh.SerreLambda.equationResolutionRow (⇑ρ ∘ f) q
+ArithCoh.SerreLambda.equationFamily_regular_of_flat.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (hρ : ρ.Flat) {n : ℕ} (f : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) :
+  ArithCoh.RelativeCanonical.RegularEquationFamily n (⇑ρ ∘ f)
+ArithCoh.SerreLambda.equationTopCoordinate_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (n : ℕ) :
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalars ρ).map (ModuleCat.ofHom ↑(ArithCoh.SerreLambda.equationTopEquiv B n)))
+      (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ 0 0).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ n n).hom
+      (ModuleCat.ofHom ↑(ArithCoh.SerreLambda.equationTopEquiv S n))
+ArithCoh.SerreLambda.equationTopSyzygyFunctional_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S]
+  (ρ : B →+* S) (hρ : ρ.Flat) {k : ℕ} (f : Fin (k + 1) → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily (k + 1) f)
+  (hg : ArithCoh.RelativeCanonical.RegularEquationFamily (k + 1) (⇑ρ ∘ f)) :
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalars ρ).map
+        ((ArithCoh.SerreLambda.equationTopSyzygyHomEquiv f hf)
+          ((ArithCoh.SerreLambda.equationTopHomEquiv B (k + 1)).symm 1)))
+      (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ 0 0).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f (k + 1)).hom
+      ((ArithCoh.SerreLambda.equationTopSyzygyHomEquiv (⇑ρ ∘ f) hg)
+        ((ArithCoh.SerreLambda.equationTopHomEquiv S (k + 1)).symm 1))
+'ArithCoh.SerreLambda.equationTermCoeffMap_d' depends on axioms: [propext, Quot.sound]
+'ArithCoh.SerreLambda.equationTermBaseChange_top_generator' depends on axioms: [propext, Quot.sound]
+'ArithCoh.SerreLambda.equationTermExtendScalarsIso_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationResolutionRowExtendScalarsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationFamily_regular_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationTopCoordinate_extendScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationTopSyzygyFunctional_extendScalars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

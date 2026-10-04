@@ -1,0 +1,27 @@
+import RequestProject.SerreLambda.EquationYonedaBaseChange
+import RequestProject.SerreLambda.ExtConormalComparison
+
+/-! Actual localization of the Yoneda fundamental class and the quotient-linear
+comparison with the genuine dual conormal exterior power. -/
+
+#check ArithCoh.SerreLambda.equationExtExtendScalars
+#check ArithCoh.SerreLambda.equationResolutionRow_extClass_extendScalars
+#check ArithCoh.SerreLambda.equationExtension_extendScalars
+#check ArithCoh.SerreLambda.equationTopExtGenerator_extendScalars
+#check ArithCoh.SerreLambda.equationExtTopGenerator_extendScalars
+#check ArithCoh.SerreLambda.equationExtTopQuotientLinearEquiv
+#check ArithCoh.SerreLambda.equationExtConormalEquiv
+#check ArithCoh.SerreLambda.equationExtConormalEquiv_generator
+#check ArithCoh.SerreLambda.equationExtConormalEquiv_topExtMap
+
+#print ArithCoh.SerreLambda.equationExtExtendScalars
+
+#print axioms ArithCoh.SerreLambda.equationExtExtendScalars
+#print axioms ArithCoh.SerreLambda.equationResolutionRow_extClass_extendScalars
+#print axioms ArithCoh.SerreLambda.equationExtension_extendScalars
+#print axioms ArithCoh.SerreLambda.equationTopExtGenerator_extendScalars
+#print axioms ArithCoh.SerreLambda.equationExtTopGenerator_extendScalars
+#print axioms ArithCoh.SerreLambda.equationExtTopQuotientLinearEquiv
+#print axioms ArithCoh.SerreLambda.equationExtConormalEquiv
+#print axioms ArithCoh.SerreLambda.equationExtConormalEquiv_generator
+#print axioms ArithCoh.SerreLambda.equationExtConormalEquiv_topExtMap

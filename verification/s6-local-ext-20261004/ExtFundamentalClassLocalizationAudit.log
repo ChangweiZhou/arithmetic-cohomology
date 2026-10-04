@@ -1,0 +1,78 @@
+ArithCoh.SerreLambda.equationExtExtendScalars.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S) (hρ : ρ.Flat)
+  {X Y : ModuleCat B} {q : ℕ} (e : CategoryTheory.Abelian.Ext X Y q) :
+  CategoryTheory.Abelian.Ext ((ModuleCat.extendScalars ρ).obj X) ((ModuleCat.extendScalars ρ).obj Y) q
+ArithCoh.SerreLambda.equationResolutionRow_extClass_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S]
+  (ρ : B →+* S) (hρ : ρ.Flat) {n : ℕ} (f : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f)
+  (hg : ArithCoh.RelativeCanonical.RegularEquationFamily n (⇑ρ ∘ f)) (q : ℕ) :
+  (ArithCoh.SerreLambda.equationExtExtendScalars ρ hρ ⋯.extClass).comp
+      (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f (q + 1)).hom) ⋯ =
+    (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f q).hom).comp ⋯.extClass
+      ⋯
+ArithCoh.SerreLambda.equationExtension_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (hρ : ρ.Flat) {n : ℕ} (f : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f)
+  (hg : ArithCoh.RelativeCanonical.RegularEquationFamily n (⇑ρ ∘ f)) (q : ℕ) :
+  (ArithCoh.SerreLambda.equationExtExtendScalars ρ hρ (ArithCoh.SerreLambda.equationExtension f hf q)).comp
+      (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f q).hom) ⋯ =
+    (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f 0).hom).comp
+      (ArithCoh.SerreLambda.equationExtension (⇑ρ ∘ f) hg q) ⋯
+ArithCoh.SerreLambda.equationTopExtGenerator_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (hρ : ρ.Flat) {k : ℕ} (f : Fin (k + 1) → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily (k + 1) f) :
+  ((CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f 0).inv).comp
+          (ArithCoh.SerreLambda.equationExtExtendScalars ρ hρ (ArithCoh.SerreLambda.equationTopExtGenerator f hf))
+          ⋯).comp
+      (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ 0 0).hom) ⋯ =
+    ArithCoh.SerreLambda.equationTopExtGenerator (⇑ρ ∘ f) ⋯
+ArithCoh.SerreLambda.equationExtTopGenerator_extendScalars.{u} {B S : Type u} [CommRing B] [CommRing S] (ρ : B →+* S)
+  (hρ : ρ.Flat) {n : ℕ} (f : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) :
+  ((CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationSyzygyExtendScalarsIso ρ hρ f 0).inv).comp
+          (ArithCoh.SerreLambda.equationExtExtendScalars ρ hρ (ArithCoh.SerreLambda.equationExtTopGenerator f hf))
+          ⋯).comp
+      (CategoryTheory.Abelian.Ext.mk₀ (ArithCoh.SerreLambda.equationTermExtendScalarsIso ρ 0 0).hom) ⋯ =
+    ArithCoh.SerreLambda.equationExtTopGenerator (⇑ρ ∘ f) ⋯
+ArithCoh.SerreLambda.equationExtTopQuotientLinearEquiv.{u} {B : Type u} [CommRing B] {n : ℕ} (f : Fin n → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) :
+  CategoryTheory.Abelian.Ext (ArithCoh.SerreLambda.equationSyzygy f 0) (ModuleCat.of B B)
+      n ≃ₗ[B ⧸ ArithCoh.RelativeCanonical.familyIdeal f]
+    B ⧸ ArithCoh.RelativeCanonical.familyIdeal f
+ArithCoh.SerreLambda.equationExtConormalEquiv.{u} {B : Type u} [CommRing B] {n : ℕ} (f : Fin n → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) :
+  CategoryTheory.Abelian.Ext (ArithCoh.SerreLambda.equationSyzygy f 0) (ModuleCat.of B B)
+      n ≃ₗ[B ⧸ ArithCoh.RelativeCanonical.familyIdeal f]
+    Module.Dual (B ⧸ ArithCoh.RelativeCanonical.familyIdeal f)
+      ↥(⋀[B ⧸ ArithCoh.RelativeCanonical.familyIdeal f]^n (ArithCoh.RelativeCanonical.familyIdeal f).Cotangent)
+ArithCoh.SerreLambda.equationExtConormalEquiv_generator.{u} {B : Type u} [CommRing B] {n : ℕ} (f : Fin n → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) :
+  (ArithCoh.SerreLambda.equationExtConormalEquiv f hf) (ArithCoh.SerreLambda.equationExtTopGenerator f hf) =
+    (-1) ^ (n * (n - 1) / 2) •
+      ArithCoh.SerreLambda.normalizedDualGenerator (ArithCoh.RelativeCanonical.regularConormalBasis f hf)
+ArithCoh.SerreLambda.equationExtConormalEquiv_topExtMap.{u} {B : Type u} [CommRing B] {k : ℕ} (f : Fin (k + 1) → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily (k + 1) f)
+  (φ : ArithCoh.SerreLambda.EquationHomTerm B (k + 1) (k + 1)) :
+  (ArithCoh.SerreLambda.equationExtConormalEquiv f hf) ((ArithCoh.SerreLambda.equationTopExtMap f hf) φ) =
+    (Ideal.Quotient.mk (ArithCoh.RelativeCanonical.familyIdeal f))
+        (φ
+          ((ArithCoh.SerreLambda.ExtEquationChange.equationExteriorEquiv B (k + 1) (k + 1)).symm
+            ((exteriorPower.ιMulti B (k + 1)) ⇑(Pi.basisFun B (Fin (k + 1)))))) •
+      ArithCoh.SerreLambda.normalizedDualGenerator (ArithCoh.RelativeCanonical.regularConormalBasis f hf)
+def ArithCoh.SerreLambda.equationExtExtendScalars.{u} : {B S : Type u} →
+  [inst : CommRing B] →
+    [inst_1 : CommRing S] →
+      (ρ : B →+* S) →
+        ρ.Flat →
+          {X Y : ModuleCat B} →
+            {q : ℕ} →
+              CategoryTheory.Abelian.Ext X Y q →
+                CategoryTheory.Abelian.Ext ((ModuleCat.extendScalars ρ).obj X) ((ModuleCat.extendScalars ρ).obj Y) q :=
+fun {B S} [CommRing B] [CommRing S] ρ hρ {X Y} {q} e =>
+  CategoryTheory.Abelian.Ext.mapExactFunctor (ModuleCat.extendScalars ρ) e
+'ArithCoh.SerreLambda.equationExtExtendScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationResolutionRow_extClass_extendScalars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.equationExtension_extendScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationTopExtGenerator_extendScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationExtTopGenerator_extendScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationExtTopQuotientLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationExtConormalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationExtConormalEquiv_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.equationExtConormalEquiv_topExtMap' depends on axioms: [propext, Classical.choice, Quot.sound]
