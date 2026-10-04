@@ -5,6 +5,7 @@ import RequestProject.DRR.Divisor.NormLine
 import RequestProject.DRR.Divisor.NormLineProjective
 import RequestProject.DRR.Divisor.TwistTensor
 import RequestProject.DRR.Divisor.CurveCrossEffect
+import RequestProject.DRR.Divisor.PositiveTwist
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -58,3 +59,12 @@ import RequestProject.DRR.Divisor.CurveCrossEffect
 #print axioms ArithCoh.DRR.Divisor.curve_restrict_H0_finite
 #print axioms ArithCoh.DRR.Divisor.curve_unit_H0_finite
 #print axioms ArithCoh.DRR.Divisor.crossB_twistDownUnit
+#print axioms ArithCoh.DRR.Divisor.cocycle_mul_inv_transition
+#print axioms ArithCoh.DRR.Divisor.CommonFrames.tensorInvGFIso
+#print axioms ArithCoh.DRR.Divisor.CommonFrames.tensorInvGIso
+#print axioms ArithCoh.DRR.Divisor.twistUpTensorIso
+#print axioms ArithCoh.DRR.Divisor.twistDown_twistUp_iso
+#print axioms ArithCoh.DRR.Divisor.twistDown_twistUpUnit_iso
+#print axioms ArithCoh.DRR.Divisor.curveLambda_twistUp
+#print axioms ArithCoh.DRR.Divisor.curveLambda_twistUpUnit
+#print axioms ArithCoh.DRR.Divisor.crossB_twistUpUnit
