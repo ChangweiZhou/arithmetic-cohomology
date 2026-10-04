@@ -1,0 +1,31 @@
+import RequestProject.SerreLambda.ExtAffineConormalRestriction
+import RequestProject.SerreLambda.ExtGlobalChartRestrictionGenerators
+import RequestProject.SerreLambda.ExtSourceConormalGenerators
+
+/-! Focused types and axiom closures for the completed quotient and source-ring
+conormal restriction maps. The global chart/gluing endpoint is separate. -/
+
+#check ArithCoh.SerreLambda.conormalQuotientPullbackComparison
+#print axioms ArithCoh.SerreLambda.conormalQuotientPullbackComparison
+#check ArithCoh.SerreLambda.conormalTildeBaseChangeMap
+#print axioms ArithCoh.SerreLambda.conormalTildeBaseChangeMap
+#check ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit
+#print axioms ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit
+#check ArithCoh.SerreLambda.conormalTildeBaseChangeMap_unit
+#print axioms ArithCoh.SerreLambda.conormalTildeBaseChangeMap_unit
+#check ArithCoh.SerreLambda.conormalTopUnit_square
+#print axioms ArithCoh.SerreLambda.conormalTopUnit_square
+#check ArithCoh.SerreLambda.conormalTopUnit_comparison
+#print axioms ArithCoh.SerreLambda.conormalTopUnit_comparison
+#check ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit_apply
+#print axioms ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit_apply
+#check ArithCoh.SerreLambda.affineIdealPullbackConormalIso_restriction
+#print axioms ArithCoh.SerreLambda.affineIdealPullbackConormalIso_restriction
+#check ArithCoh.SerreLambda.affineSourceConormalIso_generator
+#print axioms ArithCoh.SerreLambda.affineSourceConormalIso_generator
+#check ArithCoh.SerreLambda.conormalSourceSpec_square
+#print axioms ArithCoh.SerreLambda.conormalSourceSpec_square
+#check ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap
+#print axioms ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap
+#check ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap_generator
+#print axioms ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap_generator

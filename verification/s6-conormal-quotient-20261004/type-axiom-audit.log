@@ -1,0 +1,263 @@
+ArithCoh.SerreLambda.conormalQuotientPullbackComparison {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) (M : (AlgebraicGeometry.Spec (Y.presheaf.obj (Opposite.op U))).Modules) :
+  (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map
+              (CommRingCat.ofHom
+                (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))))).obj
+        M) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom
+              (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))).obj
+        M)
+'ArithCoh.SerreLambda.conormalQuotientPullbackComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.conormalTildeBaseChangeMap {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) :
+  (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))).obj
+      (AlgebraicGeometry.tilde
+        (ModuleCat.of
+          (↑(Y.presheaf.obj (Opposite.op U)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+          (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent)) ⟶
+    AlgebraicGeometry.tilde
+      (ModuleCat.of
+        (↑(Y.presheaf.obj (Opposite.op V)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+        (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))).Cotangent)
+'ArithCoh.SerreLambda.conormalTildeBaseChangeMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit {B : Type} [CommRing B] (I : Ideal B) :
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.affineTildeGeometricUnit (CommRingCat.ofHom (Ideal.Quotient.mk I)) (ModuleCat.of B ↥I))
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.moduleSpecΓFunctor.comp (ModuleCat.restrictScalars (Ideal.Quotient.mk I))).map
+          (ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso I).hom)
+        ((ModuleCat.restrictScalars (Ideal.Quotient.mk I)).map
+          (AlgebraicGeometry.tilde.isoTop (ModuleCat.of (B ⧸ I) I.Cotangent)).inv)) =
+    ArithCoh.SerreLambda.conormalClassHom I
+'ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.conormalTildeBaseChangeMap_unit {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) :
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.affineTildeGeometricUnit
+        (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h))
+        (ModuleCat.of
+          (↑(Y.presheaf.obj (Opposite.op U)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+          (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent))
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.moduleSpecΓFunctor.comp
+              (ModuleCat.restrictScalars (ArithCoh.SerreLambda.immersionQuotientRestriction i h))).map
+          (ArithCoh.SerreLambda.conormalTildeBaseChangeMap i h))
+        ((ModuleCat.restrictScalars (ArithCoh.SerreLambda.immersionQuotientRestriction i h)).map
+          (AlgebraicGeometry.tilde.isoTop
+              (ModuleCat.of
+                (↑(Y.presheaf.obj (Opposite.op V)) ⧸
+                  RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+                (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))).Cotangent)).inv)) =
+    ArithCoh.SerreLambda.conormalRestrictionHom i h
+'ArithCoh.SerreLambda.conormalTildeBaseChangeMap_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.conormalTopUnit_square {P Q R S : AlgebraicGeometry.Scheme} (f : P ⟶ Q) (g : Q ⟶ S) (a : P ⟶ R)
+  (k : R ⟶ S) (e : CategoryTheory.CategoryStruct.comp f g = CategoryTheory.CategoryStruct.comp a k) (M : S.Modules) :
+  CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.conormalTopUnit g M)
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.SerreLambda.conormalTopUnit f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app M ≪≫
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr e).app M ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackComp a k).symm.app M).hom
+          ⊤)) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.conormalTopUnit k M)
+      (ArithCoh.SerreLambda.conormalTopUnit a ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M))
+'ArithCoh.SerreLambda.conormalTopUnit_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.conormalTopUnit_comparison {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens} (h : V ≤ U)
+  (M : (AlgebraicGeometry.Spec (Y.presheaf.obj (Opposite.op U))).Modules) :
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.conormalTopUnit
+        (AlgebraicGeometry.Spec.map
+          (CommRingCat.ofHom
+            (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))))
+        M)
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.SerreLambda.conormalTopUnit
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback
+                (AlgebraicGeometry.Spec.map
+                  (CommRingCat.ofHom
+                    (Ideal.Quotient.mk
+                      (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))))).obj
+            M))
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.conormalQuotientPullbackComparison i h M).hom
+          ⊤)) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.conormalTopUnit (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))
+        M)
+      (ArithCoh.SerreLambda.conormalTopUnit
+        (AlgebraicGeometry.Spec.map
+          (CommRingCat.ofHom
+            (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))))
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+              (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))).obj
+          M))
+'ArithCoh.SerreLambda.conormalTopUnit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit_apply {B : CommRingCat} (I : Ideal ↑B) (x : ↥I) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso I).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+                    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).unit.app
+              (AlgebraicGeometry.tilde (ModuleCat.of ↑B ↥I)))
+            ⊤))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.tilde.isoTop (ModuleCat.of ↑B ↥I)).hom) x)) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.tilde.isoTop (ModuleCat.of (↑B ⧸ I) I.Cotangent)).hom)
+      (I.toCotangent x)
+'ArithCoh.SerreLambda.affineIdealPullbackConormalIso_unit_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.affineIdealPullbackConormalIso_restriction {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  {U V : Y.Opens} (h : V ≤ U) :
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map
+              (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))).map
+        (ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso
+            (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))).hom)
+      (ArithCoh.SerreLambda.conormalTildeBaseChangeMap i h) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.conormalQuotientPullbackComparison i h
+          (AlgebraicGeometry.tilde
+            (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+              ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))).hom
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+              (AlgebraicGeometry.Spec.map
+                (CommRingCat.ofHom
+                  (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))))).map
+          (ArithCoh.SerreLambda.idealTildeBaseChangeMap i h))
+        (ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso
+            (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))).hom)
+'ArithCoh.SerreLambda.affineIdealPullbackConormalIso_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.affineSourceConormalIso_generator {B A : CommRingCat} (φ : B ⟶ A)
+  (hφ : Function.Surjective ⇑(CommRingCat.Hom.hom φ)) (x : ↥(RingHom.ker (CommRingCat.Hom.hom φ))) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.RelativeCanonical.affineSourceConormalIso φ hφ).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).unit.app
+              (AlgebraicGeometry.tilde (ModuleCat.of ↑B ↥(RingHom.ker (CommRingCat.Hom.hom φ)))))
+            ⊤))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.tilde.isoTop (ModuleCat.of ↑B ↥(RingHom.ker (CommRingCat.Hom.hom φ)))).hom)
+          x)) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+                  (AlgebraicGeometry.Spec.map
+                    (CommRingCat.ofHom (ArithCoh.RelativeCanonical.affineQuotientEquiv φ hφ).toRingHom))).unit.app
+            (AlgebraicGeometry.tilde
+              (ModuleCat.of (↑B ⧸ RingHom.ker (CommRingCat.Hom.hom φ))
+                (RingHom.ker (CommRingCat.Hom.hom φ)).Cotangent)))
+          ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.tilde.isoTop
+              (ModuleCat.of (↑B ⧸ RingHom.ker (CommRingCat.Hom.hom φ))
+                (RingHom.ker (CommRingCat.Hom.hom φ)).Cotangent)).hom)
+        ((RingHom.ker (CommRingCat.Hom.hom φ)).toCotangent x))
+'ArithCoh.SerreLambda.affineSourceConormalIso_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.conormalSourceSpec_square {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [AlgebraicGeometry.IsClosedImmersion i] {U V : Y.Opens} (h : V ≤ U) (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hV : AlgebraicGeometry.IsAffineOpen V) :
+  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map (X.presheaf.map (CategoryTheory.homOfLE ⋯).op))
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i U) ⋯).toRingHom)) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i V) ⋯).toRingHom))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))
+'ArithCoh.SerreLambda.conormalSourceSpec_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [AlgebraicGeometry.IsClosedImmersion i] {U V : Y.Opens} (h : V ≤ U) (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hV : AlgebraicGeometry.IsAffineOpen V) :
+  (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (X.presheaf.map (CategoryTheory.homOfLE ⋯).op))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map
+              (CommRingCat.ofHom
+                (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i U)
+                    ⋯).toRingHom))).obj
+        (AlgebraicGeometry.tilde
+          (ModuleCat.of
+            (↑(Y.presheaf.obj (Opposite.op U)) ⧸
+              RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+            (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent))) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom
+              (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i V) ⋯).toRingHom))).obj
+      (AlgebraicGeometry.tilde
+        (ModuleCat.of
+          (↑(Y.presheaf.obj (Opposite.op V)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+          (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))).Cotangent))
+'ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap_generator {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [AlgebraicGeometry.IsClosedImmersion i] {U V : Y.Opens} (h : V ≤ U) (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hV : AlgebraicGeometry.IsAffineOpen V)
+  (x : (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap i h hU hV) ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (ArithCoh.SerreLambda.conormalTopUnit
+            (AlgebraicGeometry.Spec.map (X.presheaf.map (CategoryTheory.homOfLE ⋯).op))
+            ((AlgebraicGeometry.Scheme.Modules.pullback
+                  (AlgebraicGeometry.Spec.map
+                    (CommRingCat.ofHom
+                      (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i U)
+                          ⋯).toRingHom))).obj
+              (AlgebraicGeometry.tilde
+                (ModuleCat.of
+                  (↑(Y.presheaf.obj (Opposite.op U)) ⧸
+                    RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+                  (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent)))))
+        ((CategoryTheory.ConcreteCategory.hom
+            (ArithCoh.SerreLambda.conormalTopUnit
+              (AlgebraicGeometry.Spec.map
+                (CommRingCat.ofHom
+                  (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i U) ⋯).toRingHom))
+              (AlgebraicGeometry.tilde
+                (ModuleCat.of
+                  (↑(Y.presheaf.obj (Opposite.op U)) ⧸
+                    RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+                  (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent))))
+          ((CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.tilde.isoTop
+                  (ModuleCat.of
+                    (↑(Y.presheaf.obj (Opposite.op U)) ⧸
+                      RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+                    (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).Cotangent)).hom)
+            x))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.SerreLambda.conormalTopUnit
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom
+              (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app i V) ⋯).toRingHom))
+          (AlgebraicGeometry.tilde
+            (ModuleCat.of
+              (↑(Y.presheaf.obj (Opposite.op V)) ⧸
+                RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+              (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))).Cotangent))))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.tilde.isoTop
+              (ModuleCat.of
+                (↑(Y.presheaf.obj (Opposite.op V)) ⧸
+                  RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+                (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))).Cotangent)).hom)
+        ((ArithCoh.SerreLambda.immersionConormalRestriction i h) x))
+'ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
