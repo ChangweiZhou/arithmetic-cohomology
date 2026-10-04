@@ -1,0 +1,53 @@
+import RequestProject.SerreLambda.ExtAtlasDescentComparison
+
+#check @ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso_generator
+#print axioms ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso_generator
+
+#check @ArithCoh.SerreLambda.globalConormalFrame_equation_coordinates
+#print axioms ArithCoh.SerreLambda.globalConormalFrame_equation_coordinates
+
+#check @ArithCoh.SerreLambda.atlasConormalFrameTransition_eq_matrix
+#print axioms ArithCoh.SerreLambda.atlasConormalFrameTransition_eq_matrix
+
+#check @ArithCoh.SerreLambda.atlasNormalDeterminantCocycle_equation_matrix
+#print axioms ArithCoh.SerreLambda.atlasNormalDeterminantCocycle_equation_matrix
+
+#check @ArithCoh.SerreLambda.atlasExtFrameCoordinate_cocycle
+#print axioms ArithCoh.SerreLambda.atlasExtFrameCoordinate_cocycle
+
+#check @ArithCoh.SerreLambda.atlasChartExtSheafFrame_restriction
+#print axioms ArithCoh.SerreLambda.atlasChartExtSheafFrame_restriction
+
+#check @ArithCoh.SerreLambda.unitGlobalSectionMul_top
+#print axioms ArithCoh.SerreLambda.unitGlobalSectionMul_top
+
+#check @ArithCoh.SerreLambda.atlasRefinedExtSheafFrame_transition
+#print axioms ArithCoh.SerreLambda.atlasRefinedExtSheafFrame_transition
+
+#check @ArithCoh.SerreLambda.chartRefinedFrame_transition
+#print axioms ArithCoh.SerreLambda.chartRefinedFrame_transition
+
+#check @ArithCoh.SerreLambda.atlasExtTransitionValue_eq_normal
+#print axioms ArithCoh.SerreLambda.atlasExtTransitionValue_eq_normal
+
+#check @ArithCoh.SerreLambda.atlasExtTransitionSection_exists
+#print axioms ArithCoh.SerreLambda.atlasExtTransitionSection_exists
+
+#check @ArithCoh.SerreLambda.atlasExtTransitionSection_restrict
+#print axioms ArithCoh.SerreLambda.atlasExtTransitionSection_restrict
+
+#check @ArithCoh.SerreLambda.atlasExtDescentChartIso
+#print axioms ArithCoh.SerreLambda.atlasExtDescentChartIso
+
+#check @ArithCoh.SerreLambda.atlasExtDescentRefinedIso_independent
+#print axioms ArithCoh.SerreLambda.atlasExtDescentRefinedIso_independent
+
+#check @ArithCoh.SerreLambda.atlasExtDescentNormalIso
+#print axioms ArithCoh.SerreLambda.atlasExtDescentNormalIso
+
+#check @ArithCoh.SerreLambda.atlasChartExtNormalLineIso
+#print axioms ArithCoh.SerreLambda.atlasChartExtNormalLineIso
+
+#check @ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso_independent
+#print axioms ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso_independent
+

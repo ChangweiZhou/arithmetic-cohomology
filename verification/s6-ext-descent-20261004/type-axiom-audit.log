@@ -1,0 +1,166 @@
+@ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso_generator : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U : X.Opens} {n : ℕ} (t : F.restrict U.ι ≅ SheafOfModules.free (Fin n)) (b : Fin n)
+  (s : ↑(F.presheaf.obj (Opposite.op U))),
+  (CategoryTheory.ConcreteCategory.hom (t.hom.val.app (Opposite.op ⊤)))
+        ((CategoryTheory.ConcreteCategory.hom (F.presheaf.map (CategoryTheory.eqToHom ⋯).op)) s) =
+      (CategoryTheory.ConcreteCategory.hom ((SheafOfModules.ιFree b).val.app (Opposite.op ⊤))) 1 →
+    ((ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso t).e U ⋯) s = Pi.single b 1
+'ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.globalConormalFrame_equation_coordinates : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j : A.ι) (b : Fin c),
+  ((ArithCoh.RelativeCanonical.moduleRankFrameOfRestrictionIso (A.globalConormalFrame j)).e
+        ((TopologicalSpace.Opens.map i.base).obj (A.U j)) ⋯)
+      (ArithCoh.SerreLambda.immersionConormalClassSection i (A.U j) (ArithCoh.SerreLambda.atlasEquationKernel A j b)) =
+    Pi.single b 1
+'ArithCoh.SerreLambda.globalConormalFrame_equation_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.atlasConormalFrameTransition_eq_matrix : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hj : V ≤ A.U j) (hk : V ≤ A.U k) (a : Matrix (Fin c) (Fin c) ↑(Y.presheaf.obj (Opposite.op V))),
+  (∀ (b : Fin c),
+      ArithCoh.SerreLambda.atlasEquationFamilyOn A j hj b =
+        ∑ d, a b d * ArithCoh.SerreLambda.atlasEquationFamilyOn A k hk d) →
+    ArithCoh.RelativeCanonical.frameTransitionMatrix (ArithCoh.SerreLambda.atlasConormalCover A)
+        (ArithCoh.SerreLambda.atlasConormalCoordinates A) k j ((TopologicalSpace.Opens.map i.base).obj V) ⋯ ⋯ =
+      a.transpose.map ⇑(CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+'ArithCoh.SerreLambda.atlasConormalFrameTransition_eq_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasNormalDeterminantCocycle_equation_matrix : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hj : V ≤ A.U j) (hk : V ≤ A.U k) (a : Matrix (Fin c) (Fin c) ↑(Y.presheaf.obj (Opposite.op V))),
+  (∀ (b : Fin c),
+      ArithCoh.SerreLambda.atlasEquationFamilyOn A j hj b =
+        ∑ d, a b d * ArithCoh.SerreLambda.atlasEquationFamilyOn A k hk d) →
+    (ArithCoh.Geom.resO ⋯)
+        ((ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.SerreLambda.atlasConormalCover A)
+              (ArithCoh.SerreLambda.atlasConormalCoordinates A)).transition
+          j k) =
+      (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)) a.det
+'ArithCoh.SerreLambda.atlasNormalDeterminantCocycle_equation_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.atlasExtFrameCoordinate_cocycle : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k)
+  (e :
+    CategoryTheory.Abelian.Ext
+      (ModuleCat.of (↑(Y.presheaf.obj (Opposite.op V)))
+        (↑(Y.presheaf.obj (Opposite.op V)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+      (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op V)) ↑(Y.presheaf.obj (Opposite.op V))) c),
+  ArithCoh.SerreLambda.atlasExtFrameCoordinate A j hV hj e =
+    (ArithCoh.Geom.resO ⋯)
+        ((ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.SerreLambda.atlasConormalCover A)
+              (ArithCoh.SerreLambda.atlasConormalCoordinates A)).transition
+          j k) *
+      ArithCoh.SerreLambda.atlasExtFrameCoordinate A k hV hk e
+'ArithCoh.SerreLambda.atlasExtFrameCoordinate_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasChartExtSheafFrame_restriction : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ A.U j),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE ⋯)).map
+        (ArithCoh.SerreLambda.atlasChartExtSheafFrame A j).hom)
+      (ArithCoh.RelativeCanonical.pullbackUnitIso (X.homOfLE ⋯)).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.atlasExtSourceRestrictionIso A j hV h).hom
+      (ArithCoh.SerreLambda.atlasRefinedExtSheafFrame A j hV h).hom
+'ArithCoh.SerreLambda.atlasChartExtSheafFrame_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.unitGlobalSectionMul_top : ∀ (S : AlgebraicGeometry.Scheme)
+  (s x : ↑(S.presheaf.obj (Opposite.op ⊤))),
+  (CategoryTheory.ConcreteCategory.hom ((ArithCoh.SerreLambda.unitGlobalSectionMul S s).val.app (Opposite.op ⊤))) x =
+    s * x
+'ArithCoh.SerreLambda.unitGlobalSectionMul_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasRefinedExtSheafFrame_transition : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j k : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  (ArithCoh.SerreLambda.atlasRefinedExtSheafFrame A j hV hj).hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.atlasRefinedExtSheafFrame A k hV hk).hom
+      (ArithCoh.SerreLambda.unitGlobalSectionMul (↑((TopologicalSpace.Opens.map i.base).obj V))
+        ((CategoryTheory.ConcreteCategory.hom ((TopologicalSpace.Opens.map i.base).obj V).topIso.inv)
+          (ArithCoh.SerreLambda.atlasExtTransitionValue A j k hV hj hk)))
+'ArithCoh.SerreLambda.atlasRefinedExtSheafFrame_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.chartRefinedFrame_transition : ∀ {X : AlgebraicGeometry.Scheme} {ι : Type} {U : ι → X.Opens}
+  (g : ArithCoh.Geom.ChartCocycle U) (j k : ι) {W : X.Opens} (hj : W ≤ U j) (hk : W ≤ U k)
+  (m : SheafOfModules.unit (↑W).ringCatSheaf ⟶ SheafOfModules.unit (↑W).ringCatSheaf),
+  (∀ (x : ↑((↑W).presheaf.obj (Opposite.op ⊤))),
+      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app m ⊤)) x =
+        (CategoryTheory.ConcreteCategory.hom W.topIso.inv) ((ArithCoh.Geom.resO ⋯) (g.transition j k)) • x) →
+    (ArithCoh.SerreLambda.chartRefinedFrame g j hj).hom =
+      CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.chartRefinedFrame g k hk).hom m
+'ArithCoh.SerreLambda.chartRefinedFrame_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtTransitionValue_eq_normal : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  ArithCoh.SerreLambda.atlasExtTransitionValue A j k hV hj hk =
+    (ArithCoh.Geom.resO ⋯)
+      ((ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.SerreLambda.atlasConormalCover A)
+            (ArithCoh.SerreLambda.atlasConormalCoordinates A)).transition
+        j k)
+'ArithCoh.SerreLambda.atlasExtTransitionValue_eq_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtTransitionSection_exists : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι),
+  ∃! s,
+    ∀ (V : ArithCoh.SerreLambda.atlasOverlapAffineIndex A j k),
+      (ArithCoh.Geom.resO ⋯) s = ArithCoh.SerreLambda.atlasExtTransitionValue A j k ⋯ ⋯ ⋯
+'ArithCoh.SerreLambda.atlasExtTransitionSection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtTransitionSection_restrict : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  (ArithCoh.Geom.resO ⋯) (ArithCoh.SerreLambda.atlasExtTransitionSection A j k) =
+    ArithCoh.SerreLambda.atlasExtTransitionValue A j k hV hj hk
+'ArithCoh.SerreLambda.atlasExtTransitionSection_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtDescentChartIso : {X Y : AlgebraicGeometry.Scheme} →
+  {i : X ⟶ Y} →
+    [inst : AlgebraicGeometry.IsClosedImmersion i] →
+      {c : ℕ} →
+        (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) →
+          [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] →
+            (j : A.ι) →
+              ArithCoh.SerreLambda.atlasChartExtSheaf A j ≅
+                (ArithCoh.SerreLambda.atlasExtDescentLine A).restrict (ArithCoh.SerreLambda.atlasConormalCover A j).ι
+'ArithCoh.SerreLambda.atlasExtDescentChartIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtDescentRefinedIso_independent : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  ArithCoh.SerreLambda.atlasExtDescentRefinedIso A j hV hj = ArithCoh.SerreLambda.atlasExtDescentRefinedIso A k hV hk
+'ArithCoh.SerreLambda.atlasExtDescentRefinedIso_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtDescentNormalIso : {X Y : AlgebraicGeometry.Scheme} →
+  {i : X ⟶ Y} →
+    [inst : AlgebraicGeometry.IsClosedImmersion i] →
+      {c : ℕ} →
+        (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) →
+          [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] →
+            ArithCoh.SerreLambda.atlasExtDescentLine A ≅
+              ArithCoh.RelativeCanonical.normalDeterminantLine (ArithCoh.SerreLambda.atlasConormalCover A)
+                (ArithCoh.SerreLambda.atlasConormalCoordinates A)
+'ArithCoh.SerreLambda.atlasExtDescentNormalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasChartExtNormalLineIso : {X Y : AlgebraicGeometry.Scheme} →
+  {i : X ⟶ Y} →
+    [inst : AlgebraicGeometry.IsClosedImmersion i] →
+      {c : ℕ} →
+        (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) →
+          [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] →
+            (j : A.ι) →
+              ArithCoh.SerreLambda.atlasChartExtSheaf A j ≅
+                (ArithCoh.RelativeCanonical.normalDeterminantLine (ArithCoh.SerreLambda.atlasConormalCover A)
+                      (ArithCoh.SerreLambda.atlasConormalCoordinates A)).restrict
+                  (ArithCoh.SerreLambda.atlasConormalCover A j).ι
+'ArithCoh.SerreLambda.atlasChartExtNormalLineIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso_independent : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  [inst_1 : SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (j k : A.ι) {V : Y.Opens}
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso A j hV hj =
+    ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso A k hV hk
+'ArithCoh.SerreLambda.atlasRefinedExtNormalLineIso_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
