@@ -1,0 +1,65 @@
+import RequestProject.SerreLambda.S3BFramedExtRestriction
+import RequestProject.SerreLambda.S3BLocalExtConcentration
+
+/-! Exact source/omega restriction and concentration gate. Global sheaf
+homology, total comparison, and canonical integral Serre transport remain open. -/
+
+#check @ArithCoh.SerreLambda.actualSectionBaseChange_naturality
+#print axioms ArithCoh.SerreLambda.actualSectionBaseChange_naturality
+
+#check @ArithCoh.PNSerre.s3bAffineSectionBaseChangeMap
+#print axioms ArithCoh.PNSerre.s3bAffineSectionBaseChangeMap
+
+#check @ArithCoh.PNSerre.s3bAffineSectionBaseChangeMap_augmentation
+#print axioms ArithCoh.PNSerre.s3bAffineSectionBaseChangeMap_augmentation
+
+#check @ArithCoh.SerreLambda.affineResolutionExtendScalars
+#print axioms ArithCoh.SerreLambda.affineResolutionExtendScalars
+
+#check @ArithCoh.SerreLambda.equationExtExtendScalars_extMk
+#print axioms ArithCoh.SerreLambda.equationExtExtendScalars_extMk
+
+#check @ArithCoh.SerreLambda.equationExtExtendScalars_extMk_naturality
+#print axioms ArithCoh.SerreLambda.equationExtExtendScalars_extMk_naturality
+
+#check @ArithCoh.PNSerre.s3bAffineHomRowTermEquiv_baseChange
+#print axioms ArithCoh.PNSerre.s3bAffineHomRowTermEquiv_baseChange
+
+#check @ArithCoh.PNSerre.s3bAffineHomRowExtEquiv_restriction
+#print axioms ArithCoh.PNSerre.s3bAffineHomRowExtEquiv_restriction
+
+#check @ArithCoh.SerreLambda.s3bAffineHomRow_eq_zero_of_ne_codimension
+#print axioms ArithCoh.SerreLambda.s3bAffineHomRow_eq_zero_of_ne_codimension
+
+#check @ArithCoh.SerreLambda.s3bAffineTopExtQuotientEquiv
+#print axioms ArithCoh.SerreLambda.s3bAffineTopExtQuotientEquiv
+
+#check @ArithCoh.SerreLambda.equationQuotientExtendScalarsIso_one_tmul
+#print axioms ArithCoh.SerreLambda.equationQuotientExtendScalarsIso_one_tmul
+
+#check @ArithCoh.SerreLambda.affineQuotientCoefficientLinearization_eq
+#print axioms ArithCoh.SerreLambda.affineQuotientCoefficientLinearization_eq
+
+#check @ArithCoh.SerreLambda.sourceLineCoefficientFrame_tensor_square
+#print axioms ArithCoh.SerreLambda.sourceLineCoefficientFrame_tensor_square
+
+#check @ArithCoh.SerreLambda.sourceLineSectionBaseChange_isIso
+#print axioms ArithCoh.SerreLambda.sourceLineSectionBaseChange_isIso
+
+#check @ArithCoh.SerreLambda.omegaCoefficientFrame_tensor_square
+#print axioms ArithCoh.SerreLambda.omegaCoefficientFrame_tensor_square
+
+#check @ArithCoh.SerreLambda.omegaSectionBaseChange_isIso
+#print axioms ArithCoh.SerreLambda.omegaSectionBaseChange_isIso
+
+#check @ArithCoh.SerreLambda.framedExtEquiv_basechange
+#print axioms ArithCoh.SerreLambda.framedExtEquiv_basechange
+
+#check @ArithCoh.SerreLambda.equationExtModuleFrameAtIdeal_basechange
+#print axioms ArithCoh.SerreLambda.equationExtModuleFrameAtIdeal_basechange
+
+#check @ArithCoh.SerreLambda.atlasLineTopExtCoordinate_restriction
+#print axioms ArithCoh.SerreLambda.atlasLineTopExtCoordinate_restriction
+
+#check @ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate_restriction
+#print axioms ArithCoh.SerreLambda.s3bAtlasLineTopExtCoordinate_restriction
