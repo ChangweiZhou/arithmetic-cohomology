@@ -10,6 +10,7 @@ import RequestProject.DRR.Divisor.NormMultiplicative
 import RequestProject.DRR.Divisor.PullbackChart
 import RequestProject.DRR.Divisor.AffineChartSections
 import RequestProject.DRR.Divisor.NormLineTensor
+import RequestProject.DRR.Divisor.CurveSerreVanishing
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -124,3 +125,20 @@ import RequestProject.DRR.Divisor.NormLineTensor
 #print axioms ArithCoh.DRR.Divisor.crossB_twistUpUnit_eq_normLine
 #print axioms ArithCoh.DRR.Divisor.curveNormLine_unit
 #print axioms ArithCoh.DRR.Divisor.curveNormLine_twistUpUnit_mul_twistDownUnit
+#print axioms ArithCoh.DRR.Divisor.unitMapOfGlobalSection_comp
+#print axioms ArithCoh.DRR.Divisor.freeMapOfGlobalSections_comp
+#print axioms ArithCoh.DRR.Divisor.epi_freeMapOfGlobalSections_of_iso
+#print axioms ArithCoh.DRR.Divisor.closedImmersion_exists_preimage_eq
+#print axioms ArithCoh.DRR.Divisor.closedImmersion_pushforward_faithful
+#print axioms ArithCoh.DRR.Divisor.epi_freeMapOfGlobalSections_of_pushforward
+#print axioms ArithCoh.DRR.Divisor.pushforwardChartTwistIso
+#print axioms ArithCoh.DRR.Divisor.moduleChartTensorPresheafMap_bijective
+#print axioms ArithCoh.DRR.Divisor.moduleChartTensorIso
+#print axioms ArithCoh.DRR.Divisor.curveAmpleTwist_locallyRankOne
+#print axioms ArithCoh.DRR.Divisor.curveTensorTwistIso
+#print axioms ArithCoh.DRR.Divisor.curvePushforwardTwistIso
+#print axioms ArithCoh.DRR.Divisor.curveTwist_sheafH_linearEquiv
+#print axioms ArithCoh.DRR.Divisor.arithmeticCurve_eventually_globallyGenerated_H1_vanishing
+#print axioms ArithCoh.DRR.Divisor.arithmeticCurve_exists_globallyGenerated_H1_vanishing
+#print axioms ArithCoh.DRR.Divisor.arithmeticCurve_eventually_ample_globallyGenerated_H1_vanishing
+#print axioms ArithCoh.DRR.Divisor.arithmeticCurve_exists_common_twist

@@ -1,11 +1,13 @@
 import RequestProject.ProjectiveFiniteness.SerreVanishing
+import RequestProject.ProjectiveFiniteness.EventualGlobalGeneration
 import RequestProject.TwistGeneration.Regressions
 
-/-! Axiom receipts and regressions for the twist functor and Serre vanishing on `ℙᴺ_R`. -/
+/-! Axiom receipts and regressions for the twist functor, Serre vanishing, and eventual global
+generation on `ℙᴺ_R`. -/
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open ArithCoh.Projective ArithCoh.Curves ArithCoh.SheafCoh ArithCoh.PNCoh
   ArithCoh.TwistGeneration ArithCoh.ProjectiveFiniteness
 
@@ -34,6 +36,13 @@ example (n : ℤ) (hn : ((resolutionPresentation R N
       (PNTwistedModule R N (kernel (Regressions.mixedProjection R N)) n) 1) :=
   projective_twisted_H1_vanishing R N _ hn
 
+/-- Theorems A and B at once for the actual mixed sum `O ⊕ O(-1)`. -/
+example : ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+    (∃ (r : ℕ) (s : Fin r → Γ(PNTwistedModule R N (Regressions.mixedTwists R N) (n : ℤ), ⊤)),
+      Epi (freeMapOfGlobalSections (PNTwistedModule R N (Regressions.mixedTwists R N) (n : ℤ)) s)) ∧
+    Subsingleton (HR (pnBase R N) (PNTwistedModule R N (Regressions.mixedTwists R N) (n : ℤ)) 1) :=
+  projective_eventually_globallyGenerated_H1_vanishing R N (Regressions.mixedTwists R N)
+
 end ArithCoh.ProjectiveFiniteness.SerreVanishingAudit
 
 end
@@ -59,3 +68,5 @@ end
 #print axioms ArithCoh.ProjectiveFiniteness.projective_twisted_H1_vanishing
 #print axioms ArithCoh.ProjectiveFiniteness.projective_exists_twisted_H1_vanishing
 #print axioms ArithCoh.ProjectiveFiniteness.projective_exists_twisted_Hq_vanishing
+#print axioms ArithCoh.ProjectiveFiniteness.projective_eventually_finite_global_generation
+#print axioms ArithCoh.ProjectiveFiniteness.projective_eventually_globallyGenerated_H1_vanishing
