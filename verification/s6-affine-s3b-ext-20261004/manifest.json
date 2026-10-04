@@ -1,0 +1,194 @@
+{
+  "status": "focused-passed actual affine S3B Hom-row/modern-Ext comparison and transposed Laurent row; coefficient transport and global total comparison remain open",
+  "lean": "4.28.0",
+  "sources": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineSectionCoordinates",
+      "source": "RequestProject/PNSerreDuality/S3BAffineSectionCoordinates.lean",
+      "source_sha256": "4444de0e48c5e6cbdef0b39cbbef72f60efc3f3aeb0b119d04fc208abf70803e",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/S3BAffineSectionCoordinates.json",
+      "completed_at_utc": "2026-10-04T13:19:24.364922+00:00"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineProjectiveResolution",
+      "source": "RequestProject/PNSerreDuality/S3BAffineProjectiveResolution.lean",
+      "source_sha256": "0b09b8d003a48251ee38e8f30cdccf0469e269b206eee6e3c8bbc63ab6f82c48",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/S3BAffineProjectiveResolution.json",
+      "completed_at_utc": "2026-10-04T13:21:13.286364+00:00"
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionExt",
+      "source": "RequestProject/SerreLambda/AffineResolutionExt.lean",
+      "source_sha256": "d69824b300827db52c1ba0df60086df1f9b20270682013ffd42d55b2a47ffb0e",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/AffineResolutionExt.json",
+      "completed_at_utc": "2026-10-04T13:25:54.085644+00:00"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumSectionHom",
+      "source": "RequestProject/PNSerreDuality/TwistSumSectionHom.lean",
+      "source_sha256": "cb22fc700e556a472dabe92ec961936d8f4e4015ba46ea90bc7fd74b5457a4dd",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/TwistSumSectionHom.json",
+      "completed_at_utc": "2026-10-04T13:22:18.148312+00:00"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumSectionTranspose",
+      "source": "RequestProject/PNSerreDuality/TwistSumSectionTranspose.lean",
+      "source_sha256": "222a5ed98c05a63c522a8afb7b6a7fc79a1a39b29d3f085c3a043d5ff62a6117",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/TwistSumSectionTranspose.json",
+      "completed_at_utc": "2026-10-04T13:27:42.232306+00:00"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineDualRow",
+      "source": "RequestProject/PNSerreDuality/S3BAffineDualRow.lean",
+      "source_sha256": "f537191e16a25376efb96490049392555f041efe8c1c0fcaeb49bbefebf65aca",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/S3BAffineDualRow.json",
+      "completed_at_utc": "2026-10-04T13:29:20.830471+00:00"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineDualRowAudit",
+      "source": "RequestProject/PNSerreDuality/S3BAffineDualRowAudit.lean",
+      "source_sha256": "79297847a408671aec2a25c61769db5211f98a97e26e7939fbff39204abf7cda",
+      "receipt": "verification/s6-affine-s3b-ext-20261004/S3BAffineDualRowAudit.json",
+      "completed_at_utc": "2026-10-04T13:31:05.252897+00:00"
+    }
+  ],
+  "named_closures": [
+    {
+      "declaration": "ArithCoh.PNSerre.twistSumSectionEquiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineSectionResolution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineSectionResolution_d_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineSectionResolution_\u03c0_f_zero_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class_precomp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.twistSumSectionHomEquiv_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.twistSumSectionHomEquiv_res",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.twistSumSectionHomEquiv_transpose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.\u039b_twistSumSectionTranspose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineHomRowTermEquiv_d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineHomRowExtEquiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineHomRowExtEquiv_class",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineDualDegree_eq_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineDualMatrix_eq_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNSerre.s3bAffineDualDifferential_laurent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "validation_scope": "Direct focused Lean checks with exact recursive source/config hashes and artifacts; no full project build."
+}

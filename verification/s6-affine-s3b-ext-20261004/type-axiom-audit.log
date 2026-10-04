@@ -1,0 +1,212 @@
+@ArithCoh.PNSerre.twistSumSectionEquiv : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      {A : Type} →
+        [Fintype A] →
+          [DecidableEq A] →
+            (n : A → ℤ) →
+              (V : (ArithCoh.Projective.space R N).Opens) →
+                (a : Fin (N + 1)) →
+                  V ≤ ArithCoh.Projective.stdOpen R N a →
+                    ↑((ArithCoh.TwistGeneration.twistSum R N n).presheaf.obj
+                          (Opposite.op V)) ≃ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                      A → ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+'ArithCoh.PNSerre.twistSumSectionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineSectionResolution : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              AlgebraicGeometry.IsAffineOpen V →
+                (a : Fin (N + 1)) →
+                  V ≤ ArithCoh.Projective.stdOpen R N a →
+                    CategoryTheory.ProjectiveResolution
+                      (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                        ↑(F.presheaf.obj (Opposite.op V)))
+'ArithCoh.PNSerre.s3bAffineSectionResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineSectionResolution_d_apply : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (V : (ArithCoh.Projective.space R N).Opens)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (m : ℕ)
+  (x : ↑((ArithCoh.TwistGeneration.resolutionTerm R N F (m + 1)).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).complex.d (m + 1) m))
+      x =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.s3bTwistDifferential R N F m) V))
+      x
+'ArithCoh.PNSerre.s3bAffineSectionResolution_d_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineSectionResolution_π_f_zero_apply : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (V : (ArithCoh.Projective.space R N).Opens)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a)
+  (x : ↑((ArithCoh.TwistGeneration.resolutionTerm R N F 0).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom ((ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).π.f 0)) x =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.TwistGeneration.resolutionπ R N F 0) V))
+      x
+'ArithCoh.PNSerre.s3bAffineSectionResolution_π_f_zero_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt : {B : Type u_1} →
+  [inst : CommRing B] →
+    {X : ModuleCat B} →
+      (P : CategoryTheory.ProjectiveResolution X) →
+        (W : ModuleCat B) →
+          (q : ℕ) →
+            ↑(HomologicalComplex.homology (P.complex.linearYonedaObj B W) q) ≃ₗ[B] CategoryTheory.Abelian.Ext X W q
+'CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class : ∀ {B : Type u_1} [inst : CommRing B]
+  {X W : ModuleCat B} (P : CategoryTheory.ProjectiveResolution X) {q : ℕ} (f : P.complex.X q ⟶ W)
+  (hf : CategoryTheory.CategoryStruct.comp (P.complex.d (q + 1) q) f = 0),
+  (P.homologyLinearYonedaEquivExt W q) (P.linearYonedaHomologyClass f hf) = P.extMk f (q + 1) ⋯ hf
+'CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class_precomp : ∀ {B : Type u_1} [inst : CommRing B]
+  {X W : ModuleCat B} (P : CategoryTheory.ProjectiveResolution X) {q : ℕ} (f : P.complex.X q ⟶ W)
+  (hf : CategoryTheory.CategoryStruct.comp (P.complex.d (q + 1) q) f = 0) {X' : ModuleCat B}
+  {P' : CategoryTheory.ProjectiveResolution X'} {g : X' ⟶ X} (φ : P'.Hom P g),
+  (CategoryTheory.Abelian.Ext.mk₀ g).comp ((P.homologyLinearYonedaEquivExt W q) (P.linearYonedaHomologyClass f hf)) ⋯ =
+    (P'.homologyLinearYonedaEquivExt W q)
+      (P'.linearYonedaHomologyClass (CategoryTheory.CategoryStruct.comp (φ.hom.f q) f) ⋯)
+'CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquivExt_class_precomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.PNSerre.twistSumSectionHomEquiv_apply : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {A : Type}
+  [inst_1 : Fintype A] [inst_2 : DecidableEq A] (n : A → ℤ) (k : ℤ) (a : Fin (N + 1))
+  {V : (ArithCoh.Projective.space R N).Opens} (hV : V ≤ ArithCoh.Projective.stdOpen R N a)
+  (y : ↑((ArithCoh.TwistGeneration.twistSum R N fun b => k - n b).presheaf.obj (Opposite.op V)))
+  (x : ↑((ArithCoh.TwistGeneration.twistSum R N n).presheaf.obj (Opposite.op V))),
+  ((ArithCoh.PNSerre.twistSumSectionHomEquiv n k a hV) y) x =
+    ∑ b,
+      ((ArithCoh.Projective.PNTwist_mul R N ⋯ V)
+          ((CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.twistSumπ R N (fun b => k - n b) b) V))
+            y))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.twistSumπ R N n b) V))
+          x)
+'ArithCoh.PNSerre.twistSumSectionHomEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNSerre.twistSumSectionHomEquiv_res : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {A : Type} [inst_1 : Fintype A]
+  [inst_2 : DecidableEq A] (n : A → ℤ) (k : ℤ) (a : Fin (N + 1)) {U V : (ArithCoh.Projective.space R N).Opens}
+  (hU : U ≤ ArithCoh.Projective.stdOpen R N a) (h : V ≤ U)
+  (y : ↑((ArithCoh.TwistGeneration.twistSum R N fun b => k - n b).presheaf.obj (Opposite.op U)))
+  (x : ↑((ArithCoh.TwistGeneration.twistSum R N n).presheaf.obj (Opposite.op U))),
+  (CategoryTheory.ConcreteCategory.hom ((ArithCoh.Projective.PNTwist R N k).presheaf.map (CategoryTheory.homOfLE h).op))
+      (((ArithCoh.PNSerre.twistSumSectionHomEquiv n k a hU) y) x) =
+    ((ArithCoh.PNSerre.twistSumSectionHomEquiv n k a ⋯)
+        ((CategoryTheory.ConcreteCategory.hom
+            ((ArithCoh.TwistGeneration.twistSum R N fun b => k - n b).presheaf.map (CategoryTheory.homOfLE h).op))
+          y))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.TwistGeneration.twistSum R N n).presheaf.map (CategoryTheory.homOfLE h).op))
+        x)
+'ArithCoh.PNSerre.twistSumSectionHomEquiv_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNSerre.twistSumSectionHomEquiv_transpose : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {A A' : Type}
+  [inst_1 : Fintype A] [inst_2 : DecidableEq A] [inst_3 : Fintype A'] [inst_4 : DecidableEq A'] {n : A → ℤ}
+  {n' : A' → ℤ} (f : ArithCoh.TwistGeneration.twistSum R N n ⟶ ArithCoh.TwistGeneration.twistSum R N n') (k : ℤ)
+  (a : Fin (N + 1)) {V : (ArithCoh.Projective.space R N).Opens} (hV : V ≤ ArithCoh.Projective.stdOpen R N a)
+  (y : ↑((ArithCoh.TwistGeneration.twistSum R N fun b' => k - n' b').presheaf.obj (Opposite.op V))),
+  (ArithCoh.PNSerre.twistSumSectionHomEquiv n k a hV) ((ArithCoh.PNSerre.twistSumSectionTranspose f k a hV) y) =
+    (ArithCoh.PNSerre.twistSumSectionHomEquiv n' k a hV) y ∘ₗ ModuleCat.Hom.hom (f.val.app (Opposite.op V))
+'ArithCoh.PNSerre.twistSumSectionHomEquiv_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNSerre.Λ_twistSumSectionTranspose : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {A A' : Type}
+  [inst_1 : Fintype A] [inst_2 : DecidableEq A] [inst_3 : Fintype A'] [inst_4 : DecidableEq A'] {n : A → ℤ}
+  {n' : A' → ℤ} (f : ArithCoh.TwistGeneration.twistSum R N n ⟶ ArithCoh.TwistGeneration.twistSum R N n') (k : ℤ)
+  {I : Finset (Fin (N + 1))} (hI : I.Nonempty) {a : Fin (N + 1)} (ha : a ∈ I)
+  (y :
+    ↑((ArithCoh.TwistGeneration.twistSum R N fun b' => k - n' b').presheaf.obj
+        (Opposite.op (ArithCoh.PNCoh.stdInter R N I))))
+  (b : A),
+  (ArithCoh.PNCoh.Λ (k - n b) hI)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.twistSumπ R N (fun c => k - n c) b)
+            (ArithCoh.PNCoh.stdInter R N I)))
+        ((ArithCoh.PNSerre.twistSumSectionTranspose f k a ⋯) y)) =
+    ∑ b',
+      ArithCoh.PNSerre.toLaurentAlg (ArithCoh.PNSerre.twistSumMat R N f b' b) *
+        ArithCoh.PNSerre.toLaurentAlg
+          ((ArithCoh.PNCoh.Λ (k - n' b') hI)
+            ((CategoryTheory.ConcreteCategory.hom
+                (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.twistSumπ R N (fun c' => k - n' c') b')
+                  (ArithCoh.PNCoh.stdInter R N I)))
+              y))
+'ArithCoh.PNSerre.Λ_twistSumSectionTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineHomRowTermEquiv_d : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F]
+  (V : (ArithCoh.Projective.space R N).Opens) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (m : ℕ)
+  (y : ↑((ArithCoh.PNSerre.s3bAffineDualTerm R N F m).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom ((ArithCoh.PNSerre.s3bAffineHomRow R N F V).d m (m + 1)))
+      ((ArithCoh.PNSerre.s3bAffineHomRowTermEquiv R N F V a ha m) y) =
+    (ArithCoh.PNSerre.s3bAffineHomRowTermEquiv R N F V a ha (m + 1))
+      ((ArithCoh.PNSerre.s3bAffineDualDifferential R N F V a ha m) y)
+'ArithCoh.PNSerre.s3bAffineHomRowTermEquiv_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineHomRowExtEquiv : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              AlgebraicGeometry.IsAffineOpen V →
+                (a : Fin (N + 1)) →
+                  V ≤ ArithCoh.Projective.stdOpen R N a →
+                    (q : ℕ) →
+                      ↑(HomologicalComplex.homology (ArithCoh.PNSerre.s3bAffineHomRow R N F V)
+                            q) ≃ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                        CategoryTheory.Abelian.Ext
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑(F.presheaf.obj (Opposite.op V)))
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+                          q
+'ArithCoh.PNSerre.s3bAffineHomRowExtEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineHomRowExtEquiv_class : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F]
+  (V : (ArithCoh.Projective.space R N).Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1))
+  (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (q : ℕ)
+  (f :
+    (ArithCoh.PNSerre.s3bAffineSectionComplex R N F V).X q ⟶
+      ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+        ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+  (hf : CategoryTheory.CategoryStruct.comp ((ArithCoh.PNSerre.s3bAffineSectionComplex R N F V).d (q + 1) q) f = 0),
+  (ArithCoh.PNSerre.s3bAffineHomRowExtEquiv R N F V hV a ha q)
+      ((ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).linearYonedaHomologyClass f hf) =
+    (ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).extMk f (q + 1) ⋯ hf
+'ArithCoh.PNSerre.s3bAffineHomRowExtEquiv_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineDualDegree_eq_poly : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N) (m : ℕ),
+  (ArithCoh.PNSerre.s3bPolyData R N F hN).dual.deg ↑m = ArithCoh.PNSerre.s3bAffineDualDegree R N F m
+'ArithCoh.PNSerre.s3bAffineDualDegree_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineDualMatrix_eq_poly : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N) (m : ℕ)
+  (b : Fin (ArithCoh.TwistGeneration.resolutionPresentation R N F (m + 1)).rank)
+  (b' : Fin (ArithCoh.TwistGeneration.resolutionPresentation R N F m).rank),
+  (ArithCoh.PNSerre.s3bPolyData R N F hN).dual.mat (↑m + 1) ↑b ↑b' =
+    ArithCoh.PNSerre.twistSumMat R N (ArithCoh.PNSerre.s3bTwistDifferential R N F m) b' b
+'ArithCoh.PNSerre.s3bAffineDualMatrix_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bAffineDualDifferential_laurent : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N) (m : ℕ) {I : Finset (Fin (N + 1))} (hI : I.Nonempty)
+  {a : Fin (N + 1)} (ha : a ∈ I)
+  (y : ↑((ArithCoh.PNSerre.s3bAffineDualTerm R N F m).presheaf.obj (Opposite.op (ArithCoh.PNCoh.stdInter R N I))))
+  (b : Fin (ArithCoh.TwistGeneration.resolutionPresentation R N F (m + 1)).rank),
+  (ArithCoh.PNCoh.Λ (ArithCoh.PNSerre.s3bAffineDualDegree R N F (m + 1)) hI)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (ArithCoh.PNSerre.twistSumπ R N (fun x => ArithCoh.PNSerre.s3bAffineDualDegree R N F (m + 1)) b)
+            (ArithCoh.PNCoh.stdInter R N I)))
+        ((ArithCoh.PNSerre.s3bAffineDualDifferential R N F (ArithCoh.PNCoh.stdInter R N I) a ⋯ m) y)) =
+    ∑ b',
+      ArithCoh.PNSerre.toLaurentAlg ((ArithCoh.PNSerre.s3bPolyData R N F hN).dual.mat (↑m + 1) ↑b ↑b') *
+        ArithCoh.PNSerre.toLaurentAlg
+          ((ArithCoh.PNCoh.Λ (ArithCoh.PNSerre.s3bAffineDualDegree R N F m) hI)
+            ((CategoryTheory.ConcreteCategory.hom
+                (AlgebraicGeometry.Scheme.Modules.Hom.app
+                  (ArithCoh.PNSerre.twistSumπ R N (fun x => ArithCoh.PNSerre.s3bAffineDualDegree R N F m) b')
+                  (ArithCoh.PNCoh.stdInter R N I)))
+              y))
+'ArithCoh.PNSerre.s3bAffineDualDifferential_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
