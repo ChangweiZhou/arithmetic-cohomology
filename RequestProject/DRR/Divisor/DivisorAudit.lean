@@ -6,6 +6,7 @@ import RequestProject.DRR.Divisor.NormLineProjective
 import RequestProject.DRR.Divisor.TwistTensor
 import RequestProject.DRR.Divisor.CurveCrossEffect
 import RequestProject.DRR.Divisor.PositiveTwist
+import RequestProject.DRR.Divisor.NormMultiplicative
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -68,3 +69,11 @@ import RequestProject.DRR.Divisor.PositiveTwist
 #print axioms ArithCoh.DRR.Divisor.curveLambda_twistUp
 #print axioms ArithCoh.DRR.Divisor.curveLambda_twistUpUnit
 #print axioms ArithCoh.DRR.Divisor.crossB_twistUpUnit
+#print axioms ArithCoh.DRR.Divisor.isNoetherianRing_of_finite
+#print axioms ArithCoh.DRR.Divisor.exists_ideal_of_invertible
+#print axioms ArithCoh.DRR.Divisor.isArtinianRing_quotient
+#print axioms ArithCoh.DRR.Divisor.nonempty_quotient_tensor_equiv
+#print axioms ArithCoh.DRR.Divisor.modDet_tensor_mul
+#print axioms ArithCoh.DRR.Divisor.normClass_congr
+#print axioms ArithCoh.DRR.Divisor.normClass_self
+#print axioms ArithCoh.DRR.Divisor.normClass_tensor
