@@ -3,6 +3,7 @@ import RequestProject.DRR.Divisor.ClosedUnitEpi
 import RequestProject.DRR.Divisor.Insertion
 import RequestProject.DRR.Divisor.NormLine
 import RequestProject.DRR.Divisor.NormLineProjective
+import RequestProject.DRR.Divisor.TwistTensor
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -43,3 +44,11 @@ import RequestProject.DRR.Divisor.NormLineProjective
 #print axioms ArithCoh.DRR.Divisor.H0_isTorsionFree
 #print axioms ArithCoh.DRR.Divisor.H0_projective
 #print axioms ArithCoh.DRR.Divisor.normLineClass_eq_stClass
+#print axioms ArithCoh.DRR.Divisor.kernel_ι_app_injective
+#print axioms ArithCoh.DRR.Divisor.exists_kernel_section
+#print axioms ArithCoh.DRR.Divisor.unit_app_smul_eq_zero
+#print axioms ArithCoh.DRR.Divisor.app_coord_eq_zero_of_unit_app_eq_zero
+#print axioms ArithCoh.DRR.Divisor.idealMulKernel_app_bijective
+#print axioms ArithCoh.DRR.Divisor.twistDownTensorIso
+#print axioms ArithCoh.DRR.Divisor.twistDownIdealTensorIso
+#print axioms ArithCoh.DRR.Divisor.locallyRankOne_twistDown
