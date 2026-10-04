@@ -141,12 +141,12 @@ The global I1 bookkeeping is still open: summing node lengths over a fibre, with
 
 | Step | Content | Route | Lean now? |
 |---|---|---|---|
-| C1 | CUBE: Deligne pairing through norms of relative Cartier divisors, divisor insertion `λ(M(D)) = λ(M) ⊗ det π_*(M(D)|_D)` | all | **algebraic core done [L]** (`DRR/LambdaExact.lean`: λ-classes multiply on short exact sequences of two-term complexes, and `[λ(B)] = [λ(A)]·Det H⁰(C)` when `H¹(C) = 0`). Still open: the Čech short exact sequence for `0 → M → M(D) → M(D)|_D → 0`, and `H¹ = 0` for the sheaf supported on `D` |
+| C1 | CUBE: Deligne pairing through norms of relative Cartier divisors, divisor insertion `λ(M(D)) = λ(M) ⊗ det π_*(M(D)|_D)` | all | **algebraic core done [L]** (`DRR/LambdaExact.lean`: λ-classes multiply on short exact sequences of two-term complexes, and `[λ(B)] = [λ(A)]·Det H⁰(C)` when `H¹(C) = 0`). **CUBE-H1 done [L]** (`DRR/Divisor/SheafLambdaExact.lean`: the `R`-linear sheaf-cohomology long exact sequence is fed directly to `modDet_six`; no Čech short exact sequence is built). Still open (CUBE-H2, CUBE-H3): the insertion sequence for effective relative Cartier divisors finite flat over the base, `H¹ = 0` for the quotient supported on `D`, and the identification of the cross-effect with the finite-flat norm line |
 | C2 | MUM-0 with the corrected sign, at class level | all | **done [L]** (`Mumford/MumZero.lean`: `mum_zero`, and Mumford's `λ_n` formula `mumford_lambda_n`) |
 | C3 | I1 global: `Δ_π` at a regular semistable fibre is `Σ` node lengths (MUM-local plus residue degrees) | all | after C1 |
 | R1 | Weierstrass-cubic fixture: `λ(𝒪) = ℒ`, `⟨ω,ω⟩ = 𝒪`, `ℒ^{12} ≅ 𝒪(Δ)` over `ℤ[a₁,…,a₆]` | (iii) regression | yes |
 | R2 | Plane curves of degree `d`: free lines over `ℤ[a]`, weights, the identity of section 5 | (iii) regression | after C1 |
-| D1 | Integrality analysis of the relative-dimension-one specialisation of route (i) | (i) | no (research memo) |
+| D1 | Integrality analysis of the relative-dimension-one specialisation of route (i) | (i) | **done, negative** (`docs/D1_EFIM_INTEGRALITY_ANALYSIS_2026-10-04.md`: no integrality mechanism in EFiM beyond complete intersections, where all lines are trivial up to sign; decision (c) is live) |
 | I | Route (i) infrastructure: Chern-class lines `⟨c₂(V)⟩` (possibly *defined* through `λ`, as in Deligne's presentation), closed-immersion step for complete intersections, then general | (i) | after D1 |
 
 **Decisions for the owner.**
