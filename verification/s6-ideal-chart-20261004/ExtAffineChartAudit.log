@@ -1,0 +1,19 @@
+def ArithCoh.SerreLambda.atlasChartTopExt : {X Y : AlgebraicGeometry.Scheme} →
+  {i : X ⟶ Y} →
+    {c : ℕ} → (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) → (j : A.ι) → ModuleCat ↑(A.quotientRing j) :=
+fun {X Y} {i} {c} A j =>
+  let B := Y.presheaf.obj (Opposite.op (A.U j));
+  have I := A.ideal j;
+  ModuleCat.of (↑B ⧸ I) (CategoryTheory.Abelian.Ext (ModuleCat.of (↑B) (↑B ⧸ I)) (ModuleCat.of ↑B ↑B) c)
+ArithCoh.SerreLambda.atlasChartEquationIdeal {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j : A.ι) :
+  ArithCoh.RelativeCanonical.familyIdeal (A.equations j).get = A.ideal j
+ArithCoh.SerreLambda.atlasChartExtConormalEquiv {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j : A.ι) :
+  ↑(ArithCoh.SerreLambda.atlasChartTopExt A j) ≃ₗ[↑(A.quotientRing j)] ↑(A.normalDetModule j)
+ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j : A.ι) :
+  ArithCoh.SerreLambda.atlasChartExtSheaf A j ≅ A.normalDetSheaf j
+'ArithCoh.SerreLambda.atlasChartEquationIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.atlasChartExtConormalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,79 @@
+ArithCoh.SerreLambda.idealSectionsIso_restriction.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) (x : ↑((ArithCoh.RelativeCanonical.immersionIdealSheaf i).presheaf.obj (Opposite.op U))) :
+  ↑((CategoryTheory.ConcreteCategory.hom (ArithCoh.RelativeCanonical.idealSectionsIso i V).hom)
+        ((CategoryTheory.ConcreteCategory.hom
+            ((ArithCoh.RelativeCanonical.immersionIdealSheaf i).presheaf.map (CategoryTheory.homOfLE h).op))
+          x)) =
+    (CategoryTheory.ConcreteCategory.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))
+      ↑((CategoryTheory.ConcreteCategory.hom (ArithCoh.RelativeCanonical.idealSectionsIso i U).hom) x)
+ArithCoh.SerreLambda.immersionKernel_restriction_le.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) :
+  RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)) ≤
+    Ideal.comap (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))
+      (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+ArithCoh.SerreLambda.immersionKernel_conormal_restriction_tmul.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  {U V : Y.Opens} (h : V ≤ U) (a : ↑(Y.presheaf.obj (Opposite.op U)))
+  (x : ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))) :
+  let ρ := CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op);
+  (ArithCoh.RelativeCanonical.quotientTensorConormalEquiv
+        (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+      ((Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+          (ρ a) ⊗ₜ[↑(Y.presheaf.obj (Opposite.op V))]
+        ⟨ρ ↑x, ⋯⟩) =
+    ((RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))).mapCotangent
+        (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V)))
+        (Algebra.ofId ↑(Y.presheaf.obj (Opposite.op U)) ↑(Y.presheaf.obj (Opposite.op V))) ⋯)
+      ((ArithCoh.RelativeCanonical.quotientTensorConormalEquiv
+          (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))
+        ((Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))
+            a ⊗ₜ[↑(Y.presheaf.obj (Opposite.op U))]
+          x))
+ArithCoh.SerreLambda.affineTildePullbackIso_unit.{u} {B A : CommRingCat} (φ : B ⟶ A) (M : ModuleCat ↑B) :
+  CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.affineTildeGeometricUnit φ M)
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.moduleSpecΓFunctor.comp (ModuleCat.restrictScalars (CommRingCat.Hom.hom φ))).map
+          ((ArithCoh.RelativeCanonical.affineTildePullbackIso φ).hom.app M))
+        ((ModuleCat.restrictScalars (CommRingCat.Hom.hom φ)).map
+          (AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars (CommRingCat.Hom.hom φ)).obj M)).inv)) =
+    (ModuleCat.extendRestrictScalarsAdj (CommRingCat.Hom.hom φ)).unit.app M
+ArithCoh.SerreLambda.affineTildePullbackIso_unit_apply.{u} {B A : CommRingCat} (φ : B ⟶ A) (M : ModuleCat ↑B) (x : ↑M) :
+  (CategoryTheory.ConcreteCategory.hom
+        ((ModuleCat.restrictScalars (CommRingCat.Hom.hom φ)).map
+          (AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars (CommRingCat.Hom.hom φ)).obj M)).inv))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((AlgebraicGeometry.moduleSpecΓFunctor.comp (ModuleCat.restrictScalars (CommRingCat.Hom.hom φ))).map
+            ((ArithCoh.RelativeCanonical.affineTildePullbackIso φ).hom.app M)))
+        ((CategoryTheory.ConcreteCategory.hom (ArithCoh.SerreLambda.affineTildeGeometricUnit φ M)) x)) =
+    1 ⊗ₜ[↑B] x
+ArithCoh.SerreLambda.idealAffineTildeIso_unit.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (U : Y.Opens)
+  (hU : AlgebraicGeometry.IsAffineOpen U) :
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.tilde.adjunction.unit.app
+        (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))
+      (AlgebraicGeometry.moduleSpecΓFunctor.map (ArithCoh.RelativeCanonical.idealAffineTildeIso i U hU).inv) =
+    (ArithCoh.SerreLambda.idealAffineSectionsIso i U hU).inv
+ArithCoh.SerreLambda.idealAffineTildeIso_unit_coordinates.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] (U : Y.Opens)
+  (hU : AlgebraicGeometry.IsAffineOpen U) :
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.tilde.adjunction.unit.app
+        (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.moduleSpecΓFunctor.map (ArithCoh.RelativeCanonical.idealAffineTildeIso i U hU).inv)
+        (ArithCoh.SerreLambda.idealAffineSectionsIso i U hU).hom) =
+    CategoryTheory.CategoryStruct.id
+      ((CategoryTheory.Functor.id (ModuleCat ↑(Y.presheaf.obj (Opposite.op U)))).obj
+        (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))
+'ArithCoh.SerreLambda.idealSectionsIso_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.immersionKernel_restriction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.immersionKernel_conormal_restriction_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.affineTildePullbackIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.affineTildePullbackIso_unit_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.idealAffineTildeIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.idealAffineTildeIso_unit_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

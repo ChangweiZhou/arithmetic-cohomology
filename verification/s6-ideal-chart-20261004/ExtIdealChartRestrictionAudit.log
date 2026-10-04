@@ -1,0 +1,56 @@
+ArithCoh.SerreLambda.idealKernelBaseChangeMap_unit.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) {U V : Y.Opens}
+  (h : V ≤ U) :
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendRestrictScalarsAdj
+              (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))).unit.app
+        (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))
+      ((ModuleCat.restrictScalars (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))).map
+        (ArithCoh.SerreLambda.idealKernelBaseChangeMap i h)) =
+    ArithCoh.SerreLambda.idealKernelRestrictionHom i h
+'ArithCoh.SerreLambda.idealKernelBaseChangeMap_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.affineSpecSectionsIso_forget.{u} {Y : AlgebraicGeometry.Scheme} (M : Y.Modules) (U : Y.Opens)
+  (hU : AlgebraicGeometry.IsAffineOpen U) :
+  (CategoryTheory.forget₂ (ModuleCat ↑(Y.presheaf.obj (Opposite.op U))) AddCommGrpCat).map
+      (ArithCoh.SerreLambda.affineSpecSectionsIso M U hU).hom =
+    M.presheaf.map (CategoryTheory.eqToHom ⋯).op
+'ArithCoh.SerreLambda.affineSpecSectionsIso_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.affineSpecRestrictionIso_hom_app.{u} {Y : AlgebraicGeometry.Scheme} (M : Y.Modules) {U V : Y.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ U)
+  (W : (AlgebraicGeometry.Spec (Y.presheaf.obj (Opposite.op V))).Opens) :
+  AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.SerreLambda.affineSpecRestrictionIso M hU hV h).hom W =
+    M.presheaf.map (CategoryTheory.eqToHom ⋯).op
+'ArithCoh.SerreLambda.affineSpecRestrictionIso_hom_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.affineSpecPullbackUnit_sections.{u} {Y : AlgebraicGeometry.Scheme} (M : Y.Modules) {U V : Y.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ U) :
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.moduleSpecΓFunctor.map
+        (CategoryTheory.CategoryStruct.comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+                  (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))).unit.app
+            (M.restrict hU.fromSpec))
+          ((AlgebraicGeometry.Scheme.Modules.pushforward
+                (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))).map
+            (ArithCoh.SerreLambda.affineSpecPullbackRestrictionIso M hU hV h).hom)))
+      (CategoryTheory.CategoryStruct.comp
+        ((ArithCoh.RelativeCanonical.affinePushforwardSectionsNatIso
+                (Y.presheaf.map (CategoryTheory.homOfLE h).op)).hom.app
+          (M.restrict hV.fromSpec))
+        ((ModuleCat.restrictScalars (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))).map
+          (ArithCoh.SerreLambda.affineSpecSectionsIso M V hV).hom)) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.affineSpecSectionsIso M U hU).hom
+      (ArithCoh.SerreLambda.actualSectionRestriction M h)
+'ArithCoh.SerreLambda.affineSpecPullbackUnit_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.idealAffineTildeIso_restriction.{u} {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [SheafOfModules.IsQuasicoherent (ArithCoh.RelativeCanonical.immersionIdealSheaf i)] {U V : Y.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ U) :
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map (Y.presheaf.map (CategoryTheory.homOfLE h).op))).map
+        (ArithCoh.RelativeCanonical.idealAffineTildeIso i U hU).hom)
+      (ArithCoh.SerreLambda.idealTildeBaseChangeMap i h) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.affineSpecPullbackRestrictionIso (ArithCoh.RelativeCanonical.immersionIdealSheaf i) hU hV
+          h).hom
+      (ArithCoh.RelativeCanonical.idealAffineTildeIso i V hV).hom
+'ArithCoh.SerreLambda.idealAffineTildeIso_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
