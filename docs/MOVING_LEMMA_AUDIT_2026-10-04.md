@@ -29,9 +29,11 @@ Evidence tags:
    (b) and (c) are exactly the inputs missing for the clean positive sign. They are therefore the
    critical path whatever happens with GML.
 4. **Lean feasibility.** GML is **not cheap but not research**: several modules (section 5).
-   - **The main missing ingredient is Serre vanishing on `X`**, uniform over all fibres. Global
-     generation on `ℙᴺ` exists [L, `TwistGeneration`]. Vanishing for large twists was not found in
-     the repository.
+   - **The main missing ingredient was Serre vanishing on `X`**, uniform over all fibres. Global
+     generation on `ℙᴺ` existed [L, `TwistGeneration`]. Vanishing for large twists was not in the
+     repository when this audit was written.
+   - **Update:** Serre B on `ℙᴺ` and the transport to `X` are now in Lean (section 5). GML step 1
+     is available as `arithmeticCurve_eventually_globallyGenerated_H1_vanishing`.
    - **Recommended order:** (b) and (c) first (needed anyway), then Serre B on `ℙᴺ` and
      transport to `X`, then GML, then CUBE-class.
 
@@ -131,15 +133,17 @@ then gives VAR [L].
 |---|---|---|
 | (b) norm multiplicativity on `Pic(D)`, class level | **done** [L, `NormMultiplicative.modDet_tensor_mul`, via an ideal `J` meeting `R` and `Pic(B/J) = 0`] | — |
 | (c) restriction to `D` commutes with `⊗` on line bundles, at the level of `H⁰(D, -)` | **done** [L, `PullbackChart`, `AffineChartSections`, `NormLineTensor.curveNormLine_tensor`; a canonical `B`-module isomorphism] | — |
-| Serre B on `ℙᴺ_{𝓞_K}` for finitely presented sheaves, from the twist resolutions [L] and dimension shifting [L, `DimensionShift`] | open | medium |
+| Serre B on `ℙᴺ_{𝓞_K}` for finitely presented sheaves, from the twist resolutions [L] and dimension shifting [L, `DimensionShift`] | **done** [L, `SerreVanishing.projective_twisted_Hq_vanishing`: `H^q(F(n)) = 0` for `q > 0`, `n ≥ d_{N-q} - N`] | — |
+| Global generation of `F(n)` for **all** `n ≥ n₀` on `ℙᴺ` | **done** [L, `EventualGlobalGeneration`, from the existing construction] | — |
+| GML step 1 on `X`: `L ⊗ 𝒪_X(n)` globally generated with `H¹ = 0` for all `n ≥ n₀`; one `n` for `L` and `𝒪_X` | **done** [L, `CurveSerreVanishing.arithmeticCurve_eventually_globallyGenerated_H1_vanishing`, `arithmeticCurve_exists_common_twist`] | — |
 | Uniform fibre restriction (step 2): projection formula for `π^* 𝔭` | open | medium |
 | Closed subscheme `div(s)` and its finite flatness | open | medium–large |
 | Chinese-remainder primitivity (step 5) | open | small |
 | Assembly of GML | open | medium |
 
 **Total.** Several weeks of modules, none research-level. (b) and (c) are done, which seals the
-clean positive sign `B(𝒪(D), N) = N_{D/S}(N|_D)` [L, `crossB_twistUpUnit_eq_normLine`]. The
-remaining critical path is Serre vanishing on `X`, then GML.
+clean positive sign `B(𝒪(D), N) = N_{D/S}(N|_D)` [L, `crossB_twistUpUnit_eq_normLine`]. Serre
+vanishing on `X` (GML step 1) is now done. The remaining critical path is GML steps 2–6.
 
 ## 6. Recommendation
 
