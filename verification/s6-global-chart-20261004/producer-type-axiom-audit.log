@@ -1,0 +1,69 @@
+@ArithCoh.SerreLambda.conormalAffineSpecIso_generator_proof : ∀ {X Y : AlgebraicGeometry.Scheme.{0}}
+  (i : Quiver.Hom.{0, 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{0} i]
+  [inst_1 : SheafOfModules.IsQuasicoherent.{0, 0, 0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i)]
+  (U : AlgebraicGeometry.Scheme.Opens.{0} Y) (hU : AlgebraicGeometry.IsAffineOpen.{0} U)
+  (x : ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.conormalAffineSpecIso i U hU)) Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Iso.inv.{0, 1}
+            (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+              (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                (TopologicalSpace.Opens.map.{0}
+                  (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                      (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+                U)
+              ⋯)))
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+              (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} i))
+                (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i))
+              U))
+          ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.RelativeCanonical.idealSectionsIso.{0} i U)))
+            x))))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+            (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                (AlgebraicGeometry.Spec.map.{0}
+                  (CommRingCat.ofHom.{0}
+                    (RingEquiv.toRingHom.{0, 0}
+                      (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app.{0} i U) ⋯))))))
+            (AlgebraicGeometry.tilde.{0}
+              (ModuleCat.of.{0, 0}
+                (HasQuotient.Quotient.{0, 0}
+                  (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                      (Opposite.op.{1} U)))
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+                (Ideal.Cotangent.{0}
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))))))
+          Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Iso.hom.{0, 1}
+            (AlgebraicGeometry.tilde.isoTop.{0}
+              (ModuleCat.of.{0, 0}
+                (HasQuotient.Quotient.{0, 0}
+                  (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                      (Opposite.op.{1} U)))
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+                (Ideal.Cotangent.{0}
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))))))
+        ((Ideal.toCotangent.{0}
+            (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+          x)))
+'ArithCoh.SerreLambda.conormalAffineSpecIso_generator_proof' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,556 @@
+@ArithCoh.SerreLambda.affineSpecPullbackUnit_generator.{u_1} : ∀ {Y : AlgebraicGeometry.Scheme.{u_1}}
+  (M : AlgebraicGeometry.Scheme.Modules.{u_1} Y) {U V : AlgebraicGeometry.Scheme.Opens.{u_1} Y}
+  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) (hV : AlgebraicGeometry.IsAffineOpen.{u_1} V) (h : LE.le.{u_1} V U)
+  (x :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} M)
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1}
+    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1}
+          (CategoryTheory.Iso.hom.{u_1, u_1 + 1}
+            (ArithCoh.SerreLambda.affineSpecPullbackRestrictionIso.{u_1} M hU hV h))
+          Top.top.{u_1}))
+      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1}
+            (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+              (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1}
+                  (AlgebraicGeometry.Spec.map.{u_1}
+                    (CategoryTheory.Functor.map.{u_1, u_1, u_1, u_1 + 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} Y))))
+                      (Quiver.Hom.op.{u_1, u_1} (CategoryTheory.homOfLE.{u_1} h))))))
+              (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hU)))
+            Top.top.{u_1}))
+        ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+            (CategoryTheory.Iso.inv.{u_1, u_1 + 1} (ArithCoh.SerreLambda.affineSpecSectionsIso.{u_1} M U hU)))
+          x)))
+    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+        (CategoryTheory.Iso.inv.{u_1, u_1 + 1} (ArithCoh.SerreLambda.affineSpecSectionsIso.{u_1} M V hV)))
+      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (CategoryTheory.Functor.map.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} M)
+            (Quiver.Hom.op.{u_1, u_1} (CategoryTheory.homOfLE.{u_1} h))))
+        x))
+'ArithCoh.SerreLambda.affineSpecPullbackUnit_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.pullbackUnit_chartIso_top : ∀ {S T X Y : AlgebraicGeometry.Scheme.{0}} (i : Quiver.Hom.{0, 1} X Y)
+  (g : Quiver.Hom.{0, 1} S X) (p : Quiver.Hom.{0, 1} S T) (q : Quiver.Hom.{0, 1} T Y)
+  [inst : AlgebraicGeometry.IsOpenImmersion.{0} g] [inst_1 : AlgebraicGeometry.IsOpenImmersion.{0} q]
+  (h : Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} g i) (CategoryTheory.CategoryStruct.comp.{0, 1} p q))
+  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) (N : AlgebraicGeometry.Scheme.Modules.{0} T)
+  (P : AlgebraicGeometry.Scheme.Modules.{0} S)
+  (e : CategoryTheory.Iso.{0, 1} (AlgebraicGeometry.Scheme.Modules.restrict.{0} M q) N)
+  (a :
+    CategoryTheory.Iso.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} p) N) P)
+  (U : AlgebraicGeometry.Scheme.Opens.{0} Y)
+  (hg :
+    Eq.{1}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} g))))
+        (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+          (TopologicalSpace.Opens.map.{0}
+            (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+          U))
+      Top.top.{0})
+  (hq :
+    Eq.{1}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} q))))
+        U)
+      Top.top.{0}),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} i))
+          M)
+        U)
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+            (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} g))
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} i) M))
+          (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+            (TopologicalSpace.Opens.map.{0}
+              (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+            U))
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} g)
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} i) M)))
+            (Quiver.Hom.op.{0, 0} (CategoryTheory.eqToHom.{0, 0} ⋯)))
+          (CategoryTheory.CategoryStruct.comp.{0, 1}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+              (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                (CategoryTheory.Iso.inv.{1, 1} (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback.{0} g))
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} i) M))
+              Top.top.{0})
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+              (CategoryTheory.Iso.hom.{0, 1}
+                (CategoryTheory.Iso.trans.{0, 1}
+                  (CategoryTheory.Iso.app.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback.{0} g)
+                    (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} i) M))
+                  (CategoryTheory.Iso.trans.{0, 1}
+                    (CategoryTheory.Iso.app.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullbackComp.{0} g i) M)
+                    (CategoryTheory.Iso.trans.{0, 1}
+                      (CategoryTheory.Iso.app.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullbackCongr.{0} h) M)
+                      (CategoryTheory.Iso.trans.{0, 1}
+                        (CategoryTheory.Iso.app.{0, 0, 1, 1}
+                          (CategoryTheory.Iso.symm.{1, 1} (AlgebraicGeometry.Scheme.Modules.pullbackComp.{0} p q)) M)
+                        (CategoryTheory.Iso.trans.{0, 1}
+                          (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} (AlgebraicGeometry.Scheme.Modules.pullback.{0} p)
+                            (CategoryTheory.Iso.trans.{0, 1}
+                              (CategoryTheory.Iso.app.{0, 0, 1, 1}
+                                (CategoryTheory.Iso.symm.{1, 1}
+                                  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback.{0} q))
+                                M)
+                              e))
+                          a))))))
+              Top.top.{0})))))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} q))
+          M)
+        U)
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Functor.map.{0, 0, 0, 1}
+          (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} q) M))
+          (Quiver.Hom.op.{0, 0} (CategoryTheory.eqToHom.{0, 0} ⋯)))
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+              (CategoryTheory.Iso.inv.{1, 1} (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback.{0} q)) M)
+            Top.top.{0})
+          (CategoryTheory.CategoryStruct.comp.{0, 1}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (CategoryTheory.Iso.hom.{0, 1} e) Top.top.{0})
+            (CategoryTheory.CategoryStruct.comp.{0, 1}
+              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+                (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                  (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} p))
+                  N)
+                Top.top.{0})
+              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (CategoryTheory.Iso.hom.{0, 1} a) Top.top.{0}))))))
+'ArithCoh.SerreLambda.pullbackUnit_chartIso_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.conormalAffineSpecIso_unit : ∀ {X Y : AlgebraicGeometry.Scheme.{0}} (i : Quiver.Hom.{0, 1} X Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion.{0} i]
+  [inst_1 : SheafOfModules.IsQuasicoherent.{0, 0, 0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i)]
+  (U : AlgebraicGeometry.Scheme.Opens.{0} Y) (hU : AlgebraicGeometry.IsAffineOpen.{0} U),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} i))
+          (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i))
+        U)
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Functor.map.{0, 0, 1, 1}
+          (CategoryTheory.forget₂.{0, 0, 1, 0, 0, 1, 0}
+            (ModuleCat.{0, 0}
+              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))))
+                  (Opposite.op.{1}
+                    (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                      (TopologicalSpace.Opens.map.{0}
+                        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+                      U))))
+            AddCommGrpCat.{0})
+          (CategoryTheory.Iso.inv.{0, 1}
+            (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+              (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                (TopologicalSpace.Opens.map.{0}
+                  (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                      (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+                U)
+              ⋯)))
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.conormalAffineSpecIso i U hU)) Top.top.{0})))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (CategoryTheory.forget₂.{0, 0, 1, 0, 0, 1, 0}
+          (ModuleCat.{0, 0}
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                  (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                      (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                (Opposite.op.{1} U)))
+          AddCommGrpCat.{0})
+        (CategoryTheory.Iso.inv.{0, 1}
+          (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i) U hU)))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.idealAffineTildeIso.{0} i U hU)) Top.top.{0})
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+              (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                  (AlgebraicGeometry.Spec.map.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+              (AlgebraicGeometry.tilde.{0}
+                (ModuleCat.of.{0, 0}
+                  ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                      (Opposite.op.{1} U))
+                  ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))))
+            Top.top.{0})
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (CategoryTheory.Iso.hom.{0, 1}
+              (ArithCoh.RelativeCanonical.affineSourceConormalIso (AlgebraicGeometry.Scheme.Hom.app.{0} i U) ⋯))
+            Top.top.{0}))))
+'ArithCoh.SerreLambda.conormalAffineSpecIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.idealAffineTildeIso_generator : ∀ {X Y : AlgebraicGeometry.Scheme.{0}} (i : Quiver.Hom.{0, 1} X Y)
+  [inst : SheafOfModules.IsQuasicoherent.{0, 0, 0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i)]
+  (U : AlgebraicGeometry.Scheme.Opens.{0} Y) (hU : AlgebraicGeometry.IsAffineOpen.{0} U)
+  (x : ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.idealAffineTildeIso.{0} i U hU)) Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Iso.inv.{0, 1}
+            (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i) U
+              hU)))
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.RelativeCanonical.idealSectionsIso.{0} i U)))
+          x)))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Iso.hom.{0, 1}
+          (AlgebraicGeometry.tilde.isoTop.{0}
+            (ModuleCat.of.{0, 0}
+              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                  (Opposite.op.{1} U))
+              ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))))))
+      x)
+'ArithCoh.SerreLambda.idealAffineTildeIso_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.immersionConormalClassSection_eq_unit.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)
+  (x : ↥(RingHom.ker.{u_1, u_1, u_1} (CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Scheme.Hom.app.{u_1} i U)))),
+  Eq.{u_1 + 1} (ArithCoh.SerreLambda.immersionConormalClassSection.{u_1} i U x)
+    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1}
+          (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+            (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+              (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1} i))
+            (ArithCoh.RelativeCanonical.immersionIdealSheaf.{u_1} i))
+          U))
+      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (CategoryTheory.Iso.inv.{u_1, u_1 + 1} (ArithCoh.RelativeCanonical.idealSectionsIso.{u_1} i U)))
+        x))
+'ArithCoh.SerreLambda.immersionConormalClassSection_eq_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.affineChartGenerator_transport.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)
+  (hV :
+    AlgebraicGeometry.IsAffineOpen.{u_1}
+      (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+        (TopologicalSpace.Opens.map.{u_1}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+        U))
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X)
+  (P :
+    AlgebraicGeometry.Scheme.Modules.{u_1}
+      (AlgebraicGeometry.Spec.{u_1}
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+          (Opposite.op.{u_1 + 1}
+            (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+              (TopologicalSpace.Opens.map.{u_1}
+                (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+                  (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+                    (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+              U)))))
+  (e :
+    CategoryTheory.Iso.{u_1, u_1 + 1}
+      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} F (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hV)) P)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1}
+          (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+            (TopologicalSpace.Opens.map.{u_1}
+              (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+                (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+                  (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+            U))))
+  {t :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1}
+          (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+            (TopologicalSpace.Opens.map.{u_1}
+              (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+                (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+                  (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+            U)))}
+  (z :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} P)
+        (Opposite.op.{u_1 + 1} Top.top.{u_1}))),
+  Eq.{u_1 + 1}
+      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} (CategoryTheory.Iso.hom.{u_1, u_1 + 1} e) Top.top.{u_1}))
+        ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+            (CategoryTheory.Iso.inv.{u_1, u_1 + 1}
+              (ArithCoh.SerreLambda.affineSpecSectionsIso.{u_1} F
+                (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+                  (TopologicalSpace.Opens.map.{u_1}
+                    (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+                      (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+                        (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+                  U)
+                hV)))
+          t))
+      z →
+    Eq.{u_1 + 1} s t →
+      Eq.{u_1 + 1}
+        ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} (CategoryTheory.Iso.hom.{u_1, u_1 + 1} e) Top.top.{u_1}))
+          ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+              (CategoryTheory.Iso.inv.{u_1, u_1 + 1}
+                (ArithCoh.SerreLambda.affineSpecSectionsIso.{u_1} F
+                  (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+                    (TopologicalSpace.Opens.map.{u_1}
+                      (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+                        (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+                          (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1} i))))
+                    U)
+                  hV)))
+            s))
+        z
+'ArithCoh.SerreLambda.affineChartGenerator_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.conormalAffineSpecIso_generator : ∀ {X Y : AlgebraicGeometry.Scheme.{0}}
+  (i : Quiver.Hom.{0, 1} X Y) [hi : AlgebraicGeometry.IsClosedImmersion.{0} i]
+  [hI : SheafOfModules.IsQuasicoherent.{0, 0, 0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i)]
+  (U : AlgebraicGeometry.Scheme.Opens.{0} Y) (hU : AlgebraicGeometry.IsAffineOpen.{0} U)
+  (x : ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.conormalAffineSpecIso i U hU)) Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Iso.inv.{0, 1}
+            (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+              (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                (TopologicalSpace.Opens.map.{0}
+                  (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                      (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+                U)
+              ⋯)))
+        (ArithCoh.SerreLambda.immersionConormalClassSection.{0} i U x)))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+            (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                (AlgebraicGeometry.Spec.map.{0}
+                  (CommRingCat.ofHom.{0}
+                    (RingEquiv.toRingHom.{0, 0}
+                      (ArithCoh.RelativeCanonical.affineQuotientEquiv (AlgebraicGeometry.Scheme.Hom.app.{0} i U) ⋯))))))
+            (AlgebraicGeometry.tilde.{0}
+              (ModuleCat.of.{0, 0}
+                (HasQuotient.Quotient.{0, 0}
+                  (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                      (Opposite.op.{1} U)))
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+                (Ideal.Cotangent.{0}
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))))))
+          Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Iso.hom.{0, 1}
+            (AlgebraicGeometry.tilde.isoTop.{0}
+              (ModuleCat.of.{0, 0}
+                (HasQuotient.Quotient.{0, 0}
+                  (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                      (Opposite.op.{1} U)))
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+                (Ideal.Cotangent.{0}
+                  (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))))))
+        ((Ideal.toCotangent.{0}
+            (RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U))))
+          x)))
+'ArithCoh.SerreLambda.conormalAffineSpecIso_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.pullbackChartSquare_of_generators : ∀ {B : CommRingCat.{0}} {P Q : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} P Q) (g : Quiver.Hom.{0, 1} Q (AlgebraicGeometry.Spec.{0} B)) (K : ModuleCat.{0, 0} ↑B)
+  (FU : AlgebraicGeometry.Scheme.Modules.{0} Q) (FV T : AlgebraicGeometry.Scheme.Modules.{0} P)
+  (e :
+    CategoryTheory.Iso.{0, 1} FU
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} g)
+        (AlgebraicGeometry.tilde.{0} K)))
+  (d :
+    CategoryTheory.Iso.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) FU) FV)
+  (c : CategoryTheory.Iso.{0, 1} FV T)
+  (δ :
+    Quiver.Hom.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f)
+        (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} g)
+          (AlgebraicGeometry.tilde.{0} K)))
+      T)
+  (A : Type) (j : A → ↑K),
+  Function.Surjective.{1, 1} j →
+    ∀
+      (z :
+        A →
+          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} FU)
+              (Opposite.op.{1} Top.top.{0})))
+      (w :
+        A →
+          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} FV)
+              (Opposite.op.{1} Top.top.{0})))
+      (v :
+        A →
+          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} T)
+              (Opposite.op.{1} Top.top.{0}))),
+      (∀ (x : A),
+          Eq.{1}
+            ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (CategoryTheory.Iso.hom.{0, 1} e) Top.top.{0}))
+              (z x))
+            ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (ArithCoh.SerreLambda.conormalTopUnit g (AlgebraicGeometry.tilde.{0} K)))
+              ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                  (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.tilde.isoTop.{0} K)))
+                (j x)))) →
+        (∀ (x : A),
+            Eq.{1}
+              ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                  (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (CategoryTheory.Iso.hom.{0, 1} d) Top.top.{0}))
+                ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0} (ArithCoh.SerreLambda.conormalTopUnit f FU)) (z x)))
+              (w x)) →
+          (∀ (x : A),
+              Eq.{1}
+                ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                    (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (CategoryTheory.Iso.hom.{0, 1} c) Top.top.{0}))
+                  (w x))
+                (v x)) →
+            (∀ (x : A),
+                Eq.{1}
+                  ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                      (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} δ Top.top.{0}))
+                    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                        (ArithCoh.SerreLambda.conormalTopUnit f
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} g)
+                            (AlgebraicGeometry.tilde.{0} K))))
+                      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                          (ArithCoh.SerreLambda.conormalTopUnit g (AlgebraicGeometry.tilde.{0} K)))
+                        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                            (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.tilde.isoTop.{0} K)))
+                          (j x)))))
+                  (v x)) →
+              Eq.{1}
+                (CategoryTheory.CategoryStruct.comp.{0, 1}
+                  (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f)
+                    (CategoryTheory.Iso.hom.{0, 1} e))
+                  δ)
+                (CategoryTheory.CategoryStruct.comp.{0, 1} (CategoryTheory.Iso.hom.{0, 1} d)
+                  (CategoryTheory.Iso.hom.{0, 1} c))
+'ArithCoh.SerreLambda.pullbackChartSquare_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.conormalClassSection_chart_restriction : ∀ {X Y : AlgebraicGeometry.Scheme.{0}}
+  (i : Quiver.Hom.{0, 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{0} i]
+  {U V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V U) (hU : AlgebraicGeometry.IsAffineOpen.{0} U)
+  (hV : AlgebraicGeometry.IsAffineOpen.{0} V)
+  (x : ↥(RingHom.ker.{0, 0, 0} (CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Scheme.Hom.app.{0} i U)))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Iso.hom.{0, 1}
+            (ArithCoh.SerreLambda.affineSpecPullbackRestrictionIso.{0}
+              (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i) ⋯ ⋯ ⋯))
+          Top.top.{0}))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (ArithCoh.SerreLambda.conormalTopUnit
+            (AlgebraicGeometry.Spec.map.{0}
+              (CategoryTheory.Functor.map.{0, 0, 0, 1}
+                (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                  (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                      (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))))
+                (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} ⋯))))
+            (AlgebraicGeometry.Scheme.Modules.restrict.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+              (AlgebraicGeometry.IsAffineOpen.fromSpec.{0} ⋯))))
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Iso.inv.{0, 1}
+              (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+                (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                  (TopologicalSpace.Opens.map.{0}
+                    (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                      (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                        (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+                  U)
+                ⋯)))
+          (ArithCoh.SerreLambda.immersionConormalClassSection.{0} i U x))))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Iso.inv.{0, 1}
+          (ArithCoh.SerreLambda.affineSpecSectionsIso.{0} (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i)
+            (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+              (TopologicalSpace.Opens.map.{0}
+                (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                  (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} i))))
+              V)
+            ⋯)))
+      (ArithCoh.SerreLambda.immersionConormalClassSection.{0} i V
+        ((ArithCoh.SerreLambda.idealKernelCoeffMap.{0} i h) x)))
+'ArithCoh.SerreLambda.conormalClassSection_chart_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.conormalAffineSpecIso_restriction : ∀ {X Y : AlgebraicGeometry.Scheme.{0}}
+  (i : Quiver.Hom.{0, 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{0} i]
+  {U V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V U) (hU : AlgebraicGeometry.IsAffineOpen.{0} U)
+  (hV : AlgebraicGeometry.IsAffineOpen.{0} V)
+  [inst_1 : SheafOfModules.IsQuasicoherent.{0, 0, 0} (ArithCoh.RelativeCanonical.immersionIdealSheaf.{0} i)],
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+          (AlgebraicGeometry.Spec.map.{0}
+            (CategoryTheory.Functor.map.{0, 0, 0, 1}
+              (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))))
+              (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} ⋯)))))
+        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.conormalAffineSpecIso i U hU)))
+      (ArithCoh.SerreLambda.sourceConormalTildeBaseChangeMap i h hU hV))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.SerreLambda.affineSpecPullbackRestrictionIso.{0}
+          (ArithCoh.RelativeCanonical.immersionConormalSheaf.{0} i) ⋯ ⋯ ⋯))
+      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.conormalAffineSpecIso i V hV)))
+'ArithCoh.SerreLambda.conormalAffineSpecIso_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
