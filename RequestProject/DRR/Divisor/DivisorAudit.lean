@@ -2,6 +2,7 @@ import RequestProject.DRR.Divisor.SheafLambdaExact
 import RequestProject.DRR.Divisor.ClosedUnitEpi
 import RequestProject.DRR.Divisor.Insertion
 import RequestProject.DRR.Divisor.NormLine
+import RequestProject.DRR.Divisor.NormLineProjective
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
@@ -37,3 +38,8 @@ import RequestProject.DRR.Divisor.NormLine
 #print axioms ArithCoh.DRR.Divisor.normLineClass_congr
 #print axioms ArithCoh.DRR.Divisor.finite_unit_H0
 #print axioms ArithCoh.DRR.Divisor.crossEffect_eq_normLine
+#print axioms ArithCoh.DRR.Divisor.baseSec_mul_eq_zero
+#print axioms ArithCoh.DRR.Divisor.sections_eq_zero_of_smul
+#print axioms ArithCoh.DRR.Divisor.H0_isTorsionFree
+#print axioms ArithCoh.DRR.Divisor.H0_projective
+#print axioms ArithCoh.DRR.Divisor.normLineClass_eq_stClass
