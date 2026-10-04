@@ -141,8 +141,8 @@ The global I1 bookkeeping is still open: summing node lengths over a fibre, with
 
 | Step | Content | Route | Lean now? |
 |---|---|---|---|
-| C1 | CUBE: Deligne pairing through norms of relative Cartier divisors, divisor insertion `λ(M(D)) = λ(M) ⊗ det π_*(M(D)|_D)` | all | yes |
-| C2 | MUM-0 with the corrected sign, at class level | all | yes, formal |
+| C1 | CUBE: Deligne pairing through norms of relative Cartier divisors, divisor insertion `λ(M(D)) = λ(M) ⊗ det π_*(M(D)|_D)` | all | **algebraic core done [L]** (`DRR/LambdaExact.lean`: λ-classes multiply on short exact sequences of two-term complexes, and `[λ(B)] = [λ(A)]·Det H⁰(C)` when `H¹(C) = 0`). Still open: the Čech short exact sequence for `0 → M → M(D) → M(D)|_D → 0`, and `H¹ = 0` for the sheaf supported on `D` |
+| C2 | MUM-0 with the corrected sign, at class level | all | **done [L]** (`Mumford/MumZero.lean`: `mum_zero`, and Mumford's `λ_n` formula `mumford_lambda_n`) |
 | C3 | I1 global: `Δ_π` at a regular semistable fibre is `Σ` node lengths (MUM-local plus residue degrees) | all | after C1 |
 | R1 | Weierstrass-cubic fixture: `λ(𝒪) = ℒ`, `⟨ω,ω⟩ = 𝒪`, `ℒ^{12} ≅ 𝒪(Δ)` over `ℤ[a₁,…,a₆]` | (iii) regression | yes |
 | R2 | Plane curves of degree `d`: free lines over `ℤ[a]`, weights, the identity of section 5 | (iii) regression | after C1 |
