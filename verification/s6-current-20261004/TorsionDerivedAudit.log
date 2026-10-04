@@ -1,0 +1,34 @@
+ArithCoh.PNSerre.p1TwoDual_d_top : ∀ (x : ↑(ArithCoh.PNSerre.p1TwoDualTotal.X 1)),
+  ↑(ArithCoh.PNSerre.p1TwoDualTop ((ModuleCat.Hom.hom (ArithCoh.PNSerre.p1TwoDualTotal.d 1 2)) x)) =
+    (ArithCoh.Laurent.constSys (Fin 2) ℤ).d (↑x 1 0) + 2 • ↑x 0 0
+ArithCoh.PNSerre.p1TwoDualResidue_exact : Function.Exact ⇑(ModuleCat.Hom.hom (ArithCoh.PNSerre.p1TwoDualTotal.d 1 2))
+  ⇑ArithCoh.PNSerre.p1TwoDualResidue
+ArithCoh.PNSerre.p1TwoDualTotalH2Iso : HomologicalComplex.homology ArithCoh.PNSerre.p1TwoDualTotal 2 ≅
+  ModuleCat.of ℤ (ZMod 2)
+ArithCoh.PNSerre.p1TwoActualShiftedDualH2Iso : HomologicalComplex.homology
+    (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 1) 2 ≅
+  ModuleCat.of ℤ (ZMod 2)
+ArithCoh.PNSerre.p1TwoActualShiftedDualH2_torsion : ∃ x, x ≠ 0 ∧ x + x = 0
+'ArithCoh.PNSerre.p1TwoDual_d_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoDualResidue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoDualTotalH2Iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoActualShiftedDualH2Iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoActualShiftedDualH2_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.p1TwoDualDegreeIso : HomologicalComplex.sc'
+    (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 0) 0 1 2 ≅
+  HomologicalComplex.sc'
+    (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 1) 1 2 3
+ArithCoh.PNSerre.p1TwoActualOrdinaryDualH1Iso : HomologicalComplex.homology
+    (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 0) 1 ≅
+  ModuleCat.of ℤ (ZMod 2)
+ArithCoh.PNSerre.p1TwoActualDual_torsion_degrees : Nonempty
+    (HomologicalComplex.homology
+        (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 0) 1 ≅
+      ModuleCat.of ℤ (ZMod 2)) ∧
+  Nonempty
+    (HomologicalComplex.homology
+        (ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone ArithCoh.PNSerre.p1TwoTwistMap) 1) 2 ≅
+      ModuleCat.of ℤ (ZMod 2))
+'ArithCoh.PNSerre.p1TwoDualDegreeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoActualOrdinaryDualH1Iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoActualDual_torsion_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]

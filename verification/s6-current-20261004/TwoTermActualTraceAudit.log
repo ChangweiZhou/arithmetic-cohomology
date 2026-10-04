@@ -1,0 +1,85 @@
+@ArithCoh.PNSerre.twistHomTwoTermData_actual_map : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {a b : ℤ}
+  (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) (hN : 0 < N)
+  (c : (ArithCoh.PNCoh.pnS R N a).Cochain),
+  ArithCoh.PNCoh.ΛC b
+      (ArithCoh.SheafCech.mapCochain ((SheafOfModules.toSheaf (ArithCoh.Projective.space R N).ringCatSheaf).map f)
+        (ArithCoh.PNCoh.pnSys R N) c) =
+    ArithCoh.PNSerre.mulCochain ((ArithCoh.PNSerre.twistHomTwoTermData f hN).mat 0 0 0) (ArithCoh.PNCoh.ΛC a c)
+ArithCoh.PNSerre.twistLaurentCechIso : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (n : ℤ) →
+        (ArithCoh.PNSerre.laurentCx R N n).complex ≅
+          ArithCoh.PNSerre.sheafCechComplexZ
+            (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N n))
+            (ArithCoh.PNCoh.pnSys R N)
+@ArithCoh.PNSerre.twistLaurentToCech_naturality : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {a b : ℤ}
+  (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) (hN : 0 < N),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.PNSerre.twistLaurentToCech R N a) (ArithCoh.PNSerre.twistHomCechMap f) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.PNSerre.twistHomLaurentMap f hN)
+      (ArithCoh.PNSerre.twistLaurentToCech R N b)
+@ArithCoh.PNSerre.twoTermLaurentConeIso : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      {a b : ℤ} →
+        (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) →
+          (hN : 0 < N) →
+            ArithCoh.PNSerre.twistHomTwoTermTotal f hN ≅
+              CochainComplex.mappingCone (ArithCoh.PNSerre.twistHomLaurentMap f hN)
+@ArithCoh.PNSerre.twistHomTwoTermActualCechIso : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      {a b : ℤ} →
+        (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) →
+          (hN : 0 < N) → ArithCoh.PNSerre.twistHomTwoTermTotal f hN ≅ ArithCoh.PNSerre.twistHomActualCechCone f
+@ArithCoh.PNSerre.twistHomActualConeTraceMap : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      {a b : ℤ} →
+        (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) →
+          (hN : 0 < N) →
+            ArithCoh.PNSerre.twistHomTwoTermDualTotal f hN ⟶
+              ArithCoh.PNSerre.dualCx (ArithCoh.PNSerre.twistHomActualCechCone f) ↑N
+@ArithCoh.PNSerre.twistHomActualConeTraceMap_quasiIso : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {a b : ℤ}
+  (f : ArithCoh.Projective.PNTwist R N a ⟶ ArithCoh.Projective.PNTwist R N b) (hN : 0 < N),
+  QuasiIso (ArithCoh.PNSerre.twistHomActualConeTraceMap f hN)
+ArithCoh.PNSerre.p1X0TwistMap : (R : Type) →
+  [inst : CommRing R] → ArithCoh.Projective.PNTwist R 1 (-3) ⟶ ArithCoh.Projective.PNTwist R 1 (-2)
+ArithCoh.PNSerre.p1X0ActualConeTraceMap_quasiIso : ∀ (R : Type) [inst : CommRing R],
+  QuasiIso
+    (ArithCoh.PNSerre.twistHomActualConeTraceMap (ArithCoh.PNSerre.p1X0TwistMap R)
+      ArithCoh.PNSerre.p1X0ActualConeTraceMap_quasiIso._proof_1)
+'ArithCoh.PNSerre.twistHomTwoTermData_actual_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twistLaurentCechIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twistLaurentToCech_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twoTermLaurentConeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twistHomTwoTermActualCechIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twistHomActualConeTraceMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.twistHomActualConeTraceMap_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1X0TwistMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1X0ActualConeTraceMap_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.p1TwoCokernel_isFinitePresentation : SheafOfModules.IsFinitePresentation ArithCoh.PNSerre.p1TwoCokernel
+ArithCoh.PNSerre.p1TwoTwistMap_mono : CategoryTheory.Mono ArithCoh.PNSerre.p1TwoTwistMap
+ArithCoh.PNSerre.p1TwoCokernel_H0_equiv : ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase ℤ 1) ArithCoh.PNSerre.p1TwoCokernel
+    0 ≃ₗ[ℤ]
+  ZMod 2
+ArithCoh.PNSerre.p1TwoCokernel_H0_torsion : ∃ x, x ≠ 0 ∧ 2 • x = 0
+ArithCoh.PNSerre.p1TwoCokernel_affine_chart_not_flat : ∃ i,
+  ¬Module.Flat ℤ ↑(ArithCoh.PNSerre.p1TwoCokernel.presheaf.obj (Opposite.op (ArithCoh.Projective.standardOpen ℤ 1 i)))
+ArithCoh.PNSerre.p1TwoCokernelConeAugmentation_quasiIso : QuasiIso ArithCoh.PNSerre.p1TwoCokernelConeAugmentation
+ArithCoh.PNSerre.p1TwoActualCone_augmentation_and_trace : QuasiIso ArithCoh.PNSerre.p1TwoActualConeAugmentation ∧
+  QuasiIso
+    (ArithCoh.PNSerre.twistHomActualConeTraceMap ArithCoh.PNSerre.p1TwoTwistMap
+      ArithCoh.PNSerre.p1TwoActualCone_augmentation_and_trace._proof_1)
+'ArithCoh.PNSerre.p1TwoCokernel_isFinitePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoTwistMap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoCokernel_H0_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoCokernel_H0_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoCokernel_affine_chart_not_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoCokernelConeAugmentation_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoActualCone_augmentation_and_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.p1TwoTwistMap_sigma : ArithCoh.PNSerre.chartSigma ArithCoh.PNSerre.p1TwoTwistMap 0 = fun₀ | 0 => 2
+ArithCoh.PNSerre.p1TwoTwistMap_mulCochain : ∀ (x : (ArithCoh.Laurent.constSys (Fin 2) ℤ).Cochain),
+  ArithCoh.PNSerre.mulCochain (ArithCoh.PNSerre.chartSigma ArithCoh.PNSerre.p1TwoTwistMap 0) x = 2 • x
+'ArithCoh.PNSerre.p1TwoTwistMap_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.p1TwoTwistMap_mulCochain' depends on axioms: [propext, Classical.choice, Quot.sound]
