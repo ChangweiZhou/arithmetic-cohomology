@@ -1,0 +1,45 @@
+ArithCoh.PNSerre.s3bAugmentation : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (hN : 0 < N) →
+              ArithCoh.PNSerre.s3bTotalCech R N F hN ⟶
+                ArithCoh.PNSerre.sheafCechComplexZ (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) F)
+                  (ArithCoh.PNCoh.pnSys R N)
+ArithCoh.PNSerre.s3bPresentation_cochains_surjective : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  [inst_1 : IsNoetherianRing R] (F : (ArithCoh.Projective.space R N).Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation F] (j q : ℕ),
+  Function.Surjective ⇑(ArithCoh.PNSerre.moduleCechLinearMap (ArithCoh.TwistGeneration.resolutionπ R N F j) q)
+ArithCoh.PNSerre.s3bPresentation_cochains_exact : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (j q : ℕ)
+  (x : ↥(ArithCoh.PNSerre.actualModuleCochains (ArithCoh.TwistGeneration.resolutionTerm R N F j) q)),
+  (ArithCoh.PNSerre.moduleCechLinearMap (ArithCoh.TwistGeneration.resolutionπ R N F j) q) x = 0 →
+    ∃ y, (ArithCoh.PNSerre.moduleCechLinearMap (ArithCoh.PNSerre.s3bTwistDifferential R N F j) q) y = x
+ArithCoh.PNSerre.s3bDifferential_cochains_exact : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (j q : ℕ)
+  (x : ↥(ArithCoh.PNSerre.actualModuleCochains (ArithCoh.TwistGeneration.resolutionTerm R N F (j + 1)) q)),
+  (ArithCoh.PNSerre.moduleCechLinearMap (ArithCoh.PNSerre.s3bTwistDifferential R N F j) q) x = 0 →
+    ∃ y, (ArithCoh.PNSerre.moduleCechLinearMap (ArithCoh.PNSerre.s3bTwistDifferential R N F (j + 1)) q) y = x
+ArithCoh.PNSerre.s3bCone_cycle_correction : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N) (p : ℕ)
+  (k : ℤ),
+  ∀ z ∈ ArithCoh.PNSerre.s3bConeCechLevel R N F hN p k,
+    (ModuleCat.Hom.hom ((ArithCoh.PNSerre.s3bAugmentationCone R N F hN).d k (k + 1))) z = 0 →
+      ∃ y,
+        z - (ModuleCat.Hom.hom ((ArithCoh.PNSerre.s3bAugmentationCone R N F hN).d (k - 1) k)) y ∈
+          ArithCoh.PNSerre.s3bConeCechLevel R N F hN (p + 1) k
+ArithCoh.PNSerre.s3bAugmentationCone_acyclic : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N),
+  HomologicalComplex.Acyclic (ArithCoh.PNSerre.s3bAugmentationCone R N F hN)
+ArithCoh.PNSerre.s3bAugmentation_quasiIso : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (hN : 0 < N),
+  QuasiIso (ArithCoh.PNSerre.s3bAugmentation R N F hN)
+'ArithCoh.PNSerre.s3bAugmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bPresentation_cochains_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bPresentation_cochains_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bDifferential_cochains_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bCone_cycle_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bAugmentationCone_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNSerre.s3bAugmentation_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
