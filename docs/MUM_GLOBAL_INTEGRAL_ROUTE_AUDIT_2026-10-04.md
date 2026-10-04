@@ -151,7 +151,10 @@ Any integral moduli-free proof must supply the following.
    - SERRE.
    - VAR follows from CUBE and SERRE.
    - MUM bookkeeping: node lengths with residue degrees. This is the local discriminant, needed by
-     every route including moduli.
+     every route including moduli. **Done for the local models** [L,
+     `Mumford/SemistableBookkeeping.lean`]: the cotangent defect of `xy = t^e` over `S` has
+     `R`-length `e · [S/(t) : k]`, and finitely many nodes give `∑_z e_z [k(z) : k(v)]`.
+     Identifying a given fibre with these models (étale-local coordinates) is not formalised.
 3. **Owner decision (c) of the route memo stands.** Choose among:
    - a ℚ-level general statement (EFiM) plus integral explicit families;
    - a moduli route (`M̄_g` over `ℤ`), which is a large formalisation;
