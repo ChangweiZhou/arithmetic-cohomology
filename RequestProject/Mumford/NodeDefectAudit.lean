@@ -1,5 +1,6 @@
 import RequestProject.Mumford.NodeCotangentDefect
 import RequestProject.Mumford.MumZero
+import RequestProject.Mumford.SemistableBookkeeping
 
 /-! Axiom audit of MUM-local (the cotangent defect of the semistable node `R[x, y]/(xy - π)`) and of
 the formal MUM-0 reduction. -/
@@ -21,3 +22,12 @@ the formal MUM-0 reduction. -/
 #print axioms ArithCoh.Mumford.nodeDefect_length_of_uniformizer
 #print axioms ArithCoh.Mumford.mum_zero
 #print axioms ArithCoh.Mumford.mumford_lambda_n
+#print axioms ArithCoh.Mumford.pow_mul_cancel_of_nzd
+#print axioms ArithCoh.Mumford.length_quotient_pow
+#print axioms ArithCoh.Mumford.length_residue
+#print axioms ArithCoh.Mumford.length_eq_finrank_residue
+#print axioms ArithCoh.Mumford.nodeResidue_length
+#print axioms ArithCoh.Mumford.nodeDefect_length_thickness
+#print axioms ArithCoh.Mumford.semistable_residue_length
+#print axioms ArithCoh.Mumford.semistable_defect_length
+#print axioms ArithCoh.Mumford.nodeDefect_length_dvr

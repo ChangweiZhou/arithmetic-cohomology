@@ -129,16 +129,17 @@ then gives VAR [L].
 
 | Piece | Status | Estimate |
 |---|---|---|
-| (b) norm multiplicativity on `Pic(D)`, class level, via a generic section and finite-length cokernels. `T ⊗_B Q ≅ T` for `T` killed by `r ≠ 0`, because `Pic(B/rB) = 0` for the Artinian `B/rB` (Mathlib: `Pic` of a ring with finite maximal spectrum is trivial) | open | medium |
-| (c) restriction to `D` commutes with `⊗` on line bundles, at the level of `H⁰(D, -)`; via `ι_* ι^* M ≅ M/𝒪(-D)M` [L, CUBE-H4] and chart descriptions [L] | open | medium–large |
+| (b) norm multiplicativity on `Pic(D)`, class level | **done** [L, `NormMultiplicative.modDet_tensor_mul`, via an ideal `J` meeting `R` and `Pic(B/J) = 0`] | — |
+| (c) restriction to `D` commutes with `⊗` on line bundles, at the level of `H⁰(D, -)` | **done** [L, `PullbackChart`, `AffineChartSections`, `NormLineTensor.curveNormLine_tensor`; a canonical `B`-module isomorphism] | — |
 | Serre B on `ℙᴺ_{𝓞_K}` for finitely presented sheaves, from the twist resolutions [L] and dimension shifting [L, `DimensionShift`] | open | medium |
 | Uniform fibre restriction (step 2): projection formula for `π^* 𝔭` | open | medium |
 | Closed subscheme `div(s)` and its finite flatness | open | medium–large |
 | Chinese-remainder primitivity (step 5) | open | small |
 | Assembly of GML | open | medium |
 
-**Total.** Several weeks of modules, none research-level. Since (b) and (c) are on the critical path
-under every option, they should come first.
+**Total.** Several weeks of modules, none research-level. (b) and (c) are done, which seals the
+clean positive sign `B(𝒪(D), N) = N_{D/S}(N|_D)` [L, `crossB_twistUpUnit_eq_normLine`]. The
+remaining critical path is Serre vanishing on `X`, then GML.
 
 ## 6. Recommendation
 
