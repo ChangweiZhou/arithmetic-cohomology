@@ -24,8 +24,10 @@ No Čech complex is involved anywhere in this file.
 * **`sheafLambdaClass_exact` (SheafLambdaExact).** If `H²(U,F₁) = 0` and the `H⁰`, `H¹` are finite,
   the six-term exact sequence is fed directly to `modDet_six`. The result is
   `sheafLambdaClass F₂ = sheafLambdaClass F₁ · sheafLambdaClass F₃`.
-* `sheafLambdaClass_exact_of_H1_subsingleton`: if moreover `H¹(U,F₃) = 0`, then
-  `sheafLambdaClass F₂ = sheafLambdaClass F₁ · Det H⁰(U,F₃)`.
+* `sheafLambdaClass_exact_of_surjective`: the same conclusion whenever `H¹(U,F₂) → H¹(U,F₃)` is
+  surjective.
+* `sheafLambdaClass_exact_of_H1_subsingleton`: if `H¹(U,F₃) = 0`, then
+  `sheafLambdaClass F₂ = sheafLambdaClass F₁ · Det H⁰(U,F₃)`, with no condition on `H²(U,F₁)`.
 * `modelLambdaClass_eq_sheafLambdaClass`: for a line bundle `L` on a scheme over `Spec R`, the
   class of any finite projective model of its `R`-linear Čech complex is
   `sheafLambdaClass K (baseAction φ L) ⊤`. This uses the existing Čech-to-sheaf equivalences.
@@ -83,20 +85,15 @@ def sheafLambdaClass {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
   modDet K (RH ρ 0 U) * (modDet K (RH ρ 1 U))⁻¹
 
 include hS hf hg in
-/-- **SheafLambdaExact.** For a short exact sequence of `R`-linear sheaves with `H²(U, F₁) = 0`
-and finite `H⁰`, `H¹`, the six-term sequence of the long exact cohomology sequence gives
-`λ(F₂) = λ(F₁) · λ(F₃)` in `Pic R`. -/
-theorem sheafLambdaClass_exact (h2 : Subsingleton (RH ρ₁ 2 U))
+/-- **SheafLambdaExact, surjective form.** For a short exact sequence of `R`-linear sheaves whose
+`H¹(U, F₂) → H¹(U, F₃)` is surjective, with finite `H⁰`, `H¹`, the six-term part of the long exact
+cohomology sequence gives `λ(F₂) = λ(F₁) · λ(F₃)` in `Pic R`. -/
+theorem sheafLambdaClass_exact_of_surjective
+    (hsurj : Function.Surjective (H'mapR ρ₂ ρ₃ S.g hg 1 U))
     [Module.Finite R (RH ρ₁ 0 U)] [Module.Finite R (RH ρ₁ 1 U)]
     [Module.Finite R (RH ρ₂ 0 U)] [Module.Finite R (RH ρ₂ 1 U)]
     [Module.Finite R (RH ρ₃ 0 U)] [Module.Finite R (RH ρ₃ 1 U)] :
     sheafLambdaClass K ρ₂ U = sheafLambdaClass K ρ₁ U * sheafLambdaClass K ρ₃ U := by
-  haveI : Subsingleton (RH ρ₁ (1 + 1) U) := h2
-  have hsurj : Function.Surjective (H'mapR ρ₂ ρ₃ S.g hg 1 U) := by
-    rw [← LinearMap.range_eq_top, range_H'mapR_g_eq_ker_extConnR hS ρ₁ ρ₂ ρ₃ hf hg 1 U,
-      LinearMap.ker_eq_top]
-    ext x
-    exact Subsingleton.elim _ _
   have hsix := modDet_six K
     (H'mapR ρ₁ ρ₂ S.f hf 0 U) (H'mapR ρ₂ ρ₃ S.g hg 0 U)
     (extConnR hS ρ₁ ρ₂ ρ₃ hf hg 0 U : RH ρ₃ 0 U →ₗ[R] RH ρ₁ 1 U)
@@ -110,15 +107,32 @@ theorem sheafLambdaClass_exact (h2 : Subsingleton (RH ρ₁ 2 U))
   exact commGroup_six hsix
 
 include hS hf hg in
-/-- **Insertion form of SheafLambdaExact.** If moreover `H¹(U, F₃) = 0`, then
-`λ(F₂) = λ(F₁) · Det H⁰(U, F₃)`. -/
-theorem sheafLambdaClass_exact_of_H1_subsingleton (h2 : Subsingleton (RH ρ₁ 2 U))
-    (h31 : Subsingleton (RH ρ₃ 1 U))
+/-- **SheafLambdaExact.** For a short exact sequence of `R`-linear sheaves with `H²(U, F₁) = 0`
+and finite `H⁰`, `H¹`, the six-term sequence of the long exact cohomology sequence gives
+`λ(F₂) = λ(F₁) · λ(F₃)` in `Pic R`. -/
+theorem sheafLambdaClass_exact (h2 : Subsingleton (RH ρ₁ 2 U))
+    [Module.Finite R (RH ρ₁ 0 U)] [Module.Finite R (RH ρ₁ 1 U)]
+    [Module.Finite R (RH ρ₂ 0 U)] [Module.Finite R (RH ρ₂ 1 U)]
+    [Module.Finite R (RH ρ₃ 0 U)] [Module.Finite R (RH ρ₃ 1 U)] :
+    sheafLambdaClass K ρ₂ U = sheafLambdaClass K ρ₁ U * sheafLambdaClass K ρ₃ U := by
+  haveI : Subsingleton (RH ρ₁ (1 + 1) U) := h2
+  refine sheafLambdaClass_exact_of_surjective hS ρ₁ ρ₂ ρ₃ hf hg U K ?_
+  rw [← LinearMap.range_eq_top, range_H'mapR_g_eq_ker_extConnR hS ρ₁ ρ₂ ρ₃ hf hg 1 U,
+    LinearMap.ker_eq_top]
+  ext x
+  exact Subsingleton.elim _ _
+
+include hS hf hg in
+/-- **Insertion form of SheafLambdaExact.** If `H¹(U, F₃) = 0`, then
+`λ(F₂) = λ(F₁) · Det H⁰(U, F₃)`. No vanishing of `H²(U, F₁)` is needed: `H¹(U, F₂) → H¹(U, F₃)`
+is surjective onto the zero module. -/
+theorem sheafLambdaClass_exact_of_H1_subsingleton (h31 : Subsingleton (RH ρ₃ 1 U))
     [Module.Finite R (RH ρ₁ 0 U)] [Module.Finite R (RH ρ₁ 1 U)]
     [Module.Finite R (RH ρ₂ 0 U)] [Module.Finite R (RH ρ₂ 1 U)]
     [Module.Finite R (RH ρ₃ 0 U)] [Module.Finite R (RH ρ₃ 1 U)] :
     sheafLambdaClass K ρ₂ U = sheafLambdaClass K ρ₁ U * modDet K (RH ρ₃ 0 U) := by
-  rw [sheafLambdaClass_exact hS ρ₁ ρ₂ ρ₃ hf hg U K h2]
+  rw [sheafLambdaClass_exact_of_surjective hS ρ₁ ρ₂ ρ₃ hf hg U K
+    (fun y => ⟨0, Subsingleton.elim _ _⟩)]
   unfold sheafLambdaClass
   rw [modDet_subsingleton K (RH ρ₃ 1 U), inv_one, mul_one]
 

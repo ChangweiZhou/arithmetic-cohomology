@@ -1,10 +1,13 @@
 import RequestProject.DRR.Divisor.SheafLambdaExact
 import RequestProject.DRR.Divisor.ClosedUnitEpi
+import RequestProject.DRR.Divisor.Insertion
+import RequestProject.DRR.Divisor.NormLine
 
 /-! Axiom audit of the CUBE-H layer (DRR/Divisor). -/
 
 #print axioms ArithCoh.DRR.H'mapR_f_zero_injective
 #print axioms ArithCoh.DRR.range_extConnR_eq_ker_H'mapR_f
+#print axioms ArithCoh.DRR.sheafLambdaClass_exact_of_surjective
 #print axioms ArithCoh.DRR.sheafLambdaClass_exact
 #print axioms ArithCoh.DRR.sheafLambdaClass_exact_of_H1_subsingleton
 #print axioms ArithCoh.DRR.modelLambdaClass_eq_sheafLambdaClass
@@ -18,3 +21,19 @@ import RequestProject.DRR.Divisor.ClosedUnitEpi
 #print axioms ArithCoh.DRR.Divisor.restrict_pushforward_unit_isIso
 #print axioms ArithCoh.DRR.Divisor.restrict_unit_epi
 #print axioms ArithCoh.DRR.Divisor.closedImmersion_unit_epi
+#print axioms ArithCoh.DRR.Divisor.insertionSequence_shortExact
+#print axioms ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact
+#print axioms ArithCoh.DRR.Divisor.restrictQuot_linearEquiv
+#print axioms ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton
+#print axioms ArithCoh.DRR.Divisor.RelEffCartierDivisor.isAffine
+#print axioms ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent
+#print axioms ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton
+#print axioms ArithCoh.DRR.Divisor.finite_restrict_H0
+#print axioms ArithCoh.DRR.Divisor.lambdaClass_insertion
+#print axioms ArithCoh.DRR.Divisor.locallyRankOne_unit
+#print axioms ArithCoh.DRR.Divisor.twistDownUnitIso
+#print axioms ArithCoh.DRR.Divisor.locallyRankOne_twistDownUnit
+#print axioms ArithCoh.DRR.Divisor.normLineClass_unit
+#print axioms ArithCoh.DRR.Divisor.normLineClass_congr
+#print axioms ArithCoh.DRR.Divisor.finite_unit_H0
+#print axioms ArithCoh.DRR.Divisor.crossEffect_eq_normLine
