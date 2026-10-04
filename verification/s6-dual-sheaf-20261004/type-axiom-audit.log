@@ -1,0 +1,220 @@
+ArithCoh.PNSerre.s3bDualSheafDifferential_app : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F]
+  (V : (ArithCoh.Projective.space R N).Opens) (a : Fin (N + 1)) (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (m : ℕ)
+  (y : ↑((ArithCoh.PNSerre.s3bAffineDualTerm R N F m).presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.PNSerre.s3bDualSheafDifferential R N F m) V))
+      y =
+    (ArithCoh.PNSerre.s3bAffineDualDifferential R N F V a ha m) y
+'ArithCoh.PNSerre.s3bDualSheafDifferential_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualSheafDifferential_comp : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F] (m : ℕ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.PNSerre.s3bDualSheafDifferential R N F m)
+      (ArithCoh.PNSerre.s3bDualSheafDifferential R N F (m + 1)) =
+    0
+'ArithCoh.PNSerre.s3bDualSheafDifferential_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualSheafComplex : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [SheafOfModules.IsFinitePresentation F] → CochainComplex (ArithCoh.Projective.space R N).Modules ℕ
+'ArithCoh.PNSerre.s3bDualSheafComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualSheafSectionHomRowIso : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              (a : Fin (N + 1)) →
+                V ≤ ArithCoh.Projective.stdOpen R N a →
+                  (ArithCoh.PNSerre.s3bDualSheafSectionComplex R N F V ≅ ArithCoh.PNSerre.s3bAffineHomRow R N F V)
+'ArithCoh.PNSerre.s3bDualSheafSectionHomRowIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualSheafSectionExtEquiv : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              AlgebraicGeometry.IsAffineOpen V →
+                (a : Fin (N + 1)) →
+                  V ≤ ArithCoh.Projective.stdOpen R N a →
+                    (q : ℕ) →
+                      ↑(HomologicalComplex.homology (ArithCoh.PNSerre.s3bDualSheafSectionComplex R N F V)
+                            q) ≃ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                        CategoryTheory.Abelian.Ext
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑(F.presheaf.obj (Opposite.op V)))
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+                          q
+'ArithCoh.PNSerre.s3bDualSheafSectionExtEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualColumnSign_totalCoefficient : ∀ (N m p : ℕ),
+  ArithCoh.PNSerre.s3bDualColumnSign N (m + 1) * (↑N - (↑m + ↑p)).negOnePow =
+    (↑p).negOnePow * ArithCoh.PNSerre.s3bDualColumnSign N m
+'ArithCoh.PNSerre.s3bDualColumnSign_totalCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualColumnSign_codimension_cast : ∀ (R : Type u_1) [inst : Ring R] (N c : ℕ),
+  c + 1 = N → ↑↑(ArithCoh.PNSerre.s3bDualColumnSign N c) = (-1) ^ (c * (c - 1) / 2)
+'ArithCoh.PNSerre.s3bDualColumnSign_codimension_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bAffineHomRow_eq_zero_of_preimage_eq_bot : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N) (L : X.Modules)
+  [inst_2 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)]
+  {V : (ArithCoh.Projective.space R N).Opens},
+  AlgebraicGeometry.IsAffineOpen V →
+    ∀ (a : Fin (N + 1)),
+      V ≤ ArithCoh.Projective.stdOpen R N a →
+        (TopologicalSpace.Opens.map i.base).obj V = ⊥ →
+          ∀ (q : ℕ)
+            (z :
+              ↑(HomologicalComplex.homology
+                  (ArithCoh.PNSerre.s3bAffineHomRow R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) V) q)),
+            z = 0
+'ArithCoh.SerreLambda.s3bAffineHomRow_eq_zero_of_preimage_eq_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualAdmissibleAffine_isBasis : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N) [AlgebraicGeometry.IsClosedImmersion i]
+  (L : X.Modules) {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    TopologicalSpace.Opens.IsBasis {V | ArithCoh.SerreLambda.s3bDualAdmissibleAffine i L A V}
+'ArithCoh.SerreLambda.s3bDualAdmissibleAffine_isBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.s3bDualSheafSectionHomology_eq_zero_of_ne_codimension : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (V : (ArithCoh.Projective.space R N).Opens),
+  ArithCoh.SerreLambda.s3bDualAdmissibleAffine i L A V →
+    ∀ (q : ℕ),
+      q ≠ c →
+        ∀
+          (z :
+            ↑(HomologicalComplex.homology
+                (ArithCoh.PNSerre.s3bDualSheafSectionComplex R N
+                  ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) V)
+                q)),
+          z = 0
+'ArithCoh.SerreLambda.s3bDualSheafSectionHomology_eq_zero_of_ne_codimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualSheafTopSectionQuotientEquiv : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      [inst_1 : IsNoetherianRing R] →
+        {X : AlgebraicGeometry.Scheme} →
+          (i : X ⟶ ArithCoh.Projective.space R N) →
+            [AlgebraicGeometry.IsClosedImmersion i] →
+              (L : X.Modules) →
+                [inst_3 :
+                    SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] →
+                  {c : ℕ} →
+                    (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) →
+                      (j : A.ι) →
+                        {T : X.Opens} →
+                          (L.restrict T.ι ≅ SheafOfModules.unit (↑T).ringCatSheaf) →
+                            {V : (ArithCoh.Projective.space R N).Opens} →
+                              AlgebraicGeometry.IsAffineOpen V →
+                                V ≤ A.U j →
+                                  (TopologicalSpace.Opens.map i.base).obj V ≤ T →
+                                    (a : Fin (N + 1)) →
+                                      V ≤ ArithCoh.Projective.stdOpen R N a →
+                                        ↑(HomologicalComplex.homology
+                                              (ArithCoh.PNSerre.s3bDualSheafSectionComplex R N
+                                                ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L) V)
+                                              c) ≃ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                                          ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V)) ⧸
+                                            RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+'ArithCoh.SerreLambda.s3bDualSheafTopSectionQuotientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.moduleSheaf_exact_of_evaluation_exact_on_basis : ∀ {Y : AlgebraicGeometry.Scheme}
+  {B : Set Y.Opens},
+  TopologicalSpace.Opens.IsBasis B →
+    ∀ (S : CategoryTheory.ShortComplex (SheafOfModules Y.ringCatSheaf)),
+      (∀ V ∈ B, (S.map (SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op V))).Exact) → S.Exact
+'ArithCoh.SerreLambda.moduleSheaf_exact_of_evaluation_exact_on_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualSheafComplex_exactAt_of_ne_codimension : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (q : ℕ),
+      q ≠ c →
+        HomologicalComplex.ExactAt
+          (ArithCoh.PNSerre.s3bDualSheafComplex R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)) q
+'ArithCoh.SerreLambda.s3bDualSheafComplex_exactAt_of_ne_codimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.s3bDualSheafHomology_isZero_of_ne_codimension : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  [inst_1 : IsNoetherianRing R] {X : AlgebraicGeometry.Scheme} (i : X ⟶ ArithCoh.Projective.space R N)
+  [AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
+  [inst_3 : SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)] {c : ℕ}
+  (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (q : ℕ),
+      q ≠ c →
+        CategoryTheory.Limits.IsZero
+          (HomologicalComplex.homology
+            (ArithCoh.PNSerre.s3bDualSheafComplex R N ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj L)) q)
+'ArithCoh.SerreLambda.s3bDualSheafHomology_isZero_of_ne_codimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.lineInverseEvaluationIso : {X : AlgebraicGeometry.Scheme} →
+  {L : X.Modules} →
+    {ι : Type} →
+      (U : ι → X.Opens) →
+        (A : (i : ι) → ArithCoh.Curves.ModuleTrivialOn L (U i)) →
+          ⨆ i, U i = ⊤ →
+            (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.SerreLambda.lineInverseOfFrames U A) ≅
+              SheafOfModules.unit X.ringCatSheaf)
+'ArithCoh.SerreLambda.lineInverseEvaluationIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.lineInverseOfFrames_transition : ∀ {X : AlgebraicGeometry.Scheme} {L : X.Modules} {ι : Type}
+  (U : ι → X.Opens) (A : (i : ι) → ArithCoh.Curves.ModuleTrivialOn L (U i)) (i j : ι) (W : X.Opens) (hi : W ≤ U i)
+  (hj : W ≤ U j) (s : ↑((ArithCoh.SerreLambda.lineInverseOfFrames U A).presheaf.obj (Opposite.op W))),
+  (ArithCoh.Geom.chartSections (ArithCoh.SerreLambda.inverseLineFrameCocycle U A) i hi) s =
+    ArithCoh.RelativeCanonical.lineTransition (A j) (A i) W hj hi *
+      (ArithCoh.Geom.chartSections (ArithCoh.SerreLambda.inverseLineFrameCocycle U A) j hj) s
+'ArithCoh.SerreLambda.lineInverseOfFrames_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.lineInverseEvaluation : {X : AlgebraicGeometry.Scheme} →
+  (L : X.Modules) →
+    (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+      ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.SerreLambda.lineInverse L hL) ≅
+        SheafOfModules.unit X.ringCatSheaf
+'ArithCoh.SerreLambda.lineInverseEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreTarget_locallyRankOne : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+'ArithCoh.SerreLambda.arithmeticSerreTarget_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualCycleExtMap : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      [inst_1 : IsNoetherianRing R] →
+        (F : (ArithCoh.Projective.space R N).Modules) →
+          [inst_2 : SheafOfModules.IsFinitePresentation F] →
+            (V : (ArithCoh.Projective.space R N).Opens) →
+              AlgebraicGeometry.IsAffineOpen V →
+                (a : Fin (N + 1)) →
+                  V ≤ ArithCoh.Projective.stdOpen R N a →
+                    (q : ℕ) →
+                      ↑((ArithCoh.PNSerre.s3bDualCycleSheaf R N F q).presheaf.obj
+                            (Opposite.op V)) →ₗ[↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))]
+                        CategoryTheory.Abelian.Ext
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑(F.presheaf.obj (Opposite.op V)))
+                          (ModuleCat.of ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op V))
+                            ↑((ArithCoh.Projective.omegaPN R N).presheaf.obj (Opposite.op V)))
+                          q
+'ArithCoh.PNSerre.s3bDualCycleExtMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNSerre.s3bDualCycleExtMap_apply : ∀ (R : Type) [inst : CommRing R] (N : ℕ) [inst_1 : IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [inst_2 : SheafOfModules.IsFinitePresentation F]
+  (V : (ArithCoh.Projective.space R N).Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (a : Fin (N + 1))
+  (ha : V ≤ ArithCoh.Projective.stdOpen R N a) (q : ℕ)
+  (z : ↑((ArithCoh.PNSerre.s3bDualCycleSheaf R N F q).presheaf.obj (Opposite.op V))),
+  (ArithCoh.PNSerre.s3bDualCycleExtMap R N F V hV a ha q) z =
+    (ArithCoh.PNSerre.s3bAffineSectionResolution R N F V hV a ha).extMk
+      ((ArithCoh.PNSerre.s3bAffineHomRowTermEquiv R N F V a ha q) ((ArithCoh.PNSerre.s3bDualCycleSection R N F V q) z))
+      (q + 1) ⋯ ⋯
+'ArithCoh.PNSerre.s3bDualCycleExtMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
