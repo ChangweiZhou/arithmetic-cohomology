@@ -1,0 +1,175 @@
+@ArithCoh.SerreLambda.equationExtQuotientRestriction : {B S : Type} →
+  [inst : CommRing B] →
+    [inst_1 : CommRing S] →
+      {n : ℕ} →
+        (ρ : B →+* S) →
+          ρ.Flat →
+            (f : Fin n → B) →
+              ↑(ArithCoh.SerreLambda.equationTopExtModule
+                    f) →ₛₗ[ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f]
+                ↑(ArithCoh.SerreLambda.equationTopExtModule (⇑ρ ∘ f))
+'ArithCoh.SerreLambda.equationExtQuotientRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.equationExtTildeRestriction_unit : ∀ {B S : Type} [inst : CommRing B] [inst_1 : CommRing S]
+  {n : ℕ} (ρ : B →+* S) (hρ : ρ.Flat) (f : Fin n → B),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.SerreLambda.affineTildeGeometricUnit
+        (CommRingCat.ofHom (ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f))
+        (ArithCoh.SerreLambda.equationTopExtModule f))
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.moduleSpecΓFunctor.comp
+              (ModuleCat.restrictScalars (ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f))).map
+          (ArithCoh.SerreLambda.equationExtTildeRestriction ρ hρ f))
+        ((ModuleCat.restrictScalars (ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f)).map
+          (AlgebraicGeometry.tilde.isoTop (ArithCoh.SerreLambda.equationTopExtModule (⇑ρ ∘ f))).inv)) =
+    ArithCoh.SerreLambda.equationExtRestrictionHom ρ hρ f
+'ArithCoh.SerreLambda.equationExtTildeRestriction_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.equationExtConormalTildeIso_restriction : ∀ {B S : Type} [inst : CommRing B] [inst_1 : CommRing S]
+  {n : ℕ} (ρ : B →+* S) (hρ : ρ.Flat) (f : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map
+              (CommRingCat.ofHom (ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f)))).map
+        (ArithCoh.SerreLambda.equationExtConormalTildeIso f hf).hom)
+      (ArithCoh.SerreLambda.equationConormalDualTildeRestriction ρ f hf ⋯) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.equationExtTildeRestriction ρ hρ f)
+      (ArithCoh.SerreLambda.equationExtConormalTildeIso (⇑ρ ∘ f) ⋯).hom
+'ArithCoh.SerreLambda.equationExtConormalTildeIso_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.equationExtBaseChangeIso : {B S : Type} →
+  [inst : CommRing B] →
+    [inst_1 : CommRing S] →
+      {n : ℕ} →
+        (ρ : B →+* S) →
+          ρ.Flat →
+            (f : Fin n → B) →
+              ArithCoh.RelativeCanonical.RegularEquationFamily n f →
+                ((ModuleCat.extendScalars (ArithCoh.SerreLambda.ExtEquationChange.equationQuotientCoeffMap ρ f)).obj
+                    (ArithCoh.SerreLambda.equationTopExtModule f) ≅
+                  ArithCoh.SerreLambda.equationTopExtModule (⇑ρ ∘ f))
+'ArithCoh.SerreLambda.equationExtBaseChangeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.equationExtTildeRestriction_isIso : ∀ {B S : Type} [inst : CommRing B] [inst_1 : CommRing S]
+  {n : ℕ} (ρ : B →+* S) (hρ : ρ.Flat) (f : Fin n → B),
+  ArithCoh.RelativeCanonical.RegularEquationFamily n f →
+    CategoryTheory.IsIso (ArithCoh.SerreLambda.equationExtTildeRestriction ρ hρ f)
+'ArithCoh.SerreLambda.equationExtTildeRestriction_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_independent : ∀ {B : Type} [inst : CommRing B] {n : ℕ}
+  (f g : Fin n → B) (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f)
+  (hg : ArithCoh.RelativeCanonical.RegularEquationFamily n g) (I : Ideal B)
+  (hfI : ArithCoh.RelativeCanonical.familyIdeal f = I) (hgI : ArithCoh.RelativeCanonical.familyIdeal g = I),
+  ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal f hf I hfI =
+    ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal g hg I hgI
+'ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_restriction : ∀ {B S : Type} [inst : CommRing B]
+  [inst_1 : CommRing S] {n : ℕ} (ρ : B →+* S) (hρ : ρ.Flat) (f : Fin n → B)
+  (hf : ArithCoh.RelativeCanonical.RegularEquationFamily n f) (I : Ideal B) (J : Ideal S)
+  (hfI : ArithCoh.RelativeCanonical.familyIdeal f = I) (hfJ : ArithCoh.RelativeCanonical.familyIdeal (⇑ρ ∘ f) = J),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J ρ ⋯)))).map
+        (ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal f hf I hfI).hom)
+      (ArithCoh.SerreLambda.equationDualConormalRestrictionAtIdeal ρ hρ f hf I J hfI hfJ) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.equationExtTildeRestrictionAtIdeal ρ hρ f I J hfI hfJ)
+      (ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal (⇑ρ ∘ f) ⋯ J hfJ).hom
+'ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.affineOpenRestriction_flat : ∀ {Y : AlgebraicGeometry.Scheme} {U V : Y.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    AlgebraicGeometry.IsAffineOpen V →
+      ∀ (h : V ≤ U), (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op)).Flat
+'ArithCoh.SerreLambda.affineOpenRestriction_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.immersionKernel_map_affineRestriction : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  [AlgebraicGeometry.IsClosedImmersion i] {U V : Y.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    AlgebraicGeometry.IsAffineOpen V →
+      ∀ (h : V ≤ U),
+        Ideal.map (CommRingCat.Hom.hom (Y.presheaf.map (CategoryTheory.homOfLE h).op))
+            (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))) =
+          RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+'ArithCoh.SerreLambda.immersionKernel_map_affineRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasEquationFamilyOn_ideal : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) (j : A.ι)
+  {V : Y.Opens},
+  AlgebraicGeometry.IsAffineOpen V →
+    ∀ (h : V ≤ A.U j),
+      ArithCoh.RelativeCanonical.familyIdeal (ArithCoh.SerreLambda.atlasEquationFamilyOn A j h) =
+        RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))
+'ArithCoh.SerreLambda.atlasEquationFamilyOn_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasChartExtConormalIso_eq_fixed : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j : A.ι),
+  ArithCoh.SerreLambda.atlasChartExtConormalIso A j =
+    ArithCoh.SerreLambda.equationExtConormalModuleIsoAtIdeal (ArithCoh.SerreLambda.atlasEquationFamily A j) ⋯
+      (A.ideal j) ⋯
+'ArithCoh.SerreLambda.atlasChartExtConormalIso_eq_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtConormalOn_independent : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j k : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k),
+  ArithCoh.SerreLambda.atlasExtConormalOn A j hV hj = ArithCoh.SerreLambda.atlasExtConormalOn A k hV hk
+'ArithCoh.SerreLambda.atlasExtConormalOn_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasChartExtConormalIso_restriction : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ A.U j),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map
+              (CommRingCat.ofHom (ArithCoh.SerreLambda.immersionQuotientRestriction i h)))).map
+        ((AlgebraicGeometry.tilde.functor (A.quotientRing j)).map
+          (ArithCoh.SerreLambda.atlasChartExtConormalIso A j).hom))
+      (ArithCoh.SerreLambda.atlasDualConormalTildeRestriction A j hV h) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.atlasExtTildeRestriction A j hV h)
+      (ArithCoh.SerreLambda.atlasExtConormalOn A j hV h).hom
+'ArithCoh.SerreLambda.atlasChartExtConormalIso_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso_restriction : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ A.U j),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE ⋯)).map
+        (ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso A j).hom)
+      (ArithCoh.SerreLambda.atlasDualConormalSourceRestriction A j hV h) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.SerreLambda.atlasExtSourceRestriction A j hV h)
+      (ArithCoh.SerreLambda.atlasRefinedExtConormalIso A j hV h).hom
+'ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.atlasExtSourceRestrictionIso : {X Y : AlgebraicGeometry.Scheme} →
+  {i : X ⟶ Y} →
+    [inst : AlgebraicGeometry.IsClosedImmersion i] →
+      {c : ℕ} →
+        (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c) →
+          (j : A.ι) →
+            {V : Y.Opens} →
+              (hV : AlgebraicGeometry.IsAffineOpen V) →
+                (h : V ≤ A.U j) →
+                  (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE ⋯)).obj
+                      (ArithCoh.SerreLambda.atlasChartExtSheaf A j) ≅
+                    ArithCoh.SerreLambda.atlasRefinedExtSheaf A V hV
+'ArithCoh.SerreLambda.atlasExtSourceRestrictionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.atlasExtQuotientCoordinate_transition : ∀ {X Y : AlgebraicGeometry.Scheme} {i : X ⟶ Y}
+  [inst : AlgebraicGeometry.IsClosedImmersion i] {c : ℕ} (A : ArithCoh.RelativeCanonical.RegularImmersionAtlas i c)
+  (j k : A.ι) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hj : V ≤ A.U j) (hk : V ≤ A.U k)
+  (e :
+    CategoryTheory.Abelian.Ext
+      (ModuleCat.of (↑(Y.presheaf.obj (Opposite.op V)))
+        (↑(Y.presheaf.obj (Opposite.op V)) ⧸ RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+      (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op V)) ↑(Y.presheaf.obj (Opposite.op V))) c),
+  (ArithCoh.SerreLambda.equationExtQuotientAtIdeal (ArithCoh.SerreLambda.atlasEquationFamilyOn A j hj) ⋯
+        (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))) ⋯)
+      e =
+    (Ideal.Quotient.mk (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))))
+        (ArithCoh.SerreLambda.atlasEquationMatrix A j k hV hj hk).det *
+      (ArithCoh.SerreLambda.equationExtQuotientAtIdeal (ArithCoh.SerreLambda.atlasEquationFamilyOn A k hk) ⋯
+          (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i V))) ⋯)
+        e
+'ArithCoh.SerreLambda.atlasExtQuotientCoordinate_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.immersionConormalClassSection_sum_smul : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  (U : Y.Opens) {n : ℕ} (r : Fin n → ↑(Y.presheaf.obj (Opposite.op U)))
+  (x : Fin n → ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))),
+  ArithCoh.SerreLambda.immersionConormalClassSection i U (∑ b, r b • x b) =
+    ∑ b,
+      (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)) (r b) •
+        ArithCoh.SerreLambda.immersionConormalClassSection i U (x b)
+'ArithCoh.SerreLambda.immersionConormalClassSection_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]

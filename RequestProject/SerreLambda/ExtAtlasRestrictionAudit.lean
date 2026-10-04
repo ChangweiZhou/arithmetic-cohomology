@@ -1,0 +1,39 @@
+import RequestProject.SerreLambda.ExtAtlasSourceRestriction
+import RequestProject.SerreLambda.ExtAtlasRestrictionIsomorphism
+import RequestProject.SerreLambda.ExtAtlasExtCoordinates
+import RequestProject.SerreLambda.ExtConormalClassAlgebra
+
+#check @ArithCoh.SerreLambda.equationExtQuotientRestriction
+#print axioms ArithCoh.SerreLambda.equationExtQuotientRestriction
+#check @ArithCoh.SerreLambda.equationExtTildeRestriction_unit
+#print axioms ArithCoh.SerreLambda.equationExtTildeRestriction_unit
+#check @ArithCoh.SerreLambda.equationExtConormalTildeIso_restriction
+#print axioms ArithCoh.SerreLambda.equationExtConormalTildeIso_restriction
+#check @ArithCoh.SerreLambda.equationExtBaseChangeIso
+#print axioms ArithCoh.SerreLambda.equationExtBaseChangeIso
+#check @ArithCoh.SerreLambda.equationExtTildeRestriction_isIso
+#print axioms ArithCoh.SerreLambda.equationExtTildeRestriction_isIso
+#check @ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_independent
+#print axioms ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_independent
+#check @ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_restriction
+#print axioms ArithCoh.SerreLambda.equationExtConormalTildeIsoAtIdeal_restriction
+#check @ArithCoh.SerreLambda.affineOpenRestriction_flat
+#print axioms ArithCoh.SerreLambda.affineOpenRestriction_flat
+#check @ArithCoh.SerreLambda.immersionKernel_map_affineRestriction
+#print axioms ArithCoh.SerreLambda.immersionKernel_map_affineRestriction
+#check @ArithCoh.SerreLambda.atlasEquationFamilyOn_ideal
+#print axioms ArithCoh.SerreLambda.atlasEquationFamilyOn_ideal
+#check @ArithCoh.SerreLambda.atlasChartExtConormalIso_eq_fixed
+#print axioms ArithCoh.SerreLambda.atlasChartExtConormalIso_eq_fixed
+#check @ArithCoh.SerreLambda.atlasExtConormalOn_independent
+#print axioms ArithCoh.SerreLambda.atlasExtConormalOn_independent
+#check @ArithCoh.SerreLambda.atlasChartExtConormalIso_restriction
+#print axioms ArithCoh.SerreLambda.atlasChartExtConormalIso_restriction
+#check @ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso_restriction
+#print axioms ArithCoh.SerreLambda.atlasChartExtNormalDetSheafIso_restriction
+#check @ArithCoh.SerreLambda.atlasExtSourceRestrictionIso
+#print axioms ArithCoh.SerreLambda.atlasExtSourceRestrictionIso
+#check @ArithCoh.SerreLambda.atlasExtQuotientCoordinate_transition
+#print axioms ArithCoh.SerreLambda.atlasExtQuotientCoordinate_transition
+#check @ArithCoh.SerreLambda.immersionConormalClassSection_sum_smul
+#print axioms ArithCoh.SerreLambda.immersionConormalClassSection_sum_smul
