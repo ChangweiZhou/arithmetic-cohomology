@@ -1,0 +1,6 @@
+RequestProject/SerreLambda/ArithmeticSerreExtTargetNaturality.lean:42:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.serreExtTargetSection_coordinate`:
+  [SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward C.embedding).obj L)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward C.embedding).obj L)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
