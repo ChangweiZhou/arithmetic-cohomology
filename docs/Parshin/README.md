@@ -4,6 +4,10 @@ This directory accompanies `RequestProject.Parshin` on `codex/parshin-bmy`, base
 
 The scope follows the user's revised instruction of 2026-10-04: assume standard inputs and formalize the proofs first; defer end-to-end formalization. All numerical conclusions below are conditional Lean theorems. The numerical variables are not yet defined as invariants of a Lean arithmetic-surface object. External inputs are theorem arguments or data fields, never new Lean axioms. The files add no `sorry`, `admit`, or postulated theorem. `autoImplicit` is disabled throughout this development.
 
+The local 2026-10-05 ramification iteration is documented separately in
+[RAMIFICATION.md](RAMIFICATION.md), including the manuscript-specific bridges
+that remain unproved. Its validation record is separate from the earlier work.
+
 ## Development order
 
 1. `Parshin_BMY_multipoint_iteration_20261004.tex`: multipoint comparison, Belyi corollary, subcritical absorption, and hyperelliptic regressions.

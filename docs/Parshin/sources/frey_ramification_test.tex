@@ -1,0 +1,1053 @@
+% !TeX program = pdflatex
+% Self-contained: compile twice with pdflatex. No external bibliography needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A first invariant-ramification test for arithmetic BMY},
+ pdfauthor={Arithmetic cohomology project},
+ pdfsubject={Weighted Frey invariants, improved Gram bounds, and transition calculations}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small An invariant--ramification test for arithmetic BMY}
+\fancyhead[R]{\small 5 October 2026}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\Dfin}{D_{\mathrm{fin}}}
+\newcommand{\Deltafin}{\Delta_{\mathrm{fin}}}
+\newcommand{\hF}{h_F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Disc}{\mathcal D_{27}}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\CH}{C_H^{*}}
+\newcommand{\KS}{K_S^{*}}
+\newcommand{\KB}{K_B^{*}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A first invariant--ramification test\newline for arithmetic BMY}\\[5pt]
+\large Weighted Frey invariants, equivariant Gram bounds,\\
+and explicit hyperelliptic and nodal transitions}
+\author{Arithmetic cohomology project --- research calculation}
+\date{5 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test the proposed invariant--ramification approach rather than postulating its
+missing estimate. For the cyclic-quartic Frey family, the weighted branch-invariant
+map has Jacobian $-27ab(a+b)$. An explicit residue-lattice comparison identifies
+half of this collision divisor with the finite determinant correction already
+used by the project; it is not an additional cokernel discount.
+
+A strengthened analytic calculation sums over all four sheets above two disjoint
+disks and adds an annulus. With $c=a+b$ and $k=b/c\le 1/2$, it gives
+\[
+ \hF(C_{a,b})\le \tfrac12\log c+1.643281-\tfrac12\log\Lambda(k),
+ \qquad
+ \Lambda(k)=1+\tfrac{16}{27}(1+k)(2-k)\logplus\!\frac1{4k}.
+\]
+Using the same standard geometric discriminant input as the preceding refinement,
+this implies
+\[
+ e(C_{a,b})\le 2\Deltafin(C_{a,b})-\delta_F(C_{a,b})
+             +52.171100-6\log\Lambda(k).
+\]
+The displayed decimals are rounded upward; exact constants are given below.
+
+An explicit smooth hyperelliptic transition has plane-discriminant order $28N$
+but stable discriminant zero, and its residue-lattice correction is computed.
+A separate four-line degeneration gives an exact $K_4$ residue Gram polynomial.
+These tests favor an atlas of actual residue frames and positive Gram comparisons,
+not an unspecified Jacobian of all invariant generators. They do not establish
+universal arithmetic BMY, a conductor-only bound, or a new leading coefficient.
+\end{abstract}
+
+\paragraph{Evidence convention.}
+This is a paper-level derivation from the standard geometric inputs identified in
+the text. It has not been independently reviewed or Lean-certified. The companion
+\texttt{verify\_frey\_ramification.py} executes exact algebraic checks, not proofs
+of analytic or geometric existence theorems. No repository branch was modified.
+No claim of novelty or optimality in the literature is made.
+
+\section{Target, conventions, and what Frey's paper supplies}
+
+\subsection{The family and the arithmetic normalization}
+Throughout the global calculation,
+\begin{equation}\label{eq:family}
+ C_{a,b}: z^4=x(x-a)(x+b),\qquad
+ a,b\in\ZZ_{>0},\quad (a,b)=1,\quad c=a+b.
+\end{equation}
+Its projective equation is
+\begin{equation}\label{eq:plane}
+ F_{a,b}(X,Y,Z)=Z^4-YX(X-aY)(X+bY)=0.
+\end{equation}
+The four branch points are distinct, so this is a smooth plane quartic of genus
+three. Exchanging $a,b$ gives an isomorphic curve after a fixed-degree extension
+and a fourth-root rescaling. We may therefore take $b\le a$ and set $k=b/c$.
+
+Choose a number field $L$ containing the square and fourth roots used below and
+admitting semistable reduction. Put $d=[L:\QQ]$. The Hodge norm is
+\begin{equation}\label{eq:hodge}
+ \|\eta\|^2=\frac i2\int_{C_\sigma}\eta\wedge\overline\eta.
+\end{equation}
+Let $V$ be the Hodge lattice on a regular semistable model. We use stable,
+normalized invariants
+\[
+ \hF(C)=\frac1d\hdeg\overline{\det V},\qquad
+ e(C)=\frac1d\widehat\omega^{\,2},\qquad
+ \delta_F(C)=\frac1d\sum_{\sigma:L\hookrightarrow\CC}\delta_F(C_\sigma).
+\]
+Here $\Deltafin=d^{-1}\sum_v\delta_v\log Nv$ uses the \emph{full} stable node
+thickness: $uv=\varpi^m$ contributes $m$, with residue degrees included.
+It is not the radical of a discriminant, the Artin conductor, or merely the
+number of nodes on a singular stable model.
+
+With \eqref{eq:hodge}, the numerical Noether formula is
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\Deltafin+\delta_F-12\log(2\pi).
+\end{equation}
+This is the normalization of \cite[\S2.1, Lemma 2.4.7]{Javanpeykar}.
+Its use does not assert completion of the project's canonical Mumford isomorphism.
+
+\subsection{Two lessons, not a new assumed theorem}
+Frey's Proposition 2.3 proves the function-field height estimate by Hurwitz:
+over the special $j$-values, forced ramification orders $3$ and $2$ yield the
+factor $1/6$ in the degree calculation. Section 4 instead gives an actual
+modular-parametrization identity
+\[
+ h(E)=\tfrac12\log\deg\varphi-\log|c_\varphi|
+      -\tfrac12\log\|f_E\|^2,
+\]
+with a lower norm bound, but leaves the necessary upper bound on
+$\deg\varphi/c_\varphi^2$ as Conjecture $(D_{\rm mod})$; see
+\cite[pp.~40--41, 46--48]{Frey}. Neither statement supplies an arithmetic
+inequality for an arbitrary invariant Jacobian.
+
+The useful question is more concrete: can one identify an actual ramification
+factor with an actual Hodge-lattice comparison, and estimate its archimedean
+partner without losing a genuine gain? We perform this test for
+\eqref{eq:family}, then test transitions outside that family.
+
+\subsection{Saturation is not a source of free savings}
+\begin{lemma}[Invariance of the combined lattice cost]\label{lem:index}
+Let $N\subset W$ be rank-$r$ lattices in the same $L$-space, with finite quotient,
+and give them the same induced archimedean metric. Then
+\begin{equation}\label{eq:index}
+ \frac1d\hdeg\overline{\det W}
+ -\frac1d\log\#(W/N)
+ =\frac1d\hdeg\overline{\det N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a discrete valuation ring, write $N=\bigoplus_i\varpi^{a_i}Re_i$ in a basis
+of $W$. The determinant index and the quotient length are both $\sum_i a_i$.
+The metrics are unchanged. Summing the local degree identities proves the claim.
+\end{proof}
+Thus replacing a map by one with a larger finite index does not by itself
+improve its combined target-degree-minus-index cost. The exact accounting in
+\cite[\S2]{ProjectFrey} already enforces this. Our finite improvement below comes
+from a specific geometric inclusion, not from deliberately discarding saturation.
+
+\section{The weighted invariant test on the Frey family}
+
+\subsection{The collision factor is visible before taking equal weights}
+Define branch invariants, with weights $2$ and $3$ in $(a,b)$,
+\begin{equation}\label{eq:IJ}
+ I=a^2+ab+b^2,\qquad
+ J=(a-b)(2a+b)(a+2b),\qquad R=ab(a+b).
+\end{equation}
+These are binary branch invariants; the notation is not a claim that $(I,J)$ is
+the full Dixmier--Ohno invariant system of a ternary quartic.
+
+\begin{proposition}[Weighted ramification calculation]\label{prop:weighted}
+The following are polynomial identities over $\ZZ$:
+\begin{align}
+ 4I^3-J^2&=27R^2,\label{eq:syzygy}\\
+ \det\frac{\partial(I,J)}{\partial(a,b)}&=-27R,\label{eq:jac}\\
+ \det\frac{\partial(I^3,J^2)}{\partial(a,b)}&=-162I^2JR.\label{eq:powerjac}
+\end{align}
+Over $\QQ$, the map $(a,b)\mapsto(I,J)$ is a degree-six reflection quotient,
+with ramification along the three collision lines $a=0$, $b=0$, $a+b=0$.
+\end{proposition}
+\begin{proof}
+The centered roots
+\[
+ r_1=\frac{2a+b}{3},\qquad r_2=\frac{b-a}{3},\qquad
+ r_3=-\frac{a+2b}{3}
+\]
+have differences $a,b,a+b$ and satisfy
+\[
+ \prod_i(T-r_i)=T^3-\frac I3T-\frac J{27}.
+\]
+Comparing cubic discriminants gives \eqref{eq:syzygy}. The symmetric-polynomial
+theorem on the plane $r_1+r_2+r_3=0$ identifies the invariant ring with
+$\QQ[I,J]$, proving the quotient assertion. Differentiation gives
+\[
+ \frac{\partial(I,J)}{\partial(a,b)}=
+ \begin{pmatrix}
+ 2a+b&a+2b\\
+ 3(2a^2+2ab-b^2)&3(a^2-2ab-2b^2)
+ \end{pmatrix},
+\]
+whose determinant is \eqref{eq:jac}. The chain rule multiplies it by
+$3I^2\cdot2J$, proving \eqref{eq:powerjac}.
+\end{proof}
+
+At the prime $3$ the raw integral Jacobian includes the factor $27$. We use the
+\emph{explicit divided polynomial} $R=-\frac1{27}\det d(I,J)$; we do not identify
+its ideal with the raw integral different at $3$. In normalized logarithmic
+terms the latter has the extra constant $\log27$.
+
+\subsection{What goes wrong with a coarse or equal-weight shortcut}
+Under $a=c(1-k)$ and $b=ck$, put
+\[
+ I_k=k^2-k+1,\qquad J_k=(k+1)(k-2)(2k-1).
+\]
+Then $I=c^2I_k$, $J=c^3J_k$, and the elliptic quotient has
+\begin{align}
+ j(k)&=\frac{256I_k^3}{k^2(1-k)^2},&
+ j(k)-1728&=\frac{64J_k^2}{k^2(1-k)^2},\label{eq:j}\\
+ j'(k)&=\frac{256I_k^2J_k}{k^3(k-1)^3},&
+ 2I_kJ_k'-3J_kI_k'&=27k(k-1).\label{eq:jprime}
+\end{align}
+The degree-six coarse map ramifies at two smooth $j=0$ points with index $3$,
+three smooth $j=1728$ points with index $2$, and the three boundary points with
+index $2$. The contributions are $4+3+3=10=2\cdot6-2$.
+
+Those smooth-locus factors are legitimate in Frey's function-field Hurwitz
+proof. They are not automatically part of the curve's bad-reduction divisor.
+For instance, at $p=13$ take
+\[
+ a=1,\qquad b=1+13^N,\qquad c=2+13^N.
+\]
+Then $R$ and $I$ are $13$-adic units, while $v_{13}(J)=N$. The cyclic quartic
+has good reduction there, whereas \eqref{eq:powerjac} has arbitrarily large
+valuation. This refutes only the identification of that raw local index with
+stable bad reduction. It does not refute a joint global comparison which also
+retains the associated lattice and metric terms.
+
+\subsection{Calibration against actual ternary invariants}
+For a ternary quartic use the discriminant normalization
+\begin{equation}\label{eq:discdef}
+ \Disc(F)=4^{-7}\Res(F_X,F_Y,F_Z).
+\end{equation}
+For $F_{a,b}=Z^4-f(X,Y)$ with $f=YX(X-aY)(X+bY)$,
+\begin{equation}\label{eq:discFrey}
+ \boxed{\Disc(F_{a,b})=2^{16}R^6.}
+\end{equation}
+Indeed $\operatorname{disc}(f)=R^2$ and
+$\Res(f_X,f_Y)=4^2R^2$. Since $F_Z=4Z^3$, multiplicativity of the resultant gives
+$\Res(F_X,F_Y,F_Z)=4^9(4^2R^2)^3$, proving \eqref{eq:discFrey}.
+In the convention $\Disc=2^{40}I_{27}$ of \cite[\S2.1]{DO}, this is
+$I_{27}(F_{a,b})=2^{-24}R^6$. The power of $2$ is not suppressed.
+
+For completeness, an explicit degree-three ternary invariant also restricts
+to $I$. Write $F=\sum T_{ijkl}x_ix_jx_kx_l$ with $T$ symmetric, and define
+\begin{equation}\label{eq:tensor}
+ \mathcal I_3(F)=2\sum_{\sigma_1,\ldots,\sigma_4\in S_3}
+ \left(\prod_{j=1}^4\operatorname{sgn}\sigma_j\right)
+ \prod_{r=1}^3T_{\sigma_1(r)\sigma_2(r)\sigma_3(r)\sigma_4(r)}.
+\end{equation}
+The four alternating contractions show $\mathrm{SL}_3$-invariance. On
+\eqref{eq:plane}, the nonzero tensor types are
+\[
+ T_{ZZZZ}=1,\quad T_{XXXY}=-\tfrac14,\quad
+ T_{XXYY}=\tfrac{a-b}{6},\quad T_{XYYY}=\tfrac{ab}{4}.
+\]
+Substitution in \eqref{eq:tensor} gives $\mathcal I_3(F_{a,b})=I$.
+This explicitly declared normalization need not be the standard normalization
+of the Dixmier invariant $I_3$. We have computed these restrictions, not the
+full thirteen-generator invariant map or all its syzygies.
+
+\section{The geometric bridge: the Jacobian factor and the Hodge lattice}
+
+A scalar Jacobian is not a Hodge-lattice map. In this family the bridge can be
+constructed, and it is the crucial reason the invariant test succeeds.
+
+\subsection{Four residue lattices}
+Set
+\[
+ \eta_1=dx/z^3,\quad \eta_2=x\,dx/z^3,\quad \eta_3=dx/z^2,
+ \qquad \alpha_i=\eta_i/4.
+\]
+Plane adjunction gives $W_0=\langle\alpha_1,\alpha_2,\alpha_3\rangle_{\OO_L}$.
+Let $q_a^2=a$, $q_b^2=b$, $q_c^2=c$. The changes
+\begin{align*}
+ x=au,\ z=q_av &: &v^4&=u(u-1)(au+b),\\
+ x=-bu,\ z=q_bv &: &v^4&=u(1-u)(bu+a),\\
+ x=a+cu,\ z=q_cv &: &v^4&=u(u+1)(a+cu)
+\end{align*}
+give integral flat Gorenstein plane models. Transporting their adjunction
+bases into the original differential space gives
+\begin{align}
+ W_a&=\langle q_a\alpha_1,q_a^{-1}\alpha_2,\alpha_3\rangle,\nonumber\\
+ W_b&=\langle q_b\alpha_1,q_b^{-1}\alpha_2,\alpha_3\rangle,\label{eq:lattices}\\
+ W_c&=\langle q_c\alpha_1,q_c^{-1}(\alpha_2-a\alpha_1),\alpha_3\rangle.\nonumber
+\end{align}
+Unit signs in these bases do not affect the lattices.
+
+\paragraph{Geometric input used here.}
+On a common regular model dominating a plane model $\mathscr X_i$, the proper
+duality counit gives a generically identity trace
+$r_*\omega_{\mathscr Y/\OO_L}\to\omega_{\mathscr X_i/\OO_L}$.
+Torsion-freeness makes the resulting map on sections injective. Regular
+birational modifications preserve the Hodge lattice. Hence
+\begin{equation}\label{eq:Vinc}
+ V\subset W_i\quad\text{for all four models}.
+\end{equation}
+We use proper duality, composition of upper-shriek functors, and regular-model
+invariance in their standard form; see \cite{Stacks}. Neither equality with a
+singular plane-model lattice nor rational singularities is assumed.
+This is the same geometric input as in \cite[\S3]{ProjectFrey}.
+
+\begin{proposition}[Half of the weighted collision divisor]\label{prop:lattice}
+Let $W_*=W_0\cap W_a\cap W_b\cap W_c$. Then
+\begin{equation}\label{eq:latticedet}
+ \det W_*=(q_aq_bq_c)\det W_0.
+\end{equation}
+In particular, the square of this specified determinant correction is $(R)$.
+\end{proposition}
+\begin{proof}
+An element $r_0\alpha_1+r_1\alpha_2+r_2\alpha_3$ of $W_0$ is in $W_*$ exactly if
+\[
+ r_0\in q_a\OO_L,\qquad r_0\in q_b\OO_L,\qquad r_0+ar_1\in q_c\OO_L.
+\]
+The three principal ideals have pairwise disjoint support. Choose an integer
+$h$ with $ah\equiv1\pmod c$. A basis is
+\[
+ q_aq_b(\alpha_1-h\alpha_2),\qquad q_c\alpha_2,\qquad\alpha_3.
+\]
+The congruence $ah\equiv1\pmod{q_c}$ verifies the last condition and the converse.
+Its determinant is $q_aq_bq_c$, whose square is $R$.
+\end{proof}
+
+This is an equality of actual lattices with a specified root, not an extraction
+of a root from a Picard-class equality. It works at primes over $2$ and $3$.
+Together with \eqref{eq:jac}, it identifies the primitive weighted ramification
+factor with the known finite gain. It does \emph{not} license subtracting that
+gain twice.
+
+\subsection{The rational frame and the finite degree}
+Make the change
+\[
+ x=cX-b,\qquad z=\gamma Y,\qquad\gamma^4=c^3,
+\]
+so that $C$ becomes
+\begin{equation}\label{eq:Ck}
+ C_k:Y^4=X(X-1)(X-k).
+\end{equation}
+Define
+\begin{equation}\label{eq:theta}
+ \theta_1=dX/Y^3,\quad\theta_2=X\,dX/Y^3,\quad\theta_3=dX/Y^2,
+ \qquad\beta=\theta_1\wedge\theta_2\wedge\theta_3.
+\end{equation}
+The determinant of the coordinate change is $\gamma^8/c^4=c^2$, so
+\begin{equation}\label{eq:betaframe}
+ \beta=64c^2\alpha_1\wedge\alpha_2\wedge\alpha_3.
+\end{equation}
+By \eqref{eq:Vinc} and \eqref{eq:latticedet}, an integral ideal $\mathfrak a$ satisfies
+\[
+ \det V=\mathfrak a(q_aq_bq_c)\det W_0.
+\]
+Put $\mathcal J=d^{-1}\log N\mathfrak a\ge0$. For the finite degree of the
+rational section $\beta$ one obtains
+\begin{equation}\label{eq:finite}
+ \boxed{\Dfin(\beta)=2\log c+6\log2-\tfrac12\log(abc)-\mathcal J.}
+\end{equation}
+The uncomputed residual ideal has a favorable sign; no equality $V=W_*$ is needed.
+
+\section{A stronger analytic comparison: whole orbits and an annulus}
+
+The finite calculation above is a reinterpretation of an existing gain. The
+following analytic estimate strengthens the preceding project calculation.
+It uses no new arithmetic assumption.
+
+Define, for $0<k\le1/2$,
+\begin{equation}\label{eq:Lambda}
+ P(k)=(1+k)(2-k),\qquad
+ \Lambda(k)=1+\frac{16}{27}P(k)\logplus\!\frac1{4k},
+ \qquad\logplus u=\max\{0,\log u\}.
+\end{equation}
+Let $G_k$ be the Hodge Gram matrix of \eqref{eq:theta}; our matrix convention is
+$\|\sum_i v_i\theta_i\|^2=v^*G_kv$.
+
+\begin{theorem}[Orbit-summed Gram estimate]\label{thm:Gram}
+For every $0<k\le1/2$,
+\begin{equation}\label{eq:Gram}
+ \boxed{\det G_k\ge
+ \frac{12\pi^3(2+k)^2}{kP(k)^{5/2}}\,\Lambda(k).}
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:arch}
+ -\tfrac12\log\det G_k
+ \le\tfrac12\log k+B_*(k)-\tfrac12\log\Lambda(k),
+\end{equation}
+where
+\begin{equation}\label{eq:Bstar}
+ B_*(k)=-\tfrac12\log12+\tfrac54\log P(k)-\log(2+k)-\tfrac32\log\pi.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The automorphism $Y\mapsto iY$ acts by $i$ on
+$\langle\theta_1,\theta_2\rangle$ and by $-1$ on $\theta_3$.
+It is unitary for \eqref{eq:hodge}, hence
+\begin{equation}\label{eq:block}
+ G_k=\operatorname{diag}(G_-,G_3),\qquad \det G_k=(\det G_-)G_3.
+\end{equation}
+
+Take the two base disks
+\[
+ D_0=\{|X+k|<k\},\qquad D_1=\{|X-2|<1\}.
+\]
+They are disjoint and contain no branch point. Each has four disjoint lifts to
+$C_k$. Choose $u,v$ with
+\[
+ u^4=-2k^2(1+k),\qquad v^4=2(2-k).
+\]
+For a holomorphic differential $f(z)\,dz$ on a disk of radius $r$, orthogonality
+of its Taylor series gives
+\[
+ \int_{|z|<r}|f(z)|^2\dd x\dd y\ge\pi r^2|f(0)|^2.
+\]
+For $\omega=A\theta_1+B\theta_2$, summing over \emph{all four lifts of both
+base disks} therefore yields
+\begin{equation}\label{eq:Gminusform}
+ \|\omega\|^2\ge4\pi\left(
+ k^2\left|\frac{A-kB}{u^3}\right|^2+
+ \left|\frac{A+2B}{v^3}\right|^2\right).
+\end{equation}
+All eight domains are disjoint; the factor $4$ is actual disjoint mass, not an
+extra multiplicity assigned to the same integral. The determinant of the
+unweighted two-row evaluation matrix is $(2+k)/(u^3v^3)$. Positive-matrix
+monotonicity gives
+\begin{equation}\label{eq:Gminus}
+ \det G_-
+ \ge(4\pi)^2k^2\frac{(2+k)^2}{|u|^6|v|^6}
+ =\frac{2\pi^2(2+k)^2}{kP(k)^{3/2}}.
+\end{equation}
+Here $|u|^6|v|^6=8k^3P(k)^{3/2}$.
+
+The same disk argument for $\theta_3$ gives
+\begin{equation}\label{eq:G3disks}
+ G_3\ge\frac{4\pi k^2}{|u|^4}+\frac{4\pi}{|v|^4}
+      =\frac{6\pi}{P(k)}.
+\end{equation}
+If $k<1/4$, also use the base annulus
+\[
+ A_k=\{2k<|X|<1/2\}.
+\]
+It is disjoint from both disks. For $X\in A_k$,
+\[
+ |X(X-1)(X-k)|\le\frac94|X|^2.
+\]
+Pushing the $\theta_3$ norm to the $X$-plane counts four sheets, even though the
+annular cover need not split into four components. Its contribution is at least
+\[
+ 4\int_{A_k}\frac{\dd x\dd y}{|X(X-1)(X-k)|}
+ \ge\frac{32\pi}{9}\log\frac1{4k}.
+\]
+Adding it to \eqref{eq:G3disks}, with zero added when $k\ge1/4$, gives
+\begin{equation}\label{eq:G3}
+ G_3\ge\frac{6\pi}{P(k)}\Lambda(k).
+\end{equation}
+Equations \eqref{eq:block}, \eqref{eq:Gminus}, and \eqref{eq:G3} prove
+\eqref{eq:Gram}; taking logarithms proves \eqref{eq:arch}.
+\end{proof}
+
+\begin{remark}[No duplicated norm contribution]
+Within each norm estimate only disjoint domains are added. Using the same domains
+to estimate different orthogonal character blocks is legitimate: the determinant
+in \eqref{eq:block} is the product of two different block determinants. We never
+subtract the finite correction \eqref{eq:finite} a second time.
+\end{remark}
+
+The old three-point Hadamard argument gave a Gram lower bound smaller than
+\eqref{eq:Gram} by the factor
+\begin{equation}\label{eq:ratio}
+ \frac{48}{2-k}\Lambda(k).
+\end{equation}
+The improvement therefore includes both a uniform factor and extra annular mass.
+As $k\to0$, $\Lambda(k)\sim\frac{32}{27}\log(1/k)$; the new saving in the
+logarithmic height is of order $\frac12\log\log(1/k)$, not a new multiple of
+$\log(1/k)$.
+
+\section{Arithmetic consequences with exact constants}
+
+Define
+\begin{align}
+ \CH&=4\log2+2\log3-\log5-\tfrac32\log\pi
+       =1.643280558367\ldots,\label{eq:CH}\\
+ \KS&=60\log2+24\log3-12\log5-6\log\pi
+       =41.773891497325\ldots,\label{eq:KS}\\
+ \KB&=75\log2+24\log3-12\log5-6\log\pi
+       =52.171099205724\ldots.\label{eq:KB}
+\end{align}
+
+\begin{theorem}[Improved Frey height estimate]\label{thm:height}
+Under \eqref{eq:family}, ordered so that $k=b/c\le1/2$, one has
+\begin{equation}\label{eq:newheight}
+ \boxed{\hF(C_{a,b})\le\tfrac12\log c+\CH
+                  -\tfrac12\log\Lambda(k)-\mathcal J.}
+\end{equation}
+Consequently
+\begin{equation}\label{eq:newsum}
+ e+\Deltafin+\delta_F\le6\log c+\KS-6\log\Lambda(k)-12\mathcal J.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Arithmetic degree of the actual rational determinant section gives
+\[
+ \hF=\Dfin(\beta)-\frac1{2d}\sum_\sigma\log\det G_{k,\sigma}.
+\]
+All embeddings have the same rational $k$ and the norm calculation applies to each.
+Since $abc=c^3k(1-k)$, \eqref{eq:finite} and \eqref{eq:arch} give
+\begin{equation}\label{eq:cost}
+ \hF\le\tfrac12\log c+
+ \left(6\log2+B_*(k)-\tfrac12\log(1-k)\right)
+ -\tfrac12\log\Lambda(k)-\mathcal J.
+\end{equation}
+The expression in parentheses has derivative
+\[
+ \frac{4k^3+11k^2-13k+10}
+ {4(k-2)(k-1)(k+1)(k+2)}>0\qquad(0<k\le1/2).
+\]
+The denominator is positive; the numerator is at least $10-13/2>0$.
+At $k=1/2$ the expression equals $\CH$. This proves \eqref{eq:newheight}.
+Equation \eqref{eq:noether} and $\KS=12\CH+12\log(2\pi)$ give \eqref{eq:newsum}.
+\end{proof}
+
+\subsection{The independent full-discriminant comparison}
+We record the geometric input and its elementary graph consequence rather than
+hide the discriminant lower bound inside a numerical hypothesis.
+
+\begin{lemma}[Circle comparison]\label{lem:circle}
+For a finite degree-$N$ map from a smooth curve $C$ of genus at least two to an
+elliptic curve $E$ over a characteristic-zero nonarchimedean field, with a fixed
+valuation normalization,
+\begin{equation}\label{eq:circle}
+ \delta_{\rm st}(C)\ge\frac1N\max\{0,-v(j(E))\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the forward theorem providing compatible skeleta and a finite harmonic
+morphism for a given finite curve map \cite{ABBR}, and the Tate skeleton length
+$\ell=\max\{0,-v(j)\}$ \cite{BPR}. These are external geometric inputs;
+no tame lifting theorem is used.
+
+Orient the target circle and pull its unit flow back, multiplying by signed edge
+expansion factors. Harmonicity implies zero divergence. Summing divergence over
+one side of a bridge shows that the pulled-back flow vanishes on every bridge.
+Thus each edge mapping to the circle lies in the cycle part of the source skeleton
+and survives stabilization, up to length-preserving subdivision.
+
+Above a target edge of length $l$, the expansion factors $m_i$ are positive
+integers with $\sum m_i=N$, and the source lengths are $l/m_i$. Their sum is
+at least $l/N$. Sum over the circle; its preimage cycle length is at most the
+full stable node length of $C$. This proves \eqref{eq:circle}.
+The case $\ell=0$ is simply nonnegativity.
+\end{proof}
+
+The actual quotient $y=z^2$ of \eqref{eq:family} has degree two and satisfies
+\[
+ E:y^2=x(x-a)(x+b),\qquad j(E)=\frac{256I^3}{a^2b^2c^2}.
+\]
+If an odd prime $p$ divides $abc$, exactly one of $a,b,c$ is divisible by $p$,
+and $I$ is a unit. At $2$, $I$ is odd. Lemma~\ref{lem:circle} gives
+\[
+ \delta_{{\rm st},p}(C)\ge v_p(abc)\quad(p\ne2),\qquad
+ \delta_{{\rm st},2}(C)\ge\max\{v_2(abc)-4,0\}.
+\]
+Using absolute valuation normalization and then summing yields
+\begin{equation}\label{eq:disclower}
+ \Deltafin(C)\ge\log(abc)-4\log2.
+\end{equation}
+No assertion that the displayed elliptic equation has minimal discriminant is
+needed, and no full wild stable model is computed.
+
+\begin{corollary}[Sharpened complete-discriminant BMY bound]\label{cor:BMY}
+Using the standard geometric inputs in Lemma~\ref{lem:circle},
+\begin{equation}\label{eq:BMY}
+ \boxed{e(C_{a,b})\le2\Deltafin(C_{a,b})-\delta_F(C_{a,b})
+       +\KB-6\log\Lambda(k)-12\mathcal J.}
+\end{equation}
+One may omit $-12\mathcal J$ and replace $-\delta_F$ by the averaged absolute
+archimedean invariant.
+\end{corollary}
+\begin{proof}
+Since $ab\ge c-1\ge c/2$, one has $c^2\le2abc$. Equation
+\eqref{eq:disclower} implies $2\log c\le\Deltafin+5\log2$.
+Substitute this in \eqref{eq:newsum} and use $\KB=\KS+15\log2$.
+\end{proof}
+
+\begin{scope}[What has improved]
+The preceding project calculation used height constant $3.376149$ and BMY
+constant $72.965515$, rounded upward \cite{ProjectFrey}. Relative to its exact
+constants, the improvements are
+$\frac52\log2$ and $30\log2$, respectively, with an additional favorable
+$\log\Lambda$ term. The coefficient of $\Deltafin$ remains $2$.
+The full discriminant still retains collision multiplicities. These estimates
+do not give a conductor-only result, an exponent bound in a Fermat substitution,
+or a uniform statement for all genus-three curves.
+\end{scope}
+
+\section{An explicit hyperelliptic transition: compute, do not discard it}
+
+A binary-octic description of the hyperelliptic locus is not by itself an open
+chart in the six-dimensional moduli space of genus-three curves: a transverse
+parameter is missing. We now include such a parameter and compute its lattice
+cost. This also tests whether the raw plane discriminant can be used as a
+bad-reduction measure.
+
+\subsection{A smooth complete-intersection model}
+Set
+\[
+ Q=X^2+Y^2+Z^2,\qquad G=X^4+2Y^4+3Z^4.
+\]
+In $\PP(1,1,1,2)$, with $W$ of weight two, consider
+\begin{equation}\label{eq:CI}
+ \mathscr C_t:\qquad Q=tW,\qquad W^2=G.
+\end{equation}
+This may be taken over $\CC[[t]]$, or over $\ZZ_{13}$ with $t=13^N$, $N\ge1$.
+
+\begin{proposition}[Actual smooth transition]\label{prop:CI}
+The model \eqref{eq:CI} is smooth over either of these local bases. Its special
+fiber is a smooth hyperelliptic curve of genus three. For $t\ne0$, its canonical
+plane equation is
+\begin{equation}\label{eq:Ft}
+ F_t=Q^2-t^2G=0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The special fiber is a double cover of the smooth conic $Q=0$. The intersection
+$Q=G=0$ consists of eight distinct points. To check transversality, suppose
+$\nabla G=\mu\nabla Q$. For nonzero coordinates this implies
+$a_i x_i^2=\mu/2$, where $(a_1,a_2,a_3)=(1,2,3)$. The conic equation would force
+a nonempty partial sum of $1,1/2,1/3$ to vanish. Their possible numerators have
+prime factors only among $2,3,5,11$; none vanish in characteristic $13$ or zero.
+The case $\mu=0$ forces all coordinates to vanish and is impossible.
+The double cover is therefore smooth and has genus three by Hurwitz.
+
+Flatness can also be checked directly, not inferred just from the picture.
+Eliminate $X^2=tW-Y^2-Z^2$ in the second equation. It becomes
+\[
+ (1-t^2)W^2+2t(Y^2+Z^2)W-(3Y^4+2Y^2Z^2+4Z^4)=0.
+\]
+Its leading coefficient is a unit on the local base. The graded ring is free
+over the polynomial ring in $Y,Z$, with basis $1,W,X,XW$ after the two monic
+quadratic reductions. It is thus flat. The Jacobian criterion at the smooth
+special fiber, together with properness, gives smoothness over the local base.
+The weighted ambient singular vertex is not on \eqref{eq:CI}.
+Adjunction gives $\omega_{\mathscr C/R}=\OO(1)$, and eliminating $W$ for $t\ne0$
+gives \eqref{eq:Ft}.
+\end{proof}
+
+\subsection{The plane discriminant and its order}
+We first record a useful discriminant calculation. Write a Ciani quartic as
+\[
+ F=A X^4+B Y^4+C Z^4+2d_0X^2Y^2+2e_0X^2Z^2+2f_0Y^2Z^2,
+\]
+and let
+\[
+ H=\begin{pmatrix}A&d_0&e_0\\d_0&B&f_0\\e_0&f_0&C\end{pmatrix}.
+\]
+Then, with normalization \eqref{eq:discdef},
+\begin{equation}\label{eq:Ciani}
+ \Disc(F)=2^{40}ABC(AB-d_0^2)^2(AC-e_0^2)^2(BC-f_0^2)^2(\det H)^4.
+\end{equation}
+Here is a direct way to verify the formula. The partial derivatives are
+$4X(H(X^2,Y^2,Z^2)^t)_1$ and its analogues. Generically on $A=0$ there is one
+ordinary node at the first coordinate point; likewise for $B,C$. Generically
+on a two-by-two minor there are two ordinary nodes, and on $\det H=0$ there are
+four. These are transverse one-parameter nodal smoothings, so their discriminant
+multiplicities are $1,2,4$, respectively. The displayed factors have total degree
+$27$, the discriminant degree, and exhaust the singularity possibilities from
+the derivative equations. Evaluation at $X^4+Y^4+Z^4$ fixes the factor $2^{40}$
+via \eqref{eq:discdef}. This proves the polynomial identity in characteristic
+zero, hence as an identity of integral polynomials.
+
+For \eqref{eq:Ft}, take $A=1-t^2$, $B=1-2t^2$, $C=1-3t^2$, and
+$d_0=e_0=f_0=1$. Then
+\begin{align*}
+ AB-1&=-t^2(3-2t^2),& AC-1&=-t^2(4-3t^2),\\
+ BC-1&=-t^2(5-6t^2),& \det H&=t^4(11-6t^2).
+\end{align*}
+Thus
+\begin{equation}\label{eq:t28}
+ \Disc(F_t)=2^{40}t^{28}U(t),
+\end{equation}
+where
+\begin{align*}
+ U(t)={}&(1-t^2)(1-2t^2)(1-3t^2)\\
+ &\cdot(3-2t^2)^2(4-3t^2)^2(5-6t^2)^2(11-6t^2)^4.
+\end{align*}
+For $t=13^N$, this gives
+\begin{equation}\label{eq:gooddisc}
+ v_{13}(\Disc(F_t))=28N,\qquad \delta_{{\rm st},13}(\mathscr C_t)=0.
+\end{equation}
+The second equality follows from the smooth model, not from an invariant criterion.
+
+\subsection{The missing frame change is computable}
+Let $W_{\rm plane}$ be the plane-adjunction lattice of \eqref{eq:Ft} and $V$ the
+Hodge lattice of the smooth model \eqref{eq:CI}. On an affine chart, eliminating
+$W$ in the complete-intersection residue gives
+\begin{align*}
+ \Res\frac{dx\wedge dy\wedge dw}{(Q-tw)(w^2-G)}
+ &=\Res\frac{dx\wedge dy}{(-t)(Q^2/t^2-G)}\\
+ &=-t\,\Res\frac{dx\wedge dy}{F_t}.
+\end{align*}
+Multiplying by the three linear forms $X,Y,Z$ gives bases of the canonical
+sections. Consequently, in the same generic differential space,
+\begin{equation}\label{eq:CIlattice}
+ \boxed{V=tW_{\rm plane},\qquad \det V=t^3\det W_{\rm plane}.}
+\end{equation}
+This is an actual lattice comparison, not an inference from discriminant order.
+
+A degree-$27$ ternary discriminant corresponds to Hodge weight $9$; this is the
+standard invariant--Teichm\"uller weight convention \cite[\S\S10--11]{CFvdG}.
+Writing its section in the stable determinant frame therefore changes the order
+in \eqref{eq:t28} from $28N$ to
+\begin{equation}\label{eq:residualH}
+ 28N-9(3N)=N.
+\end{equation}
+This residual is a smooth hyperelliptic-divisor contribution, not a stable node.
+It agrees with the simple hyperelliptic vanishing of the weight-nine form; the
+weight-eighteen form is its square. Divisor statements for Siegel modular forms
+on a toroidal compactification of $\mathcal A_3$ must not be transferred to
+$\overline{\mathcal M}_3$ without accounting for this pullback.
+
+The conclusion is constructive. The plane discriminant is a bad choice of
+unadjusted cost at this transition, but a complete-intersection chart supplies
+the precise missing frame correction. No general obstruction to a different
+joint comparison follows from \eqref{eq:gooddisc}.
+
+\section{Residues plus evaluation: a reusable positive determinant lemma}
+
+The analytic gain can be formulated without the Frey automorphism. This also
+permits actual nodal regressions without pretending that every invariant minor
+has the right sign or arithmetic meaning.
+
+\begin{proposition}[Mixed disk--annulus Gram inequality]\label{prop:mixed}
+Let $\omega_1,\ldots,\omega_g$ be a basis of holomorphic differentials on a compact
+Riemann surface. Choose pairwise disjoint coordinate disks of radii $r_\alpha$
+and annuli $r_\beta<|z|<R_\beta$. For a disk let $\ell_\alpha(\omega)$ be the
+coefficient of $dz$ at its center. For an annulus put
+\[
+ \ell_\beta(\omega)=\frac1{2\pi i}\int_{|z|=\rho}\omega,
+ \qquad r_\beta<\rho<R_\beta.
+\]
+Let $M$ contain these functionals evaluated on the basis and give the rows weights
+\[
+ w_\alpha=\pi r_\alpha^2,\qquad
+ w_\beta=2\pi\log(R_\beta/r_\beta).
+\]
+For the Hodge Gram matrix $G$,
+\begin{equation}\label{eq:mixed}
+ G\succeq M^*\operatorname{diag}(w)M,
+ \qquad
+ \det G\ge\sum_{|J|=g}|\det M_J|^2\prod_{j\in J}w_j.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each linear combination of the $\omega_i$, integrate its squared norm over
+the disjoint domains. The disk estimate is the mean-value inequality already
+used above. On an annulus, write $\omega=\sum_{n\in\ZZ}a_nz^n\,dz$.
+Angular orthogonality retains in particular
+$2\pi|a_{-1}|^2\log(R/r)$; all other terms are nonnegative. These estimates prove
+the matrix inequality. Positive-matrix determinant monotonicity and the
+Cauchy--Binet formula give the second assertion, including the rank-deficient case.
+\end{proof}
+
+The right side uses maximal minors of the correct size; it is not a replacement
+of a rank-$g$ image determinant by the determinant of a larger target. It also
+retains a sum of positive contributions instead of selecting a single minor.
+Any arithmetic application must still use one actual algebraic frame or account
+for the change from it.
+
+\subsection{The one-node regression}
+Consider a plumbing family with one nonseparating node and local equation
+$zw=t$, whose central normalization has genus two. A stable differential may
+have simple poles at the two preimages of the node with opposite residues.
+The residue functional on its three-dimensional space is nonzero; its kernel
+is the two-dimensional space of holomorphic differentials on the normalization.
+Choose a residue-one differential and two kernel differentials, and choose two
+disjoint disks away from the node where the latter have independent evaluations.
+Such points exist, since otherwise their ratio would be constant.
+
+Extend this basis to the smooth fibers. Its neck-period row and two disk rows
+have a nonzero limiting determinant. The annulus has logarithmic width
+$\log(1/|t|)+O(1)$. Proposition~\ref{prop:mixed} consequently gives, for this frame,
+\begin{equation}\label{eq:onenode}
+ \det G_t\ge c_0\log(1/|t|)\qquad(0<|t|<\epsilon)
+\end{equation}
+for some $c_0,\epsilon>0$. The continuity statement follows by integrating on a
+fixed circle in the plumbing chart: the Laurent residue converges to the
+coefficient of $dz/z$ at the central node.
+
+This proves a local analytic gain, not a uniform global arithmetic cost bound.
+For a separating node all these residues vanish. One must then use regular
+component evaluations instead; the absence of this particular logarithmic gain
+is not a nonexistence theorem for BMY.
+
+\subsection{An explicit BRAID regression and a \texorpdfstring{$K_4$}{K4} polynomial}
+Take the four-line stable quartic
+\[
+ F_0=XYZ(X+Y+Z),
+\]
+and its one-parameter deformation
+\begin{equation}\label{eq:BRAID}
+ F_\tau=XYZ(X+Y+Z)+\tau(X^4+Y^4+Z^4).
+\end{equation}
+At each of the six ordinary nodes the perturbing term is nonzero. Thus all six
+nodes smooth for small nonzero $\tau$, with local plumbing parameters equal to
+$\tau$ times units. The dual graph is $K_4$.
+
+Orient its edges as $01,02,03,12,13,23$, where the vertices are the four lines
+$X=0,Y=0,Z=0,X+Y+Z=0$. A basis for conserved residue flows is the column basis of
+\begin{equation}\label{eq:Bmatrix}
+ B=\begin{pmatrix}
+ 1&1&0\\-1&0&1\\0&-1&-1\\1&0&0\\0&1&0\\0&0&1
+ \end{pmatrix}.
+\end{equation}
+This can be realized by actual canonical forms, not just an abstract graph. For
+$P=pX+qY+rZ$, plane adjunction on $F_0$ gives oriented residues
+\[
+ (-r,\ q,\ r-q,\ -p,\ p-r,\ q-p).
+\]
+For example on $X=0$, in $Z=1$ coordinates the differential is
+$-(qy+r)\,dy/[y(y+1)]$, which has the asserted three residues. The polynomials
+\begin{equation}\label{eq:Bbasis}
+ P_1=-X-Y-Z,\qquad P_2=-Z,\qquad P_3=Y
+\end{equation}
+have residue columns exactly \eqref{eq:Bmatrix}; their coefficient matrix is
+unimodular. Use the same three linear forms as a canonical frame on $F_\tau$.
+
+Choose disjoint annuli around the six smoothed nodes, with logarithmic widths
+$\ell_e>0$. Their actual period-residue matrix has the form $BA(\tau)$, where
+$A(\tau)\to I_3$ as $\tau\to0$. Indeed Stokes' theorem on each truncated
+component gives residue conservation, and fixed-circle integration gives the
+central residue limit. Hence $A(\tau)$ is invertible for sufficiently small
+nonzero $\tau$.
+
+For six variables $\ell=(\ell_{01},\ldots,\ell_{23})$, define
+\begin{align}\label{eq:Psi}
+ \Psi(\ell)={}&\sum_{|J|=3}\prod_{e\in J}\ell_e
+ -\ell_{01}\ell_{02}\ell_{03}-\ell_{01}\ell_{12}\ell_{13}\nonumber\\
+ &-\ell_{02}\ell_{12}\ell_{23}-\ell_{03}\ell_{13}\ell_{23}.
+\end{align}
+The sixteen remaining monomials all have coefficient one. Direct calculation,
+or Cauchy--Binet using the cycle matrix, gives
+\begin{equation}\label{eq:K4det}
+ \det\bigl(B^t\operatorname{diag}(\ell)B\bigr)=\Psi(\ell),
+ \qquad \Psi(\ell_0,\ldots,\ell_0)=16\ell_0^3.
+\end{equation}
+A three-row minor is nonzero precisely when its complementary edges form a
+spanning tree, and then it is $\pm1$. This proves positivity without assuming
+that the six degeneration rates are equal.
+
+Proposition~\ref{prop:mixed} now gives the actual analytic inequality
+\begin{equation}\label{eq:BRAIDGram}
+ \boxed{\det G_\tau\ge (2\pi)^3|\det A(\tau)|^2\Psi(\ell).}
+\end{equation}
+For the one-parameter family \eqref{eq:BRAID}, all
+$\ell_e=\log(1/|\tau|)+O(1)$, so \eqref{eq:BRAIDGram} provides the expected
+positive cubic logarithmic contribution. Crucially, $|\det A(\tau)|$ has not
+been silently discarded. Its local convergence supplies a local bound, not a
+uniform arithmetic comparison over all charts or all embeddings.
+
+\section{What the tests say about an invariant atlas}
+
+\subsection{What was too optimistic in the original proposal}
+Taking all homogeneous generators of an invariant ring presents its coarse
+quotient as a closed subscheme of weighted projective space. On smooth local
+charts, a closed immersion has surjective cotangent map and no relative
+cotangent sheaf. Its full set of maximal differential minors does not
+inherently provide a new ramification divisor. A finite projection, a labeling
+cover, or a specified stack-to-coarse map must be named first. Their differentials
+also live in cotangent determinants of the moduli problem, not automatically in
+the rank-three Hodge determinant.
+
+Moreover, raising invariants to a common weight can create the smooth factors
+in \eqref{eq:powerjac}. A restriction to hyperelliptic invariants omits the
+transverse variable whose effect is computed in \eqref{eq:CIlattice}.
+These are defects of an unspecified certificate, not obstructions to every
+possible atlas.
+
+The thirteen Dixmier--Ohno generators and the normalization used above are
+standard in characteristic zero. The cited reduction paper proves its invariant
+singularity algorithm there and states its extension to characteristics other
+than $2,3,5,7$ as Conjecture 3.3 \cite{DO}. We have not used this conjecture, an
+all-prime classification, or a claim that stable type alone controls a Hermitian
+norm. Likewise, the modular restriction results of \cite{CFvdG} do not turn a
+binary-octic boundary description into a complete neighborhood without frame
+and transverse data.
+
+\subsection{A more precise object to generalize}
+The successful computations point to a \emph{residue-lattice and Gram atlas}.
+Its local data should include a specified geometric model and a rational
+canonical frame, the actual integral trace inclusions or frame transition,
+and disjoint analytic domains whose residue/evaluation rows give a controlled
+positive Gram determinant. An invariant ramification ideal is useful when it
+is identified with part of this data, as in Proposition~\ref{prop:lattice}.
+It is not an extra independently deductible term.
+
+The finite and archimedean estimates must be combined before taking absolute
+values. In the Frey calculation the terms are explicitly
+\[
+ -\tfrac12\log\bigl(c^3k(1-k)\bigr)
+ +\tfrac12\log k-\tfrac12\log\Lambda(k),
+\]
+so the collision power cancels while useful annular mass remains.
+In the hyperelliptic calculation the lattice factor $t^3$ removes $27$ of the
+$28$ discriminant orders before any remaining divisor is interpreted.
+In the BRAID calculation it is a sum of sixteen positive minors, not one
+universal scalar minor, that survives anisotropic degeneration.
+
+\subsection{The remaining global inequality is still a separate statement}
+Suppose an actual witness comparison gives
+\[
+ \hF\le\mathcal C-\tfrac g2\log\pi,
+ \qquad
+ \mathcal C\le\beta e+a_g\Deltafin+b_g\delta_{\rm abs}+c_g\mathfrak d_K+d_g.
+\]
+Together with numerical Noether it suffices that $\beta<1/12$ to absorb $e$.
+This remains a valid algebraic closing criterion; it is not a theorem about a
+witness merely because we have assigned it a name. The present Frey estimate
+has an independently computed parameter budget and yields Corollary~\ref{cor:BMY}.
+The hyperelliptic and nodal calculations do not yet provide the corresponding
+global budget for all genus-three curves.
+
+There is now a concrete refinement of the research question: can the geometric
+frame changes and positive residue/evaluation Gram forms be bounded \emph{jointly}
+across a finite collection of actual charts, with all finite and archimedean
+transition costs retained? The computations here supply explicit tests such a
+claim must pass. They neither prove it nor turn its absence into a universal
+impossibility assertion.
+
+\section{Verification record and outcome}
+
+The companion script runs 39 exact algebraic checks. It verifies the weighted
+syzygy and both Jacobians, the coarse $j$-map, the degree-three tensor contraction,
+the cyclic resultant normalization, frame determinants, analytic prefactors and
+constant algebra, the Ciani specialization, the $13$-adic examples, and the
+$K_4$ residue matrix and Gram polynomial. It does not independently evaluate the
+general multivariate Ciani resultant: the proof of \eqref{eq:Ciani} is the
+factor-and-multiplicity argument in the text. Numerical constants are diagnostic
+approximations; the theorem statements use exact logarithmic expressions.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{0.38\textwidth}Y@{}}
+\toprule
+Test & Outcome in this note\\\midrule
+Weighted Frey ramification & $\det d(I,J)=-27abc$; collision factor isolated.\\
+Identification with a Hodge correction & Actual four-model trace inclusions and determinant square.\\
+New Frey analytic bound & Whole-orbit disk mass plus annular mass; Theorem~\ref{thm:Gram}.\\
+Arithmetic Frey consequence & Improved constants and favorable $\log\Lambda$ term; same leading coefficient $2$.\\
+Smooth hyperelliptic crossing & Smooth model, order $28N$, and actual lattice shift $3N$ computed.\\
+One-node and BRAID analytic tests & Positive logarithmic Gram contributions, with frame factors retained.\\
+Full genus-three invariant atlas & Not constructed; no all-genus or conductor-only estimate claimed.\\
+Lean end-to-end certification & Not performed; no branch changed.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Conclusion.}
+The first test gives more than a restatement: it identifies the appropriate
+weighted collision factor with an existing geometric determinant correction,
+improves the actual Frey-family bound, and computes a non-Frey transition where
+an omitted frame change would have produced a false conclusion. What survives
+is not a raw invariant-Jacobian shortcut. It is a coupled construction using
+actual residue lattices and sums of positive analytic Gram contributions.
+
+\begin{thebibliography}{9}
+\bibitem{Frey}
+G.~Frey, \emph{Links between solutions of $A-B=C$ and elliptic curves},
+in \emph{Number Theory} (Ulm, 1987), Lecture Notes in Mathematics \textbf{1380},
+Springer, 1989, pp.~31--62.
+\url{https://doi.org/10.1007/BFb0086544}.
+The source used here is the supplied corrected transcription
+\texttt{frey1989\_corrected(2).tex}; the relevant locations are Proposition 2.3
+and \S4. Historical conjectures are not silently treated as proved estimates.
+
+\bibitem{Javanpeykar}
+A.~Javanpeykar, with an appendix by P.~Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142.
+\url{https://doi.org/10.2140/ant.2014.8.89}.
+Hodge normalization: \S2.1; numerical Noether: Lemma 2.4.7.
+
+\bibitem{Stacks}
+The Stacks Project, \emph{Duality for Schemes} and \emph{Resolution of Surfaces}.
+Upper-shriek composition and the proper counit, together with regular birational
+model invariance, are the geometric inputs to the lattice inclusions.
+\url{https://stacks.math.columbia.edu/tag/0A9Y};
+\url{https://stacks.math.columbia.edu/tag/0C5Q}.
+
+\bibitem{ABBR}
+O.~Amini, M.~Baker, E.~Brugall\'e, and J.~Rabinoff,
+\emph{Lifting harmonic morphisms I: metrized complexes and Berkovich skeleta},
+arXiv:1303.4812v3.
+\url{https://arxiv.org/abs/1303.4812}.
+Only the forward construction of compatible skeleta for an existing finite
+curve morphism is used.
+
+\bibitem{BPR}
+M.~Baker, S.~Payne, and J.~Rabinoff,
+\emph{Nonarchimedean geometry, tropicalization, and metrics on curves},
+Algebraic Geometry \textbf{3} (2016), 63--105.
+\url{https://arxiv.org/abs/1104.0320}.
+Used for the metric interpretation of a Tate skeleton.
+
+\bibitem{DO}
+R.~van Bommel, J.~Docking, R.~Lercier, and E.~Lorenzo Garc\'ia,
+\emph{Reduction of plane quartics and Dixmier--Ohno invariants},
+Research in Number Theory \textbf{11}, article 41 (2025).
+\url{https://doi.org/10.1007/s40993-024-00590-x}.
+Invariant normalization: \S2.1; characteristic limitations: Remark 1.1 and
+Conjecture 3.3.
+
+\bibitem{CFvdG}
+F.~Cl\'ery, C.~Faber, and G.~van der Geer,
+\emph{Concomitants of ternary quartics and vector-valued Siegel and Teichm\"uller
+modular forms of genus three}, Selecta Mathematica \textbf{26}, article 55 (2020).
+\url{https://doi.org/10.1007/s00029-020-00581-7}.
+Used for the invariant--Hodge weight convention and the hyperelliptic
+weight-nine/weight-eighteen distinction.
+
+\bibitem{ProjectFrey}
+Arithmetic cohomology project,
+\emph{A sharper BMY bound for the cyclic-quartic Frey family},
+unpublished research calculation, 4 October 2026,
+\texttt{Frey\_BMY\_refinement\_v2.tex}.
+This is the prior project calculation, not an independent literature theorem.
+
+\bibitem{ProjectUniversal}
+Arithmetic cohomology project,
+\emph{A universal evaluation construction for arithmetic BMY},
+unpublished research calculation, 4 October 2026,
+\texttt{universal\_bmy\_evaluation.tex}.
+Its rank-correct image line and exact metric/index accounting provide the
+comparison framework audited in Lemma~\ref{lem:index}.
+\end{thebibliography}
+\end{document}
