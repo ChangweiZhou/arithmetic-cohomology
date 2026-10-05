@@ -2,6 +2,8 @@ import RequestProject.Parshin.Ramification.Results
 
 -- Kernel dependency audit of all theorem declarations in this iteration.
 #print axioms ArithCoh.Parshin.Ramification.four_sheet_disk_mass
+#print axioms ArithCoh.Parshin.Ramification.holomorphic_smaller_disk
+#print axioms ArithCoh.Parshin.Ramification.four_sheet_disk_mass_open
 #print axioms ArithCoh.Parshin.Ramification.annulus_residue_mass
 #print axioms ArithCoh.Parshin.Ramification.frey_annulus_mass
 #print axioms ArithCoh.Parshin.Ramification.scalar_disk_prefactor

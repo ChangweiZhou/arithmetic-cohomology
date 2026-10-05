@@ -25,6 +25,32 @@ theorem four_sheet_disk_mass {r : ℝ} (hr : 0 < r) (f : Fin 4 → ℂ → ℂ)
   simp_rw [hvalue] at hs
   simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,← mul_assoc] using hs
 
+/-- Open-disk holomorphicity supplies continuity only on strictly smaller
+closed disks. No regularity at the outer branch-point boundary is required. -/
+theorem holomorphic_smaller_disk {f : ℂ → ℂ} {c : ℂ} {r R : ℝ}
+    (hr : 0 < r) (hsmall : r < R)
+    (hhol : DifferentiableOn ℂ f (Metric.ball c R)) :
+    DiffContOnCl ℂ f (Metric.ball c r) := by
+  refine ⟨hhol.mono (Metric.ball_subset_ball hsmall.le),?_⟩
+  exact hhol.continuousOn.mono
+    (Metric.closure_ball_subset_closedBall.trans (Metric.closedBall_subset_ball hsmall))
+
+/-- The limiting disk bound uses global mass domination for each strict
+subdisk. Only the explicit quadratic lower bound is passed to the limit;
+no convergence of potentially singular boundary coefficients is assumed. -/
+theorem four_sheet_disk_mass_open {r mass : ℝ} (hr : 0 < r) (f : Fin 4 → ℂ → ℂ)
+    (hhol : ∀ s,DifferentiableOn ℂ (f s) (Metric.ball 0 r)) (value : ℝ)
+    (hvalue : ∀ s,‖f s 0‖^2 = value)
+    (hmass : ∀ ρ,0 < ρ → ρ < r → (∑ s,radialDiskEnergy (f s) 0 ρ) ≤ mass) :
+    4*Real.pi*r^2*value ≤ mass := by
+  have hs : ∀ ρ ∈ Set.Ioo (0:ℝ) r,4*Real.pi*ρ^2*value ≤ mass := by
+    intro ρ hρ
+    exact (four_sheet_disk_mass hρ.1 f
+      (fun s => holomorphic_smaller_disk hρ.1 hρ.2 (hhol s)) value hvalue).trans
+      (hmass ρ hρ.1 hρ.2)
+  exact le_on_closure hs (by fun_prop) continuousOn_const
+    (by rw [closure_Ioo hr.ne]; exact ⟨hr.le,le_rfl⟩)
+
 theorem annulus_residue_mass {r R : ℝ} (hr : 0 < r) (hR : 0 < R) (residue : ℝ) :
     (∫ t in r..R, 2*Real.pi*residue^2/t) =
       2*Real.pi*residue^2*Real.log (R/r) := by
@@ -209,23 +235,35 @@ theorem annulus_lower_mass_formula {k : ℝ} (hk : 0 < k) :
     rw [max_eq_left hl]
     ring
 
-/-- Holomorphic disk restrictions and an annulus mass restriction. The
-annulus input is the pointwise cubic majorant integrated over its actual
-radial interval, not the final scalar-block estimate. -/
+/-- The two open disks are exhausted simultaneously, so their masses
+remain disjoint in every estimate. Boundary branch points are allowed. -/
 theorem scalar_from_disks_annulus {k u v scalar : ℝ} (hk : 0 < k) (hh : k ≤ 1/2)
     (hu4 : u^4 = 2*k^2*(1+k)) (hv4 : v^4 = 2*(2-k))
     (f₀ f₁ : Fin 4 → ℂ → ℂ)
-    (hhol₀ : ∀ s, DiffContOnCl ℂ (f₀ s) (Metric.ball 0 k))
-    (hhol₁ : ∀ s, DiffContOnCl ℂ (f₁ s) (Metric.ball 0 1))
-    (hval₀ : ∀ s, ‖f₀ s 0‖^2 = 1/u^4) (hval₁ : ∀ s, ‖f₁ s 0‖^2 = 1/v^4)
-    (hrestriction : (∑ s,radialDiskEnergy (f₀ s) 0 k)+
-      (∑ s,radialDiskEnergy (f₁ s) 0 1)+annulusLowerMass k ≤ scalar) :
+    (hhol₀ : ∀ s,DifferentiableOn ℂ (f₀ s) (Metric.ball 0 k))
+    (hhol₁ : ∀ s,DifferentiableOn ℂ (f₁ s) (Metric.ball 0 1))
+    (hval₀ : ∀ s,‖f₀ s 0‖^2 = 1/u^4) (hval₁ : ∀ s,‖f₁ s 0‖^2 = 1/v^4)
+    (hrestriction : ∀ r₀ r₁,0 < r₀ → r₀ < k → 0 < r₁ → r₁ < 1 →
+      (∑ s,radialDiskEnergy (f₀ s) 0 r₀)+
+      (∑ s,radialDiskEnergy (f₁ s) 0 r₁)+annulusLowerMass k ≤ scalar) :
     6*Real.pi/P k+32*Real.pi/9*max 0 (Real.log (1/(4*k))) ≤ scalar := by
-  have h₀ := four_sheet_disk_mass hk f₀ hhol₀ (1/u^4) hval₀
-  have h₁ := four_sheet_disk_mass (by norm_num) f₁ hhol₁ (1/v^4) hval₁
+  have hsmall : ∀ t ∈ Set.Ioo (0:ℝ) 1,
+      4*Real.pi*(t*k)^2*(1/u^4)+4*Real.pi*t^2*(1/v^4)+annulusLowerMass k ≤ scalar := by
+    intro t ht
+    have htk : 0 < t*k := mul_pos ht.1 hk
+    have htksmall : t*k < k := by nlinarith [mul_pos (sub_pos.mpr ht.2) hk]
+    have h₀ := four_sheet_disk_mass htk f₀
+      (fun s => holomorphic_smaller_disk htk htksmall (hhol₀ s)) (1/u^4) hval₀
+    have h₁ := four_sheet_disk_mass ht.1 f₁
+      (fun s => holomorphic_smaller_disk ht.1 ht.2 (hhol₁ s)) (1/v^4) hval₁
+    have hg := hrestriction (t*k) t htk htksmall ht.1 ht.2
+    linarith
+  have hlim := le_on_closure hsmall (by fun_prop) continuousOn_const
+    (x := (1:ℝ)) (by rw [closure_Ioo (by norm_num : (0:ℝ) ≠ 1)]; exact ⟨by norm_num,le_rfl⟩)
   have he : 4*Real.pi*k^2*(1/u^4)+4*Real.pi*(1:ℝ)^2*(1/v^4) = 6*Real.pi/P k := by
     convert scalar_disk_prefactor hk hh hu4 hv4 using 1 <;> ring
-  rw [annulus_lower_mass_formula hk] at hrestriction
-  linarith
+  simp only [one_mul,one_pow,mul_one] at hlim he
+  rw [he,annulus_lower_mass_formula hk] at hlim
+  exact hlim
 
 end ArithCoh.Parshin.Ramification

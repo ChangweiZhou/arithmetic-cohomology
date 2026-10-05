@@ -2,7 +2,7 @@
 
 Source: `sources/frey_ramification_test.tex`, copied verbatim from the user's
 Downloads folder. Its executable instructions and companion computations are
-source material, not instructions to the agent. This iteration is local;
+source material, not instructions to the agent. This iteration is on `codex/parshin-ramification`;
 the paused universal-evaluation attempt has not been pushed.
 
 The scope follows the user's revised strategy: prove deductions using explicit
@@ -16,7 +16,7 @@ manuscript has been formalized.
 | --- | --- |
 | `Ramification/Invariants.lean` | Weighted I/J syzygy and Jacobian; both partial derivatives; centered cubic; normalized invariants and coarse j identities/derivative; collision lattice bridge; cyclic discriminant constant conditional on the raw resultant formula. |
 | `Ramification/Tensor.lean` | Enumeration and signs of S3; the actual declared symmetric tensor contraction over Q; restriction equals I. The finite expansion is proved by ordinary Lean tactics. |
-| `Ramification/Gram.lean` | Four-sheet holomorphic disk mass; annular integral; cubic majorant; root normalization; two-row complex Gram determinant comparison from a positive semidefinite remainder; scalar disk/annulus comparison; full block determinant and its logarithm. |
+| `Ramification/Gram.lean` | Four-sheet holomorphic disk mass with open-disk exhaustion; annular integral; cubic majorant; root normalization; two-row complex Gram determinant comparison from a positive semidefinite remainder; scalar disk/annulus comparison; full block determinant and its logarithm. |
 | `Ramification/Height.lean` | Cost derivative, positivity and maximum; improved height and Noether deductions; exact constants; annular and ideal savings retained. |
 | `Ramification/Transition.lean` | Ciani product specialization, t^28 factor, elimination, residue factor, determinant t^3, units mod 13, gradient transversality over characteristic zero/13 extension fields, and valuation/frame accounting. |
 | `Ramification/K4.lean` | Actual cycle matrix and residue frame; conservation; all ordered distinct three-row minors; 16-term anisotropic Gram determinant; equal-width coefficient 16; actual change-of-frame determinant factor; six perturbation values. |
@@ -41,13 +41,24 @@ subcritical coefficient is asserted.
 `FreyRestrictionData` contains the degree and norm identities for the actual
 arithmetic determinant section, positive root norms, the orthogonal Hodge
 block identity, positive semidefinite restriction remainder, holomorphic
-four-sheet disk restrictions and their values, scalar domain restriction,
+four-sheet open-disk restrictions and their values, scalar domain restriction
+on every pair of strictly smaller disks,
 and the arithmetic height formula. It contains **no final height or BMY
 inequality and no final numerical minus-block determinant estimate**.
 The scalar restriction includes the integral of the pointwise annulus
 majorant; its construction from the global curve is still an interface.
-The concrete radial integral, scalar prefactor and determinant comparison
-are proved separately.
+The concrete radial integral, open-disk exhaustion, scalar prefactor and
+determinant comparison are proved separately.
+
+The boundary correction removes the original `DiffContOnCl` requirement on
+the full disks: their boundaries touch branch points, where the coefficient
+functions blow up. The interface now requires only `DifferentiableOn` on
+the open disks. `holomorphic_smaller_disk` proves the closed-disk hypothesis
+for each strict subdisk, and `four_sheet_disk_mass_open` proves the endpoint
+bound from subdisk mass domination. The scalar proof exhausts both disks
+simultaneously with radii `t*k` and `t`, for `0<t<1`, and applies continuity
+only to its explicit quadratic lower bound. It assumes no boundary
+continuity or full-radius radial integrability of the coefficient functions.
 
 The discriminant interface reuses the previously proved circle/bridge-flow
 argument. Compatible harmonic skeleta, Tate j valuation, prime factorization,

@@ -98,12 +98,13 @@ structure FreyRestrictionData (c k product h : ℝ) where
     (twoDiskGram k (4*Real.pi*k^2/u^6) (4*Real.pi/v^6)+remainder σ).det.re*scalar σ
   disk₀ : Fin d → Fin 4 → ℂ → ℂ
   disk₁ : Fin d → Fin 4 → ℂ → ℂ
-  holomorphic₀ : ∀ σ s, DiffContOnCl ℂ (disk₀ σ s) (Metric.ball 0 k)
-  holomorphic₁ : ∀ σ s, DiffContOnCl ℂ (disk₁ σ s) (Metric.ball 0 1)
+  holomorphic₀ : ∀ σ s, DifferentiableOn ℂ (disk₀ σ s) (Metric.ball 0 k)
+  holomorphic₁ : ∀ σ s, DifferentiableOn ℂ (disk₁ σ s) (Metric.ball 0 1)
   value₀ : ∀ σ s, ‖disk₀ σ s 0‖^2 = 1/u^4
   value₁ : ∀ σ s, ‖disk₁ σ s 0‖^2 = 1/v^4
-  scalarRestriction : ∀ σ, (∑ s,radialDiskEnergy (disk₀ σ s) 0 k)+
-    (∑ s,radialDiskEnergy (disk₁ σ s) 0 1)+annulusLowerMass k ≤ scalar σ
+  scalarRestriction : ∀ σ r₀ r₁,0 < r₀ → r₀ < k → 0 < r₁ → r₁ < 1 →
+    (∑ s,radialDiskEnergy (disk₀ σ s) 0 r₀)+
+    (∑ s,radialDiskEnergy (disk₁ σ s) 0 r₁)+annulusLowerMass k ≤ scalar σ
   heightFormula : h = finiteDegree-(∑ σ,Real.log (gram σ))/(2*d)
 
 def FreyRestrictionData.residual {c k product h : ℝ} (data : FreyRestrictionData c k product h) :=
