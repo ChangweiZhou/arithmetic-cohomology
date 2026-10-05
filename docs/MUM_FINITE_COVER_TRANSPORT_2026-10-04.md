@@ -263,6 +263,9 @@ Let `Y = ℙ¹_S`, `H := f^*𝒪(1) = 𝒪_X(D)`, with `D = f⁻¹(∞)` finite 
 **Conclusion.** For `X → ℙ¹_S`, the transport identity is equivalent to `MUM(X)`.
 - Every quantity in it except `λ_X(𝒪_X)` is dimension zero over `S`: norms over `D` and `R`, and
   `Δ_{X/Y}` localised on `R`.
+  - This holds when `R` is horizontal.
+  - Vertical components of `R` can occur in residue characteristics dividing a ramification
+    index. They contribute intersection numbers on special fibres instead.
 - `λ_X(𝒪_X)^{12}` is not, and the cover gives no handle on it.
 - Any proof of the transport for this cover is a proof of `MUM(X)`.
 
