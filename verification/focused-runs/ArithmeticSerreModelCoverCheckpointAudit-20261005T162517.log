@@ -1,0 +1,368 @@
+@ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_comp : ∀ {R : Type u_1} {K : Type u_2} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : FaithfulSMul R K] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5}
+  {Q1 : Type u_6} {S0 : Type u_7} {S1 : Type u_8} [inst_4 : AddCommGroup P0] [inst_5 : Module R P0]
+  [inst_6 : AddCommGroup P1] [inst_7 : Module R P1] [inst_8 : AddCommGroup Q0] [inst_9 : Module R Q0]
+  [inst_10 : AddCommGroup Q1] [inst_11 : Module R Q1] [inst_12 : AddCommGroup S0] [inst_13 : Module R S0]
+  [inst_14 : AddCommGroup S1] [inst_15 : Module R S1] {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1} {dS : S0 →ₗ[R] S1}
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0) (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q0) (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q1)
+  (s0 : ArithCoh.SerreLambda.IntegralDeterminantData R K S0) (s1 : ArithCoh.SerreLambda.IntegralDeterminantData R K S1)
+  (f : ArithCoh.TwoTermHom dP dQ) (g : ArithCoh.TwoTermHom dQ dS) (hf : ArithCoh.IsQuasiIso f)
+  (hg : ArithCoh.IsQuasiIso g) (s : ArithCoh.SerreLambda.IntegralConeSection f)
+  (t : ArithCoh.SerreLambda.IntegralConeSection g) (u : ArithCoh.SerreLambda.IntegralConeSection (g.comp f)),
+  ArithCoh.SerreLambda.integralTwoTermDeterminantTransport p0 p1 s0 s1 (g.comp f) ⋯ u =
+    ArithCoh.SerreLambda.integralTwoTermDeterminantTransport p0 p1 q0 q1 f hf s ≪≫ₗ
+      ArithCoh.SerreLambda.integralTwoTermDeterminantTransport q0 q1 s0 s1 g hg t
+'ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.twoTermDetTransport_id : ∀ {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : Field K]
+  [inst_2 : Algebra R K] [inst_3 : FaithfulSMul R K] {P0 : Type u_3} {P1 : Type u_4} [inst_4 : AddCommGroup P0]
+  [inst_5 : Module R P0] [inst_6 : AddCommGroup P1] [inst_7 : Module R P1]
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0) (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1)
+  [inst_8 : Module.Projective R P1] (d : P0 →ₗ[R] P1),
+  ArithCoh.SerreLambda.twoTermDetTransport p0 p1 p0 p1 (ArithCoh.TwoTermHom.id d) ⋯ =
+    LinearEquiv.refl R (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice)
+'ArithCoh.SerreLambda.twoTermDetTransport_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.twoTermDetTransport_homotopy : ∀ {R : Type u_1} {K : Type u_2} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : FaithfulSMul R K] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5}
+  {Q1 : Type u_6} [inst_4 : AddCommGroup P0] [inst_5 : Module R P0] [inst_6 : AddCommGroup P1] [inst_7 : Module R P1]
+  [inst_8 : AddCommGroup Q0] [inst_9 : Module R Q0] [inst_10 : AddCommGroup Q1] [inst_11 : Module R Q1]
+  {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1} (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1) (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q1) [inst_12 : Module.Projective R Q1]
+  {f g : ArithCoh.TwoTermHom dP dQ} (H : ArithCoh.TwoTermHomotopy f g) (hf : ArithCoh.IsQuasiIso f)
+  (hg : ArithCoh.IsQuasiIso g),
+  ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 g hg = ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 f hf
+'ArithCoh.SerreLambda.twoTermDetTransport_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.integralDualDeterminant_naturality : ∀ {R : Type u_1} {K : Type u_2} [inst : CommRing R]
+  [inst_1 : IsDomain R] [inst_2 : IsDedekindDomain R] [inst_3 : Field K] [inst_4 : Algebra R K]
+  [inst_5 : IsFractionRing R K] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5} {Q1 : Type u_6}
+  [inst_6 : AddCommGroup P0] [inst_7 : Module R P0] [inst_8 : Module.Finite R P0] [inst_9 : Module.Projective R P0]
+  [inst_10 : AddCommGroup P1] [inst_11 : Module R P1] [inst_12 : Module.Finite R P1] [inst_13 : Module.Projective R P1]
+  [inst_14 : AddCommGroup Q0] [inst_15 : Module R Q0] [inst_16 : Module.Finite R Q0] [inst_17 : Module.Projective R Q0]
+  [inst_18 : AddCommGroup Q1] [inst_19 : Module R Q1] [inst_20 : Module.Finite R Q1] [inst_21 : Module.Projective R Q1]
+  {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1} (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1) (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q1) (f : ArithCoh.TwoTermHom dP dQ)
+  (hf : ArithCoh.IsQuasiIso f),
+  ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 f hf ≪≫ₗ ArithCoh.SerreLambda.integralDualDeterminant q0 q1 dQ =
+    ArithCoh.SerreLambda.integralDualDeterminant p0 p1 dP ≪≫ₗ
+      (ArithCoh.SerreLambda.twoTermDetTransport q1.dual q0.dual p1.dual p0.dual (ArithCoh.SerreLambda.dualHom f) ⋯).symm
+'ArithCoh.SerreLambda.integralDualDeterminant_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.SERRE_lambda_chosen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            ArithCoh.SerreLambda.arithmeticLambdaLine C L hL ≃ₗ[NumberField.RingOfIntegers K]
+              ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL) ⋯
+'ArithCoh.SerreLambda.SERRE_lambda_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M M' :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve L))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (p0' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M'.P0)
+  (p1' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M'.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1),
+  ArithCoh.SerreLambda.modelDeterminantComparison M M' p0 p1 p0' p1' ≪≫ₗ
+      ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL M' N p0' p1' q0 q1 =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL M N p0 p1 q0 q1
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_target : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve L))
+  (N N' :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1)
+  (q0' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N'.P0)
+  (q1' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N'.P1),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL M N p0 p1 q0 q1 ≪≫ₗ
+      ArithCoh.SerreLambda.modelDeterminantComparison N N' q0 q1 q0' q1' =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL M N' p0 p1 q0' q1'
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_chosen : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL
+      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL)
+      (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL).P0)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL).P1) =
+    ArithCoh.SerreLambda.SERRE_lambda_chosen C L hL
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve L))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL))),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy (ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace C L hL M N)
+      ((ArithCoh.SerreLambda.dualHom
+            (ArithCoh.projectiveModel_comparison M
+              (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL))).comp
+        ((ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermComparison C L hL).comp
+          (ArithCoh.projectiveModel_comparison N (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL)))))
+'ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreGeometricModelInverse_comparison : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve L))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL))),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy (ArithCoh.SerreLambda.arithmeticSerreGeometricModelInverse C L hL M N)
+      (ArithCoh.SerreLambda.arithmeticSerreTwoTermInverseOnModels C L hL M N))
+'ArithCoh.SerreLambda.arithmeticSerreGeometricModelInverse_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnModels_eq : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve L))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnModels C L hL M N p0 p1 q0 q1 =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels C L hL M N p0 p1 q0 q1
+'ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnModels_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {𝔘 𝔘' 𝔙 : ArithCoh.Curves.FiniteAffineCover C.X}
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘))
+  (M' :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘'))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (p0' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M'.P0)
+  (p1' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M'.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1),
+  ArithCoh.SerreLambda.arithmeticCoverModelDeterminant C L hL M M' p0 p1 p0' p1' ≪≫ₗ
+      ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL M' N p0' p1' q0 q1 =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL M N p0 p1 q0 q1
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {𝔘 𝔙 𝔙' : ArithCoh.Curves.FiniteAffineCover C.X}
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙))
+  (N' :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙'))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1)
+  (q0' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N'.P0)
+  (q1' : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N'.P1),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL M N p0 p1 q0 q1 ≪≫ₗ
+      ArithCoh.SerreLambda.arithmeticCoverModelDeterminant C (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL) ⋯ N N'
+        q0 q1 q0' q1' =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL M N' p0 p1 q0' q1'
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL
+      (ArithCoh.SerreLambda.arithmeticSerreSourceAnchorModel C L hL)
+      (ArithCoh.SerreLambda.arithmeticSerreTargetAnchorModel C L hL)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreSourceAnchorModel C L hL).P0)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreSourceAnchorModel C L hL).P1)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreTargetAnchorModel C L hL).P0)
+      (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.arithmeticSerreTargetAnchorModel C L hL).P1) =
+    ArithCoh.SerreLambda.SERRE_lambda_chosen C L hL
+'ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            {𝔘 𝔙 : ArithCoh.Curves.FiniteAffineCover C.X} →
+              (M :
+                  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                    (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘)) →
+                (N :
+                    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f)
+                        (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL) 𝔙)) →
+                  ArithCoh.TwoTermHom (ArithCoh.DRR.dualD M.d) N.d
+'ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_isQuasiIso : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {𝔘 𝔙 : ArithCoh.Curves.FiniteAffineCover C.X}
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙)),
+  ArithCoh.IsQuasiIso (ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers C L hL M N)
+'ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_isQuasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_comparison : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {𝔘 𝔙 : ArithCoh.Curves.FiniteAffineCover C.X}
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙)),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy (ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers C L hL M N)
+      (ArithCoh.SerreLambda.arithmeticSerreTransportedInverseOnCovers C L hL M N))
+'ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnCovers_eq : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {𝔘 𝔙 : ArithCoh.Curves.FiniteAffineCover C.X}
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) L 𝔘))
+  (N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.cechComplexR (ArithCoh.Curves.baseHom C.f) (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+        𝔙))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K N.P1),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnCovers C L hL M N p0 p1 q0 q1 =
+    ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers C L hL M N p0 p1 q0 q1
+'ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnCovers_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.SerreLambda.arithmeticSerre_lambdaClass : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L),
+  ArithCoh.DRR.lambdaClass K (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL).d =
+    ArithCoh.DRR.lambdaClass K (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d
+'ArithCoh.SerreLambda.arithmeticSerre_lambdaClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.degreeZero_dualDeterminant_normalization : ∀ (K : Type u_1) [inst : Field K],
+  ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.unitDeterminantData K)
+      (ArithCoh.SerreLambda.zeroDeterminantData K) 0 =
+    ArithCoh.SerreLambda.integralDualDeterminantRaw (ArithCoh.SerreLambda.unitDeterminantData K)
+      (ArithCoh.SerreLambda.zeroDeterminantData K) 0
+'ArithCoh.SerreLambda.degreeZero_dualDeterminant_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.degreeOne_dualDeterminant_normalization : ∀ (K : Type u_1) [inst : Field K],
+  ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.zeroDeterminantData K)
+      (ArithCoh.SerreLambda.unitDeterminantData K) 0 =
+    ArithCoh.SerreLambda.integralDualDeterminantRaw (ArithCoh.SerreLambda.zeroDeterminantData K)
+      (ArithCoh.SerreLambda.unitDeterminantData K) 0
+'ArithCoh.SerreLambda.degreeOne_dualDeterminant_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.contractible_dualDeterminant_normalization : ∀ (K : Type u_1) [inst : Field K]
+  (x :
+    ArithCoh.SerreLambda.IntegralLambdaLine (ArithCoh.SerreLambda.unitDeterminantData K)
+      (ArithCoh.SerreLambda.unitDeterminantData K) LinearMap.id),
+  (ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.unitDeterminantData K)
+        (ArithCoh.SerreLambda.unitDeterminantData K) LinearMap.id)
+      x =
+    -(ArithCoh.SerreLambda.integralDualDeterminantRaw (ArithCoh.SerreLambda.unitDeterminantData K)
+          (ArithCoh.SerreLambda.unitDeterminantData K) LinearMap.id)
+        x
+'ArithCoh.SerreLambda.contractible_dualDeterminant_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.contractible_projection_dualDeterminant_square : ∀ (K : Type u_1) [inst : Field K],
+  ArithCoh.SerreLambda.twoTermDetTransport (ArithCoh.SerreLambda.unitDeterminantData K)
+        (ArithCoh.SerreLambda.unitDeterminantData K) (ArithCoh.SerreLambda.zeroDeterminantData K)
+        (ArithCoh.SerreLambda.zeroDeterminantData K) (ArithCoh.SerreLambda.rankOneContractibleEquiv K).hom ⋯ ≪≫ₗ
+      ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.zeroDeterminantData K)
+        (ArithCoh.SerreLambda.zeroDeterminantData K) 0 =
+    ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.unitDeterminantData K)
+        (ArithCoh.SerreLambda.unitDeterminantData K) LinearMap.id ≪≫ₗ
+      (ArithCoh.SerreLambda.twoTermDetTransport (ArithCoh.SerreLambda.zeroDeterminantData K).dual
+          (ArithCoh.SerreLambda.zeroDeterminantData K).dual (ArithCoh.SerreLambda.unitDeterminantData K).dual
+          (ArithCoh.SerreLambda.unitDeterminantData K).dual
+          (ArithCoh.SerreLambda.dualHom (ArithCoh.SerreLambda.rankOneContractibleEquiv K).hom) ⋯).symm
+'ArithCoh.SerreLambda.contractible_projection_dualDeterminant_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SerreLambda.harmonicPair_projection_dualDeterminant_square : ∀ (K : Type u_1) [inst : Field K],
+  ArithCoh.SerreLambda.twoTermDetTransport (ArithCoh.SerreLambda.harmonicPairDeterminantData K)
+        (ArithCoh.SerreLambda.unitDeterminantData K) (ArithCoh.SerreLambda.unitDeterminantData K)
+        (ArithCoh.SerreLambda.zeroDeterminantData K) (ArithCoh.SerreLambda.harmonicPairProjectionEquiv K).hom ⋯ ≪≫ₗ
+      ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.unitDeterminantData K)
+        (ArithCoh.SerreLambda.zeroDeterminantData K) 0 =
+    ArithCoh.SerreLambda.integralDualDeterminant (ArithCoh.SerreLambda.harmonicPairDeterminantData K)
+        (ArithCoh.SerreLambda.unitDeterminantData K) (LinearMap.snd K K K) ≪≫ₗ
+      (ArithCoh.SerreLambda.twoTermDetTransport (ArithCoh.SerreLambda.zeroDeterminantData K).dual
+          (ArithCoh.SerreLambda.unitDeterminantData K).dual (ArithCoh.SerreLambda.unitDeterminantData K).dual
+          (ArithCoh.SerreLambda.harmonicPairDeterminantData K).dual
+          (ArithCoh.SerreLambda.dualHom (ArithCoh.SerreLambda.harmonicPairProjectionEquiv K).hom) ⋯).symm
+'ArithCoh.SerreLambda.harmonicPair_projection_dualDeterminant_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
