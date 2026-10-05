@@ -1,0 +1,87 @@
+PASS 01: primitive plane pencil scales F_n = n(F0 + H/n)
+PASS 02: second elimination equation is a(y)x+b(y)
+PASS 03: exact degree-21 elimination a^5 g1(-b/a,y)=6q
+PASS 04: resultant(g1,g2;x)=-6q
+PASS 05: a and b have resultant -2^4*3^4
+PASS 06: q has degree 21 and leading coefficient 24
+PASS 07: q is squarefree in characteristic zero
+PASS 08: rational parameter n=4a^2/U follows from third partial
+PASS 09: Fx vanishes at (X(y),y,1,N(y)) modulo q
+PASS 10: Fy vanishes at (X(y),y,1,N(y)) modulo q
+PASS 11: Fz vanishes at (X(y),y,1,N(y)) modulo q
+PASS 12: F vanishes at (X(y),y,1,N(y)) modulo q
+PASS 13: coordinate denominator resultant
+PASS 14: q derivative resultant exact factorization
+PASS 15: Hessian rational denominator
+PASS 16: Hessian numerator resultant exact factorization
+PASS 17: all characteristic-zero singularities are nodal
+PASS 18: pencil-parameter derivative expression
+PASS 19: parameter transversality resultant
+PASS 20: exact parameter resultant = 2^20*3^24 D(n)
+PASS 21: D primitive, degree 21, leading coefficient 15
+PASS 22: D is squarefree
+PASS 23: D discriminant exact integer product (no primality assumption)
+PASS 24: D(0)=-2^46*3^8
+PASS 25: raw homogeneous resultant normalization at n=0
+PASS 26: growth coefficient bound for n^0
+PASS 27: growth coefficient bound for n^1
+PASS 28: growth coefficient bound for n^2
+PASS 29: growth coefficient bound for n^3
+PASS 30: growth coefficient bound for n^4
+PASS 31: growth coefficient bound for n^5
+PASS 32: growth coefficient bound for n^6
+PASS 33: growth coefficient bound for n^7
+PASS 34: growth coefficient bound for n^8
+PASS 35: growth coefficient bound for n^9
+PASS 36: growth coefficient bound for n^10
+PASS 37: growth coefficient bound for n^11
+PASS 38: growth coefficient bound for n^12
+PASS 39: growth coefficient bound for n^13
+PASS 40: growth coefficient bound for n^14
+PASS 41: growth coefficient bound for n^15
+PASS 42: growth coefficient bound for n^16
+PASS 43: growth coefficient bound for n^17
+PASS 44: growth coefficient bound for n^18
+PASS 45: growth coefficient bound for n^19
+PASS 46: growth coefficient bound for n^20
+PASS 47: geometric series gives lower leading coefficient 10 at n>=1024
+PASS 48: all exceptional factors of denominators divide powers of B
+PASS 49: all exceptional factors of q derivative divide powers of B
+PASS 50: all exceptional factors of Hessian divide powers of B
+PASS 51: all exceptional factors of parameter transversality divide powers of B
+PASS 52: all exceptional factors of D discriminant divide powers of B
+PASS 53: modulus M = |D(0)|B
+PASS 54: D(n)-D(0) has factor n over Z
+PASS 55: central K4 point 1 is singular
+PASS 56: central K4 point 1 has nondegenerate Hessian
+PASS 57: central K4 point 2 is singular
+PASS 58: central K4 point 2 has nondegenerate Hessian
+PASS 59: central K4 point 3 is singular
+PASS 60: central K4 point 3 has nondegenerate Hessian
+PASS 61: central K4 point 4 is singular
+PASS 62: central K4 point 4 has nondegenerate Hessian
+PASS 63: central K4 point 5 is singular
+PASS 64: central K4 point 5 has nondegenerate Hessian
+PASS 65: central K4 point 6 is singular
+PASS 66: central K4 point 6 has nondegenerate Hessian
+PASS 67: asymmetric perturbation values at six nodes
+PASS 68: cycle conservation
+PASS 69: K4 Gram polynomial has sixteen monomials of coefficient one
+PASS 70: equal-width polynomial is 16 L^3
+PASS 71: all-widths>=L/2 gives psi>=2 L^3
+PASS 72: Gram lower prefactor with |det A|^2>=1/2 is (2pi)^3
+PASS 73: determinant scaling exponent is three
+PASS 74: Noether slope 36/21-1 is 5/7
+PASS 75: six-neck correction to Noether is -18 log log n
+PASS 76: symmetric member n=-4 has tacnodal factor expression
+PASS 77: local symmetric singularity is A3
+
+TOTAL: 77 exact checks passed.
+B = 1015446840166719731989365964762139329734317699409455490
+M = 468820971845333835183315384269731609781536625772172013372547640810536960
+K = 54.7517379251581832363560112107
+
+Scope: no new Lean build. Exact symbolic arithmetic only.
+The homogeneous resultant identity uses the nodal-degree argument in the manuscript; only its scalar normalization is checked here.
+The analytic threshold N0 is proved to exist, not numerically certified.
+External geometric inputs: proper-duality trace, relative adjunction/base change, nodal local form, stable reduction, numerical Noether.

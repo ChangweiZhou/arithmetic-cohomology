@@ -100,3 +100,8 @@ All theorem names below are in `ArithCoh.Parshin`.
 ## Verification
 
 Run `lake build` from the repository root. `RequestProject.Parshin.Audit` prints the kernel axiom dependencies of every added theorem; `AXIOMS.txt` preserves the checked output. `VALIDATION.md` records the final full-build result. The only allowed axiom dependencies for these theorems are Lean's `propext`, `Classical.choice` and `Quot.sound`.
+
+The subsequent asymmetric K₄ pencil iteration is documented in
+[K4_PENCIL.md](K4_PENCIL.md). It has its own source hashes, proof hashes,
+validation record and complete theorem axiom audit. The previously paused
+universal attempt remains outside the checkout.

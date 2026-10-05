@@ -1,0 +1,843 @@
+% !TeX program = pdflatex
+% Compile twice with pdflatex. No external bibliography file is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a K4 local calculation to a global arithmetic estimate},pdfauthor={Arithmetic cohomology project},pdfsubject={An asymmetric quartic pencil with explicit finite-place accounting}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A global arithmetic application of the $K_4$ calculation}
+\fancyhead[R]{\small 5 October 2026}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}
+\newcommand{\hF}{h_F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\bad}{\mathfrak B}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{From a $K_4$ local calculation\newline to a global arithmetic estimate}\\[5pt]
+\large An asymmetric plane-quartic pencil, an exact discriminant polynomial,\\
+and a closed complete-discriminant inequality}
+\author{Arithmetic cohomology project --- research calculation}
+\date{5 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We turn the previously formalized $K_4$ residue determinant into an application
+for a second explicit genus-three family. The family is
+\[
+ C_n:\quad X^4+2Y^4+3Z^4+nXYZ(X+Y+Z)=0.
+\]
+Exact elimination gives a primitive degree-$21$ polynomial $D(n)$ describing
+its finite singular parameters. All of these singularities are transverse
+ordinary nodes outside an explicitly specified finite set of primes. The
+parameter at infinity has six nodes, with graph $K_4$.
+
+For sufficiently large positive integers $n$, actual residue frames give
+\[
+ \hF(C_n)\le3\log n-\tfrac32\log\log n
+                    -\tfrac32\log(2\pi)-\mathcal J_n,
+ \qquad \mathcal J_n\ge0.
+\]
+The finite calculation bounds the full stable discriminant below by
+$21\log n+\log10-E_S(n)$, where the exceptional contribution $E_S(n)$ is retained
+explicitly. Consequently
+\[
+ e(C_n)\le\frac57\DF(C_n)-\delta_F(C_n)-18\log\log n
+       +\frac{12}{7}E_S(n)-\frac{12}{7}\log10-6\log(2\pi)-12\mathcal J_n.
+\]
+On one explicit arithmetic progression the exceptional contribution is constant,
+giving the additive constant $54.751738$ (rounded upward). This is a fixed-pencil,
+full-multiplicity result, not a theorem for every genus-three curve or a conductor
+inequality. The analytic threshold is proved to exist but is not numerically
+certified. Seventy-seven exact algebraic checks accompany the paper proof.
+\end{abstract}
+
+\paragraph{Evidence and scope.}
+The starting source was inspected at commit
+\nolinkurl{e7768190838c8b06e0718481b3d7f46b3cf09be1} on
+\nolinkurl{codex/parshin-ramification}. Its numerical and matrix deductions are
+formalized, with geometric restriction interfaces left explicit. The new
+application below is a paper proof using the standard geometric inputs cited
+at the relevant steps. It has not been independently reviewed or Lean-certified.
+No branch was changed and no new full-repository build is claimed. No novelty or
+optimality claim in the literature is made.
+
+\section{The specific next step and its endpoint}
+
+\subsection{What is reused, and what is new}
+The inspected source \cite{Repo} proves, among other statements, the $K_4$
+cycle-matrix determinant, its sixteen positive monomials, and the determinant
+factor under an actual frame change. Its \texttt{FreyRestrictionData} interface
+does not assume the final height inequality, but it still asks for the actual
+Hodge restrictions and their arithmetic realization. The latest commit also
+replaces an inappropriate closed-boundary regularity requirement for the Frey
+disks by exhaustion of open disks.
+
+The next useful step is therefore not another abstract comparison interface.
+We construct a global arithmetic application of the already checked $K_4$
+calculation. The additional work is the global finite-place analysis of one
+pencil, together with its actual residue-frame scaling. In particular, no
+elliptic quotient, cyclic-cover decomposition, or new invariant-Jacobian
+``discount'' is used.
+
+\subsection{Conventions}
+Put
+\begin{equation}\label{eq:pencil}
+ F_0=XYZ(X+Y+Z),\qquad H=X^4+2Y^4+3Z^4,\qquad F_n=H+nF_0.
+\end{equation}
+For any smooth $C_n=(F_n=0)$, pass to a number field $L$ over which it has
+semistable reduction and normalize all arithmetic invariants by $[L:\QQ]$.
+Thus
+\[
+ \hF(C_n)=[L:\QQ]^{-1}\hdeg\overline{\det H^0(\omega)},\qquad
+ e(C_n)=[L:\QQ]^{-1}\widehat\omega_{\mathrm{Ar}}^{\,2},
+\]
+with Hodge norm
+\[
+ \|\eta\|^2=\frac i2\int_{C_n(\CC)}\eta\wedge\overline\eta.
+\]
+The full stable discriminant $\DF$ counts the valuation of the smoothing
+parameter of every stable node, including residue degrees. In particular a
+node $uv=\varpi^m$ contributes $m$, not $1$.
+
+The numerical Noether formula in these conventions is the external standard
+identity \cite[Section 2.1 and Lemma 2.4.7]{Jav}
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\DF+\delta_F-12\log(2\pi).
+\end{equation}
+The curve is defined over $\QQ$; the normalized archimedean contribution is
+therefore the same complex calculation at every embedding of $L$. No
+unaccounted splitting-field discriminant occurs in the estimates below.
+
+\subsection{Explicit exceptional data}
+Define integers
+\begin{align}\label{eq:bad}
+ T_0&=43\cdot53\cdot14593\cdot2450779\cdot185142479719,\notag\\
+ R_0&=8594249235424298607373,\notag\\
+ \bad&=30\cdot359\cdot727\,T_0R_0,
+ \qquad S=\{p:\ p\text{ prime and }p\mid\bad\},\\
+ M&=2^{46}3^8\bad.\label{eq:M}
+\end{align}
+No primality assertion about the displayed large factors is needed: $S$ is
+by definition the set of prime divisors of the explicit integer $\bad$.
+The modulus is deliberately conservative and is not optimized.
+
+Let $D(n)\in\ZZ[n]$ be the polynomial in Appendix~\ref{app:poly}; its leading
+coefficient is $15$ and
+\begin{equation}\label{eq:Dzero}
+ D(0)=-2^{46}3^8.
+\end{equation}
+For $D(n)\ne0$ define
+\begin{equation}\label{eq:ES}
+ E_S(n)=\sum_{p\in S}v_p(D(n))\log p.
+\end{equation}
+This is a measured exceptional-prime cost, not an unspecified error term.
+
+\begin{theorem}[Closed fixed-pencil arithmetic estimate]\label{thm:main}
+There is an integer $N_0\ge1024$, depending only on the fixed pencil
+\eqref{eq:pencil}, such that for every integer $n\ge N_0$, $C_n$ is smooth of
+genus three and
+\begin{align}\label{eq:mainh}
+ \hF(C_n)&\le3\log n-\tfrac32\log\log n-\tfrac32\log(2\pi)-\mathcal J_n,\\
+ \DF(C_n)&\ge21\log n+\log10-E_S(n),\label{eq:maind}\\
+ e(C_n)&\le\frac57\DF(C_n)-\delta_F(C_n)-18\log\log n-12\mathcal J_n\notag\\
+ &\hspace{9mm}+\frac{12}{7}E_S(n)-\frac{12}{7}\log10-6\log(2\pi),\label{eq:mainb}
+\end{align}
+where $\mathcal J_n\ge0$ is the normalized index of the stable Hodge lattice in
+the actual integral plane-model lattice.
+
+If in addition $n\equiv0\pmod M$, then
+\begin{equation}\label{eq:progression}
+ \boxed{e(C_n)\le\frac57\DF(C_n)-\delta_F(C_n)
+             -18\log\log n+K-12\mathcal J_n,}
+\end{equation}
+where the exact constant is
+\begin{equation}\label{eq:K}
+ K=\frac{12}{7}\bigl(46\log2+8\log3-\log10\bigr)-6\log(2\pi)
+   =54.751737925158\ldots.
+\end{equation}
+\end{theorem}
+
+\begin{scope}
+The threshold $N_0$ exists by proved local analytic convergence. This note does
+not give a certified numerical value of it, and does not claim that $M$ itself
+already exceeds it. The theorem is uniform along all sufficiently large
+multiples of $M$, not merely at finitely many examples. The rational coefficient
+$5/7$ applies to this fixed pencil and this full-discriminant budget. It is not
+a comparison with a reduced-boundary version of Parshin's conjecture.
+\end{scope}
+
+\section{Why the earlier symmetric pencil is not used unchanged}
+
+The prior local test used $F_0+\tau(X^4+Y^4+Z^4)$. That test is valid near
+$\tau=0$, but it does not certify every other fiber of the pencil.
+Indeed, in the reciprocal parameter consider
+\[
+ X^4+Y^4+Z^4-4XYZ(X+Y+Z).
+\]
+Writing $s_1=X+Y+Z$ and $s_2=XY+XZ+YZ$, this is exactly
+\begin{equation}\label{eq:sym}
+ s_1^4-4s_1^2s_2+2s_2^2
+ =\bigl(s_1^2-(2+\sqrt2)s_2\bigr)
+  \bigl(s_1^2-(2-\sqrt2)s_2\bigr).
+\end{equation}
+At the two points $s_1=s_2=0$, represented by permutations of
+$(1,\zeta_3,\zeta_3^2)$, the coordinates $u=s_1$, $v=s_2$ are local parameters.
+The equation becomes
+\[
+ u^4-4u^2v+2v^2=2(v-u^2)^2-u^4.
+\]
+These are tacnodes, not ordinary nodes. Thus a claim that the old pencil is
+nodal at all finite parameters would be false.
+
+This is a specific failed globalization, not an obstruction to the method.
+The asymmetric perturbation $H=X^4+2Y^4+3Z^4$ retains the same useful $K_4$
+limit, and the following exact calculation proves the missing finite-fiber
+statement for it.
+
+\section{Exact elimination of the finite singular fibers}
+
+\subsection{A degree-21 critical scheme}
+Work first in characteristic zero. A singular point of $F_n$ cannot have any
+coordinate zero: for example at $Z=0$ the partial derivatives in $X,Y$ are
+$4X^3,8Y^3$. Set $Z=1$, write $x=X/Z$, $y=Y/Z$, and use the third homogeneous
+partial to obtain
+\[
+ n=-\frac{12}{xy(x+y+2)}.
+\]
+The remaining equations become
+\begin{align}\label{eq:g}
+ g_1&=x^4(x+y+2)-3(2x+y+1)=0,\notag\\
+ g_2&=2y^4(x+y+2)-3(x+2y+1)=0.
+\end{align}
+Introduce
+\begin{equation}\label{eq:ab}
+ a(y)=2y^4-3,\qquad b(y)=2y^5+4y^4-6y-3,\qquad U(y)=yb(y)(y-1).
+\end{equation}
+Then $g_2=a(y)x+b(y)$. Since
+$\Res_y(a,b)=-2^4 3^4$, they have no common zero away from characteristics
+$2,3$. Exact elimination gives
+\begin{equation}\label{eq:elimination}
+ a(y)^5g_1\!\left(-\frac{b(y)}{a(y)},y\right)=6q(y),
+ \qquad\Res_x(g_1,g_2)=-6q(y),
+\end{equation}
+where $q$ is the degree-$21$ polynomial printed in Appendix~\ref{app:poly}.
+At its roots,
+\begin{equation}\label{eq:coordinates}
+ x=-\frac ba=:X(y),\qquad n=\frac{4a^2}{U}=:N(y).
+\end{equation}
+All these denominators are invertible modulo $q$ over $\QQ$.
+
+The exact parameter elimination is
+\begin{equation}\label{eq:paramres}
+ \boxed{\Res_y\bigl(q(y),nU(y)-4a(y)^2\bigr)=2^{20}3^{24}D(n).}
+\end{equation}
+Both $q$ and $D$ are squarefree. Hence there are twenty-one critical points,
+with twenty-one distinct finite parameters. Equations
+\eqref{eq:elimination}--\eqref{eq:coordinates} prove that none was introduced by
+clearing denominators, and substitution in all three homogeneous partials
+checks that none is spurious.
+
+\subsection{Hessian and transversality certificates}
+Let $f_n(x,y)=F_n(x,y,1)$. Its affine Hessian determinant at the parametrized
+critical point is
+\begin{equation}\label{eq:hessian}
+ \mathcal H(y)=
+ (12X(y)^2+2N(y)y)(24y^2+2N(y)X(y))
+       -N(y)^2(2X(y)+2y+1)^2.
+\end{equation}
+Define the polynomial
+\[
+ H_*(y)=y^2(y-1)^2a(y)^2b(y)^2\mathcal H(y).
+\]
+This definition retains the coefficient $16$ in its numerator. The relevant
+integer identities are
+\begin{align}\label{eq:certs}
+ \Res(q,ab y(y-1))&=-2^{29}3^{40}\cdot5,\notag\\
+ \Res(q,q')&=-2^{81}3^{73}\cdot359\,T_0,\notag\\
+ \Res(q,H_*)&=2^{160}3^{96}T_0,\notag\\
+ \Res(q,3-2y^3)&=2^9 3^{12}\cdot5\cdot359,\\
+ \Disc(D)&=-2^{900}3^{132}\cdot359\cdot727^2 T_0^3R_0^2.
+ \label{eq:discd}
+\end{align}
+All resultants in \eqref{eq:certs} are with respect to $y$.
+These are exact integer computations, reproduced by the companion script;
+no root approximations are used.
+
+The Hessian does not vanish at a root of $q$, so every singularity is an
+ordinary double point. In addition,
+\begin{equation}\label{eq:base}
+ \frac{\partial F_n}{\partial n}(X(y),y,1)
+ =F_0(X(y),y,1)
+ =-\frac{b(y)y^2(3-2y^3)}{a(y)^2}
+\end{equation}
+is nonzero there. Thus every finite singular fiber is crossed transversely
+by the pencil, rather than merely having a nodal fiber with a higher-order
+base tangency.
+
+\begin{proposition}[A nodal pencil with controlled bad characteristics]
+Over $\QQ$, the pencil has twenty-one finite one-node fibers and a six-node
+fiber at infinity. Over $\ZZ[1/\bad]$, every geometric fiber is a stable nodal
+curve, and the finite boundary divisor is the reduced divisor $(D=0)$.
+\end{proposition}
+\begin{proof}
+The characteristic-zero assertion at finite parameters follows from the
+preceding equations. Over a field whose characteristic does not divide
+$\bad$, all denominators and leading coefficients used above are units.
+The resultant certificates ensure that $q$ is separable, its coordinates and
+parameter are defined, the Hessian is nonzero, and the parameter derivative
+\eqref{eq:base} is nonzero. The discriminant certificate for $D$ says that the
+twenty-one parameter values remain distinct. The leading coefficients $24$ and
+$15$ are units, so the degrees do not drop.
+
+At infinity use $\tau=1/n$ and the equation $F_0+\tau H$. The six intersections
+of the four lines are ordinary nodes, and the values of $H$ at them, in the
+order used for edges $01,02,03,12,13,23$, are
+\begin{equation}\label{eq:nodevals}
+ 3,\quad2,\quad5,\quad1,\quad4,\quad3.
+\end{equation}
+They are units away from $\bad$. Consequently each node has a first-order
+smoothing in $\tau$. These calculations exhaust the singular points: points
+on a coordinate axis at finite parameter were excluded directly from the
+partials, and \eqref{eq:elimination} is equivalent to the remaining critical
+equations.
+
+The plane hypersurfaces form a flat proper family. They are geometrically
+connected, and adjunction gives relative dualizing sheaf
+$\OO_C(1)$ on each fiber; it is ample. Thus the nodal fibers are stable.
+One may use the standard nodal-family and base-change criteria of
+\cite[Sections 53.20 and 109.19]{StacksNodal,StacksDual} to express this
+fiberwise calculation as a statement about the family.
+\end{proof}
+
+\subsection{Identification with the plane resultant}
+Let
+\[
+ \mathcal R(n)=\Res_{X,Y,Z}(F_{n,X},F_{n,Y},F_{n,Z})
+\]
+be the raw homogeneous resultant. Three ternary cubics have resultant of degree
+$9$ in each coefficient group; it is homogeneous of total degree $27$ in the
+coefficients of the quartic. At $\tau=0$ all six ordinary nodes smooth to first
+order. Locally at such a node the discriminant is its smoothing parameter
+times a unit; disjoint nodes multiply the factors. Therefore
+\[
+ \ord_{\tau=0}\Res(\partial(F_0+\tau H))=6.
+\]
+Since $F_n=n(F_0+H/n)$, $\mathcal R(n)$ has degree $27-6=21$.
+It has the same twenty-one simple zeros as $D(n)$. Finally
+\[
+ \mathcal R(0)=4^9 8^9 12^9=2^{63}3^9.
+\]
+Together with \eqref{eq:Dzero} this proves
+\begin{equation}\label{eq:rawres}
+ \boxed{\mathcal R(n)=-2^{17}3D(n).}
+\end{equation}
+The degree and local-node argument prove the multivariate identity; the script
+independently checks the univariate eliminations and the scalar at $n=0$.
+This distinction is important: no unexecuted multivariate resultant computation
+is being advertised as an executed check.
+
+\section{The finite arithmetic budget}
+
+\subsection{Full stable discriminant, not the radical}
+\begin{proposition}\label{prop:finite}
+For an integer $n$ with $D(n)\ne0$,
+\begin{equation}\label{eq:finite}
+ \DF(C_n)\ge\sum_{p\notin S}v_p(D(n))\log p
+           =\log|D(n)|-E_S(n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At a prime $p\notin S$, if $D(n)$ is a unit then the plane model is smooth.
+If $D(n)$ is not a unit, the finite boundary has a unique geometric node at
+the corresponding simple parameter. After an unramified extension splitting
+its branches, the completed local equation is
+\[
+ uv=q_p(n),
+\]
+where $q_p$ is a local equation of the boundary. The nodal local-form theorem
+is \cite[Lemma 53.20.11]{StacksNodal}; transversality and the absence of other
+nodes identify $q_p$ with $D$ times a unit near this fiber. Its node thickness
+is therefore $v_p(D(n))$, including arbitrarily high values.
+
+The model is already stable over $\ZZ_p$, so the same normalized contribution
+is obtained on a semistable extension. The nonnegative contributions at primes
+in $S$ may be discarded for this lower bound. Summing the remaining
+contributions proves \eqref{eq:finite}.
+\end{proof}
+
+\begin{lemma}[An elementary archimedean polynomial bound]\label{lem:Dgrowth}
+For every real $n\ge1024$,
+\begin{equation}\label{eq:Dgrowth}
+ D(n)\ge10n^{21}>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D(n)=15n^{21}+\sum_{i=0}^{20}d_i n^i$. The printed coefficients satisfy
+$|d_i|\le15\cdot256^{21-i}$; the script checks all twenty-one inequalities.
+Hence, for $n\ge1024$,
+\[
+ \frac{D(n)}{15n^{21}}
+ \ge1-\sum_{j=1}^{21}(256/n)^j
+ \ge1-\frac{1/4}{1-1/4}=\frac23.
+\]
+\end{proof}
+Proposition~\ref{prop:finite} and Lemma~\ref{lem:Dgrowth} give
+\eqref{eq:maind}. In particular every $C_n$ with $n\ge1024$ is smooth over
+$\QQ$, independently of the later analytic threshold.
+
+\subsection{A fixed congruence class removes the exceptional cost}
+\begin{lemma}\label{lem:congruence}
+For every positive multiple $n$ of $M$,
+\begin{equation}\label{eq:ESconstant}
+ E_S(n)=46\log2+8\log3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every prime $p\in S$ the definition $M=|D(0)|\bad$ gives
+$v_p(M)\ge v_p(D(0))+1$. Since $D(n)-D(0)$ is an integer multiple of $n$,
+\[
+ v_p(D(n)-D(0))>v_p(D(0)).
+\]
+Thus $v_p(D(n))=v_p(D(0))$. The latter is zero outside $2,3$ and is $46,8$
+respectively at those two primes. This proves the assertion.
+\end{proof}
+
+This step is not an assumption that wild reduction is harmless. It retains all
+primes where the nodal certificate was not proved, and selects a congruence
+class on which their polynomial contribution is bounded exactly. We never
+need to classify the stable fibers at those primes in order to obtain the
+lower bound \eqref{eq:finite}.
+
+\section{An actual integral Hodge frame and its cost}
+
+Put
+\[
+ P_1=-X-Y-Z,\qquad P_2=-Z,\qquad P_3=Y,
+\]
+whose coefficient matrix has determinant $-1$. Let
+$\Omega=X\,\dd Y\wedge\dd Z-Y\,\dd X\wedge\dd Z+Z\,\dd X\wedge\dd Y$
+be the homogeneous residue form. Use the algebraic adjunction convention
+\begin{align}\label{eq:frames}
+ \alpha_{i,n}&=\res_{C_n}\frac{P_i\Omega}{F_n},\notag\\
+ \eta_{i,\tau}&=\res_{(F_0+\tau H=0)}\frac{P_i\Omega}{F_0+\tau H}.
+\end{align}
+For $\tau=1/n$ these satisfy exactly
+\begin{equation}\label{eq:framescale}
+ \eta_{i,1/n}=n\alpha_{i,n},\qquad
+ \beta_n:=\eta_{1,1/n}\wedge\eta_{2,1/n}\wedge\eta_{3,1/n}
+       =n^3\alpha_{1,n}\wedge\alpha_{2,n}\wedge\alpha_{3,n}.
+\end{equation}
+
+\begin{proposition}[Integral plane-model comparison]\label{prop:lattice}
+Over a semistable field $L$, let $V_n$ be the stable Hodge lattice and let
+$W_n$ be the dualizing lattice of the integral plane model $F_n=0$. Then
+\[
+ W_n=\bigoplus_{i=1}^3\OO_L\alpha_{i,n},\qquad V_n\subset W_n.
+\]
+For an integral nonzero ideal $J_n\subset\OO_L$,
+\[
+ \det V_n=J_n\det W_n.
+\]
+Consequently, with $\mathcal J_n=[L:\QQ]^{-1}\log N(J_n)\ge0$,
+\begin{equation}\label{eq:Dframe}
+ D_{\mathrm{fin}}(\beta_n)=3\log n-\mathcal J_n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The plane equation is primitive (its $X^4$ coefficient is $1$), hence defines
+a flat hypersurface over $\OO_L$. Relative adjunction identifies its dualizing
+sheaf with $\OO(1)$. The restriction sequence
+\[
+ 0\longrightarrow\OO_{\PP^2}(-3)\longrightarrow\OO_{\PP^2}(1)
+ \longrightarrow\OO_{C_n}(1)\longrightarrow0
+\]
+and the standard projective-plane cohomology give the asserted free lattice.
+The unimodularity of the $P_i$ shows that it is exactly the displayed residue
+lattice, not merely a lattice commensurable with it.
+
+Take a common regular model dominating the plane model and a regular
+semistable model. Proper-duality trace gives a generically identity map from
+its pushed-forward relative dualizing sheaf into the plane-model dualizing
+sheaf. It is injective because the source is torsion-free. Regular birational
+modifications preserve the global dualizing differentials. This is the same
+standard proper-duality and regular-model input used in the Frey calculation;
+see \cite{StacksShriek,StacksBirational}. Taking global sections gives
+$V_n\subset W_n$.
+
+The determinant inclusion defines the integral ideal $J_n$.
+Equation~\eqref{eq:framescale} then gives at every finite place
+$\ord_w(\beta_n)=3v_w(n)-v_w(J_n)$. After normalization and summation this is
+\eqref{eq:Dframe}.
+\end{proof}
+
+\begin{remark}
+No equality $V_n=W_n$ is required. In particular, the unknown behavior at the
+exceptional primes can only contribute the retained nonnegative index
+$\mathcal J_n$ on this side. It is not subtracted a second time through another
+evaluation cokernel. The integral inclusion and the archimedean frame below
+refer to the same specified rational differentials.
+\end{remark}
+
+\section{The six necks give a cubic logarithmic Gram bound}
+
+The geometric central fiber $F_0=0$ has four rational components. Orient the
+edges as $01,02,03,12,13,23$. The residue matrix of the frame $P_1,P_2,P_3$ is
+\begin{equation}\label{eq:cycle}
+ B=\begin{pmatrix}
+ 1&1&0\\-1&0&1\\0&-1&-1\\1&0&0\\0&1&0\\0&0&1
+ \end{pmatrix}.
+\end{equation}
+This is the matrix already checked in \cite{Repo}. It follows directly from
+plane adjunction: a form with numerator $pX+qY+rZ$ has oriented residues
+$(-r,q,r-q,-p,p-r,q-p)$. Thus the graph matrix represents actual geometric
+residues of the chosen frame.
+
+\subsection{Actual periods and disjoint collars}
+At each of the six nodes the nondegenerate quadratic term and
+\eqref{eq:nodevals} give a holomorphic local equation
+\[
+ u_ev_e=q_e(\tau),\qquad q_e(\tau)=\tau\varepsilon_e(\tau),\quad
+ \varepsilon_e(0)\ne0.
+\]
+Choose fixed small coordinate neighborhoods with pairwise disjoint collars.
+For $\tau\ne0$ the logarithmic width of the $e$th collar is
+\begin{equation}\label{eq:width}
+ \ell_e(\tau)=\log(1/|\tau|)+O(1).
+\end{equation}
+Define its period row by
+\[
+ R_{ei}(\tau)=\frac{1}{2\pi i}\int_{\gamma_e(\tau)}\eta_{i,\tau}.
+\]
+Integration on a fixed circle away from the node shows that
+$R(\tau)\to B$. Stokes' theorem on the four truncated components gives
+exact conservation of the six rows. The space of conserved flows has dimension
+three and is the column space of $B$; its last three rows are the identity.
+It follows that there is a matrix $A(\tau)$ such that
+\begin{equation}\label{eq:A}
+ R(\tau)=BA(\tau),\qquad A(\tau)\longrightarrow I_3.
+\end{equation}
+The determinant factor of this actual period comparison is retained throughout.
+
+Let $G_\tau$ be the Hodge Gram matrix of the frame $\eta_{i,\tau}$. On an annulus,
+if $\eta=\sum_{j\in\ZZ}a_jz^j\dd z$, angular orthogonality gives
+\[
+ \frac i2\int\eta\wedge\bar\eta
+ \ge2\pi |a_{-1}|^2\log(R/r).
+\]
+Apply this on the disjoint collars to every linear combination of the three
+forms. Exhaustion by compact subannuli justifies the estimate without a
+boundary-continuity hypothesis. Therefore
+\begin{equation}\label{eq:grammatrix}
+ G_\tau\succeq2\pi A(\tau)^*B^t\operatorname{diag}(\ell_e(\tau))B A(\tau).
+\end{equation}
+No norm contribution from overlapping domains is counted twice.
+
+\subsection{Using the sixteen positive minors}
+For six nonnegative variables, write
+\[
+ \Psi(\ell)=\sum_{T\text{ spanning tree of }K_4}\prod_{e\notin T}\ell_e.
+\]
+The already checked identity is
+\begin{equation}\label{eq:psi}
+ \det(B^t\operatorname{diag}(\ell)B)=\Psi(\ell),\qquad
+ \Psi(L,\ldots,L)=16L^3.
+\end{equation}
+All sixteen coefficients are positive, so the estimate is stable under
+unequal collar widths. From \eqref{eq:grammatrix},
+\begin{equation}\label{eq:gramexact}
+ \det G_\tau\ge(2\pi)^3|\det A(\tau)|^2\Psi(\ell(\tau)).
+\end{equation}
+
+\begin{proposition}[An explicit prefactor after an unspecified threshold]
+There exists $N_{\mathrm{an}}$ such that, for all real $n\ge N_{\mathrm{an}}$,
+\begin{equation}\label{eq:gramn}
+ \boxed{\det G_{1/n}\ge(2\pi)^3(\log n)^3.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equations \eqref{eq:width} and \eqref{eq:A} imply that, for sufficiently large
+$n$, all six widths are at least $\frac12\log n$ and
+$|\det A(1/n)|^2\ge\frac12$. Positivity in \eqref{eq:psi} then gives
+\[
+ \Psi(\ell(1/n))\ge16(\tfrac12\log n)^3=2(\log n)^3.
+\]
+Substitution in \eqref{eq:gramexact} proves \eqref{eq:gramn}.
+\end{proof}
+
+This is a proof of existence of a threshold, not a numerical estimate of its
+size. All constants have been made explicit \emph{after} that threshold; no
+claim of effective enumeration of the admissible $n$ follows from it.
+
+\section{The arithmetic deduction is now closed}
+
+The exact arithmetic-degree formula for the rational determinant section
+$\beta_n$ is
+\begin{equation}\label{eq:heightformula}
+ \hF(C_n)=3\log n-\mathcal J_n-\tfrac12\log\det G_{1/n}.
+\end{equation}
+Proposition~\ref{prop:lattice} and \eqref{eq:gramn} prove
+\eqref{eq:mainh}. In particular, we have supplied a geometric upper bound for
+this quantity, rather than using an input record containing the desired
+height inequality.
+
+Using \eqref{eq:noether},
+\begin{equation}\label{eq:sum}
+ e+\DF+\delta_F
+ \le36\log n-18\log\log n-6\log(2\pi)-12\mathcal J_n.
+\end{equation}
+The proved finite estimate gives
+\[
+ 36\log n\le\frac{12}{7}\bigl(\DF+E_S(n)-\log10\bigr).
+\]
+Subtracting $\DF+\delta_F$ in \eqref{eq:sum} proves \eqref{eq:mainb}.
+Lemma~\ref{lem:congruence} proves \eqref{eq:progression} and \eqref{eq:K}.
+Take $N_0$ to be an integer at least $\max\{1024,N_{\mathrm{an}}\}$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Relation to the existing absorption interface}
+For this actual comparison, define its upper witness cost by
+\[
+ \mathcal C_n=3\log n-\tfrac32\log\log n-\tfrac32\log2-\mathcal J_n.
+\]
+The preceding proofs, not its definition, give
+\begin{align}\label{eq:cost}
+ \hF(C_n)&\le\mathcal C_n-\tfrac32\log\pi,\notag\\
+ \mathcal C_n&\le\frac17\DF+\frac17E_S(n)-\tfrac32\log\log n
+             -\tfrac32\log2-\tfrac17\log10-\mathcal J_n.
+\end{align}
+In the existing $\beta$-absorption notation this application has
+\[
+ \beta=0,\qquad a=\frac17,
+\]
+with the displayed exceptional-prime cost. On the fixed progression that cost
+is constant. The coefficient $5/7$ is exactly $12a-1$.
+
+This does not assert that every residue-frame atlas has $\beta=0$.
+The independent finite budget is the special reason that the present fixed
+pencil closes. It has been proved by global elimination and nodal reduction,
+not extracted from the same Hodge determinant identity a second time.
+
+\section{What generalizes, and what does not}
+
+\subsection{A fixed-pencil principle}
+The calculation suggests a useful intermediate target between one cyclic
+family and an atlas for all genus-three curves.
+
+\begin{proposition}[Nodal plane-quartic pencil principle]\label{prop:principle}
+Let $H+nF_\infty$ be a fixed primitive plane-quartic pencil over $\QQ$ with
+smooth generic fiber. Suppose its fiber at infinity is stable nodal, with
+$r$ nodes, each smoothed to first order, and graph cycle rank $b$. Suppose
+all its finite singular fibers are transverse ordinary one-node fibers.
+After excluding an effectively specified finite set $S$ of bad characteristics,
+let $D(n)$ be its finite discriminant polynomial and let $E_S(n)$ be the
+corresponding polynomial valuation sum.
+
+Then $\deg D=27-r$, and along sufficiently large positive integers with
+smooth fiber,
+\begin{align}\label{eq:principle}
+ \hF(C_n)&\le3\log n-\tfrac b2\log\log n+O(1),\notag\\
+ e(C_n)&\le\frac{9+r}{27-r}\DF(C_n)-\delta_F(C_n)-6b\log\log n\notag\\
+ &\hspace{8mm}+\frac{36}{27-r}E_S(n)+O(1).
+\end{align}
+The constants and threshold depend on the fixed pencil. A fixed congruence
+class near any smooth integral parameter bounds $E_S(n)$, by the same
+valuation argument as Lemma~\ref{lem:congruence}.
+\end{proposition}
+\begin{proof}
+The total homogeneous plane discriminant degree is $27$; the $r$ transverse
+nodes at infinity remove exactly $r$ from the finite degree. At good primes
+the valuation of the finite polynomial is the stable node thickness. Thus
+$\DF\ge(27-r)\log n-E_S(n)+O(1)$.
+
+The residue sequence on the normalization of the central nodal curve has
+regular-differential kernel of dimension $\sum_v g_v$ and conserved-residue
+quotient of dimension $b$, with $\sum_v g_v+b=3$. Choose component evaluation
+rows nondegenerate on that kernel and independent neck-period rows on the
+quotient. Their determinant has a nonzero central limit. Disjoint disks and
+annuli then give, in a fixed extending frame, a Gram determinant bounded below
+by a positive constant times $(\log n)^b$. A different rational plane frame
+has a fixed nonzero central determinant factor, which is retained in that
+constant. This proves the asserted logarithmic order, including $b=0$.
+
+Plane adjunction and denominator scaling give an integral determinant cost at
+most $3\log n+O(1)$, exactly as above. This proves the height estimate.
+Substitute the finite lower bound into $12\hF=e+\DF+\delta_F-12\log(2\pi)$.
+Since $36/(27-r)-1=(9+r)/(27-r)$, the second estimate follows.
+For a fixed smooth parameter $n_*$, choose a modulus with
+$v_p(M)>v_p(D(n_*))$ for each $p\in S$, and take $n\equiv n_*\pmod M$.
+\end{proof}
+
+\begin{scope}
+The proposition is a fixed-family statement with explicit geometric
+hypotheses, not a substitute for checking them. The symmetric counterexample
+\eqref{eq:sym} is why those hypotheses are present. The asymmetric calculation
+in this note supplies a full example with $r=6$ and $b=3$.
+\end{scope}
+
+\subsection{The information gained by this iteration}
+The previously local $K_4$ calculation now has an arithmetic application:
+its frame can be placed in an actual integral model and its logarithmic
+norm contribution can be combined with a separately proved finite budget.
+The most important improvement is this closure, not the small numerical
+value of the resulting family coefficient.
+
+Several distinctions remain essential. The coefficient $5/7$ is not an
+improvement of the Frey coefficient $2$ for the same family. The amount of
+finite boundary visible along the parameter line is different. It is also
+not comparable, without changing hypotheses and budgets, to a reduced-boundary
+BMY conjecture. All collision multiplicities remain in $\DF$.
+
+A finite collection of analytic neighborhoods in moduli would not by itself
+make the constants, exceptional primes, or coefficient heights of these
+pencils uniform. Nor is every genus-three curve presented by this particular
+pencil. Passing from fixed pencils to a full arithmetic atlas requires
+controlled selection and transition data; nothing here silently supplies
+that step.
+
+There is nevertheless a concrete way to use the infrastructure: prove a
+geometric comparison for a specified model, compute its finite budget, and
+feed the resulting inequality into the checked numerical deduction. There
+is no need to declare that determinant methods are incapable of inequalities,
+and no justification for assuming that completing more canonical
+isomorphisms would automatically prove the budget.
+
+\section{Formalization handoff and verification boundary}
+
+The natural incremental targets are the explicit elimination identities
+\eqref{eq:elimination}, \eqref{eq:paramres}, the resultant unit certificates,
+and the coefficient bound of Lemma~\ref{lem:Dgrowth}. They involve only
+polynomials and integer arithmetic and can reuse the project's existing
+style of exact algebra proofs.
+
+The geometric work should then produce the actual nodal family over
+$\ZZ[1/\bad]$, the identification of its smoothing divisor with $D$, and the
+plane-frame comparison \eqref{eq:framescale}. On the analytic side, the
+already checked \texttt{K4\_gram\_polynomial} and
+\texttt{K4\_frame\_factor} consume the actual collar-period construction
+\eqref{eq:A}. The final arithmetic composition uses \eqref{eq:heightformula}
+and \eqref{eq:finite}; neither the desired height nor the desired discriminant
+inequality should be an unexplained conclusion field.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{0.40\textwidth}Y@{}}
+\toprule
+Item & Status in this iteration\\\midrule
+Current GitHub endpoint & Source inspected at the stated commit; no independent rebuild.\\
+Singular-parameter elimination & Exact displayed identities; executed symbolic checks.\\
+Nodal and transverse character-zero fibers & Proof from nonzero Hessian and parameter-derivative resultants.\\
+Good-characteristic model & Proof using the explicitly inverted certificate factors.\\
+Integral Hodge inclusion & Standard proper-duality input applied to the specified primitive plane model.\\
+Six-neck Gram comparison & Paper proof in the actual residue frame, retaining $\det A$.\\
+Global fixed-pencil inequality & Paper-level composition of the proved inputs.\\
+Numerical analytic threshold & Not supplied; existence only.\\
+New Lean certification; universal genus-three theorem & Not claimed.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The executable \texttt{verify\_k4\_pencil\_iteration.py} ran seventy-seven
+exact checks. Its report includes the eliminated polynomial, resultant
+normalizations, exceptional-factor support, every coefficient growth bound,
+the six node tests, the $K_4$ determinant, and the arithmetic constants.
+It uses exact SymPy rational/integer operations. This is not a Lean kernel
+certificate, nor a numerical validation of an analytic existence theorem.
+
+\appendix
+\section{The two explicit elimination polynomials}\label{app:poly}
+
+The critical-coordinate polynomial is
+\begin{align*}
+q(y)={}&24y^{21}+104y^{20}+128y^{19}+64y^{18}-392y^{17}-968y^{16}\\
+ &-816y^{15}+96y^{14}+2040y^{13}+2904y^{12}+1404y^{11}-1404y^{10}\\
+ &-3780y^9-3564y^8-216y^7+1836y^6+2889y^5+1431y^4\\
+ &-324y^3-648y^2-648y-162.
+\end{align*}
+The finite-parameter polynomial is
+\begin{align*}
+D(n)={}&15n^{21}+3058n^{20}+228984n^{19}+8045632n^{18}\\
+ &+141769728n^{17}+1144192256n^{16}+388104192n^{15}\\
+ &-60618571776n^{14}-341090500608n^{13}+314914111488n^{12}\\
+ &+6722974384128n^{11}+3393309376512n^{10}-38681280774144n^9\\
+ &+221194305404928n^8+436257008123904n^7\\
+ &-3343941277581312n^6+8816983743135744n^4\\
+ &-81757485618167808n^3-461689330549653504.
+\end{align*}
+The absent coefficients, including those of $n^5,n^2,n$, are zero.
+These polynomials, rather than floating-point roots, are the inputs of the
+verification script.
+
+\section{The exact exceptional modulus}
+For reproducibility, the integer in \eqref{eq:bad} is
+\[
+ \bad=1015446840166719731989365964762139329734317699409455490.
+\]
+The modulus is given more legibly by the product $M=2^{46}3^8\bad$ than by its
+seventy-two-digit expansion. The report records both forms. No primality test
+of the large factors is needed: support statements are checked by repeated
+integer gcd and exact division.
+
+\begin{thebibliography}{9}
+\bibitem{Repo}
+Arithmetic cohomology project,
+\emph{Ramification iteration}, branch \nolinkurl{codex/parshin-ramification},
+commit \nolinkurl{e7768190838c8b06e0718481b3d7f46b3cf09be1}.
+Files inspected include
+\nolinkurl{RequestProject/Parshin/Ramification/Results.lean} and
+\texttt{K4.lean}, and the open-disk-exhaustion commit diff.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/e7768190838c8b06e0718481b3d7f46b3cf09be1/RequestProject/Parshin/Ramification}.
+\bibitem{Prior}
+Arithmetic cohomology project,
+\emph{A first invariant--ramification test for arithmetic BMY},
+5 October 2026, \texttt{frey\_ramification\_test.tex}.
+The present calculation reuses its residue conventions and changes its
+symmetric test pencil before making a global finite-fiber assertion.
+\bibitem{Jav}
+A.~Javanpeykar, with an appendix by P.~Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142.
+Section 2.1 and Lemma 2.4.7 fix the Hodge normalization and numerical Noether formula.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{StacksNodal}
+The Stacks Project, \emph{Families of nodal curves}, Tag 0C58,
+especially Lemmas 53.20.1, 53.20.5, and 53.20.11.
+\url{https://stacks.math.columbia.edu/tag/0C58}.
+\bibitem{StacksDual}
+The Stacks Project, \emph{The relative dualizing sheaf}, Tag 0E6N.
+\url{https://stacks.math.columbia.edu/tag/0E6N}.
+\bibitem{StacksShriek}
+The Stacks Project, \emph{Upper shriek functors}, Tag 0A9Y,
+and the proper-duality counit in the same chapter.
+\url{https://stacks.math.columbia.edu/tag/0A9Y}.
+\bibitem{StacksBirational}
+The Stacks Project, \emph{Factorization birational maps}, Tag 0C5Q,
+with the surrounding resolution-of-surfaces results.
+\url{https://stacks.math.columbia.edu/tag/0C5Q}.
+\end{thebibliography}
+\end{document}
