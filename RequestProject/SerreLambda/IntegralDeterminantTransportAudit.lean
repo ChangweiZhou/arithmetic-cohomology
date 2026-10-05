@@ -1,0 +1,14 @@
+import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+open ArithCoh.SerreLambda
+#print axioms integralConeSplit
+#print axioms integralConeSplit_change
+#print axioms integralConeScalar_section_independent
+#print axioms integralConeScalar_lattices
+#print axioms integralTwoTermDeterminantTransport
+#print axioms integralTwoTermDeterminantTransport_section_independent
+#print axioms integralTwoTermDeterminantTransport_id
+#print axioms integralTwoTermDeterminantTransport_homotopy
+#print axioms twoTermDetTransport
+#print axioms rankOne_raw_identity_sign
+#print axioms rankOne_projection_normalized
+#print axioms rankOne_inclusion_normalized

@@ -1,0 +1,81 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+  "source": "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean",
+  "source_sha256": "7ca9a2c9f78cb8fb744c0f5130ba37355101d3ec01293ac21f806224804659ad",
+  "input_sha256": "b2d6b5d2ac96a008b67ef5312cfddd3ae9fdb9e28dbef71e9c183ea917e71d34",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean": "7ca9a2c9f78cb8fb744c0f5130ba37355101d3ec01293ac21f806224804659ad",
+    "RequestProject/DRR/Steinitz.lean": "20df4fbbc44d5004b5d1593028a3d79e72fc34f3f3a85ace9c35863545b89d27",
+    "RequestProject/DRR/DetSum.lean": "9a0c674b65e770eb28fcea23e990bd4b6d17d604dbd8980f43e4deb7b9cc7a6c",
+    "RequestProject/DRR/Lattice.lean": "f9f2f2744f693cc269bc5afa63d923ca1b082508ed7a850a65a0cd6791e7e09f",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/IntegralDeterminantLineMaps-20261005T024108/IntegralDeterminantLineMaps.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/IntegralDeterminantLineMaps-20261005T024108/IntegralDeterminantLineMaps.ilean",
+    "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/IntegralDeterminantLineMaps-20261005T024108.log",
+  "started_at_utc": "2026-10-05T02:41:08.412066+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "1f9eaaba69bcd65605c22e4d44003164f44413b4eaf20938d00b2ed9f3246441",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8703643648,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-05T02:41:08.412086+00:00",
+  "elapsed_seconds": 10.012256145477295,
+  "log_bytes": 0,
+  "mem_available_bytes": 8703410176,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 29,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 7.484966,
+    "system_seconds": 1.045704,
+    "peak_rss_bytes": 1760759808,
+    "major_faults": 0,
+    "minor_faults": 54103
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-05T02:41:18.424316+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantLineMaps.olean": "da9012b00470faeb8e9c9d5a9a621e1c72cefac3e4f9ef800a5bfdb38e6265bc",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantLineMaps.olean.server": "dfecd1cc0d88c6c623970bf850ebc116c116d256ba8b094c8b9cc4dc189e4eb5",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantLineMaps.ilean": "1bb72118d59dfc1456ee4d9e41c53a284daa9eb980008629461f3f7bd5c81bff",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantLineMaps.ir": "fa0bbe44931283540f9a9e33179546ae14b5dbbf1fab199f4ca2fee0eb380518",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantLineMaps.olean.private": "a7cb888de5587ccbb36aa1586483757cf821540675b98dce7cdcd24987ba9dd4"
+  },
+  "olean_sha256": "da9012b00470faeb8e9c9d5a9a621e1c72cefac3e4f9ef800a5bfdb38e6265bc"
+}
