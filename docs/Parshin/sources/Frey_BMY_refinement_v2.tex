@@ -1,0 +1,600 @@
+% !TeX program = xelatex
+% Compile twice with xelatex.  No external bibliography file is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Genus-three Frey BMY: second refinement}
+\fancyhead[R]{\small Paper proof, 4 October 2026}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Scope}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\abs}{\mathrm{abs}}
+\newcommand{\Ar}{\mathrm{Ar}}
+\newcommand{\whdeg}{\widehat{\deg}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Dfin}{D_{\fin}}
+\newcommand{\Ch}{C_{\mathrm H}}
+\newcommand{\Ksum}{K_{\mathrm S}}
+\newcommand{\Kb}{K_{\mathrm B}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A sharper BMY bound for the cyclic-quartic Frey family}\\[4pt]
+\large Intersecting four model lattices, evaluating near the colliding branch,\\
+and using the elliptic quotient at the wild prime}
+\author{Arithmetic cohomology project --- research calculation}
+\date{4 October 2026}
+\begin{document}
+\maketitle\thispagestyle{empty}
+\begin{abstract}
+For the positive primitive Frey family
+$C_{a,b}:z^4=x(x-a)(x+b)$, $a+b=c$, the preceding draft obtained
+$h_F\le2\log c+4.956141$ and a complete-discriminant bound with coefficient $23$.
+This refinement replaces one plane-model Hodge lattice by the intersection of four
+explicit plane-model lattices.  The determinant gains at least
+$\frac12\log(abc)$ at \emph{all} finite primes.  A three-point evaluation following the
+colliding branch gains the complementary archimedean term.  Together they give
+\[
+ h_F(C_{a,b})\le\tfrac12\log c+3.376149.
+\]
+A degree-two elliptic quotient and a short length argument on compatible skeleta give
+$\Delta_{\fin}(C_{a,b})\ge\log(abc)-4\log2$, including the prime $2$ without computing
+its whole stable model.  Numerical Noether then yields
+\[
+ e(C_{a,b})\le2\Delta_{\fin}(C_{a,b})-\delta_F(C_{a,b})+72.965515.
+\]
+The comparison is a paper-level consequence of the standard geometric inputs stated
+below, not an independently certified or Lean-formalized theorem.  No novelty or
+optimality claim is made.  Full collision multiplicities remain; no conductor-only
+bound or eventual Fermat theorem is deduced.  An exact determinant identity also shows
+why evaluation-cokernel savings cannot be subtracted independently a second time.
+\end{abstract}
+
+\noindent\textbf{Evidence convention.} The four model transformations, lattice intersection,
+evaluation determinant, and all constants are derived here.  Standard duality and
+semistable-model results, the numerical Noether formula, and the forward theorem on
+compatible skeleta are external inputs.  The accompanying script checks only algebra
+and elementary finite combinatorics.  It does not certify those geometric inputs or
+this full proof.
+
+
+\section{The unchanged endpoint and conventions}
+Let
+\begin{equation}\label{eq:family}
+ C=C_{a,b}:\quad z^4=x(x-a)(x+b),\qquad
+ a,b\in\ZZ_{>0},\quad\gcd(a,b)=1,\quad c=a+b.
+\end{equation}
+Its smooth projective model is a nonhyperelliptic genus-three curve, with plane
+quartic equation $Z^4=YX(X-aY)(X+bY)$.
+Work over a common finite extension $L/\QQ$ containing all needed square and fourth
+roots and admitting semistable reduction.  Put $d=[L:\QQ]$.  All invariants below are
+stable and divided by $d$:
+\[
+ h_F(C)=d^{-1}\whdeg\overline{\det H^0(\omega)},\qquad
+ e(C)=d^{-1}\widehat\omega_{\Ar}^{\,2},\qquad
+ \delta_F(C)=d^{-1}\sum_{\sigma:L\hookrightarrow\CC}\delta_F(C_\sigma).
+\]
+The self-intersection is computed on a relatively minimal regular semistable model.
+The Hodge lattice may be computed on any dominating regular model.  Set
+\[
+ \Delta_{\fin}(C)=d^{-1}\sum_w\delta_w\log Nw,
+ \qquad
+ \delta_{\abs}(C)=d^{-1}\sum_\sigma|\delta_F(C_\sigma)|.
+\]
+A stable node $UV=\varpi_w^m$ contributes its full thickness $m$, with residue degrees
+when the node is not split.  Thus $\Delta_{\fin}$ is not an Artin conductor or a reduced
+bad-prime sum.
+
+The Hodge metric is
+\[
+ (\eta,\xi)=\frac i2\int_{C_\sigma}\eta\wedge\overline\xi.
+\]
+With this convention the external numerical Noether formula is
+\begin{equation}\label{eq:noether}
+ 12h_F(C)=e(C)+\Delta_{\fin}(C)+\delta_F(C)-12\log(2\pi).
+\end{equation}
+See \cite[Section 2.1 and Lemma 2.4.7]{Javanpeykar}.  This use of a published numerical
+formula is not a claim that the project's canonical integral Mumford isomorphism has
+been formalized.
+
+\subsection{The results to be proved}
+Define exact constants
+\begin{align}
+ \Ch&=\frac{13}{2}\log2+2\log3-\log5-\frac32\log\pi
+       =3.3761485097\ldots,\label{eq:CH}\\
+ \Ksum&=90\log2+24\log3-12\log5-6\log\pi
+       =62.5683069141\ldots,\label{eq:KS}\\
+ \Kb&=105\log2+24\log3-12\log5-6\log\pi
+       =72.9655146225\ldots.\label{eq:KB}
+\end{align}
+We prove, at paper level using the stated inputs,
+\begin{align}
+ h_F(C)&\le\tfrac12\log c+\Ch,\label{eq:main-H}\\
+ e(C)+\Delta_{\fin}(C)+\delta_F(C)&\le6\log c+\Ksum,\label{eq:main-S}\\
+ \Delta_{\fin}(C)&\ge\log(abc)-4\log2,\label{eq:main-D}\\
+ e(C)&\le2\Delta_{\fin}(C)-\delta_F(C)+\Kb\label{eq:main-B}\\
+ &\le2\Delta_{\fin}(C)+\delta_{\abs}(C)+\Kb.\nonumber
+\end{align}
+The final coefficient $2$ is for this special family and this complete-discriminant
+budget.  It is not a general genus-three BMY theorem and is not an assertion about an
+optimal universal BMY coefficient.
+
+\section{The cokernel is not a second independent discount}
+We begin by checking the proposed next step rather than assuming that every previously
+discarded nonnegative quantity can create another saving.
+
+Let $V$ be the stable rank-three Hodge lattice and let
+\[
+ \ev_{\mathbf P}:V\longrightarrow\bigoplus_{j=1}^3P_j^*\omega
+\]
+be an integral, generically invertible evaluation map.  Choose a nonzero rational
+section $\beta$ of $\det V$ and nonzero rational cotangent vectors $a_j$.  Write
+\begin{equation}\label{eq:eval-coeff}
+ (\det\ev_{\mathbf P})(\beta)=f_{\mathbf P}\bigotimes_j a_j,
+ \qquad f_{\mathbf P}\in L^\times.
+\end{equation}
+For a rational section $s$ of a line define
+$\Dfin(s)=d^{-1}\sum_w\ord_w(s)\log Nw$, and put
+$I(\mathbf P)=d^{-1}\log\#\coker(\ev_{\mathbf P})$.
+
+\begin{lemma}[Exact accounting identity]\label{lem:cokernel}
+\begin{equation}\label{eq:cokernel}
+ \boxed{\sum_j\Dfin(a_j)-I(\mathbf P)
+       =\Dfin(\beta)-\Dfin(f_{\mathbf P}).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Over a DVR, choose generators $\ell$ of $\det V$ and $m$ of the target determinant.
+Write $\beta=b\ell$, $\bigotimes_j a_j=\alpha m$, and
+$(\det\ev)(\ell)=tm$.  Then $bt=f_{\mathbf P}\alpha$ and
+$\ord(t)=\length(\coker\ev)$ by Smith normal form.  Taking valuations, rearranging, and
+summing gives \eqref{eq:cokernel}.
+\end{proof}
+
+The product formula also identifies $\Dfin(f_{\mathbf P})$ with the average of
+$\log|\sigma(f_{\mathbf P})|$.  Thus changing evaluation points can improve an analytic
+bound, but it does not create an independent reduction of the finite Hodge degree.
+In particular, after calculating a correction to the stable Hodge lattice, one must
+not subtract an evaluation-cokernel manifestation of the same correction again.
+This does not make the cokernel useless: it is essential for exact accounting.
+It removes the unsupported expectation that a large cokernel by itself erases the
+Fermat exponent.
+
+\section{An all-prime saving from four plane-model lattices}
+Put
+\[
+ \eta_1=dx/z^3,\quad \eta_2=x\,dx/z^3,\quad \eta_3=dx/z^2,
+ \qquad \alpha_i=\eta_i/4.
+\]
+For the original plane quartic, adjunction with the residue convention attached to
+the displayed equation gives
+\begin{equation}\label{eq:W0}
+ W_0=\OO_L\alpha_1\oplus\OO_L\alpha_2\oplus\OO_L\alpha_3.
+\end{equation}
+The factor $4$ is the derivative of $z^4$ and is retained at $2$.
+
+\subsection{Why the stable lattice lies in every model lattice}
+For each integral flat Gorenstein plane model $\mathscr X_i$, choose a common regular
+model $\mathscr Y$ dominating it and a semistable model.  Proper birational duality
+provides the trace
+\[
+ Rr_*\omega_{\mathscr Y/\OO_L}[1]\longrightarrow
+ \omega_{\mathscr X_i/\OO_L}[1].
+\]
+In the relevant degree this gives
+$r_*\omega_{\mathscr Y/\OO_L}\to\omega_{\mathscr X_i/\OO_L}$, generically the identity.
+The source has no base torsion; the map is therefore injective.  Taking sections gives
+$V\subset W_i$.  This is the same standard duality input as in the preceding draft,
+now applied to four explicit models rather than one; see \cite{StacksDuality}.
+Regular birational modifications preserve the Hodge lattice; this is distinct from
+claiming equality with the dualizing lattice of a singular plane model.
+
+\subsection{The three additional models}
+Let $q_a^2=a$, $q_b^2=b$, and $q_c^2=c$ in $L$.  The transformations and integral equations
+are
+\begin{align}
+ x=au,\ z=q_av &: & v^4&=u(u-1)(au+b),\label{eq:model-a}\\
+ x=-bu,\ z=q_bv &: & v^4&=u(1-u)(bu+a),\label{eq:model-b}\\
+ x=a+cu,\ z=q_cv &: & v^4&=u(u+1)(a+cu).\label{eq:model-c}
+\end{align}
+Each homogenization is a quartic with coefficient $1$ on $v^4$, hence is flat over
+$\OO_L$ and Gorenstein, with the same smooth generic curve.  Adjunction and the
+coordinate substitutions give, as lattices in the common differential space,
+\begin{align}
+ W_a&=\langle q_a\alpha_1,\ q_a^{-1}\alpha_2,\ \alpha_3\rangle,\label{eq:Wa}\\
+ W_b&=\langle q_b\alpha_1,\ q_b^{-1}\alpha_2,\ \alpha_3\rangle,\label{eq:Wb}\\
+ W_c&=\langle q_c\alpha_1,\ q_c^{-1}(\alpha_2-a\alpha_1),\ \alpha_3\rangle.
+ \label{eq:Wc}
+\end{align}
+Unit signs in $W_b$ have no effect on the lattice.  In particular,
+\begin{equation}\label{eq:Vintersection}
+ V\subset W_*:=W_0\cap W_a\cap W_b\cap W_c.
+\end{equation}
+
+\begin{lemma}[The intersection determinant]\label{lem:intersection}
+As sublattices of the common determinant line,
+\begin{equation}\label{eq:intersection-det}
+ \det W_*=(q_aq_bq_c)\det W_0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An element $r_0\alpha_1+r_1\alpha_2+r_2\alpha_3$ of $W_0$ belongs to $W_*$ exactly when
+\[
+ r_0\in q_a\OO_L,\qquad r_0\in q_b\OO_L,\qquad r_0+ar_1\in q_c\OO_L.
+\]
+The three ideals generated by $q_a,q_b,q_c$ are pairwise comaximal because
+$a,b,c$ are pairwise coprime.  Choose an integer $h$ with $ah\equiv1\pmod c$.
+A basis of $W_*$ is
+\[
+ q_aq_b(\alpha_1-h\alpha_2),\qquad q_c\alpha_2,\qquad\alpha_3.
+\]
+Indeed the first two conditions say $r_0=q_aq_bu$, and the last says
+$r_1+hr_0\in q_c\OO_L$ since $a$ is a unit modulo $q_c$.
+The determinant of the displayed basis is $q_aq_bq_c$.
+\end{proof}
+
+\subsection{The resulting finite degree}
+After swapping $a,b$ if necessary, assume $b\le a$.  This changes the curve only by an
+isomorphism over an extension adjoining a fourth root of $-1$, so stable normalized
+invariants are unchanged.  Put
+\begin{equation}\label{eq:kappa}
+ x=cX-b,\quad z=\gamma Y,\quad \gamma^4=c^3,\quad
+ \kappa=b/c\in(0,1/2].
+\end{equation}
+The curve becomes $Y^4=X(X-1)(X-\kappa)$.  Set
+\[
+ \theta_1=dX/Y^3,\qquad \theta_2=X\,dX/Y^3,\qquad
+ \theta_3=dX/Y^2,\qquad \beta=\theta_1\wedge\theta_2\wedge\theta_3.
+\]
+The determinant of the coordinate transformation gives
+\begin{equation}\label{eq:beta}
+ \beta=c^2\eta_1\wedge\eta_2\wedge\eta_3
+       =64c^2(\alpha_1\wedge\alpha_2\wedge\alpha_3).
+\end{equation}
+Combining \eqref{eq:Vintersection}--\eqref{eq:beta}, there is an integral ideal $J$ with
+\[
+ \det V=J(q_aq_bq_c)(\alpha_1\wedge\alpha_2\wedge\alpha_3).
+\]
+Therefore
+\begin{equation}\label{eq:finite-improved}
+ \boxed{\Dfin(\beta)
+ =2\log c+6\log2-\tfrac12\log(abc)-d^{-1}\log N(J)
+ \le2\log c+6\log2-\tfrac12\log(abc).}
+\end{equation}
+This holds at all primes, including $2$.  No assertion $V=W_*$ is made or needed.
+The residual ideal $J$ records further saturation and has a favorable sign.
+We have neither assumed rational singularities nor computed a full wild stable model.
+
+\section{Evaluation that follows the colliding branch}
+The earlier points with $X$-coordinates $2,2,3$ gave a uniform bound but missed the
+useful growth of the Gram determinant as $\kappa\to0$.  Use instead
+\begin{equation}\label{eq:points}
+ P_1=(-\kappa,u),\quad P_2=(-\kappa,-u),\quad P_3=(2,v),
+ \qquad
+ u^4=-2\kappa^2(1+\kappa),\quad v^4=2(2-\kappa).
+\end{equation}
+These are distinct nonbranch points in a common finite extension.  Their evaluation
+matrix, using $dX$ in each target line, is
+\[
+ M=\begin{pmatrix}
+ u^{-3}&-\kappa u^{-3}&u^{-2}\\
+ -u^{-3}&\kappa u^{-3}&u^{-2}\\
+ v^{-3}&2v^{-3}&v^{-2}
+ \end{pmatrix},\qquad
+ \boxed{\det M=-\frac{2(2+\kappa)}{u^5v^3}\ne0.}
+\]
+At every complex embedding choose the disks
+\[
+ |X+\kappa|<\kappa,\qquad |X+\kappa|<\kappa,\qquad |X-2|<1.
+\]
+They avoid all branch values $0,\kappa,1,\infty$.  Each lifts to an univalent coordinate
+disk through its chosen point.  Coinciding disks in the base and different sheets
+cause no problem, and open disks allow branch points on their boundary.
+
+\begin{lemma}[Evaluation norm]\label{lem:analytic}
+Let $G_\sigma$ be the Hodge Gram matrix of the $\theta_i$.  Then
+\begin{equation}\label{eq:arch-improved}
+ -\tfrac12\log\det G_\sigma\le\tfrac12\log\kappa+B(\kappa),
+\end{equation}
+where
+\begin{equation}\label{eq:Bk}
+ B(k)=\log2+\tfrac54\log(1+k)+\tfrac34\log(2-k)-\log(2+k)-\tfrac32\log\pi.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a holomorphic differential $f(z)dz$ on a coordinate disk of radius $r$, the
+mean-value inequality gives $|f(0)|\le\|f(z)dz\|_{L^2(C)}/(\sqrt\pi r)$.
+Thus an evaluation row on an orthonormal basis has Euclidean norm at most
+$1/(\sqrt\pi r)$.  Hadamard's inequality gives
+\[
+ \frac{|\det M_\sigma|}{\sqrt{\det G_\sigma}}
+ \le\frac{1}{\pi^{3/2}\kappa^2}.
+\]
+Consequently
+\[
+ -\tfrac12\log\det G_\sigma
+ \le-\log|\det M_\sigma|-2\log\kappa-\tfrac32\log\pi.
+\]
+Now $|u|^4=2\kappa^2(1+\kappa)$ and $|v|^4=2(2-\kappa)$.
+Substitution gives \eqref{eq:arch-improved}.  The same absolute values occur under
+all embeddings because $\kappa$ is rational.
+\end{proof}
+
+\begin{theorem}[Improved Faltings-height bound]\label{thm:height}
+For every curve \eqref{eq:family},
+\[
+ \boxed{h_F(C)\le\tfrac12\log c+\Ch.}
+\]
+\end{theorem}
+\begin{proof}
+The arithmetic degree formula for the rational determinant section is
+\[
+ h_F(C)=\Dfin(\beta)-\frac1{2d}\sum_\sigma\log\det G_\sigma.
+\]
+Using \eqref{eq:finite-improved}, Lemma \ref{lem:analytic}, and
+$abc=c^3\kappa(1-\kappa)$ gives
+\begin{equation}\label{eq:beforemax}
+ h_F(C)\le\tfrac12\log c+6\log2+B(\kappa)-\tfrac12\log(1-\kappa).
+\end{equation}
+For $Q(k)=B(k)-\frac12\log(1-k)$,
+\[
+ Q'(k)=\frac{2k^3+7k^2-11k+14}{4(k-2)(k-1)(k+1)(k+2)}>0
+ \quad(0<k\le1/2).
+\]
+The denominator is positive and the numerator is at least $14-11/2>0$ on this
+interval.  Evaluation at $k=1/2$ gives
+$6\log2+Q(1/2)=\Ch$.
+\end{proof}
+
+The two improvements must be used together.  Intersecting model lattices alone leaves
+$-\frac12\log(\kappa(1-\kappa))$.  Moving the evaluation point supplies the compensating
+$\frac12\log\kappa$, uniformly after arranging $\kappa\le1/2$.
+This is a computed cancellation, not a conjectured analogy with conductor reduction.
+
+\begin{corollary}[Numerical Noether consequence]\label{cor:sum}
+\[
+ \boxed{e(C)+\Delta_{\fin}(C)+\delta_F(C)\le6\log c+\Ksum.}
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:noether}; the constant is $12\Ch+12\log(2\pi)=\Ksum$.
+\end{proof}
+
+\section{A lower bound for the full discriminant, including the prime 2}
+This step avoids requiring the complete stable reduction at the wild prime.  We use
+an existing map to an elliptic curve and only a length inequality.
+
+\subsection{The standard inputs and the graph argument}
+The forward skeletal theorem of Amini--Baker--Brugall\'e--Rabinoff supplies compatible
+skeleta for a finite morphism of smooth proper nonarchimedean curves.  It induces a
+finite harmonic morphism whose integral edge expansion factors and degree are those
+of the analytic map \cite[Theorem A, Theorem 4.23, Corollary 4.28]{ABBR}.
+This \emph{forward} theorem does not require tame reduction.  We do not use their
+separate tame \emph{lifting} theorem.
+
+For a potentially multiplicative elliptic curve, its minimal skeleton after suitable
+extension is a circle of length $\max\{0,-v(j)\}$; this is the Tate uniformization
+formula, also recalled in \cite[Introduction]{BPR}.  The total length of the stable
+skeleton of a semistable curve is its full stable node-thickness sum with the same
+valuation normalization.
+
+\begin{lemma}[Finite-cover circle bound]\label{lem:circle}
+Let $C\to E$ be a degree-$N$ finite separable morphism from a smooth proper curve of
+genus at least two to an elliptic curve over a characteristic-zero local field.
+Normalize lengths by a fixed extension of the valuation.  Then
+\begin{equation}\label{eq:circle}
+ \delta_{\mathrm{st}}(C)\ge\frac1N\max\{0,-v(j(E))\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Only the potentially multiplicative case needs consideration.  Pass to a completed
+algebraic closure and compatible finite skeleta $\Gamma_C\to\Gamma_E$ as above.
+The target contains the Tate circle $\gamma$, of length $\ell$.
+Give that circle its oriented unit flow and extend the flow by zero to the trees
+attached to it.  On a source edge mapping to the circle, pull this flow back with
+coefficient the signed expansion factor.  Harmonicity says that the resulting flow
+has zero divergence at every source vertex: the total expansion toward either circle
+direction is the same local degree.
+
+A divergence-free flow is zero on every bridge (sum its divergence over one side of
+the bridge).  Thus every edge mapping to $\gamma$ lies on a cycle of $\Gamma_C$.
+Such edges survive passage to the unmarked stable skeleton, possibly with subdivisions
+removed; suppressing a bivalent genus-zero vertex preserves the sum of lengths.
+In particular, their total length is at most $\delta_{\mathrm{st}}(C)$.
+
+After subdividing target edges if needed, let $e$ be an edge of $\gamma$ and
+$e'_1,\ldots,e'_r$ its preimage edges with expansion factors $m_i$.  They satisfy
+$m_i\in\ZZ_{>0}$, $\sum_i m_i=N$, and
+$\length(e'_i)=\length(e)/m_i$.  Hence
+\[
+ \sum_i\length(e'_i)=\length(e)\sum_i\frac1{m_i}
+ \ge\frac{\length(e)}N.
+\]
+Summing over $\gamma$ yields \eqref{eq:circle}.  Normalized lengths are unaffected by
+the auxiliary extension.
+\end{proof}
+
+\subsection{Apply the lemma to the actual elliptic quotient}
+There is a degree-two map
+\begin{equation}\label{eq:elliptic}
+ C_{a,b}\longrightarrow E_{a,b}:\quad y^2=x(x-a)(x+b),\qquad y=z^2.
+\end{equation}
+From this Weierstrass equation,
+\begin{equation}\label{eq:j}
+ c_4(E)=16(a^2+ab+b^2),\quad
+ \Delta(E)=16a^2b^2c^2,\quad
+ j(E)=\frac{256(a^2+ab+b^2)^3}{a^2b^2c^2}.
+\end{equation}
+This displayed $\Delta(E)$ is the equation discriminant, not an unqualified equality
+with a minimal stable discriminant.
+
+At an odd $p\mid abc$, exactly one of $a,b,c$ is divisible by $p$ and
+$a^2+ab+b^2$ is a unit.  Consequently $-v_p(j)=2v_p(abc)$.
+At $2$, the same numerator is odd; if $m=v_2(abc)$ then
+$-v_2(j)=2m-8$.  Lemma \ref{lem:circle} therefore gives
+\begin{align}
+ \delta_{\mathrm{st},p}(C)&\ge v_p(abc) &&(p\ne2),\label{eq:odd-lower}\\
+ \delta_{\mathrm{st},2}(C)&\ge\max\{m-4,0\}.\label{eq:two-lower}
+\end{align}
+For odd $p\nmid abc$ the first inequality is just nonnegativity.  Summing,
+\begin{equation}\label{eq:delta-lower}
+ \boxed{\Delta_{\fin}(C)
+ \ge\log(abc)-\min\{m,4\}\log2
+ \ge\log(abc)-4\log2.}
+\end{equation}
+Only a lower bound was used.  The argument neither identifies the entire stable fibre
+at $2$ nor equates the curve's discriminant with the elliptic equation discriminant.
+
+\section{The improved complete-discriminant BMY estimate}
+For positive integers $a,b$ with $a+b=c$,
+\[
+ ab\ge c-1\ge c/2,\qquad c^2\le2abc.
+\]
+Together with \eqref{eq:delta-lower}, this gives
+\begin{equation}\label{eq:c-vs-delta}
+ 2\log c\le\Delta_{\fin}(C)+5\log2.
+\end{equation}
+
+\begin{theorem}[Sharpened family-specific BMY bound]\label{thm:BMY}
+Under the conventions of Section 1,
+\begin{equation}\label{eq:BMY}
+ \boxed{e(C_{a,b})\le2\Delta_{\fin}(C_{a,b})-\delta_F(C_{a,b})+\Kb.}
+\end{equation}
+In particular,
+\[
+ e(C_{a,b})\le2\Delta_{\fin}(C_{a,b})+\delta_{\abs}(C_{a,b})+72.965515.
+\]
+\end{theorem}
+\begin{proof}
+Corollary \ref{cor:sum} and \eqref{eq:c-vs-delta} give
+\[
+ e+\Delta_{\fin}+\delta_F\le6\log c+\Ksum
+ \le3\Delta_{\fin}+\Ksum+15\log2.
+\]
+Subtract $\Delta_{\fin}+\delta_F$ and use $\Kb=\Ksum+15\log2$.
+\end{proof}
+
+\begin{remark}[A separate bound that does not use the skeletal lemma]
+Retain only the preceding draft's tame odd-prime thickness calculation
+$\Delta_{\fin}\ge\log(abc)_{\mathrm{odd}}$.
+The elementary inequality $c\le2(abc)_{\mathrm{odd}}$, together with
+Corollary \ref{cor:sum}, already gives
+\[
+ e\le5\Delta_{\fin}-\delta_F+
+ (96\log2+24\log3-12\log5-6\log\pi),
+\]
+whose constant is $66.7271899974\ldots$.
+Thus the two model/evaluation improvements alone lower the earlier coefficient
+$23$ to $5$.  The additional standard skeletal input gives coefficient $2$.
+This separates the dependencies instead of treating every part as one opaque claim.
+\end{remark}
+
+\section{What this does and does not do for eventual Fermat}
+Suppose hypothetically that $A^n+B^n=C^n$ is a positive primitive Fermat solution, and
+apply this family to $a=A^n,b=B^n,c=C^n$.  The new bound is
+\[
+ h_F(C_{A^n,B^n})\le\frac n2\log C+\Ch,
+\]
+rather than the preceding $2n\log C+O(1)$.  This is a factor-four improvement in the
+coefficient of the explicit upper bound, but it is still linear in $n$.
+The full stable discriminant also retains the thickness:
+\[
+ \Delta_{\fin}(C_{A^n,B^n})\ge n\log(ABC)-4\log2.
+\]
+There is no resulting upper bound on $n$.
+
+The exact cokernel identity in Section 2 explains why the cokernel is not a free
+second subtraction that automatically removes this remaining dependence.  In the
+project's separate Gate-0 notation $h(P_n)=\frac n4\log C$, this iteration only gives
+$h_F(C_{A^n,B^n})\le2h(P_n)+\Ch$.  It supplies neither an upper bound on $h(P_n)$ by
+its field discriminant nor a strict contraction on that point height.
+The curve $C_{A^n,B^n}$ varies with the solution; the fixed Fermat quartic carrying
+$P_n$ is a different object.  No comparison in the reverse direction has been
+silently inserted.
+
+The new result is useful as a sharpened, fully specified geometric estimate, not as
+a level-lowering theorem.  A future conductor-only argument must use an additional
+arithmetic comparison that is actually proved.  Neither a blanket impossibility
+claim nor an automatic expectation of success follows from this calculation.
+
+\section{Verification and remaining scope}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}Y@{}}
+\toprule
+Item & Status in this note\\
+\midrule
+Four coordinate transformations and residue lattices & Explicit paper calculation; symbolic identities checked.\\
+Determinant of the four-lattice intersection & Constructive proof, valid over $\OO_L$, including primes above $2$.\\
+Stable-to-plane inclusion & Standard proper duality and regular-model invariance input; same interface as the previous note.\\
+Adaptive evaluation and constants & Mean-value/Hadamard proof; determinant, derivative, and constants checked.\\
+Compatible skeleta & External theorem, forward direction only; no tame lifting assumption.\\
+Circle-length comparison & Graph-theoretic proof above, using the external skeletal correspondence.\\
+Coefficient-$2$ BMY statement & New paper-level combination under these inputs; not independently audited or Lean-certified.\\
+Conductor-only / general genus-three / eventual Fermat & Not established here.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The natural independent checks are the transport of all four residue lattices to the
+same generic differential space; the direction of the duality inclusion; and the
+cycle-support argument when passing from compatible to stable skeleta.  These are
+checks of specific written proofs, not new hypothesized blockers.  This note does not
+claim to finish the broader arithmetic-cohomology project, canonical DRR, or a universal
+Parshin transfer.
+
+\begin{thebibliography}{9}
+\bibitem{Javanpeykar}
+A.~Javanpeykar, with an appendix by P.~Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142.
+The Hodge metric convention is in Section 2.1 and numerical Noether is Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{StacksDuality}
+The Stacks Project, \emph{Duality for Schemes}, especially upper-shriek composition
+and the proper counit; and \emph{Resolution of Surfaces}, birational maps of regular surfaces.
+\url{https://stacks.math.columbia.edu/tag/0A9Y};
+\url{https://stacks.math.columbia.edu/tag/0C5Q}.
+\bibitem{ABBR}
+O.~Amini, M.~Baker, E.~Brugall\'e, J.~Rabinoff,
+\emph{Lifting harmonic morphisms I: metrized complexes and Berkovich skeleta},
+arXiv:1303.4812v3, especially Theorem A, Theorem 4.23, Corollary 4.28,
+and Section 3.17.
+\url{https://arxiv.org/abs/1303.4812}.
+\bibitem{BPR}
+M.~Baker, S.~Payne, J.~Rabinoff,
+\emph{Nonarchimedean geometry, tropicalization, and metrics on curves},
+arXiv:1104.0320.  The introduction recalls the length of a Tate skeleton as
+minus the valuation of the $j$-invariant.
+\url{https://arxiv.org/abs/1104.0320}.
+\bibitem{Previous}
+Arithmetic cohomology project,
+\emph{Genus 3 Frey curves: two-fibre three-point evaluation, integral Hodge-lattice
+inclusion and a complete-discriminant coarse upper bound},
+4 October 2026, preceding project draft
+\texttt{Frey\_genus3\_multipoint\_BMY\_20261004.tex}.
+The present note changes the finite lattice and the evaluation points, and adds the
+elliptic-quotient lower bound; it does not relabel the previous draft as an external theorem.
+\end{thebibliography}
+\end{document}
