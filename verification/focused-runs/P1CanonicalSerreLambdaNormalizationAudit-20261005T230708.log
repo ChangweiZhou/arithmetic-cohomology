@@ -1,0 +1,66 @@
+ArithCoh.SerreLambda.p1CanonicalFiniteTrace_harmonic : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] (n : ℤ)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n)),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy
+      (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermComparison (ArithCoh.SerreLambda.p1SerreLCICurve K)
+        (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL)
+      ((ArithCoh.SerreLambda.dualHom
+            (ArithCoh.SerreLambda.p1SourceHarmonicCoordinates K n
+              (ArithCoh.SerreLambda.commonCechFiniteModel
+                (ArithCoh.SerreLambda.p1SerreLCICurve K).toProjectiveFlatRelativeCurve
+                (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL))).comp
+        ((ArithCoh.SerreLambda.p1HarmonicTrace (NumberField.RingOfIntegers K) n).hom.comp
+          (ArithCoh.SerreLambda.p1TargetHarmonicCoordinates K n hL
+            (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K)
+              (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL)))))
+ArithCoh.SerreLambda.p1CanonicalSerreLambda_harmonic_normalization : ∀ (K : Type) [inst : Field K]
+  [inst_1 : NumberField K] (n : ℤ)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n))
+  (p0 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      (ArithCoh.SerreLambda.commonCechFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K).toProjectiveFlatRelativeCurve
+          (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL).P0)
+  (p1 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      (ArithCoh.SerreLambda.commonCechFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K).toProjectiveFlatRelativeCurve
+          (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL).P1)
+  (q0 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K)
+          (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL).P0)
+  (q1 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K)
+          (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL).P1)
+  (hp0 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      ↥(ArithCoh.PNSerre.H0sub (NumberField.RingOfIntegers K) 1 n))
+  (hp1 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      ↥(ArithCoh.PNSerre.HNsub (NumberField.RingOfIntegers K) 1 n))
+  (hq0 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      ↥(ArithCoh.PNSerre.H0sub (NumberField.RingOfIntegers K) 1 (-n - 2)))
+  (hq1 :
+    ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+      ↥(ArithCoh.PNSerre.HNsub (NumberField.RingOfIntegers K) 1 (-n - 2))),
+  ArithCoh.SerreLambda.arithmeticSerreLambdaChosenModels (ArithCoh.SerreLambda.p1SerreLCICurve K)
+          (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL p0 p1 q0 q1 ≪≫ₗ
+        ArithCoh.SerreLambda.twoTermDetTransport q0 q1 hq0 hq1
+          (ArithCoh.SerreLambda.p1TargetHarmonicCoordinates K n hL
+            (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel (ArithCoh.SerreLambda.p1SerreLCICurve K)
+              (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL))
+          ⋯ ≪≫ₗ
+      ArithCoh.SerreLambda.twoTermDetTransport hq0 hq1 hp1.dual hp0.dual
+        (ArithCoh.SerreLambda.p1HarmonicTrace (NumberField.RingOfIntegers K) n).hom ⋯ =
+    ArithCoh.SerreLambda.twoTermDetTransport p0 p1 hp0 hp1
+        (ArithCoh.SerreLambda.p1SourceHarmonicCoordinates K n
+          (ArithCoh.SerreLambda.commonCechFiniteModel
+            (ArithCoh.SerreLambda.p1SerreLCICurve K).toProjectiveFlatRelativeCurve
+            (ArithCoh.Projective.PNTwist (NumberField.RingOfIntegers K) 1 n) hL))
+        ⋯ ≪≫ₗ
+      ArithCoh.SerreLambda.lambdaReversalDualRaw hp0.lattice hp1.lattice
+'ArithCoh.SerreLambda.p1CanonicalFiniteTrace_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.p1CanonicalSerreLambda_harmonic_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
