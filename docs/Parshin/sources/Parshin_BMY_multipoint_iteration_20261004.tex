@@ -1,0 +1,651 @@
+% !TeX program = xelatex
+% Compile: xelatex Parshin_BMY_multipoint_iteration_20261004.tex (twice).
+% Self-contained UTF-8 source; bibliography is included below.
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{microtype}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 算术 BMY：多点评价比较}
+\fancyhead[R]{\small 研究工作稿 · 2026-10-04}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ctexset{section={format=\large\bfseries},subsection={format=\normalsize\bfseries}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{problem}[theorem]{待证明问题}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\newtheorem{warning}[theorem]{边界}
+\renewcommand{\proofname}{证明}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\OL}{\mathcal O_L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\whdeg}{\widehat{\deg}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ar}{\mathrm{Ar}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\abs}{\mathrm{abs}}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_\infty}
+\newcommand{\inputtag}{\textnormal{\small〔文献输入〕}}
+\newcommand{\derivedtag}{\textnormal{\small〔本文推导〕}}
+\newcommand{\opentag}{\textnormal{\small〔尚未证明〕}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{聚焦算术 BMY：从单点 Wronskian\texorpdfstring{\\}{ }到多点评价的定量比较}\\[4pt]
+\large 一条可证明的覆盖复杂度上界，及其与真正 BMY 目标之间的精确差距}
+\author{算术上同调项目 · 数学迭代工作稿}
+\date{2026 年 10 月 4 日}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+本次迭代只追求算术曲线相对对偶化层的自交数上界，不再把通用算术维数理论、
+典范标量归一化或完整整系数 Mumford 同构列为数值不等式的前置条件。
+与上一版的单点高阶 jet 不同，本稿用 $g$ 个点的普通评价构造
+$\lambda\to\bigotimes_{i=1}^g P_i^*\omega$。
+通过算术度恒等式和一个局部 $L^2$ 评价估计，直接得到
+\[
+ e(C)\le 12\Ecal(\pi,\mathbf P,\mathbf r)
+       -\Delta_{\fin}(C)-\delta_F(C)
+       +4g\log2-2g\log\pi.
+\]
+这里 $\Ecal$ 是显式的有限处微分赋值项、评价余核长度与复坐标圆盘半径的组合；
+点上的 Arakelov 余切范数已在计算中消去。
+对次数为 $n$ 的 Belyi 覆盖，Riemann--Hurwitz 保证单一纤维 $\pi^{-1}(1/2)$
+已有足够多的点。结合已发表的有限处估计，本稿推得一条明确的
+$O(gn^3+gn^2)$ 覆盖复杂度上界。
+这不是一般算术 BMY 的证明：将实际评价代价压到指定的坏约化、无穷处和数域判别式预算，
+仍是未完成的算术步骤。
+\end{abstract}
+
+\noindent\textbf{证据说明。}
+文中分别标记文献输入、在已列明输入下的纸面推导和未证明的目标。
+新的组合估计附有证明，但未独立同行审查、未 Lean 形式化；不作新颖性或最优性声明。
+本稿不修改既有仓库的验收状态，也不把此前笔记中标为“完成”的数学构造自动视为已完成的 Lean 定理。
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{固定 BMY 目标，而不是不断加强它}
+
+设 $C/K$ 是光滑、射影、几何连通的亏格 $g\ge2$ 曲线。
+先在 $K$ 上假设有正则、相对极小半稳定模型 $f:\X\to\Spec\OK$；
+必要的辅助点可在有限扩域后取值。记 $d_K=[K:\Q]$，并固定
+\begin{align}
+ e(C)&=\frac{\widehat\omega_{\Ar}^{\,2}}{d_K}, &
+ h_F(C)&=\frac{\whdeg\overline{\det f_*\omega}}{d_K},\\
+ \delta_F(C)&=\frac1{d_K}\sum_{\sigma:K\hookrightarrow\C}\delta_F(C_\sigma), &
+ \delta_{\abs}(C)&=\frac1{d_K}\sum_\sigma|\delta_F(C_\sigma)|,\\
+ d(K)&=\frac{\log|D_K|}{d_K}.
+\end{align}
+复嵌入逐个计数，因而一对共轭复嵌入计两次。Hodge 内积固定为
+$\langle\eta,\xi\rangle=\frac{i}{2}\int_{C_\sigma}\eta\wedge\overline\xi$。
+
+有限处必须区分以下三种数据：
+\begin{equation}\label{eq:three-budgets}
+ \Delta_{\fin}=\frac1{d_K}\sum_v\delta_v\log Nv,\qquad
+ \mathfrak f=\frac1{d_K}\sum_v a_v\log Nv,\qquad
+ \mathfrak r=\frac1{d_K}\sum_{v\ \mathrm{bad}}\log Nv.
+\end{equation}
+$\delta_v$ 是数值 Noether 公式的完整半稳定判别式重数。
+在稳定模型的局部方程 $xy=t_v^{m_z}$ 中，贡献为
+$m_z[k(z):k(v)]$；在正则半稳定解消上保留相应的完整节点贡献。
+$a_v$ 则是 $H^1$ 的 Artin conductor 指数。
+这三个量不是定义相同的预算，不能在证明中彼此替换。
+
+本稿的主目标先取项目允许的粗 Parshin/Moret--Bailly 形状
+\begin{equation}\label{eq:BMY-target}
+ \boxed{e(C)\le A_g\Delta_{\fin}(C)+B_g\delta_{\abs}(C)
+                       +C_g d(K)+D_g.}
+\end{equation}
+系数只依赖 $g$，不依赖所选曲线、模型或辅助点。
+这是\emph{保留完整有限重数的粗版本}，并非声称已经得到约化坏支持版本、
+固定最优系数的 $3c_2$ 版本或所有既有 BMY 表述的等价式。
+换用有符号的 $\delta_F$ 可以另行冻结目标；本稿在严格计算中保留其符号，
+只在最终粗估计中用 $-\delta_F\le\delta_{\abs}$。
+Parshin 原文的算术表述和容许加常数的讨论见 \cite[\S1, (9)--(10)]{Parshin1990}。
+
+\begin{proposition}[数值 Noether 规范 \inputtag]\label{prop:noether}
+在上述度量规范下，
+\begin{equation}\label{eq:noether}
+ 12h_F(C)=e(C)+\Delta_{\fin}(C)+\delta_F(C)-4g\log(2\pi).
+\end{equation}
+\end{proposition}
+这是已知的数值恒等式，见 \cite[Lemma 2.4.7]{Jav2014}；也与项目 v85 采用的规范一致
+\cite{ProjectV85}。引用它不等于声称仓库的典范整系数 DRR 已完成。
+本稿用一个\emph{独立的评价上界}与它组合；单独改写 \eqref{eq:noether} 不产生 BMY。
+
+\section{单点路线保留什么，下一步删掉什么}
+
+\subsection{Hodge 指数给出的是一个入口，不是自动出现的小点}
+
+取穿过光滑轨迹的截面 $P$，记
+$h_\omega(P)=d_K^{-1}(\overline P,\overline\omega)$，$m=2g-2$。
+算术伴随公式和 Hodge 指数分别给出
+\[
+ \overline P^{\,2}=-(\overline P,\overline\omega),\qquad
+ (m\overline P-\overline\omega)^2\le0.
+\]
+展开即得文献中的不等式
+\begin{equation}\label{eq:point-index}
+ e(C)\le k_g h_\omega(P),\qquad k_g=4g(g-1)
+ \quad\text{\cite[Theorem 2.4.1]{Jav2014}}.
+\end{equation}
+更精确地，若定义
+\begin{equation}
+ \Gamma(P):=-\frac{(m\overline P-\overline\omega)^2}{d_K}\ge0,
+\end{equation}
+则有完全确定的恒等式
+\begin{equation}\label{eq:point-gap}
+ \boxed{k_g h_\omega(P)=e(C)+\Gamma(P).}
+\end{equation}
+因此“存在一个足够小的点”不是 Hodge 指数本身的结论。
+若只知道 $h_\omega(P)\le e(C)/k_g+R$，代入不能吸收 $e(C)$；
+采用含 $e(C)$ 的点高上界进行吸收时，其系数必须严格低于 $1/k_g$。
+仅重命名或控制 $\Gamma(P)$ 本身，不能替代独立的点高上界。
+这不否定小点法，只排除把“存在点”与“存在足够便宜的点”混同。
+
+\subsection{从高阶 jet 改成满秩多点评价}
+
+上一版在非 Weierstrass 点使用
+\[
+ f_*\omega\longrightarrow f_*(\omega/\omega(-gP)),\qquad
+ \lambda\longrightarrow(P^*\omega)^{\otimes q_g},\quad q_g=\frac{g(g+1)}2.
+\]
+此构造是标准 Wronskian 比较的代数形式，参见 \cite[\S5]{deJong2005}。
+本稿不否定它，而改用 $g$ 个点的\emph{零阶评价}，
+把目标的余切幂次总数从 $q_g$ 改为 $g$。
+这降低的是局部导数负担，不是未经证明地宣布所有算术代价都降低同一比例。
+
+\section{一个实际的整系数比较映射}
+
+以下允许在同一个有限扩域 $L/K$ 上工作，记 $d=[L:\Q]$。
+令 $f:\Y\to\Spec\OL$ 为正则半稳定模型，不要求相对极小。
+$V=f_*\omega_{\Y/\OL}$ 是秩 $g$ 的有限射影模；
+其 Hodge 行列式在允许的正则模型之间按通常的典范比较给出同一个稳定 Faltings height。
+这些是本节的标准几何输入。
+本节的点高写作 $h_\omega(P)=d^{-1}\whdeg P^*\overline\omega_{\Y/\OL}$，
+始终使用当前模型 $\Y$ 的余切线；它不与相对极小模型的点高混同。
+后面的 $e(C)$ 则仍指相对极小半稳定模型上的稳定自交数。
+
+选取 $g$ 个截面 $P_1,\ldots,P_g$，其一般纤维点互异，且满足
+\begin{equation}\label{eq:independent-points}
+ H^0(C_L,\omega_{C_L}(-P_1-\cdots-P_g))=0.
+\end{equation}
+每个截面穿过相对光滑轨迹。定义
+\begin{equation}\label{eq:evaluation}
+ \ev_{\mathbf P}:V\longrightarrow\bigoplus_{j=1}^g P_j^*\omega,
+ \qquad \eta\longmapsto(\eta(P_1),\ldots,\eta(P_g)).
+\end{equation}
+这是 $\OL$-线性映射；两侧秩相同，且由 \eqref{eq:independent-points} 在一般纤维可逆。
+故它是单射，余核是有限挠模。取行列式得到非零整系数映射
+\begin{equation}\label{eq:det-eval}
+ \Phi_{\mathbf P}:\lambda=\det V\longrightarrow
+                 A_{\mathbf P}:=\bigotimes_{j=1}^g P_j^*\omega.
+\end{equation}
+即使截面在某些有限处相交，\eqref{eq:evaluation} 仍然是合法的直接和评价；
+只要求一般纤维满秩，有限处退化保留在余核中。
+
+\begin{lemma}[如何保证有一组满秩评价点 \derivedtag]\label{lem:rank}
+给定 $2g-1$ 个互异的几何点，向所有这些点的评价映射必为单射，
+并可从中选出 $g$ 个点满足 \eqref{eq:independent-points}。
+特别地，若有限可分映射 $\pi:C\to\PP^1$ 有一个无分歧纤维包含
+$n>2g-2$ 个互异点，则从该纤维就能选出所需的 $g$ 个点。
+\end{lemma}
+\begin{proof}
+非零正则微分的零除子次数为 $2g-2$，不能同时消失在 $2g-1$ 个互异点。
+因此完整评价矩阵秩为 $g$，其中有一个非零的 $g\times g$ 子式。
+在有限扩域中使所选点有理即可。
+\end{proof}
+
+\subsection{有限余核与标量问题}
+
+设
+\begin{equation}\label{eq:index}
+ I(\mathbf P):=\frac1d\log\#\coker(\ev_{\mathbf P})\ge0.
+\end{equation}
+局部 Smith 标准形给出
+$\log\#\coker(\Phi_{\mathbf P})=\log\#\coker(\ev_{\mathbf P})$。
+令 $\ell_\infty(\Phi)=d^{-1}\sum_\sigma\log\|\Phi_\sigma\|$。
+算术度公式准确地写为
+\begin{equation}\label{eq:degree-eval}
+ \boxed{h_F(C)=\sum_{j=1}^g h_\omega(P_j)
+                     +\ell_\infty(\Phi_{\mathbf P})-I(\mathbf P).}
+\end{equation}
+这里有限退化以\emph{负号}出现；丢掉它是合法的弱化，但不是最精确的估计。
+
+更一般地，对两个 Hermitian 线之间的非零有理映射 $\Psi:A_L\to B_L$，
+\[
+ \frac{\whdeg\bar B-\whdeg\bar A}{d}
+ =\frac1d\sum_v\ord_v(\Psi)\log Nv-\ell_\infty(\Psi).
+\]
+乘以 $c\in L^\times$ 时两项同时增加
+$d^{-1}\log|N_{L/\Q}c|$，由乘积公式抵消。
+数值比较不要求先把标量选成典范；但也不能任意缩小无穷处范数而忘掉有限处分母。
+\eqref{eq:det-eval} 已经给出一个实际整系数比较，不涉及这类任意缩放。
+
+\section{局部解析估计与主比较定理}
+
+\subsection{评价泛函的范数}
+
+\begin{lemma}[圆盘上的 $L^2$ 评价界 \derivedtag]\label{lem:L2}
+设紧 Riemann 曲面上某点 $P$ 有局部坐标 $z$，其像包含
+$D(0,r)$，且该圆盘在曲面上是单值坐标域。
+若 $\eta=f(z)\,dz$，则
+\begin{equation}\label{eq:point-L2}
+ |f(0)|\le\frac{\|\eta\|_{L^2(C)}}{\sqrt\pi\,r}.
+\end{equation}
+若 $\eta_1,\ldots,\eta_g$ 是正交规范基，$\eta_i=f_i(z)dz$，则
+\begin{equation}\label{eq:row-norm}
+ \sum_{i=1}^g|f_i(0)|^2\le\frac1{\pi r^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+全纯函数的圆盘平均值不等式给出
+$\pi r^2|f(0)|^2\le\int_{|z|<r}|f(z)|^2dxdy\le\|\eta\|_{L^2(C)}^2$。
+在开圆盘情形先用 $r'<r$，再令 $r'\uparrow r$。
+对任意 $\sum_i|a_i|^2=1$，将此不等式应用于 $\sum_i a_i\eta_i$，
+取上确界便得 \eqref{eq:row-norm}。
+注意这比对每个 $f_i$ 分别估计后求和少一个不必要的因子 $g$。
+\end{proof}
+
+对每个复嵌入 $\sigma$ 和每个 $P_j$，取坐标圆盘 $(z_{j,\sigma},r_{j,\sigma})$。
+Hadamard 不等式和 \eqref{eq:row-norm} 给出
+\begin{equation}\label{eq:det-norm}
+ \log\|\Phi_{\mathbf P,\sigma}\|
+ \le-\frac g2\log\pi
+       +\sum_{j=1}^g\log\frac{\|dz_{j,\sigma}(P_j)\|_{\Ar}}{r_{j,\sigma}}.
+\end{equation}
+不同点的圆盘\emph{不需要彼此不交}；上式对每行评价泛函分别成立。
+评价点组必须是一个全局选定的点组，不能在不同嵌入处偷偷换成不同的最优子式。
+
+\subsection{用有限覆盖给出坐标，并消去余切度量}
+
+取有限可分映射 $\pi:C_L\to\PP^1_L$，要求在所选 $P_j$ 处有限且无分歧。
+写 $t_j=\pi(P_j)$，令
+\[
+ a_j=P_j^*(d\pi)\in(P_j^*\omega)_L\setminus\{0\},\qquad
+ z_{j,\sigma}=\pi_\sigma-\sigma(t_j).
+\]
+选取每个 $z_{j,\sigma}$ 的单叶圆盘半径 $r_{j,\sigma}>0$，并定义
+\begin{align}
+ D_j&=\frac1d\sum_{v<\infty}\ord_v(a_j)\log Nv,\label{eq:Dj}\\
+ R_\infty&=\frac1d\sum_{\sigma,j}\log r_{j,\sigma}^{-1},\\
+ \Ecal(\pi,\mathbf P,\mathbf r)&=\sum_{j=1}^gD_j-I(\mathbf P)+R_\infty.
+ \label{eq:cost}
+\end{align}
+$D_j$ 允许是带符号的有理截面次数；$I(\mathbf P)$ 是非负的真实评价余核长度。
+$\Ecal$ 不是通过 BMY 定义的新不变量，而是一个具体所选见证的可计算代价。
+
+\begin{theorem}[多点评价的度量消去 \derivedtag]\label{thm:comparison}
+在上述假设下，
+\begin{equation}\label{eq:hF-cost}
+ \boxed{h_F(C)\le\Ecal(\pi,\mathbf P,\mathbf r)-\frac g2\log\pi.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+有理余切向量的算术度定义给出
+\[
+ h_\omega(P_j)=D_j-\frac1d\sum_\sigma\log\|a_{j,\sigma}\|_{\Ar}.
+\]
+把这个等式和 \eqref{eq:det-norm} 代入 \eqref{eq:degree-eval}。
+因为 $dz_{j,\sigma}(P_j)=a_{j,\sigma}$，所有点上的 Arakelov 余切范数恰好抵消，
+剩下 \eqref{eq:hF-cost}。
+\end{proof}
+
+\begin{remark}[这一步真正少要求了什么]
+证明不要求分别给出 $g$ 个点的 Arakelov height 上界，也不要求分别控制 Green 函数的所有项。
+$\Ecal$ 的有限项、余核项和无穷处半径必须作为一个组合处理。
+将 $\pi$ 统一缩放为 $c\pi$ 时，$\sum D_j$ 的改变与 $R_\infty$ 的改变由乘积公式抵消；
+这不是可以通过缩放坐标人为降低的代价。
+\end{remark}
+
+\section{现在直接输出 BMY 方向的不等式}
+
+\begin{theorem}[带实际见证代价的自交上界 \derivedtag]\label{thm:BMY-cost}
+取稳定不变量及第 1 节的规范。对任意满足第 3--4 节条件的见证，
+\begin{equation}\label{eq:BMY-cost}
+ \boxed{
+ e(C)\le12\Ecal(\pi,\mathbf P,\mathbf r)
+          -\Delta_{\fin}(C)-\delta_F(C)+c_g,\quad
+ c_g=4g\log2-2g\log\pi.
+ }
+\end{equation}
+\end{theorem}
+\begin{proof}
+把 \eqref{eq:hF-cost} 代入 \eqref{eq:noether}：
+\[
+ e\le12\Ecal-6g\log\pi-\Delta_{\fin}-\delta_F+4g\log(2\pi).
+\]
+合并常数即可。
+\end{proof}
+
+\begin{warning}
+\eqref{eq:BMY-cost} 是一个已写出证明的\emph{比较估计}，不是一般 BMY 目标
+\eqref{eq:BMY-target} 的完成。区别在于右侧还有实际见证代价 $\Ecal$。
+不过，$\Ecal$ 已由 \eqref{eq:cost} 具体定义，下一步不再需要先创造一个满足多种公理的上同调维数。
+\end{warning}
+
+\subsection{一个可完成的端点：Belyi 覆盖的显式上界}
+
+下面不只重述“若见证很便宜则结论成立”，而实际给出一组可控制的见证。
+
+\begin{lemma}[Belyi 的单纤维满秩性 \derivedtag]\label{lem:belyi-rank}
+若 $\pi:C_{\overline\Q}\to\PP^1_{\overline\Q}$ 是次数 $n$、
+只在 $0,1,\infty$ 上可能分歧的覆盖，则 $n\ge2g+1$。
+所以 $\pi^{-1}(1/2)$ 的 $n$ 个互异点中包含一组满秩的 $g$ 点评价。
+\end{lemma}
+\begin{proof}
+令 $r=\#\pi^{-1}\{0,1,\infty\}\ge3$。特征零下
+Riemann--Hurwitz 给出
+$2g-2=-2n+(3n-r)=n-r$，故 $n=2g-2+r\ge2g+1$。
+$1/2$ 是无分歧值，应用引理 \ref{lem:rank}。
+\end{proof}
+
+\begin{proposition}[Belyi 计算所用的有限处输入 \inputtag]\label{prop:finite-input}
+在适当的共同数域上，取 $\PP^1$ 在 $L(C)$ 中的正规化及其正则半稳定解消 $\Y$。
+对 $a\in\Q$、$0<a\le2/3$，以及位于 $a$ 上方的截面 $P$，令
+$K_{\Y}=\Div(d\pi)$。Javanpeykar 的证明给出
+\begin{equation}\label{eq:finite-input}
+ \frac{(P,K_{\Y})_{\fin}}{[L:\Q]}
+ \le3h_{\rm naive}(a)n^2+2n^3.
+\end{equation}
+\end{proposition}
+所引用的是 \cite[Theorem 4.5.1 的证明，第 121 页]{Jav2014} 中\emph{有限处}的最终粗估计，
+而不是其包含 Green 函数的完整点高上界。
+其模型存在性输入在该文 Theorem 4.3.2；允许进一步取一个共同数域，使有限点集都成为截面。
+我们沿用该输入的野分歧及模型修正，不把它们删掉或声称来自当前 Lean 仓库。
+这条输入也不是关于任意覆盖的 conductor-only 估计。
+
+\begin{corollary}[由多点评价得到的覆盖复杂度界 \derivedtag]\label{cor:belyi}
+若 $C/\overline\Q$ 亏格为 $g\ge2$，且存在次数 $n$ 的 Belyi 映射，则
+\begin{align}
+ h_F(C)&\le2gn^3+3gn^2\log2+g\log2-\frac g2\log\pi,
+ \label{eq:belyi-h}\displaybreak[1]\\
+ e(C)+\Delta_{\fin}(C)+\delta_F(C)
+ &\le24gn^3+36gn^2\log2+16g\log2-2g\log\pi.
+ \label{eq:belyi-e}
+\end{align}
+特别地，丢掉非正的 $-\Delta_{\fin}$ 并以 $\delta_{\abs}$ 控制 $-\delta_F$，得到
+\begin{equation}\label{eq:belyi-e-coarse}
+ e(C)\le24gn^3+36gn^2\log2+16g\log2-2g\log\pi+\delta_{\abs}(C).
+\end{equation}
+\end{corollary}
+\begin{proof}
+在 $\pi^{-1}(1/2)$ 中选取引理 \ref{lem:belyi-rank} 的满秩 $g$ 点。
+对每个复嵌入，圆盘 $|t-1/2|<1/2$ 不含 $0,1,\infty$；
+其逆像是单叶坐标圆盘的并。因此每一点可取 $r=1/2$。
+圆盘边界经过 $0,1$ 不成问题，使用开圆盘并取半径极限即可。
+由 \eqref{eq:finite-input}，每个 $D_j\le3n^2\log2+2n^3$。
+又 $I(\mathbf P)\ge0$，所以
+\[
+ \Ecal\le g(3n^2\log2+2n^3+\log2).
+\]
+应用定理 \ref{thm:comparison} 和 \ref{thm:BMY-cost}。
+\end{proof}
+
+\begin{remark}[文献关系与可信度边界]
+\eqref{eq:belyi-h}--\eqref{eq:belyi-e} 是本稿把已发表的有限处输入与多点评价估计组合后的纸面推论，
+不是把这些公式误称为 Javanpeykar 原文的定理。
+原文 Theorem 1.1.1 给出另一组 $n^5$ 型 Arakelov 界，同时处理多种不变量。
+本稿不宣称最优或首创；其新增组合应独立审查，尤其是共同模型上的整系数评价、
+稳定 Hodge 格与数值 Noether 规范的对接。
+\emph{即使这些覆盖复杂度界成立，也不等于一般 BMY：$n$ 仍是辅助覆盖的复杂度，
+尚未由 \eqref{eq:BMY-target} 的预算控制。}
+\end{remark}
+
+\section{一般 BMY 还需要什么：一个严格次临界见证估计}
+
+\begin{theorem}[BMY 的可吸收判据 \derivedtag]\label{thm:absorb}
+固定 $g$。假设对每条所研究的曲线，都存在一个第 3--4 节的合法见证，使
+\begin{equation}\label{eq:witness-target}
+ \Ecal\le\beta_g e(C)+a_g\Delta_{\fin}(C)
+                 +b_g\delta_{\abs}(C)+c_g' d(K)+d_g',
+ \qquad \beta_g<\frac1{12},
+\end{equation}
+其中 $a_g,b_g,c_g',d_g'\ge0$ 只依赖 $g$。
+则 \eqref{eq:BMY-target} 成立，可取
+\begin{align}
+ A_g&=\frac{\max\{12a_g-1,0\}}{1-12\beta_g},&
+ B_g&=\frac{12b_g+1}{1-12\beta_g},\\
+ C_g&=\frac{12c_g'}{1-12\beta_g},&
+ D_g&=\frac{12d_g'+4g\log2-2g\log\pi}{1-12\beta_g}.
+ \label{eq:coefficients}
+\end{align}
+\end{theorem}
+\begin{proof}
+将 \eqref{eq:witness-target} 代入 \eqref{eq:BMY-cost}，移项得
+\[
+ (1-12\beta_g)e
+ \le(12a_g-1)\Delta_{\fin}+12b_g\delta_{\abs}-\delta_F
+       +12c_g'd(K)+12d_g'+c_g.
+\]
+使用 $-\delta_F\le\delta_{\abs}$、$\Delta_{\fin}\ge0$，再除以正数
+$1-12\beta_g$。
+\end{proof}
+
+\begin{problem}[本轮留下的确切算术问题 \opentag]\label{prob:remaining}
+在一般曲线上，构造\emph{至少一组}合法的有限覆盖、多点评价点及圆盘，
+证明 \eqref{eq:witness-target} 或一个更直接的、无需自交项的预算上界。
+不要求所有见证都便宜，也不要求所选见证唯一或典范。
+\end{problem}
+
+式 \eqref{eq:witness-target} 尚未证明。其右侧的严格阈值 $1/12$
+来自已经固定的数值 Noether 系数，不是可以在失败后调节的约定。
+若只能得到 $\beta_g=1/12$，移项后的 $e(C)$ 系数为零，不能据此宣称得到 BMY。
+另一方面，不必先证明完整 Belyi 次数由预算控制；直接估计最有利的
+$\Ecal$ 比控制所有覆盖或最小 Belyi 次数更灵活。
+
+\subsection{扩域不能隐藏数域判别式费用}
+
+$e,h_F,\Delta_{\fin},\delta_F$ 在相应半稳定基变换后采用稳定、按次数归一化的值。
+但数域判别式不同：对 $L/K$，
+\begin{equation}\label{eq:disc-extension}
+ \frac{\log|D_L|}{[L:\Q]}
+ =d(K)+\frac{\log N_{K/\Q}\mathfrak D_{L/K}}{[L:\Q]}.
+\end{equation}
+所以用扩域取得评价点是允许的，但若证明 \eqref{eq:witness-target} 时出现 $d(L)$，
+必须把 \eqref{eq:disc-extension} 的新增项估回原预算。
+不能把含任意辅助数域判别式的结果叫作关于原始 $C/K$ 的统一 BMY。
+覆盖复杂度推论之所以不产生此问题，是其有限处输入已按共同数域次数归一化，
+并没有用一个未控制的 $d(L)$ 代替它。
+
+\section{亏格二、三的实际回归计算}
+
+\subsection{同一张 Vandermonde 矩阵，而非 genus-two 专属证书}
+
+在特征零超椭圆曲线
+$y^2=F(x)$，$\deg F\in\{2g+1,2g+2\}$ 上，取
+\[
+ \eta_i=x^{i-1}\frac{dx}{y},\qquad 1\le i\le g.
+\]
+若所选 $P_j=(x_j,y_j)$ 的 $x_j$ 两两不同且 $y_j\ne0$，则
+\begin{equation}\label{eq:vandermonde}
+ \boxed{
+ \Phi_{\mathbf P}(\eta_1\wedge\cdots\wedge\eta_g)
+ =\frac{\prod_{i<j}(x_j-x_i)}{\prod_j y_j}
+       \bigotimes_{j=1}^g dx(P_j).
+ }
+\end{equation}
+这是直接的 Vandermonde 行列式计算。
+在 $g=3$ 的光滑超椭圆曲线上该表达式也非零，
+因此这个\emph{所选多点评价}不具有“所有超椭圆曲线上都退化”的结构缺陷。
+并非所有点组都可用；引理 \ref{lem:rank} 提供所需的存在性。
+
+亏格二和三的主比较分别为
+\begin{align}
+ g=2:\quad e&\le12\Ecal-\Delta_{\fin}-\delta_F
+                      +8\log2-4\log\pi,\\
+ g=3:\quad e&\le12\Ecal-\Delta_{\fin}-\delta_F
+                      +12\log2-6\log\pi.
+\end{align}
+相应的 Belyi 覆盖复杂度推论为
+\begin{align}
+ g=2:\quad e+\Delta_{\fin}+\delta_F
+ &\le48n^3+72n^2\log2+32\log2-4\log\pi,\\
+ g=3:\quad e+\Delta_{\fin}+\delta_F
+ &\le72n^3+108n^2\log2+48\log2-6\log\pi.
+\end{align}
+这些显式系数是同一推导的实例，不靠 Petri 行列式、隐去内部除子或把亏格二的特殊定理移植到亏格三。
+
+\subsection{有限余核真正消掉什么}
+
+在一个使 $\eta_i$ 成为整基的有限地方，若使用 $x$ 作为覆盖坐标，
+\eqref{eq:vandermonde} 给出
+\begin{equation}\label{eq:local-cancel}
+ \sum_j\ord_v(dx(P_j))-\ord_v(\Phi_{\mathbf P})
+ =\sum_j\ord_v(y_j)-\sum_{i<j}\ord_v(x_j-x_i).
+\end{equation}
+这是局部、选定整基条件下的公式；在任意坏地方不能忘掉 Hodge 格的额外基变换。
+它说明评价余核不是装饰项：若各点在有限处接近，Vandermonde 的消失次数会以有利符号出现。
+将所有余核一开始就丢掉，会失去这类实际抵消。
+
+\subsection{为什么“良约化”仍不等于“任意见证便宜”}
+
+在奇剩余特征的良约化超椭圆曲线上，取一个简单分支点。
+局部有 $x-x_0\sim y^2$。沿截面令 $y=\varpi^N$，则
+$dx=(2y/F'(x))dy$ 给出 $\ord_v(dx(P))=N$，尽管曲线本身的局部坏约化贡献为零。
+若其余评价点与此点及彼此的 $x$ 坐标模 $v$ 不同，
+\eqref{eq:local-cancel} 仍留下此 $N$ 型费用。
+
+这个计算只证明\emph{并非每个任意选取的见证都由曲线 conductor 逐地方控制}，
+不是一般 BMY 的反例，更不是廉价见证不存在的证明。
+它表明问题 \ref{prob:remaining} 确实需要选择合适点组，
+以及在全局算术中核算有限接近与无穷处圆盘费用。
+
+\section{本轮结论与下一项可检验任务}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}Y@{}}
+\toprule
+\textbf{层次} & \textbf{本轮实际达到的内容}\\
+\midrule
+标准数学输入 & 数值 Noether、稳定 Hodge 格、有限覆盖模型及已发表的有限处微分估计。\\[3pt]
+本文纸面推导 & 多点评价整系数行列式；$L^2$ 评价范数；度量消去；\eqref{eq:BMY-cost}；
+单一 Belyi 纤维的满秩选择；\eqref{eq:belyi-h}--\eqref{eq:belyi-e}。\\[3pt]
+尚未完成 & 一般曲线上满足指定坏约化预算的见证选择，尤其 \eqref{eq:witness-target}；
+约化支持或 conductor 的更强版本；本稿新增组合的独立审查与 Lean 形式化。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+下一项数学任务不应是再搭一个全能框架。
+应在一个固定、明确的非平凡曲线族中，\emph{完整计算}
+\[
+ \sum_j D_j-I(\mathbf P)+R_\infty,
+\]
+再对照同一曲线的 $\Delta_{\fin},\delta_F,d(K)$。
+计算必须同时保留评价余核、分支接近、模型修正和辅助扩域；
+只计算分歧次数或只画无穷处范数，不能判定 BMY 预算。
+若所得上界仍含 $e(C)$，应明确给出其系数，而不是只说“可吸收”。
+
+需要避免两种相反误读。第一，现有的数值比较不是一般 BMY 证明；
+“将 $\Ecal$ 叫作坏约化预算”不会使它自动受控。
+第二，尚缺预算估计也不表示必须回到通用算术维数理论。
+本稿已把比较本身、点组的非退化性和局部解析范数写成可逐步核验的证明，
+并在 Belyi 复杂度端点完成了一次实际的量化闭合。
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\textbf{聚焦后的 BMY 路线：}
+一个全局满秩评价点组 $\longrightarrow$ 整系数行列式及其有限余核
+$\longrightarrow$ 局部 $L^2$ 范数界
+$\longrightarrow$ 直接自交上界。
+\emph{剩余问题是这一个实际见证的算术成本，而不是先创造一个普适维数对象。}
+}}
+\end{center}
+
+\appendix
+\section{核验记录及单点版本的对照}
+
+随稿的 \texttt{check\_algebra.py} 检查了 Hodge 指数展开、Noether 常数合并、
+Belyi 推论系数、$g=2,3,4$ 的 Vandermonde 恒等式及吸收代数。
+这些只是符号恒等式核验，不是对数值 Noether、有限覆盖模型、解析估计或一般 BMY 的计算机证明。
+
+对照上一版的单点 jet，利用引理 \ref{lem:L2} 的同一思路，
+第 $j$ 个 Taylor 系数泛函的范数为至多 $\sqrt{j/\pi}\,r^{-j}$。
+故规范化 jet 行列式满足
+\[
+ \log\|\Phi_P\|
+ \le q_g\log\frac{\|dz(P)\|_{\Ar}}r
+     +\frac12\log(g!)-\frac g2\log\pi.
+\]
+此前逐项估计引入的 $\frac g2\log g$ 是可去掉的冗余。
+但就本轮 BMY 任务而言，多点评价还进一步将高阶 jet 变成了普通评价，
+并在 Belyi 情形避免了另找非 Weierstrass 点。
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Parshin1990}
+A.~N. Parshin,
+\emph{On the application of ramified coverings in the theory of Diophantine equations},
+Math. USSR-Sbornik \textbf{66} (1990), 249--264.
+本稿核对 \S1 的算术表述及 \S2 的几何方法；不把原文的算术猜想当作已证输入。
+\url{https://www.mathnet.ru/eng/sm1608}.
+
+\bibitem{Jav2014}
+A. Javanpeykar, appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--140.
+使用 Theorem 2.4.1、Lemma 2.4.7、Theorem 4.3.2 和 Theorem 4.5.1 证明中的有限处估计；
+不把本文组合推论误标为原文定理。
+\url{https://doi.org/10.2140/ant.2014.8.89}.
+
+\bibitem{deJong2005}
+R. de Jong,
+\emph{Arakelov invariants of Riemann surfaces},
+Documenta Mathematica \textbf{10} (2005), 311--329.
+参见 Hodge 内积、Arakelov 度量、Wronskian 及 \S5 的算术评价比较。
+\url{https://doi.org/10.4171/DM/190}.
+
+\bibitem{Faltings1984}
+G. Faltings,
+\emph{Calculus on arithmetic surfaces},
+Annals of Mathematics \textbf{119} (1984), 387--424.
+Hodge 指数与数值算术曲面背景；本稿具体常数同时通过 \cite{Jav2014} 的所引命题核对。
+\url{https://doi.org/10.2307/2007043}.
+
+\bibitem{ProjectV85}
+Arithmetic cohomology project,
+\emph{A Streamlined Synthesis and a Direct Attack on the Fourth Obstruction},
+iteration 85, 31 July 2026,
+\texttt{arithmetic\_cohomology\_merged\_fourth\_obstruction\_v85.tex}.
+只沿用其数值规范和完整判别式、conductor、约化支持的区分；
+该历史工作稿不是本稿新增定理的外部证明，也不作为当前 Lean 完成状态的凭据。
+\end{thebibliography}
+
+\end{document}
