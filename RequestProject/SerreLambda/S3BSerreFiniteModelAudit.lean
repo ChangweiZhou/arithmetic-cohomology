@@ -1,0 +1,42 @@
+import RequestProject.SerreLambda.S3BSerreFiniteModel
+import RequestProject.SerreLambda.S3BSerreGeneratorNormalization
+import RequestProject.SerreLambda.TwoTermCochainExtraction
+
+/-! Audit of the concrete geometric roof and its actual finite-model Serre
+comparison. This does not certify codifferent transport, canonical integral
+determinant transport, or full S6. -/
+
+open ArithCoh.SerreLambda
+
+#check arithmeticS3BSerreCechTruncationι_quasiIso
+#check arithmeticS3BSerreCechTruncationToSingle_quasiIso
+#check s3bSerreDualTotalIso
+#check serreCechSingleIso
+#check arithmeticS3BSerreFiniteComparison
+#check arithmeticS3BSerreFiniteComparison_quasiIso
+#check s3bSerreFiniteComparison_lift_independent
+
+#print axioms serreCechTotal_d_projection
+#print axioms serreCechTotalMap_projection
+#print axioms serreFiniteCech_acyclic
+#print axioms s3bSerreTruncationι_affine_quasiIso
+#print axioms s3bSerreTruncationToSingle_affine_quasiIso
+#print axioms s3bSerreTruncationι_stdInter_quasiIso
+#print axioms s3bSerreTruncationToSingle_stdInter_quasiIso
+#print axioms arithmeticS3BSerreCechTruncationι_quasiIso
+#print axioms arithmeticS3BSerreCechTruncationToSingle_quasiIso
+#print axioms serreCechSingleIso
+#print axioms serreCechSingleIso_hom_f
+#print axioms s3bSerreDualTotalIso
+#print axioms s3bSerreDualTotalIso_normalization
+#print axioms s3bSerreDualTotalIso_exterior_reversal
+#print axioms s3bSerreDualTotalIso_original_coefficient
+#print axioms s3bSerreCycleMap_column_generator
+#print axioms serreTranslatedFiniteModel_isKProjective
+#print axioms s3bSerreFiniteLift_exists
+#print axioms s3bSerreFiniteComparison
+#print axioms s3bSerreFiniteComparison_quasiIso
+#print axioms s3bSerreFiniteComparison_lift_independent
+#print axioms arithmeticS3BSerreFiniteComparison
+#print axioms arithmeticS3BSerreFiniteComparison_quasiIso
+#print axioms twoTermHomOfCochainMap_isQuasiIso

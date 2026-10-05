@@ -1,0 +1,606 @@
+{
+  "schema": "S6_FINITE_MODEL_SERRE_ACCEPTED_v1",
+  "generated_utc": "2026-10-05T01:41:26.359024+00:00",
+  "status": "actual finite-model comparison checked and audited; full S6 open",
+  "expected_parent": "b2bf2ef0cf9713f88bcd861da59aa004baee89a3",
+  "branch": "iteration-10-sparkie-s6-serre-lambda",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "modules": [
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreFiniteModelAudit.lean",
+      "source_sha256": "541071fbe75a42dd3228b6365e576179f2072dbbe23a4b40e3c28cac609cdd6c",
+      "receipt": "verification/focused-runs/S3BSerreFiniteModelAudit-20261005T013434.json",
+      "completed_at_utc": "2026-10-05T01:36:15.217329+00:00",
+      "artifact_count": 2,
+      "input_count": 426,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteModelAudit.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/TwoTermCochainExtraction.lean",
+      "source_sha256": "fbd4aae7ceae336cdfecf73f78637c5bab814c18a0509d447be378f9c7c5ade4",
+      "receipt": "verification/focused-runs/TwoTermCochainExtraction-20261005T012601.json",
+      "completed_at_utc": "2026-10-05T01:26:11.806016+00:00",
+      "artifact_count": 5,
+      "input_count": 112,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/TwoTermCochainExtraction.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreGeneratorNormalization.lean",
+      "source_sha256": "dda172b0be48487c105139ab3214ef911c780bcd56149dbb9876837f5497122c",
+      "receipt": "verification/focused-runs/S3BSerreGeneratorNormalization-20261005T012330.json",
+      "completed_at_utc": "2026-10-05T01:23:50.809264+00:00",
+      "artifact_count": 5,
+      "input_count": 348,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreGeneratorNormalization.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreFiniteModel.lean",
+      "source_sha256": "bf1e0da48ef56a298000c87996d48354a24dc3c6adfc22b2ed28bb0a26f4be80",
+      "receipt": "verification/focused-runs/S3BSerreFiniteModel-20261005T013257.json",
+      "completed_at_utc": "2026-10-05T01:33:27.491354+00:00",
+      "artifact_count": 5,
+      "input_count": 423,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteModel.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreDualTotalComparison.lean",
+      "source_sha256": "46a66b1dab4df9bb9ef58ac7a3550210ae7065ffaea0185c9db259c5aa70d62b",
+      "receipt": "verification/focused-runs/S3BSerreDualTotalComparison-20261005T011909.json",
+      "completed_at_utc": "2026-10-05T01:21:20.033573+00:00",
+      "artifact_count": 5,
+      "input_count": 202,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreDualTotalComparison.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreCechDifferential.lean",
+      "source_sha256": "9e7066e68d180c806a3b2b5490378049738cc0e9f14d83ac9ef767911e680c6d",
+      "receipt": "verification/focused-runs/S3BSerreCechDifferential-20261005T010053.json",
+      "completed_at_utc": "2026-10-05T01:01:13.348530+00:00",
+      "artifact_count": 5,
+      "input_count": 147,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreCechDifferential.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreCechComponents.lean",
+      "source_sha256": "8954444f98ad6c95b06ab9b863313ba045185c00e5c86d1c436fed57ad43c06a",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreCechComponents.json",
+      "completed_at_utc": "2026-10-04T19:39:34.409604+00:00",
+      "artifact_count": 5,
+      "input_count": 146,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreCechComponents.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreCechTotal.lean",
+      "source_sha256": "89ed7e4c9533982fe868fa5362b617a2280ea88c32034be226ebc85a1796dbe7",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreCechTotal.json",
+      "completed_at_utc": "2026-10-04T19:17:30.307756+00:00",
+      "artifact_count": 5,
+      "input_count": 145,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreCechTotal.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreLaurentColumns.lean",
+      "source_sha256": "98d63274b87b40f0a6489acd12006872a9303040ec3de0cb67360971bb14f1d4",
+      "receipt": "verification/focused-runs/S3BSerreLaurentColumns-20261005T010152.json",
+      "completed_at_utc": "2026-10-05T01:02:32.679934+00:00",
+      "artifact_count": 5,
+      "input_count": 198,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreLaurentColumns.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreCechSingle.lean",
+      "source_sha256": "a660c4036eb8a5cf2e896c4218a736ffff400df8237b88fdbc2c9b779bb8368e",
+      "receipt": "verification/focused-runs/S3BSerreCechSingle-20261005T011058.json",
+      "completed_at_utc": "2026-10-05T01:11:08.870669+00:00",
+      "artifact_count": 5,
+      "input_count": 147,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreCechSingle.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreCechQuasiIso.lean",
+      "source_sha256": "70775307cc85f2d85624559ae5ee43d8c808b9ff2fe59f4026d8acc2e7ae0de5",
+      "receipt": "verification/focused-runs/S3BSerreCechQuasiIso-20261005T011824.json",
+      "completed_at_utc": "2026-10-05T01:18:54.199815+00:00",
+      "artifact_count": 5,
+      "input_count": 369,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreCechQuasiIso.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreTruncationAffine.lean",
+      "source_sha256": "ad024ad860b04fd988658e6ce58762a3d12d301ee717d7dfef954e5eb91377b7",
+      "receipt": "verification/focused-runs/S3BSerreTruncationAffine-20261005T010428.json",
+      "completed_at_utc": "2026-10-05T01:04:58.194480+00:00",
+      "artifact_count": 5,
+      "input_count": 360,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationAffine.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreAffineHomology.lean",
+      "source_sha256": "89fef120da9d1385eadd793a1bd194411d27bfe379f0df9b022102717d088902",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreAffineHomology.json",
+      "completed_at_utc": "2026-10-04T19:06:53.779286+00:00",
+      "artifact_count": 5,
+      "input_count": 355,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreAffineHomology.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreTruncation.lean",
+      "source_sha256": "ca0704bafe8f6b205a8956023ee2f44572e30b2c7f45eb5c55356cf48b9bfafc",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreTruncation.json",
+      "completed_at_utc": "2026-10-04T19:29:55.467987+00:00",
+      "artifact_count": 5,
+      "input_count": 356,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncation.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreTruncationCore.lean",
+      "source_sha256": "48b0973266a5d4db545b4cc28cd8b9a8b9543e3f7af365de485046185e22188e",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreTruncationCore.json",
+      "completed_at_utc": "2026-10-04T19:12:36.652088+00:00",
+      "artifact_count": 5,
+      "input_count": 4,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationCore.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreTruncationEvaluation.lean",
+      "source_sha256": "8c0ed4a1de36ff0f8a52926f57edfd3e045ad531ca8afa5f8d168ccf51a6078c",
+      "receipt": "verification/focused-runs/S3BSerreTruncationEvaluation-20261005T004934.json",
+      "completed_at_utc": "2026-10-05T00:49:44.411158+00:00",
+      "artifact_count": 5,
+      "input_count": 5,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationEvaluation.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean",
+      "source_sha256": "f12d6c21313e5d90585a38b0167d6352c7b9fe7efcb0df7fabde0005d39c66d0",
+      "receipt": "verification/focused-runs/receipts/RequestProject.SerreLambda.S3BSerreTruncationKernel.json",
+      "completed_at_utc": "2026-10-04T19:25:38.247287+00:00",
+      "artifact_count": 5,
+      "input_count": 5,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationKernel.json"
+    },
+    {
+      "source": "RequestProject/SerreLambda/S3BSerreFiniteFiltration.lean",
+      "source_sha256": "2a0d13b0181e47ba750bdaf2bdb8ff2d17e3aefcf9b956fc2e70c9704d9c7641",
+      "receipt": "verification/focused-runs/S3BSerreFiniteFiltration-20261005T010317.json",
+      "completed_at_utc": "2026-10-05T01:03:27.978401+00:00",
+      "artifact_count": 5,
+      "input_count": 5,
+      "published_receipt": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteFiltration.json"
+    }
+  ],
+  "closure_count": 24,
+  "closures": [
+    {
+      "name": "ArithCoh.SerreLambda.serreCechTotal_d_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.serreCechTotalMap_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.serreFiniteCech_acyclic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreTruncation\u03b9_affine_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreTruncationToSingle_affine_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreTruncation\u03b9_stdInter_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreTruncationToSingle_stdInter_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncation\u03b9_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncationToSingle_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.serreCechSingleIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.serreCechSingleIso_hom_f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreDualTotalIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreDualTotalIso_normalization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreDualTotalIso_exterior_reversal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreDualTotalIso_original_coefficient",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreCycleMap_column_generator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.serreTranslatedFiniteModel_isKProjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreFiniteLift_exists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreFiniteComparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreFiniteComparison_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.s3bSerreFiniteComparison_lift_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison_quasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.SerreLambda.twoTermHomOfCochainMap_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audit_log": "verification/serre-finite-model-20261005/S3BSerreFiniteModelAudit.log",
+  "report": "docs/S6_FINITE_MODEL_SERRE_2026-10-05.md",
+  "open": [
+    "actual codifferent trace square",
+    "canonical integral determinant transport",
+    "required model/geometric comparison coherence",
+    "combined full-S6 audit and publication"
+  ],
+  "files": [
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreFiniteModelAudit.lean",
+      "size": 1872,
+      "sha256": "541071fbe75a42dd3228b6365e576179f2072dbbe23a4b40e3c28cac609cdd6c",
+      "git_blob_sha1": "de151c426d89efa35c947dffe6c82e79730f3478"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteModelAudit.json",
+      "size": 57261,
+      "sha256": "05626262348c0d0b1db71928f16d95e64f20a2452db76f8e59f48db735ff2372",
+      "git_blob_sha1": "9eee9fbe253fe899ec9f455b4c3ffca274a57da1"
+    },
+    {
+      "path": "RequestProject/SerreLambda/TwoTermCochainExtraction.lean",
+      "size": 2483,
+      "sha256": "fbd4aae7ceae336cdfecf73f78637c5bab814c18a0509d447be378f9c7c5ade4",
+      "git_blob_sha1": "c792443422a6321756374e55f656e1bd3cae1bc5"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/TwoTermCochainExtraction.json",
+      "size": 16993,
+      "sha256": "cea26b3344892a658fea832c4e86facfe94c9502c1880dab431eb1de18ad258f",
+      "git_blob_sha1": "f73dbb6183568bf927311f8801fba6ddbca6ac26"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreGeneratorNormalization.lean",
+      "size": 6611,
+      "sha256": "dda172b0be48487c105139ab3214ef911c780bcd56149dbb9876837f5497122c",
+      "git_blob_sha1": "272211f27b32365357fe0723112ec9f19e692d33"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreGeneratorNormalization.json",
+      "size": 47939,
+      "sha256": "b67742c8334af9bfdb15dd812b6e76c03daca0a86a51d9a69f562a915af7db47",
+      "git_blob_sha1": "7af12445d9acc46ef9aaa73b867715963a424506"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreFiniteModel.lean",
+      "size": 13109,
+      "sha256": "bf1e0da48ef56a298000c87996d48354a24dc3c6adfc22b2ed28bb0a26f4be80",
+      "git_blob_sha1": "11b275e0a7e19613df49c8d0cb67ecacba9d4ad3"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteModel.json",
+      "size": 57243,
+      "sha256": "55cb48d4942a7da0a3d91af15f611b97eed8fc593aa804844f58cc74b481bdc2",
+      "git_blob_sha1": "304e97160dbc207e95e46708e254ad806874cbe0"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreDualTotalComparison.lean",
+      "size": 39001,
+      "sha256": "46a66b1dab4df9bb9ef58ac7a3550210ae7065ffaea0185c9db259c5aa70d62b",
+      "git_blob_sha1": "7057b83952899a1d734b5c5213c117351c865508"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreDualTotalComparison.json",
+      "size": 28611,
+      "sha256": "e6c73bcb45208eb022804a62c0d2e26d379941e301ed0f9a98be65f5ff092f17",
+      "git_blob_sha1": "be2d8e95da008dd52fa705be959738edf5b86d90"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreCechDifferential.lean",
+      "size": 20558,
+      "sha256": "9e7066e68d180c806a3b2b5490378049738cc0e9f14d83ac9ef767911e680c6d",
+      "git_blob_sha1": "cc6492dde821bd13c1341096be4f5bba8fb54609"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreCechDifferential.json",
+      "size": 21406,
+      "sha256": "2293becb1015700e8a8bed66e2d8494c4cbaf2ab533cfe9d31e8f1fc0cda48b6",
+      "git_blob_sha1": "a63286d7687417a304a91da80deb92a76b5950b2"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreCechComponents.lean",
+      "size": 9446,
+      "sha256": "8954444f98ad6c95b06ab9b863313ba045185c00e5c86d1c436fed57ad43c06a",
+      "git_blob_sha1": "77cba6963db734b29718f6236fcdea26724ed09a"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreCechComponents.json",
+      "size": 21219,
+      "sha256": "3d0080136ad4587f199c8ab77b3dc15ed346f640c31416fc64c2624fd95af97b",
+      "git_blob_sha1": "4a7f45b69d581c04873a33b5b7c52efa047bc398"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreCechTotal.lean",
+      "size": 4274,
+      "sha256": "89ed7e4c9533982fe868fa5362b617a2280ea88c32034be226ebc85a1796dbe7",
+      "git_blob_sha1": "19d6e60c57da136ef569289805e5d7b1fb542352"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreCechTotal.json",
+      "size": 21023,
+      "sha256": "d36eeda2a0cc60aad4da03e689ba8a6313ddc322186f90189cc6eb8e427e9f5c",
+      "git_blob_sha1": "68de254a3d33d74f4e1cc849adc1afa8e3ab49c6"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreLaurentColumns.lean",
+      "size": 10587,
+      "sha256": "98d63274b87b40f0a6489acd12006872a9303040ec3de0cb67360971bb14f1d4",
+      "git_blob_sha1": "c3b4df36afbabb5de3907e5d5a8bd56c468af173"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreLaurentColumns.json",
+      "size": 28032,
+      "sha256": "3f06e6934215021a9af83de21cdd064d339c4ba25337ab241128cb5e8fa90be0",
+      "git_blob_sha1": "6d1e2c52b119e5aaa1806623b24941a09582635e"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreCechSingle.lean",
+      "size": 12267,
+      "sha256": "a660c4036eb8a5cf2e896c4218a736ffff400df8237b88fdbc2c9b779bb8368e",
+      "git_blob_sha1": "ec5206666e1ba4fbc7c3418ca1093a7979c35c86"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreCechSingle.json",
+      "size": 21291,
+      "sha256": "a925603429a30da68c47bb72184d1d5730b6efaa143b01d6dc2789d7e7a4de45",
+      "git_blob_sha1": "82244d583b6f2c327a75e2a7dff9033458b55349"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreCechQuasiIso.lean",
+      "size": 28580,
+      "sha256": "70775307cc85f2d85624559ae5ee43d8c808b9ff2fe59f4026d8acc2e7ae0de5",
+      "git_blob_sha1": "76d8fcd4fdd42d7fe619bffaec097e50bcdc3009"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreCechQuasiIso.json",
+      "size": 50533,
+      "sha256": "8860852112ffba3d329ccf803044d03d9233a08eb39dea69cd8009a604404f41",
+      "git_blob_sha1": "da7e5d8d7bb984a0bbc1c88e6794557f3e13e781"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationAffine.lean",
+      "size": 24475,
+      "sha256": "ad024ad860b04fd988658e6ce58762a3d12d301ee717d7dfef954e5eb91377b7",
+      "git_blob_sha1": "b64f9a8f7ba9b567f31a3d99e0e573de771033a3"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationAffine.json",
+      "size": 49428,
+      "sha256": "53ecd01dfb4a9531b2f27ef5d53d476cd804d7535f568e72bbdebbb7b6a1a006",
+      "git_blob_sha1": "923d75760872cf277be227578e749a10cd632247"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreAffineHomology.lean",
+      "size": 18894,
+      "sha256": "89fef120da9d1385eadd793a1bd194411d27bfe379f0df9b022102717d088902",
+      "git_blob_sha1": "978b1c63b29d0133446265712a5879eb955077c8"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreAffineHomology.json",
+      "size": 48730,
+      "sha256": "d4e5989de8ab1ec0b21fc82ca3188c93f67bc75cdc73b5a7c083b692780600cb",
+      "git_blob_sha1": "e88c9dc81296500fa5737ba24cf2ecf3ab33bdb3"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreTruncation.lean",
+      "size": 7125,
+      "sha256": "ca0704bafe8f6b205a8956023ee2f44572e30b2c7f45eb5c55356cf48b9bfafc",
+      "git_blob_sha1": "d843fb2b148d4034ea02c2c3e59b60963ec77ab6"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncation.json",
+      "size": 48812,
+      "sha256": "65f554ed9b4a9aa3827f3693ce3c7d0469982d1e74a9a93706f84365af1f64fb",
+      "git_blob_sha1": "5c440f00ae647e35ce147a648308057b5e4938fc"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationCore.lean",
+      "size": 7710,
+      "sha256": "48b0973266a5d4db545b4cc28cd8b9a8b9543e3f7af365de485046185e22188e",
+      "git_blob_sha1": "d9dc7064219317ec92390aa7bcf2b71bd43db20b"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationCore.json",
+      "size": 3806,
+      "sha256": "cf5565e81832ef0db0b0c65342cbd6ecfca5fdabf7c100a011f83c8a4e2a17c4",
+      "git_blob_sha1": "3c6298e3bbe353c32f63c95dac395fafe795c2af"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationEvaluation.lean",
+      "size": 11015,
+      "sha256": "8c0ed4a1de36ff0f8a52926f57edfd3e045ad531ca8afa5f8d168ccf51a6078c",
+      "git_blob_sha1": "144a0233910a660947b4814e0765bb7bdbf8876e"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationEvaluation.json",
+      "size": 4008,
+      "sha256": "55d8b16409bc6b8bb9d3fb9a7d2969f9b23bfe21bfe4e96ee041e87890605d0a",
+      "git_blob_sha1": "6928b5b3b2d788874844227f46b947a5f923053b"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean",
+      "size": 6397,
+      "sha256": "f12d6c21313e5d90585a38b0167d6352c7b9fe7efcb0df7fabde0005d39c66d0",
+      "git_blob_sha1": "c860d080158c26f5bc4c973b4893c7576a689675"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreTruncationKernel.json",
+      "size": 3949,
+      "sha256": "71517ce2bbb44330ec477212cf50d4181befa317dfcd64a6e16bd23a8686fb0a",
+      "git_blob_sha1": "e6d002c39afcd4a7816f7cf923415f5951501876"
+    },
+    {
+      "path": "RequestProject/SerreLambda/S3BSerreFiniteFiltration.lean",
+      "size": 3528,
+      "sha256": "2a0d13b0181e47ba750bdaf2bdb8ff2d17e3aefcf9b956fc2e70c9704d9c7641",
+      "git_blob_sha1": "82d97e26a920e3d82ab8f8edcc464d432cd5f135"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/receipts/S3BSerreFiniteFiltration.json",
+      "size": 3963,
+      "sha256": "e057212442cfee7fe17e59f7808718b7d1932b3cf667e84d64889ecc0ae7d9db",
+      "git_blob_sha1": "65d5b8fac42ca488461688245c65ddbf091e8b32"
+    },
+    {
+      "path": "verification/serre-finite-model-20261005/S3BSerreFiniteModelAudit.log",
+      "size": 5829,
+      "sha256": "f396f0895d3663e1cd85ed3dc1452ad7b9da6aa2bd6140dbf3dc0de5a0b35bd9",
+      "git_blob_sha1": "54c67cc15717f71c4ae7daec08fad906c34c414c"
+    },
+    {
+      "path": "docs/S6_FINITE_MODEL_SERRE_2026-10-05.md",
+      "size": 9551,
+      "sha256": "a40d1b851bd99e323adbd075644f10bc92eafc221fc7c36e8fa681d42546d299",
+      "git_blob_sha1": "f98370ce66326c6543e89708ab7f712c23ce25f0"
+    }
+  ]
+}

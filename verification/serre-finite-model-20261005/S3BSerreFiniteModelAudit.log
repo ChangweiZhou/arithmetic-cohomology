@@ -1,0 +1,82 @@
+ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncationι_quasiIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  QuasiIso (serreCechTotalMap (NumberField.RingOfIntegers K) C.dimension (arithmeticS3BSerreTruncationι C L hL))
+ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncationToSingle_quasiIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  QuasiIso (serreCechTotalMap (NumberField.RingOfIntegers K) C.dimension (arithmeticS3BSerreTruncationToSingle C L hL))
+ArithCoh.SerreLambda.s3bSerreDualTotalIso (R : Type) [CommRing R] (N : ℕ) [IsNoetherianRing R]
+  (F : (ArithCoh.Projective.space R N).Modules) [SheafOfModules.IsFinitePresentation F] (hN : 0 < N) :
+  ArithCoh.PNSerre.s3bDualTotalCech R N F hN ≅ serreCechTotal R N (s3bSerreDualExtended R N F)
+ArithCoh.SerreLambda.serreCechSingleIso (R : Type) [CommRing R] (N : ℕ) (H : (ArithCoh.Projective.space R N).Modules)
+  (c : ℤ) :
+  serreCechTotal R N (serreCechSingleSheaf R N H c) ≅
+    HomologicalComplex.extend
+      (ArithCoh.PNSerre.sheafCechComplex (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) H)
+        (ArithCoh.PNCoh.pnSys R N))
+      (ComplexShape.embeddingUpIntGE c)
+ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  arithmeticSerreTranslatedModel C L hL ⟶
+    ArithCoh.PNSerre.dualCx (arithmeticCommonModelComplex C.toProjectiveFlatRelativeCurve L hL) ↑C.dimension
+ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison_quasiIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) : QuasiIso (arithmeticS3BSerreFiniteComparison C L hL)
+ArithCoh.SerreLambda.s3bSerreFiniteComparison_lift_independent {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  [SheafOfModules.IsFinitePresentation ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L)]
+  (v :
+    arithmeticSerreTranslatedModel C L hL ⟶
+      serreCechTotal (NumberField.RingOfIntegers K) C.dimension (s3bSerreTruncation C L))
+  (hv :
+    Homotopy (CategoryTheory.CategoryStruct.comp v (s3bSerreGeometricRoofRight C L hL))
+      (arithmeticSerreTranslatedModelToCech C L hL)) :
+  Nonempty
+    (Homotopy
+      (CategoryTheory.CategoryStruct.comp v
+        (CategoryTheory.CategoryStruct.comp (s3bSerreGeometricRoofLeft C L)
+          (arithmeticS3BFiniteTrace C.toProjectiveFlatRelativeCurve L hL ⋯)))
+      (s3bSerreFiniteComparison C L hL))
+'ArithCoh.SerreLambda.serreCechTotal_d_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.serreCechTotalMap_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.serreFiniteCech_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreTruncationι_affine_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreTruncationToSingle_affine_quasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreTruncationι_stdInter_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreTruncationToSingle_stdInter_quasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncationι_quasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.arithmeticS3BSerreCechTruncationToSingle_quasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.serreCechSingleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.serreCechSingleIso_hom_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreDualTotalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreDualTotalIso_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreDualTotalIso_exterior_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreDualTotalIso_original_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreCycleMap_column_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.serreTranslatedFiniteModel_isKProjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreFiniteLift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreFiniteComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreFiniteComparison_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.s3bSerreFiniteComparison_lift_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.arithmeticS3BSerreFiniteComparison_quasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.twoTermHomOfCochainMap_isQuasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
