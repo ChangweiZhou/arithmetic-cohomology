@@ -1,0 +1,448 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl,microtype,fancyhdr}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Genus 3 Frey 族：多点评价与粗 BMY}
+\fancyhead[R]{\small 纸面推导 · 2026-10-04}
+\fancyfoot[C]{\thepage}
+\ctexset{section={format=\large\bfseries},subsection={format=\normalsize\bfseries}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\newtheorem{warning}[theorem]{边界}
+\renewcommand{\proofname}{证明}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\abs}{\mathrm{abs}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\whdeg}{\widehat{\deg}}
+\newcommand{\Ar}{\mathrm{Ar}}
+\title{\textbf{Genus 3 Frey 曲线的实际计算}\\[4pt]
+\large 两纤维三点评价、整 Hodge 格包含与完整判别式粗上界}
+\author{算术上同调项目 · 多点评价路线补充稿}
+\date{2026 年 10 月 4 日}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+对既有的非超椭圆 Frey 族
+$C_{a,b}:z^4=x(x-a)(x+b)$，$a,b>0$、$\gcd(a,b)=1$、$c=a+b$，
+上一稿的自然单纤维选点并不适用：自然四次覆盖不是 Belyi 映射，且同一纤维上的评价秩仅为二。
+本稿改用两个纤维上的三个显式点，算出非零评价行列式。
+再用原始平面四次模型的伴随格和双有理对偶迹，仅取整格的单向包含，
+避免逐点计算余切格、评价余核及 $2$ 处完整野约化。
+在上一稿固定的 Hodge/Noether 规范下，纸面推得
+\[
+ h_F(C_{a,b})\le2\log c+4.956141,
+\]
+以及更精确常数形式的
+\[
+ e(C_{a,b})+\Delta_{\fin}(C_{a,b})+\delta_F(C_{a,b})
+ \le24\log c+81.528213.
+\]
+结合奇素数处的两节点稳定退化和 $c\le2(abc)_{\rm odd}$，得到
+\[
+ e(C_{a,b})\le23\Delta_{\fin}(C_{a,b})-\delta_F(C_{a,b})+98.163746.
+\]
+这是特定 Frey 族、保留完整稳定判别式重数的粗 BMY 形状，不是约化坏支持或导子版本。
+全部小数上界均向上取值；正文保留精确常数。
+\end{abstract}
+\noindent\textbf{证据与范围。}
+这是附证明的新组合推导，不作新颖性或最优性声明，尚未独立审查或 Lean 形式化。
+使用的标准输入是半稳定约化、正则模型之间 Hodge 格的双有理不变性、
+对偶迹、平面曲线伴随及已发表的数值 Noether 公式。
+奇素数处的稳定退化在正文重述局部坐标；不使用旧项目笔记的整套 K\"uhn 全局公式。
+符号脚本只核验矩阵、缩放与常数恒等式，不代替这些几何输入的证明。
+
+\section{固定曲线、规范与所求不变量}
+研究的曲线为
+\begin{equation}\label{eq:original}
+ C_{a,b}:z^4=x(x-a)(x+b),\qquad a,b\in\ZZ_{>0},\quad (a,b)=1,\quad c=a+b.
+\end{equation}
+其平面模型是
+\[
+ \mathscr X:\quad Z^4=YX(X-aY)(X+bY)\subset\PP^2_{\ZZ}.
+\]
+一般纤维是光滑平面四次曲线，故为亏格三非超椭圆曲线。
+自然映射 $x$ 的四个完全分歧值为 $0,a,-b,\infty$；
+$2g-2=-8+4\cdot3=4$。模型及微分基也见项目原始 Frey 族记录\cite{ProjectFrey}。
+
+所有算术不变量均在一个共同有限扩域 $L/\QQ$ 上取得半稳定模型后，按
+$d=[L:\QQ]$ 归一化：
+\[
+ h_F=\frac1d\whdeg\overline{\det H^0(\omega)},\qquad
+ e=\frac1d\widehat\omega_{\Ar}^{\,2},\qquad
+ \delta_F=\frac1d\sum_{\sigma:L\hookrightarrow\CC}\delta_F(C_\sigma).
+\]
+$e$ 使用相对极小正则半稳定模型；计算 Hodge 格时可使用支配该模型的正则模型。
+复嵌入逐个计数，Hodge 范数固定为
+$\|\eta\|^2=\frac i2\int\eta\wedge\overline\eta$。
+有限项为完整稳定判别式
+\[
+ \Delta_{\fin}=\frac1d\sum_v\delta_v\log Nv,
+\]
+其中稳定节点 $UV=\varpi_v^m$ 贡献 $m$ 乘以节点剩余域次数。
+这不是 $\log\rad(abc)$，也不是把所有坏点各数一次的约化支持。
+数值 Noether 公式\cite[Lemma 2.4.7]{Jav2014}为
+\begin{equation}\label{eq:noether}
+ 12h_F=e+\Delta_{\fin}+\delta_F-12\log(2\pi).
+\end{equation}
+其使用不等于声称当前 Lean 项目已经证明典范整系数 Mumford 同构。
+
+\section{自然单纤维方法为何不行}
+取一般纤维的微分基
+\begin{equation}\label{eq:basis-original}
+ \eta_1=\frac{dx}{z^3},\qquad
+ \eta_2=\frac{x\,dx}{z^3},\qquad
+ \eta_3=\frac{dx}{z^2}.
+\end{equation}
+在同一无分歧纤维 $x=t$ 上恒有 $\eta_2=t\eta_1$。
+因此，无论从该纤维选哪三个点，三点评价行列式都为零；
+实际上全四点评价秩为二。
+这也有典范平面几何解释：这些点位于同一直线上。
+
+\begin{warning}
+不能把自然覆盖次数 $4$ 代入上一稿的 Belyi 次数界。
+此覆盖有四个分歧值，而不是三个；一般亏格三的 Belyi 次数至少为 $7$。
+本稿无需 Belyi 化，只用两个普通无分歧纤维。
+\end{warning}
+
+\section{把分歧值放入固定实区间}
+作坐标变换
+\begin{equation}\label{eq:normalization}
+ x=cX-b,\qquad z=\gamma Y,\qquad \gamma^4=c^3,\qquad \kappa=\frac bc\in(0,1).
+\end{equation}
+则在有限扩域上得到同一几何曲线的形式
+\begin{equation}\label{eq:normalized}
+ C_\kappa:\quad Y^4=X(X-1)(X-\kappa).
+\end{equation}
+这里选择的是分支点置换后的 $\kappa=b/c$；与旧笔记的 $-b/a$ 是等价的交比坐标，
+并非换了 Frey 曲线。
+令
+\[
+ \theta_1=\frac{dX}{Y^3},\quad
+ \theta_2=\frac{X\,dX}{Y^3},\quad
+ \theta_3=\frac{dX}{Y^2},\quad
+ \beta=\theta_1\wedge\theta_2\wedge\theta_3.
+\]
+由 \eqref{eq:normalization} 直接得
+\begin{equation}\label{eq:scale}
+ \eta_1\wedge\eta_2\wedge\eta_3=c^{-2}\beta.
+\end{equation}
+确切地，变换矩阵的对角项为
+$c/\gamma^3,c^2/\gamma^3,c/\gamma^2$，其行列式是
+$c^4/\gamma^8=c^{-2}$。四次根的选择不会改变此恒等式。
+
+\section{显式三点评价及统一无穷处估计}
+在共同有限扩域中取
+\[
+ u^4=2(2-\kappa),\qquad v^4=6(3-\kappa),
+\]
+并选
+\begin{equation}\label{eq:points}
+ P_1=(2,u),\qquad P_2=(2,-u),\qquad P_3=(3,v).
+\end{equation}
+三点互异，且 $u,v\ne0$。以 $dX$ 表示每个点处的值，评价矩阵为
+\[
+ M=\begin{pmatrix}
+ u^{-3}&2u^{-3}&u^{-2}\\
+ -u^{-3}&-2u^{-3}&u^{-2}\\
+ v^{-3}&3v^{-3}&v^{-2}
+ \end{pmatrix}.
+\]
+所以
+\begin{equation}\label{eq:det}
+ \boxed{\det M=-\frac2{u^5v^3}\ne0.}
+\end{equation}
+这给出 $\lambda\to P_1^*\omega\otimes P_2^*\omega\otimes P_3^*\omega$
+的满秩一般纤维比较。
+
+\subsection{圆盘半径不用调参}
+分歧值是 $0,1,\kappa,\infty$。
+圆盘 $|X-2|<1$ 和 $|X-3|<2$ 均不含分歧值，其逆像分裂成单叶坐标圆盘。
+对 \eqref{eq:points} 可固定
+\begin{equation}\label{eq:radii}
+ r_1=r_2=1,\qquad r_3=2.
+\end{equation}
+圆盘边界上的分歧值无碍，使用开圆盘和半径递增极限即可。
+这些选择在每个复嵌入处同时有效，因为 $\kappa\in\QQ\cap(0,1)$。
+
+\subsection{由评价范数控制 Gram 行列式}
+若 $\xi=f(z)dz$，在半径 $r$ 的单叶坐标圆盘上，圆盘平均值不等式给出
+\[
+ |f(0)|\le\frac{\|\xi\|_{L^2(C)}}{\sqrt\pi r}.
+\]
+对正交规范微分基，评价行的欧氏范数因此至多为 $1/(\sqrt\pi r)$。
+令 $G_\sigma$ 为 $\theta_1,\theta_2,\theta_3$ 在嵌入 $\sigma$ 处的 Hodge Gram 矩阵。
+Hadamard 不等式给出
+\[
+ \frac{|\det M_\sigma|}{\sqrt{\det G_\sigma}}
+ \le\frac1{\pi^{3/2}r_1r_2r_3}
+ =\frac1{2\pi^{3/2}}.
+\]
+所以
+\begin{equation}\label{eq:arch-bound}
+ -\frac12\log\det G_\sigma\le A(\kappa),
+\end{equation}
+其中
+\begin{align}\label{eq:A}
+ A(\kappa)
+ &=\frac54\log\bigl(2(2-\kappa)\bigr)
+   +\frac34\log\bigl(6(3-\kappa)\bigr)
+   -2\log2-\frac32\log\pi\\
+ &\le A_0:=\frac54\log2+\frac32\log3-\frac32\log\pi
+   =0.7972575799\ldots.\nonumber
+\end{align}
+最后一步使用 $0<\kappa<1$，两项随 $\kappa$ 增加而递减。
+这是真正的统一解析上界，不是未计算的 period 常数。
+
+\section{整 Hodge 格：用单向迹包含代替精确约化}
+这是将显式评价变成全局高度上界的关键步骤。
+
+在原始平面模型 $\mathscr X_{\OO_L}$ 上，伴随给出
+$\omega_{\mathscr X/\OO_L}\simeq\OO_{\mathscr X}(1)$。
+用固定方程的残数规范，其整体截面格为
+\begin{equation}\label{eq:plane-lattice}
+ W=\OO_L\frac{\eta_1}{4}\oplus
+   \OO_L\frac{\eta_2}{4}\oplus
+   \OO_L\frac{\eta_3}{4}.
+\end{equation}
+分母 $4$ 来自 $\partial(z^4-x(x-a)(x+b))/\partial z=4z^3$；
+它不能在 $2$ 处被当作单位删除。
+
+\begin{lemma}[双有理对偶迹的单向包含]\label{lem:trace}
+在足够的共同扩域上，取正则射影模型 $\mathscr Y$，同时支配
+原始平面模型及半稳定模型。记稳定 Hodge 格
+$V=H^0(\mathscr Y,\omega_{\mathscr Y/\OO_L})$。
+则在共同一般纤维微分空间中
+\begin{equation}\label{eq:trace}
+ V\hookrightarrow W.
+\end{equation}
+\end{lemma}
+\begin{proof}
+原始平面模型是平坦 Gorenstein 相对曲线；正则模型也有相应相对对偶化层。
+对 proper birational morphism $r:\mathscr Y\to\mathscr X_{\OO_L}$，
+Grothendieck 对偶的伴随余单位和对偶化复形的传递性给出
+\[
+ Rr_*\omega_{\mathscr Y/\OO_L}[1]\longrightarrow
+ \omega_{\mathscr X/\OO_L}[1].
+\]
+取相应上同调得到 $r_*\omega_{\mathscr Y/\OO_L}\to\omega_{\mathscr X/\OO_L}$。
+此映射在共同一般纤维是恒等映射；源无挠，故单射。
+再取整体截面即得 \eqref{eq:trace}。
+正则模型之间的双有理修改不改变 $H^0(\omega)$，因而左侧是稳定 Hodge 格。
+这里使用的是对偶迹及标准曲面双有理不变性，不是假设所有奇点均为有理奇点，
+也不要求迹映射满射。对偶与双有理输入参见\cite{Stacks}。
+\end{proof}
+
+令
+\[
+ \beta_{\rm pl}=\frac{\eta_1\wedge\eta_2\wedge\eta_3}{64}.
+\]
+它生成 $\det W$。由 \eqref{eq:trace}，存在非零整理想 $J\subset\OO_L$ 使
+$\det V=J\beta_{\rm pl}$。因此把 $\beta_{\rm pl}$ 视为 $\det V$ 的有理截面时，
+其有限次数为 $-d^{-1}\log N(J)\le0$。
+由 \eqref{eq:scale}，
+\[
+ \beta=64c^2\beta_{\rm pl}.
+\]
+故
+\begin{equation}\label{eq:finite-bound}
+ D_{\fin}(\beta):=\frac1d\sum_v\ord_v(\beta)\log Nv
+ \le2\log c+6\log2.
+\end{equation}
+
+\begin{remark}
+此不等式包含所有有限素数，特别包括 $2$。
+它并未计算野不同、饱和指数或 $2$ 处最小判别式；
+只是使用一个对上界足够的整格包含。
+新增评价点的分歧素数不需逐个列出，因为我们直接计算 Hodge 行列式的有理截面，
+没有把每个 $P_j^*dX$ 的有限赋值孤立后再分别估计。
+全部次数已除以 $[L:\QQ]$，证明中没有隐藏的 $\log|D_L|$ 项。
+\end{remark}
+
+\section{第一项全局输出：实际系数高度上界}
+算术度公式为
+\[
+ h_F(C)=D_{\fin}(\beta)
+   -\frac1{2d}\sum_\sigma\log\det G_\sigma.
+\]
+结合 \eqref{eq:arch-bound} 和 \eqref{eq:finite-bound}，得到：
+\begin{theorem}[本族的显式高度上界]\label{thm:height}
+对 \eqref{eq:original} 的每条曲线，
+\begin{align}
+ h_F(C_{a,b})&\le2\log c+6\log2+A(\kappa)\label{eq:h-exact}\\
+ &\le2\log c+C_h,\qquad
+ C_h=\frac{29}{4}\log2+\frac32\log3-\frac32\log\pi
+ =4.9561406633\ldots.\label{eq:h-uniform}
+\end{align}
+从而
+\begin{equation}\label{eq:sum-bound}
+ \boxed{e+\Delta_{\fin}+\delta_F\le24\log c+C_0,}
+\end{equation}
+其中
+\begin{equation}\label{eq:C0}
+ C_0=99\log2+18\log3-6\log\pi=81.5282127564\ldots.
+\end{equation}
+\end{theorem}
+\begin{proof}
+高度结论已由上述度公式得到。代入 \eqref{eq:noether} 后，
+常数为 $12C_h+12\log(2\pi)$，整理得 \eqref{eq:C0}。
+\end{proof}
+
+\section{奇素数稳定节点与完整判别式粗 BMY}
+设 $N_{\rm odd}=(abc)/2^{v_2(abc)}$。
+在奇素数 $p\mid abc$ 处，因 $a,b,c$ 两两互素，恰有一对分支点碰撞。
+相应交比边界参数 $t$ 的赋值为 $v_p(abc)$。
+
+\begin{lemma}[奇素数的完整稳定厚度]\label{lem:odd}
+按稳定归一化，
+\begin{equation}\label{eq:odd-delta}
+ \Delta_{\fin}^{(p\ne2)}(C_{a,b})=\log N_{\rm odd}.
+\end{equation}
+特别地 $\Delta_{\fin}\ge\log N_{\rm odd}$。
+\end{lemma}
+\begin{proof}
+以边界 $\kappa=0$ 为例，令 $\kappa=q^2$。设
+$u_0=X$、$v_0=q^2/X$、$\xi=Y^2/X$，则
+\[
+ u_0v_0=q^2,\qquad \xi^2=(u_0-1)(1-v_0),\qquad Y^2=u_0\xi.
+\]
+在交叉处 $\xi=\pm i$。奇剩余特征下，适当有限扩域后可取局部单位平方根
+$s_\pm^2=\xi$。令 $U=Y/s_\pm$、$V=q/U$，得到
+\[
+ u_0=U^2,\qquad v_0=V^2,\qquad UV=q.
+\]
+所以有两个节点，每个厚度为 $v(q)=v(\kappa)/2$，总贡献为 $v(\kappa)$。
+两侧归一化分量均为亏格一，其余部分光滑。
+边界 $1$ 和 $\infty$ 由分支点置换得到同样结论。
+除以共同扩域次数后，$p$ 的贡献为 $v_p(abc)\log p$。
+在 $p\nmid2abc$ 处原始分支点互异且覆盖温和，曲线良约化。
+这些局部坐标与项目旧的两节点计算一致\cite[\S4,\S6]{ProjectKuhn}。
+$2$ 处不使用这个公式，只保留完整稳定判别式贡献的非负性。
+\end{proof}
+
+\begin{lemma}[只需一个初等高度比较]\label{lem:integer}
+$ c\le2N_{\rm odd}$。
+\end{lemma}
+\begin{proof}
+若 $c$ 为奇数，则 $c\mid N_{\rm odd}$。
+若 $c$ 为偶数，则 $a,b$ 都为奇数，且
+$N_{\rm odd}\ge ab\ge(a+b)/2=c/2$；最后一步对正整数由
+$2ab\ge a+b$ 得到。
+\end{proof}
+
+\begin{theorem}[本族的完整判别式粗 BMY 形状]\label{thm:bmy}
+在本文稳定不变量和度量规范下，
+\begin{equation}\label{eq:bmy}
+ \boxed{e(C_{a,b})\le23\Delta_{\fin}(C_{a,b})
+                   -\delta_F(C_{a,b})+C_*,}
+\end{equation}
+其中
+\[
+ C_*=123\log2+18\log3-6\log\pi=98.1637450898\ldots.
+\]
+故也有
+\begin{equation}\label{eq:bmy-abs}
+ \boxed{e(C_{a,b})\le23\Delta_{\fin}(C_{a,b})
+                   +\delta_{\abs}(C_{a,b})+98.163746.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由定理 \ref{thm:height} 及引理 \ref{lem:integer}、\ref{lem:odd}，
+\[
+ e+\Delta_{\fin}+\delta_F
+ \le24\log c+C_0
+ \le24\log N_{\rm odd}+24\log2+C_0
+ \le24\Delta_{\fin}+C_*.
+\]
+移去一个 $\Delta_{\fin}$ 即得 \eqref{eq:bmy}；再用
+$-\delta_F\le\delta_{\abs}$ 得 \eqref{eq:bmy-abs}。
+\end{proof}
+
+\section{实际算到了什么，以及没有算到什么}
+\textbf{已得到的量。}
+自然单纤维秩二；显式两纤维三点评价行列式；固定半径 $1,1,2$；
+精确的解析常数函数 $A(\kappa)$；全有限处 Hodge 格上界；
+奇素数完整节点厚度；最后是该特定族上的 \eqref{eq:bmy}。
+这里不再遗留一个未定义的见证代价 $\mathcal E$。
+
+\textbf{没有得到的量。}
+单条曲线的 $e,h_F,\delta_F$ 精确数值、$2$ 处的最小稳定模型和精确判别式、
+最佳 BMY 系数、一般亏格三曲线的统一结论，以及仅由导子或 $\log\rad(abc)$ 控制的上界。
+特别是 \eqref{eq:odd-delta} 保留了 $v_p(abc)$；不能把它改成 $1_{p\mid abc}$。
+
+\textbf{与 abc 的边界。}
+本文证明的是系数高度被\emph{完整}碰撞厚度控制。
+它没有把 $\log c$ 压到 $\log\rad(abc)$，故不能据此声称获得弱 abc 或强 Szpiro。
+若目标明确是上一稿的完整判别式粗 BMY 形状，则本族上的纸面推导已经闭合；
+若目标是更强的导子预算，则仍需新的算术估计。
+
+\subsection{示例：$a=1,b=8,c=9$}
+此时
+\[
+ \kappa=8/9,\qquad u^4=20/9,\qquad v^4=38/3,\qquad
+ \det M=-2/(u^5v^3).
+\]
+使用未取上确界的 \eqref{eq:h-exact}，计算得
+$h_F(C_{1,8})\le8.352309$。
+较统一但更松的 \eqref{eq:sum-bound} 给出
+\[
+ e(C_{1,8})+\Delta_{\fin}(C_{1,8})+\delta_F(C_{1,8})\le134.261603.
+\]
+奇素数部分为 $\Delta_{\fin}^{(p\ne2)}=2\log3$；
+$2$ 处贡献未计算。上述都是上界，不是自交数或 Faltings height 的数值测量。
+
+\subsection{独立复核应聚焦的接口}
+首先复核双有理对偶迹对共同半稳定 Hodge 格的整包含方向，以及残数基的 $1/4$ 因子；
+其次复核普通评价的 Hodge 范数和 Noether 的同一规范；
+再次复核奇素数的两节点厚度及归一化基变换。
+这三项通过后才适合把本文主结果登记为已独立验证。
+当前源文件、PDF 及代数核验脚本是纸面证明交付，不是 Lean 验收凭据。
+
+\begin{thebibliography}{9}
+\bibitem{Jav2014}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142.
+本文采用 \S2 的规范及 Lemma 2.4.7 的数值 Noether 公式。
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{Stacks}
+The Stacks Project, \emph{Duality for Schemes}, especially the right adjoint,
+upper shriek and composition formalism; and \emph{Resolution of Surfaces},
+Section 54.17 (birational maps of regular surfaces).
+\url{https://stacks.math.columbia.edu/tag/0A9Y};
+\url{https://stacks.math.columbia.edu/tag/0C5Q}.
+\bibitem{ProjectFrey}
+算术上同调项目，既有 genus-three superelliptic Frey 族记录，
+$z^4=x(x-a)(x+b)$，章节 ``The superelliptic Frey family''。
+这是项目背景资料，不作为本文新上界的外部证明。
+\bibitem{ProjectKuhn}
+算术上同调项目，\emph{A Relative K\"uhn Computation for the Genus-Three Frey Quartic},
+2026-08-09，\S4 的稳定局部坐标及 \S6 的奇素数厚度计算。
+本文仅使用并重述其局部两节点计算，不引用其其余全局公式。
+\bibitem{Previous}
+算术上同调项目，\emph{聚焦算术 BMY：从单点 Wronskian 到多点评价的定量比较}，
+2026-10-04，前一版工作稿。
+本稿给出非超椭圆 Frey 族的具体化；不套用其中超椭圆 Vandermonde 回归或 Belyi $n$ 次数界。
+\end{thebibliography}
+\end{document}
