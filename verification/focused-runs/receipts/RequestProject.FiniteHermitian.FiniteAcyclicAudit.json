@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.FiniteHermitian.FiniteAcyclicAudit",
+  "source": "RequestProject/FiniteHermitian/FiniteAcyclicAudit.lean",
+  "source_sha256": "6aa54176e76133262f87fca6375bfc21a04e7c14df228818a6bc2c110e8b625c",
+  "input_sha256": "c088902156f45b62af006884fc2dbe90fba6c1e6891d8c5d4b566370977755ff",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/FiniteHermitian/FiniteAcyclicAudit.lean": "6aa54176e76133262f87fca6375bfc21a04e7c14df228818a6bc2c110e8b625c",
+    "RequestProject/FiniteHermitian/ScalarRegressions.lean": "32e0a032390ef4dffc71d9b868cff33e5f15583246c2cfc44b27ac5b55f0cb35",
+    "RequestProject/FiniteHermitian/AcyclicTransport.lean": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+    "RequestProject/FiniteHermitian/DeterminantLine.lean": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/FiniteAcyclicAudit-20261006T000033/FiniteAcyclicAudit.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/FiniteAcyclicAudit-20261006T000033/FiniteAcyclicAudit.ilean",
+    "RequestProject/FiniteHermitian/FiniteAcyclicAudit.lean"
+  ],
+  "pid": 16,
+  "log": "verification/focused-runs/FiniteAcyclicAudit-20261006T000033.log",
+  "started_at_utc": "2026-10-06T00:00:33.841157+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8951111680,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T00:00:43.841951+00:00",
+  "elapsed_seconds": 20.01591920852661,
+  "log_bytes": 0,
+  "mem_available_bytes": 8615874560,
+  "process_samples": [
+    {
+      "pid": 16,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 8.45,
+      "cpu_system_seconds": 0.94,
+      "rss_bytes": 3071979520,
+      "minor_faults": 74167,
+      "major_faults": 1608,
+      "io": {
+        "rchar": 1519775,
+        "wchar": 1,
+        "syscr": 17130,
+        "syscw": 1,
+        "read_bytes": 387039232,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 12.25876,
+    "system_seconds": 1.135866,
+    "peak_rss_bytes": 3084894208,
+    "major_faults": 1618,
+    "minor_faults": 75303
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T00:00:53.857339+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteAcyclicAudit.ilean": "b78af5916fe687a10d33c5e4f9bf047b00606536312a57da2c789d3530b67168",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteAcyclicAudit.olean": "75baa5f3e8eb1de2e0e8b215076b5059b93278749845f32317eba68539c86c3e"
+  },
+  "olean_sha256": "75baa5f3e8eb1de2e0e8b215076b5059b93278749845f32317eba68539c86c3e"
+}

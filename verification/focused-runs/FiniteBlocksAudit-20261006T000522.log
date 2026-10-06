@@ -1,0 +1,50 @@
+@ArithCoh.FiniteHermitian.diagonalDifferential : {n : ℕ} →
+  (s : Fin n → ℂ) → (∀ (i : Fin n), s i ≠ 0) → EuclideanSpace ℂ (Fin n) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin n)
+@ArithCoh.FiniteHermitian.diagonalDifferential_basis : ∀ {n : ℕ} (s : Fin n → ℂ) (hs : ∀ (i : Fin n), s i ≠ 0)
+  (i : Fin n),
+  (ArithCoh.FiniteHermitian.diagonalDifferential s hs) ((EuclideanSpace.basisFun (Fin n) ℂ) i) =
+    s i • (EuclideanSpace.basisFun (Fin n) ℂ) i
+@ArithCoh.FiniteHermitian.differentialDeterminant_diagonal : ∀ {n : ℕ} (s : Fin n → ℂ) (hs : ∀ (i : Fin n), s i ≠ 0),
+  ArithCoh.FiniteHermitian.differentialDeterminant (EuclideanSpace.basisFun (Fin n) ℂ).toBasis
+      (EuclideanSpace.basisFun (Fin n) ℂ).toBasis (ArithCoh.FiniteHermitian.diagonalDifferential s hs) =
+    ∏ i, s i
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal : ∀ {n : ℕ} (s : Fin n → ℂ) (hs : ∀ (i : Fin n), s i ≠ 0),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm (EuclideanSpace.basisFun (Fin n) ℂ)
+      (EuclideanSpace.basisFun (Fin n) ℂ) (ArithCoh.FiniteHermitian.diagonalDifferential s hs) 1 =
+    (∏ i, ‖s i‖)⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal_sq : ∀ {n : ℕ} (s : Fin n → ℂ) (hs : ∀ (i : Fin n), s i ≠ 0),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm (EuclideanSpace.basisFun (Fin n) ℂ)
+        (EuclideanSpace.basisFun (Fin n) ℂ) (ArithCoh.FiniteHermitian.diagonalDifferential s hs) 1 ^
+      2 =
+    (∏ i, ‖s i‖ ^ 2)⁻¹
+ArithCoh.FiniteHermitian.differentialDeterminant_twoBlocks : ArithCoh.FiniteHermitian.differentialDeterminant
+    (EuclideanSpace.basisFun (Fin 2) ℂ).toBasis (EuclideanSpace.basisFun (Fin 2) ℂ).toBasis
+    (ArithCoh.FiniteHermitian.diagonalDifferential ArithCoh.FiniteHermitian.twoBlockScales
+      ArithCoh.FiniteHermitian.twoBlockScales_ne_zero) =
+  6
+ArithCoh.FiniteHermitian.transportedAcyclicNorm_twoBlocks : ArithCoh.FiniteHermitian.transportedAcyclicNorm
+    (EuclideanSpace.basisFun (Fin 2) ℂ) (EuclideanSpace.basisFun (Fin 2) ℂ)
+    (ArithCoh.FiniteHermitian.diagonalDifferential ArithCoh.FiniteHermitian.twoBlockScales
+      ArithCoh.FiniteHermitian.twoBlockScales_ne_zero)
+    1 =
+  1 / 6
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral : ∀ {n : ℕ} (lam : Fin n → ℝ)
+  (hlam : ∀ (i : Fin n), 0 < lam i),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm (EuclideanSpace.basisFun (Fin n) ℂ)
+      (EuclideanSpace.basisFun (Fin n) ℂ) (ArithCoh.FiniteHermitian.spectralDifferential lam hlam) 1 =
+    (∏ i, √(lam i))⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral_sq : ∀ {n : ℕ} (lam : Fin n → ℝ)
+  (hlam : ∀ (i : Fin n), 0 < lam i),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm (EuclideanSpace.basisFun (Fin n) ℂ)
+        (EuclideanSpace.basisFun (Fin n) ℂ) (ArithCoh.FiniteHermitian.spectralDifferential lam hlam) 1 ^
+      2 =
+    (∏ i, lam i)⁻¹
+'ArithCoh.FiniteHermitian.diagonalDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.diagonalDifferential_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.differentialDeterminant_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.differentialDeterminant_twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
