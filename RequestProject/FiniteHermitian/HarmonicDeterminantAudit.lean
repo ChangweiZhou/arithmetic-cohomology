@@ -1,0 +1,21 @@
+import RequestProject.FiniteHermitian.HarmonicDeterminant
+
+/-! Exact finite harmonic determinant and transported-norm audit. -/
+
+#check @ArithCoh.FiniteHermitian.differential_harmonic_coordinates
+#check @ArithCoh.FiniteHermitian.harmonicDeterminantEquiv
+#check @ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_basis_independent
+#check @ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_detLineVector
+#check @ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_symm_coordinates
+#check @ArithCoh.FiniteHermitian.transportedHarmonicNorm_eq
+#check @ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_inverse_norm
+#check @ArithCoh.FiniteHermitian.transportedHarmonicNorm_basis_independent
+
+#print axioms ArithCoh.FiniteHermitian.differential_harmonic_coordinates
+#print axioms ArithCoh.FiniteHermitian.harmonicDeterminantEquiv
+#print axioms ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_basis_independent
+#print axioms ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_detLineVector
+#print axioms ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_symm_coordinates
+#print axioms ArithCoh.FiniteHermitian.transportedHarmonicNorm_eq
+#print axioms ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_inverse_norm
+#print axioms ArithCoh.FiniteHermitian.transportedHarmonicNorm_basis_independent

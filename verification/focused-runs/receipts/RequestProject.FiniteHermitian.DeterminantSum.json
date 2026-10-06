@@ -1,0 +1,80 @@
+{
+  "module": "RequestProject.FiniteHermitian.DeterminantSum",
+  "source": "RequestProject/FiniteHermitian/DeterminantSum.lean",
+  "source_sha256": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+  "input_sha256": "d5d890c8a5e803de0f00385e6dcb428b256b5d880ff2c0895bd0f23f9be80dac",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/FiniteHermitian/DeterminantSum.lean": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+    "RequestProject/FiniteHermitian/AcyclicTransport.lean": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+    "RequestProject/FiniteHermitian/DeterminantLine.lean": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/DeterminantSum-20261006T002804/DeterminantSum.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/DeterminantSum-20261006T002804/DeterminantSum.ilean",
+    "RequestProject/FiniteHermitian/DeterminantSum.lean"
+  ],
+  "pid": 9,
+  "log": "verification/focused-runs/DeterminantSum-20261006T002804.log",
+  "started_at_utc": "2026-10-06T00:28:04.161388+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8975319040,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T00:28:24.163637+00:00",
+  "elapsed_seconds": 30.012712717056274,
+  "log_bytes": 0,
+  "mem_available_bytes": 8581185536,
+  "process_samples": [
+    {
+      "pid": 9,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 18.72,
+      "cpu_system_seconds": 1.23,
+      "rss_bytes": 1873825792,
+      "minor_faults": 59977,
+      "major_faults": 68,
+      "io": {
+        "rchar": 1368564,
+        "wchar": 1,
+        "syscr": 15202,
+        "syscw": 1,
+        "read_bytes": 1974272,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 23.612556,
+    "system_seconds": 1.360114,
+    "peak_rss_bytes": 1895763968,
+    "major_faults": 68,
+    "minor_faults": 61246
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T00:28:34.174090+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.ilean": "8c1a6b1be87a3cf8f09e844810ddee2bb1a9f942174bdd6816630f7449279545",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean.private": "5a78e538f913a901c6311961eeb55b266c43a9f7bc1e318ac05587f17a0ee853",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean.server": "f6e9eab6aac605d016d36f9f071955949d9e20c05b3794d0b70e96fa03aca0b6",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean": "10bf296a17323e76477d59401d38a16b380897890f444946eb4210caf0136ea6",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.ir": "42a68bf5d484a45275f36100f623932618e6291e5b22fc94ac09cd4a11444084"
+  },
+  "olean_sha256": "10bf296a17323e76477d59401d38a16b380897890f444946eb4210caf0136ea6"
+}

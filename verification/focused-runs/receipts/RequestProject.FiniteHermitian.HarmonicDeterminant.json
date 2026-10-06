@@ -1,0 +1,83 @@
+{
+  "module": "RequestProject.FiniteHermitian.HarmonicDeterminant",
+  "source": "RequestProject/FiniteHermitian/HarmonicDeterminant.lean",
+  "source_sha256": "83ef930b4a29e905d6bc3142de50bcc5db634817ab6fa81ee47ecde1090bc26c",
+  "input_sha256": "4ff59aed83be437027480a12047d5b078b17ae16c132f2586e399f804e5268c9",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/FiniteHermitian/HarmonicDeterminant.lean": "83ef930b4a29e905d6bc3142de50bcc5db634817ab6fa81ee47ecde1090bc26c",
+    "RequestProject/FiniteHermitian/DeterminantSum.lean": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+    "RequestProject/FiniteHermitian/AcyclicTransport.lean": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+    "RequestProject/FiniteHermitian/DeterminantLine.lean": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+    "RequestProject/FiniteHermitian/DeterminantMap.lean": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+    "RequestProject/FiniteHermitian/HarmonicDecomposition.lean": "17eeb24cc87cc53ac335117340e77496d746c1652bc51167ab337a81b363e4fb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/HarmonicDeterminant-20261006T005517/HarmonicDeterminant.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/HarmonicDeterminant-20261006T005517/HarmonicDeterminant.ilean",
+    "RequestProject/FiniteHermitian/HarmonicDeterminant.lean"
+  ],
+  "pid": 9,
+  "log": "verification/focused-runs/HarmonicDeterminant-20261006T005517.log",
+  "started_at_utc": "2026-10-06T00:55:17.552551+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8959901696,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T00:55:47.558555+00:00",
+  "elapsed_seconds": 40.03027033805847,
+  "log_bytes": 0,
+  "mem_available_bytes": 8601968640,
+  "process_samples": [
+    {
+      "pid": 9,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 28.84,
+      "cpu_system_seconds": 1.09,
+      "rss_bytes": 1878413312,
+      "minor_faults": 56756,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1364655,
+        "wchar": 1,
+        "syscr": 15214,
+        "syscw": 1,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 34.601576,
+    "system_seconds": 1.275253,
+    "peak_rss_bytes": 1886605312,
+    "major_faults": 0,
+    "minor_faults": 62590
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T00:55:57.582928+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.ilean": "3d357cd35765ba2b90aa1a5981476bdb8817568daf2e40f0c41521e7f39c0c9f",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean.private": "3b5498e378db99dbe6e31b35bb80e2c80611bc53021f9cb99f3aed94632892b0",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.ir": "03580c7f982be3ecc9843a9e1892a64a85d2b65009356a56fbfa8da9dfb45ba5",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean": "a07a9a1f7442047ea0a13741e86e61911abfcc446bb5ace4be1f50759b8f6375",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean.server": "145719d765454eb2915e04bd1f419bd06dc2f317d987cf03620bbe54a2d20729"
+  },
+  "olean_sha256": "a07a9a1f7442047ea0a13741e86e61911abfcc446bb5ace4be1f50759b8f6375"
+}

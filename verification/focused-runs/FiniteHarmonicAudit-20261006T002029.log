@@ -1,0 +1,64 @@
+@ArithCoh.FiniteHermitian.sourceDecomposition : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              (d : V →ₗ[ℂ] W) → V ≃ₗᵢ[ℂ] WithLp 2 (↥(ArithCoh.FiniteHermitian.H0 d) × ↥(ArithCoh.FiniteHermitian.A d))
+@ArithCoh.FiniteHermitian.targetDecomposition : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              (d : V →ₗ[ℂ] W) → W ≃ₗᵢ[ℂ] WithLp 2 (↥(ArithCoh.FiniteHermitian.B d) × ↥(ArithCoh.FiniteHermitian.H1 d))
+@ArithCoh.FiniteHermitian.restrictedDifferential_bijective : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℂ W] [FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W),
+  Function.Bijective ⇑(ArithCoh.FiniteHermitian.restrictedDifferential d)
+@ArithCoh.FiniteHermitian.dA : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              [FiniteDimensional ℂ W] →
+                (d : V →ₗ[ℂ] W) → ↥(ArithCoh.FiniteHermitian.A d) ≃ₗ[ℂ] ↥(ArithCoh.FiniteHermitian.B d)
+@ArithCoh.FiniteHermitian.differential_coordinates : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W)
+  (x : WithLp 2 (↥(ArithCoh.FiniteHermitian.H0 d) × ↥(ArithCoh.FiniteHermitian.A d))),
+  (ArithCoh.FiniteHermitian.targetDecomposition d) (d ((ArithCoh.FiniteHermitian.sourceDecomposition d).symm x)) =
+    WithLp.toLp 2 ((ArithCoh.FiniteHermitian.dA d) x.snd, 0)
+@ArithCoh.FiniteHermitian.contractingHomotopy : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] → [FiniteDimensional ℂ W] → (V →ₗ[ℂ] W) → W →ₗ[ℂ] V
+@ArithCoh.FiniteHermitian.contractingHomotopy_differential_add_harmonic : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W)
+  (v : V),
+  (ArithCoh.FiniteHermitian.contractingHomotopy d) (d v) + (ArithCoh.FiniteHermitian.harmonicProjection0 d) v = v
+@ArithCoh.FiniteHermitian.differential_contractingHomotopy_add_harmonic : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W)
+  (w : W),
+  d ((ArithCoh.FiniteHermitian.contractingHomotopy d) w) + (ArithCoh.FiniteHermitian.harmonicProjection1 d) w = w
+'ArithCoh.FiniteHermitian.sourceDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.targetDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.restrictedDifferential_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.dA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.differential_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.contractingHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.contractingHomotopy_differential_add_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.differential_contractingHomotopy_add_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

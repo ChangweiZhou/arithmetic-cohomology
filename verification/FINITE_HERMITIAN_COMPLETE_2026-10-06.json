@@ -1,0 +1,976 @@
+{
+  "schema": "FINITE-HERMITIAN-COMPLETE-CHECKPOINT-v1",
+  "verified_at_utc": "2026-10-06T01:04:38.463121+00:00",
+  "s6_base_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "previous_finite_commit": "24588875041af4a97e576ebbfdd1fc0dda568f35",
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "full_build_run": false,
+  "scope": "Finite two-term complex maps and derived determinant norms, ordinary ordered tensor convention, actual kernel/full-cokernel target, explicitly given finite diagonal spectral data and repeated complex copies.",
+  "exclusions": [
+    "graded/S6 determinant comparison",
+    "arithmetic conjugation-fixed fibre comparison",
+    "general spectral theorem for arbitrary differential",
+    "literal Dolbeault/current construction",
+    "geometric spectral cutoffs",
+    "infinite regularization",
+    "Quillen comparison",
+    "real Gaussian-volume conversion"
+  ],
+  "accepted_modules": [
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantLine",
+      "source": "RequestProject/FiniteHermitian/DeterminantLine.lean",
+      "source_sha256": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+      "recursive_input_sha256": "ffc3d037431769d6d314ad709ed659d9073cdf8997ec71c27d0cce315cb0ee32",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.DeterminantLine.json",
+      "receipt_sha256": "9301b11546f7d9514924efabcd966aa460bdb411f441d7a6f0e469d7ca17d814",
+      "log": "verification/focused-runs/DeterminantLine-20261005T235537.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean": "ef94cddf47ffb10a30c152becf1aaca3fac732a7c7adf1c6c867e75f5c06631f",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.ilean": "44d955ed67d89a545bc7537bc2622855cf1fe9662887173f0748b0831eb4eea4",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean.server": "010e099506d0af1be93b4f1a0b370c87e8fbc703e77481b8ae0164c5007b71a6",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean.private": "382b98024ec6e6ff5284afff9980e55f51209bd4fbc27939fc76d73c3e364281",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.ir": "13bcfef080d04b418bc40cbbcaeb9deefc5d58c9038d974594546abcadd32a5c"
+      },
+      "guard": ".verification/guarded-hermitian-20261005T235537.json",
+      "guard_sha256": "41c1684ad4dd35e6e58ce3fa2119bef205dac5b5c5208d62288f908a328f21de",
+      "completed_at_utc": "2026-10-05T23:55:57.763779+00:00",
+      "peak_rss_bytes": 1851162624
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.AcyclicTransport",
+      "source": "RequestProject/FiniteHermitian/AcyclicTransport.lean",
+      "source_sha256": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+      "recursive_input_sha256": "4f646d10404ed0b1dfc117b25dde0d491329fdc740480b867f7c35258ded570c",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.AcyclicTransport.json",
+      "receipt_sha256": "6998b579939daffb6b574f70219671ca7d6f7623a95c2d2bb53f69e57f47663d",
+      "log": "verification/focused-runs/AcyclicTransport-20261005T235631.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean": "d4516f2f7bcb19640905611c766f5d4ec652bd2438748547369b2ce48d2435b5",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean.server": "0e9b124a3342269bc8837487e51e6ef8069a5e9b9f2fcd18a5752ef131e6409c",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean.private": "fa04d8a3385b8a6207c81f604dee68e85e810095c7802e9340b2a6c4c4713c3d",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.ir": "e9db348f509a52fa9d564191df9bf7407dcb94e807c09e324881b4f9c9dfc819",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.ilean": "e55918e14679b54dcd77e0923928fa35bb7fcb38b519698cf644815a017959b1"
+      },
+      "guard": ".verification/guarded-hermitian-20261005T235631.json",
+      "guard_sha256": "7a7f70d4a6a1ba6cc6987bbf002bffb8ed13cf5048170b190d5a5ba136489668",
+      "completed_at_utc": "2026-10-05T23:56:41.333770+00:00",
+      "peak_rss_bytes": 1838354432
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.ScalarRegressions",
+      "source": "RequestProject/FiniteHermitian/ScalarRegressions.lean",
+      "source_sha256": "32e0a032390ef4dffc71d9b868cff33e5f15583246c2cfc44b27ac5b55f0cb35",
+      "recursive_input_sha256": "19029141c766d1b17011d11f03df61f48e8ddda3acf75e519ca66a7e73af37b2",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.ScalarRegressions.json",
+      "receipt_sha256": "9f1cc4ccb6dc9e70c13677eed8797f33701b2a0e2e8bc13e8fdf7bf09b64aa0a",
+      "log": "verification/focused-runs/ScalarRegressions-20261006T000023.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/ScalarRegressions.ilean": "e0f2c1559457da12b1fd1a9ae50a9c33602acea88086aa005a8a7c813bf36596",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/ScalarRegressions.ir": "e5fce7847313b0111e57d720c76c3757ddb912f92fdf77c0f19a68e74a7568f4",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/ScalarRegressions.olean": "e299acf116096e2c65994e8ec5468d2cea83b7b916e9e36a225e0b2f5b4edd43",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/ScalarRegressions.olean.private": "c4f77d03b51cb78f4a73f058b403b4f687764bba06789eed4d03b875331b9ced",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/ScalarRegressions.olean.server": "2a53a8cea659d9fc9e7f13729e3854a7179b31790e15b9b593f124f7f51d5ee0"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T000023.json",
+      "guard_sha256": "36c4d0f9db6d7f2c53630b13e18e099b3f864d6cfcf37cd76b998bb07d9affb9",
+      "completed_at_utc": "2026-10-06T00:00:33.743386+00:00",
+      "peak_rss_bytes": 1708650496
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteAcyclicAudit",
+      "source": "RequestProject/FiniteHermitian/FiniteAcyclicAudit.lean",
+      "source_sha256": "6aa54176e76133262f87fca6375bfc21a04e7c14df228818a6bc2c110e8b625c",
+      "recursive_input_sha256": "c088902156f45b62af006884fc2dbe90fba6c1e6891d8c5d4b566370977755ff",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteAcyclicAudit.json",
+      "receipt_sha256": "7b5da12bb443a1a74dcb68382e3d98459d4635f2a8686b11b0cb04dc383f291a",
+      "log": "verification/focused-runs/FiniteAcyclicAudit-20261006T000033.log",
+      "log_sha256": "5672f78797c290992d976a72204acd5824acab236ed61276ab63e2560d1153dc",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteAcyclicAudit.ilean": "b78af5916fe687a10d33c5e4f9bf047b00606536312a57da2c789d3530b67168",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteAcyclicAudit.olean": "75baa5f3e8eb1de2e0e8b215076b5059b93278749845f32317eba68539c86c3e"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T000033.json",
+      "guard_sha256": "13b0b40aea27e83f61719a5ec04115846a98c293499d4ca43b95eb249ee294d8",
+      "completed_at_utc": "2026-10-06T00:00:53.857339+00:00",
+      "peak_rss_bytes": 3084894208
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.OrthogonalBlocks",
+      "source": "RequestProject/FiniteHermitian/OrthogonalBlocks.lean",
+      "source_sha256": "44e35955570a244f9eeed3d005127ba721706d80ffe081e9d8e7ec2b8021155e",
+      "recursive_input_sha256": "c7a0edfd531babc79df2375c7f0c5d021aae1a6b2fd45e33cbf42979e70b5732",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.OrthogonalBlocks.json",
+      "receipt_sha256": "f82b47dff6ccd78a4aa2d2e55c83c5df9ebce2ee10eda57fc31bb0e7e379c89a",
+      "log": "verification/focused-runs/OrthogonalBlocks-20261006T000221.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/OrthogonalBlocks.ilean": "19ac9766a6f192cd4e29ce4ff44116a43585bab96153a591412bddb4ab83b96c",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/OrthogonalBlocks.ir": "c72a8baf30ba806308fa3c094dde4dfe5e273c60b4483784a0b011ce21997b6f",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/OrthogonalBlocks.olean.server": "0583f3ff950f82683d76db17f502a69019e8d180b1ebc8b78c6d2f0163d1d8a6",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/OrthogonalBlocks.olean.private": "bd552de72e20fd28fe072275462f3bc4a9b7848c32b66817a715fab8d0f9495a",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/OrthogonalBlocks.olean": "9c59506dd09234f03ab1f5f1096cea0e575e1b61c465c04037d773314a8561c2"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T000221.json",
+      "guard_sha256": "faa2c789e0ecd8477089f7a53ce25048d26c1ba84a2f99046fccd4ab4c4ece85",
+      "completed_at_utc": "2026-10-06T00:02:31.440708+00:00",
+      "peak_rss_bytes": 1850130432
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteBlocksAudit",
+      "source": "RequestProject/FiniteHermitian/FiniteBlocksAudit.lean",
+      "source_sha256": "906ef319c097c69040fba0732d88649965b42a2ca11b201070c3386c8221dede",
+      "recursive_input_sha256": "b70c335a8b516236a8a9e5b4eecb8fb22d32849f10c945fb5d1019aaf72a7623",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteBlocksAudit.json",
+      "receipt_sha256": "20375b6732abdad38298d9c29393f546ca3929ef02c0857487aba8f8bfc8a765",
+      "log": "verification/focused-runs/FiniteBlocksAudit-20261006T000522.log",
+      "log_sha256": "82327e3fe9290c50bed7cde6a97634a5fda8be01a875ba28e03015e7a3dc92e1",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteBlocksAudit.olean": "4f54362448647adf42ce6c071d11e2bd861fd26a5793b906203f570eea4d406e",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteBlocksAudit.ilean": "e26703deb344361d7574dd95742c78d333cf758353062247087abea372baa14d"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T000522.json",
+      "guard_sha256": "23c4dd18ac69a4b1667fce3546fadeee0ae9ae3d50a4e63fa38f9b9f8a5c266f",
+      "completed_at_utc": "2026-10-06T00:05:42.203502+00:00",
+      "peak_rss_bytes": 3066896384
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+      "source": "RequestProject/FiniteHermitian/HarmonicDecomposition.lean",
+      "source_sha256": "17eeb24cc87cc53ac335117340e77496d746c1652bc51167ab337a81b363e4fb",
+      "recursive_input_sha256": "4f50c02c952e5eda3cf4f101711cd525db6f8a2e6846cb8dce78ea151a05abdd",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.HarmonicDecomposition.json",
+      "receipt_sha256": "9ee1146a028d83ac3cb101f11cfa6acb08b75b03c369106901bf09c5a4950064",
+      "log": "verification/focused-runs/HarmonicDecomposition-20261006T001406.log",
+      "log_sha256": "011633810fa83196a59418b14edf454973f729018afcb5580746687f537a80ea",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDecomposition.ilean": "796a3a543261321175b435eab8d42163f3925f5e5ec6c7ce66e3d1e7c4e4ecdb",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDecomposition.olean.server": "b4af0f68ed1a044985b83e634ffaaf99e355879f451809cad761b8ce6488d00e",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDecomposition.olean.private": "7310d9a52c2659a59006972037f57de821228c70a524fd3a002c3502a0f0eb88",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDecomposition.ir": "81b40d14d14cd5d01078366c193f3c0b6235d858c2e80777ffb3f2173188e8a8",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDecomposition.olean": "d9ffb88571301b06d4c2a86c26e23372287d540ad20593daabd669e119ecc76c"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T001406.json",
+      "guard_sha256": "7385f7a86ceb85f0f59a51a3b0e608c755762a3f6c91c384996e82db67a0770a",
+      "completed_at_utc": "2026-10-06T00:14:16.839468+00:00",
+      "peak_rss_bytes": 1836494848
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteHarmonicAudit",
+      "source": "RequestProject/FiniteHermitian/FiniteHarmonicAudit.lean",
+      "source_sha256": "daa375c82de4637c286439e82fc7fd8d0fc051f0b4f130c6e731da25f60e52cc",
+      "recursive_input_sha256": "3fc62048cd781af9d715ae523a7d0d4c651d340438f75663475be8592a5445b7",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteHarmonicAudit.json",
+      "receipt_sha256": "173f3271e45cebf4edad3b153eac4be1ade225f6b24ba59e800432769416ce9c",
+      "log": "verification/focused-runs/FiniteHarmonicAudit-20261006T002029.log",
+      "log_sha256": "9f29624967ca19cd27203496c73a420f27f06bf7ff64a5f26135ea5e570e3ed0",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteHarmonicAudit.ilean": "31b6693f9072659eab57a661bcb8b85f4f0e0c8d6b97a0950ae957c62afd9830",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteHarmonicAudit.olean": "f733ca16557616bec53ca0ffc94de2e831fb16b3f8385aca320c68c48e2286f9"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T002029.json",
+      "guard_sha256": "84be3b037e1e51b7766caa3ff26a1aa1e6d76958be35eb14f58f602322bf7937",
+      "completed_at_utc": "2026-10-06T00:20:49.298898+00:00",
+      "peak_rss_bytes": 3050156032
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantSum",
+      "source": "RequestProject/FiniteHermitian/DeterminantSum.lean",
+      "source_sha256": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+      "recursive_input_sha256": "d5d890c8a5e803de0f00385e6dcb428b256b5d880ff2c0895bd0f23f9be80dac",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.DeterminantSum.json",
+      "receipt_sha256": "a05b6fb37a77457b9e1560f0aabd6e9152cc5bf0f7c4303be902dd90c69783ff",
+      "log": "verification/focused-runs/DeterminantSum-20261006T002804.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.ilean": "8c1a6b1be87a3cf8f09e844810ddee2bb1a9f942174bdd6816630f7449279545",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean.private": "5a78e538f913a901c6311961eeb55b266c43a9f7bc1e318ac05587f17a0ee853",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean.server": "f6e9eab6aac605d016d36f9f071955949d9e20c05b3794d0b70e96fa03aca0b6",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.olean": "10bf296a17323e76477d59401d38a16b380897890f444946eb4210caf0136ea6",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantSum.ir": "42a68bf5d484a45275f36100f623932618e6291e5b22fc94ac09cd4a11444084"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T002804.json",
+      "guard_sha256": "8e103cdc009a967b61360f89365572c1ed948d79f3b031329338fc4a40c105d2",
+      "completed_at_utc": "2026-10-06T00:28:34.174090+00:00",
+      "peak_rss_bytes": 1895763968
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantMap",
+      "source": "RequestProject/FiniteHermitian/DeterminantMap.lean",
+      "source_sha256": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+      "recursive_input_sha256": "a750463127e3e8cca51706a273c5d44953a85f4b0ad9d677d71e542d3d200385",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.DeterminantMap.json",
+      "receipt_sha256": "8d105f9a791373858576cb8ed6f17367ddff80e488442c636cadb9a5d710f5dc",
+      "log": "verification/focused-runs/DeterminantMap-20261006T002834.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.ilean": "eb7ff06c86306db068ca0a39f8cb9272eba4fcd3b1051fe67523c8e7095ffe5f",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean.server": "943dd3a50865ea12243f7f40f59c5111ea2f39552aad0495512024a4f1797104",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean": "c1943963d910129be9aa81e33292c7b16d319e2b70248b0cf83e3876fca00c14",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.ir": "5c470e3a3f04f1250868716b28c7567de81af7a5e0f897f11b0124ecd7731566",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean.private": "03cc426753b8309cea5c778e37fddedc77fddef8984604b4ed355a2d0ce7db3c"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T002834.json",
+      "guard_sha256": "984a2e0381ba70ab299589a7d4275063c2dedb6fdf65f360c42f7ae469bcaa7e",
+      "completed_at_utc": "2026-10-06T00:28:54.360237+00:00",
+      "peak_rss_bytes": 1895763968
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteCoherenceAudit",
+      "source": "RequestProject/FiniteHermitian/FiniteCoherenceAudit.lean",
+      "source_sha256": "3e6360e6a2bbe08199278b26f8e6c3420e87fecfefa7c648f63a05a662462410",
+      "recursive_input_sha256": "088e14e575c5a066d5619ab5ac82f6147e72d742c1b77782c132162abc351a0a",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteCoherenceAudit.json",
+      "receipt_sha256": "602834de1ae8b945f342b3e8cec7fa62dcccfcbcadda74a1ee97aec056dc8c2f",
+      "log": "verification/focused-runs/FiniteCoherenceAudit-20261006T004234.log",
+      "log_sha256": "fba5fbbc9fa996bf1171dd9f4760dd60090d9881783109105c753c0ae8b4b9ef",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteCoherenceAudit.ilean": "5c851411c6ae11dca94a6183491cb56d04a84842faaae6e10b7501144beae380",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteCoherenceAudit.olean": "7a7663737247042d90afeab1ede6f19a0ebc0f3ac67d98ec3a671c6de8d2af70"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T004234.json",
+      "guard_sha256": "da6a479fcdf4d7cd44d75cc023a2289f046cc68a8e68aa7512ce3e5d67474f20",
+      "completed_at_utc": "2026-10-06T00:42:54.115105+00:00",
+      "peak_rss_bytes": 3089936384
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.HarmonicDeterminant",
+      "source": "RequestProject/FiniteHermitian/HarmonicDeterminant.lean",
+      "source_sha256": "83ef930b4a29e905d6bc3142de50bcc5db634817ab6fa81ee47ecde1090bc26c",
+      "recursive_input_sha256": "4ff59aed83be437027480a12047d5b078b17ae16c132f2586e399f804e5268c9",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.HarmonicDeterminant.json",
+      "receipt_sha256": "e7a7b5c07f5cc89f634449c6453fbd61fc573b5ad360a86f82e4b2f8e552d5b6",
+      "log": "verification/focused-runs/HarmonicDeterminant-20261006T005517.log",
+      "log_sha256": "12c64d078897abfd3f2c3885b89dc7cb45109175b69d3203a6e429e43d2fdb0e",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.ilean": "3d357cd35765ba2b90aa1a5981476bdb8817568daf2e40f0c41521e7f39c0c9f",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean.private": "3b5498e378db99dbe6e31b35bb80e2c80611bc53021f9cb99f3aed94632892b0",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.ir": "03580c7f982be3ecc9843a9e1892a64a85d2b65009356a56fbfa8da9dfb45ba5",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean": "a07a9a1f7442047ea0a13741e86e61911abfcc446bb5ace4be1f50759b8f6375",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminant.olean.server": "145719d765454eb2915e04bd1f419bd06dc2f317d987cf03620bbe54a2d20729"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T005517.json",
+      "guard_sha256": "0b7e5b0ad7579019f8a1dd1f54d7e49e199a85523daa2f817cac7304e7f0fa0a",
+      "completed_at_utc": "2026-10-06T00:55:57.582928+00:00",
+      "peak_rss_bytes": 1886605312
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.HarmonicCohomology",
+      "source": "RequestProject/FiniteHermitian/HarmonicCohomology.lean",
+      "source_sha256": "d3f8c73f2f5d42712e93c0bacfe098c6ee54d7593cb770421de495ccfb6ee949",
+      "recursive_input_sha256": "8876b88f923f8cdf07bba46fe091c7b9b8d5449771df2ada3cb7c26297697c9a",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.HarmonicCohomology.json",
+      "receipt_sha256": "57179ca10db6160271423788d21c25354b53d9ee5722c266fdd9bd87bd0921c2",
+      "log": "verification/focused-runs/HarmonicCohomology-20261006T005557.log",
+      "log_sha256": "b30cd9f2dad14a4737702fd2cc3850000a9561a729493a9404a9e1473623f0a5",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicCohomology.olean.server": "823d77b6577f6d751e95fcf40275815a0ec9e67e72d89bb386646945af7ac333",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicCohomology.ir": "8de9e808b2de1264ec613d8b019e300912617ade9244bbc46ac1b367e0ca635d",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicCohomology.olean": "63b3e1463bf5cfc2f773278167471f363b50fb8b5ff5a2b8536aa81ea41ced4a",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicCohomology.ilean": "87507c074b1b648d089cc9c891fb3cf4fdad96130dcdde2987d0599e0ec05cd7",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicCohomology.olean.private": "ddceb952a064531fe826c6bac6eeea740e70ab0c933ba4f4d9ceb32f6f088651"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T005557.json",
+      "guard_sha256": "bee9cc6fabd78f03107ea91af682c917aef1f3ccf3b0a96c09c3ec75cdb467bb",
+      "completed_at_utc": "2026-10-06T00:56:07.814012+00:00",
+      "peak_rss_bytes": 1823830016
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.AcyclicNaturality",
+      "source": "RequestProject/FiniteHermitian/AcyclicNaturality.lean",
+      "source_sha256": "fd2855bcab8bb07b4b82fa3f72990370e9591904d65b992c2dc765b72cc17825",
+      "recursive_input_sha256": "212a99b08e3304ab54e078849d34fba5fd2e6b2c96551d48c79376b34cbbb6ec",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.AcyclicNaturality.json",
+      "receipt_sha256": "0cf863d44484f5985e9153ce9eac5023ada55a4c25b8b73e613c6b1a037ce39f",
+      "log": "verification/focused-runs/AcyclicNaturality-20261006T005608.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean": "09bed2528c51efef72655b729cc967e6e30fe06a995aff52e9ef83446690baf2",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.ilean": "8f710945eeed7bb90cbb8171719c126b00dad95dd006b6a63f5bf97a789f6b3b",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.ir": "ab687cdb15305f1059f4b58a603cc1543d26b3dd27d02a0629d4339567133357",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean.private": "11135ad432fef390552643cfaad472cc1b35f0af127ff9217845dec7893edebf",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean.server": "697d5f2c36f61169ad32e1683ebd3b73e24fb5a6e4deda2299c4c73969bd0610"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T005607.json",
+      "guard_sha256": "3ad3aca90f08da2700ad88dc33b6f2cf32d1f61ea754feb8d744c4ebe548a759",
+      "completed_at_utc": "2026-10-06T00:56:18.033928+00:00",
+      "peak_rss_bytes": 1857507328
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteSpectralCutoff",
+      "source": "RequestProject/FiniteHermitian/FiniteSpectralCutoff.lean",
+      "source_sha256": "089450024319c095b3b9fc76432c44f9e53d5578707ad99ce3198a045a942cd7",
+      "recursive_input_sha256": "1ad56aaa3f5a880177bc9f5c8ab2ce7ef6555c90abd5a91ff20197038dca5096",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteSpectralCutoff.json",
+      "receipt_sha256": "7e8311cd265a68b4fdcecf81e9301c5f4c73b5127c60aea77df5465ed70a7379",
+      "log": "verification/focused-runs/FiniteSpectralCutoff-20261006T010039.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean.server": "430d0111ad4cd7efdf1b6a26dfc3591389b37c78139b610048a881b0b13dc6ce",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean.private": "ca22c5ebc940c999d3c8e237594c9107e5103be3818953f62a5894ed041d4fab",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean": "006721cd0419a69ed4e9197d30c0a179cb06e390be9a046ac5f992dc422ac3e5",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.ir": "681ab0aeb2ed6036e6284a22ae4862c9f30d40072ed6f86e38b5323caab28572",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.ilean": "3c390f84b0938890d5197b841ef8d1ce9b60891800fb93f7abc936ca39ebafb7"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T010039.json",
+      "guard_sha256": "a7580bbeec8d3e4da2ee298328d0497b0bda4e1f55b727b534474ecd4b5b2323",
+      "completed_at_utc": "2026-10-06T01:00:49.798843+00:00",
+      "peak_rss_bytes": 1852071936
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.SpectralBasisTransport",
+      "source": "RequestProject/FiniteHermitian/SpectralBasisTransport.lean",
+      "source_sha256": "a2ab78df9505f5e1a06d320271dcec9ad8299e83565200828176cc30c8f9c367",
+      "recursive_input_sha256": "fa4003819924402e5e920a45854b4d0b110b2f91928a4067e52096c6bf6677b9",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.SpectralBasisTransport.json",
+      "receipt_sha256": "43e9fdd0488a04511f549544c5da9c96092c9392dd60b84ecde2d82978b8a8f4",
+      "log": "verification/focused-runs/SpectralBasisTransport-20261006T010049.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/SpectralBasisTransport.ilean": "a836f5887ad9eba6a82143599ae30ebf02eeea64da11e3ca203d99847b7a2c9e",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/SpectralBasisTransport.olean.private": "646fb5443c05ac2a2a63b192e238d889379ec0e534d4b8bc574d552d088641a4",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/SpectralBasisTransport.olean.server": "a35f7ad891d83c5523a68342f6391287c694e2fb04ad85ebb04cd36fabc3db39",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/SpectralBasisTransport.olean": "f29a2280d9b6774b382b15daf0db6e4d287eb98fc02f80d5ffef61f388c140b4",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/SpectralBasisTransport.ir": "89761dc4b7c9f24af056bde3c8abb91cc5652d5b16cf128c605aa94744fc2890"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T010049.json",
+      "guard_sha256": "c6931df093adcd728db7198c4520ff24bfd6960a8844de8de96603e1d7a69cc2",
+      "completed_at_utc": "2026-10-06T01:00:59.972066+00:00",
+      "peak_rss_bytes": 1835560960
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.CohomologyDeterminant",
+      "source": "RequestProject/FiniteHermitian/CohomologyDeterminant.lean",
+      "source_sha256": "209f024d75453d0a39b5eb365e69b96dbced7c0cd12af86a18f8722396f6ff82",
+      "recursive_input_sha256": "17006d66a4f90104e84d3aa86c280b0872ccb49bd96ed7311ebe758309eacca4",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.CohomologyDeterminant.json",
+      "receipt_sha256": "68c81c43576be8d18e0ffa516610e682888fa9ca3f35b0abfa6d3350c67ef3a6",
+      "log": "verification/focused-runs/CohomologyDeterminant-20261006T010100.log",
+      "log_sha256": "07d1b6e95387bd2a8ab371090d70c988a6fbaf5075ab667b61c7eb24411e8919",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/CohomologyDeterminant.olean.server": "f24cd28aeb63d17734173dcf22d16ea3d1d64c2bb01a29f0847e1aa25aebbef8",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/CohomologyDeterminant.ilean": "9184ca4290dca6494b1b1969dcc56c775cff5f5b0c771e02bc6182e25e68ef4d",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/CohomologyDeterminant.ir": "64d55545a56b70bf2de9eebad4c621c9aae50c8b8a9348dd701432264b493ab3",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/CohomologyDeterminant.olean.private": "d96b1f5d93e05cf6ade0a1cf10fca2c475699ca17ee287148f0bee2d5dc4b190",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/CohomologyDeterminant.olean": "61b1d550365ccf3ebb7045ddc3c0da490e0061ac46a843aa7c9b89ea565c4041"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T010100.json",
+      "guard_sha256": "99b620b181f29e96301c0bb84667a82e1be5951a01633163e8ab056f2fcd09e9",
+      "completed_at_utc": "2026-10-06T01:01:20.112771+00:00",
+      "peak_rss_bytes": 1862258688
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.HarmonicDeterminantAudit",
+      "source": "RequestProject/FiniteHermitian/HarmonicDeterminantAudit.lean",
+      "source_sha256": "d259916ff838296c648a763be708c99b8da850eff91fa4192a9a093fa689d53a",
+      "recursive_input_sha256": "25559146b9ea41c190a549281399856d5499096c8203a888a73e45cc2f9b4855",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.HarmonicDeterminantAudit.json",
+      "receipt_sha256": "030fde37e924adb83d0aacbb8fa41f08bced6f71ee9af7de1e8af2a531752a24",
+      "log": "verification/focused-runs/HarmonicDeterminantAudit-20261006T010120.log",
+      "log_sha256": "a74f09b3e9ddf236d99429d2885f93567947ccdc2bc12003a7a0e28e21684bb3",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminantAudit.ilean": "20813be967c715f521c7cee3c337979e6a4e443cb6bee52d2e84ded57c6ab56e",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/HarmonicDeterminantAudit.olean": "f82511ff4eb46b9b1e4e7c9fda1dc2088f82e543bf5a3b0f4d0839cd406c422b"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T010120.json",
+      "guard_sha256": "367a7261b0e16c5ebdc66e1a69850517bcb852e214c884b3f7f9c0a3d944416b",
+      "completed_at_utc": "2026-10-06T01:01:40.342113+00:00",
+      "peak_rss_bytes": 3098472448
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteCompletionAudit",
+      "source": "RequestProject/FiniteHermitian/FiniteCompletionAudit.lean",
+      "source_sha256": "e55acaeb488966d533aab601df2e80b2274e9e0861ff9e47eb56145f5c92c791",
+      "recursive_input_sha256": "501a59fef856a595d3a5b6a8e060549019d841f3cb14be8c3ce6d135b581ec4c",
+      "receipt": "verification/focused-runs/receipts/RequestProject.FiniteHermitian.FiniteCompletionAudit.json",
+      "receipt_sha256": "15fd996078304b6a195a7eb2b6d8004e169f1415d02fed5e76e27b697b0134fe",
+      "log": "verification/focused-runs/FiniteCompletionAudit-20261006T010140.log",
+      "log_sha256": "bae8a8ccff212e9bd683bda7940daf7a03efe739d4b28f552b4c9d8202b641f4",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteCompletionAudit.ilean": "2516ad21974966a2af41b266497539ec0217d4420afb05249099230486a58349",
+        ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteCompletionAudit.olean": "ed283cf4cba27d36ff558e6b036ac595daa5766ac28214ec0776aa6fffe56140"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T010140.json",
+      "guard_sha256": "108b90e6fb82e6c36f10ef661adfb5937934a900794d569b1920a3c190a662b1",
+      "completed_at_utc": "2026-10-06T01:02:10.573385+00:00",
+      "peak_rss_bytes": 3102482432
+    }
+  ],
+  "audits": [
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteAcyclicAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.detCoordinate",
+        "ArithCoh.FiniteHermitian.detLineCoordinate",
+        "ArithCoh.FiniteHermitian.detLineNorm_tmul",
+        "ArithCoh.FiniteHermitian.detLineNorm_basis_independent",
+        "ArithCoh.FiniteHermitian.acyclicContraction",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_basis_independent",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_symm_one",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_one",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_rankOne",
+        "ArithCoh.FiniteHermitian.scalarComplex_determinant_transport",
+        "ArithCoh.FiniteHermitian.scalarComplex_one_norm",
+        "ArithCoh.FiniteHermitian.scalarComplex_two_norm",
+        "ArithCoh.FiniteHermitian.scalarComplex_unitPhase_norm",
+        "ArithCoh.FiniteHermitian.scalarComplex_I_norm"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.detCoordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineCoordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineNorm_tmul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineNorm_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicContraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_symm_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.scalarComplex_determinant_transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.scalarComplex_one_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.scalarComplex_two_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.scalarComplex_unitPhase_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.scalarComplex_I_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/FiniteAcyclicAudit-20261006T000033.log"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteBlocksAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.diagonalDifferential",
+        "ArithCoh.FiniteHermitian.diagonalDifferential_basis",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_diagonal",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal_sq",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_twoBlocks",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_twoBlocks",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral_sq"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.diagonalDifferential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.diagonalDifferential_basis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_diagonal_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_twoBlocks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_twoBlocks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_spectral_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/FiniteBlocksAudit-20261006T000522.log"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteHarmonicAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.sourceDecomposition",
+        "ArithCoh.FiniteHermitian.targetDecomposition",
+        "ArithCoh.FiniteHermitian.restrictedDifferential_bijective",
+        "ArithCoh.FiniteHermitian.dA",
+        "ArithCoh.FiniteHermitian.differential_coordinates",
+        "ArithCoh.FiniteHermitian.contractingHomotopy",
+        "ArithCoh.FiniteHermitian.contractingHomotopy_differential_add_harmonic",
+        "ArithCoh.FiniteHermitian.differential_contractingHomotopy_add_harmonic"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.sourceDecomposition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.targetDecomposition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.restrictedDifferential_bijective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.dA": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differential_coordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.contractingHomotopy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.contractingHomotopy_differential_add_harmonic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differential_contractingHomotopy_add_harmonic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/FiniteHarmonicAudit-20261006T002029.log"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteCoherenceAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.detExteriorSum",
+        "ArithCoh.FiniteHermitian.detExteriorSum_basis_independent",
+        "ArithCoh.FiniteHermitian.detLineSum",
+        "ArithCoh.FiniteHermitian.detLineSum_basis_independent",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_orderedSum",
+        "ArithCoh.FiniteHermitian.acyclicContraction_orderedSum",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_orderedSum",
+        "ArithCoh.FiniteHermitian.acyclicElimination_left_first",
+        "ArithCoh.FiniteHermitian.acyclicElimination_right_first",
+        "ArithCoh.FiniteHermitian.acyclicElimination_order_independent",
+        "ArithCoh.FiniteHermitian.exteriorMapEquiv",
+        "ArithCoh.FiniteHermitian.detLineMap",
+        "ArithCoh.FiniteHermitian.detLineMap_refl",
+        "ArithCoh.FiniteHermitian.detLineMap_trans",
+        "ArithCoh.FiniteHermitian.detLineCoordinate_detLineMap",
+        "ArithCoh.FiniteHermitian.detLineNorm_detLineMap_basis_independent"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.detExteriorSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detExteriorSum_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineSum_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_orderedSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicContraction_orderedSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_orderedSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicElimination_left_first": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicElimination_right_first": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicElimination_order_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.exteriorMapEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineMap_refl": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineMap_trans": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineCoordinate_detLineMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.detLineNorm_detLineMap_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/FiniteCoherenceAudit-20261006T004234.log"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.HarmonicDeterminantAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.differential_harmonic_coordinates",
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv",
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_basis_independent",
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_detLineVector",
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_symm_coordinates",
+        "ArithCoh.FiniteHermitian.transportedHarmonicNorm_eq",
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_inverse_norm",
+        "ArithCoh.FiniteHermitian.transportedHarmonicNorm_basis_independent"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.differential_harmonic_coordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_detLineVector": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_symm_coordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedHarmonicNorm_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.harmonicDeterminantEquiv_inverse_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedHarmonicNorm_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/HarmonicDeterminantAudit-20261006T010120.log"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.FiniteCompletionAudit",
+      "named_declarations": [
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv",
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk",
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply",
+        "ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv",
+        "ArithCoh.FiniteHermitian.cokernelHarmonicIsometry",
+        "ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant",
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv",
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent",
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic",
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm",
+        "ArithCoh.FiniteHermitian.acyclicContraction_detLineMap",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap",
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality",
+        "ArithCoh.FiniteHermitian.spectralCutoffDifferential",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_cutoff",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq",
+        "ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines",
+        "ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm",
+        "ArithCoh.FiniteHermitian.spectralCutoffIsometry",
+        "ArithCoh.FiniteHermitian.weightedComplexRank_eq",
+        "ArithCoh.FiniteHermitian.weightedSpectralDifferential",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres",
+        "ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis",
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq"
+      ],
+      "axiom_closures": {
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cokernelHarmonicIsometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicContraction_detLineMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.spectralCutoffDifferential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_cutoff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.spectralCutoffIsometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.weightedComplexRank_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.weightedSpectralDifferential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/FiniteCompletionAudit-20261006T010140.log"
+    }
+  ],
+  "accepted_module_count": 19,
+  "named_closure_count": 87
+}

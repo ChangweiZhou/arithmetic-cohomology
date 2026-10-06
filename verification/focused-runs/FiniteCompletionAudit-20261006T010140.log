@@ -1,0 +1,280 @@
+@ArithCoh.FiniteHermitian.cokernelHarmonicEquiv : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] → (d : V →ₗ[ℂ] W) → (W ⧸ d.range) ≃ₗ[ℂ] ↥(ArithCoh.FiniteHermitian.H1 d)
+@ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℂ W] [FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W) (w : W),
+  (ArithCoh.FiniteHermitian.cokernelHarmonicEquiv d) (Submodule.Quotient.mk w) =
+    (ArithCoh.FiniteHermitian.H1 d).orthogonalProjection w
+@ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W)
+  (h : ↥(ArithCoh.FiniteHermitian.H1 d)),
+  (ArithCoh.FiniteHermitian.cokernelHarmonicEquiv d).symm h = Submodule.Quotient.mk ↑h
+@ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℂ W] [FiniteDimensional ℂ W] (d : V →ₗ[ℂ] W) (q : W ⧸ d.range),
+  ‖(ArithCoh.FiniteHermitian.cokernelHarmonicEquiv d) q‖ = ‖q‖
+@ArithCoh.FiniteHermitian.cokernelHarmonicIsometry : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              [FiniteDimensional ℂ W] → (d : V →ₗ[ℂ] W) → W ⧸ d.range ≃ₗᵢ[ℂ] ↥(ArithCoh.FiniteHermitian.H1 d)
+@ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              {p q : ℕ} →
+                (d : V →ₗ[ℂ] W) →
+                  ArithCoh.FiniteHermitian.DetLine p q (↥(ArithCoh.FiniteHermitian.H0 d)) (W ⧸ d.range) ≃ₗ[ℂ]
+                    ArithCoh.FiniteHermitian.DetLine p q ↥(ArithCoh.FiniteHermitian.H0 d)
+                      ↥(ArithCoh.FiniteHermitian.H1 d)
+@ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] →
+        [FiniteDimensional ℂ V] →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : InnerProductSpace ℂ W] →
+              [FiniteDimensional ℂ W] →
+                {p q r : ℕ} →
+                  (d : V →ₗ[ℂ] W) →
+                    Module.Basis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d) →
+                      Module.Basis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d) →
+                        Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d) →
+                          Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d) →
+                            ArithCoh.FiniteHermitian.DetLine (p + r) (q + r) V W ≃ₗ[ℂ]
+                              ArithCoh.FiniteHermitian.DetLine p q (↥(ArithCoh.FiniteHermitian.H0 d)) (W ⧸ d.range)
+@ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] {p q r : ℕ}
+  (d : V →ₗ[ℂ] W) (bH0 bH0' : Module.Basis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (bH1 bH1' : Module.Basis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (bA bA' : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (bB bB' : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)),
+  ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d bH0 bH1 bA bB =
+    ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d bH0' bH1' bA' bB'
+@ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] {p q r : ℕ}
+  (d : V →ₗ[ℂ] W) (bH0 : Module.Basis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (bH1 : Module.Basis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (bA : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (bB : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)),
+  ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d bH0 bH1 bA bB ≪≫ₗ
+      ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant d =
+    ArithCoh.FiniteHermitian.harmonicDeterminantEquiv d bH0 bH1 bA bB
+@ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : FiniteDimensional ℂ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] {p q r : ℕ}
+  (d : V →ₗ[ℂ] W) (eH0 : OrthonormalBasis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (eH1 : OrthonormalBasis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (eA : OrthonormalBasis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (eB : OrthonormalBasis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)) (eV : OrthonormalBasis (Fin (p + r)) ℂ V)
+  (eW : OrthonormalBasis (Fin (q + r)) ℂ W)
+  (y : ArithCoh.FiniteHermitian.DetLine p q (↥(ArithCoh.FiniteHermitian.H0 d)) (W ⧸ d.range)),
+  ArithCoh.FiniteHermitian.detLineNorm eV eW
+      ((ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d eH0.toBasis eH1.toBasis eA.toBasis eB.toBasis).symm y) =
+    ‖ArithCoh.FiniteHermitian.differentialDeterminant eA.toBasis eB.toBasis (ArithCoh.FiniteHermitian.dA d)‖⁻¹ *
+      ArithCoh.FiniteHermitian.cohomologyDeterminantNorm d eH0 eH1 y
+@ArithCoh.FiniteHermitian.acyclicContraction_detLineMap : ∀ {n : ℕ} {V0 : Type u_1} {V1 : Type u_2} {W0 : Type u_3}
+  {W1 : Type u_4} [inst : AddCommGroup V0] [inst_1 : Module ℂ V0] [inst_2 : AddCommGroup V1] [inst_3 : Module ℂ V1]
+  [inst_4 : AddCommGroup W0] [inst_5 : Module ℂ W0] [inst_6 : AddCommGroup W1] [inst_7 : Module ℂ W1] (d : V0 ≃ₗ[ℂ] V1)
+  (d' : W0 ≃ₗ[ℂ] W1) (e0 : V0 ≃ₗ[ℂ] W0) (e1 : V1 ≃ₗ[ℂ] W1),
+  ↑e1 ∘ₗ ↑d = ↑d' ∘ₗ ↑e0 →
+    ArithCoh.FiniteHermitian.acyclicContraction d' ∘ₗ ↑(ArithCoh.FiniteHermitian.detLineMap e0 e1) =
+      ArithCoh.FiniteHermitian.acyclicContraction d
+@ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap : ∀ {n : ℕ} {V0 : Type u_1} {V1 : Type u_2} {W0 : Type u_3}
+  {W1 : Type u_4} [inst : AddCommGroup V0] [inst_1 : Module ℂ V0] [inst_2 : AddCommGroup V1] [inst_3 : Module ℂ V1]
+  [inst_4 : AddCommGroup W0] [inst_5 : Module ℂ W0] [inst_6 : AddCommGroup W1] [inst_7 : Module ℂ W1]
+  (b : Module.Basis (Fin n) ℂ V0) (c : Module.Basis (Fin n) ℂ V1) (b' : Module.Basis (Fin n) ℂ W0)
+  (c' : Module.Basis (Fin n) ℂ W1) (d : V0 ≃ₗ[ℂ] V1) (d' : W0 ≃ₗ[ℂ] W1) (e0 : V0 ≃ₗ[ℂ] W0) (e1 : V1 ≃ₗ[ℂ] W1),
+  ↑e1 ∘ₗ ↑d = ↑d' ∘ₗ ↑e0 →
+    ArithCoh.FiniteHermitian.detLineMap e0 e1 ≪≫ₗ ArithCoh.FiniteHermitian.acyclicTrivialization b' c' d' =
+      ArithCoh.FiniteHermitian.acyclicTrivialization b c d
+@ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap : ∀ {n : ℕ} {V0 : Type u_1} {V1 : Type u_2}
+  {W0 : Type u_3} {W1 : Type u_4} [inst : AddCommGroup V0] [inst_1 : Module ℂ V0] [inst_2 : AddCommGroup V1]
+  [inst_3 : Module ℂ V1] [inst_4 : AddCommGroup W0] [inst_5 : Module ℂ W0] [inst_6 : AddCommGroup W1]
+  [inst_7 : Module ℂ W1] (b : Module.Basis (Fin n) ℂ V0) (c : Module.Basis (Fin n) ℂ V1)
+  (b' : Module.Basis (Fin n) ℂ W0) (c' : Module.Basis (Fin n) ℂ W1) (d : V0 ≃ₗ[ℂ] V1) (d' : W0 ≃ₗ[ℂ] W1)
+  (e0 : V0 ≃ₗ[ℂ] W0) (e1 : V1 ≃ₗ[ℂ] W1),
+  ↑e1 ∘ₗ ↑d = ↑d' ∘ₗ ↑e0 →
+    (ArithCoh.FiniteHermitian.acyclicTrivialization b c d).symm ≪≫ₗ ArithCoh.FiniteHermitian.detLineMap e0 e1 =
+      (ArithCoh.FiniteHermitian.acyclicTrivialization b' c' d').symm
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality : ∀ {n : ℕ} {V0 : Type u_1} {V1 : Type u_2}
+  {W0 : Type u_3} {W1 : Type u_4} [inst : NormedAddCommGroup V0] [inst_1 : InnerProductSpace ℂ V0]
+  [inst_2 : NormedAddCommGroup V1] [inst_3 : InnerProductSpace ℂ V1] [inst_4 : NormedAddCommGroup W0]
+  [inst_5 : InnerProductSpace ℂ W0] [inst_6 : NormedAddCommGroup W1] [inst_7 : InnerProductSpace ℂ W1]
+  (b : OrthonormalBasis (Fin n) ℂ V0) (c : OrthonormalBasis (Fin n) ℂ V1) (b' : OrthonormalBasis (Fin n) ℂ W0)
+  (c' : OrthonormalBasis (Fin n) ℂ W1) (d : V0 ≃ₗ[ℂ] V1) (d' : W0 ≃ₗ[ℂ] W1) (e0 : V0 ≃ₗᵢ[ℂ] W0) (e1 : V1 ≃ₗᵢ[ℂ] W1),
+  ↑e1.toLinearEquiv ∘ₗ ↑d = ↑d' ∘ₗ ↑e0.toLinearEquiv →
+    ∀ (z : ℂ),
+      ArithCoh.FiniteHermitian.transportedAcyclicNorm b' c' d' z =
+        ArithCoh.FiniteHermitian.transportedAcyclicNorm b c d z
+@ArithCoh.FiniteHermitian.spectralCutoffDifferential : {n : ℕ} →
+  (lam : Fin n → ℝ) →
+    (R : ℝ) →
+      EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ≃ₗ[ℂ]
+        EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R))
+@ArithCoh.FiniteHermitian.differentialDeterminant_cutoff : ∀ {n : ℕ} (lam : Fin n → ℝ) (R : ℝ),
+  ArithCoh.FiniteHermitian.differentialDeterminant
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ).toBasis
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ).toBasis
+      (ArithCoh.FiniteHermitian.spectralCutoffDifferential lam R) =
+    ∏ j, ↑√(lam ↑j)
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff : ∀ {n : ℕ} (lam : Fin n → ℝ) (R : ℝ),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ)
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ)
+      (ArithCoh.FiniteHermitian.spectralCutoffDifferential lam R) 1 =
+    ∏ j, (√(lam ↑j))⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq : ∀ {n : ℕ} (lam : Fin n → ℝ) (R : ℝ),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm
+        (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ)
+        (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) ℂ)
+        (ArithCoh.FiniteHermitian.spectralCutoffDifferential lam R) 1 ^
+      2 =
+    ∏ j, (lam ↑j)⁻¹
+@ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines : ∀ {n : ℕ} (lam : Fin n → ℝ) (R : ℝ),
+  ArithCoh.FiniteHermitian.fullSpectralDifferential lam ∘ₗ ArithCoh.FiniteHermitian.spectralCutoffInclusion lam R =
+    ArithCoh.FiniteHermitian.spectralCutoffInclusion lam R ∘ₗ
+      ↑(ArithCoh.FiniteHermitian.spectralCutoffDifferential lam R)
+@ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm : ∀ {n : ℕ} (lam : Fin n → ℝ) (R : ℝ)
+  (x : EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R))),
+  ‖(ArithCoh.FiniteHermitian.spectralCutoffInclusion lam R) x‖ = ‖x‖
+@ArithCoh.FiniteHermitian.spectralCutoffIsometry : {n : ℕ} →
+  (lam : Fin n → ℝ) →
+    (R : ℝ) → EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.spectralCutoffRank lam R)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin n)
+@ArithCoh.FiniteHermitian.weightedComplexRank_eq : ∀ {σ : Type u_1} [inst : Fintype σ] (w n : σ → ℕ),
+  ArithCoh.FiniteHermitian.weightedComplexRank w n = ∑ sigma, w sigma * n sigma
+@ArithCoh.FiniteHermitian.weightedSpectralDifferential : {σ : Type u_1} →
+  [inst : Fintype σ] →
+    (w n : σ → ℕ) →
+      (lam : (sigma : σ) → Fin (n sigma) → ℝ) →
+        (∀ (sigma : σ) (j : Fin (n sigma)), 0 < lam sigma j) →
+          EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ≃ₗ[ℂ]
+            EuclideanSpace ℂ (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n))
+@ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral : ∀ {σ : Type u_1} [inst : Fintype σ] (w n : σ → ℕ)
+  (lam : (sigma : σ) → Fin (n sigma) → ℝ) (hlam : ∀ (sigma : σ) (j : Fin (n sigma)), 0 < lam sigma j),
+  ArithCoh.FiniteHermitian.differentialDeterminant
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ).toBasis
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ).toBasis
+      (ArithCoh.FiniteHermitian.weightedSpectralDifferential w n lam hlam) =
+    ∏ sigma, (∏ j, ↑√(lam sigma j)) ^ w sigma
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral : ∀ {σ : Type u_1} [inst : Fintype σ] (w n : σ → ℕ)
+  (lam : (sigma : σ) → Fin (n sigma) → ℝ) (hlam : ∀ (sigma : σ) (j : Fin (n sigma)), 0 < lam sigma j),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+      (ArithCoh.FiniteHermitian.weightedSpectralDifferential w n lam hlam) 1 =
+    (∏ sigma, (∏ j, √(lam sigma j)) ^ w sigma)⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq : ∀ {σ : Type u_1} [inst : Fintype σ] (w n : σ → ℕ)
+  (lam : (sigma : σ) → Fin (n sigma) → ℝ) (hlam : ∀ (sigma : σ) (j : Fin (n sigma)), 0 < lam sigma j),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm
+        (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+        (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+        (ArithCoh.FiniteHermitian.weightedSpectralDifferential w n lam hlam) 1 ^
+      2 =
+    (∏ sigma, (∏ j, lam sigma j) ^ w sigma)⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres : ∀ {σ : Type u_1} [inst : Fintype σ]
+  (w n : σ → ℕ) (lam : (sigma : σ) → Fin (n sigma) → ℝ) (hlam : ∀ (sigma : σ) (j : Fin (n sigma)), 0 < lam sigma j),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+      (EuclideanSpace.basisFun (Fin (ArithCoh.FiniteHermitian.weightedComplexRank w n)) ℂ)
+      (ArithCoh.FiniteHermitian.weightedSpectralDifferential w n lam hlam) 1 =
+    ∏ sigma,
+      ArithCoh.FiniteHermitian.transportedAcyclicNorm (EuclideanSpace.basisFun (Fin (n sigma)) ℂ)
+          (EuclideanSpace.basisFun (Fin (n sigma)) ℂ) (ArithCoh.FiniteHermitian.spectralDifferential (lam sigma) ⋯) 1 ^
+        w sigma
+@ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : AddCommGroup V] [inst_1 : Module ℂ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℂ W] {n : ℕ}
+  (b : Module.Basis (Fin n) ℂ V) (c : Module.Basis (Fin n) ℂ W) (d : V ≃ₗ[ℂ] W) (s : Fin n → ℂ),
+  (∀ (i : Fin n), d (b i) = s i • c i) → ArithCoh.FiniteHermitian.differentialDeterminant b c d = ∏ i, s i
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] {n : ℕ} (e : OrthonormalBasis (Fin n) ℂ V) (f : OrthonormalBasis (Fin n) ℂ W)
+  (d : V ≃ₗ[ℂ] W) (s : Fin n → ℂ),
+  (∀ (i : Fin n), d (e i) = s i • f i) → ArithCoh.FiniteHermitian.transportedAcyclicNorm e f d 1 = (∏ i, ‖s i‖)⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] {n : ℕ} (e : OrthonormalBasis (Fin n) ℂ V) (f : OrthonormalBasis (Fin n) ℂ W)
+  (d : V ≃ₗ[ℂ] W) (lam : Fin n → ℝ),
+  (∀ (i : Fin n), 0 < lam i) →
+    (∀ (i : Fin n), d (e i) = ↑√(lam i) • f i) →
+      ArithCoh.FiniteHermitian.transportedAcyclicNorm e f d 1 = (∏ i, √(lam i))⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] {n : ℕ} (e : OrthonormalBasis (Fin n) ℂ V) (f : OrthonormalBasis (Fin n) ℂ W)
+  (d : V ≃ₗ[ℂ] W) (lam : Fin n → ℝ),
+  (∀ (i : Fin n), 0 < lam i) →
+    (∀ (i : Fin n), d (e i) = ↑√(lam i) • f i) →
+      ArithCoh.FiniteHermitian.transportedAcyclicNorm e f d 1 ^ 2 = (∏ i, lam i)⁻¹
+'ArithCoh.FiniteHermitian.cokernelHarmonicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cokernelHarmonicIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicContraction_detLineMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.spectralCutoffDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.differentialDeterminant_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.spectralCutoffIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.weightedComplexRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.weightedSpectralDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

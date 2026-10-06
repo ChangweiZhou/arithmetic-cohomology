@@ -1,0 +1,81 @@
+{
+  "module": "RequestProject.FiniteHermitian.AcyclicNaturality",
+  "source": "RequestProject/FiniteHermitian/AcyclicNaturality.lean",
+  "source_sha256": "fd2855bcab8bb07b4b82fa3f72990370e9591904d65b992c2dc765b72cc17825",
+  "input_sha256": "212a99b08e3304ab54e078849d34fba5fd2e6b2c96551d48c79376b34cbbb6ec",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/FiniteHermitian/AcyclicNaturality.lean": "fd2855bcab8bb07b4b82fa3f72990370e9591904d65b992c2dc765b72cc17825",
+    "RequestProject/FiniteHermitian/DeterminantMap.lean": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+    "RequestProject/FiniteHermitian/DeterminantLine.lean": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+    "RequestProject/FiniteHermitian/AcyclicTransport.lean": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AcyclicNaturality-20261006T005608/AcyclicNaturality.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AcyclicNaturality-20261006T005608/AcyclicNaturality.ilean",
+    "RequestProject/FiniteHermitian/AcyclicNaturality.lean"
+  ],
+  "pid": 23,
+  "log": "verification/focused-runs/AcyclicNaturality-20261006T005608.log",
+  "started_at_utc": "2026-10-06T00:56:08.013688+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8916590592,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T00:56:08.013701+00:00",
+  "elapsed_seconds": 10.020215511322021,
+  "log_bytes": 0,
+  "mem_available_bytes": 8916590592,
+  "process_samples": [
+    {
+      "pid": 23,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 28,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.848448,
+    "system_seconds": 0.989655,
+    "peak_rss_bytes": 1857507328,
+    "major_faults": 0,
+    "minor_faults": 52957
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T00:56:18.033928+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean": "09bed2528c51efef72655b729cc967e6e30fe06a995aff52e9ef83446690baf2",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.ilean": "8f710945eeed7bb90cbb8171719c126b00dad95dd006b6a63f5bf97a789f6b3b",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.ir": "ab687cdb15305f1059f4b58a603cc1543d26b3dd27d02a0629d4339567133357",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean.private": "11135ad432fef390552643cfaad472cc1b35f0af127ff9217845dec7893edebf",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicNaturality.olean.server": "697d5f2c36f61169ad32e1683ebd3b73e24fb5a6e4deda2299c4c73969bd0610"
+  },
+  "olean_sha256": "09bed2528c51efef72655b729cc967e6e30fe06a995aff52e9ef83446690baf2"
+}
