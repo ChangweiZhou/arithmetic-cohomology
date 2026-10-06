@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2026-10-06T16:08:03.811172+00:00",
+  "lean": "4.28.0",
+  "mathlib": "v4.28.0",
+  "branch": "codex/parshin-ramification",
+  "parent_commit": "54638c79b3d030dda3061e08708ca43d58e01f5d",
+  "build": {
+    "command": "lake build",
+    "passed": true,
+    "jobs": 8752,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-tangential-build.log",
+    "sha256": "2f4b48ba36060f42f53a09941354833295a8b35aeaa32d3486817506990f37ac"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 87,
+    "observed_count": 87,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 726,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "companion_script": {
+    "supplied": true,
+    "executed": true,
+    "passed": true,
+    "sympy": "1.14.0",
+    "python": "Python 3.14.7",
+    "check_groups": 55,
+    "rational_grid_checks": 4560,
+    "log": "docs/Parshin/tangential-python.log"
+  },
+  "attachments": {
+    "/Users/pencilbard/Downloads/hyperelliptic_tangential_iteration.tex": {
+      "preserved": "docs/Parshin/sources/tangential/hyperelliptic_tangential_iteration.tex",
+      "sha256": "65a4af4d5e17e30ccde65ee90d598b54e15e228b9a46213e32d47ad5128412a3",
+      "byte_identical": true
+    },
+    "/Users/pencilbard/Downloads/verify_hyperelliptic_tangential.py": {
+      "preserved": "docs/Parshin/sources/tangential/verify_hyperelliptic_tangential.py",
+      "sha256": "6789ac71bdb0867151a19b979a48dd05a30b4c497299a9ef9f84f5c01bb32e74",
+      "byte_identical": true
+    }
+  },
+  "sha256": {
+    "RequestProject/Parshin/Tangential/Arithmetic.lean": "566f6974a42abec842c72daeb1b6d10541aa22fc31e2adb814618da77c0cadcf",
+    "RequestProject/Parshin/Tangential/Asymptotics.lean": "d58f2721314b4ab1521ecc9442e1a17c22670d5fae1d792f6abc09239e53a7b6",
+    "RequestProject/Parshin/Tangential/Audit.lean": "dfe219ddfe30ad8f6de7cb242670059c616574c456c46de30f5957d659f4c9d1",
+    "RequestProject/Parshin/Tangential/Chart.lean": "3d0ebb023b5b4d0191d12cb6b8da1278bdf25c54c414a784541d78b9e360d4eb",
+    "RequestProject/Parshin/Tangential/Closing.lean": "756c8b19638f9099909d25ff8e584fd0a3e2fa8e0f8cba3d17519baa6d22393f",
+    "RequestProject/Parshin/Tangential/Finite.lean": "fedb1227d2d516d27d23caf830d2c8e45e62f54741d1cda8ca3dc46338205646",
+    "RequestProject/Parshin/Tangential/Geometry.lean": "8a37b2c3b2d430fea8fed747b2b7611e69f2f5abfd8663d81bee86698b33ed96",
+    "RequestProject/Parshin/Tangential/Initial.lean": "3c2a6511032dfef1bdba1fe7b19d2c39ade0e0cfedeb6b63f3e7379e42086b19",
+    "RequestProject/Parshin/Tangential/Metric.lean": "64171c29a585334e6a4a03441ce57d00f07469f4cbd6c3500efd342aeaffb60d",
+    "RequestProject/Parshin/Tangential/Mixed.lean": "8854089bae1859190109d1b03b8172bfa69f17d37a567514038f8c2d9ca8845b",
+    "RequestProject/Parshin/Tangential/Results.lean": "e86beb1238251c48e56419a46d63f8eacc6ef4254728ce05d6b3b6b54bd4870f",
+    "RequestProject/Parshin/Tangential/Valuations.lean": "29d431b2b0e4d8d27f65805737795863f64c360411561dceff7591dfc50e5e8f",
+    "RequestProject/Parshin/Tangential.lean": "0ff034a0c8a39a426767b936cc58d9814dabdd68bced8fd914c188618f224c9a",
+    "RequestProject/Parshin.lean": "6144cc2836872dcd55df7be8c1a39028aea870c55b31a3fc1e290affbc4ed4ba",
+    "docs/Parshin/HYPERELLIPTIC_TANGENTIAL.md": "d8e17af44321440ae42a124c736e155946c21c8d1f5c7f3329ae12b6cb5116b1",
+    "docs/Parshin/sources/tangential/hyperelliptic_tangential_iteration.tex": "65a4af4d5e17e30ccde65ee90d598b54e15e228b9a46213e32d47ad5128412a3",
+    "docs/Parshin/sources/tangential/verify_hyperelliptic_tangential.py": "6789ac71bdb0867151a19b979a48dd05a30b4c497299a9ef9f84f5c01bb32e74",
+    "docs/Parshin/tangential-axioms.log": "23eba0fb2d39b53fb84787946cead7b4fc508d5b2e5afc3c0011432f0f7da238",
+    "docs/Parshin/tangential-python.log": "a4949b2d609009b334c7fe9fb9bc6ba7e355faef2136e894566b2b507921e2aa"
+  },
+  "external_primary_sources": [
+    "https://arxiv.org/pdf/0802.4017",
+    "https://arxiv.org/pdf/1906.00795"
+  ],
+  "scope": "Conditional deductions with explicit universal coefficient, invariant-theory, stack/stable-model, divisor-pair, proper comparison, modular/Noether and compact smooth metric realization inputs. Actual universal resultant and geometric realizations are deferred. Tangential height cost remains explicit; no general BMY or multiboundary metric theorem.",
+  "pushed": false
+}

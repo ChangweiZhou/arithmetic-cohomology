@@ -1,0 +1,908 @@
+% !TeX program = pdflatex
+% Standalone manuscript; compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tangential uniformity at the genus-three hyperelliptic divisor},
+pdfauthor={Arithmetic cohomology project},
+pdfsubject={A full local chart and a two-parameter arithmetic bound with a tangential-height cost}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Tangential uniformity at the hyperelliptic divisor}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\Hyp}{\mathcal H_{\mathrm{hyp}}}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}\newcommand{\PhiA}{\Phi_\infty}
+\newcommand{\hF}{h_F}\newcommand{\ch}{\chi'_{18}}
+\newcommand{\Disc}{\operatorname{Disc}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Div}{\operatorname{div}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\res}{\operatorname{res}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\length}{\operatorname{length}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\EE}{\mathcal E}
+\newcommand{\MM}{\overline{\mathcal M}_3}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Tangential uniformity at the\newline genus-three hyperelliptic divisor}\\[5pt]
+\large A full local chart and a two-parameter arithmetic comparison\\
+with an explicit tangential-height cost}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding transverse family fixed the hyperelliptic curve while varying one
+normal parameter. We now construct a weighted family with all five independent
+hyperelliptic tangent directions and one normal direction. Its canonical
+multiplication determinant is exactly the normal parameter \(s\), in explicit
+bases. A universal initial-form calculation gives
+\[
+ \Disc\bigl((XZ-Y^2)^2-s^2H\bigr)
+ =s^{28}\bigl(2^{12}\Disc_8(H(U^2,UV,V^2))+O(s^2)\bigr).
+\]
+In the actual stable Hodge frame this yields a uniformly continuous corrected
+metric across a full smooth hyperelliptic neighborhood.
+
+The arithmetic part is deliberately smaller: one tangential coefficient
+\(a=m/n\) is allowed to vary in
+\(H_a=X^4+aX^2Z^2+Z^4\). For primitive \(s=u/v\), in the fixed real band
+\(|a|\le1,\ 0<|s|\le1/4\), we prove
+\[
+ \left|e(C_{s,a})-\frac12\DF(C_{s,a})+\frac23\log n\right|
+ \le K\log|n(m^2-4n^2)|+C.
+\]
+Thus the previously unspecified varying-family constant is bounded by a fixed
+linear function of the tangential height \(h(a)=\log n\). Every finite prime is
+retained. This does not absorb that height into the discriminant. A separate
+local calculation at the mixed point \(s=0,a=2\) identifies four nonseparating
+nodes and their independent smoothing orders. The results are paper proofs
+using named standard inputs, accompanied by exact algebraic checks; they are
+not claimed to be new Lean-certified or general BMY theorems.
+\end{abstract}
+
+\paragraph{Inspected formalization.}
+The branch \nolinkurl{codex/parshin-ramification} was read at
+\nolinkurl{54638c79b3d030dda3061e08708ca43d58e01f5d},
+``Formalize hyperelliptic transition bounds and sharp Pell endpoints.''
+Its validation records a successful full \texttt{lake build} with \(8739\) jobs
+and \(66\) matching audited declarations \cite{Repo}. Its scope remains
+conditional deductions from explicit geometric and metric realization inputs.
+We inspected that scope, did not rerun the build, and did not change GitHub.
+The present note uses the same convention. No novelty claim is made for the
+published modular, deformation, or stable-reduction ingredients.
+
+\section{The step beyond the transverse calculation}
+
+The preceding example used \(H_0=X^4+Z^4\) in
+\[
+ XZ-Y^2=sW,\qquad W^2=H_0,
+ \qquad \deg(X,Y,Z,W)=(1,1,1,2).
+\]
+It gave sharp fixed-family bounds with all-prime constants, but did not control
+their dependence on a varying hyperelliptic curve \cite{Prior}.
+There are two distinct questions. Does the \emph{local corrected metric} remain
+uniform when the five tangential moduli vary? Can the \emph{arithmetic comparison}
+also be made uniform without hiding a changing constant? We answer the first
+locally in full dimension, and the second on an explicit two-parameter family
+with a retained base-height cost.
+
+\subsection{Normalizations and inherited geometric identities}
+
+For a rational smooth nonhyperelliptic genus-three curve, pass to a number field
+\(L\) of stable reduction and divide arithmetic quantities by \(d=[L:\QQ]\).
+The invariants \(\Delta_0,\Delta_1\) sum nonseparating and separating node
+thicknesses with residue degrees; \(\DF=\Delta_0+\Delta_1\).
+The finite hyperelliptic contact \(\Hyp\) is the normalized intersection with
+the closure of the hyperelliptic divisor on the stable moduli stack. The Hodge
+inner product is \((i/2)\int\eta\wedge\bar\xi\). The preceding Horikawa round uses
+\begin{equation}\label{eq:intrinsic}
+ e=\frac13\Delta_0+3\Delta_1+\frac43\Hyp+\PhiA,\qquad
+ \PhiA=12\log(2\pi)-\delta_F-\frac23\log\|\ch\|_{\rm Hdg}.
+\end{equation}
+Here \(\ch=2^{-28}\chi_{18}\). For rational curves the normalized complex
+contribution is the same at every embedding of \(L\).
+For a general number-field curve it is averaged over embeddings.
+
+The published identities underlying \eqref{eq:intrinsic} are
+\begin{equation}\label{eq:DJ}
+ \ord(\ch)=2i+2\delta,\qquad
+ i=\ord(\overline{\mathcal H})+2\delta_1,
+ \quad i=\length\coker\bigl(\Sym^2f_*\omega\longrightarrow f_*\omega^2\bigr),
+\end{equation}
+in de Jong \cite[Propositions 9.3 and 9.6]{DJHor}, together with numerical
+arithmetic Noether
+\[
+ 12\hF=e+\DF+\delta_F-12\log(2\pi)
+\]
+in our normalization \cite[Lemma 2.4.7]{Jav}.
+The plane discriminant is fixed as
+\[
+ \Disc(F)=4^{-7}\operatorname{Res}(F_X,F_Y,F_Z).
+\]
+It is integral of coefficient degree \(27\) and \(\mathrm{GL}_3\) weight \(36\).
+If \(\alpha\) is the determinant of the classical residue frame, Klein's formula
+in these conventions is
+\begin{equation}\label{eq:Klein}
+ \ch=-\Disc(F)^2\alpha^{18}.
+\end{equation}
+We use \cite[Proposition 3.1.1, Theorem 4.1.2 and Remark 4.1.3]{LRZ}.
+Consequently, for a stable determinant frame \(\beta=\pi^j u\alpha\), with
+\(u\) a unit,
+\begin{equation}\label{eq:defect}
+ v(\Disc(F))=\delta+9j+i.
+\end{equation}
+These standard inputs are not assumptions of a contact or BMY upper bound.
+
+\section{All five tangential directions in an actual weighted chart}\label{sec:chart}
+
+Put \(q=XZ-Y^2\), and define
+\begin{align}
+ H_{\mathbf b}={}&X^4+Z^4+b_1X^3Z+b_2X^2YZ+b_3X^2Z^2
+                       +b_4XYZ^2+b_5XZ^3,\label{eq:Hb}\\
+ \mathcal C_{s,\mathbf b}:\quad&
+ q=sW,\qquad W^2=H_{\mathbf b}.\label{eq:weighted}
+\end{align}
+At \(s=0\), parameterizing the conic by
+\((X,Y,Z)=(U^2,UV,V^2)\) gives the binary octic
+\begin{equation}\label{eq:binary}
+ f_{\mathbf b}=U^8+V^8+b_1U^6V^2+b_2U^5V^3+b_3U^4V^4
+                                  +b_4U^3V^5+b_5U^2V^6.
+\end{equation}
+For \(s\ne0\), eliminating \(W\) gives
+\(F_{s,\mathbf b}=q^2-s^2H_{\mathbf b}\).
+
+\begin{proposition}[Full local moduli dimension]\label{prop:etale}
+On a neighborhood of \((s,\mathbf b)=(0,0)\) over \(\QQ\), the weighted family
+is smooth and proper of genus three, and its map to \(\mathcal M_3\) is
+\'etale at the origin. The five \(b_i\) are independent tangent directions
+along the hyperelliptic divisor, and \(s\) is transverse to it.
+This is a stack statement, not a local isomorphism to the coarse moduli space.
+\end{proposition}
+\begin{proof}
+The weighted ambient vertex does not meet the complete intersection. At the
+origin, the curve is the double cover of \(q=0\) branched in \(U^8+V^8\).
+The branch divisor is reduced in characteristic zero, so the central curve
+is smooth. The complete-intersection flatness criterion, relative adjunction,
+and openness of smoothness give the asserted proper smooth family after
+shrinking. Adjunction gives \(\omega=\OO(1)\). The weighted construction is the
+same good-toggle realization described in \cite[Proposition 1.3]{Toggle};
+we are not claiming smoothness in residue characteristic two.
+
+The infinitesimal \(\mathrm{GL}_2\)-orbit of \(U^8+V^8\) in the nine-dimensional
+binary-octic vector space is spanned by
+\[
+ 8U^8,\quad8U^7V,\quad8UV^7,\quad8V^8.
+\]
+The five remaining monomials in \eqref{eq:binary} complement this orbit.
+The coefficient matrix of these nine columns, in the ordered degree-eight
+monomial basis, has determinant of absolute value \(8^4\).
+The standard branch-divisor description of the smooth hyperelliptic stack
+therefore identifies the five \(b_i\)-directions with its tangent space.
+This quotient description includes the irrelevant scalar of the binary
+equation as well as the \(\mathrm{PGL}_2\) changes of branch coordinates.
+
+There is also a direct normal-direction test. In degrees one and two, bases
+of the relative canonical ring near the origin are
+\begin{equation}\label{eq:bases}
+ E_1=\langle X,Y,Z\rangle,\qquad
+ E_2=\langle X^2,XY,Y^2,YZ,Z^2,W\rangle.
+\end{equation}
+They are bases at the central double cover; cohomology and base change and
+Nakayama extend them to a neighborhood. Arrange the source basis of
+\(\Sym^2E_1\) with \(XZ\) last. Multiplication sends that last vector to
+\(Y^2+sW\) and the other five to the first five target vectors.
+Subtracting the \(Y^2\)-column gives
+\begin{equation}\label{eq:mult}
+ \operatorname{diag}(1,1,1,1,1,s).
+\end{equation}
+By \eqref{eq:DJ}, on the smooth locus its determinant cuts out the reduced
+hyperelliptic divisor. Thus the pullback of its ideal is \((s)\);
+the normal derivative is nonzero. Deformation theory of smooth curves is
+unobstructed, and \(\mathcal M_3\) is smooth of dimension six. The tangential
+isomorphism and this normal derivative give an isomorphism on all tangent
+directions; the \'etale criterion proves the assertion. These are the standard
+deformation-theoretic inputs for stable moduli \cite{DM,Stacks}.
+In particular, the involution relating \(s\) and \(-s\) does not justify an
+\'etale assertion about a coarse parameter \(s^2\); we have used the stack.
+\end{proof}
+
+\subsection{The residue comparison is uniform in the tangential coefficients}
+
+In \(Z=1\), write
+\[
+ g_1=x-y^2-sw,\qquad g_2=w^2-H(x,y,1).
+\]
+The complete-intersection residue denominator in \((y,w)\) is
+\[
+ J_{y,w}(g_1,g_2)=-4yw-sH_y.
+\]
+On \(g_1=g_2=0\), the plane derivative satisfies
+\begin{equation}\label{eq:residue}
+ (q^2-s^2H)_y=-4yq-s^2H_y
+             =s(-4yw-sH_y).
+\end{equation}
+Up to the same fixed residue sign, each stable weighted adjunction differential
+is \(s\) times its plane differential. For determinant frames,
+\begin{equation}\label{eq:frames}
+ \beta=s^3\alpha.
+\end{equation}
+This calculation applies to every ternary quartic \(H\), not just \(H_0\).
+
+\begin{corollary}[Local finite transition]\label{cor:local}
+Over a DVR of odd residue characteristic, suppose \(s\) has positive valuation
+and the branch octic obtained from \(H\) is squarefree on the closed fiber.
+Then the weighted model is smooth, and
+\[
+ \delta_0=\delta_1=0,\qquad i=v(s),\qquad j=3v(s),\qquad
+ v(\Disc(q^2-s^2H))=28v(s).
+\]
+The geometric assertions use the good-toggle realization; multiplication and
+the frame comparison are \eqref{eq:mult}--\eqref{eq:frames}.
+\end{corollary}
+\begin{proof}
+The smooth weighted model and its canonical bases follow as above over the DVR.
+Its multiplication determinant gives \(i=v(s)\); its stable frame gives
+\(j=3v(s)\). Apply \eqref{eq:defect}.
+\end{proof}
+
+\section{A universal initial form for the plane discriminant}\label{sec:initial}
+
+We write \(\Disc_8\) for the usual binary-octic discriminant, normalized by
+\(\Disc_8(U^8+V^8)=2^{24}\).
+
+\begin{theorem}[Initial discriminant and stable modular coefficient]\label{thm:initial}
+For a universal ternary quartic \(H\), there is an integral polynomial
+\(\mathcal B_H(S)\) in \(S\) and the coefficients of \(H\) such that
+\begin{equation}\label{eq:initial}
+ \boxed{\Disc(q^2-s^2H)=s^{28}\mathcal B_H(s^2),\qquad
+ \mathcal B_H(0)=2^{12}\Disc_8\bigl(H(U^2,UV,V^2)\bigr).}
+\end{equation}
+In the stable determinant frame \(\beta\) of \eqref{eq:frames}, on the
+nonhyperelliptic fibers,
+\begin{equation}\label{eq:stablemodular}
+ \boxed{\ch=-s^2\mathcal B_H(s^2)^2\beta^{18}.}
+\end{equation}
+The polynomial identity is integral. It is not an assertion that the weighted
+model has good reduction at two.
+\end{theorem}
+\begin{proof}
+We give the initial-form argument rather than treating the full resultant as
+already expanded.
+
+\emph{Order and degree.} Over characteristic zero, squarefreeness of
+\(H|_{q=0}\) is a nonempty Zariski-open condition on the coefficients of \(H\).
+For each such \(H\), Corollary~\ref{cor:local} applied to \(\CC[[s]]\) gives
+order exactly \(28\). Coefficients below order \(28\) therefore vanish
+identically as polynomials in \(H\). The discriminant is even in \(s\), so it is
+\(s^{28}\mathcal B_H(s^2)\), with integral polynomial quotient.
+Let \(A(H)=\mathcal B_H(0)\). Since the discriminant has coefficient degree
+\(27\), its coefficient of \(s^{28}\) is homogeneous of degree \(14\) in \(H\).
+For every squarefree restriction, \(A(H)\ne0\).
+
+\emph{Independence of a lift off the conic.} For a quadratic \(K\), use the
+exact square completion
+\[
+ q^2-s^2(H+qK)
+   =\left(q-\frac{s^2}{2}K\right)^2
+             -s^2\left(H+\frac{s^2}{4}K^2\right).
+\]
+Over the characteristic-zero formal power-series ring the nondegenerate
+quadratic form \(q-s^2K/2\) is carried to \(q\) by a linear transformation
+\(A(s)=I+O(s^2)\). One may obtain it by the usual successive solution of the
+quadratic-form congruence; the differential of congruence at a nondegenerate
+symmetric matrix is surjective because \(2\) is invertible.
+After this substitution the remaining quartic is \(H+O(s^2)\).
+The factor \(\det(A(s))^{36}=1+O(s^2)\) does not change the leading coefficient.
+The polynomial divisibility already proved is valid after substituting
+formal coefficients. Hence \(A(H+qK)=A(H)\).
+
+Restriction from ternary quartics to binary octics is surjective and has kernel
+\(q\cdot H^0(\PP^2,\OO(2))\). This follows from the conic exact sequence, or the
+explicit coefficient matrices of ranks nine and six. Thus \(A\) descends to
+a homogeneous degree-\(14\) polynomial in the binary-octic coefficients.
+
+\emph{Identification of that polynomial.} The binary discriminant hypersurface
+is irreducible: binary forms with a specified double root form an irreducible
+incidence space, whose image is precisely the repeated-root locus. A form
+with exactly one double root has discriminant order one in a transverse
+splitting, so the discriminant polynomial is reduced. Its degree is \(14\).
+The descended \(A\) has no zeros outside this hypersurface. Unique
+factorization over an algebraic closure and its degree therefore show
+\(A=c\Disc_8\), for one nonzero scalar \(c\).
+
+For \(H_0=X^4+Z^4\), the exact calculation in the preceding iteration, also
+reproduced by the Ciani substitution in Section~\ref{sec:two}, gives
+\[
+ \Disc(q^2-s^2H_0)=2^{36}s^{28}(1-4s^4)^2.
+\]
+Since \(\Disc_8(U^8+V^8)=2^{24}\), the scalar is \(c=2^{12}\).
+The characteristic-zero polynomial identity is consequently an identity of
+the integral coefficient polynomials.
+
+Finally insert \(\Disc=s^{28}\mathcal B_H(s^2)\) and
+\(\alpha=s^{-3}\beta\) in \eqref{eq:Klein}. The exponent is \(56-54=2\),
+giving \eqref{eq:stablemodular}.
+\end{proof}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:initial} is a paper argument using the preceding
+integral modular and residue identities. The companion computation checks its
+lift-restriction linear algebra, square completion, and calibration, and tests
+the full formula on the two-parameter subfamily. It does not compute the
+universal resultant in all fifteen quartic coefficients.
+\end{remark}
+
+\section{Uniform corrected metric in the full smooth chart}\label{sec:metric}
+
+Let \(G_\beta(s,\mathbf b)\) be the Hodge Gram matrix of the actual weighted
+canonical basis. By \eqref{eq:stablemodular},
+\[
+ \log\|\ch\|=2\log|s|+2\log|\mathcal B_{H_{\mathbf b}}(s^2)|
+                         +9\log\det G_\beta.
+\]
+Define, initially for \(s\ne0\),
+\begin{equation}\label{eq:Rmetric}
+ \begin{split}
+ \mathcal R(s,\mathbf b)
+   &:=\PhiA(C_{s,\mathbf b})-\frac43\log|s|^{-1}\\
+   &=12\log(2\pi)-\delta_F(C_{s,\mathbf b})
+       -\frac43\log|\mathcal B_{H_{\mathbf b}}(s^2)|
+       -6\log\det G_\beta(s,\mathbf b).
+ \end{split}
+\end{equation}
+
+\begin{theorem}[Five-direction smooth tangential uniformity]\label{thm:metric}
+There are \(r,\rho>0\) such that \(\mathcal R\) extends continuously to the
+entire closed polydisc
+\[
+ |s|\le r,\qquad |b_i|\le\rho\quad(1\le i\le5),
+\]
+and is uniformly bounded there. At \(s=0\) its value is
+\begin{equation}\label{eq:centralmetric}
+ 12\log(2\pi)-\delta_F(C_{0,\mathbf b})
+ -\frac43\log|2^{12}\Disc_8(f_{\mathbf b})|
+ -6\log\det G_\beta(0,\mathbf b).
+\end{equation}
+There is no restriction on the relative rates at which \(s\) and the \(b_i\)
+approach zero.
+\end{theorem}
+\begin{proof}
+Choose the closed polydisc inside a slightly larger smooth proper parameter
+neighborhood from Proposition~\ref{prop:etale}. The relative canonical basis
+is nonvanishing there. The Hodge Gram matrix is continuous and positive
+definite, including at the smooth hyperelliptic fibers; the Faltings
+delta-invariant is continuous on this smooth family. By
+Theorem~\ref{thm:initial}, the residual coefficient is nonzero at the origin.
+Shrink the polydisc so it is bounded away from zero.
+Every term on the second line of \eqref{eq:Rmetric} is now continuous.
+Its absolute value has a finite maximum on this one compact parameter set.
+Substituting \(s=0\) proves \eqref{eq:centralmetric}.
+\end{proof}
+
+The theorem does not infer multivariable uniformity from one-parameter
+degeneration asymptotics. The stable curves here are \emph{smooth even at
+\(s=0\)}. It is the plane canonical presentation that degenerates, and the
+explicit factorization removes that presentation singularity.
+
+For rational nonhyperelliptic members in this local chart, the intrinsic
+identity immediately becomes
+\begin{equation}\label{eq:fullcharttarget}
+ e-3\DF
+ =\frac43\left(\Hyp+\log|s|^{-1}-2\Delta_0\right)+O(1),
+\end{equation}
+with a uniform constant in this fixed neighborhood. Equation
+\eqref{eq:fullcharttarget} identifies the remaining arithmetic quantity; it
+does not bound it. In particular, \(\Hyp\le2\Delta_0+O(1)\) alone is not the
+complete target when \(s\) is allowed to approach zero at the complex place.
+
+\section{One tangential coefficient: exact global geometry}\label{sec:two}
+
+We now specialize \(b_3=a\), with the other \(b_i=0\), retaining both \(s\)
+and \(a\) as independent parameters:
+\begin{equation}\label{eq:twoparam}
+ H_a=X^4+aX^2Z^2+Z^4,\qquad F_{s,a}=q^2-s^2H_a.
+\end{equation}
+This is a genuine two-dimensional moduli germ by Proposition~\ref{prop:etale}.
+
+\subsection{Exact discriminants}
+For this slice,
+\begin{equation}\label{eq:octicdisc}
+ \Disc_8(U^8+aU^4V^4+V^8)=2^{16}(a^2-4)^4,
+\end{equation}
+and the primitive plane discriminant is
+\begin{equation}\label{eq:2disc}
+ \boxed{\Disc(F_{s,a})=
+ 2^{28}s^{28}(a^2-4)^4
+       \bigl(1-(a+2)s^2\bigr)^2
+       \bigl(1-(a-2)s^2\bigr)^2.}
+\end{equation}
+For completeness, the first follows by the binary resultant.
+For the second, substitute \(X=U+V,\ Z=U-V,\ Y=T\). The corresponding Ciani
+matrix is
+\[
+ M=\begin{pmatrix}
+ 1-(a+2)s^2&-1-(6-a)s^2&-1\\
+ -1-(6-a)s^2&1-(a+2)s^2&1\\
+ -1&1&1
+ \end{pmatrix}.
+\]
+Its determinant is \(16s^4(a-2)\); its diagonal cofactors are
+\[
+ -s^2(a+2),\quad -s^2(a+2),\quad16s^2\bigl((a-2)s^2-1\bigr).
+\]
+The published Ciani formula
+\[
+ \Disc(F_M)=2^{40}\prod_iM_{ii}\left(\prod_i c_i\right)^2(\det M)^4
+\]
+from \cite[Example 3.1.2]{LRZ}, divided by the coordinate determinant factor
+\(2^{36}\), gives \eqref{eq:2disc}. These substitutions and both resulting
+polynomial formulas are checked exactly in the companion script.
+
+\subsection{Stable completion over the open tangential line}
+Let
+\[
+ U_a=\mathbf A^1_a\setminus\{2,-2\}.
+\]
+Make the fixed normal base change \(s=t^2\). On the overlap with infinity use
+\(r=1/t,\ Y=tY_\infty\). Then
+\begin{equation}\label{eq:infty}
+ t^{-4}F_{t^2,a}(X,tY_\infty,Z)
+ =(Y_\infty^2-r^2XZ)^2-H_a.
+\end{equation}
+At \(r=0\) this is \(Y_\infty^4-H_a=0\), smooth and nonhyperelliptic for
+\(a^2\ne4\). The weighted gluing has \(W=r^2XZ-Y_\infty^2\).
+At \(s=0\), \eqref{eq:octicdisc} gives a smooth hyperelliptic curve.
+
+Here is an explicit check of every other finite singular fiber on \(U_a\).
+In odd characteristic, with \(s\ne0\), a singular point cannot have \(q=0\):
+the remaining partials would force \(a^2=4\), or all projective coordinates
+to vanish. Thus \(F_Y=-4Yq\) forces \(Y=0\), and \(X,Z\ne0\).
+In the chart \(X=1\), write \(Z=z\). The equations are
+\begin{equation}\label{eq:nodeeq}
+ z^4=1,\qquad z^2=\epsilon\in\{1,-1\},\qquad
+ s^2(a+2\epsilon)=1.
+\end{equation}
+Each of the two parameter divisors therefore has two nodes. Its two branches
+do not coincide on \(U_a\). In the affine variables \((Y,Z)\), the Hessian and
+normal derivative are
+\[
+ \begin{pmatrix}-4z&0\\0&-8s^2z^2\end{pmatrix},
+ \qquad (F_{s,a})_s=-2\epsilon/s.
+\]
+They are nonzero as required, so both nodes smooth to first order along their
+parameter divisor. A nodal plane quartic with just two nodes is irreducible:
+otherwise component degrees \(d\) and \(4-d\) require at least
+\(d(4-d)\ge3\) transverse intersections. Both nodes are nonseparating.
+
+These calculations, together with lci flatness, adjunction, and proper gluing,
+give a stable family over \(\PP^1_t\times U_a\) in characteristic zero, and
+over the analogous base with \(2\) and \(a^2-4\) inverted.
+The flatness assertion can be checked locally by the complete-intersection
+criterion over the regular base: the fibers have pure dimension one, the
+ambient vertex is avoided, and all displayed fibers are reduced curves.
+The relative dualizing sheaf is ample on each fiber.
+We do not extend this unchanged family over \(a=\pm2,\infty\) at this stage.
+
+\subsection{Specified divisor pairs}
+Use homogeneous coordinates \([U:V]\) for \(s\) and \([M:N]\) for \(a\).
+Define
+\begin{equation}\label{eq:Pforms}
+ \begin{split}
+ A(U,V,M,N)&=NV^2-(M+2N)U^2,\\
+ B(U,V,M,N)&=NV^2-(M-2N)U^2,\\
+ P&=AB.
+ \end{split}
+\end{equation}
+The form \(P\) has bidegree \((4,2)\), and \(P^2\) has bidegree \((8,4)\).
+The stable family, after the \(s=t^2\) cover, pulls back the following
+line--section pairs from the \(s,a\) base:
+\begin{equation}\label{eq:pairs}
+ \overline{\mathcal H}\ :\ (\OO(1,0),U),\qquad
+ \partial_0\ :\ (\OO(8,4),P^2),\qquad
+ \partial_1\ :\ (\OO,1).
+\end{equation}
+These identifications are on all of \(\PP^1_s\times U_a\) after that cover,
+including normal zero and infinity. Multiplication \eqref{eq:mult} gives the
+first pair; the node equations and smoothing orders give the second; the
+absence of separating nodes gives the third. Equality of effective Cartier
+divisors identifies their canonical line--section pairs, not merely their
+Picard classes. They need not agree over the omitted tangential divisor.
+
+\section{A uniform arithmetic comparison with a tangential cost}\label{sec:arith}
+
+Let
+\[
+ s=u/v,\quad a=m/n,\qquad
+ (u,v)=(m,n)=1,\quad u\ne0,\quad v,n>0,\quad a\ne\pm2.
+\]
+Write \(A,B,P\) for the integer values in \eqref{eq:Pforms}. The comparison below
+is used for smooth specializations, so \(P\ne0\).
+Define the explicit cost
+\begin{equation}\label{eq:cost}
+ \EE(a)=\log|n(m^2-4n^2)|.
+\end{equation}
+Its argument is a nonzero integer. It measures intersection with
+\(a=2,-2,\infty\), not with the entire discriminant of the curve.
+
+\begin{proposition}[Uniform all-prime comparison]\label{prop:comparison}
+There are fixed \(c_H,c_0,c_1,C_H,C_0,C_1\ge0\), depending only on the
+two-parameter family and its specified pairs, such that
+\begin{align}
+ \Hyp&=\log|u|+r_H,& |r_H|&\le c_H\EE(a)+C_H,\label{eq:rH}\\
+ \Delta_0&=2\log|P|+r_0,& |r_0|&\le c_0\EE(a)+C_0,\label{eq:r0}\\
+ \Delta_1&=r_1,&0\le r_1&\le c_1\EE(a)+C_1.\label{eq:r1}
+\end{align}
+The bounds include all finite primes and are independent of the specialization
+and stable-reduction extension.
+\end{proposition}
+\begin{proof}
+Compactify the base as
+\(\mathcal B=\PP^1_{s,\ZZ}\times\PP^1_{a,\ZZ}\), and let \(E_a\) be the
+effective Cartier divisor of the degree-three section
+\[
+ G(M,N)=N(M^2-4N^2).
+\]
+Start with the stable family over \(\PP^1_t\times U_a\).
+Properness of the stable moduli stack and the finite scheme-cover theorem
+\cite[Theorem 2.7]{EHKV} give a finite cover of this open carrying the stable
+family and a map to a proper scheme covering the stack. Normalize
+\(\mathcal B\) in the resulting finite extension of its function field,
+take the closure of that map's graph, and normalize again. Excellence makes
+the first normalization finite. We obtain one proper normal generically finite
+model \(\pi:Y\to\mathcal B\), carrying the stable family and preserving the
+comparison on the original open. This uses no mixed-characteristic resolution
+of singularities.
+
+For each pair in \eqref{eq:pairs}, compare its pulled-back integral polynomial
+pair with the stable pair on \(Y\). Its Cartier discrepancy \(W_i\) vanishes on
+the characteristic-zero preimage of \(\PP^1_s\times U_a\). Every horizontal
+component of \(W_i\) consequently lies over \(E_a\), and has positive coefficient
+in \(\pi^*E_a\). There are finitely many such components. Bound their coefficient
+ratios by \(c_i\). The remaining failures of either divisor inequality are on
+finitely many vertical components. At each component over \(p\), \(\Div(p)\)
+has positive coefficient. Thus some finite collection of \(b_{ip}\ge0\) gives
+\begin{equation}\label{eq:dominate}
+ -c_i\pi^*E_a-\sum_p b_{ip}\Div(p)
+ \ \le W_i\le\
+ c_i\pi^*E_a+\sum_p b_{ip}\Div(p).
+\end{equation}
+On a normal integral Noetherian scheme a Cartier divisor whose associated
+Weil coefficients are nonnegative is effective. Hence these are Cartier
+inequalities and pull back to specialization traits.
+
+Lift the rational specialization to a closed point of \(Y\) over a number
+field \(L\). Properness extends it over \(\OO_L\). Primitivity of each of
+\((u,v)\) and \((m,n)\) gives the standard integral trivializations of the
+two tautological line bundles. At \(w\mid p\) we therefore have
+\[
+ \ord_w(\pi^*E_a)=e(w/p)v_p\bigl(n(m^2-4n^2)\bigr).
+\]
+Likewise the polynomial-pair orders are the valuations of \(u,P^2,1\).
+Multiply the trait inequalities by \(\log Nw\), sum and divide by
+\([L:\QQ]\). The identity
+\(\sum_{w\mid p}e(w/p)f(w/p)=[L:\QQ]\) removes the field-extension factors,
+and integer prime factorization yields \eqref{eq:rH}--\eqref{eq:r1}, with
+\(C_i=\sum_p b_{ip}\log p\). Nonnegativity of the stable separating divisor
+gives the sign of \(r_1\).
+\end{proof}
+
+\begin{remark}[What is not a constant]
+When \(a\) was fixed, the comparison could be performed on a fixed complete
+parameter curve and its discrepancies were vertical. Now the characteristic-zero
+comparison is absent over \(a=\pm2,\infty\). Their horizontal contribution
+cannot be called \(O(1)\). Proposition~\ref{prop:comparison} controls it on one
+common model, explicitly, without proving that it is small.
+It also avoids silently replacing the intrinsic stable invariants by those of
+a possibly nonprimitive joint plane equation.
+\end{remark}
+
+\section{Closing a two-parameter band, including its hyperelliptic limit}\label{sec:closing}
+
+Restrict to the fixed real band
+\begin{equation}\label{eq:band}
+ |a|\le1,\qquad0<|s|\le1/4.
+\end{equation}
+Every member is smooth and nonhyperelliptic by \eqref{eq:2disc}; its weighted
+completion at \(s=0\) is smooth hyperelliptic. Put
+\begin{equation}\label{eq:shape}
+ R(s,a)=\bigl(1-(a+2)s^2\bigr)\bigl(1-(a-2)s^2\bigr).
+\end{equation}
+The factors lie in \([13/16,1]\) and \([1,19/16]\), respectively, so
+\begin{equation}\label{eq:Rbounds}
+ 13/16\le R(s,a)\le19/16,\qquad |\log R(s,a)|\le\log2.
+\end{equation}
+The integer formulas give, exactly,
+\begin{equation}\label{eq:shapelogs}
+ P=n^2v^4R(s,a),\qquad
+ \EE(a)=3\log n+\log(4-a^2),\qquad h(a)=\log n,
+\end{equation}
+where \(h(a)=\log\max\{|m|,n\}\) is the usual rational projective height.
+In particular
+\[
+ 3h(a)+\log3\le\EE(a)\le3h(a)+\log4.
+\]
+
+The smooth compact rectangle \(s\in[-1/4,1/4],a\in[-1,1]\) has an open
+complex neighborhood on which the weighted family is smooth. In
+\eqref{eq:stablemodular} its residual coefficient is
+\[
+ \mathcal B_{H_a}(s^2)=2^{28}(a^2-4)^4R(s,a)^2,
+\]
+which is nowhere zero there after shrinking that neighborhood.
+The same argument as Theorem~\ref{thm:metric}, now on this explicit rectangle,
+gives a constant \(C_\Phi\) with
+\begin{equation}\label{eq:rPhi}
+ \PhiA=\frac43\bigl(\log v-\log|u|\bigr)+r_\Phi,\qquad
+ |r_\Phi|\le C_\Phi.
+\end{equation}
+The uncorrected \(\PhiA\) is not bounded when \(s\to0\).
+
+\begin{theorem}[Relative arithmetic bound]\label{thm:relative}
+For every primitive rational parameter pair in \eqref{eq:band}, the constants
+in Proposition~\ref{prop:comparison} and \eqref{eq:rPhi} give
+\begin{equation}\label{eq:relative}
+ \boxed{
+ \left|e(C_{s,a})-\frac12\DF(C_{s,a})+\frac23\log n\right|
+       \le K_E\EE(a)+C_E,}
+\end{equation}
+where
+\[
+ K_E=\frac{c_0}{6}+\frac{5c_1}{2}+\frac{4c_H}{3},\qquad
+ C_E=\frac{C_0}{6}+\frac{5C_1}{2}+\frac{4C_H}{3}
+                                +C_\Phi+\frac13\log2.
+\]
+There is also the coupled contact estimate
+\begin{equation}\label{eq:coupledcontact}
+ \boxed{\Hyp+\log|s|^{-1}
+ \le\frac18\Delta_0+
+      \left(c_H+\frac{c_0}{8}\right)\EE(a)
+      +C_H+\frac{C_0}{8}+\frac14\log2-\frac12\log n.}
+\end{equation}
+Consequently there are fixed finite \(C_{\rm tang},C\) such that
+\[
+ e(C_{s,a})\le\frac12\DF(C_{s,a})+C_{\rm tang}h(a)+C,
+ \qquad
+ \Hyp(C_{s,a})\le\frac18\Delta_0(C_{s,a})+C_{\rm tang}'h(a)+C'.
+\]
+No bound on \(h(a)\), and no final height--discriminant inequality, is assumed.
+\end{theorem}
+\begin{proof}
+Set \(V=\log v,\ N=\log n,\ Q=\log R(s,a)\).
+Equations \eqref{eq:r0} and \eqref{eq:shapelogs} give
+\[
+ \Delta_0=8V+4N+2Q+r_0.
+\]
+Substitute this, \eqref{eq:rH}, \eqref{eq:r1} and \eqref{eq:rPhi} in
+\eqref{eq:intrinsic}. The \(\log|u|\) terms cancel. Direct simplification yields
+\begin{equation}\label{eq:exactclose}
+ \boxed{e-\tfrac12\DF+\tfrac23N
+   =-\tfrac13Q-\tfrac16r_0+\tfrac52r_1+\tfrac43r_H+r_\Phi.}
+\end{equation}
+Taking absolute values and using the proved remainder budgets gives
+\eqref{eq:relative}. This exact coefficient computation retains the
+tangential denominator: treating \(P\) as degree four only in \(u,v\) would
+miss \(4\log n\) in \(\Delta_0\) and give the wrong formula.
+
+Similarly,
+\begin{equation}\label{eq:exactcontact}
+ \Hyp+\log|s|^{-1}-\tfrac18\Delta_0
+   =-\tfrac12N-\tfrac14Q+r_H-\tfrac18r_0.
+\end{equation}
+Its upper bound is \eqref{eq:coupledcontact}. Removing the nonnegative normal
+proximity term gives the stated finite-contact inequality.
+Finally use \(\EE(a)\le3h(a)+\log4\) and \(N\ge0\).
+\end{proof}
+
+\begin{scope}[A relative estimate, not an absorbed BMY theorem]
+The constants in Theorem~\ref{thm:relative} are independent of both rational
+parameters and all stable-reduction extensions, but are not numerically
+computed. Its right-hand side grows with the tangential height.
+It is therefore not an all-points inequality \(e\le\frac12\DF+O(1)\), nor a
+general coefficient-three BMY theorem. Proving an appropriate absorption or
+computing the signed tangential discrepancy remains further arithmetic work.
+The displayed \(-\frac23\log n\) offset is exact; it cannot be advertised as a
+net saving before accounting for \(K_E\EE(a)\).
+\end{scope}
+
+\begin{corollary}[The leading \(1/2\) cannot be decreased at fixed tangent]\label{cor:half}
+Even with \(h(a)=0\), no coefficient smaller than \(1/2\) can replace \(1/2\)
+in the upper bound of Theorem~\ref{thm:relative} with a bounded additive error.
+\end{corollary}
+\begin{proof}
+Take \(a=0\), \(u=k\), \(v=8k+1\), for positive integers \(k\).
+Both parameter pairs are primitive, and \(s\to1/8\), inside the band.
+Here \(\EE(0)=\log4\), while
+\[
+ P=(8k+1)^4-4k^4,\qquad
+ \Delta_0=8\log k+O(1),\qquad \DF\longrightarrow\infty.
+\]
+Equation \eqref{eq:relative} gives \(e=\DF/2+O(1)\).
+Thus \(e/\DF\to1/2\). This sharpness statement concerns a fixed-tangent
+subsequence, not an optimized global coefficient with unbounded \(h(a)\).
+\end{proof}
+
+\section{A first mixed hyperelliptic--nodal test}\label{sec:mixed}
+
+The excluded tangential parameter \(a=2\) provides a small additional
+diagnostic; we do not claim a global estimate across it.
+Write \(b=a-2\). At \(s=b=0\), the weighted curve is
+\[
+ q=0,\qquad W^2=(X^2+Z^2)^2.
+\]
+It consists of the two conics \(W=\pm(X^2+Z^2)\) over \(q=0\).
+They meet at the four simple points \(U^4+V^4=0\).
+Each component is rational and has four attaching points, so the curve is
+stable. Its graph has two vertices joined by four edges; all four nodes are
+nonseparating.
+
+The same four singular points persist exactly along \(b=0\) for small \(s\):
+the two components are \(q=\pm s(X^2+Z^2)\).
+For an explicit smoothing check set \(Z=1\), eliminate \(x=y^2+sw\), and use
+\[
+ g=w^2-\left(((y^2+sw)^2+1)^2+b(y^2+sw)^2\right).
+\]
+At \(s=b=w=0\), \(y=y_0\) with \(y_0^4+1=0\),
+\[
+ g_b=1,\qquad \det\operatorname{Hess}_{y,w}g=-64y_0^6\ne0
+\]
+in odd characteristic. Thus each smoothing function is \(b\) times a unit.
+The canonical bases and multiplication calculation still give determinant
+\(s\), while the residue comparison still gives \(\beta=s^3\alpha\).
+
+\begin{proposition}[Independent mixed local orders]\label{prop:mixed}
+Over an odd-residue-characteristic DVR, specialize \(s,b\) to nonzero elements
+of the maximal ideal in this neighborhood. With \(m=v(s)\), \(n=v(b)\), the
+stable family has
+\[
+ \delta_0=4n,\qquad\delta_1=0,\qquad i=m,\qquad
+ \ord(\overline{\mathcal H})=m,\qquad j=3m.
+\]
+The primitive plane discriminant satisfies
+\[
+ v(\Disc(F_{s,2+b}))=28m+4n=9(3m)+m+4n.
+\]
+\end{proposition}
+\begin{proof}
+The node smoothing and graph calculations give \(\delta_0=4n,\delta_1=0\).
+In the stable family the six degree-two sections in \eqref{eq:bases} remain
+a basis, including at this two-component central curve; this follows either
+from its canonical ring or adjunction, base change and Nakayama.
+Equation \eqref{eq:mult} therefore gives \(i=m\).
+Use \eqref{eq:DJ} for the hyperelliptic order and \eqref{eq:frames} for \(j\).
+In \eqref{eq:2disc}, \(a^2-4=b(b+4)\), with \(b+4\) a unit, and both normal
+boundary factors are units. This gives the asserted discriminant order,
+also checking \eqref{eq:defect}.
+\end{proof}
+
+This test identifies part of the tangential cost as actual boundary mass,
+rather than an unspecified model error. It does not prove that all the
+comparison costs in Proposition~\ref{prop:comparison} have this favorable
+sign. Nor does it prove a uniformly bounded corrected multivariable metric
+near the mixed nodal point. Those conclusions would require another argument.
+
+\section{What can be formalized next, and what is still missing}
+
+The present iteration yields a full-dimensional \emph{smooth local}
+hyperelliptic chart and a genuinely varying \emph{arithmetic} two-parameter
+estimate. It avoids three unjustified shortcuts: a fixed-family constant has
+not been treated as uniform in a new parameter; a plane discriminant has not
+been substituted for stable boundary; and a singular uncorrected metric has
+not been bounded by compactness.
+
+A useful formalization order is:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth}Y@{}}
+\toprule
+Component & Exact work and realization interface\\
+\midrule
+Full tangent chart & The nine-column tangent matrix, restriction kernel,
+canonical multiplication matrix, and residue derivative identity;
+the stack deformation and \'etale interpretation remains explicit.\\
+Initial discriminant & Universal divisibility, invariance under changing a
+lift by \(qK\), binary discriminant identification and scalar calibration.
+This is not just a theorem about an assumed residual polynomial.\\
+Corrected metric & Derive \eqref{eq:Rmetric} from the actual modular coefficient
+and frame norm; continuity and nonvanishing on one compact smooth family
+supply the bounded remainder.\\
+Two-parameter pairs & Verify the reciprocal model, nodes, bidegrees and
+specified Cartier pairs on the entire open tangential base.\\
+Horizontal comparison & Realize one proper normal model, dominate the
+horizontal support by \(a=2,-2,\infty\), then derive the normalized
+\(\EE(a)\)-budget.\\
+Relative closing & Derive \eqref{eq:exactclose} and \eqref{eq:exactcontact}
+before applying logarithmic bounds; neither final inequality is an input.\\
+Mixed finite test & Four-node smoothing and canonical orders, with arbitrary
+positive \(v(s),v(a-2)\); no multivariable metric theorem assumed.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The remaining general-moduli question is not ordinary continuity along the
+smooth hyperelliptic divisor. That local issue is handled here.
+It is the uniform arithmetic control of changing branch data, and its
+interaction with boundary degeneration. The explicit \(\EE(a)\)-term is
+progress over an unspecified \(O_a(1)\), but is not an absorption theorem.
+All five tangential directions have been treated locally for the chart and
+corrected metric, not arithmetically with five independent height budgets.
+
+\paragraph{Verification.}
+The companion \nolinkurl{verify_hyperelliptic_tangential.py}, using SymPy,
+passed \(55\) exact check groups. It also checked \(4560\) rational grid
+specializations for the stated elementary band bounds. The polynomial/matrix
+identities include the full tangent coefficient matrix, canonical
+multiplication, residue transition, two-parameter Ciani discriminant, binary
+discriminant, stable-chart substitutions, node Hessians, bidegrees, arithmetic
+closing and mixed valuation regressions. Finite grid checks supplement, rather
+than replace, the elementary interval proof in \eqref{eq:Rbounds}.
+The script does not certify the universal initial-form proof, the moduli
+morphism, proper stable models, modular identities, Arakelov metrics, or the
+common comparison-model constants. These are paper proofs using the cited
+standard ingredients. No new Lean build or independent review is claimed.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository,
+\emph{Hyperelliptic transition scope and validation},
+\nolinkurl{docs/Parshin/HYPERELLIPTIC_TRANSITION.md} and
+\nolinkurl{docs/Parshin/transition-validation.json},
+commit \nolinkurl{54638c79b3d030dda3061e08708ca43d58e01f5d},
+inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{Prior}
+Arithmetic cohomology project, \emph{A global test of hyperelliptic contact:
+completing the double-conic transition}, supplied manuscript, 6 October 2026.
+The preceding Horikawa and six-parameter \(K_4\) chart manuscripts and their
+documented standard-input conventions are retained.
+\bibitem{DJHor}
+R. de Jong, \emph{On the height of Gross--Schoen cycles in genus three},
+Research in Number Theory \textbf{4}, article 38 (2018),
+Propositions 9.3 and 9.6.
+\url{https://arxiv.org/abs/1711.02990}.
+\bibitem{LRZ}
+G. Lachaud, C. Ritzenthaler and A. Zykin,
+\emph{Jacobians among abelian threefolds: a formula of Klein and a question
+of Serre}, Mathematical Research Letters \textbf{17} (2010), 323--333,
+Proposition 3.1.1, Example 3.1.2, Theorem 4.1.2 and Remark 4.1.3.
+\url{https://arxiv.org/abs/0802.4017}.
+\bibitem{Toggle}
+R. Lercier, E. Lorenzo Garc\'ia and C. Ritzenthaler,
+\emph{Stable models of plane quartics with hyperelliptic reduction},
+arXiv:1906.00795 (2019), Proposition 1.3 and Theorem 1.5.
+\url{https://arxiv.org/abs/1906.00795}.
+\bibitem{DM}
+P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves
+of given genus}, Publications Math\'ematiques de l'IH\'ES \textbf{36}
+(1969), 75--109.
+\url{https://www.numdam.org/item/PMIHES_1969__36__75_0/}.
+\bibitem{Stacks}
+The Stacks Project, \emph{Properties of the stack of stable curves},
+Theorem 109.25.3, Tag \texttt{0E9C}, and the deformation and nodal
+local-form results used there.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+\bibitem{EHKV}
+D. Edidin, B. Hassett, A. Kresch and A. Vistoli,
+\emph{Brauer groups and quotient stacks},
+American Journal of Mathematics \textbf{123} (2001), 761--777, Theorem 2.7.
+\url{https://arxiv.org/abs/math/9905049}.
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\end{thebibliography}
+\end{document}
