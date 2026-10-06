@@ -1,0 +1,795 @@
+% !TeX program = pdflatex
+% Compile twice with pdflatex. All bibliography entries are included below.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={All-prime boundary comparison for the K4 pencil},pdfauthor={Arithmetic cohomology project},pdfsubject={Removing a progression restriction by vertical Cartier comparison}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small All-prime boundary comparison for a fixed quartic pencil}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}
+\newcommand{\hF}{h_F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Mbar}{\overline{\mathcal M}_{3,\ZZ}}
+\newcommand{\bd}{\mathscr D}
+\newcommand{\Cp}{C_{\partial}}
+\newcommand{\JJ}{\mathcal J}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{All-prime boundary comparison\newline for the $K_4$ pencil}\\[5pt]
+\large Removing the arithmetic-progression restriction\newline and retaining the denominator's six-node contribution}
+\author{Arithmetic cohomology project --- research calculation}
+\date{5 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend one existing calculation, without changing the pencil. For
+\[
+ C_{u,v}:\quad v(X^4+2Y^4+3Z^4)+uXYZ(X+Y+Z)=0,
+ \qquad (u,v)=1,
+\]
+let $D_h(U,V)=V^{21}D(U/V)$ be the homogenization of the previously computed
+finite discriminant polynomial. The full horizontal boundary section is
+$\bd(U,V)=V^6D_h(U,V)$, of degree $27$.
+We prove that, for every smooth rational specialization,
+\[
+ \bigl|\DF(C_{u,v})-\log|\bd(u,v)|\bigr|\le\Cp
+\]
+for one finite constant depending only on the fixed pencil. The proof compares
+two line bundles with specified sections on one proper normal arithmetic
+model. Their difference is vertical and is dominated by a fixed sum of prime
+fibers. No bound on the excluded polynomial valuations themselves is assumed.
+
+Combining this comparison with the already established $K_4$ Gram estimate
+removes the previous congruence restriction and extends the result to rational
+parameters $u/v$ sufficiently large. It also yields a coefficient-$1/3$
+corollary on the explicit compact interval $0\le u/v\le1$. The new model constant
+and a compact-interval Gram minimum are not numerically evaluated. The work is
+a paper proof from identified standard geometric inputs, not a new Lean build.
+Fifty-eight exact algebraic and arithmetic regression checks are supplied.
+\end{abstract}
+
+\section{The verified starting point and the single new step}
+
+The inspected branch is \nolinkurl{codex/parshin-ramification}, at commit
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b}. Its validation report
+records a successful full \texttt{lake build} with $8672$ jobs and kernel axiom
+receipts for $118$ new theorem declarations. The permitted axioms in those
+receipts are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound};
+the report states that no admitted proofs or new axioms occur \cite{RepoValidation}.
+These are the repository's recorded receipts, not an independent rebuild in
+this iteration.
+
+The formalized $K_4$ work includes the asymmetric pencil's polynomial
+certificates, the growth bound for $D$, the positive Gram calculation,
+congruence accounting, and numerical Noether composition. Actual stable-model,
+plumbing, and integral-duality realizations remain explicit geometric inputs.
+The repository also distinguishes its Bezout certificates from unproved exact
+normalizations of some large resultants \cite{RepoScope}. We preserve those
+scope distinctions.
+
+The previous paper \cite{Prior} used
+\[
+ \DF(C_n)\ge\log|D(n)|-E_S(n),\qquad
+ E_S(n)=\sum_{p\in S}v_p(D(n))\log p,
+\]
+and selected one progression on which $E_S(n)$ is constant. The new step is
+\emph{not} to show $E_S$ bounded. It is to show that, at the excluded primes,
+the difference between the polynomial boundary contribution and the actual
+stable boundary contribution is bounded for this fixed pencil. This supplies
+an all-prime comparison before any numerical Noether manipulation.
+
+\subsection{Conventions}
+Set
+\begin{equation}\label{eq:family}
+ H=X^4+2Y^4+3Z^4,\qquad F_0=XYZ(X+Y+Z),\qquad F_{u,v}=vH+uF_0.
+\end{equation}
+For rational parameters use primitive integers $u,v$, with $v>0$; the point
+$v=0$ is a singular boundary fiber and is excluded from smooth-specialization
+statements. All stable invariants are divided by the degree of a number field
+of semistable reduction. We use
+\[
+ \|\eta\|^2=\frac i2\int\eta\wedge\overline\eta,\qquad
+ 12\hF=e+\DF+\delta_F-12\log(2\pi).
+\]
+The second equality is numerical arithmetic Noether in genus three
+\cite[Lemma 2.4.7]{Jav}. The finite discriminant counts the \emph{full} smoothing
+valuation of each stable node, including residue degrees. Thus $xy=\varpi^m$
+contributes $m$, not $1$. Stable base extension multiplies local lengths by the
+ramification index, which is removed by the normalization.
+
+\section{Statements of the new results}
+
+Let $D(T)=\sum_{i=0}^{21}d_iT^i$ be the polynomial printed in
+Appendix~\ref{app:coeff}. Define
+\begin{equation}\label{eq:hom}
+ D_h(U,V)=\sum_{i=0}^{21}d_iU^iV^{21-i},\qquad
+ \bd(U,V)=V^6D_h(U,V).
+\end{equation}
+In particular, $d_{21}=15$, $d_0=-2^{46}3^8$, and $\bd$ is homogeneous of
+degree $27$.
+
+\begin{theorem}[All-prime boundary comparison]\label{thm:boundary}
+There exists a finite constant $\Cp\ge0$, depending only on the fixed pencil
+\eqref{eq:family} and the specified polynomial normalization, such that every
+primitive pair $(u,v)\in\ZZ\times\ZZ_{>0}$ with $D_h(u,v)\ne0$ satisfies
+\begin{equation}\label{eq:boundary}
+ \boxed{\left|\DF(C_{u,v})-\log\left|v^6D_h(u,v)\right|\right|\le\Cp.}
+\end{equation}
+All finite primes are included. The constant is independent of the rational
+parameter and of the finite extension used to obtain a stable model.
+\end{theorem}
+
+The theorem asserts a bounded \emph{discrepancy}, not bounded exceptional
+valuations. A proof, including the construction of a single common comparison
+model, occupies Sections~\ref{sec:horizontal}--\ref{sec:boundaryproof}.
+
+\begin{theorem}[Rational tail, without a progression restriction]\label{thm:tail}
+There exists a real $N_0\ge1024$ such that, whenever $u,v$ are positive coprime
+integers and $t=u/v\ge N_0$, the curve $C_{u,v}$ is smooth and
+\begin{align}
+ \hF(C_{u,v})&\le 3\log u-\frac32\log\log t
+                  -\frac32\log(2\pi)-\JJ_{u,v},\label{eq:tailh}\\
+ \DF(C_{u,v})&\ge21\log u+6\log v+\log10-\Cp,\label{eq:taild}\\
+ e(C_{u,v})&\le\frac57\DF(C_{u,v})-\delta_F(C_{u,v})
+       -\frac{72}{7}\log v-18\log\log t\notag\\
+ &\hspace{12mm}-12\JJ_{u,v}+K_{\mathrm{tail}},\label{eq:tailb}
+\end{align}
+where $\JJ_{u,v}\ge0$ is the normalized integral determinant-index penalty of
+the specified plane-model frame, and
+\begin{equation}\label{eq:Ktail}
+ K_{\mathrm{tail}}=\frac{12}{7}(\Cp-\log10)-6\log(2\pi).
+\end{equation}
+\end{theorem}
+
+Taking $v=1$ proves the old coefficient-$5/7$ inequality for \emph{every}
+sufficiently large positive integer parameter, not only multiples of the old
+modulus. The additive constant in this wider assertion is not numerically
+printed: the old explicit progression theorem remains useful when an explicit
+additive constant is desired.
+
+\begin{corollary}[An explicit compact rational chart]\label{cor:compact}
+All curves $C_{u,v}$ with $0\le u\le v$ and $(u,v)=1$ are smooth. There exists
+one finite constant $K_{[0,1]}$ such that
+\begin{equation}\label{eq:compactb}
+ e(C_{u,v})\le\frac13\DF(C_{u,v})-\delta_F(C_{u,v})
+                  -12\JJ_{u,v}+K_{[0,1]}.
+\end{equation}
+In particular $e(C_{u,v})\le\frac13\DF(C_{u,v})+O(1)$ uniformly on this chart.
+\end{corollary}
+
+\begin{scope}
+The all-prime discriminant comparison holds on the entire smooth rational
+parameter locus. The two numerical self-intersection conclusions are stated
+only on the rational tail and the compact interval specified above. No
+inequality covering every other real parameter regime, no varying-pencil
+uniformity, and no reduced-conductor inequality is claimed. The constants
+$\Cp$, $N_0$, and the compact-chart Gram minimum used below are proved to exist
+but are not numerically certified here.
+\end{scope}
+
+\section{The horizontal boundary is an actual divisor}\label{sec:horizontal}
+
+Consider the bidegree-$(4,1)$ family
+\[
+ \mathcal C_{\QQ}=\{vH+uF_0=0\}\subset\PP^2_{\QQ}\times\PP^1_{\QQ}.
+\]
+The key prerequisite for the new argument is that this is a stable family over
+\emph{all} of $\PP^1_{\QQ}$, including its singular fibers. Extending only over
+the smooth parameter open set would leave a possible horizontal discrepancy.
+
+\begin{lemma}\label{lem:stablefamily}
+The family $\mathcal C_{\QQ}\to\PP^1_{\QQ}$ is stable. Its boundary divisor on the
+base is the sum of the twenty-one simple finite zeros of $D$ and six times the
+point at infinity.
+\end{lemma}
+\begin{proof}
+We recall exactly the algebra needed from the preceding calculation, avoiding
+an unnecessary raw homogeneous-resultant normalization. Put
+\[
+ a(y)=2y^4-3,\quad b(y)=2y^5+4y^4-6y-3,\quad U(y)=y\,b(y)(y-1).
+\]
+The degree-$21$ critical polynomial $q$ is given in
+Appendix~\ref{app:coeff}. The singular points of a finite fiber have nonzero
+homogeneous coordinates and, in the chart $Z=1$, are precisely
+\[
+ x=-b(y)/a(y),\qquad n=N(y):=4a(y)^2/U(y),\qquad q(y)=0.
+\]
+The checked denominator, Hessian, and parameter-direction certificates show
+that these rational expressions are defined, the affine Hessian is nonzero,
+and the derivative in the pencil direction is nonzero. The polynomials $q$
+and $D$ are squarefree over $\QQ$.
+
+The exact univariate identity
+\begin{equation}\label{eq:norm}
+ \Res_y\bigl(q(y),nU(y)-4a(y)^2\bigr)=2^{20}3^{24}D(n)
+\end{equation}
+was computed in the earlier paper and is rechecked exactly by the present
+script. This identity, unlike the separate large Bezout certificates, is used
+here as a paper-level exact resultant calculation. Its product formula over
+the roots of $q$ identifies the roots of $D$ with their images under $N$.
+Squarefreeness of $D$ forces all twenty-one images to be distinct. Consequently
+each finite singular fiber has exactly one singular point, an ordinary node.
+The nonzero parameter derivative makes its smoothing parameter a uniformizer
+on the base, up to a unit. Its boundary multiplicity is one.
+
+At infinity put $\tau=v/u$. The central fiber is $F_0=0$, the union of four
+lines in general position. Its six nodes have perturbation values
+$3,2,5,1,4,3$ in the order used by the previous calculation. None is zero.
+Thus each has a local smoothing equation $xy=\tau\varepsilon(\tau)$ with
+$\varepsilon(0)\ne0$, and their total boundary multiplicity is six.
+
+The fibers are connected plane quartics and the equation is nowhere the zero
+polynomial. The family is flat. Each fiber is nodal, and relative adjunction
+makes its dualizing sheaf the ample sheaf $\OO(1)$. Hence every fiber is stable
+of genus three \cite{StacksStable}. These assertions include the reducible
+four-line fiber; each of its rational components has three nodes.
+\end{proof}
+
+Let $\partial$ be the full boundary divisor on the stable moduli stack $\Mbar$.
+It is an effective Cartier divisor with normal crossings in the stack sense.
+Locally in a deformation chart, a section defining it is the product of the
+node-smoothing parameters \cite[Corollary 1.9 and Theorem 5.2]{DM}. This
+normalization counts each geometric node once before pullback and its full
+contact order after pullback. We use the divisor on the stack, not a coarse
+moduli divisor whose stabilizer factors might differ.
+
+The classifying map $f:\PP^1_{\QQ}\to\overline{\mathcal M}_{3,\QQ}$ therefore has an isomorphism
+of \emph{line bundles with specified sections}
+\begin{equation}\label{eq:pair}
+ f^*(\OO(\partial),s_{\partial})
+       \simeq(\OO_{\PP^1_{\QQ}}(27),\bd).
+\end{equation}
+Indeed the zero divisors of the two sections agree by
+Lemma~\ref{lem:stablefamily}. The isomorphism is chosen to carry $\bd$ to
+$s_{\partial}$. It includes the rational scalar dictated by the printed
+normalization of $D$; a scalar is not silently discarded at finite primes.
+
+\begin{remark}[Why the precise pair matters]
+An equality of degrees or Picard classes alone is insufficient here.
+The isomorphism \eqref{eq:pair} must extend across every horizontal boundary
+point in characteristic zero. Only then will the integral discrepancy be
+purely vertical. This is also why the old symmetric tacnodal pencil was not
+substituted for the verified asymmetric pencil.
+\end{remark}
+
+\section{A proper comparison model and a vertical domination lemma}\label{sec:model}
+
+\subsection{Producing one model, independently of the specialization}
+
+\begin{lemma}[Fixed proper scheme comparison]\label{lem:model}
+There exist a proper normal integral scheme $T$ over $\ZZ$, a proper surjective
+map $\pi:T\to\PP^1_{\ZZ}$, and a stable genus-three family over $T$, such that
+$T_{\QQ}\to\PP^1_{\QQ}$ is finite and surjective and the family over $T_{\QQ}$
+is isomorphic to $\pi_{\QQ}^*\mathcal C_{\QQ}$.
+\end{lemma}
+\begin{proof}
+The stack $\Mbar$ is proper over $\ZZ$ and has finite diagonal
+\cite{StacksProper}. The finite scheme-cover theorem of
+Edidin--Hassett--Kresch--Vistoli applies over a Noetherian ground scheme, not
+only over a characteristic-zero field. It gives a finite surjective morphism
+$Z\to\Mbar$ from a scheme \cite[Theorem 2.7]{EHKV}. The scheme $Z$ is proper
+and of finite type over $\ZZ$ because the stack is proper.
+
+Form the finite scheme
+\[
+ \PP^1_{\QQ}\times_{\overline{\mathcal M}_{3,\QQ}}Z_{\QQ}\longrightarrow\PP^1_{\QQ}.
+\]
+Choose a reduced irreducible component dominating $\PP^1_{\QQ}$ and normalize
+it, obtaining a normal projective curve $B'$. This fiber product carries an
+actual isomorphism of the two pulled-back stable families. Keep that datum.
+
+The induced map $B'\to\PP^1_{\QQ}\times Z_{\QQ}$ is finite: the stack diagonal
+is finite, as is the normalization in question. Let $Y$ be the reduced
+schematic closure of its image in $\PP^1_{\ZZ}\times Z$. Normalize $Y$ in the
+function field of $B'$ and call the result $T$. Schemes of finite type over
+$\ZZ$ are excellent, so this normalization in a finite function-field
+extension is finite. Consequently $T$ is proper and normal; its rational
+fiber is $B'$. Its projection to $\PP^1_{\ZZ}$ is surjective because its closed
+image contains the dense rational fiber.
+
+Pull back the universal stable family through $T\to Z\to\Mbar$. On $T_{\QQ}$
+this is the specified pullback of $\mathcal C_{\QQ}$, with the isomorphism
+inherited from the fiber product. Normalizing the image in the function field
+of $B'$, rather than simply replacing $B'$ by its image, retains this
+isomorphism datum.
+\end{proof}
+
+The scheme $T$ is chosen once for the fixed pencil. No height estimate is used
+in constructing it. No bound for the discriminant of the field of a lifted
+point is needed in the argument below.
+
+\subsection{Elementary vertical control}
+
+\begin{lemma}[Vertical Cartier domination]\label{lem:vertical}
+Let $T$ be a proper normal integral scheme of finite type over $\ZZ$, dominant
+over $\Spec\ZZ$. If $W$ is a Cartier divisor whose restriction to $T_{\QQ}$ is
+zero, there exist finitely many integers $c_p\ge0$ such that
+\begin{equation}\label{eq:vertical}
+ -\sum_pc_p\Div_T(p)\ \le\ W\ \le\ \sum_pc_p\Div_T(p).
+\end{equation}
+Here inequalities mean effectivity of the corresponding Cartier differences.
+For every morphism $z:\Spec\OO_{L,w}\to T$ with characteristic-zero generic
+point, writing $e_w=v_w(p)$ for the ramification index at $w\mid p$,
+\begin{equation}\label{eq:trait}
+ |\ord_w(z^*W)|\le c_p e_w.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Weil divisor underlying $W$ has finite support, all of it vertical.
+For each vertical prime divisor $E$ above $p$, write
+$m_E=\ord_E(p)>0$ and $a_E=\ord_E(W)$. Choose
+\[
+ c_p=\max_{E\mid p}\left\lceil\frac{|a_E|}{m_E}\right\rceil
+\]
+for primes meeting the support of $W$, and set $c_p=0$ elsewhere. There are
+only finitely many relevant primes and divisors. With coefficients zero
+included for the other components, the two differences in
+\eqref{eq:vertical} have nonnegative Weil coefficients.
+
+Normality promotes this to Cartier effectivity: on a normal affine open,
+a local rational equation with nonnegative valuation at every height-one
+prime is a regular function, since a normal Noetherian domain is the
+intersection of its height-one discrete valuation rings inside its fraction
+field. The local equation is nonzero. Thus the differences are effective
+Cartier divisors. This proves \eqref{eq:vertical} without assuming $W$ itself
+effective or principal.
+
+The generic point of the trait is not in a vertical support. Pullback of the
+two effective differences therefore has nonnegative order, and pullback of
+$\Div_T(p)$ has order $v_w(p)=e_w$. This gives \eqref{eq:trait}.
+\end{proof}
+
+\begin{remark}
+The lemma bounds the pullback of a \emph{fixed vertical discrepancy}. It would
+not bound a divisor with an uncontrolled horizontal part. Properness enters
+through the existence of one global model and through extension of the lifted
+points; normality enters through the effectivity argument. A bare statement
+that there are finitely many bad primes would not prove the lemma's conclusion.
+\end{remark}
+
+\section{The normalized all-prime comparison}\label{sec:boundaryproof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+On the model $T$ of Lemma~\ref{lem:model}, let
+\[
+ L_1=\psi^*\OO(\partial),\quad s_1=\psi^*s_{\partial},\qquad
+ L_0=\pi^*\OO(27),\quad s_0=\pi^*\bd,
+\]
+where $\psi:T\to\Mbar$ classifies the stable family. Equation~\eqref{eq:pair}
+gives an isomorphism $\phi:L_0|_{T_{\QQ}}\to L_1|_{T_{\QQ}}$ satisfying
+$\phi(s_0)=s_1$. Regard $\phi$ as a nonzero rational section of
+$L_1\otimes L_0^{-1}$ and put
+\[
+ W=\Div(\phi).
+\]
+Its restriction to $T_{\QQ}$ is zero. Lemma~\ref{lem:vertical} supplies $c_p$;
+fix
+\begin{equation}\label{eq:Cpartial}
+ \Cp=\sum_pc_p\log p<\infty.
+\end{equation}
+
+Let $[u:v]$ be a smooth rational specialization, with $(u,v)=1$. Since
+$T_{\QQ}\to\PP^1_{\QQ}$ is finite surjective, some point above $[u:v]$ is
+rational over a number field $L$. Properness extends this point to
+$\Spec\OO_{L,w}\to T$ for every finite place $w$ of $L$. The pulled-back
+family is a stable model of $C_{u,v}$ at each such place.
+
+Primitivity of $(u,v)$ gives the standard integral generator of the pullback
+of $\OO(27)$ along $[u:v]:\Spec\ZZ\to\PP^1_{\ZZ}$. In that generator the
+section $s_0$ has coefficient $\bd(u,v)$. The local boundary form is a unit
+times the product of the node-smoothing parameters; this follows either from
+the deformation description used above or from the nodal normal form
+\cite{StacksNode} together with the boundary chart. If $\delta_w$ denotes the
+sum of full stable node thicknesses, including residue degrees before
+splitting, then
+\begin{equation}\label{eq:localdifference}
+ \delta_w=e_w v_p\bigl(\bd(u,v)\bigr)+\ord_w(z_w^*W),\qquad w\mid p.
+\end{equation}
+Unramified splitting of nodes, when used to read this equality, preserves the
+normalized formula. In particular,
+\[
+ \left|\delta_w-e_wv_p\bigl(\bd(u,v)\bigr)\right|\le c_pe_w.
+\]
+
+Write $d=[L:\QQ]$ and $f_w=[\kappa(w):\mathbb F_p]$. On multiplying by
+$f_w\log p$, summing and dividing by $d$, the relation
+$\sum_{w\mid p}e_wf_w=d$ gives
+\begin{align*}
+ \left|\DF(C_{u,v})-\sum_pv_p\bigl(\bd(u,v)\bigr)\log p\right|
+ &\le\frac1d\sum_p\sum_{w\mid p}c_pe_wf_w\log p\\
+ &=\sum_pc_p\log p=\Cp.
+\end{align*}
+The nonzero integer $\bd(u,v)$ has
+$\sum_pv_p(\bd(u,v))\log p=\log|\bd(u,v)|$. This proves the theorem.
+\end{proof}
+
+\begin{remark}[What was and was not paid for]
+All valuations are retained. The construction does not prove
+$v_p(D(n))=O(1)$ at an exceptional prime. It proves that the stable boundary
+has the same growing contribution, up to a uniformly bounded local correction.
+The finite extension used to lift a point introduces ramification factors on
+both sides of \eqref{eq:localdifference}; normalization cancels them. There is
+no appeal to a bound for $\log|D_L|$, no omitted field-discriminant term, and no
+assumption that reduction is tame.
+\end{remark}
+
+\subsection{A concrete check that the old exceptional sum is unbounded}
+The prime $5$ belonged to the old exceptional set. Direct evaluation gives
+\[
+ D(4)\equiv0\pmod5,\qquad D'(4)\equiv2\pmod5.
+\]
+Hensel lifting therefore gives a root $\alpha\in\ZZ_5$, with
+$\alpha\equiv4\pmod5$. For every $k\ge1$, choose an integer $r_k$ congruent to
+$\alpha$ modulo $5^{k+1}$ and set $n_k=r_k+5^k$. Taylor expansion gives
+\[
+ v_5(D(n_k))=k.
+\]
+The same valuation holds after adding any sufficiently large multiple of
+$5^{k+1}$, so the examples can be placed beyond every fixed real threshold.
+This rules out the false repair ``the omitted primes are fixed, so their
+valuation sum is bounded.'' The new theorem instead implies
+$\delta_5(C_n)=v_5(D(n))+O(1)$ in normalized local units for the integer
+parameters in question.
+
+\section{Rational frames and the numerical consequence}\label{sec:tailproof}
+
+\subsection{The integral and analytic frames still agree}
+Use the actual residue numerators
+\[
+ P_1=-X-Y-Z,\qquad P_2=-Z,\qquad P_3=Y,
+\]
+whose coefficient matrix is unimodular, and let
+$\Omega=X\dd Y\wedge\dd Z-Y\dd X\wedge\dd Z+Z\dd X\wedge\dd Y$.
+For $\tau=v/u$ set
+\[
+ \alpha_{i;u,v}=\res\frac{P_i\Omega}{vH+uF_0},\qquad
+ \eta_{i,\tau}=\res\frac{P_i\Omega}{F_0+\tau H}.
+\]
+The exact relation is
+\begin{equation}\label{eq:frames}
+ \eta_{i,v/u}=u\alpha_{i;u,v},\qquad
+ \bigwedge_{i=1}^3\eta_{i,v/u}=u^3\bigwedge_{i=1}^3\alpha_{i;u,v}.
+\end{equation}
+The polynomial $vH+uF_0$ is primitive precisely because $(u,v)=1$.
+Relative adjunction and the projective-plane restriction sequence identify the
+integral plane-model dualizing lattice with
+$W_{u,v}=\bigoplus_i\OO_L\alpha_{i;u,v}$. The same proper-duality trace used in
+the preceding paper puts the stable Hodge lattice $V_{u,v}$ inside $W_{u,v}$.
+Writing
+\[
+ \det V_{u,v}=J_{u,v}\det W_{u,v},\qquad
+ \JJ_{u,v}=\frac{\log N(J_{u,v})}{[L:\QQ]}\ge0,
+\]
+we obtain
+\begin{equation}\label{eq:exactheight}
+ \hF(C_{u,v})=3\log u-\JJ_{u,v}-\frac12\log\det G_{v/u}.
+\end{equation}
+Here $G$ is the Hodge Gram matrix of the displayed $\eta$ frame. No new
+geometric input is needed for rational coefficients after the primitive
+integral equation has been fixed. The inclusion $V\subset W$, not equality,
+is all that is used. Its ideal penalty is subtracted only once.
+
+\subsection{The existing analytic estimate applies to real ratios}
+The six disjoint collar calculation in \cite{Prior}, and its deductions in
+\cite{RepoResults}, give, for all real $t$ beyond one fixed threshold,
+\begin{equation}\label{eq:gram}
+ \det G_{1/t}\ge(2\pi)^3(\log t)^3.
+\end{equation}
+Recall the input: each width divided by $\log t$ tends to one, and the actual
+residue-frame transition $A(1/t)$ tends to $I_3$. The sixteen positive
+$K_4$ minors, rather than a single chosen minor, give the determinant lower
+bound. The eventual statement is a statement for real $t$; it is not restricted
+to integer values. Substitution in \eqref{eq:exactheight} gives
+\eqref{eq:tailh}.
+
+The previous coefficient proof establishes $D(t)\ge10t^{21}$ for every real
+$t\ge1024$. Thus
+\begin{equation}\label{eq:homgrowth}
+ \bd(u,v)=v^{27}D(u/v)\ge10u^{21}v^6>0.
+\end{equation}
+Combining \eqref{eq:homgrowth} with Theorem~\ref{thm:boundary} proves
+\eqref{eq:taild}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Take $N_0$ at least $1024$ and the analytic threshold of \eqref{eq:gram}.
+Smoothness follows from $D(t)>0$. The height and discriminant estimates have
+just been proved. Numerical Noether gives
+\[
+ e+\DF+\delta_F
+ \le36\log u-18\log\log t-6\log(2\pi)-12\JJ_{u,v}.
+\]
+From \eqref{eq:taild},
+\[
+ 36\log u\le\frac{12}{7}
+       \bigl(\DF-6\log v-\log10+\Cp\bigr).
+\]
+Substitution proves \eqref{eq:tailb}. In particular, the denominator term has
+coefficient $-(12/7)\cdot6=-72/7$. It is the contribution of the six boundary
+nodes at infinity, not a free gain produced by rescaling the equation.
+\end{proof}
+
+\begin{remark}[Primitivity is indispensable]
+Replacing $(u,v)$ by $(ku,kv)$ leaves the curve unchanged but multiplies
+$\bd(u,v)$ by $k^{27}$. The integral generators of the parameter line also
+change. Applying \eqref{eq:boundary} to such a nonprimitive representation
+would be false. The primitive condition prevents an artificial discriminant
+increase and an artificial denominator saving.
+\end{remark}
+
+\subsection{Equivalent slope accounting}
+For $u/v\ge N_0$ put $\theta=\log v/\log u$, so $0\le\theta<1$. The finite
+budget can alternatively be written
+\[
+ \DF\ge(21+6\theta)\log u+\log10-\Cp.
+\]
+The resulting coefficient of $\DF$ is
+\begin{equation}\label{eq:slopetheta}
+ \frac{36}{21+6\theta}-1=\frac{15-6\theta}{21+6\theta}.
+\end{equation}
+It decreases from $5/7$ at $\theta=0$ to $1/3$ as $\theta\to1$. In this version
+the constant term is $36(\Cp-\log10)/(21+6\theta)-6\log(2\pi)$, and the
+terms $-18\log\log t-12\JJ_{u,v}-\delta_F$ are unchanged. This is an alternative
+way to spend the same denominator contribution; one must not add the
+$-72\log v/7$ term to it a second time.
+
+\section{A compact real chart gives an immediate further corollary}\label{sec:compact}
+
+This section uses the same new all-prime comparison and introduces no new
+arithmetic model. Its purpose is to test the other natural parameter frame.
+From the printed coefficients,
+\begin{align*}
+ \sum_{i=1}^{21}|d_i|&=94625377822476217,\\
+ d_*:=|d_0|-\sum_{i=1}^{21}|d_i|&=367063952727177287>0.
+\end{align*}
+Therefore
+\begin{equation}\label{eq:compactD}
+ D(t)\le-d_*<0\qquad(0\le t\le1).
+\end{equation}
+In particular this entire real interval consists of smooth fibers.
+
+Use the frame
+\[
+ \gamma_{i,t}=\res\frac{P_i\Omega}{H+tF_0}.
+\]
+For $t=u/v$, $\gamma_{i,t}=v\alpha_{i;u,v}$. Its Hodge Gram matrix
+$G^\gamma_t$ is positive definite and continuous on $[0,1]$, so the concrete
+number
+\begin{equation}\label{eq:mstar}
+ m_*:=\min_{0\le t\le1}\det G^\gamma_t
+\end{equation}
+is strictly positive. This follows from smoothness on the full compact
+interval and the fact that the three displayed residue forms are a basis
+at every point. It is not an assumption that an unknown minimum is positive.
+Its numerical value is not computed.
+
+We now have
+\[
+ \hF(C_{u,v})\le3\log v-\frac12\log m_*-\JJ_{u,v},\qquad
+ \DF(C_{u,v})\ge27\log v+\log d_*-\Cp.
+\]
+Noether gives Corollary~\ref{cor:compact}, with the finite constant
+\begin{equation}\label{eq:Kcompact}
+ K_{[0,1]}=\frac43(\Cp-\log d_*)-6\log m_*+12\log(2\pi).
+\end{equation}
+Faltings' delta invariant is continuous in a smooth complex family, hence
+bounded below on $[0,1]$. This proves the stated unsigned $O(1)$ version.
+
+\begin{remark}[Consistency of the two frames]
+On their overlap $\eta_{i,1/t}=t\gamma_{i,t}$ and
+$\det G_{1/t}=t^6\det G^\gamma_t$. Consequently
+\[
+ 3\log u-\tfrac12\log\det G_{1/t}
+       =3\log v-\tfrac12\log\det G^\gamma_t.
+\]
+The two estimates concern one height, in two explicitly related frames.
+There is no independent normalization saving.
+\end{remark}
+
+\section{What the step accomplishes, and the next formal target}
+
+\subsection{The substantive change}
+The old theorem discarded the boundary contribution at a fixed set of primes,
+then imposed a progression to cap the discarded part. The new theorem identifies
+the boundary as a line bundle with a specified section on the full rational
+parameter curve and compares two integral extensions. Its bounded vertical
+discrepancy restores the contribution at \emph{all} primes. This is a genuine
+use of global line-level geometry: it supplies a bounded correction, not merely
+a renamed Hodge height.
+
+The finite-cover construction here does not try to prove a missing Mumford
+isomorphism by descent, and it does not request an independent height--conductor
+bound for the covering curve. It provides a common proper model for an already
+specified stable family and two generically identified line bundles. The
+valuation argument then proves the bound directly. The normalized finite
+extension does not change the inequality's slope.
+
+This comparison is compatible with the model-metric viewpoint of adelic line
+bundles. It should not be presented as evidence that the explicit degeneration
+method is intrinsically disjoint from global intersection theory. Here the
+two viewpoints complement one another.
+
+\subsection{A small formalization boundary}
+The existing arithmetic and Gram deductions can be reused. The genuinely new
+geometric theorem to formalize is the following chain:
+\[
+ \begin{gathered}
+ \text{specified boundary pair over }\PP^1_{\QQ}\\
+ \Downarrow\\
+ \text{one proper normal model and a vertical Cartier discrepancy }W\\
+ \Downarrow\\
+ -\sum c_p\Div(p)\le W\le\sum c_p\Div(p)\\
+ \Downarrow\\
+ \left|\DF(C_{u,v})-\log|\bd(u,v)|\right|\le\sum c_p\log p.
+ \end{gathered}
+\]
+In particular, the all-prime bound should not be inserted as an unexplained
+field of a new ``geometric data'' structure. The vertical divisor, its generic
+trivialization, and the comparison of its pulled-back order with the node
+smoothing valuations are the actual lower-level inputs. The coefficient
+arithmetic after this step is elementary and is checked in the companion
+script.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.31\textwidth}Y@{}}
+\toprule
+Item & Evidence and scope\\
+\midrule
+Previous $K_4$ numerical layer & Repository reports a full build and $118$ audited declarations at the inspected commit.\\
+Stable rational parameter family & Existing exact critical-point certificates, together with the paper-level norm resultant and nodal interpretation in Section~\ref{sec:horizontal}.\\
+Proper comparison model & Constructed in Lemma~\ref{lem:model} from proper stable moduli and the finite scheme-cover theorem over $\ZZ$.\\
+All-prime correction & Paper proof of vertical domination and normalized pullback; no final arithmetic inequality assumed.\\
+Rational and compact-chart consequences & Exact frame scaling, previous Gram bound or a proved positive compact minimum, and Noether.\\
+Computer checks & $58$ exact polynomial, rational, Hensel, and coefficient-accounting checks; not proofs of the geometric theorems.\\
+New Lean certification & Not performed. No new branch changes or independent repository build are claimed.\\
+Constants & $\Cp$, $m_*$, and the analytic threshold exist; no certified numerical values are supplied.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The precise remaining scope}
+This step treats one fixed pencil. It does not bound $\Cp$ uniformly when the
+pencil's coefficients vary, does not classify every boundary chart of
+$\overline{\mathcal M}_3$, and does not turn full node thickness into reduced
+support. It also does not settle parameter regimes approaching the other
+real singular fibers for the final self-intersection inequality. Those are
+separate subsequent tasks. Removing one arithmetic-progression restriction
+already advances the argument without requiring any of them.
+
+\appendix
+\section{Exact polynomial and regression data}\label{app:coeff}
+
+The finite parameter polynomial is
+\begin{align*}
+ D(T)={}&15T^{21}+3058T^{20}+228984T^{19}+8045632T^{18}
+                +141769728T^{17}\\
+ &+1144192256T^{16}+388104192T^{15}-60618571776T^{14}
+                -341090500608T^{13}\\
+ &+314914111488T^{12}+6722974384128T^{11}+3393309376512T^{10}\\
+ &-38681280774144T^9+221194305404928T^8+436257008123904T^7\\
+ &-3343941277581312T^6+8816983743135744T^4
+                -81757485618167808T^3\\
+ &-461689330549653504.
+\end{align*}
+The critical polynomial used in \eqref{eq:norm} is
+\begin{align*}
+ q(y)={}&24y^{21}+104y^{20}+128y^{19}+64y^{18}-392y^{17}-968y^{16}\\
+ &-816y^{15}+96y^{14}+2040y^{13}+2904y^{12}+1404y^{11}
+          -1404y^{10}\\
+ &-3780y^9-3564y^8-216y^7+1836y^6+2889y^5+1431y^4\\
+ &-324y^3-648y^2-648y-162.
+\end{align*}
+
+The exact script recomputes \eqref{eq:norm}, squarefreeness, critical Hessian
+and parameter-direction nonvanishing, the central nodal tests, homogenization,
+frame scaling, the coefficient growth inequalities, the $[0,1]$ margin, and the
+closing arithmetic. Its Hensel regression includes:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & root modulo $5^{k+1}$ & tested $n_k$ & $v_5(D(n_k))$\\
+\midrule
+1 & 19 & 24 & 1\\
+2 & 44 & 69 & 2\\
+3 & 169 & 294 & 3\\
+4 & 794 & 1419 & 4\\
+5 & 3919 & 7044 & 5\\
+6 & 19544 & 35169 & 6\\
+7 & 332044 & 410169 & 7\\
+8 & 722669 & 1113294 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite examples supplement, rather than replace, the Hensel argument
+for unbounded valuations. No stable-reduction computation is claimed by this
+table.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{RepoValidation}
+\emph{Arithmetic cohomology repository: $K_4$ pencil validation},
+\texttt{docs/Parshin/K4\_PENCIL\_VALIDATION.md}, commit
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b/docs/Parshin/K4_PENCIL_VALIDATION.md}.
+
+\bibitem{RepoScope}
+\emph{Arithmetic cohomology repository: asymmetric $K_4$ pencil iteration},
+\texttt{docs/Parshin/K4\_PENCIL.md}, same commit.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b/docs/Parshin/K4_PENCIL.md}.
+
+\bibitem{RepoResults}
+\emph{Arithmetic cohomology repository: $K_4$ pencil results},
+\nolinkurl{RequestProject/Parshin/K4Pencil/Results.lean}, same commit.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b/RequestProject/Parshin/K4Pencil/Results.lean}.
+
+\bibitem{Prior}
+Arithmetic cohomology project, \emph{From a $K_4$ local calculation to a global
+arithmetic estimate: an asymmetric plane-quartic pencil, an exact discriminant
+polynomial, and a closed complete-discriminant inequality}, research note,
+5 October 2026. Source preserved at
+\nolinkurl{docs/Parshin/sources/k4-pencil/k4_pencil_iteration.tex} in the same
+repository commit. This is the preceding paper proof, not an external
+independently reviewed publication.
+
+\bibitem{DM}
+P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of
+given genus}, Publications Math\'ematiques de l'IH\'ES \textbf{36} (1969),
+75--109, especially Corollary 1.9 and Theorem 5.2.
+\url{https://numdam.org/item/PMIHES_1969__36__75_0.pdf}.
+
+\bibitem{EHKV}
+D. Edidin, B. Hassett, A. Kresch, and A. Vistoli,
+\emph{Brauer groups and quotient stacks}, American Journal of Mathematics
+\textbf{123} (2001), 761--777, Theorem 2.7. The theorem applies over a
+Noetherian ground scheme.
+\url{https://arxiv.org/abs/math/9905049}.
+
+\bibitem{StacksProper}
+The Stacks Project, Theorem 109.25.3, Tag \texttt{0E9C}:
+properness, smoothness, and the Deligne--Mumford property of the stack of
+stable curves over $\ZZ$.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+
+\bibitem{StacksStable}
+The Stacks Project, Section 109.22, Tag \texttt{0E73}:
+stable curves; the nodal and ample-dualizing criterion.
+\url{https://stacks.math.columbia.edu/tag/0E73}.
+
+\bibitem{StacksNode}
+The Stacks Project, Lemma 53.20.11, Tag \texttt{0CBX}:
+the completed local form $xy-h$ for a split node in a flat family.
+\url{https://stacks.math.columbia.edu/tag/0CBX}.
+
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\end{thebibliography}
+\end{document}

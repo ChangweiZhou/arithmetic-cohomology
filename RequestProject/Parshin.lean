@@ -3,3 +3,5 @@ public import RequestProject.Parshin.Results
 public import RequestProject.Parshin.Ramification.Results
 
 public import RequestProject.Parshin.K4Pencil
+
+public import RequestProject.Parshin.AllPrime
