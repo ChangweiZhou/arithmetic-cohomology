@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-10-06T05:25:27.342304+00:00",
+  "lean": "4.28.0",
+  "mathlib": "v4.28.0",
+  "branch": "codex/parshin-ramification",
+  "previous_pushed_commit": "5dfc441",
+  "build": {
+    "command": "lake build",
+    "passed": true,
+    "jobs": 8715,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-moduli-chart-build.log"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 79,
+    "observed_count": 79,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 689,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/ModuliChart/Algebra.lean": "03a43e0d38f0b814070e65cd65310ebdf82c9dc7f9ac30b96e80723e4ca22c44",
+    "RequestProject/Parshin/ModuliChart/Arithmetic.lean": "5937aedd707b37ceae23b21d36b681e18d08f1137c8a36705ed1900ad2b0094a",
+    "RequestProject/Parshin/ModuliChart/Audit.lean": "cfd05259b7b5436ae91ae2e0365d47c8ac6b9afba5973186c5b95c8c63039958",
+    "RequestProject/Parshin/ModuliChart/Comparison.lean": "f453c3c2ffcd2d1c832c3790e8674c7562210a4fe193ea092d6d1e8f7e6f47e7",
+    "RequestProject/Parshin/ModuliChart/Dimension.lean": "35425cecec6f009a8f489ea64d16de88c0a8fc916564fab462ca51947a53f3a5",
+    "RequestProject/Parshin/ModuliChart/Discriminant.lean": "3e6e234c0e59c5e01d7ae300bae505acad5fde00ec9f24de9f5cb19f2f3c83b6",
+    "RequestProject/Parshin/ModuliChart/Estimates.lean": "75e24a61d0336331ce15a769d21e35bee812b17af224032b5ea7742f6aa9ca5b",
+    "RequestProject/Parshin/ModuliChart/Frames.lean": "20ffa64968e403ec57e4405dd9a38ca53ddd456964e5c5d23667ad96ef9e875a",
+    "RequestProject/Parshin/ModuliChart/GeometryChecks.lean": "6adb89492174a5e89706b233a8d7edd56a8fd32ac151928887f9264c2966dd7f",
+    "RequestProject/Parshin/ModuliChart/Results.lean": "308bf3b96817f94237f53dc1975677aa34bf7274583bee3769a597f4938daca9",
+    "RequestProject/Parshin/ModuliChart/Sieve.lean": "1141748f0598324ee1781bd1fcf097b4276abc0a341e658cca538970f7c82cc6",
+    "RequestProject/Parshin/ModuliChart.lean": "c2c4561a9dff406fe90c1aaf9b51549130c8c7399ba5ceb61c40e7cc4cd5848a",
+    "docs/Parshin/sources/moduli-chart/k4_moduli_chart_iteration.tex": "42675d82d228887c45df0ee6465ab66e8d639d5e456a75a679c09e3cb041bb71",
+    "docs/Parshin/sources/moduli-chart/verify_k4_moduli_chart.py": "e2adf99e6fd343d6d499c6c129c2fb16aad03b90113db43c353a878918227cda"
+  },
+  "scope": "Conditional deductions from explicitly documented standard inputs; geometric realization is deferred."
+}

@@ -1,0 +1,905 @@
+% !TeX program = pdflatex
+% Standalone source; compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,longtable,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a fixed pencil to a six-parameter arithmetic moduli chart},pdfauthor={Arithmetic cohomology project},pdfsubject={Independent node smoothing, a codimension-two model defect, and a positive-density arithmetic subfamily}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A six-parameter arithmetic chart at the $K_4$ curve}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}\newcommand{\Aff}{\mathbb A}
+\newcommand{\OO}{\mathcal O}\newcommand{\MM}{\overline{\mathcal M}_3}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}\newcommand{\hF}{h_F}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Disc}{\operatorname{Disc}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ZZbad}{\mathfrak Z}\newcommand{\II}{\mathcal I_{\ZZbad}}
+\newcommand{\ggcd}{\mathfrak g}\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathsf h}\newcommand{\Alog}{\mathsf A}
+\newcommand{\Edges}{\mathcal E}\newcommand{\bd}{\mathscr D}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{From a fixed pencil to a six-parameter\newline arithmetic moduli chart}\\[5pt]
+\large Independent smoothing of the $K_4$ nodes, a codimension-two
+nonnodal-model defect, and a positive-density arithmetic subfamily}
+\author{Arithmetic cohomology project --- research calculation}
+\date{5 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the earlier one-dimensional quartic pencil by an explicit
+six-parameter deformation of its four-line central curve. Its six perturbations
+have node-evaluation matrix $I_6$; the family is an \'etale moduli chart at that
+stable curve. A single residue frame gives a uniform multiscale Gram estimate,
+without assuming that the six smoothing parameters have comparable sizes.
+
+An additional arithmetic term appears when the parameter space has dimension
+six. The locus of nonnodal plane models has codimension at least two, proved
+here by an explicit first-jet and Hessian argument. On a proper normal comparison
+model, the stable-boundary/discriminant discrepancy is bounded by the pullback
+of this locus, plus a fixed vertical divisor. This yields, for every primitive
+rational specialization in a fixed small real chart,
+\[
+ e(C_{\mathbf a})\le\frac57\DF(C_{\mathbf a})+
+ \frac{12c}{7}\log\ggcd(\mathbf a)+K,
+\]
+where $\ggcd$ is the gcd of the values of a fixed defining ideal for the
+nonnodal-model locus. A stronger signed estimate retains the full spanning-tree
+polynomial and the favorable lattice index. A separate application of the
+codimension-two geometric sieve proves a positive-density collection of
+primitive coefficient vectors, with Zariski-dense moduli image, for which the
+gcd is fixed; on a compact smooth subchart the coefficient improves to $1/3$.
+All constants are uniform on the stated chart but not numerically evaluated.
+This is a paper proof with identified standard inputs and 84 exact algebraic
+checks, not a new Lean certification or a theorem for every genus-three curve.
+\end{abstract}
+
+\paragraph{Repository and evidence.}
+The user reports that the preceding round has been formalized. The available
+GitHub branch read still returned
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b} on
+\nolinkurl{codex/parshin-ramification}. Its validation report records 8672
+successful build jobs and 118 audited declarations \cite{Repo}. We could not
+independently inspect a later all-prime/complete-atlas commit. The supplied
+manuscripts \cite{AllPrime,Complete} are the mathematical baseline. No repository
+was modified, no Lean build was run in this iteration, and no novelty or
+independent-review claim is made.
+
+\section{The new endpoint and its precise scope}
+
+A finite collection of pencils cannot cover a six-dimensional moduli space.
+The next step should therefore change the dimension of the parameter space,
+not merely add another pencil. We construct a full-dimensional chart at the
+same stable $K_4$ curve. We do not try to cover every boundary stratum in this
+round, and do not return to the Fermat/Vojta covering problem.
+
+Set
+\[
+ L_0=X,\quad L_1=Y,\quad L_2=Z,\quad L_3=X+Y+Z,
+ \qquad F_0=L_0L_1L_2L_3.
+\]
+Let $\Edges=(01,02,03,12,13,23)$. For $e=ij$ with complementary pair $kl$, put
+\begin{equation}\label{eq:He}
+ H_{ij}=(L_kL_l)^2.
+\end{equation}
+Our projective parameter space is $\PP^6$ with coordinates
+$\mathbf a=(a_0,a_{01},a_{02},a_{03},a_{12},a_{13},a_{23})$, and our family is
+\begin{equation}\label{eq:family}
+ F_{\mathbf a}=a_0F_0+\sum_{e\in\Edges}a_eH_e,
+ \qquad C_{\mathbf a}=(F_{\mathbf a}=0).
+\end{equation}
+In the chart $a_0\ne0$, write $s_e=a_e/a_0$ and
+$F_{\mathbf s}=F_0+\sum s_eH_e$. The distinguished point is
+$o=[1:0:0:0:0:0:0]$.
+
+\begin{definition}\label{def:bad}
+Let $\ZZbad_\QQ\subset\PP^6_\QQ$ be the reduced closed locus where
+$C_{\mathbf a}$ has a singularity that is not an ordinary node. A precise
+incidence/elimination definition is given in Section~\ref{sec:codim}.
+Let $\ZZbad$ be its schematic closure over $\ZZ$. Fix positive-degree integral
+homogeneous polynomials $J_1,\ldots,J_m$, of one common degree, generating a
+sufficient twist of $\II$ as a sheaf. For a primitive integer vector $\mathbf a$
+outside $\ZZbad_\QQ$, define
+\begin{equation}\label{eq:gcd}
+ \ggcd(\mathbf a)=\gcd\bigl(J_1(\mathbf a),\ldots,J_m(\mathbf a)\bigr)>0.
+\end{equation}
+The gcd is the positive generator of the ideal of values; some values may be
+zero. This fixes a concrete algebraic cost, not a field containing the desired
+height inequality. Generators can be obtained by homogeneous elimination,
+radical, saturation, and clearing denominators. They are not expanded in this
+iteration.
+\end{definition}
+
+For a smooth member defined over $\QQ$, pass to a semistable field $L$ and
+normalize by $[L:\QQ]$. We use the same conventions as the earlier rounds:
+\[
+ \hF=[L:\QQ]^{-1}\widehat{\deg}\,\overline{\det f_*\omega},\qquad
+ e=[L:\QQ]^{-1}\widehat\omega_{\rm Ar}^{\,2},
+ \qquad \|\eta\|^2=\frac i2\int\eta\wedge\bar\eta.
+\]
+The full stable discriminant counts each node with its smoothing valuation,
+including residue degrees. Numerical Noether is \cite[Lemma 2.4.7]{Jav}
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\DF+\delta_F-12\log(2\pi).
+\end{equation}
+Since our coefficients are rational, the normalized archimedean calculation
+is the same at all embeddings of $L$.
+
+\begin{theorem}[Six-parameter arithmetic chart]\label{thm:main}
+The family map is \'etale to $\MM$ at $o$. There exist a rational
+$0<\rho<1/4$, an integer $c\ge0$, and finite constants $C_D,C_*$ with the
+following property. Let $\mathbf a\in\ZZ^7$ be primitive, $a_0>0$, and
+\begin{equation}\label{eq:cone}
+ 0<|a_e|\le\rho a_0\qquad(e\in\Edges).
+\end{equation}
+Then $C_{\mathbf a}$ is smooth of genus three. Write
+\[
+ \HH=\log a_0,\qquad \Alog=\sum_e\log|a_e|,\qquad
+ T_e=\log\frac{a_0}{|a_e|},
+ \qquad
+ \Psi(T)=\sum_{\substack{\mathcal T\text{ spanning tree}\\\text{of }K_4}}
+                   \prod_{e\notin\mathcal T}T_e.
+\]
+There is an actual stable/plane Hodge lattice index $\JJ_{\mathbf a}\ge0$ such that
+\begin{align}
+ \DF(C_{\mathbf a})&\ge21\HH+\Alog-c\log\ggcd(\mathbf a)-C_D,
+       \label{eq:finite-main}\\
+ \hF(C_{\mathbf a})&\le3\HH-\frac12\log\Psi(T)
+       -\frac32\log(2\pi)+\log4-\JJ_{\mathbf a},\label{eq:height-main}\\
+ e(C_{\mathbf a})&\le\frac57\DF(C_{\mathbf a})-\delta_F(C_{\mathbf a})
+       -\frac{12}{7}\Alog-6\log\Psi(T)-12\JJ_{\mathbf a}\notag\\
+ &\hspace{12mm}+\frac{12c}{7}\log\ggcd(\mathbf a)+C_*.
+       \label{eq:signed-main}
+\end{align}
+One may take $C_*=(12/7)C_D-6\log(2\pi)+12\log4$.
+In particular there is a fixed $K$ such that
+\begin{equation}\label{eq:plain-main}
+ \boxed{e(C_{\mathbf a})\le\frac57\DF(C_{\mathbf a})+
+                 \frac{12c}{7}\log\ggcd(\mathbf a)+K.}
+\end{equation}
+No equality or comparability assumption is made on the six $T_e$.
+\end{theorem}
+
+\begin{theorem}[A full-dimensional arithmetic subfamily]\label{thm:density}
+Using the codimension-two geometric sieve as a separate standard input, there
+is a positive-density collection of primitive integer vectors in a fixed
+homogeneously expanding seven-dimensional box satisfying \eqref{eq:cone},
+on which $\ggcd(\mathbf a)$ equals one fixed integer $g_0$. Its moduli image is
+Zariski dense in $\mathcal M_3$. On this collection one has
+\begin{equation}\label{eq:density-bound}
+ \boxed{e(C_{\mathbf a})\le\frac13\DF(C_{\mathbf a})+K_0}
+\end{equation}
+for a single finite constant $K_0$.
+Density refers to coefficient vectors in the specified box, not to an
+unspecified counting measure on isomorphism classes of curves.
+\end{theorem}
+
+\begin{scope}
+Theorem~\ref{thm:main} retains the nonnodal-model gcd cost for arbitrary points
+of the chart. It does not prove that this cost is bounded for every primitive
+vector. Theorem~\ref{thm:density} gives an arithmetic subfamily, not every point
+of the chart or every genus-three curve. Its $1/3$ coefficient comes from a
+compact smooth real subregion; it is not a replacement of $5/7$ in arbitrary
+six-parameter degenerations. The generators $J_i$, comparison constants, and
+analytic radius are fixed by the proof but not numerically computed here.
+\end{scope}
+
+\section{An actual six-dimensional deformation}
+
+\subsection{Independent node coordinates}
+The six central nodes, in edge order, are
+\begin{equation}\label{eq:nodes}
+ (0,0,1),\ (0,1,0),\ (0,1,-1),\
+ (1,0,0),\ (1,0,-1),\ (1,-1,0).
+\end{equation}
+The chosen representatives satisfy
+\begin{equation}\label{eq:eval}
+ H_f(P_e)=\delta_{ef}.
+\end{equation}
+For $f\ne e$, the first derivatives of $H_f$ also vanish at $P_e$, since
+$H_f$ contains the square of a line through $P_e$. Hence the equation
+$s_e=0$ preserves that singular point exactly, not just to first order.
+The Hessian at the central node is nondegenerate in two affine coordinates.
+
+\begin{lemma}\label{lem:versal}
+After shrinking a complex polydisc about $0$, the family is stable and its
+only singularities are the indicated nodes. There are local equations
+\begin{equation}\label{eq:plumb}
+ u_ev_e=q_e(\mathbf s),\qquad q_e(\mathbf s)=s_e\varepsilon_e(\mathbf s),
+       \quad \varepsilon_e(0)\ne0,
+\end{equation}
+with $\varepsilon_e$ holomorphic and nowhere zero on a smaller polydisc.
+The map to the stable moduli stack is \'etale at the central point.
+\end{lemma}
+\begin{proof}
+The holomorphic implicit-function theorem first follows the critical point
+near each node; the holomorphic Morse lemma with parameters gives the product
+normal form. Its smoothing function vanishes whenever $s_e=0$, by the exact
+singular-point calculation above. Its derivative in the $s_e$ direction is a
+nonzero scalar times \eqref{eq:eval}. Division by the coordinate $s_e$ therefore
+gives the unit in \eqref{eq:plumb}. Properness of the plane family excludes
+new singular points outside the six chosen neighborhoods after shrinking.
+The algebraic nodal local-form theorem is recorded in \cite{StacksNode}.
+
+For the moduli assertion use the usual deformation sequence for a nodal curve.
+The local smoothing spaces contribute one dimension per node. The equisingular
+part is the direct sum of the deformation spaces of the four normalized
+components with their three attaching points. Each such component is a
+three-pointed $\PP^1$, whose infinitesimal deformation space is
+$H^1(\PP^1,T_{\PP^1}(-3))=H^1(\PP^1,\OO(-1))=0$.
+Deformations of nodal curves are unobstructed; thus the stable deformation
+space is smooth of dimension six. Equation~\eqref{eq:eval}, with the nonzero
+local Hessian scalars, identifies the six-dimensional Kodaira--Spencer map
+with an invertible diagonal map. The \'etale criterion for this family gives
+the assertion. This uses the standard stable-curve deformation theory behind
+\cite{StacksModuli}, not a dimension count alone. The finite automorphisms of
+the central curve are handled by the stack: no local isomorphism with the
+coarse moduli space is asserted.
+\end{proof}
+
+In particular this chart genuinely moves in all six moduli directions. The
+family's map to the smooth moduli locus is dominant; its image contains a
+nonempty Zariski-open subset, using the irreducibility of $\mathcal M_3$
+\cite{DM}. This statement does not make the small real
+polydisc a cover of all complex moduli.
+
+\subsection{An integral coefficient check}
+The seven forms $F_0,H_{01},\ldots,H_{23}$ have a coefficient minor of determinant
+$1$, using the monomials
+\[
+ X^4,\ X^2Y^2,\ X^2YZ,\ X^2Z^2,\ Y^4,\ Y^2Z^2,\ Z^4.
+\]
+The matrix is printed in Appendix~\ref{app:matrix}. Consequently a primitive
+parameter vector produces a primitive plane equation. This holds over every
+residue field, not just over $\QQ$. The bidegree-$(4,1)$ universal equation
+therefore defines a flat family over $\PP^6_\ZZ$ with no identically zero fiber.
+Relative adjunction and projective-plane cohomology give
+\begin{equation}\label{eq:univhodge}
+ \omega_{\mathcal C/\PP^6}=\OO_{\mathcal C}(1,1),\qquad
+ f_*\omega_{\mathcal C/\PP^6}=\OO_{\PP^6}(1)^{\oplus3}.
+\end{equation}
+These are the plane-model dualizing objects, including at nonnodal fibers;
+they are not silently identified with stable-model objects there.
+
+\section{The nonnodal-model locus has codimension two or more}\label{sec:codim}
+
+Here is an exact definition of the locus in Definition~\ref{def:bad}. In
+$\PP^2_\QQ\times\PP^6_\QQ$ take the incidence scheme cut out by
+\begin{equation}\label{eq:incidence}
+ F_{\mathbf a}=F_X=F_Y=F_Z=0,
+ \qquad \text{all $2\times2$ minors of }\operatorname{Hess}_{X,Y,Z}(F_{\mathbf a})=0.
+\end{equation}
+Project to $\PP^6$ and take its reduced image. The projection is proper, so
+this is closed. At a singular projective point in characteristic zero,
+Euler's identity gives
+$\operatorname{Hess}(F)(X,Y,Z)^t=3\nabla F=0$.
+The homogeneous Hessian therefore has rank two exactly when the affine
+quadratic term is nondegenerate, i.e. the singularity is an ordinary node.
+Thus \eqref{eq:incidence} defines precisely the required bad locus, including
+nonreduced curves. Multiple ordinary nodes are \emph{not} excluded.
+
+\begin{proposition}\label{prop:codim}
+The locus $\ZZbad_\QQ$ has dimension at most four in $\PP^6_\QQ$. The central
+point $o$ does not belong to it.
+\end{proposition}
+\begin{proof}
+We give the first-jet argument explicitly to avoid an unsupported genericity
+assertion about the special seven-dimensional linear system.
+
+Away from the six fixed nodes, its first-jet evaluation has rank three. On
+the open set where all four $L_i$ are nonzero, use $Z=1$ and $(x,y)=(X/Z,Y/Z)$.
+Ratios of the seven forms include
+\[
+ H_{01}/H_{12}=x^{-2},\qquad H_{01}/H_{02}=y^{-2}.
+\]
+Their Jacobian determinant is $4/(x^3y^3)\ne0$. On the stratum $X=0$ with
+$y(y+1)\ne0$, use the two ratios
+\[
+ F_0/H_{03}=x(x+y+1)/y,
+ \qquad H_{01}/H_{02}=y^{-2}.
+\]
+Their Jacobian at $x=0$ is $-2(y+1)/y^4\ne0$.
+Permuting $X,Y,Z$, and the substitution
+$(X,Y,Z)\mapsto(-X-Y-Z,Y,Z)$, preserve the seven-form system and permute the
+four lines. This treats every one-line stratum. There are no triple intersections.
+The system is base-point free, so these ratio calculations prove rank three.
+
+Over the irreducible surface $\PP^2\setminus\{P_e\}$, the incidence of a
+specified singular point is consequently a $\PP^3$-bundle, of dimension five.
+The degenerate-Hessian condition is a closed divisor condition on this bundle,
+not the whole bundle. Indeed the coefficient vector
+\begin{equation}\label{eq:witness}
+ (a_0,a_{01},a_{02},a_{03},a_{12},a_{13},a_{23})=(3,-1,-1,9,0,0,0)
+\end{equation}
+gives a singular point $(x,y)=(1,1)$ with affine Hessian
+\[
+ \begin{pmatrix}2&-1\\-1&-22\end{pmatrix},\qquad\det=-45\ne0.
+\]
+Thus the bad incidence away from the fixed nodes has dimension at most four.
+Its closure and its proper image also have dimension at most four.
+
+At a fixed node $P_e$, the singularity condition is exactly $a_e=0$, a
+$\PP^5$. Its Hessian degeneracy condition is not identically zero, because the
+central equation $F_0$ has an ordinary node there. The bad incidence over each
+of these six points again has dimension at most four. Combining the two
+parts proves the proposition. The central curve consists only of ordinary
+nodes, proving the final statement.
+\end{proof}
+
+Let $U=\PP^6_\QQ\setminus\ZZbad_\QQ$. Every fiber over $U$ is a reduced connected
+nodal plane quartic. Adjunction gives the ample dualizing sheaf $\OO(1)$, so
+these fibers are stable \cite{StacksStable}. We have an actual family map
+$U\to\MM$, including its nodal points.
+
+\section{The discriminant section and its independent size budget}\label{sec:disc}
+
+Fix the primitive integral universal plane-quartic discriminant, up to sign,
+and restrict it to \eqref{eq:family}. Denote the resulting homogeneous
+polynomial by $\bd(\mathbf a)$. It has degree 27: the resultant of the three
+cubic partial derivatives has degree nine in each group, and the partials
+are linear in the quartic coefficients. A fixed scalar in the conventional
+normalization does not change this degree or any of the conclusions below.
+
+\begin{proposition}\label{prop:factor}
+There is a homogeneous $R\in\ZZ[\mathbf a]$ of degree 21 such that
+\begin{equation}\label{eq:factor}
+ \bd(\mathbf a)=\left(\prod_{e\in\Edges}a_e\right)R(\mathbf a),
+ \qquad R(1,0,\ldots,0)\ne0.
+\end{equation}
+On $U$, the pullback of the stable-boundary line with its specified section
+is the pair $(\OO(27),\bd)|_U$.
+\end{proposition}
+\begin{proof}
+Each hyperplane $a_e=0$ retains a singular point, so its coordinate divides
+$\bd$ in the polynomial ring. The six distinct coordinates divide it
+simultaneously. The polynomial is not zero, since Lemma~\ref{lem:versal}
+produces smooth fibers when all six small parameters are nonzero.
+Near a nodal plane curve the discriminant is a unit times the product of its
+node-smoothing parameters, with each node counted once. Equation~\eqref{eq:plumb}
+therefore identifies its germ at $o$ with a unit times $\prod s_e$.
+This proves the nonzero residual value and the degree statement.
+
+The same local nodal description identifies the pullback of the stable-boundary
+Cartier divisor on all of $U$ with the divisor of the restricted discriminant.
+An effective Cartier divisor determines its line with canonical section.
+This gives the asserted pair isomorphism; it is stronger than equality of
+Picard classes. A different fixed rational scalar is absorbed later by a
+vertical divisor. The standard boundary convention counts the product of
+node smoothings, not the reduced support of a specialized integer value.
+\end{proof}
+
+We have not computed the large full polynomial $R$. The proposition proves
+its required properties from the actual discriminant and the independently
+verified six-coordinate smoothing calculation; it does not substitute a
+formal polynomial with assumed growth for the geometric boundary.
+
+Shrink a fixed polydisc so that
+\begin{equation}\label{eq:Rbound}
+ 0<r_0\le|R(1,\mathbf s)|\le r_1<\infty
+ \qquad\text{when }|s_e|\le\rho.
+\end{equation}
+For primitive integer parameters satisfying \eqref{eq:cone}, homogeneity gives
+\begin{equation}\label{eq:discsize}
+ \log|\bd(\mathbf a)|=21\HH+\Alog+\log|R(1,\mathbf s)|.
+\end{equation}
+In particular $\Alog\ge0$. Equivalently,
+$\sum_eT_e=6\HH-\Alog\le6\HH$. This is a genuine rational-coordinate
+integrality budget, independent of the Hodge determinant identity.
+
+\section{All primes: the correct replacement for a vertical constant}\label{sec:models}
+
+The preceding fixed-pencil family was stable on its entire characteristic-zero
+base. That made the comparison error vertical. The present plane family is
+stable only on $U$. A horizontal exceptional term over $\ZZbad_\QQ$ is now
+possible and must be retained.
+
+\begin{lemma}[Comparison with a model-defect ideal]\label{lem:gcdcomparison}
+There are fixed $c\in\ZZ_{\ge0}$ and $C\ge0$ such that, for every primitive
+integer vector with smooth fiber,
+\begin{equation}\label{eq:boundarycomparison}
+ \left|\DF(C_{\mathbf a})-\log|\bd(\mathbf a)|\right|
+       \le c\log\ggcd(\mathbf a)+C.
+\end{equation}
+The constants are independent of the specialization and of the field used
+for stable reduction. All finite primes are included.
+\end{lemma}
+\begin{proof}
+\emph{One common model.}
+The stable moduli stack is proper with finite diagonal over $\ZZ$
+\cite{StacksModuli}. By the finite scheme-cover theorem
+\cite[Theorem 2.7]{EHKV}, choose a finite surjective scheme cover
+$T\to\MM$. It is proper over $\ZZ$. Pull it back along the actual family map
+$U\to\MM$, select a component dominating $U$, and normalize it.
+This gives a finite cover $V\to U$ on which the pulled-back universal stable
+curve is identified with the original family.
+
+Normalize $\PP^6_\ZZ$ in the finite function-field extension $\QQ(V)$.
+Excellence makes this normalization finite. The map to $T$, defined over $V$,
+extends after taking the closure of its graph in the product with the proper
+scheme $T$. Normalize the graph, blow up the pullback of $\II$, and normalize
+again. We obtain a proper integral normal scheme
+$\pi:Y\to\PP^6_\ZZ$, generically finite and surjective, carrying a stable
+family and an effective Cartier divisor $E$ with
+\[
+ \II\OO_Y=\OO_Y(-E).
+\]
+These steps do not require a resolution of singularities in mixed
+characteristic. The generic comparison over $U$ is preserved by the
+construction.
+
+\emph{Divisor domination.}
+On $Y$ compare the pulled-back stable-boundary pair and
+$\pi^*(\OO(27),\bd)$. Proposition~\ref{prop:factor} identifies these pairs
+over $\pi^{-1}(U)$ in characteristic zero. Their ratio defines a Cartier
+divisor $W$. Every horizontal component of $W$ lies over $\ZZbad_\QQ$, and
+has positive coefficient in $E$'s support. There are finitely many such
+components. Choose an integer $c$ dominating the absolute coefficient ratios.
+After this choice, either desired divisor inequality can fail only on
+vertical components, lying over finitely many primes. At a height-one point over $p$, the divisor $\Div(p)$ has positive
+coefficient. Enlarging finitely many integers $b_p\ge0$ gives
+\begin{equation}\label{eq:dominate}
+ -cE-\sum_p b_p\Div(p)\ \le W\ \le cE+\sum_p b_p\Div(p).
+\end{equation}
+These are inequalities of Cartier divisors: on an integral normal Noetherian
+scheme a Cartier divisor with nonnegative associated Weil coefficients is
+effective. Thus they can be pulled back along a specialization, not just
+read as formal codimension-one inequalities.
+
+\emph{Evaluation and normalization.}
+Lift the rational parameter to a closed point of $Y$ over some number field
+$L$. Properness extends this point over $\OO_L$; its stable family is a
+semistable model of $C_{\mathbf a}$. At a finite place $w\mid p$, primitivity
+of $\mathbf a$ gives the standard trivialization of the pulled-back $\OO(1)$
+using an integral coordinate which is a unit. Hence
+\[
+ \ord_w(E) = e(w/p)\min_i v_p(J_i(\mathbf a))
+            =e(w/p)v_p(\ggcd(\mathbf a)).
+\]
+The two boundary orders differ by $\ord_w(W)$. The first is the full stable
+node thickness; the second is $e(w/p)v_p(\bd(\mathbf a))$.
+Pulling back \eqref{eq:dominate}, multiplying by $\log Nw$, summing, and
+dividing by $[L:\QQ]$ yields \eqref{eq:boundarycomparison}, with
+$C=\sum_pb_p\log p$, since
+$\sum_{w\mid p}e(w/p)f(w/p)=[L:\QQ]$.
+No residual ramification or splitting-field factor remains.
+\end{proof}
+
+\begin{remark}\label{rem:gcdmeaning}
+The cost in \eqref{eq:boundarycomparison} is an ordinary common-value gcd of
+an ideal defining the \emph{nonnodal-model} locus, not the radical of the
+curve discriminant. Nodal reduction of arbitrary thickness is still allowed.
+If the initial homogeneous generators have different degrees, multiply each
+by all monomials needed to reach one common degree. At a primitive vector
+the local minimum valuation is unchanged, because some coordinate is a unit
+at each prime. This justifies the sheaf/coordinate description in
+Definition~\ref{def:bad}.
+\end{remark}
+
+Equations~\eqref{eq:discsize}, \eqref{eq:Rbound}, and
+\eqref{eq:boundarycomparison} prove \eqref{eq:finite-main}, with
+$C_D=C-\log r_0$ (enlarge it to be nonnegative if necessary).
+The proof does not assume that every $\ggcd(\mathbf a)$ is small. Ignoring this
+horizontal exceptional term would be an invalid extension of the earlier
+vertical-discrepancy lemma.
+
+\section{Uniform multiscale Gram control in the same integral frame}\label{sec:gram}
+
+\subsection{Integral frame and exact scaling}
+Use
+\[
+ P_1=-X-Y-Z,\quad P_2=-Z,\quad P_3=Y,
+ \qquad
+ \Omega=X\,\dd Y\wedge\dd Z-Y\,\dd X\wedge\dd Z+Z\,\dd X\wedge\dd Y.
+\]
+Their coefficient determinant is $-1$. Set
+\begin{equation}\label{eq:frame}
+ \alpha_{i,\mathbf a}=\res\frac{P_i\Omega}{F_{\mathbf a}},
+ \qquad \eta_{i,\mathbf s}=\res\frac{P_i\Omega}{F_{\mathbf s}}.
+\end{equation}
+Then, exactly,
+\begin{equation}\label{eq:scale}
+ \eta_{i,\mathbf s}=a_0\alpha_{i,\mathbf a},\qquad
+ \bigwedge_i\eta_{i,\mathbf s}=a_0^3\bigwedge_i\alpha_{i,\mathbf a}.
+\end{equation}
+Primitivity and adjunction identify the integral plane-model dualizing lattice
+with $W_{\mathbf a}=\bigoplus_i\OO_L\alpha_{i,\mathbf a}$.
+Proper-duality trace from a common regular arithmetic surface model gives
+$V_{\mathbf a}\subset W_{\mathbf a}$ for the stable Hodge lattice.
+Regular birational modifications preserve global dualizing differentials.
+These are the same standard proper-duality/regular-model inputs used in
+\cite{AllPrime,Complete}; equality of the lattices is not assumed.
+Write
+\[
+ \det V_{\mathbf a}=\mathfrak j_{\mathbf a}\det W_{\mathbf a},\qquad
+ \JJ_{\mathbf a}=[L:\QQ]^{-1}\log N\mathfrak j_{\mathbf a}\ge0.
+\]
+For the Hodge Gram matrix $G(\mathbf s)$ of the \emph{same} frame $\eta$,
+\begin{equation}\label{eq:exactheight}
+ \hF(C_{\mathbf a})=3\HH-\JJ_{\mathbf a}-\tfrac12\log\det G(\mathbf s).
+\end{equation}
+This retains the actual integral index and all scalar changes of frame.
+
+\subsection{A six-variable analytic estimate}
+The oriented central residue matrix is
+\begin{equation}\label{eq:B}
+ B=\begin{pmatrix}
+ 1&1&0\\-1&0&1\\0&-1&-1\\1&0&0\\0&1&0\\0&0&1
+ \end{pmatrix}.
+\end{equation}
+Indeed a numerator $pX+qY+rZ$ has residues
+$(-r,q,r-q,-p,p-r,q-p)$ in the chosen edge order. Thus $B$ is a geometric
+residue matrix, not an unrelated graph basis.
+
+\begin{lemma}[Uniform independent-width lower bound]\label{lem:gram}
+For one fixed sufficiently small $\rho>0$, every complex parameter with
+$0<|s_e|\le\rho$ satisfies
+\begin{equation}\label{eq:grammain}
+ \boxed{\det G(\mathbf s)\ge\frac{(2\pi)^3}{16}\Psi(T),
+ \qquad T_e=\log|s_e|^{-1}.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the six mutually disjoint nodal neighborhoods from
+Lemma~\ref{lem:versal}. Fixed outer radii and the nonvanishing units in
+\eqref{eq:plumb} give collars of widths
+\[
+ w_e(\mathbf s)=T_e+O(1),
+\]
+where the six bounded errors are uniform on a single smaller polydisc.
+This is uniformity in all variables: it follows from bounded units and fixed
+coordinate neighborhoods, not by taking an unspecified constant separately
+along every one-parameter path.
+
+The period rows
+$R_{ei}(\mathbf s)=(2\pi i)^{-1}\int_{\gamma_e}\eta_{i,\mathbf s}$
+extend holomorphically across the plumbing parameters and converge to $B$ at
+the origin. One can compute the periods on fixed circles in the nodal charts;
+the constant Laurent coefficients of the relative dualizing forms are
+holomorphic in the parameters. The four truncated rational components give
+exact flow-conservation identities by Stokes' theorem. Their conserved-flow
+space is the column space of $B$, whose final three rows are the identity.
+Consequently
+\[
+ R(\mathbf s)=BA(\mathbf s),\qquad A(0)=I_3,
+\]
+with a holomorphic matrix $A$. Shrink $\rho$ once so that
+$|\det A|^2\ge1/2$ uniformly. Shrink it again so that
+$w_e\ge T_e/2$ for all six edges; the preceding uniform bounded errors and
+$T_e\ge\log(1/\rho)$ justify this simultaneous choice.
+
+On a collar, angular orthogonality in a Laurent expansion gives
+\[
+ \frac i2\int\eta\wedge\bar\eta
+ \ge2\pi\left|\frac1{2\pi i}\int_{\gamma_e}\eta\right|^2w_e.
+\]
+Use disjoint collars and exhaustion by compact subannuli. For every linear
+combination of the three differentials this gives the matrix inequality
+\[
+ G\succeq2\pi A^*B^t\operatorname{diag}(w_e)BA.
+\]
+Cauchy--Binet gives
+\[
+ \det(B^t\operatorname{diag}(w)B)=\Psi(w).
+\]
+The sixteen nonzero maximal minors have square one, and all monomials are
+positive. Monotonicity therefore gives $\Psi(w)\ge\Psi(T)/8$.
+Determinant monotonicity for positive Hermitian matrices now gives
+\eqref{eq:grammain}, including its factor $(1/2)(1/8)=1/16$.
+\end{proof}
+
+For $T_e=T$ the estimate reads
+$\det G\ge(2\pi)^3T^3$, exactly the previous equal-width lower bound.
+For unequal widths it retains the whole positive polynomial rather than
+selecting a minor that might miss a degeneration direction.
+
+Combining \eqref{eq:exactheight} and \eqref{eq:grammain} proves
+\eqref{eq:height-main}. There is no second subtraction through an evaluation
+cokernel. We also do not invoke a multivariable extension of the previous
+one-parameter $\delta_F+6\log\det G$ asymptotic: the signed delta term is kept
+until the final genus-only bound. This avoids assuming away possible
+higher-dimensional metric-extension issues.
+
+\section{Closing the arithmetic estimate}
+
+Equation~\eqref{eq:height-main} and numerical Noether give
+\begin{equation}\label{eq:beforeclose}
+ e\le36\HH-\DF-\delta_F-6\log\Psi(T)-12\JJ_{\mathbf a}
+          -6\log(2\pi)+12\log4.
+\end{equation}
+The independent discriminant budget gives
+\[
+ 36\HH\le\frac{12}{7}\bigl(\DF-\Alog+c\log\ggcd+C_D\bigr).
+\]
+This proves \eqref{eq:signed-main}, including the coefficient
+$36/21-1=5/7$.
+Since $|a_e|\ge1$, $\Alog\ge0$; also $\JJ\ge0$.
+With $\rho<1/4$, positivity of the sixteen monomials gives
+$\Psi(T)\ge16(\log4)^3>1$.
+Wilms's theorem \cite[Corollary 1.2]{Wilms} gives
+\[
+ \delta_F(C)>-6\log(2\pi^4)
+\]
+in genus three, and proves \eqref{eq:plain-main} after enlarging the constant.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}[Bounded-gcd points]\label{cor:boundedgcd}
+For any fixed $G_0\ge1$, all parameters in \eqref{eq:cone} satisfying
+$\ggcd(\mathbf a)\le G_0$ obey $e\le(5/7)\DF+K(G_0)$.
+On the compact subchart
+\begin{equation}\label{eq:compact}
+ \rho/16\le s_e\le\rho/4\qquad(e\in\Edges),
+\end{equation}
+the stronger bound $e\le(1/3)\DF+K'(G_0)$ holds.
+\end{corollary}
+\begin{proof}
+Only the compact assertion needs explanation. Equation~\eqref{eq:discsize}
+now gives $\log|\bd(\mathbf a)|=27\HH+O(1)$ with a uniform bounded error.
+Thus \eqref{eq:boundarycomparison} gives
+$\DF\ge27\HH-c\log G_0-C_1$.
+The actual Gram matrix is continuous positive definite on the compact smooth
+subchart, so \eqref{eq:exactheight} and $\JJ\ge0$ give
+$\hF\le3\HH+C_2$.
+Using Noether and Wilms,
+\[
+ e\le36\HH-\DF+C_3
+   \le\frac13\DF+\frac{4c}{3}\log G_0+C_4.
+\]
+All constants refer to one fixed compact subchart, not to individual curves.
+\end{proof}
+
+\section{A positive-density, Zariski-dense arithmetic subfamily}\label{sec:sieve}
+
+This section uses the standard codimension-two geometric sieve, separately
+from Theorem~\ref{thm:main}. It is not a squarefree-values conjecture and does
+not sieve away ordinary nodal reduction or its multiplicities.
+
+Let $\widetilde{\ZZbad}\subset\Aff^7_\ZZ$ be the affine cone cut out by the fixed
+homogeneous generators $J_i$. Proposition~\ref{prop:codim} gives generic
+codimension at least two. After discarding finitely many primes, its fibers
+have codimension at least two and
+\[
+ \#\widetilde{\ZZbad}(\mathbb F_p)=O(p^5).
+\]
+Put $b=(1,0,\ldots,0)$. Since $o\notin\ZZbad_\QQ$,
+\[
+ g_0=\gcd(J_1(b),\ldots,J_m(b))>0.
+\]
+Choose a finite set of small primes $S_0$ containing the exceptional primes
+above, all prime divisors of $g_0$, and any remaining primes needed below.
+For each $p\in S_0$, let $k_p=v_p(g_0)+1$ and impose
+\begin{equation}\label{eq:crt}
+ \mathbf a\equiv b\pmod {p^{k_p}}.
+\end{equation}
+Then $\min_i v_pJ_i(\mathbf a)=v_p(g_0)$ and $a_0$ is a unit at $p$.
+For $p\notin S_0$, impose
+\begin{equation}\label{eq:avoid}
+ \mathbf a\bmod p\notin\widetilde{\ZZbad}(\mathbb F_p).
+\end{equation}
+These conditions make $\ggcd(\mathbf a)=g_0$ exactly. They also make the vector
+primitive: at a small prime $a_0$ is a unit, and at any other prime a common
+factor would reduce the vector to the origin, which satisfies all the
+positive-degree homogeneous $J_i$.
+
+For a real scale $T\to\infty$, count lattice points in
+\begin{equation}\label{eq:box}
+ T\mathcal B,\qquad
+ \mathcal B=[1,2]\times[\rho/8,\rho/4]^6\subset\RR^7.
+\end{equation}
+This has positive volume, and every resulting parameter satisfies
+\eqref{eq:compact}. Every finite collection of the local conditions has a
+positive asymptotic density by the Chinese remainder theorem. For the good
+primes the local excluded proportion is $O(p^{-2})$, so the product of the
+local allowed proportions converges to a positive number; nonemptiness at
+any fixed prime also follows from $b$, since $p\nmid g_0$.
+
+To pass from finitely many primes to all primes, use the geometric sieve
+\cite[Theorem 3.3]{Bhargava}. In this seven-variable codimension-two case its
+tail estimate is
+\begin{equation}\label{eq:sieve-tail}
+ \#\{\mathbf a\in T\mathcal B\cap\ZZ^7:
+       \mathbf a\bmod p\in\widetilde{\ZZbad}(\mathbb F_p)
+       \text{ for some }p>M\}
+   =O\left(\frac{T^7}{M\log M}+T^6\right).
+\end{equation}
+For this application one may replace the cone by the closure of its generic
+fiber; the two have the same reductions away from finitely many primes, and
+that closure has codimension at least two over $\ZZ$. First let $T\to\infty$
+with $M$ fixed, then let $M\to\infty$. The tail divided by $T^7$ tends to zero.
+Together with the positive convergent local product, this proves positive
+density for \eqref{eq:crt}--\eqref{eq:avoid} in \eqref{eq:box}. Corollary
+\ref{cor:boundedgcd} proves \eqref{eq:density-bound}.
+
+Finally this arithmetic subset is Zariski dense in $\PP^6$: a fixed proper
+projective subvariety has an affine cone of dimension at most six, which
+contains $O(T^6)$ integer points in such a box, whereas our subset has a
+positive multiple of $T^7$ points asymptotically. The chart's dominant moduli
+map therefore gives a Zariski-dense image in $\mathcal M_3$.
+This completes the proof of Theorem~\ref{thm:density}.
+
+\begin{remark}
+The real box stays in one compact part of the smooth chart. Its arithmetic
+height tends to infinity through growing primitive denominators and
+numerators. Compactness over $\RR$ does not bound the rational height.
+This is why a full-dimensional counting statement and growing arithmetic
+invariants are compatible with the compact-chart coefficient $1/3$.
+\end{remark}
+
+\section{What this iteration settles, and the next exact interface}
+
+There are three concrete changes from the complete-pencil round.
+The parameter space now has the full moduli dimension; the six independent
+smoothing parameters and the same-frame Gram estimate are actual constructions.
+The finite comparison now separates a fixed vertical error from a genuinely
+horizontal nonnodal-model error, measured by a fixed ideal. Finally,
+codimension two lets a standard sieve produce many arithmetic points on which
+that additional error is bounded, rather than assuming that it vanishes for
+all points.
+
+This does not settle the full moduli problem. A remaining task is to handle
+points whose reductions approach $\ZZbad$ with large common ideal valuation,
+or to replace their plane models by other controlled models. Nor does this
+single neighborhood address all separating or hyperelliptic regimes.
+Zariski density of the proved subfamily is not a universal quantifier.
+
+The useful next formalization interfaces are now specific:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.31\textwidth}Y@{}}
+\toprule
+Component & Exact obligation\\
+\midrule
+Six-node slice & The evaluation matrix, retained singular hyperplanes, unimodular coefficient minor, and ordinary-node Hessian witness.\\
+Moduli geometry & The deformation criterion turning those six directions into an \'etale chart; the codimension-two incidence argument.\\
+Uniform Gram & Six independent lower width bounds, an actual period-frame factor, and the positive spanning-tree polynomial.\\
+Boundary comparison & Cartier domination by the pulled-back bad-model ideal plus vertical prime fibers; normalized pullback gives a gcd cost.\\
+Numerical endpoint & Combine the independent $21\HH+\Alog$ budget with the same-frame height formula.\\
+Optional counting & The codimension-two sieve and the explicit local congruence/avoidance conditions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+No final height bound or final discriminant bound should be supplied as a
+field in place of these geometric constructions. Standard theorems can remain
+named external interfaces, but their hypotheses and normalizations must be
+retained. The mixed-characteristic comparison above uses normalization and
+blowup, not an unstated high-dimensional resolution theorem.
+
+\appendix
+\section{Exact algebraic certificates}\label{app:matrix}
+
+For the row monomials listed in Section 2, take columns in the order
+$F_0$, $H_{01}$, $H_{02}$, $H_{03}$, $H_{12}$, $H_{13}$, $H_{23}$. The minor is
+\[
+ \begin{pmatrix}
+ 0&0&0&0&1&0&0\\
+ 0&0&1&0&1&0&1\\
+ 1&0&0&0&2&0&0\\
+ 0&1&0&0&1&1&0\\
+ 0&0&1&0&0&0&0\\
+ 0&1&1&1&0&0&0\\
+ 0&1&0&0&0&0&0
+ \end{pmatrix},\qquad\det=1.
+\]
+The first-jet matrix at $(x,y)=(1,1)$ is
+\[
+ \begin{pmatrix}
+ 3&9&9&1&9&1&1\\
+ 4&6&6&0&24&2&2\\
+ 4&6&24&2&6&0&2
+ \end{pmatrix}.
+\]
+It annihilates the vector \eqref{eq:witness}, whose Hessian determinant is
+$-45$. The expanded perturbations are most economically retained as
+\[
+ \begin{array}{lll}
+ H_{01}=Z^2(X+Y+Z)^2,&H_{02}=Y^2(X+Y+Z)^2,&H_{03}=Y^2Z^2,\\
+ H_{12}=X^2(X+Y+Z)^2,&H_{13}=X^2Z^2,&H_{23}=X^2Y^2.
+ \end{array}
+\]
+Writing $(a,b,c,d,e,f)=(T_{01},T_{02},T_{03},T_{12},T_{13},T_{23})$, the
+spanning-tree polynomial is
+\begin{align*}
+ \Psi={}&abd+abe+abf+acd+ace+acf+adf+aef\\
+        &+bcd+bce+bcf+bde+bef+cde+cdf+def.
+\end{align*}
+This is the actual determinant of $B^t\operatorname{diag}(T)B$.
+
+\section{Verification ledger}
+The companion script \texttt{verify\_k4\_moduli\_chart.py} was executed with exact
+SymPy arithmetic. All 84 check groups passed. They include node incidences and
+first jets; central Hessian ranks; the determinant-one coefficient minor;
+Euler/radial Hessian identities; all six retained-node hyperplanes; the ratio
+Jacobians and symmetry substitutions; the ordinary-node witness; the geometric
+residue matrix; all twenty maximal minors; the sixteen-monomial determinant;
+and the exact arithmetic closing identities.
+
+The script does \emph{not} compute the full discriminant polynomial or a full
+elimination generating set $J_i$. Their construction and geometric properties
+are proved in the text. It does not certify the deformation theorem, proper
+stable-model comparison, analytic plumbing, or geometric sieve. These are
+paper arguments with their standard inputs identified. It is not a Lean
+build, an independent review, or a numerical certification of $\rho,c,C_D$.
+
+\begin{thebibliography}{12}
+\small
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{$K_4$ pencil validation and scope},
+\nolinkurl{docs/Parshin/K4_PENCIL_VALIDATION.md} and
+\nolinkurl{docs/Parshin/K4_PENCIL.md}, visible commit
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b}.
+
+\bibitem{AllPrime}
+Arithmetic cohomology project, \emph{The all-prime $K_4$ pencil iteration},
+supplied manuscript \texttt{k4\_all\_prime\_iteration.tex}, 5 October 2026.
+Used for the preceding comparison strategy, not as a substitute for the
+higher-dimensional argument proved here.
+
+\bibitem{Complete}
+Arithmetic cohomology project, \emph{A complete real-parameter atlas for the
+$K_4$ pencil}, supplied manuscript
+\texttt{k4\_complete\_atlas\_iteration.tex}, 5 October 2026.
+
+\bibitem{DM}
+P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of
+given genus}, Publications Math\'ematiques de l'IH\'ES \textbf{36} (1969),
+75--109; stable-curve deformation theory and irreducibility.
+\url{https://numdam.org/item/PMIHES_1969__36__75_0/}.
+
+\bibitem{StacksModuli}
+The Stacks Project, Theorem 109.25.3, Tag \texttt{0E9C},
+properness and smoothness of the stable moduli stack; see also the chapters
+on deformation theory of curves.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+
+\bibitem{StacksStable}
+The Stacks Project, Section 109.22, Tag \texttt{0E73}, stable curves and the
+ample-dualizing criterion.
+\url{https://stacks.math.columbia.edu/tag/0E73}.
+
+\bibitem{StacksNode}
+The Stacks Project, Lemma 53.20.11, Tag \texttt{0CBX}, the completed local
+form of a node in a flat family.
+\url{https://stacks.math.columbia.edu/tag/0CBX}.
+
+\bibitem{EHKV}
+D. Edidin, B. Hassett, A. Kresch, and A. Vistoli,
+\emph{Brauer groups and quotient stacks}, American Journal of Mathematics
+\textbf{123} (2001), 761--777; Theorem 2.7.
+\url{https://arxiv.org/abs/math/9905049}.
+
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142; Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+
+\bibitem{Wilms}
+R. Wilms, \emph{New explicit formulas for Faltings' delta-invariant},
+arXiv:1605.00847, Corollary 1.2. The bound used here is
+$\delta_F>-2g\log(2\pi^4)$.
+\url{https://arxiv.org/abs/1605.00847}.
+
+\bibitem{Bhargava}
+M. Bhargava, \emph{The geometric sieve and the density of squarefree values
+of invariant polynomials}, arXiv:1402.0031, Theorem 3.3.
+Only the codimension-two lattice-point tail estimate is used, not a
+squarefree-values conclusion for the quartic discriminant.
+\url{https://arxiv.org/abs/1402.0031}.
+\end{thebibliography}
+\end{document}

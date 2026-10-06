@@ -7,3 +7,5 @@ public import RequestProject.Parshin.K4Pencil
 public import RequestProject.Parshin.AllPrime
 
 public import RequestProject.Parshin.Atlas
+
+public import RequestProject.Parshin.ModuliChart
