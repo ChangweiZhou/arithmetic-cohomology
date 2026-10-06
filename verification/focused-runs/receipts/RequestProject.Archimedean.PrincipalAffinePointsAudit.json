@@ -1,0 +1,82 @@
+{
+  "module": "RequestProject.Archimedean.PrincipalAffinePointsAudit",
+  "source": "RequestProject/Archimedean/PrincipalAffinePointsAudit.lean",
+  "source_sha256": "f086b68b1044359e38d69f2f7244497a77a01fd0152bb3b35ac793099cb81159",
+  "input_sha256": "04fd5db57fc424d0e13c7721889c6c4baeec43052b025925ce48e6d82ba728c4",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/PrincipalAffinePointsAudit.lean": "f086b68b1044359e38d69f2f7244497a77a01fd0152bb3b35ac793099cb81159",
+    "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+    "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+    "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+    "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+    "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+    "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+    "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/PrincipalAffinePointsAudit-20261006T051709/PrincipalAffinePointsAudit.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/PrincipalAffinePointsAudit-20261006T051709/PrincipalAffinePointsAudit.ilean",
+    "RequestProject/Archimedean/PrincipalAffinePointsAudit.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/PrincipalAffinePointsAudit-20261006T051709.log",
+  "started_at_utc": "2026-10-06T05:17:09.656780+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8967974912,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T05:17:09.656794+00:00",
+  "elapsed_seconds": 10.010848045349121,
+  "log_bytes": 0,
+  "mem_available_bytes": 8967974912,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 34,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.499078,
+    "system_seconds": 1.370648,
+    "peak_rss_bytes": 3435425792,
+    "major_faults": 0,
+    "minor_faults": 81292
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T05:17:19.667653+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointsAudit.olean": "a08d19ab7cb7fdebc835d8233179ae81f70dc421661f7060bf56d0e4d52990b2",
+    ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointsAudit.ilean": "931a61503ba66679e7abb016d20da7dc393022ae6d94fd3708a55f45599cace4"
+  },
+  "olean_sha256": "a08d19ab7cb7fdebc835d8233179ae81f70dc421661f7060bf56d0e4d52990b2"
+}

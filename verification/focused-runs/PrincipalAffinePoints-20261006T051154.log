@@ -1,0 +1,30 @@
+RequestProject/Archimedean/PrincipalAffinePoints.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun p => sectionEvaluation f ((basicOpenPointEquiv f s).symm p) b
+in the target expression
+  Continuous fun t => sectionEvaluation f ((basicOpenPointEquiv f s).invFun t) b
+
+X : Scheme
+U : X.Opens
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+hU : IsAffineOpen U
+s : ↑Γ(X, U)
+b : ↑Γ(X, X.basicOpen s)
+n : ℕ
+a : ↑Γ(X, U)
+hfrac :
+  b * (ConcreteCategory.hom (affineSectionRestriction ⋯)) s ^ n = (ConcreteCategory.hom (affineSectionRestriction ⋯)) a
+he :
+  (fun p => sectionEvaluation f ((basicOpenPointEquiv f s).symm p) b) = fun p =>
+    sectionEvaluation f (↑p) a / sectionEvaluation f (↑p) s ^ n
+⊢ Continuous fun t => sectionEvaluation f ((basicOpenPointEquiv f s).invFun t) b
+RequestProject/Archimedean/PrincipalAffinePoints.lean:38:4: error: unknown free variable `_fvar.1054`
+RequestProject/Archimedean/PrincipalAffinePoints.lean:65:5: error: Function expected at
+  principalOpenPointHomeomorph
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  f
+
+Hint: The identifier `principalOpenPointHomeomorph` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/PrincipalAffinePoints.lean:72:5: error(lean.unknownIdentifier): Unknown identifier `principalOpenPointHomeomorph`

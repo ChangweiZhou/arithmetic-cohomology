@@ -1,0 +1,20 @@
+RequestProject/Archimedean/AffinePointRestriction.lean:78:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Scheme.Opens.topIso ?m.89).inv ≫ Scheme.Hom.appTop (Scheme.homOfLE ?m.88 ?e)
+in the target expression
+  (CommRingCat.Hom.hom
+        ((U.topIso.inv ≫ Scheme.Hom.appTop (X.homOfLE e) ≫ Scheme.Hom.appTop ↑q) ≫
+          (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom))
+      a =
+    sectionEvaluation f q ((ConcreteCategory.hom (affineSectionRestriction e)) a)
+
+X : Scheme
+U V : X.Opens
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+e : V ≤ U
+q : AffineSchemePoint f V
+a : ↑Γ(X, U)
+⊢ (CommRingCat.Hom.hom
+        ((U.topIso.inv ≫ Scheme.Hom.appTop (X.homOfLE e) ≫ Scheme.Hom.appTop ↑q) ≫
+          (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom))
+      a =
+    sectionEvaluation f q ((ConcreteCategory.hom (affineSectionRestriction e)) a)

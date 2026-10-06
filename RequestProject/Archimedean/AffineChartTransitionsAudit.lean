@@ -1,0 +1,40 @@
+import RequestProject.Archimedean.AffineChartTransitions
+
+/-!
+Exact types and axiom closures for the derived regular coordinate and actual
+same-affine chart transitions. Both transition directions are complex analytic
+on their genuine open domains. Different presentations and centers are allowed.
+No cross-affine gluing, global manifold, or Dolbeault/current assertion is made.
+-/
+
+#check @ArithCoh.Archimedean.presentationLineCoordinateIndex
+#check @ArithCoh.Archimedean.presentationComplementLine_apply
+#check @ArithCoh.Archimedean.presentationLineCoordinateSection
+#check @ArithCoh.Archimedean.presentationAffinePointChart_apply
+#check @ArithCoh.Archimedean.presentationAffinePointLineChart_apply
+#check @ArithCoh.Archimedean.presentationAffinePointLineTransition
+#check @ArithCoh.Archimedean.presentationAffinePointLineTransition_source
+#check @ArithCoh.Archimedean.presentationAffinePointLineTransition_target
+#check @ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source
+#check @ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target
+#check @ArithCoh.Archimedean.presentationAffinePointLineTransition_apply
+#check @ArithCoh.Archimedean.presentationAffinePointLineTransition_symm
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm
+
+#print axioms ArithCoh.Archimedean.presentationLineCoordinateIndex
+#print axioms ArithCoh.Archimedean.presentationComplementLine_apply
+#print axioms ArithCoh.Archimedean.presentationLineCoordinateSection
+#print axioms ArithCoh.Archimedean.presentationAffinePointChart_apply
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineChart_apply
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineTransition
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineTransition_source
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineTransition_target
+#print axioms ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source
+#print axioms ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineTransition_apply
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineTransition_symm
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm

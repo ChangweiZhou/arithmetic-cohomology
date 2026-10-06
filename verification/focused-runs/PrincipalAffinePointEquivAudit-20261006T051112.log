@@ -1,0 +1,71 @@
+@ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE_basicOpen_ne_zero : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U))) (q : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s)),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯ q) s ≠
+    0
+@ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      (s : ↑(X.presheaf.obj (Opposite.op U))) →
+        ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s) →
+          { p // ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0 }
+@ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap_bijective : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U))),
+  Function.Bijective (ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap f s)
+@ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      (s : ↑(X.presheaf.obj (Opposite.op U))) →
+        ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s) ≃
+          { p // ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0 }
+@ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv_apply_coe : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U))) (q : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s)),
+  ↑((ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv f s) q) =
+    ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯ q
+@ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_basicOpenPointEquiv_symm : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U)))
+  (p : { p // ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0 }),
+  ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯
+      ((ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv f s).symm p) =
+    ↑p
+@ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_eq_div_of_fraction : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U))) (q : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s))
+  (b : ↑(X.presheaf.obj (Opposite.op (X.basicOpen s)))) (n : ℕ) (a : ↑(X.presheaf.obj (Opposite.op U))),
+  b * (CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction ⋯)) s ^ n =
+      (CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction ⋯)) a →
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q b =
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯ q)
+          a /
+        ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f
+            (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯ q) s ^
+          n
+@ArithCoh.Archimedean.AffineSchemePoint.exists_section_fraction : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U))) (b : ↑(X.presheaf.obj (Opposite.op (X.basicOpen s)))),
+      ∃ n a,
+        b * (CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction ⋯)) s ^ n =
+          (CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction ⋯)) a
+'ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE_basicOpen_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_basicOpenPointEquiv_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_eq_div_of_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.exists_section_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

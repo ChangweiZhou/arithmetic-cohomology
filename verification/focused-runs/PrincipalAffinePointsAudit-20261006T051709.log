@@ -1,0 +1,34 @@
+@ArithCoh.Archimedean.AffineSchemePoint.isOpen_sectionEvaluation_ne_zero : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (s : ↑(X.presheaf.obj (Opposite.op U))),
+  IsOpen {p | ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0}
+@ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      AlgebraicGeometry.IsAffineOpen U →
+        (s : ↑(X.presheaf.obj (Opposite.op U))) →
+          ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s) ≃ₜ
+            { p // ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0 }
+@ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph_apply_coe : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (hU : AlgebraicGeometry.IsAffineOpen U) (s : ↑(X.presheaf.obj (Opposite.op U)))
+  (q : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s)),
+  ↑((ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph f hU s) q) =
+    ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯ q
+@ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_basicOpen : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U))),
+      Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯)
+'ArithCoh.Archimedean.AffineSchemePoint.isOpen_sectionEvaluation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph_apply_coe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

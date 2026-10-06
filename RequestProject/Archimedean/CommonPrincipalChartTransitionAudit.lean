@@ -1,0 +1,54 @@
+import RequestProject.Archimedean.AffineSchemePresentationTransitions
+
+/-!
+Exact types and named axiom closures for actual chart restriction, localization-
+derived inverse analyticity, and local compatibility on a common principal open.
+The generic transition lemmas have explicit regular-coordinate and inverse-
+evaluation hypotheses. The actual presentation-chart endpoint discharges all
+of them for arbitrary two actual section algebras and independent charts.
+No global point topology, full global overlap, or atlas gluing is asserted.
+-/
+
+#check @ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+#check @ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply
+#check @ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm
+#check @ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both
+#check @ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen
+#check @ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition
+#check @ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition
+#check @ArithCoh.Archimedean.AffineSectionSubmersivePresentation
+#check @ArithCoh.Archimedean.affineSchemePresentationCoordinate
+#check @ArithCoh.Archimedean.affineSchemePresentationLineChart
+#check @ArithCoh.Archimedean.affineSchemePresentationLineChart_apply
+#check @ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source
+#check @ArithCoh.Archimedean.affineSchemePresentationLineChart_center
+#check @ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval
+#check @ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition
+
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition
+#print axioms ArithCoh.Archimedean.AffineSectionSubmersivePresentation
+#print axioms ArithCoh.Archimedean.affineSchemePresentationCoordinate
+#print axioms ArithCoh.Archimedean.affineSchemePresentationLineChart
+#print axioms ArithCoh.Archimedean.affineSchemePresentationLineChart_apply
+#print axioms ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source
+#print axioms ArithCoh.Archimedean.affineSchemePresentationLineChart_center
+#print axioms ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval
+#print axioms ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition
