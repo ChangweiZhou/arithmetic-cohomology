@@ -25,3 +25,5 @@ public import RequestProject.Parshin.PrymPair
 public import RequestProject.Parshin.PrymBoundary
 
 public import RequestProject.Parshin.PrymDesign
+
+public import RequestProject.Parshin.Envelope

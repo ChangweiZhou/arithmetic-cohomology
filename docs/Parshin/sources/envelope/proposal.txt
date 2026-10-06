@@ -1,0 +1,450 @@
+对，我认为你抓到的是目前最关键的概念缺口：**张寿武的下界理论有一个清楚的几何对象——admissible pairing；我们目前的上界虽然已经反复出现同一种现象，却还没有给它一个真正合适的内禀名字和定义。**
+
+不过最近几轮以后，我觉得这个对象已经开始浮出来了，而且比我之前说的“tropical redundancy principle”具体得多。它很可能不是一种新的 pairing，而是某种 **adelic quotient determinant metric / determinantal envelope**。
+
+考虑我们现在已经拥有的 canonical Prym packet。在 level-\(2\) chart 上令
+
+\[
+\mathcal E_{\mathrm{Prym}}
+=
+\bigoplus_{0\neq\eta\in J[2]}
+\Sym^2 f_*(\omega\otimes\eta),
+\qquad
+\mathcal F=f_*\omega^2,
+\]
+
+以及自然 multiplication map
+
+\[
+\boxed{
+M:\mathcal E_{\mathrm{Prym}}\longrightarrow\mathcal F.
+}
+\]
+
+这里 source rank 很大（\(63\times3=189\)），target rank 是 \(6\)。上一轮 formalization 已经把这个 full packet 的 maximal-minor/Fitting language 明确做出来；smooth hyperelliptic locus 上它是 surjective。
+
+现在不要选某一个 \(6\times6\) minor。直接把 \(\mathcal F\) 看成 \(\mathcal E_{\rm Prym}\) 的**quotient**。
+
+在每个 place \(v\)，给 source 一个自然 Hodge/integral norm，然后定义 quotient norm：
+
+\[
+\boxed{
+\|y\|_{q,v}
+=
+\inf_{Mx=y}\|x\|_v.
+}
+\]
+
+再取 determinant：
+
+\[
+\det\mathcal F
+\]
+
+就得到一个自然的 **quotient determinant metric**。
+
+这件事的妙处是，它恰好把我们最近看到的所有现象统一起来。
+
+---
+
+### 在非阿基米德处，它就是我们最近一直计算的 Fitting defect
+
+设 \(R\) 是 DVR。
+
+如果
+
+\[
+M:E_R\to F_R
+\]
+
+是两个 lattices 间的 map，\(\operatorname{rk}F=r\)，那么 quotient lattice 与 intrinsic stable lattice 的差正是由
+
+\[
+\operatorname{Fitt}_0(\operatorname{coker}M)
+\]
+
+测量。
+
+局部 defect 是
+
+\[
+\boxed{
+u_v(M)
+=
+v\!\left(\operatorname{Fitt}_0\operatorname{coker}M\right).
+}
+\]
+
+等价地，它是所有 maximal minors valuation 的最小值：
+
+\[
+\boxed{
+u_v(M)=\min_B v(\det M_B).
+}
+\]
+
+这正是我们最近所谓“从许多 Prym pairs 中选一个最好的”。
+
+所以 redundancy 并不是一个额外的策略技巧；它其实已经内置在 quotient lattice 里面。
+
+单一 pair 给：
+
+\[
+v(D_B).
+\]
+
+整个 packet 自动给：
+
+\[
+\min_Bv(D_B).
+\]
+
+**不需要人为地说“让我们聪明地换一个 pair”。quotient metric 本身就在做这个 optimization。**
+
+---
+
+### 在 Archimedean 处，出现的是同一个对象的 \(L^2\) 版本
+
+这点我觉得尤其漂亮。
+
+给 \(E,F\) Hermitian metrics，把 \(M\) 写成矩阵 \(A\)。quotient metric 的 determinant 与
+
+\[
+AA^*
+\]
+
+有关。
+
+而 Cauchy–Binet 给出
+
+\[
+\boxed{
+\det(AA^*)
+=
+\sum_{|B|=r}|\det A_B|^2.
+}
+\]
+
+所以有限处是
+
+\[
+\min_B v(\det A_B),
+\]
+
+而无穷处是
+
+\[
+-\frac12\log
+\sum_B|\det A_B|^2
+\]
+
+这一类 log-sum-square quantity。
+
+这就是同一个 adelic metric 的两个局部面貌：
+
+\[
+\boxed{
+\begin{array}{c|c}
+p\text{-adic} & \text{best minor / tropical min}\\
+\hline
+\infty & \text{sum of squared minors / Gram determinant}
+\end{array}
+}
+\]
+
+这一下 K4 的结果也突然变得很自然。
+
+K4 中我们反复得到
+
+\[
+\det(B^T\operatorname{diag}(T_e)B)
+\]
+
+然后 Cauchy–Binet 展开成 spanning-tree polynomial。
+
+那不就是：
+
+\[
+\boxed{\text{一个 induced/quotient determinant metric 的 Gram determinant？}}
+\]
+
+所以 K4 的 spanning trees 并不是另一个独立奇迹。
+
+---
+
+### Ciani 也落在同一个框架中
+
+Ciani 中我们用的是三个 quotient 的 harmonic flows：
+
+\[
+2\ell_{E_i}
+=
+\sum_e\ell_e\,b_i(e)^2.
+\]
+
+再利用 character complementarity：
+
+\[
+\sum_i b_i(e)^2\le4.
+\]
+
+这实际上是在控制某个 linear map 的 Gram/operator energy。
+
+也就是说 Ciani 更接近这个 quotient-metric picture 的 **quadratic-energy expression**，而 Prym packet 更接近它的 **maximal-minor expression**。
+
+两者由标准线性代数联系：
+
+\[
+\text{singular values}
+\leftrightarrow
+AA^*
+\leftrightarrow
+\text{exterior powers/minors}.
+\]
+
+因此此前三件事情
+
+\[
+\text{K4 Gram determinant},
+\quad
+\text{Ciani harmonic energy},
+\quad
+\text{Prym maximal minors}
+\]
+
+其实很可能真的是同一个 metric construction。
+
+---
+
+## 那么它与 Zhang admissible pairing 的关系是什么？
+
+我觉得二者有一个非常漂亮的“方向性差别”。
+
+Zhang 的 admissible theory 是：
+
+\[
+\boxed{
+\text{给定一个 divisor/class，选择 canonical Green correction，
+使其 energy 最小。}
+}
+\]
+
+它在一个固定同调类里面优化。
+
+我们现在的结构则像：
+
+\[
+\boxed{
+\text{给定一个 target Hodge direction，
+在一个高度冗余的 generator packet 中选择最小范数 lift。}
+}
+\]
+
+这恰好就是 quotient norm 的定义：
+
+\[
+\|y\|_q=\inf_{Mx=y}\|x\|.
+\]
+
+所以两边其实都有一个“variational principle”：
+
+\[
+\begin{array}{c|c}
+\text{admissible pairing} & \text{quotient determinant metric}\\
+\hline
+\text{minimize Green energy} &
+\text{minimize lift/generator cost}\\
+\text{固定 class} &
+\text{固定 target vector}\\
+\text{Laplacian inverse} &
+\text{quotient / pseudoinverse}\\
+\text{lower-bound correction} &
+\text{upper-bound envelope}
+\end{array}
+\]
+
+这就比简单说“上下界都用 tropical geometry”强多了。
+
+甚至在线性代数层面它们都涉及某种 pseudoinverse：
+
+- admissible Green function 用 graph Laplacian \(L^+\)；
+- quotient norm如果 \(M\) 满秩，也由
+  \[
+  (MM^*)^{-1}
+  \]
+  控制。
+
+所以可能真正共通的是：
+
+\[
+\boxed{\textbf{canonical minimum-energy solution of an underdetermined linear problem}.}
+\]
+
+只是张寿武那边 underdetermined problem 是 Poisson equation；
+
+我们这里是“用很多 Prym/Hodge generators 表示一个 bicanonical direction”。
+
+---
+
+## Tropicalization 后，它更像一个 valuated matroid
+
+这一点也能给我们目前的 combinatorics 一个真正的概念名字。
+
+\(\wedge^6M\) 的 maximal minors 给出一个 matroid/Plücker system。
+
+在 DVR 上给这些 minors 取 valuation，就得到一个 **valuated matroid**。
+
+其基本 tropical function 就是
+
+\[
+\boxed{
+\mu(w)=\min_B v(d_B).
+}
+\]
+
+在 hyperelliptic chart 中，560 个 good pairs给 balanced-bistar bases，于是
+
+\[
+\mu(w)
+=
+\min_{T\in\mathcal B}
+\sum_{e\in T}w_e.
+\]
+
+这已经不是神秘的 ad hoc minimum，它就是 tropical linear algebra 中标准的“minimum weight basis”函数。
+
+所以我们目前所谓的 mysterious upper-bound mechanism，很可能可以更正式地描述为：
+
+\[
+\boxed{
+\textbf{an adelic quotient metric whose nonarchimedean tropicalization
+is a valuated-matroid basis function.}
+}
+\]
+
+这已经相当像一个真正的概念了。
+
+---
+
+## 而且它恰好解释“为什么冗余产生上界”
+
+这一点是 admissible pairing 没有直接表达的。
+
+如果只有一个 basis \(B\)，你只能接受
+
+\[
+v(d_B).
+\]
+
+如果有很多 bases，
+
+\[
+v(\mathrm{Fitt})
+=
+\min_B v(d_B).
+\]
+
+因此
+
+\[
+\min_B x_B
+\le
+\frac1N\sum_Bx_B.
+\]
+
+如果 bases 有高度对称性，average 又直接等于 total boundary length 的一个固定倍数。
+
+于是上界来自
+
+\[
+\boxed{
+\text{redundancy}
++
+\text{quotient minimization}
++
+\text{symmetry/averaging}.
+}
+\]
+
+这正好和下界的来源不同：
+
+\[
+\boxed{
+\text{下界：positivity;}
+\qquad
+\text{上界：redundancy.}
+}
+\]
+
+这可能就是为什么过去没有一个“admissible upper pairing”自然出现：**它本来就不应该是一种 pairing。它更像一种 quotient/envelope metric。**
+
+---
+
+## 现在缺的是什么？
+
+还不能宣布我们已经找到了“上界版 admissible pairing”，因为有两个关键问题没完成。
+
+第一，这个 metric 目前依赖所选的 packet。最理想的是证明 full \(J[2]\)-Prym packet 是 canonical enough，在 level-\(2\) cover 上自然，并在 \(\Sp_6(\mathbf F_2)\) symmetry 下 descent，从而产生一个真正属于 genus-\(3\) moduli 的 metrized object。
+
+第二，也是更深的：
+
+\[
+\boxed{
+\text{semiabelian limit 中 quotient determinant metric
+如何分解为 edge/tropical part + vertex/component-Hodge part？}
+}
+\]
+
+如果能证明一个 degeneration formula：
+
+\[
+\widehat{\deg}
+(\det\mathcal F,\|\cdot\|_q)
+=
+E_{\rm edges}(\Gamma)
++
+H_{\rm vertices}(\Gamma,q)
++
+O(1),
+\]
+
+然后证明
+
+\[
+E_{\rm edges}+H_{\rm vertices}
+\le C\,\delta(\Gamma),
+\]
+
+那我们就真的会有一个对应于 Zhang admissible pairing 的**上界对象**。
+
+---
+
+所以我现在会很认真地提出一个候选名称，但把它当作工作术语而非现有标准名：
+
+\[
+\boxed{\textbf{admissible quotient metric}}
+\]
+
+或者更保守一点：
+
+\[
+\boxed{\textbf{Prym determinantal envelope}.}
+\]
+
+它的核心定义不是一个新公式，而是标准 quotient metric：
+
+\[
+\|y\|_{\rm env}
+=
+\inf_{Mx=y}\|x\|.
+\]
+
+其 finite incarnation 是 Fitting ideal；
+
+其 archimedean incarnation 是 Gram/Cauchy–Binet determinant；
+
+其 tropical incarnation是 valuated-matroid minimum-basis function。
+
+**如果这条线成立，那么我们目前“神秘的上界”其实已经开始有一个与 admissible pairing 同等级别的几何解释：不是 pair two divisors，而是用一个冗余 Hodge/Prym generating packet 给目标 Hodge bundle赋 canonical quotient metric。**
+
+我觉得这比继续把现象称为“tropical upper bound”要进了一大步。

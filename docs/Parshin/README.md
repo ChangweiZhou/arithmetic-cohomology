@@ -105,3 +105,7 @@ The subsequent asymmetric K₄ pencil iteration is documented in
 [K4_PENCIL.md](K4_PENCIL.md). It has its own source hashes, proof hashes,
 validation record and complete theorem axiom audit. The previously paused
 universal attempt remains outside the checkout.
+
+The graph energy, quotient norm and complete-minor framework is documented
+in [DETERMINANT_ENVELOPE.md](DETERMINANT_ENVELOPE.md), with public entry
+`RequestProject.Parshin.Envelope` and a separate complete theorem audit.

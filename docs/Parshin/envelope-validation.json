@@ -1,0 +1,28 @@
+{
+  "lake_build": {
+    "passed": true,
+    "jobs": 8820
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 794,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 37,
+    "observed_count": 37,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "diff_check": {
+    "passed": true
+  },
+  "scope": "Local algebraic and variational core; geometric/global bridges remain unproved."
+}
