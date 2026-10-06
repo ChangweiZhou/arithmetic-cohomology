@@ -1,0 +1,342 @@
+有，而且我觉得现在出现了一个比“toric + component-Hodge”更具体的共同结构。它可能把 K4、Ciani、最近的 Prym packet 三条路线真正接起来。
+
+关键观察是：**上一轮 560 个 good Prym pairs 的 determinant 并不是一堆杂乱的七因子乘积。每一个 determinant 恰好对应 \(K_8\) 上的一棵特殊 spanning tree。**
+
+设 good pair 的两点是 \(a,b\)，四加四 partition 把剩余六点分成 \(A,B\)，各三个。上一轮的 determinant 是
+
+\[
+D_{a,b;A,B}
+=
+(a_b-a_a)
+\prod_{j\in A}(a_b-a_j)
+\prod_{j\in B}(a_a-a_j).
+\]
+
+它的七个因子对应七条边：
+
+\[
+ab,\qquad bA,\qquad aB.
+\]
+
+这是一棵 spanning tree，degree sequence 是
+
+\[
+(4,4,1,1,1,1,1,1),
+\]
+
+也就是一棵 **balanced bistar**：两个中心相连，每个中心再挂三个叶子。上一轮显式七因子公式正是这个结构。prym_pair_detection_iteration
+
+这一下解释了好几个此前看起来独立的数字。
+
+总共有
+
+\[
+\binom82\binom63=560
+\]
+
+棵这样的 bistar，也正好是 560 个 full-rank Prym pairs。prym_pair_detection_iteration
+
+而每棵树有 7 条边，\(K_8\) 有 28 条边。由于 \(S_8\) 对称性，每条 branch-difference edge 在全部 560 个 determinant 中出现次数相同。因此每条边出现
+
+\[
+\frac{560\cdot7}{28}=140
+\]
+
+次。
+
+于是立刻得到一个我们此前没有写出来的 exact identity：
+
+\[
+\boxed{
+\prod_{\text{560 good pairs}} D_{\eta,\xi}
+=
+\pm
+\prod_{1\le i<j\le8}(a_i-a_j)^{140}.
+}
+\]
+
+如果记 branch discriminant
+
+\[
+\Disc_{\rm br}
+=
+\prod_{i<j}(a_i-a_j)^2,
+\]
+
+那么
+
+\[
+\boxed{
+\prod_{\text{560 good pairs}}D_{\eta,\xi}
+=
+\pm\Disc_{\rm br}^{70}.
+}
+\]
+
+这非常值得重视。
+
+因为它把上一轮的 “420 个 pair 不受一个 collision 影响、140 个受到影响” 完全解释掉了。一个单 collision 对应 \(K_8\) 的一条 edge；恰好 140 棵 bistar 使用这条 edge，所以 140 个 determinant 得到那个 valuation，另外 420 个仍是 unit。
+
+所以 420/140 根本不是偶然 combinatorics，而是一个 **symmetric spanning-tree design**。
+
+更重要的是，这对任意多个 collision 一次性给出了东西。
+
+设
+
+\[
+w_{ij}=v(a_i-a_j).
+\]
+
+某个 good pair 的 raw determinant valuation 就是
+
+\[
+v(D_T)=\sum_{e\in T}w_e
+\]
+
+其中 \(T\) 是对应的 balanced bistar。
+
+因此整个 Prym packet 的最佳 minor 的 valuation 是
+
+\[
+\boxed{
+\mu(w)
+=
+\min_{T\in\mathcal B}
+\sum_{e\in T}w_e,
+}
+\]
+
+这里 \(\mathcal B\) 是 560 棵 bistar。
+
+也就是说，**multiple-collision problem 实际上变成了一个 tropical minimum-spanning-tree 型问题。**
+
+而且平均值可以精确算：
+
+\[
+\frac1{560}\sum_{T\in\mathcal B}v(D_T)
+=
+\frac14\sum_{i<j}w_{ij}
+=
+\frac18v(\Disc_{\rm br}).
+\]
+
+因此自动有
+
+\[
+\boxed{
+\mu(w)\le\frac18v(\Disc_{\rm br}).
+}
+\]
+
+注意：这目前是 **raw branch frame** 的结论，不是 stable \(\Delta_0\) 的结论。我们绝不能把二者偷换。但这已经意味着 multiple collisions 不一定需要一个 stratum 一个 stratum 地穷举。
+
+真正的问题可以改写成：
+
+\[
+\boxed{
+\text{比较两个 tropical piecewise-linear functions：}
+\quad
+\mu(w)
+\quad\text{和}\quad
+\Delta_{\rm stable}(w).
+}
+\]
+
+这比“处理任意复杂 mixed degeneration”具体得多。
+
+---
+
+而且现在回头看 K4，会发现一个非常强的相似性。
+
+K4 中我们得到
+
+\[
+\Psi(T)
+=
+\sum_{\mathcal T\ {\rm spanning\ tree\ of}\ K_4}
+\prod_{e\notin\mathcal T}T_e.
+\]
+
+那本质上是一个 **cographic spanning-tree polynomial**。
+
+现在 Prym packet 的 minors 是
+
+\[
+D_T=\prod_{e\in T}(a_i-a_j),
+\]
+
+即 **graphic spanning-tree monomials**，只是 tree family 限制成 balanced bistars。
+
+而 Ciani 那一轮的核心则是：
+
+\[
+\text{harmonic flows},\qquad
+\text{cycles},\qquad
+\text{bridge flow}=0,
+\]
+
+这是 graph cycle/cut duality 本身。
+
+所以现在三条曾经看起来完全不一样的成功路线：
+
+\[
+\text{K4 Gram determinant},
+\qquad
+\text{Ciani simultaneous energy},
+\qquad
+\text{Prym packet minors},
+\]
+
+实际上都在反复出现同一个东西：
+
+\[
+\boxed{
+\textbf{graphic / cographic linear algebra on the degeneration graph.}
+}
+\]
+
+这可能才是我们一直抽丝剥茧出来的真正共同机制。
+
+更抽象地说，似乎存在这样一个模式：
+
+\[
+\boxed{
+\begin{array}{c}
+\text{一个 intrinsic Hodge/Prym linear map}\\
+\downarrow\\
+\text{很多 maximal minors / bases}\\
+\downarrow\\
+\text{degeneration 时每个 minor tropicalize 成 edge-weight 之和}\\
+\downarrow\\
+\text{冗余 package 允许选择 minimum-weight basis}\\
+\downarrow\\
+\text{boundary length 控制这个 minimum}
+\end{array}}
+\]
+
+这解释了为什么“一个 scalar invariant”屡屡失败，而 redundant package 屡屡成功。
+
+单个 determinant 选定一棵树。一条 bad edge 落在这棵树里，它就坏了。
+
+整个 packet 则相当于有很多 bases，可以避开 bad edges。
+
+这就是我们最近所谓 “complementary degeneration” 的线性代数本质。
+
+---
+
+还有第二个很漂亮的结构：560 个 pair 本身也不是 branch-label 偶然。
+
+hyperelliptic genus \(3\) 有一个 distinguished even theta characteristic
+
+\[
+\kappa=g^1_2,
+\]
+
+于是 \(J[2]\) 上有相应 quadratic refinement \(q_\kappa\)。
+
+63 个非零 \(2\)-torsion 正好分成
+
+\[
+28+35,
+\]
+
+对应上一轮的 \((2,6)\) 和 \((4,4)\) 两类。
+
+在 usual convention 下，good pair 可以内禀地描述成大致：
+
+\[
+q_\kappa(\eta)=1,\qquad
+q_\kappa(\xi)=0,\qquad
+e_2(\eta,\xi)=-1.
+\]
+
+这正好就是 “一类取一个，并且 symplectically nonorthogonal”。
+
+因此 560 个 pair 是 stabilizer of \(\kappa\) 下的一个完整 orbit；在 genus \(3\) 中这个 stabilizer 的 finite geometry正是 branch-label \(S_8\) combinatorics 的来源。
+
+这意味着 bistar picture 不是我们人为选择 \(a_1,\dots,a_8\) 造成的，它很可能有一个**level-two / theta-theoretic intrinsic formulation**。
+
+这对离开 hyperelliptic locus 非常重要。
+
+---
+
+所以我现在会稍微修改下一步策略。
+
+此前说“直接枚举 multiple collisions”。现在看不必马上 brute-force。
+
+更漂亮、更小而且更 firm 的下一步应该是先证明这个 **Prym determinant norm / design identity**：
+
+\[
+\boxed{
+\prod_{\rm good\ pairs}d_{\eta,\xi}
+=
+\text{branch-discriminant}^{70}
+}
+\]
+
+在指定 hyperelliptic frames 中，并同时推出 Fitting ideal 的 tropical bound
+
+\[
+\boxed{
+v\!\left(\operatorname{Fitt}_0\operatorname{coker}\mathbb M_{\rm packet}\right)
+\le
+\frac18\,v(\Disc_{\rm br}).
+}
+\]
+
+然后下一步才是把右边从 raw branch discriminant 转成真正的 stable boundary quantity。
+
+后一步我们已经非常熟悉其危险在哪里：
+
+\[
+\text{raw discriminant}
+=
+\text{stable degeneration}
++
+\text{presentation/lattice correction}.
+\]
+
+Horikawa 几轮已经教会我们不能粗暴处理这个 transition。
+
+---
+
+因此我现在觉得我们可能已经看到一个相当深的 pattern：
+
+\[
+\boxed{
+\textbf{BMY 的“saving”未必来自某个神秘 positivity theorem，}
+}
+\]
+
+而可能来自
+
+\[
+\boxed{
+\textbf{一个高冗余的 determinantal packet，
+其 tropical bases 可以避开或平均掉 degeneration directions。}
+}
+\]
+
+K4 是 determinant 的 spanning-tree sum；
+
+Ciani 是 cycle-energy version；
+
+Prym packet 是 maximal-minor / minimum-tree version。
+
+而 octic Prym 告诉我们：如果 graph part不够，还要把 **vertex/component Hodge weights** 加入这幅 tropical picture。
+
+所以最后真正的统一对象也许不是简单的 graph，而是：
+
+\[
+\boxed{
+\text{weighted stable graph}
+=
+\text{edges: toric lengths}
++
+\text{vertices: component Hodge data},
+}
+\]
+
+然后 auxiliary Prym/Hodge packet 给它一个 determinant/matroid structure。
+
+这比“找一个新的 invariant”要具体得多，也比“把所有 boundary strata 挨个算掉”更可能形成 general theorem。

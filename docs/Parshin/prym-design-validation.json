@@ -1,0 +1,39 @@
+{
+  "build": {
+    "passed": true,
+    "command": "lake build",
+    "jobs": 8811
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 785,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 35,
+    "observed_count": 35,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "exact_supplementary_checks": {
+    "passed": true,
+    "pairs": 560,
+    "edges": 28,
+    "incidence": 140,
+    "norm_exponent": 70,
+    "seven_cluster_selected_minimum": 3,
+    "mixed_minor_determinant": -42,
+    "mixed_minor_valuation": 1,
+    "branch_discriminant_valuation": 42
+  },
+  "diff_check": {
+    "passed": true
+  }
+}
