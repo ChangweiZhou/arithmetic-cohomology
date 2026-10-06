@@ -1,0 +1,3677 @@
+{
+  "admission_bytes": 8589934592,
+  "admission_resources": {
+    "MemAvailable": 9179541504,
+    "MemTotal": 10451464192
+  },
+  "authorization_sha256": "f10e31c1acb6c1e8b008e9140580093a7cc9aa2e526cbdf29fc0c23b6bfa275b",
+  "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+  "child_exit_code": 0,
+  "child_started": true,
+  "child_usage": {
+    "peak_rss_bytes": 2647179264,
+    "system_seconds": 0.697278,
+    "user_seconds": 8.859098
+  },
+  "command": {
+    "argv": [
+      "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "-o",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "-i",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean"
+    ],
+    "cwd": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/lib",
+      "LEAN": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "LEAN_GITHASH": "7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean",
+      "LEAN_SRC_PATH": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean/lake",
+      "LEAN_SYSROOT": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux",
+      "PATH": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback"
+    },
+    "inputs": {
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json": "266cbdb2bb481eb3493248de0341ce9d94429ae01c33861f9c6af205f4b11f52",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json": "27235797eec6e7d54a7864ed2b8cf615d5e7258c4696276e000e8f3546b8e432",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json": "5c0f20d98807b7e030f7f22e9769508f7f215fa5f9b13bd0e4a233d82158725a",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json": "8c34e20cc0812855e4f255f26b531a1965bd3c740138e3f4d860825b57256d74",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py": "d4d27fc130c5d55dfb9506759561c4fcb94ad2e4a01decbf814afb1530ce3ea2",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py": "6b6f7472aef42f8984ec8d6be7a734552f0fe241719a4508213ff429558cc627",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py": "4aa8c96b3cc434e945e5215439937deee8ecce4a4ef8f0cb1a1b87e613cbda84",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json": "f5b817c63c4cda607ebf6f299679dcc92b832933f475f514ba8467e0d10bbbdc",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py": "37546701ca82d9c901a35405f876dd176f24bb74aeeab41f7dc62d45617c0961",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json": "5a4b45aee9362b3ee0ae0535795ebb1258960f1e9aa2b97fd0f00d783ec3cd98",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json": "6fcc6bc8520b863109456fc2cf5f61c0cd11c4c34176a674db89446353849725",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json": "5c71f11d43b8497ddabdf4696327e7f2e46c1a41c3c0915625e11188462f0ade",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json": "2cbcdf8657e9ded97047b5c4be16c375ead91a23b873c5496a1acc5d7c866b8c",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json": "fe53af376a705b3a1f071af3a215b346a4dc7456d39f1294fc423ae6c1be6f6f",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json": "92b55ccc3482c1d0f417726e5ee2e8780070950378238d20bb96be5bb164c7e6",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json": "a624802de5bbddf5917bb425a0809df2ab1f9c4741d05cb893ee50307e17d118",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json": "75e531b7f5725d17a4bfe1eca299cf093148eb697a58c58790f7a557a57c61ab",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py": "9d49cddc7355707618fc17509ee3d27935682eb084f42559568b7f61838af46e",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py": "50e6b3bd92ea04b3ee9f24379255f8735ba8615e3f84b04bca82fb3c948f7f80",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py": "250d37b5c8f6a0895fa6b56c9bea7fa34d15db317cd7664f1e79fda6347547ee",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py": "e4aff60e8a06c4819da523a4091930e3432c5cb1401242883c8b0460fd3cb967",
+      "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+      "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz": "e653275b3099be148313aa7d7231ec04d40fbfc67e59aa945898718cb6efc536",
+      "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz": "b33c86c1f94209b8330f410a7d6745e039f242bc769351c0508f998ae857fad2",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py": "0a14bbba5ebc535ed2ff823392810637c74b477b7bbc0e6eda69275377236ee9"
+    },
+    "kind": "compiler_bootstrap",
+    "module": null,
+    "outputs": [
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean"
+    ],
+    "prerequisites": [
+      "generic_source"
+    ]
+  },
+  "command_id": "generic_audit",
+  "configuration_expected_sha256": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_probe.py": "c3d735fc6496d83d2544749c8f612a7961af362f03641f584d295d82c1045d72",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/SOURCE_HOLD.json": "a02b091aaaaf965720d8ef9ac8a3ae5db751630207d8f68e4f876cb062ecd6ab",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_authorization.json": "f10e31c1acb6c1e8b008e9140580093a7cc9aa2e526cbdf29fc0c23b6bfa275b",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_guard.py": "a5b75a3c9f1744267aef459fb0235f1156b324ab90dc216a7f2f4d1c0831ec7e",
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_registry.json": "32e27b41df6e30d7608038d577762ac237dcf64031d2f837090162fda1c54c7a"
+  },
+  "dependency_receipts": {
+    "generic_source": {
+      "artifacts": {
+        "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ilean": {
+          "device": 27,
+          "inode": 659605,
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ilean",
+          "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ilean",
+          "sha256": "7bf200e5ccbbb3744849558452dd10100426790e6f3118add1c6f790061fca98",
+          "size": 30309
+        },
+        "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ir": {
+          "device": 27,
+          "inode": 659593,
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ir",
+          "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ir",
+          "sha256": "ad8654ea4cb90419a17c39d127a676f99c719f7dc2177a17e991e19a341325d9",
+          "size": 4792
+        },
+        "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean": {
+          "device": 27,
+          "inode": 661129,
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+          "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+          "sha256": "282acbe849db3aca01cd530085fc9fc5fa9502084f00ddcea8d59e811051cd9d",
+          "size": 142760
+        },
+        "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.private": {
+          "device": 27,
+          "inode": 659525,
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.private",
+          "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.private",
+          "sha256": "ca2d1cbdc15b02496770c779c0c9f9ac80a083eeaea85db9f903d5ff9d692f48",
+          "size": 98728
+        },
+        "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.server": {
+          "device": 27,
+          "inode": 659516,
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.server",
+          "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.server",
+          "sha256": "3a2c14500ffe0eff045fc3b07ac91255e7be7d0ad6dc6270627ce6007e8ae374",
+          "size": 12920
+        }
+      },
+      "receipt": {
+        "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/records/20261006T213827.031539Z-da9994d4a4b14bc585cdf8c3f046d257-generic_source.json",
+        "sha256": "c6c85df0d0c1d35c6a37a70be4644e3c89c6179c6c1a8d97f9c1dd3db046c35c"
+      }
+    }
+  },
+  "disk_floor_bytes": 3221225472,
+  "elapsed_seconds": 65.13785850200293,
+  "emitted_artifacts": {
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean": {
+      "device": 27,
+      "inode": 655454,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean",
+      "sha256": "42e827cd49b6b3ab4d84c7b9caf0e8f65371c2864ba253a8a09613674cd45feb",
+      "size": 8557
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean": {
+      "device": 27,
+      "inode": 655453,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "sha256": "579513650867cd3aec76b61148a78a5a2b041f97d23989e64b113bc1613ee9e5",
+      "size": 38368
+    }
+  },
+  "environment_identity": {
+    "child_env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/lib",
+      "LEAN": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "LEAN_GITHASH": "7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib/lean:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean",
+      "LEAN_SRC_PATH": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean/lake",
+      "LEAN_SYSROOT": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux",
+      "PATH": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Cli/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin:/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback"
+    },
+    "cwd": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation",
+    "guard_pid": 2,
+    "guard_process": {
+      "comm": "python3.12",
+      "pgrp": 1,
+      "pid": 2,
+      "ppid": 1,
+      "rss_bytes": 32714752,
+      "session": 1,
+      "start_ticks": 2043727,
+      "state": "R"
+    },
+    "isolated": 1,
+    "no_site": 1,
+    "python": {
+      "device": 27,
+      "inode": 9223372036854858557,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "size": 30894944
+    },
+    "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "uname": [
+      "Linux",
+      "c4ee1ed8ff39",
+      "6.18.44",
+      "#1 SMP Sat Sep 26 20:02:31 UTC 2026",
+      "x86_64"
+    ]
+  },
+  "errors": [],
+  "external_import_pre_post": [
+    {
+      "admission_or_compiler_authorization": false,
+      "available_artifact_count": 29461,
+      "bytes_hashed": 3193162119,
+      "check": "generic_imports",
+      "directory_metadata": [
+        {
+          "lstat": [
+            27,
+            1837641,
+            16877,
+            4096,
+            1791304653603998864,
+            1791304653603998864
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery",
+          "stat": [
+            27,
+            1837641,
+            16877,
+            4096,
+            1791304653603998864,
+            1791304653603998864
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            655679,
+            16877,
+            4096,
+            1791320001162126497,
+            1791320001162126497
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib/lean",
+          "stat": [
+            27,
+            655679,
+            16877,
+            4096,
+            1791320001162126497,
+            1791320001162126497
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            133631,
+            16877,
+            4096,
+            1791320001271916157,
+            1791320001271916157
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003",
+          "stat": [
+            27,
+            133631,
+            16877,
+            4096,
+            1791320001271916157,
+            1791320001271916157
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1835389,
+            16877,
+            4096,
+            1791323259600167955,
+            1791323259600167955
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9",
+          "stat": [
+            27,
+            1835389,
+            16877,
+            4096,
+            1791323259600167955,
+            1791323259600167955
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1848058,
+            16877,
+            4096,
+            1791306670513272022,
+            1791306670513272022
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean",
+          "stat": [
+            27,
+            1848058,
+            16877,
+            4096,
+            1791306670513272022,
+            1791306670513272022
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            131129,
+            16877,
+            4096,
+            1791306671285540297,
+            1791306671285540297
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean",
+          "stat": [
+            27,
+            131129,
+            16877,
+            4096,
+            1791306671285540297,
+            1791306671285540297
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            132273,
+            16877,
+            4096,
+            1791306671056072682,
+            1791306671056072682
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean/lake",
+          "stat": [
+            27,
+            132273,
+            16877,
+            4096,
+            1791306671056072682,
+            1791306671056072682
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            160643,
+            16877,
+            4096,
+            1791311207045042567,
+            1791311207045042567
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+          "stat": [
+            27,
+            160643,
+            16877,
+            4096,
+            1791311207045042567,
+            1791311207045042567
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143957,
+            16877,
+            4096,
+            1791311200284918411,
+            1791311200284918411
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient",
+          "stat": [
+            27,
+            143957,
+            16877,
+            4096,
+            1791311200284918411,
+            1791311200284918411
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149471,
+            16877,
+            4096,
+            1791311206229027577,
+            1791311206229027577
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149471,
+            16877,
+            4096,
+            1791311206229027577,
+            1791311206229027577
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143380,
+            16877,
+            4096,
+            1791311196224843815,
+            1791311196224843815
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq",
+          "stat": [
+            27,
+            143380,
+            16877,
+            4096,
+            1791311196224843815,
+            1791311196224843815
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            147735,
+            16877,
+            4096,
+            1791311207801056455,
+            1791311207801056455
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib/lean",
+          "stat": [
+            27,
+            147735,
+            16877,
+            4096,
+            1791311207801056455,
+            1791311207801056455
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143452,
+            16877,
+            4096,
+            1791311195700834193,
+            1791311195700834193
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop",
+          "stat": [
+            27,
+            143452,
+            16877,
+            4096,
+            1791311195700834193,
+            1791311195700834193
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            148423,
+            16877,
+            4096,
+            1791316675474667700,
+            1791316675474667700
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib/lean",
+          "stat": [
+            27,
+            148423,
+            16877,
+            4096,
+            1791316675474667700,
+            1791316675474667700
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143020,
+            16877,
+            4096,
+            1791311195904837939,
+            1791311195904837939
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries",
+          "stat": [
+            27,
+            143020,
+            16877,
+            4096,
+            1791311195904837939,
+            1791311195904837939
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149449,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149449,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143870,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph",
+          "stat": [
+            27,
+            143870,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            147564,
+            16877,
+            4096,
+            1791316673734635716,
+            1791316673734635716
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib/lean",
+          "stat": [
+            27,
+            147564,
+            16877,
+            4096,
+            1791316673734635716,
+            1791316673734635716
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            133634,
+            16877,
+            4096,
+            1791309542010409949,
+            1791309542010409949
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib",
+          "stat": [
+            27,
+            133634,
+            16877,
+            4096,
+            1791309542010409949,
+            1791309542010409949
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149708,
+            16877,
+            4096,
+            1791311205625016484,
+            1791311205625016484
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149708,
+            16877,
+            4096,
+            1791311205625016484,
+            1791311205625016484
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143991,
+            16877,
+            4096,
+            1791311196284844918,
+            1791311196284844918
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible",
+          "stat": [
+            27,
+            143991,
+            16877,
+            4096,
+            1791311196284844918,
+            1791311196284844918
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            144730,
+            16877,
+            4096,
+            1771249886000000000,
+            1791310167133850985
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib/lean",
+          "stat": [
+            27,
+            144730,
+            16877,
+            4096,
+            1771249886000000000,
+            1791310167133850985
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143753,
+            16877,
+            4096,
+            1791310116694696308,
+            1791310116694696308
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets",
+          "stat": [
+            27,
+            143753,
+            16877,
+            4096,
+            1791310116694696308,
+            1791310116694696308
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            660657,
+            16877,
+            4096,
+            1791320001768314711,
+            1791320001768314711
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean",
+          "stat": [
+            27,
+            660657,
+            16877,
+            4096,
+            1791320001768314711,
+            1791320001768314711
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            660653,
+            16877,
+            4096,
+            1791320001827218960,
+            1791320001827218960
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian",
+          "stat": [
+            27,
+            660653,
+            16877,
+            4096,
+            1791320001827218960,
+            1791320001827218960
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1837729,
+            16877,
+            4096,
+            1791304653685375535,
+            1791304653685375535
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source",
+          "stat": [
+            27,
+            1837729,
+            16877,
+            4096,
+            1791304653685375535,
+            1791304653685375535
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659277,
+            16877,
+            4096,
+            1791318548541414988,
+            1791318548541414988
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/affine-complex-points-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659277,
+            16877,
+            4096,
+            1791318548541414988,
+            1791318548541414988
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659297,
+            16877,
+            4096,
+            1791318548677523301,
+            1791318548677523301
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/archimedean-literal-chart-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659297,
+            16877,
+            4096,
+            1791318548677523301,
+            1791318548677523301
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659318,
+            16877,
+            4096,
+            1791318548753171895,
+            1791318548753171895
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/complex-chart-base-change-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659318,
+            16877,
+            4096,
+            1791318548753171895,
+            1791318548753171895
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659389,
+            16877,
+            4096,
+            1791318549101043996,
+            1791318549101043996
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/global-complex-point-cover-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659389,
+            16877,
+            4096,
+            1791318549101043996,
+            1791318549101043996
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659408,
+            16877,
+            4096,
+            1791318549146184715,
+            1791318549146184715
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/original-curve-section-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659408,
+            16877,
+            4096,
+            1791318549146184715,
+            1791318549146184715
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659428,
+            16877,
+            4096,
+            1791318549252464860,
+            1791318549252464860
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/principal-open-transitions-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659428,
+            16877,
+            4096,
+            1791318549252464860,
+            1791318549252464860
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659446,
+            16877,
+            4096,
+            1791318549288385459,
+            1791318549288385459
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/projective-coordinate-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659446,
+            16877,
+            4096,
+            1791318549288385459,
+            1791318549288385459
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659464,
+            16877,
+            4096,
+            1791318549318096271,
+            1791318549318096271
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/projective-section-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659464,
+            16877,
+            4096,
+            1791318549318096271,
+            1791318549318096271
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659483,
+            16877,
+            4096,
+            1791318549397297264,
+            1791318549397297264
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/smooth-affine-local-charts-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659483,
+            16877,
+            4096,
+            1791318549397297264,
+            1791318549397297264
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1835012,
+            16877,
+            4096,
+            1791306614552299744,
+            1791306614552299744
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633",
+          "stat": [
+            27,
+            1835012,
+            16877,
+            4096,
+            1791306614552299744,
+            1791306614552299744
+          ]
+        }
+      ],
+      "file_table_sha256": "1f57290b09d7bfe04407e3cff988842a7ff279757696b7a2db1eb5d0de4f8a31",
+      "fresh_boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "fresh_controls": {
+        "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+        "control_file": {
+          "identity": [
+            27,
+            1837280,
+            33188,
+            1375,
+            1791304532126316073,
+            1791304532126316073
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/CONTROL_IDENTITIES.json",
+          "sha256": "e0e56c3943d8fb0b35aa533a3ea3ff89fd46c080412ff2245fe6ada64160cd1e"
+        },
+        "retained_locks": [
+          {
+            "device": 27,
+            "inode": 1837276,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-successor.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837277,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-admission.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837278,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837279,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-2.lock"
+          }
+        ]
+      },
+      "fresh_producer_tuples": {
+        "generic_source": {
+          "artifacts": [
+            {
+              "identity": [
+                27,
+                659605,
+                33188,
+                30309,
+                1791322742233805738,
+                1791322742233805738
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ilean",
+              "sha256": "7bf200e5ccbbb3744849558452dd10100426790e6f3118add1c6f790061fca98"
+            },
+            {
+              "identity": [
+                27,
+                659593,
+                33188,
+                4792,
+                1791322742160475021,
+                1791322742160475021
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ir",
+              "sha256": "ad8654ea4cb90419a17c39d127a676f99c719f7dc2177a17e991e19a341325d9"
+            },
+            {
+              "identity": [
+                27,
+                661129,
+                33188,
+                142760,
+                1791322742150611244,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+              "sha256": "282acbe849db3aca01cd530085fc9fc5fa9502084f00ddcea8d59e811051cd9d"
+            },
+            {
+              "identity": [
+                27,
+                659525,
+                33188,
+                98728,
+                1791322742159605299,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.private",
+              "sha256": "ca2d1cbdc15b02496770c779c0c9f9ac80a083eeaea85db9f903d5ff9d692f48"
+            },
+            {
+              "identity": [
+                27,
+                659516,
+                33188,
+                12920,
+                1791322742157444440,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.server",
+              "sha256": "3a2c14500ffe0eff045fc3b07ac91255e7be7d0ad6dc6270627ce6007e8ae374"
+            }
+          ],
+          "first_root_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+          "first_source_candidate": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/AffineGeneratorPoint.lean",
+          "receipt": {
+            "identity": [
+              27,
+              659671,
+              33152,
+              144276,
+              1791322772076286444,
+              1791322772076286444
+            ],
+            "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/records/20261006T213827.031539Z-da9994d4a4b14bc585cdf8c3f046d257-generic_source.json",
+            "sha256": "c6c85df0d0c1d35c6a37a70be4644e3c89c6179c6c1a8d97f9c1dd3db046c35c"
+          },
+          "source": {
+            "active": {
+              "identity": [
+                27,
+                655575,
+                33188,
+                10701,
+                1791321162242899731,
+                1791321162242899731
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/AffineGeneratorPoint.lean",
+              "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982"
+            },
+            "named_queries": [],
+            "rescued": {
+              "identity": [
+                27,
+                1837730,
+                33188,
+                10701,
+                1791304653685375535,
+                1791304653685375535
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPoint.lean",
+              "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982"
+            }
+          }
+        }
+      },
+      "graph_sha256": "2d53353a5b83d27e0d76718b6687388303d35a3c717648bcebec850823ea6091",
+      "historical_metadata_origin": {
+        "historical_members": {
+          "recovery/phase3/import-inputs/FILE_INPUTS.json": {
+            "bytes": 13823175,
+            "sha256": "553bd36acefc7c438867c7f32bf0bdd495227bd1ac6ae416fd7875da324f3fd7"
+          },
+          "recovery/phase3/import-inputs/IMPORT_INPUTS.json": {
+            "bytes": 1371969,
+            "sha256": "b0a9728ade6ba72cf51b8c34ed34ef6a9cda5343970bfd6105056728a46400b1"
+          },
+          "recovery/phase3/import-inputs/MODULE_INPUT_GRAPH.json": {
+            "bytes": 6354670,
+            "sha256": "f0e48ac038ab1c8bc6ead8f31a1c40408b74061ed5ec426625e84a3a105e48ea"
+          }
+        },
+        "historical_recovery_root": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery",
+        "old_acceptance_is_historical_only": true,
+        "runtime_search_paths_modified": false
+      },
+      "input_tuple_sha256": "c762978b98966df5ea234d96dd03e6425e56f06b15f972781916d6ec832cbe02",
+      "manifest_view_sha256": "6bc65a5d14b91f2b8f873537e11b69d220350e658ff1adc1a631fabacc8fb9cf",
+      "mode": "read-only in-process exact input and first-root resolution verification",
+      "observed_identity_sha256": "f928ad4780d4f32f34eec9d0b7403765bb4b3e6a1ce37a8026e21544952c1533",
+      "passed": true,
+      "recursive_module_count": 3701,
+      "source_pre_post": {
+        "active": {
+          "identity": [
+            27,
+            655654,
+            33188,
+            4899,
+            1791321162243405013,
+            1791321162243405013
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+          "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789"
+        },
+        "named_queries": [
+          "ArithCoh.Archimedean.coordinateEvaluation",
+          "ArithCoh.Archimedean.coordinateEvaluation_apply",
+          "ArithCoh.Archimedean.generator_aeval_surjective",
+          "ArithCoh.Archimedean.generatorKernelZeroSet",
+          "ArithCoh.Archimedean.GeneratorKernelZeroLocus",
+          "ArithCoh.Archimedean.eval_coordinateEvaluation",
+          "ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet",
+          "ArithCoh.Archimedean.generatorToZeroLocus",
+          "ArithCoh.Archimedean.generatorToZeroLocus_apply",
+          "ArithCoh.Archimedean.generatorKernelZeroLocus_ker",
+          "ArithCoh.Archimedean.descendAlgebraMap",
+          "ArithCoh.Archimedean.descendAlgebraMap_apply",
+          "ArithCoh.Archimedean.generatorFromZeroLocus",
+          "ArithCoh.Archimedean.generatorFromZeroLocus_aeval",
+          "ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus",
+          "ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus",
+          "ArithCoh.Archimedean.continuous_coordinateEvaluation",
+          "ArithCoh.Archimedean.continuous_generatorToZeroLocus",
+          "ArithCoh.Archimedean.continuous_generatorFromZeroLocus",
+          "ArithCoh.Archimedean.generatorPointHomeomorph",
+          "ArithCoh.Archimedean.generatorPointHomeomorph_apply",
+          "ArithCoh.Archimedean.generatorKernelZeroSet_isClosed",
+          "ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding",
+          "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact",
+          "ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact",
+          "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff",
+          "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval",
+          "Algebra.adjoin_range_eq_range_aeval",
+          "AlgHom.range_eq_top",
+          "AlgHom.liftOfSurjective",
+          "AlgHom.liftOfSurjective_apply",
+          "MvPolynomial.comp_aeval_apply",
+          "MvPolynomial.continuous_eval",
+          "isClosed_biInter",
+          "isClosed_eq",
+          "Homeomorph.isClosedEmbedding",
+          "IsClosed.isClosedEmbedding_subtypeVal",
+          "isCompact_pi_infinite",
+          "isCompact_closedBall",
+          "Topology.IsClosedEmbedding.isCompact_preimage"
+        ],
+        "rescued": {
+          "identity": [
+            27,
+            1837731,
+            33188,
+            4899,
+            1791304653685495847,
+            1791304653685495847
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+          "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789"
+        }
+      },
+      "unique_byte_streams_hashed": 33188,
+      "verified_file_count": 33188,
+      "verifier_source": {
+        "identity": [
+          27,
+          1837130,
+          33188,
+          6029,
+          1791305347499752215,
+          1791305347499752215
+        ],
+        "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+        "sha256": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869"
+      }
+    },
+    {
+      "admission_or_compiler_authorization": false,
+      "available_artifact_count": 29461,
+      "bytes_hashed": 3193162119,
+      "check": "generic_imports",
+      "directory_metadata": [
+        {
+          "lstat": [
+            27,
+            1837641,
+            16877,
+            4096,
+            1791304653603998864,
+            1791304653603998864
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery",
+          "stat": [
+            27,
+            1837641,
+            16877,
+            4096,
+            1791304653603998864,
+            1791304653603998864
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            655679,
+            16877,
+            4096,
+            1791320001162126497,
+            1791320001162126497
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/build/lib/lean",
+          "stat": [
+            27,
+            655679,
+            16877,
+            4096,
+            1791320001162126497,
+            1791320001162126497
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            133631,
+            16877,
+            4096,
+            1791320001271916157,
+            1791320001271916157
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003",
+          "stat": [
+            27,
+            133631,
+            16877,
+            4096,
+            1791320001271916157,
+            1791320001271916157
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1835389,
+            16877,
+            4096,
+            1791323259600167955,
+            1791323259600167955
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9",
+          "stat": [
+            27,
+            1835389,
+            16877,
+            4096,
+            1791323259600167955,
+            1791323259600167955
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1848058,
+            16877,
+            4096,
+            1791306670513272022,
+            1791306670513272022
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/lib/lean",
+          "stat": [
+            27,
+            1848058,
+            16877,
+            4096,
+            1791306670513272022,
+            1791306670513272022
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            131129,
+            16877,
+            4096,
+            1791306671285540297,
+            1791306671285540297
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean",
+          "stat": [
+            27,
+            131129,
+            16877,
+            4096,
+            1791306671285540297,
+            1791306671285540297
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            132273,
+            16877,
+            4096,
+            1791306671056072682,
+            1791306671056072682
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/src/lean/lake",
+          "stat": [
+            27,
+            132273,
+            16877,
+            4096,
+            1791306671056072682,
+            1791306671056072682
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            160643,
+            16877,
+            4096,
+            1791311207045042567,
+            1791311207045042567
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+          "stat": [
+            27,
+            160643,
+            16877,
+            4096,
+            1791311207045042567,
+            1791311207045042567
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143957,
+            16877,
+            4096,
+            1791311200284918411,
+            1791311200284918411
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/LeanSearchClient",
+          "stat": [
+            27,
+            143957,
+            16877,
+            4096,
+            1791311200284918411,
+            1791311200284918411
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149471,
+            16877,
+            4096,
+            1791311206229027577,
+            1791311206229027577
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149471,
+            16877,
+            4096,
+            1791311206229027577,
+            1791311206229027577
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143380,
+            16877,
+            4096,
+            1791311196224843815,
+            1791311196224843815
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/Qq",
+          "stat": [
+            27,
+            143380,
+            16877,
+            4096,
+            1791311196224843815,
+            1791311196224843815
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            147735,
+            16877,
+            4096,
+            1791311207801056455,
+            1791311207801056455
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop/.lake/build/lib/lean",
+          "stat": [
+            27,
+            147735,
+            16877,
+            4096,
+            1791311207801056455,
+            1791311207801056455
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143452,
+            16877,
+            4096,
+            1791311195700834193,
+            1791311195700834193
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/aesop",
+          "stat": [
+            27,
+            143452,
+            16877,
+            4096,
+            1791311195700834193,
+            1791311195700834193
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            148423,
+            16877,
+            4096,
+            1791316675474667700,
+            1791316675474667700
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries/.lake/build/lib/lean",
+          "stat": [
+            27,
+            148423,
+            16877,
+            4096,
+            1791316675474667700,
+            1791316675474667700
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143020,
+            16877,
+            4096,
+            1791311195904837939,
+            1791311195904837939
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/batteries",
+          "stat": [
+            27,
+            143020,
+            16877,
+            4096,
+            1791311195904837939,
+            1791311195904837939
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149449,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149449,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143870,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/importGraph",
+          "stat": [
+            27,
+            143870,
+            16877,
+            4096,
+            1791311196220843742,
+            1791311196220843742
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            147564,
+            16877,
+            4096,
+            1791316673734635716,
+            1791316673734635716
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib/.lake/build/lib/lean",
+          "stat": [
+            27,
+            147564,
+            16877,
+            4096,
+            1791316673734635716,
+            1791316673734635716
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            133634,
+            16877,
+            4096,
+            1791309542010409949,
+            1791309542010409949
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/mathlib",
+          "stat": [
+            27,
+            133634,
+            16877,
+            4096,
+            1791309542010409949,
+            1791309542010409949
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            149708,
+            16877,
+            4096,
+            1791311205625016484,
+            1791311205625016484
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible/.lake/build/lib/lean",
+          "stat": [
+            27,
+            149708,
+            16877,
+            4096,
+            1791311205625016484,
+            1791311205625016484
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143991,
+            16877,
+            4096,
+            1791311196284844918,
+            1791311196284844918
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/plausible",
+          "stat": [
+            27,
+            143991,
+            16877,
+            4096,
+            1791311196284844918,
+            1791311196284844918
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            144730,
+            16877,
+            4096,
+            1771249886000000000,
+            1791310167133850985
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets/.lake/build/lib/lean",
+          "stat": [
+            27,
+            144730,
+            16877,
+            4096,
+            1771249886000000000,
+            1791310167133850985
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            143753,
+            16877,
+            4096,
+            1791310116694696308,
+            1791310116694696308
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/vasiu-dev/.lake/packages/proofwidgets",
+          "stat": [
+            27,
+            143753,
+            16877,
+            4096,
+            1791310116694696308,
+            1791310116694696308
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            660657,
+            16877,
+            4096,
+            1791320001768314711,
+            1791320001768314711
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean",
+          "stat": [
+            27,
+            660657,
+            16877,
+            4096,
+            1791320001768314711,
+            1791320001768314711
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            660653,
+            16877,
+            4096,
+            1791320001827218960,
+            1791320001827218960
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian",
+          "stat": [
+            27,
+            660653,
+            16877,
+            4096,
+            1791320001827218960,
+            1791320001827218960
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1837729,
+            16877,
+            4096,
+            1791304653685375535,
+            1791304653685375535
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source",
+          "stat": [
+            27,
+            1837729,
+            16877,
+            4096,
+            1791304653685375535,
+            1791304653685375535
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659277,
+            16877,
+            4096,
+            1791318548541414988,
+            1791318548541414988
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/affine-complex-points-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659277,
+            16877,
+            4096,
+            1791318548541414988,
+            1791318548541414988
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659297,
+            16877,
+            4096,
+            1791318548677523301,
+            1791318548677523301
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/archimedean-literal-chart-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659297,
+            16877,
+            4096,
+            1791318548677523301,
+            1791318548677523301
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659318,
+            16877,
+            4096,
+            1791318548753171895,
+            1791318548753171895
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/complex-chart-base-change-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659318,
+            16877,
+            4096,
+            1791318548753171895,
+            1791318548753171895
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659389,
+            16877,
+            4096,
+            1791318549101043996,
+            1791318549101043996
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/global-complex-point-cover-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659389,
+            16877,
+            4096,
+            1791318549101043996,
+            1791318549101043996
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659408,
+            16877,
+            4096,
+            1791318549146184715,
+            1791318549146184715
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/original-curve-section-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659408,
+            16877,
+            4096,
+            1791318549146184715,
+            1791318549146184715
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659428,
+            16877,
+            4096,
+            1791318549252464860,
+            1791318549252464860
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/principal-open-transitions-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659428,
+            16877,
+            4096,
+            1791318549252464860,
+            1791318549252464860
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659446,
+            16877,
+            4096,
+            1791318549288385459,
+            1791318549288385459
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/projective-coordinate-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659446,
+            16877,
+            4096,
+            1791318549288385459,
+            1791318549288385459
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659464,
+            16877,
+            4096,
+            1791318549318096271,
+            1791318549318096271
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/projective-section-generation-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659464,
+            16877,
+            4096,
+            1791318549318096271,
+            1791318549318096271
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            659483,
+            16877,
+            4096,
+            1791318549397297264,
+            1791318549397297264
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/proof-evidence/successors/smooth-affine-local-charts-2026-10-06/checkpoint",
+          "stat": [
+            27,
+            659483,
+            16877,
+            4096,
+            1791318549397297264,
+            1791318549397297264
+          ]
+        },
+        {
+          "lstat": [
+            27,
+            1835012,
+            16877,
+            4096,
+            1791306614552299744,
+            1791306614552299744
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633",
+          "stat": [
+            27,
+            1835012,
+            16877,
+            4096,
+            1791306614552299744,
+            1791306614552299744
+          ]
+        }
+      ],
+      "file_table_sha256": "1f57290b09d7bfe04407e3cff988842a7ff279757696b7a2db1eb5d0de4f8a31",
+      "fresh_boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "fresh_controls": {
+        "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+        "control_file": {
+          "identity": [
+            27,
+            1837280,
+            33188,
+            1375,
+            1791304532126316073,
+            1791304532126316073
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/CONTROL_IDENTITIES.json",
+          "sha256": "e0e56c3943d8fb0b35aa533a3ea3ff89fd46c080412ff2245fe6ada64160cd1e"
+        },
+        "retained_locks": [
+          {
+            "device": 27,
+            "inode": 1837276,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-successor.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837277,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-admission.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837278,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler.lock"
+          },
+          {
+            "device": 27,
+            "inode": 1837279,
+            "mode": "0o100600",
+            "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-2.lock"
+          }
+        ]
+      },
+      "fresh_producer_tuples": {
+        "generic_source": {
+          "artifacts": [
+            {
+              "identity": [
+                27,
+                659605,
+                33188,
+                30309,
+                1791322742233805738,
+                1791322742233805738
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ilean",
+              "sha256": "7bf200e5ccbbb3744849558452dd10100426790e6f3118add1c6f790061fca98"
+            },
+            {
+              "identity": [
+                27,
+                659593,
+                33188,
+                4792,
+                1791322742160475021,
+                1791322742160475021
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.ir",
+              "sha256": "ad8654ea4cb90419a17c39d127a676f99c719f7dc2177a17e991e19a341325d9"
+            },
+            {
+              "identity": [
+                27,
+                661129,
+                33188,
+                142760,
+                1791322742150611244,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+              "sha256": "282acbe849db3aca01cd530085fc9fc5fa9502084f00ddcea8d59e811051cd9d"
+            },
+            {
+              "identity": [
+                27,
+                659525,
+                33188,
+                98728,
+                1791322742159605299,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.private",
+              "sha256": "ca2d1cbdc15b02496770c779c0c9f9ac80a083eeaea85db9f903d5ff9d692f48"
+            },
+            {
+              "identity": [
+                27,
+                659516,
+                33188,
+                12920,
+                1791322742157444440,
+                1791322742159605299
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean.server",
+              "sha256": "3a2c14500ffe0eff045fc3b07ac91255e7be7d0ad6dc6270627ce6007e8ae374"
+            }
+          ],
+          "first_root_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/AffineGeneratorPoint.olean",
+          "first_source_candidate": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/AffineGeneratorPoint.lean",
+          "receipt": {
+            "identity": [
+              27,
+              659671,
+              33152,
+              144276,
+              1791322772076286444,
+              1791322772076286444
+            ],
+            "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/records/20261006T213827.031539Z-da9994d4a4b14bc585cdf8c3f046d257-generic_source.json",
+            "sha256": "c6c85df0d0c1d35c6a37a70be4644e3c89c6179c6c1a8d97f9c1dd3db046c35c"
+          },
+          "source": {
+            "active": {
+              "identity": [
+                27,
+                655575,
+                33188,
+                10701,
+                1791321162242899731,
+                1791321162242899731
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/AffineGeneratorPoint.lean",
+              "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982"
+            },
+            "named_queries": [],
+            "rescued": {
+              "identity": [
+                27,
+                1837730,
+                33188,
+                10701,
+                1791304653685375535,
+                1791304653685375535
+              ],
+              "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPoint.lean",
+              "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982"
+            }
+          }
+        }
+      },
+      "graph_sha256": "2d53353a5b83d27e0d76718b6687388303d35a3c717648bcebec850823ea6091",
+      "historical_metadata_origin": {
+        "historical_members": {
+          "recovery/phase3/import-inputs/FILE_INPUTS.json": {
+            "bytes": 13823175,
+            "sha256": "553bd36acefc7c438867c7f32bf0bdd495227bd1ac6ae416fd7875da324f3fd7"
+          },
+          "recovery/phase3/import-inputs/IMPORT_INPUTS.json": {
+            "bytes": 1371969,
+            "sha256": "b0a9728ade6ba72cf51b8c34ed34ef6a9cda5343970bfd6105056728a46400b1"
+          },
+          "recovery/phase3/import-inputs/MODULE_INPUT_GRAPH.json": {
+            "bytes": 6354670,
+            "sha256": "f0e48ac038ab1c8bc6ead8f31a1c40408b74061ed5ec426625e84a3a105e48ea"
+          }
+        },
+        "historical_recovery_root": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery",
+        "old_acceptance_is_historical_only": true,
+        "runtime_search_paths_modified": false
+      },
+      "input_tuple_sha256": "c762978b98966df5ea234d96dd03e6425e56f06b15f972781916d6ec832cbe02",
+      "manifest_view_sha256": "6bc65a5d14b91f2b8f873537e11b69d220350e658ff1adc1a631fabacc8fb9cf",
+      "mode": "read-only in-process exact input and first-root resolution verification",
+      "observed_identity_sha256": "f928ad4780d4f32f34eec9d0b7403765bb4b3e6a1ce37a8026e21544952c1533",
+      "passed": true,
+      "recursive_module_count": 3701,
+      "source_pre_post": {
+        "active": {
+          "identity": [
+            27,
+            655654,
+            33188,
+            4899,
+            1791321162243405013,
+            1791321162243405013
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+          "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789"
+        },
+        "named_queries": [
+          "ArithCoh.Archimedean.coordinateEvaluation",
+          "ArithCoh.Archimedean.coordinateEvaluation_apply",
+          "ArithCoh.Archimedean.generator_aeval_surjective",
+          "ArithCoh.Archimedean.generatorKernelZeroSet",
+          "ArithCoh.Archimedean.GeneratorKernelZeroLocus",
+          "ArithCoh.Archimedean.eval_coordinateEvaluation",
+          "ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet",
+          "ArithCoh.Archimedean.generatorToZeroLocus",
+          "ArithCoh.Archimedean.generatorToZeroLocus_apply",
+          "ArithCoh.Archimedean.generatorKernelZeroLocus_ker",
+          "ArithCoh.Archimedean.descendAlgebraMap",
+          "ArithCoh.Archimedean.descendAlgebraMap_apply",
+          "ArithCoh.Archimedean.generatorFromZeroLocus",
+          "ArithCoh.Archimedean.generatorFromZeroLocus_aeval",
+          "ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus",
+          "ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus",
+          "ArithCoh.Archimedean.continuous_coordinateEvaluation",
+          "ArithCoh.Archimedean.continuous_generatorToZeroLocus",
+          "ArithCoh.Archimedean.continuous_generatorFromZeroLocus",
+          "ArithCoh.Archimedean.generatorPointHomeomorph",
+          "ArithCoh.Archimedean.generatorPointHomeomorph_apply",
+          "ArithCoh.Archimedean.generatorKernelZeroSet_isClosed",
+          "ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding",
+          "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact",
+          "ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact",
+          "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff",
+          "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval",
+          "Algebra.adjoin_range_eq_range_aeval",
+          "AlgHom.range_eq_top",
+          "AlgHom.liftOfSurjective",
+          "AlgHom.liftOfSurjective_apply",
+          "MvPolynomial.comp_aeval_apply",
+          "MvPolynomial.continuous_eval",
+          "isClosed_biInter",
+          "isClosed_eq",
+          "Homeomorph.isClosedEmbedding",
+          "IsClosed.isClosedEmbedding_subtypeVal",
+          "isCompact_pi_infinite",
+          "isCompact_closedBall",
+          "Topology.IsClosedEmbedding.isCompact_preimage"
+        ],
+        "rescued": {
+          "identity": [
+            27,
+            1837731,
+            33188,
+            4899,
+            1791304653685495847,
+            1791304653685495847
+          ],
+          "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+          "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789"
+        }
+      },
+      "unique_byte_streams_hashed": 33188,
+      "verified_file_count": 33188,
+      "verifier_source": {
+        "identity": [
+          27,
+          1837130,
+          33188,
+          6029,
+          1791305347499752215,
+          1791305347499752215
+        ],
+        "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+        "sha256": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869"
+      }
+    }
+  ],
+  "final_file_observations": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": {
+      "device": 27,
+      "inode": 9223372036854858557,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "size": 30894944
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json": {
+      "device": 27,
+      "inode": 655376,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "sha256": "266cbdb2bb481eb3493248de0341ce9d94429ae01c33861f9c6af205f4b11f52",
+      "size": 1986
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json": {
+      "device": 27,
+      "inode": 655383,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "sha256": "27235797eec6e7d54a7864ed2b8cf615d5e7258c4696276e000e8f3546b8e432",
+      "size": 278448
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 1837731,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py": {
+      "device": 27,
+      "inode": 1837193,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "sha256": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+      "size": 43562
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_probe.py": {
+      "device": 27,
+      "inode": 1837219,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_probe.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_probe.py",
+      "sha256": "c3d735fc6496d83d2544749c8f612a7961af362f03641f584d295d82c1045d72",
+      "size": 1655
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json": {
+      "device": 27,
+      "inode": 1843585,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "sha256": "5c0f20d98807b7e030f7f22e9769508f7f215fa5f9b13bd0e4a233d82158725a",
+      "size": 1003
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json": {
+      "device": 27,
+      "inode": 1843587,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "sha256": "8c34e20cc0812855e4f255f26b531a1965bd3c740138e3f4d860825b57256d74",
+      "size": 47636
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json": {
+      "device": 27,
+      "inode": 1837128,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "sha256": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d",
+      "size": 12436
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py": {
+      "device": 27,
+      "inode": 1837125,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "sha256": "d4d27fc130c5d55dfb9506759561c4fcb94ad2e4a01decbf814afb1530ce3ea2",
+      "size": 16692
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py": {
+      "device": 27,
+      "inode": 1843231,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "sha256": "6b6f7472aef42f8984ec8d6be7a734552f0fe241719a4508213ff429558cc627",
+      "size": 16750
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py": {
+      "device": 27,
+      "inode": 1843390,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "sha256": "4aa8c96b3cc434e945e5215439937deee8ecce4a4ef8f0cb1a1b87e613cbda84",
+      "size": 16865
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py": {
+      "device": 27,
+      "inode": 1837130,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "sha256": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869",
+      "size": 6029
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json": {
+      "device": 27,
+      "inode": 1843210,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "sha256": "f5b817c63c4cda607ebf6f299679dcc92b832933f475f514ba8467e0d10bbbdc",
+      "size": 130004
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py": {
+      "device": 27,
+      "inode": 265058,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "sha256": "37546701ca82d9c901a35405f876dd176f24bb74aeeab41f7dc62d45617c0961",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json": {
+      "device": 27,
+      "inode": 305987,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "sha256": "5a4b45aee9362b3ee0ae0535795ebb1258960f1e9aa2b97fd0f00d783ec3cd98",
+      "size": 1982
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json": {
+      "device": 27,
+      "inode": 305988,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "sha256": "6fcc6bc8520b863109456fc2cf5f61c0cd11c4c34176a674db89446353849725",
+      "size": 308260
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json": {
+      "device": 27,
+      "inode": 525493,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "sha256": "5c71f11d43b8497ddabdf4696327e7f2e46c1a41c3c0915625e11188462f0ade",
+      "size": 1469
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json": {
+      "device": 27,
+      "inode": 525491,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "sha256": "2cbcdf8657e9ded97047b5c4be16c375ead91a23b873c5496a1acc5d7c866b8c",
+      "size": 10729
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json": {
+      "device": 27,
+      "inode": 525469,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "sha256": "fe53af376a705b3a1f071af3a215b346a4dc7456d39f1294fc423ae6c1be6f6f",
+      "size": 367
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json": {
+      "device": 27,
+      "inode": 525772,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "sha256": "92b55ccc3482c1d0f417726e5ee2e8780070950378238d20bb96be5bb164c7e6",
+      "size": 73908
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json": {
+      "device": 27,
+      "inode": 525481,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "sha256": "a624802de5bbddf5917bb425a0809df2ab1f9c4741d05cb893ee50307e17d118",
+      "size": 914
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/SOURCE_HOLD.json": {
+      "device": 27,
+      "inode": 525615,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/SOURCE_HOLD.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/SOURCE_HOLD.json",
+      "sha256": "a02b091aaaaf965720d8ef9ac8a3ae5db751630207d8f68e4f876cb062ecd6ab",
+      "size": 178
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json": {
+      "device": 27,
+      "inode": 661530,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "sha256": "75e531b7f5725d17a4bfe1eca299cf093148eb697a58c58790f7a557a57c61ab",
+      "size": 63134
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py": {
+      "device": 27,
+      "inode": 525480,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "sha256": "9d49cddc7355707618fc17509ee3d27935682eb084f42559568b7f61838af46e",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_authorization.json": {
+      "device": 27,
+      "inode": 525494,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_authorization.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_authorization.json",
+      "sha256": "f10e31c1acb6c1e8b008e9140580093a7cc9aa2e526cbdf29fc0c23b6bfa275b",
+      "size": 2171
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_guard.py": {
+      "device": 27,
+      "inode": 525524,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_guard.py",
+      "sha256": "a5b75a3c9f1744267aef459fb0235f1156b324ab90dc216a7f2f4d1c0831ec7e",
+      "size": 20514
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_registry.json": {
+      "device": 27,
+      "inode": 525614,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_registry.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/source_registry.json",
+      "sha256": "32e27b41df6e30d7608038d577762ac237dcf64031d2f837090162fda1c54c7a",
+      "size": 61804
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py": {
+      "device": 27,
+      "inode": 525496,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "sha256": "50e6b3bd92ea04b3ee9f24379255f8735ba8615e3f84b04bca82fb3c948f7f80",
+      "size": 3173
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py": {
+      "device": 27,
+      "inode": 525500,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "sha256": "250d37b5c8f6a0895fa6b56c9bea7fa34d15db317cd7664f1e79fda6347547ee",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py": {
+      "device": 27,
+      "inode": 525509,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "sha256": "e4aff60e8a06c4819da523a4091930e3432c5cb1401242883c8b0460fd3cb967",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean": {
+      "device": 27,
+      "inode": 133523,
+      "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+      "size": 9024
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1835032,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "sha256": "e653275b3099be148313aa7d7231ec04d40fbfc67e59aa945898718cb6efc536",
+      "size": 12208373
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1837287,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "sha256": "b33c86c1f94209b8330f410a7d6745e039f242bc769351c0508f998ae857fad2",
+      "size": 42495
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json": {
+      "device": 27,
+      "inode": 1977848,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "size": 7922
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 655654,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json": {
+      "device": 27,
+      "inode": 660703,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "size": 3109
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml": {
+      "device": 27,
+      "inode": 660704,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "size": 234
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain": {
+      "device": 27,
+      "inode": 660705,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "size": 25
+    },
+    "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py": {
+      "device": 27,
+      "inode": 264882,
+      "path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "sha256": "0a14bbba5ebc535ed2ff823392810637c74b477b7bbc0e6eda69275377236ee9",
+      "size": 15660
+    }
+  },
+  "finished_at_utc": "2026-10-06T21:48:44.807473+00:00",
+  "guard_sha256": "a5b75a3c9f1744267aef459fb0235f1156b324ab90dc216a7f2f4d1c0831ec7e",
+  "immutable_source_baseline": {
+    "archive_member": "generic-source/AffineGeneratorPointAudit.lean",
+    "bytes": 4899,
+    "immutable_archive": {
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "sha256": "b33c86c1f94209b8330f410a7d6745e039f242bc769351c0508f998ae857fad2"
+    },
+    "new_copy_created_during_preparation": false,
+    "rescued_source": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+    "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+    "source_recheck_binding": {
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "sha256": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d"
+    }
+  },
+  "initial_direct_children": [],
+  "inputs_after": {
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json": {
+      "device": 27,
+      "inode": 655376,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "sha256": "266cbdb2bb481eb3493248de0341ce9d94429ae01c33861f9c6af205f4b11f52",
+      "size": 1986
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json": {
+      "device": 27,
+      "inode": 655383,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "sha256": "27235797eec6e7d54a7864ed2b8cf615d5e7258c4696276e000e8f3546b8e432",
+      "size": 278448
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 1837731,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py": {
+      "device": 27,
+      "inode": 1837193,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "sha256": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+      "size": 43562
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json": {
+      "device": 27,
+      "inode": 1843585,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "sha256": "5c0f20d98807b7e030f7f22e9769508f7f215fa5f9b13bd0e4a233d82158725a",
+      "size": 1003
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json": {
+      "device": 27,
+      "inode": 1843587,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "sha256": "8c34e20cc0812855e4f255f26b531a1965bd3c740138e3f4d860825b57256d74",
+      "size": 47636
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json": {
+      "device": 27,
+      "inode": 1837128,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "sha256": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d",
+      "size": 12436
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py": {
+      "device": 27,
+      "inode": 1837125,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "sha256": "d4d27fc130c5d55dfb9506759561c4fcb94ad2e4a01decbf814afb1530ce3ea2",
+      "size": 16692
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py": {
+      "device": 27,
+      "inode": 1843231,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "sha256": "6b6f7472aef42f8984ec8d6be7a734552f0fe241719a4508213ff429558cc627",
+      "size": 16750
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py": {
+      "device": 27,
+      "inode": 1843390,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "sha256": "4aa8c96b3cc434e945e5215439937deee8ecce4a4ef8f0cb1a1b87e613cbda84",
+      "size": 16865
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py": {
+      "device": 27,
+      "inode": 1837130,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "sha256": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869",
+      "size": 6029
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json": {
+      "device": 27,
+      "inode": 1843210,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "sha256": "f5b817c63c4cda607ebf6f299679dcc92b832933f475f514ba8467e0d10bbbdc",
+      "size": 130004
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py": {
+      "device": 27,
+      "inode": 265058,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "sha256": "37546701ca82d9c901a35405f876dd176f24bb74aeeab41f7dc62d45617c0961",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json": {
+      "device": 27,
+      "inode": 305987,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "sha256": "5a4b45aee9362b3ee0ae0535795ebb1258960f1e9aa2b97fd0f00d783ec3cd98",
+      "size": 1982
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json": {
+      "device": 27,
+      "inode": 305988,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "sha256": "6fcc6bc8520b863109456fc2cf5f61c0cd11c4c34176a674db89446353849725",
+      "size": 308260
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json": {
+      "device": 27,
+      "inode": 525493,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "sha256": "5c71f11d43b8497ddabdf4696327e7f2e46c1a41c3c0915625e11188462f0ade",
+      "size": 1469
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json": {
+      "device": 27,
+      "inode": 525491,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "sha256": "2cbcdf8657e9ded97047b5c4be16c375ead91a23b873c5496a1acc5d7c866b8c",
+      "size": 10729
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json": {
+      "device": 27,
+      "inode": 525469,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "sha256": "fe53af376a705b3a1f071af3a215b346a4dc7456d39f1294fc423ae6c1be6f6f",
+      "size": 367
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json": {
+      "device": 27,
+      "inode": 525772,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "sha256": "92b55ccc3482c1d0f417726e5ee2e8780070950378238d20bb96be5bb164c7e6",
+      "size": 73908
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json": {
+      "device": 27,
+      "inode": 525481,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "sha256": "a624802de5bbddf5917bb425a0809df2ab1f9c4741d05cb893ee50307e17d118",
+      "size": 914
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json": {
+      "device": 27,
+      "inode": 661530,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "sha256": "75e531b7f5725d17a4bfe1eca299cf093148eb697a58c58790f7a557a57c61ab",
+      "size": 63134
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py": {
+      "device": 27,
+      "inode": 525480,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "sha256": "9d49cddc7355707618fc17509ee3d27935682eb084f42559568b7f61838af46e",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py": {
+      "device": 27,
+      "inode": 525496,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "sha256": "50e6b3bd92ea04b3ee9f24379255f8735ba8615e3f84b04bca82fb3c948f7f80",
+      "size": 3173
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py": {
+      "device": 27,
+      "inode": 525500,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "sha256": "250d37b5c8f6a0895fa6b56c9bea7fa34d15db317cd7664f1e79fda6347547ee",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py": {
+      "device": 27,
+      "inode": 525509,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "sha256": "e4aff60e8a06c4819da523a4091930e3432c5cb1401242883c8b0460fd3cb967",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean": {
+      "device": 27,
+      "inode": 133523,
+      "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+      "size": 9024
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1835032,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "sha256": "e653275b3099be148313aa7d7231ec04d40fbfc67e59aa945898718cb6efc536",
+      "size": 12208373
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1837287,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "sha256": "b33c86c1f94209b8330f410a7d6745e039f242bc769351c0508f998ae857fad2",
+      "size": 42495
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json": {
+      "device": 27,
+      "inode": 1977848,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "size": 7922
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 655654,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json": {
+      "device": 27,
+      "inode": 660703,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "size": 3109
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml": {
+      "device": 27,
+      "inode": 660704,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "size": 234
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain": {
+      "device": 27,
+      "inode": 660705,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "size": 25
+    },
+    "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py": {
+      "device": 27,
+      "inode": 264882,
+      "path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "sha256": "0a14bbba5ebc535ed2ff823392810637c74b477b7bbc0e6eda69275377236ee9",
+      "size": 15660
+    }
+  },
+  "inputs_before": {
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json": {
+      "device": 27,
+      "inode": 655376,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/RECONCILIATION_COMPLETED.json",
+      "sha256": "266cbdb2bb481eb3493248de0341ce9d94429ae01c33861f9c6af205f4b11f52",
+      "size": 1986
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json": {
+      "device": 27,
+      "inode": 655383,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/canonical-reconciliation-preparation/records/20261006T210606.958114Z-e0574bf0248545609546875edf2530b8-restore_proof_data.json",
+      "sha256": "27235797eec6e7d54a7864ed2b8cf615d5e7258c4696276e000e8f3546b8e432",
+      "size": 278448
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 1837731,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/generic-source/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py": {
+      "device": 27,
+      "inode": 1837193,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase2/bootstrap_guard.py",
+      "sha256": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+      "size": 43562
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json": {
+      "device": 27,
+      "inode": 1843585,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/historical/recovery/phase3/import-inputs/FROZEN_V2_CURRENT.json",
+      "sha256": "5c0f20d98807b7e030f7f22e9769508f7f215fa5f9b13bd0e4a233d82158725a",
+      "size": 1003
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json": {
+      "device": 27,
+      "inode": 1843587,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/RELOCATED_METADATA_V3_VERIFIED.json",
+      "sha256": "8c34e20cc0812855e4f255f26b531a1965bd3c740138e3f4d860825b57256d74",
+      "size": 47636
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json": {
+      "device": 27,
+      "inode": 1837128,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/SOURCE_RECHECK_BINDING.json",
+      "sha256": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d",
+      "size": 12436
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py": {
+      "device": 27,
+      "inode": 1837125,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding.py",
+      "sha256": "d4d27fc130c5d55dfb9506759561c4fcb94ad2e4a01decbf814afb1530ce3ea2",
+      "size": 16692
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py": {
+      "device": 27,
+      "inode": 1843231,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v2.py",
+      "sha256": "6b6f7472aef42f8984ec8d6be7a734552f0fe241719a4508213ff429558cc627",
+      "size": 16750
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py": {
+      "device": 27,
+      "inode": 1843390,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/fresh_recheck_binding_v3.py",
+      "sha256": "4aa8c96b3cc434e945e5215439937deee8ecce4a4ef8f0cb1a1b87e613cbda84",
+      "size": 16865
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py": {
+      "device": 27,
+      "inode": 1837130,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/verify_import_inputs_reset2.py",
+      "sha256": "ca45d38a72a4a251b491ed359d6b66ab62781c70434246f0f980c9f9c1e85869",
+      "size": 6029
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json": {
+      "device": 27,
+      "inode": 1843210,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/phase1/CANONICAL_PROOF_RESTORE.json",
+      "sha256": "f5b817c63c4cda607ebf6f299679dcc92b832933f475f514ba8467e0d10bbbdc",
+      "size": 130004
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py": {
+      "device": 27,
+      "inode": 265058,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/proof-restore-preparation/shared_storage.py",
+      "sha256": "37546701ca82d9c901a35405f876dd176f24bb74aeeab41f7dc62d45617c0961",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json": {
+      "device": 27,
+      "inode": 305987,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/CACHE_UNPACK.json",
+      "sha256": "5a4b45aee9362b3ee0ae0535795ebb1258960f1e9aa2b97fd0f00d783ec3cd98",
+      "size": 1982
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json": {
+      "device": 27,
+      "inode": 305988,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/remaining-unpack-preparation/records/20261006T195727.739798Z-b4bedf1644714775baad4929cd284c68-unpack_cache.json",
+      "sha256": "6fcc6bc8520b863109456fc2cf5f61c0cd11c4c34176a674db89446353849725",
+      "size": 308260
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json": {
+      "device": 27,
+      "inode": 525493,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/ACTIVE_SOURCE_COPIES.json",
+      "sha256": "5c71f11d43b8497ddabdf4696327e7f2e46c1a41c3c0915625e11188462f0ade",
+      "size": 1469
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json": {
+      "device": 27,
+      "inode": 525491,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/CONSUMER_ALIASES_CREATED.json",
+      "sha256": "2cbcdf8657e9ded97047b5c4be16c375ead91a23b873c5496a1acc5d7c866b8c",
+      "size": 10729
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json": {
+      "device": 27,
+      "inode": 525469,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/EXACT_CHILD_SELECTOR_REPAIR.json",
+      "sha256": "fe53af376a705b3a1f071af3a215b346a4dc7456d39f1294fc423ae6c1be6f6f",
+      "size": 367
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json": {
+      "device": 27,
+      "inode": 525772,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/FIRST_ROOT_ALIAS_GATE.json",
+      "sha256": "92b55ccc3482c1d0f417726e5ee2e8780070950378238d20bb96be5bb164c7e6",
+      "size": 73908
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json": {
+      "device": 27,
+      "inode": 525481,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/PHASE_LOCAL_SCANNER_RELEASE.json",
+      "sha256": "a624802de5bbddf5917bb425a0809df2ab1f9c4741d05cb893ee50307e17d118",
+      "size": 914
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json": {
+      "device": 27,
+      "inode": 661530,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/alias-io-records/20261006T211012.218570Z-3f9b5edd2cf744629900c672022cb05f-restore_consumer_aliases.json",
+      "sha256": "75e531b7f5725d17a4bfe1eca299cf093148eb697a58c58790f7a557a57c61ab",
+      "size": 63134
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py": {
+      "device": 27,
+      "inode": 525480,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/phase_storage.py",
+      "sha256": "9d49cddc7355707618fc17509ee3d27935682eb084f42559568b7f61838af46e",
+      "size": 5832
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py": {
+      "device": 27,
+      "inode": 525496,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs.py",
+      "sha256": "50e6b3bd92ea04b3ee9f24379255f8735ba8615e3f84b04bca82fb3c948f7f80",
+      "size": 3173
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py": {
+      "device": 27,
+      "inode": 525500,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v2.py",
+      "sha256": "250d37b5c8f6a0895fa6b56c9bea7fa34d15db317cd7664f1e79fda6347547ee",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py": {
+      "device": 27,
+      "inode": 525509,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/verify_current_inputs_v3.py",
+      "sha256": "e4aff60e8a06c4819da523a4091930e3432c5cb1401242883c8b0460fd3cb967",
+      "size": 3176
+    },
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean": {
+      "device": 27,
+      "inode": 133523,
+      "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+      "sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+      "size": 9024
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1835032,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-qualified-recovery-increment-20261006.tar.gz",
+      "sha256": "e653275b3099be148313aa7d7231ec04d40fbfc67e59aa945898718cb6efc536",
+      "size": 12208373
+    },
+    "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz": {
+      "device": 27,
+      "inode": 1837287,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/shared-metadata-20261006T1633/bounded-coordinate-unpublished-source-recovery-20261006.tar.gz",
+      "sha256": "b33c86c1f94209b8330f410a7d6745e039f242bc769351c0508f998ae857fad2",
+      "size": 42495
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json": {
+      "device": 27,
+      "inode": 1977848,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/lean-compiler-env.json",
+      "sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "size": 7922
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean": {
+      "device": 27,
+      "inode": 655654,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "size": 4899
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json": {
+      "device": 27,
+      "inode": 660703,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "size": 3109
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml": {
+      "device": 27,
+      "inode": 660704,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "size": 234
+    },
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain": {
+      "device": 27,
+      "inode": 660705,
+      "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "size": 25
+    },
+    "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py": {
+      "device": 27,
+      "inode": 264882,
+      "path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/vasiu-project-restart-20261006T1712/proof-controls-v4/source_guard.py",
+      "sha256": "0a14bbba5ebc535ed2ff823392810637c74b477b7bbc0e6eda69275377236ee9",
+      "size": 15660
+    }
+  },
+  "kill_grace_seconds": 2.0,
+  "last_sample": {
+    "disk_free_bytes": 18708250624,
+    "elapsed_seconds": 11.572499634999986,
+    "mem_available_bytes": 9082396672,
+    "process_count": 1,
+    "process_rows_omitted": 0,
+    "processes": [
+      {
+        "comm": "lean",
+        "pgrp": 3,
+        "pid": 3,
+        "ppid": 2,
+        "rss_bytes": 0,
+        "session": 3,
+        "start_ticks": 2046517,
+        "state": "Z"
+      }
+    ],
+    "rss_bytes": 0
+  },
+  "leader_reaped": true,
+  "live_owned_members_remaining": [],
+  "live_reserve_bytes": 3489660928,
+  "locks_retained_through_terminal_scan": true,
+  "log_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/records/20261006T214739.669451Z-51abbc3eaf3f473fa95839d8b209ae9f-generic_audit.log",
+  "no_observed_helpers": true,
+  "observed_member_identities": [
+    {
+      "pgrp": 3,
+      "pid": 3,
+      "session": 3,
+      "start_ticks": 2046517
+    }
+  ],
+  "ordered_axiom_audit": {
+    "closures": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.coordinateEvaluation"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.coordinateEvaluation_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generator_aeval_surjective"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorKernelZeroSet"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.GeneratorKernelZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.eval_coordinateEvaluation"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorToZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorToZeroLocus_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorKernelZeroLocus_ker"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.descendAlgebraMap"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.descendAlgebraMap_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorFromZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorFromZeroLocus_aeval"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.continuous_coordinateEvaluation"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.continuous_generatorToZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.continuous_generatorFromZeroLocus"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorPointHomeomorph"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorPointHomeomorph_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.generatorKernelZeroSet_isClosed"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "Algebra.adjoin_range_eq_range_aeval"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "AlgHom.range_eq_top"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "AlgHom.liftOfSurjective"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "AlgHom.liftOfSurjective_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "MvPolynomial.comp_aeval_apply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "MvPolynomial.continuous_eval"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "isClosed_biInter"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "isClosed_eq"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "Homeomorph.isClosedEmbedding"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "IsClosed.isClosedEmbedding_subtypeVal"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "isCompact_pi_infinite"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "ProperSpace.isCompact_closedBall"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "Topology.IsClosedEmbedding.isCompact_preimage"
+      }
+    ],
+    "log_sha256": "1279c9a89fb67a9773d7b80267313d179835dc0ab7727018495c122e5eb30280",
+    "passed": true,
+    "requires_terminal_zero_exit_from_guard": true,
+    "single_export_alias_evidence": {
+      "identity": [
+        27,
+        142276,
+        33188,
+        6932,
+        1771255705000000000,
+        1791307276148437744
+      ],
+      "path": "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/.lake/packages/mathlib/Mathlib/Topology/MetricSpace/ProperSpace.lean",
+      "sha256": "980a84ba7154b224786ddf220fd36ccb0e964fff572ba4d2179fc9608b1f153c"
+    }
+  },
+  "original_guard_sha256": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+  "output_artifacts": {
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean": {
+      "device": 27,
+      "inode": 655454,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.ilean",
+      "sha256": "42e827cd49b6b3ab4d84c7b9caf0e8f65371c2864ba253a8a09613674cd45feb",
+      "size": 8557
+    },
+    "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean": {
+      "device": 27,
+      "inode": 655453,
+      "path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "resolved_path": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/import-recheck-preparation/artifacts/AffineGeneratorPointAudit.olean",
+      "sha256": "579513650867cd3aec76b61148a78a5a2b041f97d23989e64b113bc1613ee9e5",
+      "size": 38368
+    }
+  },
+  "owned_child": {
+    "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+    "pgrp": 3,
+    "pid": 3,
+    "session": 3,
+    "start_ticks": 2046517
+  },
+  "packing_hold_sha256": "a02b091aaaaf965720d8ef9ac8a3ae5db751630207d8f68e4f876cb062ecd6ab",
+  "peak_sampled_rss_bytes": 2637852672,
+  "phase": "reviewed_for_bootstrap",
+  "preexisting_compilers": [],
+  "preserve_before_next_stage": "Preserve this fresh receipt, exact source reference, log, outputs and authorization; independent readback is a coordinator gate before advancing.",
+  "profile": "fixed-four-source-ordinary-complete-metadata-v3",
+  "qualification_passed": false,
+  "qualification_probe": null,
+  "reason": null,
+  "receipt_samples_omitted": 0,
+  "registry_sha256": "32e27b41df6e30d7608038d577762ac237dcf64031d2f837090162fda1c54c7a",
+  "remaining_zombies": [],
+  "reset_id": "9a22f9d1-6285-42f8-92bc-3b68d0828a30",
+  "retained_locks": [
+    {
+      "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "device": 27,
+      "inode": 1837276,
+      "owner_pid": 2,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-successor.lock",
+      "reset_id": "9a22f9d1-6285-42f8-92bc-3b68d0828a30"
+    },
+    {
+      "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "device": 27,
+      "inode": 1837277,
+      "owner_pid": 2,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-admission.lock",
+      "reset_id": "9a22f9d1-6285-42f8-92bc-3b68d0828a30"
+    },
+    {
+      "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "device": 27,
+      "inode": 1837278,
+      "owner_pid": 2,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler.lock",
+      "reset_id": "9a22f9d1-6285-42f8-92bc-3b68d0828a30"
+    },
+    {
+      "boot_id": "a699fee4-2f9f-4179-8eae-ba3822479e0b",
+      "device": 27,
+      "inode": 1837279,
+      "owner_pid": 2,
+      "path": "/workspace/scratch/cbb599bc73b9/shared-controls-20261006T1630/compiler-2.lock",
+      "reset_id": "9a22f9d1-6285-42f8-92bc-3b68d0828a30"
+    }
+  ],
+  "retained_sample_summary": {
+    "note": "All original retained samples contribute to extrema and digest; only these representative samples are serialized.",
+    "original_retained_count": 9,
+    "retained_sample_maximum_rss_bytes": 2637852672,
+    "retained_sample_minimum_disk_free_bytes": 18708250624,
+    "retained_sample_minimum_mem_available_bytes": 8773066752,
+    "retained_samples_sha256": "d2218882a6e36e809f04569a82e17afb5a6bb1ac3825ab76208f9dc7304ff27e",
+    "selected_original_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "rss_limit_bytes": 4831838208,
+  "sample_count": 9,
+  "samples": [
+    {
+      "disk_free_bytes": 18708459520,
+      "elapsed_seconds": 0.0006306010000116657,
+      "mem_available_bytes": 9076092928,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 0,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "R"
+        }
+      ],
+      "rss_bytes": 0
+    },
+    {
+      "disk_free_bytes": 18708459520,
+      "elapsed_seconds": 1.3920029989967588,
+      "mem_available_bytes": 8833503232,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2355048448,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2355048448
+    },
+    {
+      "disk_free_bytes": 18708459520,
+      "elapsed_seconds": 2.8192227740000817,
+      "mem_available_bytes": 8773066752,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2633502720,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2633502720
+    },
+    {
+      "disk_free_bytes": 18708455424,
+      "elapsed_seconds": 4.361252107999462,
+      "mem_available_bytes": 8774463488,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2635886592,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2635886592
+    },
+    {
+      "disk_free_bytes": 18708316160,
+      "elapsed_seconds": 5.991097512000124,
+      "mem_available_bytes": 8782696448,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2637721600,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2637721600
+    },
+    {
+      "disk_free_bytes": 18708312064,
+      "elapsed_seconds": 7.432394465999096,
+      "mem_available_bytes": 8786288640,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2637721600,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2637721600
+    },
+    {
+      "disk_free_bytes": 18708307968,
+      "elapsed_seconds": 8.814120672999707,
+      "mem_available_bytes": 8791306240,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 2637852672,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "S"
+        }
+      ],
+      "rss_bytes": 2637852672
+    },
+    {
+      "disk_free_bytes": 18708250624,
+      "elapsed_seconds": 10.203706581996812,
+      "mem_available_bytes": 9073639424,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 0,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "Z"
+        }
+      ],
+      "rss_bytes": 0
+    },
+    {
+      "disk_free_bytes": 18708250624,
+      "elapsed_seconds": 11.572499634999986,
+      "mem_available_bytes": 9082396672,
+      "process_count": 1,
+      "process_rows_omitted": 0,
+      "processes": [
+        {
+          "comm": "lean",
+          "pgrp": 3,
+          "pid": 3,
+          "ppid": 2,
+          "rss_bytes": 0,
+          "session": 3,
+          "start_ticks": 2046517,
+          "state": "Z"
+        }
+      ],
+      "rss_bytes": 0
+    }
+  ],
+  "sampling_seconds": 0.05,
+  "schema": 1,
+  "sigchld_default_before_birth": true,
+  "signals": [],
+  "source_binding_sha256": "e7302aa7512b15749b45e313bac1c59701d162160a04784d3a12bd15a6dc9f21",
+  "source_recheck_binding_sha256": "db168bfddc3a36dcab9b6d761a5aa5eef5bb340ecb207af49f48a0b89b9bd63d",
+  "started_at_utc": "2026-10-06T21:47:39.669534+00:00",
+  "storage_observation": {
+    "compressed_bytes": 437448704,
+    "entries_scanned": 259064,
+    "expanded_bytes": 6598451200,
+    "infrastructure_compressed_bytes": 1055277056,
+    "infrastructure_expanded_bytes": 3366801614,
+    "metadata_bytes": 63483904,
+    "source_check_output_allocated_bytes": 1757184
+  },
+  "strict_owned_group_empty": true,
+  "subreaper": {
+    "enabled_before_birth": true,
+    "previous_value": 0
+  },
+  "success": true,
+  "supervision_core_unchanged_sha256": "692a63a030c4011746107f2d5c3f8e648c92a1544c88943ab59bce70e9315cbb",
+  "term_grace_seconds": 1.0,
+  "terminal": true,
+  "terminal_group_scan": [],
+  "verification_errors": [],
+  "wall_limit_seconds": 180.0
+}
