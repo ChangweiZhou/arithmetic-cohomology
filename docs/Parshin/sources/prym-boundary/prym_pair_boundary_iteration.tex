@@ -1,0 +1,633 @@
+% !TeX program = pdflatex
+% Standalone manuscript. Compile twice; no external bibliography is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A one-node test for the two-Prym detector},pdfauthor={Arithmetic cohomology project},pdfsubject={Stable cokernel, toric repair and a four-Prym packet on the single-collision locus}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A one-node test for the two-Prym detector}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\Jac}{\operatorname{Jac}}\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\length}{\operatorname{length}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}\newcommand{\MM}{\mathbb M}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A one-node test for the two-Prym detector}\\[5pt]
+\large An exact stable cokernel, an explicit toric repair,\\
+and a fixed four-Prym packet for every single branch collision}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding iteration constructed two unramified Prym surfaces whose joint
+multiplication map detects all six genus-three deformation directions near the
+smooth hyperelliptic locus. We now follow that same map through one branch
+collision. Over a complete discrete valuation ring with 2 invertible, let
+$t=a_2-a_3$ have positive order $m$, with every other branch difference a unit.
+The source has one nonseparating node of thickness $2m$. After identifying
+actual stable Prym and bicanonical lattices, the original pair has cokernel
+$R/(t)$, not a presentation-dependent unknown. Both of its Pryms have good
+reduction and the missing direction is the bicanonical node coefficient.
+A second specified pair has unit stable determinant at the same collision;
+its toric differential supplies that direction. The two pairs have disjoint
+seven-factor determinant supports. Consequently their four-Prym packet is
+surjective at every single-collision trait in the labelled hyperelliptic
+branch chart, without restricting the collision depth. These are local
+integral statements, not a global height or BMY inequality. We give the
+geometric argument with standard realization inputs, 39 exact computational
+check groups, and a precise next formalization interface.
+\end{abstract}
+
+\paragraph{Inspected checkpoint.}
+The published branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{b9031dab7bd9cade2049820b0bb47b9ff398bc91},
+``Formalize two-Prym detection and integral joint determinant.'' Its recorded
+full Lake build has 8788 successful jobs, 76 matching audit receipts and a
+passing supplementary scan of 762 source files \cite{Repo}.
+The branch read confirms publication; the report's historical
+\texttt{pushed:false} field predates the push. We inspected the report and
+source scope rather than rerunning Lake. That round explicitly did not
+identify its raw collision valuation with a stable-lattice index. The present
+paper addresses this specific missing comparison.
+
+\section{The local question and the two pairs}
+
+Let $R$ be a complete discrete valuation ring with fraction field $K$ of
+characteristic zero and perfect residue field $k$, and assume $2\in R^\times$.
+Write $v$ for its normalized valuation. Choose $a_1,\ldots,a_8\in R$,
+pairwise distinct over $K$, and consider the proper double-cover model
+\begin{equation}\label{eq:source}
+ \mathcal C:\quad y^2=\prod_{i=1}^8(x-a_i)
+\end{equation}
+over $\PP^1_R$. The degree-eight equation is monic, so its two points at
+infinity are distinct and smooth. We first impose exactly one collision:
+\begin{equation}\label{eq:collision}
+ t=a_2-a_3\ne0,\qquad m=v(t)>0,\qquad
+ a_i-a_j\in R^\times\quad\text{for }\{i,j\}\ne\{2,3\}.
+\end{equation}
+A finite unramified extension may be made to split the node and unit square
+roots; it does not change the orders below.
+
+For an even subset $S$ of the labels, put $f_S=\prod_{i\in S}(x-a_i)$ and
+let $P_S$ be the Prym of the generic unramified double cover
+\begin{equation}\label{eq:cover}
+ z_S^2=f_S,\qquad z_{S^c}^2=f_{S^c},\qquad y=z_Sz_{S^c}.
+\end{equation}
+The subset and its complement define the same two-torsion class. We use the
+actual stable Hodge lattice $\EE_S$ of this Prym, identified with generic
+anti-invariant cover differentials by pullback and norm. Section~\ref{sec:pryms}
+justifies the integral identifications; we do not assume that the torsion
+line on the smooth generic source extends as an invertible line on the
+nodal source.
+
+Set $\FF=H^0(\mathcal C,\omega_{\mathcal C/R}^{\otimes2})$.
+The generic joint multiplication map is
+\[
+ \MM_{I,J}:\Sym^2\EE_I\oplus\Sym^2\EE_J\longrightarrow\FF.
+\]
+Here and below an integral map means the extension of this generic map in
+the specified stable lattices. Its existence is proved by its matrix, not
+assumed for arbitrary degenerate Prym curves.
+
+The original pair and a second pair are
+\begin{align}
+ I_1&=\{1,2\},&J_1&=\{1,3,4,5\},&J_1^c&=\{2,6,7,8\},\label{eq:pair1}\\
+ I_2&=\{3,6\},&J_2&=\{2,3,4,5\},&J_2^c&=\{1,6,7,8\}.\label{eq:pair2}
+\end{align}
+Both are good mixed pairs on every smooth labelled branch configuration in
+the sense of the preceding round: the two labels in $I$ are separated by
+$J\mid J^c$.
+
+\begin{theorem}[Stable defect and its repair]\label{thm:main}
+Under \eqref{eq:collision}, the source is stable with one nonseparating node,
+\[
+ \delta_0(\mathcal C/R)=2m,\qquad\delta_1(\mathcal C/R)=0.
+\]
+The original joint multiplication map extends integrally, and
+\begin{equation}\label{eq:coker}
+ \boxed{\coker\MM_{I_1,J_1}\simeq R/(t),\qquad
+ \length_R\coker\MM_{I_1,J_1}=m=\tfrac12\delta_0(\mathcal C/R).}
+\end{equation}
+Its closed-fiber rank is five. Both $P_{I_1}$ and $P_{J_1}$ have good reduction.
+The second pair extends integrally as an isomorphism:
+\begin{equation}\label{eq:repair}
+ \boxed{\MM_{I_2,J_2}:\Sym^2\EE_{I_2}\oplus\Sym^2\EE_{J_2}
+                 \xrightarrow{\ \sim\ }\FF.}
+\end{equation}
+The toric ranks of its two Pryms are respectively zero and one.
+\end{theorem}
+
+This is a statement about integral multiplication into the stable
+bicanonical lattice. On the smooth generic fiber this is the Prym
+codifferential. We make no identification of the boundary extension with
+the ordinary cotangent bundle of a compactified moduli space, and do not
+infer boundary etaleness from \eqref{eq:repair}.
+
+\section{Source thickness and the genuine bicanonical lattice}\label{sec:source}
+
+\subsection{The ordered branch parameter is not the node parameter}
+Put $c=a_3$, so $a_2=c+t$, and
+$g(x)=\prod_{i\ne2,3}(x-a_i)$. Near the node $g$ is a unit. After an etale
+square-root extraction, set $w=y/\sqrt{g(x)}$ and $z=x-c-t/2$. Then
+\[
+ w^2=(x-c)(x-c-t)=z^2-t^2/4.
+\]
+With $U=w-z$ and $V=w+z$ this gives the exact local equation
+\begin{equation}\label{eq:node}
+ UV=-t^2/4.
+\end{equation}
+The thickness is therefore $2m$, not $m$. The closed normalization has
+equation $\bar y^2=\prod_{i\ne2,3}(x-\bar a_i)$ and genus two. It is connected,
+so the node is nonseparating. The curve has no other singularity, including
+at infinity. Its relative dualizing sheaf is ample, giving stability.
+The total space need not be regular; no regularity assumption is made here.
+
+\subsection{A basis which remains a basis at the node}
+The finite flat double cover $\pi:\mathcal C\to\PP^1_R$ has
+\[
+ \pi_*\OO_{\mathcal C}=\OO\oplus\OO(-4).
+\]
+It is Gorenstein, and double-cover adjunction gives
+\[
+ \omega_{\mathcal C/R}=\pi^*\OO(2),\qquad
+ \pi_*\omega_{\mathcal C/R}^{\otimes2}=\OO(4)\oplus\OO.
+\]
+Consequently, with $\Omega=(\dd x)^2/y^2$, the six sections
+\begin{equation}\label{eq:targetbasis}
+ \Omega,\ x\Omega,\ x^2\Omega,\ x^3\Omega,\ x^4\Omega,\ y\Omega
+\end{equation}
+are an $R$-basis of $\FF$, not merely a generic-fiber basis.
+This argument also proves freeness and base change directly from the
+pushforward. In particular there is no hidden power of $t$ in the target
+lattice when using these columns.
+
+There is an intrinsic description of the last missing coefficient. In
+relative differentials of \eqref{eq:node},
+\[
+ \frac{\dd x}{y}=-\frac1{\sqrt{g(x)}}\frac{\dd U}{U}.
+\]
+Thus $\Omega=g(x)^{-1}(\dd U/U)^2$. On the closed normalization,
+$h(x)\Omega$ has double-pole coefficient $h(c)/g(c)$ at the two preimages
+of the node, while $y\Omega$ has at most a simple pole. Evaluation of the
+polynomial part at $c$ is therefore the bicanonical node-coefficient
+functional, up to a unit.
+
+\section{Why the Prym bases have no unrecorded valuation}\label{sec:pryms}
+
+\subsection{The geometric input and its integral consequence}
+For the hyperelliptic cover \eqref{eq:cover}, the classical Prym description
+identifies $P_S$ with the product of the Jacobians of
+\[
+ D_S:\ z_S^2=f_S,\qquad D_{S^c}:\ z_{S^c}^2=f_{S^c}.
+\]
+The genera are $|S|/2-1$ and $|S^c|/2-1$. A $(2,6)$ partition therefore gives
+a genus-two Jacobian; a $(4,4)$ partition gives a product of two elliptic
+curves. This is Mumford's hyperelliptic Prym construction
+\cite[p.~346]{Mumford}; see also \cite[Sections 2.2 and 4]{LNR}.
+For our lattice argument, the weaker canonical isogeny of degree a power of
+two is already sufficient.
+
+We spell out the integral point. The pullbacks from $D_S$ and $D_{S^c}$
+are anti-invariant for the cover involution of $\widetilde C\to C$ and
+span its two-dimensional anti-invariant Hodge space. Pullback followed by
+norm on each factor is $[2]$; cross terms vanish by the independent sign
+characters. These give the standard product--Prym identification, with
+possible normalization factors only powers of two. Homomorphisms and their
+power-of-two quasi-inverses extend to Neron models. On their invariant
+cotangent lattices the composites are multiplication by a unit of $R$.
+They are consequently integral isomorphisms. Equivalently, one may use
+functorial stable dualizing lattices and the integral character projectors
+$\tfrac12(1\pm\iota)$. The needed model-independence and pullback/trace
+compatibility are standard integral-Hodge inputs; compare
+\cite[Theorem 5.11 and the introduction]{Cais}.
+
+Thus the actual factor differentials, transported by the generic
+pullback/norm identification, are stable Prym bases up to
+$\mathrm{GL}_2(R)$. A fixed convention-dependent power of two has no
+valuation here. This reasoning would not justify the same assertion at
+residue characteristic two.
+
+\subsection{Explicit bases, including nodal factors}
+For a monic double cover $D:z^2=f_{2d}(x)$ with at most one pair of roots
+colliding and the others separated, double-cover adjunction gives
+\[
+ \pi_*\omega_{D/R}=\OO(d-2)\oplus\OO(-2).
+\]
+Therefore the stable Jacobian Hodge basis is
+\[
+ \frac{\dd x}{z},\ \frac{x\dd x}{z},\ldots,
+ \frac{x^{d-2}\dd x}{z}.
+\]
+For an irreducible nodal factor these are relative dualizing differentials;
+one can have nonzero opposite residues on its normalization. The standard
+semistable Picard/Neron identification equates this lattice with invariant
+differentials of its Jacobian. Resolving the nodal total-space singularities
+does not change it. Genus-one factors can be marked by a smooth infinity
+section; their nodal Jacobians are treated in the same way. A degree-two
+factor has genus zero and contributes no Hodge space.
+
+Combining this with the preceding integral product comparison gives
+\begin{equation}\label{eq:prymbases}
+ \begin{array}{c|c}
+ |S|=2 & \EE_S=\langle\dd x/z_{S^c},\ x\dd x/z_{S^c}\rangle_R\\[2pt]
+ |S|=4 & \EE_S=\langle\dd x/z_{S^c},\ \dd x/z_S\rangle_R.
+ \end{array}
+\end{equation}
+These statements hold for each single-collision regime, not only when both
+factors have good reduction. They are the reason the polynomial matrices
+below can be interpreted in the actual stable lattices.
+
+Products descend from the generic cover as
+\begin{align}
+ |S|=2:&\quad f_S\Omega,\\[-3pt]
+      &\quad xf_S\Omega,\quad x^2f_S\Omega;\label{eq:type2}\\
+ |S|=4:&\quad f_S\Omega,\quad f_{S^c}\Omega,\quad y\Omega.\label{eq:type4}
+\end{align}
+Each expression belongs to the integral target \eqref{eq:targetbasis}.
+This constructs the extension of the multiplication map. We have not used
+an unproved locally free extension of $\omega\otimes\eta$ on the singular
+source to define it.
+
+\section{The original pair: an exact elementary modification}\label{sec:fixed}
+
+For \eqref{eq:pair1}, both colliding labels are separated in both partitions.
+The genus-two factor of $P_{I_1}$ has roots $a_3,\ldots,a_8$, all distinct
+in reduction. The two elliptic factors of $P_{J_1}$ also have distinct branch
+reductions. Both Pryms have good reduction; the bases \eqref{eq:prymbases}
+are regular bases on their smooth models.
+
+Write
+\[
+ a=a_1,\quad b=a_2,\quad c=a_3,\quad
+ q=(x-a)(x-b),\quad r_2=(x-a_4)(x-a_5),\quad
+ t_3=\prod_{j=6}^8(x-a_j).
+\]
+Then $F=(x-a)(x-c)r_2$ and $G=(x-b)t_3$ are the two quartic factors.
+In the stable target basis, the joint map has columns
+\begin{equation}\label{eq:columns1}
+ q\Omega,\ xq\Omega,\ x^2q\Omega,\ F\Omega,\ G\Omega,\ y\Omega.
+\end{equation}
+The existing universal determinant theorem \cite{Repo,Prior} gives
+\begin{equation}\label{eq:D1}
+ D_1=(a_2-a_1)(a_2-a_3)(a_2-a_4)(a_2-a_5)
+          (a_1-a_6)(a_1-a_7)(a_1-a_8).
+\end{equation}
+Hence $v(D_1)=m$. The following calculation gives more than its length.
+
+\begin{proposition}[Cyclic cokernel and its functional]\label{prop:cyclic}
+The image of \eqref{eq:columns1} is exactly the kernel of
+\begin{equation}\label{eq:functional}
+ \FF\longrightarrow R/(t),\qquad
+ (h(x)+d\,y)\Omega\longmapsto h(b)\bmod t.
+\end{equation}
+This map is surjective. In particular the Smith normal form of the joint map
+is $\diag(1,1,1,1,1,t)$ up to units.
+\end{proposition}
+\begin{proof}
+The $y\Omega$ column is independent and is already in the image. Polynomial
+division by the monic quadratic $q$ and evaluation at $a,b$ give
+\[
+ R[x]_{\le4}/qR[x]_{\le2}\ \xrightarrow{\sim}\ R^2,
+ \qquad [h]\longmapsto(h(a),h(b)),
+\]
+because $b-a$ is a unit. The images of $F,G$ are
+\[
+ (0,(b-a)t\,r_2(b)),\qquad((a-b)t_3(a),0).
+\]
+The displayed factors apart from $t$ are units. The remaining quotient is
+therefore $R/(t)$, measured by the second evaluation modulo $t$.
+This proves the image assertion, surjectivity, and the Smith form.
+\end{proof}
+
+Reduction of \eqref{eq:functional} is evaluation at $c$, which is the
+node-coefficient functional from Section~\ref{sec:source}. Thus the missing
+closed-fiber direction is geometrically identifiable: it is not the
+hyperelliptic normal direction $y\Omega$, which remains in the image.
+It is the double-pole bicanonical coefficient at the nonseparating node.
+
+\subsection{A local cover explanation for the factor of two}
+For a partition splitting the colliding branches, unit square roots reduce
+the local cover equations to
+\[
+ z_1^2=x-b,\qquad z_2^2=x-c.
+\]
+With $u=z_1+z_2$, $v=z_1-z_2$ their product is $uv=-t$.
+The deck involution sends $(u,v)$ to $(-u,-v)$. Its quotient has generators
+$A=u^2,B=v^2$ and equation
+\begin{equation}\label{eq:ramifiednode}
+ AB=t^2.
+\end{equation}
+This is the familiar ramified admissible node, consistent with the
+multiplicity-two boundary pullback in the compactification of Prym curves
+\cite[Example 6.5]{Farkas}. The anti-invariant local module is generated by
+$u,v$, and products land in the ideal $(A,B,t)$ of the quotient ring.
+In particular it is unsafe to treat the trace-zero module as an invertible
+line with everywhere invertible square on this coarse nodal model.
+The exact global-on-the-trait cokernel computation above avoids that shortcut.
+
+Equations \eqref{eq:node} and \eqref{eq:coker} now prove the first part of
+Theorem~\ref{thm:main}. The defect is real for this fixed pair, but is only
+half the source node thickness and need not persist for another pair.
+
+\section{A second pair supplies the missing node direction}\label{sec:repair}
+
+For \eqref{eq:pair2} choose anchors $a_3,a_6$, so
+\[
+ q'=(x-a_3)(x-a_6),\quad
+ F'=\prod_{i\in\{2,3,4,5\}}(x-a_i),\quad
+ G'=\prod_{i\in\{1,6,7,8\}}(x-a_i).
+\]
+The joint stable matrix has columns $q',xq',x^2q',F',G',y$ times $\Omega$.
+Relabelling the already proved universal determinant yields
+\begin{equation}\label{eq:D2}
+ \boxed{D_2=(a_6-a_3)(a_6-a_2)(a_6-a_4)(a_6-a_5)
+                  (a_3-a_1)(a_3-a_7)(a_3-a_8).}
+\end{equation}
+All seven factors are units under \eqref{eq:collision}, so the map is an
+isomorphism over $R$.
+
+Here $P_{I_2}$ is the Jacobian of the smooth genus-two factor with labels
+$\{1,2,4,5,7,8\}$. In $P_{J_2}$, the factor $D_{J_2}$ has the two colliding
+roots, while $D_{J_2^c}$ is smooth. The former is a nodal elliptic curve,
+with toric rank one and node thickness $2m$. Its differential
+$\dd x/z_{J_2}$ is a stable dualizing differential, with a nonzero residue
+at each preimage of the node. Its square is $G'\Omega$, and
+$G'(c)\in R^\times$. It supplies exactly the node coefficient lost by
+\eqref{eq:columns1}. Thus the repair does not ignore toric degeneration;
+it uses the direction carried by a degenerating Prym factor.
+This completes Theorem~\ref{thm:main}.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pair at $a_2=a_3$ & Prym toric ranks & Stable cokernel & Target node coefficient\\
+\midrule
+$(I_1,J_1)$ & $(0,0)$ & $R/(t)$ & Missing modulo $t$\\
+$(I_2,J_2)$ & $(0,1)$ & $0$ & Supplied by $G'\Omega$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A fixed four-Prym packet covers all single collisions}\label{sec:packet}
+
+This consequence uses only the same calculation and finite label
+combinatorics. We do not pass to a new family or assert a multiboundary result.
+
+Regard each branch-difference factor of $D_1,D_2$ as an unordered edge on
+$\{1,\ldots,8\}$. Their supports are
+\begin{align}
+ \mathcal E_1&=\{12,23,24,25,16,17,18\},\label{eq:edges1}\\
+ \mathcal E_2&=\{36,26,46,56,13,37,38\}.\label{eq:edges2}
+\end{align}
+These sets are disjoint.
+
+\begin{theorem}[Single-collision packet]\label{thm:packet}
+Suppose exactly one unordered pair $\{r,s\}$ of the eight integral branch
+points collides, to arbitrary depth, and all other differences are units.
+Then at least one of \eqref{eq:pair1} and \eqref{eq:pair2} has a joint
+multiplication map that is an isomorphism on stable lattices. Consequently
+\begin{equation}\label{eq:packet}
+ \Sym^2\EE_{I_1}\oplus\Sym^2\EE_{J_1}
+ \oplus\Sym^2\EE_{I_2}\oplus\Sym^2\EE_{J_2}
+ \longrightarrow H^0(\mathcal C,\omega_{\mathcal C/R}^{\otimes2})
+\end{equation}
+is surjective, and its cokernel has zeroth Fitting ideal $R$.
+\end{theorem}
+\begin{proof}
+The stable basis argument of Sections~\ref{sec:source}--\ref{sec:pryms}
+works with any single colliding pair. Each positive-genus factor either
+remains smooth or has a single node. If the degree-two factor alone
+contains the two colliding roots, it contributes no Hodge space; its
+complementary genus-two factor is smooth. Thus no new saturation factor
+appears in either determinant.
+
+If the colliding pair is absent from $\mathcal E_i$, every factor of $D_i$
+is a unit. Since $\mathcal E_1\cap\mathcal E_2=\varnothing$, this holds for
+at least one $i$. Its invertible six-column submatrix gives surjectivity
+of the rank-12 to rank-six packet and the unit Fitting ideal.
+\end{proof}
+
+Four Pryms suffice for this fixed labelled packet; no minimality assertion
+for four is made. The earlier two-Prym minimality concerned detection at a
+smooth point, a different question. Likewise the new packet is not an
+isogeny decomposition of $J(C)$: its four Prym surfaces have total dimension
+eight, while $J(C)$ has dimension three.
+
+Algebraically, the two raw determinant polynomials have no common
+branch-difference factor. Their common vanishing is contained in a union
+of intersections of two distinct collision hyperplanes. This codimension-two
+support observation alone does not control arithmetic intersections there,
+and is not being promoted to a multiple-collision stable-lattice theorem.
+
+\subsection{How many choices remain usable at one collision?}
+The same geometry describes all 560 originally good mixed pairs.
+For a fixed colliding pair $K=\{r,s\}$, the toric ranks are
+\begin{equation}\label{eq:toricrule}
+ \tau_I=\begin{cases}1&K\cap I=\varnothing,\\0&\text{otherwise},\end{cases}
+ \qquad
+ \tau_J=\begin{cases}1&K\subset J\text{ or }K\subset J^c,\\0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+These follow from the factor Jacobians: one internal root collision in a
+positive-genus factor contributes one graph cycle.
+A good pair's determinant is nonunit exactly when $(\tau_I,\tau_J)=(0,0)$.
+If nonunit, it has a single collision factor, closed rank five, and cyclic
+cokernel of length $m$. For collisions not involving both anchors this is
+the evaluation proof of Proposition~\ref{prop:cyclic} after relabelling.
+For an anchor--anchor collision, $q$ reduces to $(x-c)^2$, while $F,G$ have
+exactly one factor $x-c$; one adds a nonzero class modulo $q$. The even
+image then has dimension four and the $y$ column gives rank five.
+The determinant has order $m$, so the Smith form is again cyclic.
+
+For each fixed collision, the counts are
+\begin{center}
+\begin{tabular}{@{}cccr@{}}
+\toprule
+$\tau_I$ & $\tau_J$ & Stable determinant & Number of good pairs\\
+\midrule
+0&0&Order $m$&140\\
+0&1&Unit&120\\
+1&0&Unit&180\\
+1&1&Unit&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a count independent of numerical samples. If $I=K$, all 20
+separating four-part partitions contribute to $(0,0)$. If $I$ meets $K$
+in exactly one label, there are 12 choices for $I$; for each, 10 partitions
+put $K$ on the same side and 10 split it. If $I$ is disjoint from $K$,
+there are 15 choices for $I$; for each, 8 partitions keep $K$ together and
+12 split it. This gives the four displayed numbers. In particular
+\begin{equation}\label{eq:420}
+ \boxed{420\text{ of the }560\text{ good smooth pairs have unit stable
+ determinant at any one collision}.}
+\end{equation}
+This count is an aid to selection, not an averaging assertion about Prym
+heights or their metrics.
+
+\section{What has been gained, and what has not}
+
+The previous round proved full rank on the smooth branch locus and left
+stable collision indices unidentified. This round makes the comparison on
+one actual stable boundary type. There are two complementary conclusions:
+\[
+ \text{fixed pair: exact defect }R/(t),\qquad
+ \text{adapted pair: no defect}.
+\]
+Thus the first determinant zero was neither an arbitrary-coordinate
+artifact nor evidence that the entire Prym packet fails. It records a
+specific choice whose two good-reduction Pryms omit the node coefficient.
+A second choice with a toric differential repairs that exact loss.
+
+The four-Prym packet gives local integral surjectivity for every single
+branch collision in the labelled hyperelliptic chart. The closed source
+normalization is genus two, and its other branch points may vary; no
+extra automorphisms beyond the hyperelliptic involution are assumed. This
+is stronger than a numerical calculation at one symmetric curve, but
+narrower than a theorem at an arbitrary point of the genus-three stable
+boundary.
+
+\begin{scope}
+No self-intersection or Faltings-height inequality is proved in this round.
+There is no bound for the metric norm of the packet or its inverse, no
+characteristic-two result, no treatment of simultaneous independent nodes,
+and no claim about a general nonhyperelliptic stable degeneration. In
+particular an integral unit minor is not an Arakelov height comparison.
+The determinant line remains
+$\det f_*\omega^2\otimes(\det\EE_I)^{-3}\otimes(\det\EE_J)^{-3}$;
+computing one of its finite orders is not a metric trivialization.
+\end{scope}
+
+Choosing a different pair at different places does not by itself yield a
+global inequality for the sum of two Prym heights. The fixed packet avoids
+that ambiguity for the finite surjectivity statement, without asserting
+that its rank-12 source has a uniformly bounded metrized quotient cost.
+This preserves the distinction between selecting a good detector and
+estimating its global arithmetic norm.
+
+A next step of the same scale is to allow two independent collisions,
+for example $a_2\to a_3$ and $a_4\to a_6$. One lies in $\mathcal E_1$ and
+one in $\mathcal E_2$, so neither of these two minors is automatically a
+unit. That is a concrete test of the same packet and its stable lattices,
+not a reason to assume failure or introduce a different unspecified object.
+We do not carry out that extra step here.
+
+\section{Verification and formalization interface}
+
+\subsection{Exact calculations performed}
+The companion \nolinkurl{verify_prym_pair_boundary.py} was executed using
+Python 3.13.5 and SymPy 1.14.0. Its 39 exact check groups include the node
+substitution, the quotient-evaluation determinant and image relations, both
+seven-edge supports, their disjointness, all good-pair labels and toric
+counts, and symbolic matrix regressions.
+For
+\[
+ (a_1,\ldots,a_8)=(2,t,0,3,5,7,11,13)
+\]
+it computes the full six-by-six determinants
+\[
+ \det\MM_1=-495t(t-5)(t-3)(t-2),\qquad
+ \det\MM_2=16016(t-7).
+\]
+The first closed matrix has rank five; the second has rank six. These are
+regressions for the universal proof, not its replacement.
+
+Additional finite tests comprised 15,680 exact residue-field pair ranks
+(all 560 good pairs at all 28 collisions), 84 fixed-packet rank tests
+(28 collisions at three odd primes), and 336 integer prime-adic valuation
+regressions. The last tests include depths 1, 2, 4 and 7. These check the
+algebra after specialization; they do not compute Neron models, certify
+stable lattices, or evaluate numerical Arakelov invariants.
+
+\subsection{A small proof order for the next Lean round}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.23\textwidth}Y@{}}
+\toprule
+Component & Deduction and realization boundary\\
+\midrule
+Source trait & Prove $UV=-t^2/4$ and the thickness $2m$; instantiate the
+finite-flat double-cover adjunction basis for $H^0(\omega^2)$.\\
+Prym lattices & Supply the actual product/pullback--norm maps and standard
+semistable Hodge comparison. Prove that power-of-two inverse relations
+preserve integral bases when 2 is a unit.\\
+Fixed-pair quotient & Use the monic quadratic quotient and unit anchor
+difference to construct the evaluation isomorphism. Derive the explicit
+surjection onto $R/(t)$ and its kernel; do not assume the final length.\\
+Repair pair & Reuse the universal determinant with the second labelling.
+Prove its seven factors are units under the one-collision hypothesis.\\
+Finite packet & Prove disjoint determinant supports, invertibility of at
+least one subblock, packet surjectivity and the unit maximal-minor ideal.\\
+Optional census & Prove the four toric-status counts and their equivalence
+to the determinant support, with geometric rank interpretation explicit.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The new manuscript is a paper proof with named standard inputs, not a new
+Lean certification or an independently reviewed result. The substantive
+realization input is the stable-Hodge interpretation of the explicit
+factor differentials and the power-of-two pullback/norm identifications.
+The finite-cover equations, adjunction bases, determinant factors, quotient
+module and adaptive choice are specified in the argument, rather than
+replaced by a hypothesis asserting their desired final inequality.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Two-Prym infinitesimal detection},
+\nolinkurl{docs/Parshin/PRYM_PAIR_DETECTION.md} and
+\nolinkurl{docs/Parshin/prym-pair-validation.json}, commit
+\nolinkurl{b9031dab7bd9cade2049820b0bb47b9ff398bc91}, inspected 6 October 2026.
+The raw-order scope is explicit in
+\nolinkurl{RequestProject/Parshin/PrymPair/Integral.lean}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{Prior}
+Arithmetic cohomology project, \emph{Two Prym surfaces detect genus-three
+deformations}, supplied manuscript, 6 October 2026, preserved in the
+preceding repository's \nolinkurl{sources/prym-pair/} directory.
+\bibitem{Mumford}
+D.~Mumford, \emph{Prym varieties I}, in Contributions to Analysis,
+Academic Press (1974), 325--350, especially p.~346.
+\url{https://doi.org/10.1016/B978-0-12-044850-0.50032-0}.
+\bibitem{LNR}
+M.~Lahoz, J.~C.~Naranjo and A.~Rojas,
+\emph{Geometry of Prym semicanonical pencils and an application to cubic
+threefolds}, Mathematische Nachrichten \textbf{296} (2023), 2918--2941,
+Sections 2.2 and 4. \url{https://arxiv.org/abs/2106.08683}.
+\bibitem{Cais}
+B.~Cais, \emph{Canonical integral structures on the de Rham cohomology of
+curves}, Annales de l'Institut Fourier \textbf{59} (2009), 2255--2300.
+The introduction and Theorem 5.11 explain model-independent integral Hodge
+structures and pullback/trace functoriality. The semistable
+Picard/Neron interpretation is used as standard realization input.
+\url{https://www.numdam.org/item/10.5802/aif.2490/}.
+\bibitem{Farkas}
+G.~Farkas, \emph{Prym varieties and their moduli}, in Contributions to
+Algebraic Geometry: Impanga Lecture Notes, EMS (2012), 215--255,
+Example 6.5 for the three nonseparating Prym boundary types and the
+multiplicity-two ramified boundary.
+\url{https://arxiv.org/abs/1104.2886}.
+\end{thebibliography}
+\end{document}
