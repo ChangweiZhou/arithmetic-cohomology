@@ -1,0 +1,247 @@
+@ArithCoh.Archimedean.complexFibreChartComplexAlgebra : {K : Type} →
+  [inst : Field K] → (K →+* ℂ) → Algebra (NumberField.RingOfIntegers K) ℂ
+@ArithCoh.Archimedean.complexFibreCurveChartAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (i : Fin (C.dimension + 1)) →
+          Algebra (NumberField.RingOfIntegers K) ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i)))
+@ArithCoh.Archimedean.complexFibreCurveChartOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → Fin (C.dimension + 1) → (ArithCoh.Archimedean.complexFibre C σ).Opens
+@ArithCoh.Archimedean.complexFibreCurveChartOpen_eq_projective_preimage : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i =
+    (TopologicalSpace.Opens.map
+          (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ) C.embedding).base).obj
+      (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i)
+@ArithCoh.Archimedean.complexFibreCurveChartTensor : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → (K →+* ℂ) → Fin (C.dimension + 1) → Type
+@ArithCoh.Archimedean.complexFibre_isPullback : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CategoryTheory.IsPullback (ArithCoh.Archimedean.complexFibreι C σ) (ArithCoh.Archimedean.complexFibreMap C σ) C.f
+    (ArithCoh.Archimedean.complexArithmeticBaseMap K σ)
+@ArithCoh.Archimedean.curveChartScalar_spec : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C.curveChartScalar i)) =
+    CategoryTheory.CategoryStruct.comp ⋯.fromSpec C.f
+@ArithCoh.Archimedean.complexFibreCurveChart_isPullback : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  CategoryTheory.IsPullback (ArithCoh.Archimedean.complexFibreι C σ ∣_ C.curveStandardOpen i)
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).ι
+      (ArithCoh.Archimedean.complexFibreMap C σ))
+    (CategoryTheory.CategoryStruct.comp (C.curveStandardOpen i).ι C.f)
+    (ArithCoh.Archimedean.complexArithmeticBaseMap K σ)
+@ArithCoh.Archimedean.complexFibreCurveChart_tensor_isPullback : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  CategoryTheory.IsPullback
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).ι
+      (ArithCoh.Archimedean.complexFibreMap C σ))
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ ∣_ C.curveStandardOpen i) ⋯.isoSpec.hom)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (NumberField.RingOfIntegers K) ℂ)))
+    (AlgebraicGeometry.Spec.map
+      (CommRingCat.ofHom
+        (algebraMap (NumberField.RingOfIntegers K) ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i))))))
+@ArithCoh.Archimedean.complexFibreCurveChartTensorIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            ↑(ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) ≅
+              AlgebraicGeometry.Spec
+                { carrier := ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i,
+                  commRing := Algebra.TensorProduct.instCommRing }
+@ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartTensorIso C σ i).hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom)) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).ι
+      (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left_assoc : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  {Z : AlgebraicGeometry.Scheme} (h : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartTensorIso C σ i).hom
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom)) h) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).ι
+      (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreMap C σ) h)
+@ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartTensorIso C σ i).hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ ∣_ C.curveStandardOpen i) ⋯.isoSpec.hom
+@ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right_assoc : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  {Z : AlgebraicGeometry.Scheme}
+  (h :
+    AlgebraicGeometry.Spec
+        { carrier := ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i))),
+          commRing := (C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i))).commRing } ⟶
+      Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreCurveChartTensorIso C σ i).hom
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) h) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ ∣_ C.curveStandardOpen i)
+      (CategoryTheory.CategoryStruct.comp ⋯.isoSpec.hom h)
+@ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  AlgebraicGeometry.IsAffineOpen (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)
+@ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i ≃+*
+              ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+                  (Opposite.op (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)))
+@ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (t : ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i),
+  (ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv C σ i) t =
+    (CommRingCat.Hom.hom
+        (CategoryTheory.CategoryStruct.comp
+          (AlgebraicGeometry.Scheme.ΓSpecIso
+              { carrier := ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i,
+                commRing := Algebra.TensorProduct.instCommRing }).inv
+          (CategoryTheory.CategoryStruct.comp
+            (AlgebraicGeometry.Scheme.Hom.appTop (ArithCoh.Archimedean.complexFibreCurveChartTensorIso C σ i).hom)
+            (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).topIso.hom)))
+      t
+@ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeLeft : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (c : ℂ),
+  (ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv C σ i) (c ⊗ₜ[NumberField.RingOfIntegers K] 1) =
+    (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.Archimedean.affineSectionScalarMap (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)))
+      c
+@ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeRight : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (b : ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i)))),
+  (ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv C σ i) (1 ⊗ₜ[NumberField.RingOfIntegers K] b) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.app (ArithCoh.Archimedean.complexFibreι C σ) (C.curveStandardOpen i)))
+      b
+@ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i ≃ₐ[ℂ]
+              ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+                  (Opposite.op (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)))
+@ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (t : ArithCoh.Archimedean.complexFibreCurveChartTensor C σ i),
+  (ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv C σ i) t =
+    (ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv C σ i) t
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            Fin (C.dimension + 1) →
+              ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+                  (Opposite.op (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)))
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_eq_composite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i j : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.app
+          (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ) C.embedding)
+          (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i)))
+      (ArithCoh.Projective.coordinateSection (NumberField.RingOfIntegers K) C.dimension i j)
+@ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_one_tmul_coordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i j : Fin (C.dimension + 1)),
+  (ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv C σ i)
+      (1 ⊗ₜ[NumberField.RingOfIntegers K] C.curveCoordinateSection i j) =
+    ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  Algebra.adjoin ℂ (Set.range (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i)) = ⊤
+@ArithCoh.Archimedean.affineSectionScalarMap : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → { carrier := ℂ, commRing := Complex.commRing } ⟶ X.presheaf.obj (Opposite.op U)
+@ArithCoh.Archimedean.affineSectionAlgebra : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → Algebra ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  Algebra.adjoin (NumberField.RingOfIntegers K) (Set.range (C.curveCoordinateSection i)) = ⊤
+@AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality : ∀ {R S : CommRingCat} (f : R ⟶ S),
+  CategoryTheory.CategoryStruct.comp f (AlgebraicGeometry.Scheme.ΓSpecIso S).inv =
+    CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.ΓSpecIso R).inv
+      (AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map f))
+@Algebra.TensorProduct.adjoin_one_tmul_image_eq_top : ∀ {R : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : CommSemiring R] [inst_1 : CommSemiring A] [inst_2 : Semiring B] [inst_3 : Algebra R A] [inst_4 : Algebra R B]
+  (s : Set B), Algebra.adjoin R s = ⊤ → Algebra.adjoin A ((fun x => 1 ⊗ₜ[R] x) '' s) = ⊤
+'ArithCoh.Archimedean.complexFibreChartComplexAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartOpen_eq_projective_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibre_isPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.curveChartScalar_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChart_isPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChart_tensor_isPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateSection_eq_composite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_one_tmul_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSectionScalarMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Algebra.TensorProduct.adjoin_one_tmul_image_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
