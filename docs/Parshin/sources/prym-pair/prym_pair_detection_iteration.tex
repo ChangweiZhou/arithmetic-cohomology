@@ -1,0 +1,688 @@
+% !TeX program = pdflatex
+% Standalone research manuscript. Compile twice; references are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Prym surfaces detect genus-three deformations},pdfauthor={Arithmetic cohomology project},pdfsubject={An explicit joint cotangent determinant and a full-dimensional open near the smooth hyperelliptic locus}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Two Prym surfaces and genus-three deformations}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\Nm}{\operatorname{Nm}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hh}{\mathcal H_3}\newcommand{\M}{\mathcal M_3}
+\newcommand{\A}{\mathcal A_2}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\lam}{\lambda}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Two Prym surfaces detect\newline genus-three deformations}\\[5pt]
+\large An explicit joint cotangent determinant, all smooth hyperelliptic base points,\\
+and a full-dimensional open without additional curve automorphisms}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test the proposed replacement of the Ciani elliptic-quotient package by a small
+collection of unramified two-torsion Pryms. For a smooth genus-three curve and
+nontrivial two-torsion $\eta$, the Prym codifferential is the multiplication map
+$\mu_\eta:\Sym^2H^0(K_C\otimes\eta)\to H^0(2K_C)$, of dimensions three to six.
+At an arbitrary smooth hyperelliptic curve with eight distinct labelled branch
+points, we construct two classes for which $\mu_\eta\oplus\mu_\xi$ is an
+isomorphism. Its determinant is explicitly a product of seven branch differences.
+The successful pair mixes a $(2,6)$ partition with a $(4,4)$ partition, with the
+selected two branch points on opposite sides of the latter. Pairs of the same
+type cannot work at a hyperelliptic point. Exactly 560 unordered pairs work at
+each such curve.
+
+Openness then gives a six-dimensional neighbourhood in genus-three moduli,
+including nonhyperelliptic curves, on which two Prym surfaces detect every
+infinitesimal direction. Allowing the finite set of pairs gives an open containing
+the entire smooth hyperelliptic locus. We also identify the joint determinant
+line, of rational class $7\lam$, and prove integral invertibility on the split
+smooth branch chart away from two. This is an infinitesimal detection result,
+not an Arakelov height or BMY inequality. The argument uses named standard Prym
+and deformation inputs; it is accompanied by exact algebraic checks, not a new
+Lean certification or a claim of priority for the underlying classical geometry.
+\end{abstract}
+
+\paragraph{Repository checkpoint.}
+The branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{5c2fa4bd47475ac8f7af21da5b6ea3e5ea76af37},
+``Formalize octic Prym comparison and sharp source discriminant endpoints.''
+The published validation records 8775 successful build jobs and 84 matching
+axiom-audit receipts \cite{Repo}. The branch read confirms publication, although
+the validation's historical \texttt{pushed:false} field predates the push.
+We inspected the records and scope, not a rerun of Lake. The preceding proofs
+remain deductions from explicitly stated geometric realization inputs.
+
+\section{The one question addressed this round}
+
+The last octic calculation bounded an auxiliary fourfold on a special cyclic
+family. It did not supply a moduli detector for a general genus-three curve.
+This round keeps the genus-three source, but changes the auxiliary objects to
+Prym \emph{surfaces} of unramified double covers. These exist after choosing a
+nonzero class in $J(C)[2]$ and do not require an involution of $C$ itself.
+
+For $\eta\in\Pic^0(C)[2]\setminus\{\OO_C\}$ define
+\[
+ V_\eta=H^0(C,K_C\otimes\eta),\qquad
+ W_\eta=\im\bigl(\mu_\eta:\Sym^2V_\eta\longrightarrow H^0(C,2K_C)\bigr).
+\]
+A square trivialization $\eta^{\otimes2}\simeq\OO_C$ is understood. Changing it
+multiplies a block by a nonzero scalar, and does not change $W_\eta$ or the rank.
+The precise question is
+\begin{equation}\label{eq:question}
+ \boxed{W_\eta+W_\xi=H^0(C,2K_C)\ ?}
+\end{equation}
+It is not a question about a scalar modular-form norm, a bound for a Prym height,
+or existence of an isogeny from $J(C)$ to the product of the two Pryms.
+
+\begin{theorem}[Two-Prym detection near the hyperelliptic locus]\label{thm:main}
+Over $\CC$, every smooth hyperelliptic genus-three curve $C$ admits distinct
+nonzero $\eta,\xi\in J(C)[2]$ such that
+\begin{equation}\label{eq:iso}
+ \mu_\eta\oplus\mu_\xi:
+ \Sym^2H^0(K_C\otimes\eta)\oplus\Sym^2H^0(K_C\otimes\xi)
+ \xrightarrow{\ \sim\ }H^0(2K_C).
+\end{equation}
+The pair extends on an appropriate marked deformation neighbourhood, and the
+isomorphism persists on an open neighbourhood of dimension six. This
+neighbourhood is not confined to the hyperelliptic locus.
+
+There is consequently a Zariski-open substack $\mathcal U\subset\M$, containing
+$\Hh$, such that every geometric point of $\mathcal U$ admits some pair
+satisfying \eqref{eq:iso}. On local marked charts the corresponding joint Prym
+map to $\A\times\A$ has invertible differential. A single Prym cannot have this
+property, so two is the minimum number for this detection problem.
+\end{theorem}
+
+The theorem is a statement about the \emph{full} six-dimensional deformation
+space at a hyperelliptic point, not only its five-dimensional hyperelliptic
+subspace. It is also an adaptive-pair statement on $\mathcal U$; it does not say
+that an arbitrary fixed pair works on every curve.
+
+\section{Standard inputs and the actual cotangent map}
+
+The following inputs are standard and are kept separate from the explicit
+rank computation. An unramified connected double cover associated to $\eta$ has
+\[
+ \pi_*\OO_{\widetilde C}=\OO_C\oplus\eta,
+ \qquad H^0(K_{\widetilde C})^-=H^0(K_C\otimes\eta).
+\]
+Its Prym is the identity component of the norm kernel, of dimension $g-1$, with
+its canonical principal polarization. The restriction of the Jacobian
+polarization is twice that polarization. These conventions are reviewed in
+\cite[Section 2.2]{LNR}.
+
+The infinitesimal Prym formula identifies the cotangent map with multiplication
+of the anti-invariant differentials:
+\begin{equation}\label{eq:codiff}
+ (d\mathcal P_g)^*:
+ \Sym^2 H^0(K_C\otimes\eta)\longrightarrow H^0(2K_C),
+ \qquad u\cdot v\longmapsto uv.
+\end{equation}
+See \cite[Section 2.1, equation (2.1), and Section 3]{FGM} and
+\cite[Example 8.4]{Farkas}. Both sides are morphisms of the corresponding cotangent bundles; the generic
+identity extends over the smooth locus. The formula is used on smooth
+marked/stack charts, so it applies at hyperelliptic points and at decomposable Prym surfaces as
+well; it is not a claim about differentials of a singular coarse quotient.
+It can be read directly from infinitesimal Torelli on $\widetilde C$, restricted
+to its anti-invariant forms and paired with the pulled-back deformation of $C$.
+The trace contributes at most a fixed convention-dependent invertible scalar;
+we normalize \eqref{eq:codiff} as multiplication. None of the rank conclusions
+depends on that scalar. The integral multiplication statement below is made for
+$\mu$ itself, away from residue characteristic two.
+
+Riemann--Roch and Serre duality give
+\[
+ h^0(K_C\otimes\eta)=2+h^0(\eta^{-1})=2,
+ \qquad h^0(2K_C)=8+1-3=6.
+\]
+The first equality uses nontriviality of the degree-zero line $\eta$.
+In particular $\dim\Sym^2V_\eta=3$.
+
+\begin{lemma}[Each individual block has rank three]\label{lem:single}
+For a smooth connected genus-three curve over an algebraically closed field,
+$\mu_\eta$ is injective.
+\end{lemma}
+\begin{proof}
+Choose independent sections $u,v$ of $K_C\otimes\eta$. On the open where $v$
+is nonzero, a relation $Au^2+Buv+Cv^2=0$ says that the rational function $u/v$
+satisfies a quadratic polynomial over the constant field. That function is
+nonconstant by independence. It cannot be algebraic over the algebraically
+closed constant field. Hence $A=B=C=0$. This proves injectivity without a
+basepoint-free assumption.
+\end{proof}
+The issue in \eqref{eq:question} is therefore exactly the intersection of two
+three-dimensional image spaces. A dimension count alone does not determine it.
+
+\section{Hyperelliptic covers and all their multiplication images}
+
+Work first over an algebraically closed field $k$ of characteristic different
+from two. Choose an affine coordinate in which all branch points are finite:
+\begin{equation}\label{eq:C}
+ C:\quad y^2=\prod_{i=1}^8(x-a_i),\qquad a_i\ne a_j\quad(i\ne j).
+\end{equation}
+Let $w_i$ be the branch point over $a_i$, and let
+$D_\infty=\infty_++\infty_-$ be the hyperelliptic fibre at infinity.
+For an even subset $S\subset\{1,\ldots,8\}$ put
+\[
+ f_S(x)=\prod_{i\in S}(x-a_i),\qquad
+ \eta_S=\OO_C\left(\sum_{i\in S}w_i-\frac{|S|}{2}D_\infty\right).
+\]
+Since
+\[
+ \operatorname{div}(f_S)=2\sum_{i\in S}w_i-|S|D_\infty,
+\]
+we have $\eta_S^2\simeq\OO_C$. Complementary subsets determine the same class,
+because $\operatorname{div}(y)=\sum_iw_i-4D_\infty$.
+The usual even-subset description of hyperelliptic two-torsion gives all 64
+classes. The nonzero classes consist of 28 two-element subsets and 35
+four-element subsets modulo complementation. This also follows by checking
+that $f_S$ is a square in $k(C)$ only for $S=\varnothing$ or the full set:
+in the quadratic extension $k(x,y)/k(x)$, a rational function in $k(x)$ becomes
+a square only through the trivial square class or that of $\prod_i(x-a_i)$.
+Applying this to symmetric differences proves distinctness of the classes.
+
+\subsection{Actual unramified double covers}
+The cover belonging to $S$ is the smooth projective normalization of
+\begin{equation}\label{eq:cover}
+ z_S^2=f_S(x),\qquad z_T^2=f_T(x),\qquad y=z_Sz_T,
+ \qquad T=S^c.
+\end{equation}
+It is connected, and its map to $C$ has deck involution
+$(z_S,z_T)\mapsto(-z_S,-z_T)$. Every order of $f_S$ on $C$ is even, so this is
+an unramified cover. Equivalently it is the finite locally free degree-two
+cover attached to $(\eta_S,\eta_S^2\simeq\OO_C)$. Its genus is five.
+
+The two quotients over $\PP^1$ defined by $z_S$ and $z_T$ have genera
+$|S|/2-1$ and $|T|/2-1$. Pulling back their holomorphic differentials supplies
+the anti-invariant forms of \eqref{eq:cover}; their dimensions add to two.
+They are independent by their different characters for the two independent
+sign changes in \eqref{eq:cover}. This is the explicit version of the familiar
+hyperelliptic Prym description; compare \cite[Section 4]{LNR}.
+
+\subsection{A basis of all bicanonical directions}
+Write
+\[
+ \Omega=\frac{(\dd x)^2}{y^2}.
+\]
+Then
+\begin{equation}\label{eq:bicanbasis}
+ H^0(C,2K_C)=
+ \langle 1,x,x^2,x^3,x^4,y\rangle\Omega
+ =V_+\oplus V_-,
+\end{equation}
+where $V_+=k[x]_{\le4}\Omega$ and $V_-=k\,y\Omega$.
+At a finite branch point $\dd x/y$ is regular and nonzero. At either infinity
+it has order two, so the displayed six quadratic differentials are regular.
+Their independence and Riemann--Roch show that they form a basis.
+
+The hyperelliptic involution acts as $+1$ on $V_+$ and $-1$ on $V_-$.
+In characteristic zero the invariant deformation space is tangent to $\Hh$;
+$V_-$ is its one-dimensional conormal inside the full genus-three
+cotangent space. In particular, omitting $y\Omega$ would omit exactly the
+normal direction that the current experiment must test.
+
+\begin{proposition}[The two image types]\label{prop:images}
+The multiplication images in \eqref{eq:bicanbasis} are as follows:
+\begin{align}
+ |S|=2:\quad&W_{\eta_S}=f_S\,k[x]_{\le2}\Omega,\label{eq:type2}\\
+ |S|=4:\quad&W_{\eta_S}=\langle f_S,f_T,y\rangle\Omega.\label{eq:type4}
+\end{align}
+\end{proposition}
+\begin{proof}
+For $|S|=2$, the $S$-quotient has genus zero and the $T$-quotient genus two.
+Its two pulled-back anti-invariant forms are $\dd x/z_T$ and
+$x\dd x/z_T$. Their products are $f_S\Omega$, $xf_S\Omega$, and
+$x^2f_S\Omega$.
+
+For $|S|=4$, both quotients have genus one. The two forms
+$\dd x/z_T$ and $\dd x/z_S$ have products
+\[
+ (\dd x/z_T)^2=f_S\Omega,\qquad
+ (\dd x/z_S)^2=f_T\Omega,\qquad
+ (\dd x/z_T)(\dd x/z_S)=y\Omega.
+\]
+These are precisely the products of $V_{\eta_S}$ under the cover
+identification. This proves the formulas for the actual multiplication maps,
+not for unrelated polynomial subspaces.
+\end{proof}
+A $(2,6)$ Prym is a genus-two Jacobian, while a $(4,4)$ Prym is a product of
+elliptic curves as a principally polarized surface. Those descriptions are
+classical; the essential point here is the different position of their
+\emph{cotangent images} inside the same $H^0(2K_C)$.
+
+\section{A mixed pair gives a universal determinant certificate}
+
+Choose
+\[
+ I=\{1,2\},\qquad J=\{1,3,4,5\},\qquad J^c=\{2,6,7,8\}.
+\]
+Set
+\begin{equation}\label{eq:factors}
+ \begin{split}
+ a&=a_1,\quad b=a_2,\quad q=(x-a)(x-b),\\
+ r&=\prod_{j=3}^5(x-a_j),\quad t=\prod_{j=6}^8(x-a_j),\\
+ F&=(x-a)r,\qquad G=(x-b)t.
+ \end{split}
+\end{equation}
+By Proposition~\ref{prop:images}, the six columns of the joint map can be
+ordered as
+\begin{equation}\label{eq:columns}
+ q\Omega,\ xq\Omega,\ x^2q\Omega,\ F\Omega,\ G\Omega,\ y\Omega.
+\end{equation}
+The order on the second symmetric square is square, other square, mixed
+product. This convention fixes the determinant sign below.
+
+\begin{lemma}[Polynomial determinant]\label{lem:det}
+Let $r,t$ be arbitrary monic cubics over $\ZZ$, with their coefficients treated
+as independent variables. In the ascending monomial basis $1,x,x^2,x^3,x^4$,
+\begin{equation}\label{eq:det5}
+ \det\operatorname{coeff}(q,xq,x^2q,(x-a)r,(x-b)t)
+   =(b-a)r(b)t(a).
+\end{equation}
+This is a polynomial identity, hence is valid over every commutative ring.
+\end{lemma}
+\begin{proof}
+The five columns $q,xq,x^2q,1,x$ have determinant one. Thus the determinant
+in question is that of the two remainders of $F,G$ modulo $q$, in the basis
+$1,x$ of the quotient. Evaluation at $a,b$ has determinant $b-a$ on that
+basis. Since $F(a)=G(b)=0$, the evaluation determinant is
+\[
+ -G(a)F(b)=-(a-b)t(a)(b-a)r(b)=(b-a)^2r(b)t(a).
+\]
+Dividing by $b-a$ proves the formula where $a-b$ is invertible. Since both
+sides are polynomials over the integral universal coefficient ring, it holds
+identically without that localization.
+\end{proof}
+
+\begin{theorem}[Explicit six-direction isomorphism]\label{thm:det}
+In the bicanonical basis \eqref{eq:bicanbasis} and ordered source basis
+\eqref{eq:columns}, the determinant of $\mu_{\eta_I}\oplus\mu_{\eta_J}$ is
+\begin{equation}\label{eq:det6}
+ \boxed{
+ D_{I,J}=(a_2-a_1)
+       \prod_{j=3}^5(a_2-a_j)
+       \prod_{j=6}^8(a_1-a_j).}
+\end{equation}
+It is nonzero for every eight-point smooth branch configuration. In particular,
+$W_{\eta_I}\oplus W_{\eta_J}=H^0(C,2K_C)$.
+\end{theorem}
+\begin{proof}
+The last column in \eqref{eq:columns} is the last basis vector, so the
+six-by-six determinant is the five-by-five determinant of Lemma~\ref{lem:det}.
+Each of the seven factors in \eqref{eq:det6} is nonzero.
+\end{proof}
+
+\subsection{An explicit inverse, rather than rank by dimension alone}
+For any $(h(x)+cy)\Omega$, $\deg h\le4$, define
+\[
+ A_F=\frac{h(b)}{F(b)},\qquad A_G=\frac{h(a)}{G(a)}.
+\]
+The polynomial $h-A_FF-A_GG$ vanishes at $a,b$, so
+\begin{equation}\label{eq:inverse}
+ h=q\,p+A_FF+A_GG,\qquad \deg p\le2.
+\end{equation}
+The coefficients of $p$, followed by $A_F,A_G,c$, are its six preimage
+coordinates. This also proves the isomorphism directly and specifies which
+branch differences occur in an inverse.
+
+\subsection{A small integer witness}
+For $(a_1,\ldots,a_8)=(0,1,2,3,4,5,6,7)$ the matrix is
+\[
+ \begin{pmatrix}
+ 0&0&0&0&210&0\\
+ -1&0&0&-24&-317&0\\
+ 1&-1&0&26&125&0\\
+ 0&1&-1&-9&-19&0\\
+ 0&0&1&1&1&0\\
+ 0&0&0&0&0&1
+ \end{pmatrix},\qquad \det=1260.
+\]
+This witness is a regression example, not the source of the universal
+nonvanishing assertion. The factorization \eqref{eq:det6} works for arbitrary
+pairwise distinct branch points, including configurations with no additional
+projective symmetries.
+
+\section{Why an arbitrary pair does not work}
+
+\begin{proposition}[Complete full-rank criterion on a hyperelliptic curve]
+\label{prop:pairs}
+Two distinct nonzero two-torsion classes have a rank-six joint multiplication
+map at a smooth hyperelliptic genus-three curve if and only if one is of type
+$(2,6)$, the other of type $(4,4)$, and the two-element subset meets each
+four-element part in one element.
+\end{proposition}
+\begin{proof}
+Two type-$(2,6)$ images both lie in the five-dimensional $V_+$, so their joint
+rank is at most five. More precisely, if their two-element subsets share one
+point, the intersection of the two polynomial spaces consists of multiples
+of a cubic least common multiple with quotient degree at most one. Its
+dimension is two, giving joint rank four. If the subsets are disjoint, the
+least common multiple has degree four, giving intersection dimension one
+and joint rank five.
+
+Two type-$(4,4)$ images both contain $y\Omega$, so their joint rank is at
+most five. The rank can fall further at special branch configurations; no
+constant exact rank for that case is needed or asserted.
+
+For a mixed pair, if the two points are separated by the four-plus-four
+partition, relabel them as in \eqref{eq:factors} and apply
+Theorem~\ref{thm:det}. If both points belong to the same four-part, its quartic
+factor is divisible by $q$ and belongs to $qk[x]_{\le2}$. The complementary
+quartic is not divisible by $q$. Thus the even part of the sum has dimension
+four, and $y\Omega$ adds one. The joint rank is exactly five.
+\end{proof}
+
+\begin{corollary}[Many good choices, but not all choices]\label{cor:560}
+At every smooth hyperelliptic genus-three curve there are exactly 560 unordered
+pairs of nonzero two-torsion classes with full joint rank.
+\end{corollary}
+\begin{proof}
+Choose the two-element subset in $\binom82=28$ ways. A four-plus-four partition
+separating those two points is specified by choosing three of the other six
+to accompany one distinguished point. This gives $\binom63=20$ choices.
+Since the two types are different, no further division by two is needed.
+The total is $28\cdot20=560$. Proposition~\ref{prop:pairs} excludes all other
+pairs.
+\end{proof}
+In the even-subset convention, the Weil pairing is
+$e_2(\eta_S,\eta_T)=(-1)^{|S\cap T|}$, so every good pair is nonorthogonal.
+Nonorthogonality alone is \emph{not} sufficient at a hyperelliptic point:
+two two-element subsets sharing one point are nonorthogonal but have rank four.
+This distinction avoids replacing the actual rank calculation by a finite
+symplectic-label heuristic.
+
+\section{From the hyperelliptic calculation to full moduli}
+
+We now work in characteristic zero. On a smooth local deformation space of
+$C$, the relative group $J[2]$ is finite etale. After an etale localization the
+two classes extend. One may localize further to choose actual line bundles,
+their square trivializations, and the corresponding double covers. This
+accounts for the harmless double-cover gerbes rather than silently assuming a
+universal torsion line bundle on a coarse moduli space.
+
+Cohomology and base change gives rank-two bundles $\mathbb E_\eta$ and
+$\mathbb E_\xi$, and the bicanonical bundle $\mathbb F=f_*\omega_f^2$ of rank
+six. Their joint multiplication is a morphism of vector bundles
+\begin{equation}\label{eq:jointbundle}
+ \mathbb M_{\eta,\xi}:\Sym^2\mathbb E_\eta\oplus\Sym^2\mathbb E_\xi
+ \longrightarrow\mathbb F.
+\end{equation}
+Its determinant is nonzero at $C$ by Theorem~\ref{thm:det}. Therefore
+\eqref{eq:jointbundle} is an isomorphism on an open neighbourhood.
+Smooth curve deformations are unobstructed and have dimension six here
+\cite{Stacks}. The hyperelliptic locus has dimension five. Consequently the
+open neighbourhood includes nonhyperelliptic curves and does not impose any
+extra source-curve automorphisms.
+
+Using \eqref{eq:codiff}, the associated joint Prym map has invertible
+differential. If an honest fine target is desired, add an auxiliary level
+structure of order at least three on the two principally polarized Pryms,
+after another finite etale localization. In these smooth local charts the map
+is etale. We do not identify the source with a coarse neighbourhood at a point
+with automorphisms, or assert that the global map has degree one.
+
+For a coordinate-independent formulation, consider the finite etale sheaf of
+ordered distinct nonzero pairs in $J[2]$. The locus on it where
+\eqref{eq:jointbundle} has full rank is open and is independent of the local
+square trivializations. Its image in $\M$ is open because the parameterization
+of pairs is etale. At every point of $\Hh$ the fibre contains the good pairs
+constructed above. This proves the asserted open $\mathcal U\supset\Hh$.
+Irreducibility of $\M$ \cite{DM} then implies that $\mathcal U$ is dense; alternatively,
+the nonhyperelliptic open can be seen in each full deformation neighbourhood.
+The dimension obstruction $3<6$ excludes a one-Prym detector. This completes
+Theorem~\ref{thm:main}.
+
+\begin{remark}[What the 560 choices do not say]
+The branch-subset labels are labels on the hyperelliptic locus. Off that locus,
+use their continued two-torsion classes, not nonexistent Weierstrass-point
+labels. A fixed full level-two marking does not make the same pair work at
+\emph{every} hyperelliptic marked point: pair type depends on the hyperelliptic
+theta-characteristic. Taking the finite family of pairs avoids this issue.
+Neither this argument nor finite etale descent bounds arithmetic heights of
+the fields needed to realize the choices.
+\end{remark}
+
+\section{The determinant is a concrete arithmetic object, not yet a height bound}
+
+\subsection{Integral invertibility on the smooth branch chart}
+Let
+\[
+ R=\ZZ\left[\frac12,a_1,\ldots,a_8,
+       \left(\prod_{i<j}(a_i-a_j)\right)^{-1}\right].
+\]
+The hyperelliptic family \eqref{eq:C}, its smooth projective completion, and
+\eqref{eq:cover} are smooth over $R$. The displayed bases are relative bases:
+this follows fibrewise from their orders and dimensions, then by cohomology
+and base change. The matrix formula of Theorem~\ref{thm:det} has entries in
+$R$ and its determinant is a unit. Hence
+\begin{equation}\label{eq:integral}
+ \boxed{\mathbb M_{\eta_I,\eta_J}\text{ is an isomorphism over }R.}
+\end{equation}
+In particular, at an odd prime with eight split, distinct branch reductions,
+this multiplication comparison has zero cokernel length. No prime-dependent
+small denominator or loss of the hyperelliptic normal direction is introduced.
+After a suitable etale splitting, the same local statement applies without
+assuming the branch points were originally labelled over the residue field.
+
+This is a statement at \emph{good smooth hyperelliptic reduction}, not a stable
+boundary theorem. For colliding integral branch coordinates, the raw matrix
+still has the formal valuation
+\begin{equation}\label{eq:rawval}
+ \begin{split}
+ v(D_{I,J})={}&v(a_2-a_1)+\sum_{j=3}^5v(a_2-a_j)
+                         +\sum_{j=6}^8v(a_1-a_j).
+ \end{split}
+\end{equation}
+But the polynomial bases need not then be stable bicanonical/Prym Hodge bases.
+We do not identify \eqref{eq:rawval} with an intrinsic stable lattice index
+without that further comparison. Residue characteristic two is likewise
+outside \eqref{eq:integral}, rather than hidden in a claimed all-prime theorem.
+
+\subsection{An intrinsic determinant line}
+On any smooth cover chart carrying the torsion data, write
+\[
+ \lam_\eta=\det\mathbb E_\eta,\qquad
+ \lam_\xi=\det\mathbb E_\xi,\qquad
+ \lam_2=\det f_*\omega_f^2.
+\]
+Since $\det\Sym^2E=(\det E)^3$ for rank two, the determinant of the joint
+map is the actual section
+\begin{equation}\label{eq:detline}
+ \boxed{
+ d_{\eta,\xi}=\det\mathbb M_{\eta,\xi}\in
+ H^0\!\left(\lam_2\otimes\lam_\eta^{-3}\otimes\lam_\xi^{-3}\right).}
+\end{equation}
+The hyperelliptic restriction of this section in the specified frames is
+\eqref{eq:det6}. In particular, it is not merely a formally introduced
+unknown scalar.
+
+On the smooth locus its rational first Chern class is particularly simple:
+\begin{equation}\label{eq:class}
+ c_1\left(\lam_2\otimes\lam_\eta^{-3}\otimes\lam_\xi^{-3}\right)=7\lam,
+ \qquad \lam=c_1(\det f_*\omega_f).
+\end{equation}
+Here is the calculation, so that \eqref{eq:class} is not being used as an
+unexplained modular assertion. Rationally $\operatorname{ch}(\eta)=1$.
+Grothendieck--Riemann--Roch for a smooth curve family gives the same first
+Chern class for $f_*(\omega\eta)$ as for $Rf_*\omega$, namely $\lam$;
+$R^1f_*(\omega\eta)=0$ and $R^1f_*\omega\simeq\OO$.
+Writing $k=c_1(\omega)$, the degree-two part of
+$e^{mk}\operatorname{td}(T_f)$ has coefficient
+\[
+ \frac{m^2}{2}-\frac m2+\frac1{12}.
+\]
+For $m=1,2$ these are $1/12$ and $13/12$, respectively. Thus
+$c_1(\lam_2)=13\lam$, and \eqref{eq:class} is $13\lam-3\lam-3\lam=7\lam$.
+This is the standard smooth Mumford/GRR calculation; related Prym-moduli
+canonical-class calculations are reviewed in \cite[Sections 6 and 8]{Farkas}.
+
+\emph{Only the rational class is asserted in \eqref{eq:class}.} It does not
+identify integral metrized lines, compute boundary corrections, or bound the
+norm of \eqref{eq:detline}. The specified section and its local matrix are the
+stronger data available on the chart; the class is a consistency calculation.
+
+\subsection{The full finite packet has no rank defect on smooth hyperelliptic curves}
+Over a level chart consider
+\[
+ \bigoplus_{0\ne\eta\in J[2]}\Sym^2\mathbb E_\eta\longrightarrow\mathbb F.
+\]
+This is a rank-189 to rank-six multiplication package. Its cokernel has
+zeroth Fitting ideal equal to the unit ideal on the smooth hyperelliptic locus:
+at every such point a six-by-six minor furnished by a good pair is a unit
+in the geometric smooth branch chart. In characteristic zero its surjectivity
+persists on an open containing that locus. This statement does not require
+fixing the same pair at all places and points. It does not, however, turn
+pointwise rank into a uniform arithmetic bound for the packet's metric.
+
+\section{Meaning for the BMY iteration and the next precise boundary}
+
+The new result is directly about a full-dimensional genus-three deformation
+space. It is not another one-dimensional source-relative estimate. The
+replacement of the previous ``find a generic object'' suggestion is now
+concrete: two unramified Prym surfaces can supply a minimal full-rank
+cotangent detector, with an explicit determinant at every smooth
+hyperelliptic base point. No assumption of extra automorphisms on the source
+is needed for the continued neighbourhood.
+
+There are three distinctions that must be retained.
+
+\paragraph{Detection is not a height inequality.}
+Equation \eqref{eq:iso} does not establish
+$h_F(C)\le c(h_F(P_\eta)+h_F(P_\xi))+O(1)$, much less a bound by stable
+boundary. It establishes the local moduli information carried by the two
+period maps. Control of integral lattices and their norms is a separate
+quantitative statement about the now-specified map.
+
+\paragraph{The product is not an elliptic decomposition of $J(C)$.}
+The Pryms here each have dimension two; their product has dimension four,
+whereas $J(C)$ has dimension three. There is no isogeny between those two
+abelian varieties. The maps to the Pryms arise from the genus-five covering
+Jacobians. Consequently the Ciani height-additivity argument cannot be
+imported by replacing its three elliptic factors by these two surfaces.
+The old octic Prym was a different, ramified-cover fourfold; it is not being
+relabelled as one of the current surfaces.
+
+\paragraph{Good smooth charts are not all stable boundary strata.}
+The unit determinant over $R$ is a genuine local integral result, but it
+excludes colliding branch points and characteristic two. The next economical
+test is to follow \emph{this very pair} through one generic nonseparating-node
+collision, for example $a_2\to a_3$ with the other branches separated.
+The raw certificate has first order in $a_2-a_3$. The next calculation should
+compare that order with the actual stable Prym and bicanonical lattices and
+retain both toric and component-Hodge terms. It should not store the desired
+source-boundary domination as an input.
+
+In particular, this round neither proves universal genus-three BMY nor
+shrinks its numerical coefficient. It closes the proposed infinitesimal
+selection test and specifies a concrete comparison whose boundary behaviour
+can be studied next.
+
+\section{Formalization interface and verification}
+
+The proof can be formalized without assuming its rank conclusion. A minimal
+sequence is:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth}Y@{}}
+\toprule
+Component & Proof content and standard realization boundary\\
+\midrule
+Cover multiplication & Define the $(2,6)$ and $(4,4)$ polynomial blocks;
+interpret them using the explicitly displayed anti-invariant cover forms.
+Smooth projective cover and cohomology identifications are named inputs.\\
+Universal determinant & Prove \eqref{eq:det5} over the universal coefficient ring,
+then the seven-factor \eqref{eq:det6}. No supplied nonvanishing determinant.\\
+Inverse and rank & Use evaluations at $a,b$ and polynomial division to obtain
+\eqref{eq:inverse}; deduce rank six from distinct branch points.\\
+Bad choices and count & Same-type rank obstruction, mixed split criterion,
+and the finite count $28\binom63=560$.\\
+Deformation & Apply standard Prym codifferential, torsion etale continuation,
+base change, and open invertibility to the proved matrix.\\
+Integral scope & Invert the branch-difference product and two, then prove
+invertibility of the actual multiplication matrix over that ring.\\
+Determinant line & Derive the character cube, specified determinant section,
+and the rational smooth class using explicit GRR input.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The companion \nolinkurl{verify_prym_pair_detection.py} passes 33 exact
+algebraic/combinatorial check groups. It includes two full pair-rank censuses
+(3906 exact rational rank computations) and 2800 nonzero/unit regressions at
+five odd primes. On branch points $0,\ldots,7$, the ranks of the 1953 unordered
+pairs have counts
+\[
+ \{4:171,\quad5:1222,\quad6:560\}.
+\]
+On the asymmetric configuration $(-11,-5,-2,0,3,8,13,21)$ they are
+\[
+ \{4:168,\quad5:1225,\quad6:560\}.
+\]
+The differing low-rank counts are why no universally exact rank-five claim
+was made for pairs of two $(4,4)$ types. The universal full-rank count is proved
+by Proposition~\ref{prop:pairs}, not inferred from the two samples.
+
+These checks certify polynomial, matrix and finite arithmetic calculations,
+not construction of Prym schemes or their period maps, a stable-boundary
+comparison, Arakelov heights, or a Lean build. The present manuscript is a
+paper proof using the stated classical geometric inputs. No independent
+review or mathematical priority claim is made.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Octic Prym comparison},
+\nolinkurl{docs/Parshin/OCTIC_PRYM_COMPARISON.md} and
+\nolinkurl{docs/Parshin/octic-prym-validation.json}, commit
+\nolinkurl{5c2fa4bd47475ac8f7af21da5b6ea3e5ea76af37}, inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{FGM}
+P. Frediani, G. P. Grosselli and A. Mohajer,
+\emph{Higher dimensional Shimura varieties in the Prym loci of ramified double covers},
+preprint arXiv:2101.09016, Section 2.1 and equation (2.1), and the
+infinitesimal multiplication discussion in Section 3.
+\url{https://arxiv.org/abs/2101.09016}.
+\bibitem{LNR}
+M. Lahoz, J. C. Naranjo and A. Rojas,
+\emph{Geometry of Prym semicanonical pencils and an application to cubic threefolds},
+Mathematische Nachrichten \textbf{296} (2023), 2918--2941.
+Sections 2.2 and 4; preprint arXiv:2106.08683.
+\url{https://arxiv.org/abs/2106.08683}.
+\bibitem{Farkas}
+G. Farkas, \emph{Prym varieties and their moduli},
+in \emph{Contributions to Algebraic Geometry: Impanga Lecture Notes},
+EMS (2012), 215--255. Sections 6 and 8, especially Example 8.4.
+\url{https://arxiv.org/abs/1104.2886}.
+\bibitem{Stacks}
+The Stacks Project, \emph{Properties of the stack of stable curves},
+Theorem 109.25.3, Tag \texttt{0E9C}, and the smooth-curve deformation,
+cohomology/base-change and etale-local results used with it.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+\bibitem{DM}
+P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of
+given genus}, Publications Mathematiques de l'IHES \textbf{36} (1969), 75--109.
+Used for the standard irreducibility conclusion, not the explicit rank test.
+\url{https://www.numdam.org/item/PMIHES_1969__36__75_0/}.
+\end{thebibliography}
+\end{document}
