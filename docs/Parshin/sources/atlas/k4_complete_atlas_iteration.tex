@@ -1,0 +1,853 @@
+% !TeX program = pdflatex
+% Standalone source. Compile twice with pdflatex; no external bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,longtable,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A complete real-parameter atlas for the K4 pencil},pdfauthor={Arithmetic cohomology project},pdfsubject={Coupled Hodge-delta estimates, all-prime comparison, and rational approximation}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A complete real-parameter atlas for a fixed quartic pencil}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\DF}{\Delta_{\mathrm{fin}}}
+\newcommand{\hF}{h_F}\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Div}{\operatorname{div}}
+\newcommand{\HH}{\mathsf H}\newcommand{\Aprox}{\mathsf A}
+\newcommand{\II}{\mathsf I}\newcommand{\JJ}{\mathcal J}
+\newcommand{\GG}{\mathcal G}\newcommand{\bd}{\mathscr D}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A complete real-parameter atlas\newline for the $K_4$ pencil}\\[5pt]
+\large Coupling the Hodge determinant with Faltings delta,\\
+closing all rational specializations, and identifying the asymptotic slope}
+\author{Arithmetic cohomology project --- research calculation}
+\date{5 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We continue the same fixed family
+\[
+ C_{u,v}:\quad v(X^4+2Y^4+3Z^4)+uXYZ(X+Y+Z)=0,
+ \qquad (u,v)=1,\quad v>0.
+\]
+The preceding all-prime comparison is combined with de Jong's established
+metric-extension theorem, applied to the \emph{same} determinant Hodge frame.
+The logarithmic period terms cancel against the signed delta-invariant.
+Exact graph calculations and a Sturm calculation close the seven finite real
+nodal neighborhoods as well as infinity and the compact smooth core.
+We obtain, for every rational parameter, a fixed-family bound
+\[
+ e(C_{u,v})\le\frac{13}{18}\DF(C_{u,v})+K.
+\]
+The proof uses identified standard geometric theorems and the preceding
+all-prime paper proof, not an assumed final height inequality.
+A separately stated application of Roth's theorem improves this to
+$e\le(77/225+\varepsilon)\DF+K_\varepsilon$ for every $\varepsilon>0$.
+A vertical comparison also bounds the Hodge lattice index; consequently the
+infimum asymptotic coefficient is exactly $77/225$. We do not prove a bounded
+additive error at that exact coefficient. All constants are fixed-pencil
+constants, not numerically evaluated. The new iteration is a paper proof,
+accompanied by fifty exact check groups, and is not claimed to be Lean-certified.
+\end{abstract}
+
+\paragraph{Repository and evidence.}
+The accessible GitHub branch \nolinkurl{codex/parshin-ramification} returned
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b} during this iteration.
+Its recorded validation reports $8672$ successful build jobs and $118$ audited
+new theorem declarations \cite{Repo}. The user reports a later formalization
+of the all-prime round; that newer commit was not visible in the branch reads,
+so it is not certified here. We use the supplied all-prime manuscript
+\cite{AllPrime} as the mathematical input and preserve its explicit
+stable-model and duality assumptions. No repository was modified and no local
+Lean build or independent peer review was performed. No novelty claim is made.
+
+\section{The one step being completed}
+
+The previous all-prime round proved the finite comparison for every smooth
+rational specialization, but its final numerical conclusions covered only a
+large positive tail and the compact interval $[0,1]$. The missing step was a
+uniform numerical estimate near every \emph{finite real singular parameter}.
+We fill precisely that gap. The resulting atlas covers the real parameter
+line of one pencil; it does not cover the six-dimensional moduli space of
+all genus-three curves.
+
+\subsection{Conventions and the earlier input}
+Write
+\begin{equation}\label{eq:family}
+ H=X^4+2Y^4+3Z^4,\qquad F_0=XYZ(X+Y+Z),\qquad t=u/v.
+\end{equation}
+If $L$ is a field of semistable reduction and $d=[L:\QQ]$, the conventions are
+\[
+ e=d^{-1}\widehat\omega_{\rm Ar}^{\,2},\qquad
+ \hF=d^{-1}\widehat{\deg}\,\overline{\det f_*\omega},\qquad
+ \delta_F=d^{-1}\sum_{\sigma:L\hookrightarrow\CC}\delta_F(C_\sigma).
+\]
+The Hodge inner product is $(i/2)\int\eta\wedge\bar\xi$. Since the curves and
+the frames are defined over $\QQ$, all normalized archimedean calculations
+reduce to the same real parameter $t$. We use numerical arithmetic Noether in the form \cite[Lemma 2.4.7]{Jav}
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\DF+\delta_F-12\log(2\pi).
+\end{equation}
+The finite discriminant counts full stable node thicknesses, not the radical
+of bad reduction. The signed invariant $\delta_F$ is retained until it is
+combined with the determinant metric.
+
+Let $D$ be the primitive degree-$21$ polynomial in Appendix~\ref{app:poly}, and
+put
+\begin{equation}\label{eq:boundarypoly}
+ D_h(U,V)=V^{21}D(U/V),\qquad \bd(U,V)=V^6D_h(U,V).
+\end{equation}
+The previous geometric calculation proves that the bidegree-$(4,1)$ family
+$vH+uF_0=0$ is stable over all of $\PP^1_\QQ$. It has twenty-one simple finite
+singular fibers, each an ordinary one-node fiber, and a six-node four-line
+fiber at infinity. The latter graph is $K_4$ and every smoothing parameter
+has order one. These are geometric assertions of the preceding paper;
+the repository scope distinguishes them from the kernel-checked numerical
+and polynomial deductions \cite{Pencil,RepoScope,AllPrime}.
+
+We reuse the all-prime comparison \cite[Theorem 2.1]{AllPrime}:
+\begin{equation}\label{eq:allprime}
+ \left|\DF(C_{u,v})-\log|\bd(u,v)|\right|\le C_\partial.
+\end{equation}
+Its constant is independent of the primitive pair. Its proof identifies an
+actual boundary line with its specified section on the entire characteristic-zero base, and bounds the resulting vertical discrepancy on one proper normal
+arithmetic model. It does not bound exceptional polynomial valuations
+individually.
+
+\subsection{Endpoints}
+\begin{theorem}[Complete rational-parameter bound]\label{thm:elementary}
+Every primitive pair $u\in\ZZ$, $v\in\ZZ_{>0}$ defines a smooth genus-three curve
+in \eqref{eq:family}. There exists one finite constant $K$, depending only on
+the fixed pencil and the chosen invariant normalizations, such that
+\begin{equation}\label{eq:elementary}
+ \boxed{e(C_{u,v})\le\frac{13}{18}\DF(C_{u,v})+K.}
+\end{equation}
+No progression, sign condition on $u$, or exclusion of a real parameter
+neighborhood is required. This theorem uses no Roth approximation estimate.
+\end{theorem}
+
+\begin{theorem}[Roth-assisted sharp asymptotic coefficient]\label{thm:roth}
+For every $\varepsilon>0$ there exists a finite constant $K_\varepsilon$ such that
+\begin{equation}\label{eq:rothbound}
+ \boxed{e(C_{u,v})\le
+       \left(\frac{77}{225}+\varepsilon\right)\DF(C_{u,v})+K_\varepsilon}
+\end{equation}
+for every primitive pair as above. Moreover
+\begin{equation}\label{eq:limsup}
+ \boxed{\limsup_{\log\max\{|u|,v\}\to\infty}
+       \frac{e(C_{u,v})}{\DF(C_{u,v})}=\frac{77}{225}.}
+\end{equation}
+Both assertions in this theorem use Roth's theorem as an additional external
+input \cite{Roth}. No assertion of the form
+$e\le(77/225)\DF+O(1)$ is proved.
+\end{theorem}
+
+\begin{scope}
+Theorems~\ref{thm:elementary}--\ref{thm:roth} are fixed-family results. Constants
+are proved to exist, not numerically certified. The Roth constants are
+ineffective. The coefficient $13/18$ is not presented as a numerical
+improvement of the earlier signed coefficient $5/7$: the scope is now the
+entire rational pencil and there is no curve-dependent delta term on the
+right. The sharper theorem is explicitly separated from the elementary
+approximation argument. Neither theorem is a conductor inequality or a
+uniform theorem on $\overline{\mathcal M}_3$.
+\end{scope}
+
+\section{Exact real boundary and rational smoothness}\label{sec:roots}
+
+\begin{lemma}\label{lem:roots}
+The polynomial $D$ has exactly seven real roots, all simple and irrational.
+There is exactly one in each of
+\[
+ (-82,-81),\ (-56,-55),\ (-29,-28),\ (-2,-1),\ (3,4),\ (4,5),\ (5,6).
+\]
+Its remaining fourteen roots are nonreal. In particular, $D$ has no rational
+root and every finite rational specialization of the pencil is smooth.
+\end{lemma}
+\begin{proof}
+Start the rational Sturm sequence with $D,D'$ and take the negative Euclidean
+remainder at each subsequent step. It has $22$ nonzero terms and ends in a
+constant. The exact variation counts are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interval & Left variations & Right variations & Difference\\
+\midrule
+$(-\infty,+\infty)$ &14&7&7\\
+$(-82,-81)$ &14&13&1\\
+$(-56,-55)$ &13&12&1\\
+$(-29,-28)$ &12&11&1\\
+$(-2,-1)$ &11&10&1\\
+$(3,4)$ &10&9&1\\
+$(4,5)$ &9&8&1\\
+$(5,6)$ &8&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion script constructs every polynomial in this sequence over $\QQ$,
+checks every remainder identity, and evaluates all signs exactly. No
+floating-point root approximations are used. The intervals exhaust the seven
+real roots; squarefreeness gives the simplicity assertion.
+
+For the rational-root assertion, the exact values at $0,1,\ldots,10$ modulo
+$11$ are
+\begin{equation}\label{eq:mod11}
+ (10,1,6,2,6,4,4,5,10,8,10).
+\end{equation}
+If $u/v$ were a rational root in lowest terms, the rational-root theorem would
+give $v\mid15$. Reduction modulo $11$ would therefore give a root of $D$ in
+$\mathbb F_{11}$, contrary to \eqref{eq:mod11}. Smoothness now follows from the
+previous identification of the finite singular parameters with the zeros
+of $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:nonsep}
+At each finite singular parameter the normalization of the fiber is connected
+of genus two. Its polarized metric graph is a unit loop with vertex genus two.
+At infinity the polarized graph is the equilateral $K_4$, with six unit edges
+and four genus-zero vertices.
+\end{lemma}
+\begin{proof}
+A reduced plane quartic having exactly one ordinary node cannot be reducible.
+Indeed a decomposition into two nonzero plane divisors of degrees $d$ and
+$4-d$ would have total intersection number $d(4-d)\ge3$. Nodal intersections
+between components are transverse, so they cannot all be the single node.
+Grouping components gives the same contradiction for more components.
+The arithmetic genus is three, so normalization at the unique node has
+genus two. First-order transversality makes the edge length one. The
+infinity assertion is the previously verified four-line degeneration, with
+all six smoothing parameters of order one.
+\end{proof}
+
+\section{The actual Hodge line and its vertical index}\label{sec:hodge}
+
+Use the fixed unimodular numerators
+\[
+ P_1=-X-Y-Z,\qquad P_2=-Z,\qquad P_3=Y,
+\]
+and the homogeneous residue form
+$\Omega=X\dd Y\wedge\dd Z-Y\dd X\wedge\dd Z+Z\dd X\wedge\dd Y$.
+On the finite parameter chart and its reciprocal chart set
+\begin{align}
+ \eta_i(t)&=\res\frac{P_i\Omega}{H+tF_0},&
+ \eta_i^\infty(\tau)&=\res\frac{P_i\Omega}{F_0+\tau H}.
+\end{align}
+At $\tau=1/t$ the exact transition is
+\begin{equation}\label{eq:frametransition}
+ \eta_i^\infty(1/t)=t\eta_i(t),\qquad
+ \bigwedge_i\eta_i^\infty=t^3\bigwedge_i\eta_i.
+\end{equation}
+These are nonvanishing determinant Hodge frames across the respective
+stable fibers, not just on the smooth parameter locus. Relative adjunction
+for the bidegree-$(4,1)$ family gives
+\[
+ \omega_{\mathcal C/\PP^1}=\OO(1,1)|_{\mathcal C},\qquad
+ f_*\omega\simeq H^0(\PP^2,\OO(1))\otimes\OO_{\PP^1}(1),
+\]
+so its determinant Hodge line is $\OO(3)$. The residue transition
+\eqref{eq:frametransition} fixes the isomorphism actually being used.
+
+Let $G(t)$ be the $3\times3$ Hodge Gram matrix in the $\eta_i(t)$ frame. For the
+primitive integral equation, put
+\[
+ \alpha_{i;u,v}=\res\frac{P_i\Omega}{vH+uF_0};\qquad \eta_i(t)=v\alpha_{i;u,v}.
+\]
+The preceding proper-duality comparison gives an inclusion of the stable
+Hodge lattice $V_{u,v}$ in the plane-model dualizing lattice $W_{u,v}$.
+Write
+\[
+ \det V_{u,v}=\mathfrak a_{u,v}\det W_{u,v},\qquad
+ \JJ_{u,v}=[L:\QQ]^{-1}\log N\mathfrak a_{u,v}\ge0.
+\]
+The exact degree formula is
+\begin{equation}\label{eq:hodgeheight}
+ \hF(C_{u,v})=3\log v-\JJ_{u,v}-\frac12\log\det G(t).
+\end{equation}
+The same index appears only once.
+
+\begin{proposition}[Uniformly bounded Hodge discrepancy]\label{prop:J}
+For the fixed pencil there is a finite constant $C_\lambda$ such that
+\begin{equation}\label{eq:Jbounded}
+ 0\le\JJ_{u,v}\le C_\lambda
+\end{equation}
+for all primitive rational specializations.
+\end{proposition}
+\begin{proof}
+Use the single proper normal arithmetic model $T$ constructed in
+\cite[Lemma 4.1]{AllPrime}. It has a proper map to $\PP^1_\ZZ$, finite and
+surjective on the rational fiber, and carries a stable family which is
+isomorphic on \emph{all} of $T_\QQ$ to the pulled-back pencil. Let $L_{\rm st}$
+be its determinant Hodge line and $L_{\rm pl}$ the pullback of $\OO(3)$, with
+the plane-family identification just described. They have a specified
+isomorphism over $T_\QQ$, including the horizontal boundary. Viewed as a
+rational section of $L_{\rm st}\otimes L_{\rm pl}^{-1}$, that isomorphism has
+a vertical Cartier divisor $W_\lambda$.
+
+The vertical domination lemma of \cite[Lemma 4.2]{AllPrime} gives
+\begin{equation}\label{eq:vertical}
+ -\sum_p c_p\Div_T(p)\ \le W_\lambda\le\sum_p c_p\Div_T(p)
+\end{equation}
+for finitely many integers $c_p\ge0$. Concretely, choose $c_p$ at least the
+absolute coefficient of $W_\lambda$ along each component above $p$, divided
+by that component's multiplicity in $\Div_T(p)$. Normality turns these
+nonnegative Weil coefficients into effective Cartier differences. This is
+a domination, not a claim that every vertical divisor is a linear combination
+of whole prime fibers.
+
+Lift $[u:v]$ to a point of $T_\QQ$ over a number field $L$ and extend over
+each local ring $\OO_{L,w}$ by properness. Pullback of \eqref{eq:vertical}
+bounds the local determinant discrepancy by $c_p e(w/p)$ in absolute value.
+The discrepancy is the same determinant comparison that defines
+$\mathfrak a_{u,v}$: both identifications are induced by the actual stable
+family and the fixed residue frame. On multiplying by $f(w/p)\log p$,
+summing and dividing by $[L:\QQ]$, the identity
+$\sum_{w\mid p}e(w/p)f(w/p)=[L:\QQ]$ gives
+\[
+ |\JJ_{u,v}|\le\sum_pc_p\log p=:C_\lambda.
+\]
+The prior lattice inclusion gives the nonnegative sign. No bound for a
+splitting-field discriminant is introduced.
+\end{proof}
+
+\begin{remark}
+Only $\JJ\ge0$ is needed for the upper bounds. Its boundedness is used later
+for the two-sided asymptotic formulas and the sharpness statement. It is
+not a new negative correction to be subtracted in addition to the existing
+$-12\JJ$.
+\end{remark}
+
+\section{Coupling delta and the determinant metric}\label{sec:coupling}
+
+The additional analytic input is de Jong's theorem, not a new period-size
+conjecture. In his notation $a\sim b$ means that $a-b$ extends continuously
+across the degeneration point.
+
+\begin{lemma}[A direct metric-extension consequence]\label{lem:coupled}
+Let $\mathcal X\to\mathbb D$ be a semistable complex family, smooth off $s=0$,
+and let $G_\sigma(s)$ be the Hodge Gram matrix of a holomorphic frame whose
+wedge generates the determinant Hodge line across $0$. If $\Gamma$ is the
+polarized metric graph of the central fiber, then
+\begin{equation}\label{eq:coupled}
+ \delta_F(\mathcal X_s)+6\log\det G_\sigma(s)
+ -(\ell(\Gamma)+\epsilon(\Gamma))\log|s|^{-1}
+\end{equation}
+extends continuously across $s=0$.
+\end{lemma}
+\begin{proof}
+De Jong's Theorem 1.1 and equation (1.6) \cite{deJong} give
+\[
+ \delta_F\sim-(\ell+\epsilon)\log|s|-6\log\det\Im\Omega(s),
+ \qquad \log\|\sigma\|_H\sim\tfrac12\log\det\Im\Omega(s).
+\]
+Here $\|\sigma\|_H^2=\det G_\sigma$. Multiplying the second relation by $12$
+and adding proves the assertion. A genus-only change of delta normalization
+changes just the bounded constant.
+\end{proof}
+
+\begin{remark}[The cancellation must not be counted twice]\label{rem:loglog}
+If a particular degeneration has
+$\log\det G=b\log L+O(1)$, with $L=\log|s|^{-1}$, then its corresponding
+delta expansion contains $-6b\log L$. In the combination used by Noether,
+\[
+ 6\log\det G+\delta_F
+ =6b\log L+(\ell+\epsilon)L-6b\log L+O(1).
+\]
+Thus these logarithmic period terms cancel. The earlier signed bounds with
+$-18\log\log t-\delta_F$ were legitimate; after replacing delta by its matching
+boundary expansion, the same $-18\log\log t$ cannot be retained as an extra
+saving. Lemma~\ref{lem:coupled} avoids needing a separate general formula
+for the growth of $\det\Im\Omega$.
+\end{remark}
+
+\subsection{Two exact polarized-graph computations}
+For genus three, the resistance formulas \cite[Lemma 2.1 and Theorem 2.3]{Cinkir}
+are
+\begin{equation}\label{eq:epsilon}
+ \tau(\Gamma)=\frac14\int_\Gamma
+       \bigl(\partial_x r(x,p)\bigr)^2\dd x,\quad
+ \theta(\Gamma)=\sum_{p,q}K(p)K(q)r(p,q),\quad
+ \epsilon(\Gamma)=\frac83\tau(\Gamma)+\frac16\theta(\Gamma).
+\end{equation}
+The sum defining $\theta$ is over ordered vertex pairs, with
+$K(p)=\operatorname{val}(p)-2+2g(p)$.
+
+For the finite one-node graph, the single vertex has genus two and the loop
+has length one. Along the loop $r(x,p)=x(1-x)$; hence
+\[
+ \tau=\frac14\int_0^1(1-2x)^2\dd x=\frac1{12},\qquad
+ \theta=0,\qquad \epsilon=\frac29,\qquad \ell+\epsilon=\frac{11}{9}.
+\]
+
+For $K_4$, all edges have length one. The Laplacian and its pseudoinverse are
+\[
+ L=4I-\mathbf1\mathbf1^t,\qquad
+ L^+=\frac14I-\frac1{16}\mathbf1\mathbf1^t.
+\]
+Thus every pair of distinct vertices has resistance $1/2$. All four canonical
+vertex coefficients are one, so $\theta=12(1/2)=6$. Fix a vertex $p$. On each
+of the three incident edges, with $x$ measured from $p$, one has
+$r(x,p)=x-x^2/2$; on each of the three opposite edges one has
+$r(x,p)=1/2+x(1-x)/2$. Their squared-derivative integrals are respectively
+$1/3$ and $1/12$. Therefore
+\begin{equation}\label{eq:K4epsilon}
+ \tau(K_4)=\frac14\left(3\cdot\frac13+3\cdot\frac1{12}\right)=\frac5{16},
+ \qquad \epsilon(K_4)=\frac{11}{6},\qquad
+ \ell(K_4)+\epsilon(K_4)=\frac{47}{6}.
+\end{equation}
+The script independently checks the two interior-resistance formulas by
+inserting a vertex on an edge and inverting its grounded conductance matrix.
+The graph constants are not borrowed from a superficially similar graph.
+
+\section{Global defect formulas on the parameter line}\label{sec:global}
+
+Let $\alpha_1,\ldots,\alpha_7$ be the real roots from
+Lemma~\ref{lem:roots}. For real finite $t$ define the chordal proximity functions
+\begin{align}\label{eq:proximities}
+ \lambda_\alpha(t)&=\log\frac{\sqrt{1+t^2}\sqrt{1+\alpha^2}}{|t-\alpha|},&
+ \lambda_\infty(t)&=\tfrac12\log(1+t^2),\notag\\
+ \Aprox(t)&=\sum_{j=1}^7\lambda_{\alpha_j}(t),&
+ \II(t)&=\lambda_\infty(t).
+\end{align}
+All are nonnegative where defined. Use the Euclidean reference height and
+reference-normalized determinant
+\begin{equation}\label{eq:normalization}
+ \HH(u,v)=\tfrac12\log(u^2+v^2),\qquad
+ \GG(t)=(1+t^2)^3\det G(t).
+\end{equation}
+The reference height differs from $\log\max\{|u|,v\}$ by at most
+$\frac12\log2$. By \eqref{eq:frametransition},
+\[
+ (1+t^{-2})^3|t|^6=(1+t^2)^3,
+\]
+so $\GG$ is the same squared norm ratio in the reciprocal chart. Equation
+\eqref{eq:hodgeheight} becomes
+\begin{equation}\label{eq:FSheight}
+ \hF=3\HH-\JJ-\tfrac12\log\GG.
+\end{equation}
+
+\begin{proposition}[Bounded global remainders]\label{prop:global}
+There are bounded functions $r_\partial(u,v)$ and $r_e(u,v)$, with bounds
+independent of the primitive pair, such that
+\begin{align}
+ \DF(C_{u,v})&=27\HH(u,v)-\Aprox(t)-6\II(t)+r_\partial(u,v),\label{eq:Dglobal}\\
+ e(C_{u,v})+12\JJ_{u,v}
+   &=9\HH(u,v)-\frac29\Aprox(t)-\frac{11}{6}\II(t)+r_e(u,v).\label{eq:eglobal}
+\end{align}
+In view of Proposition~\ref{prop:J}, the term $12\JJ$ can also be absorbed in
+a bounded remainder when a two-sided asymptotic formula is needed.
+\end{proposition}
+\begin{proof}
+Factor $D$ over $\CC$ with leading coefficient $15$. For a nonreal root $z$,
+the function
+\[
+ \log\frac{\sqrt{1+t^2}\sqrt{1+|z|^2}}{|t-z|}
+\]
+is continuous and bounded on $\PP^1(\RR)$. The fourteen such terms, together
+with the constant $\log15+\frac12\sum_{D(z)=0}\log(1+|z|^2)$, can be absorbed
+in one bounded term. Factoring the homogeneous boundary section gives
+\[
+ \log|\bd(u,v)|=27\HH-\Aprox-6\II+O(1).
+\]
+Equation~\eqref{eq:allprime} proves \eqref{eq:Dglobal}.
+
+Set $Q(t)=\delta_F(C_t)+6\log\GG(t)$. At a finite real root $\alpha_j$, the
+actual determinant frame extends nonvanishingly and the smoothing parameter
+is $t-\alpha_j$ times a nonzero holomorphic unit. Lemma~\ref{lem:coupled}
+and the one-loop computation show that
+$Q(t)-(11/9)\lambda_{\alpha_j}(t)$ extends continuously across that point.
+At infinity the reciprocal frame extends nonvanishingly, the six smoothing
+parameters have order one, and \eqref{eq:K4epsilon} shows that
+$Q(t)-(47/6)\lambda_\infty(t)$ extends continuously there. All other proximity
+terms are continuous at the point being considered. Hence
+\begin{equation}\label{eq:Qglobal}
+ Q(t)-\frac{11}{9}\Aprox(t)-\frac{47}{6}\II(t)
+\end{equation}
+extends continuously over the entire compact space $\PP^1(\RR)$, and is
+bounded. This is where compactness is used: \emph{after} the local singular
+terms have been computed and removed.
+
+Finally substitute \eqref{eq:FSheight}, \eqref{eq:Dglobal}, and
+\eqref{eq:Qglobal} in \eqref{eq:noether}. The main terms are
+\[
+ 36\HH-(27\HH-\Aprox-6\II)
+       -\left(\frac{11}{9}\Aprox+\frac{47}{6}\II\right)
+ =9\HH-\frac29\Aprox-\frac{11}{6}\II.
+\]
+All remaining terms are bounded, proving \eqref{eq:eglobal}.
+\end{proof}
+
+\begin{remark}
+The functions in \eqref{eq:Qglobal} encode the actual metric, not an arbitrary
+Hermitian-lattice model. This step is an application of existing
+Lear-extension/Arakelov degeneration theory. It is not evidence that this
+calculation is disconnected from established global line-bundle methods.
+Conversely, compactness of a parameter space alone would not have proved
+\eqref{eq:Qglobal} before its singular terms were identified.
+\end{remark}
+
+\section{Closing the complete atlas without Roth}\label{sec:elementary}
+
+Choose disjoint small intervals around the seven real roots, one neighborhood
+of infinity, and take the compact remainder. Shrink the nodal neighborhoods
+so that $|t-\alpha_j|<e^{-1}$ and choose the infinity neighborhood with
+$|t|>e$. This produces a finite collection of regions; there is no varying
+valuation cone to solve on this one-dimensional base.
+
+Put $V=\log v\ge0$. Proposition~\ref{prop:global} gives the following uniform
+local forms. All $O(1)$ terms in a given row are bounded across its whole
+region, including arbitrarily close approaches to the singular point.
+\begin{center}
+\begin{tabular}{@{}p{.27\textwidth}p{.29\textwidth}p{.32\textwidth}@{}}
+\toprule
+Region & $\DF$ & $e+12\JJ$\\
+\midrule
+Compact smooth core & $27V+O(1)$ & $9V+O(1)$\\[3pt]
+Finite node;\newline $L=\log|t-\alpha|^{-1}$ & $27V-L+O(1)$ & $9V-\frac29L+O(1)$\\[3pt]
+Infinity, $L=\log|t|$ & $27V+21L+O(1)$ & $9V+\frac{43}{6}L+O(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For bounded $t$, $\HH=V+O(1)$. Near one finite root its proximity is $L+O(1)$
+and all other proximities are bounded. At infinity $\HH=V+L+O(1)$,
+$\II=L+O(1)$, and $\Aprox=O(1)$. These observations prove every row.
+
+\begin{lemma}[Elementary proximity budget]\label{lem:Liouville}
+In a fixed finite-root neighborhood,
+\begin{equation}\label{eq:Liouville}
+ L\le21V+O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The nonzero integer $D_h(u,v)=v^{21}D(t)$ has absolute value at least one.
+Because the root is simple, $D(t)=(t-\alpha)U_\alpha(t)$ with $U_\alpha$
+nonvanishing and bounded above and below in a sufficiently small fixed
+neighborhood. In particular
+\[
+ 1\le |D_h(u,v)|\le C v^{21}|t-\alpha|.
+\]
+Taking logarithms proves \eqref{eq:Liouville}. The exponent $21$ is the degree
+of the finite discriminant polynomial, not $27$; the factor $v^6$ belongs to
+the boundary at infinity and must not be lost or counted here twice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:elementary}]
+Smoothness was proved in Lemma~\ref{lem:roots}. On the compact core, the first
+row gives $e+12\JJ\le\DF/3+O(1)$. In a finite-root region, the exact linear
+identity is
+\begin{equation}\label{eq:finiteclosing}
+ \left(9V-\frac29L\right)-\frac{13}{18}(27V-L)
+       =\frac12(L-21V).
+\end{equation}
+Lemma~\ref{lem:Liouville} and the bounded remainders give
+$e+12\JJ\le(13/18)\DF+O(1)$.
+
+At infinity, the corresponding identity is
+\begin{equation}\label{eq:tailclosing}
+ \left(9V+\frac{43}{6}L\right)-\frac{43}{126}(27V+21L)
+       =-\frac3{14}V\le0.
+\end{equation}
+Thus $e+12\JJ\le(43/126)\DF+O(1)$ there, including the negative tail.
+Since $\DF\ge0$ and $1/3<43/126<13/18$, the finitely many regional constants
+have one maximum valid with coefficient $13/18$. Dropping the nonnegative
+$12\JJ$ proves the theorem.
+\end{proof}
+
+\begin{corollary}[Two useful specializations]\label{cor:tail}
+On any bounded compact real region avoiding the finite singular parameters,
+$e\le\DF/3+O(1)$. For all primitive rational pairs with $|u/v|$ sufficiently
+large,
+\begin{equation}\label{eq:newtail}
+ e(C_{u,v})\le\frac{43}{126}\DF(C_{u,v})
+                -\frac3{14}\log v-12\JJ_{u,v}+O(1).
+\end{equation}
+For integer parameters $n\to\pm\infty$, the two-sided asymptotics are
+\begin{equation}\label{eq:integerasymp}
+ \DF(C_n)=21\log|n|+O(1),\qquad
+ e(C_n)=\frac{43}{6}\log|n|+O(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The inequalities are the first and third rows and their closing identities.
+For the integer asymptotics, take $v=1$ in the third row and use the boundedness
+of $\JJ$ from Proposition~\ref{prop:J}.
+\end{proof}
+
+\begin{lemma}\label{lem:Dproper}
+As $\log\max\{|u|,v\}\to\infty$ over primitive pairs, $\DF(C_{u,v})\to\infty$.
+\end{lemma}
+\begin{proof}
+On bounded real parameter regions the first two rows, together with
+\eqref{eq:Liouville}, give $\DF\ge6\log v-O(1)$; bounded $t$ and unbounded
+height force $v\to\infty$. On either tail the third row gives
+$\DF=21\log|u|+6\log v+O(1)$, which tends to infinity whenever the height
+does. A finite maximum of the regional error bounds completes the argument.
+\end{proof}
+
+\section{The sharper coefficient with an explicit extra input}\label{sec:roth}
+
+The elementary exponent $21$ was enough to close the whole pencil. Replacing
+it by the known algebraic-approximation exponent gives a sharper theorem,
+without changing any geometric construction.
+
+\begin{lemma}[Roth proximity budget]\label{lem:Roth}
+For every $\eta>0$, simultaneously in the seven finite-root neighborhoods,
+\begin{equation}\label{eq:Roth}
+ L\le(2+\eta)V+O_\eta(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every $\alpha_j$ is real algebraic and irrational. Roth's theorem \cite{Roth}
+therefore supplies a positive $c_{j,\eta}$ such that, for all reduced $u/v$,
+\[
+ |u/v-\alpha_j|\ge c_{j,\eta}v^{-2-\eta}.
+\]
+The finite exceptional set in Roth's finiteness formulation is absorbed by
+reducing $c_{j,\eta}$. Taking the minimum over the seven roots and taking
+logarithms proves the lemma. No numerical value of this minimum is claimed.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:rothbound}]
+For $\mu<27$ define
+\begin{equation}\label{eq:amu}
+ a(\mu)=\frac{9-(2/9)\mu}{27-\mu}.
+\end{equation}
+The exact identity
+\begin{equation}\label{eq:muclosing}
+ \left(9V-\frac29L\right)-a(\mu)(27V-L)
+ =\frac3{27-\mu}(L-\mu V)
+\end{equation}
+shows that any proximity bound $L\le\mu V+O(1)$ gives a coefficient $a(\mu)$
+in the finite nodal regions. Here
+\[
+ a(2)=\frac{77}{225},\qquad
+ a(2+\eta)-\frac{77}{225}=\frac{3\eta}{25(25-\eta)}.
+\]
+Choose $0<\eta<1$ sufficiently small that the last expression is below the
+specified $\varepsilon$. Lemma~\ref{lem:Roth} closes all seven nodal regions.
+The other regional coefficients are smaller, since
+\begin{equation}\label{eq:ordering}
+ \frac13<\frac{43}{126}<\frac{77}{225},\qquad
+ \frac{77}{225}-\frac{43}{126}=\frac1{1050}.
+\end{equation}
+Taking the maximum of the finitely many constants and dropping $12\JJ$
+proves \eqref{eq:rothbound}.
+\end{proof}
+
+\subsection{Why the limiting coefficient is attained}
+\begin{proof}[Proof of \eqref{eq:limsup}]
+Lemma~\ref{lem:Dproper} and \eqref{eq:rothbound} imply the upper bound
+$\limsup e/\DF\le77/225$.
+
+Fix any one of the seven real roots $\alpha$, and let $u_j/v_j$ be its
+continued-fraction convergents with positive denominators. They are primitive,
+$v_j\to\infty$, and
+\[
+ 0<|u_j/v_j-\alpha|<v_j^{-2}.
+\]
+Put $V_j=\log v_j$ and $L_j=\log|u_j/v_j-\alpha|^{-1}$. The displayed estimate
+gives $L_j/V_j\ge2$. Lemma~\ref{lem:Roth}, for every fixed $\eta>0$, gives
+$\limsup L_j/V_j\le2+\eta$. Hence $L_j/V_j\to2$.
+
+Proposition~\ref{prop:J} lets us use the second row of the atlas as a two-sided
+formula for $e$ itself. It follows that
+\[
+ \frac{\DF(C_{u_j,v_j})}{V_j}\longrightarrow25,\qquad
+ \frac{e(C_{u_j,v_j})}{V_j}\longrightarrow9-\frac49=\frac{77}{9}.
+\]
+Their ratio tends to $77/225$, proving the reverse inequality and the exact
+limsup.
+\end{proof}
+
+\begin{remark}[Infimum slope is not an endpoint bound]
+Near a finite root, at the exact coefficient $77/225$ the remaining term is
+\[
+ e-\frac{77}{225}\DF=\frac3{25}(L-2V)+O(1).
+\]
+Roth bounds this by an arbitrarily small multiple of $V$ plus a constant;
+it does not show $L-2V=O(1)$. We therefore do not turn the limsup assertion
+into an unsupported bounded-error inequality at the exact coefficient.
+Continued fractions likewise do not justify such an endpoint assertion.
+\end{remark}
+
+\section{What this iteration changes}\label{sec:meaning}
+
+The completed atlas has seven nodal neighborhoods, one neighborhood of
+infinity, and a compact smooth remainder. Its topology is elementary. The
+work was identifying the correct singular metric combination, computing the
+two polarized-graph coefficients, and controlling rational proximity to the
+finite singular parameters. After those steps, a finite maximum of constants
+really does close the argument; no further abstract compactness theorem is
+needed.
+
+The new input is not another independent Gram saving. It is the compatibility
+of the Hodge metric and signed delta in Lemma~\ref{lem:coupled}. Treating delta
+as a completely unrelated error would conceal that compatibility. In
+particular, the period $\log\log$ gains are not still available after they
+have canceled with delta. The surviving coefficients are $\epsilon=2/9$
+at a finite node and $\epsilon=11/6$ at infinity, reflected directly in
+\eqref{eq:eglobal}.
+
+The all-prime comparison has a second application: the same vertical method
+bounds the actual Hodge lattice discrepancy. Thus integral line-bundle
+geometry contributes more than an abstract identity here. It supplies a
+uniform arithmetic error bound needed for a sharp asymptotic conclusion.
+This remains a \emph{fixed-model} conclusion; its constants have not been
+controlled as the pencil varies.
+
+Finally, the proof is not a new route around Roth or a conductor conjecture.
+The elementary theorem stands separately. The sharper theorem transparently
+uses Roth to improve the already isolated finite-root proximity exponent.
+The twenty-seven boundary multiplicities, including the six at infinity,
+remain full contact orders at finite places. No exponent-exclusion or abc
+consequence is asserted.
+
+\section{Formalization boundary and next kernel targets}
+
+The new mathematical deductions are stated so that their source of evidence
+is explicit. The following table is a proof ledger, not a claim of completed
+Lean code.
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.29\textwidth}Y@{}}
+\toprule
+Component & Status and exact use\\
+\midrule
+All-prime boundary pair & Reused from \cite{AllPrime}; its newer formalization
+commit was reported by the user but not visible in the GitHub reads.\\[3pt]
+Stable family and node types & Prior paper's geometric construction and exact
+polynomial certificates; the finite node's connected normalization is justified
+here by Bezout.\\[3pt]
+Bounded Hodge index & New paper deduction from the same proper normal comparison
+model and vertical domination lemma. No final height bound is an input.\\[3pt]
+Metric extension & De Jong, Theorem 1.1 and equation (1.6), applied with an actual
+nonvanishing determinant frame. This is an external analytic theorem.\\[3pt]
+Graph coefficients & Resistance integration and exact rational algebra;
+Cinkir's genus-three epsilon formula is the stated external identification.\\[3pt]
+Rational and real roots & Exact modular and Sturm calculations on the printed
+polynomial, independently executable.\\[3pt]
+Global closing & Explicit linear identities \eqref{eq:finiteclosing},
+\eqref{eq:tailclosing}, and \eqref{eq:muclosing}, with bounded remainders retained.\\[3pt]
+Sharp asymptotic slope & Additional Roth theorem, elementary continued fractions,
+and bounded Hodge index. No exact-endpoint estimate is inferred.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A minimal next Lean implementation can separate four pieces: the exact
+mod-$11$ and Sturm certificates; the two resistance/epsilon calculations;
+the finite-region bounded-remainder algebra; and the local-to-global finite
+maximum. The last two should take the specified metric-extension and
+vertical-comparison interfaces, not the desired final height or discriminant
+inequality. Roth belongs in an optional endpoint module, not in the elementary
+bound. Constructing the complete stable family, period matrix and Arakelov
+metric internally remains distinct from these conditional kernel deductions.
+
+\appendix
+\section{The exact polynomial and reproducible checks}\label{app:poly}
+The coefficient vector of $D(T)=\sum_{i=0}^{21}d_iT^i$, in ascending order, is
+printed below. This is the same polynomial used by the preceding K4 round.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{}}
+\toprule
+$i$ & $d_i$ & $i$ & $d_i$\\
+\midrule
+0&$-461689330549653504$&11&$6722974384128$\\
+1&$0$&12&$314914111488$\\
+2&$0$&13&$-341090500608$\\
+3&$-81757485618167808$&14&$-60618571776$\\
+4&$8816983743135744$&15&$388104192$\\
+5&$0$&16&$1144192256$\\
+6&$-3343941277581312$&17&$141769728$\\
+7&$436257008123904$&18&$8045632$\\
+8&$221194305404928$&19&$228984$\\
+9&$-38681280774144$&20&$3058$\\
+10&$3393309376512$&21&$15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The standalone companion \nolinkurl{verify_k4_complete_atlas.py} requires
+Python $\ge3.10$ and SymPy. Run
+\begin{quote}\small\ttfamily
+python verify\_k4\_complete\_atlas.py \\
+\hspace*{1em}--output k4\_complete\_atlas\_verification.txt
+\end{quote}
+It checks fifty exact groups: squarefreeness; the mod-$11$ vector; the actual
+Sturm recurrence and interval signs; homogeneous boundary and frame weights;
+two independently computed resistance functions; graph invariants; every
+closing coefficient; and bounded-error/index bookkeeping. The recorded run
+used Python 3.13.5 and SymPy 1.14.0, and all fifty groups passed.
+
+The Sturm construction uses the explicit initial pair $(D,D')$ and rational
+negative remainders, rather than relying on a software routine to preserve
+the normalization of that initial pair. The generated Sturm coefficients are
+reproducible from the printed polynomial. No decimal root or period samples
+are treated as a proof. The computational report is not a Lean receipt and
+does not check the cited geometry, analysis, or Roth's theorem.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Pencil} Arithmetic cohomology project,
+\emph{From a $K_4$ local calculation to a global arithmetic estimate},
+5 October 2026. Supplied manuscript \nolinkurl{k4_pencil_iteration.tex},
+especially the finite singular-fiber calculation and the actual residue frames.
+
+\bibitem{AllPrime} Arithmetic cohomology project,
+\emph{All-prime boundary comparison for the $K_4$ pencil},
+5 October 2026. Supplied manuscript \nolinkurl{k4_all_prime_iteration.tex},
+Theorem 2.1 and the fixed proper-model and vertical-domination lemmas in
+Section 4. Its paper proof is an explicit dependency of this iteration.
+
+\bibitem{Repo} ChangweiZhou/arithmetic-cohomology,
+\emph{K4 pencil validation}, commit
+\nolinkurl{51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b},
+\nolinkurl{docs/Parshin/K4_PENCIL_VALIDATION.md}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/51ffc8c3da8f555d017bbb03e5ecddc1abbdb56b/docs/Parshin/K4_PENCIL_VALIDATION.md}.
+
+\bibitem{RepoScope} Same repository and commit,
+\nolinkurl{docs/Parshin/K4_PENCIL.md} and
+\nolinkurl{RequestProject/Parshin/K4Pencil/Results.lean}.
+The scope note distinguishes conditional numerical deductions from geometric
+realizations and exact resultant normalizations.
+
+\bibitem{deJong} R. de Jong,
+\emph{Faltings delta-invariant and semistable degeneration},
+J. Differential Geom. \textbf{111} (2019), 241--301.
+Theorem 1.1, the definition of $\sim$ immediately preceding it, and equation (1.6).
+\url{https://arxiv.org/abs/1511.06567}.
+
+\bibitem{Cinkir} Z. Cinkir,
+\emph{Admissible invariants of genus 3 curves},
+Manuscripta Math. \textbf{148} (2015), 317--339.
+Lemma 2.1 and Theorem 2.3.
+\url{https://arxiv.org/abs/1405.7413}.
+
+\bibitem{Jav} A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+
+\bibitem{Roth} K. F. Roth,
+\emph{Rational approximations to algebraic numbers},
+Mathematika \textbf{2} (1955), 1--20.
+\url{https://doi.org/10.1112/S0025579300000644}.
+The rational-approximation theorem is used only in Section~\ref{sec:roth}.
+\end{thebibliography}
+\end{document}
