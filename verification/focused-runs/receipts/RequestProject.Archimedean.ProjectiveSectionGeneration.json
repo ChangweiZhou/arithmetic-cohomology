@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+  "source": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+  "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+  "input_sha256": "05e0552f2abda193d88105000068a73dc585f151f2a9ce2d975c48e2f366ecd8",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+    "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveSectionGeneration-20261006T082925/ProjectiveSectionGeneration.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveSectionGeneration-20261006T082925/ProjectiveSectionGeneration.ilean",
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean"
+  ],
+  "pid": 10,
+  "log": "verification/focused-runs/ProjectiveSectionGeneration-20261006T082925.log",
+  "started_at_utc": "2026-10-06T08:29:25.626796+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8957657088,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T08:29:35.627613+00:00",
+  "elapsed_seconds": 20.01351547241211,
+  "log_bytes": 0,
+  "mem_available_bytes": 8299589632,
+  "process_samples": [
+    {
+      "pid": 10,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 6.44,
+      "cpu_system_seconds": 2.75,
+      "rss_bytes": 3872264192,
+      "minor_faults": 104471,
+      "major_faults": 1991,
+      "io": {
+        "rchar": 3070464,
+        "wchar": 1,
+        "syscr": 34699,
+        "syscw": 1,
+        "read_bytes": 102612992,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 13.722692,
+    "system_seconds": 3.152684,
+    "peak_rss_bytes": 3904921600,
+    "major_faults": 2016,
+    "minor_faults": 107570
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T08:29:45.640334+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.olean": "d605c7d3df338eb6da9ad5f5695f66976ad23f36f1644a2d3853fc048bb9003f",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.olean.private": "1833585995e7ffd4c757e9374a78504d707acc144572353fe8fa9d07110da9c6",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.olean.server": "bf58c1eb427c709a2aad3e02b8873c62cbe96821509d5ba24dccd73146054c5f",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.ir": "bbdda9882830a888cb7cde2682a6da41cccf7c449f241659f46aff075467aa8d",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.ilean": "9d69da7fb72af8f4f2233d6fa12ecf375e931508c870ff80bf163ebd37d9f538"
+  },
+  "olean_sha256": "d605c7d3df338eb6da9ad5f5695f66976ad23f36f1644a2d3853fc048bb9003f"
+}

@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+  "source": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+  "source_sha256": "e0b2a2e01f4b418b35490cca1d6d9232fd6c7f3bb4e5146642c7d31795d92f9c",
+  "input_sha256": "304ac536dd4996db3523bf21ec7b1f9f1295e742fd9d53751ea84d686c852c92",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "e0b2a2e01f4b418b35490cca1d6d9232fd6c7f3bb4e5146642c7d31795d92f9c",
+    "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveSectionGeneration-20261006T082448/ProjectiveSectionGeneration.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveSectionGeneration-20261006T082448/ProjectiveSectionGeneration.ilean",
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean"
+  ],
+  "pid": 11,
+  "log": "verification/focused-runs/ProjectiveSectionGeneration-20261006T082448.log",
+  "started_at_utc": "2026-10-06T08:24:48.907693+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8943046656,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T08:24:58.908865+00:00",
+  "elapsed_seconds": 20.011688470840454,
+  "log_bytes": 0,
+  "mem_available_bytes": 8337432576,
+  "process_samples": [
+    {
+      "pid": 11,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 5.69,
+      "cpu_system_seconds": 2.87,
+      "rss_bytes": 3869896704,
+      "minor_faults": 104587,
+      "major_faults": 2944,
+      "io": {
+        "rchar": 3070452,
+        "wchar": 1,
+        "syscr": 34699,
+        "syscw": 1,
+        "read_bytes": 213282816,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 12.402581,
+    "system_seconds": 3.366213,
+    "peak_rss_bytes": 3895279616,
+    "major_faults": 2951,
+    "minor_faults": 108381
+  },
+  "exit_code": 1,
+  "interruption_signal": 2,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T08:25:08.919863+00:00"
+}
