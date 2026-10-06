@@ -9,3 +9,5 @@ public import RequestProject.Parshin.AllPrime
 public import RequestProject.Parshin.Atlas
 
 public import RequestProject.Parshin.ModuliChart
+
+public import RequestProject.Parshin.Horikawa

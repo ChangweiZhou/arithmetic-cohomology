@@ -1,0 +1,51 @@
+{
+  "timestamp_utc": "2026-10-06T13:51:15.708514+00:00",
+  "lean": "4.28.0",
+  "mathlib": "v4.28.0",
+  "branch": "codex/parshin-ramification",
+  "parent_commit": "a115d8446f50a2e2c23ef01835ae1affde588e12",
+  "build": {
+    "command": "lake build",
+    "passed": true,
+    "jobs": 8726,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-horikawa-build.log"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 59,
+    "observed_count": 59,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 700,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/Horikawa/Audit.lean": "a6df55e5fd77e0d217b2956bae2eea19f55d072ee3c7d13c8425cc8e277f9815",
+    "RequestProject/Parshin/Horikawa/Closing.lean": "784e93cfd93b49ff83a1dc8a4a04869570cef3be62c20ea68ed03b5797d9a78b",
+    "RequestProject/Parshin/Horikawa/Compact.lean": "e88cf24ee67e24405ccc114be1b62aaa6dd5246991df5fba163d6c86821037b5",
+    "RequestProject/Parshin/Horikawa/Local.lean": "7024612ec34250c2748b03b5e6a099d198721826f86a54535a370e44f635014a",
+    "RequestProject/Parshin/Horikawa/Multiplication.lean": "c92f36640032e78cfddef2657ba2cb7d3dba40719c97d3bd008bda8db0b11e12",
+    "RequestProject/Parshin/Horikawa/Normalized.lean": "8fab032a6ab7d5dd551651ce6d67b0b99836f6c678c02b09c7b96d5c6f03adb7",
+    "RequestProject/Parshin/Horikawa/Regression.lean": "6b7d411eeb7c2dc341259008b078d28e9b894c7ab9d6bc32b97282c7fc4f242b",
+    "RequestProject/Parshin/Horikawa/Results.lean": "2a250c26c9f59ca90c5a13d49f254ce107273932439c9f0336f0c4b2b3e717bd",
+    "RequestProject/Parshin/Horikawa/SymmetricSquare.lean": "9dcbf39d503d4b7cfb57b074f4efa681a0fc5a49fe39541d33c109a0bfeaf960",
+    "RequestProject/Parshin/Horikawa/Valuations.lean": "b7826ae387d2b2ac0253e72fe1ec2eb21b622b3473a89badc8342ab7d1473223",
+    "RequestProject/Parshin/Horikawa.lean": "a67b3633bf1c8fae00bdebdcb5bb387371d69715cb176d2e9fe0fbb595d3f45b",
+    "docs/Parshin/sources/horikawa/k4_horikawa_defect_iteration.tex": "df014e2fccbf443a4e711eaf21c0064d0772eeb423962000a50681074bcd742d",
+    "docs/Parshin/sources/horikawa/verify_k4_horikawa.py": "d371dc34dd0de192429b4edeebee772f1a0825e773b1148a8cd6242c024efc91"
+  },
+  "external_primary_sources": [
+    "https://arxiv.org/pdf/1711.02990",
+    "https://arxiv.org/pdf/0802.4017"
+  ],
+  "scope": "Conditional deductions from standard geometric, modular and metric inputs; no all-points hyperelliptic bound or general BMY conclusion."
+}

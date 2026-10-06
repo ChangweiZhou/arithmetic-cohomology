@@ -1,0 +1,697 @@
+% !TeX program = pdflatex
+% Standalone source; compile twice. No external bibliography is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Resolving the genus-three model defect by canonical multiplication},pdfauthor={Arithmetic cohomology project},pdfsubject={An exact all-prime Horikawa identity and compact-chart arithmetic comparison}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Genus-three model defects and canonical multiplication}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\DF}{\Delta_{\mathrm{fin}}}
+\newcommand{\hF}{h_F}\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\length}{\operatorname{length}}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\HH}{\mathsf H}\newcommand{\JJ}{\mathcal J}\newcommand{\II}{\mathcal I}
+\newcommand{\Hyp}{\mathcal H_{\mathrm{hyp}}}\newcommand{\PhiA}{\Phi_{\infty}}
+\newcommand{\MM}{\overline{\mathcal M}_3}\newcommand{\bd}{\mathscr D}
+\newcommand{\ch}{\chi'_{18}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Resolving the genus-three model defect\\by canonical multiplication}\\[5pt]
+\large An exact all-prime index identity, a compact-chart comparison,\\
+and two local tests separating presentation from stable geometry}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding six-parameter $K_4$ chart retained a common-value gcd cost for
+nonnodal plane models. This iteration keeps the stable Hodge lattice index
+instead of estimating it separately. Using the published integral Horikawa
+identity of de Jong and Klein's formula in the primitive normalization, it proves
+\[
+ \log|\Disc(F_{\mathbf a})|=\DF(C_{\mathbf a})+9\JJ_{\mathbf a}+\II(C_{\mathbf a}),
+ \qquad \II=\Hyp+2\Delta_1.
+\]
+Here $\II$ is the normalized length of the cokernel of canonical multiplication,
+and $\Hyp$ is the finite intersection with the stable hyperelliptic divisor.
+The coefficient $9$ makes the presentation index cancel exactly when the full
+degree-$27$ budget is used. On every fixed compact smooth nonhyperelliptic real
+subchart this gives
+\[
+ e(C)=\tfrac13\Delta_0(C)+3\Delta_1(C)+\tfrac43\Hyp(C)+O(1)
+\]
+for all rational specializations, without a sieve or a bound on the model gcd.
+Consequently bounded $\Hyp$ gives a coefficient-$3$ full-discriminant bound on
+that subchart. No bound on $\Hyp$ for all points is claimed. An explicit smooth
+hyperelliptic specialization has plane discriminant order $28N$, Hodge index
+$3N$, and Horikawa index $N$; a pure coordinate change has orders $36N,4N,0$.
+These tests distinguish a cancellable model cost from an intrinsic term.
+The new contribution is the exact integration and diagnosis in this project,
+not a novelty claim for the published identities or a proof of general BMY.
+\end{abstract}
+
+\paragraph{Repository and evidence.}
+The branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{a115d8446f50a2e2c23ef01835ae1affde588e12}.
+Its new validation records a full \texttt{lake build} with $8715$ jobs and $79$
+matching axiom receipts; the scope remains conditional deductions from stated
+standard geometric inputs \cite{Repo,RepoScope}. We did not independently rerun
+that build or modify the repository. This note supplies a new paper argument,
+with $37$ exact computational check groups. It has not been Lean-certified or
+independently reviewed. The external identities used below are identified
+separately from the deductions and local calculations.
+
+\section{The one step being taken}
+
+The previous round constructed an actual six-dimensional deformation of the
+four-line stable genus-three curve. Its analytic estimate accommodates six
+independent degeneration rates. Its remaining finite comparison was
+\begin{equation}\label{eq:oldgcd}
+ \bigl|\DF(C_{\mathbf a})-\log|\bd(\mathbf a)|\bigr|
+       \le c\log\mathfrak g(\mathbf a)+C,
+\end{equation}
+where $\mathfrak g$ is the common-value gcd of generators for the
+codimension-at-least-two nonnodal-plane-model locus \cite{Prior}.
+
+The present step is not to assert that all such gcds are small. It asks a more
+specific question: \emph{what portion of this discrepancy is the same integral
+Hodge-frame change that is already present, with the opposite sign, in the height?}
+Genus three permits an exact answer through the degree-two canonical
+multiplication map. In particular, a discarded nonnegative index can be a
+necessary cancellation term.
+
+\subsection{Conventions}
+Let $C/\QQ$ be a smooth plane quartic. Choose a number field $L$ over which it
+has a stable model $f:\mathcal C\to\Spec\OO_L$, and put $d=[L:\QQ]$.
+For a finite place $w$ let $\delta_w$ be the sum of stable node thicknesses,
+including geometric residue degrees. Decompose it into the nonseparating and
+separating contributions $\delta_{0,w},\delta_{1,w}$. Set
+\[
+ \Delta_i=\frac1d\sum_{w<\infty}\delta_{i,w}\log Nw,
+ \qquad \DF=\Delta_0+\Delta_1.
+\]
+All finite multiplicities are retained. Nothing here replaces thickness by a
+radical or conductor. The Hodge metric is
+\[
+ (\eta,\xi)=\frac i2\int_{C(\CC)}\eta\wedge\overline\xi.
+\]
+Use the same normalized $e,\hF,\delta_F$ as before, so that numerical
+arithmetic Noether reads \cite[Lemma 2.4.7]{Jav}
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\DF+\delta_F-12\log(2\pi).
+\end{equation}
+For $C/\QQ$ the normalized complex contribution is the same at each embedding
+of $L$. Equivalent formulae for curves over a general number field use the
+average over its complex embeddings.
+
+\subsection{Fixing the polynomial and frame normalization}
+For a ternary quartic $F$ use the primitive universal discriminant
+\begin{equation}\label{eq:normalization}
+ \Disc(F)=4^{-7}\operatorname{Res}(F_X,F_Y,F_Z).
+\end{equation}
+It has coefficient degree $27$ and $\mathrm{GL}_3$ weight $36$; this is the
+normalization in \cite[Proposition 3.1.1]{LRZ}. The sign will not matter.
+Its restriction to the seven-form family is denoted by $\bd$; we do not
+subsequently divide out the content of the restricted polynomial.
+
+Let $\alpha_X,\alpha_Y,\alpha_Z$ be the classical adjunction differentials.
+They are the residues of $X\Omega/F$, $Y\Omega/F$, and $Z\Omega/F$, with
+\[\Omega=X\dd Y\wedge\dd Z-Y\dd X\wedge\dd Z+Z\dd X\wedge\dd Y.\]
+Write $\alpha=\alpha_X\wedge\alpha_Y\wedge\alpha_Z$.
+The previous frame with numerators $-X-Y-Z,-Z,Y$ is unimodular, of determinant
+$-1$, so its eighteenth tensor power is identical for the present purpose.
+If a different fixed scalar multiple of the discriminant is used, the resulting
+formula has just the corresponding fixed scalar valuation at each prime and
+a fixed logarithmic constant globally. The exact identities below use
+\eqref{eq:normalization}.
+
+\section{The canonical multiplication index}
+
+On a stable genus-three family put
+\[
+ E_1=f_*\omega,\qquad E_2=f_*\omega^{\otimes2},\qquad
+ \nu:\Sym^2E_1\longrightarrow E_2.
+\]
+Both sides of $\nu$ have rank six. At a smooth nonhyperelliptic generic fiber
+the map is an isomorphism. Over a DVR it is therefore injective with a
+finite-length cokernel.
+
+\begin{definition}
+The local Horikawa index and its normalized arithmetic sum are
+\begin{equation}\label{eq:horikawa}
+ i_w=\length_{\OO_{L,w}}\coker\nu_w,\qquad
+ \II(C)=\frac1d\sum_{w<\infty}i_w\log Nw.
+\end{equation}
+These are invariants of the actual stable family, not indices of an arbitrarily
+chosen plane presentation. In particular $\II\ge0$.
+\end{definition}
+
+\begin{lemma}[Two elementary determinant facts]\label{lem:det}
+If $E$ has rank three, then
+\[\det\Sym^2E\simeq(\det E)^{\otimes4}.\]
+If an injective map of free equal-rank modules over a DVR has finite cokernel,
+the valuation of its determinant is the length of that cokernel.
+\end{lemma}
+\begin{proof}
+For a diagonal matrix with entries $x,y,z$, the six eigenvalues on the
+symmetric square are $x^2,xy,xz,y^2,yz,z^2$, whose product is $(xyz)^4$.
+The determinant character identity extends from diagonalizable matrices in
+characteristic zero to a polynomial identity over $\ZZ$, hence to all base
+rings and by gluing to bundles. The second statement follows by reducing the
+map to Smith normal form: both numbers are the sum of the valuations of the
+six diagonal entries.
+\end{proof}
+
+Let $\lambda=\det E_1$. The determinant of multiplication is a section of
+$\lambda^{-4}\otimes\det E_2$. Mumford's integral determinant comparison
+identifies this line with $\lambda^9\otimes\OO(-\partial)$.
+The following precise divisor identities are the standard external input,
+not assumptions of any final height bound.
+
+\begin{theorem}[Published integral genus-three input]\label{thm:DJ}
+Let $\ch=2^{-28}\chi_{18}$ denote the primitive integral modular form, pulled
+back to the stable genus-three moduli stack. Let $\overline{\mathcal H}$ denote
+the closure of its smooth hyperelliptic divisor. For a stable DVR family with
+smooth nonhyperelliptic generic fiber, de Jong proves
+\begin{align}
+ \ord_w(\ch)&=2i_w+2\delta_w,\label{eq:dj1}\\
+ i_w&=\ord_w(\overline{\mathcal H})+2\delta_{1,w}.\label{eq:dj2}
+\end{align}
+These are \cite[Propositions 9.3 and 9.6]{DJ}. The divisor statement is over
+$\Spec\ZZ$, not only away from $2$:
+\[
+ \operatorname{div}(\ch)=2\overline{\mathcal H}+2\partial_0+6\partial_1.
+\]
+The integral normalization and the absence of a vertical prime-fiber term are
+part of the cited statement. No coarse-moduli multiplicity is substituted for
+the stack-theoretic order.
+\end{theorem}
+
+Define
+\begin{equation}\label{eq:hyp}
+ \Hyp(C)=\frac1d\sum_{w<\infty}\ord_w(\overline{\mathcal H})\log Nw.
+\end{equation}
+Thus
+\begin{equation}\label{eq:split}
+ \boxed{\II(C)=\Hyp(C)+2\Delta_1(C).}
+\end{equation}
+The notation $\Hyp$ denotes a \emph{finite intersection contribution}. It is
+not the Faltings height, an arbitrary projective moduli height, or a claim that
+the characteristic-zero curve itself is hyperelliptic. It can be nonzero at a
+prime where the stable fiber is smooth and hyperelliptic. Lengths and Cartier
+orders multiply by the ramification index under stable base change; the
+normalization makes these sums independent of the semistable extension.
+
+\section{An exact all-prime replacement for the gcd estimate}
+
+At $w$ choose a generator $b_w$ of the stable determinant line and write
+\[
+ b_w=u_w\varpi_w^{j_w}\alpha,\qquad u_w\in\OO_{L,w}^{\times}.
+\]
+For a primitive integral plane equation the preceding proper-duality lattice
+comparison gives $j_w\ge0$. The argument below only needs the equality of
+rational frames, so its cancellation remains valid even before using that sign.
+Put
+\[
+ \JJ=\frac1d\sum_w j_w\log Nw.
+\]
+
+\begin{proposition}[Exact local defect]\label{prop:local}
+For the specified polynomial and residue normalization,
+\begin{equation}\label{eq:local}
+ \boxed{v_w(\Disc(F))=\delta_w+9j_w+i_w.}
+\end{equation}
+This holds at every finite place of $L$, including residue characteristic two.
+\end{proposition}
+\begin{proof}
+Klein's formula in the algebraic Hodge frame, with the primitive normalization
+of $\ch$, is \cite[Theorem 4.1.2 and Remark 4.1.3]{LRZ}
+\begin{equation}\label{eq:klein}
+ \ch(C)=-\Disc(F)^2\alpha^{\otimes18}.
+\end{equation}
+This is an equality in the generic Hodge line; taking its order relative to
+$b_w^{18}$ gives
+\[
+ \ord_w(\ch)=2v_w(\Disc(F))-18j_w.
+\]
+Combine this with \eqref{eq:dj1} and divide by two. The equality is taken in the
+fraction field and the integral order of its stable section is supplied by
+Theorem~\ref{thm:DJ}; it does not require reduction of an analytic theta formula
+modulo a prime. In particular no tame-reduction exception is introduced.
+\end{proof}
+
+\begin{theorem}[Normalized exact defect]\label{thm:finite}
+For every smooth rational plane quartic with the specified primitive integral
+equation and frame,
+\begin{equation}\label{eq:finiteexact}
+ \boxed{\log|\Disc(F)|=\DF(C)+9\JJ+\II(C).}
+\end{equation}
+For the six-parameter family this is an exact replacement of
+\eqref{eq:oldgcd}. With its nonnegative plane/stable lattice index, it gives
+\begin{equation}\label{eq:positive}
+ 0\le\log|\bd(\mathbf a)|-\DF(C_{\mathbf a})
+      =9\JJ_{\mathbf a}+\II(C_{\mathbf a})
+      \le c\log\mathfrak g(\mathbf a)+C.
+\end{equation}
+The final inequality is the preceding round's bound, now with its two
+constituents identified.
+\end{theorem}
+\begin{proof}
+Multiply \eqref{eq:local} by $\log Nw$, sum, and divide by $d$.
+For $D=\Disc(F)\in\ZZ\setminus\{0\}$,
+\[
+ \frac1d\sum_{w\mid p}v_w(D)\log Nw
+ =v_p(D)\log p,
+\]
+since $\sum_{w\mid p}e(w/p)f(w/p)=d$. Prime factorization gives
+$\sum_pv_p(D)\log p=\log|D|$. The rest follows from nonnegativity and
+\eqref{eq:oldgcd}.
+\end{proof}
+
+\subsection{Why degree-two cohomology matters here}
+Let $W_1,W_2$ denote the generic-fiber lattices furnished by the integral plane
+model in degrees one and two. Plane adjunction identifies $W_1$ with linear
+forms and $W_2$ with quadratic forms, and multiplication
+$\Sym^2W_1\to W_2$ is integral and unimodular. If the stable determinant
+lattices have relative orders $j_{1,w},j_{2,w}$, comparison of the two
+multiplication determinants yields
+\begin{equation}\label{eq:j2}
+ i_w=4j_{1,w}-j_{2,w},\qquad
+ v_w(\Disc(F))-\delta_w=13j_{1,w}-j_{2,w}.
+\end{equation}
+The first equality is direct determinant accounting, and the second follows
+from Proposition~\ref{prop:local}. We impose no sign on $j_{2,w}$.
+Thus the useful map is not an unspecified scalar certificate: it is an actual
+map between two cohomology lattices. The integers $13$ and $4$ retain precisely
+the coefficient $9$ that the next calculation needs.
+
+\section{The presentation cost cancels, but not every geometric term}
+
+\subsection{Intrinsic arithmetic identity}
+For a complex nonhyperelliptic genus-three curve let
+\begin{equation}\label{eq:phi}
+ \PhiA(C)=12\log(2\pi)-\delta_F(C)
+                       -\frac23\log\|\ch(C)\|_{\mathrm{Hdg}}.
+\end{equation}
+For a number-field curve average this expression over all complex embeddings.
+It is an intrinsic function of the complex curve, independent of its plane
+coordinates. The Hodge norm of $\ch$ is positive on the smooth
+nonhyperelliptic locus.
+
+\begin{theorem}[Model-independent signed identity]\label{thm:intrinsic}
+Every smooth nonhyperelliptic genus-three curve satisfies
+\begin{align}
+ e(C)&=\tfrac13\DF(C)+\tfrac43\II(C)+\PhiA(C)\label{eq:intrinsicI}\\
+ &=\tfrac13\Delta_0(C)+3\Delta_1(C)+\tfrac43\Hyp(C)+\PhiA(C).
+ \label{eq:intrinsicH}
+\end{align}
+In particular,
+\begin{equation}\label{eq:deficit}
+ \boxed{e(C)-3\DF(C)=\tfrac43\bigl(\Hyp(C)-2\Delta_0(C)\bigr)+\PhiA(C).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The arithmetic degree formula applied to the nonzero section $\ch$ of
+$\lambda^{18}$ is
+\[
+ 18\hF=2\II+2\DF-
+       \frac1d\sum_\sigma\log\|\ch(C_\sigma)\|_{\mathrm{Hdg}}.
+\]
+This uses \eqref{eq:dj1} for its finite orders. Multiply by $2/3$ and use
+\eqref{eq:noether}. This proves \eqref{eq:intrinsicI}.
+Substitute \eqref{eq:split} and $\DF=\Delta_0+\Delta_1$ to obtain
+\eqref{eq:intrinsicH}; subtract $3\DF$ for \eqref{eq:deficit}.
+\end{proof}
+
+This is an integration of established identities, not an independent source
+of a height upper bound. Its value for the project is that the unbounded
+presentation index has disappeared and the stable contribution has an exact,
+geometric meaning. It does not assert that $\Hyp$ or $\PhiA$ is bounded on the
+whole moduli space.
+
+\subsection{The exact same-frame calculation in the six-parameter chart}
+Retain the preceding family
+\[
+ F_{\mathbf a}=a_0XYZ(X+Y+Z)+\sum_{ij}a_{ij}(L_kL_l)^2,
+ \qquad s_e=a_e/a_0,
+\]
+and the frame with numerators $-X-Y-Z,-Z,Y$. Put
+\[
+ \HH=\log a_0,\qquad S=\sum_e T_e,\qquad
+ r(\mathbf s)=\log|R(1,\mathbf s)|.
+\]
+The preceding round supplies
+\begin{align}
+ \log|\bd(\mathbf a)|&=27\HH-S+r(\mathbf s),\label{eq:fullbudget}\\
+ \hF(C_{\mathbf a})&=3\HH-\JJ-\tfrac12\log\det G(\mathbf s).
+ \label{eq:height}
+\end{align}
+By Theorem~\ref{thm:finite},
+$27\HH-S+r=\DF+9\JJ+\II$. Therefore
+\begin{equation}\label{eq:cancel}
+ 36\HH-12\JJ=\tfrac43\bigl(\DF+\II+S-r\bigr).
+\end{equation}
+Combining with Noether gives, exactly,
+\begin{equation}\label{eq:chartidentity}
+ e=\tfrac13\DF+\tfrac43\II+
+ \underbrace{\tfrac43S-\tfrac43r-6\log\det G-\delta_F+12\log(2\pi)}_{\PhiA(C)}.
+\end{equation}
+Alternatively Klein's formula gives
+\[
+ \log\|\ch(C)\|=-2S+2r+9\log\det G,
+\]
+which directly checks agreement with \eqref{eq:phi}.
+The cancellation coefficient is $(4/3)\cdot9=12$; it is not an additional
+independent subtraction of a cokernel.
+
+\begin{remark}[The degree-$21$ trap]\label{rem:21}
+If one instead uses only the coarser finite budget
+$21\HH+\sum_e\log|a_e|+r=\DF+9\JJ+\II$, the previous $5/7$ closing produces
+\[
+ \tfrac{12}{7}(9\JJ+\II)-12\JJ
+       =\tfrac{24}{7}\JJ+\tfrac{12}{7}\II.
+\]
+Thus it is false that merely inserting the exact finite identity removes the
+model cost from every version of the old inequality. The clean cancellation
+uses the full degree $27$ and retains $S$. This matters at the boundary, where
+$S$ is unbounded.
+\end{remark}
+
+\section{A uniform compact-chart consequence without sieving}
+
+\begin{theorem}[All points of a compact nonhyperelliptic subchart]\label{thm:compact}
+Let $K$ be a fixed compact subset of the smooth nonhyperelliptic complex
+moduli locus. There is a finite constant $C_K$ such that, for every rational
+curve under discussion with complex isomorphism class in $K$,
+\begin{equation}\label{eq:compactexact}
+ \left|e(C)-\tfrac13\Delta_0(C)-3\Delta_1(C)-\tfrac43\Hyp(C)\right|\le C_K.
+\end{equation}
+In particular, this holds for \emph{all} primitive rational parameters in a
+fixed compact smooth subregion of the six-parameter $K_4$ chart, independently
+of the size of the nonnodal-model gcd. No density theorem is used.
+\end{theorem}
+\begin{proof}
+The Hodge metric and $\delta_F$ are continuous on the smooth complex moduli
+locus. The section $\ch$ is nowhere zero on its nonhyperelliptic part.
+Consequently \eqref{eq:phi} is a continuous real function on $K$ and has bounded
+absolute value. Now use \eqref{eq:intrinsicH}.
+For the explicit chart one can instead take a compact set of parameters
+avoiding the coordinate boundaries and the discriminant. Then $S,r$, and the
+Gram/delta expression in \eqref{eq:chartidentity} are directly bounded in the
+specified frame. No assertion that an uncorrected singular metric is bounded
+near a degeneration is used.
+\end{proof}
+
+\begin{corollary}\label{cor:bounds}
+On the compact subchart of Theorem~\ref{thm:compact}, for any fixed $B\ge0$:
+\begin{align}
+ \Hyp(C)\le B&\quad\Longrightarrow\quad
+       e(C)\le3\DF(C)+C_K+\tfrac43B,\label{eq:three}\\
+ \II(C)\le B&\quad\Longrightarrow\quad
+       e(C)\le\tfrac13\DF(C)+C_K+\tfrac43B.\label{eq:third}
+\end{align}
+In \eqref{eq:three}, separating stable reduction of arbitrary thickness is
+allowed. If $\Hyp\le B$ and $\Delta_1=0$, \eqref{eq:third}'s coefficient $1/3$
+also holds.
+\end{corollary}
+\begin{proof}
+Use $\Delta_0,\Delta_1\ge0$ in \eqref{eq:compactexact}, or use
+\eqref{eq:intrinsicI}. The constants are uniform once $K$ and $B$ are fixed.
+\end{proof}
+
+These are not a claim that $\Hyp$ is bounded on all arithmetic points of the
+chart. They replace a bound on a presentation-dependent gcd by a stated
+condition on a stable-moduli divisor. The $3$ and $1/3$ bounds apply to different
+classes of points and should not be advertised as numerical improvements of
+the earlier $5/7$ estimate under identical hypotheses.
+
+The exact coefficient-$3$ question on this compact region is now
+\begin{equation}\label{eq:remaining}
+ \Hyp(C)-2\Delta_0(C)\le O(1).
+\end{equation}
+Indeed \eqref{eq:deficit} and the boundedness of $\PhiA$ make
+\eqref{eq:remaining} equivalent to a coefficient-$3$ estimate there. This is
+an explicit remaining arithmetic target, \emph{not a proof} of it. It is
+weaker than requiring $\Hyp=O(1)$; the latter was used only for the immediate
+corollary.
+
+\subsection{What remains valid on the entire small punctured polydisc}
+On $0<|s_e|\le\rho$, the previous Gram estimate remains available:
+\[
+ \det G\ge(2\pi)^3\Psi(T)/16,
+ \qquad \Psi(T)=\sum_{\mathcal T\text{ tree of }K_4}\prod_{e\notin\mathcal T}T_e.
+\]
+Since $r$ is uniformly bounded and
+$\delta_F>-6\log(2\pi^4)$ by \cite[Corollary 1.2]{Wilms},
+\eqref{eq:chartidentity} gives
+\begin{equation}\label{eq:multiscale}
+ e\le\tfrac13\DF+\tfrac43\II+\tfrac43\sum_eT_e-6\log\Psi(T)+K_1.
+\end{equation}
+This is uniform for independent rates, but it is not a defect-free boundary
+estimate: the linear term $\sum T_e$ must still be treated together with the
+actual signed metric contribution for a stronger result. A general uniform
+multivariable delta expansion has not been assumed. Thus this iteration does
+not silently upgrade Theorem~\ref{thm:compact} to every degeneration in the
+polydisc.
+
+\section{Two local tests that distinguish the two costs}
+
+\subsection{Pure plane-presentation distortion}
+Fix an odd residue characteristic, a DVR with uniformizer $\varpi$, and the
+smooth Fermat quartic $F=X^4+Y^4+Z^4$. For $N\ge1$ consider the primitive plane
+presentation
+\[
+ F_N=\varpi^{4N}X^4+Y^4+Z^4.
+\]
+Its generic curve is isomorphic to $F=0$ by $X'=\varpi^N X$. The stable family
+is smooth and nonhyperelliptic, so $\delta=i=0$.
+The general coordinate action $A$ pulls back the vector of classical
+adjunction forms by $(\det A)A$, with determinant $(\det A)^4$.
+For $A=\operatorname{diag}(\varpi^N,1,1)$ this gives $j=4N$.
+Meanwhile the primitive diagonal discriminant is
+\[
+ \Disc(F_N)=2^{40}\varpi^{36N}.
+\]
+At the chosen odd prime the exact finite relation reads
+\begin{equation}\label{eq:pure}
+ 36N=9(4N)+0+0.
+\end{equation}
+The model-discriminant contribution is arbitrarily large, even though the
+stable curve has not changed. Its contribution to the full degree closing
+cancels: $(4/3)36N-12(4N)=0$.
+This is a local test in the space of plane presentations; it is not an assertion
+that diagonal coordinate changes preserve the particular seven-form linear
+system.
+
+\subsection{A genuine hyperelliptic contribution at good reduction}
+Let $A=k[[t]]$ with $\operatorname{char}k\ne2$, let $N\ge1$, and set $s=t^N$.
+Consider the relative weighted complete intersection in $\PP_A(1,1,1,2)$
+\begin{equation}\label{eq:weighted}
+ XZ-Y^2=sW,\qquad W^2=X^4+Z^4,
+ \qquad \deg(X,Y,Z,W)=(1,1,1,2).
+\end{equation}
+Its closed fiber is the double cover of the smooth conic $XZ=Y^2$ branched
+in $X^4+Z^4=0$. On the conic parametrized by
+$(X,Y,Z)=(u^2,uv,v^2)$ this is the squarefree octic $u^8+v^8$.
+The closed fiber is smooth of genus three. The singular vertex of the weighted
+ambient space does not lie on the curve. The regular-sequence flatness criterion,
+relative adjunction, and openness of smoothness give a smooth proper family
+over $A$, with relative dualizing sheaf $\OO(1)$. In particular
+\begin{equation}\label{eq:good}
+ \delta=0.
+\end{equation}
+The generic canonical image is the smooth plane quartic
+\begin{equation}\label{eq:doubleconic}
+ F_s=(XZ-Y^2)^2-s^2(X^4+Z^4)=0.
+\end{equation}
+
+In degrees one and two, the relative canonical ring of \eqref{eq:weighted}
+has bases
+\[
+ E_1=\langle X,Y,Z\rangle,\quad
+ E_2=\langle X^2,XY,Y^2,YZ,Z^2,W\rangle.
+\]
+On the closed fiber, the double cover of $\PP^1$ has
+$\pi_*\OO=\OO\oplus\OO(-4)$ and canonical bundle $\pi^*\OO(2)$.
+Thus the displayed sections reduce to bases of sizes three and six.
+Cohomology and base change for the smooth family, followed by Nakayama's
+lemma, gives the displayed bases over $A$.
+The sixth source monomial $XZ$ maps to $Y^2+sW$. The other five source
+monomials map to the first five displayed target vectors. An integral column
+operation therefore identifies the multiplication matrix with
+\[
+ \operatorname{diag}(1,1,1,1,1,s).
+\]
+Consequently
+\begin{equation}\label{eq:hyperI}
+ i=N,\qquad \ord_t(\overline{\mathcal H})=N.
+\end{equation}
+The second equality uses \eqref{eq:dj2} and smoothness. The first is a direct
+canonical-ring computation, not an inferred value of a discriminant error.
+
+The frame comparison is equally explicit. In $Z=1$, let
+$g_1=x-y^2-sW$ and $g_2=W^2-x^4-1$.
+The complete-intersection residue denominator for the variables $(y,W)$ is
+$-4yW$, while $(F_s)_y=-4y(x-y^2)=-4syW$ on the curve. Hence each stable
+adjunction form is $s$ times its plane adjunction form, and
+\begin{equation}\label{eq:hyperJ}
+ j=3N.
+\end{equation}
+
+There is an independent explicit discriminant substitution. Under
+$X=U+V$, $Z=U-V$, $Y=W_0$, whose linear determinant is $2$, the quartic is Ciani
+with symmetric matrix
+\[
+ M_s=\begin{pmatrix}
+ 1-2s^2&-1-6s^2&-1\\
+ -1-6s^2&1-2s^2&1\\
+ -1&1&1
+ \end{pmatrix}.
+\]
+The Ciani formula of \cite[Example 3.1.2]{LRZ}, together with weight $36$,
+gives
+\begin{equation}\label{eq:explicitdisc}
+ \boxed{\Disc(F_s)=2^{36}s^{28}(1-4s^4)^2.}
+\end{equation}
+The companion script verifies the coordinate substitution, all cofactors,
+$\det M_s=-32s^4$, and the resulting polynomial identity. At $t=0$ the unit
+factor and \eqref{eq:hyperI}--\eqref{eq:hyperJ} give the exact regression
+\begin{equation}\label{eq:28}
+ \boxed{28N=9(3N)+N+0.}
+\end{equation}
+Twenty-seven of the twenty-eight orders are presentation cost, but one is
+an actual hyperelliptic intersection on the stable model. It survives at good
+reduction. This local example rules out setting that particular local term to
+zero; it does not disprove a global bound such as \eqref{eq:remaining}, where
+all places and the archimedean geometry interact.
+
+\subsection{Separating reduction is different again}
+At a generic separating-boundary trait avoiding $\overline{\mathcal H}$,
+\eqref{eq:dj2} gives $i=2\delta_1$. Its contribution to
+\eqref{eq:intrinsicI} is therefore
+\[
+ \tfrac13\delta_1+\tfrac43(2\delta_1)=3\delta_1.
+\]
+This explains the coefficient $3$ without claiming a new classification of
+wild separating fibers. The assertion is the specialization of a published
+Cartier-divisor identity, not a replacement of that identity by a graph analogy.
+
+\section{Formalization handoff and what this iteration changes}
+
+The natural new module is a \emph{canonical-multiplication comparison}, not
+an additional assumed gcd-saving interface. The primitive deductions are:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.29\textwidth}Y@{}}
+\toprule
+Component & Exact statement and realization boundary\\
+\midrule
+Local multiplication & $i=4j_1-j_2$, from actual determinant comparisons;
+Smith normal form identifies $i$ with cokernel length.\\
+Local discriminant & $2q-18j=2i+2\delta$ implies $q=9j+i+\delta$.
+Klein and the integral Horikawa identity are explicit published inputs.\\
+Normalized finite sum & Sum the local equality using
+$\sum_{w\mid p}e_wf_w=d$, producing no new exceptional-prime cost.\\
+Same-frame closing & The degree-$27$ equation and Noether give
+\eqref{eq:chartidentity}; no sign or assumed upper bound for $J$ is required
+for cancellation.\\
+Stable splitting & $\II=\Hyp+2\Delta_1$ yields \eqref{eq:intrinsicH}
+and the coefficient-$3$ deficit \eqref{eq:deficit}.\\
+Compact consequence & Continuity and nonvanishing of the intrinsic
+archimedean factor give a uniform bound only on a specified compact smooth
+nonhyperelliptic set.\\
+Local regressions & The canonical complete-intersection multiplication
+matrix, residue scaling, Ciani substitution, and the $28=27+1$ test.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The previous $79$-declaration moduli-chart formalization remains intact.
+Its multiscale Gram estimate and finite comparison are still useful;
+\eqref{eq:positive} now identifies exactly what that finite comparison was
+bounding. The new primary inputs should be named with the integral
+normalizations above. Merely postulating \eqref{eq:finiteexact} as a final
+numerical field would miss the purpose of the iteration.
+
+There are three precise changes in the mathematical picture.
+First, the coarse model gcd is not a single indivisible obstruction:
+it contains a Hodge presentation index and the stable canonical-multiplication
+index. Second, on compact archimedean subcharts the former cancels exactly,
+and separating thickness enters with an explicit coefficient. Third, the
+remaining hyperelliptic intersection is intrinsic and need not be small
+prime by prime; the smooth local test demonstrates this without asserting a
+global impossibility.
+
+No theorem for all genus-three curves, no all-points bound for $\Hyp$, no
+uniform singular-metric bound on the whole punctured polydisc, and no
+conductor or ABC consequence is claimed. In particular, \eqref{eq:remaining}
+is recorded as a remaining target, not a new conclusion. A later iteration
+can test the \emph{joint} contribution of hyperelliptic contact and the
+archimedean term in a controlled transition; it need not demand an independent
+bound for each component.
+
+\paragraph{Verification.}
+The script \nolinkurl{verify_k4_horikawa.py} executed successfully, with $37$
+exact check groups recorded in \nolinkurl{k4_horikawa_verification.txt}.
+It checks algebraic identities, finite determinant matrices, the Ciani
+substitution and odd-prime valuation regressions. The published Ciani formula
+itself, stable-model construction, divisor identities, metric continuity,
+and Noether are not computer-certified by these checks. This is not a Lean
+receipt, a numerical period computation, or an independent review.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Moduli-chart validation},
+\nolinkurl{docs/Parshin/moduli-chart-validation.json}, commit
+\nolinkurl{a115d8446f50a2e2c23ef01835ae1affde588e12}, inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/a115d8446f50a2e2c23ef01835ae1affde588e12/docs/Parshin/moduli-chart-validation.json}.
+\bibitem{RepoScope}
+Same repository and commit, \emph{Six-parameter K4 moduli-chart iteration},
+\nolinkurl{docs/Parshin/MODULI_CHART.md}, and
+\nolinkurl{RequestProject/Parshin/ModuliChart/Results.lean}.
+\bibitem{Prior}
+Arithmetic cohomology project, \emph{Six-parameter $K_4$ moduli-chart iteration},
+supplied manuscript \nolinkurl{k4_moduli_chart_iteration.tex}, 6 October 2026.
+Its copies and proof-module hashes are recorded in \cite{Repo}.
+\bibitem{DJ}
+R. de Jong, \emph{On the height of Gross--Schoen cycles in genus three},
+Research in Number Theory \textbf{4}, article 38 (2018), especially Section 8
+and Propositions 9.2, 9.3, and 9.6.
+\url{https://doi.org/10.1007/s40993-018-0131-0}.
+\bibitem{LRZ}
+G. Lachaud, C. Ritzenthaler, and A. Zykin,
+\emph{Jacobians among abelian threefolds: a formula of Klein and a question of Serre},
+Math. Res. Lett. \textbf{17} (2010), 323--333; arXiv:0802.4017,
+Propositions 3.1.1 and 3.2.1, Example 3.1.2, and Theorem 4.1.2.
+\url{https://arxiv.org/abs/0802.4017}.
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{Wilms}
+R. Wilms, \emph{New explicit formulas for Faltings' delta-invariant},
+Invent. Math. \textbf{209} (2017), 481--539; Corollary 1.2.
+\url{https://arxiv.org/abs/1605.00847}.
+\end{thebibliography}
+\end{document}
