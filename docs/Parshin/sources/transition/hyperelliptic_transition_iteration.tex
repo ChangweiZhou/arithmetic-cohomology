@@ -1,0 +1,746 @@
+% !TeX program = pdflatex
+% Standalone manuscript; compile twice. No external bibliography is required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A global test of hyperelliptic contact},pdfauthor={Arithmetic cohomology project},pdfsubject={Completing the double-conic transition: all-prime contact and a sharp fixed-family bound}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A global test of hyperelliptic contact}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\Hyp}{\mathcal H_{\mathrm{hyp}}}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}\newcommand{\PhiA}{\Phi_\infty}
+\newcommand{\hF}{h_F}\newcommand{\JJ}{\mathcal J}
+\newcommand{\ch}{\chi'_{18}}\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\length}{\operatorname{length}}\newcommand{\dd}{\,\mathrm d}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A global test of hyperelliptic contact}\\[5pt]
+\large Completing the double-conic transition, retaining every finite prime,\\
+and obtaining an exact-endpoint fixed-family inequality}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We globalize the smooth hyperelliptic transition from the preceding Horikawa
+iteration, rather than trying to bound its contact prime by prime. For
+\[
+ C_{u/v}:\quad v^2(XZ-Y^2)^2-u^2(X^4+Z^4)=0,
+ \qquad u\ne0,\quad v>0,\quad (u,v)=1,
+\]
+put $A=v^2-2u^2$ and $B=v^2+2u^2$. All these curves are smooth and
+nonhyperelliptic. Using identified standard geometric and metric inputs, we
+prove uniform fixed-family formulae
+\[
+ \Hyp=\log|u|+O(1),\qquad \Delta_0=2\log|AB|+O(1),\qquad \Delta_1=O(1),
+\]
+and then
+\[
+ e=\frac49\log|A|+\frac{14}{9}\log B+O(1).
+\]
+Consequently $\Hyp\le\Delta_0/4+O(1)$ and
+$e\le(7/9)\DF+O(1)$ for every such rational parameter. Both leading
+coefficients are sharp in this family, as shown by an explicit Pell sequence.
+No Roth theorem, sieve, arithmetic progression, or assumed final height
+inequality is used. The constants are proved to exist but are not evaluated.
+This is a transverse one-parameter test of the remaining moduli problem, not
+a theorem for all genus-three curves. Eighty-three exact check groups accompany
+the paper proof; the new results are not claimed to be Lean-certified.
+\end{abstract}
+
+\paragraph{Repository checkpoint.}
+The delivery branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{c4dfc4a5b8143184cf83a6bc6c514bb639c74b6d}.
+The new Horikawa validation records a full \texttt{lake build} with $8726$ jobs
+and $59$ matching audited declarations. Its scope is conditional deductions
+from explicit standard geometric, modular and metric inputs \cite{Repo,RepoScope}.
+We inspected the scope and \nolinkurl{Horikawa/Results.lean}; we did not rerun
+that build, modify GitHub, or independently certify the geometric foundations.
+This note continues that same convention and makes no novelty claim for the
+published ingredients.
+
+\section{The specific question being tested}
+The previous iteration derived the intrinsic identity
+\begin{equation}\label{eq:intrinsic}
+ e(C)=\tfrac13\Delta_0(C)+3\Delta_1(C)
+       +\tfrac43\Hyp(C)+\PhiA(C),
+\end{equation}
+where
+\begin{equation}\label{eq:phi}
+ \PhiA(C)=12\log(2\pi)-\delta_F(C)
+                -\tfrac23\log\|\ch(C)\|_{\mathrm{Hdg}}.
+\end{equation}
+On a fixed compact smooth nonhyperelliptic complex locus, a coefficient-three
+bound is equivalent to an upper bound for $\Hyp-2\Delta_0$.
+The same iteration exhibited a smooth local hyperelliptic specialization with
+arbitrarily large contact and no nodes. That disproves a corresponding
+\emph{primewise} comparison, not the proposed global comparison.
+
+We now extend exactly that local family to a complete algebraic parameter
+curve after a fixed quadratic base change. This determines where the missing
+finite discriminant is generated. We also follow the archimedean correction
+through the hyperelliptic point; it must not be treated as bounded there.
+
+\subsection{Conventions and uniformity}
+All curves being specialized are defined over $\QQ$. Over a number field $L$
+of stable reduction, all arithmetic quantities are divided by $[L:\QQ]$.
+The symbols $\Delta_0,\Delta_1$ count full nonseparating and separating node
+thicknesses, respectively. We set $\DF=\Delta_0+\Delta_1$. The hyperelliptic
+contact $\Hyp$ is the normalized finite intersection with the closure of the
+hyperelliptic divisor on the stable moduli stack. The Hodge inner product is
+$(i/2)\int\eta\wedge\overline\xi$.
+
+The normalization of numerical Noether is
+\begin{equation}\label{eq:noether}
+ 12\hF=e+\DF+\delta_F-12\log(2\pi),
+\end{equation}
+as in \cite[Lemma 2.4.7]{Jav}. We use the integral modular form
+$\ch=2^{-28}\chi_{18}$ and
+$\Disc(F)=4^{-7}\operatorname{Res}(F_X,F_Y,F_Z)$ \cite{DJHor,LRZ}.
+All $O(1)$ terms below are bounded in absolute value by constants depending
+only on this fixed family and these normalizations, unless a compact set is
+explicitly mentioned. They do not depend on $u,v$ or on the stable-reduction
+extension. No numerical values for these constants are claimed.
+
+\subsection{Main conclusions}
+\begin{theorem}[Global transverse-family test]\label{thm:main}
+For every primitive pair $u\in\ZZ\setminus\{0\}$, $v\in\ZZ_{>0}$, let
+\begin{equation}\label{eq:rationalfamily}
+ C_{u/v}:\quad F_{u,v}=v^2(XZ-Y^2)^2-u^2(X^4+Z^4)=0.
+\end{equation}
+This is a smooth nonhyperelliptic genus-three curve. Put
+\[
+ A=v^2-2u^2,\qquad B=v^2+2u^2,\qquad P=AB=v^4-4u^4.
+\]
+Then the following formulae hold uniformly:
+\begin{align}
+ \Hyp(C_{u/v})&=\log|u|+O(1),\label{eq:Hglobal}\\
+ \Delta_0(C_{u/v})&=2\log|P|+O(1),\qquad
+ \Delta_1(C_{u/v})=O(1),\label{eq:Dglobal}\\
+ e(C_{u/v})&=\tfrac49\log|A|+\tfrac{14}{9}\log B+O(1).
+ \label{eq:eglobal}
+\end{align}
+In particular,
+\begin{align}
+ \boxed{\Hyp(C_{u/v})\le\tfrac14\Delta_0(C_{u/v})+C_H,}\label{eq:Hbound}\\
+ \boxed{e(C_{u/v})\le\tfrac79\DF(C_{u/v})+C_e.}\label{eq:ebound}
+\end{align}
+More precisely,
+\begin{equation}\label{eq:residual}
+ e(C_{u/v})-\tfrac79\DF(C_{u/v})
+          =-\tfrac{10}{9}\log|v^2-2u^2|+O(1).
+\end{equation}
+No Diophantine approximation theorem beyond elementary integer arithmetic is
+needed.
+\end{theorem}
+
+\begin{theorem}[Exact asymptotic endpoints]\label{thm:sharp}
+As $\log\max\{|u|,v\}\to\infty$ through the primitive pairs in
+Theorem~\ref{thm:main},
+\begin{equation}\label{eq:limsup}
+ \limsup\frac{\Hyp(C_{u/v})}{\Delta_0(C_{u/v})}=\frac14,
+ \qquad
+ \limsup\frac{e(C_{u/v})}{\DF(C_{u/v})}=\frac79.
+\end{equation}
+The additive-$O(1)$ inequalities at these exact coefficients are proved in
+\eqref{eq:Hbound}--\eqref{eq:ebound}, not merely bounds with an extra
+$\varepsilon$. Both limsups are attained along the Pell sequence in
+Section~\ref{sec:pell}.
+\end{theorem}
+
+\begin{scope}
+These are fixed-family results. The family crosses the hyperelliptic divisor
+transversely in the stable stack, but does not vary in all five tangential
+hyperelliptic moduli directions. Neither the coefficient $1/4$ nor $7/9$ is
+asserted uniformly on $\mathcal M_3$. This does not supersede the earlier
+$K_4$-pencil coefficients, which concern a different family. The full
+multiplicities remain; there is no conductor or ABC conclusion.
+\end{scope}
+
+\section{A stable completion of the actual transition}\label{sec:geometry}
+Write $q=XZ-Y^2$. Over the finite parameter line use the weighted complete
+intersection
+\begin{equation}\label{eq:weighted}
+ q=sW,\qquad W^2=X^4+Z^4
+ \quad\text{in }\PP(1,1,1,2),
+\end{equation}
+with weights $(1,1,1,2)$. For $s\ne0$, eliminating $W$ gives
+\begin{equation}\label{eq:Fs}
+ F_s=q^2-s^2(X^4+Z^4)=0.
+\end{equation}
+The singular vertex of the weighted ambient space is not on the complete
+intersection. Its relative dualizing sheaf is $\OO(1)$ by adjunction.
+
+\subsection{The smooth hyperelliptic fiber}
+At $s=0$, the conic $XZ=Y^2$ is parametrized by
+$(X,Y,Z)=(U^2,UV,V^2)$. Equation~\eqref{eq:weighted} becomes the double cover
+with branch octic $U^8+V^8$. It is squarefree in every characteristic other
+than two: on one affine chart,
+\[
+ 8(x^8+1)-x\frac{\mathrm d}{\mathrm dx}(x^8+1)=8,
+\]
+and there is no root at infinity. Thus the central curve is smooth,
+hyperelliptic, and of genus three.
+
+The degree-one canonical sections are $X,Y,Z$; a degree-two basis is
+$X^2,XY,Y^2,YZ,Z^2,W$. In these bases the last source monomial $XZ$ maps to
+$Y^2+sW$. An integral column operation therefore transforms canonical
+multiplication into
+\begin{equation}\label{eq:mult}
+ \operatorname{diag}(1,1,1,1,1,s).
+\end{equation}
+The displayed sections are bases on the smooth hyperelliptic fiber by the
+double-cover description, and at $s\ne0$ by plane adjunction. Cohomology and
+base change, followed by Nakayama's lemma, gives the stated relative bases.
+The determinant has a simple zero at $s=0$: this is a transverse intersection
+with the hyperelliptic divisor on the stable stack, using de Jong's integral
+Horikawa splitting \cite[Proposition 9.6]{DJHor}.
+
+\subsection{Every other finite singularity is computed}
+The partial derivatives of $F_s$ are
+\begin{equation}\label{eq:partials}
+ F_X=2Zq-4s^2X^3,\quad F_Y=-4Yq,\quad F_Z=2Xq-4s^2Z^3.
+\end{equation}
+Over an algebraically closed field of characteristic not two, assume $s\ne0$.
+At a singular point, the possibility $q=0$ forces $X=Z=Y=0$, which is
+impossible. Hence $Y=0$. The other partials then force $X,Z\ne0$ and
+\[
+ Z^2=2s^2X^2,\qquad X^2=2s^2Z^2,\qquad 4s^4=1.
+\]
+Conversely these equations give exactly two singular points for each root of
+$1-4s^4$. In the chart $X=1$, at $(Y,Z)=(0,z)$ the affine Hessian is
+\begin{equation}\label{eq:hessian}
+ \begin{pmatrix}-4z&0\\0&-4\end{pmatrix},
+ \qquad z^2=2s^2,
+\end{equation}
+so its determinant is $16z\ne0$. The parameter derivative equals $-4s\ne0$.
+Each singularity is an ordinary node, and each is smoothed to first order.
+
+These plane quartics are geometrically irreducible. Otherwise components
+of degrees $d,4-d$ would meet in at least $d(4-d)\ge3$ intersection points
+counted with multiplicity. In a nodal curve each such intersection is a
+transverse ordinary node, contradicting the presence of only two nodes.
+Thus both nodes are nonseparating. Their normalization has genus one.
+The dual graph has one vertex of genus weight one and two loops.
+
+In particular, no nonzero rational $s$ is singular: $4s^4=1$ would imply
+$s^2=1/2$ for real $s$, which is impossible for rational $s$.
+The integral equation \eqref{eq:rationalfamily} is primitive because its
+coefficients include $-u^2$ and $v^2$ and $(u,v)=1$.
+
+\subsection{Infinity is potentially good, not another plane-boundary term}
+Make the fixed base change
+\[
+ s=t^2,\qquad r=1/t.
+\]
+On the overlap set $Y=tY_\infty$. Dividing the plane equation by $t^4$ gives
+\begin{equation}\label{eq:infty}
+ G_r=(Y_\infty^2-r^2XZ)^2-X^4-Z^4=0.
+\end{equation}
+At $r=0$ this is the smooth nonhyperelliptic Fermat quartic
+$Y_\infty^4-X^4-Z^4=0$. The weighted gluing has
+$W=r^2XZ-Y_\infty^2$; substitution verifies both equations exactly.
+
+The finite weighted chart and the infinite plane chart glue to a proper stable
+family over $\PP^1_{t,\ZZ[1/2]}$. Flatness follows from the local complete
+intersection criterion over the regular base, with all geometric fibers of
+dimension one. The preceding computations identify every fiber: the smooth
+hyperelliptic fiber at zero, eight two-node fibers $4t^8=1$, the smooth fiber
+at infinity, and smooth plane quartics elsewhere. Connectedness and the
+ample dualizing sheaf give stability. These standard flatness, adjunction,
+base-change and stable-curve facts are geometric inputs; the gluing and
+singularity calculations are supplied here.
+
+\section{Divisor pairs and all finite places}\label{sec:finite}
+Let $\rho:\PP^1_t\to\PP^1_s$ be $[T:R]\mapsto[T^2:R^2]$ and let
+$f:\PP^1_{t,\QQ}\to\overline{\mathcal M}_3$ classify the stable family.
+The preceding computation gives the following equalities as effective
+Cartier divisors, with their associated canonical sections:
+\begin{align}
+ f^*\overline{\mathcal H}&=2[0]
+       =\rho^*\Div(U),\label{eq:hpair}\\
+ f^*\partial_0&=2\Div(R^8-4T^8)
+       =\rho^*\Div\bigl((V^4-4U^4)^2\bigr),\label{eq:dpair}\\
+ f^*\partial_1&=0.\label{eq:d1pair}
+\end{align}
+On the $s$-line these specified pairs have degrees $1,8,0$. On the covering
+$t$-line they have degrees $2,16,0$. The relation
+$[\overline{\mathcal H}]=9\lambda-\partial_0-3\partial_1$ is consistent with
+$\deg f^*\lambda=2$; the divisor computations do not rely on degree alone.
+
+\subsection{Direct description at every odd prime}
+Let $p$ be odd and take a primitive pair $u,v$. If $p\mid u$, the weighted
+family is smooth and \eqref{eq:mult} gives hyperelliptic contact $v_p(u)$.
+If $p\mid v$, the reciprocal model becomes smooth after adjoining a square
+root of $s$; it has no stable boundary or hyperelliptic contact. If $p\nmid uv$
+and $p\mid P$, the stable plane model has two transverse nonseparating nodes,
+each of thickness $v_p(P)$. Unramified splitting of the nodes, if necessary,
+does not change their normalized total contribution. Else the plane model
+is smooth and nonhyperelliptic. Thus the normalized local orders are
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Odd-prime regime & Hyperelliptic contact & $\delta_0$ & $\delta_1$\\
+\midrule
+$p\mid u$ & $v_p(u)$ & $0$ & $0$\\
+$p\mid v$ & $0$ & $0$ & $0$\\
+$p\nmid uv$ & $0$ & $2v_p(P)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row $v_p(P)$ may be zero. These cases are disjoint since
+$P$ is a unit at an odd prime dividing either $u$ or $v$.
+
+\subsection{The place two is retained through one fixed comparison model}
+\begin{lemma}[Uniform integral-model discrepancy]\label{lem:vertical}
+The orders of the three stable pairs in
+\eqref{eq:hpair}--\eqref{eq:d1pair}, evaluated at a rational specialization,
+differ from the finite orders of the displayed polynomial pairs by bounded
+normalized contributions. Hence there are constants $C_H,C_0,C_1\ge0$ such that
+\begin{equation}\label{eq:finite-errors}
+ \Hyp=\log|u|+r_H,\quad
+ \Delta_0=2\log|P|+r_0,\quad \Delta_1=r_1,
+ \qquad |r_H|\le C_H,\quad |r_0|\le C_0,\quad 0\le r_1\le C_1.
+\end{equation}
+All nonzero discrepancies can be confined to residue characteristic two.
+\end{lemma}
+\begin{proof}
+We apply the fixed-family vertical comparison from the earlier all-prime
+iteration to \emph{three specified pairs}, not only to the total boundary.
+Here are the geometric steps. Properness of the stable moduli stack
+\cite{Stacks} and its finite scheme cover \cite[Theorem 2.7]{EHKV} give, after
+pulling back to $\PP^1_{t,\QQ}$, a finite cover carrying the actual stable
+family. Normalize $\PP^1_{t,\ZZ}$ in that finite function-field extension,
+take the closure of the graph to the proper scheme cover, and normalize
+again. We obtain a proper normal integral comparison model $Y$ with the
+stable family. No regular resolution is needed for this argument.
+
+For each pair, \eqref{eq:hpair}--\eqref{eq:d1pair} identifies the two
+extensions on all of $Y_\QQ$. Their difference is consequently a vertical
+Cartier divisor $W$. It has finite support. At every vertical height-one
+component above a prime $p$, $\Div(p)$ has positive coefficient. Choosing
+finitely many integers $b_p$ gives
+\[
+ -\sum_p b_p\Div(p)\le W\le\sum_p b_p\Div(p).
+\]
+On a normal Noetherian integral model, nonnegative Weil coefficients of a
+Cartier divisor imply effectivity; the inequalities therefore pull back to
+traits. Lift the specialization to a closed point of $Y$ over a number
+field $L$. Properness extends it over $\OO_L$. At $w\mid p$ its discrepancy
+is at most $b_p e(w/p)$ in absolute value. Summing with $\log Nw$ and dividing
+by $[L:\QQ]$ gives $\sum b_p\log p$, since
+$\sum_{w\mid p}e(w/p)f(w/p)=[L:\QQ]$.
+
+The primitive pair $u,v$ trivializes the pullback of the standard
+$\OO(1)$, so the finite orders of the three polynomial pairs sum to
+$\log|u|$, $2\log|P|$, and $0$. This yields
+\eqref{eq:finite-errors}. The explicit odd-prime computation shows that
+those discrepancies vanish away from two; a uniform bound at two follows
+from the argument just given. We do not assert that the plane equation is
+stable in characteristic two, or give a numerical value for its model constant.
+\end{proof}
+
+A crucial point is that the stable family is defined on the \emph{entire}
+characteristic-zero covering base. An isomorphism only on its smooth generic
+open would not justify a vertical-only discrepancy. The extension across the
+hyperelliptic fiber and across infinity is what permits this step.
+
+\section{The finite contact is globally controlled}\label{sec:contact}
+The integer $A=v^2-2u^2$ is nonzero. Indeed $v^2=2u^2$ would force $v$ and
+then $u$ to be even, contradicting primitivity. Therefore $|A|\ge1$.
+Also
+\begin{equation}\label{eq:positivequad}
+ B=v^2+2u^2\ge2u^2,\qquad
+ B\ge\max\{u^2,v^2\}.
+\end{equation}
+Equations \eqref{eq:finite-errors} give
+\[
+ \Delta_0\ge2\log B-C_0
+          \ge4\log|u|+2\log2-C_0.
+\]
+This proves \eqref{eq:Hbound}, for example with constant $C_H+C_0/4$.
+It also proves the useful properness estimate
+\begin{equation}\label{eq:proper}
+ \Delta_0\ge4\log\max\{|u|,v\}-C_0.
+\end{equation}
+
+This is not a primewise comparison. For $s=p^N$ with a fixed odd prime $p$,
+the contribution at $p$ is $\mathcal H_{\mathrm{hyp},p}=N\log p$ and $\delta_{0,p}=0$.
+Globally, however,
+\[
+ \Hyp(C_{p^N})=N\log p+O(1),\qquad
+ \Delta_0(C_{p^N})=2\log|1-4p^{4N}|+O(1)
+                 =8N\log p+O(1).
+\]
+The nonseparating mass is produced at other primes. Thus the same local
+example that defeats termwise domination supplies no global counterexample.
+The factorization and positivity in \eqref{eq:positivequad} supply an
+independent arithmetic estimate; the Horikawa identity alone does not.
+
+\section{The archimedean correction through every transition}\label{sec:metric}
+To obtain a theorem outside a compact nonhyperelliptic region, the finite
+estimate is not enough: $\PhiA$ is unbounded at the hyperelliptic point.
+We now compute its singular terms in the same stable Hodge normalization.
+
+\subsection{A reusable one-parameter slope formula}
+\begin{lemma}[Intrinsic metric slope]\label{lem:slope}
+In a complex stable one-parameter genus-three family, let the parameter be
+$z$, the smooth generic fiber be nonhyperelliptic, and let
+$h,d_0,d_1$ be the orders of the hyperelliptic divisor and the two boundary
+divisors. Let $\Gamma$ be the polarized metric graph with the actual
+smoothing orders as edge lengths. Then
+\begin{equation}\label{eq:phislope}
+ \PhiA(C_z)=
+ \left(\tfrac43h+\tfrac13d_0+3d_1-\epsilon(\Gamma)\right)
+ \log|z|^{-1}+R(z),
+\end{equation}
+where $R$ extends continuously over $z=0$. In the smooth hyperelliptic case,
+the same statement holds with $d_0=d_1=\epsilon=0$.
+\end{lemma}
+\begin{proof}
+Choose a determinant Hodge frame $\beta$ extending without a zero across the
+stable family, and let $G$ be its Gram matrix. De Jong's metric-extension
+theorem, including the Hodge-frame comparison, gives
+\begin{equation}\label{eq:deltacouple}
+ \delta_F+6\log\det G
+     =(d_0+d_1+\epsilon(\Gamma))\log|z|^{-1}+O(1),
+\end{equation}
+with continuously extending corrected remainder
+\cite[Theorem 1.1 and equation (1.6)]{DJMetric}. His symbol $\sim$ in that
+statement means that the \emph{difference extends continuously}, not just
+that the quotient tends to one.
+
+The integral divisor identity already used in the Horikawa round gives
+$\ord_z(\ch)=2h+2d_0+6d_1=:m$ \cite[Proposition 9.6]{DJHor}.
+Hence
+\[
+ \log\|\ch(C_z)\|=-m\log|z|^{-1}+9\log\det G+O(1),
+\]
+again with a continuous corrected remainder. Insert this and
+\eqref{eq:deltacouple} into \eqref{eq:phi}. The Gram terms cancel, giving
+$2m/3-(d_0+d_1+\epsilon)$ as the coefficient, which is
+\eqref{eq:phislope}. At a smooth hyperelliptic fiber the Hodge metric and
+$\delta_F$ are continuous, and the same conclusion follows directly from
+the order of $\ch$.
+\end{proof}
+
+No multivariable bounded-remainder theorem is assumed here. The statement is
+applied to fixed one-parameter families with their specified nonvanishing
+stable Hodge frames.
+
+\subsection{The graph at the two-node fibers}
+At a finite root of $1-4s^4$, the graph consists of two unit loops attached to
+one vertex of genus weight one. Its volume is $2$. On a loop of length $a$,
+the effective resistance from the vertex is $x(a-x)/a$, so
+\[
+ \tau(\text{loop})=\tfrac14\int_0^a(1-2x/a)^2\,\mathrm dx=a/12.
+\]
+For the two-loop wedge, $\tau=1/6$ and $\theta=0$, since the vertex set has
+one point. Cinkir's genus-three formula
+$\epsilon=(8/3)\tau+\theta/6$ \cite[Theorem 2.3]{Cinkir} gives
+\[
+ \epsilon=4/9,\qquad d_0+d_1+\epsilon=22/9.
+\]
+There is no hyperelliptic contact at these nodal fibers because canonical
+multiplication is invertible when $s\ne0$. Lemma~\ref{lem:slope} therefore
+gives the following real-parameter asymptotics:
+\begin{equation}\label{eq:phiregions}
+ \begin{array}{c|c}
+ s\to0&\PhiA(C_s)=\tfrac43\log|s|^{-1}+O(1)\\[2pt]
+ s\to\pm1/\sqrt2&\PhiA(C_s)=\tfrac29\log|s\mp1/\sqrt2|^{-1}+O(1)\\[2pt]
+ |s|\to\infty&\PhiA(C_s)=O(1).
+ \end{array}
+\end{equation}
+At infinity use the smooth nonhyperelliptic reciprocal model
+\eqref{eq:infty}; the finite base-change branches give the same intrinsic
+limit. The two nonreal roots of $1-4s^4$ do not lie on the real parameter line.
+
+\subsection{A single bounded corrected function on the real projective line}
+Put $\alpha=1/\sqrt2$. For a finite real $a$ define the chordal proximity
+\[
+ \ell_a([u:v])=
+ \log\frac{\sqrt{u^2+v^2}\sqrt{1+a^2}}{|u-av|}.
+\]
+For the three real special points define
+\begin{equation}\label{eq:corrected}
+ \mathcal R(s)=\PhiA(C_s)-\tfrac43\ell_0(s)
+                         -\tfrac29\bigl(\ell_\alpha(s)+\ell_{-\alpha}(s)\bigr).
+\end{equation}
+The remainders in \eqref{eq:phiregions} show that $\mathcal R$ extends
+continuously across $0,\pm\alpha$; it also has a continuous limit at infinity.
+It is continuous elsewhere. Compactness of $\PP^1(\RR)$ therefore gives
+\begin{equation}\label{eq:Rbound}
+ |\mathcal R(s)|\le C_{\mathcal R}
+\end{equation}
+with one fixed constant. We have corrected every singular term before
+using compactness.
+
+For rational $s=u/v$, put $Q_E=u^2+v^2$. Direct multiplication gives
+\begin{equation}\label{eq:chordal}
+ \ell_0=\tfrac12\log Q_E-\log|u|,\qquad
+ \ell_\alpha+\ell_{-\alpha}=\log\frac{3Q_E}{|A|}.
+\end{equation}
+These elementary equalities incorporate both real nodal neighborhoods and
+the hyperelliptic transition at once.
+
+\section{Closing the full global formula}\label{sec:closing}
+Set $M=\log|A|\ge0$ and $N=\log B$. Substitute
+\eqref{eq:finite-errors}, \eqref{eq:corrected} and \eqref{eq:chordal} into
+\eqref{eq:intrinsic}. The terms involving $\log|u|$ cancel, and the result is
+\begin{equation}\label{eq:beforeQ}
+ e=\tfrac49M+\tfrac23N+\tfrac89\log Q_E+R_e,
+\end{equation}
+where
+\[
+ R_e=\tfrac13r_0+3r_1+\tfrac43r_H+\tfrac29\log3+\mathcal R.
+\]
+Since $Q_E\le B\le2Q_E$, replacing $\log Q_E$ by $N$ changes this expression
+by a uniformly bounded amount. This proves \eqref{eq:eglobal}. For example,
+the absolute remainder there is at most
+\[
+ C_0/3+3C_1+4C_H/3+C_{\mathcal R}
+                    +(2/9)\log3+(8/9)\log2.
+\]
+Also $\DF=2(M+N)+r_0+r_1$. The exact coefficient calculation
+\begin{equation}\label{eq:closingidentity}
+ \left(\tfrac49M+\tfrac{14}{9}N\right)
+       -\tfrac79\,2(M+N)=-\tfrac{10}{9}M
+\end{equation}
+proves \eqref{eq:residual} and \eqref{eq:ebound}, since $|A|\ge1$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}[Compact real subcharts]\label{cor:compact}
+On any fixed compact real parameter subset avoiding $s=0$, infinity, and
+the two real nodal parameters,
+\[
+ \Hyp=\tfrac18\Delta_0+O(1),\qquad e=\tfrac12\DF+O(1)
+\]
+uniformly for its rational specializations. For example this applies to
+$1\le s\le2$.
+\end{corollary}
+\begin{proof}
+Here $\log|u|=\log v+O(1)$ and $M=N=2\log v+O(1)$, with all errors uniform.
+Use Theorem~\ref{thm:main}. Equivalently the intrinsic $\PhiA$ is bounded
+on this compact nonhyperelliptic subchart.
+\end{proof}
+
+The finite bound $\Hyp\le\Delta_0/4+O(1)$ holds globally in this family,
+but it would be incorrect to combine it with a globally bounded $\PhiA$:
+the first row of \eqref{eq:phiregions} explicitly refutes that assertion.
+The corrected-function calculation is what closes the global theorem.
+
+\section{Sharpness without Roth}\label{sec:pell}
+Define positive integers recursively by
+\begin{equation}\label{eq:pell}
+ (v_0,u_0)=(1,1),\qquad
+ v_{n+1}=3v_n+4u_n,\qquad u_{n+1}=2v_n+3u_n.
+\end{equation}
+A direct calculation shows
+\[
+ v_n^2-2u_n^2=-1,\qquad (u_n,v_n)=1,
+ \qquad u_n\longrightarrow\infty.
+\]
+The gcd assertion follows because any common divisor would have its square
+divide $1$. Thus $A_n=-1$ and $B_n=4u_n^2-1$. The formulae already proved give
+\[
+ \Hyp(C_{u_n/v_n})=\log u_n+O(1),\qquad
+ \Delta_0(C_{u_n/v_n})=2\log(4u_n^2-1)+O(1),
+\]
+\[
+ e(C_{u_n/v_n})=\tfrac{14}{9}\log(4u_n^2-1)+O(1).
+\]
+Consequently the contact ratio tends to $1/4$ and the self-intersection ratio
+tends to $7/9$. The uniform upper bounds and properness estimate
+\eqref{eq:proper} prove both limsup statements in Theorem~\ref{thm:sharp}.
+
+The same sequence approaches the real nodal parameter:
+\[
+ \frac{u_n}{v_n}-\frac1{\sqrt2}
+  =\frac1{\sqrt2\,v_n(\sqrt2u_n+v_n)}.
+\]
+Thus its proximity is $2\log v_n+O(1)$. For all rational parameters near
+that node, the elementary integer inequality $|v^2-2u^2|\ge1$ supplies this
+same exponent with a bounded error. This is why, unlike the preceding
+irrational-degree-$21$ boundary problem, an exact endpoint with additive
+$O(1)$ is available here without a Roth input.
+
+\section{Independent equation and frame checks}\label{sec:checks}
+The primitive discriminant, already calculated in the Horikawa round, is
+\begin{equation}\label{eq:disc}
+ \Disc(F_s)=2^{36}s^{28}(1-4s^4)^2.
+\end{equation}
+There is also a short direct resultant verification. From $F_Y=-4Yq$,
+resultant multiplicativity gives
+\[
+ \operatorname{Res}(F_X,F_Y,F_Z)=(-4)^9
+       \operatorname{Res}(F_X,Y,F_Z)\operatorname{Res}(F_X,q,F_Z).
+\]
+The binary homogeneous resultant is
+\[
+ \operatorname{Res}(F_X,Y,F_Z)=2^8s^4(1-4s^4)^2.
+\]
+When computed in $Z=1$, its extra factor $F_X(1,0,0)=-4s^2$ must be retained:
+$F_Z(X,0,Z)$ has a factor $Z$. Reducing the other resultant modulo $q$ gives
+\[
+ \operatorname{Res}(F_X,q,F_Z)=(-4s^2)^{12}
+                       \operatorname{Res}(X^3,q,Z^3)=-2^{24}s^{24}.
+\]
+Here $\operatorname{Res}(X,q,Z)=-1$. The raw product is
+$2^{50}s^{28}(1-4s^4)^2$; division by $4^7$ gives \eqref{eq:disc}.
+This uses the standard multiplicativity and elementary row-reduction
+properties of the homogeneous resultant, in the normalization of
+\cite[Proposition 3.1.1]{LRZ}. The actual binary Sylvester determinant and
+the algebraic substitution are checked by the companion script.
+
+Homogenization gives the exact primitive-equation formula
+\begin{equation}\label{eq:discuv}
+ \Disc(F_{u,v})=2^{36}u^{28}v^{18}(v^4-4u^4)^2.
+\end{equation}
+At an odd prime the same-frame Hodge presentation index is
+\begin{equation}\label{eq:jlocal}
+ j_p=3v_p(u)+2v_p(v).
+\end{equation}
+For $p\mid u$, the stable weighted residue frame is $s$ times the plane
+frame, giving determinant order $3v_p(u)$. At a pole of $s$, pass to
+$s=t^2$ and use $Y=tY_\infty$. The stable finite weighted frame transforms
+into the reciprocal plane frame by
+$\operatorname{diag}(t^{-1},1,t^{-1})$, with determinant $t^{-2}=s^{-1}$.
+Relative to the primitive equation this gives determinant order $2v_p(v)$.
+At odd primes dividing neither $u$ nor $v$ the stable nodal plane model needs
+no Hodge-lattice correction.
+
+Thus the previous exact local identity reads, at every odd prime,
+\[
+ \underbrace{28v_p(u)+18v_p(v)+2v_p(P)}_{v_p(\Disc(F_{u,v}))}
+ =9\underbrace{(3v_p(u)+2v_p(v))}_{j_p}
+  +\underbrace{v_p(u)}_{i_p}+\underbrace{2v_p(P)}_{\delta_{0,p}}.
+\]
+Globally \eqref{eq:finite-errors} and the already established exact all-prime
+Horikawa identity also yield
+\[
+ \JJ=3\log|u|+2\log v+O(1).
+\]
+No additional subtraction of this index is made in the intrinsic proof.
+The check confirms that the raw plane exponent $28$ is not the stable node
+thickness, and that poles of $s$ contribute a pure plane-model cost.
+
+\section{What this establishes for the moduli iteration}
+The new fact is a global answer for a controlled transverse test, not a
+further restatement of the target. The surviving Horikawa contact can be
+arbitrarily large at good reduction, yet here it satisfies a uniform
+all-prime bound by nonseparating thickness, with the sharp coefficient $1/4$.
+The independent source of control is the actual boundary polynomial and its
+quadratic factorization. On the archimedean side the hyperelliptic pole is
+tracked, not erased by an invalid compactness argument.
+
+This test therefore rules out the inference that the local smooth
+hyperelliptic example makes global contact domination impossible. It does
+\emph{not} prove that the domination holds for all genus-three curves.
+The factorization into an indefinite and a positive definite quadratic, and
+the fixed-family vertical comparison, are special quantitative inputs.
+When the tangential hyperelliptic moduli vary, neither their constants nor
+this polynomial factorization has yet been replaced by a uniform theorem.
+
+The next formalization can reuse the existing Horikawa and all-prime modules.
+The new interfaces should be supplied in the following order:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth}Y@{}}
+\toprule
+Component & New input or proved deduction\\
+\midrule
+Stable completion & Weighted finite chart, reciprocal quadratic-cover chart,
+all nodal fibers and the specified hyperelliptic/boundary divisor pairs.\\
+Normalized finite mass & Apply the fixed vertical comparison to those three
+pairs; derive \eqref{eq:finite-errors}, not an assumed contact inequality.\\
+Intrinsic metric slope & Combine the published modular divisor orders and
+de Jong's corrected metric identities to derive \eqref{eq:phislope}.\\
+Corrected real function & Establish continuous extension at the three real
+special points and infinity before invoking compactness.\\
+Global arithmetic & Chordal product identity, positive norm-form bound,
+\eqref{eq:closingidentity}, and the explicit Pell recurrence.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Verification and limitations.}
+\nolinkurl{verify_hyperelliptic_transition.py} passed $83$ exact check groups,
+recorded in \nolinkurl{hyperelliptic_transition_verification.txt}. They include
+polynomial derivatives, the nodal Hessian and transversality reductions,
+canonical multiplication, gluing substitutions, the discriminant resultant
+calculation, odd-prime accounting regressions, the graph integral, chordal
+identities, coefficient arithmetic and the Pell sequence. The report does not
+certify a scheme-theoretic stable model, modular or metric theorems, the
+comparison model at two, or numerical Arakelov values. These are paper
+arguments using the named standard inputs. There is no new Lean build,
+independent review, numerical evaluation of the remainder constants, or claim
+of effective enumeration from these constants.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Horikawa validation},
+\nolinkurl{docs/Parshin/horikawa-validation.json}, commit
+\nolinkurl{c4dfc4a5b8143184cf83a6bc6c514bb639c74b6d}, inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/c4dfc4a5b8143184cf83a6bc6c514bb639c74b6d/docs/Parshin/horikawa-validation.json}.
+\bibitem{RepoScope}
+Same repository and commit, \emph{Horikawa and model-defect iteration},
+\nolinkurl{docs/Parshin/HORIKAWA_DEFECT.md};
+\nolinkurl{RequestProject/Parshin/Horikawa/Results.lean}.
+The preceding paper is \emph{Resolving the genus-three model defect by
+canonical multiplication}, supplied manuscript, 6 October 2026.
+\bibitem{DJHor}
+R. de Jong, \emph{On the height of Gross--Schoen cycles in genus three},
+Research in Number Theory \textbf{4}, article 38 (2018), Propositions 9.3 and 9.6.
+\url{https://arxiv.org/abs/1711.02990}.
+\bibitem{DJMetric}
+R. de Jong, \emph{Faltings delta-invariant and semistable degeneration},
+Journal of Differential Geometry \textbf{111} (2019), 241--301;
+Theorem 1.1, equation (1.6), and the definition of $\sim$ immediately before
+Theorem 1.1. \url{https://arxiv.org/abs/1511.06567}.
+\bibitem{Cinkir}
+Z. Cinkir, \emph{Admissible invariants of genus 3 curves},
+arXiv:1405.7413, Theorem 2.3 and the effective-resistance definition of $\tau$.
+\url{https://arxiv.org/abs/1405.7413}.
+\bibitem{LRZ}
+G. Lachaud, C. Ritzenthaler and A. Zykin,
+\emph{Jacobians among abelian threefolds: a formula of Klein and a question of Serre},
+Mathematical Research Letters \textbf{17} (2010), 323--333;
+Proposition 3.1.1 and Theorem 4.1.2.
+\url{https://arxiv.org/abs/0802.4017}.
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin,
+\emph{Polynomial bounds for Arakelov invariants of Belyi curves},
+Algebra \& Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{Stacks}
+The Stacks Project, Theorem 109.25.3, Tag \texttt{0E9C}:
+properness of the stable moduli stack.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+\bibitem{EHKV}
+D. Edidin, B. Hassett, A. Kresch and A. Vistoli,
+\emph{Brauer groups and quotient stacks}, American Journal of Mathematics
+\textbf{123} (2001), 761--777, Theorem 2.7.
+\url{https://arxiv.org/abs/math/9905049}.
+\end{thebibliography}
+\end{document}

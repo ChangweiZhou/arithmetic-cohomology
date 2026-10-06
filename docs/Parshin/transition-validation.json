@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-10-06T14:57:34.271832+00:00",
+  "lean": "4.28.0",
+  "mathlib": "v4.28.0",
+  "branch": "codex/parshin-ramification",
+  "parent_commit": "c4dfc4a5b8143184cf83a6bc6c514bb639c74b6d",
+  "build": {
+    "command": "lake build",
+    "passed": true,
+    "jobs": 8739,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-transition-build.log"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 66,
+    "observed_count": 66,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 713,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/Transition/Arithmetic.lean": "648a13293852188c3b588bcb9feeda72358a4f89bbcbaee1080d10d0e481e2f3",
+    "RequestProject/Parshin/Transition/Asymptotics.lean": "8ed9134b4fdb89aae74954f4dc9baa47330167da671bc4aa721cc7262d108266",
+    "RequestProject/Parshin/Transition/Audit.lean": "22f0ba9e933e23bc39b1aac3ca0775f25cd99c529c2c4ecf7c629f2dc393d82c",
+    "RequestProject/Parshin/Transition/Closing.lean": "95174b70450b3a87827ebd7a4fce850169b7be7bbf9e3898d82c5af320ba0343",
+    "RequestProject/Parshin/Transition/Endpoints.lean": "c8618599bfd901bef8217dc55d1dc63d486b84d5e2be416e425370e71ecae536",
+    "RequestProject/Parshin/Transition/Finite.lean": "3e1c6abeed44de1ec37a3c7a9226d9282a4e466060b82fbd8fec8c10e9c34018",
+    "RequestProject/Parshin/Transition/Geometry.lean": "6ec77440403c9e55c5433cb9c61ce59ccfe657cf68425c19cc305b72c09c272d",
+    "RequestProject/Parshin/Transition/Metric.lean": "3ab38b2df27ddd75b9792bb5d26e8e8295760bbc9e7e4f1de054adbc1c962a32",
+    "RequestProject/Parshin/Transition/Pell.lean": "124a0003b7601e924148a33c3db078ebf43fc81aa970fd09f564eb7e2fafa2fc",
+    "RequestProject/Parshin/Transition/Results.lean": "5b20d4a266d76eb2db14984e9b70a142eb3588fbabae970e805cfb47af43c228",
+    "RequestProject/Parshin/Transition/Subchart.lean": "d0d5d28835c5d317ac96bba845c2f0369069b5711e1cc2d8b176d757168a13e6",
+    "RequestProject/Parshin/Transition/Valuations.lean": "4067c115bb841d8e07b029bd69773cd3360575201d682b9739c7431888a3829c",
+    "RequestProject/Parshin/Transition.lean": "a9259c1c5cf7af028c055039768830b14f3349ab984672b70b3f921d00290ae6",
+    "RequestProject/Parshin.lean": "de48914e4ebbdd136ef53c09dc1c0ecbd3e5904f973ebc1d8ce82a2b3f4678c3",
+    "docs/Parshin/HYPERELLIPTIC_TRANSITION.md": "36826e818eacc61140a70fd0131737ffaa998d8897f1ec4138a6fd8d1a10ee42",
+    "docs/Parshin/sources/transition/hyperelliptic_transition_iteration.tex": "88d4a1e3c40c45551105baada28fe9c314613c5ad14149cdfd967bfca5863281"
+  },
+  "external_primary_sources": [
+    "https://arxiv.org/pdf/1511.06567",
+    "https://arxiv.org/pdf/1405.7413"
+  ],
+  "companion_script": {
+    "supplied": false,
+    "executed": false
+  },
+  "scope": "Fixed-family deductions from explicit stable-model, divisor-pair, comparison-model and corrected metric realization inputs; not end-to-end Arakelov geometry or a general BMY theorem."
+}
