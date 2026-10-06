@@ -1,0 +1,36 @@
+ArithCoh.Projective.coordinateFraction : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        Fin (N + 1) → HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) (MvPolynomial.X i)
+ArithCoh.Projective.coordinateSection : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        Fin (N + 1) →
+          ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op (ArithCoh.Projective.standardOpen R N i)))
+ArithCoh.Projective.coordinates_adjoin_top : ∀ (R : Type) [inst : CommRing R] (N : ℕ),
+  Algebra.adjoin (↥(ArithCoh.Projective.grading R N 0)) (Set.range MvPolynomial.X) = ⊤
+ArithCoh.Projective.coordinateFraction_val : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i j : Fin (N + 1)),
+  HomogeneousLocalization.val (ArithCoh.Projective.coordinateFraction R N i j) =
+    Localization.mk (MvPolynomial.X j) ⟨MvPolynomial.X i ^ 1, ⋯⟩
+ArithCoh.Projective.coordinateMonomial_mem : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (a : Fin (N + 1) → ℕ),
+  ∏ j, MvPolynomial.X j ^ a j ∈ ArithCoh.Projective.grading R N (∑ j, a j)
+ArithCoh.Projective.coordinateFraction_prod_pow_val : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1))
+  (a : Fin (N + 1) → ℕ),
+  HomogeneousLocalization.val (∏ j, ArithCoh.Projective.coordinateFraction R N i j ^ a j) =
+    Localization.mk (∏ j, MvPolynomial.X j ^ a j) ⟨MvPolynomial.X i ^ ∑ j, a j, ⋯⟩
+ArithCoh.Projective.coordinateMonomialFraction_eq_prod : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1))
+  (m : ℕ) (a : Fin (N + 1) → ℕ) (ha : ∑ j, a j = m),
+  HomogeneousLocalization.Away.mk (ArithCoh.Projective.grading R N) ⋯ m (∏ j, MvPolynomial.X j ^ a j) ⋯ =
+    ∏ j, ArithCoh.Projective.coordinateFraction R N i j ^ a j
+ArithCoh.Projective.coordinateFraction_adjoin_top : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)),
+  Algebra.adjoin (↥(ArithCoh.Projective.grading R N 0)) (Set.range (ArithCoh.Projective.coordinateFraction R N i)) = ⊤
+'ArithCoh.Projective.coordinateFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinates_adjoin_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateFraction_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateMonomial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateFraction_prod_pow_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateMonomialFraction_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateFraction_adjoin_top' depends on axioms: [propext, Classical.choice, Quot.sound]
