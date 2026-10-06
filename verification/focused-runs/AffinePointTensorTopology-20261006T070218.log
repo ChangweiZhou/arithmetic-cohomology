@@ -1,0 +1,68 @@
+RequestProject/Archimedean/AffinePointTensorTopology.lean:93:63: error: unsolved goals
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+p : AffineComplexPoint A
+a : A
+⊢ PrimeSpectrum.comap (CommRingCat.Hom.hom (CommRingCat.ofHom p.toAlgHom.toRingHom)) default ∈
+      PrimeSpectrum.basicOpen a ↔
+    p.toAlgHom a ≠ 0
+RequestProject/Archimedean/AffinePointTensorTopology.lean:94:46: warning: This simp argument is unused:
+  PrimeSpectrum.mem_basicOpen
+
+Hint: Omit it from the simp argument list.
+  simp only [underlyingPoint, Spec.map_apply, P̵r̵i̵m̵e̵S̵p̵e̵c̵t̵r̵u̵m̵.̵m̵e̵m̵_̵b̵a̵s̵i̵c̵O̵p̵e̵n̵,̵PrimeSpectrum.comap_asIdeal, Ideal.mem_comap,
+  ̲  ̲ ̲ ̲Scheme.default_asIdeal, Ideal.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:95:4: warning: This simp argument is unused:
+  PrimeSpectrum.comap_asIdeal
+
+Hint: Omit it from the simp argument list.
+  simp only [underlyingPoint, Spec.map_apply, PrimeSpectrum.mem_basicOpen, P̵r̵i̵m̵e̵S̵p̵e̵c̵t̵r̵u̵m̵.̵c̵o̵m̵a̵p̵_̵a̵s̵I̵d̵e̵a̵l̵,̵ ̵Ideal.mem_comap,
+  ̲  ̲ ̲ ̲Scheme.default_asIdeal, Ideal.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:95:33: warning: This simp argument is unused:
+  Ideal.mem_comap
+
+Hint: Omit it from the simp argument list.
+  simp only [underlyingPoint, Spec.map_apply, PrimeSpectrum.mem_basicOpen,
+      PrimeSpectrum.comap_asIdeal, I̵d̵e̵a̵l̵.̵m̵e̵m̵_̵c̵o̵m̵a̵p̵,̵ ̵Scheme.default_asIdeal, Ideal.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:95:50: warning: This simp argument is unused:
+  Scheme.default_asIdeal
+
+Hint: Omit it from the simp argument list.
+  simp only [underlyingPoint, Spec.map_apply, PrimeSpectrum.mem_basicOpen,
+      PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, S̵c̵h̵e̵m̵e̵.̵d̵e̵f̵a̵u̵l̵t̵_̵a̵s̵Ideal,̵ ̵I̵d̵e̵a̵l̵.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:95:74: warning: This simp argument is unused:
+  Ideal.mem_bot
+
+Hint: Omit it from the simp argument list.
+  simp only [underlyingPoint, Spec.map_apply, PrimeSpectrum.mem_basicOpen,
+      PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, Scheme.default_asIdeal,̵ ̵I̵d̵e̵a̵l̵.̵m̵e̵m̵_̵b̵o̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:99:24: error: Type mismatch
+  PrimeSpectrum.basicOpen a
+has type
+  TopologicalSpace.Opens (PrimeSpectrum A)
+but is expected to have type
+  Set ↥(Spec { carrier := A, commRing := inst✝³ })
+RequestProject/Archimedean/AffinePointTensorTopology.lean:105:8: warning: declaration uses `sorry`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:110:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:106:2: warning: 'change Continuous (underlyingPoint : AffineComplexPoint A → PrimeSpectrum A)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:109:2: warning: 'rw [preimage_underlyingPoint_basicOpen]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/AffinePointTensorTopology.lean:110:2: warning: 'exact isOpen_ne_fun (continuous_eval a) continuous_const' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

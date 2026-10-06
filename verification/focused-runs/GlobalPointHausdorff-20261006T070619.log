@@ -1,0 +1,76 @@
+RequestProject/Archimedean/GlobalPointHausdorff.lean:62:4: error: Type mismatch: After simplification, term
+  hq
+ has type
+  (toAffineComplexPoint f hU q).toAlgHom a - (toAffineComplexPoint f hU p).toAlgHom a = 0
+but is expected to have type
+  (toAffineComplexPoint f hU q).toAlgHom a = (toAffineComplexPoint f hU p).toAlgHom a
+RequestProject/Archimedean/GlobalPointHausdorff.lean:109:80: error: Application type mismatch: The argument
+  f
+has type
+  X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+but is expected to have type
+  ?m.9 ⟶ ?m.10
+in the application
+  @pullback (Type ?u.4850) types ?m.8 ?m.9 ?m.10 ?m.11 f
+RequestProject/Archimedean/GlobalPointHausdorff.lean:114:22: error: Function expected at
+  pairUnderlying
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  f
+
+Hint: The identifier `pairUnderlying` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/GlobalPointHausdorff.lean:121:22: error: Function expected at
+  pairUnderlying
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  f
+
+Hint: The identifier `pairUnderlying` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/GlobalPointHausdorff.lean:204:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Spec.map (CommRingCat.ofHom (AffineComplexPoint.tensorPair ?p).toAlgHom.toRingHom) ≫
+    Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeft.toRingHom) ≫ ?h
+in the target expression
+  Spec.map
+        (CommRingCat.ofHom
+          (AffineComplexPoint.tensorPair
+                (AffineSchemePoint.toAffineComplexPoint f ⋯ p.1,
+                  AffineSchemePoint.toAffineComplexPoint f ⋯ p.2)).toAlgHom.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫ IsAffineOpen.fromSpec ⋯ =
+    ↑p.1 ≫ (↑U).ι
+
+case h₀
+X : Scheme
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+U V : ↑X.affineOpens
+p : AffineSchemePoint f ↑U × AffineSchemePoint f ↑V
+this✝ : Algebra ℂ ↑Γ(X, ↑U) := affineSectionAlgebra f ↑U
+this : Algebra ℂ ↑Γ(X, ↑V) := affineSectionAlgebra f ↑V
+⊢ Spec.map
+        (CommRingCat.ofHom
+          (AffineComplexPoint.tensorPair
+                (AffineSchemePoint.toAffineComplexPoint f ⋯ p.1,
+                  AffineSchemePoint.toAffineComplexPoint f ⋯ p.2)).toAlgHom.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫ IsAffineOpen.fromSpec ⋯ =
+    ↑p.1 ≫ (↑U).ι
+RequestProject/Archimedean/GlobalPointHausdorff.lean:220:10: warning: Possibly looping simp theorem: `IsAffineOpen.fromSpec.eq_1`
+
+Note: Possibly caused by: `IsAffineOpen.isoSpec_inv_ι` and `IsAffineOpen.fromSpec`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+RequestProject/Archimedean/GlobalPointHausdorff.lean:220:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+RequestProject/Archimedean/GlobalPointHausdorff.lean:228:4: error: Function expected at
+  pairUnderlying
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  f
+
+Hint: The identifier `pairUnderlying` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound v

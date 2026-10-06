@@ -1,0 +1,118 @@
+import RequestProject.Archimedean.AffinePointTensorTopology
+import RequestProject.Archimedean.GlobalPointHausdorff
+
+/-!
+Exact declaration types and named axiom closures for tensor pairs of genuine
+complex algebra points, their underlying Zariski points, and the actual scheme
+fibre-product pair map. The audit includes the affine tensor factorization,
+the open quotient cover and its product, and the closed-diagonal argument.
+
+The Hausdorff endpoint concerns the accepted global evaluation-final topology
+on genuine scheme points over `Spec ℂ`, with algebraic separatedness as its
+only additional hypothesis. This generic audit imports no actual-fibre or S6
+specialization and makes no analytic compactness or Dolbeault/current claim.
+-/
+
+#check @ArithCoh.Archimedean.AffineComplexPoint.tensorPair
+#check @ArithCoh.Archimedean.AffineComplexPoint.tensorPair_apply_tmul
+#check @ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeLeft
+#check @ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeRight
+#check @ArithCoh.Archimedean.AffineComplexPoint.continuous_tensorPair
+#check @ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint
+#check @ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_mem_basicOpen
+#check @ArithCoh.Archimedean.AffineComplexPoint.preimage_underlyingPoint_basicOpen
+#check @ArithCoh.Archimedean.AffineComplexPoint.continuous_underlyingPoint
+#check @ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft
+#check @ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft_assoc
+#check @ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight
+#check @ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight_assoc
+#check @ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_fst
+#check @ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_snd
+#check @ArithCoh.Archimedean.AffineSchemePoint.eq_of_underlying_eq
+#check @ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint
+#check @ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint_injective
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst_assoc
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd_assoc
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_fst
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_snd
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst_assoc
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd_assoc
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates
+#check @ArithCoh.Archimedean.GlobalSchemePoint.continuous_affinePairCoordinates
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affinePairMorphism_eq
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_affine
+#check @ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affine
+#check @ArithCoh.Archimedean.GlobalSchemePoint.AffinePointCover
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap
+#check @ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap_surjective
+#check @ArithCoh.Archimedean.GlobalSchemePoint.continuous_affineCoverMap
+#check @ArithCoh.Archimedean.GlobalSchemePoint.isOpenMap_affineCoverMap
+#check @ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap
+#check @ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap_prod
+#check @ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affineCover
+#check @ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_self
+#check @ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_mem_range_diagonal_iff
+#check @ArithCoh.Archimedean.GlobalSchemePoint.preimage_range_diagonal
+#check @ArithCoh.Archimedean.GlobalSchemePoint.isClosed_range_diagonal
+#check @ArithCoh.Archimedean.GlobalSchemePoint.isClosed_analytic_diagonal
+#check @ArithCoh.Archimedean.GlobalSchemePoint.t2Space_of_isSeparated
+
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.tensorPair
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.tensorPair_apply_tmul
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeLeft
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeRight
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.continuous_tensorPair
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_mem_basicOpen
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.preimage_underlyingPoint_basicOpen
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.continuous_underlyingPoint
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft_assoc
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight_assoc
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_fst
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_snd
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.eq_of_underlying_eq
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint_injective
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst_assoc
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd_assoc
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_fst
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_snd
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst_assoc
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd_assoc
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.continuous_affinePairCoordinates
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affinePairMorphism_eq
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_affine
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affine
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.AffinePointCover
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap_surjective
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.continuous_affineCoverMap
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.isOpenMap_affineCoverMap
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap_prod
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affineCover
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_self
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_mem_range_diagonal_iff
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.preimage_range_diagonal
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.isClosed_range_diagonal
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.isClosed_analytic_diagonal
+#print axioms ArithCoh.Archimedean.GlobalSchemePoint.t2Space_of_isSeparated
