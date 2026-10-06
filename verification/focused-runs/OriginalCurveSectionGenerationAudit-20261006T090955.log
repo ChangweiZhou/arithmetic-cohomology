@@ -1,0 +1,78 @@
+ArithCoh.Curves.ProjectiveFlatRelativeCurve : (K : Type) → [inst : Field K] → [NumberField K] → Type 1
+ArithCoh.Projective.standardOpen_isAffine : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)),
+  AlgebraicGeometry.IsAffineOpen (ArithCoh.Projective.standardOpen R N i)
+@AlgebraicGeometry.IsAffineOpen.preimage : ∀ {X Y : AlgebraicGeometry.Scheme} {U : Y.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f],
+      AlgebraicGeometry.IsAffineOpen ((TopologicalSpace.Opens.map f.base).obj U)
+@AlgebraicGeometry.Scheme.Hom.app_surjective : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (U : Y.Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ [AlgebraicGeometry.IsClosedImmersion f],
+      Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f U))
+ArithCoh.Projective.standardChartScalar : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        R →+* ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op (ArithCoh.Projective.standardOpen R N i)))
+ArithCoh.Projective.coordinateSection_adjoin_top : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)),
+  Algebra.adjoin R (Set.range (ArithCoh.Projective.coordinateSection R N i)) = ⊤
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] → (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → Fin (C.dimension + 1) → C.X.Opens
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveChartScalar : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (i : Fin (C.dimension + 1)) →
+          NumberField.RingOfIntegers K →+* ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i)))
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (i : Fin (C.dimension + 1)) → Fin (C.dimension + 1) → ↑(C.X.presheaf.obj (Opposite.op (C.curveStandardOpen i)))
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  AlgebraicGeometry.IsAffineOpen (C.curveStandardOpen i)
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  Function.Surjective
+    ⇑(CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.app C.embedding
+          (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i)))
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  (CommRingCat.Hom.hom
+          (AlgebraicGeometry.Scheme.Hom.app C.embedding
+            (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i))).comp
+      (ArithCoh.Projective.standardChartScalar (NumberField.RingOfIntegers K) C.dimension i) =
+    C.curveChartScalar i
+@ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (i : Fin (C.dimension + 1)),
+  Algebra.adjoin (NumberField.RingOfIntegers K) (Set.range (C.curveCoordinateSection i)) = ⊤
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.standardOpen_isAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.IsAffineOpen.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Scheme.Hom.app_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.standardChartScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateSection_adjoin_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveChartScalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
