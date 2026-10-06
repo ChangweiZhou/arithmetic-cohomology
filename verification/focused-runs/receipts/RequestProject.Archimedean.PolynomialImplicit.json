@@ -1,0 +1,80 @@
+{
+  "module": "RequestProject.Archimedean.PolynomialImplicit",
+  "source": "RequestProject/Archimedean/PolynomialImplicit.lean",
+  "source_sha256": "882e01ea576161881a1e7eca6bace51e864de3bef50f6880f827e36d09038fc6",
+  "input_sha256": "0fc46eef7dd9d4a0256690679c3c48cc58d879927b2efca1072e746547ade1a6",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/PolynomialImplicit.lean": "882e01ea576161881a1e7eca6bace51e864de3bef50f6880f827e36d09038fc6",
+    "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+    "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/PolynomialImplicit-20261006T015316/PolynomialImplicit.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/PolynomialImplicit-20261006T015316/PolynomialImplicit.ilean",
+    "RequestProject/Archimedean/PolynomialImplicit.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/PolynomialImplicit-20261006T015316.log",
+  "started_at_utc": "2026-10-06T01:53:16.702946+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8953708544,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:53:16.702964+00:00",
+  "elapsed_seconds": 10.015952587127686,
+  "log_bytes": 0,
+  "mem_available_bytes": 8953708544,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 35,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 4.657627,
+    "system_seconds": 1.172065,
+    "peak_rss_bytes": 1826455552,
+    "major_faults": 0,
+    "minor_faults": 53609
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:53:26.718861+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean.server": "8eac8d334a40b4aecf5639dcc7ed1a750e1598ee9fc5e9d3da0e16ee99a010cd",
+    ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.ilean": "cc2480f401c8b9308a37fce9c418088590b4f5f86cc7b298f1cbb3bd387701d8",
+    ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean.private": "eae156110122084976ee1ccd357fea58a12333c50058024634c0dcf84f9a572d",
+    ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean": "25236e2469ddb024c7e0aaf43453d46ea02ed85602b4da96f703edfbcab8faac",
+    ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.ir": "e821bdb090c4cfb007539f0b9890691a70f7273b0fc6ab62676ac78fe46eb6e9"
+  },
+  "olean_sha256": "25236e2469ddb024c7e0aaf43453d46ea02ed85602b4da96f703edfbcab8faac"
+}

@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.Archimedean.ChartWirtinger",
+  "source": "RequestProject/Archimedean/ChartWirtinger.lean",
+  "source_sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+  "input_sha256": "526561381a1cb871dc29b744beefe92442f85ff4ebce5034404eca2aa679a255",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ChartWirtinger.lean": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+    "RequestProject/Archimedean/TestFunctionDerivative.lean": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartWirtinger-20261006T014203/ChartWirtinger.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartWirtinger-20261006T014203/ChartWirtinger.ilean",
+    "RequestProject/Archimedean/ChartWirtinger.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/ChartWirtinger-20261006T014203.log",
+  "started_at_utc": "2026-10-06T01:42:03.104389+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8962473984,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:42:03.104528+00:00",
+  "elapsed_seconds": 10.016837358474731,
+  "log_bytes": 0,
+  "mem_available_bytes": 8962473984,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 131072,
+      "minor_faults": 66,
+      "major_faults": 0,
+      "io": {
+        "rchar": 4796,
+        "wchar": 0,
+        "syscr": 9,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.980209,
+    "system_seconds": 1.152381,
+    "peak_rss_bytes": 1711255552,
+    "major_faults": 0,
+    "minor_faults": 51290
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:42:13.121399+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.ilean": "04a5a4abc86b0441b31782afcbf08bb5f0f8cd6a01e55a7dc1334269266e2597",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean": "705fc109e7cbf686fe26d52986e244d1c5ac07562718a4c3c13ee578c69c3a2a",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.ir": "325e17a0be28075ea96c4adef33f29d7aa4861bd8c59e49c10498cb9b12ce40a",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean.server": "25567d74361de63720b41df9c2d85cbe62ac6a335dc0dfc1efa1b78c1bc9607c",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean.private": "db72bd17114818e90bb7b0b59af2422c8fec946a24da60f01ba36224357dade0"
+  },
+  "olean_sha256": "705fc109e7cbf686fe26d52986e244d1c5ac07562718a4c3c13ee578c69c3a2a"
+}

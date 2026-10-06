@@ -1,0 +1,183 @@
+ArithCoh.Archimedean.genericBaseMap : (K : Type) →
+  [inst : Field K] →
+    AlgebraicGeometry.Spec { carrier := K, commRing := Field.toEuclideanDomain.toCommRing } ⟶
+      AlgebraicGeometry.Spec
+        { carrier := NumberField.RingOfIntegers K, commRing := NumberField.RingOfIntegers.instCommRing K }
+ArithCoh.Archimedean.complexEmbeddingMap : (K : Type) →
+  [inst : Field K] →
+    (K →+* ℂ) →
+      (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        AlgebraicGeometry.Spec { carrier := K, commRing := Field.toEuclideanDomain.toCommRing })
+ArithCoh.Archimedean.complexArithmeticBaseMap : (K : Type) →
+  [inst : Field K] →
+    (K →+* ℂ) →
+      (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        AlgebraicGeometry.Spec
+          { carrier := NumberField.RingOfIntegers K, commRing := NumberField.RingOfIntegers.instCommRing K })
+ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec : ∀ (K : Type) [inst : Field K] [NumberField K] (σ : K →+* ℂ),
+  ArithCoh.Archimedean.complexArithmeticBaseMap K σ =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ.comp (algebraMap (NumberField.RingOfIntegers K) K)))
+@ArithCoh.Archimedean.genericFibre : {K : Type} →
+  [inst : Field K] → [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → AlgebraicGeometry.Scheme
+@ArithCoh.Archimedean.genericFibreι : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → ArithCoh.Archimedean.genericFibre C ⟶ C.X
+@ArithCoh.Archimedean.genericFibreMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        ArithCoh.Archimedean.genericFibre C ⟶
+          AlgebraicGeometry.Spec { carrier := K, commRing := Field.toEuclideanDomain.toCommRing }
+@ArithCoh.Archimedean.genericFibre_condition : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.genericFibreι C) C.f =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.genericFibreMap C) (ArithCoh.Archimedean.genericBaseMap K)
+@ArithCoh.Archimedean.genericFibreMap_isProper : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K),
+  AlgebraicGeometry.IsProper (ArithCoh.Archimedean.genericFibreMap C)
+@ArithCoh.Archimedean.complexFibre : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → (K →+* ℂ) → AlgebraicGeometry.Scheme
+@ArithCoh.Archimedean.complexFibreToGeneric : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → ArithCoh.Archimedean.complexFibre C σ ⟶ ArithCoh.Archimedean.genericFibre C
+@ArithCoh.Archimedean.complexFibreMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          ArithCoh.Archimedean.complexFibre C σ ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }
+@ArithCoh.Archimedean.complexFibreι : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → (σ : K →+* ℂ) → ArithCoh.Archimedean.complexFibre C σ ⟶ C.X
+@ArithCoh.Archimedean.complexFibre_condition : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreToGeneric C σ)
+      (ArithCoh.Archimedean.genericFibreMap C) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexEmbeddingMap K σ)
+@ArithCoh.Archimedean.complexFibre_arithmetic_condition : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreι C σ) C.f =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexArithmeticBaseMap K σ)
+@ArithCoh.Archimedean.directComplexFibre : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → (K →+* ℂ) → AlgebraicGeometry.Scheme
+@ArithCoh.Archimedean.complexFibreDirectIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → ArithCoh.Archimedean.complexFibre C σ ≅ ArithCoh.Archimedean.directComplexFibre C σ
+@ArithCoh.Archimedean.complexFibreDirectIso_hom_fst : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreDirectIso C σ).hom
+      (CategoryTheory.Limits.pullback.fst C.f (ArithCoh.Archimedean.complexArithmeticBaseMap K σ)) =
+    ArithCoh.Archimedean.complexFibreι C σ
+@ArithCoh.Archimedean.complexFibreDirectIso_hom_snd : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreDirectIso C σ).hom
+      (CategoryTheory.Limits.pullback.snd C.f (ArithCoh.Archimedean.complexArithmeticBaseMap K σ)) =
+    ArithCoh.Archimedean.complexFibreMap C σ
+@ArithCoh.Archimedean.complexFibreMap_isProper : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.IsProper (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.complexFibreMap_smooth : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.Smooth (ArithCoh.Archimedean.genericFibreMap C) →
+    AlgebraicGeometry.Smooth (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.complexFibreMap_smoothOfRelativeDimensionOne : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.genericLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → C.X.Modules → (ArithCoh.Archimedean.genericFibre C).Modules
+@ArithCoh.Archimedean.complexLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → C.X.Modules → (ArithCoh.Archimedean.complexFibre C σ).Modules
+@ArithCoh.Archimedean.genericLine_locallyRankOne : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.genericLine C L)
+@ArithCoh.Archimedean.complexLine_locallyRankOne : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.complexLine C σ L)
+@ArithCoh.Archimedean.complexLineIteratedPullbackIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            ArithCoh.Archimedean.complexLine C σ L ≅
+              (AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreToGeneric C σ)).obj
+                (ArithCoh.Archimedean.genericLine C L)
+@ArithCoh.Archimedean.directComplexLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → C.X.Modules → (ArithCoh.Archimedean.directComplexFibre C σ).Modules
+@ArithCoh.Archimedean.complexLineDirectBaseChangeIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            (AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreDirectIso C σ).hom).obj
+                (ArithCoh.Archimedean.directComplexLine C σ L) ≅
+              ArithCoh.Archimedean.complexLine C σ L
+@ArithCoh.Archimedean.ComplexRationalPoint : {K : Type} →
+  [inst : Field K] → [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → (K →+* ℂ) → Type
+@ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          ArithCoh.Archimedean.ComplexRationalPoint C σ →
+            (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ C.X)
+@ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic_over : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (x : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic C σ x) C.f =
+    ArithCoh.Archimedean.complexArithmeticBaseMap K σ
+'ArithCoh.Archimedean.genericBaseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexEmbeddingMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexArithmeticBaseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericFibreι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericFibreMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericFibre_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericFibreMap_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreToGeneric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibre_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibre_arithmetic_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.directComplexFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreDirectIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreDirectIso_hom_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreDirectIso_hom_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreMap_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreMap_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreMap_smoothOfRelativeDimensionOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.genericLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.genericLine_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLine_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineIteratedPullbackIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.directComplexLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineDirectBaseChangeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexRationalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic_over' depends on axioms: [propext, Classical.choice, Quot.sound]

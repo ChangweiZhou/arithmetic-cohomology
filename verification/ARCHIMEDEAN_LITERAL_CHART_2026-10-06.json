@@ -1,0 +1,1062 @@
+{
+  "schema": "ARCHIMEDEAN-LITERAL-CHART-CHECKPOINT-v1",
+  "verified_at_utc": "2026-10-06T02:14:21.340695+00:00",
+  "s6_base_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "previous_finite_commit": "87dbc2671c69aefe42f5720f81bb9d4c6c961ba5",
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "full_build_run": false,
+  "scope": "Literal chart test-function differentiation, continuous coefficient Wirtinger operator and strong-dual transpose, actual wedge/exterior-derivative orientation, compact-support integration and regular-current compatibility; actual algebraic complex fibres under explicit new generic smoothness hypotheses; actual polynomial Jacobian and local implicit equation solver.",
+  "exclusions": [
+    "global analytic point topology/manifold atlas and analytic compactness",
+    "analytic coefficient-line/metric gluing",
+    "bundled graded global Dolbeault/current complex and conjugation-fixed adelic product",
+    "joint continuity of the evaluation or integration pairing",
+    "strong-dual continuity of the regular-current assignment",
+    "S6 analytic integration/residue comparison",
+    "harmonic reduction and spectral cutoffs",
+    "regularization, geometric torsion, Quillen comparison",
+    "changes to thetaH0/thetaH1/thetaH2 or finite/S6/CUBE/MUM definitions"
+  ],
+  "accepted_modules": [
+    {
+      "module": "RequestProject.Archimedean.TestFunctionDerivative",
+      "source": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "source_sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "recursive_input_sha256": "7a2376e88fefcbb5cfb167b46aa330b1d3a5c77fd9f3846dd5b3265888d40f01",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.TestFunctionDerivative.json",
+      "receipt_sha256": "9bacdd06be6f9f9a4767a7fca9a6c51c634b957bc7f68d0b2cb99c77799c506c",
+      "log": "verification/focused-runs/TestFunctionDerivative-20261006T013912.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/TestFunctionDerivative.olean": "dec03baa269574a826e7fa1e8a7c01cb2e5c2290eb5d30258bdadc8d487eb2bd",
+        ".lake/build/lib/lean/RequestProject/Archimedean/TestFunctionDerivative.ir": "d84542f8d6db3fcb4be3fc3f79827fe046c4c542163c400531e605191ae16d1d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/TestFunctionDerivative.ilean": "b7ccbb100724d5d314d5a919a0ef5a0e6f7ac741c2da9988d894a6fec511233e",
+        ".lake/build/lib/lean/RequestProject/Archimedean/TestFunctionDerivative.olean.private": "97c2a6ead2f61505d0e5f37a95dbc3bc2c0feb0e9eeb4ffb41c0e2686b308fba",
+        ".lake/build/lib/lean/RequestProject/Archimedean/TestFunctionDerivative.olean.server": "9b3b9bd7faa608e92203d68f7e0e78e29d424b599766bcf9bc546e93ff00479e"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T013912.json",
+      "guard_sha256": "3db8abc514cd5b06663360f405e83c367d21c889a79c32c3009a39f33320eb0e",
+      "completed_at_utc": "2026-10-06T01:39:22.159646+00:00",
+      "peak_rss_bytes": 1707155456,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtinger",
+      "source": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "source_sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "recursive_input_sha256": "526561381a1cb871dc29b744beefe92442f85ff4ebce5034404eca2aa679a255",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartWirtinger.json",
+      "receipt_sha256": "a31d58f6f16768094a547c9ae774f942ae38f997237aa82a2723edd51785d4b7",
+      "log": "verification/focused-runs/ChartWirtinger-20261006T014203.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.ilean": "04a5a4abc86b0441b31782afcbf08bb5f0f8cd6a01e55a7dc1334269266e2597",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean": "705fc109e7cbf686fe26d52986e244d1c5ac07562718a4c3c13ee578c69c3a2a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.ir": "325e17a0be28075ea96c4adef33f29d7aa4861bd8c59e49c10498cb9b12ce40a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean.server": "25567d74361de63720b41df9c2d85cbe62ac6a335dc0dfc1efa1b78c1bc9607c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartWirtinger.olean.private": "db72bd17114818e90bb7b0b59af2422c8fec946a24da60f01ba36224357dade0"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T014203.json",
+      "guard_sha256": "5e0fad8b94618c36ccadf1a257b7b5a7f191c2ec7cbd947d67a7a6e8b67490ca",
+      "completed_at_utc": "2026-10-06T01:42:13.121399+00:00",
+      "peak_rss_bytes": 1711255552,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartForms",
+      "source": "RequestProject/Archimedean/ChartForms.lean",
+      "source_sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "recursive_input_sha256": "bac7d18acac4aa6edfa223205988924f80650f06a2a6c8dcdb91e712fa750bbe",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartForms.json",
+      "receipt_sha256": "a95bd1f2e088a805fdd0e44dab6c2ac689ca6681eb27f9fb43eb8b847f8aaf41",
+      "log": "verification/focused-runs/ChartForms-20261006T015041.log",
+      "log_sha256": "436e2ef04d64d4fad51a68717b7110faf08ed3dc8ac6f446f0d352b3f25c7aa8",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartForms.olean.private": "d593d23a673b859c9e737f401946ac97e2d627278ff425402ecb4c1668715be5",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartForms.ilean": "d34130c53130176d6c16b7305df21feba91314faad710b292835fe5db58746df",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartForms.ir": "f19187397686f805fc892440fb14754d3620892f78b2221434b0ea19b07ef8d3",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartForms.olean": "30e6f6f2098ff8a9f10b15acde0c1c5f5b295e2927c0d302f07eed7364ec8122",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartForms.olean.server": "268b92e0f84ea8dcfc4a7e2b8326b728912a471b0159e06b4428ffcb863b128b"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015041.json",
+      "guard_sha256": "d6a9123517f7b8ef101161735e490a86c5026851651404c93249bd3a7f542efc",
+      "completed_at_utc": "2026-10-06T01:50:51.753326+00:00",
+      "peak_rss_bytes": 1720700928,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartStokes",
+      "source": "RequestProject/Archimedean/ChartStokes.lean",
+      "source_sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "recursive_input_sha256": "bdb8aee65f85db7a129ca82645cefa0ebb5c88603372539db276089bfe84dd03",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartStokes.json",
+      "receipt_sha256": "22d7459dd0eda257358b44a3e39934526b4f12cc4d1d465c59e824e9e22cea28",
+      "log": "verification/focused-runs/ChartStokes-20261006T015059.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartStokes.ilean": "7706ffc58dd2802cbf916505ea973dbf876db17f23cfe58db868524976e22b5c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartStokes.ir": "dca211909572f9a81dd4848d48e8bf83a60cc1085135d882914bb5b5962026f9",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartStokes.olean.private": "d25aa7734368078e8462dcecc58e400ce0994b7b5be3ffc4c50321c1a27f0754",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartStokes.olean.server": "c93366e5c0e07907254f7cc424bcc16e822ec5a104bbae525784d8b033a8082d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartStokes.olean": "68c4757806982c608335e9ee441ec74fc6c1f622ee42fedd4d70de87f807ed97"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015059.json",
+      "guard_sha256": "7c6e64f7980f19c76a132d41f655c42457b7667f3e5d5d9c1cb5dd4cd7dfbd4a",
+      "completed_at_utc": "2026-10-06T01:51:09.522154+00:00",
+      "peak_rss_bytes": 1980604416,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartRegularCurrent",
+      "source": "RequestProject/Archimedean/ChartRegularCurrent.lean",
+      "source_sha256": "0774a37f3cd4fb4bec2a3d84972eacc85cc2e5331f15250dbc33634bed02449d",
+      "recursive_input_sha256": "f07f977d762aef47ec1f8c77cb8908351bd48af0c4a33cc0afcb0285ee6a2c78",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartRegularCurrent.json",
+      "receipt_sha256": "f7c7c033edf263c1de98ee9d28ac70f585120776f088a38de9c0f72bb63abe78",
+      "log": "verification/focused-runs/ChartRegularCurrent-20261006T015411.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean": "b581f2e26f4f77d9fa41f1f08374654da272fd96676fb40e4f21778e93b90a26",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.ilean": "ab5eff10ecf289a5d19554c020e4bb2599287e78503177cd9f9fd2bd5fb0805b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean.private": "ab661079cc2722eeafe2f9183bd6f975e93269a422801a96db4e869638f7c62b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean.server": "71c9e59a56f8b18b81555dfa98e48b183c3f76d29732d9820c67d300b24a6fdd",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.ir": "2f17df81523a6e3bd6cbbc117b29457e82a83bd7b123f4c24c0a963ef8bb5b2d"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015411.json",
+      "guard_sha256": "c86ff9fbb0d9e4b2d23d3519d19418d118c541bad7c552152a6e96602e94ae6f",
+      "completed_at_utc": "2026-10-06T01:54:21.836113+00:00",
+      "peak_rss_bytes": 1971269632,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartExteriorDerivative",
+      "source": "RequestProject/Archimedean/ChartExteriorDerivative.lean",
+      "source_sha256": "0d5c31b472ba6616c5a58f4d3b1707936daec73b00ad6efd38fb0d418ee9c390",
+      "recursive_input_sha256": "e49d93219c4fe297806e6d1ce546fc8b34082eb9e92355caae3be73570d25124",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartExteriorDerivative.json",
+      "receipt_sha256": "9c34b6520af5b26a2f308b5f3b4df5885164e4764d53628458c36d923d5e05be",
+      "log": "verification/focused-runs/ChartExteriorDerivative-20261006T015445.log",
+      "log_sha256": "5ea4d558291847c551503dc1ebc49954a5590d6573fa0223698ce34020e602da",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean.private": "8e5bc71c14c698aad38dc6f77c34fa19d7593accaeb21b58703e2c0b16481507",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.ilean": "d568fa17291991ba2f8ae0aed8fe3155458e282ae743bce9405e39ec33c681d2",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean.server": "601a775a3e7858ecd4c2d75104155a5734e0a9281e3c64b94aab18bec29ae80c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean": "c1035ba04df851812e3ae78c467e3dbbc3a9a85eccf4c45dd1105e9f07f300c7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.ir": "d55368f07dca1ab303b8b0e52f78fa80864a2765e2a77a86115964b9cb12078b"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015445.json",
+      "guard_sha256": "cabd4c642e77aff96c15dd0cef37797dcce2ce823885b63301caa5f124d0fc71",
+      "completed_at_utc": "2026-10-06T01:54:55.849699+00:00",
+      "peak_rss_bytes": 1735876608,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialDerivative",
+      "source": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "source_sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "recursive_input_sha256": "957f0828b97690a41dc3deb97a5f9282c11031f326307604c5babc82058e3c04",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialDerivative.json",
+      "receipt_sha256": "abce3d5569ddad660c2e25f5814bb8bd72ff55f26e98efa60cf7fa5d7dc27a43",
+      "log": "verification/focused-runs/PolynomialDerivative-20261006T014218.log",
+      "log_sha256": "ea2f9e1c995be01aee5c4b6a64b97cdceddcd1423df49708b2322c31c711cd2f",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ir": "d86bd320cd17e918c3003629c2b3cf419c8af3507246562deb8741ab86bc72e7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.server": "24976920fbcf2a85271808d7adc79a2920286ca9188c1a8df4866fc0f5486c5e",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean": "d2cc69837244796d887578c85d50906b3937b7d7300ef610ed8b4a286127fe0d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ilean": "6fa064f823fb1b3cf9389ac5998f6e7825dda48d704a8060a2d79a363afe68a6",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.private": "1b81f831560a62299114cd54ba71973921d0f7dd87209e460d997b4d51a49db1"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T014218.json",
+      "guard_sha256": "50a7e5fa3dad107f5c7973fd99777c0924bb39645a02deafa5940bcaff537607",
+      "completed_at_utc": "2026-10-06T01:42:28.567647+00:00",
+      "peak_rss_bytes": 1650122752,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialJacobian",
+      "source": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "source_sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "recursive_input_sha256": "750077b336963ab5b859eb2cd22f60972c94fbdbd915486f2b70ef51fea09eec",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialJacobian.json",
+      "receipt_sha256": "52aba3e79813d88ab4f67a4612d0dd79561c726ff9a740c7a674c3379fc43e70",
+      "log": "verification/focused-runs/PolynomialJacobian-20261006T014242.log",
+      "log_sha256": "39d746e8d70e4d14ad7db26e542310d0c1ee3504102b52c19ef47692b72b6d95",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean": "0a9d79620f4ebc48fe4fe97643cd19a3ce73680afcad077ab4ea9d0cd20b17c1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.server": "864a9362cd34dc088d7c5554dcd64d69fa1a2c97c1b1627661acffa7c11b7eb2",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ir": "0c5985bec44a55ff6119c75ae72b44bf01995d0e3e505db15faefdddb8500533",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ilean": "ac263becae1f7b6fc3042e5d7e4108373b7b25d5ade06bdfff2f2fa18889f48a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.private": "0880d26f5d0b8c326a691e86ae0e700b59c3fc9b48e4a174b100fc3ed1bcb1ad"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T014242.json",
+      "guard_sha256": "bd5353c41e35ac94b1230afd8fdaf2d86868bc84e9984d14fe42f687ae052b66",
+      "completed_at_utc": "2026-10-06T01:42:52.701225+00:00",
+      "peak_rss_bytes": 1798189056,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialImplicit",
+      "source": "RequestProject/Archimedean/PolynomialImplicit.lean",
+      "source_sha256": "882e01ea576161881a1e7eca6bace51e864de3bef50f6880f827e36d09038fc6",
+      "recursive_input_sha256": "0fc46eef7dd9d4a0256690679c3c48cc58d879927b2efca1072e746547ade1a6",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialImplicit.json",
+      "receipt_sha256": "18294a9abaa2236db3c1b8e83ce333522a002baae0b51036b5c74d660dfca1fc",
+      "log": "verification/focused-runs/PolynomialImplicit-20261006T015316.log",
+      "log_sha256": "4ac1b8dbc9f70e33973e0b2e7fe3a9dd2bef3aadd313eafbf7c886373c6ff8e5",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean.server": "8eac8d334a40b4aecf5639dcc7ed1a750e1598ee9fc5e9d3da0e16ee99a010cd",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.ilean": "cc2480f401c8b9308a37fce9c418088590b4f5f86cc7b298f1cbb3bd387701d8",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean.private": "eae156110122084976ee1ccd357fea58a12333c50058024634c0dcf84f9a572d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.olean": "25236e2469ddb024c7e0aaf43453d46ea02ed85602b4da96f703edfbcab8faac",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialImplicit.ir": "e821bdb090c4cfb007539f0b9890691a70f7273b0fc6ab62676ac78fe46eb6e9"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015316.json",
+      "guard_sha256": "051cfc42027800b36328f54e56492f35771cc4802dc4f0eb3369aee573067151",
+      "completed_at_utc": "2026-10-06T01:53:26.718861+00:00",
+      "peak_rss_bytes": 1826455552,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "source": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "source_sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+      "recursive_input_sha256": "e340fb0edf6f11e1c2307d56b5208a30572b13ff08f385cb02990139631ab3b4",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AlgebraicFibres.json",
+      "receipt_sha256": "f9e81da2829c489be8b80a8b71ad726b6e4f19cd8ac3739e3f4545e843fcc9e6",
+      "log": "verification/focused-runs/AlgebraicFibres-20261006T014725.log",
+      "log_sha256": "a1a2558a7208a1a97fc88c967e766b360a6adf9fb092641438a36f8ebd3806e8",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean": "7cb242f71db690990d56884d9caf46377638aaa7a72004aac8436913f43a5b7b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.ir": "a3fb612ffb26493f15e87a3645934008a84159f2148819340d53787a7b146df1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.ilean": "5402daddb7845aad901b8441c8b05b3b7885c61ef86e6211bcd39d62ae31dce0",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean.private": "2bceffefff7c74f60e10a222c93abca17820a0a8fa47d2a4c15219da2604b31d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean.server": "b49a9e9a79ed0fa19faa3e65e0144b2a858a4d6def02d1516943aaa085d2a427"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T014725.json",
+      "guard_sha256": "884160a6208a9dc7a9d588a2ffc850bb3adbced2d9a2f1ca0deaafdfca83bd78",
+      "completed_at_utc": "2026-10-06T01:47:45.150341+00:00",
+      "peak_rss_bytes": 3926405120,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLocalAudit",
+      "source": "RequestProject/Archimedean/ChartLocalAudit.lean",
+      "source_sha256": "0c124bcce55701742397268f44daddf9866926bed6040487548d824f2e7aaf28",
+      "recursive_input_sha256": "0148d39ca32875a4f0a505295b94889f478a10fe4a200ecd1f5c0acd04e9137e",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ChartLocalAudit.json",
+      "receipt_sha256": "f865031c1d22ec549d1d943b87e53eac1ccd22c06e167b405c6275f717eafc1a",
+      "log": "verification/focused-runs/ChartLocalAudit-20261006T015652.log",
+      "log_sha256": "905efeaae709ac214cb2a69b029439186afd25690eb579875d474d8e85b6b66d",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartLocalAudit.ilean": "e357ed6561332eb0b2af1f2b7e41cf058abfe6a0a605588e22423a63f6ecdf9e",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ChartLocalAudit.olean": "f43dd7da1c430f2b77f2cc076a3d114afdce03789c8286ddf083f99180857769"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T015652.json",
+      "guard_sha256": "0075aade8a1a2b7baebabac8360e367e4e971ed794e424e814d6035ea8ed6c5d",
+      "completed_at_utc": "2026-10-06T01:57:42.849129+00:00",
+      "peak_rss_bytes": 3338235904,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialAnalyticAudit",
+      "source": "RequestProject/Archimedean/PolynomialAnalyticAudit.lean",
+      "source_sha256": "54fc57263397b008fcd6e7a0246bbbed98bfc6334f23943d7e8471d65e0ae39e",
+      "recursive_input_sha256": "6d4deacf3fb93077796ef8e5d4fdc7cc8aaee5a6cc012f57bb957fa251aeb116",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialAnalyticAudit.json",
+      "receipt_sha256": "369a89a1bb80216b86191e78b8a4b655ba420edfa3fe62cce3fb10389586f7f5",
+      "log": "verification/focused-runs/PolynomialAnalyticAudit-20261006T020146.log",
+      "log_sha256": "95c7e225022bf34158834b310e3a29d35ac8ba9a6611add2b4f62b5141fee13d",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialAnalyticAudit.olean": "5cdd1c9c0552c48fb7a00485a6d76b701fb64dc963b6c801929ee0ab0897c0bd",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialAnalyticAudit.ilean": "12e509c2fd0b177f1096710450a3e317b83e81af97d7693b710e672d3d18dad7"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T020146.json",
+      "guard_sha256": "67c3d60420f06588bf39c94a63093fe46c21e0ea137c90d77d7ad97eb5a7b3c7",
+      "completed_at_utc": "2026-10-06T02:02:26.804663+00:00",
+      "peak_rss_bytes": 3050860544,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibresAudit",
+      "source": "RequestProject/Archimedean/AlgebraicFibresAudit.lean",
+      "source_sha256": "62cf36e5ab077c7bcb4426e04c99f82e5e9a0a993646260c2590e1727250a6a0",
+      "recursive_input_sha256": "b5fa5edfa9c86a9692eba87fbdb82d99e38e3d8f4b3b5470064ce0e5bc52f99c",
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AlgebraicFibresAudit.json",
+      "receipt_sha256": "c66d32719edaf3a941e8678b1c94ea7de08700dce7481160c55772823dc45c87",
+      "log": "verification/focused-runs/AlgebraicFibresAudit-20261006T021221.log",
+      "log_sha256": "8c17b8a53dab1ca9f952f459a75d4d5f633b3505403e4b18dcb4288425408c32",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibresAudit.ilean": "28f3e354acd3440f3706f4ee3bb3e068ee41207b1ff5276b4cbfc78e3598ec33",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibresAudit.olean": "2a12590a546bced3f63752edddb732e45e859372abf6779102ff221ee5225a81"
+      },
+      "guard": ".verification/guarded-algebraic-audit6g-20261006T021221.json",
+      "guard_sha256": "b3b6eedbc36e8bd4159e1198def58eede2b32682aff1a1bd8c3902c4f86156f0",
+      "completed_at_utc": "2026-10-06T02:13:21.950211+00:00",
+      "peak_rss_bytes": 6271655936,
+      "wrapper_sha256": "0d252975f61c6aa6cb989593245cd3fc3e58385b8870549b792586bd227c5a7d",
+      "rss_ceiling_bytes": 6442450944,
+      "admission_bytes": 8589934592
+    }
+  ],
+  "audits": [
+    {
+      "module": "RequestProject.Archimedean.ChartLocalAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.fixedFDerivLM",
+        "ArithCoh.Archimedean.seminorm_fixedFDerivLM_le",
+        "ArithCoh.Archimedean.fixedFDerivCLM",
+        "ArithCoh.Archimedean.testFDerivCLM",
+        "ArithCoh.Archimedean.chartTestContinuousSMul",
+        "ArithCoh.Archimedean.localDbar",
+        "ArithCoh.Archimedean.chartDbar",
+        "ArithCoh.Archimedean.chartDbar_support",
+        "ArithCoh.Archimedean.localDbar_id",
+        "ArithCoh.Archimedean.localDbar_conj",
+        "ArithCoh.Archimedean.chartCurrentDbar",
+        "ArithCoh.Archimedean.chartCurrentDbar_transpose",
+        "ArithCoh.Archimedean.chartPairing_continuous_test",
+        "ArithCoh.Archimedean.chartPairing_continuous_current",
+        "ArithCoh.Archimedean.wedgeOne",
+        "ArithCoh.Archimedean.dbarz_wedge_dz_orientation",
+        "ArithCoh.Archimedean.dz_wedge_dbarz_orientation",
+        "ArithCoh.Archimedean.form01_antilinear",
+        "ArithCoh.Archimedean.form10_complex_linear",
+        "ArithCoh.Archimedean.complementary_wedge_coefficient",
+        "ArithCoh.Archimedean.form01_wedge_form01",
+        "ArithCoh.Archimedean.localDbar_squared",
+        "ArithCoh.Archimedean.localDbarComplementary_coefficient",
+        "ArithCoh.Archimedean.test_directional_integration_by_parts",
+        "ArithCoh.Archimedean.test_localDbar_integration_by_parts",
+        "ArithCoh.Archimedean.chartIntegrationPair_eq_wedge",
+        "ArithCoh.Archimedean.chartIntegrationPair_stokes",
+        "ArithCoh.Archimedean.boundedRegularPairCLM",
+        "ArithCoh.Archimedean.chartRegularCurrent",
+        "ArithCoh.Archimedean.chartCurrentDbar_regular",
+        "ArithCoh.Archimedean.chartIntegrationPair_continuous_left",
+        "ArithCoh.Archimedean.chartIntegrationPair_continuous_right",
+        "ArithCoh.Archimedean.wedgeOne_eq_dbarCoefficient",
+        "ArithCoh.Archimedean.extDeriv_form10_eq_wedge",
+        "ArithCoh.Archimedean.extDeriv_form10_eq_localDbarComplementary",
+        "ArithCoh.Archimedean.extDeriv_form10_orientedCoefficient"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.fixedFDerivLM": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.seminorm_fixedFDerivLM_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.fixedFDerivCLM": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.testFDerivCLM": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartTestContinuousSMul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.localDbar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartDbar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartDbar_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.localDbar_id": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.localDbar_conj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartCurrentDbar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartCurrentDbar_transpose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartPairing_continuous_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartPairing_continuous_current": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.wedgeOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.dbarz_wedge_dz_orientation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.dz_wedge_dbarz_orientation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.form01_antilinear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.form10_complex_linear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complementary_wedge_coefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.form01_wedge_form01": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.localDbar_squared": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.localDbarComplementary_coefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.test_directional_integration_by_parts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.test_localDbar_integration_by_parts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartIntegrationPair_eq_wedge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartIntegrationPair_stokes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.boundedRegularPairCLM": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartRegularCurrent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartCurrentDbar_regular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartIntegrationPair_continuous_left": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.chartIntegrationPair_continuous_right": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.wedgeOne_eq_dbarCoefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.extDeriv_form10_eq_wedge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.extDeriv_form10_eq_localDbarComplementary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.extDeriv_form10_orientedCoefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/ChartLocalAudit-20261006T015652.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialAnalyticAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.polynomialFDeriv",
+        "ArithCoh.Archimedean.polynomialFDeriv_apply",
+        "ArithCoh.Archimedean.polynomialFDeriv_C",
+        "ArithCoh.Archimedean.polynomialFDeriv_X",
+        "ArithCoh.Archimedean.polynomialFDeriv_add",
+        "ArithCoh.Archimedean.polynomialFDeriv_mul",
+        "ArithCoh.Archimedean.hasFDerivAt_polynomialEval",
+        "ArithCoh.Archimedean.fderiv_polynomialEval",
+        "ArithCoh.Archimedean.polynomialFDeriv_single",
+        "ArithCoh.Archimedean.polynomialMapFDeriv",
+        "ArithCoh.Archimedean.polynomialMapFDeriv_apply",
+        "ArithCoh.Archimedean.hasFDerivAt_polynomialMap",
+        "ArithCoh.Archimedean.polynomialMapFDeriv_single",
+        "ArithCoh.Archimedean.coordinateInclusion",
+        "ArithCoh.Archimedean.coordinateInclusion_single",
+        "ArithCoh.Archimedean.presentationPolynomials",
+        "ArithCoh.Archimedean.presentationPoint",
+        "ArithCoh.Archimedean.eval_presentationPolynomial",
+        "ArithCoh.Archimedean.presentationPolynomials_vanish",
+        "ArithCoh.Archimedean.presentationDerivativeMinor",
+        "ArithCoh.Archimedean.hasFDerivAt_presentationEquations",
+        "ArithCoh.Archimedean.hasFDerivAt_presentationSlice",
+        "ArithCoh.Archimedean.presentationDerivativeMinor_matrix",
+        "ArithCoh.Archimedean.presentationDerivativeMinor_det",
+        "ArithCoh.Archimedean.presentationDerivativeMinor_det_isUnit",
+        "ArithCoh.Archimedean.presentationDerivativeMinor_bijective",
+        "ArithCoh.Archimedean.presentationDerivativeMinorEquiv",
+        "ArithCoh.Archimedean.presentationDerivativeMinorEquiv_apply",
+        "ArithCoh.Archimedean.presentationParameterLinear",
+        "ArithCoh.Archimedean.presentationParameterLinear_apply",
+        "ArithCoh.Archimedean.presentationEquationFamily",
+        "ArithCoh.Archimedean.presentationEquationFamily_apply",
+        "ArithCoh.Archimedean.presentationFamilyFDeriv",
+        "ArithCoh.Archimedean.hasFDerivAt_presentationEquationFamily",
+        "ArithCoh.Archimedean.contDiff_presentationEquationFamily",
+        "ArithCoh.Archimedean.presentationFamilyFDeriv_inr",
+        "ArithCoh.Archimedean.presentationEquationFamily_zero",
+        "ArithCoh.Archimedean.isContDiffImplicitAt_presentationFamily",
+        "ArithCoh.Archimedean.presentationImplicitSolution",
+        "ArithCoh.Archimedean.contDiffAt_presentationImplicitSolution",
+        "ArithCoh.Archimedean.presentationImplicitSolution_zero",
+        "ArithCoh.Archimedean.presentationImplicitSolution_equation",
+        "ArithCoh.Archimedean.presentationImplicitSolution_solves_relations",
+        "ArithCoh.Archimedean.presentationImplicitSolution_locally_unique"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.polynomialFDeriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_C": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.hasFDerivAt_polynomialEval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.fderiv_polynomialEval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialFDeriv_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialMapFDeriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialMapFDeriv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.hasFDerivAt_polynomialMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.polynomialMapFDeriv_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.coordinateInclusion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.coordinateInclusion_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPolynomials": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.eval_presentationPolynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPolynomials_vanish": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.hasFDerivAt_presentationEquations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.hasFDerivAt_presentationSlice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinor_matrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinor_det": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinor_det_isUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinor_bijective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinorEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationDerivativeMinorEquiv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationParameterLinear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationParameterLinear_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationEquationFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationEquationFamily_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFamilyFDeriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.hasFDerivAt_presentationEquationFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.contDiff_presentationEquationFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFamilyFDeriv_inr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationEquationFamily_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.isContDiffImplicitAt_presentationFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationImplicitSolution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.contDiffAt_presentationImplicitSolution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationImplicitSolution_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationImplicitSolution_equation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationImplicitSolution_solves_relations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationImplicitSolution_locally_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/PolynomialAnalyticAudit-20261006T020146.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibresAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.genericBaseMap",
+        "ArithCoh.Archimedean.complexEmbeddingMap",
+        "ArithCoh.Archimedean.complexArithmeticBaseMap",
+        "ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec",
+        "ArithCoh.Archimedean.genericFibre",
+        "ArithCoh.Archimedean.genericFibre\u03b9",
+        "ArithCoh.Archimedean.genericFibreMap",
+        "ArithCoh.Archimedean.genericFibre_condition",
+        "ArithCoh.Archimedean.genericFibreMap_isProper",
+        "ArithCoh.Archimedean.complexFibre",
+        "ArithCoh.Archimedean.complexFibreToGeneric",
+        "ArithCoh.Archimedean.complexFibreMap",
+        "ArithCoh.Archimedean.complexFibre\u03b9",
+        "ArithCoh.Archimedean.complexFibre_condition",
+        "ArithCoh.Archimedean.complexFibre_arithmetic_condition",
+        "ArithCoh.Archimedean.directComplexFibre",
+        "ArithCoh.Archimedean.complexFibreDirectIso",
+        "ArithCoh.Archimedean.complexFibreDirectIso_hom_fst",
+        "ArithCoh.Archimedean.complexFibreDirectIso_hom_snd",
+        "ArithCoh.Archimedean.complexFibreMap_isProper",
+        "ArithCoh.Archimedean.complexFibreMap_smooth",
+        "ArithCoh.Archimedean.complexFibreMap_smoothOfRelativeDimensionOne",
+        "ArithCoh.Archimedean.genericLine",
+        "ArithCoh.Archimedean.complexLine",
+        "ArithCoh.Archimedean.genericLine_locallyRankOne",
+        "ArithCoh.Archimedean.complexLine_locallyRankOne",
+        "ArithCoh.Archimedean.complexLineIteratedPullbackIso",
+        "ArithCoh.Archimedean.directComplexLine",
+        "ArithCoh.Archimedean.complexLineDirectBaseChangeIso",
+        "ArithCoh.Archimedean.ComplexRationalPoint",
+        "ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic",
+        "ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic_over"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.genericBaseMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexEmbeddingMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexArithmeticBaseMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericFibre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericFibre\u03b9": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericFibreMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericFibre_condition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericFibreMap_isProper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreToGeneric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibre\u03b9": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibre_condition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibre_arithmetic_condition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.directComplexFibre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreDirectIso": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreDirectIso_hom_fst": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreDirectIso_hom_snd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreMap_isProper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreMap_smooth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreMap_smoothOfRelativeDimensionOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericLine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexLine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.genericLine_locallyRankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexLine_locallyRankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexLineIteratedPullbackIso": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.directComplexLine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexLineDirectBaseChangeIso": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexRationalPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic_over": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "log": "verification/focused-runs/AlgebraicFibresAudit-20261006T021221.log"
+    }
+  ],
+  "accepted_module_count": 13,
+  "named_closure_count": 112,
+  "external_accepted_tuple": {
+    "manifest": ".verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+    "manifest_sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981",
+    "recursive_input_sha256": "f5318778ca5b7335583022e2d08468c0b7ee6b2dccf43e37952bd063d888e904",
+    "artifact_tuple_sha256": "0c0e2fe8e24181086b0f856e29732282c97cd85161c15ac979746dc985026e43",
+    "root_modules": [
+      "RequestProject.Round4E.ProjectiveCurve",
+      "RequestProject.RelativeCanonical.PullbackLocalFrames"
+    ],
+    "counts": {
+      "artifact_and_sidecar_files": 198,
+      "configuration_inputs": 3,
+      "union_project_sources": 18
+    },
+    "note": "The cwd-only runner does not cover these inputs; separate before/after qualification is mandatory."
+  },
+  "external_audit_pre_post": [
+    {
+      "path": ".verification/archimedean-external/AlgebraicFibresAudit-20261006T021221.pre.json",
+      "sha256": "e99fc3031b89fc0220fc199e8394a0af6a41a6486d79594ed9031910028150d2"
+    },
+    {
+      "path": ".verification/archimedean-external/AlgebraicFibresAudit-20261006T021221.post.json",
+      "sha256": "19773544d8ea9e0897224c306b4d85784e44a849c595698204dbbc839cf1f4bd"
+    }
+  ],
+  "finite_predecessor_preserved": true,
+  "one_exact_audit_allowance": {
+    "approval_record": ".verification/ALGEBRAIC_AUDIT_6G_APPROVAL.json",
+    "approval_sha256": "b7b0ef1f7e1cb9d2134b495a5ea69ac547ba8d9aeb9579378b08ff09c487d8de",
+    "one_use_record": ".verification/ALGEBRAIC_AUDIT_6G_ONE_USE.json",
+    "one_use_sha256": "bd935ff53eeb181c78b156303445bce11e816433bfa756ef7256b307b773ec86",
+    "wrapper": ".verification/run_algebraic_audit_6g_once.py",
+    "wrapper_sha256": "0d252975f61c6aa6cb989593245cd3fc3e58385b8870549b792586bd227c5a7d",
+    "ordinary_wrapper_unchanged": true,
+    "scope": "Exactly the original32-target algebraic audit; no automatic retry or further expansion."
+  }
+}

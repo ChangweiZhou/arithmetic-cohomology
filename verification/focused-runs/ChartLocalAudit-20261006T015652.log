@@ -1,0 +1,127 @@
+ArithCoh.Archimedean.fixedFDerivLM : (K : TopologicalSpace.Compacts ℂ) →
+  ContDiffMapSupportedIn ℂ ℂ ⊤ K →ₗ[ℂ] ContDiffMapSupportedIn ℂ (ℂ →L[ℝ] ℂ) ⊤ K
+ArithCoh.Archimedean.seminorm_fixedFDerivLM_le : ∀ (K : TopologicalSpace.Compacts ℂ) (n : ℕ)
+  (f : ContDiffMapSupportedIn ℂ ℂ ⊤ K),
+  (ContDiffMapSupportedIn.seminorm ℂ ℂ (ℂ →L[ℝ] ℂ) ⊤ K n) ((ArithCoh.Archimedean.fixedFDerivLM K) f) ≤
+    (ContDiffMapSupportedIn.seminorm ℂ ℂ ℂ ⊤ K (n + 1)) f
+ArithCoh.Archimedean.fixedFDerivCLM : (K : TopologicalSpace.Compacts ℂ) →
+  ContDiffMapSupportedIn ℂ ℂ ⊤ K →L[ℂ] ContDiffMapSupportedIn ℂ (ℂ →L[ℝ] ℂ) ⊤ K
+ArithCoh.Archimedean.testFDerivCLM : (Ω : TopologicalSpace.Opens ℂ) →
+  TestFunction Ω ℂ ⊤ →L[ℂ] TestFunction Ω (ℂ →L[ℝ] ℂ) ⊤
+ArithCoh.Archimedean.chartTestContinuousSMul : ∀ (Ω : TopologicalSpace.Opens ℂ), ContinuousSMul ℂ (TestFunction Ω ℂ ⊤)
+ArithCoh.Archimedean.localDbar : (ℂ → ℂ) → ℂ → ℂ
+ArithCoh.Archimedean.chartDbar : (Ω : TopologicalSpace.Opens ℂ) → TestFunction Ω ℂ ⊤ →L[ℂ] TestFunction Ω ℂ ⊤
+ArithCoh.Archimedean.chartDbar_support : ∀ (Ω : TopologicalSpace.Opens ℂ) (f : TestFunction Ω ℂ ⊤),
+  tsupport ⇑((ArithCoh.Archimedean.chartDbar Ω) f) ⊆ tsupport ⇑f
+ArithCoh.Archimedean.localDbar_id : ∀ (z : ℂ), ArithCoh.Archimedean.localDbar id z = 0
+ArithCoh.Archimedean.localDbar_conj : ∀ (z : ℂ), ArithCoh.Archimedean.localDbar star z = 1
+ArithCoh.Archimedean.chartCurrentDbar : (Ω : TopologicalSpace.Opens ℂ) →
+  ArithCoh.Archimedean.ChartCurrent Ω →L[ℂ] ArithCoh.Archimedean.ChartCurrent Ω
+ArithCoh.Archimedean.chartCurrentDbar_transpose : ∀ (Ω : TopologicalSpace.Opens ℂ)
+  (T : ArithCoh.Archimedean.ChartCurrent Ω) (f : TestFunction Ω ℂ ⊤),
+  T ((ArithCoh.Archimedean.chartDbar Ω) f) + ((ArithCoh.Archimedean.chartCurrentDbar Ω) T) f = 0
+ArithCoh.Archimedean.chartPairing_continuous_test : ∀ (Ω : TopologicalSpace.Opens ℂ)
+  (T : ArithCoh.Archimedean.ChartCurrent Ω), Continuous fun f => T f
+ArithCoh.Archimedean.chartPairing_continuous_current : ∀ (Ω : TopologicalSpace.Opens ℂ) (f : TestFunction Ω ℂ ⊤),
+  Continuous fun T => T f
+ArithCoh.Archimedean.wedgeOne : (ℂ →L[ℝ] ℂ) → (ℂ →L[ℝ] ℂ) → ℂ [⋀^Fin 2]→L[ℝ] ℂ
+ArithCoh.Archimedean.dbarz_wedge_dz_orientation : ArithCoh.Archimedean.orientedCoefficient
+    (ArithCoh.Archimedean.wedgeOne ArithCoh.Archimedean.dbarz ArithCoh.Archimedean.dz) =
+  2 * Complex.I
+ArithCoh.Archimedean.dz_wedge_dbarz_orientation : ArithCoh.Archimedean.orientedCoefficient
+    (ArithCoh.Archimedean.wedgeOne ArithCoh.Archimedean.dz ArithCoh.Archimedean.dbarz) =
+  -(2 * Complex.I)
+ArithCoh.Archimedean.form01_antilinear : ∀ (a v : ℂ),
+  (ArithCoh.Archimedean.form01 a) (Complex.I * v) = -Complex.I * (ArithCoh.Archimedean.form01 a) v
+ArithCoh.Archimedean.form10_complex_linear : ∀ (t v : ℂ),
+  (ArithCoh.Archimedean.form10 t) (Complex.I * v) = Complex.I * (ArithCoh.Archimedean.form10 t) v
+ArithCoh.Archimedean.complementary_wedge_coefficient : ∀ (a t : ℂ),
+  ArithCoh.Archimedean.orientedCoefficient
+      (ArithCoh.Archimedean.wedgeOne (ArithCoh.Archimedean.form01 a) (ArithCoh.Archimedean.form10 t)) =
+    2 * Complex.I * (a * t)
+ArithCoh.Archimedean.form01_wedge_form01 : ∀ (a b : ℂ),
+  ArithCoh.Archimedean.wedgeOne (ArithCoh.Archimedean.form01 a) (ArithCoh.Archimedean.form01 b) = 0
+ArithCoh.Archimedean.localDbar_squared : ∀ (f : ℂ → ℂ) (z : ℂ),
+  ArithCoh.Archimedean.localDbar01 (ArithCoh.Archimedean.localDbar f) z = 0
+ArithCoh.Archimedean.localDbarComplementary_coefficient : ∀ (t : ℂ → ℂ) (z : ℂ),
+  ArithCoh.Archimedean.orientedCoefficient (ArithCoh.Archimedean.localDbarComplementary t z) =
+    2 * Complex.I * ArithCoh.Archimedean.localDbar t z
+@ArithCoh.Archimedean.test_directional_integration_by_parts : ∀ {Ω : TopologicalSpace.Opens ℂ}
+  (f g : TestFunction Ω ℂ ⊤) (v : ℂ), ∫ (z : ℂ), f z * (fderiv ℝ (⇑g) z) v = -∫ (z : ℂ), (fderiv ℝ (⇑f) z) v * g z
+@ArithCoh.Archimedean.test_localDbar_integration_by_parts : ∀ {Ω : TopologicalSpace.Opens ℂ} (f g : TestFunction Ω ℂ ⊤),
+  (∫ (z : ℂ), ArithCoh.Archimedean.localDbar (⇑f) z * g z) + ∫ (z : ℂ), f z * ArithCoh.Archimedean.localDbar (⇑g) z = 0
+@ArithCoh.Archimedean.chartIntegrationPair_eq_wedge : ∀ {Ω : TopologicalSpace.Opens ℂ} (a t : TestFunction Ω ℂ ⊤),
+  ArithCoh.Archimedean.chartIntegrationPair a t =
+    ∫ (z : ℂ),
+      ArithCoh.Archimedean.orientedCoefficient
+        (ArithCoh.Archimedean.wedgeOne (ArithCoh.Archimedean.form01 (a z)) (ArithCoh.Archimedean.form10 (t z)))
+@ArithCoh.Archimedean.chartIntegrationPair_stokes : ∀ {Ω : TopologicalSpace.Opens ℂ} (f t : TestFunction Ω ℂ ⊤),
+  ArithCoh.Archimedean.chartIntegrationPair ((ArithCoh.Archimedean.chartDbar Ω) f) t +
+      ArithCoh.Archimedean.chartIntegrationPair f ((ArithCoh.Archimedean.chartDbar Ω) t) =
+    0
+ArithCoh.Archimedean.boundedRegularPairCLM : (t : ℂ → ℂ) →
+  MeasureTheory.Integrable t MeasureTheory.volume → BoundedContinuousFunction ℂ ℂ →L[ℂ] ℂ
+@ArithCoh.Archimedean.chartRegularCurrent : {Ω : TopologicalSpace.Opens ℂ} →
+  TestFunction Ω ℂ ⊤ → ArithCoh.Archimedean.ChartCurrent Ω
+@ArithCoh.Archimedean.chartCurrentDbar_regular : ∀ {Ω : TopologicalSpace.Opens ℂ} (t : TestFunction Ω ℂ ⊤),
+  (ArithCoh.Archimedean.chartCurrentDbar Ω) (ArithCoh.Archimedean.chartRegularCurrent t) =
+    ArithCoh.Archimedean.chartRegularCurrent ((ArithCoh.Archimedean.chartDbar Ω) t)
+@ArithCoh.Archimedean.chartIntegrationPair_continuous_left : ∀ {Ω : TopologicalSpace.Opens ℂ} (t : TestFunction Ω ℂ ⊤),
+  Continuous fun f => ArithCoh.Archimedean.chartIntegrationPair f t
+@ArithCoh.Archimedean.chartIntegrationPair_continuous_right : ∀ {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤),
+  Continuous fun t => ArithCoh.Archimedean.chartIntegrationPair f t
+'ArithCoh.Archimedean.fixedFDerivLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.seminorm_fixedFDerivLM_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.fixedFDerivCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.testFDerivCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartTestContinuousSMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartDbar_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbar_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbar_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartCurrentDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartCurrentDbar_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartPairing_continuous_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartPairing_continuous_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.wedgeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.dbarz_wedge_dz_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.dz_wedge_dbarz_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.form01_antilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.form10_complex_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complementary_wedge_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.form01_wedge_form01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbar_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbarComplementary_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.test_directional_integration_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.test_localDbar_integration_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartIntegrationPair_eq_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartIntegrationPair_stokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.boundedRegularPairCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartRegularCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartCurrentDbar_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartIntegrationPair_continuous_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.chartIntegrationPair_continuous_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.wedgeOne_eq_dbarCoefficient : ∀ (A : ℂ →L[ℝ] ℂ),
+  ArithCoh.Archimedean.wedgeOne A ArithCoh.Archimedean.dz =
+    ArithCoh.Archimedean.wedgeOne (ArithCoh.Archimedean.form01 (ArithCoh.Archimedean.dbarCoefficient A))
+      ArithCoh.Archimedean.dz
+@ArithCoh.Archimedean.extDeriv_form10_eq_wedge : ∀ {t : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ t z →
+    extDeriv (fun w => t w • (ContinuousAlternatingMap.ofSubsingleton ℝ ℂ ℂ 0) ArithCoh.Archimedean.dz) z =
+      ArithCoh.Archimedean.wedgeOne (fderiv ℝ t z) ArithCoh.Archimedean.dz
+@ArithCoh.Archimedean.extDeriv_form10_eq_localDbarComplementary : ∀ {t : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ t z →
+    extDeriv (fun w => t w • (ContinuousAlternatingMap.ofSubsingleton ℝ ℂ ℂ 0) ArithCoh.Archimedean.dz) z =
+      ArithCoh.Archimedean.localDbarComplementary t z
+@ArithCoh.Archimedean.extDeriv_form10_orientedCoefficient : ∀ {t : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ t z →
+    ArithCoh.Archimedean.orientedCoefficient
+        (extDeriv (fun w => t w • (ContinuousAlternatingMap.ofSubsingleton ℝ ℂ ℂ 0) ArithCoh.Archimedean.dz) z) =
+      2 * Complex.I * ArithCoh.Archimedean.localDbar t z
+'ArithCoh.Archimedean.wedgeOne_eq_dbarCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.extDeriv_form10_eq_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.extDeriv_form10_eq_localDbarComplementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.extDeriv_form10_orientedCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
