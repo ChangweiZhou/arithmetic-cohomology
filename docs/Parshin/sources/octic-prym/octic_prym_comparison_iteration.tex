@@ -1,0 +1,778 @@
+% !TeX program = pdflatex
+% Standalone research manuscript. Compile twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,longtable,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The old octic Prym revisited},pdfauthor={Arithmetic cohomology project},pdfsubject={A toric character audit, an actual Hodge-line comparison, and a sharp source-relative height bound}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The old octic Prym revisited}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\Jac}{\operatorname{Jac}}\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Div}{\operatorname{div}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\hF}{h_F}
+\newcommand{\DF}{\Delta_{\rm fin}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lam}{\mathscr L}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{The old octic Prym revisited}\\[5pt]
+\large A non-toric Hodge-height detector and a sharp comparison\\
+with the full stable discriminant of its genus-three source}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We return to the concrete primitive octic Prym from the earlier triangle/Shimura
+route, rather than postulating a new abelian object. Its primitive character
+projection annihilates the collision graph: the recent Ciani simultaneous
+circle-energy argument does not directly measure this Prym. This fact was
+already present in the older source. We instead compute the actual primitive
+Hodge determinant at all three parameter boundary points. After one fixed
+cover of the parameter line, its fourth power is the pullback of
+\(\OO_{\PP^1}(1)\), with an explicitly specified rational section and a
+continuous nonvanishing corrected metric.
+
+For \(Y_t:y^8=x(x-1)(x-t)\), its quotient
+\(C_t:z^4=x(x-1)(x-t)\), and the four-dimensional connected norm kernel
+\(P_t\), we obtain uniform all-prime formulas, for rational \(t=u/v\ne0,1\),
+\[
+ \hF(P_t)=\tfrac14\log\max\{|u|,v\}+O(1),\qquad
+ \Delta_0(C_t)=\log|uv(u-v)|+O(1),\quad \Delta_1(C_t)=O(1).
+\]
+Elementary integer inequalities then prove
+\[
+ \tfrac1{12}\Delta_0(C_t)-C\ \le\ \hF(P_t)
+ \ \le\ \tfrac18\Delta_0(C_t)+C.
+\]
+Both leading endpoints are attained asymptotically. The constants are fixed
+for this family and are not evaluated numerically. This is a source-relative
+full-discriminant estimate, not a bound by the Prym's toric degeneration,
+a conductor inequality, an effective Shafarevich theorem, or an extension to
+general genus-three moduli. The arithmetic conclusions are paper proofs using
+the standard realization inputs stated below, not a new Lean certification.
+\end{abstract}
+
+\paragraph{Inspected checkpoint and evidence convention.}
+The branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{1e8b77317afec5ee9b6ef2039ffb5c2bc10d4dc0},
+``Formalize elliptic quotient absorption and simultaneous skeletal budget.''
+Its validation records a successful full \texttt{lake build} with \(8763\) jobs
+and \(57\) matching audited declarations \cite{Repo}. We inspected its scope
+and validation; we did not rerun the build or modify GitHub. Those are
+conditional deductions from named geometric and metric inputs. The present
+iteration retains that convention. Published ingredients are cited as such;
+no novelty claim is made for Prym theory or cyclic-cover Hodge degrees.
+
+\section{The question and the new endpoint}
+
+The latest Ciani calculation controlled three elliptic discriminants by one
+simultaneous nonseparating-length estimate. The preceding discussion suggested
+using the same mechanism for an older primitive Prym. A necessary first check
+is whether that primitive factor is present in the toric part at all.
+
+The recovered older audit \cite{Old} already records two genus-three components
+and two exchanged nodes for the degree-eight family. Its graph has only
+character four, whereas the primitive factor has odd characters. Thus simply
+repeating a circle-energy estimate on the primitive projection gives zero.
+This is a specific mismatch, not a general impossibility statement about the
+Prym or a reason to abandon a global comparison.
+
+We use the following notation throughout:
+\begin{equation}\label{eq:family}
+ f_t(x)=x(x-1)(x-t),\quad
+ Y_t:y^8=f_t(x),\quad C_t:z^4=f_t(x),\quad z=y^2,
+\end{equation}
+where smooth projective normalizations are understood. Put
+\begin{equation}\label{eq:prym}
+ P_t=\ker\bigl(\Nm:\Jac(Y_t)\longrightarrow\Jac(C_t)\bigr)^0.
+\end{equation}
+Here \(t\in\QQ\setminus\{0,1\}\). Write \(t=u/v\), with
+\(u\in\ZZ\), \(v\in\ZZ_{>0}\), \(\gcd(u,v)=1\), and \(u\ne0,v\).
+Set
+\begin{equation}\label{eq:arithnotation}
+ M=\max\{|u|,v\},\qquad H=\log M=h_{\PP^1}(t),\qquad
+ B=|uv(u-v)|>0.
+\end{equation}
+The symbols \(\Delta_0,\Delta_1\) denote normalized stable node thicknesses,
+nonseparating and separating respectively. All finite places and their full
+multiplicities are retained. Heights are stable Faltings heights with the
+usual Hodge norm; fixed dimension-dependent normalization changes only the
+additive constants.
+
+\begin{theorem}[Uniform source-relative Prym comparison]\label{thm:main}
+There are constants \(C_P,C_D,C_1\ge0\), independent of the rational parameter
+and of the extension used for stable reduction, such that
+\begin{align}
+ |\hF(P_t)-H/4|&\le C_P,\label{eq:hp}\\
+ |\Delta_0(C_t)-\log B|&\le C_D,\qquad
+ 0\le\Delta_1(C_t)\le C_1.\label{eq:boundary}
+\end{align}
+Consequently one fixed \(C\) satisfies
+\begin{equation}\label{eq:interval}
+ \boxed{\frac1{12}\Delta_0(C_t)-C\le\hF(P_t)
+                  \le\frac18\Delta_0(C_t)+C.}
+\end{equation}
+The same assertion holds with \(\DF(C_t)\) in place of \(\Delta_0(C_t)\),
+after changing \(C\). More precisely,
+\begin{equation}\label{eq:exactresidual}
+ \hF(P_t)-\frac18\Delta_0(C_t)
+       =\frac18\log\frac{M^2}{B}+O(1).
+\end{equation}
+As \(H\to\infty\) through these rational parameters,
+\begin{equation}\label{eq:endpoints}
+ \liminf\frac{\hF(P_t)}{\Delta_0(C_t)}=\frac1{12},\qquad
+ \limsup\frac{\hF(P_t)}{\Delta_0(C_t)}=\frac18.
+\end{equation}
+The ratios are considered only once the denominator is positive, which follows
+from the properness estimate proved below.
+\end{theorem}
+
+\begin{scope}
+The genus-three source \(C_t\) varies in a special one-parameter locus, not a
+Zariski-open subset of \(\mathcal M_3\). The comparison estimates its auxiliary
+Prym height; it is not a new numerical improvement of the previous Ciani BMY
+coefficient. The new point is a completed, sharp \emph{relative} estimate for
+the old object and a precise test of the proposed toric-energy transfer.
+The value \(1/4\) of the Hodge degree is consistent with the established
+cyclic-cover degree calculation \cite{EKZ}; here it is recovered with actual
+sections, integral comparisons, and metric uniformity.
+\end{scope}
+
+\section{Identifying the old object rather than substituting a new one}
+
+The older source used the smooth projective normalization of
+\begin{equation}\label{eq:old}
+ \widetilde y^8=z^7(1-z)^3(1-tz)^3.
+\end{equation}
+Set \(x=1/z\) and \(Z=x^2\widetilde y\). Direct substitution gives
+\(Z^8=f_t(x)^3\). Then
+\begin{equation}\label{eq:birational}
+ y=Z^3/f_t(x),\qquad Z=y^3,
+\end{equation}
+are inverse rational transformations on a dense open. Indeed
+\(y^8=f_t\), and \(Z^3/f_t=y^9/y^8=y\) under the inverse map.
+Thus \eqref{eq:old} and \eqref{eq:family}'s octic curve have the same
+function field. Cubing relabels a deck generator, but preserves the odd
+primitive characters and the involution \(\iota:y\mapsto-y\).
+No new field-dependent twist is suppressed in this identification.
+
+Riemann--Hurwitz for the octic branch labels \((1,1,1,5)\) gives
+\(g(Y_t)=7\). For the quartic labels \((1,1,1,1)\), it gives
+\(g(C_t)=3\). The double cover \(Y_t\to C_t\) is ramified at four points,
+so \(\dim P_t=4\). We use the standard ramified-Prym facts that its norm
+kernel is connected and that its cotangent space is the anti-invariant Hodge
+space \cite[Section 2.1]{FGM}.
+
+\begin{lemma}[A fixed-degree splitting]\label{lem:isogeny}
+There is an isogeny
+\[
+ \Jac(C_t)\times P_t\longrightarrow\Jac(Y_t),\qquad
+ (a,p)\longmapsto\pi^*a+p,
+\]
+of degree \(64\). Hence
+\begin{equation}\label{eq:isogenyheight}
+ |\hF(P_t)-(\hF(Y_t)-\hF(C_t))|\le3\log2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pullback is injective for this ramified double cover. One direct check uses
+\(\pi_*\OO_Y=\OO_C\oplus L^{-1}\), with \(\deg L=2\). If a degree-zero
+line bundle \(A\) pulls back to the trivial bundle, then
+\(H^0(A)\oplus H^0(A\otimes L^{-1})\ne0\). The second summand is zero,
+and the first forces \(A\) to be trivial.
+
+The invariant and anti-invariant tangent spaces are complementary, so the
+sum map is an isogeny. Since the norm kernel is connected, its kernel is
+exactly the set of \((a,-\pi^*a)\) with \([2]a=0\). This is
+\(\Jac(C_t)[2]\), of order \(2^{2\cdot3}=64\) in characteristic zero.
+The stable Faltings isogeny inequality and additivity on products give
+\eqref{eq:isogenyheight}; see \cite[equation (7.11)]{vKK}.
+\end{proof}
+
+The line convenient for integral comparison is
+\begin{equation}\label{eq:quotientline}
+ \lam=\lambda(Y)\otimes\lambda(C)^{-1}.
+\end{equation}
+Over characteristic zero it identifies with the determinant of the odd Hodge
+space. We use \(\lam\) on integral stable models, so no unjustified integral
+splitting by \((1-\iota)/2\) is made at the prime two.
+
+\section{Which part of the degeneration does a graph estimate see?}
+
+\subsection{The collision model}
+
+Near \(t=0\), put \(t=r^4\). The inner change
+\(x=r^4\xi,\ y=r\eta\) gives
+\begin{equation}\label{eq:inner}
+ \eta^8=\xi(\xi-1)(r^4\xi-1).
+\end{equation}
+The two normalized limiting components are
+\[
+ Y_{\rm in}:\eta^8=-\xi(\xi-1),\qquad
+ Y_{\rm out}:y^8=x^2(x-1).
+\]
+Their branch triples are \((1,1,6)\) and \((2,1,5)\) modulo eight;
+each has genus three. There are two points over the base node on each side.
+They are glued in pairs to form two nodes.
+
+Here is the local thickness calculation, over characteristic zero or with
+odd residue characteristic. At the node of the blown-up marked base, write
+\(xz=r^4\). The octic equation, after extracting an eighth root of a unit
+in an etale neighborhood, is \(y'^8=x^2\). Its two factors satisfy
+\(y'^4=\pm x\). On either factor put \(U=y'\), \(V=r/U\), adjusting a
+fixed unit on the second coordinate if necessary. The normalized equation is
+\begin{equation}\label{eq:nodes}
+ UV=r,\qquad x=\pm U^4,
+\end{equation}
+with the corresponding expression for \(z\). Normalization and gluing of
+these charts with \eqref{eq:inner} and the outer chart give the semistable
+model. Its components are already stable. This is the standard normalization
+construction for tame admissible cyclic covers, applied to these explicit
+unit and node equations; no inference from complex monodromy to arithmetic
+inertia is being used.
+
+The deck generator \(\tau:y\mapsto\zeta_8y\) fixes both component vertices
+and interchanges the two edges. On the cycle
+\(e_+-e_-\), its eigenvalue is \(-1=\zeta_8^4\). In particular
+\begin{equation}\label{eq:projection}
+ \boxed{H_1(\Gamma,\QQ)^{\iota=-1}=0,\qquad \iota=\tau^4.}
+\end{equation}
+The involution acts by \((U,V)\mapsto(-U,-V)\) on each node chart. The
+quartic quotient has equation
+\begin{equation}\label{eq:quotientnode}
+ ab=r^2,\qquad a=U^2,\quad b=V^2.
+\end{equation}
+Each of its two components has genus one, and both quotient edges are
+nonseparating. Thus, measured in the original \(t\)-valuation,
+\begin{equation}\label{eq:orders0}
+ \delta_0(C_t)=v(t),\qquad \delta_1(C_t)=0,
+\end{equation}
+whereas the parent octic has total thickness \(v(t)/2\).
+The calculation at \(t=1\) is identical after replacing \(x,t\) by
+\(1-x,1-t\) and scaling \(y\) by a fixed root of unity.
+At infinity the reciprocal change in Section~\ref{sec:infinity} reduces it
+to the same calculation after an eighth-root base change.
+
+\subsection{A useful character filter}
+
+\begin{lemma}[Primitive characters in a two-component cyclic collision]\label{lem:filter}
+Suppose a cyclic \(N\)-cover degenerates over a two-component marked base,
+and the normalized cover of each component is connected. Let \(a\) be the
+sum of the branch labels on one side, and \(d=\gcd(N,a)\). Suppose the graph
+consists of those two vertices and the \(d\) attaching edges. Then
+\begin{equation}\label{eq:graphchars}
+ H_1(\Gamma,\CC)=\bigoplus_{k=1}^{d-1}\chi_{(N/d)k}.
+\end{equation}
+A faithful cyclic character can occur here only if \(a\equiv0\pmod N\).
+\end{lemma}
+\begin{proof}
+The deck group acts on the attaching edges through the transitive cyclic
+quotient of order \(d\). Orient every edge from the first vertex to the
+second. The boundary map sends a coefficient vector to its coefficient sum
+multiplied by the vertex difference. Thus \(H_1\) is the augmentation kernel
+of the \(d\)-edge permutation representation. Removing its trivial character
+gives \eqref{eq:graphchars}. If \(d<N\), every displayed character index has
+a nontrivial common divisor \(N/d\) with \(N\).
+\end{proof}
+
+For \((1,1,1,5)\) every two-point collision has label sum two or six modulo
+eight; hence \(d=2\), and only character four occurs. The old audit had
+already identified this phenomenon for its relabeled equation \cite{Old}.
+The point of Lemma~\ref{lem:filter} is to make the transfer test explicit.
+
+The normalization sequence for a nodal curve gives a generalized Jacobian
+which is an extension of the product of component Jacobians by the torus
+with character lattice \(H_1(\Gamma,\ZZ)\). It follows either directly from
+line-bundle gluing, or from the standard semistable Picard description; compare
+\cite{CV}. Here the anti-invariant abelian part has dimensions \(2+2\),
+while the anti-invariant toric part has dimension zero. With the standard
+semistable Jacobian/Prym interpretation, the primitive factor therefore has
+good reduction after the stated base change at each odd-prime collision.
+
+\begin{remark}[What the zero does, and does not, imply]
+The Ciani argument estimates toric cycle energy. Its primitive projection in
+this example is zero, not an upper bound for the entire Prym height. The
+component Hodge spaces remain four-dimensional. The next sections measure
+that surviving part globally. We make no assertion that an arbitrary
+higher-dimensional abelian variety has a single elliptic-style scalar
+``discriminant'' determined by its toric rank.
+\end{remark}
+
+\section{The actual primitive Hodge line}\label{sec:hodge}
+
+\subsection{A basis before degeneration}
+
+Every deck eigendifferential on \(Y_t\) has the form
+\(R(x)\,\dd x/y^j\), \(1\le j\le7\). At a finite branch point a local
+parameter has \(x-a\sim w^8\), \(y\sim w\). A pole of \(R\) there would
+make the differential nonregular; the same is true at any other finite
+point. Hence \(R\) is polynomial. At infinity,
+\(x\sim w^{-8},\ y\sim w^{-3}\), so
+\[
+ \ord_\infty(x^i\dd x/y^j)=3j-9-8i.
+\]
+This gives seven forms, of which exactly four are odd under \(\iota\):
+\begin{equation}\label{eq:basis}
+ \omega_3=\frac{\dd x}{y^3},\quad
+ \omega_5=\frac{\dd x}{y^5},\quad
+ \omega_7=\frac{\dd x}{y^7},\quad
+ \omega_{7,x}=\frac{x\dd x}{y^7}.
+\end{equation}
+Put \(\alpha=\omega_3\wedge\omega_5\wedge\omega_7\wedge\omega_{7,x}\).
+The invariant forms are \(\dd x/y^4,\dd x/y^6,x\dd x/y^6\), precisely the
+pullbacks of a Hodge basis on \(C_t\).
+
+\subsection{A stable determinant frame at zero}
+
+\begin{proposition}\label{prop:zeroframe}
+Over \(t=r^4\), a basis of the stable anti-invariant Hodge lattice is
+\begin{equation}\label{eq:stablebasis}
+ \omega_3,\quad r\omega_5,\quad r^3\omega_7,\quad\omega_{7,x}.
+\end{equation}
+In particular its determinant satisfies
+\begin{equation}\label{eq:beta0}
+ \beta_0=t\alpha.
+\end{equation}
+The statement uses the actual stable model of the preceding section and
+cohomology and base change for its relative dualizing sheaf.
+\end{proposition}
+\begin{proof}
+On the inner chart \eqref{eq:inner}, the unscaled forms in
+\eqref{eq:basis} acquire factors \(r,r^{-1},r^{-3},r\), respectively.
+Thus the second and third scaled forms limit to
+\(\dd\xi/\eta^5\) and \(\dd\xi/\eta^7\); the others vanish there.
+These are the two independent odd holomorphic forms on the inner genus-three
+component. For example, at either point over \(\xi=\infty\), their orders
+are zero and two.
+
+On the outer component the first and fourth forms remain nonzero, and the
+scaled second and third vanish. The surviving forms are holomorphic at the
+two points over \(x=0\), at \(x=1\), and at infinity; they have distinct
+deck characters and span the two-dimensional odd component space.
+
+The node check is necessary. In \eqref{eq:nodes}, after the same harmless
+units, the coefficients of the four forms relative to \(\dd U/U\) are
+\[
+ U,\qquad V,\qquad V^3,\qquad U.
+\]
+They belong to the node ring and have no nonzero constant Laurent term.
+These expressions prove relative-dualizing regularity at the nodes. At the
+other branch sections the usual normalized-cover coordinates give regularity
+by the same branch-order computation as above. The four special restrictions
+are independent and exhaust the anti-invariant Hodge dimension \(2+2\).
+Base change and Nakayama therefore give a lattice basis, not merely four
+meromorphic generic sections. Its determinant multiplier is \(r^4=t\).
+\end{proof}
+
+At \(t=1\), using \(x-1\) instead of \(x\) in the last form is a unimodular
+basis change. Consequently \(\beta_1=(t-1)\alpha\), up to a nowhere-zero
+unit. All orders in these formulas refer to the stable frame.
+
+\subsection{Infinity and the scalar that must not be lost}\label{sec:infinity}
+
+Put \(q=1/t\). After adjoining \(t^{1/8}\), use
+\[
+ x=t\xi,\qquad y=t^{3/8}\eta.
+\]
+Then \(\eta^8=\xi(\xi-1)(\xi-q)\). In the ordered basis
+\eqref{eq:basis}, the four factors are
+\[
+ t^{-1/8},\quad t^{-7/8},\quad t^{-13/8},\quad t^{-5/8}.
+\]
+Hence
+\begin{equation}\label{eq:reciprocal}
+ \alpha_t=q^{13/4}\alpha_q,\qquad
+ \beta_\infty=q\alpha_q=q^{-9/4}\alpha_t.
+\end{equation}
+Fractional exponents are interpreted after the fixed cover used next. The
+factor \(t^{3/8}\) is part of the equation transformation, not optional
+bookkeeping; omitting it would give the wrong Hodge degree.
+
+\subsection{An isomorphism of lines with specified sections}
+
+Take the fixed smooth projective Fermat-eight curve
+\[
+ \mathcal B:X^8+Y^8=Z^8,\qquad \pi:\mathcal B\to\PP^1_t,
+ \quad t=(X/Z)^8.
+\]
+This has degree \(64\) and ramification index eight over each of
+\(0,1,\infty\). Work over a fixed cyclotomic field if needed for the constant
+unit roots. The local models above, their reciprocal transforms, and
+uniqueness of stable reduction give stable families \(Y,C\) over all of
+\(\mathcal B\) in characteristic zero. No extra parameter-boundary point is
+omitted. The action and quotient extend on these stable models.
+
+Divisors normalized back to the \(t\)-line give
+\begin{equation}\label{eq:divalpha}
+ \Div(\alpha)=-[0]-[1]+\frac94[\infty].
+\end{equation}
+On \(\mathcal B\) this means the pullback of the displayed rational divisor;
+all orders are integers. There are no additional zeros: the forms
+\eqref{eq:basis} are a basis at every smooth parameter away from those three
+points.
+
+\begin{theorem}[A specified fourth-power comparison]\label{thm:line}
+For \(\lam\) in \eqref{eq:quotientline}, on the entire characteristic-zero
+covering base there is an isomorphism
+\begin{equation}\label{eq:line}
+ \boxed{\lam^{\otimes4}\simeq\pi^*\OO_{\PP^1}(1).}
+\end{equation}
+Under it the rational section
+\begin{equation}\label{eq:section}
+ \sigma=\alpha^{\otimes4}t^4(t-1)^4
+\end{equation}
+corresponds to the canonical section of \(\OO([\infty])\).
+\end{theorem}
+\begin{proof}
+The characteristic-zero invariant/anti-invariant splitting identifies
+\(\lam\) with the odd determinant. Multiplying \eqref{eq:divalpha} by four
+and adding the divisor of \(t^4(t-1)^4\) gives
+\[
+ (-4[0]-4[1]+9[\infty])+(4[0]+4[1]-8[\infty])=[\infty].
+\]
+A rational section with this divisor identifies its line with
+\(\OO([\infty])\). Pulling back to \(\mathcal B\) proves the statement.
+Thus the comparison is not inferred from equality of degrees; no unrecorded
+\(\operatorname{Pic}^0\) discrepancy is left.
+\end{proof}
+
+As an independent complex-geometric calibration, the cyclic-cover formula of
+Eskin--Kontsevich--Zorich \cite[Theorem 1 and Remark 1]{EKZ} gives degrees
+\(0,1/8,1/8,0\) on the primitive Hodge pieces for \((1,1,1,5)\), totaling
+\(1/4\). A degree calculation alone would not prove the arithmetic height
+formula with bounded error. Theorem~\ref{thm:line} supplies the stronger
+section-level information needed here.
+
+\section{Metrics and all finite primes}
+
+\subsection{Why the primitive metric does not retain a logarithmic pole}
+
+In the stable basis \eqref{eq:stablebasis}, every limiting odd form is
+holomorphic on the normalized components, and its node residues are zero.
+The Gram matrix converges to the positive-definite direct-sum Gram matrix on
+the two two-dimensional component spaces. One way to see the absence of the
+usual collar logarithm is to use the involution: it fixes the graph edge,
+acts as \(U\mapsto-U\) on its annulus, and preserves the circle orientation.
+The period of an odd form on that circle is therefore its own negative,
+hence zero. Its Laurent constant coefficient vanishes.
+
+On compact component regions the integrals vary continuously. On the node
+annuli, the relative-dualizing expressions in the proof of
+Proposition~\ref{prop:zeroframe} have only nonconstant Laurent modes.
+Integrating these modes, or exhausting the annuli by compact subannuli,
+gives the component-disc limits without a \(\log|r|^{-1}\) term. The units
+and derivatives are uniformly bounded after shrinking a fixed neighborhood.
+This is the standard zero-residue part of the Hodge/plumbing comparison;
+cyclic-cover extension calculations are also given in \cite[Section 2]{EKZ}.
+It applies identically at one and at infinity in their stable frames.
+
+The invariant Hodge space is the pullback from \(C\) and is orthogonal to the
+odd space. Pullback from the degree-two cover scales its Hodge inner product
+by two. Thus the quotient metric on \(\lambda(Y)\lambda(C)^{-1}\) is the odd
+determinant metric times one fixed factor, \(2^{3/2}\), under the algebraic
+splitting. Its logarithm is harmless. We do \emph{not} separately bound the
+singular full Hodge metrics of \(Y\) and \(C\).
+
+It follows that the ratio between the metric in \eqref{eq:line} and a fixed
+standard continuous metric on \(\pi^*\OO(1)\) is continuous and positive on
+all of the compact complex curve \(\mathcal B\). Its logarithm is uniformly
+bounded. This compactness argument is applied only after computing the
+stable frames and cancelling the invariant part.
+
+\subsection{A common integral comparison, including two}
+
+We spell out the fixed-model step because it changes the strength of the
+result. Choose a proper normal generically finite arithmetic model over a
+proper model of \(\mathcal B\), carrying the two stable families. Such a
+model is obtained by the properness of stable moduli, a finite scheme cover,
+normalization and graph closure, exactly as in the earlier all-prime
+iterations; the finite-cover input is \cite[Theorem 2.7]{EHKV}, and properness
+is \cite{Stacks}. Taking a common refinement for the two families suffices.
+No resolution of singularities in a higher-dimensional mixed-characteristic
+base is assumed.
+
+Both \(\lam=\lambda(Y)\lambda(C)^{-1}\) and the pullback of \(\OO(1)\) are
+actual integral line bundles on this common model. The isomorphism
+\eqref{eq:line} holds over its \emph{entire} characteristic-zero fiber.
+The divisor of the comparison is therefore vertical. For any such fixed
+Cartier divisor \(W\) on a normal Noetherian model there are finitely many
+integers \(b_p\ge0\) such that
+\begin{equation}\label{eq:vertical}
+ -\sum_p b_p\Div(p)\le W\le\sum_p b_p\Div(p).
+\end{equation}
+Indeed bound its finitely many nonzero height-one coefficients by those of
+\(\Div(p)\); on a normal scheme a Cartier divisor with nonnegative Weil
+coefficients is effective. These inequalities therefore pull back to traits.
+
+Lift a rational parameter to the common model over a number field \(K\).
+Properness extends it over \(\OO_K\). At \(w\mid p\), the absolute comparison
+order is at most \(b_p e(w/p)\). After multiplication by \(\log Nw\), summation,
+and division by \([K:\QQ]\), its cost is at most \(\sum_p b_p\log p\), since
+\(\sum_{w\mid p}e(w/p)f(w/p)=[K:\QQ]\). Thus neither the degree nor the
+ramification of the chosen stable-reduction field leaves an unbounded error.
+This includes residue characteristic two. The odd-characteristic local
+normalizations have not been asserted to apply at two.
+
+Combining this finite bound with the preceding metric comparison and the
+arithmetic degree of \eqref{eq:line} gives
+\begin{equation}\label{eq:heightdifference}
+ 4(\hF(Y_t)-\hF(C_t))=h_{\PP^1}(t)+O(1).
+\end{equation}
+The standard height on \(\OO(1)\) is \(\log\max\{|u|,v\}\); a smooth
+reference metric changes it by a bounded amount. Lemma~\ref{lem:isogeny}
+now proves \eqref{eq:hp}. No final height upper bound has been assumed.
+
+\subsection{The stable boundary belongs to the source, not the Prym}
+
+The two-node quotient calculations \eqref{eq:orders0} and their transforms
+identify the following actual Cartier pairs on all of \(\mathcal B\):
+\begin{equation}\label{eq:sourcepair}
+ C^*\partial_0=\pi^*([0]+[1]+[\infty]),\qquad C^*\partial_1=0.
+\end{equation}
+Equivalently the first pair is the pullback of
+\((\OO(3),UV(U-V))\) on \(\PP^1_{[U:V]}\), including its specified section.
+These assertions follow from the node orders, not simply from the degree
+of a discriminant polynomial.
+
+On the same proper normal comparison model the discrepancies of these
+pairs are vertical, since \eqref{eq:sourcepair} holds on the entire generic
+fiber. Applying \eqref{eq:vertical} again gives
+\[
+ \Delta_0(C_t)=\log|uv(u-v)|+O(1),\qquad \Delta_1(C_t)=O(1).
+\]
+Primitivity of \((u,v)\) supplies the standard integral trivializations of
+\(\OO(1)\) at each prime. The odd-prime formulas can also be checked directly:
+the three local regimes are \(p\mid u\), \(p\mid(u-v)\), and \(p\mid v\);
+their nonzero normalized thickness is respectively
+\(v_p(u),v_p(u-v),v_p(v)\). All are nonseparating. Outside these regimes
+there is smooth reduction after an unramified splitting extension. The
+fixed-model comparison retains any discrepancy at two.
+
+This proves \eqref{eq:boundary}. It is a full stable-boundary computation.
+It is not the assertion that a large plane discriminant is already a stable
+discriminant, and it does not assign the source boundary to the primitive
+Prym's toric part.
+
+\section{The independent arithmetic estimate and both endpoints}
+
+\begin{lemma}[Uniform elementary size bounds]\label{lem:size}
+For every primitive pair in \eqref{eq:arithnotation},
+\begin{equation}\label{eq:size}
+ \frac12M^2\le |uv(u-v)|\le2M^3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound follows from \(|u|,v\le M\) and \(|u-v|\le2M\).
+If \(u<0\), write \(a=|u|\). Then
+\(av(a+v)\ge M^2\), because \(av\ge M\) and \(a+v\ge M\).
+If \(0<u<v\), then \(M=v\ge2\), and
+\[
+ u(v-u)-(v-1)=(u-1)(v-u-1)\ge0.
+\]
+Hence \(B\ge M(M-1)\ge M^2/2\). If \(u>v>0\), apply the same identity
+to \(v(u-v)\), with \(M=u\). These cases exhaust the parameters.
+\end{proof}
+
+The first inequality gives the properness estimate
+\begin{equation}\label{eq:proper}
+ \Delta_0(C_t)\ge2H-\log2-C_D.
+\end{equation}
+Using \eqref{eq:hp} and \eqref{eq:boundary}, the two sides of
+\eqref{eq:size} give explicitly
+\begin{align*}
+ \hF(P_t)&\le\frac18\Delta_0(C_t)+C_P+\frac{C_D+\log2}{8},\\
+ \hF(P_t)&\ge\frac1{12}\Delta_0(C_t)-C_P-\frac{C_D+\log2}{12}.
+\end{align*}
+They prove \eqref{eq:interval}; direct subtraction proves
+\eqref{eq:exactresidual}. The harmless bounded \(\Delta_1\) gives the same
+statements for the full discriminant.
+
+For the upper endpoint take \(t=n\), \(n\ge2\). Then
+\[
+ H=\log n,\quad B=n(n-1),\quad
+ \hF(P_n)=\tfrac14\log n+O(1),\quad
+ \Delta_0(C_n)=2\log n+O(1).
+\]
+Thus the ratio tends to \(1/8\). For the lower endpoint take
+\(t=n/(2n+1)\), \(n\ge1\). These are primitive fractions, and
+\[
+ H=\log(2n+1),\qquad B=n(n+1)(2n+1),
+\]
+so the ratio tends to \(1/12\). Together with the uniform bounds and
+\eqref{eq:proper}, these prove the literal liminf and limsup in
+\eqref{eq:endpoints}. No Roth theorem, sieve, or unproved approximation
+sequence is needed.
+
+\begin{corollary}[Compact source-parameter regions]\label{cor:compact}
+On a fixed compact subset of \(\PP^1(\RR)\setminus\{0,1,\infty\}\),
+\[
+ \hF(P_t)=\frac1{12}\Delta_0(C_t)+O(1)
+\]
+for every rational specialization in that subset, with one constant.
+\end{corollary}
+\begin{proof}
+On such a subset \(|t|\) and \(|t-1|\) are bounded above and away from zero,
+and \(M\asymp v\). Hence \(\log B=3H+O(1)\). Use the two uniform formulas
+in Theorem~\ref{thm:main}.
+\end{proof}
+
+There is also a useful all-parameter identity. Put
+\(L_\partial(t)=\log(M^3/B)\). This is the archimedean local-height sum of the
+specified three-point boundary in the sup-norm frame, up to the fixed choice
+of section normalization; it is bounded below, not necessarily nonnegative.
+Then
+\begin{equation}\label{eq:adelic}
+ \boxed{\hF(P_t)=\frac1{12}\bigl(\Delta_0(C_t)+L_\partial(t)\bigr)+O(1).}
+\end{equation}
+The source-relative upper bound amounts to controlling this proximity by
+\(\Delta_0/2+O(1)\), which is precisely the independent integer estimate
+\eqref{eq:size}. This displays where the non-toric height is paid for; a
+zero primitive graph projection has not supplied that payment.
+
+\section{What this changes, and what it does not}
+
+The recovery of the old object gives two distinct answers. First, the proposed
+universal identification of arithmetic height with scalar skeleton energy was
+too broad. The old primitive octic factor already provides the countercheck:
+its collision graph projection is zero, while its Hodge height grows like
+\(H/4\). The surviving contribution belongs to the positive-genus component
+Hodge spaces. A graph-only argument does not measure those spaces.
+
+Second, this does not make the old object useless. Its actual Hodge line has
+a simple fourth-power comparison, and the genus-three source has an explicit
+full boundary pair. Together with a global integer inequality they give the
+sharp relative estimate \(\hF(P_t)\le\Delta_0(C_t)/8+O(1)\). The relevant
+comparison is between the auxiliary Hodge height and the \emph{source curve's}
+full stable boundary, not between the height and its own toric rank.
+
+Three limits should remain explicit. The result is for rational \(t\); the
+integer product argument is not silently extended to arbitrary algebraic
+parameters of varying fields. A bound involving the full product
+\(|uv(u-v)|\) does not bound its radical: replacing it by a reduced bad-prime
+sum would require new arithmetic information. Finally, this special cyclic
+source is not a construction for every genus-three curve. Returning to this
+object does not increase the number of general moduli directions already
+controlled. The curve \(C_t\) in this estimate is the varying quartic
+quotient in \eqref{eq:family}; it is not the fixed Fermat curve used as a
+parameter space in the older Gate-0 construction. A bound by the discriminant
+of that fixed parameter curve is not proved.
+
+Nor did the earlier effective-Shafarevich problem disappear. For a fixed
+number field, dimension, polarization type, and finite bad set, ordinary Shafarevich finiteness
+implies a non-effective bound on the heights of the relevant abelian varieties.
+It is therefore incorrect to assert unrestricted height growth under all of
+those fixed hypotheses; see \cite[Section 1.2]{vKK}. The old requested effective dependence on field
+discriminant or bad support, especially when the field varies, is stronger
+than the source-relative complete-discriminant estimate here. No such effective
+bound follows from this iteration.
+
+\subsection{A concrete next formalization, not another unnamed object}
+
+\begin{longtable}{@{}p{.27\textwidth}p{.69\textwidth}@{}}
+\toprule
+Component & Deduction and explicit realization boundary\\
+\midrule
+Old-object identification & Rational transformation
+\eqref{eq:birational}, genera, odd-character relabeling, and the four displayed
+forms. The normalization as smooth projective curves is a standard input.\\
+Graph filter & Augmentation representation of the two-vertex cyclic graph,
+primitive projector zero, quotient node orders. Do not insert a Prym-height
+inequality into graph data.\\
+Stable primitive lattice & The four node-regular forms, independent component
+restrictions, base-change/Nakayama basis, and determinant orders
+\(-1,-1,9/4\). Standard dualizing and model realizations remain named.\\
+Specified Hodge pair & Derive the divisor of
+\(\alpha^4t^4(t-1)^4\) and the line isomorphism on the complete fixed cover.
+Equality of degrees alone is insufficient.\\
+All-place comparison & Positive continuous primitive Gram metric after
+zero-residue cancellation, and a vertical integral discrepancy on one common
+proper normal model. Normalize its trait orders before obtaining \(O(1)\).\\
+Source boundary & Two nonseparating quotient nodes at all three boundary
+points; derive the pair \((\OO(3),UV(U-V))\), including its section.\\
+Arithmetic endpoint & Product bounds \eqref{eq:size}, the explicit rational
+sequences, divergence, both endpoints, and smaller-coefficient exclusion.
+No final relative bound is a field of the realization data.\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Verification.}
+The accompanying script \nolinkurl{verify_octic_prym_comparison.py} passed
+\(52\) exact algebraic/arithmetic check groups. Supplemental checks cover
+\(27429\) primitive rational pairs and \(118\) cyclic graph-filter divisor
+pairs with degree at most \(32\). These checks verify the explicit transformations,
+orders, matrix actions, divisor coefficients and arithmetic identities; the
+paper supplies the universal arguments. They do not certify scheme-theoretic
+stable models, the Picard/Neron interpretation, metric extension, arithmetic
+line degrees, or any numerical Faltings-height evaluation. The present theorem
+is a paper proof with the named standard inputs, not a new Lean build or an
+independently reviewed result.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Elliptic quotient absorption},
+\nolinkurl{docs/Parshin/ELLIPTIC_QUOTIENT_ABSORPTION.md} and
+\nolinkurl{docs/Parshin/absorption-validation.json}, commit
+\nolinkurl{1e8b77317afec5ee9b6ef2039ffb5c2bc10d4dc0}, inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{Old}
+Arithmetic cohomology project, \emph{Fermat Gate 0 and triangle descent:
+certified audit, version 9}, Library source
+\nolinkurl{fermat_gate0_triangle_descent_certified_audit_v9.tex}.
+Recovered passages include the degree-eight equation, primitive Hodge
+multiplicities, odd-prime two-component degeneration, and the proposition
+``No connected toric parameter survives in the odd kernel.'' These are
+project-source claims, not an external publication or a new proof receipt.
+\bibitem{EKZ}
+A. Eskin, M. Kontsevich and A. Zorich,
+\emph{Lyapunov spectrum of square-tiled cyclic covers},
+Journal of Modern Dynamics \textbf{5} (2011), 319--353,
+Theorem 1, Remark 1, and Section 2.
+\url{https://arxiv.org/abs/1007.5330}.
+\bibitem{FGM}
+P. Frediani, G. P. Grosselli and A. Mohajer,
+\emph{Higher dimensional Shimura varieties in the Prym loci of ramified double
+covers}, Mathematische Nachrichten \textbf{296} (2023), 1842--1858,
+Section 2.1.
+\url{https://arxiv.org/abs/2101.09016}.
+\bibitem{CV}
+L. Caporaso and F. Viviani,
+\emph{Torelli theorem for stable curves},
+Journal of the European Mathematical Society \textbf{13} (2011), 1289--1329.
+The generalized-Jacobian normalization sequence gives the torus and component
+parts; the arithmetic semistable Picard interpretation is the standard
+Raynaud/Neron-model input.
+\url{https://ems.press/journals/jems/articles/4239}.
+\bibitem{vKK}
+R. von K\"anel and A. Kret, \emph{Integral points on coarse Hilbert moduli
+schemes}, arXiv:2307.06944, Section 7.3.1, equation (7.11), recording the
+stable Faltings isogeny-height inequality.
+\url{https://arxiv.org/abs/2307.06944}.
+\bibitem{EHKV}
+D. Edidin, B. Hassett, A. Kresch and A. Vistoli,
+\emph{Brauer groups and quotient stacks}, American Journal of Mathematics
+\textbf{123} (2001), 761--777, Theorem 2.7.
+\url{https://arxiv.org/abs/math/9905049}.
+\bibitem{Stacks}
+The Stacks Project, Theorem 109.25.3, Tag \texttt{0E9C},
+properness of the stable moduli stack.
+\url{https://stacks.math.columbia.edu/tag/0E9C}.
+\end{thebibliography}
+\end{document}

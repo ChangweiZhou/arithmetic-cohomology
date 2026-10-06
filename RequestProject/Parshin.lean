@@ -17,3 +17,5 @@ public import RequestProject.Parshin.Transition
 public import RequestProject.Parshin.Tangential
 
 public import RequestProject.Parshin.Absorption
+
+public import RequestProject.Parshin.OcticPrym

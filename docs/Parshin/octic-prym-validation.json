@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-10-06T18:44:46.252521+00:00",
+  "branch": "codex/parshin-ramification",
+  "parent_commit": "1e8b77317afec5ee9b6ef2039ffb5c2bc10d4dc0",
+  "pushed": false,
+  "strategy": "Explicit standard realization inputs; Lean proofs of the deductions.",
+  "lake_build": {
+    "exit_code": 0,
+    "jobs": 8775,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-octic-prym-build.log",
+    "sha256": "f5958c01fb8f98c5cbc5f495d528f99214861a7101a2b7d89ed6100f9ad633d2"
+  },
+  "fresh_lean_audit": {
+    "exit_code": 0,
+    "source": "RequestProject/Parshin/OcticPrym/Audit.lean",
+    "log": "docs/Parshin/octic-prym-axioms.log",
+    "check": {
+      "gate": "listed_axiom_receipts",
+      "expected_count": 84,
+      "observed_count": 84,
+      "missing": {},
+      "unexpected": {},
+      "violations": [],
+      "lean_errors": false,
+      "passed": true,
+      "scope": "Only declarations explicitly listed in the audit source."
+    }
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 749,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "diff_check": {
+    "exit_code": 0
+  },
+  "original_attachment": {
+    "path": "/Users/pencilbard/Downloads/octic_prym_comparison_iteration.tex",
+    "sha256": "a70ce647274954126465f0e0999013f0175d284640e7087406d6255cb4936254",
+    "preserved_path": "docs/Parshin/sources/octic-prym/octic_prym_comparison_iteration.tex",
+    "preserved_sha256": "a70ce647274954126465f0e0999013f0175d284640e7087406d6255cb4936254",
+    "byte_identical": true
+  },
+  "companion_python": "Not supplied or present at expected Downloads path; manuscript test counts not reproduced.",
+  "file_sha256": {
+    "RequestProject/Parshin.lean": "c385058af99c6f4b6184b3586ee938ab7e12a07c7084af11788d838b7de749ad",
+    "RequestProject/Parshin/OcticPrym.lean": "db4e39a9d75c776d895918b2d62d04f5f85e71c45bd4f72cc69a127b86a50d9f",
+    "RequestProject/Parshin/OcticPrym/Arithmetic.lean": "93809a15de26ee57e249eba258e2b3e386291f22e6d74baccf6fb277a88fed59",
+    "RequestProject/Parshin/OcticPrym/Audit.lean": "6ca98925aa179d32aa0eefb9c7e81b97b35e434183629e347ee946ad6ffff67f",
+    "RequestProject/Parshin/OcticPrym/Closing.lean": "715378df056766dc4c292cba087e79b232a44e5d89602fc3cb7e94f70b3254c0",
+    "RequestProject/Parshin/OcticPrym/Compact.lean": "82f3b9ef984ed1dcdf065a16b48f65039fd687a37145a0f8409af249cecdacdb",
+    "RequestProject/Parshin/OcticPrym/Comparison.lean": "b63ff478e1121c32b4e43eed618e4e93c339f85838dc549de8e3092401f99b07",
+    "RequestProject/Parshin/OcticPrym/Endpoints.lean": "e29d57c9e48a81e973bf15007d4a3bb2e8fcf4462463ace09fef29d3e95c59b8",
+    "RequestProject/Parshin/OcticPrym/Frames.lean": "ce31e1cce0d164844e5fc360a19a2138e68d704e43f5cfed8fdce795f7a71bb2",
+    "RequestProject/Parshin/OcticPrym/Geometry.lean": "71b599234b31b204834e46657212b0d60be5d62697c4f607c0fcb98971cf3e56",
+    "RequestProject/Parshin/OcticPrym/Graph.lean": "7f3be851b4009b67f66d135bf557126b4bffc30000cb5ea432dc13fd92fceba6",
+    "RequestProject/Parshin/OcticPrym/Isogeny.lean": "5b11ae110236dc574e5f0904080892c04e19728588f4494db5d8d96c25d011fa",
+    "RequestProject/Parshin/OcticPrym/Results.lean": "815b07d6359088739351daae7d3cd408792830991914ed3f6deb76028bdabc75",
+    "docs/Parshin/OCTIC_PRYM_COMPARISON.md": "2ae84f3437ff93cc5b2089bbdf1e04d41e7999d1cdab3416b7dc50ef6b6bab68",
+    "docs/Parshin/octic-prym-axioms.log": "f966eebb69cf029e157ece1ec37e6aa0acccbcfa703257d0b8d5062e85307260",
+    "docs/Parshin/sources/octic-prym/octic_prym_comparison_iteration.tex": "a70ce647274954126465f0e0999013f0175d284640e7087406d6255cb4936254"
+  }
+}
