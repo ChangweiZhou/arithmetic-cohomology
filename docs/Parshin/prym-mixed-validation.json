@@ -1,0 +1,41 @@
+{
+  "lake_build": {
+    "passed": true,
+    "jobs": 8834
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 808,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 81,
+    "observed_count": 81,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "computational_checks": {
+    "passed": true,
+    "check_groups": 26,
+    "python": "3.14.7",
+    "sympy": "1.14.0",
+    "counts": {
+      "partial_matching_rank_tests": 2292,
+      "unequal_depth_double_collision_tests": 48,
+      "full_packet_Smith_CRT_tests": 36,
+      "residue_partition_rank_tests": 22
+    },
+    "scope": "Supplementary exact algebraic tests; universal algebraic results are proved in Lean; no scheme construction."
+  },
+  "diff_check": {
+    "passed": true
+  },
+  "geometric_scope": "Standard stable model and Prym/Neron lattice comparisons are realization inputs; no end-to-end scheme formalization or global height bound."
+}

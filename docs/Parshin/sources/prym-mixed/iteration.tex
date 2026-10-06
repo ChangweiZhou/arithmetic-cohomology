@@ -1,0 +1,573 @@
+% !TeX program = pdflatex
+% Standalone manuscript. Compile twice. All references are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixed-column Prym packets after a counterexample},pdfauthor={Arithmetic cohomology project},pdfsubject={Exact raw cokernel and the same four Pryms across simultaneous disjoint branch collisions}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Mixed-column Prym packets}
+\fancyhead[R]{\small A counterexample-guided iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Fitt}{\operatorname{Fitt}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pn}[1]{R[x]_{\le #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Mixed-column Prym packets after a counterexample}\\[5pt]
+\large An exact raw cokernel and the same four Pryms\\
+through simultaneous disjoint branch collisions}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The latest Lean counterexample disproves equality between the minimum over
+560 whole-pair Prym determinants and the order of the full packet's
+maximal-minor ideal. It does not disprove the previously proved upper bound:
+mixed columns can improve that minimum. We work with the full image instead.
+First, in a raw branch frame with two unit-separated anchors, we compute the
+entire packet cokernel by two evaluation ideals. The repository's seven-point
+cluster has exact raw cokernel $\ZZ_7/(7)$, not order three. Its curve moreover
+has potentially good reduction, so these raw numbers cannot be interpreted as
+stable-boundary data.
+
+Second, we prove that the \emph{same four Pryms} used in the one-node round
+already give a surjective stable multiplication map whenever all branch
+reduction multiplicities are at most two, with $2$ invertible. This permits
+zero through four simultaneous disjoint pair collisions, with arbitrary and
+unequal depths. No extra Prym is needed. The proof is a polynomial gcd/evaluation
+argument followed by the explicit stable-lattice identification, not a claim
+that one of the two original whole-pair minors remains a unit. The result is
+local integral control, not a new height or BMY inequality. Standard geometric
+inputs are stated separately from the new algebraic deductions.
+\end{abstract}
+
+\paragraph{Inspected checkpoint.}
+The published branch \nolinkurl{codex/parshin-ramification} was read at
+\nolinkurl{91d9560f27b4e627a7830aa445e5865d12fa3839},
+``Prove Prym determinant design norm and raw packet valuation bound.''
+Its validation reports a successful full \texttt{lake build} with 8811 jobs
+and 35 matching receipts for that iteration \cite{Repo}. Its parent
+\nolinkurl{2c78e965a2e61e0b32ceb0ee3dd87b3b3ea97fe5} supplies the preceding
+single-collision formalization. We inspected the statements and recorded
+validation; we did not rerun Lean or alter the repository. The new results
+below are paper proofs, with executed exact regression checks, not a new Lean
+certification or an assertion of mathematical priority.
+
+\section{What the counterexample changes}
+
+On the labelled hyperelliptic chart write
+\[
+ C:\quad y^2=\prod_{i=1}^8(x-a_i),\qquad
+ \Omega=\frac{(\dd x)^2}{y^2}.
+\]
+The raw bicanonical coordinate module is
+\[
+ V=\bigl(\Pn4\oplus R\mathbf y\bigr)\Omega.
+\]
+Here $\mathbf y$ is the sixth coordinate symbol, represented geometrically
+by $y$. For a two-element subset $\{i,j\}$ put
+$q_{ij}=(x-a_i)(x-a_j)$. Its Prym block has columns
+\[
+ q_{ij}\Omega,\quad xq_{ij}\Omega,\quad x^2q_{ij}\Omega.
+\]
+For a four-element subset $S$, modulo complementation, put
+$f_S=\prod_{i\in S}(x-a_i)$. That block has columns
+\[
+ f_S\Omega,\quad f_{S^c}\Omega,\quad\mathbf y\Omega.
+\]
+These are the multiplication conventions of the previous Prym-pair round
+\cite{Pair,LNR}. The full raw matrix $M_{\rm all}$ has 189 columns.
+
+There are three different quantities:
+\begin{equation}\label{eq:three}
+ \mu_{\rm pair}=\min_{560\ \mathrm{pairs}}v(\det M_{\eta,\xi}),\qquad
+ u_{\rm raw}=v\bigl(I_6(M_{\rm all})\bigr),\qquad
+ u_{\rm st}=v\bigl(\Fitt_0\coker M_{\rm stable}\bigr).
+\end{equation}
+The first two use the raw coefficient lattices; the third requires actual
+stable Hodge and bicanonical lattices. The valid previously proved inequality is
+\begin{equation}\label{eq:valid}
+ u_{\rm raw}\le\mu_{\rm pair}
+       \le\frac18v(\Disc_{\rm br}),\qquad
+ \Disc_{\rm br}=\prod_{i<j}(a_i-a_j)^2.
+\end{equation}
+The first inequality need not be an equality. The full ideal uses \emph{all}
+maximal minors, including those taking one or two columns from a Prym block
+rather than an entire block. Fitting ideals have precisely this determinantal
+presentation \cite{Fitting}.
+
+The verified norm identity
+$\prod_{560}\det M_{\eta,\xi}=\pm\Disc_{\rm br}^{70}$ survives unchanged.
+So does its averaging upper bound. What fails is the identification of the
+whole packet with that restricted family of determinants. In particular,
+the valuated-matroid description belongs to the full column matrix; the
+balanced-bistar supports are a useful selected subfamily, not a replacement
+for its full Pl\"ucker data.
+
+\section{An exact cokernel for the full raw packet}
+
+The counterexample suggests eliminating the enumeration of minors entirely.
+
+\begin{lemma}[Raw image compression]\label{lem:compression}
+For every commutative ring $R$ and branch coordinates $a_i\in R$,
+\begin{equation}\label{eq:compression}
+ \coker M_{\rm all}\simeq
+ \Pn4\Big/\sum_{i<j}q_{ij}\Pn2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every four-partition even column is already in the displayed sum: choose
+$i,j\in S$ and write $f_S=q_{ij}f_{S\setminus\{i,j\}}$, whose other factor
+has degree two. The odd coordinate is generated by the $\mathbf y$ column of
+any four-partition block. Conversely all $q_{ij}\Pn2$ are present in the
+packet. This identifies the actual image, not just its generic rank.
+\end{proof}
+
+\begin{theorem}[Two evaluation ideals]\label{thm:crt}
+Suppose two branch coordinates $a=a_r$, $b=a_s$ have $b-a\in R^\times$.
+Define ideals
+\begin{equation}\label{eq:ideals}
+ J_a=\bigl((a-a_i)(a-a_j):i<j\bigr),\qquad
+ J_b=\bigl((b-a_i)(b-a_j):i<j\bigr).
+\end{equation}
+Then
+\begin{equation}\label{eq:crt}
+ \boxed{\coker M_{\rm all}\simeq R/J_a\oplus R/J_b,
+ \qquad I_6(M_{\rm all})=J_aJ_b.}
+\end{equation}
+For a DVR and distinct generic branch coordinates,
+\[
+ u_{\rm raw}=v(J_a)+v(J_b).
+\]
+\end{theorem}
+\begin{proof}
+The packet contains $q_{rs}\Pn2$. Monic division by $q_{rs}$, followed by
+Chinese remainders, gives
+\[
+ \Pn4/q_{rs}\Pn2\simeq R[x]/(q_{rs})\simeq R^2,
+ \qquad h\longmapsto(h(a),h(b)).
+\]
+For each $q_{ij}$ the two degree-at-most-three elements
+\[
+ \frac{x-b}{a-b}q_{ij},\qquad\frac{x-a}{b-a}q_{ij}
+\]
+lie in $q_{ij}\Pn2$ and have images $(q_{ij}(a),0)$ and $(0,q_{ij}(b))$.
+Thus the image of the entire sum is exactly $J_a\oplus J_b$.
+Equation~\eqref{eq:compression} gives the module isomorphism. The Fitting
+ideal of the direct sum of two cyclic quotients is the product $J_aJ_b$,
+which follows also from its diagonal two-generator presentation. The DVR
+order statement follows by lengths or Smith normal form.
+\end{proof}
+
+\begin{corollary}[Exact raw rank stratification]\label{cor:rawrank}
+Over a field, including algebraic specialization to colliding coordinates,
+\[
+ \rank M_{\rm all}=
+ \begin{cases}
+ 4,&\text{all eight coordinates coincide},\\
+ 5,&\text{the multiplicity partition is }7+1,\\
+ 6,&\text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+If all coordinates are $a$, the even image is $(x-a)^2k[x]_{\le2}$.
+For $7+1$, with values $a,b$, it is $(x-a)k[x]_{\le3}$.
+Both assertions follow directly from the quadratic generators; the odd
+coordinate adds one dimension.
+
+If there are at least three distinct values, choose labels with values
+$a,b,c$. The three quadratics $(x-a)(x-b)$, $(x-a)(x-c)$,
+$(x-b)(x-c)$ span $k[x]_{\le2}$: their determinant is, up to sign,
+$(a-b)(a-c)(b-c)$. Their shifted multiples then span $k[x]_{\le4}$.
+If there are exactly two values, each occurring at least twice, use
+$(x-a)^2,(x-a)(x-b),(x-b)^2$ instead. Their determinant is, up to sign,
+$(a-b)^3$. This covers all remaining cases.
+\end{proof}
+
+\begin{corollary}[A sharper bound on a unit-separated raw chart]\label{cor:42}
+For a DVR, distinct generic coordinates and at least one unit branch
+difference,
+\begin{equation}\label{eq:42}
+ \boxed{42u_{\rm raw}\le v(\Disc_{\rm br}).}
+\end{equation}
+The coefficient is attained by the repository's seven-point cluster.
+This is a \emph{raw-frame} statement only.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:rawrank}, a nonzero raw defect requires a $7+1$
+residue partition. Choose $a$ in the seven-point cluster and $b$ the singleton.
+Theorem~\ref{thm:crt} gives $J_b=R$ and
+\[
+ J_a=(a-a_i:\ i\ne r\text{ lies in the seven-point cluster}).
+\]
+Let its order be $m$. All 21 differences inside that cluster have order
+at least $m$, by the ultrametric inequality. Hence the squared-difference
+discriminant has order at least $42m$. In every other residue pattern,
+$u_{\rm raw}=0$. The next calculation proves attainment.
+\end{proof}
+
+\subsection{The formal counterexample, now computed exactly}
+At $p=7$ take
+\begin{equation}\label{eq:counter}
+ (a_1,\ldots,a_8)=(0,7,14,21,28,35,42,1).
+\end{equation}
+Every selected balanced bistar uses at least three cluster edges, since its
+degree at the singleton is at most four. A selected cost of three is attained.
+The mixed determinant $-42$ proved in Lean gives $u_{\rm raw}\le1$ \cite{Repo}.
+
+Theorem~\ref{thm:crt} supplies the exact missing lower bound. Choose anchors
+$0$ and $1$. Then $J_0=(7)$ and $J_1=R$, so
+\begin{equation}\label{eq:counterexact}
+ \boxed{\coker M_{\rm all}\simeq\ZZ_7/(7),\qquad
+ u_{\rm raw}=1<3=\mu_{\rm pair},\qquad v_7(\Disc_{\rm br})=42.}
+\end{equation}
+The integral matrix over $\ZZ$ has Smith diagonal $(1,1,1,1,1,7)$;
+this independent exact check agrees with the module proof.
+
+\subsection{The same curve has potentially good reduction}
+The example must not be mistaken for a stable-boundary obstruction. Over
+$K'=\QQ_7(\sqrt7)$ set $x=7z$, $y=7^{7/2}w$. Its equation becomes
+\[
+ w^2=(7z-1)\prod_{k=0}^6(z-k).
+\]
+The associated degree-eight binary form is
+\[
+ (7Z-W)\prod_{k=0}^6(Z-kW).
+\]
+Modulo seven this is
+\[
+ ZW^7-Z^7W.
+\]
+Its affine form $z-z^7$ has derivative one, and its root at infinity is
+simple: in the $Z=1$ chart the linear coefficient in $W$ is $-1$.
+Thus all eight branch points are distinct on the special projective line.
+The finite flat double cover is a smooth proper genus-three model over the
+integers of $K'$, since two is invertible. Therefore
+\begin{equation}\label{eq:good}
+ \delta_{0,\mathrm{stable}}=\delta_{1,\mathrm{stable}}=0.
+\end{equation}
+After an unramified extension one can also choose a coordinate with infinity
+outside the branch divisor and apply the previous smooth integral packet
+result. Its stable packet has zero cokernel. The raw order one in
+\eqref{eq:counterexact} is not that stable order. This calculation is a new
+paper-level normalization check, not part of the repository counterexample.
+
+\section{The existing four Pryms already handle all disjoint collisions}
+
+Retain \emph{exactly} the four classes from the single-collision round:
+\begin{equation}\label{eq:packet}
+ I_1=\{1,2\},\quad J_1=\{1,3,4,5\},\quad
+ I_2=\{3,6\},\quad J_2=\{2,3,4,5\}.
+\end{equation}
+Put
+\[
+ q_1=q_{12},\quad q_2=q_{36},\quad
+ F_i=f_{J_i},\quad G_i=f_{J_i^c}.
+\]
+Their 12-column multiplication matrix $M_4$ has even image
+\begin{equation}\label{eq:smallimage}
+ L_4=q_1\Pn2+q_2\Pn2+RF_1+RG_1+RF_2+RG_2
+\end{equation}
+and contains the odd coordinate $R\mathbf y$.
+
+\begin{theorem}[Uniform polynomial surjectivity]\label{thm:field}
+Let $k$ be a field and $a_1,\ldots,a_8\in k$. If no value occurs more than
+twice, then $M_4:k^{12}\to k^6$ is surjective.
+\end{theorem}
+\begin{proof}
+The odd coordinate is present, so it suffices to show
+$L_4=k[x]_{\le4}$. Separate the following exhaustive cases by
+$d=\deg\gcd(q_1,q_2)$.
+
+\emph{Case $d=0$.} The map
+$k[x]_{\le2}^{\oplus2}\to k[x]_{\le4}$ given by $(A,B)\mapsto q_1A+q_2B$
+has one-dimensional kernel: coprimality implies
+$(A,B)=c(q_2,-q_1)$. Its rank is $6-1=5$.
+
+\emph{Case $d=1$.} Write $\gcd(q_1,q_2)=x-r$. The two residual linear
+factors are independent, so
+\[
+ q_1k[x]_{\le2}+q_2k[x]_{\le2}=(x-r)k[x]_{\le3}.
+\]
+There are exactly two labels taking the value $r$, one from $\{1,2\}$ and
+one from $\{3,6\}$. In each possible case a displayed quartic does not
+vanish at $r$:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+Coincident labels & $\{1,3\}$ & $\{1,6\}$ & $\{2,3\}$ & $\{2,6\}$\\
+Quartic nonzero at $r$ & $G_1$ & $F_2$ & $G_2$ & $F_1$\\\bottomrule
+\end{tabular}
+\end{center}
+No additional label can have that value. Evaluation at $r$ shows that this
+quartic supplies the missing one-dimensional quotient.
+
+\emph{Case $d=2$.} The monic quadratics coincide. Their roots cannot form
+one double root, since that would place four labels at the same value.
+There are two distinct common roots. Either the coincident pairs are
+$\{1,3\},\{2,6\}$, or they are $\{1,6\},\{2,3\}$.
+In the first case, $F_1,G_1$ have complementary nonzero evaluations at the
+two roots; in the second case, $F_2,G_2$ do. They span the quotient
+$k[x]_{\le4}/q_1k[x]_{\le2}\simeq k^2$.
+In all three cases the even image is all of $k[x]_{\le4}$.
+\end{proof}
+
+\begin{corollary}[Integral matrix statement]\label{cor:nakayama}
+Let $R$ be a local ring. If the reductions of the eight coordinates have
+multiplicity at most two, then $M_4:R^{12}\to R^6$ is surjective and
+$I_6(M_4)=R$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:field} proves surjectivity modulo the maximal ideal.
+The finite cokernel vanishes by Nakayama. Equivalently some maximal minor
+is a unit in $R$. This proof is independent of the depths of the collisions.
+\end{proof}
+
+\subsection{The two-collision test proposed in the previous round}
+Let $t_1=a_2-a_3$ and $t_2=a_4-a_6$ have positive valuations, with every
+other difference a unit. The two original whole-pair determinants have
+orders $v(t_1)$ and $v(t_2)$, respectively. Neither is a unit.
+
+Nevertheless the existing packet contains the six columns
+\[
+ q_1\Omega,\quad xq_1\Omega,\quad x^2q_1\Omega,\quad
+ q_2\Omega,\quad G_2\Omega,\quad y\Omega.
+\]
+Their determinant is the universal polynomial
+\begin{equation}\label{eq:mixed}
+ \boxed{D_{\rm mix}=(a_1-a_3)(a_1-a_6)
+                    (a_2-a_6)(a_2-a_7)(a_2-a_8).}
+\end{equation}
+All five factors are units in this two-collision regime.
+To verify \eqref{eq:mixed}, divide modulo $q_1$ and evaluate at $a_1,a_2$:
+$G_2(a_1)=0$ and
+$G_2(a_2)=(a_2-a_1)\prod_{j=6}^8(a_2-a_j)$.
+The evaluation determinant is $q_2(a_1)G_2(a_2)$, and division by
+$a_2-a_1$ gives the formula. It is a universal polynomial identity, hence
+holds without imposing that localization.
+
+This minor uses three columns of $I_1$, one of $I_2$, and two of $J_2$.
+No new Prym is introduced. The counterexample's lesson is therefore
+constructive: inspect mixed columns before enlarging the auxiliary package.
+
+\section{The stable-lattice realization on the ordinary nodal chart}
+
+We now state precisely the geometric scope of Corollary~\ref{cor:nakayama}.
+Let $R$ be a complete DVR with perfect residue field of characteristic other
+than two. Assume $a_i\in R$ are pairwise distinct in its fraction field, and
+no residue value occurs more than twice. An unramified extension may be used
+to split node branches. Let $\mathcal C$ be the degree-two cover of
+$\PP^1_R$ defined by the monic degree-eight branch polynomial.
+
+\begin{theorem}[Same four Pryms, simultaneous nodal control]\label{thm:stable}
+In the situation above, the stable Prym Hodge lattices for the four classes
+\eqref{eq:packet}, with the preceding multiplication normalization, give a
+surjective map
+\begin{equation}\label{eq:stablesurj}
+ \boxed{
+ \bigoplus_{S\in\{I_1,J_1,I_2,J_2\}}\Sym^2\mathbb E^{\rm st}_S
+ \twoheadrightarrow H^0(\mathcal C,\omega_{\mathcal C/R}^{\otimes2}).}
+\end{equation}
+Its cokernel is zero and its zeroth Fitting ideal is $R$.
+There may be zero, one, two, three or four disjoint colliding pairs, of
+arbitrary unequal positive depths $m_1,\ldots,m_r$. The source has
+\begin{equation}\label{eq:thickness}
+ \delta_0=2\sum_{i=1}^r m_i,\qquad \delta_1=0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We establish the lattice interpretation before applying the polynomial result.
+
+\emph{The source model.} At a colliding pair, the other branch factors are
+units. Etale-locally take their square root and write
+$y'^2=(x-a)(x-b)$. With $c=(a+b)/2$, the coordinates
+$U=y'+x-c$, $V=y'-x+c$ satisfy
+\[
+ UV=-(a-b)^2/4.
+\]
+Thus each double residue root gives an ordinary node of thickness
+$2v(a-b)$. Distinct pairs lie in disjoint residue neighborhoods. There are
+no other singularities, including at infinity. The finite flat cover is
+proper, flat and Gorenstein. Its generic fiber is smooth of genus three.
+For $r\le3$ the special fiber is irreducible, with normalization genus
+$3-r$. For $r=4$ it has two rational components meeting transversely at
+four points. These are stable curves and every node is nonseparating.
+This proves \eqref{eq:thickness}.
+
+Double-cover adjunction and the projection formula give
+\[
+ \omega_{\mathcal C/R}=\pi^*\OO(2),\qquad
+ \pi_*\omega_{\mathcal C/R}^{\otimes2}=\OO(4)\oplus\OO.
+\]
+Consequently $1,x,x^2,x^3,x^4,y$ times $\Omega$ are the actual relative
+bicanonical basis, including at all the stated special fibers.
+
+\emph{The Prym lattices.} For an even subset $S$, let $D_S$ be the double
+cover $z_S^2=f_S$. If $|S|=2d$, double-cover adjunction gives
+\[
+ \pi_*\omega_{D_S/R}=\OO(d-2)\oplus\OO(-2).
+\]
+For $d\ge2$ its Hodge basis is
+$\dd x/z_S,x\dd x/z_S,\ldots,x^{d-2}\dd x/z_S$.
+This formula holds for several disjoint double residue roots as well:
+all the fibers are reduced and nodal. If a factor has a reducible genus-one
+fiber, mark a smooth point at infinity and use its semistable Jacobian;
+rational bridge contractions do not change $H^0(\omega)$.
+
+The standard hyperelliptic Prym decomposition identifies the generic Prym
+with $J(D_S)\times J(D_{S^c})$ up to a power-of-two isogeny, through the
+actual pullback--norm maps \cite{LNR}. The semistable Picard/Neron
+identification equates $H^0(\omega)$ on these factor models with their
+Jacobian invariant-differential lattices. Normal node singularities
+$UV=\pi^n u$ have rational singularities; resolving them does not change
+these lattices. Model independence and pullback--trace compatibility can
+also be taken from Cais \cite[Theorem 5.11]{Cais} and \cite{CaisNeron}.
+
+For clarity, a power-of-two isogeny causes no hidden valuation here. It
+has a quasi-inverse whose two compositions are multiplication by a power
+of two. Both morphisms extend to Neron models. On invariant differentials
+those compositions are units, so the two integral lattices are isomorphic.
+The same argument handles the anti-invariant projection $(1-\iota)/2$.
+Thus the factor differentials give the actual stable Prym bases up to
+$\mathrm{GL}_2(R)$ and harmless power-of-two unit normalizations.
+
+\emph{The multiplication map.} In those bases the two-point block is
+$q_{ij},xq_{ij},x^2q_{ij}$ times $\Omega$, and the four-point block is
+$f_S,f_{S^c},y$ times $\Omega$, exactly as on the generic fiber. These
+products are integral in the bicanonical basis just identified. Hence the
+stable map is $M_4$ up to invertible integral frame changes. Corollary
+\ref{cor:nakayama} now proves \eqref{eq:stablesurj}. No stable surjectivity
+or final lattice-index bound was assumed.
+\end{proof}
+
+\begin{remark}[What is and is not covered]
+This is the ordinary nodal double-cover chart with a smooth quotient
+$\PP^1_R$ and no branch residue cluster of size three or larger. It includes
+four simultaneous disjoint pair collisions; it does not include all stable
+hyperelliptic curves. Larger or nested clusters, separating degenerations,
+changes of quotient model, characteristic two and nonhyperelliptic stable
+strata require their own comparisons. No extension of the joint smooth
+Prym map as an etale map at the boundary is asserted.
+\end{remark}
+
+\section{Consequences for the proposed quotient metric}
+
+The counterexample does not destroy the full quotient-lattice construction.
+It says that choosing one of 560 pairs is not its exact optimization rule.
+For an actual surjective local map with fixed source metrics, the
+archimedean determinant involves all six-column minors through
+Cauchy--Binet; at a DVR the image lattice involves the ideal of all maximal
+minors. Selecting fewer minors supplies a bound, not necessarily the exact
+metric or lattice.
+
+Theorem~\ref{thm:stable} has a specific consequence: the finite integral
+surjectivity defect of the existing four-Prym packet vanishes on the stated
+multi-nodal chart. This remains a statement about generators of the stable
+bicanonical lattice, not about their archimedean sizes, heights, a globally
+descended metric, or positivity. No new coefficient in an arithmetic BMY
+inequality follows in this round.
+
+The concrete correction to the previous roadmap is useful. The proposed
+next example $a_2\to a_3$, $a_4\to a_6$ does \emph{not} force us to add
+another Prym merely because both whole-pair minors vanish. The mixed minor
+\eqref{eq:mixed} already repairs it, and the gcd proof handles all disjoint
+pair collisions at once. The next geometric case not covered by this
+argument is a genuine three-point branch cluster, where the present
+finite double-cover model is not nodal and stable normalization becomes
+substantive. That is a better next test than more pair-collision samples.
+
+\section{Verification and a narrow formalization handoff}
+
+The accompanying script \nolinkurl{verify_prym_mixed_packet.py} was executed
+with Python 3.13.5 and SymPy 1.14.0. All 26 algebraic/combinatorial check
+groups passed. Additional exact checks comprise 2292 finite-field packet
+rank tests (all 764 partial matchings at three odd primes), 48 unequal-depth
+double-collision valuation tests, 36 full-packet Smith/CRT comparisons and
+22 residue-multiplicity-partition tests. The counterexample's entire
+$6\times189$ integer Smith form, the universal mixed determinant and the
+potentially-good rescaling identities were checked directly.
+
+Finite tests supplement the universal proofs; they do not prove the
+geometric realization or certify an Arakelov bound. In particular the
+script does not construct Prym schemes, Neron models or their metrics.
+
+A focused Lean continuation is:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}Y@{}}\toprule
+Component & New proved content / stated realization boundary\\\midrule
+Full raw image & Eliminate four-partition even columns and the independent
+odd coordinate; retain all mixed minors.\\
+CRT cokernel & Monic remainder, two evaluation ideals, explicit isolated
+coordinate lifts and the direct-sum quotient.\\
+Counterexample & Derive the exact local ideal $(7)$; do not confuse its raw
+order with a stable boundary order.\\
+Fixed four packet & Prove the three gcd cases for the reduced quadratics;
+then apply Nakayama. No rank-six hypothesis in the theorem.\\
+Stable interpretation & Realize the nodal double covers, adjunction bases,
+and prime-to-two pullback--norm lattice transport before applying the
+matrix theorem.\\
+Good-reduction check & Verify the rescaled binary branch divisor is squarefree
+on both affine charts; its smooth-cover interpretation is explicit.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The firm endpoint is the same-four-Prym theorem on the ordinary multi-nodal
+chart. The $1/42$ raw inequality is a separate local algebra corollary, not
+an optimized stable-discriminant estimate. The paper has not been independently
+reviewed or Lean-certified in this iteration; the cited standard inputs
+remain external under the project's existing convention.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, commit
+\nolinkurl{91d9560f27b4e627a7830aa445e5865d12fa3839}, inspected 6 October 2026.
+\emph{Prym determinant design: raw branch frames},
+\nolinkurl{docs/Parshin/PRYM_DETERMINANT_DESIGN.md};
+\nolinkurl{RequestProject/Parshin/PrymDesign/Counterexample.lean},
+\nolinkurl{Fitting.lean}, and
+\nolinkurl{docs/Parshin/prym-design-validation.json}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/91d9560f27b4e627a7830aa445e5865d12fa3839}.
+\bibitem{Pair}
+Same repository, \emph{Two-Prym infinitesimal detection} and
+\emph{Stable Prym-pair cokernel and single-collision repair},
+\nolinkurl{docs/Parshin/PRYM_PAIR_DETECTION.md} and
+\nolinkurl{docs/Parshin/PRYM_PAIR_BOUNDARY.md}.
+The supplied preceding manuscripts retain their stated realization inputs.
+\bibitem{LNR}
+M. Lahoz, J. C. Naranjo and A. Rojas,
+\emph{Geometry of Prym semicanonical pencils and an application to cubic
+threefolds}, Mathematische Nachrichten \textbf{296} (2023), 2918--2941.
+Hyperelliptic Prym descriptions and polarization conventions.
+\url{https://arxiv.org/abs/2106.08683}.
+\bibitem{Cais}
+B. Cais, \emph{Canonical integral structures on the de Rham cohomology of
+curves}, Annales de l'Institut Fourier \textbf{59} (2009), 2255--2300,
+Theorem 5.11 and the admissible-model discussion.
+\url{https://arxiv.org/abs/0806.2688}.
+\bibitem{CaisNeron}
+B. Cais, \emph{Canonical extensions of Neron models of Jacobians},
+Algebra \& Number Theory \textbf{4} (2010), 111--150.
+\url{https://arxiv.org/abs/0909.1849}.
+\bibitem{Fitting}
+The Stacks Project, Section 15.8, \emph{Fitting ideals}, Tag \texttt{07Z6}.
+\url{https://stacks.math.columbia.edu/tag/07Z6}.
+\end{thebibliography}
+\end{document}

@@ -109,3 +109,7 @@ universal attempt remains outside the checkout.
 The graph energy, quotient norm and complete-minor framework is documented
 in [DETERMINANT_ENVELOPE.md](DETERMINANT_ENVELOPE.md), with public entry
 `RequestProject.Parshin.Envelope` and a separate complete theorem audit.
+
+The full raw cokernel, sharp unit-separated raw bound, and simultaneous
+four-Prym packet theorem are documented in
+[PRYM_MIXED_PACKET.md](PRYM_MIXED_PACKET.md).
