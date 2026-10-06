@@ -1,0 +1,758 @@
+% !TeX program = pdflatex
+% Standalone manuscript. Compile twice; no external bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,longtable,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Absorbing the tangential height through elliptic quotients},pdfauthor={Arithmetic cohomology project},pdfsubject={A simultaneous character-sensitive skeleton estimate and an all-points two-parameter bound}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Elliptic-quotient absorption}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\DF}{\Delta_{\mathrm{fin}}}\newcommand{\hF}{h_F}
+\newcommand{\Hyp}{\mathcal H_{\mathrm{hyp}}}\newcommand{\PhiA}{\Phi_\infty}
+\newcommand{\EE}{\mathcal E}\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\den}{\operatorname{den}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\length}{\operatorname{length}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Disc}{\operatorname{Disc}}\newcommand{\dd}{\,\mathrm d}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Absorbing the tangential height\newline through elliptic quotients}\\[5pt]
+\large A simultaneous character-sensitive skeleton budget\\
+and an all-points bound for the same two-parameter family}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We continue the two-parameter family
+\[
+ C_{s,a}:\quad (XZ-Y^2)^2-s^2(X^4+aX^2Z^2+Z^4)=0.
+\]
+The preceding round obtained a uniform bound with an additional tangential
+height term. We now use the three actual degree-two genus-one quotients of
+this family. For a genus-three curve with these Klein-four quotients, a
+character-sensitive energy calculation on compatible skeleta proves
+\[
+ \sum_{i=0}^2\Delta_{E_i}\le2\Delta_0(C).
+\]
+This is a simultaneous estimate: summing three independent degree-two bounds
+would lose a factor three. Its proof applies at every finite prime.
+The polarized degree-eight isogeny to the product of the elliptic quotients,
+compactness of their complex moduli, and numerical Noether then yield
+\[
+ \boxed{e(C_{s,a})\le\Delta_0(C_{s,a})-\Delta_1(C_{s,a})+C}
+\]
+for every rational pair in the same band
+\(0<|s|\le1/4,\ |a|\le1\). No bound on the tangential rational height, sieve,
+or progression is imposed. Independently, for \(a=m/n\) primitive,
+\[
+ \EE(a)=\log|n(m^2-4n^2)|\le\Delta_0(C_{s,a})+8\log2
+\]
+for every smooth member with \(a\ne\pm2\), even without the real-band restriction.
+The proof is an application of standard quotient, isogeny and skeletal
+geometry with new explicit deductions for this iteration. It is not a
+uniform theorem in the other hyperelliptic tangent directions, a conductor
+inequality, a sharp-slope claim, or a new Lean certification.
+\end{abstract}
+
+\paragraph{Inspected checkpoint.}
+The branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{9031312999aa87eee994eb001783968d5f5809b9},
+``Formalize hyperelliptic tangential bounds and mixed valuations.''
+Its recorded full \texttt{lake build} passed with \(8752\) jobs and \(87\)
+matching audited declarations \cite{Repo}. We inspected the scope report,
+\nolinkurl{Tangential/Results.lean}, and the earlier
+\nolinkurl{Skeleton.lean}. We did not rerun that build or modify the repository.
+The established convention is retained: named standard geometric inputs are
+explicit, while the subsequent deductions are the intended formalization
+endpoint. The present paper proof has not been independently reviewed.
+
+\section{The exact step being taken}
+
+Write \(s=u/v\) and \(a=m/n\), with each pair primitive, \(u\ne0\),
+\(v,n>0\). In the previous real band
+\begin{equation}\label{eq:band}
+ \mathscr B=\{(s,a)\in\QQ^2:0<|s|\le1/4,\ |a|\le1\},
+\end{equation}
+the preceding theorem retained the cost
+\begin{equation}\label{eq:oldcost}
+ \EE(a)=\log|n(m^2-4n^2)|=3\log n+\log(4-a^2).
+\end{equation}
+It proved a bound of the form
+\(e\le\DF/2+C_{\rm tang}h(a)+C\), where \(h(a)=\log n\), but did not
+absorb \(h(a)\). This iteration does not add another arbitrary error estimate.
+It identifies \(\EE(a)\), up to a uniformly bounded factor at two, with the
+stable discriminant of an actual elliptic quotient. Then it controls all
+three quotient discriminants \emph{together}.
+
+\subsection{Conventions}
+For a curve defined over \(\QQ\), take a common number field \(K\) of
+semistable reduction and divide all arithmetic degrees by \([K:\QQ]\).
+The invariants \(\Delta_0,\Delta_1\) count full geometric node thicknesses of
+nonseparating and separating nodes, respectively; \(\DF=\Delta_0+\Delta_1\).
+The height \(\hF(C)\) is the stable Faltings height of \(\Jac(C)\), with
+Hodge inner product \((i/2)\int\omega\wedge\bar\eta\).
+Numerical arithmetic Noether has the same normalization as before:
+\begin{equation}\label{eq:noether}
+ 12\hF(C)=e(C)+\DF(C)+\delta_F(C)-12\log(2\pi).
+\end{equation}
+This is \cite[Lemma 2.4.7]{Jav}. A change between standard dimension-dependent
+height normalizations would affect only a fixed additive constant, not any
+coefficient proved below.
+
+For an elliptic curve \(E\), denote by \(\Delta_E\) its normalized
+\emph{stable} finite discriminant. At a place with normalized valuation \(v\),
+its local length is
+\begin{equation}\label{eq:tate}
+ \ell_E=\max\{0,-v(j(E))\}.
+\end{equation}
+Indeed integral \(j\) is potentially good reduction; a pole is potentially
+split multiplicative, and the Tate circle has length \(-v(j)\).
+This uses stable reduction, not the minimal discriminant of a possibly
+additive Weierstrass equation over the original field. The criterion and
+Tate uniformization hold in residue characteristic two as well
+\cite[Chapter V]{SilvermanAdvanced}. For \(E/\QQ\), normalization therefore gives
+\begin{equation}\label{eq:den}
+ \Delta_E=\log\den(j(E)),
+\end{equation}
+where the denominator of a rational number is positive and in lowest terms.
+
+\begin{theorem}[All points of the previous two-parameter band]\label{thm:main}
+There is a finite constant \(C\), independent of both rational parameters,
+such that every \((s,a)\in\mathscr B\) satisfies
+\begin{equation}\label{eq:main}
+ \boxed{e(C_{s,a})\le\Delta_0(C_{s,a})-\Delta_1(C_{s,a})+C
+                      \le\DF(C_{s,a})+C.}
+\end{equation}
+There is also a finite constant \(C'\), uniform on the same band, such that
+\begin{equation}\label{eq:contactmain}
+ \boxed{\Hyp(C_{s,a})+\log|s|^{-1}+3\Delta_1(C_{s,a})
+                       \le\tfrac12\Delta_0(C_{s,a})+C'.}
+\end{equation}
+No bound on \(h(a)\), no common-value gcd restriction, and no exceptional
+prime exclusion is imposed.
+\end{theorem}
+
+\begin{theorem}[Explicit absorption of the former tangential cost]\label{thm:cost}
+For every smooth member of the same family with rational \(s\ne0\),
+\(a=m/n\ne\pm2\), \((m,n)=1\), \(n>0\), one has
+\begin{equation}\label{eq:costmain}
+ \boxed{\EE(a)\le\Delta_0(C_{s,a})+8\log2.}
+\end{equation}
+On \(\mathscr B\) this gives
+\begin{equation}\label{eq:heightabsorb}
+ h(a)\le\tfrac13\Delta_0(C_{s,a})+\tfrac{8\log2-\log3}{3}.
+\end{equation}
+The first assertion does not require an archimedean restriction on \(s\) or \(a\).
+\end{theorem}
+
+\begin{scope}
+The coefficient one in \eqref{eq:main} is not asserted sharp. The old
+fixed-tangent sequence with coefficient \(1/2\) remains valid, so the optimal
+coefficient for the present band lies between \(1/2\) and \(1\).
+This is not a numerical improvement of the global fixed-\(a=0\)
+coefficient \(7/9\) under identical hypotheses: the parameter range and
+quantifiers differ. The gain is elimination of the unbounded tangential
+height error for \emph{all} rational points in a genuinely two-parameter band.
+The family has special elliptic-quotient symmetry; none of the five general
+hyperelliptic tangent directions is silently assumed to preserve it.
+\end{scope}
+
+\section{Three actual elliptic quotients}
+
+Set
+\begin{equation}\label{eq:LM}
+ L=1-(a+2)s^2,\qquad R=1-(a-2)s^2,\qquad M=-1-(6-a)s^2.
+\end{equation}
+The rational coordinate change
+\(X=x+y,\ Z=x-y,\ Y=z\) turns the curve into the Ciani quartic
+\begin{equation}\label{eq:ciani}
+ L(x^4+y^4)+z^4+2Mx^2y^2-2x^2z^2+2y^2z^2=0.
+\end{equation}
+Its three sign involutions, modulo simultaneous projective sign, form
+\(G\simeq(\ZZ/2\ZZ)^2\). Their full quotient is the conic in the squares
+\((x^2:y^2:z^2)\). Its matrix has determinant \(16s^4(a-2)\), nonzero for a
+smooth member of this family. Hence \(C/G\) has geometric genus zero.
+
+Smoothness on \(\mathscr B\) follows from the previously proved discriminant
+formula
+\[
+ \Disc(C_{s,a})=2^{28}s^{28}(a^2-4)^4L^2R^2,
+\]
+whose factors are nonzero in the band. Equivalently, the earlier weighted
+model is smooth even at the limiting hyperelliptic parameter \(s=0\).
+All smooth plane quartics here have genus three and are nonhyperelliptic.
+
+Let \(D_i=C/\langle\sigma_i\rangle\) for the three nonidentity elements of
+\(G\), and let \(E_i=\Jac(D_i)\). We use Jacobians so that no rational point
+on the quotient curve is needed. The following equations give the quotient
+curves, or their birational double-cover models.
+
+\subsection{Equations and invariant formulas}
+For the sign change of the original \(Y\), the invariant variable
+\(w=(XZ-Y^2)/s\) gives
+\begin{equation}\label{eq:E0}
+ D_0:\quad w^2=X^4+aX^2Z^2+Z^4.
+\end{equation}
+For the sign change of \(x\), direct square completion gives
+\begin{equation}\label{eq:square}
+ (Lx^2+My^2-z^2)^2
+  =s^2\bigl(16R y^4+16y^2z^2+(a+2)z^4\bigr)
+\end{equation}
+on \eqref{eq:ciani}. Thus
+\begin{equation}\label{eq:E12}
+ D_1:\ w^2=16R y^4+16y^2z^2+(a+2)z^4,\qquad
+ D_2:\ w^2=16R x^4-16x^2z^2+(a+2)z^4.
+\end{equation}
+The second equation is obtained by completing the square in \(y\).
+The two curves become isomorphic over \(\QQ(i)\) by \(z\mapsto iz\).
+The quotients are genuinely of genus one: their binary quartics have four
+distinct geometric branch points. This can be checked directly using
+\(a^2\ne4\), \(L R\ne0\), and
+\begin{equation}\label{eq:branchfactor}
+ 16^2-4(16R)(a+2)=-64(a-2)L.
+\end{equation}
+
+For a nonsingular even quartic \(w^2=A t^4+B t^2+C\), the usual
+binary-quartic/Jacobian calculation gives
+\[
+ j=\frac{16(B^2+12AC)^3}{AC(B^2-4AC)^2}.
+\]
+Here is a direct geometric calibration. After adjoining \(\rho\) with
+\(\rho^2=C\), put \(\xi=2\rho(w+\rho)/t^2\). The quartic equation gives
+\(t^2(\xi^2-4AC)=4C(\xi+B)\). Thus
+\[
+ x_E=\xi+B,\qquad y_E=t(\xi^2-4AC)/(2\rho)
+\]
+are birational coordinates on
+\(y_E^2=x_E(x_E^2-2Bx_E+B^2-4AC)\).
+Its invariants are \(c_4=16(B^2+12AC)\) and
+\(\Delta=256AC(B^2-4AC)^2\). This geometric identification suffices for
+\(j\), regardless of an original-field twist of the Jacobian.
+Applying this standard calculation to the actual quotients gives
+\begin{align}
+ j_0&=16\frac{(a^2+12)^3}{(a^2-4)^2},\label{eq:j0}\\
+ j_1=j_2&=64\frac{\bigl(10+3a-3(a^2-4)s^2\bigr)^3}
+ {(a+2)(a-2)^2R L^2}.\label{eq:j1}
+\end{align}
+The square completions, invariant substitutions, and factors in these formulas
+are exact polynomial or rational identities checked in the companion script.
+The quotient and Jacobian interpretations are the geometric input, not
+conclusions of a finite numerical test.
+
+\subsection{The bounded-degree splitting}
+\begin{proposition}\label{prop:isogeny}
+Let \(C\) be a genus-three curve with a Klein-four action whose three
+intermediate quotients have genus one and whose full quotient has genus zero.
+There is a polarized degree-eight isogeny
+\[
+ \psi:E_0\times E_1\times E_2\longrightarrow\Jac(C).
+\]
+Its adjoint \(\psi^\dagger\) also has degree eight, and
+\(\psi^\dagger\psi=[2]\).
+\end{proposition}
+\begin{proof}
+Let \(\pi_i:C\to D_i\) be the degree-two quotient. Define
+\(\psi=\sum_i\pi_i^*\) on degree-zero Picard varieties. Its adjoint under the
+canonical principal polarizations is the product of the norm maps
+\(\pi_{i,*}\). On the diagonal,
+\(\pi_{i,*}\pi_i^*=[2]\).
+
+For \(i\ne j\), the involution \(\sigma_i\) descends to a nontrivial
+involution of \(D_j\) with genus-zero quotient. After a geometric choice of
+origin, this is a translation followed by inversion; its induced action on
+\(\Jac(D_j)\) is \([-1]\). Hence
+\(\sigma_i^*\pi_j^*=-\pi_j^*\), whereas
+\(\pi_{i,*}\sigma_i^*=\pi_{i,*}\). It follows that
+\(2\pi_{i,*}\pi_j^*=0\). A homomorphism from a connected abelian variety
+with finite image is zero, so the cross terms vanish.
+Therefore \(\psi^\dagger\psi=[2]\) on the product.
+This proves that \(\psi\) is an isogeny; its adjoint has the same degree,
+so \((\deg\psi)^2=\deg[2]=2^6\), giving degree eight.
+The argument is also the usual completely decomposed Richelot construction
+for Ciani/Howe curves; compare \cite[Theorem 6.2]{Katsura}.
+\end{proof}
+
+The isogeny degree is fixed, not a function of either rational parameter.
+The stable Faltings isogeny inequality and product additivity give
+\begin{equation}\label{eq:isogheight}
+ \left|\hF(C)-\sum_i\hF(E_i)\right|\le\tfrac12\log8.
+\end{equation}
+This is Faltings' isogeny formula, as recorded for example in
+\cite[Section 7.3.1, equation (7.11)]{vKK}; see also \cite{Raynaud}.
+For the needed upper bound one may instead apply \(\psi^*\) to the integral
+Hodge lattices: its finite cokernel is nonnegative, while its determinant
+norm has factor \(\sqrt8\). Applying the adjoint gives the reverse bound.
+Thus \eqref{eq:isogheight} does not assume a height--discriminant inequality.
+
+\section{One simultaneous skeletal budget, not three independent bounds}
+
+This section supplies the quantitative gain that keeps the final coefficient
+small. We write \(\delta_0(C)\) for the local nonseparating length before the
+normalized global sum.
+
+\begin{lemma}[Energy of a pulled-back circle flow]\label{lem:energy}
+Let \(f:\Gamma\to\Gamma'\) be a finite harmonic morphism of finite metric
+graphs of degree \(d\). Suppose \(\Gamma'\) has a unique cycle of length
+\(\ell\), with arbitrary trees attached. Give that cycle a unit oriented
+harmonic flow and extend it by zero to the trees. Its pullback has signed
+edge coefficients \(b(e)\) and satisfies
+\begin{equation}\label{eq:energy}
+ \sum_{e\in E(\Gamma)}\length(e)b(e)^2=d\ell.
+\end{equation}
+It is zero on every bridge of \(\Gamma\).
+\end{lemma}
+\begin{proof}
+Refine the graphs until each source edge maps to one target edge with a
+constant positive integral expansion factor \(m_e\). On an edge mapping to
+the target cycle, \(b(e)=\pm m_e\), and
+\(\length(f(e))=m_e\length(e)\).
+For one target cycle edge \(e'\), the total source energy above it is
+\[
+ \sum_{e\mapsto e'}\length(e)m_e^2
+       =\length(e')\sum_{e\mapsto e'}m_e=d\length(e').
+\]
+Other target edges contribute zero. Summing proves \eqref{eq:energy}.
+Harmonicity of the morphism implies zero divergence for the pullback.
+Summing that divergence on either side of a bridge leaves only the bridge
+coefficient, so it is zero. This is the same cut argument already present as
+\texttt{bridge\_flow\_zero} in the repository.
+\end{proof}
+
+\begin{lemma}[Exclusion of simultaneous slope-two contributions]\label{lem:exclude}
+Let \(C\), \(G\), and \(\pi_i\) be as in Proposition~\ref{prop:isogeny},
+over a complete algebraically closed nonarchimedean field of characteristic
+zero. On compatible, \(G\)-invariant skeleta, let \(b_i\) be the pullback of
+the unit cycle flow of \(D_i\) when it has multiplicative reduction, and
+zero when it has good reduction. Then on every source edge,
+\begin{equation}\label{eq:edgebudget}
+ \sum_{i=0}^2 b_i(e)^2\le4.
+\end{equation}
+There is no residue-characteristic restriction.
+\end{lemma}
+\begin{proof}
+We first justify the graph setting. The forward skeletal theorem of
+Amini--Baker--Brugall\'e--Rabinoff \cite[Theorem A, Corollaries 4.18 and
+4.28]{ABBR} supplies compatible skeleta for finite morphisms. Apply it to
+the finite diagram \(C\to D_i\to C/G\), enlarging a common skeleton on
+the genus-zero quotient to work for these finitely many maps. Its inverse
+images give the desired common source skeleton. The enlargement property
+in \cite[Theorem 4.13 and Corollary 4.18]{ABBR} preserves the earlier
+compatibilities. The source is \(G\)-invariant because it is an inverse image
+from \(C/G\). It can be taken to contain the stable skeleton. Further finite
+subdivision accommodates all edge images and removes edge inversions.
+Only attached trees and subdivisions have been added.
+
+The genus-one target has either no cycle or a unique Tate cycle.
+The remaining involution on \(D_i\) has genus-zero quotient; on its
+Jacobian it is inversion, up to a translation on the genus-one curve.
+It therefore reverses the oriented Tate cycle. Consequently the pullbacks
+transform under the three distinct nontrivial real characters of \(G\):
+\begin{equation}\label{eq:characters}
+ \sigma_i^*b_i=b_i,\qquad \sigma_i^*b_j=-b_j\quad(j\ne i).
+\end{equation}
+Translations do not affect a unit harmonic circle form.
+These assertions are also valid when the relevant flow is zero.
+
+Since each \(\pi_i\) has degree two, its nonzero expansion factors are one
+or two; thus \(b_i(e)\in\{0,\pm1,\pm2\}\).
+Suppose \(|b_i(e)|=2\). At an interior point of \(e\), that expansion factor
+already uses the full degree of \(\pi_i\). The point is the unique point
+above its image, and is fixed by the deck involution \(\sigma_i\).
+This holds on the entire open edge, so \(\sigma_i\) fixes that edge
+pointwise and preserves its orientation. For \(j\ne i\),
+\eqref{eq:characters} now implies \(b_j(e)=-b_j(e)\), hence \(b_j(e)=0\).
+The sum of squares is then four. If no coefficient has absolute value two,
+all three squares are at most one and their sum is at most three.
+This proves \eqref{eq:edgebudget}.
+
+The input used is the \emph{forward} passage from existing finite covers to
+harmonic morphisms. The tame assumptions in inverse lifting problems are
+not imposed here. In particular the reasoning is valid over the completion
+of an algebraic closure of a two-adic field.
+\end{proof}
+
+\begin{theorem}[Simultaneous local and global nonseparating budget]\label{thm:budget}
+For \(C\) and \(E_i\) as above, at every finite place,
+\begin{equation}\label{eq:localbudget}
+ \ell_{E_0}+\ell_{E_1}+\ell_{E_2}\le2\delta_0(C).
+\end{equation}
+After normalized arithmetic summation,
+\begin{equation}\label{eq:globalbudget}
+ \boxed{\Delta_{E_0}+\Delta_{E_1}+\Delta_{E_2}\le2\Delta_0(C).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:energy}, with degree two for each map, and
+Lemma~\ref{lem:exclude} give
+\[
+ 2\sum_i\ell_{E_i}
+  =\sum_e\length(e)\sum_i b_i(e)^2
+  \le4\sum_{e\text{ nonbridge}}\length(e).
+\]
+Bridge coefficients are zero, and no positive cycle length is added by the
+skeletal refinements. The final sum is precisely the total length of
+nonseparating edges of the stable skeleton, namely \(\delta_0(C)\).
+This gives \eqref{eq:localbudget}. If the curve initially has only potential
+semistable reduction, pass to a common extension first. All lengths scale
+by the ramification index; division by the extension degree in the global
+sum removes that scaling. Summation with residue degrees and \(\log Nw\)
+gives \eqref{eq:globalbudget}, including all places above two.
+\end{proof}
+
+\begin{remark}[Why independent quotient bounds are insufficient]
+A single double cover only gives \(\Delta_{E_i}\le2\Delta_0\).
+Adding these would give \(6\Delta_0\). Noether would then yield a coefficient
+five in front of \(\Delta_0\), rather than the coefficient one proved below.
+The reduction from six to two uses the actual character action and the
+mutual exclusion of slope-two contributions. It is not an assumption that
+three quotient circles occupy disjoint subsets of the source skeleton.
+\end{remark}
+
+\begin{remark}[A local sharpness check, not a global endpoint claim]
+At a generic point of the divisor \(L=0\) in the present family, with
+\(a^2\ne4\), the curve has two nonseparating nodes of first-order smoothing.
+The first quotient has integral \(j_0\); the other two have pole order two
+by \eqref{eq:j1}. A trait of order \(r\) therefore gives
+\(\sum_i\ell_{E_i}=4r=2\delta_0(C)\).
+This checks that the local factor two can be attained. It does not show that
+the global coefficient one is optimal in the real band \(\mathscr B\).
+\end{remark}
+
+\section{The tangential cost is an elliptic discriminant}
+
+We now prove Theorem~\ref{thm:cost} without using any archimedean estimate.
+For \(a=m/n\), \(n>0\), put
+\begin{equation}\label{eq:numden}
+ D=n(m^2-4n^2),\qquad N=16(m^2+12n^2)^3.
+\end{equation}
+Then \(D\ne0\) and \eqref{eq:j0} gives \(j_0=N/D^2\).
+
+\begin{lemma}[Exact cancellation support]\label{lem:gcd}
+For \((m,n)=1\), \(n>0\), \(m\ne\pm2n\),
+\begin{equation}\label{eq:gcd}
+ \gcd(N,D^2)=2^c\qquad\text{for an integer }0\le c\le16.
+\end{equation}
+Thus
+\begin{equation}\label{eq:Ec}
+ \boxed{2\EE(a)=\Delta_{E_0}+c\log2,\qquad0\le c\le16.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(p\) be odd and divide \(D\). If \(p\mid n\), then \(m\) is a unit
+and \(m^2+12n^2\) is a unit. Otherwise \(m^2\equiv4n^2\pmod p\), so
+\(m^2+12n^2\equiv16n^2\not\equiv0\pmod p\).
+No odd prime divides both \(N\) and \(D\).
+
+At two the following cases exhaust the primitive pairs. When \(n\) is even,
+\(m\) is odd; then \(v_2(N)=4\) and \(v_2(D)=v_2(n)\), so
+\(c=\min(4,2v_2(n))\).
+When \(m,n\) are odd, \(D\) is odd and \(c=0\).
+If \(n\) is odd and \(m=2k\) with \(k\) even, then
+\(v_2(D)=2\), so \(c=4\).
+Finally suppose \(n,k\) are odd and \(m=2k\). Set
+\(r=v_2(k^2-n^2)\ge3\), finite because \(m\ne\pm2n\).
+Since \(k^2+3n^2\equiv4\pmod8\),
+\[
+ v_2(N)=16,\qquad v_2(D)=2+r,
+ \qquad c=\min(16,4+2r).
+\]
+This proves \eqref{eq:gcd}, with no valuation-of-zero convention needed.
+Equation \eqref{eq:den} now gives
+\(\Delta_{E_0}=\log(D^2/2^c)=2\EE(a)-c\log2\), proving
+\eqref{eq:Ec}.
+\end{proof}
+
+By Theorem~\ref{thm:budget} and nonnegativity of the other elliptic lengths,
+\(\Delta_{E_0}\le2\Delta_0(C)\). Combining with \eqref{eq:Ec} gives
+\[
+ \EE(a)\le\tfrac12\Delta_{E_0}+8\log2
+               \le\Delta_0(C)+8\log2.
+\]
+This proves \eqref{eq:costmain}. On the real band,
+\(\EE(a)\ge3h(a)+\log3\), which proves \eqref{eq:heightabsorb}.
+
+\begin{remark}
+The omitted tangential divisor \(a=2,-2,\infty\) from the old comparison
+model is not an arbitrary error container in this family. Its finite
+intersection is half an actual elliptic stable discriminant, apart from the
+explicit two-adic cancellation above. This identifies contributions from
+both tangential numerator factors \(m\pm2n\) and the denominator \(n\).
+It does not require a new case-by-case stable model for every mixed
+specialization of the genus-three plane equation.
+\end{remark}
+
+\section{Closing the self-intersection bound with no tangential error}
+
+\subsection{The elliptic quotients stay in one complex compact set}
+For \((s,a)\) in the closed real rectangle
+\(|s|\le1/4,\ |a|\le1\), one has
+\[
+ 13/16\le L\le1,\quad1\le R\le19/16,\quad
+ 7\le10+3a-3(a^2-4)s^2\le55/4.
+\]
+Also \(a+2\ge1\), \((a-2)^2\ge1\), and \((a^2-4)^2\ge9\).
+Thus \eqref{eq:j0}--\eqref{eq:j1} give, for example,
+\begin{equation}\label{eq:jcompact}
+ 0<j_0\le\frac{16\cdot13^3}{9}<300000,\qquad
+ 0<j_1=j_2\le\frac{42592000}{169}<300000.
+\end{equation}
+The formulas extend at \(s=0\), where the quotient curves are smooth.
+No compactness statement about the heights of rational parameters is made.
+Only their \emph{complex elliptic isomorphism classes} lie in a fixed
+compact set.
+
+\begin{lemma}[Stable elliptic height on a compact complex locus]\label{lem:ellheight}
+For every fixed \(J>0\) there is \(B_J<\infty\) such that an elliptic curve
+\(E/\QQ\) with \(|j(E)|\le J\) satisfies
+\begin{equation}\label{eq:ellheight}
+ |12\hF(E)-\Delta_E|\le B_J.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The arithmetic degree of the integral elliptic modular discriminant section
+of \(\lambda^{12}\), after stable base extension, gives
+\begin{equation}\label{eq:ellsection}
+ 12\hF(E)=\Delta_E-\log\|\Delta_{\rm mod}(E_\CC)\|_{\rm Hdg}.
+\end{equation}
+One may write its norm as
+\( |(2\pi)^{12}q\prod_{k\ge1}(1-q^k)^{24}|(\Im\tau)^6\)
+in a period coordinate \(\tau\). See Silverman's elliptic height formula,
+recalled in \cite[Section 2]{Hortsch}, with normalized arithmetic degrees.
+The norm is a continuous positive function of the complex elliptic
+isomorphism class, including at the elliptic orbifold points. The compact
+set \(\{|j|\le J\}\) avoids the cusp. Its norm therefore has positive
+minimum and finite maximum. Bounding its logarithm proves the lemma.
+This is a stable discriminant formula, so an additive original model or a
+quadratic twist does not introduce an extra unbounded error.
+\end{proof}
+
+\begin{theorem}[Elliptic-quotient criterion]\label{thm:criterion}
+Fix a compact set of complex elliptic moduli. For every smooth genus-three
+curve over \(\QQ\) with a Klein-four action whose three intermediate
+quotients have genus one, full quotient genus zero, and all three elliptic
+Jacobians in that compact set, one has
+\begin{equation}\label{eq:criterion}
+ e(C)\le\Delta_0(C)-\Delta_1(C)+C_{\rm ell}.
+\end{equation}
+The constant depends on the compact set and the fixed invariant normalization,
+not on the curve, its equation, or a stable-reduction extension.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:isogheight}, product additivity, and Lemma~\ref{lem:ellheight},
+\[
+ 12\hF(C)\le\sum_i\Delta_{E_i}+6\log8+3B_J.
+\]
+Insert this in \eqref{eq:noether} and then use
+\eqref{eq:globalbudget}:
+\[
+ e(C)\le\Delta_0(C)-\Delta_1(C)-\delta_F(C)
+             +6\log8+3B_J+12\log(2\pi).
+\]
+Wilms's lower bound \(\delta_F(C)>-6\log(2\pi^4)\) in genus three
+\cite[Corollary 1.2]{Wilms} gives \eqref{eq:criterion}, for example with
+\[
+ C_{\rm ell}=6\log8+3B_J+12\log(2\pi)+6\log(2\pi^4).
+\]
+The compact modular-norm constant \(B_J\) is not numerically evaluated here.
+\end{proof}
+
+Applying Theorem~\ref{thm:criterion} with \eqref{eq:jcompact} proves
+Theorem~\ref{thm:main}'s self-intersection bound. In particular every possible
+mixed finite specialization is included by the same forward skeletal
+argument. The proof does not have to estimate three old horizontal
+discrepancies independently or posit favorable signs for them.
+
+\begin{remark}[A useful bounded-error identity]
+On the present band the weighted curves form a smooth proper family on the
+closed rectangle, including \(s=0\). Hence \(\delta_F\) is bounded both
+above and below there. The two-sided isogeny estimate and
+\eqref{eq:ellsection} then also give
+\[
+ e(C)+\DF(C)=\sum_i\Delta_{E_i}+O(1).
+\]
+This is not an explicit classification of every stable fiber: it is a
+bounded-error comparison of intrinsic arithmetic invariants through one
+fixed-degree isogeny. The simultaneous inequality for its right-hand side
+is what turns it into \eqref{eq:main}.
+\end{remark}
+
+\section{Return to the hyperelliptic-contact question}
+
+The preceding Horikawa and tangential rounds give, throughout \(\mathscr B\),
+\begin{equation}\label{eq:intrinsic}
+ e=\tfrac13\Delta_0+3\Delta_1+\tfrac43\Hyp+\PhiA,\qquad
+ \PhiA=\tfrac43\log|s|^{-1}+r_\Phi,\quad |r_\Phi|\le C_\Phi.
+\end{equation}
+Their geometric inputs are the integral genus-three modular divisor
+identities of de Jong \cite[Propositions 9.3 and 9.6]{deJong} and the actual
+smooth weighted Hodge frame. The uniformly corrected metric on this
+rectangle was proved in the preceding manuscript and its deduction
+formalized at the inspected checkpoint \cite{Prior,Repo}.
+
+Subtracting \(\Delta_0-\Delta_1\) from \eqref{eq:intrinsic} gives the exact
+algebraic identity
+\[
+ e-(\Delta_0-\Delta_1)
+  =\tfrac43\bigl(\Hyp+\log|s|^{-1}+3\Delta_1-\tfrac12\Delta_0\bigr)
+       +r_\Phi.
+\]
+The bound just proved therefore implies \eqref{eq:contactmain}, with
+\(C'=3(C+C_\Phi)/4\).
+
+In particular the previous coefficient-three target
+\(\Hyp+\log|s|^{-1}\le2\Delta_0+O(1)\)
+is now proved with coefficient \(1/2\) for all rational points in this
+band, while retaining the favorable \(3\Delta_1\) term. This is a
+consequence of independent quotient arithmetic; it is not a new name for
+the target inequality.
+
+\subsection{What has and has not been generalized}
+The unrestricted tangential height \(h(a)\) is absorbed. The old
+\(O(h(a))\) error is no longer part of the final theorem.
+The method first turns its explicit defining section into a quotient
+\(j\)-denominator and then compares the three quotient lengths using their
+\(G\)-characters. It does not prove that every collection of large model
+errors cancels, nor that all tangential branch heights have such an elliptic
+interpretation.
+
+The two-parameter family lies in the special Ciani locus and has the extra
+coincidence \(j_1=j_2\). A general genus-three Jacobian has not been shown
+here to split into elliptic factors. The full five-dimensional tangential
+chart constructed earlier need not carry these involutions after its other
+coefficients vary. Theorem~\ref{thm:criterion} is reusable wherever the
+stated quotient structure exists, but it is not a theorem on a Zariski-open
+subset of all \(\mathcal M_3\).
+
+The coefficient one is a uniform closure, not an optimized slope. The
+previous sequence \(a=0,\ u=k+1,\ v=8u+1\) has \(e/\DF\to1/2\), so a
+smaller-than-\(1/2\) bound is impossible even in this band. We have not
+computed the true worst ratio with both parameters varying. Outside the
+real band the quotient \(j\)-invariants can approach the cusp; their
+archimedean modular norms then require an additional estimate.
+All finite thicknesses remain throughout. Nothing here truncates them to
+conductors or radicals.
+
+\section{Verification and a specific formalization handoff}
+
+The companion script \nolinkurl{verify_elliptic_quotient_absorption.py}
+passed \(36\) exact check groups. These include the actual Ciani substitution,
+the three quotient equations, the invariant identities, the character table,
+all \(33\) admissible signed-flow triples, the explicit two-adic cancellation
+cases, and the final coefficient identities. Supplemental exact regressions
+covered \(1089\) points of the real parameter rectangle and \(44917\)
+primitive integer pairs for the denominator formula. Those finite regressions
+do not replace the interval or valuation proofs.
+
+The script does \emph{not} prove the existence of skeleta or stable models,
+identify an actual quotient Jacobian with its invariants, certify the
+polarized isogeny or Hodge metrics, or evaluate numerical Arakelov invariants.
+Those steps are the paper arguments above using named standard inputs.
+No new Lean build, repository update, or independent review is claimed.
+
+A formalization following the existing convention can keep the new inputs
+strictly below the final inequalities:
+\begin{longtable}{@{}p{.25\textwidth}p{.71\textwidth}@{}}
+\toprule
+Component & Precise deduction and realization boundary\\
+\midrule
+Quotient algebra & Formalize the actual transformed equation, square completions,
+branch nonvanishing, and \(j_i\) substitutions. Quotient schemes and Jacobian
+interpretation remain named geometric inputs.\\
+Polarized splitting & Use degree-two pullback/norm, character actions and adjoint
+polarizations to prove diagonal \([2]\), vanishing cross terms, and degree eight.
+Apply the standard isogeny-height formula only after this construction.\\
+Simultaneous skeleton & Supply compatible graph maps, their degree and expansion
+rules, deck actions, and cycle characters from forward skeletal geometry.
+Prove slope-two exclusion, the edge square bound, energy summation and bridge
+vanishing. Do not store \(\sum\ell_i\le2\delta_0\) as an input field.\\
+All-prime arithmetic & Normalize local lengths and identify the stable elliptic
+length with \(\max(0,-v(j))\). Prove the primitive rational denominator lemma,
+including all two-adic cases; derive \(\EE(a)\le\Delta_0+8\log2\).\\
+Height and contact & From compact quotient modular-norm data, fixed-degree
+isogeny control, Noether and Wilms, derive \eqref{eq:main}. Then combine the
+already formalized intrinsic/corrected metric identities to obtain
+\eqref{eq:contactmain}.\\
+\bottomrule
+\end{longtable}
+
+The existing \texttt{bridge\_flow\_zero} result is in namespace
+\texttt{ArithCoh.Parshin}; the new energy identity and character-exclusion
+lemma strengthen its single-cover use. The most important new formal target
+is the simultaneous factor \(2\), not another aggregation of the earlier
+unknown horizontal constants. This is the completed mathematical step of
+this iteration; the symmetry-breaking directions remain a separate task.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Hyperelliptic tangential scope and
+validation}, \nolinkurl{docs/Parshin/HYPERELLIPTIC_TANGENTIAL.md},
+\nolinkurl{docs/Parshin/tangential-validation.json}, and
+\nolinkurl{RequestProject/Parshin/Tangential/Results.lean},
+commit \nolinkurl{9031312999aa87eee994eb001783968d5f5809b9}, inspected 6 October 2026.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{Prior}
+Arithmetic cohomology project, \emph{Tangential uniformity at the genus-three
+hyperelliptic divisor}, supplied manuscript, 6 October 2026. The preceding
+Horikawa and transverse-transition manuscripts and their stated
+standard-input conventions are retained.
+\bibitem{Katsura}
+T. Katsura, \emph{Decomposed Richelot isogenies of Jacobian varieties of curves
+of genus 3}, Journal of Algebra \textbf{588} (2021), 129--147, especially
+Section 6 and Theorem 6.2. \url{https://arxiv.org/abs/2103.01800}.
+\bibitem{ABBR}
+O. Amini, M. Baker, E. Brugall\'e and J. Rabinoff,
+\emph{Lifting harmonic morphisms I: metrized complexes and Berkovich skeleta},
+Research in the Mathematical Sciences \textbf{2}, article 7 (2015),
+Theorem A, Theorem 4.13, and Corollaries 4.18 and 4.28.
+\url{https://arxiv.org/abs/1303.4812}.
+\bibitem{Raynaud}
+M. Raynaud, \emph{Hauteurs et isog\'enies}, Ast\'erisque \textbf{127}
+(1985), 199--234, Corollary 2.1.4.
+\url{https://numdam.org/item/AST_1985__127__199_0/}.
+\bibitem{vKK}
+R. von K\"anel and A. Kret, \emph{Integral points on coarse Hilbert moduli
+schemes}, arXiv:2307.06944, Section 7.3.1, equation (7.11), recording
+Faltings' isogeny-height formula. \url{https://arxiv.org/abs/2307.06944}.
+\bibitem{Hortsch}
+R. Hortsch, \emph{Counting elliptic curves of bounded Faltings height},
+Acta Arithmetica \textbf{173} (2016), 239--253, Section 2, recalling
+J. H. Silverman's elliptic height formula.
+\url{https://arxiv.org/abs/1505.05112}.
+\bibitem{SilvermanAdvanced}
+J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics \textbf{151}, Springer, 1994, Chapter V
+(Tate uniformization and potential reduction).
+\bibitem{Jav}
+A. Javanpeykar, with an appendix by P. Bruin, \emph{Polynomial bounds for
+Arakelov invariants of Belyi curves}, Algebra \& Number Theory \textbf{8}
+(2014), 89--142, Lemma 2.4.7.
+\url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{Wilms}
+R. Wilms, \emph{New explicit formulas for Faltings' delta-invariant},
+Inventiones Mathematicae \textbf{209} (2017), 481--539, Corollary 1.2.
+\url{https://arxiv.org/abs/1605.00847}.
+\bibitem{deJong}
+R. de Jong, \emph{On the height of Gross--Schoen cycles in genus three},
+Research in Number Theory \textbf{4}, article 38 (2018),
+Propositions 9.3 and 9.6. \url{https://arxiv.org/abs/1711.02990}.
+\end{thebibliography}
+\end{document}

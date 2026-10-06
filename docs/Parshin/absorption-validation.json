@@ -1,0 +1,83 @@
+{
+  "timestamp_utc": "2026-10-06T17:30:02.957292+00:00",
+  "lean": "4.28.0",
+  "mathlib": "v4.28.0",
+  "branch": "codex/parshin-ramification",
+  "parent_commit": "9031312999aa87eee994eb001783968d5f5809b9",
+  "build": {
+    "command": "lake build",
+    "passed": true,
+    "jobs": 8763,
+    "log": "/Users/pencilbard/Documents/arithmetic-cohomology-absorption-build.log",
+    "sha256": "534796df9c737e12e35f0819383eae660095f648fb818739bdba94cffe8732e5"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 57,
+    "observed_count": 57,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 737,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "companion_script": {
+    "supplied": true,
+    "executed": true,
+    "passed": true,
+    "python": "3.14.7",
+    "sympy": "1.14.0",
+    "check_groups": 36,
+    "rational_grid_checks": 1089,
+    "primitive_denominator_regressions": 44917,
+    "log": "docs/Parshin/absorption-python.log"
+  },
+  "attachments": {
+    "/Users/pencilbard/Downloads/elliptic_quotient_absorption_iteration.tex": {
+      "preserved": "docs/Parshin/sources/absorption/elliptic_quotient_absorption_iteration.tex",
+      "sha256": "9f1c0bd6743b5aef8e2e4e7283b0aece69315f9686bc38f1f898b764fdd5a487",
+      "byte_identical": true
+    },
+    "/Users/pencilbard/Downloads/verify_elliptic_quotient_absorption.py": {
+      "preserved": "docs/Parshin/sources/absorption/verify_elliptic_quotient_absorption.py",
+      "sha256": "f627d1e943d5e5c6e98162ace050300ae7286b8c6a1dd059eeab3d9beaf2a9d5",
+      "byte_identical": true
+    }
+  },
+  "sha256": {
+    "RequestProject/Parshin/Absorption/Arithmetic.lean": "fd172cf55562ac7db4b56c4dbad1fdcdabc1feda8c33e042f0072c1803c12fc0",
+    "RequestProject/Parshin/Absorption/Audit.lean": "f9f77c466db45e9fd44372841c20a70792105250c904408b7253729f5a7ffebd",
+    "RequestProject/Parshin/Absorption/Closing.lean": "61119fbe2a95c4f0e3b0e09ce38a1bc077457899aed4bbf3a9db2d780a8a9fb5",
+    "RequestProject/Parshin/Absorption/Compact.lean": "8ca5a2701385ce3e0a72299baf92e7bf99ed366c4b78fa744546b3bf81e98476",
+    "RequestProject/Parshin/Absorption/Denominator.lean": "b81bc06e2454cfc9923bfec35bad47839bfbe72d50937ee4620b8f3c474ee1a7",
+    "RequestProject/Parshin/Absorption/Isogeny.lean": "e49b595c667c8a39f851cdfbd5f48ca0aec53c1ee66c1e8c811d5b7fbdb6ea7a",
+    "RequestProject/Parshin/Absorption/Quotients.lean": "4caf342bea6a264cf714ea1e761c31a0ea388822d78ff591c7d89725ed9138e6",
+    "RequestProject/Parshin/Absorption/Results.lean": "be81e18bde0795e34694970df724e5dc9f92bf951c7c5af32f50aaa02a908aaf",
+    "RequestProject/Parshin/Absorption/Skeleton.lean": "02e56a165f165b9c2a35c5af9d93e59392b8252919a83fb4eef9525b0bb09318",
+    "RequestProject/Parshin/Absorption/Tate.lean": "f6f96cc081d54b288f3d72d07b8d2d370c77b641c2c770055370d02ab344bf75",
+    "RequestProject/Parshin/Absorption.lean": "068bc2e269e2da81629239ff0e2a60d4d95834af1baa162ee6580b769d43f16c",
+    "RequestProject/Parshin.lean": "69c026bbaa842fe8b0c64d97df6e281e6f1d92405976fdd3c5a74236ce3d78ca",
+    "docs/Parshin/ELLIPTIC_QUOTIENT_ABSORPTION.md": "6bd8e97b0fb41da679960f36d7772f6ee42cdab8fe6b519371ead0c61e86844b",
+    "docs/Parshin/absorption-axioms.log": "dd70b0e74300a389ab47595b15428412b366ca9068b64d6dd5227f768a6e95a1",
+    "docs/Parshin/absorption-python.log": "5846b2ea67065a2158d3ca9e943af1b9a597297a87fa9502f5e8d33ef277c061",
+    "docs/Parshin/sources/absorption/elliptic_quotient_absorption_iteration.tex": "9f1c0bd6743b5aef8e2e4e7283b0aece69315f9686bc38f1f898b764fdd5a487",
+    "docs/Parshin/sources/absorption/verify_elliptic_quotient_absorption.py": "f627d1e943d5e5c6e98162ace050300ae7286b8c6a1dd059eeab3d9beaf2a9d5"
+  },
+  "external_primary_sources": [
+    "https://arxiv.org/pdf/1303.4812",
+    "https://arxiv.org/pdf/2103.01800",
+    "https://arxiv.org/pdf/1605.00847",
+    "https://arxiv.org/pdf/1505.05112",
+    "https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf"
+  ],
+  "scope": "Conditional deductions from explicit quotient/Jacobian, polarized morphism, forward compatible skeleton, Tate reduction, compact positive modular norm, isogeny height, numerical Noether/Wilms, and inherited corrected metric realization inputs. Simultaneous factor two, universal cancellation exponent at most sixteen, reduced denominators, and final coefficient-one self-intersection and half-coefficient coupled contact inequalities are proved. No final simultaneous budget is a geometric input field; no general-moduli or conductor/radical or sharp coefficient-one claim.",
+  "pushed": false
+}

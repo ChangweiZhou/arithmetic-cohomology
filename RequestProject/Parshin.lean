@@ -15,3 +15,5 @@ public import RequestProject.Parshin.Horikawa
 public import RequestProject.Parshin.Transition
 
 public import RequestProject.Parshin.Tangential
+
+public import RequestProject.Parshin.Absorption
