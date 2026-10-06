@@ -1,0 +1,29 @@
+@ArithCoh.Archimedean.exists_affineSection_standardSmoothOfRelativeDimension : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (n : ℕ)
+  [AlgebraicGeometry.SmoothOfRelativeDimension n f] (x : ↥X),
+  ∃ U,
+    ∃ (_ : AlgebraicGeometry.IsAffineOpen U),
+      x ∈ U ∧ Algebra.IsStandardSmoothOfRelativeDimension n ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.exists_affineSchemePoint_of_mem : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ X),
+  CategoryTheory.CategoryStruct.comp p f =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    p default ∈ U → ∃ q, CategoryTheory.CategoryStruct.comp (↑q) U.ι = p
+@ArithCoh.Archimedean.exists_affineSchemePoint_submersivePresentation : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (n : ℕ)
+  [AlgebraicGeometry.SmoothOfRelativeDimension n f]
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ X),
+  CategoryTheory.CategoryStruct.comp p f =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ∃ U,
+      ∃ (_ : AlgebraicGeometry.IsAffineOpen U),
+        ∃ q,
+          CategoryTheory.CategoryStruct.comp (↑q) U.ι = p ∧ ∃ ι ρ, ∃ (x : Finite ρ) (_ : Finite ι), ∃ P, P.dimension = n
+'ArithCoh.Archimedean.exists_affineSection_standardSmoothOfRelativeDimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.exists_affineSchemePoint_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.exists_affineSchemePoint_submersivePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

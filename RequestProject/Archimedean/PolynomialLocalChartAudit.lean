@@ -1,0 +1,134 @@
+import RequestProject.Archimedean.PolynomialZeroLocusChart
+
+/-!
+Exact named axiom closures for actual complementary coordinates, analytic
+polynomial implicit data, literal relation-zero-locus charts, and their
+transfer to actual complex algebra points. The line-chart endpoints require
+an actual submersive presentation and its dimension-one equality. Analyticity
+is asserted for inverse coordinates and regular-function evaluations on the
+whole open target. No global atlas or affine-overlap claim is audited here.
+-/
+
+#check @ArithCoh.Archimedean.PresentationComplement
+#check @ArithCoh.Archimedean.presentationComplementFintype
+#check @ArithCoh.Archimedean.presentationIndexEquiv
+#check @ArithCoh.Archimedean.presentationIndexEquiv_inl
+#check @ArithCoh.Archimedean.presentationIndexEquiv_inr
+#check @ArithCoh.Archimedean.presentationCoordinateSplit
+#check @ArithCoh.Archimedean.presentationCoordinateSplit_fst
+#check @ArithCoh.Archimedean.presentationCoordinateSplit_snd
+#check @ArithCoh.Archimedean.presentationCoordinateSplit_symm_complement
+#check @ArithCoh.Archimedean.presentationCoordinateSplit_symm_selected
+#check @ArithCoh.Archimedean.coordinateInclusion_apply_selected
+#check @ArithCoh.Archimedean.coordinateInclusion_apply_complement
+#check @ArithCoh.Archimedean.presentationCoordinateSplit_symm_inr
+#check @ArithCoh.Archimedean.presentationComplement_card
+#check @ArithCoh.Archimedean.presentationComplementEquivFin
+#check @ArithCoh.Archimedean.presentationIndexFinEquiv
+#check @ArithCoh.Archimedean.presentationComplementLine
+#check @ArithCoh.Archimedean.presentationPolynomials_complex
+#check @ArithCoh.Archimedean.presentationComplementFamily
+#check @ArithCoh.Archimedean.presentationComplementFDeriv
+#check @ArithCoh.Archimedean.hasFDerivAt_presentationComplementFamily
+#check @ArithCoh.Archimedean.contDiff_presentationComplementFamily
+#check @ArithCoh.Archimedean.presentationComplementFDeriv_inr
+#check @ArithCoh.Archimedean.presentationComplementFamily_zero
+#check @ArithCoh.Archimedean.isContDiffImplicitAt_presentationComplement
+#check @ArithCoh.Archimedean.presentationAffineSplit
+#check @ArithCoh.Archimedean.presentationAmbientChart
+#check @ArithCoh.Archimedean.presentationAmbientChart_apply
+#check @ArithCoh.Archimedean.presentationAmbientChart_center_mem_source
+#check @ArithCoh.Archimedean.presentationAmbientChart_center
+#check @ArithCoh.Archimedean.presentationCoordinateInverse
+#check @ArithCoh.Archimedean.analyticAt_presentationCoordinateInverse
+#check @ArithCoh.Archimedean.presentationZeroSliceHomeomorph
+#check @ArithCoh.Archimedean.presentationZeroSliceCenter
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_source
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_target
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_apply
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_symm_apply_val
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_center_mem_source
+#check @ArithCoh.Archimedean.presentationZeroLocusChartRaw_center
+#check @ArithCoh.Archimedean.presentationZeroLocusChart
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_source
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_target
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_apply
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_symm_apply_val
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_center_mem_source
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_center
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_zero_mem_target
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_left_inv
+#check @ArithCoh.Archimedean.presentationZeroLocusChart_right_inv
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationZeroLocusChart_symm_val
+#check @ArithCoh.Archimedean.presentationAffinePointChart
+#check @ArithCoh.Archimedean.presentationAffinePointChart_center_mem_source
+#check @ArithCoh.Archimedean.presentationAffinePointChart_center
+#check @ArithCoh.Archimedean.presentationAffinePointChart_symm_apply
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointChart_symm_eval
+#check @ArithCoh.Archimedean.presentationAffinePointLineChart
+#check @ArithCoh.Archimedean.presentationAffinePointLineChart_center_mem_source
+#check @ArithCoh.Archimedean.presentationAffinePointLineChart_center
+#check @ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_symm_eval
+
+#print axioms ArithCoh.Archimedean.PresentationComplement
+#print axioms ArithCoh.Archimedean.presentationComplementFintype
+#print axioms ArithCoh.Archimedean.presentationIndexEquiv
+#print axioms ArithCoh.Archimedean.presentationIndexEquiv_inl
+#print axioms ArithCoh.Archimedean.presentationIndexEquiv_inr
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit_fst
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit_snd
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit_symm_complement
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit_symm_selected
+#print axioms ArithCoh.Archimedean.coordinateInclusion_apply_selected
+#print axioms ArithCoh.Archimedean.coordinateInclusion_apply_complement
+#print axioms ArithCoh.Archimedean.presentationCoordinateSplit_symm_inr
+#print axioms ArithCoh.Archimedean.presentationComplement_card
+#print axioms ArithCoh.Archimedean.presentationComplementEquivFin
+#print axioms ArithCoh.Archimedean.presentationIndexFinEquiv
+#print axioms ArithCoh.Archimedean.presentationComplementLine
+#print axioms ArithCoh.Archimedean.presentationPolynomials_complex
+#print axioms ArithCoh.Archimedean.presentationComplementFamily
+#print axioms ArithCoh.Archimedean.presentationComplementFDeriv
+#print axioms ArithCoh.Archimedean.hasFDerivAt_presentationComplementFamily
+#print axioms ArithCoh.Archimedean.contDiff_presentationComplementFamily
+#print axioms ArithCoh.Archimedean.presentationComplementFDeriv_inr
+#print axioms ArithCoh.Archimedean.presentationComplementFamily_zero
+#print axioms ArithCoh.Archimedean.isContDiffImplicitAt_presentationComplement
+#print axioms ArithCoh.Archimedean.presentationAffineSplit
+#print axioms ArithCoh.Archimedean.presentationAmbientChart
+#print axioms ArithCoh.Archimedean.presentationAmbientChart_apply
+#print axioms ArithCoh.Archimedean.presentationAmbientChart_center_mem_source
+#print axioms ArithCoh.Archimedean.presentationAmbientChart_center
+#print axioms ArithCoh.Archimedean.presentationCoordinateInverse
+#print axioms ArithCoh.Archimedean.analyticAt_presentationCoordinateInverse
+#print axioms ArithCoh.Archimedean.presentationZeroSliceHomeomorph
+#print axioms ArithCoh.Archimedean.presentationZeroSliceCenter
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_source
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_target
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_apply
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_symm_apply_val
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_center_mem_source
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChartRaw_center
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_source
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_target
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_apply
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_symm_apply_val
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_center_mem_source
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_center
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_zero_mem_target
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_left_inv
+#print axioms ArithCoh.Archimedean.presentationZeroLocusChart_right_inv
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationZeroLocusChart_symm_val
+#print axioms ArithCoh.Archimedean.presentationAffinePointChart
+#print axioms ArithCoh.Archimedean.presentationAffinePointChart_center_mem_source
+#print axioms ArithCoh.Archimedean.presentationAffinePointChart_center
+#print axioms ArithCoh.Archimedean.presentationAffinePointChart_symm_apply
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointChart_symm_eval
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineChart
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineChart_center_mem_source
+#print axioms ArithCoh.Archimedean.presentationAffinePointLineChart_center
+#print axioms ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_symm_eval

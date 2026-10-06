@@ -1,0 +1,75 @@
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:31:60: error: unsolved goals
+S : Type u_1
+ι : Type u_2
+σ : Type u_3
+inst✝⁵ : CommRing S
+inst✝⁴ : Algebra ℂ S
+inst✝³ : Fintype ι
+inst✝² : Fintype σ
+inst✝¹ : DecidableEq ι
+inst✝ : DecidableEq σ
+P : Algebra.PreSubmersivePresentation ℂ S ι σ
+j : σ
+⊢ (map (RingHom.id ℂ)) (P.relation j) = P.relation j
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:56:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.contDiff_presentationComplementFamily`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:105:25: warning: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵a̵d̵d̵_̵c̵o̵m̵m̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:132:38: warning: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [presentationComplementFamily,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:137:9: error: typeclass instance problem is stuck
+  Membership ((PresentationComplement P.toPreSubmersivePresentation → ℂ) × (σ → ℂ)) ?m.48
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `Membership` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:149:10: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.59 = ?m.59
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:172:23: error: Application type mismatch: The argument
+  hz
+has type
+  ContDiffAt.{0, u_2, max u_3 u_2} ℂ ω (fun u => (u, 0)) 0
+but is expected to have type
+  ContDiffAt.{0, u_3, max u_2 u_3} ℂ ω (Prod.mk 0) 0
+in the application
+  ContDiffAt.comp 0 hi hz
+RequestProject/Archimedean/PolynomialComplementImplicit.lean:161:58: error: unsolved goals
+S : Type u_1
+ι : Type u_2
+σ : Type u_3
+inst✝⁵ : CommRing S
+inst✝⁴ : Algebra ℂ S
+inst✝³ : Fintype ι
+inst✝² : Fintype σ
+inst✝¹ : DecidableEq ι
+inst✝ : DecidableEq σ
+P : Algebra.SubmersivePresentation ℂ S ι σ
+x : S →ₐ[ℂ] ℂ
+h : IsContDiffImplicitAt ω
+  (presentationComplementFamily P.toPreSubmersivePresentation (presentationPoint P.toPreSubmersivePresentation x))
+  (presentationComplementFDeriv P.toPreSubmersivePresentation (presentationPoint P.toPreSubmersivePresentation x)) 0 :=
+  isContDiffImplicitAt_presentationComplement P x
+hi : ContDiffAt ℂ ω ↑h.implicitFunctionData.toOpenPartialHomeomorph.symm (0, 0)
+hz : ContDiffAt ℂ ω (fun u => (u, 0)) 0
+hs : ContDiffAt ℂ ω (↑h.implicitFunctionData.toOpenPartialHomeomorph.symm ∘ Prod.mk 0) 0
+⊢ AnalyticAt ℂ (presentationCoordinateInverse P x) 0

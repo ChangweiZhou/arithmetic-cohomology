@@ -1,0 +1,531 @@
+@ArithCoh.Archimedean.PresentationComplement : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → Algebra.PreSubmersivePresentation R S ι σ → Type u_3
+@ArithCoh.Archimedean.presentationComplementFintype : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype ι] →
+                (P : Algebra.PreSubmersivePresentation R S ι σ) →
+                  Fintype (ArithCoh.Archimedean.PresentationComplement P)
+@ArithCoh.Archimedean.presentationIndexEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype σ] →
+                [DecidableEq ι] →
+                  (P : Algebra.PreSubmersivePresentation R S ι σ) →
+                    ArithCoh.Archimedean.PresentationComplement P ⊕ σ ≃ ι
+@ArithCoh.Archimedean.presentationIndexEquiv_inl : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (i : ArithCoh.Archimedean.PresentationComplement P), (ArithCoh.Archimedean.presentationIndexEquiv P) (Sum.inl i) = ↑i
+@ArithCoh.Archimedean.presentationIndexEquiv_inr : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (j : σ),
+  (ArithCoh.Archimedean.presentationIndexEquiv P) (Sum.inr j) = P.map j
+@ArithCoh.Archimedean.presentationCoordinateSplit : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype σ] →
+                [DecidableEq ι] →
+                  (P : Algebra.PreSubmersivePresentation R S ι σ) →
+                    (ι → ℂ) ≃L[ℂ] (ArithCoh.Archimedean.PresentationComplement P → ℂ) × (σ → ℂ)
+@ArithCoh.Archimedean.presentationCoordinateSplit_fst : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (z : ι → ℂ)
+  (i : ArithCoh.Archimedean.PresentationComplement P),
+  ((ArithCoh.Archimedean.presentationCoordinateSplit P) z).1 i = z ↑i
+@ArithCoh.Archimedean.presentationCoordinateSplit_snd : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (z : ι → ℂ) (j : σ),
+  ((ArithCoh.Archimedean.presentationCoordinateSplit P) z).2 j = z (P.map j)
+@ArithCoh.Archimedean.presentationCoordinateSplit_symm_complement : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (u : ArithCoh.Archimedean.PresentationComplement P → ℂ) (v : σ → ℂ)
+  (i : ArithCoh.Archimedean.PresentationComplement P),
+  (ArithCoh.Archimedean.presentationCoordinateSplit P).symm (u, v) ↑i = u i
+@ArithCoh.Archimedean.presentationCoordinateSplit_symm_selected : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (u : ArithCoh.Archimedean.PresentationComplement P → ℂ) (v : σ → ℂ) (j : σ),
+  (ArithCoh.Archimedean.presentationCoordinateSplit P).symm (u, v) (P.map j) = v j
+@ArithCoh.Archimedean.coordinateInclusion_apply_selected : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (v : σ → ℂ) (j : σ),
+  (ArithCoh.Archimedean.coordinateInclusion P.map) v (P.map j) = v j
+@ArithCoh.Archimedean.coordinateInclusion_apply_complement : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (v : σ → ℂ)
+  (i : ArithCoh.Archimedean.PresentationComplement P), (ArithCoh.Archimedean.coordinateInclusion P.map) v ↑i = 0
+@ArithCoh.Archimedean.presentationCoordinateSplit_symm_inr : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [inst_4 : Fintype σ]
+  [inst_5 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (v : σ → ℂ),
+  (ArithCoh.Archimedean.presentationCoordinateSplit P).symm (0, v) = (ArithCoh.Archimedean.coordinateInclusion P.map) v
+@ArithCoh.Archimedean.presentationComplement_card : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Fintype ι] [Fintype σ] [DecidableEq ι]
+  [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ),
+  Nat.card (ArithCoh.Archimedean.PresentationComplement P) = P.dimension
+@ArithCoh.Archimedean.presentationComplementEquivFin : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype ι] →
+                [Fintype σ] →
+                  [DecidableEq ι] →
+                    [DecidableEq σ] →
+                      (P : Algebra.PreSubmersivePresentation R S ι σ) →
+                        {n : ℕ} → P.dimension = n → ArithCoh.Archimedean.PresentationComplement P ≃ Fin n
+@ArithCoh.Archimedean.presentationIndexFinEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype ι] →
+                [Fintype σ] →
+                  [DecidableEq ι] →
+                    [DecidableEq σ] →
+                      (P : Algebra.PreSubmersivePresentation R S ι σ) → {n : ℕ} → P.dimension = n → σ ⊕ Fin n ≃ ι
+@ArithCoh.Archimedean.presentationComplementLine : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype ι] →
+                [Fintype σ] →
+                  [DecidableEq ι] →
+                    [DecidableEq σ] →
+                      (P : Algebra.PreSubmersivePresentation R S ι σ) →
+                        P.dimension = 1 → (ArithCoh.Archimedean.PresentationComplement P → ℂ) ≃L[ℂ] ℂ
+@ArithCoh.Archimedean.presentationPolynomials_complex : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [Fintype ι] [Fintype σ] [DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.PreSubmersivePresentation ℂ S ι σ) (j : σ),
+  ArithCoh.Archimedean.presentationPolynomials P j = P.relation j
+@ArithCoh.Archimedean.presentationComplementFamily : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype σ] →
+            [DecidableEq ι] →
+              (P : Algebra.PreSubmersivePresentation ℂ S ι σ) →
+                (ι → ℂ) → (ArithCoh.Archimedean.PresentationComplement P → ℂ) × (σ → ℂ) → σ → ℂ
+@ArithCoh.Archimedean.presentationComplementFDeriv : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [Fintype σ] →
+              [DecidableEq ι] →
+                (P : Algebra.PreSubmersivePresentation ℂ S ι σ) →
+                  (ι → ℂ) → (ArithCoh.Archimedean.PresentationComplement P → ℂ) × (σ → ℂ) →L[ℂ] σ → ℂ
+@ArithCoh.Archimedean.hasFDerivAt_presentationComplementFamily : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [DecidableEq σ] (P : Algebra.PreSubmersivePresentation ℂ S ι σ) (z : ι → ℂ),
+  HasFDerivAt (ArithCoh.Archimedean.presentationComplementFamily P z)
+    (ArithCoh.Archimedean.presentationComplementFDeriv P z) 0
+@ArithCoh.Archimedean.contDiff_presentationComplementFamily : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [DecidableEq σ] (P : Algebra.PreSubmersivePresentation ℂ S ι σ) (z : ι → ℂ),
+  ContDiff ℂ ⊤ (ArithCoh.Archimedean.presentationComplementFamily P z)
+@ArithCoh.Archimedean.presentationComplementFDeriv_inr : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [DecidableEq σ] (P : Algebra.PreSubmersivePresentation ℂ S ι σ) (z : ι → ℂ),
+  (ArithCoh.Archimedean.presentationComplementFDeriv P z).comp
+      (ContinuousLinearMap.inr ℂ (ArithCoh.Archimedean.PresentationComplement P → ℂ) (σ → ℂ)) =
+    ArithCoh.Archimedean.presentationDerivativeMinor P z
+@ArithCoh.Archimedean.presentationComplementFamily_zero : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.PreSubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ArithCoh.Archimedean.presentationComplementFamily P (ArithCoh.Archimedean.presentationPoint P x) 0 = 0
+@ArithCoh.Archimedean.isContDiffImplicitAt_presentationComplement : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  IsContDiffImplicitAt ⊤
+    (ArithCoh.Archimedean.presentationComplementFamily P.toPreSubmersivePresentation
+      (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+    (ArithCoh.Archimedean.presentationComplementFDeriv P.toPreSubmersivePresentation
+      (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+    0
+@ArithCoh.Archimedean.presentationAffineSplit : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype σ] →
+            [DecidableEq ι] →
+              (P : Algebra.PreSubmersivePresentation ℂ S ι σ) →
+                (ι → ℂ) → (ι → ℂ) ≃ₜ (ArithCoh.Archimedean.PresentationComplement P → ℂ) × (σ → ℂ)
+@ArithCoh.Archimedean.presentationAmbientChart : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) →
+                      OpenPartialHomeomorph (ι → ℂ)
+                        ((ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ) × (σ → ℂ))
+@ArithCoh.Archimedean.presentationAmbientChart_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ) (w : ι → ℂ),
+  ↑(ArithCoh.Archimedean.presentationAmbientChart P x) w =
+    (((ArithCoh.Archimedean.presentationCoordinateSplit P.toPreSubmersivePresentation)
+          (w - ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x)).1,
+      fun j => (MvPolynomial.eval w) (P.relation j))
+@ArithCoh.Archimedean.presentationAmbientChart_center_mem_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x ∈
+    (ArithCoh.Archimedean.presentationAmbientChart P x).source
+@ArithCoh.Archimedean.presentationAmbientChart_center : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ↑(ArithCoh.Archimedean.presentationAmbientChart P x)
+      (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x) =
+    0
+@ArithCoh.Archimedean.presentationCoordinateInverse : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) →
+                      (ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ) → ι → ℂ
+@ArithCoh.Archimedean.analyticAt_presentationCoordinateInverse : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  AnalyticAt ℂ (ArithCoh.Archimedean.presentationCoordinateInverse P x) 0
+@ArithCoh.Archimedean.presentationZeroSliceHomeomorph : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [inst_2 : Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [inst_4 : DecidableEq ι] →
+                [inst_5 : DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (x : S →ₐ[ℂ] ℂ) →
+                      ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation ≃ₜ
+                        ArithCoh.Archimedean.ImplicitZeroSlice (ArithCoh.Archimedean.presentationAmbientChart P x)
+@ArithCoh.Archimedean.presentationZeroSliceCenter : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [inst_2 : Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [inst_4 : DecidableEq ι] →
+                [inst_5 : DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (x : S →ₐ[ℂ] ℂ) →
+                      ArithCoh.Archimedean.ImplicitZeroSlice (ArithCoh.Archimedean.presentationAmbientChart P x)
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) →
+                      OpenPartialHomeomorph (ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation)
+                        (ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ)
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  (ArithCoh.Archimedean.presentationZeroLocusChartRaw P x).source =
+    {z | ↑z ∈ (ArithCoh.Archimedean.presentationAmbientChart P x).source}
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_target : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  (ArithCoh.Archimedean.presentationZeroLocusChartRaw P x).target =
+    {u | (u, 0) ∈ (ArithCoh.Archimedean.presentationAmbientChart P x).target}
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (z : ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation),
+  ↑(ArithCoh.Archimedean.presentationZeroLocusChartRaw P x) z =
+    ((ArithCoh.Archimedean.presentationCoordinateSplit P.toPreSubmersivePresentation)
+        (↑z - ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x)).1
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_symm_apply_val : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  {u : ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ},
+  (u, 0) ∈ (ArithCoh.Archimedean.presentationAmbientChart P x).target →
+    ↑(↑(ArithCoh.Archimedean.presentationZeroLocusChartRaw P x).symm u) =
+      ArithCoh.Archimedean.presentationCoordinateInverse P x u
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_center_mem_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ArithCoh.Archimedean.presentationToZeroLocus P.toPresentation { toAlgHom := x } ∈
+    (ArithCoh.Archimedean.presentationZeroLocusChartRaw P x).source
+@ArithCoh.Archimedean.presentationZeroLocusChartRaw_center : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ↑(ArithCoh.Archimedean.presentationZeroLocusChartRaw P x)
+      (ArithCoh.Archimedean.presentationToZeroLocus P.toPresentation { toAlgHom := x }) =
+    0
+@ArithCoh.Archimedean.presentationZeroLocusChart : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) →
+                      OpenPartialHomeomorph (ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation)
+                        (ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ)
+@ArithCoh.Archimedean.presentationZeroLocusChart_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  (ArithCoh.Archimedean.presentationZeroLocusChart P x).source =
+    (ArithCoh.Archimedean.presentationZeroLocusChartRaw P x).source ∩
+      ↑(ArithCoh.Archimedean.presentationZeroLocusChartRaw P x) ⁻¹'
+        {u | AnalyticAt ℂ (ArithCoh.Archimedean.presentationCoordinateInverse P x) u}
+@ArithCoh.Archimedean.presentationZeroLocusChart_target : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  (ArithCoh.Archimedean.presentationZeroLocusChart P x).target =
+    {u | (u, 0) ∈ (ArithCoh.Archimedean.presentationAmbientChart P x).target} ∩
+      {u | AnalyticAt ℂ (ArithCoh.Archimedean.presentationCoordinateInverse P x) u}
+@ArithCoh.Archimedean.presentationZeroLocusChart_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (z : ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation),
+  ↑(ArithCoh.Archimedean.presentationZeroLocusChart P x) z =
+    ((ArithCoh.Archimedean.presentationCoordinateSplit P.toPreSubmersivePresentation)
+        (↑z - ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x)).1
+@ArithCoh.Archimedean.presentationZeroLocusChart_symm_apply_val : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  {u : ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ},
+  u ∈ (ArithCoh.Archimedean.presentationZeroLocusChart P x).target →
+    ↑(↑(ArithCoh.Archimedean.presentationZeroLocusChart P x).symm u) =
+      ArithCoh.Archimedean.presentationCoordinateInverse P x u
+@ArithCoh.Archimedean.presentationZeroLocusChart_center_mem_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ArithCoh.Archimedean.presentationToZeroLocus P.toPresentation { toAlgHom := x } ∈
+    (ArithCoh.Archimedean.presentationZeroLocusChart P x).source
+@ArithCoh.Archimedean.presentationZeroLocusChart_center : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ↑(ArithCoh.Archimedean.presentationZeroLocusChart P x)
+      (ArithCoh.Archimedean.presentationToZeroLocus P.toPresentation { toAlgHom := x }) =
+    0
+@ArithCoh.Archimedean.presentationZeroLocusChart_zero_mem_target : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  0 ∈ (ArithCoh.Archimedean.presentationZeroLocusChart P x).target
+@ArithCoh.Archimedean.presentationZeroLocusChart_left_inv : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  {z : ArithCoh.Archimedean.PresentationZeroLocus P.toPresentation},
+  z ∈ (ArithCoh.Archimedean.presentationZeroLocusChart P x).source →
+    ↑(ArithCoh.Archimedean.presentationZeroLocusChart P x).symm
+        (↑(ArithCoh.Archimedean.presentationZeroLocusChart P x) z) =
+      z
+@ArithCoh.Archimedean.presentationZeroLocusChart_right_inv : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  {u : ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ},
+  u ∈ (ArithCoh.Archimedean.presentationZeroLocusChart P x).target →
+    ↑(ArithCoh.Archimedean.presentationZeroLocusChart P x)
+        (↑(ArithCoh.Archimedean.presentationZeroLocusChart P x).symm u) =
+      u
+@ArithCoh.Archimedean.analyticOnNhd_presentationZeroLocusChart_symm_val : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  AnalyticOnNhd ℂ (fun u => ↑(↑(ArithCoh.Archimedean.presentationZeroLocusChart P x).symm u))
+    (ArithCoh.Archimedean.presentationZeroLocusChart P x).target
+@ArithCoh.Archimedean.presentationAffinePointChart : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) →
+                      OpenPartialHomeomorph (ArithCoh.Archimedean.AffineComplexPoint S)
+                        (ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ)
+@ArithCoh.Archimedean.presentationAffinePointChart_center_mem_source : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  { toAlgHom := x } ∈ (ArithCoh.Archimedean.presentationAffinePointChart P x).source
+@ArithCoh.Archimedean.presentationAffinePointChart_center : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ),
+  ↑(ArithCoh.Archimedean.presentationAffinePointChart P x) { toAlgHom := x } = 0
+@ArithCoh.Archimedean.presentationAffinePointChart_symm_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (u : ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation → ℂ) (s : S),
+  (↑(ArithCoh.Archimedean.presentationAffinePointChart P x).symm u).toAlgHom s =
+    (MvPolynomial.eval ↑(↑(ArithCoh.Archimedean.presentationZeroLocusChart P x).symm u)) (P.σ s)
+@ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointChart_symm_eval : ∀ {S : Type u_1} {ι : Type u_2}
+  {σ : Type u_3} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (s : S),
+  AnalyticOnNhd ℂ (fun u => (↑(ArithCoh.Archimedean.presentationAffinePointChart P x).symm u).toAlgHom s)
+    (ArithCoh.Archimedean.presentationAffinePointChart P x).target
+@ArithCoh.Archimedean.presentationAffinePointLineChart : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype σ] →
+              [DecidableEq ι] →
+                [DecidableEq σ] →
+                  (P : Algebra.SubmersivePresentation ℂ S ι σ) →
+                    (S →ₐ[ℂ] ℂ) → P.dimension = 1 → OpenPartialHomeomorph (ArithCoh.Archimedean.AffineComplexPoint S) ℂ
+@ArithCoh.Archimedean.presentationAffinePointLineChart_center_mem_source : ∀ {S : Type u_1} {ι : Type u_2}
+  {σ : Type u_3} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (h : P.dimension = 1), { toAlgHom := x } ∈ (ArithCoh.Archimedean.presentationAffinePointLineChart P x h).source
+@ArithCoh.Archimedean.presentationAffinePointLineChart_center : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ) (h : P.dimension = 1),
+  ↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x h) { toAlgHom := x } = 0
+@ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_symm_eval : ∀ {S : Type u_1} {ι : Type u_2}
+  {σ : Type u_3} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype σ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq σ] (P : Algebra.SubmersivePresentation ℂ S ι σ) (x : S →ₐ[ℂ] ℂ)
+  (h : P.dimension = 1) (s : S),
+  AnalyticOnNhd ℂ (fun u => (↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x h).symm u).toAlgHom s)
+    (ArithCoh.Archimedean.presentationAffinePointLineChart P x h).target
+'ArithCoh.Archimedean.PresentationComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationIndexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationIndexEquiv_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationIndexEquiv_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit_symm_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit_symm_selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.coordinateInclusion_apply_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.coordinateInclusion_apply_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateSplit_symm_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplement_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementEquivFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationIndexFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPolynomials_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_presentationComplementFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.contDiff_presentationComplementFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementFDeriv_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementFamily_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.isContDiffImplicitAt_presentationComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffineSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAmbientChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAmbientChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAmbientChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAmbientChart_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinateInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.analyticAt_presentationCoordinateInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroSliceHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroSliceCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_symm_apply_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChartRaw_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_symm_apply_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_zero_mem_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_left_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocusChart_right_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationZeroLocusChart_symm_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointChart_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointChart_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointChart_symm_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineChart_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_symm_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

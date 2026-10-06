@@ -1,0 +1,67 @@
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:36:4: error: unknown free variable `_fvar.1423`
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:54:2: error(lean.unknownIdentifier): Unknown identifier `presentationZeroSliceHomeomorph`
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:61:3: error(lean.unknownIdentifier): Unknown identifier `presentationZeroSliceHomeomorph`
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:64:0: error: Not a definitional equality: the left-hand side
+  (presentationZeroLocusChartRaw P x).source
+is not definitionally equal to the right-hand side
+  {z | ↑z ∈ (presentationAmbientChart P x).source}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:68:61: error: Type mismatch
+  rfl
+has type
+  ?m.51 = ?m.51
+but is expected to have type
+  (presentationZeroLocusChartRaw P x).source = {z | ↑z ∈ (presentationAmbientChart P x).source}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:70:0: error: Not a definitional equality: the left-hand side
+  (presentationZeroLocusChartRaw P x).target
+is not definitionally equal to the right-hand side
+  {u | (u, 0) ∈ (presentationAmbientChart P x).target}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:74:62: error: Type mismatch
+  rfl
+has type
+  ?m.51 = ?m.51
+but is expected to have type
+  (presentationZeroLocusChartRaw P x).target = {u | (u, 0) ∈ (presentationAmbientChart P x).target}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:82:2: error: 'change' tactic failed, pattern
+  (↑(presentationAmbientChart P x) ↑z).1 = ?m.98
+is not definitionally equal to target
+  ↑(presentationZeroLocusChartRaw P x) z =
+    ((presentationCoordinateSplit P.toPreSubmersivePresentation)
+        (↑z - presentationPoint P.toPreSubmersivePresentation x)).1
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:90:2: error: Type mismatch
+  implicitZeroSliceChart_symm_apply_val (presentationAmbientChart P x) (presentationZeroSliceCenter P x) hu
+has type
+  ↑(↑(implicitZeroSliceChart (presentationAmbientChart P x) (presentationZeroSliceCenter P x)).symm u) =
+    ↑(presentationAmbientChart P x).symm (u, 0)
+but is expected to have type
+  ↑(↑(presentationZeroLocusChartRaw P x).symm u) = presentationCoordinateInverse P x u
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:96:2: error: Type mismatch
+  presentationAmbientChart_center_mem_source P x
+has type
+  presentationPoint P.toPreSubmersivePresentation x ∈
+    PartialEquiv.source.{u_2, max u_2 u_3} (presentationAmbientChart P x).toPartialEquiv
+but is expected to have type
+  presentationToZeroLocus P.toPresentation { toAlgHom := x } ∈
+    PartialEquiv.source.{u_2, u_2} (presentationZeroLocusChartRaw P x).toPartialEquiv
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:102:2: error: 'change' tactic failed, pattern
+  (↑(presentationAmbientChart P x) (presentationPoint P.toPreSubmersivePresentation x)).1 = 0
+is not definitionally equal to target
+  ↑(presentationZeroLocusChartRaw P x) (presentationToZeroLocus P.toPresentation { toAlgHom := x }) = 0
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:123:0: error: Not a definitional equality: the left-hand side
+  (presentationZeroLocusChart P x).target
+is not definitionally equal to the right-hand side
+  {u | (u, 0) ∈ (presentationAmbientChart P x).target} ∩ {u | AnalyticAt ℂ (presentationCoordinateInverse P x) u}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:127:68: error: Type mismatch
+  rfl
+has type
+  ?m.74 = ?m.74
+but is expected to have type
+  (presentationZeroLocusChart P x).target =
+    {u | (u, 0) ∈ (presentationAmbientChart P x).target} ∩ {u | AnalyticAt ℂ (presentationCoordinateInverse P x) u}
+RequestProject/Archimedean/PolynomialZeroLocusChart.lean:142:51: error: Application type mismatch: The argument
+  hu.left
+has type
+  Membership.mem.{u_2, u_2} (presentationZeroLocusChartRaw P x).symm.source u
+but is expected to have type
+  Membership.mem.{max u_3 u_2, max u_2 u_3} (presentationAmbientChart P x).target (u, 0)
+in the application
+  presentati
