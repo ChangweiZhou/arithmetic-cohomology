@@ -1,0 +1,128 @@
+ArithCoh.Archimedean.AffineComplexPoint : (S : Type u_1) → [inst : CommRing S] → [Algebra ℂ S] → Type u_1
+@ArithCoh.Archimedean.AffineComplexPoint.toAlgHom : {S : Type u_1} →
+  [inst : CommRing S] → [inst_1 : Algebra ℂ S] → ArithCoh.Archimedean.AffineComplexPoint S → S →ₐ[ℂ] ℂ
+@ArithCoh.Archimedean.AffineComplexPoint.toAlgHom_apply : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  (x : ArithCoh.Archimedean.AffineComplexPoint S) (s : S), x.toAlgHom s = x.toAlgHom s
+@ArithCoh.Archimedean.AffineComplexPoint.ext : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  {x y : ArithCoh.Archimedean.AffineComplexPoint S}, (∀ (s : S), x.toAlgHom s = y.toAlgHom s) → x = y
+@ArithCoh.Archimedean.AffineComplexPoint.instTopologicalSpace : {S : Type u_1} →
+  [inst : CommRing S] → [inst_1 : Algebra ℂ S] → TopologicalSpace (ArithCoh.Archimedean.AffineComplexPoint S)
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_toFun : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S],
+  Continuous fun x => ⇑x.toAlgHom
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_iff : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] (f : X → ArithCoh.Archimedean.AffineComplexPoint S),
+  Continuous f ↔ ∀ (s : S), Continuous fun x => (f x).toAlgHom s
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_eval : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  (s : S), Continuous fun x => x.toAlgHom s
+@ArithCoh.Archimedean.AffineComplexPoint.instT2Space : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S],
+  T2Space (ArithCoh.Archimedean.AffineComplexPoint S)
+@ArithCoh.Archimedean.PresentationZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} → [inst : CommRing S] → [inst_1 : Algebra ℂ S] → Algebra.Presentation ℂ S ι σ → Type u_2
+@ArithCoh.Archimedean.presentationCoordinates : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] → Algebra.Presentation ℂ S ι σ → ArithCoh.Archimedean.AffineComplexPoint S → ι → ℂ
+@ArithCoh.Archimedean.eval_presentationCoordinates : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ) (x : ArithCoh.Archimedean.AffineComplexPoint S)
+  (p : MvPolynomial ι ℂ),
+  (MvPolynomial.eval (ArithCoh.Archimedean.presentationCoordinates P x)) p = x.toAlgHom ((MvPolynomial.aeval P.val) p)
+@ArithCoh.Archimedean.presentationCoordinates_relation : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ)
+  (x : ArithCoh.Archimedean.AffineComplexPoint S) (j : σ),
+  (MvPolynomial.eval (ArithCoh.Archimedean.presentationCoordinates P x)) (P.relation j) = 0
+@ArithCoh.Archimedean.presentationToZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          (P : Algebra.Presentation ℂ S ι σ) →
+            ArithCoh.Archimedean.AffineComplexPoint S → ArithCoh.Archimedean.PresentationZeroLocus P
+@ArithCoh.Archimedean.presentationToZeroLocus_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ) (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),
+  ↑(ArithCoh.Archimedean.presentationToZeroLocus P x) i = x.toAlgHom (P.val i)
+@ArithCoh.Archimedean.presentationZeroLocus_ker : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ) (z : ArithCoh.Archimedean.PresentationZeroLocus P),
+  P.ker ≤ RingHom.ker (MvPolynomial.aeval ↑z)
+@ArithCoh.Archimedean.presentationQuotientEvaluation : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          (P : Algebra.Presentation ℂ S ι σ) → ArithCoh.Archimedean.PresentationZeroLocus P → P.Quotient →ₐ[ℂ] ℂ
+@ArithCoh.Archimedean.presentationFromZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          (P : Algebra.Presentation ℂ S ι σ) →
+            ArithCoh.Archimedean.PresentationZeroLocus P → ArithCoh.Archimedean.AffineComplexPoint S
+@ArithCoh.Archimedean.presentationFromZeroLocus_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ)
+  (z : ArithCoh.Archimedean.PresentationZeroLocus P) (s : S),
+  (ArithCoh.Archimedean.presentationFromZeroLocus P z).toAlgHom s = (MvPolynomial.eval ↑z) (P.σ s)
+@ArithCoh.Archimedean.presentationFromZeroLocus_aeval : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ)
+  (z : ArithCoh.Archimedean.PresentationZeroLocus P) (p : MvPolynomial ι ℂ),
+  (ArithCoh.Archimedean.presentationFromZeroLocus P z).toAlgHom ((MvPolynomial.aeval P.val) p) =
+    (MvPolynomial.eval ↑z) p
+@ArithCoh.Archimedean.presentationFromZeroLocus_toZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ)
+  (x : ArithCoh.Archimedean.AffineComplexPoint S),
+  ArithCoh.Archimedean.presentationFromZeroLocus P (ArithCoh.Archimedean.presentationToZeroLocus P x) = x
+@ArithCoh.Archimedean.presentationToZeroLocus_fromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ)
+  (z : ArithCoh.Archimedean.PresentationZeroLocus P),
+  ArithCoh.Archimedean.presentationToZeroLocus P (ArithCoh.Archimedean.presentationFromZeroLocus P z) = z
+@ArithCoh.Archimedean.continuous_presentationToZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ),
+  Continuous (ArithCoh.Archimedean.presentationToZeroLocus P)
+@ArithCoh.Archimedean.continuous_presentationFromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ),
+  Continuous (ArithCoh.Archimedean.presentationFromZeroLocus P)
+@ArithCoh.Archimedean.presentationPointHomeomorph : {S : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          (P : Algebra.Presentation ℂ S ι σ) →
+            [Fintype ι] →
+              [Fintype σ] → ArithCoh.Archimedean.AffineComplexPoint S ≃ₜ ArithCoh.Archimedean.PresentationZeroLocus P
+@ArithCoh.Archimedean.presentationPointHomeomorph_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ) [inst_2 : Fintype ι]
+  [inst_3 : Fintype σ] (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),
+  ↑((ArithCoh.Archimedean.presentationPointHomeomorph P) x) i = x.toAlgHom (P.val i)
+@ArithCoh.Archimedean.presentationPointHomeomorph_symm_apply : ∀ {S : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] (P : Algebra.Presentation ℂ S ι σ) [inst_2 : Fintype ι]
+  [inst_3 : Fintype σ] (z : ArithCoh.Archimedean.PresentationZeroLocus P) (s : S),
+  ((ArithCoh.Archimedean.presentationPointHomeomorph P).symm z).toAlgHom s = (MvPolynomial.eval ↑z) (P.σ s)
+'ArithCoh.Archimedean.AffineComplexPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.toAlgHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.toAlgHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.instTopologicalSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.instT2Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.PresentationZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.eval_presentationCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationCoordinates_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationToZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationToZeroLocus_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationZeroLocus_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationQuotientEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFromZeroLocus_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFromZeroLocus_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFromZeroLocus_toZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationToZeroLocus_fromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.continuous_presentationToZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.continuous_presentationFromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPointHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPointHomeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPointHomeomorph_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
