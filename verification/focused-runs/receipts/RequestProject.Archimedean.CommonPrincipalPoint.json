@@ -1,0 +1,84 @@
+{
+  "module": "RequestProject.Archimedean.CommonPrincipalPoint",
+  "source": "RequestProject/Archimedean/CommonPrincipalPoint.lean",
+  "source_sha256": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+  "input_sha256": "455de3d9914f3e9bd4dcd5d0c92fed834ef2aee8f0b370a97cf0690937e2c950",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/CommonPrincipalPoint.lean": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+    "RequestProject/Archimedean/GlobalSchemePoint.lean": "d602d9ba7ae7dc6af0aa2ab8b8b319f7058ce54c6d1afa6eda6885a429ef2a93",
+    "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+    "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+    "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+    "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+    "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/CommonPrincipalPoint-20261006T055840/CommonPrincipalPoint.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/CommonPrincipalPoint-20261006T055840/CommonPrincipalPoint.ilean",
+    "RequestProject/Archimedean/CommonPrincipalPoint.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/CommonPrincipalPoint-20261006T055840.log",
+  "started_at_utc": "2026-10-06T05:58:40.122385+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8967888896,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T05:58:40.122400+00:00",
+  "elapsed_seconds": 10.065711259841919,
+  "log_bytes": 0,
+  "mem_available_bytes": 8967651328,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 38,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 2.463498,
+    "system_seconds": 1.389002,
+    "peak_rss_bytes": 2040930304,
+    "major_faults": 0,
+    "minor_faults": 58350
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T05:58:50.188372+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalPoint.olean.private": "bb64d6b45ae471d754ac1dce8a0046282238ebce3fdeed1f5f8f69c4c079be24",
+    ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalPoint.ir": "bbf1962b7856be682cd6f811e220b485fbd8544a1e7d077cbd13ffe630fd7faa",
+    ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalPoint.olean": "e72355a9e2f8146dbf5698a714712af8e1269dcf865c4dd120fb2b7895c420a1",
+    ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalPoint.olean.server": "22f35957ddaaba39fda30484e6dfbd799c6499d2c6fe2122aa3bd1bd722ef077",
+    ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalPoint.ilean": "22c8cd20b8bc7afb437a207e568c356e2d2cd9025e9bee904fe394b69f6b994a"
+  },
+  "olean_sha256": "e72355a9e2f8146dbf5698a714712af8e1269dcf865c4dd120fb2b7895c420a1"
+}

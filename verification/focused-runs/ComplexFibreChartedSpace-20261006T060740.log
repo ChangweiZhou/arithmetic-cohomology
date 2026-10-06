@@ -1,0 +1,26 @@
+RequestProject/Archimedean/ComplexFibreChartedSpace.lean:86:57: error: don't know how to synthesize placeholder for argument `hf`
+context:
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+q : ComplexFibreAffinePoint C σ (complexFibreChosenChart C σ hSmooth p).affineOpen
+this : TopologicalSpace (ComplexRationalPoint C σ) := ⋯
+⊢ Topology.IsOpenEmbedding
+    (ComplexFibreAffinePoint.toComplexRationalPoint C σ (complexFibreChosenChart C σ hSmooth p).affineOpen)
+RequestProject/Archimedean/ComplexFibreChartedSpace.lean:84:57: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+q : ComplexFibreAffinePoint C σ (complexFibreChosenChart C σ hSmooth p).affineOpen
+this : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+⊢ ↑(complexFibreGlobalChartAt C σ hSmooth p)
+      (ComplexFibreAffinePoint.toComplexRationalPoint C σ (complexFibreChosenChart C σ hSmooth p).affineOpen q) =
+    ↑(complexFibreChosenChart C σ hSmooth p).chart q

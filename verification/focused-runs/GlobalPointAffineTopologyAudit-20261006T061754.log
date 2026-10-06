@@ -1,0 +1,50 @@
+@ArithCoh.Archimedean.GlobalSchemePoint.instTopologicalSpace : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    TopologicalSpace (ArithCoh.Archimedean.GlobalSchemePoint f)
+@ArithCoh.Archimedean.GlobalSchemePoint.isOpen_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (S : Set (ArithCoh.Archimedean.GlobalSchemePoint f)),
+  IsOpen S ↔ ∀ (U : ↑X.affineOpens), IsOpen (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f ↑U ⁻¹' S)
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {T : Type u_1}
+  [inst : TopologicalSpace T] (g : ArithCoh.Archimedean.GlobalSchemePoint f → T),
+  Continuous g ↔ ∀ (U : ↑X.affineOpens), Continuous (g ∘ ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f ↑U)
+@ArithCoh.Archimedean.AffineSchemePoint.continuous_toGlobalPoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U → Continuous (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.isOpen_preimage_image_toGlobalPoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U V : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    AlgebraicGeometry.IsAffineOpen V →
+      ∀ (S : Set (ArithCoh.Archimedean.AffineSchemePoint f U)),
+        IsOpen S →
+          IsOpen
+            (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f V ⁻¹'
+              (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U '' S))
+@ArithCoh.Archimedean.AffineSchemePoint.isOpenMap_toGlobalPoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U → IsOpenMap (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_toGlobalPoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U → Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.isOpen_range_toGlobalPoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U → IsOpen (Set.range (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U))
+'ArithCoh.Archimedean.GlobalSchemePoint.instTopologicalSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isOpen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.continuous_toGlobalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpen_preimage_image_toGlobalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpenMap_toGlobalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_toGlobalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpen_range_toGlobalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
