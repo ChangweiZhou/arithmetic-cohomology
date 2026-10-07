@@ -1,0 +1,665 @@
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticTailCoefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticTail_geometric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticTail_finiteRegularEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.hasFPowerSeriesOnBall_finiteRegularEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analytic_regular_pairing_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticSeries_eq_ofScalars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticEven_odd_coeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.evenDescendedSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.evenDescendedSeries_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.evenDescendedSeries_radius_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.evenDescendedSeries_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.evenDescendedSeries_hasSum_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticEven_powerSeries_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticEven_germ_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticAntiInvariantDifferential_germ_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticAntiInvariantDifferential_germ_descent_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticFunction_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticFunction_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticFunctionTail_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticFunctionTail_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.positiveCollarTerm_eq_coordinate_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.negativeCollarTerm_eq_coordinate_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.positiveAnalyticCollar_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.negativeAnalyticCollar_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollar_eq_analytic_functions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_mem_eball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollar_eq_analytic_functions_on_collar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPolynomial_continuous_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collar_coordinate_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateEnergy_eq_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateGram_isHermitian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoordinateGram_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_conj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularPolynomial_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_weighted_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularPolynomial_gram_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fourierFamily_gram_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarRegularGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarRegularGram_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarGram_eq_residueGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarHodge_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarRegularNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarRegularGram_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarRegularNorm_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarHodge_limit_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarSquare_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteCollarSquare_inverse_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarFrequency' does not depend on any axioms
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarFrequency_injective' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collar_angular_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.integral_exp_mul_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collar_positive_radial_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collar_negative_radial_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy_eq_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collar_exp_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy_log_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram_log_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram_regular_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy_regular_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarEnergy_phase_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarCoordinate_regular_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_remainder_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_square_gram_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteRegularEnergy_of_paired_family_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_pos_of_finite_energy_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_pos_of_finite_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_limit_posDef_of_finite_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_limit_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_square_inverse_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.positiveCollarTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.negativeCollarTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarSeriesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.angularMode_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.positiveCollarTerm_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.negativeCollarTerm_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.positiveCollarTerm_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.negativeCollarTerm_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar_eq_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialAngularGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarSeriesBound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialCollar_pairing_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialAngularGram_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialAngularGram_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.partialAngularGram_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram_prefix_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteRegularEnergy_of_summable_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarGram_prefix_log_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarGram_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.summable_norm_of_geometric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarEnergy_eq_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarEnergy_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analyticTail_summable_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.analytic_infiniteCollarGram_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarGram_regular_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarRegularMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarRegularMatrix_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.pairedCoefficients_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarGram_regular_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarRegularMatrix_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarEnergy_regular_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarCoordinateGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodgeGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarRegularLimit_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.patchGram_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_pos_of_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarCoordinate_regular_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodgeGram_eq_residueGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatch_square_gram_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.boundedHodgeEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_limit_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatch_square_inverse_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteRegularEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.pairedCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.pairedCoefficients_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finiteRegularEnergy_of_geometric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.regular_pairing_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarRegularMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarRegularLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarRegularMatrix_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_x_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_angle_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.polarCoordinate_plumbing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.logarithmicHodgeDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.logarithmicHodgeDensity_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.antiInvariantGerm_ramified_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.twoPointQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.twoPointQuotient_leading_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.twoPointQuotient_leading_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squared_quotient_prescribed_leading_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedPole_meromorphicAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolation_square_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedPole_order_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedPole_order_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.complementary_square_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolation_mixed_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolationPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolationPolynomial_eval_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolationPolynomial_eval_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.interpolatedSection_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.two_point_polynomial_evaluation_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.twoPointPrincipalParts' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredNumerator_principalParts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartMatrix_mulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartLift_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartMatrix_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredPrincipalPartMatrix_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branchCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branchCoordinate_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branchInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branchInvolution_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branchCoordinate_deck_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.antiFormCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.antiFormCoefficient_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.antiForm_deck_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadraticCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadratic_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.squaredAntiForm_deck_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadratic_meromorphicAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadratic_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadratic_leading_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ramifiedQuadratic_leading_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.branched_square_simple_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.residueGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.normalizedResidueGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.residueGram_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.residueGram_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.log_neck_scale_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.residue_square_gram_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.radialWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.radialWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.radialWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.radialWeight_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.regularEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.regularEnergy_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.regularEnergy_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.regularEnergy_family_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.patchGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.patchGram_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finitePatchGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.finitePatchGram_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.geometricEnergyMajorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.pairedCoefficients_norm_geometric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.two_ends_paired_geometric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.geometricEnergyMajorant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.geometricEnergyMajorant_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.geometricEnergyMajorant_weighted_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.coefficients_norm_summable_of_uniform_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.infiniteCollarRegularMatrix_family_geometric_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.collarPatchHodge_family_geometric_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.targetScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.scaleProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.targetScale_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.targetScale_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.scaleProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.targetScale_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.target_rescale_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_quotient_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_determinant_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_leading_determinant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_quotient_norm_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_quotient_log_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.weighted_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0LeadingMinor' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0LeadingMinor_upperTriangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0LeadingMinor_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0LeadingMinor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0LeadingMinor' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0LeadingMinor_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0LeadingMinor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1LeadingMinor' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1LeadingMinor_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1LeadingMinor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.full_delta0_selected_minor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinary_delta0_selected_minor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1_selected_minor_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.full_delta0_selected_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinary_delta0_selected_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1_selected_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0Weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0Weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1Weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0Weights_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0Weights_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1Weights_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0Weights_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0Weights_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1Weights_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0Scale_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0Scale_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1Scale_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.fullDelta0Weights_sqrt_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinaryDelta0Weights_sqrt_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1Weights_sqrt_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.metricProfile_log_in_L' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.MetricProfileConclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.metric_profile_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.full_delta0_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.ordinary_delta0_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Parshin.PrymBoundaryAnalytic.delta1_metric_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

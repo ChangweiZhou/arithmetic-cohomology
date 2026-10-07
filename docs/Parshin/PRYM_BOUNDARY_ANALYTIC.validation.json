@@ -1,0 +1,89 @@
+{
+  "scope": "PrymBoundaryAnalytic local analytic/algebraic proofs. Not a geometric theorem over all stable genus-three curves.",
+  "validation_utc": "2026-10-07T04:04:06.885911+00:00",
+  "base_head": "f4f11691f6e719cc1f92dcccc2fee8745e313932",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "declaration_counts": {
+    "proof_modules": 26,
+    "theorems": 214,
+    "definitions": 59,
+    "structures": 0
+  },
+  "build": {
+    "command": "lake build RequestProject.Parshin.PrymBoundaryAnalytic",
+    "passed": true,
+    "jobs": 3575,
+    "new_package_warning_count": 0,
+    "new_package_warnings": [],
+    "scope": "Target and required dependencies; unrelated targets not rebuilt."
+  },
+  "source_gate": {
+    "passed": true,
+    "findings": [],
+    "scope": "All 26 new proof modules; whole project gate also recorded below."
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 908,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 273,
+    "observed_count": 273,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "semantic_scope": {
+    "actual_finite_and_infinite_collar_integrals": true,
+    "actual_analytic_function_series_identification": true,
+    "varying_coefficient_hodge_normalization_from_raw_inputs": true,
+    "positivity_and_inverse_from_nonzero_modes": true,
+    "analytic_anti_invariant_germ_descent_and_simple_pole": true,
+    "weighted_metric_exponents": "Conditional on explicit normalized multiplication/source limits and selected-column identities.",
+    "general_genus_two_riemann_roch_proved": false,
+    "global_stable_curve_and_prym_realization_proved": false,
+    "global_collar_thick_metric_decomposition_proved": false,
+    "theorem_over_all_compactified_M3_proved": false
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymBoundaryAnalytic/AnalyticCoefficients.lean": "400456df0624830fd2de7ea9c7a1ee41e5e4c009a561bbf8be745c953f9e5751",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/AnalyticEvenDescent.lean": "f6e599f56e93fbea5e1a1598da0510311e9f54c30fa8089fc9e4e936c6b088f2",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/AnalyticFunctionSeries.lean": "4a2e2019fed00f3d52566c6912ca418c39451f7804f3374aba1c2b7469c6fbae",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/Audit.lean": "6da85284bf8183f91cb7b7ce7d38466861047ee84f5c36aa1eae9038eff18999",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/CollarCoordinateGram.lean": "ade1e7f05220e7b286d8c9212c94f4ace3312e2f35f8c8a93fe0372f76c0773c",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/CollarFourier.lean": "012a1ed782584c26ed601e59ec72068d703625dda5a935d679a4a5518fe32841",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/CollarHodgeLimit.lean": "1b034ec916e44384435ec3d74d7832bebc2a2867cbb5b9e00b286bef5352e065",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/CollarIntegral.lean": "ac1ec422efd6419fcb242cf6bbd2084e3501f15df26424faebddf665da5d6432",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/CollarLogRadius.lean": "47ba9cfeebac6abbbd87518b67bd4c575abbf0d420b2782ec943f7b35e4c754d",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/HodgeFamilyLimit.lean": "dcb06aa5069c983793f6568fe01fdcf645f81f73fda5e71d5aa0052dd0dd930e",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/HodgeFamilyPositive.lean": "ac03bcf201414b4f1ffec141268fc2fae6581ae0682ededda3c2b36ff269151a",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/InfiniteCollar.lean": "5a4a16fa864638a84e876edb22dfeba9d706f2fd450d5909c192cd41e12835a1",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/InfiniteCollarFamily.lean": "b186df6232286645a15a23c0ee29b2c4cd3756319efa8c539416e7e123b96568",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/InfiniteHodgeLimit.lean": "ddbd377380acc1d205a259de5dfb82ae3aed4ffeb34c76fec3f32cb26a2ab00e",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/PairingSeries.lean": "893b8732f1656233c0ce6b268f6122ae83a9716ed6267fbfbc10b241baf2c334",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/PolarCoordinates.lean": "3be2ec08f6847585106bceca1eadc90120884aa76ed7782fb86f5b891073540f",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/RamifiedAnalyticDescent.lean": "9cca793d4d9e731e1d12146308bceb882a981c4453bdf4da3a4ba74ede24fa90",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/RamifiedGerms.lean": "76f1868b9d9738e7f458d26e15416b35d8863b7c8a48a13e8d3f6821f448ef5e",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/RamifiedInterpolation.lean": "e07456032d55844e7eef392784417725cb5db14e4979de791bbb3ab55310d058",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/RamifiedPullback.lean": "ef93f5a666ec8c4afb7053e5947bf6f5125aea1fde3e39f13a2ddc141de12170",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/ResidueGram.lean": "baa07e6ad906088834d873bd16571e28305a94db95d82134d7462c66bcc0da77",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/SeriesEnergy.lean": "caf3dcfd0149be0eda0e02873d850471335c7edc72b858d82748f1e718f18660",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/ThickGram.lean": "de2e0f7c4bda920677e2e4e018630a8e41474cce6606982fdbb3335805d01a2a",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/UniformAnalyticBounds.lean": "598c09c3353a0e96c524bec4b4fa5d14570042b2d88e5cce3cad118423a214ee",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/WeightedLimits.lean": "76e8a779ef65163834697aaaf80fee49f523d5a59346f507df9c086cec1c0a72",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/WeightedMinors.lean": "e0b9f6cd00e41d4037a1e1643c0a13ae3bbdb7f509750c2f621c791509591be5",
+    "RequestProject/Parshin/PrymBoundaryAnalytic/WeightedProfiles.lean": "213888dd70b09f24a51a06008e5628e914a2e03d7752f71fbc1a8a5b1fff1428",
+    "RequestProject/Parshin/PrymBoundaryAnalytic.lean": "76dfbbc5380eeaeae8f2825df5705fd681d35fb28a5249cfb6fd84190813b230",
+    "docs/Parshin/PRYM_BOUNDARY_ANALYTIC.md": "3776ad2834427c06aa7300ddf4345e39f187c2603356546964c58fe7a9c2e6a2",
+    "docs/Parshin/PRYM_BOUNDARY_ANALYTIC.build.log": "3093b9b9c0a6eed50f3de26e021f9a7bc48f52ed4f340bb7bba9d6147799ecda",
+    "docs/Parshin/PRYM_BOUNDARY_ANALYTIC.axioms.log": "e7a21c41a2a05035264a589e330d190f8612224e32e81d7810ad010cb4081962"
+  },
+  "passed": true
+}
