@@ -1,0 +1,145 @@
+{
+  "status": "exact symbolic verification; not Lean",
+  "character_regular_lattice_index": "6277101735386680763835789423207666416102355444464034512896",
+  "character_regular_lattice_index_power_of_two": 192,
+  "separating_1_plus_2": {
+    "cover_degree": 64,
+    "cover_genus": 129,
+    "graph": "K_16,4",
+    "component_genera": {
+      "16_left": 1,
+      "4_right": 17
+    },
+    "toric_cycles": 45,
+    "branch_length": "ell",
+    "edge_effective_resistance": "19*ell/64",
+    "spanning_trees": "4398046511104",
+    "push_probability": {
+      "left_atom": "16/129",
+      "right_atom": "68/129",
+      "interval_density": "15/(43*ell)"
+    },
+    "measure_difference": {
+      "left_atom": "-9/43",
+      "right_atom": "-6/43",
+      "interval_density": "15/(43*ell)"
+    },
+    "base_potential_gradient": "3*(3*ell - 5*x)/(43*ell)",
+    "base_energy": "21*ell/1849",
+    "cover_normalized_measure_energy": "21*ell/118336",
+    "cover_invariants": {
+      "tau": "107*ell/32",
+      "theta": "12672*ell",
+      "epsilon": "8048*ell/129",
+      "phi": "104129*ell/4128",
+      "lambda": "3266*ell/259"
+    },
+    "base_invariants": {
+      "tau": "ell/4",
+      "theta": "6*ell",
+      "epsilon": "5*ell/3",
+      "phi": "4*ell/3",
+      "lambda": "2*ell/7"
+    },
+    "de_jong_delta_asymptotic": {
+      "parameter": "L=log(1/abs(t)), every node xy=t",
+      "base_linear_coefficient": "8/3",
+      "cover_linear_coefficient": "16304/129",
+      "cover_log_L_coefficient": -270,
+      "cover_minus_64_base_linear_coefficient": "-1904/43",
+      "cover_minus_64_base_log_L_coefficient": -270,
+      "full_source_Sym2_log_determinant_norm_coefficient": "135/2",
+      "status": "deduction from the cited degeneration theorem, conditional on the stated cover model"
+    }
+  },
+  "all_genus_class_checks": [
+    {
+      "g": 2,
+      "roots": 15,
+      "cover_genus": 17,
+      "lambda_coefficient": 105,
+      "delta0_coefficient": -9
+    },
+    {
+      "g": 3,
+      "roots": 63,
+      "cover_genus": 129,
+      "lambda_coefficient": 441,
+      "delta0_coefficient": -39
+    },
+    {
+      "g": 4,
+      "roots": 255,
+      "cover_genus": 769,
+      "lambda_coefficient": 1785,
+      "delta0_coefficient": -159
+    },
+    {
+      "g": 5,
+      "roots": 1023,
+      "cover_genus": 4097,
+      "lambda_coefficient": 7161,
+      "delta0_coefficient": -639
+    },
+    {
+      "g": 6,
+      "roots": 4095,
+      "cover_genus": 20481,
+      "lambda_coefficient": 28665,
+      "delta0_coefficient": -2559
+    },
+    {
+      "g": 7,
+      "roots": 16383,
+      "cover_genus": 98305,
+      "lambda_coefficient": 114681,
+      "delta0_coefficient": -10239
+    },
+    {
+      "g": 8,
+      "roots": 65535,
+      "cover_genus": 458753,
+      "lambda_coefficient": 458745,
+      "delta0_coefficient": -40959
+    },
+    {
+      "g": 9,
+      "roots": 262143,
+      "cover_genus": 2097153,
+      "lambda_coefficient": 1835001,
+      "delta0_coefficient": -163839
+    }
+  ],
+  "irreducible_one_node": {
+    "cover_degree": 64,
+    "cover_genus": 129,
+    "graph": "2 vertices of genus 49, 32 parallel edges",
+    "edge_length": "ell/2",
+    "graph_cycles": 31,
+    "effective_resistance_between_vertices": "ell/64",
+    "tau": "241*ell/192",
+    "theta": "512*ell",
+    "epsilon": "2696*ell/387",
+    "pushed_admissible_mass": {
+      "vertex_atom": "98/129",
+      "edge_density": "31/(129*ell)"
+    },
+    "measure_difference": {
+      "vertex_atom": "4/43",
+      "edge_density": "-4/(43*ell)"
+    },
+    "base_energy": "4*ell/5547",
+    "cover_normalized_measure_energy": "ell/88752",
+    "delta_defect_linear_coefficient": "-2376/43",
+    "delta_defect_log_L_coefficient": 198,
+    "Quillen_defect_linear_coefficient": "-198/43",
+    "geometric_condition": "admissible mod-2 cover after t=u^2; slopes expressed relative to original t",
+    "limitation": "No root-frame source asymptotic inferred here without the ramified boundary lattice comparison."
+  },
+  "general_separating_energy_coefficient": "((h*(m*n*(h + k - 1) + 1) - m*(h + k)*(n*(h - 1) + 1))**2 - (h*(m*n*(h + k - 1) + 1) - m*(h + k)*(n*(h - 1) + 1))*(k*(m*n*(h + k - 1) + 1) - n*(h + k)*(m*(k - 1) + 1)) + (k*(m*n*(h + k - 1) + 1) - n*(h + k)*(m*(k - 1) + 1))**2)/(3*(h + k)**2*(m*n*(h + k - 1) + 1)**2)",
+  "limitations": [
+    "No integral cohomology lattice index inferred from the character matrix.",
+    "No actual Quillen anomaly identified with this graph energy.",
+    "No arithmetic BMY upper bound proved."
+  ]
+}
