@@ -1,0 +1,20 @@
+import RequestProject.Parshin.PrymFixedModelRealization.GeometricPieces
+import RequestProject.Parshin.PrymFixedModelRealization.GeometricPiecesFrozen
+import RequestProject.Parshin.PrymFixedModelRealization.GeometricPiecesCentral
+import RequestProject.Parshin.PrymFixedModelRealization.Intersection
+import RequestProject.Parshin.PrymFixedModelRealization.ReesPencil
+import RequestProject.Parshin.PrymFixedModelRealization.GraphNormalization
+import RequestProject.Parshin.PrymFixedModelRealization.TraitComparisonClosure
+import RequestProject.Parshin.PrymFixedModelRealization.TraitComparisonNumberField
+import RequestProject.Parshin.PrymFixedModelRealization.NumberFieldClosure
+import RequestProject.Parshin.PrymFixedModelRealization.CompactRationalTraits
+import RequestProject.Parshin.PrymFixedModelRealization.CompactRationalNumberField
+
+/-!
+# Fixed-model realization of the double-conic pencil
+
+Entry point for the formal deductions in
+`docs/Parshin/PrymFixedModelRealization/source.md`. The accompanying audit
+records exactly which geometric foundations are inputs and which statements
+are proved. This package does not claim a universal genus-three BMY theorem.
+-/

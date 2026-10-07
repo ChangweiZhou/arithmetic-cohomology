@@ -1,0 +1,67 @@
+{
+  "date_utc": "2026-10-07T23:47:02.295132+00:00",
+  "branch": "codex/parshin-ramification",
+  "checked_parent": "14bdcca78b04603f353b7328156bbd189fb0a899",
+  "integration_baseline": "5031900859519a993d361bb529d90bad322663d9",
+  "lake": {
+    "scope": "Ordinary full default-target Lake build, with valid cache reuse",
+    "maximum_compiler_processes": 2,
+    "compiler_threads": 1,
+    "official_compiler": "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean",
+    "resource_delegate": "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/sysroot/bin/lean",
+    "compiler_sha256": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "passed": true,
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "exit_code": 0,
+    "source_unchanged": true
+  },
+  "lake_jobs": 9426,
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 1400,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 44,
+    "observed_count": 44,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "axiom_receipt_origin": "Fresh ordinary Lake compilation of new Audit.lean; only Lake display prefixes removed, multiline continuations retained.",
+  "full_log_sha256": "973803a5dd54d19efb4d9be13eac46b7b3cf83b6d65fb1594524b7f846bcb0f7",
+  "axiom_log_sha256": "6a129216d1f644cd82174ff87dd3375ffe44103df649105a5e4bd1e50209629d",
+  "checked_new_lean_sources": {
+    "RequestProject/Parshin/PrymFixedModelRealization/Audit.lean": "73adcb99be343a19110af7007542745925f748eb4681b449292b0b785e8e3c64",
+    "RequestProject/Parshin/PrymFixedModelRealization/Closure.lean": "87ba7b4cf4796f3d35545c9fca12c7239e84c83f25589fe6065dabe99bd472bd",
+    "RequestProject/Parshin/PrymFixedModelRealization/CompactRational.lean": "7b9f643f828537f26a6f5a5d24d2eaebb157735e5daf178975caa16a733349eb",
+    "RequestProject/Parshin/PrymFixedModelRealization/CompactRationalNumberField.lean": "5ebd6beaecb74cdd8d5dfe43bd50a50c45fc8d9f83dac784dca80955aaceb008",
+    "RequestProject/Parshin/PrymFixedModelRealization/CompactRationalTraits.lean": "00f4806cf256119e9e69bb79613d390838a78f7c9d66a9b3ce5c99dc589b74ce",
+    "RequestProject/Parshin/PrymFixedModelRealization/GeometricPieces.lean": "0495bb7bae035902eb449477b5a342e8f32b932b462345603714fed6b3209af7",
+    "RequestProject/Parshin/PrymFixedModelRealization/GeometricPiecesCentral.lean": "ded38269a4d5166947974be98736e60f600dde2580de26f1d6ab83d95a3855d1",
+    "RequestProject/Parshin/PrymFixedModelRealization/GeometricPiecesCore.lean": "11c023758997820358574b4d09ee89ce55814574f1416a248df9dbbca7203fe9",
+    "RequestProject/Parshin/PrymFixedModelRealization/GeometricPiecesElimination.lean": "93d72954eff612e5924c58936eff064e57904863e64f6eb6395a2391a89ba4df",
+    "RequestProject/Parshin/PrymFixedModelRealization/GeometricPiecesFrozen.lean": "83daf7c740e0ea8d91111fde0878eda9ce668b0599ea17dd0e69737247f0a343",
+    "RequestProject/Parshin/PrymFixedModelRealization/GraphNormalization.lean": "edce629d509500cd15e079423605f627dce93c0cf9d3647ce9a67125a6955a10",
+    "RequestProject/Parshin/PrymFixedModelRealization/Intersection.lean": "d22e83290f53b31b78d067a917e6bedbb681110d4feae1572e26f819668ad6ab",
+    "RequestProject/Parshin/PrymFixedModelRealization/NumberFieldClosure.lean": "019d16f227c39d1af7eb2cce80dbc695437c0a2b757f6d72015504a70cf28b4d",
+    "RequestProject/Parshin/PrymFixedModelRealization/ReesPencil.lean": "8ae1e37a44fd8da7ac08aa1a180812210009d7df34f0f39316ca55f08a6b18a1",
+    "RequestProject/Parshin/PrymFixedModelRealization/TraitComparison.lean": "8d05e561a3fcd8d693b203686d32a39ba19287659bcdf1e458f1b28217a89a72",
+    "RequestProject/Parshin/PrymFixedModelRealization/TraitComparisonClosure.lean": "fc13264ed158c9ed38044d8a400d40630f48e607aa6c6dfc00ccf149edc8633a",
+    "RequestProject/Parshin/PrymFixedModelRealization/TraitComparisonNumberField.lean": "3a916e5c92d7947d80aa1d902ff9f17e7a2dafc141b5aec03b53916368df96c6",
+    "RequestProject/Parshin/PrymFixedModelRealization/VerticalCartier.lean": "51b2c0acb3aba9156411a6098b77d4bf840378c825998586cbd2643a448819c4",
+    "RequestProject/Parshin/PrymFixedModelRealization.lean": "daa7061ee09eead19ec7a8def5b9c28e152071fc05388210d647dadfee51a838"
+  },
+  "build_driver_sha256": "ce54bbaf0bfcd24867539ebf3ed545c96a8acd76f0c9f3ee8d692767d7f567eb",
+  "scope": "Formal deductions with explicit standard geometric inputs and documented uninstantiated pencil realization obligations; no end-to-end stable family construction or universal BMY claim."
+}
