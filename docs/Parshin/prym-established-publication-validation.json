@@ -1,0 +1,96 @@
+{
+  "checked_at_utc": "2026-10-07T02:59:45.781906+00:00",
+  "base_commit": "0904f934eb6501f632537a6d3266eee1f0a5ae7b",
+  "packages": [
+    "RequestProject.Parshin.PrymTriple",
+    "RequestProject.Parshin.PrymM3"
+  ],
+  "full_repository_build": {
+    "passed": true,
+    "jobs": 8897,
+    "log_sha256": "e0366efa45c8a9c028cbed33f3d4474e3451f683f110e076ad6da6603b041012",
+    "timing": "Completed before the public umbrella and README gained the PrymM3 entry."
+  },
+  "joint_public_entry_build": {
+    "command": "lake build RequestProject.Parshin",
+    "passed": true,
+    "jobs": 3672,
+    "log_sha256": "57bd3c3ffa4237247b8e1a3c36eb1e4acab80e328d9fc60a6deadb8e3e0fdf09"
+  },
+  "axiom_audits": {
+    "PrymM3": {
+      "gate": "listed_axiom_receipts",
+      "expected_count": 107,
+      "observed_count": 107,
+      "missing": {},
+      "unexpected": {},
+      "violations": [],
+      "lean_errors": false,
+      "passed": true,
+      "scope": "Only declarations explicitly listed in the audit source."
+    },
+    "PrymTriple": {
+      "gate": "listed_axiom_receipts",
+      "expected_count": 238,
+      "observed_count": 238,
+      "missing": {},
+      "unexpected": {},
+      "violations": [],
+      "lean_errors": false,
+      "passed": true,
+      "scope": "Only declarations explicitly listed in the audit source."
+    }
+  },
+  "published_lean_source_scan": {
+    "passed": true,
+    "files_scanned": 35,
+    "findings": []
+  },
+  "m3_existing_validation_hashes_match": true,
+  "graph_atlas_checks": {
+    "both_passed": true,
+    "graph_types": 42,
+    "certification": "Exact Python computations; completeness is not Lean certified."
+  },
+  "lean_sha256": {
+    "RequestProject/Parshin/PrymM3/Audit.lean": "66971e12e12de279c463524564a9dff3a95d856d7568e00d83db056dad9d333c",
+    "RequestProject/Parshin/PrymM3/BoundaryLedger.lean": "e72ed401910a09261c7611c04df391e7c30aa704d42bc8aab0ef8622ac16c38a",
+    "RequestProject/Parshin/PrymM3/CompactTrees.lean": "89bb2a41e6b3a12c89915e831790813766875dea2f4f740e594ca9c2c0c39131",
+    "RequestProject/Parshin/PrymM3/CompactType.lean": "97fe4d29bd7d61cec7d3dab5be10ba2122b8a04e6002c927736bff62d08b43f3",
+    "RequestProject/Parshin/PrymM3/FiniteQuadrics.lean": "cfdacba2fd457694f2585622af82646c39b9a63b4264ff98755b9944ae92b682",
+    "RequestProject/Parshin/PrymM3/Nonseparating.lean": "7010e6b5159fb740fd8c393868e69eefb46f49c63141ec8d74cd89e73650fa7c",
+    "RequestProject/Parshin/PrymM3/PacketImage.lean": "326be8ca122da864806963cc5a679bfa37db697be0825ead4d65cf8eab4a25ca",
+    "RequestProject/Parshin/PrymTriple/Audit.lean": "9771046e6bf12f1d9133edc05c36d9a8580514de7c7f2b9ac18f0d1d89d457c1",
+    "RequestProject/Parshin/PrymTriple/BlockCokernel.lean": "ac0e64beaca0e583a66cd71713db7543ed8c2497b9d35fab50cb0dc1f567c8cd",
+    "RequestProject/Parshin/PrymTriple/Canonical.lean": "976b6b223daec515f123b27d3f5be6b15c2e67b3ff0bb476e58025e471f5cc64",
+    "RequestProject/Parshin/PrymTriple/Census.lean": "7d560a2048f99b09668917b064a727c95a01835b72f5fd2aacd2d1b96c7d56cf",
+    "RequestProject/Parshin/PrymTriple/Charts.lean": "c40cd377682181ff17bb5e09fa2ecd17fe6b148c221a6b299941149c752cd48f",
+    "RequestProject/Parshin/PrymTriple/EvenOdd.lean": "69f6265e4ec1fa32b3e18b06061ea3bd4b6d5519075c24aa7c97349f8c6aabf6",
+    "RequestProject/Parshin/PrymTriple/Examples.lean": "f620d27751597c61eabe2829b556a11ed2958f01e6f43f78808df6bf1d77c1ac",
+    "RequestProject/Parshin/PrymTriple/Fixed.lean": "9db2606705314894d6f97ef80941274c22eebdd692dd556fcaea610cd94b2ff9",
+    "RequestProject/Parshin/PrymTriple/GoodPairs.lean": "68d0ef0bb9af422ce75e9d9c7f9542cd7cd1f326c97c8f276d71ed6f721ba91a",
+    "RequestProject/Parshin/PrymTriple/Grade.lean": "7b620e4e7f85e2852f310c07b3e23117232de7b2627ec28e1590c969134e96ca",
+    "RequestProject/Parshin/PrymTriple/Ideals.lean": "1bc9f18dd2c8d5f5157aa6bb58f56cfc304d03453186ecea99195c573fe5d2e8",
+    "RequestProject/Parshin/PrymTriple/Labels.lean": "9f32c57fab20ad83c2b96c75e209bb29e311f7d79a467a8f5592bf3c9bbb9b67",
+    "RequestProject/Parshin/PrymTriple/ModelAlgebra.lean": "d16b7e67da6763bb07a509da5f56cdcf4cab75581f2919e374f2fdcdaec1568d",
+    "RequestProject/Parshin/PrymTriple/Orders.lean": "790816a051bd09862405ef527867572a272b81c3f6ab8de44daaf144742686ae",
+    "RequestProject/Parshin/PrymTriple/Pivots.lean": "26de62edf85f9c6d69ca6acc989eee3c5056e54d6944159f2c08083074359ff8",
+    "RequestProject/Parshin/PrymTriple/PolynomialColumns.lean": "cad0e023552bce90b18024bc8c3e5ce9019fa634a2eacb21db7d6966ece71a5d",
+    "RequestProject/Parshin/PrymTriple/Raw.lean": "672534351a806832eee8464ef8a52e61e3c0b3a614d8f43533ce8be6a54491fd",
+    "RequestProject/Parshin/PrymTriple/Regime.lean": "47a013ef1367b78910ac7f0b53885782970a69125133320546f19ad84c74acb8",
+    "RequestProject/Parshin/PrymTriple/Repair.lean": "b7e6b4405d3caad9e7f07cad1b02aa020ed5b1aa96e12ecd5b27fb9f30c5f5ba",
+    "RequestProject/Parshin/PrymTriple/Results.lean": "ddf2b63a9d07254190c67fba0af1605400d44c309fe247840096094e24d1379f",
+    "RequestProject/Parshin/PrymTriple/SourceFrames.lean": "78960b57df93f5c5e3cda6db77b945c828e5d05691eb1f3b80bdfdb8b688b289",
+    "RequestProject/Parshin/PrymTriple/Stable.lean": "6b47772f73ccfcad435ac16b7ec3d43d819c61588f0fe92eece63f102ce69b09",
+    "RequestProject/Parshin/PrymTriple/SupportOrders.lean": "26c03fb29383bc1f9b0b66a3e9126ebccaa699b0a650b872003c2ff9109c36b9",
+    "RequestProject/Parshin/PrymTriple/Target.lean": "543e61363b43f60191760152325e430c785f65ed7b40e21dd863bed8b68ce626",
+    "RequestProject/Parshin/PrymTriple/Weights.lean": "04d12368d03cb900856e949cc0074506c6843f8160842b690969efb96fe09e70",
+    "RequestProject/Parshin/PrymM3.lean": "04eb834645d0750c7dd52e0231bba77d8b5e775e2ffe753b7bcf2b21f1ab85c7",
+    "RequestProject/Parshin/PrymTriple.lean": "46ded67546f1aea6e5e8d5a617fc7da1aeea7784ba25bf9a840b6a38fc0a6392",
+    "RequestProject/Parshin.lean": "5b180bb70e40ab8b640594a0d88eb5eb79279a6f3acf8e536ca90205fea4a497"
+  },
+  "integration_sha256": {
+    "docs/Parshin/README.md": "041ea09579112cdf6b3a9977fead1291b669f5bdd0de942cfe68a438234d14ec"
+  },
+  "scope": "Publish the established isolated-triple results and validated genus-three ordinary-packet package together. The individual reports identify external geometric inputs and distinguish Lean proofs from paper geometry and computational atlas checks."
+}

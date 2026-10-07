@@ -123,3 +123,9 @@ The isolated triple-cluster stable frames, weighted minor law, complete
 560-pair census, individual cyclic cokernels, and fixed-packet defect and
 repair are documented in [PRYM_TRIPLE_CLUSTER.md](PRYM_TRIPLE_CLUSTER.md),
 with public entry `RequestProject.Parshin.PrymTriple`.
+
+The genus-three ordinary packet image, finite incidence certificates,
+compact-type and one-node product calculations, and computational boundary
+atlas are documented in [PRYM_M3.md](PRYM_M3.md), with public entry
+`RequestProject.Parshin.PrymM3`. The report distinguishes Lean deductions
+from geometric inputs and the computational graph classification.

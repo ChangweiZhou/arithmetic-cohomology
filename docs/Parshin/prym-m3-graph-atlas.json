@@ -1,0 +1,2304 @@
+{
+  "scope": "Connected stable genus-three weighted multigraphs, up to vertex permutation",
+  "certification": "Computational enumeration; graph classification not formalized in Lean",
+  "lean_proved_search_bounds": {
+    "vertex_count": 4,
+    "node_count": 6,
+    "module": "RequestProject.Parshin.PrymM3.BoundaryLedger"
+  },
+  "geometric_interpretation": {
+    "dimension": "Uses Riemann-Roch, Serre duality, and component deformation theory externally",
+    "two_torsion": "Locally free Pic^0 two-torsion over an algebraically closed field of characteristic zero; not the full compactified 63-label fiber",
+    "warning": "A weighted graph does not distinguish hyperelliptic subloci, marked-point conditions, admissible-cover types, or smoothing frames"
+  },
+  "counts": {
+    "total": 42,
+    "by_node_count": [
+      1,
+      2,
+      5,
+      9,
+      12,
+      8,
+      5
+    ],
+    "by_vertex_count": [
+      4,
+      12,
+      15,
+      11
+    ],
+    "by_cycle_rank": [
+      4,
+      9,
+      14,
+      15
+    ]
+  },
+  "graphs": [
+    {
+      "id": "G3-001",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 3,
+          "valence": 0,
+          "stability_weight": 4,
+          "pointed_component_dimension": 6,
+          "normalization_bicanonical_dimension": 6
+        }
+      ],
+      "edges": [],
+      "vertex_count": 1,
+      "node_count": 0,
+      "cycle_rank": 0,
+      "component_genus_sum": 3,
+      "stratum_dimension": 6,
+      "normalization_bicanonical_dimension_sum": 6,
+      "locally_free_two_torsion_exponent": 6,
+      "locally_free_nontrivial_two_torsion_count": 63,
+      "compact_type": true,
+      "compact_type_name": "smooth genus three"
+    },
+    {
+      "id": "G3-002",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 2,
+          "valence": 2,
+          "stability_weight": 4,
+          "pointed_component_dimension": 5,
+          "normalization_bicanonical_dimension": 7
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 1,
+      "node_count": 1,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 5,
+      "normalization_bicanonical_dimension_sum": 7,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-003",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 1,
+          "genus": 2,
+          "valence": 1,
+          "stability_weight": 3,
+          "pointed_component_dimension": 4,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 1,
+      "cycle_rank": 0,
+      "component_genus_sum": 3,
+      "stratum_dimension": 5,
+      "normalization_bicanonical_dimension_sum": 7,
+      "locally_free_two_torsion_exponent": 6,
+      "locally_free_nontrivial_two_torsion_count": 63,
+      "compact_type": true,
+      "compact_type_name": "elliptic and genus two"
+    },
+    {
+      "id": "G3-004",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 1,
+          "valence": 4,
+          "stability_weight": 4,
+          "pointed_component_dimension": 4,
+          "normalization_bicanonical_dimension": 8
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 1,
+      "node_count": 2,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 4,
+      "normalization_bicanonical_dimension_sum": 8,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-005",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 2,
+          "valence": 1,
+          "stability_weight": 3,
+          "pointed_component_dimension": 4,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 2,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 4,
+      "normalization_bicanonical_dimension_sum": 8,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-006",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 3,
+          "stability_weight": 3,
+          "pointed_component_dimension": 3,
+          "normalization_bicanonical_dimension": 6
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 2,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 4,
+      "normalization_bicanonical_dimension_sum": 8,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-007",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 2,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 4,
+      "normalization_bicanonical_dimension_sum": 8,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-008",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 2,
+      "cycle_rank": 0,
+      "component_genus_sum": 3,
+      "stratum_dimension": 4,
+      "normalization_bicanonical_dimension_sum": 8,
+      "locally_free_two_torsion_exponent": 6,
+      "locally_free_nontrivial_two_torsion_count": 63,
+      "compact_type": true,
+      "compact_type_name": "chain of three elliptics"
+    },
+    {
+      "id": "G3-009",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 6,
+          "stability_weight": 4,
+          "pointed_component_dimension": 3,
+          "normalization_bicanonical_dimension": 9
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 3
+        }
+      ],
+      "vertex_count": 1,
+      "node_count": 3,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-010",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 3,
+          "stability_weight": 3,
+          "pointed_component_dimension": 3,
+          "normalization_bicanonical_dimension": 6
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 3
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 3,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-011",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 3,
+          "stability_weight": 3,
+          "pointed_component_dimension": 3,
+          "normalization_bicanonical_dimension": 6
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 3,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-012",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 3,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-013",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 5,
+          "stability_weight": 3,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 7
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 2
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 3,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-014",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 3,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-015",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 3,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-016",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 3,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-017",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 3,
+      "cycle_rank": 0,
+      "component_genus_sum": 3,
+      "stratum_dimension": 3,
+      "normalization_bicanonical_dimension_sum": 9,
+      "locally_free_two_torsion_exponent": 6,
+      "locally_free_nontrivial_two_torsion_count": 63,
+      "compact_type": true,
+      "compact_type_name": "rational center and three elliptic leaves"
+    },
+    {
+      "id": "G3-018",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 5,
+          "stability_weight": 3,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 7
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 3
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 4,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-019",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 4
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 4,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-020",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 5,
+          "stability_weight": 3,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 7
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 4,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-021",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 2,
+      "node_count": 4,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-022",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-023",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-024",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-025",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 3
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-026",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 2,
+          "stability_weight": 2,
+          "pointed_component_dimension": 2,
+          "normalization_bicanonical_dimension": 4
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-027",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 4,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-028",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 4,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-029",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 2
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 4,
+      "cycle_rank": 1,
+      "component_genus_sum": 2,
+      "stratum_dimension": 2,
+      "normalization_bicanonical_dimension_sum": 10,
+      "locally_free_two_torsion_exponent": 5,
+      "locally_free_nontrivial_two_torsion_count": 31,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-030",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 3
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 5,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-031",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 5,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-032",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 5,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-033",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 5,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-034",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 4,
+          "stability_weight": 2,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 5
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 0,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 3,
+      "node_count": 5,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-035",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 5,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-036",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 2
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 5,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-037",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 1,
+          "valence": 1,
+          "stability_weight": 1,
+          "pointed_component_dimension": 1,
+          "normalization_bicanonical_dimension": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 5,
+      "cycle_rank": 2,
+      "component_genus_sum": 1,
+      "stratum_dimension": 1,
+      "normalization_bicanonical_dimension_sum": 11,
+      "locally_free_two_torsion_exponent": 4,
+      "locally_free_nontrivial_two_torsion_count": 15,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-038",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 6,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 0,
+      "normalization_bicanonical_dimension_sum": 12,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-039",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 2,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 6,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 0,
+      "normalization_bicanonical_dimension_sum": 12,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-040",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 2
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 3,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 6,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 0,
+      "normalization_bicanonical_dimension_sum": 12,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-041",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 3,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 6,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 0,
+      "normalization_bicanonical_dimension_sum": 12,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    },
+    {
+      "id": "G3-042",
+      "vertices": [
+        {
+          "id": 0,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 1,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 2,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        },
+        {
+          "id": 3,
+          "genus": 0,
+          "valence": 3,
+          "stability_weight": 1,
+          "pointed_component_dimension": 0,
+          "normalization_bicanonical_dimension": 3
+        }
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 0,
+          "target": 3,
+          "multiplicity": 1
+        },
+        {
+          "source": 1,
+          "target": 1,
+          "multiplicity": 1
+        },
+        {
+          "source": 2,
+          "target": 2,
+          "multiplicity": 1
+        },
+        {
+          "source": 3,
+          "target": 3,
+          "multiplicity": 1
+        }
+      ],
+      "vertex_count": 4,
+      "node_count": 6,
+      "cycle_rank": 3,
+      "component_genus_sum": 0,
+      "stratum_dimension": 0,
+      "normalization_bicanonical_dimension_sum": 12,
+      "locally_free_two_torsion_exponent": 3,
+      "locally_free_nontrivial_two_torsion_count": 7,
+      "compact_type": false,
+      "compact_type_name": null
+    }
+  ]
+}
