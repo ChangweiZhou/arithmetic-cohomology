@@ -1,0 +1,19 @@
+import RequestProject.Archimedean.ComplexFibre01Coefficients
+
+-- Plain audit candidate. Not executed. Eight matched public endpoint queries.
+#check @ArithCoh.Archimedean.realAntilinear_eq_form01
+#print axioms ArithCoh.Archimedean.realAntilinear_eq_form01
+#check @ArithCoh.Archimedean.ComplexFibreChartTargetCoefficientFamily
+#print axioms ArithCoh.Archimedean.ComplexFibreChartTargetCoefficientFamily
+#check @ArithCoh.Archimedean.complexFibre01Coefficient
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient
+#check @ArithCoh.Archimedean.complexFibre01Coefficient_reconstruct
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient_reconstruct
+#check @ArithCoh.Archimedean.complexFibre01Coefficient_injective
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient_injective
+#check @ArithCoh.Archimedean.complexFibre01Coefficient_exists_smoothRepresentative
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient_exists_smoothRepresentative
+#check @ArithCoh.Archimedean.complexFibre01Coefficient_overlap
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient_overlap
+#check @ArithCoh.Archimedean.complexFibre01Coefficient_globalDbar
+#print axioms ArithCoh.Archimedean.complexFibre01Coefficient_globalDbar
