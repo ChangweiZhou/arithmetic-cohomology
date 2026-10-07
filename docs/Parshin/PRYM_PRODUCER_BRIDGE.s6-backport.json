@@ -1,0 +1,3792 @@
+{
+  "package": "PrymProducerBridge",
+  "accepted_source_branch": "iteration-10-sparkie-s6-serre-lambda",
+  "accepted_source_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "entry_module": "RequestProject.SerreLambda.ArithmeticSerreCanonical",
+  "closure_sources": 540,
+  "new_sources": 133,
+  "existing_sources_unchanged": 407,
+  "operation": "Exact source dependency backport; no branch merge and no existing source replacement.",
+  "files": [
+    {
+      "module": "RequestProject.Arith.Codifferent",
+      "path": "RequestProject/Arith/Codifferent.lean",
+      "sha256": "f3da82cbad164f0220e9e398920b0ff5a45076ad48cc561c55d781538085adff",
+      "git_blob": "ca553674598f5cbebb2876d8bb6d4109ae02eae6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.CodifferentDuality",
+      "path": "RequestProject/Arith/CodifferentDuality.lean",
+      "sha256": "e5bb19e170a5dd392eae83e6b94c7a5268b25d4a6e32471e0cce401fcc79eba6",
+      "git_blob": "53ac34cf3fd27b63802472657edf0e2aa73f0a9e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.CompactConeQuasiIso",
+      "path": "RequestProject/Arith/CompactConeQuasiIso.lean",
+      "sha256": "ddbc7e5fe7a6d016d3ad130745e571a978978f3660ca10bd774df00103030404",
+      "git_blob": "f775f905acdd2279e316ba2274c5c2f1fadf249f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.ConeDuality",
+      "path": "RequestProject/Arith/ConeDuality.lean",
+      "sha256": "9393bc9a05105cfbdf74a6b46200ebb233bb9fac1b34a31df34d8864a089f5dd",
+      "git_blob": "430dda5b9c28ad922ad5cc5389d76ae7385f3e2c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.ConeNaturality",
+      "path": "RequestProject/Arith/ConeNaturality.lean",
+      "sha256": "e3c3cc98f185472f2c067f20b903917899dd2d343f3fad62b388075a540ab04b",
+      "git_blob": "b093dd84e3ac2ce0a1344657789ffaed629c654c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.ConeTopology",
+      "path": "RequestProject/Arith/ConeTopology.lean",
+      "sha256": "0bb773d04a8e0a6a3726fb9468a1b17b8d95a25392ec43e1bcb1d00f94119bcb",
+      "git_blob": "dafc7904bf23acd76b72aa3a009a3a5eb12b4fe3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.RealChar",
+      "path": "RequestProject/Arith/RealChar.lean",
+      "sha256": "ab914363201632a68fd5929e1536fd8e262a87a5b54cfb9f6f56603dbd43301d",
+      "git_blob": "dc6a24f5d18aacb2c45cff3f8bb45dafbe504d14",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.ReversedDual",
+      "path": "RequestProject/Arith/ReversedDual.lean",
+      "sha256": "f96f8db6a02ce8c156ddd6debe78779d0cd7057aa474469d83fb36795bbdc65b",
+      "git_blob": "4f74a62b621022273ce97b982ae9c54e19916d1d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermCone",
+      "path": "RequestProject/Arith/TwoTermCone.lean",
+      "sha256": "6f8ed7c78b2c2392a2b07bbdadc8e423d24ed8c6d97014a00ad60daa4b4019f1",
+      "git_blob": "1bc11ef5dba1466bfc9ee91834e83720771a4233",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIso",
+      "path": "RequestProject/Arith/TwoTermQuasiIso.lean",
+      "sha256": "936114e5c07a5cc93f82fe24ac5d8893c99e964e3c8062c7edefee8086b620ed",
+      "git_blob": "8aa03a83488194fab7869647947dd496ac96b77b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturality",
+      "path": "RequestProject/BaseLinear/CechNaturality.lean",
+      "sha256": "22ac535711b893ce08e259943fcb21723bba172d33bbb4fa3853673fceaa7b9f",
+      "git_blob": "14569cbb6c547560f25b162f01f603fcb6d5ec8b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.BaseLinear.OKModel",
+      "path": "RequestProject/BaseLinear/OKModel.lean",
+      "sha256": "0d15438766977a80828dd617a86b5a21eb5f6702754cd9308ec70017f2e2b407",
+      "git_blob": "816e82c1788ca3c504988d9a016bcc9a280cae66",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModel",
+      "path": "RequestProject/BaseLinear/ProjectiveModel.lean",
+      "sha256": "ad84774ef26f34b37107513f54c3160094868d0d5a10e6bc9a93e176a318bb5c",
+      "git_blob": "3cf367e1f1a09f074cd1d60633627337720346f2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeAction",
+      "path": "RequestProject/BaseLinear/SchemeAction.lean",
+      "sha256": "467ad20afd43a0ec55103624fc0d596aa572cd30fead760b4af597b70a82bb17",
+      "git_blob": "0cc0f2b7ebcfd5b4786a818c6eba9e6b270c6a4d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.BaseLinear.SheafAction",
+      "path": "RequestProject/BaseLinear/SheafAction.lean",
+      "sha256": "2c553c9d5504c1a60f6b639ac7d155532e980419080f924f165f6334fd2b14bb",
+      "git_blob": "9ca50fa917d702878db2fb688fbdedabcb4e3289",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineBaseChange",
+      "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4",
+      "git_blob": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLineBundle",
+      "path": "RequestProject/ClosedImmersion/AffineLineBundle.lean",
+      "sha256": "1f201c2c38b3e196a901e2ec631de31dafe565279a7cd7d2eab50c59766da785",
+      "git_blob": "3b82fcab682a775ea3f9178b5dd34a34b126635a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "git_blob": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "git_blob": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePresentation",
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "git_blob": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "git_blob": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "git_blob": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartCompatibility",
+      "path": "RequestProject/ClosedImmersion/ChartCompatibility.lean",
+      "sha256": "ef77462bfd31562842eb467be54d1ddc5a414b77328c4d27083d10e7d4f98662",
+      "git_blob": "fa46c4b0075c51abfc2db65224d9edb8003ab48e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "RequestProject/ClosedImmersion/ChartModules.lean",
+      "sha256": "b33236dabed607b2cdc80e15e1680d42a22e075a793ce2f28b29c3fda573dce7",
+      "git_blob": "2d90c93c6ef8575b67a09e52c5ad79122444eb87",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedAdjunction",
+      "path": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+      "sha256": "749a11626881b87bf2bd5f65572e5928db7a53370683d1f98f262e0fffe56ff3",
+      "git_blob": "271d19d9aa63504bfdd1ac312eb0d7c6e1b6c205",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "path": "RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "sha256": "c33fd78226b28705a3f89db2ec354c90bc4108d1dbe1bb47cdb1cef99713256a",
+      "git_blob": "9ad43abfb9b72ee41f5ac124f20b321037e11afe",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ExactPushforward",
+      "path": "RequestProject/ClosedImmersion/ExactPushforward.lean",
+      "sha256": "325db85e83f4869b66ebf446919bbbe8b033906a02d28abd29b912b024d4f1d4",
+      "git_blob": "489f501503296c975e12bb078544f782e4f4c521",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlas",
+      "path": "RequestProject/ClosedImmersion/FiniteLineBundleAtlas.lean",
+      "sha256": "267b557ad390360bccf667960c777e1787d4d1b32062ec00c26223f64fb8ce56",
+      "git_blob": "8d59dc0b4a281b79a62fb0d48a3179dc4b3660f4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.GlobalCoherence",
+      "path": "RequestProject/ClosedImmersion/GlobalCoherence.lean",
+      "sha256": "97f04ba87551504ff3cce61a1219bd1a1b25aa879f19fa52f19726ffc11591f8",
+      "git_blob": "aebc1accade1f2a074f8bd76a6b177db75d02b5f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LineBundleCoherence",
+      "path": "RequestProject/ClosedImmersion/LineBundleCoherence.lean",
+      "sha256": "660512dcad6907f3409459c63eefd71b1a0aa7aa5e79104bda0c98de7308bcac",
+      "git_blob": "e20ee6ad1dab94db01dc3eea42d857d39f105ca0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveChartModules",
+      "path": "RequestProject/ClosedImmersion/ProjectiveChartModules.lean",
+      "sha256": "9cc1b8b9d2bfdf35388b8ffcf2e1b7502c0937dcb3211e6817c0ad9b2cc0effd",
+      "git_blob": "034427ce6e8dc8a9f8d248a17dc8f5c7e82cb4f9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+      "path": "RequestProject/ClosedImmersion/ProjectivePushforward.lean",
+      "sha256": "9acf7ab070331f71c9b493c2ea124450ed08ef054e96d9931e0812f8981b33dc",
+      "git_blob": "29f7108aec51bcb3d5fa05b865cdac84bc3cd4f8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSections",
+      "path": "RequestProject/ClosedImmersion/PushforwardSections.lean",
+      "sha256": "3de5bf512bde853ca1141cf0901657b975328b3cc28264f42550a86a5a2ffc14",
+      "git_blob": "ff0fb8c8c15490d171402dcfdfd7ea4d233f362b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.RestrictionPushforward",
+      "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71",
+      "git_blob": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.SectionModuleComparison",
+      "path": "RequestProject/ClosedImmersion/SectionModuleComparison.lean",
+      "sha256": "ef6b01152848844d742a545002174a5b9c17da8a5acb26722527a7ccdbf5bc94",
+      "git_blob": "8f85e577b4437ee0807a23c0a8c6d2e0a0f5bb74",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.CochainAlgebra",
+      "path": "RequestProject/Curves/CochainAlgebra.lean",
+      "sha256": "d99a2eed46bbc14a28717abb1e24999b2ed8aae03957f4763432cb2b90352609",
+      "git_blob": "88c8135670bf720c3481cd686717414fd00a947c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "path": "RequestProject/Curves/FiniteAffineCover.lean",
+      "sha256": "36622718041da54ba03c739b12a49babbf97a958e3e91445afe389f072c751e9",
+      "git_blob": "056d9db2a21c98bc1e18875dab35711adf7c0a77",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.FiniteCech",
+      "path": "RequestProject/Curves/FiniteCech.lean",
+      "sha256": "34a6acb67e71bbdfbfbc236eb17f9ff09d18618bf7a0595812e6cae2367ddafb",
+      "git_blob": "e1ac1fc85da6f7940bc25cec3ccf6119d1b781b8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.FiniteFreeModel",
+      "path": "RequestProject/Curves/FiniteFreeModel.lean",
+      "sha256": "a194b822144d32ce8f365b2b0ec4ebba0996e60d60039c080397dc8216e6e6a9",
+      "git_blob": "70dc4929d937cff403c99254504e9d03a4fba2bd",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.GeometricModel",
+      "path": "RequestProject/Curves/GeometricModel.lean",
+      "sha256": "9abee6b7c88380defd79323cc66940168db3d1d3e1872ac6dca342cb6bcb0582",
+      "git_blob": "327f0bbf6ed903c007a9b5de6d45f470dface0d0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.H1Coker",
+      "path": "RequestProject/Curves/H1Coker.lean",
+      "sha256": "39173d56a92b724d8e0876f523fc31c69c65c8492f355d5ce17dd26cafcbf372",
+      "git_blob": "44795c69d5596ef9d326766e654509db6d04737d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.LineBundleCech",
+      "path": "RequestProject/Curves/LineBundleCech.lean",
+      "sha256": "dc1e7adc3fc7693347af64e505610b5afa518bc89749d2e85457c108b60b8215",
+      "git_blob": "c0fbd70721b80cf01d0372d5806709ec58022a53",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.MayerVietorisGeneral",
+      "path": "RequestProject/Curves/MayerVietorisGeneral.lean",
+      "sha256": "79f73bafe329aa8e1d2d78c28c6ff660f71c1dfc1d6aefd2ac2ced70f402690b",
+      "git_blob": "507dc01966b841f8b9e8a22d5bbe568edbaa838f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "path": "RequestProject/Curves/PerfectModel.lean",
+      "sha256": "cbe29c504bcde00080fe6367d9516fe3acdac340808adacc85ed6687cabe6645",
+      "git_blob": "28e4425baed4aab29b53d4cd18cb42174d24f074",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.Refinement",
+      "path": "RequestProject/Curves/Refinement.lean",
+      "sha256": "de3b15199e6dff0334b70da814107c72b85e8389f2d1dc17034b42fbaf9e0115",
+      "git_blob": "193a4ed9a87339bf2106a307e28a994418d213bd",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Curves.RelativeCurve",
+      "path": "RequestProject/Curves/RelativeCurve.lean",
+      "sha256": "1a78d186502a8616f1e9b63e48cae97cded9dc8ac272afdb24aa7a839c1b438a",
+      "git_blob": "f235c36e4a0ac55d923ad92d62b9e87ce88fa6b9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.CauchyBinet",
+      "path": "RequestProject/DRR/CauchyBinet.lean",
+      "sha256": "0f20a3b90116bd057f8f113f29745019a3464d46aaa847cee4875c7ba27c4ba5",
+      "git_blob": "fc8d9646369fae7608f70b851f81d32adf93644d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.Chart",
+      "path": "RequestProject/DRR/Chart.lean",
+      "sha256": "ec24f268661aa175327c7d6fa510c5a24c1de7983bbd8252d00305a37305557b",
+      "git_blob": "c5154f141f76994f1507f5484924b94ed37e72aa",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.DetSum",
+      "path": "RequestProject/DRR/DetSum.lean",
+      "sha256": "9a0c674b65e770eb28fcea23e990bd4b6d17d604dbd8980f43e4deb7b9cc7a6c",
+      "git_blob": "1ba6f5a8ded92b8d2eb27bdd90bcf3351f90392b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.Duality",
+      "path": "RequestProject/DRR/Duality.lean",
+      "sha256": "e139f67a7d7daa567ec1a799a0de57ed8a33edab2cd4ad7c203cd41b0c68a66c",
+      "git_blob": "f8074c665e14d2b3ef19a25560cbc2c4f05500fb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.LambdaClass",
+      "path": "RequestProject/DRR/LambdaClass.lean",
+      "sha256": "24e12a53eb910302835185818e943e53fccd9d231a4be96cbaa8dbb2df17cc94",
+      "git_blob": "2e2ed4067f36393b84c2052089714acab5f350bd",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.Lattice",
+      "path": "RequestProject/DRR/Lattice.lean",
+      "sha256": "f9f2f2744f693cc269bc5afa63d923ca1b082508ed7a850a65a0cd6791e7e09f",
+      "git_blob": "edf13804446f7519e797edaf03c1f41aee4a09a5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.ModuleDet",
+      "path": "RequestProject/DRR/ModuleDet.lean",
+      "sha256": "f1cd6cf2e7c820e1fe056a09e3cb8377cecf396fd059eaf274342f9f9a786a7b",
+      "git_blob": "42e67632cd9069f91ae7a8b4fa2044b084b219d1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "path": "RequestProject/DRR/ReversedDual.lean",
+      "sha256": "deed44f9181d964b4e1e20cd051ace1ec061091c756988f0b946a8325ac0056b",
+      "git_blob": "286c1da5f0a5c0a48b20f3c9e32f8860c2a9b904",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.Steinitz",
+      "path": "RequestProject/DRR/Steinitz.lean",
+      "sha256": "20df4fbbc44d5004b5d1593028a3d79e72fc34f3f3a85ace9c35863545b89d27",
+      "git_blob": "df5927953ca9baf5e961f1c9c1aa6c1686dd988e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.DRR.SteinitzDual",
+      "path": "RequestProject/DRR/SteinitzDual.lean",
+      "sha256": "cfd6b9a63d66b93d4a055ec0ca6ee4d971d83aa2787672650c98cffebe59c752",
+      "git_blob": "0fd9586733a9865ed8dfc71d3131fc37af2c9a46",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.MayerVietorisBridge",
+      "path": "RequestProject/Geometry/MayerVietorisBridge.lean",
+      "sha256": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+      "git_blob": "ab3bdecbb4490a10e80a90b35891acabf50afb8d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1AbsoluteDuality",
+      "path": "RequestProject/Geometry/P1AbsoluteDuality.lean",
+      "sha256": "fdbe667ee2d6da3cdc4f03c3efa01e830cd9c6eb9c03e4935efc9fec55d52cbe",
+      "git_blob": "42093e650c00c09b063530371d28da6044c24d15",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1ActualCech",
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "sha256": "804d6a0e3af815b3b491abed0d73f6a83716f0f7ff38630fb5e5de79ff21da8d",
+      "git_blob": "1262f9dc84406dd7385ca998e2136b407a22f103",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1ArithmeticCohomology",
+      "path": "RequestProject/Geometry/P1ArithmeticCohomology.lean",
+      "sha256": "999cab3ac13875f34c17cd6c89c67f83e1281a917becab8b923b3f909e4ce5b1",
+      "git_blob": "0d1070a564449d2c87ecde8771c47ffca685732d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Cech",
+      "path": "RequestProject/Geometry/P1Cech.lean",
+      "sha256": "5e257c0a4da6c2ba182a76269c489565a58836dbec2a4fefa8b75d53666eac2a",
+      "git_blob": "2737a18905b13cef02fff8adad1e22234ccb0ff3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Charts",
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "sha256": "102c612d788c488d26cb2c7a0ab304b1250ab8d3c4bd18e5d99a11f2f4d18404",
+      "git_blob": "5d626e952ef0844e320a23f1314f32276766b371",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Cohomology",
+      "path": "RequestProject/Geometry/P1Cohomology.lean",
+      "sha256": "0e8927561335225a569537eefcb4c4fd0d426c94baa6773cbd32e71367fccbff",
+      "git_blob": "0956b1c695aac3d7791ccf2d2c158048840b6537",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Dualizing",
+      "path": "RequestProject/Geometry/P1Dualizing.lean",
+      "sha256": "a23906acecc1c20f66773591d4606155e3ef1926523ce1a755a068c349737c89",
+      "git_blob": "2ae91ec1e73bd72ffd24c912f385cd6bfaaab59c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1GeometricMultiplication",
+      "path": "RequestProject/Geometry/P1GeometricMultiplication.lean",
+      "sha256": "ae2f919878827e85c8a3ea8b98dd86148f87c42da434314d0569d08827adfd4d",
+      "git_blob": "ca329289b6e26f87a96a5bb9077ab6f67b93659c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1KaehlerSheaf",
+      "path": "RequestProject/Geometry/P1KaehlerSheaf.lean",
+      "sha256": "ac35259b0b9be39d03e7e1146433c4b1a4aeb3ca77d48cf84341f4cd3599c42b",
+      "git_blob": "802e3b70c124b0f6d15954bcc0a22eec667b7f81",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Laurent",
+      "path": "RequestProject/Geometry/P1Laurent.lean",
+      "sha256": "b929bd09ebe2b3397ce98ee4915fc3cd9369edc47693a640cfaa9d98703be51d",
+      "git_blob": "0386ec2aeee6316dd6f54dc835517eed36f0c223",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Multiplication",
+      "path": "RequestProject/Geometry/P1Multiplication.lean",
+      "sha256": "ed1b6099f10eb6584e5090c508ab3b95e4e0c4eb4023f63daf10edbeaac60cc4",
+      "git_blob": "62c170bd385e00b378ae79c947f4beed7a1238f1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Residue",
+      "path": "RequestProject/Geometry/P1Residue.lean",
+      "sha256": "d9dd33c5c102c13863eb2894bd48aaa391b18873e2396d5911b8aa9dcccdaf5a",
+      "git_blob": "f4eed844a649201a1a4dd42e86b0eaf96b6da7b0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Scheme",
+      "path": "RequestProject/Geometry/P1Scheme.lean",
+      "sha256": "ea99faae9005fee91f6229f949bcf2005e9618e32990a84766bedc4b6b1626db",
+      "git_blob": "0e761f434f83c70ab4232a2581e2f3e9fe7500cb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1Twist",
+      "path": "RequestProject/Geometry/P1Twist.lean",
+      "sha256": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8",
+      "git_blob": "7736b3bbcd0f5d9473351e47ef2730152bda82c5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.P1TwistSections",
+      "path": "RequestProject/Geometry/P1TwistSections.lean",
+      "sha256": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d",
+      "git_blob": "5f5c27adb0d0f703e5f7d68b289b237a63154df6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "fb2890d0f9ff8ca4bec224360a25026a2d71e4a790ccd27a646e3032ef085237",
+      "git_blob": "7036d87121c1936c5ceb69acb4799a0036a84304",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "29c65108a34b499dabf9563dba272c1bda666f8736d8453572434e93a2262ca1",
+      "git_blob": "aeda7d86db3fe25a6f98e539033e76456d852c1d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Lattice.CompactDuality",
+      "path": "RequestProject/Lattice/CompactDuality.lean",
+      "sha256": "27c01a47b585c36a4a3e9884b909f4f45774c826af40e9da056434df064c590e",
+      "git_blob": "c4faaaf429471ecacde5e9e18b25d4a808006b59",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Lattice.Defs",
+      "path": "RequestProject/Lattice/Defs.lean",
+      "sha256": "3772bf4d927b636530ec119f54eaabe1c54eb5eb2cff8476f46f50ff5306fdea",
+      "git_blob": "bf45aed293518bbd54a649e8dd2d74137d9d69e0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.NumberField.Codifferent",
+      "path": "RequestProject/NumberField/Codifferent.lean",
+      "sha256": "7bca42c006840c084c5bb4736da313919391c0f2b767ca22dad4b21dd92dec95",
+      "git_blob": "cf384cb34e9f2bce64a0cc5dc6415807365f46ff",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.AffineAcyclic",
+      "path": "RequestProject/PNCohomology/AffineAcyclic.lean",
+      "sha256": "d9cb012ef93cb9eaf6bdc4828a50ee48b39e86c55beab69b157aaaf5e8158ad2",
+      "git_blob": "61395bd24505a3bc3013dcb2c00d76f01bcd12e6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.CanonicalAdapter",
+      "path": "RequestProject/PNCohomology/CanonicalAdapter.lean",
+      "sha256": "1bb4317811a05ac9928a41bca05c13ce53ad464b8349592920c4da10fae89ef0",
+      "git_blob": "b37d9e0b434c8725a21b754f7024b895e390e494",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechLaurent",
+      "path": "RequestProject/PNCohomology/CechLaurent.lean",
+      "sha256": "da9b3e07f9e8e18dfdcaef1209baef65cd280ed60153b762dba9260b6403e4c9",
+      "git_blob": "7d0bbeeb417b15febe1b3ac3984736bcccf20321",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechResolution",
+      "path": "RequestProject/PNCohomology/CechResolution.lean",
+      "sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+      "git_blob": "ae892e47a89c5ac3d8e118728ee1a73cc0c190bc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystem",
+      "path": "RequestProject/PNCohomology/CechSystem.lean",
+      "sha256": "2e876c1d5738468d1a830c362480f1e5082db8245641f5c0e218f7fe98b919fd",
+      "git_blob": "c58183de140cfa0ff96b2bb80ef205e328233437",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.ExtResolution",
+      "path": "RequestProject/PNCohomology/ExtResolution.lean",
+      "sha256": "39940abceab086e6577997e5bce380d321f86fbb74a602fd9433cc44997e7521",
+      "git_blob": "bb23cedb745c6a5fa7bbfbd5aaa5b4ed20d6ee4f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "path": "RequestProject/PNCohomology/LESFiniteness.lean",
+      "sha256": "960bdfc2911eae709885d064d622a5725d094d9aca0f3f0696439f59dace7fbc",
+      "git_blob": "eedd8cf300de2091ed196219482c74168556ec53",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.Laurent",
+      "path": "RequestProject/PNCohomology/Laurent.lean",
+      "sha256": "579e63f9b133532e1c8b73b5eed8d41928580205dc076a51ae3281518480ea3f",
+      "git_blob": "220e9f3512e86ba90766fc5b55dc001b3ebb91d2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.LaurentEmbed",
+      "path": "RequestProject/PNCohomology/LaurentEmbed.lean",
+      "sha256": "362f71f6beac6ded89da90c4009ba999dc44300737e35fed9cdd1e4abc9af966",
+      "git_blob": "18e61019a61fe2fa0a5d5c9fe0994dbd733b00b2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.LocalizingExact",
+      "path": "RequestProject/PNCohomology/LocalizingExact.lean",
+      "sha256": "f4572b51058567b243ecc7a8b537cb976efa64ef1902f305f08fe266cf09901e",
+      "git_blob": "0ab332e324172fe0612294f551c8592b5be278a6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNCover",
+      "path": "RequestProject/PNCohomology/PNCover.lean",
+      "sha256": "9196eba170dbd32bfd750a3dbdac645725a7a38eaf6e303ecf35f711ca87edcf",
+      "git_blob": "19ee97120de2f5750d54fbd73193691206084c8c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNH0",
+      "path": "RequestProject/PNCohomology/PNH0.lean",
+      "sha256": "b28d5d0f38b4f90f180528e18b9ebb0e647732757be2d7abeac4bb769274462a",
+      "git_blob": "ae278c532852d549c1bc2c5b2de7e1fbaf6be480",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNMain",
+      "path": "RequestProject/PNCohomology/PNMain.lean",
+      "sha256": "487f0512bc1fac8a25ff523feefd04ea9abc86c8f0f6ccacadab2f6d20f14188",
+      "git_blob": "81daa04df597390559423725b85efee1fb83df9a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNStructure",
+      "path": "RequestProject/PNCohomology/PNStructure.lean",
+      "sha256": "94c5a8745ac9697496b45e6e68dba58e33296b9686e3f2b5fe1e7f83869297d3",
+      "git_blob": "b5154dfc7870e8ac88d4548d1068bf0769784ece",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNTop",
+      "path": "RequestProject/PNCohomology/PNTop.lean",
+      "sha256": "2fbf70554782132439ed202eaa4e57eee76f0a5bd1db46582e7a36a7128a66a9",
+      "git_blob": "a07eb1c703f1f77747b20b28b0efdf7bb38f163c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCech",
+      "path": "RequestProject/PNCohomology/SheafCech.lean",
+      "sha256": "7602076c9363fa4f8b29a9f813d4ea100394d9e7006968ef27a5c4d02acc549b",
+      "git_blob": "74927e91a4c68a7221ebf130e0f9ffd8226514a5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNCohomology.TwistResolution",
+      "path": "RequestProject/PNCohomology/TwistResolution.lean",
+      "sha256": "052c26cc71cc202e0ddc841c5ffd53cea8662e459361a109f2784eccb2ae2a93",
+      "git_blob": "1854f55d49268e4b05483226cfac3d05f3db5f6e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.ActualMatrix",
+      "path": "RequestProject/PNSerreDuality/ActualMatrix.lean",
+      "sha256": "f4100ab6d9778625fe74cd85db5d58dae116816aaef8b5174357235945170636",
+      "git_blob": "28e6309f5f940965fe5b525ccfe27a6995ed1459",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Canonical",
+      "path": "RequestProject/PNSerreDuality/Canonical.lean",
+      "sha256": "11af9544e873f2ba87117eb7c902f87beed9686bdc5c5285c80c850fd5f03996",
+      "git_blob": "607743bb9f48bbe1853a18d82824111d419478c9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CechCohomology",
+      "path": "RequestProject/PNSerreDuality/CechCohomology.lean",
+      "sha256": "8b3cf50dceaa338f0f7d7b83ffc3637e721bdf5ef29ea99db99cf36b025b491a",
+      "git_blob": "38fa2614ed47da1f249c9862e7133ad5f2348a70",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CechTracePairing",
+      "path": "RequestProject/PNSerreDuality/CechTracePairing.lean",
+      "sha256": "ffa602a2fc8094c5470cc557ca17e6b786b2444d17284e9b4f14cd7d68bb489c",
+      "git_blob": "2e0a3d20027056adbf1461b81647495a85826a30",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.ConcentratedTerms",
+      "path": "RequestProject/PNSerreDuality/ConcentratedTerms.lean",
+      "sha256": "2dc87024d15fbc42788865e5c12c3f8940f9140a1bb714b80a4735746c23ab46",
+      "git_blob": "f234c09016898ddeac214da9e40be085339ef650",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CupBilinear",
+      "path": "RequestProject/PNSerreDuality/CupBilinear.lean",
+      "sha256": "e9ab73b1b56323f1155c9e854d9ba6f57a379c7604d1520c4639851abc4d5462",
+      "git_blob": "d2c25c21cdaf6370b850365c2826d211cf0ab4cf",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CupCech",
+      "path": "RequestProject/PNSerreDuality/CupCech.lean",
+      "sha256": "1b0ad474ba02627f7882a0983fd32491f0abbad7202912732c735623be05a005",
+      "git_blob": "01a5195796ce3c5a2a8e90c1a9ea109538746784",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.DualShortExact",
+      "path": "RequestProject/PNSerreDuality/DualShortExact.lean",
+      "sha256": "74aaeb92759a5abe997cc88ae0391a61b79a386b9c843e19beac4c568d0c02ff",
+      "git_blob": "e9464e4c54a06ce41e8d84158006d292922d4e86",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+      "path": "RequestProject/PNSerreDuality/FiniteCechFiltration.lean",
+      "sha256": "5768bd1008174783648a8a90ad6fa3c98d1a036b52bc6d8ea91bc7bbbfcbb1b4",
+      "git_blob": "9a019d41743129167acc46a6b460ce2ff6044eff",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteModelShiftedDual",
+      "path": "RequestProject/PNSerreDuality/FiniteModelShiftedDual.lean",
+      "sha256": "840f5aa071322251086cbf0ea1ccf75c4698e8665eeb369409f26a82a25f2acc",
+      "git_blob": "9eb7f3e0f2db7d7890543a7f6e9d8ea55527a43f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.GlobalLaurent",
+      "path": "RequestProject/PNSerreDuality/GlobalLaurent.lean",
+      "sha256": "f8aedd648d9f6b638c919f0adca97211cef5861f1d85514ac1d0a0404ab8ede4",
+      "git_blob": "d09573915b37814b5ba1f61055a61868dcfc0b15",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.GradedComplex",
+      "path": "RequestProject/PNSerreDuality/GradedComplex.lean",
+      "sha256": "7dac85ec01a9005d11f086326d1858464f0efa7181ccdfd5416f61a147456923",
+      "git_blob": "80909e68d93df9f6b77ae86ddb7cfdda713aa52b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.H0Monomials",
+      "path": "RequestProject/PNSerreDuality/H0Monomials.lean",
+      "sha256": "1e055411bd85fd096da23a868f0d6741546c0be300ab75fd284373a1973a337c",
+      "git_blob": "ef5b8815f46c43e4a868c7f1eea7799afc1a2b15",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.HomologyFiveLemma",
+      "path": "RequestProject/PNSerreDuality/HomologyFiveLemma.lean",
+      "sha256": "2c65cf95470b9f0bc56bd4282d5e1f19d7175b07062f90380ca7a8dcffe46eb2",
+      "git_blob": "480817e46d15c4626aa0afba786072a4ee7d54cb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.KProjectiveDual",
+      "path": "RequestProject/PNSerreDuality/KProjectiveDual.lean",
+      "sha256": "134d86400b1089901f9a842050d0044aefabc3f3cda1c01413e2d3af473cdceb",
+      "git_blob": "5212bb75e617ddeb78c942f61cdfb7419c9581db",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentAlgebra",
+      "path": "RequestProject/PNSerreDuality/LaurentAlgebra.lean",
+      "sha256": "da65d08628e67983e34e8bb7610ea93c17cf29d5575a8fee68acb96b02147c85",
+      "git_blob": "b0fb4ff3f290d2b5de43c5821f3ded40cbbf8751",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentComplex",
+      "path": "RequestProject/PNSerreDuality/LaurentComplex.lean",
+      "sha256": "fac401073b101f29794c527654cc0068caf0186182668ceeaf244879f3214454",
+      "git_blob": "291a795f282ec15efc23acc0fd530d468818f53e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentDuality",
+      "path": "RequestProject/PNSerreDuality/LaurentDuality.lean",
+      "sha256": "64bc5986514bd5b7e8b8e19d355acb0ca6c9e5b6889727b7b3669047a086f891",
+      "git_blob": "6668605684908be86b0f183c4d5462f9ddd9ae44",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentMatrix",
+      "path": "RequestProject/PNSerreDuality/LaurentMatrix.lean",
+      "sha256": "00d6ba05d591f34cafda118794579bad08ead8ee39beb3a46c304d3857957077",
+      "git_blob": "26365250732bd3268abcb59da8355be4784e35d7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentMultiplication",
+      "path": "RequestProject/PNSerreDuality/LaurentMultiplication.lean",
+      "sha256": "b3d02c819d35fda6b4d1fdca22dc1380cf0516ba8b22cc56bed103e1e697f549",
+      "git_blob": "4f859f7de4e7483db32af9343a8b1d631a1b32e3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentProductLemmas",
+      "path": "RequestProject/PNSerreDuality/LaurentProductLemmas.lean",
+      "sha256": "cb5797c006144ff6254dba2e9e32425424aca0601fd3a0a50293af34e85add88",
+      "git_blob": "3051c8c75b5e384ad8848fdd29ad92c8d7cfab55",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentRetraction",
+      "path": "RequestProject/PNSerreDuality/LaurentRetraction.lean",
+      "sha256": "38bfabbb1f3a8e9b393eb80fda35bf56891bc2159cb68d6600437d90d7bf7766",
+      "git_blob": "2e52d5bacdf01248142d9830dfd9c712f054c8dc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentSlot",
+      "path": "RequestProject/PNSerreDuality/LaurentSlot.lean",
+      "sha256": "a9deac6df3878929508e22b755ac838b30a1f777c79216f85b21eea2cb5e4f73",
+      "git_blob": "44d7f5531a344f49c56cffe451b2c2c6afdd0906",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotal",
+      "path": "RequestProject/PNSerreDuality/LaurentTotal.lean",
+      "sha256": "f38207184ca5721a9d53cfffeba5349343e745bcadd80581c04b6dc83c20a162",
+      "git_blob": "ad25c683db89d8c480e392db0dd5e626c99c7963",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotalDuality",
+      "path": "RequestProject/PNSerreDuality/LaurentTotalDuality.lean",
+      "sha256": "8ca9bec86211cdf17d93eff0ccdd162f15ca927867bf248ef306f72b64685f87",
+      "git_blob": "e50443b908545ebc5bdf3efc4a83a668c366922a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotalDualityMain",
+      "path": "RequestProject/PNSerreDuality/LaurentTotalDualityMain.lean",
+      "sha256": "40570b8803c659b7656dbd0d4a2475213aaa4db60f82064ede1dc27843487d6c",
+      "git_blob": "69a61dccd5fac4ab51c098d699b82f2e4df464d4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotalLocal",
+      "path": "RequestProject/PNSerreDuality/LaurentTotalLocal.lean",
+      "sha256": "4efa6514570cf44912d1fcfe2a243a5b076ec45011bc146ccb6272110a5941a4",
+      "git_blob": "fc46e314dc527a6e0dbad705a3cc745b0a6fc813",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotalWindow",
+      "path": "RequestProject/PNSerreDuality/LaurentTotalWindow.lean",
+      "sha256": "eada8fdce575e364c9bf5a42be889799b2d64eb6929c879ec83b27292e5972c9",
+      "git_blob": "74c323318ad152dc52a189a3f4a9307fe7d39643",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTracePairing",
+      "path": "RequestProject/PNSerreDuality/LaurentTracePairing.lean",
+      "sha256": "0da0f2489f0124ff281ec0d7da78c689bacec0337a0636c9bf6dc258752372b7",
+      "git_blob": "61fe458cffe147bc0dd98b650bcf9010d94e870a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.MatrixPerfectness",
+      "path": "RequestProject/PNSerreDuality/MatrixPerfectness.lean",
+      "sha256": "93f21879a4ef8df049014cd89804bfea768357e1e7a5cbf643dd49960ebe74b7",
+      "git_blob": "bcf525d454c5c22c8ede66249ab5220dd4f4e45f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.MonomialDuality",
+      "path": "RequestProject/PNSerreDuality/MonomialDuality.lean",
+      "sha256": "708c3414bc267393fd1a2217418717010a88962419f0a502c92e00db1966861e",
+      "git_blob": "1483aa73bcc87c3c021e2f6eefe21ebd105fb3ce",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Multiplication",
+      "path": "RequestProject/PNSerreDuality/Multiplication.lean",
+      "sha256": "65cbcf5a1f5567b0e7c5a0e7abddcf8ed200cc6aa9248bd9a4dcc0ce74c14fea",
+      "git_blob": "5aba4e59b786abbf65e4bd70e2baab72d12fdb4c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Pairing",
+      "path": "RequestProject/PNSerreDuality/Pairing.lean",
+      "sha256": "2fcfbfc2940a531e5079657e136ee5a767309360d2db14eb303f3714f1da81a2",
+      "git_blob": "13973a75bfde750134fc855be0b6f839e5936926",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineDualRow",
+      "path": "RequestProject/PNSerreDuality/S3BAffineDualRow.lean",
+      "sha256": "f537191e16a25376efb96490049392555f041efe8c1c0fcaeb49bbefebf65aca",
+      "git_blob": "adb3557a2517d2411b77feaae7635aa6f30e1e40",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineExtRestriction",
+      "path": "RequestProject/PNSerreDuality/S3BAffineExtRestriction.lean",
+      "sha256": "9e154fde33507e96794af19fb045ffbb414ab32f99b17d325f58667b75443535",
+      "git_blob": "dee1c6868d235013291452097db516eee711627a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineProjectiveResolution",
+      "path": "RequestProject/PNSerreDuality/S3BAffineProjectiveResolution.lean",
+      "sha256": "0b09b8d003a48251ee38e8f30cdccf0469e269b206eee6e3c8bbc63ab6f82c48",
+      "git_blob": "811fee862960f729563108725721fd2d4ab77d4d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineRows",
+      "path": "RequestProject/PNSerreDuality/S3BAffineRows.lean",
+      "sha256": "5567171a024f8fde09d685f594a43f39a4a293384fa254a9075c3163e2fa926b",
+      "git_blob": "f11aa0d88267f912a718eb4a76471d935d65dbfa",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineSectionBaseChange",
+      "path": "RequestProject/PNSerreDuality/S3BAffineSectionBaseChange.lean",
+      "sha256": "b79f6f55058bb7943c483ac20b2a6fae1732941a55f7caa35b95b465ae06cb49",
+      "git_blob": "d9823d38bc5085fd1a42a57e45d028a31ca94680",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineSectionCoordinates",
+      "path": "RequestProject/PNSerreDuality/S3BAffineSectionCoordinates.lean",
+      "sha256": "4444de0e48c5e6cbdef0b39cbbef72f60efc3f3aeb0b119d04fc208abf70803e",
+      "git_blob": "dbdda7641a9b5fe06721b3d7678744c2fcb8c5c7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAugmentation",
+      "path": "RequestProject/PNSerreDuality/S3BAugmentation.lean",
+      "sha256": "b6b847ff18e001667d613fd0ec512d23a27e99ed1f02c3b426f7ea29059d78f3",
+      "git_blob": "4b50e64d19353eb87696dc04658dbfab94e78276",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCechCone",
+      "path": "RequestProject/PNSerreDuality/S3BCechCone.lean",
+      "sha256": "5993c344883f99e2eb87a691db28c8df04b84cd2bb30f93506b0a79ab0c926be",
+      "git_blob": "5c5a3b9ba947d1e3ed751ce1d9f19405c729f3d7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+      "path": "RequestProject/PNSerreDuality/S3BCochainRows.lean",
+      "sha256": "d279176b4eb5dbf37e37f1e8d56538a0381521e2514ef6848a4253f1106ba13c",
+      "git_blob": "28421b57899ab54b27c99261719ffb908d88347a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BColumns",
+      "path": "RequestProject/PNSerreDuality/S3BColumns.lean",
+      "sha256": "720a516aa536340a91c15fd7634d6bf5c39d53cfa27c4bb924be14113a9ac78c",
+      "git_blob": "4ea6c0115e81b0554b5c8b9336ed36af02a93854",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCycleCorrection",
+      "path": "RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "git_blob": "07ff681baa185fb7ef1c68626499f466d38e1d3b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualColumnSign",
+      "path": "RequestProject/PNSerreDuality/S3BDualColumnSign.lean",
+      "sha256": "26cc8ef5f9fb70225b8557d0a2676eb292ad68350c03403d92e77f9109f89fd8",
+      "git_blob": "0ebfe6781bd044b598dc95f581bc817755fb3a03",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualCycles",
+      "path": "RequestProject/PNSerreDuality/S3BDualCycles.lean",
+      "sha256": "de73d354770881e0d8453c8b6b46c9d735927d17cc39660a7dba435ffb202f98",
+      "git_blob": "1e7542b6006d8fade6c23eb09da479693da40b79",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualSheafComplex",
+      "path": "RequestProject/PNSerreDuality/S3BDualSheafComplex.lean",
+      "sha256": "8d0d26a5abdade20b6a10c3f35a779106f32493c169a909e3495658b2d0812d8",
+      "git_blob": "e8ca8f181f984b494ad8e22431e4411169ed4e20",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualSheafRows",
+      "path": "RequestProject/PNSerreDuality/S3BDualSheafRows.lean",
+      "sha256": "375833853680ad7569bc8f43903438100d7284b415052c38d093ab8ef3aec0d7",
+      "git_blob": "bdc7629bad0d882c4074184a5fa372756b8b6c60",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BKProjective",
+      "path": "RequestProject/PNSerreDuality/S3BKProjective.lean",
+      "sha256": "2b343674626e79f697fe853403b2fcf95fe512d8b9567c477db28fa03150af36",
+      "git_blob": "02cc4ac01853979d8326dacff40fe090139f66be",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BLocalTrace",
+      "path": "RequestProject/PNSerreDuality/S3BLocalTrace.lean",
+      "sha256": "6b1faa968116f09e9c27cf5d657268efc95193d78bf61b9a053bbd0aadceacff",
+      "git_blob": "a424e630f38332480570555091d5737dd2288fd8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BPolyData",
+      "path": "RequestProject/PNSerreDuality/S3BPolyData.lean",
+      "sha256": "09fee6d0c3b6302056a2d8a0ec92909a03e651900bfbb43b48896b58f866ce96",
+      "git_blob": "97665b0af682d20c509b1cfbe7558a6cbec66660",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BProjectiveComparison",
+      "path": "RequestProject/PNSerreDuality/S3BProjectiveComparison.lean",
+      "sha256": "ca24d0c7c3e1f2337a7e49ac57bf0c0ac941ab10d2f34693170b4925570a563f",
+      "git_blob": "03ca9d13f257834f70fc72e656c7fc910e117a33",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BTwoTermCech",
+      "path": "RequestProject/PNSerreDuality/S3BTwoTermCech.lean",
+      "sha256": "b869a6d357c099cf6c424860912b5dce5750b7bfbb0a105df49141d168150384",
+      "git_blob": "d3d263e1d9280416e6580dae357cf42f7c672fd8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "RequestProject/PNSerreDuality/SheafCechComplex.lean",
+      "sha256": "f080a60c9749f2656369c3352cf410ef876983fc75f0ffb2b4d0c9ccf243c5c9",
+      "git_blob": "930c4aa563ce0125d532f99925593173dbd34ecd",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SystemComplex",
+      "path": "RequestProject/PNSerreDuality/SystemComplex.lean",
+      "sha256": "7d12ddc4e7786b674028b0e826e84249428a63859661ec3a1962b7514694473d",
+      "git_blob": "371463df025b468578467279b7ad319e4c52ae23",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SystemComplexMap",
+      "path": "RequestProject/PNSerreDuality/SystemComplexMap.lean",
+      "sha256": "7c99c1afa390ebbacb66b6c589abc390c40e9bc3d6af415e340b2f5039c58bdd",
+      "git_blob": "8e711d64929cfa63cc62b134a4c993f34c3cdc3e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Trace",
+      "path": "RequestProject/PNSerreDuality/Trace.lean",
+      "sha256": "da50bf432fa3fdd78aa56ba9462d5c8fc9c9f8c5e32622c5a1e28b6b39ba849e",
+      "git_blob": "dbbb18b2a992d6744dcf86004003a0dcc9123ac0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TraceCech",
+      "path": "RequestProject/PNSerreDuality/TraceCech.lean",
+      "sha256": "4082b49a5619dc1e3f69daafb059acc1a6470fc18e2dfac0cadd196bdf7c0572",
+      "git_blob": "763d3e390e394b75e9e60e785ddfe387cc4a4d20",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TraceCoefficient",
+      "path": "RequestProject/PNSerreDuality/TraceCoefficient.lean",
+      "sha256": "0ae2d1f138765e8d5f248937b5a400aa020cc2dbb3f64c96006dcbc7415136e7",
+      "git_blob": "1bc94fb0c779750d5baa241f7584339d3cfc2f29",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistCechLaurentEquiv",
+      "path": "RequestProject/PNSerreDuality/TwistCechLaurentEquiv.lean",
+      "sha256": "8729bf24717ffef26c32a0bb2dece73bb5c72f8a39668cc65cd40eef012b3048",
+      "git_blob": "ee10b5fb04e40d8cc2470a40ce4e65356831a006",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistHomLaurent",
+      "path": "RequestProject/PNSerreDuality/TwistHomLaurent.lean",
+      "sha256": "2c6814b9f784dc84a9b9105a899095c7cd8b992fe98687fc1863210a15013aa8",
+      "git_blob": "b23cd49390ebef36eec1781901156376408547bd",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv",
+      "path": "RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.lean",
+      "sha256": "f47e3d237758fdc2c6cabbac31b078131465d08d4d2e6aee906201de47a0c159",
+      "git_blob": "3675f7997f79067c95f85d7eea40aa79b5817eca",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumLaurent",
+      "path": "RequestProject/PNSerreDuality/TwistSumLaurent.lean",
+      "sha256": "287c4adca5146479256da86883d013f0c2bf9e4ebff06d97d08cb6007471d6fb",
+      "git_blob": "28a29073b502cf89bf792aa340e0c8bf6e59e24c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumSectionHom",
+      "path": "RequestProject/PNSerreDuality/TwistSumSectionHom.lean",
+      "sha256": "cb22fc700e556a472dabe92ec961936d8f4e4015ba46ea90bc7fd74b5457a4dd",
+      "git_blob": "127dfc2efa893822ffa9f73f2b379499fe84081e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumSectionTranspose",
+      "path": "RequestProject/PNSerreDuality/TwistSumSectionTranspose.lean",
+      "sha256": "222a5ed98c05a63c522a8afb7b6a7fc79a1a39b29d3f085c3a043d5ff62a6117",
+      "git_blob": "30b7161b1f04a6cfcf2524097614fa937f6c5c4d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.PNTwist.LocalizedDegree",
+      "path": "RequestProject/PNTwist/LocalizedDegree.lean",
+      "sha256": "15cf40421f19e8a38916d639de05e23f3f284adf02b0d64a6fb88090939f67b1",
+      "git_blob": "3f3474dda86eaecb155c09623d18fec29f720a31",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineVanishing",
+      "path": "RequestProject/Projective/QcohAffineVanishing.lean",
+      "sha256": "bc3be264a754ca71f501c16882c49dae278acc062eca28f23ad3906d88abfa4c",
+      "git_blob": "aa3c5a721138db439e948a1a972d053ff71f4e85",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Projective.TildeVanishing",
+      "path": "RequestProject/Projective/TildeVanishing.lean",
+      "sha256": "ccf87b0ae30346bc28830ba99abc8732631fae71e4abb10a5e511d61188a5dd2",
+      "git_blob": "0dd6f475a44f6470a8615326e53b7ee30c7799eb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherent",
+      "path": "RequestProject/ProjectiveFiniteness/AffineQuasicoherent.lean",
+      "sha256": "605be856b9f558d992e6f32fa838b1e352a4d559aabdcead473250eaa7fe7a4e",
+      "git_blob": "ddf62777dc383303256caaab2a8dc1402c8e7a58",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+      "path": "RequestProject/ProjectiveFiniteness/ArithmeticCurve.lean",
+      "sha256": "c694564d0f28e631eac4851191d04d4b851a2e54a553a24f7e83919df153b5a3",
+      "git_blob": "b0600e4e3f4b0b176e3277010539c89f82cb3b02",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.DimensionShift",
+      "path": "RequestProject/ProjectiveFiniteness/DimensionShift.lean",
+      "sha256": "0104ef73ea7cf4843a16bf3e17e0e9f14d5b83bbc9322407e87ae6bd937a0fc4",
+      "git_blob": "d3b33614d947ff3c191923653edd1fbd087bbe92",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.P0Twist",
+      "path": "RequestProject/ProjectiveFiniteness/P0Twist.lean",
+      "sha256": "85e03459e3466dd9ec38524a28e23c37aa503b7acb96a4fd2ddee3d5940e056d",
+      "git_blob": "2835f47c91f9590ea9dad08eb75c4bbf9e4a3ef9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ProjectiveCohomology",
+      "path": "RequestProject/ProjectiveFiniteness/ProjectiveCohomology.lean",
+      "sha256": "f5ced19941b4254307fb1002ead234af802ec782e7e6a7af56661ba3785dac37",
+      "git_blob": "7b7d6249438752863e5f6cfe45ac7048ea118510",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.QuasicoherentCech",
+      "path": "RequestProject/ProjectiveFiniteness/QuasicoherentCech.lean",
+      "sha256": "37490213b934260b6402a4fa05f1b411ead5b88fd3cbcbfd939beca88314d383",
+      "git_blob": "ec12f0d9bd4a110bb68666d7572adc42239b0089",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.QuasicoherentDimension",
+      "path": "RequestProject/ProjectiveFiniteness/QuasicoherentDimension.lean",
+      "sha256": "4336e11a4963c47f566e926621a51f476d258e866ab6ac78143a404a3c7b1901",
+      "git_blob": "fc3c6ae51d4a56e70e85199ffefab340ab443f7f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.TwistCohomology",
+      "path": "RequestProject/ProjectiveFiniteness/TwistCohomology.lean",
+      "sha256": "b823dfd3670e6cba038e534bf3f96409ec48e0686d29032eb32d118ae7892b3c",
+      "git_blob": "b31ac6c5447e1af2b01e68a3e5b852f375844c8c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateP1Comparison",
+      "path": "RequestProject/ProjectiveTwists/CoordinateP1Comparison.lean",
+      "sha256": "477a76fb137696d76363564545a8b91c260fcd573a3e8423f782c9ec89a26edd",
+      "git_blob": "a025f64363cdd972729c09c0c2ebb20e8e6835ab",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartComparison",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartComparison.lean",
+      "sha256": "d40a7bbf7adc192708d0fe6f1ac29ceeebb1bfcf3ebba54b81669c69a701b8d7",
+      "git_blob": "f3ee6577222560458954ce5efd838da60a5a4aa8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestriction",
+      "path": "RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.lean",
+      "sha256": "a4c01ca9927d18d7eda929d4f15fbd42452e0ea8cfc6f1a0ee24275976659eb0",
+      "git_blob": "f4bb66fedda2b6dd7c83914f9ab3f397a7226300",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistIntersection",
+      "path": "RequestProject/ProjectiveTwists/PNTwistIntersection.lean",
+      "sha256": "7fdd6407df7212a17f838f961611b6a4cc3848129a20b8f0f6a1fd9ce1746d1c",
+      "git_blob": "8c4f72e82ec2c48ac71311945a4e4abe0f1d2533",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistMultiplication",
+      "path": "RequestProject/ProjectiveTwists/PNTwistMultiplication.lean",
+      "sha256": "b97f81664a1cfcb7c491e8e60d2b8b7dc247701f07b7bb8215e6bd25cb43a26a",
+      "git_blob": "68d9921225da7d91d2b72793f9b60b7071a45015",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistP1Comparison",
+      "path": "RequestProject/ProjectiveTwists/PNTwistP1Comparison.lean",
+      "sha256": "e2a7a2199c0da7e245a388bb4ba5a927b65f4766877a1c8864fa0af79e067560",
+      "git_blob": "81314d211ba5989eda79da8f1099640922fc5d54",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistSections",
+      "path": "RequestProject/ProjectiveTwists/PNTwistSections.lean",
+      "sha256": "53d864cc5407e9937fdeaf3621af3ef5e5f240632ed64e1ec404990ff195ea0b",
+      "git_blob": "74bd26788d3ac726749a92429a03cca51d6063d1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineConormalComparison",
+      "path": "RequestProject/RelativeCanonical/AffineConormalComparison.lean",
+      "sha256": "b9374e4c5a8ea12ea2822d6d8eb5507709cb10b91558d2662391a281928543c4",
+      "git_blob": "f2e4a4f4394957097c81a0b03a7ce7ecf56e7884",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineIdealModel",
+      "path": "RequestProject/RelativeCanonical/AffineIdealModel.lean",
+      "sha256": "228d7746fc4f073389f82d1f81c5c35ae25079e3c3bed6b50ad6578bbac39c1c",
+      "git_blob": "f7b8b8e6feef3f12fa29710dc326655184f10b68",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffinePullback",
+      "path": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "sha256": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+      "git_blob": "387062c933c12bd980617c444a9dd013deb2e675",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "path": "RequestProject/RelativeCanonical/AffineSourceConormal.lean",
+      "sha256": "04c7cf8778aec5057eb61f77cb77f84622b96a1b3d77a53cce0db53c13f8e660",
+      "git_blob": "22e963d9b4c0b6823bee48ad9c19758b8310320c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ArithmeticAdjunctionLine",
+      "path": "RequestProject/RelativeCanonical/ArithmeticAdjunctionLine.lean",
+      "sha256": "74dd920f8ffe741f73c450a0988f72fe88be39a3f53ca49ac331b9d7783c17af",
+      "git_blob": "685da0b182ee77e2800237447c4b9720616759f9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ArithmeticConormalFrames",
+      "path": "RequestProject/RelativeCanonical/ArithmeticConormalFrames.lean",
+      "sha256": "8d13f0308d1bec4d9f175c146b0d21be0bec19e326d7df9bb57d6b2b4bb514b6",
+      "git_blob": "99c364b5d8754de916931fa0febe587e51c9bc10",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ArithmeticDeterminantLines",
+      "path": "RequestProject/RelativeCanonical/ArithmeticDeterminantLines.lean",
+      "sha256": "4348f2d90e2c7d4ee79a32042fa6c5c6d2edde100b2bd606cd8a4a3a0dba3ccd",
+      "git_blob": "2162714a990002663f31c5860676ea03b3711951",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ArithmeticIdealCoherence",
+      "path": "RequestProject/RelativeCanonical/ArithmeticIdealCoherence.lean",
+      "sha256": "be359b123ec56e3fb12725a5480754f5724c8cda173e29ad13398b017dc6b84d",
+      "git_blob": "07556db689cbd09ca3bbc1e66fcd013f916dd609",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ChartAdjunction",
+      "path": "RequestProject/RelativeCanonical/ChartAdjunction.lean",
+      "sha256": "c38e0be1c36a86557f57d480ac10e8003a6d0ec6ff1d42825dd04c16d9acb8ca",
+      "git_blob": "b0b32739c0d6874a717dad7aa6e5e9f497b6299a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ChartTensor",
+      "path": "RequestProject/RelativeCanonical/ChartTensor.lean",
+      "sha256": "24d71fee42c3135a4b45bc8e95c20c7a97b9b93a01ddb6962d2c710131376db8",
+      "git_blob": "2776318824ea216c1b299944bd00a0d2cd36704a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalBaseChange",
+      "path": "RequestProject/RelativeCanonical/ConormalBaseChange.lean",
+      "sha256": "1a8a067195011668396736b741ad277d1d1870344ab5ecc0f0374e0382516c8a",
+      "git_blob": "dada36aeaaf2a2de004fb579870e523dda3f22aa",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalBasis",
+      "path": "RequestProject/RelativeCanonical/ConormalBasis.lean",
+      "sha256": "00a506a728286cda1d1d552456d0650ba70ba23095c3fff4b5fed1cc588fb8cd",
+      "git_blob": "ce2cd02e2c722e7ed8af02e811e6544090e4b078",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalExteriorFrames",
+      "path": "RequestProject/RelativeCanonical/ConormalExteriorFrames.lean",
+      "sha256": "987fbe017bae1c1d5f21f4372b085505262d0f1d98295c70bcc41759879cb3a6",
+      "git_blob": "fc2b3ee42db2271a3a57e238d05baf00c748b340",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalFinite",
+      "path": "RequestProject/RelativeCanonical/ConormalFinite.lean",
+      "sha256": "9bef858cd0b5fbb75cf38d0ed1b34200d62caff8e47a992d0dead262b3eb0f3e",
+      "git_blob": "47dc3d7d65af5043c33958079ea371f84fbfc7b5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "git_blob": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantCocycle",
+      "path": "RequestProject/RelativeCanonical/DeterminantCocycle.lean",
+      "sha256": "f7bdc02b46811f92379c88592538865fa60559e1e83f2c74d4e0761744392ce4",
+      "git_blob": "4c9c390214af539af02ae9803307bb562ed270d9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantDuality",
+      "path": "RequestProject/RelativeCanonical/DeterminantDuality.lean",
+      "sha256": "55b0cbd4723ed8538d8736e1b1e160ce3d566baef6707feda78e1871cb2561d0",
+      "git_blob": "97d4c20629634d6d63afebc49a8071bf782d0ec7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantLocalFrame",
+      "path": "RequestProject/RelativeCanonical/DeterminantLocalFrame.lean",
+      "sha256": "69f7c79bb52985a3b44df104d2b1540a67ffdc1b76d2b758df48a1dab784386a",
+      "git_blob": "1a68a770e6ef2bbd8d601c66a18bfe4e2c0a5d62",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ExteriorFrameTransition",
+      "path": "RequestProject/RelativeCanonical/ExteriorFrameTransition.lean",
+      "sha256": "c97527e29cf2ff7c7542d755e344af394c8f7d7cfbbc3377e77b498bda079fef",
+      "git_blob": "a590573ef8f88402201b0a323622b0e96de1879b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.FreeSheafSections",
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "git_blob": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.GlobalConormalCharts",
+      "path": "RequestProject/RelativeCanonical/GlobalConormalCharts.lean",
+      "sha256": "41cec7eaec85a9fb75e752c50eea51c6aa2160448aa7af7640f5f3a788f9d043",
+      "git_blob": "5801e6273f6afba22a945fb42d00d8bdf9a4ca0f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.IdealSections",
+      "path": "RequestProject/RelativeCanonical/IdealSections.lean",
+      "sha256": "b49cf5afa4ebf3c2ccc5d00d7dee2fb2d553c9222c6eae1011c6705f2ce56da8",
+      "git_blob": "a21cd9cb2cee03c8086bf2a1c76215aa9e0739d7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlas",
+      "path": "RequestProject/RelativeCanonical/LCIAtlas.lean",
+      "sha256": "b8010bcf3516be0efa006dca057e02ceb34480f7f70118875d1ca414e53a778f",
+      "git_blob": "95aede55ed63ea7e9d2ae3b922a276f485bc937d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCocycle",
+      "path": "RequestProject/RelativeCanonical/LineCocycle.lean",
+      "sha256": "4b70e85204063154c46ffee35e05f50798e5117364693f93994b5de6f3a252ae",
+      "git_blob": "b78d54240c77b1649eb6412aa5976c0754644317",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "path": "RequestProject/RelativeCanonical/LineCoordinates.lean",
+      "sha256": "d6b7bdbaef84c11c8262511a6dff708871a5141bcc22cfffa440665a4e2d6fa2",
+      "git_blob": "129c283920e2252a245b4d43853d24842959433f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineRepresentation",
+      "path": "RequestProject/RelativeCanonical/LineRepresentation.lean",
+      "sha256": "66d347b7569b55a59a4a107afb995457f3410a9a46d58176cd07c8eb49a8d09a",
+      "git_blob": "fafaced72dfa6a7324596ff6574e038abe9b6b02",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ListConormalBasis",
+      "path": "RequestProject/RelativeCanonical/ListConormalBasis.lean",
+      "sha256": "232a102b191a8bb2a680f97d24980f2c08e238d66c2ee1f538e0eaf09ace2a00",
+      "git_blob": "4ff39d6d0e45ae43aa6cbf3e4d07108513cb00e5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalIsomorphism",
+      "path": "RequestProject/RelativeCanonical/LocalIsomorphism.lean",
+      "sha256": "97d3f86e67905bff23161b757c07ca7a160330f3bcf58ad08e32e89cb7ae6da5",
+      "git_blob": "a60a3b95f2d033ca3283db6f1e279f671910d9df",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "path": "RequestProject/RelativeCanonical/ModuleRankFrames.lean",
+      "sha256": "f57da235c415bbc9e40604bb5700d52070fa056483896337fe8b4a064b045757",
+      "git_blob": "5b2d955afb5871c082766b685c01346b14e8365b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFrames",
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "sha256": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+      "git_blob": "a1764693db1980d996b6537340b922e961c0df50",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob": "fdf56442e927983544d604d460014213dc137d5d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitions",
+      "path": "RequestProject/RelativeCanonical/RankFrameTransitions.lean",
+      "sha256": "e87ce4e77d0dcf2fff4b1c791ec16b1f17ebb33f9ff0614930c090d35292ec3a",
+      "git_blob": "75ce0b7c990361beb459f2fe284aa546f19c3659",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularRelations",
+      "path": "RequestProject/RelativeCanonical/RegularRelations.lean",
+      "sha256": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+      "git_blob": "bfc8d0bc6f303c6daa048710e33d4ee419c9af85",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularSequenceBridge",
+      "path": "RequestProject/RelativeCanonical/RegularSequenceBridge.lean",
+      "sha256": "b5eaba5ba7dd4a64b2b39d0dff52f2a2c605b2a1fdbac0ca86128caf0e54d00f",
+      "git_blob": "58c39dbb5a3b7c911ad095cdb91ef28cf6dd3cfe",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SheafTensor",
+      "path": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+      "git_blob": "28c373ca044027a8f82b9df10cd4e91e70ce3e9b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.TensorLocalFrames",
+      "path": "RequestProject/RelativeCanonical/TensorLocalFrames.lean",
+      "sha256": "9d1c9570e64a0cfaa410478e350df3a0774cf4e7fabcfb7d718d14285dbbf659",
+      "git_blob": "c16219c732b6918b973951f4c68978d7faa41f12",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob": "469c47b92927df902d12029d6840804be5223320",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineCoefficientBaseChangeUnits",
+      "path": "RequestProject/SerreLambda/AffineCoefficientBaseChangeUnits.lean",
+      "sha256": "81d83a38e4cdf8ec2299f258e3242de370436cd31c54c76d63c384cbd545fff6",
+      "git_blob": "ef9f5c22654939fea2363dc8711b85d565f8eab8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineLineBaseChange",
+      "path": "RequestProject/SerreLambda/AffineLineBaseChange.lean",
+      "sha256": "f724bc4cface6ecdb94a0b66f67b81163b04d73faa259f85e3712ff421d9f8f2",
+      "git_blob": "b980f2603abb508667b6b793ef0d791076ee6c31",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineLineCoefficientFrames",
+      "path": "RequestProject/SerreLambda/AffineLineCoefficientFrames.lean",
+      "sha256": "22abafa44dbef60c604fa5e86d32425151d2be6ca50cf4efe015b1606e8f77b3",
+      "git_blob": "52d7f20eb7599554fd5e005a5365895ceb7d3ea7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineLineFrameChanges",
+      "path": "RequestProject/SerreLambda/AffineLineFrameChanges.lean",
+      "sha256": "b4cadcdd1626821bb8d04ce4f8c732a9a23aae683ef2901428bfd618e5a21ab0",
+      "git_blob": "a4a4a671f2b19bb0080584555921d4310a81b3d0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineQuotientBaseChange",
+      "path": "RequestProject/SerreLambda/AffineQuotientBaseChange.lean",
+      "sha256": "ab5332511fe236bb19aa8d55dc6d6b89aa686e826214efb48a9ffe05d7de208e",
+      "git_blob": "5d557e8f8a17695dad50829cdee2e5b236407321",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionBaseChange",
+      "path": "RequestProject/SerreLambda/AffineResolutionBaseChange.lean",
+      "sha256": "6aa139868d5f9808137f268d3ccac1df6357c7395d4023da1bb459eb711ecdb8",
+      "git_blob": "f017205a46d73e113dd0887407374c1c7f909156",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionExt",
+      "path": "RequestProject/SerreLambda/AffineResolutionExt.lean",
+      "sha256": "d69824b300827db52c1ba0df60086df1f9b20270682013ffd42d55b2a47ffb0e",
+      "git_blob": "295b72b5d03f20938f277a889be53b773ac306e2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionHomRowMap",
+      "path": "RequestProject/SerreLambda/AffineResolutionHomRowMap.lean",
+      "sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+      "git_blob": "49e72e077a5cce26cd892cf72ebbdb3526f95616",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionHomRowNaturality",
+      "path": "RequestProject/SerreLambda/AffineResolutionHomRowNaturality.lean",
+      "sha256": "4445f2ab26cac980276fc1a554436799e0d557909c37b78ff5b04315d797e809",
+      "git_blob": "fbb8a2524604788b16e1b69fd5bb5b568fe4da95",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineSectionBaseChange",
+      "path": "RequestProject/SerreLambda/AffineSectionBaseChange.lean",
+      "sha256": "d20a0bff1088514fe6f52e4b5f029f99a452bbcf3514dc49fb1414afbbaf00f0",
+      "git_blob": "958b2940a0e3bf611dcf745fa088975458e1cebc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+      "path": "RequestProject/SerreLambda/ArithmeticAmplitude.lean",
+      "sha256": "1fe3c0a1ce042050d675db7edc960f138474f550592c43ecf48fe10538ec4949",
+      "git_blob": "c54b875e6aa1bc19f591d67c45e7e4236f797479",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticAmplitudeRegression",
+      "path": "RequestProject/SerreLambda/ArithmeticAmplitudeRegression.lean",
+      "sha256": "817df288fe673d9405002375302de1fcefc7b7c7bb836d8d3900d15f164a4cc5",
+      "git_blob": "1f1941b646bd000096a147d768edef843363ab2b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticS3BComparison",
+      "path": "RequestProject/SerreLambda/ArithmeticS3BComparison.lean",
+      "sha256": "3329c561fa8bf3cd811e81bddd08ea423e40c3b2c8a2e9cd32adee0a6dea272c",
+      "git_blob": "977d780cb10afedb9791ebe8d569340373b91d30",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreCanonical",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreCanonical.lean",
+      "sha256": "7ab6721bcebf9c7cff39ccae718c93feb24d3cf660cff6dab03ac8b8145c010b",
+      "git_blob": "346c734185cc10c736a1936cd72fb1069e3d2d6a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreChosenTraceFactorization",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreChosenTraceFactorization.lean",
+      "sha256": "de6e79792fb35938565dd9d6a541773a06abea95f794655cb61185ade34f0ee0",
+      "git_blob": "2bd515ce94446f10e41794e2ecadc6802c6a3bc9",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreCoverDeterminant",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean",
+      "sha256": "79e40f162c256c9acbacf66e3d0dfc7d726573347a37b8c7507b1f297bb47ace",
+      "git_blob": "9b42b72b6b0ef284f0816d446acc53792979485c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreCoverGeometry",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreCoverGeometry.lean",
+      "sha256": "f11f2a1b9586bb39064957dbfe6d927caa6c6603af40d3e0c550a53e6259d9af",
+      "git_blob": "113899126bed4cbc1a8bdd57ab86e4d06e761c7a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreDeterminant",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreDeterminant.lean",
+      "sha256": "6b2367350ffc9001cc3bbc951139171d5618e8b8d4e8d232a088ba5264b3bc2f",
+      "git_blob": "f71d065623debbbed4a880f84da3b074eeee99c4",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreDualModelDeterminant",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreDualModelDeterminant.lean",
+      "sha256": "71e81d02dce10b782b658f03e455891053d6c5fbef3458926153768dd6911b83",
+      "git_blob": "7b9454593c94d01b7a36f1e58e266f8ec969cf3e",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreExtTargetNaturality",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreExtTargetNaturality.lean",
+      "sha256": "3b9e87012e6b9d394bd4c2b64707034cdf007de7cd7c3f66b63976bf95347412",
+      "git_blob": "6f525b9660bde433cfecde58a0f4024f60dfa8be",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricInverseNaturality",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreGeometricInverseNaturality.lean",
+      "sha256": "872d55160acfec81aebfdcc62ada0a9301a632593950227b8bd7f596db27ad30",
+      "git_blob": "6eb23007775c033bcc966c5bb571ef6ecab0b300",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricModelDeterminant",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreGeometricModelDeterminant.lean",
+      "sha256": "e16c7b8d73c66e99d1805c53ecd81d0357e9a781b5856571cbcc53d0453044b1",
+      "git_blob": "5eeacbb4c837ad311e68d3b3e9c7b958455a613f",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricRoof",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreGeometricRoof.lean",
+      "sha256": "c730697c69ca626920d3e2477c2e6e9eaf467b14ed0c50bcff31fe3980205147",
+      "git_blob": "902074d01d47978d5caef36c5d8a75b37c080ce4",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricTraceNaturality",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.lean",
+      "sha256": "6d96f463e9bf42a410e806178fbcd76f15982fa17848bd7f6d86e41671975a35",
+      "git_blob": "f62e0abb498e630bc1052f18e10eaadf3b564eec",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreLineNaturality",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreLineNaturality.lean",
+      "sha256": "afac6e1e1be5ec6276f908ebdb6edca5740534c3ac1fa7b794d634b3a378e701",
+      "git_blob": "5993d33f757c3c41eaaf2d8b946aefdd9b109e0d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelDeterminant",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreModelDeterminant.lean",
+      "sha256": "316ed0d4fee9fb81b5232c8a6821d268e06f49645eaa381a74cf7374a951fabc",
+      "git_blob": "5ac1d120e992dc96d8b110123fdcb32d967c2071",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelGeometry",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreModelGeometry.lean",
+      "sha256": "062e4eedcaf4e51670de44ba2d36aaaa0e1dd005517b927f2156cbd972e38c07",
+      "git_blob": "318f2b706f9e5002d13b5f2884d4aa34da0f19a0",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelLiftComparison",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreModelLiftComparison.lean",
+      "sha256": "6d30a762dd6e99372404fb987b9dd3f6487d5e5fbc521bca2e820b0caae98a6a",
+      "git_blob": "723990e37f7979b592bd63e37cbd1d320adbc91c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelRecovery",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreModelRecovery.lean",
+      "sha256": "ebd46d2b770ac07bc8f2ce97c70db63342a20839a4bc0db4a77272cbdc1ea9e6",
+      "git_blob": "89a0e07beadde5e8ebd671688caa7b812f7ba625",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelTraceComparison",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreModelTraceComparison.lean",
+      "sha256": "48bd8107125f34cb94b87ed5295ca53207ba384622fbd774943e785faec834cb",
+      "git_blob": "e22e0ca134dc0ca6a7f2804726b9d8f0fe33c036",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreSourceModelMaps",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreSourceModelMaps.lean",
+      "sha256": "b9a8591f042bf4046862a7e71ad24cd8e70b7bccd33002e6d36c85fb3501c1c2",
+      "git_blob": "058a027e45e6ad5dd2eb0eeccaf5e83c8f7fa90e",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTarget",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreTarget.lean",
+      "sha256": "aa924e6ec26734e2d134b8939de98ebb789b94802685c7156bb4b55de51e2bf5",
+      "git_blob": "f701aa2b856fcc3f44384c60b46c76c5306152d9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTargetCoordinates",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.lean",
+      "sha256": "aaa2527416c0c1287e5eb49b565e32b3b0e09d9894d4b5a5170acc15b1845284",
+      "git_blob": "d2273c15a6c2842e3f81baa68727c6d2a4dd1b4b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+      "path": "RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.lean",
+      "sha256": "098981f567240823f10ad46b510f37a73007e72412ad8090c4e4cd9fb4a41272",
+      "git_blob": "311717c221b72cf0f5960d7c43634c8fc10661cd",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.AtlasLineExtBaseChange",
+      "path": "RequestProject/SerreLambda/AtlasLineExtBaseChange.lean",
+      "sha256": "c177b30d3042576598c4541de45841b841daf687983df43adf048a332393ba03",
+      "git_blob": "7c6be966cfc0f3decb8ccc42b17d92649ca8a462",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.CechAlternatingOrderedComparison",
+      "path": "RequestProject/SerreLambda/CechAlternatingOrderedComparison.lean",
+      "sha256": "1e4b2b5468a0047194304d52284763fed06e8504ef4ee8295ffab9fff6175090",
+      "git_blob": "465ee595299bbb2cdfc879020a9551abaa005981",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CechPowerKilling",
+      "path": "RequestProject/SerreLambda/CechPowerKilling.lean",
+      "sha256": "6ec9977edb06402ef12223539f63c91525e990f83ca134215d1a11a59fad969a",
+      "git_blob": "0bad39b9e3a6c78f42727d65e66f64f6e4f5507b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.CechRefinementHomotopy",
+      "path": "RequestProject/SerreLambda/CechRefinementHomotopy.lean",
+      "sha256": "541ecac3b52089035a260021ca1bdc1f0d195ef4e91562e8efab3651af65bf02",
+      "git_blob": "066fc261b314684b1ddffedffccb992dc86cb8e1",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "path": "RequestProject/SerreLambda/CommonCechFiniteModel.lean",
+      "sha256": "a2b10ceb436ea4382c2838a754373d37204e14476d60e983b12d1151e3f0ccff",
+      "git_blob": "63c8348179cf3757f5c7da7c74147198e66148b2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechModelHomotopy",
+      "path": "RequestProject/SerreLambda/CommonCechModelHomotopy.lean",
+      "sha256": "f2de0dc0e85ac7a7d4e81dd704b35d1a03b8839c3abeb34edb2745d52282265e",
+      "git_blob": "bb51b960bb6975b60466dbb25fd322308e34f479",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechSourceMap",
+      "path": "RequestProject/SerreLambda/CommonCechSourceMap.lean",
+      "sha256": "01d0d45b33b11622835820407aea81bbbc7df705e93e06586fb747cd9a82739e",
+      "git_blob": "dd31a4b4d10036e4443630ff307cbe1e2fdb3116",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechSourceModelHomotopy",
+      "path": "RequestProject/SerreLambda/CommonCechSourceModelHomotopy.lean",
+      "sha256": "48dc6edaec6d6bf37f3404338d76333f4b96783ced463ae503a389e3fb97f980",
+      "git_blob": "18c7244537024abbef26823d625bafd616ed43e7",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistAffineComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistAffineComparison.lean",
+      "sha256": "8e255487473818cb8d26d6ca719a8b311d4d4f117dfa00dd12e1767a0c66baf6",
+      "git_blob": "9ebcf358c58d7443240a4552799f841dfa803711",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistAffineResolution",
+      "path": "RequestProject/SerreLambda/CommonTwistAffineResolution.lean",
+      "sha256": "9aa7b3ee485a95810fa73a2e43f8d37a47f0189dfff390592f63e36de1fb968c",
+      "git_blob": "8e33e8d76d53a602b373c03904bc27a42f03082d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistCechComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistCechComparison.lean",
+      "sha256": "e705100b9caa994cc941868ddfb20a45cf770c81509ded78cbc9d5e4545df256",
+      "git_blob": "e64de709cadac9dcafaf2689a690f222b46985bd",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualAffineComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistDualAffineComparison.lean",
+      "sha256": "a72f6797b64b88fb328b083827611ed7c3d09c011400244733f5bb4f75fbd9d0",
+      "git_blob": "7d4dfd9f7110fd6147a46f97cceff492d10a26b5",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualAffineTarget",
+      "path": "RequestProject/SerreLambda/CommonTwistDualAffineTarget.lean",
+      "sha256": "f3278b1d091a1a1c83a627c8669d4788616584b03495aaec180a6920baf99334",
+      "git_blob": "326316ab6b59e88705d0360f620900d63696f9da",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualSheafComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistDualSheafComparison.lean",
+      "sha256": "688ba616f026c6d45ed84606644f8258b7383130f49b4fdee532e2eb100e256d",
+      "git_blob": "70bd4cedd259bb86be9c923367d99dd141bb4ebf",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualSheafComplex",
+      "path": "RequestProject/SerreLambda/CommonTwistDualSheafComplex.lean",
+      "sha256": "7f8cd6c12750fae1f9ae14643cf43087306411eccf2413746f61b7b6c3fe311e",
+      "git_blob": "a7224857b09f73198dea629dc1e7b86780d11925",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualSheafQuasiIso",
+      "path": "RequestProject/SerreLambda/CommonTwistDualSheafQuasiIso.lean",
+      "sha256": "eca0bdd98e1586965114e05b67b53a39f57d6dce6ed9e7e93811d37bf604ec3d",
+      "git_blob": "cac7f5659e6822ba802210593a3d5f749a4e017d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualSheafTranspose",
+      "path": "RequestProject/SerreLambda/CommonTwistDualSheafTranspose.lean",
+      "sha256": "7727403b70a74eac0b29f540a32b5849f2b78aacdd881a292d6211afc6dedd70",
+      "git_blob": "bd5db0c106c98f8a306815061dc270f20b5e9c4a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualTargetNaturality",
+      "path": "RequestProject/SerreLambda/CommonTwistDualTargetNaturality.lean",
+      "sha256": "4851330e0000e8575f976c27f15ef302671bf6fa6228d29f43d105638e4980ae",
+      "git_blob": "1a86a0d83fe4c080be3555cd406e231a23462c37",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualTotalColumns",
+      "path": "RequestProject/SerreLambda/CommonTwistDualTotalColumns.lean",
+      "sha256": "c4d27c6a65805f4ed18a4ea8d56e24c4199d62e5ad80f588dfeec02a8cfc2e3b",
+      "git_blob": "b4602f2b7d3fa488d6ec221f907061b7ca06681a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualTotalComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistDualTotalComparison.lean",
+      "sha256": "4a334030ad6068de2900a2f178d7389da60a7022f254cd86c8e6722aa76d2ffd",
+      "git_blob": "15da596c990b8d630becce9ba79a79e75219b2de",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualTotalMaps",
+      "path": "RequestProject/SerreLambda/CommonTwistDualTotalMaps.lean",
+      "sha256": "0e5c8acd4c7b3b636307c4b084a7c32e50df8e20e9505a63c4b831cdb6a3be48",
+      "git_blob": "1dbf890384c336ff9d96d72737a25905dcce4b54",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistDualTotalNaturality",
+      "path": "RequestProject/SerreLambda/CommonTwistDualTotalNaturality.lean",
+      "sha256": "6a2ec578e3bae1ab3da560f83981d074335897a94ed0f325cf01fb4d0317f639",
+      "git_blob": "b52ba95355b56576e746fa0089e031a0f345d659",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistFiniteModelComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistFiniteModelComparison.lean",
+      "sha256": "254cc4870fbb74802635ab09a7ec6ff2db758558f971bbfd1d7755f80eb0b452",
+      "git_blob": "da7a7a6437d97db4bda9e2ea5754b67dfc16a29b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistFiniteTraceNaturality",
+      "path": "RequestProject/SerreLambda/CommonTwistFiniteTraceNaturality.lean",
+      "sha256": "388c24afe882887041babbc9fb1b9d0ecc8f2b30f28bc8dad8a46ba2d3c60968",
+      "git_blob": "7c08692e44ccd87dfb8983f34f00780fd7049783",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistPolyComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistPolyComparison.lean",
+      "sha256": "e166e85ee123300b49a70dec6f17dab5138b05dab21399f5bdbaf6ce82e5a43d",
+      "git_blob": "ed13385fd15dfcf292f2e32e3b177e958ccf6f06",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistPolyData",
+      "path": "RequestProject/SerreLambda/CommonTwistPolyData.lean",
+      "sha256": "ccfefe36f9a9e3a099fee7450abdcd0af5d7f842bf0b7f639e02f32b1d95a838",
+      "git_blob": "f721ef6b967a28a59a5b88d10a7070c9c7d9b652",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistPullback",
+      "path": "RequestProject/SerreLambda/CommonTwistPullback.lean",
+      "sha256": "5e0b6cb52380a3dea3c209fe63333173348b86d68422f4a437e59e8903ccec39",
+      "git_blob": "935b5aafd7568d09ce25d465ea0b9eb1358d2d3f",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistResolution",
+      "path": "RequestProject/SerreLambda/CommonTwistResolution.lean",
+      "sha256": "b4e376527aca87854dc8da6da9103c82011639c53926f24d9f0b4e4f6853aa66",
+      "git_blob": "6c7509195dd25d78d3572e101fdd5c7eb8e43f30",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreLiftNaturality",
+      "path": "RequestProject/SerreLambda/CommonTwistSerreLiftNaturality.lean",
+      "sha256": "41e788f134324d6bd628e20abd675411f266c57a7ed68047a7a228c98963adc0",
+      "git_blob": "d187570f8455aa01782441992efeef33ddeeffa4",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreProjection",
+      "path": "RequestProject/SerreLambda/CommonTwistSerreProjection.lean",
+      "sha256": "71dccb894715c944a217400d86c74a9115ef60a808cd286120326b4899780edc",
+      "git_blob": "b3c0f73f9468543def01b9ced2fbe5653b7f4e0c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreRoof",
+      "path": "RequestProject/SerreLambda/CommonTwistSerreRoof.lean",
+      "sha256": "13b1624c962a011c4fb6824642d2885956ba081057e82756600318284b985c71",
+      "git_blob": "58d11043b8ae40ab696230bf0162a6944c093845",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreRoofNaturality",
+      "path": "RequestProject/SerreLambda/CommonTwistSerreRoofNaturality.lean",
+      "sha256": "6763f23bb2f5b294665cfdcf98993a3d5280a295f5a6fb939cea26b0753403e2",
+      "git_blob": "e5266a328bf06a26f775a719da3100cc1d32396f",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreTruncation",
+      "path": "RequestProject/SerreLambda/CommonTwistSerreTruncation.lean",
+      "sha256": "812fa0cfb921a544dd728d5cb76a63cb37bc4ae575b6a17cce93630586d35be7",
+      "git_blob": "240eee89bca157391b1a3840cf69fea817d269c6",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSheafAugmentation",
+      "path": "RequestProject/SerreLambda/CommonTwistSheafAugmentation.lean",
+      "sha256": "ac6d8aaabaa254b4c8e997b0dac74b6c1865bbaa8c087243af54c1927de1ae69",
+      "git_blob": "207d09dfcc4165637e5930da250c988e9370703a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalAugmentation",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalAugmentation.lean",
+      "sha256": "e209a2a98fe5b36ee06e5f84c205b307e1a4aa56ea615e06c15b0eb820d20d31",
+      "git_blob": "fde3f17ebc69f11c87ac2872e11d413d13634cf4",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalColumns",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalColumns.lean",
+      "sha256": "df4cfcac6217684274a136c80d3e204c8a0c5d03dc6d78d17bd1753f22f1d852",
+      "git_blob": "c0ef6187b7b9704bfa423933e44255e36e9c50d3",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalCoordinates",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalCoordinates.lean",
+      "sha256": "bf62b1eb21c74d87e08516513b37bef226012dec6058fb3a0f066f7c9f96be24",
+      "git_blob": "ff94d12ae25596e4eefb51dda6a89cc84e345fe6",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalDifferential",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalDifferential.lean",
+      "sha256": "8c6384ce15c852fcc328a2018ee5ed0fba5ff1939860919a695207bf0b99e0b3",
+      "git_blob": "d02a1b2a343262e6eb71924c97ece1fd1d8a30b9",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalEvaluation",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalEvaluation.lean",
+      "sha256": "e637d55be2875083170537943bf6810ee9308fa97a70328e1dfc6b1deedb78ba",
+      "git_blob": "df752b48518459702342d88b70431d1fd11647b0",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalIso",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalIso.lean",
+      "sha256": "0f71f3c2d8895d25f1888826899feb3f4faab5cff9dc48693ac19f1ad0580a4f",
+      "git_blob": "00ee2ca862ae98e941a61e9d880fd29a7f4da3ad",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalKProjective",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalKProjective.lean",
+      "sha256": "187be012bdb2ecfa72530708539502299e4aacdbb657d7235969c79c90c605d1",
+      "git_blob": "e12d686b9b98f23cc1998f140a568e50e652779d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalQuasiIso",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalQuasiIso.lean",
+      "sha256": "c7509cc39bd0d94bb49df61cefdbfa5417adccc0095311f5ccdaba5b9a568e37",
+      "git_blob": "307043c0167dba04524cb771511c42448357d162",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalSheafResolution",
+      "path": "RequestProject/SerreLambda/CommonTwistTotalSheafResolution.lean",
+      "sha256": "550a956b5ade4e3cd087e1e96740f00d2b36ef648bd949411b075c7db9943516",
+      "git_blob": "e749d09cdb9784631923ef429c20941a89b96e9d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTraceComparison",
+      "path": "RequestProject/SerreLambda/CommonTwistTraceComparison.lean",
+      "sha256": "d38a6ef8df907a79195e957ced98e84d5eb2bbe3159970be1291591c48ecb474",
+      "git_blob": "95a0840fabbf951cd525d4b55d698a86d4150027",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveCechAnchorComparison",
+      "path": "RequestProject/SerreLambda/CurveCechAnchorComparison.lean",
+      "sha256": "9aaf3ba8ee4f6591a2cf6c2dfd04ee5d1b5a1194cf617fed32cf7e5c1cccecbc",
+      "git_blob": "66507d5973cf5bb8f3df5bb16bc16574feaf633d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveCechAnchorSections",
+      "path": "RequestProject/SerreLambda/CurveCechAnchorSections.lean",
+      "sha256": "e9a821869cfdc8bcd93f9bb6ddb7a38b22fb43b820e6a3db54702c4bd4b0eaf3",
+      "git_blob": "55942644e2234f15d2d03f79f9c854504adab16d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveClosedComplement",
+      "path": "RequestProject/SerreLambda/CurveClosedComplement.lean",
+      "sha256": "480a37174dd56823a7afecf2d97735f1119bac8f02e956a0be2161773dec65de",
+      "git_blob": "5a2d66e3c491af4b6ccbfdb9968dc174210d4ea2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveCoverGeometricModels",
+      "path": "RequestProject/SerreLambda/CurveCoverGeometricModels.lean",
+      "sha256": "3290a2e41eaa0eccc335b3d1f29ce0cf65f6b700f535806d3eaaae3be1749e73",
+      "git_blob": "979d761c86c07e976f16850cc8e597a826d6dd53",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveCoverModelComparison",
+      "path": "RequestProject/SerreLambda/CurveCoverModelComparison.lean",
+      "sha256": "66deacd4967185a668850e197b41d9f0d538219d548fe643b23f6a03866d2ab6",
+      "git_blob": "2a5283cb88c79fdcba8693f2aa68a9662d043a93",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.CurveCoverModelLift",
+      "path": "RequestProject/SerreLambda/CurveCoverModelLift.lean",
+      "sha256": "c1848f5f23ae99b30e97325a639bc03689b79b64575399c6a5c7e1dd43504de9",
+      "git_blob": "e3cacc64bdeab605ec93b4ccd20f3643ee82ce48",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.DualConormalFrame",
+      "path": "RequestProject/SerreLambda/DualConormalFrame.lean",
+      "sha256": "6d999415b38e3486b14a577e10687058229ec34da78aa17de7f9c644d3ff443e",
+      "git_blob": "537fe727702be54b7604fb84d29d827f16805070",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.EquationExtRestriction",
+      "path": "RequestProject/SerreLambda/EquationExtRestriction.lean",
+      "sha256": "998d90ef321573eacb035adcb830d4681899d4f67701fb07081a2e4a0fb4f0f4",
+      "git_blob": "85ab739e94e4b9c5ec2c9a95dd8e3747d49d2c12",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.EquationYonedaBaseChange",
+      "path": "RequestProject/SerreLambda/EquationYonedaBaseChange.lean",
+      "sha256": "2d67f6dc66afa4a91dc8bb18e2cc9104a7957c81933d0217cebfcba24c4e6fef",
+      "git_blob": "d583c6af6853ed4ba3ea7a3547ccd9e8d7c2e6ed",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.EquationYonedaNaturality",
+      "path": "RequestProject/SerreLambda/EquationYonedaNaturality.lean",
+      "sha256": "cfc053e5b53c0c29fb5139044a9682a7a3f7b9cf4368caab4fc9deda95bbf2e6",
+      "git_blob": "8fd90712bf310afbd23bef800a12fa26bc9caec9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineChartComparison",
+      "path": "RequestProject/SerreLambda/ExtAffineChartComparison.lean",
+      "sha256": "5b38aed5a6f4da9b171a6cbc3b45654523d08986240ace0cb74b8dbc0aafef63",
+      "git_blob": "22709976e07d31bb567589013a263861b80fe07a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineChartRestriction",
+      "path": "RequestProject/SerreLambda/ExtAffineChartRestriction.lean",
+      "sha256": "0b83c4a2931df4c584297eedc3e969491021387b0fcd2c6ebb9a2a708ea2da57",
+      "git_blob": "577f73ed1521d6c95987a0835d9bde153a267175",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineConormalMapUnit",
+      "path": "RequestProject/SerreLambda/ExtAffineConormalMapUnit.lean",
+      "sha256": "8406f02ac1c3067a81aa004ae081f82f8d66ffde797196a2f42db0a2b1872dee",
+      "git_blob": "4b40b067b0d89f5e37262699c43f02dbd3910a6b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineConormalUnit",
+      "path": "RequestProject/SerreLambda/ExtAffineConormalUnit.lean",
+      "sha256": "fb07161d4589ed4f58d5d4eb01c84d6f633d8f9aab3c647b9785292abc8c8169",
+      "git_blob": "1c34a3dd920dcb405125a4d84620cf9c68e199b8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineSectionCoordinates",
+      "path": "RequestProject/SerreLambda/ExtAffineSectionCoordinates.lean",
+      "sha256": "c99bcbbec2ca016938e183adf6d27984a8759cac5bba193c41c35000afbe8efd",
+      "git_blob": "0120902498ab6aaba6178be5999d42c8454115d0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineSectionRestriction",
+      "path": "RequestProject/SerreLambda/ExtAffineSectionRestriction.lean",
+      "sha256": "e4410176041a911195a99e49d2c0e6b33a4856e4942caff1b8c52fe436cc7721",
+      "git_blob": "46f8b613bf56f9d3c9915ff0b165d65405704da3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineTildeUnit",
+      "path": "RequestProject/SerreLambda/ExtAffineTildeUnit.lean",
+      "sha256": "8d904d944c5dfa748e7e54001c07896e87fa1d46303e4471fd671b2afa517028",
+      "git_blob": "f50dedcf3681135df4376698badec2254b13f1e3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasComparisonIdentity",
+      "path": "RequestProject/SerreLambda/ExtAtlasComparisonIdentity.lean",
+      "sha256": "1b15f8333a01210b0e045a894781f10f060962d3f94f068034943b1b9dd5e068",
+      "git_blob": "a8ce3f7747035cfd5a661dc2a2de5a00319e116b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasEquationFamily",
+      "path": "RequestProject/SerreLambda/ExtAtlasEquationFamily.lean",
+      "sha256": "84645682f168e81ff063c163dbcf0380b05bbcfca33ca6093ece85c84c98bbec",
+      "git_blob": "9fd9fcdeef535616ac00b6698f3d548059750332",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasExtCoordinates",
+      "path": "RequestProject/SerreLambda/ExtAtlasExtCoordinates.lean",
+      "sha256": "2bb6d8b3176f81dcb1fb2593c98fca2b2f05e9d5f92226d6b72efd0e68c05066",
+      "git_blob": "646e27ba6b455e430ef1cbeceaa6a408bd595de7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasExtRestriction",
+      "path": "RequestProject/SerreLambda/ExtAtlasExtRestriction.lean",
+      "sha256": "a64b5474489181e048091f818a96887fbe7cfb0066b4bb15909f3fb3a1dcdc0e",
+      "git_blob": "4673511b56f3b7633f19961bba135a063ff09b6c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasFrameRestriction",
+      "path": "RequestProject/SerreLambda/ExtAtlasFrameRestriction.lean",
+      "sha256": "f6c57a0f6c14ed337786bc99fbd1392a871f4e5d32da53f8f5163fa7210c0d81",
+      "git_blob": "2d59f423caeecfa457bb7960526ff749c50e202d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasFrameTransition",
+      "path": "RequestProject/SerreLambda/ExtAtlasFrameTransition.lean",
+      "sha256": "274d188cae70a7370aabf1a14c93f8596ebc9067121dbc6a808382de6d24cc28",
+      "git_blob": "159a61f3beba820812d5d007777017db0f436aed",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasRefinedFrameTransition",
+      "path": "RequestProject/SerreLambda/ExtAtlasRefinedFrameTransition.lean",
+      "sha256": "5bc7d4f6403716f04184a125475b1408a8db0492e43e6159f9cbdf128c8ea83c",
+      "git_blob": "d857c3c030d3bed9149aa321a048ea75275df140",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasRestrictionEquations",
+      "path": "RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean",
+      "sha256": "540c7c53fa0545e5440e58c388f2755c4a1cc49d228de325718296ceaaeb277e",
+      "git_blob": "e2233495d9965780e7a3e3c1c5ea84f9690c2a6e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasRestrictionIsomorphism",
+      "path": "RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.lean",
+      "sha256": "4aa18f3dd48b42524a04d417a1557f94463d62eddc2642434226b250653c469f",
+      "git_blob": "ab8ad31e296ce0667a21fa296648581e90b498c2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestriction",
+      "path": "RequestProject/SerreLambda/ExtAtlasSourceRestriction.lean",
+      "sha256": "40a0daa4bac7a6385ae81ebdf818c0155804971cace8b5c53d1f9ab917acb98e",
+      "git_blob": "d0901c2834852ed654ad22f354a6032145dcf21e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestrictionComponents",
+      "path": "RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.lean",
+      "sha256": "d23dd8df07bdfc75b164e96aa59593178c5f0c3c804a033af1ba1ed4a9003ebe",
+      "git_blob": "5de4359ffe247af82f2c44a67f1f61587d85b87e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestrictionCore",
+      "path": "RequestProject/SerreLambda/ExtAtlasSourceRestrictionCore.lean",
+      "sha256": "06792e4829135bd58304ec0fc283edb18f0734d572346af0b9d6a1af799ab3a1",
+      "git_blob": "acf2af5a8359d5c34132b8918c58fd1febe29811",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtCoefficientFrameRestriction",
+      "path": "RequestProject/SerreLambda/ExtCoefficientFrameRestriction.lean",
+      "sha256": "64abe1c477bfe90649141f17c246cd5b7dd2426a8f6692e9c2e775d8fa692222",
+      "git_blob": "b6645a1f29ba7fd6f004ce90fdb697c9483ea4e6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalClassAlgebra",
+      "path": "RequestProject/SerreLambda/ExtConormalClassAlgebra.lean",
+      "sha256": "cab0fa059ad8931d96189207bc52ec5145dc76e58dd404d128e3c4423075f521",
+      "git_blob": "bd3485daff69668839fd086372e8329aa67550b4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalComparison",
+      "path": "RequestProject/SerreLambda/ExtConormalComparison.lean",
+      "sha256": "338bf06e660735921c9ef26bf1ef5adc87f81fd0693b7ac207a6c005a653e65f",
+      "git_blob": "6bac0c87bb1143e8b476ea440e7d291024dd0356",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalFrameGeneratorCore",
+      "path": "RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.lean",
+      "sha256": "a6205020cc9d691591b66411c29bc4ef3c001278f0618e81d11bb2c9e03846a9",
+      "git_blob": "d33d4d542a63510e1b1270a5f2355c77d1dde2fc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalFrameGenerators",
+      "path": "RequestProject/SerreLambda/ExtConormalFrameGenerators.lean",
+      "sha256": "53e603e882fd05ca77f5de681e451a6f3b383df981c1596b3e19269f708bdbc6",
+      "git_blob": "467e1ea12bf8942033b374b8e9629c9a941c62a1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalOverlap",
+      "path": "RequestProject/SerreLambda/ExtConormalOverlap.lean",
+      "sha256": "bd717ee849cd1bed177ca9b032df5290a042b295f9d8ea864fb6215b13698251",
+      "git_blob": "97d68f00c986c072e843cfa15f5c3fc9d67218d7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalRestriction",
+      "path": "RequestProject/SerreLambda/ExtConormalRestriction.lean",
+      "sha256": "40aca44b83f4cad1523c64025071b2a71c87ba866d9191663296d462cf2ab13e",
+      "git_blob": "301009cf245ec5c05ac39920307832629d00802f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+      "path": "RequestProject/SerreLambda/ExtConormalSourceRestriction.lean",
+      "sha256": "28463f73866487ad0797120a7a821a432590dc0ae9494d18d1dc2492043db799",
+      "git_blob": "7709e91328d1867ebec0bd8a13dbcd474db09bde",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalTensorRestriction",
+      "path": "RequestProject/SerreLambda/ExtConormalTensorRestriction.lean",
+      "sha256": "be0e3183286e72590689ec9ab7159a8669d6fbb9a51f26c4723673da5e61f229",
+      "git_blob": "31f06f569fc77f4a20a0d0bb00324980be5da269",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeAdapter",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeAdapter.lean",
+      "sha256": "708e76a954380ee91d95b2c97004e0394494599ef6589ad94b77f5853a0939f0",
+      "git_blob": "9adc4718a3574fafb4b063b0f2bf303a317c22ef",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeConormalRestriction",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeConormalRestriction.lean",
+      "sha256": "9931104349d23545ca60ecfd0525303084ef8ea12756348cb1cf2156867b0e50",
+      "git_blob": "d8d9c8412cf7694890ca4f00d0ba3105da960b08",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeConormalTransition",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeConormalTransition.lean",
+      "sha256": "bd825b37d9f5668750aaecdf45b718e3d1303090719b6912ca5c29545bc3598b",
+      "git_blob": "2ce411d04d2d5c8de49a1d8a80bf2dc9538dafe3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeContraction",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeContraction.lean",
+      "sha256": "3dbb2d277fc7bb7580ccfdea5ee4f4dd38e927f5084dfb5eaa887409847384f7",
+      "git_blob": "3f796aeb4ba50d2dde95b4045b9ab254e152511e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeExteriorSplit",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeExteriorSplit.lean",
+      "sha256": "a9cd39a1a2bbb6b94bbe037b41b620e6119fd8a2d21a142f7293556484f30d6a",
+      "git_blob": "7a0f1dea0808ffc6eae4b5458169185d43c5f30b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeFundamentalClass",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.lean",
+      "sha256": "f5ce2e6cde0111347012a4020bbd06eb48b458756feb2d4a11abb477eed5d9bf",
+      "git_blob": "d45a4e2af034421b66506120626f2b6ee069aac5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeLowDegrees",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeLowDegrees.lean",
+      "sha256": "1116f367ef56edb4d9b7d158a904b3c7a92e8eeb258f85b6fff7c44930404e3b",
+      "git_blob": "bf93a53caa397d1b5c92b2a4e7f80a14bde56ad6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeMatrix",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeMatrix.lean",
+      "sha256": "1f0aff0da3069e37260847067af728debd9895b4f6c67edb306c4c1793e1d86f",
+      "git_blob": "0ff4504e0e6d304b1445666d39d719726c4c507a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeOrientation",
+      "path": "RequestProject/SerreLambda/ExtEquationChangeOrientation.lean",
+      "sha256": "0676858a6a990e15d380e4b30b25f19248e11dbcf5e9066d1173d322f7ee248a",
+      "git_blob": "dc2394df5f80284955a730f7f3cc193b6d87414b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalization",
+      "path": "RequestProject/SerreLambda/ExtEquationLocalization.lean",
+      "sha256": "7c4e8ee9ef31ff517b16a953e99d29eb98020a717c7f452ec0c2e0c702110964",
+      "git_blob": "72b9f7d3fbb2541eba6ab0fd8d9539bca139c1f3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalizationRows",
+      "path": "RequestProject/SerreLambda/ExtEquationLocalizationRows.lean",
+      "sha256": "07faaaee36baf054531efaf3b968928d37eba621b06c88d01295120c343fb40b",
+      "git_blob": "ff1aac749b079ec007225d24eeba1aa1b111df8a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalizationTop",
+      "path": "RequestProject/SerreLambda/ExtEquationLocalizationTop.lean",
+      "sha256": "7985bc3901168a0defa0bdbfb4f52ff49e64880192bc43929e5ba0ae2ee6a282",
+      "git_blob": "26f30aba349e4ac67e8932e71f66b3fbeeabe03a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtFramedCoefficients",
+      "path": "RequestProject/SerreLambda/ExtFramedCoefficients.lean",
+      "sha256": "9f844989060b2d8e1787de4fa55fd484895919cfd3bcb85e218fa742582c6fba",
+      "git_blob": "60a3af9391f7cd1e70e0dd13c445664484a38e3a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalChartRestrictionMap",
+      "path": "RequestProject/SerreLambda/ExtGlobalChartRestrictionMap.lean",
+      "sha256": "925a08845e94e10465c90f092f4bc94c177fe1ac106e155ff8a483753400f17a",
+      "git_blob": "3e81ba41d5bb785a2933c70eee027eac193db765",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalChartUnit",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalChartUnit.lean",
+      "sha256": "e416e811bf0e34a0d11bf0b8561b0c85cb716c109379020a7d55f7d378bed973",
+      "git_blob": "396a6659564dac68a5ef999eac85a17ce81cf9e1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalChartUnitCore",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalChartUnitCore.lean",
+      "sha256": "22b7365c9342bfade270ec953223fbb83892fd4180516afa3eae0a596bb81d3a",
+      "git_blob": "7f23af74b0d9812a8f9c565983ab2a19029b20fb",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalClassTransport",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalClassTransport.lean",
+      "sha256": "829c5f16082f5cd120a3cdea4caf8baa755f410a799b3413418d2b5c49a57a4a",
+      "git_blob": "6ed3cb437a58691c1ac0abb3a7d6fea7fb17b4bc",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalCoordinates",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalCoordinates.lean",
+      "sha256": "bb33a35403cb9aadb38c0c62ab99b2f395a2dafb568938545440dbc659993279",
+      "git_blob": "588dcf132ffc5b1a26dbb75dc631e7625829334c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalRestriction",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalRestriction.lean",
+      "sha256": "21c80d570ee0b50647312075a618bb9b669ae843aee653b9ade2dd6619b90d79",
+      "git_blob": "27133eeaf5e5a369daae59c8e332cc8c2503233f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalUnitTransport",
+      "path": "RequestProject/SerreLambda/ExtGlobalConormalUnitTransport.lean",
+      "sha256": "915db7eb8459cddad0650012e37298554ac8ba95c0a34e0d568ed8ae82dd8a75",
+      "git_blob": "9809f647bc8e72474c4902fe2e51f235ff0e0400",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealAffineUnit",
+      "path": "RequestProject/SerreLambda/ExtIdealAffineUnit.lean",
+      "sha256": "c9d84d38e3fb6c935b217edab06f6e8cc36f288f999cff379e3838a17ab5c06d",
+      "git_blob": "3a54258db53ca37472f8783c94f3d178ab90bb5d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealBaseChange",
+      "path": "RequestProject/SerreLambda/ExtIdealBaseChange.lean",
+      "sha256": "85ea5fca528151c6ca12685e88ec9632467d4b713a639d0c1b13fc0203185904",
+      "git_blob": "98edcf81bd5ad58643cf5a1347367ba9e176303c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealChartRestriction",
+      "path": "RequestProject/SerreLambda/ExtIdealChartRestriction.lean",
+      "sha256": "ea3629f24d417d8bbdea098214e08b07f54fdf086c850c52829a161b4078efe1",
+      "git_blob": "cc3557b29e48c71ec9b0cff8ad45f91a414ae8b1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealCoefficientRestriction",
+      "path": "RequestProject/SerreLambda/ExtIdealCoefficientRestriction.lean",
+      "sha256": "a82011be1f54deb424835d0f8748bd7cfddc2c7ac41e66c5f98e3adc5425914c",
+      "git_blob": "afd8a42a7f6da7eae7e73af665e35bc0f4cbb1f2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealRestriction",
+      "path": "RequestProject/SerreLambda/ExtIdealRestriction.lean",
+      "sha256": "559333e5e4d687aeb1e2014ac2789ac67a651ccc52fddeb13f1ede6c0bb06f95",
+      "git_blob": "46882af5e33511ab57e6aa465e9ae39f97a019b6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtOverFrameGenerator",
+      "path": "RequestProject/SerreLambda/ExtOverFrameGenerator.lean",
+      "sha256": "8e74abe8e3a6992cfa6deafaa45802c3944882afe454df27ad0d755f2d7fca5f",
+      "git_blob": "a790864f65d714695ff6ecc9c9594ef0ddb35bd8",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtPullbackUnitIsoCoherence",
+      "path": "RequestProject/SerreLambda/ExtPullbackUnitIsoCoherence.lean",
+      "sha256": "eb844b652c6100f50580dc408da8e6c9859629d0c71dbbfa108a4f6b46892477",
+      "git_blob": "8bb3ee1825b3d7fb620bfe5232741576e4a803b0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtSheafCoefficientRestriction",
+      "path": "RequestProject/SerreLambda/ExtSheafCoefficientRestriction.lean",
+      "sha256": "31744f6ede55dd75b81f3c828794956c07600c142ddd8ae4cde93af34be9a862",
+      "git_blob": "31cdd5a014be5b6706be4b810fffab74480fac19",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtSheafRestrictionIsomorphism",
+      "path": "RequestProject/SerreLambda/ExtSheafRestrictionIsomorphism.lean",
+      "sha256": "bcfc8e11a5bd080eff5b87c777aac4dfdcfe7b550fbdb312f45ee2b6880efeaf",
+      "git_blob": "bc4052f4b2f8eefe41294e9db6192237186c4a7b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtSourceConormalGenerators",
+      "path": "RequestProject/SerreLambda/ExtSourceConormalGenerators.lean",
+      "sha256": "ac681af7b6ac787224b2e9c2e4613f777a2d776c63d6382f608ed600a45149d5",
+      "git_blob": "bc0e84c1cfcc06cd01bcd5aa342e757a7b2f7e9c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtSourceConormalUnit",
+      "path": "RequestProject/SerreLambda/ExtSourceConormalUnit.lean",
+      "sha256": "cfbb487da9d91acc1418c380339df05969cdf7e9db5d0afcde7d9db5518485e2",
+      "git_blob": "5b2023df481da517adc18b6aa0699ea3781bcd1b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FibreCohomologyVanishing",
+      "path": "RequestProject/SerreLambda/FibreCohomologyVanishing.lean",
+      "sha256": "4d661ad8be3b5def2da0b2c329a72ccc192c87674d70db774eadcb435960ac5f",
+      "git_blob": "ffbabef4db9a9cc97597b7e66fcdc4e041c5d1f9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FibrePrincipalCover",
+      "path": "RequestProject/SerreLambda/FibrePrincipalCover.lean",
+      "sha256": "26ff782b28560cade39f8d1dd4962ef58ec1b2ee8899893c4aab93802add5ee0",
+      "git_blob": "d97570df9dcaaa425dc0cbd9864c95b8af41f5b0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturality",
+      "path": "RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.lean",
+      "sha256": "594533577192dd865bb1942729e85d27e614255b2d9e9bc673f9b76ec3923cd0",
+      "git_blob": "f22f5d625919baa6938b113762c2f5a78d436dc7",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturalityAlong",
+      "path": "RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.lean",
+      "sha256": "6f37c6b819b1bebc65fb8f13a9a885bb8a2c14ccca1f84c93227dc6352d2ccc5",
+      "git_blob": "9b1947ce1f0b6c0ca468e044e1e393a27190ca6d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtBaseChange",
+      "path": "RequestProject/SerreLambda/FramedEquationExtBaseChange.lean",
+      "sha256": "4be89fa9735135a5e7eaccd988f78b5c62ad882637374acb71716105e6b87cbd",
+      "git_blob": "44765c33f71a23a037e5b7fb5c8bae3d96ab98e7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtCoordinates",
+      "path": "RequestProject/SerreLambda/FramedEquationExtCoordinates.lean",
+      "sha256": "6f91e7e7a5ce7bd46e02dd33f97d90ffcb7472846123e3344f2698012771f4f1",
+      "git_blob": "31d1e4ebccb6a4df0eefb8b269159153be46bda6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedExtBaseChange",
+      "path": "RequestProject/SerreLambda/FramedExtBaseChange.lean",
+      "sha256": "c9ba8f2d09fc11901a59e8ac15649844cbe5b7d77bbad817489962d8d13a99d6",
+      "git_blob": "54f382c641c6ad1a0069195bd260d9e37e95b285",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedExtSourceNaturality",
+      "path": "RequestProject/SerreLambda/FramedExtSourceNaturality.lean",
+      "sha256": "e507d0f8e0d9a2e3ac19e37c5db24830519711d09a40281374e9bf3c267b916f",
+      "git_blob": "f2b2c9cc14feea4e47c08a89fc4284afb81ac8c6",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechAtlasComparison",
+      "path": "RequestProject/SerreLambda/FullCechAtlasComparison.lean",
+      "sha256": "083feae475474fdfc17da1ce2666be62fdb654b8754f98c6dc65d31cde186ab0",
+      "git_blob": "103969676a32636fb38c0feeb1d0a3e51fbf9cb7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechCohomology",
+      "path": "RequestProject/SerreLambda/FullCechCohomology.lean",
+      "sha256": "4a133b1a1d463c49c464c7ec666fcbab36da35a4f4e9f60e922055042f43c1b8",
+      "git_blob": "c5c496476510b1b0525126ea5c2870e5e3e2b217",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechFlatness",
+      "path": "RequestProject/SerreLambda/FullCechFlatness.lean",
+      "sha256": "64412f1ee26f779b373b303a50ba1c31c1aea6e132b9a5837f7ede1ffbfb43dc",
+      "git_blob": "e1c74cef7b0cda4e1f6e9ef82774eb56b616811d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechTruncation",
+      "path": "RequestProject/SerreLambda/FullCechTruncation.lean",
+      "sha256": "abcbc7e8c621eeb2149363c8bf1080a35185a56b2415c29b2327f1f8929e0726",
+      "git_blob": "389f822ad3999299fdf8f44f811fed4be57d2ff7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.GeometricTraceHomotopyAssembly",
+      "path": "RequestProject/SerreLambda/GeometricTraceHomotopyAssembly.lean",
+      "sha256": "a39e124a79daa0a0db4e8bb74fa4816f34f7a602d511c844f7dc8b8d86647422",
+      "git_blob": "78542eb529a8c2d6525b237e16eef23ae74bf93b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.GeometricTraceNaturalityAssembly",
+      "path": "RequestProject/SerreLambda/GeometricTraceNaturalityAssembly.lean",
+      "sha256": "38c22ae0193c58d737fd6f040ac77a72d81e51ea75db6121440e4b18494e5f06",
+      "git_blob": "da914a965561ef7b4be6ab8b12479d1d00f5a229",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.HomogeneousAvoidance",
+      "path": "RequestProject/SerreLambda/HomogeneousAvoidance.lean",
+      "sha256": "4ec1b6ade3ea544a6034c4d688106baace51fdf3b58bc7eb2b2a488a64d885ef",
+      "git_blob": "49fb0957889fbb66c2f36b11e208f9c85593c03f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralCoverDeterminant",
+      "path": "RequestProject/SerreLambda/IntegralCoverDeterminant.lean",
+      "sha256": "e694102c75c329273f7c5b83ad641ab0a911540f40d0c6cab2c9fb52cf73a1d8",
+      "git_blob": "c78336f9cdc5719f08f3c71e081e33eb5a4c41e0",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "path": "RequestProject/SerreLambda/IntegralDeterminantComposition.lean",
+      "sha256": "747ddef738d081e79db6eae0c1cb8cb9a7cd1b71678955cf917722c71d8c2bbf",
+      "git_blob": "e950bd8a86303ca239189a3ee786a41e0e2a0679",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+      "path": "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean",
+      "sha256": "7ca9a2c9f78cb8fb744c0f5130ba37355101d3ec01293ac21f806224804659ad",
+      "git_blob": "cb3a21a0c21ac3e31c62d47bd5b0338491f2f12b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+      "path": "RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+      "sha256": "e65c99a3046f9ce20dd17d13c06ddf4c07d005a8a9e043d1349245ef8d748a8c",
+      "git_blob": "3d862f392515545474a51ddb83882b8022862d22",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminantCoherence",
+      "path": "RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean",
+      "sha256": "232e92262e26c97fb1783a891b320adcfc2cc44c994d204e423d3588afec194f",
+      "git_blob": "ea4df795432ab64f269bdce3a46ea355a41b316b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminantNaturality",
+      "path": "RequestProject/SerreLambda/IntegralDualDeterminantNaturality.lean",
+      "sha256": "ee696cac1f7cd2260ccfa89a416b0f10919f8474fc85fc92ec8e146564d3935b",
+      "git_blob": "c27fd4b62a5605ffe6b8c13fbc9137ae443d03d8",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualLatticeCoordinates",
+      "path": "RequestProject/SerreLambda/IntegralDualLatticeCoordinates.lean",
+      "sha256": "55a707025a158faecd9a53d19e023ab08f537029517345f5b51dd74689ca6706",
+      "git_blob": "5867bd620acf2a5f709f73071b97c9b1039ad38c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualNaturality",
+      "path": "RequestProject/SerreLambda/IntegralDualNaturality.lean",
+      "sha256": "27cf59fa19e08ac7d80be797020ecfc742ca155734cce29f131cde5b2c56a3ce",
+      "git_blob": "26f973712330e7fb12938bf3b58fb8f25dcdd0a2",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminant",
+      "path": "RequestProject/SerreLambda/IntegralModelDeterminant.lean",
+      "sha256": "7b45d8f23b733e425ef3a92a3b2931847f73e8adc3f1d0db46d1914b725e37fb",
+      "git_blob": "7c68dddcc2db7db03c293458d824f271684540b8",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelMapFamily",
+      "path": "RequestProject/SerreLambda/IntegralModelMapFamily.lean",
+      "sha256": "e0f2dbc74b7135a94ef677826de0e00ba783c886471b6780e0b85db6e523e30c",
+      "git_blob": "3848c9f3533e4f238d9ddcc588aa5698926c9fe8",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralSerreDeterminantHomotopy",
+      "path": "RequestProject/SerreLambda/IntegralSerreDeterminantHomotopy.lean",
+      "sha256": "27bc02647bf9e68d060dda3f3e511b4ef259a6ff16cceafa0b0d6eacb6c1f6bc",
+      "git_blob": "c052c27a8c737d90ec3830f646ca60edadb20a9a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralSerreDeterminantNaturality",
+      "path": "RequestProject/SerreLambda/IntegralSerreDeterminantNaturality.lean",
+      "sha256": "9ab623827095640b1cbd2b941bd35ef1e50ce16328dcd3bad929bd22275b84e4",
+      "git_blob": "bec635e0aea9533b6b0c8cef17d5b684ce6dac14",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean",
+      "sha256": "9398164575124812cd66b677755fa9968a836e7547cc4f166ab61f257e51e865",
+      "git_blob": "2d4026eee2472111d98ed786299b3f4d93361c4a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseCoherence",
+      "path": "RequestProject/SerreLambda/LineInverseCoherence.lean",
+      "sha256": "54dc4eb23b9e744d59916cf546a0c29a29e6308b5ea586f5142a0b0a361ef8c0",
+      "git_blob": "08943d0900935d67655231f9f88eb2e1b562c6ec",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseEvaluationNaturality",
+      "path": "RequestProject/SerreLambda/LineInverseEvaluationNaturality.lean",
+      "sha256": "fa414392a5dd1cbc9d1c3732c524b6e46f0a33319bf9a9407deae6a963e82f7b",
+      "git_blob": "3fa671be7b72da788472a7a1d5ef6144a6ced767",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseFrames",
+      "path": "RequestProject/SerreLambda/LineInverseFrames.lean",
+      "sha256": "052c4ddb54deee475eb7b4b4bab159d4651a6246b9bec65f38875a370515a2e2",
+      "git_blob": "910382d7696573b5cad55a00381a084c4b634dd6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseNaturality",
+      "path": "RequestProject/SerreLambda/LineInverseNaturality.lean",
+      "sha256": "41620ccc420e9962f872a2a70774eba56be39e294455c6ce355b1b5cdb708ce5",
+      "git_blob": "6be458319b84cf9f15c8e1e184aac02f74bb9d3b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInversePairing",
+      "path": "RequestProject/SerreLambda/LineInversePairing.lean",
+      "sha256": "289ad656778fc69b1bd53e91bfdf0bc11bddd3ff30f1ee51b7da6f7d1ce4aba9",
+      "git_blob": "7549afe88a4e2acc3e64ad54fa2cfe39f18c7dbf",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LinearEquivSandwich",
+      "path": "RequestProject/SerreLambda/LinearEquivSandwich.lean",
+      "sha256": "c66747b805da11acc662950165f9d3ef6f32594c4b1afa673c2dca000143534b",
+      "git_blob": "698ab5b501f54419142f0bd1851f456dac63077b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.LinearEquivSandwichCoherence",
+      "path": "RequestProject/SerreLambda/LinearEquivSandwichCoherence.lean",
+      "sha256": "024ae9fa9c9f4bdb929f8ac054d687332f0a0a7cb403d675244b0756f4169f85",
+      "git_blob": "30d749d9a4149348caed022186ea804c55a8c792",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ModuleSheafBasisMap",
+      "path": "RequestProject/SerreLambda/ModuleSheafBasisMap.lean",
+      "sha256": "1551771113c66c1ad5535f72041e82abf07a75aa7ed4c6dac38869391cfc3fee",
+      "git_blob": "32d10ff9c19eedcb928e6893e9953dce53bb691f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.NormalDeterminantComparison",
+      "path": "RequestProject/SerreLambda/NormalDeterminantComparison.lean",
+      "sha256": "6feea90c8e2e7a3e618bd6ff15640813a5b70dd61066257247fe3b1314e8276e",
+      "git_blob": "050cb403de8965e61f630640436d9089e0d40eff",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.PolyTotalMorphism",
+      "path": "RequestProject/SerreLambda/PolyTotalMorphism.lean",
+      "sha256": "93a9e3f724bc8ea6945cdd2b754db1fbd8961f0635aadc66879fee81f4a59be8",
+      "git_blob": "1d1a2ee8b07ae872219b91260d38273ffc9eabb0",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.PolyTotalTraceNaturality",
+      "path": "RequestProject/SerreLambda/PolyTotalTraceNaturality.lean",
+      "sha256": "a4f4b66631f6b8884a826ec06e7110dafb5178ce876fc3bbe9d9c925c823857d",
+      "git_blob": "dab6f531c8b2f599a7ed7d20d098fca7574fee18",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.PullbackUnitCoherence",
+      "path": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "sha256": "ecc3f3c46e21d59dc2e56d0d0a92ba16ac3d999d87de77f9d980359ca1f71987",
+      "git_blob": "9ab06ea93077270fc4a8473362cee0487b74fe63",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.QuasicoherentCoverDeterminant",
+      "path": "RequestProject/SerreLambda/QuasicoherentCoverDeterminant.lean",
+      "sha256": "eacec746595e6b9f042ce74256ce799cb76cd48a54c0b7ae29e344fb55774ca6",
+      "git_blob": "d1ede7abcdc330778b00eaace5f113fe97bbf01f",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.QuotientExtScalars",
+      "path": "RequestProject/SerreLambda/QuotientExtScalars.lean",
+      "sha256": "d81204ffe996f7b79ab5103472891d26a7fbdd69f89a2297c23dc71869a5d999",
+      "git_blob": "76521f3009fcf33559c694f093d55367b89de3af",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "path": "RequestProject/SerreLambda/RegularSequenceAllCodimensions.lean",
+      "sha256": "0d8d78ba9bea016552762734c49545ff7fdf53052babc79c9f9484f51047d569",
+      "git_blob": "e4e6e4bf78819007f5e00a4ca169d33b2df3c894",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceComplex",
+      "path": "RequestProject/SerreLambda/RegularSequenceComplex.lean",
+      "sha256": "c0be8e7124c6fc62ea68a7ad17866670d93b9f7cdfde86be767278ff71266387",
+      "git_blob": "e6ee29ff3bb23473f1f555669431e4fecc11d27c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceDimension",
+      "path": "RequestProject/SerreLambda/RegularSequenceDimension.lean",
+      "sha256": "1f336728037b4961ee4ef1389a264a657adf59b0b06e8e59e56d255c20c3dbc4",
+      "git_blob": "53dceaea9529c4ea25f116d67a9fc11efa3a301c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExactness",
+      "path": "RequestProject/SerreLambda/RegularSequenceExactness.lean",
+      "sha256": "d2c436d783bc5ef188b2c4afb5f72eb4ad5a5737f98fcfde6732ee3e1522af05",
+      "git_blob": "f991c72e4a3c61526c79b9341dff9ecb49dc69d2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExt",
+      "path": "RequestProject/SerreLambda/RegularSequenceExt.lean",
+      "sha256": "743efb99cc0b4dfea24fa9aadb5ded87dd1278f2736b6a9de5583206fc11e3e5",
+      "git_blob": "de1ff309444c41d9c6cf6ef6a1872a0cf780bffa",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExtVanishing",
+      "path": "RequestProject/SerreLambda/RegularSequenceExtVanishing.lean",
+      "sha256": "e13d0c94a8196f88611e73c7d4f95403de83c79b5ac55a49b6b6117a0960c17c",
+      "git_blob": "11621c816b27c78d95d1b975ddb336cde9f180e9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceHom",
+      "path": "RequestProject/SerreLambda/RegularSequenceHom.lean",
+      "sha256": "df4555e8db86eaf79e363a5bf61eaa12823001713cdd726ec945c6dbdf7ef277",
+      "git_blob": "915f048c47cfdc17e3f426e14b9c1fbf58af430c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceHomExactness",
+      "path": "RequestProject/SerreLambda/RegularSequenceHomExactness.lean",
+      "sha256": "0eba809d5916325a12c7abff529d6277d500dae566325c2edd2eb9d1c2cdea1f",
+      "git_blob": "3b3ac280e2a2ec78cc326eb0ad1d428fe317a57c",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopExt",
+      "path": "RequestProject/SerreLambda/RegularSequenceTopExt.lean",
+      "sha256": "0b469bd43795efef6912d99c381822b0b4b8b54d8b883f6c30f9df58ea74ca98",
+      "git_blob": "8d436b78fa089f000eb0cf27e1fea41ae043a5de",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopHom",
+      "path": "RequestProject/SerreLambda/RegularSequenceTopHom.lean",
+      "sha256": "4c14d1863e0aa1c71ff2d5d3bea0e7d69b6eaffa83058a064862566a80a8e29d",
+      "git_blob": "1d33cb9e500b14783f03f3c314d87b1bfb9364da",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualAffineBasis",
+      "path": "RequestProject/SerreLambda/S3BDualAffineBasis.lean",
+      "sha256": "95dfdf827b5c6969b80f37faf88da66fe11d74168a2dc66963b8f8733cd48392",
+      "git_blob": "c1ef21885d8a171d28c00fee6bb6fa6c587b9e31",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualCycleCoordinates",
+      "path": "RequestProject/SerreLambda/S3BDualCycleCoordinates.lean",
+      "sha256": "db704a84d514d26c37833604066aeb4eff37c46e9b1cc441bea50dcc00f7c1d2",
+      "git_blob": "29c6b81ddc22f3a265958e505bfb220930342fae",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualCycleSections",
+      "path": "RequestProject/SerreLambda/S3BDualCycleSections.lean",
+      "sha256": "c1c913d09f8424f999db03291a2b391a9847e615b11dfcb0e6f4a81fac8bd7c7",
+      "git_blob": "c1c7a56b90ede5160a3ede8f0599743031193678",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualIncomingBoundary",
+      "path": "RequestProject/SerreLambda/S3BDualIncomingBoundary.lean",
+      "sha256": "dd4763414ce2ccd14897821a121188725638783279be33f45f9efbb81e56001d",
+      "git_blob": "b76cc2b7e0264095938f73f9757f689f45943779",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualSheafExactness",
+      "path": "RequestProject/SerreLambda/S3BDualSheafExactness.lean",
+      "sha256": "badab0df3f0fd5437b41aa937fea6895102073a4838091b0a79bd046054310ac",
+      "git_blob": "4fbb1bafe9d8396293c0a583f5726dfe98c65ac9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualSheafLocalHomology",
+      "path": "RequestProject/SerreLambda/S3BDualSheafLocalHomology.lean",
+      "sha256": "d625b29410a27b4c6429551645bb88eb5c9d4659ffe0f661d39d396c6651af77",
+      "git_blob": "fb982fdd15376809c8fb24adf7c257e9259542b5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualSourceCoordinates",
+      "path": "RequestProject/SerreLambda/S3BDualSourceCoordinates.lean",
+      "sha256": "06d52e2bd30eec346cd70ef1565501127b71784178945f4d0b978020fd7fefce",
+      "git_blob": "ebefbd65ca4dcc1dcc632e664ecf0c88b378c269",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BFramedExtCoordinates",
+      "path": "RequestProject/SerreLambda/S3BFramedExtCoordinates.lean",
+      "sha256": "58dc4d177e5ba8f435073141749e9d336c8182fdf7e359d210acda7817eff75a",
+      "git_blob": "c9f220f128694f5256016a25467abd6c6e348f3f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BFramedExtRestriction",
+      "path": "RequestProject/SerreLambda/S3BFramedExtRestriction.lean",
+      "sha256": "a5fc3fef3eef7976568f20b643fe97f2a2f6fc568005cc4273d037b72076d839",
+      "git_blob": "38a722b3765b8d908c640cd595669d8acc907a06",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BLocalExtConcentration",
+      "path": "RequestProject/SerreLambda/S3BLocalExtConcentration.lean",
+      "sha256": "52b6eefea60461e074af740184cdba26c311e29a09ae9f21e4f5c3549d7dd2ae",
+      "git_blob": "fb99a598bf3be78e1491aa3662a0a9e6860ed7e2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BOffImageVanishing",
+      "path": "RequestProject/SerreLambda/S3BOffImageVanishing.lean",
+      "sha256": "397c045c789ec1235a5cbd9b2e4c3edf6fdd3bf117d1ea0fe78081096492c11d",
+      "git_blob": "44412ff21cd27364a1f896459456cb682ac59bf9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreAffineExtNormalization",
+      "path": "RequestProject/SerreLambda/S3BSerreAffineExtNormalization.lean",
+      "sha256": "e8c52ba68dfaab8a23906455ede294125670298e2a46eee293543fb197956241",
+      "git_blob": "0cbac3a7d72565c0f9530813104b396a574d221d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreAffineHomology",
+      "path": "RequestProject/SerreLambda/S3BSerreAffineHomology.lean",
+      "sha256": "89fef120da9d1385eadd793a1bd194411d27bfe379f0df9b022102717d088902",
+      "git_blob": "978b1c63b29d0133446265712a5879eb955077c8",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCechComponents",
+      "path": "RequestProject/SerreLambda/S3BSerreCechComponents.lean",
+      "sha256": "8954444f98ad6c95b06ab9b863313ba045185c00e5c86d1c436fed57ad43c06a",
+      "git_blob": "77cba6963db734b29718f6236fcdea26724ed09a",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCechDifferential",
+      "path": "RequestProject/SerreLambda/S3BSerreCechDifferential.lean",
+      "sha256": "9e7066e68d180c806a3b2b5490378049738cc0e9f14d83ac9ef767911e680c6d",
+      "git_blob": "cc6492dde821bd13c1341096be4f5bba8fb54609",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCechQuasiIso",
+      "path": "RequestProject/SerreLambda/S3BSerreCechQuasiIso.lean",
+      "sha256": "70775307cc85f2d85624559ae5ee43d8c808b9ff2fe59f4026d8acc2e7ae0de5",
+      "git_blob": "76d8fcd4fdd42d7fe619bffaec097e50bcdc3009",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCechSingle",
+      "path": "RequestProject/SerreLambda/S3BSerreCechSingle.lean",
+      "sha256": "a660c4036eb8a5cf2e896c4218a736ffff400df8237b88fdbc2c9b779bb8368e",
+      "git_blob": "ec5206666e1ba4fbc7c3418ca1093a7979c35c86",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCechTotal",
+      "path": "RequestProject/SerreLambda/S3BSerreCechTotal.lean",
+      "sha256": "89ed7e4c9533982fe868fa5362b617a2280ea88c32034be226ebc85a1796dbe7",
+      "git_blob": "19d6e60c57da136ef569289805e5d7b1fb542352",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCoefficientCech",
+      "path": "RequestProject/SerreLambda/S3BSerreCoefficientCech.lean",
+      "sha256": "a7ade27f10211770202f430aedc5b6722d4d86766465ec7d727ebf3001da49ae",
+      "git_blob": "7ecf4ef8abbf7906ac3620367cf417ac775ed018",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreCycleMap",
+      "path": "RequestProject/SerreLambda/S3BSerreCycleMap.lean",
+      "sha256": "45b1403d8e1f30f6cfd30e462b33e02e32eb2e3fe649eed1da78cb28afddead1",
+      "git_blob": "280e34f31f00d78be24b827d7305b667c228674e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreDualTotalComparison",
+      "path": "RequestProject/SerreLambda/S3BSerreDualTotalComparison.lean",
+      "sha256": "46a66b1dab4df9bb9ef58ac7a3550210ae7065ffaea0185c9db259c5aa70d62b",
+      "git_blob": "7057b83952899a1d734b5c5213c117351c865508",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreEvaluationHomology",
+      "path": "RequestProject/SerreLambda/S3BSerreEvaluationHomology.lean",
+      "sha256": "7f54814900122351dd7e3dd4bf3569572ea7c211a52f8a1a8051c623344e9717",
+      "git_blob": "04998bff2ca6fe9bbb666a9f24d9bbaebd30fd1f",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreFiniteFiltration",
+      "path": "RequestProject/SerreLambda/S3BSerreFiniteFiltration.lean",
+      "sha256": "2a0d13b0181e47ba750bdaf2bdb8ff2d17e3aefcf9b956fc2e70c9704d9c7641",
+      "git_blob": "82d97e26a920e3d82ab8f8edcc464d432cd5f135",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreFiniteModel",
+      "path": "RequestProject/SerreLambda/S3BSerreFiniteModel.lean",
+      "sha256": "bf1e0da48ef56a298000c87996d48354a24dc3c6adfc22b2ed28bb0a26f4be80",
+      "git_blob": "11b275e0a7e19613df49c8d0cb67ecacba9d4ad3",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreGlobalHomologyProjection",
+      "path": "RequestProject/SerreLambda/S3BSerreGlobalHomologyProjection.lean",
+      "sha256": "ad0f11b31f5e03bb1a20b417786d4b1e6bca9e9fe0127be022c16e04d27829e8",
+      "git_blob": "37dd107994214fe97f96a399869ca5024a3ca030",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreHomology",
+      "path": "RequestProject/SerreLambda/S3BSerreHomology.lean",
+      "sha256": "ae1c0605043beefccdb6809a334ed945f16d6715d2ffb0de64144f9297ce3b69",
+      "git_blob": "90e60d2767c6d9dea2ca556386bd0c4e68dfcf6f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLaurentColumns",
+      "path": "RequestProject/SerreLambda/S3BSerreLaurentColumns.lean",
+      "sha256": "98d63274b87b40f0a6489acd12006872a9303040ec3de0cb67360971bb14f1d4",
+      "git_blob": "c3b4df36afbabb5de3907e5d5a8bd56c468af173",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLocalBasis",
+      "path": "RequestProject/SerreLambda/S3BSerreLocalBasis.lean",
+      "sha256": "0508e7daf99e74cb9c62ceb8d017975abab92589d773f428add8cfa07f40a74a",
+      "git_blob": "62922f70c3df5e918c65e2be61d9f48ad0093c24",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLocalCompatibility",
+      "path": "RequestProject/SerreLambda/S3BSerreLocalCompatibility.lean",
+      "sha256": "f7eeb54f04cdfd10014abcd09bd79e7339c2e191c1bdc07a31a1acbc7b72c031",
+      "git_blob": "76c1200299c92e16035530b54e0d41680aae752a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLocalExactness",
+      "path": "RequestProject/SerreLambda/S3BSerreLocalExactness.lean",
+      "sha256": "19a3bcba638217eedc1dde657ec8804e2f871ece5b8fb0092aafcdb67ea3ae1a",
+      "git_blob": "7af661ce08b45d14776f8317ff60fb52689b2c88",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLocalMap",
+      "path": "RequestProject/SerreLambda/S3BSerreLocalMap.lean",
+      "sha256": "075ffd6ae2977d5ab86b3187560d8b61297b044aeb44a40cdf94d11c0263e0f0",
+      "git_blob": "7818c3283712462cc9825e51b121234baeae73f4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreSourceNaturality",
+      "path": "RequestProject/SerreLambda/S3BSerreSourceNaturality.lean",
+      "sha256": "072c6f48636ead0309813415f0e7b7b93328c39e72fee638c556b94452c66660",
+      "git_blob": "19ba1cc0e63b7fc91b8062a0dbb91da9076afdfd",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreSourceScalar",
+      "path": "RequestProject/SerreLambda/S3BSerreSourceScalar.lean",
+      "sha256": "438de3162fe3c426093b9571d472fc3a3ea08ece637ea2d9f8cd43fdc5efbbea",
+      "git_blob": "fca7ec56bebfdfb0cec551422e31b30d661f45ef",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncation",
+      "path": "RequestProject/SerreLambda/S3BSerreTruncation.lean",
+      "sha256": "ca0704bafe8f6b205a8956023ee2f44572e30b2c7f45eb5c55356cf48b9bfafc",
+      "git_blob": "d843fb2b148d4034ea02c2c3e59b60963ec77ab6",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncationAffine",
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationAffine.lean",
+      "sha256": "ad024ad860b04fd988658e6ce58762a3d12d301ee717d7dfef954e5eb91377b7",
+      "git_blob": "b64f9a8f7ba9b567f31a3d99e0e573de771033a3",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncationCore",
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationCore.lean",
+      "sha256": "48b0973266a5d4db545b4cc28cd8b9a8b9543e3f7af365de485046185e22188e",
+      "git_blob": "d9dc7064219317ec92390aa7bcf2b71bd43db20b",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncationEvaluation",
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationEvaluation.lean",
+      "sha256": "8c0ed4a1de36ff0f8a52926f57edfd3e045ad531ca8afa5f8d168ccf51a6078c",
+      "git_blob": "144a0233910a660947b4814e0765bb7bdbf8876e",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncationKernel",
+      "path": "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean",
+      "sha256": "f12d6c21313e5d90585a38b0167d6352c7b9fe7efcb0df7fabde0005d39c66d0",
+      "git_blob": "c860d080158c26f5bc4c973b4893c7576a689675",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+      "path": "RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean",
+      "sha256": "825518b9675722fee283654bab64e1e9e2624fd37ebf466c58bdcc764388c8bb",
+      "git_blob": "d38053961858cdc4fe58727aa904ec5d046e46b1",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermHomotopy",
+      "path": "RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.lean",
+      "sha256": "251866302444700ca2f1a474035358f7899021e0538b8e0b2b5635610c6fbfd8",
+      "git_blob": "d098092a6ff93bc989234e2d7e713b640de00e71",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermInverse",
+      "path": "RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+      "sha256": "2fe04382d2262757d5bdfd65857d7c5275bffd342b14b849d3390b4f5bd5538e",
+      "git_blob": "a03287e5bc9c09a8f655ee1158bf0a8958bebbc9",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreCechSingleNaturality",
+      "path": "RequestProject/SerreLambda/SerreCechSingleNaturality.lean",
+      "sha256": "40ecaeee28e4b3efd62b910e5f642fd7ae12b34cea649d1d6aa32d6f9c1c08c7",
+      "git_blob": "6e622254c771dd657ed14cfbb039980649d12079",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreDualEvaluationExtension",
+      "path": "RequestProject/SerreLambda/SerreDualEvaluationExtension.lean",
+      "sha256": "ed07ae0eca9479560612ce3868b3fce29deed4e39468210e73c31801e233bff2",
+      "git_blob": "f4dee62d2456348310e5405ba228b705d6fa75e9",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreEvaluationCycleProjection",
+      "path": "RequestProject/SerreLambda/SerreEvaluationCycleProjection.lean",
+      "sha256": "c211acf80133bb6e806957528071debe3f73747dd0b288c4865df1d7c9d51063",
+      "git_blob": "0556fa56d461bf8d7bbbdc860aa52f621195089d",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreEvaluationHomologyComparison",
+      "path": "RequestProject/SerreLambda/SerreEvaluationHomologyComparison.lean",
+      "sha256": "3e631742e7289ed75af8fc0dfaecbebd5966d20262088f79ef0ccfd57be1c2f1",
+      "git_blob": "e5ba4648344ceab06bd473c5000f07da15cbd201",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreNatTruncationNaturality",
+      "path": "RequestProject/SerreLambda/SerreNatTruncationNaturality.lean",
+      "sha256": "9cb7e299e843f6c35b9a7e7e3decf4e057d3bf7b1f64312624f43de6382eb21a",
+      "git_blob": "addb637498bc5d769197a6952cb88aac2095d12c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreSheafQuasiIsoOnBasis",
+      "path": "RequestProject/SerreLambda/SerreSheafQuasiIsoOnBasis.lean",
+      "sha256": "19cb4aa4f9b4ed58d8dd1245afcba799521ba414fc5c814e70dc5d9c3b015c95",
+      "git_blob": "e38a7112c00fb1c616a53fb579f8e58d11f403a4",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreSourcePairAffineBasis",
+      "path": "RequestProject/SerreLambda/SerreSourcePairAffineBasis.lean",
+      "sha256": "1cf1549d369797fec6ea38a331a3728df4d1ccac56b405138f5fdf9b2548cef2",
+      "git_blob": "33422a59a9267c07c651b60daffc2e5b30d1bcb5",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreTargetFrames",
+      "path": "RequestProject/SerreLambda/SerreTargetFrames.lean",
+      "sha256": "7517752e2e46b9fbe1e4e342d7cdb1a2c1a7a66e7dcdfab6d05f2fce65847312",
+      "git_blob": "450192baca3a33c44bc257bbbda2ae75f564d602",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreTargetFramesNormalization",
+      "path": "RequestProject/SerreLambda/SerreTargetFramesNormalization.lean",
+      "sha256": "ea2ff2134ab7cff29ad6e9e8f0d593516ae32f9efcabd72aa7375b818dd8e36e",
+      "git_blob": "8e3df888b5a601005cda35fb663e12baf3b542ee",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreTargetFramesOmega",
+      "path": "RequestProject/SerreLambda/SerreTargetFramesOmega.lean",
+      "sha256": "e188eb8e46f15c9a2df846198d5378287193ad9788f2228c233e6571cf862396",
+      "git_blob": "bf445b0fafcb15c42ba5817501569cd8e186c2d5",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorFrameCoordinates",
+      "path": "RequestProject/SerreLambda/SheafTensorFrameCoordinates.lean",
+      "sha256": "ad9d0f0dfcaad3cba6214c239e4601455c9b128b783ce840db5f2857cf5ead9d",
+      "git_blob": "169cbd4c88c9ca1366d9d04f3d52bc110ed8f7e3",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorSectionExt",
+      "path": "RequestProject/SerreLambda/SheafTensorSectionExt.lean",
+      "sha256": "f36db7895f4dc47a7896e45f022c0a9a296a7b0dbcf78f696fd60e667258c2a5",
+      "git_blob": "87acbf08bf0178bafabc0b6bd842fb835b349f20",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwistSumMatrixComposition",
+      "path": "RequestProject/SerreLambda/TwistSumMatrixComposition.lean",
+      "sha256": "0eb030e1201448e9249f5e3d77ee87be731b3fbcb22680ec8dfc8a268316788b",
+      "git_blob": "5a2c2ba2ea0aad5fd734fd15839ebdc68e85a93c",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+      "path": "RequestProject/SerreLambda/TwoAffineAmplitude.lean",
+      "sha256": "2cfdf2ceb42c788d3b2612f9fb3394469e69bd7dfbf4ab4fe5bff43d2b95dd85",
+      "git_blob": "4e7e959e58fc71bf2fb8037fb6b68aeccf77d55e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoAffineCurveCover",
+      "path": "RequestProject/SerreLambda/TwoAffineCurveCover.lean",
+      "sha256": "6d777d3b1466881122aea13b4de79166ba1cfe2ae3c1efbc1cb96351bea4a0a0",
+      "git_blob": "e225715b58ef3e6d83e7d7a0dbbd14cd6165e19b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainExtraction",
+      "path": "RequestProject/SerreLambda/TwoTermCochainExtraction.lean",
+      "sha256": "fbd4aae7ceae336cdfecf73f78637c5bab814c18a0509d447be378f9c7c5ade4",
+      "git_blob": "c792443422a6321756374e55f656e1bd3cae1bc5",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainMaps",
+      "path": "RequestProject/SerreLambda/TwoTermCochainMaps.lean",
+      "sha256": "ce8b9e552f1fa56745702476bcc97e24b96057ed638f3d00594dff4a3a0720d8",
+      "git_blob": "b8572c495f1f847856cf4c168c1a5d8a80cb1c6a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermGeometricHomotopy",
+      "path": "RequestProject/SerreLambda/TwoTermGeometricHomotopy.lean",
+      "sha256": "1fa7e661ad0171301e598abdeb4adfec1ae64246696ac56ed8a4dab442921a68",
+      "git_blob": "da680b8f3aaa0a8ec066a515d34a0c9709cdd1bf",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermInverseTransportHomotopy",
+      "path": "RequestProject/SerreLambda/TwoTermInverseTransportHomotopy.lean",
+      "sha256": "273a0c44057a519d162361726be81e7822538415bac6454c5462d696af398081",
+      "git_blob": "aef4a548f467a3bc1527e45cfbf9934b98672405",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermSerreInverseNaturality",
+      "path": "RequestProject/SerreLambda/TwoTermSerreInverseNaturality.lean",
+      "sha256": "43243c33f032000e9d2be6b6c52e8e1c78b3a06191b6085f208b444be399659f",
+      "git_blob": "e9b3099d449955d1db0c346a9e91b4d2f5c72128",
+      "newly_imported": true
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech",
+      "path": "RequestProject/SheafCohomology/AffineCech.lean",
+      "sha256": "c3b9355722e22443d939adf1b149c0982df18ae424238c99829926e4044ce22f",
+      "git_blob": "a23d6e605dcfbd491a8f375306466c1008df535b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech2",
+      "path": "RequestProject/SheafCohomology/AffineCech2.lean",
+      "sha256": "6153a6215616a690ef33542244af534f75af288b6aaa5758c63af89b5f7c1e8c",
+      "git_blob": "18303fb4da5d424e935986e08559eee59b16da21",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterion",
+      "path": "RequestProject/SheafCohomology/CechCriterion.lean",
+      "sha256": "ddaf9a3f8d36005c8a324340c993ca53cc9b423fdfb3591d83245689c921d220",
+      "git_blob": "6c4ae4ac892ae6884cea03374dfef83a1bcf2740",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CoeffLinear",
+      "path": "RequestProject/SheafCohomology/CoeffLinear.lean",
+      "sha256": "f89db7acb2da93b85626b078ba98630ee459b842064940781e1de3c1798034b1",
+      "git_blob": "3c0b78c6d72f09541c6f14cbf5c57172b0588bc2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CoeffModule",
+      "path": "RequestProject/SheafCohomology/CoeffModule.lean",
+      "sha256": "0e6733ba8aae7d713dfb69a090ae13f24fab2acb460e219966600a92a29543da",
+      "git_blob": "e1df187de7806d1d41462a211bcdf990e1c3069d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CoeffSheaf",
+      "path": "RequestProject/SheafCohomology/CoeffSheaf.lean",
+      "sha256": "a63be92f904d5ea23424da08d73652b6603f69a3521ea3e320debcaad9d874a7",
+      "git_blob": "e1a77e9b20ef89601a53283801b2ec57433fafb9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.Flasque",
+      "path": "RequestProject/SheafCohomology/Flasque.lean",
+      "sha256": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+      "git_blob": "acd4147f20ae9790a6e99b515890a257222697ea",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0Sections",
+      "path": "RequestProject/SheafCohomology/H0Sections.lean",
+      "sha256": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+      "git_blob": "7def85872f94abd43ccc935a82a39d6cfde31449",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1Criterion",
+      "path": "RequestProject/SheafCohomology/H1Criterion.lean",
+      "sha256": "9af575b6b31b06278f898eb522f1d5118ca3c7a99f91ad578faf31134e2e8ee0",
+      "git_blob": "b4ef000b2195a06a7295a04aeb53fc3e813df439",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "path": "RequestProject/SheafCohomology/H2Vanishing.lean",
+      "sha256": "b5f1714aa8f61de5f8df7225bc9de22f4a56de12d02c781a79885308b825cf77",
+      "git_blob": "7a96d2c767ca816737e07509ad6d4a258d1acec4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisNaturality",
+      "path": "RequestProject/SheafCohomology/MayerVietorisNaturality.lean",
+      "sha256": "b6a84f0576f716be6fa5741fa2a1586552bc276a78399edb38def17500c35906",
+      "git_blob": "119ca714425960784c1a68834674f8321d2925a2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisSections",
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "sha256": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+      "git_blob": "1286ccc01e9fba5fb2334a7b1971208eb112caa1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1ScalarAction",
+      "path": "RequestProject/SheafCohomology/P1ScalarAction.lean",
+      "sha256": "b193bcc1004b8e28c851feea767b337ec0dfe72375946f8a78c62d382266187a",
+      "git_blob": "fb3915f1889f5b1915a5204d4b8e7143d7b0c140",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafArithmetic",
+      "path": "RequestProject/SheafCohomology/P1SheafArithmetic.lean",
+      "sha256": "84bde300b0b29bab243ddc7556a3f97c222c335e49e6b9edb59d41201bdbbbcb",
+      "git_blob": "403fa21ba8a1c740037858ec4d8a866ad120539a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "sha256": "d85085a7453ba35f9a1d216c1e6cacd3978ca8e449b48e5d0f423ba596bd81f6",
+      "git_blob": "98fd41ee37a7638b8b522a6480e64ff3dd2899e4",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomologyCorollaries",
+      "path": "RequestProject/SheafCohomology/P1SheafCohomologyCorollaries.lean",
+      "sha256": "209b840d2bb2146cceb99c84a46f55a4c9c01b4f0305a04f713e0923ce1c3ad1",
+      "git_blob": "4abf6c6d090fe8411aebd00ca9eea29e2ade6e11",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomologyH2",
+      "path": "RequestProject/SheafCohomology/P1SheafCohomologyH2.lean",
+      "sha256": "c6bb7c0d573a2e613284f096c5d836642e3abdf7c12fe85e6278c68bf5eff7ad",
+      "git_blob": "62dd1d324bcbad9533c577ee9b455f8bd1530e8b",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafDuality",
+      "path": "RequestProject/SheafCohomology/P1SheafDuality.lean",
+      "sha256": "f92a73e3f0596d053bca164770ee36de9a111e9ddbfe2ec3071375145f80314f",
+      "git_blob": "d3e4992e52727f3e00ba3b84deb5908ad9c566c1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafLinear",
+      "path": "RequestProject/SheafCohomology/P1SheafLinear.lean",
+      "sha256": "e5ef49b99d2aaa62b1d73962467122f6cc7745e72b4b1ea9f31c0eba74b57aaf",
+      "git_blob": "df546665d77c53ff8f58faee3c2dfc0fb4521f74",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1TwistCoeff",
+      "path": "RequestProject/SheafCohomology/P1TwistCoeff.lean",
+      "sha256": "5ca832de9fad7b45f45ed84cbf52b675c5c5e7ea20523cf12a5136b5e7080be4",
+      "git_blob": "578e95fd04388f338b2fefcfa2d44ca1f9ae21ec",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "path": "RequestProject/SheafCohomology/SchemeCech.lean",
+      "sha256": "ed67c8ae6343ed6cb575a7a1199f3e617f2ab16f2e7ad3221477f122a80ceea8",
+      "git_blob": "8179cfb278fdb504215a43307c3099efc5c40108",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.SheafCohomology.TwoOpenSections",
+      "path": "RequestProject/SheafCohomology/TwoOpenSections.lean",
+      "sha256": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+      "git_blob": "c1498eee87f6644b737cbac35054f37f70b74da0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+      "git_blob": "937d062106409bcdf689f223db94ee62933f1250",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineFiniteSections",
+      "path": "RequestProject/TwistGeneration/AffineFiniteSections.lean",
+      "sha256": "fe3cbc1e33c577e15661403a6ac9aa72218cf691991d40751f2b839414dbfe77",
+      "git_blob": "6ca1d5b062f336ed81c2127383e748c529bc0269",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernelPresentations",
+      "path": "RequestProject/TwistGeneration/AffineKernelPresentations.lean",
+      "sha256": "5f82b770fd9ebf5daedca78977fe6ecbd8fe429c912c924f95e49931b6c282ca",
+      "git_blob": "b146647fe0ad219118bbbc8cc74eb95287fa42a1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernels",
+      "path": "RequestProject/TwistGeneration/AffineKernels.lean",
+      "sha256": "e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37",
+      "git_blob": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineOpenEpimorphisms",
+      "path": "RequestProject/TwistGeneration/AffineOpenEpimorphisms.lean",
+      "sha256": "7666a912405d8109753dad674a9a395c33bc7dbff3a2fae3919f21b71896b453",
+      "git_blob": "bb0005500ff11944b1995fdb8888b7632b317132",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ChartMapGluing",
+      "path": "RequestProject/TwistGeneration/ChartMapGluing.lean",
+      "sha256": "354ead833ee25c7c3a374cc486efc77186801c58bcea6820178b3c2ee3418a26",
+      "git_blob": "e2d4d4db8a7fdac82bb4cf32f343c37ff9a5077e",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoherentRestriction",
+      "path": "RequestProject/TwistGeneration/CoherentRestriction.lean",
+      "sha256": "e36a5a432f4f0013e073b75f4fc5c1e1b7b36ba1d4e04598006d3de2f980b4fe",
+      "git_blob": "c9593015a9dd1844a084eba1d18a6c0c6adc27e1",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CommonTwist",
+      "path": "RequestProject/TwistGeneration/CommonTwist.lean",
+      "sha256": "0d1de717cf1d74f71b20babb1d512b7d2c2738889147d8c30a8cb8f1e96b832f",
+      "git_blob": "fce581bdaa4c2f66ab00b1e01581a2efa2ee49df",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoordinateBasicOpen",
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteDenominatorGluing",
+      "path": "RequestProject/TwistGeneration/FiniteDenominatorGluing.lean",
+      "sha256": "db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4",
+      "git_blob": "257773a742bd65cede4a74a1e2cbf2a458ce333d",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FinitePresentationConstruction",
+      "path": "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "sha256": "5b202d7f09cf3852eb97edbcae68b8fed3bbc75d37fe8d5e8e26446dd07ba7eb",
+      "git_blob": "5649fb6861d59d7fbe162340574deca930f2032a",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistResolution",
+      "path": "RequestProject/TwistGeneration/FiniteTwistResolution.lean",
+      "sha256": "7cb8552046de71ae7ffe220e470c7b8b678e186467d4b7a10a8c196558cbf437",
+      "git_blob": "02f12cc60d0e47505821a3b8e8e36c78812d9b96",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistSumSections",
+      "path": "RequestProject/TwistGeneration/FiniteTwistSumSections.lean",
+      "sha256": "ffc4a1121e9ce21834fa7d25a6cb178e89231ce5f5c8f7b8c3f1f9f0a092a223",
+      "git_blob": "8b6efcf073e11007f2f15ad65d8a17ebff57bcad",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistSums",
+      "path": "RequestProject/TwistGeneration/FiniteTwistSums.lean",
+      "sha256": "a2593ac9de83c16877f3b40ac366525e07eda36133d79eaa83949871d3d57d4a",
+      "git_blob": "cc322d069d067bbe997ad17e4ce648364da36d45",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelClosure",
+      "path": "RequestProject/TwistGeneration/KernelClosure.lean",
+      "sha256": "30f112b07e958989a47772605ec3b17909d3c8d3dd78608baa456b950c972fe0",
+      "git_blob": "bff2b28b2ee4062c2965fb67b3c8d382437844a7",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequences",
+      "path": "RequestProject/TwistGeneration/KernelLinearSequences.lean",
+      "sha256": "c490caa709be4cf95cad33ef643dd80c5131377a17c2a7f2c3db9eee12451673",
+      "git_blob": "e5be510029b12de469366051c1d3a59c6bc0d4f6",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "path": "RequestProject/TwistGeneration/KernelSequences.lean",
+      "sha256": "aeac84070921a916090e76136b2d281e995b33d1d45b41b6a7fe485af3ed79ad",
+      "git_blob": "9ad2cd0ed3ddd3d52b4c933e8396be85063590a2",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSplicing",
+      "path": "RequestProject/TwistGeneration/KernelSplicing.lean",
+      "sha256": "674f305220ae08027aa0daf98f0465fc3747233b901ccdde97d52fe16183ee88",
+      "git_blob": "02336b838e39002b0b761e5b18486954a488d8e0",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.LocalFinitePresentation",
+      "path": "RequestProject/TwistGeneration/LocalFinitePresentation.lean",
+      "sha256": "6b223b8c7f49af9e77bdfc7be502748c28bc874b2ac6ef7c8e3fd2acd3bb3057",
+      "git_blob": "b655956ab1dad0b6bca32d453cf74107a2478fb3",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveCoefficientSheaf",
+      "path": "RequestProject/TwistGeneration/ProjectiveCoefficientSheaf.lean",
+      "sha256": "fbd686e382d8e5490ec64fc7a926974e52c1d5b0a5a790185496162d65826388",
+      "git_blob": "0214e363304294d0be7a94a02dd479e75c6c558f",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveDenominators",
+      "path": "RequestProject/TwistGeneration/ProjectiveDenominators.lean",
+      "sha256": "710f3612d0809670e84759c623b9ad2ee6d6c1694be7d811bf6fa67c687d47bb",
+      "git_blob": "318c57bc75f08bf732a67fb3a7f87f27b7b82b23",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveExtension",
+      "path": "RequestProject/TwistGeneration/ProjectiveExtension.lean",
+      "sha256": "d9d376ea7b79687d8bf69a56c554f7c84a590c6a2fad90f6c3840fed484e3b42",
+      "git_blob": "c707b6ddb892ec2801ca7534d332afa6722ace32",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveKernels",
+      "path": "RequestProject/TwistGeneration/ProjectiveKernels.lean",
+      "sha256": "116beae6a898b67e2ec172258189fb535e751e87764540e9cd4b70ed66a0f6cf",
+      "git_blob": "d052e8d2f5a811ab3150b5f65f6f7d0134088963",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ResolutionLinearSequences",
+      "path": "RequestProject/TwistGeneration/ResolutionLinearSequences.lean",
+      "sha256": "ca5a94dc3b043fd9beb8138baca996047551158be9df6afd7aa7a6b0f6fd3960",
+      "git_blob": "51c4a69cdbcf2ad8e8616cc44aa83960784be071",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.RestrictionKernels",
+      "path": "RequestProject/TwistGeneration/RestrictionKernels.lean",
+      "sha256": "3823cdcc1879abb2376c36286137e27616bc52a75d24d2c3948d351940e14a75",
+      "git_blob": "1116938a170c15d3bc165266f0ae9c01d4d45a14",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.SectionEpimorphisms",
+      "path": "RequestProject/TwistGeneration/SectionEpimorphisms.lean",
+      "sha256": "b34c3890507e87f855e8bec8ef5075bf49da9f80e59ede494de7b3f0140b97cb",
+      "git_blob": "40adaa8e0904ffeb5ae3acce310d31781374dc92",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.StandardGenerators",
+      "path": "RequestProject/TwistGeneration/StandardGenerators.lean",
+      "sha256": "4e517bffb2c15ecd77593e580b5355dca7a3204f5ee189ceaec39085873dfc81",
+      "git_blob": "cae2998a7642e0c924de14cb51b4d1bc2aaadda9",
+      "newly_imported": false
+    },
+    {
+      "module": "RequestProject.TwistGeneration.TwistSumEpimorphisms",
+      "path": "RequestProject/TwistGeneration/TwistSumEpimorphisms.lean",
+      "sha256": "bb322c28783fe35aab3d80859fb0bdf8141578db6003aad51218632d3d36193c",
+      "git_blob": "4dd7603a93faad618d18120759984741867dba84",
+      "newly_imported": false
+    }
+  ]
+}

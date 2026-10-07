@@ -1,0 +1,13 @@
+# Accepted S6 dependency import and verification
+
+The Prym producer bridge imports the exact canonical S6 determinant dependency closure from accepted commit `e1af08190c8834e0d0b8c28a7532f9c060ae628b`. The source provenance manifest records 540 recursive source files: 133 newly added files and 407 files already present, all byte-identical to that accepted closure. Existing source files were not replaced.
+
+The independent historical review checked all 133 imported source hashes, successful compiler receipts and their recursive input hashes. The 15 canonical endpoint axiom receipts and 24 finite-model receipts agree with their recorded standard-only closures. For 16 historical implementation receipts, their original run-log paths are absent from the published tree; their manifest-bound receipt files and finite-model audit log are present. These historical checks are recorded separately from fresh local verification.
+
+`PrymProducerBridge/S6Audit.lean` selects constants by their actual owning-module index in the loaded Lean environment. It checks nonempty coverage of each of the 133 modules, verifies that every selected constant is present in the kernel environment, traverses their axiom dependencies with a shared visited set, and rejects any dependency outside `propext`, `Classical.choice`, and `Quot.sound`. It prints every selected declaration and retains the 15 named canonical endpoints for the standard receipt checker.
+
+The audit deliberately has no `module` header and checks that mode at runtime. Lean 4.28 imports all transitively referenced module parts in this mode, including private information (compiler source: `Lean/Environment.lean`, `importModulesCore`). `Environment.constants` reads the checked kernel map. This audit covers every selected loaded kernel constant, including generated constants present in that environment. It does not claim enumeration of unused private constants hidden by modern module exports. Full source compilation and the independent forbidden-token source scan provide separate coverage. The static inventory of 1,313 public source declaration heads is provenance information, not a substitute for the elaborated environment audit.
+
+The imported determinant machinery has its own geometric hypotheses. Importing it does not construct all genus-three Prym roots, harmonic coefficient cohomology, Quillen metrics, a boundary extension, or a global arithmetic inequality.
+
+Fresh build, audit results, coverage counts and hashes are recorded in `PRYM_S6_IMPORT_AUDIT.validation.json`. The earlier 53 frozen source/report/log hashes remain unchanged.

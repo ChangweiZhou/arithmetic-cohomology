@@ -1,0 +1,181 @@
+⚠ [2306/2523] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8033/8054] Replayed RequestProject.DRR.Duality
+warning: RequestProject/DRR/Duality.lean:90:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.exists_dual_family`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/DRR/Duality.lean:117:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.dualChart_apply`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8048/8054] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8049/8054] Replayed RequestProject.SerreLambda.IntegralDualDeterminant
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:225:8: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.genericDifferentialRank_zero`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+  [Module.Projective R P0]
+  [Module.Finite R P1]
+  [Module.Projective R P1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDedekindDomain
+  R] [IsFractionRing R K] [Module.Projective R P0] [Module.Finite R P1] [Module.Projective R P1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:276:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.genericDifferentialRank_equiv`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+  [Module.Finite R P0]
+  [Module.Projective R P0]
+  [Module.Finite R P1]
+  [Module.Projective R P1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDedekindDomain
+  R] [IsFractionRing R
+  K] [Module.Finite R P0] [Module.Projective R P0] [Module.Finite R P1] [Module.Projective R P1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:320:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:323:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:324:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:327:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:68: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:68: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:320:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:324:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:327:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:340:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:344:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:345:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:349:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:340:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:344:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:349:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:358:8: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+ℹ [8053/8054] Replayed RequestProject.SerreLambda.IntegralDeterminantComposition
+info: RequestProject/SerreLambda/IntegralDeterminantComposition.lean:132:10: Try this:
+  [apply] abel_nf
+info: RequestProject/SerreLambda/IntegralDeterminantComposition.lean:132:10: Try this:
+  [apply] abel_nf
+⚠ [8054/8054] Built RequestProject.SerreLambda.IntegralDualDeterminantNaturality (35s)
+warning: RequestProject/SerreLambda/IntegralDualDeterminantNaturality.lean:38:39: This simp argument is unused:
+  Module.Basis.dualBasis_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Module.Basis.toMatrix_apply, M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵d̵u̵a̵l̵B̵a̵s̵i̵s̵_̵a̵p̵p̵l̵y̵,̵Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminantNaturality.lean:50:8: This simp argument is unused:
+  Module.Basis.dualBasis_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵d̵u̵a̵l̵B̵a̵s̵i̵s̵_̵a̵p̵p̵l̵y̵,̵ ̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵r̵e̵i̵n̵d̵e̵x̵_̵a̵p̵p̵l̵y̵,̵[̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲r̲e̲i̲n̲d̲e̲x̲_̲a̲p̲p̲l̲y̲,̲ Module.Basis.repr_reindex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminantNaturality.lean:62:10: This simp argument is unused:
+  Module.Basis.dualBasis_apply
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵d̵u̵a̵l̵B̵a̵s̵i̵s̵_̵a̵p̵p̵l̵y̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminantNaturality.lean:65:10: This simp argument is unused:
+  Module.Basis.dualBasis_apply
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵d̵u̵a̵l̵B̵a̵s̵i̵s̵_̵a̵p̵p̵l̵y̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (8054 jobs).

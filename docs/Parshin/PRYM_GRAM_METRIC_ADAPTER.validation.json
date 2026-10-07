@@ -1,0 +1,71 @@
+{
+  "package": "PrymGramMetricAdapter",
+  "date": "2026-10-07",
+  "base_commit": "80348b2e7ba913a30bfb75cb2990091c82a51bc6",
+  "scope": "Actual finite-dimensional complex basis Gram matrices, full determinant congruence, H0/H1 unsquared norm, and measured rational reframe of actual fractional lattices. Geometric cohomology realization, cochain comparison, Quillen/analytic torsion and arithmetic RR producers remain separate inputs.",
+  "counts": {
+    "proof_modules": 4,
+    "theorems": 49,
+    "definitions": 9,
+    "axiom_receipts": 58
+  },
+  "verification": {
+    "focused_build_jobs": 3317,
+    "integration_jobs": 3319,
+    "fresh_audit": "lake env lean RequestProject/Parshin/PrymGramMetricAdapter/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymGramMetricAdapter/Audit.setup.json",
+    "axiom_gate_passed": true,
+    "source_gate_passed": true,
+    "source_files_scanned": 1170,
+    "joint_full_build": {
+      "passed": true,
+      "jobs": 9196,
+      "log": "docs/Parshin/PRYM_PRODUCER_BRIDGE.build.log",
+      "log_sha256": "83fb8aabb51ab80eb04fbaafc2c4249b28040589f88b60375cc4ddd047f0bb29",
+      "diagnostics": {
+        "path": "docs/Parshin/PRYM_PRODUCER_BRIDGE.build.log",
+        "panic_occurrences": 3,
+        "symbol_frequency_mentions": 6
+      }
+    },
+    "commit_created": false,
+    "pushed": false,
+    "publication_flags_scope": "Verification snapshot prepared before final commit/push; Git publication is reported separately."
+  },
+  "independent_review": "Complex orientation, retained H1 and trace norm, positive Gram exp-log recovery, rational lattice/metric reframe sign, and cochain-to-harmonic geometric obligation reviewed; no substantive mathematical defect found.",
+  "collaboration": {
+    "thread_id": "01a0ff58-c608-7f32-b65d-0bc35533fdbb",
+    "title": "Build arithmetic cohomology repo",
+    "frozen_manifests": {
+      "PRYM_SEPARATING_RR": {
+        "files": 15,
+        "unchanged": true,
+        "manifest_sha256": "b1072fe38ac9ef67b4582aa313bb5e73188ea100bf11cd9f3538dfa8cc70c4ea"
+      },
+      "PRYM_CORRELATED_PACKET": {
+        "files": 24,
+        "unchanged": true,
+        "manifest_sha256": "cf815027aebe2b46273511a1a39497d16b04416f968e14ac185897096ca6266b"
+      },
+      "PRYM_MECHANISM_AUDIT": {
+        "files": 14,
+        "unchanged": true,
+        "manifest_sha256": "8ff3440b0e2e9ecf5894693aa8eb954e1772475b5c4573c01c0525f3aa907dfc"
+      }
+    }
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymGramMetricAdapter/ArchimedeanLine.lean": "cecd840ce6e0d1f540c20b553b2f31100959de5b31a399e6c17cab0b9913fab2",
+    "RequestProject/Parshin/PrymGramMetricAdapter/Audit.lean": "d2886dee89c81e02328edf4d33b7e5a76a3539ab86f62aa7613953122b2ebbf8",
+    "RequestProject/Parshin/PrymGramMetricAdapter/BasisGram.lean": "472cdd412e0763e9694d4774656541a4063b77b86895d062d52e52d35b17a3e6",
+    "RequestProject/Parshin/PrymGramMetricAdapter/CohomologyMetric.lean": "a6fa3f199b988bf683bdbc82be59eb43525d99ce12fd6067585d11d981efba9b",
+    "RequestProject/Parshin/PrymGramMetricAdapter/DeterminantNorm.lean": "5c3dc6535701fb57b6fc97c91c384147ff1eeda471e62e828f3745ec121a3349",
+    "RequestProject/Parshin/PrymGramMetricAdapter.lean": "a85ccc46f267043a5fcdebe62d203cc225ea2cf805823c6ef16cf12b3bf022f8",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.md": "a002581b14c7cb217f081a527a81c398eee796b58c7504a94b5b3dd5e439710e",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.build.log": "79a8f70a9fdfca4de0011e3b09b7e8403e9c12212b36a3ac95b83a563ad729e7",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.integration.log": "f276a2efbf3ca84524a0842c2db729aefe34932badd5ee21b1f53e73ea4775c0",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.axioms.log": "9ae0f7cb7ba015e6170a8d004f3994301deb754a9892cd1d3f0b071c55d7e5f9",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.axiom-gate.json": "919f27597f4a0c6969776481e23ce69110953223be68ff12538dddac7e7ea816",
+    "docs/Parshin/PRYM_GRAM_METRIC_ADAPTER.source-gate.json": "16fe32ccedefe1241b8c3b527c1a6b430d8c0985d5739b906d9415b8141b4c17",
+    "docs/Parshin/PRYM_PRODUCER_BRIDGE.build.log": "83fb8aabb51ab80eb04fbaafc2c4249b28040589f88b60375cc4ddd047f0bb29"
+  }
+}

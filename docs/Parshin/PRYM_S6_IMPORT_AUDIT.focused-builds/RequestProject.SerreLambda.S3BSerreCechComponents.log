@@ -1,0 +1,48 @@
+⚠ [3228/3524] Replayed RequestProject.PNSerreDuality.SystemComplex
+warning: RequestProject/PNSerreDuality/SystemComplex.lean:40:0: automatically included section variable(s) unused in theorem `ArithCoh.PNSerre.concentratedCochains_subsingleton`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8043/8168] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8102/8168] Replayed RequestProject.PNSerreDuality.SheafCechComplex
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:21:7: unused variable `I`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:22:9: unused variable `h₁`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:22:12: unused variable `h₂`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8109/8168] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8166/8168] Replayed RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv
+warning: RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.lean:74:25: This simp argument is unused:
+  LinearEquiv.coe_toLinearMap
+
+Hint: Omit it from the simp argument list.
+  simp only [twistSumCechFromLaurent, LinearMap.sum_apply, LinearMap.comp_apply,
+      twistSumCechToLaurent, LinearMap.pi_apply, LinearMap.proj_apply, LinearEquiv.coe_coe,
+  ̲  ̲ ̲ ̲L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵L̵i̵n̵e̵a̵r̵M̵a̵p̵,̵ ̵LinearEquiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8168/8168] Built RequestProject.SerreLambda.S3BSerreCechComponents (46s)
+Build completed successfully (8168 jobs).
