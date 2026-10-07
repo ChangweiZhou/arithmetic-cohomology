@@ -1,0 +1,109 @@
+{
+  "lean_version": "4.28.0",
+  "baseline_commit": "8496fb7c3aa35a1e96d0a96145f0172e1a467615",
+  "proof_modules": 9,
+  "declarations": {
+    "theorem": 51,
+    "def": 18,
+    "abbrev": 5
+  },
+  "per_module": {
+    "AnalyticVanishing": {
+      "theorem": 4
+    },
+    "BidiskSeries": {
+      "def": 1,
+      "theorem": 5
+    },
+    "CollarProducer": {
+      "def": 2,
+      "theorem": 3
+    },
+    "Grades": {
+      "abbrev": 1,
+      "theorem": 12,
+      "def": 2
+    },
+    "GramScaling": {
+      "def": 2,
+      "theorem": 9
+    },
+    "NormCorrection": {
+      "def": 1,
+      "theorem": 5
+    },
+    "RootStrata": {
+      "def": 5,
+      "theorem": 5,
+      "abbrev": 4
+    },
+    "SchurDeterminant": {
+      "def": 3,
+      "theorem": 2
+    },
+    "WeightedProducts": {
+      "def": 2,
+      "theorem": 6
+    }
+  },
+  "build": {
+    "passed": true,
+    "jobs": 3571,
+    "command": "lake build RequestProject.Parshin.PrymSeparating RequestProject.Parshin.PrymSeparating.Audit",
+    "new_package_linter_warnings": 2
+  },
+  "fresh_audit": {
+    "passed": true,
+    "command": "lake env lean RequestProject/Parshin/PrymSeparating/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymSeparating/Audit.setup.json",
+    "exit_code": 0
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 74,
+    "observed_count": 74,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "audit_coverage": {
+    "passed": true,
+    "named_declarations": 74,
+    "requested": 74
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 11,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 963,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "input_sha256": {
+    "/Users/pencilbard/Downloads/g3_separating_node_iteration_2026-10-07.md": "f188d90a8b7e00e5094757451946dfe063d5ab73a96091f3e6ca0c8cce8b86b9"
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymSeparating.lean": "25eaa8fc9efd7b0330a368d5e24f38e7bd2da1e1ef8dfbaecc9ca165e5177fb6",
+    "RequestProject/Parshin/PrymSeparating/AnalyticVanishing.lean": "b413217b868a4974dc98d1eceb1bd625ae986d891f9bcec4a4ccb4cf327bb68d",
+    "RequestProject/Parshin/PrymSeparating/Audit.lean": "92d3de46a78ac3b99dee73c85f370ed5607382322b017116b5d69410e1ee389a",
+    "RequestProject/Parshin/PrymSeparating/BidiskSeries.lean": "18125a49e68bafe4ba87d3ca90539ed8fdea1e79a2c9614625e994fa311b77ef",
+    "RequestProject/Parshin/PrymSeparating/CollarProducer.lean": "4863187f3ae4996ebf595aa9d20b709e644a5c2f2c3852d9ade5caef59cd95df",
+    "RequestProject/Parshin/PrymSeparating/Grades.lean": "f0781c2114f726eb6e31a63779b0b01c3da04375f11ffc37718191216f89d350",
+    "RequestProject/Parshin/PrymSeparating/GramScaling.lean": "bcb6bb62a43f4979ff6fcaf790aff7192c68dfbbb01247db6678f0749974f7bb",
+    "RequestProject/Parshin/PrymSeparating/NormCorrection.lean": "c0008bb29b47822efedf4b6e745b168e6d7a84e406f8168b1fdb5b0dd54fe456",
+    "RequestProject/Parshin/PrymSeparating/RootStrata.lean": "3afde684d4ad44709154e75c83cc3bd57610af1772ad97e244652ff98708d660",
+    "RequestProject/Parshin/PrymSeparating/SchurDeterminant.lean": "a46e2caf937509eaa42ce856269e635e4d77c82c1bf065c7c4a45d26c517ac8f",
+    "RequestProject/Parshin/PrymSeparating/WeightedProducts.lean": "2d5dab11b857e0e8c985d3db07ba5a82997ffab62c120df972439875920f1716",
+    "docs/Parshin/PRYM_SEPARATING.md": "ccb2055e56e890cf10354e09f1c654b6230cdbb0db317fd05d39021c63c29fe2",
+    "docs/Parshin/PRYM_SEPARATING.build.log": "a4265c673061070ae0551db209cad53678b7ff0b5eb3d477221863d65c81044c",
+    "docs/Parshin/PRYM_SEPARATING.axioms.log": "87e9f961a3987216b23dedb3c40a76fe70e112d1046287ead1ed70d3b88c252d",
+    "docs/Parshin/PRYM_SEPARATING.source.json": "4f885dc943d63bc06f41d33ffe5afa92e739097a147e5dee9119a5d1e6484cb6"
+  },
+  "scope": "Algebraic and analytic producers and coordinate specializations; not an end-to-end construction of the geometric separating Prym family."
+}

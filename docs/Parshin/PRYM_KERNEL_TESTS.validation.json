@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-07",
+  "lean_version": "4.28.0",
+  "baseline_commit": "8496fb7c3aa35a1e96d0a96145f0172e1a467615",
+  "branch": "codex/parshin-ramification",
+  "proof_modules": 7,
+  "declarations": {
+    "abbrev": 10,
+    "def": 69,
+    "theorem": 128
+  },
+  "per_module": {
+    "BananaGhost": {
+      "abbrev": 2,
+      "def": 9,
+      "theorem": 11
+    },
+    "BananaSections": {
+      "def": 6,
+      "abbrev": 1,
+      "theorem": 10
+    },
+    "BoundaryProfiles": {
+      "def": 9,
+      "theorem": 22,
+      "abbrev": 3
+    },
+    "FS2Lattice": {
+      "def": 13,
+      "abbrev": 3,
+      "theorem": 18
+    },
+    "K4Packet": {
+      "def": 17,
+      "abbrev": 1,
+      "theorem": 15
+    },
+    "MetricDependence": {
+      "def": 9,
+      "theorem": 32
+    },
+    "SplitDeterminant": {
+      "theorem": 20,
+      "def": 6
+    }
+  },
+  "full_repository_build": {
+    "command": "lake build",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 8993,
+    "new_package_warnings": 0
+  },
+  "integration_build": {
+    "command": "lake build RequestProject.Parshin.PrymKernelTests RequestProject.Parshin.PrymKernelTests.Audit RequestProject.Parshin.PrymSeparating RequestProject.Parshin.PrymSeparating.Audit",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 3604,
+    "new_package_warnings": 0
+  },
+  "fresh_audit_command": "lake env lean RequestProject/Parshin/PrymKernelTests/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymKernelTests/Audit.setup.json",
+  "fresh_audit_exit_code": 0,
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 207,
+    "observed_count": 207,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 9,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 967,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "imported_package_validation": [
+    {
+      "path": "docs/Parshin/PRYM_MULTINODE.validation.json",
+      "sha256": "a3994c4cc493784e665680988e44bfd95904028388235225d6fc626725547702",
+      "recorded_hashes_checked": 16,
+      "all_match": true
+    },
+    {
+      "path": "docs/Parshin/PRYM_G3_ITERATION.validation.json",
+      "sha256": "b632f0c4891317bac4e33d1df2262e069dc8b542517f3d0a1a622a218586b75a",
+      "recorded_hashes_checked": 13,
+      "all_match": true
+    },
+    {
+      "path": "docs/Parshin/PRYM_SEPARATING.validation.json",
+      "sha256": "a5c9f7f3abd03eb51ca555cea1c6c536c43342e63edcef10195ba92203cf5588",
+      "recorded_hashes_checked": 15,
+      "all_match": true
+    }
+  ],
+  "sha256": {
+    "RequestProject/Parshin/PrymKernelTests/BananaGhost.lean": "c40c0cf853dcea9a8a75ac8020cb017fd1325aab1a155b51ec22e0d1bf7ac8a3",
+    "RequestProject/Parshin/PrymKernelTests/BananaSections.lean": "a325612460c0e26213784a3724c6da37a1783d8635c0b32d4325b6196d2c94d1",
+    "RequestProject/Parshin/PrymKernelTests/BoundaryProfiles.lean": "c10fc38aba9e6a1c26785cc683cf305066adf57d4345971becca75d88cfe0c67",
+    "RequestProject/Parshin/PrymKernelTests/FS2Lattice.lean": "98bbfc47271038f07b308ebb7e73f2831d7059f49c2dbeb928a7b11d25dea60c",
+    "RequestProject/Parshin/PrymKernelTests/K4Packet.lean": "dbb189ecfdc047e443c15491fc3b229377fa22e8c5a097328e4786954c02a507",
+    "RequestProject/Parshin/PrymKernelTests/MetricDependence.lean": "6ddc448978c2eb91d1c61c40b83e014aad71128948d809d1029f08ba22727a45",
+    "RequestProject/Parshin/PrymKernelTests/SplitDeterminant.lean": "3f7f2d3ee4bad718f180fc92f7f1fb947ca04ba75eb23bb7f177424adc96c894",
+    "RequestProject/Parshin/PrymKernelTests/Audit.lean": "48b390e3a2c75e1328dfe5cd6d33efb7f031c81615518de5015fddaf4e1c8244",
+    "RequestProject/Parshin/PrymKernelTests.lean": "d99252a1ff8735d653af23a779e9891108b2fe97d8d6c22e8a746052b057b37e",
+    "docs/Parshin/PRYM_KERNEL_TESTS.md": "5bfd90653e09d49e77280593246c31149556dd1dc38c6fef63afd399501c7425",
+    "docs/Parshin/PRYM_KERNEL_TESTS.remote-interface.json": "97692402e91117d1d117fd313e6a9dc255f49f6167347f6eaddd3ae460ecc4ae",
+    "docs/Parshin/PRYM_KERNEL_TESTS.build.log": "b58fa8a582e8161fbbcf0e9c8785b6be9fc185e4f5c0d416d9efd9d5281cafb9",
+    "docs/Parshin/PRYM_KERNEL_TESTS.integration-build.log": "db15092bb802ecd44e21cd1e031844d66701bcb9435619623180276e34510d4b",
+    "docs/Parshin/PRYM_KERNEL_TESTS.axioms.log": "43c3cb03f3a2517c16e5e1ed4ea5e5cd563dbad5245ff6b1e634a9d2ac3f1301",
+    "docs/Parshin/PRYM_KERNEL_TESTS.source.json": "d082a3aee7cdcd78763041e5d1bfa29d51dfbfc402881ab4336dfbf0e128e30c"
+  },
+  "remote_interface_evidence": "docs/Parshin/PRYM_KERNEL_TESTS.remote-interface.json",
+  "scope": "Actual split kernel/image equivalences and locally framed top-exterior tensor comparison independent of section and bases; unrestricted positive Hermitian metric budget countermodels over fixed integral projections; actual integer FS2 deck/invariant/anti lattices, quotient and cokernel ZMod 2; banana residue and component product models and simultaneous ghost representation; K4 three-cut component-coordinate packet with determinant -1; coordinate symmetric-square graded Gram, normalized log norm and actual Schur kernel-limit deductions. No constructed compactified Prym source, no identification with geometric Hodge frames, no global arithmetic degree or kernel lower bound, and no arithmetic BMY theorem.",
+  "unformalized_research": "Complex fixed-positive-ray interpretations of separating/banana/K4 profiles require geometric root census, coefficient and Hodge frame producers. The ramified banana elliptic square-span argument is paper-level using standard normalization and Riemann-Roch inputs. Prescribed-target discrepancy and global arithmetic realization remain open. Sparkie S6 interface was inspected remotely at an exact published commit but its closure was not imported or rerun here.",
+  "publication_status": "Validated source snapshot; publication identity is supplied by the containing Git commit."
+}
