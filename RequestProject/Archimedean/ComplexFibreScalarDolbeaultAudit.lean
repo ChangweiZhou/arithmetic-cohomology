@@ -1,0 +1,22 @@
+import RequestProject.Archimedean.ComplexFibreScalarDolbeault
+
+#check @ArithCoh.Archimedean.complexFibreScalarInChart
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart
+
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_transition_eventuallyEq
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_transition_eventuallyEq
+
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_differentiableAt
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_differentiableAt
+
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_overlap
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_overlap
+
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm
+
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_antilinear
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_antilinear
+
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_overlap
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_overlap

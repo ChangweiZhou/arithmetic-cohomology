@@ -1,0 +1,355 @@
+{
+  "accepted_check_count": 2,
+  "accepted_checks": [
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreScalarDolbeault.ilean": {
+          "bytes": 25293,
+          "sha256": "24b6113c9553a29ad6d6075286a898ad9099ed409cf0af22805c6ccf5fb065ea"
+        },
+        "ComplexFibreScalarDolbeault.ir": {
+          "bytes": 1728,
+          "sha256": "8d2a40265768e02055c9b628e53176730da055d5819b56b0c82a8838bb7d3142"
+        },
+        "ComplexFibreScalarDolbeault.olean": {
+          "bytes": 92576,
+          "sha256": "10ce5f7487b161c0347cd497bf8f1a4a4926da90ca7eb5050f0234694f51d955"
+        },
+        "ComplexFibreScalarDolbeault.olean.private": {
+          "bytes": 71568,
+          "sha256": "1836072a73b6c38aa6b59a025e517dbbed95ecc35939636ac3472dd48648c632"
+        },
+        "ComplexFibreScalarDolbeault.olean.server": {
+          "bytes": 7104,
+          "sha256": "2e1e90505e29b9d47b87c0c44ce506aea554d442dc782b34fde495d08e4e696d"
+        }
+      },
+      "elapsed_seconds": 161.5500697729949,
+      "finished_at_utc": "2026-10-07T06:44:50.248893+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "scalar_dolbeault",
+      "immutable_private_archive_sha256": "2f16cb01f8c209959f94fdc3b6bd0cc7767583818d4fb99fb9c0bf0daa8e35b9",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/scalar-dolbeault-20261007/scalar_dolbeault.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordered_closures": [],
+      "original_receipt_bytes": 1027026,
+      "original_receipt_sha256": "e1dc9833da2849bd2849a2c49a2378e74b6bd13b19d570511708acfde3d121c3",
+      "peak_sampled_rss_bytes": 3592482816,
+      "receipt_projection": {
+        "bytes": 23298,
+        "git_blob_sha": "30061b2a0b4c106ef7e56c4cbce952af8bbcce3f",
+        "path": "verification/scalar-dolbeault-20261007/scalar_dolbeault.json",
+        "sha256": "7025cd46760bf6e4d4132a5b81eb8a45c278089129a5339236f2a55b41897e05"
+      },
+      "rss_limit_bytes": 4831838208,
+      "source": {
+        "bytes": 9426,
+        "git_blob_sha": "5a3ad9ce55107ea31fc02f4c2ff07599f2e5fa1d",
+        "path": "RequestProject/Archimedean/ComplexFibreScalarDolbeault.lean",
+        "sha256": "5cf0ddf5368a94f7754e8e41e11dd69e85f8bd815eb4afe7556118c61db5e2c3"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    },
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreScalarDolbeaultAudit.ilean": {
+          "bytes": 1829,
+          "sha256": "c2c1f6e996feca9bed2ae35b7746cc2db796ebd55b8a5eb0b69dbf0b5a71e281"
+        },
+        "ComplexFibreScalarDolbeaultAudit.olean": {
+          "bytes": 40688,
+          "sha256": "a9ee266c44f91fbcdc5678a6e395efeeed229754aa458f3f70f49dac56b0a5e9"
+        }
+      },
+      "elapsed_seconds": 186.94170247399597,
+      "finished_at_utc": "2026-10-07T07:44:16.375439+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "scalar_dolbeault_audit",
+      "immutable_private_archive_sha256": "e293df9f575666bf389f89959cb0dfcc3f9100f15f79a5bdd2d011ae83d3aad7",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 5671,
+        "git_blob_sha": "57c76a547401f637f352fc9a10fb6fc373eeb50b",
+        "path": "verification/scalar-dolbeault-20261007/scalar_dolbeault_audit.log",
+        "sha256": "4f929cf71bce8c80ea1eba0597b42374a7e95bb35f0dcd09e3e3f3900c5bd4d6"
+      },
+      "ordered_closures": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarInChart"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarInChart_transition_eventuallyEq"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarInChart_differentiableAt"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_overlap"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDbarForm"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDbarForm_antilinear"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDbarForm_overlap"
+        }
+      ],
+      "original_receipt_bytes": 1052688,
+      "original_receipt_sha256": "4c370fb980b51885240c0e3479a8948813a1a01b744c1815f27ea44a8dc0b302",
+      "peak_sampled_rss_bytes": 5699129344,
+      "receipt_projection": {
+        "bytes": 24685,
+        "git_blob_sha": "14267ed723fd471109540f3a9e30ecd6e170026b",
+        "path": "verification/scalar-dolbeault-20261007/scalar_dolbeault_audit.json",
+        "sha256": "54f0f35d7a19f4b8b5401bdbbf60ac0401b8c995f30f4a5d367e521b921b1cd2"
+      },
+      "rss_limit_bytes": 7516192768,
+      "source": {
+        "bytes": 1043,
+        "git_blob_sha": "7af3b89cda9e04005fcdb0dff607a4f8c846c3a0",
+        "path": "RequestProject/Archimedean/ComplexFibreScalarDolbeaultAudit.lean",
+        "sha256": "d89890cc4be8d2d316fa2917cd85756430daaf1d4ebea333970dadeb615cb149"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    }
+  ],
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "definition_count": 2,
+  "failed_attempts": [
+    {
+      "accepted": false,
+      "id": "rejected_scalar_v1",
+      "log": {
+        "bytes": 613,
+        "git_blob_sha": "408c3b17eceaf8a465b54b6f70558203baf7431c",
+        "path": "verification/scalar-dolbeault-20261007/rejected_scalar_v1.log",
+        "sha256": "01caee5999dbc8d19ff5bf7276c290f3a58d0d12fcdcd021ae4d1a93b6c249ae"
+      },
+      "reason": "Projection-chain line break produced Function expected; original attempt remains unaccepted.",
+      "receipt_projection": {
+        "bytes": 22440,
+        "git_blob_sha": "aeea86b6fb163b75a37e45cf4f317cfb16d2816a",
+        "path": "verification/scalar-dolbeault-20261007/rejected_scalar_v1.json",
+        "sha256": "0a72cd3213307a83d4cb187955d752b627d1bff71f8f78fc698ea7ae221c03d9"
+      },
+      "source": {
+        "bytes": 9433,
+        "git_blob_sha": "3a151ecafea97efe67476f9738ac5afe2a7c9f2f",
+        "path": "verification/scalar-dolbeault-20261007/rejected_scalar_v1.lean.txt",
+        "sha256": "c3ee03fc1d7c8f2e13e63e9c7ba787bdff4db9ad6b418808dfa573eedc7b73fe"
+      }
+    },
+    {
+      "accepted": false,
+      "id": "rejected_scalar_ordinary_audit",
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/scalar-dolbeault-20261007/rejected_scalar_ordinary_audit.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "rss_limit under the ordinary 4.5 GiB profile; strict drain; no accepted closure or output artifact.",
+      "receipt_projection": {
+        "bytes": 22529,
+        "git_blob_sha": "46750f48659beaabee68a21201b2a9dc4e8295c5",
+        "path": "verification/scalar-dolbeault-20261007/rejected_scalar_ordinary_audit.json",
+        "sha256": "a9289ec575b401215dceca4a192ead69bade84d4f1de2ed5036d1651a440e2bd"
+      }
+    },
+    {
+      "accepted": false,
+      "id": "unaccepted_scalar_receipt_serialization",
+      "log": {
+        "bytes": 5671,
+        "git_blob_sha": "57c76a547401f637f352fc9a10fb6fc373eeb50b",
+        "path": "verification/scalar-dolbeault-20261007/unaccepted_scalar_receipt_serialization.log",
+        "sha256": "4f929cf71bce8c80ea1eba0597b42374a7e95bb35f0dcd09e3e3f3900c5bd4d6"
+      },
+      "operational_history_projection": {
+        "bytes": 4820,
+        "git_blob_sha": "21fe2392923d85655d2b03eac9b3762af3eaaee1",
+        "path": "verification/scalar-dolbeault-20261007/UNACCEPTED_SERIALIZATION_FAILURE_PROJECTION.json",
+        "sha256": "4e3aa9f49364f53cfcd7449b6a37918a2a10fe6275a96f2de5b0a572aa480635"
+      },
+      "reason": "terminal_receipt_serialization_failure_without_complete_receipt"
+    }
+  ],
+  "full_build_run": false,
+  "inherited_origins": "Runtime, nineteen historical tuples, actual and generic covariance, and publication barriers retain their original recorded acceptance origins.",
+  "main_expected_unchanged": "2777471f40eb178f82870062970658610d6c4ed6",
+  "ordered_named_closure_count": 7,
+  "predecessor_publication_archive": {
+    "bytes": 68241,
+    "sha256": "da91ec2e812f4038222afdcb49156eb9d637c34473e3a2e0eb73d6f1f2acb850"
+  },
+  "predecessor_tree_sha": "dfdd231680d8e64d0294955cf9f00680b0387aca",
+  "private_archives": [
+    {
+      "archive_bytes": 741035,
+      "archive_sha256": "2f16cb01f8c209959f94fdc3b6bd0cc7767583818d4fb99fb9c0bf0daa8e35b9",
+      "manifest_sha256": "7aa41f0828ad5a183583b8dad73dd7713d46abc6f067c9a0eabbb5c2f334c5e8",
+      "phase": "scalar_dolbeault_source",
+      "readback_receipt_sha256": "c5f8c628e5386139416e8d27b6cc3a12f8d897c98dde065652a5c96c515bdf03",
+      "version": 0
+    },
+    {
+      "archive_bytes": 421049,
+      "archive_sha256": "e293df9f575666bf389f89959cb0dfcc3f9100f15f79a5bdd2d011ae83d3aad7",
+      "manifest_sha256": "633b913f3eea3f2fa777508953abb41ff382bfb5fe302e0b34a9c6d10afaa179",
+      "phase": "scalar_dolbeault_audit",
+      "readback_receipt_sha256": "0224c43f478d5792c8f6488e62bb86bb4d25d28c20fe2c2c9cd13286c40fafa1",
+      "version": 0
+    }
+  ],
+  "published_evidence_files": {
+    "RequestProject/Archimedean/ComplexFibreScalarDolbeault.lean": {
+      "bytes": 9426,
+      "git_blob_sha": "5a3ad9ce55107ea31fc02f4c2ff07599f2e5fa1d",
+      "sha256": "5cf0ddf5368a94f7754e8e41e11dd69e85f8bd815eb4afe7556118c61db5e2c3"
+    },
+    "RequestProject/Archimedean/ComplexFibreScalarDolbeaultAudit.lean": {
+      "bytes": 1043,
+      "git_blob_sha": "7af3b89cda9e04005fcdb0dff607a4f8c846c3a0",
+      "sha256": "d89890cc4be8d2d316fa2917cd85756430daaf1d4ebea333970dadeb615cb149"
+    },
+    "docs/SCALAR_DOLBEAULT_2026-10-07.md": {
+      "bytes": 13412,
+      "git_blob_sha": "315f3897fdc8634353879ca55811f937ae1240f5",
+      "sha256": "0e04292e4c180491af90a6ab77700dbc296ea1e8983e07d3ae1360341693e80f"
+    },
+    "verification/scalar-dolbeault-20261007/IMPORT_MEMBERSHIP_PROJECTION.json": {
+      "bytes": 4047,
+      "git_blob_sha": "27f25291c4d756d3e15b986ec1b4375bb38627ff",
+      "sha256": "39a03192ca4a34ec5133cda3d9c1537e1a1efa84e9878a10ae3d2b09fd1c2d8f"
+    },
+    "verification/scalar-dolbeault-20261007/RECEIPT_SERIALIZATION_PREFLIGHT_PROJECTION.json": {
+      "bytes": 4592,
+      "git_blob_sha": "c72a6ec418e67e3b6bae01be2993d2e8f69f4cea",
+      "sha256": "b8eba3a5a20fc67a99da601444fb854f911014f168f754a83f62d391afe05b0a"
+    },
+    "verification/scalar-dolbeault-20261007/UNACCEPTED_SERIALIZATION_FAILURE_PROJECTION.json": {
+      "bytes": 4820,
+      "git_blob_sha": "21fe2392923d85655d2b03eac9b3762af3eaaee1",
+      "sha256": "4e3aa9f49364f53cfcd7449b6a37918a2a10fe6275a96f2de5b0a572aa480635"
+    },
+    "verification/scalar-dolbeault-20261007/rejected_scalar_ordinary_audit.json": {
+      "bytes": 22529,
+      "git_blob_sha": "46750f48659beaabee68a21201b2a9dc4e8295c5",
+      "sha256": "a9289ec575b401215dceca4a192ead69bade84d4f1de2ed5036d1651a440e2bd"
+    },
+    "verification/scalar-dolbeault-20261007/rejected_scalar_ordinary_audit.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/scalar-dolbeault-20261007/rejected_scalar_v1.json": {
+      "bytes": 22440,
+      "git_blob_sha": "aeea86b6fb163b75a37e45cf4f317cfb16d2816a",
+      "sha256": "0a72cd3213307a83d4cb187955d752b627d1bff71f8f78fc698ea7ae221c03d9"
+    },
+    "verification/scalar-dolbeault-20261007/rejected_scalar_v1.lean.txt": {
+      "bytes": 9433,
+      "git_blob_sha": "3a151ecafea97efe67476f9738ac5afe2a7c9f2f",
+      "sha256": "c3ee03fc1d7c8f2e13e63e9c7ba787bdff4db9ad6b418808dfa573eedc7b73fe"
+    },
+    "verification/scalar-dolbeault-20261007/rejected_scalar_v1.log": {
+      "bytes": 613,
+      "git_blob_sha": "408c3b17eceaf8a465b54b6f70558203baf7431c",
+      "sha256": "01caee5999dbc8d19ff5bf7276c290f3a58d0d12fcdcd021ae4d1a93b6c249ae"
+    },
+    "verification/scalar-dolbeault-20261007/scalar_dolbeault.json": {
+      "bytes": 23298,
+      "git_blob_sha": "30061b2a0b4c106ef7e56c4cbce952af8bbcce3f",
+      "sha256": "7025cd46760bf6e4d4132a5b81eb8a45c278089129a5339236f2a55b41897e05"
+    },
+    "verification/scalar-dolbeault-20261007/scalar_dolbeault.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/scalar-dolbeault-20261007/scalar_dolbeault_audit.json": {
+      "bytes": 24685,
+      "git_blob_sha": "14267ed723fd471109540f3a9e30ecd6e170026b",
+      "sha256": "54f0f35d7a19f4b8b5401bdbbf60ac0401b8c995f30f4a5d367e521b921b1cd2"
+    },
+    "verification/scalar-dolbeault-20261007/scalar_dolbeault_audit.log": {
+      "bytes": 5671,
+      "git_blob_sha": "57c76a547401f637f352fc9a10fb6fc373eeb50b",
+      "sha256": "4f929cf71bce8c80ea1eba0597b42374a7e95bb35f0dcd09e3e3f3900c5bd4d6"
+    },
+    "verification/scalar-dolbeault-20261007/unaccepted_scalar_receipt_serialization.log": {
+      "bytes": 5671,
+      "git_blob_sha": "57c76a547401f637f352fc9a10fb6fc373eeb50b",
+      "sha256": "4f929cf71bce8c80ea1eba0597b42374a7e95bb35f0dcd09e3e3f3900c5bd4d6"
+    }
+  },
+  "published_predecessor_commit": "ab10fe6a9c96c32e7a20ecbd1c3fb81de4f01986",
+  "receipt_representation": "Explicit public projections; original raw receipts remain byte-exact in the content-addressed private archives.",
+  "schema": "ACTUAL-COMPLEX-FIBRE-SCALAR-DOLBEAULT-v1",
+  "scope": "Compatible literal scalar chart forms on the actual full overlaps; explicit hSmooth, topology and ChartedSpace retained. No global form bundle, coefficient-line gluing, graded currents or full-build claim.",
+  "source_specific_audit_exception": {
+    "accepted_receipt_sha256": "4c370fb980b51885240c0e3479a8948813a1a01b744c1815f27ea44a8dc0b302",
+    "audit_only_fresh_output_paths": true,
+    "concurrent_helpers_observed": false,
+    "consumed": true,
+    "earlier_exceptions_reopened": false,
+    "ordinary_profile_modified": false,
+    "original_producer_origin_unchanged": true,
+    "original_terminal_receipt_capacity_bytes": 1048576,
+    "prospective_total_reservation_bytes": 5570560,
+    "rss_limit_bytes": 7516192768,
+    "scope_sha256": "9700a5c87ad6403afe34de86041873ac7a5d3c7e79d85bcc1770e5a8384142d4",
+    "serialization_preflight_sha256": "b6f576c89af634a8cf1fe1768d6ee42ce6672c2814ec5bab6d53c0176d6e4131",
+    "source_sha256": "d89890cc4be8d2d316fa2917cd85756430daaf1d4ebea333970dadeb615cb149",
+    "terminal_receipt_capacity_bytes": 4194304
+  },
+  "standard_axioms_only": true,
+  "theorem_count": 5,
+  "verified_at_utc": "2026-10-07T08:09:00.854910+00:00"
+}
