@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-10-07T02:56:25.259665+00:00",
+  "branch": "codex/parshin-ramification",
+  "base_commit": "69bea922eb61b9ff1a60944a67ecba4a369f00ea",
+  "lake_build": {
+    "passed": true,
+    "jobs": 8897,
+    "command": "lake build",
+    "log_sha256": "e0366efa45c8a9c028cbed33f3d4474e3451f683f110e076ad6da6603b041012"
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 871,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 238,
+    "observed_count": 238,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "audit_coverage": "Every named theorem, definition, abbreviation and structure in PrymTriple, plus Separated constructor and projections.",
+  "new_theorems": 146,
+  "new_definitions_and_structures": 88,
+  "diff_check": {
+    "passed": true,
+    "tracked_git_diff_check": true,
+    "all_added_sources_whitespace_check": true
+  },
+  "attachment_copy": {
+    "byte_identical": true,
+    "sha256": "f162fba3a4ea370f345b3bd64bef99a134f6f30add6f3102ac90c34e702a8a1d"
+  },
+  "file_sha256": {
+    "RequestProject/Parshin/PrymTriple/Audit.lean": "9771046e6bf12f1d9133edc05c36d9a8580514de7c7f2b9ac18f0d1d89d457c1",
+    "RequestProject/Parshin/PrymTriple/BlockCokernel.lean": "ac0e64beaca0e583a66cd71713db7543ed8c2497b9d35fab50cb0dc1f567c8cd",
+    "RequestProject/Parshin/PrymTriple/Canonical.lean": "976b6b223daec515f123b27d3f5be6b15c2e67b3ff0bb476e58025e471f5cc64",
+    "RequestProject/Parshin/PrymTriple/Census.lean": "7d560a2048f99b09668917b064a727c95a01835b72f5fd2aacd2d1b96c7d56cf",
+    "RequestProject/Parshin/PrymTriple/Charts.lean": "c40cd377682181ff17bb5e09fa2ecd17fe6b148c221a6b299941149c752cd48f",
+    "RequestProject/Parshin/PrymTriple/EvenOdd.lean": "69f6265e4ec1fa32b3e18b06061ea3bd4b6d5519075c24aa7c97349f8c6aabf6",
+    "RequestProject/Parshin/PrymTriple/Examples.lean": "f620d27751597c61eabe2829b556a11ed2958f01e6f43f78808df6bf1d77c1ac",
+    "RequestProject/Parshin/PrymTriple/Fixed.lean": "9db2606705314894d6f97ef80941274c22eebdd692dd556fcaea610cd94b2ff9",
+    "RequestProject/Parshin/PrymTriple/GoodPairs.lean": "68d0ef0bb9af422ce75e9d9c7f9542cd7cd1f326c97c8f276d71ed6f721ba91a",
+    "RequestProject/Parshin/PrymTriple/Grade.lean": "7b620e4e7f85e2852f310c07b3e23117232de7b2627ec28e1590c969134e96ca",
+    "RequestProject/Parshin/PrymTriple/Ideals.lean": "1bc9f18dd2c8d5f5157aa6bb58f56cfc304d03453186ecea99195c573fe5d2e8",
+    "RequestProject/Parshin/PrymTriple/Labels.lean": "9f32c57fab20ad83c2b96c75e209bb29e311f7d79a467a8f5592bf3c9bbb9b67",
+    "RequestProject/Parshin/PrymTriple/ModelAlgebra.lean": "d16b7e67da6763bb07a509da5f56cdcf4cab75581f2919e374f2fdcdaec1568d",
+    "RequestProject/Parshin/PrymTriple/Orders.lean": "790816a051bd09862405ef527867572a272b81c3f6ab8de44daaf144742686ae",
+    "RequestProject/Parshin/PrymTriple/Pivots.lean": "26de62edf85f9c6d69ca6acc989eee3c5056e54d6944159f2c08083074359ff8",
+    "RequestProject/Parshin/PrymTriple/PolynomialColumns.lean": "cad0e023552bce90b18024bc8c3e5ce9019fa634a2eacb21db7d6966ece71a5d",
+    "RequestProject/Parshin/PrymTriple/Raw.lean": "672534351a806832eee8464ef8a52e61e3c0b3a614d8f43533ce8be6a54491fd",
+    "RequestProject/Parshin/PrymTriple/Regime.lean": "47a013ef1367b78910ac7f0b53885782970a69125133320546f19ad84c74acb8",
+    "RequestProject/Parshin/PrymTriple/Repair.lean": "b7e6b4405d3caad9e7f07cad1b02aa020ed5b1aa96e12ecd5b27fb9f30c5f5ba",
+    "RequestProject/Parshin/PrymTriple/Results.lean": "ddf2b63a9d07254190c67fba0af1605400d44c309fe247840096094e24d1379f",
+    "RequestProject/Parshin/PrymTriple/SourceFrames.lean": "78960b57df93f5c5e3cda6db77b945c828e5d05691eb1f3b80bdfdb8b688b289",
+    "RequestProject/Parshin/PrymTriple/Stable.lean": "6b47772f73ccfcad435ac16b7ec3d43d819c61588f0fe92eece63f102ce69b09",
+    "RequestProject/Parshin/PrymTriple/SupportOrders.lean": "26c03fb29383bc1f9b0b66a3e9126ebccaa699b0a650b872003c2ff9109c36b9",
+    "RequestProject/Parshin/PrymTriple/Target.lean": "543e61363b43f60191760152325e430c785f65ed7b40e21dd863bed8b68ce626",
+    "RequestProject/Parshin/PrymTriple/Weights.lean": "04d12368d03cb900856e949cc0074506c6843f8160842b690969efb96fe09e70",
+    "RequestProject/Parshin/PrymTriple.lean": "46ded67546f1aea6e5e8d5a617fc7da1aeea7784ba25bf9a840b6a38fc0a6392",
+    "RequestProject/Parshin.lean": "fc957221ca7f567d3d0e0b7bd640daade4079015aa1280f199054e0d4a14bd53",
+    "docs/Parshin/PRYM_TRIPLE_CLUSTER.md": "4cd5c379a9b018ba3dffd46fb3a583a9279b102c8be762465bea312f1acf73a0",
+    "docs/Parshin/README.md": "cefcee72a97322f947d41a508c724f51afcfcebc265148db3d3fd6faaec5d387",
+    "docs/Parshin/sources/prym-triple-cluster/prym_triple_cluster_iteration.tex": "f162fba3a4ea370f345b3bd64bef99a134f6f30add6f3102ac90c34e702a8a1d",
+    "docs/Parshin/prym-triple-axioms.log": "ad10e61394f1c8edaafbaefe29eb13967ab36e27fcd6290465067d34dd8a259b"
+  },
+  "scope": "All isolated triple-cluster paper deductions: constructed integral stable matrix, component-coordinate basis lifting, canonical/node identities, Hodge square frames, weighted complete minor minimum, all 56 placements and 560-pair census, cyclic pair cokernels, exact fixed R/(r) defect and Fitting ideal, full five-Prym repair and full raw/stable surjectivity.",
+  "standard_geometric_inputs": "Tame model normalization/contraction, dualizing realization and individual component restrictions, relative cohomology/base change, and integral Prym factor/Neron comparison. No final detector rank, determinant, cokernel or surjectivity is assumed.",
+  "excluded": "End-to-end scheme construction, nested/multiple clusters, characteristic two, archimedean metrics and global height/BMY conclusions."
+}

@@ -118,3 +118,8 @@ The general-genus polynomial compression, raw discriminant bound,
 four-block collision coverage, and arbitrary-rank stable frame law are
 documented in [PRYM_UNIVERSAL.md](PRYM_UNIVERSAL.md), with public entry
 `RequestProject.Parshin.PrymUniversal`.
+
+The isolated triple-cluster stable frames, weighted minor law, complete
+560-pair census, individual cyclic cokernels, and fixed-packet defect and
+repair are documented in [PRYM_TRIPLE_CLUSTER.md](PRYM_TRIPLE_CLUSTER.md),
+with public entry `RequestProject.Parshin.PrymTriple`.

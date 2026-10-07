@@ -31,3 +31,5 @@ public import RequestProject.Parshin.Envelope
 public import RequestProject.Parshin.PrymMixed
 
 public import RequestProject.Parshin.PrymUniversal
+
+public import RequestProject.Parshin.PrymTriple
