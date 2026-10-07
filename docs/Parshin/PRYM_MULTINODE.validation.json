@@ -1,0 +1,128 @@
+{
+  "lean_version": "4.28.0",
+  "baseline_commit": "a4ed1ab4e15785bc77d00c5e6a1f9bdcb26e7322",
+  "branch": "codex/parshin-ramification",
+  "proof_modules": 9,
+  "declarations": {
+    "def": 73,
+    "theorem": 120,
+    "abbrev": 10
+  },
+  "per_module": {
+    "BoundaryCoverGraph": {
+      "def": 6,
+      "theorem": 8
+    },
+    "Census": {
+      "def": 7,
+      "theorem": 16
+    },
+    "DetectorSelection": {
+      "theorem": 22,
+      "def": 5
+    },
+    "ExchangeLattice": {
+      "abbrev": 1,
+      "def": 10,
+      "theorem": 11
+    },
+    "GeometricK4Model": {
+      "def": 10,
+      "theorem": 17,
+      "abbrev": 1
+    },
+    "Lattice": {
+      "def": 4,
+      "theorem": 5,
+      "abbrev": 1
+    },
+    "MultiQuadratic": {
+      "abbrev": 3,
+      "def": 18,
+      "theorem": 27
+    },
+    "Results": {
+      "def": 3,
+      "theorem": 4,
+      "abbrev": 1
+    },
+    "Transvections": {
+      "abbrev": 3,
+      "def": 10,
+      "theorem": 10
+    }
+  },
+  "full_repository_build": {
+    "command": "lake build",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 8973,
+    "new_package_warnings": 0
+  },
+  "integration_build": {
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 3578,
+    "targets": [
+      "RequestProject.Parshin.PrymMultiNode",
+      "RequestProject.Parshin.PrymMultiNode.Audit",
+      "RequestProject.Parshin.PrymG3Iteration",
+      "RequestProject.Parshin.PrymG3Iteration.Audit"
+    ],
+    "new_package_warnings": 0
+  },
+  "fresh_audit_command": "lake env lean RequestProject/Parshin/PrymMultiNode/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymMultiNode/Audit.setup.json",
+  "fresh_audit_exit_code": 0,
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 203,
+    "observed_count": 203,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 11,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 947,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymMultiNode.lean": "b683b7be826403e1aea44295f8b582b9b44c06e3492ab0cf361a78f16f13bb38",
+    "RequestProject/Parshin/PrymMultiNode/Audit.lean": "444190cc1293aee69dd34ada55c1cfdc5867d873fd62e8ad32560bf799f52006",
+    "RequestProject/Parshin/PrymMultiNode/BoundaryCoverGraph.lean": "0df51cb8e1bac0427b007ec849dd6bd29b5e1d59b0577819903767a1f9ae4d75",
+    "RequestProject/Parshin/PrymMultiNode/Census.lean": "87a5881ca197a826627806eff6bf88b6c9a51d88f092d96d16602f298f417967",
+    "RequestProject/Parshin/PrymMultiNode/DetectorSelection.lean": "d86668fb1ae658391d3a3bcd320cad407a2f70f7167a7328f6f02ad2d0d0f5f1",
+    "RequestProject/Parshin/PrymMultiNode/ExchangeLattice.lean": "5f535a620e3cd4b33e46e37bd2c56866f497acf659003f7d3f2c0e729e888f1b",
+    "RequestProject/Parshin/PrymMultiNode/GeometricK4Model.lean": "84b9d0ee5cd8ed2cc81c91e9800e6034ff06e655a6f66bc62d2ab0da68284610",
+    "RequestProject/Parshin/PrymMultiNode/Lattice.lean": "e3ca0c295f0614a6a98ecf4b5a863368a78c5c6e0b252b26ad5848ae57bd06a1",
+    "RequestProject/Parshin/PrymMultiNode/MultiQuadratic.lean": "460e6a971c2681f115bd35b957b1b355aee7d1c81419c60fdadfbf3a01d42d66",
+    "RequestProject/Parshin/PrymMultiNode/Results.lean": "6821d37aaeafe38d30cb6dd29ea980a52f24b8c45d6632be6aa924dfb391d5e2",
+    "RequestProject/Parshin/PrymMultiNode/Transvections.lean": "5122525f32dbb0833f57fa6feb4ddba57bb572f072858f1abd3f7b5432c9a063",
+    "docs/Parshin/PRYM_MULTINODE.md": "757f175f698aa532d88c822af3dcb0b353edfee41752d29a7c8738eb81a4dece",
+    "docs/Parshin/PRYM_MULTINODE.build.log": "c7802de63eb8c7da85a271983a8dd6ce67dcdd532e9e1e4567ca9292fa06a68f",
+    "docs/Parshin/PRYM_MULTINODE.integration-build.log": "d2dd74ad139cb8beef07e557f525673fdc72c89943ac5139ad0f24d0c5be3e1d",
+    "docs/Parshin/PRYM_MULTINODE.axioms.log": "e6ad648d08fd911d072f7efc1c83f0ac98020bada2e9e165021d5abf2408fd37",
+    "docs/Parshin/PRYM_MULTINODE.source.json": "3a23b50e162322bd1f242909473f1ad8e11c14887479577f8789769a25e9588b"
+  },
+  "input_sources": {
+    "/Users/pencilbard/Downloads/g3_parshin_iteration_2026-10-07.md": "2378452ce8155fe7d531133b61fb40bcb0aa0e46e78cde198480092fe0ad78ae"
+  },
+  "imported_package_validation": {
+    "path": "docs/Parshin/PRYM_G3_ITERATION.validation.json",
+    "sha256": "b632f0c4891317bac4e33d1df2262e069dc8b542517f3d0a1a622a218586b75a",
+    "recorded_hashes_checked": 13,
+    "all_match": true
+  },
+  "scope": "Actual isotropic transvection actions, concrete genus-three finite label orbit/Fourier-trace census, section-matching K4 stabilizer model, two-node character-framed invariant algebra, explicit integral exchange adjunction, arbitrary-rank pointwise analytic detector selection, actual scalar integer/DVR projection examples and full-comparison cancellation, general vertex-fixed paired-edge anti-cycle chain module. No constructed geometric Prym source or global Hermitian determinant/RR realization, no characteristic-two root-stack theorem, and no independent arithmetic kernel lower bound or arithmetic BMY theorem.",
+  "unformalized_research_reduction": "Normality reduces a comparison of already-constructed determinant lines to codimension-one divisor orders, conditional on actual locally free geometric sources and the geometric individual ghost margin48. This is paper-level guidance, not a Lean theorem here."
+}
