@@ -1,0 +1,102 @@
+{
+  "package": "PrymCorrelatedPacket",
+  "date": "2026-10-07",
+  "base_commit": "58d02298b6d424a2e73909914977911cf9d4be03",
+  "branch": "codex/parshin-ramification",
+  "scope": "Actual supplied-line tensor and common-section constructions; conditional individual DRR/RR consumers and boundary class identities; genus rank normalization and Petri rank limitation. No geometric producer, isometry or global arithmetic upper estimate is supplied.",
+  "counts": {
+    "proof_modules": 10,
+    "public_theorems": 86,
+    "private_helper_theorems": 1,
+    "definitions": 22,
+    "named_instances": 6,
+    "abbreviations": 3,
+    "public_axiom_receipts": 117
+  },
+  "verification": {
+    "full_repository_build": "lake build",
+    "full_repository_jobs": 9043,
+    "integration_targets": [
+      "RequestProject.Parshin.PrymCorrelatedPacket",
+      "RequestProject.Parshin.PrymCorrelatedPacket.Audit"
+    ],
+    "integration_jobs": 3504,
+    "fresh_audit": "lake env lean RequestProject/Parshin/PrymCorrelatedPacket/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymCorrelatedPacket/Audit.setup.json",
+    "axiom_gate_passed": true,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_gate_passed": true,
+    "source_files_scanned": 1017,
+    "new_package_warnings": 0,
+    "commit_created": false,
+    "pushed": false
+  },
+  "collaboration": {
+    "thread_title": "Verify Pl\u00fccker mechanism claims",
+    "thread_id": "01a113f1-8a65-7570-b430-6f826dccd4e9",
+    "package": "PrymSeparatingRR",
+    "full_build_included": true,
+    "frozen_hashes_checked": 15,
+    "prior_fresh_receipts_rechecked": 50,
+    "frozen_hashes": {
+      "RequestProject/Parshin/PrymSeparatingRR/Audit.lean": "0faf72932e3de2fa7c605e7b48bd06d5e5ce9452816f57617d35d490c8b73415",
+      "RequestProject/Parshin/PrymSeparatingRR/Compatibility.lean": "5c1c4f0e09940e990b8c1c457d045a100b10ca71e2a216de4a6ac3449a0a8b4e",
+      "RequestProject/Parshin/PrymSeparatingRR/DeligneLedger.lean": "c359fabf6333282dd4c30fea3d77b09a55bedc61c5e43776282ce7531a312c43",
+      "RequestProject/Parshin/PrymSeparatingRR/Expansion.lean": "187e19c5f6d5f9151dae02f72d6463e77b755a872388c9e186f86ad018c77157",
+      "RequestProject/Parshin/PrymSeparatingRR/IntegralClass.lean": "bd7a54e7fa804be2aa37020c74b6fc1a5171c7cdb5a8d709485e7675716e1d95",
+      "RequestProject/Parshin/PrymSeparatingRR/Partition.lean": "9b85ccaead7fed6fafe645330c1dd80a3a8f5a8a6b5576500f5af4da686e5cef",
+      "RequestProject/Parshin/PrymSeparatingRR/Pipeline.lean": "77c682a5dc2b6fea022bdef4f961a2df6e44853fba4d46daab56c0af7c3715fc",
+      "RequestProject/Parshin/PrymSeparatingRR/RepositoryBridge.lean": "acf5965efd14ee751c0928c48a73226790cefad699ae29bbffa1ced6113cf721",
+      "RequestProject/Parshin/PrymSeparatingRR/Units.lean": "9131bf0ecbe5682a12e2b7d136d5bfd4b612ff92047dac41ce2bbbacdf361104",
+      "RequestProject/Parshin/PrymSeparatingRR.lean": "0f1327fa9598c2d3846a467dea9d3ab5bd95ccb8525dde9d1ee220ca3af379d9",
+      "docs/Parshin/PRYM_SEPARATING_RR.integration.log": "6eb1faaae7e671508cd141ff28a896c497aec4f13c0efb0f355129b398f86214",
+      "docs/Parshin/PRYM_SEPARATING_RR.axioms.log": "21ee02b6bb7087b0797666b8910444e6f1927372d0e8692139713451cdafe307",
+      "docs/Parshin/PRYM_SEPARATING_RR.source-gate.json": "22decfb9254cb035610e2943aa933a73b633419caf28e7012b2ec20919d78ccd",
+      "docs/Parshin/PRYM_SEPARATING_RR.axiom-gate.json": "4b95796308b4ea62485612a8b6ee727746d312a4620b93ac716cc37e02fd3d06",
+      "docs/Parshin/PRYM_SEPARATING_RR.md": "9bae582dbd4f2488b130ed382887ded737f0fd22a3ca771ba4d04b6d86445716"
+    }
+  },
+  "primary_sources": [
+    {
+      "url": "https://www2.math.kyushu-u.ac.jp/~weng/mathann.pdf",
+      "scope": "Section1.6; individual algebraic DRR; metric version on regular semistable arithmetic surfaces with a universal genus constant. Metric convention/model adapter remains external."
+    },
+    {
+      "url": "https://ems.press/content/serial-article-files/31723?nt=1",
+      "scope": "Propositions1.6,1.7; characteristic-zero partial compactification. Mixed-pairing class vanishing does not identify arithmetic metric degrees."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1711.02990",
+      "scope": "Section9, especiallyProposition9.6; stable genus3 over arbitrary DVR, smooth nonhyperelliptic generic fiber, finite Petri/Horikawa order."
+    }
+  ],
+  "sha256": {
+    "RequestProject/Parshin/PrymCorrelatedPacket/ActualBridge.lean": "9a29815ea3671065d2c74db56221dc88becde1a26f6e4939430feedd8c6457b0",
+    "RequestProject/Parshin/PrymCorrelatedPacket/Audit.lean": "cc6dc8311419a2ae3f93920f02285cf2bcad2a29d8bec2d13a143fce75d3479b",
+    "RequestProject/Parshin/PrymCorrelatedPacket/CorrectedLine.lean": "a95e6111b0612fee3f6645130c973fb17d0617405d4e950ffc8db0dccb30a0fb",
+    "RequestProject/Parshin/PrymCorrelatedPacket/CorrectedSection.lean": "7f16a385973fe2860475e71bca5d63aebe360d4652e7d04dc6550a4fc2170a6e",
+    "RequestProject/Parshin/PrymCorrelatedPacket/CorrelatedLedger.lean": "d49cb5d329811a8593d1363deaf16dc46e29280a81c0871623852471cf82eeef",
+    "RequestProject/Parshin/PrymCorrelatedPacket/IntegralComparison.lean": "fe65eb009f56f65bd200125ffc067c4ac9de9762b4ece7110f169894e6794fde",
+    "RequestProject/Parshin/PrymCorrelatedPacket/PetriRank.lean": "9e264f04306e3f64b64a20319439c53d3466e15ceacdc4f5a33c1aadaf6c03fb",
+    "RequestProject/Parshin/PrymCorrelatedPacket/PetriTarget.lean": "71f779d6b80339a75fdc636989e0e5239aa464a5e17a2d3a7066afeac8e3a3b6",
+    "RequestProject/Parshin/PrymCorrelatedPacket/RankNormalization.lean": "77a4f1a4c966a86fe34282d08ac9af32060690dd4ac028b85025fb467e8bfa5d",
+    "RequestProject/Parshin/PrymCorrelatedPacket/SectionTensor.lean": "5f0c9044229dcd29afdfcd62e86d07f61f8e0c524c01d15c9b586abb9c46c598",
+    "RequestProject/Parshin/PrymCorrelatedPacket/VerticalCorrection.lean": "ecb8eb1382f1ed09ce908b310a8b6bbb5a2e5cd129ca97b26c76c9d5c2a6f3cf",
+    "RequestProject/Parshin/PrymCorrelatedPacket.lean": "fa98428858d5056996be58802ad319d0cffaeaae269058102ab85779bce7cfa4",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.md": "c8add35c899d9f8b0de747b737d482412be55cd9b183afa33d07bc1f4a3ed2f4",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.build.log": "b2f41a271bc4b8391d7a1b4276bdc38fbcdbf651ef212a8a738eec4c52107231",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.integration.log": "ab4b7b100185fefa11be1790e110d5fa3b75edd6c8dcdb1fa35cac617b8645dc",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.axioms.log": "db4a89714a274e7dbc8a357f7dce31a6cc636029fced47b0a22b68e73cbc922c",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.axiom-gate.json": "61697fd37db7d907e6b107d00902c5b026d5bab4f41c3d7bb76852ce3e719126",
+    "docs/Parshin/PRYM_CORRELATED_PACKET.source-gate.json": "42c1b550e82024cf58d996915ec2ec8b9bba345425f5d709cbb318d3cf02f471",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "scripts/check_source.py": "f2ec8bfa24139b07de5442e0265a65178855f6433ece642e56e98ddb02eb3b73",
+    "scripts/check_axioms.py": "3f6ad18fad3d0d58b6eaf1c144916aa714e0f01e674b0530e39d2b6cea8ac7ec",
+    "docs/Parshin/PRYM_SEPARATING_RR.validation.json": "b1072fe38ac9ef67b4582aa313bb5e73188ea100bf11cd9f3538dfa8cc70c4ea"
+  }
+}

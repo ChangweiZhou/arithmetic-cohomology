@@ -1,0 +1,140 @@
+import RequestProject.Parshin.PrymCorrelatedPacket
+
+-- Fresh kernel axiom receipts for every named public package declaration.
+
+-- ActualBridge.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.actual_metric_remainder_cancellation
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.actual_direct_image_remainder_cancellation
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.actual_corrected_height_iff
+
+-- CorrectedLine.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.tensorPower_lattice
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.tensorPower_logMetric
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_lattice
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_logMetric
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_normalized_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_RR_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedLine_RR_normalized
+
+-- CorrectedSection.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.packetSection
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.packetSection_ne_zero
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.packetSection_finiteSectionDegree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.packetSection_infiniteSectionLogNorm
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedSection
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedSection_ne_zero
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedSection_finiteSectionDegree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedSection_infiniteSectionLogNorm
+
+-- CorrelatedLedger.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedQuillenBudget
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.full_remainder_cancellation
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.direct_image_remainder_cancellation
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.metric_correction_independent
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.corrected_RR
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.correctedQuillenBudget_63
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integral_scale
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.corrected_height_iff
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.independent_lower_wall_unnecessary
+
+-- IntegralComparison.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralPowerLine
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralPowerLineInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralPowerLine_picard
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.targetRRLine
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.targetRRLineInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.targetRRLine_picard
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rootRRLine
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rootRRLineInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rootRRLine_picard
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralCorrectedPacket
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralCorrectedPacketInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralRRImagePacket
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralRRImagePacketInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.individualRRPacketEquiv
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.canonicalClassLine
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.canonicalClassLineInvertible
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.canonicalClassLine_picard
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralCorrectedPacket_picard
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integralCorrectedPacketEquiv
+
+-- PetriRank.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.OrdinarySymmetricMonomialIndices
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.bicanonicalRRRank
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_symmetric_monomial_count
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_symmetric_monomial_count_real
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_petri_rank_difference
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_petri_rank_match_iff
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_petri_rank_strict
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.ordinary_petri_rank_match_from_target
+
+-- PetriTarget.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriModel
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriModel_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriDiscrepancy
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriDiscrepancy_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriModelWithConstant
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriModelWithConstant_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriDiscrepancyWithConstant
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.petriDiscrepancy_constant_ledger
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.combinedPetriCost
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.combinedPetriCost_section_independent
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.combinedPetriCost_degree
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.corrected_packet_upper_iff
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.corrected_packet_upper_iff_interior
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.corrected_packet_upper_iff_with_constant
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.integral_height_iff
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.combined_section_height_consumer
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.combinedPetriCost_local_frames
+
+-- RankNormalization.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.SymmetricMonomialIndices
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.MixedMonomialIndices
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.generalRankWeight
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.standardRootCount
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.symmetric_monomial_count
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.symmetric_monomial_count_real
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.mixed_monomial_count_real
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_ratio_from_standard_dimensions
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_weight_times_block_exponent
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_weight_genus_three
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.standard_root_count_positive
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.standard_root_count_genus_three
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_normalized_source_degree_ledger
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_normalized_measured_correction
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_normalized_corrected_RR
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.rank_normalized_mixed_metric_correction
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.mixed_metric_coefficient_genus_three
+
+-- SectionTensor.lean
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.infiniteSectionLogNorm_tensor
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.finiteSectionDegree_tensor
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.infiniteSectionLogNorm_dual
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.finiteSectionDegree_dual
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.infiniteSectionLogNorm_tensorPower
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.finiteSectionDegree_tensorPower
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.infiniteSectionLogNorm_finiteTensor
+#print axioms ArithCoh.Parshin.MetrizedFractionalLine.finiteSectionDegree_finiteTensor
+
+-- VerticalCorrection.lean
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.finiteBoundaryPacketClass
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.verticalCorrectedBoundaryClass
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.exceptional_divisor_self_pairing_four
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.root_self_pairing_twice_of_exceptional
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.four_finite_twisted_class_sum
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.twice_vertical_class_sum
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class_noether
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.finite_boundary_packet_class_fin63
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class_fin63
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class_fin63_noether
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.four_vertical_class_sum_one_node
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_class_sum_one_node
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_correction_one_node
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.twelfth_packet_boundary_class_one_node
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class_one_node
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.packet_boundary_class_separating
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.twelfth_packet_boundary_class_separating
+#print axioms ArithCoh.Parshin.PrymCorrelatedPacket.vertical_corrected_boundary_class_separating
