@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreCompact
+
+#check @ArithCoh.Archimedean.complexFibreCurveChartOpen_exists
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartOpen_exists
+#check @ArithCoh.Archimedean.complexRationalPoint_exists_boundedCoordinates
+#print axioms ArithCoh.Archimedean.complexRationalPoint_exists_boundedCoordinates
+#check @ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_iUnion_eq_univ
+#print axioms ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_iUnion_eq_univ
+#check @ArithCoh.Archimedean.complexRationalPoint_isCompact_univ
+#print axioms ArithCoh.Archimedean.complexRationalPoint_isCompact_univ
+#check @ArithCoh.Archimedean.complexRationalPoint_compactSpace
+#print axioms ArithCoh.Archimedean.complexRationalPoint_compactSpace
