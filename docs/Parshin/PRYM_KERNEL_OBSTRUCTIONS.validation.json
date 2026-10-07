@@ -1,0 +1,88 @@
+{
+  "scope": "Conditional scalar ledgers, additive-group determinant identities, and actual integral/Euclidean regression; no geometric stack, arithmetic degree, or BMY theorem.",
+  "validation_utc": "2026-10-07T04:54:25.694261+00:00",
+  "base_head": "51e152f3273a03e516ea0026ac82592515b5a28f",
+  "observed_head": "51e152f3273a03e516ea0026ac82592515b5a28f",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "declaration_counts": {
+    "proof_modules": 3,
+    "theorems": 42,
+    "definitions": 9,
+    "structures": 0
+  },
+  "build": {
+    "command": "lake build RequestProject.Parshin.PrymKernelObstructions RequestProject.Parshin.PrymKernelComparison RequestProject.Parshin.PrymKernelObstructions.Audit RequestProject.Parshin.PrymKernelComparison.Audit",
+    "passed": true,
+    "jobs": 3568,
+    "new_package_warning_count": 0,
+    "new_package_warnings": [],
+    "scope": "Both packages and audits, with required dependencies; unrelated targets not rebuilt."
+  },
+  "source_gate": {
+    "passed": true,
+    "findings": [],
+    "scope": "All three authored proof modules."
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 924,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 51,
+    "observed_count": 51,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "whitespace_gate": {
+    "passed": true,
+    "findings": []
+  },
+  "semantic_scope": {
+    "actual_integral_packet_kernel_projection_and_zero_cokernel_lengths": true,
+    "actual_euclidean_generator_norm_and_unbounded_integer_gain": true,
+    "generic_additive_group_normalization_and_pair_sum": true,
+    "actual_matrix_involution_determinant_square": true,
+    "scalar_rr_and_metric_ledger": "Conditional deductions from displayed input identities.",
+    "geometric_compactification": "Research construction using standard cited inputs; not Lean certified.",
+    "geometric_grr_and_metrics_proved": false,
+    "arithmetic_kernel_degree_lower_bound_proved": false,
+    "arithmetic_bmy_proved": false,
+    "cross_package_actual_map_and_corrected_converter_compatibility": true
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymKernelObstructions/Algebra.lean": "1bc6f014a7766ba929e1a766cc0dc23194667b8987dcd195e85cd2149a3fef4d",
+    "RequestProject/Parshin/PrymKernelObstructions/ComparisonInterface.lean": "d0e661acb0b65a65acd498112217e17d3400f02245b23c15dbf84bdbebd34432",
+    "RequestProject/Parshin/PrymKernelObstructions/Normalization.lean": "9db7c4fa09b8b29653839aa785dcc53f24d59485c5016ad93d3805343a2d4451",
+    "RequestProject/Parshin/PrymKernelObstructions/Audit.lean": "43026fcc6ed61a807847e15ac3034073f6f8017eda91c3abb9d0c6d4ba9b0967",
+    "RequestProject/Parshin/PrymKernelObstructions.lean": "9d6d95e2341fbdb5d7652956de13f4d68ec05d9cff11aca5b5f07dc85bcb2b2f",
+    "docs/Parshin/PRYM_KERNEL_BLOCKERS.md": "7222b435743ce988f6d1b48bf5fdbf32c3388d0d16638b28e641fdce0a9d4921",
+    "docs/Parshin/PRYM_KERNEL_OBSTRUCTIONS.build.log": "1f8057d7c8db60fa6bc7c41c18a976041d20f8bb07d833fc4e69c1a539a1850d",
+    "docs/Parshin/PRYM_KERNEL_OBSTRUCTIONS.axioms.log": "14a07fd49aa08fd442b4071e5d060c2abdd02971bab519a7e013995ed1524db3",
+    "docs/Parshin/PRYM_KERNEL_OBSTRUCTIONS.source.json": "292c4721d9a71cba109ad611608b872dd49cfccf7971e1ca83f8983f998be9dc"
+  },
+  "passed": true,
+  "audit_invocation": {
+    "command": "lake env lean RequestProject/Parshin/PrymKernelObstructions/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymKernelObstructions/Audit.setup.json",
+    "configured_exit_code": 0,
+    "unconfigured_exit_code": 138,
+    "unconfigured_receipts": 0,
+    "resolution": "Use the Lake-generated import-artifact setup for mixed legacy/module imports."
+  },
+  "collaboration_package": {
+    "validation_reference": "docs/Parshin/PRYM_KERNEL_COMPARISON.validation.json",
+    "sha256": "bff2e09fa71933282c122a246edfdc76f13bc40048591c663840cca14acf5e91",
+    "recorded_build_passed": true,
+    "recorded_axiom_audit_passed": true,
+    "recorded_sources_hash_match": true,
+    "theorems": 67,
+    "definitions": 16
+  }
+}

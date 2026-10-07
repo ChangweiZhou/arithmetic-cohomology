@@ -1,0 +1,53 @@
+{
+  "lean_version": "4.28.0",
+  "proof_modules": 9,
+  "theorems": 67,
+  "definitions": 16,
+  "build": {
+    "passed": true,
+    "targets": [
+      "RequestProject.Parshin.PrymKernelComparison",
+      "RequestProject.Parshin.PrymKernelComparison.Audit"
+    ],
+    "jobs": 3563,
+    "new_package_warnings": 0
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 83,
+    "observed_count": 83,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 11,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 921,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymKernelComparison/Audit.lean": "ee1644849a3ad1e4b97fe5e2b6df30babaab9305c4509bf2feaac30ec39bd5a6",
+    "RequestProject/Parshin/PrymKernelComparison/ExactSequence.lean": "2cc507ecf65b4d94d8e0464e9812b82cbc7cb631f4bc67e32d744a0112dbf0bb",
+    "RequestProject/Parshin/PrymKernelComparison/Ledger.lean": "2c224cfa91d37126cb61bde6cc471f4731fe6738d44be5f4f73ba1cd94959673",
+    "RequestProject/Parshin/PrymKernelComparison/Metrics.lean": "8abaab817f757a53fa161c54c319d434cb375e8b7afa6260d4320047394ec37d",
+    "RequestProject/Parshin/PrymKernelComparison/Normalization.lean": "3db475a639025dc36ec7346b3d8004ca983a08e383debfadeac351a9c6e51f2c",
+    "RequestProject/Parshin/PrymKernelComparison/Positivity.lean": "e6c72659995353990ee855ccd4ca8fa65eb374fb71886d5c5479700cb9b5ae38",
+    "RequestProject/Parshin/PrymKernelComparison/ProjectionNorm.lean": "874c634ba041d6191ae9003b309b850b27489677a9ea09e5ca5566d940913a13",
+    "RequestProject/Parshin/PrymKernelComparison/QuotientMetric.lean": "e2ece82dcb70a2ba02c279828c4a97db5e2271ab946263425c606344d349ba83",
+    "RequestProject/Parshin/PrymKernelComparison/Scalar.lean": "02f9244b95124489f3ed374fdcee2e3ca146896551634f1c71256b1652924926",
+    "RequestProject/Parshin/PrymKernelComparison/SmithLength.lean": "ff0cfa51e15199e779bcd26276f85dff339956504b6862db245616c15fc89241",
+    "RequestProject/Parshin/PrymKernelComparison.lean": "78790134f2233c6bd799a27992682a1685cf4bd8f1afd16dac474475d5040016",
+    "docs/Parshin/PRYM_KERNEL_COMPARISON.md": "ef4e135363cb0edac89dc0bb2f11fc4d83c8d0c5c29d032324be80ad130c3d3c"
+  },
+  "scope": "Actual module exact sequences, DVR determinant-length and Hermitian linear algebra are proved. Geometric degree identifications, RR and spectral asymptotics remain explicit conditional inputs; see report."
+}
