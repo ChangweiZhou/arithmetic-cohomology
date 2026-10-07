@@ -1,0 +1,591 @@
+% !TeX program = pdflatex
+% Standalone manuscript with embedded references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Hodge quotient metric of a Prym packet at one node},pdfauthor={Arithmetic cohomology project},pdfsubject={A geometric one-node metric comparison, with full source metrics and mixed-column redundancy}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A one-node Prym--Hodge quotient metric}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\CC}{\mathbb C}\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prym}{\operatorname{Prym}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\Res}{\operatorname{Res}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{The Hodge quotient metric of a Prym packet at one node}\\[5pt]
+\large From a stable unit minor to an actual archimedean asymptotic}
+\author{Arithmetic cohomology project --- focused research calculation}
+\date{7 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study one complex hyperelliptic genus-three degeneration with a single
+nonseparating node. The stable multiplication packet is already known to be
+surjective; we now equip its sources with their actual, explicitly normalized
+anti-invariant Hodge metrics and the induced symmetric-square metrics.
+For the full 63-Prym packet, and already for the previous fixed four-Prym
+packet at this collision, the induced determinant quotient norm in a stable
+bicanonical frame is asymptotic to a positive constant times
+$\log|t|^{-1}$. Its logarithm is therefore $\log\log|t|^{-1}+O(1)$.
+The original defective pair instead has norm comparable to $|t|^{-1}$;
+the integral repair pair alone has norm comparable to
+$(\log|t|^{-1})^{3/2}$. Mixed-column redundancy reduces the latter exponent
+from $3/2$ to $1$ without changing any source metric.
+
+The proof identifies five bounded-cost directions and one node coefficient
+which requires a squared residue differential. It derives the relevant
+metric weights from plumbing and proves a positive block limit for the
+rescaled quotient cometric. A residue calculation gives the leading node
+coefficient; the complementary coefficient remains genuine component Hodge
+data. This is a local metric theorem with named standard analytic inputs,
+not a global height or BMY inequality, and not a new Lean certification.
+\end{abstract}
+
+\paragraph{Repository boundary.}
+The published branch \nolinkurl{codex/parshin-ramification} was checked at
+\nolinkurl{69bea922eb61b9ff1a60944a67ecba4a369f00ea}. It publishes the independent
+frame/metric development and the confirmed isolated-triple modules. The
+independent entry has a targeted build and 119 matching dependency receipts;
+the confirmed triple entry has 215 matching receipts. The independent report
+records its optional full-repository build as interrupted, not passed.
+We inspected the records, not a rerun of Lake. This iteration adds a
+\emph{geometric one-node metric realization} to the general algebraic framework
+of \cite{Repo}; it does not revisit the continuing all-triple census.
+
+\section{The precise question and theorem}
+
+Let $a_1,a_4,\ldots,a_8$ be six nonzero, mutually distinct complex numbers.
+Set $a_2=t$, $a_3=0$, and
+\begin{equation}\label{eq:family}
+ C_t:\quad y^2=x(x-t)g(x),\qquad
+ g(x)=\prod_{i\in\{1,4,5,6,7,8\}}(x-a_i).
+\end{equation}
+Take $0<|t|<\varepsilon$ so that all eight branch points are distinct.
+The central stable curve has one ordinary node at $(0,0)$, and its
+normalization is $v^2=g(x)$, of genus two. Put
+\[
+ L=L(t)=\log |t|^{-1},\qquad
+ \Omega_t=\frac{(\mathrm dx)^2}{y^2}.
+\]
+We use the stable bicanonical frame
+\begin{equation}\label{eq:target}
+ \boldsymbol e_t=(\Omega_t,x\Omega_t,x^2\Omega_t,x^3\Omega_t,
+ x^4\Omega_t,y\Omega_t),\qquad
+ e_t=\bigwedge\boldsymbol e_t.
+\end{equation}
+This is the double-cover adjunction frame used in the preceding stable
+one-node calculation. The local smoothing parameter is a unit times $t^2$,
+not $t$.
+
+Nonzero two-torsion classes are labelled by two-element subsets $S$ of the
+eight branch labels and four-element subsets modulo complementation.
+Let $\mathcal P_{\rm all}$ be the resulting 63-element set. The particular
+subpackets are
+\begin{align*}
+ I_1&=\{1,2\},& J_1&=\{1,3,4,5\},\\
+ I_2&=\{3,6\},& J_2&=\{2,3,4,5\},\\
+ \mathcal P_{\rm old}&=\{I_1,J_1\},&
+ \mathcal P_{\rm rep}&=\{I_2,J_2\},\\
+ \mathcal P_4&=\{I_1,J_1,I_2,J_2\}.&&
+\end{align*}
+For a packet $\mathcal P$, let $\|e_t\|_{q,\mathcal P}$ denote the determinant
+quotient norm defined in Section~\ref{sec:metric}. These are actual geometric
+norms on the same target line, induced by the indicated packets and fixed
+Hodge normalizations.
+
+\begin{theorem}[One-node quotient-metric asymptotics]\label{thm:main}
+There are positive constants $c_{\rm old},c_{\rm rep},c_4,c_{\rm all}$,
+depending continuously on the six separated outer branch points, such that
+\begin{align}
+ |t|\,\|e_t\|_{q,\mathcal P_{\rm old}}&\longrightarrow c_{\rm old},\label{eq:old}\\
+ L^{-3/2}\|e_t\|_{q,\mathcal P_{\rm rep}}&\longrightarrow c_{\rm rep},\label{eq:rep}\\
+ L^{-1}\|e_t\|_{q,\mathcal P_4}&\longrightarrow c_4,\label{eq:four}\\
+ L^{-1}\|e_t\|_{q,\mathcal P_{\rm all}}&\longrightarrow c_{\rm all}.
+ \label{eq:all}
+\end{align}
+The convergence is locally uniform along the separated boundary stratum;
+in particular the positive upper and lower comparison constants can be
+chosen uniformly on a fixed compact subset of its branch-configuration
+chart. Thus
+\[
+ \boxed{\log\|e_t\|_{q,\mathcal P_{\rm all}}
+       =\log\log|t|^{-1}+O(1).}
+\]
+There is no $\log|t|^{-1}$ term for the full or four-Prym packet in this
+stable determinant frame. The corrected positive norm
+$\|e_t\|_{q,\mathcal P_{\rm all}}/L$ extends continuously to this boundary.
+\end{theorem}
+
+\begin{scope}
+The theorem concerns one hyperelliptic nonseparating degeneration. It does
+not extend the result to arbitrary stable curves or to a second simultaneous
+node. A bounded reference metric in \eqref{eq:target} is only a device for
+expressing this quotient metric; it is not asserted to be the Arakelov or
+Quillen metric. No arithmetic-degree comparison or BMY coefficient follows.
+\end{scope}
+
+\section{The actual source metric and multiplication map}\label{sec:metric}
+
+Write $f_S(x)=\prod_{i\in S}(x-a_i)$ and $T=S^c$. The unramified connected
+double cover $\widetilde C_{S,t}\to C_t$ has equations
+\[
+ z_S^2=f_S(x),\qquad z_T^2=f_T(x),\qquad y=z_Sz_T.
+\]
+Its anti-invariant Hodge space $V_{S,t}$ has dimension two. We fix the
+cover-normalized metric
+\begin{equation}\label{eq:covermetric}
+ h_S(\alpha,\beta)=\frac{i}{4}\int_{\widetilde C_{S,t}}
+               \alpha\wedge\overline\beta.
+\end{equation}
+Thus this is one half of the usual $i/2$ Hodge inner product on the covering
+curve. This convention is fixed throughout; no change to a different Prym
+polarization normalization is made silently.
+
+For a form pulled back from a factor curve $D_S:z_S^2=f_S$, the map
+$\widetilde C_{S,t}\to D_S$ has degree two, so \eqref{eq:covermetric} equals
+the usual $i/2$ Hodge metric on $D_S$. Forms from the two factor curves are
+orthogonal: an independent sign involution changes the sign of one form
+and preserves the other. Hence the familiar factor description of
+hyperelliptic Pryms \cite[Section 4]{LNR} gives an \emph{isometry for this
+specified normalization}, not just an algebraic isogeny comparison.
+
+The actual bases and multiplication columns are
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.12\textwidth}p{.34\textwidth}Y@{}}
+\toprule
+Type & Hodge basis & Products in the frame \eqref{eq:target}\\
+\midrule
+$|S|=2$ & $u=\mathrm dx/z_T$, $v=x\mathrm dx/z_T$
+ & $u^2=f_S\Omega_t$, $uv=xf_S\Omega_t$, $v^2=x^2f_S\Omega_t$\\
+$|S|=4$ & $u=\mathrm dx/z_T$, $v=\mathrm dx/z_S$
+ & $u^2=f_S\Omega_t$, $uv=y\Omega_t$, $v^2=f_T\Omega_t$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Multiplication is descent of the invariant product of anti-invariant
+one-forms; the equalities therefore refer to the real map, not arbitrary
+polynomial generators.
+
+On $\Sym^2 V$ we use the tensor-quotient metric, identifying $uv$ with
+$(u\otimes v+v\otimes u)/2$. The packet source is the \emph{orthogonal}
+direct sum of these symmetric squares. It is not compressed and then
+assigned a new Euclidean metric.
+
+We write coordinate Gram matrices so that the squared norm of a coefficient
+column $c$ is $c^*Hc$; for the linear-in-first-variable integral
+\eqref{eq:covermetric}, this means $H_{ij}=h_S(e_j,e_i)$.
+If a Hodge Gram matrix in $(u,v)$ is
+$H=\left(\begin{smallmatrix}a&b\\\bar b&d\end{smallmatrix}\right)$, the
+symmetric-square Gram matrix in $(u^2,uv,v^2)$ is
+\begin{equation}\label{eq:symmetricmetric}
+ G(H)=
+ \begin{pmatrix}
+ a^2&ab&b^2\\
+ a\bar b&(ad+|b|^2)/2&bd\\
+ \bar b^2&\bar b d&d^2
+ \end{pmatrix},\qquad
+ \det G(H)=\frac{(\det H)^3}{2}.
+\end{equation}
+In particular $(u^2,uv,v^2)$ is not orthonormal when $(u,v)$ is orthonormal;
+the mixed product has squared norm $1/2$.
+
+Let $A_{\mathcal P}(t)$ be the complete multiplication matrix for a packet,
+let $G_{\mathcal P}(t)$ be its source Gram matrix, and put
+\begin{equation}\label{eq:Q}
+ Q_{\mathcal P}=A_{\mathcal P}G_{\mathcal P}^{-1}A_{\mathcal P}^*.
+\end{equation}
+On the smooth fibers considered here $A_{\mathcal P}$ is surjective. The
+minimum-lift construction gives quotient Gram matrix $Q_{\mathcal P}^{-1}$,
+so
+\begin{equation}\label{eq:normdet}
+ \|e_t\|_{q,\mathcal P}=(\det Q_{\mathcal P})^{-1/2}.
+\end{equation}
+Equations \eqref{eq:symmetricmetric}--\eqref{eq:normdet} retain precisely the
+metric information emphasized by the independent formalization \cite{Repo}.
+
+\section{Geometric Hodge weights at the node}\label{sec:weights}
+
+For a factor containing both colliding roots write
+\[
+ D_t:\quad z^2=x(x-t)h(x),\qquad h(0)\ne0.
+\]
+Its normalization at zero is $v^2=h(x)$. The stable form
+$\rho_t=\mathrm dx/z$ has limiting residues
+$\pm h(0)^{-1/2}$ at the two points over $x=0$.
+
+\begin{lemma}[One-node Hodge Gram estimate]\label{lem:plumbing}
+If the factor has genus two, $\beta_t=x\rho_t$ is residue-free and
+\begin{equation}\label{eq:hodgelimit}
+ H_t=
+ \begin{pmatrix}
+ \kappa L+O(1)&O(1)\\ O(1)&h_0+o(1)
+ \end{pmatrix},\qquad
+ \kappa=\frac{4\pi}{|h(0)|},\quad h_0>0,
+\end{equation}
+in the basis $(\rho_t,\beta_t)$. For a nodal elliptic factor, the same first
+entry holds; its companion in the Prym comes from a smooth elliptic factor,
+and the cross entry is zero. A Prym with two smooth factor Hodge spaces has
+a positive definite limiting Gram matrix. These estimates are locally
+uniform as the separated branch data vary.
+\end{lemma}
+\begin{proof}
+The needed analytic input is the stable-differential/plumbing expansion,
+including bounded cross periods and convergence on the normalization:
+\cite[Theorem 1.1, Corollary 1.3, Section 5.1.2]{HN}. Equivalently, the
+logarithmic part of the period matrix and its component block are given by
+\cite[Proposition 11.2]{dJ}, together with the Hodge identity in its equation
+(3.8). We use these standard analytic results, not an inferred geometric
+meaning for an arbitrary weighted matrix.
+
+The normalization constant can be checked directly. On a collar with
+plumbing parameter $q$, the residue term $R\,\mathrm dz/z$ contributes
+\[
+ \frac{i}{2}\int R\frac{\mathrm dz}{z}\wedge
+       \overline{R\frac{\mathrm dz}{z}}
+  =2\pi|R|^2\log|q|^{-1}+O(1).
+\]
+Dividing the double-cover equation by a local square root of $h$ gives
+$q=-t^2/4$ up to a holomorphic unit. Thus
+$\log|q|^{-1}=2L+O(1)$ and the coefficient is
+$4\pi|R|^2=4\pi/|h(0)|$. Residue-free forms have finite positive limiting
+norms on the normalization; their cross terms with $\rho_t$ are bounded by
+the same plumbing expansion. Smooth factors have the usual continuous
+Hodge metrics. On a compact set of separated data the collars and component
+charts can be chosen from finitely many such neighborhoods, giving the
+asserted uniformity.
+\end{proof}
+
+Among the 28 two-point classes, precisely the $\binom62=15$ subsets
+containing neither colliding label give a nodal genus-two factor. Among
+the 35 four-partitions, precisely $\binom62=15$ put the two colliding labels
+in the same four-part, giving one nodal elliptic factor. All other Pryms
+have bounded Hodge metrics. Thus there are 30 toric-rank-one and 33
+toric-rank-zero Pryms in this one-node test.
+
+For a rank-one degenerating Hodge block order the basis as $(\rho,\beta)$.
+The squared Hodge weights of these forms are $(1,0)$ in powers of $L$;
+the symmetric-square weights are $(2,1,0)$. There are consequently
+\begin{equation}\label{eq:census}
+ 129\text{ columns of weight }0,\quad
+ 30\text{ of weight }1,\quad
+ 30\text{ of weight }2
+\end{equation}
+in the full 189-column packet. Here weight is a metric growth exponent,
+not a finite-place valuation or an assertion about arbitrary cluster cones.
+
+\begin{lemma}[Normalized symmetric-square cometric]\label{lem:symplumbing}
+For a degenerating block let
+$D_L=\diag(L^{-1},L^{-1/2},1)$. Then
+\[
+ D_LG(H_t)D_L\longrightarrow
+ \diag(\kappa^2,\kappa h_0/2,h_0^2)>0.
+\]
+Equivalently,
+\[
+ D_L^{-1}G(H_t)^{-1}D_L^{-1}
+ \longrightarrow\diag(\kappa^{-2},2/(\kappa h_0),h_0^{-2}).
+\]
+In particular the toric-square cometric is of order $L^{-2}$, not $L^{-1}$.
+\end{lemma}
+\begin{proof}
+Insert \eqref{eq:hodgelimit} into \eqref{eq:symmetricmetric}. All normalized
+off-diagonal entries tend to zero, including those arising from the
+bounded, generally nonzero Hodge cross entry. The limit is positive
+definite, so inversion is continuous. No source basis is presumed
+orthonormal.
+\end{proof}
+
+\section{Which directions are expensive?}\label{sec:rank}
+
+At $t=0$ define the node coefficient functional in the stable frame by
+\[
+ \ell\bigl((p(x)+cy)\Omega_0\bigr)=p(0).
+\]
+Its kernel is
+\begin{equation}\label{eq:W}
+ W=\langle x,x^2,x^3,x^4,y\rangle\Omega_0,
+ \qquad \dim W=5.
+\end{equation}
+On the normalization, $\ell/g(0)$ is the common double-pole coefficient
+in the local quadratic-differential frame $(\mathrm dx/x)^2$. The odd
+hyperelliptic conormal direction $y\Omega_0$ lies in $W$.
+
+\begin{lemma}[Residue filtration of the actual products]\label{lem:filtration}
+The limiting images of the columns of weights at most $0,1,2$ have ranks
+$5,5,6$, respectively. All weight-one columns have zero node coefficient;
+only weight-two columns have a nonzero limiting node coefficient. The
+weight-zero columns of the original packet $\mathcal P_{\rm old}$ already
+span $W$. For $t\ne0$ the node coefficients of weight-zero columns are
+$O(t)$, while those of weight-one columns are identically zero in the
+chosen factor bases.
+\end{lemma}
+\begin{proof}
+The original pair has smooth factor curves at this collision. At $t=0$
+its three two-point columns are $x(x-a_1)\{1,x,x^2\}$.
+Its four-partition columns are
+\[
+ x(x-a_1)(x-a_4)(x-a_5),\quad y,\quad
+ x(x-a_6)(x-a_7)(x-a_8).
+\]
+The first of these quartics is already in the quadratic-column span; the
+last does not vanish at $x=a_1$ after dividing by $x$. Thus the even
+columns span $x\CC[x]_{\le3}$, of dimension four, and $y$ adds a fifth.
+All smooth-Prym products have zero constant coefficient at zero in the
+limit, so this is exactly the weight-zero limiting image.
+
+For a nodal genus-two factor, the mixed product of $\rho$ and $x\rho$ has
+an $x$ factor and its bounded square an $x^2$ factor. For a nodal elliptic
+factor the mixed product is $y\Omega$, again with zero node coefficient.
+The squared residue differential is $f_{\rm other}\Omega$ with
+$f_{\rm other}(0)\ne0$. It supplies the sixth direction. Finally the
+explicit polynomial columns show the $O(t)$ assertion; a column from a
+smooth factor which does not vanish at $x=0$ identically contains the
+other colliding root $t$, hence has constant term divisible by $t$.
+\end{proof}
+
+There is an explicit mixed minor already in three of the existing four
+Pryms. Put
+\[
+ q=(x-a_1)(x-t),\qquad R(x)=\prod_{j=6}^8(x-a_j),
+ \qquad G_1=(x-t)R,\quad G_2=(x-a_1)R.
+\]
+The columns
+\begin{equation}\label{eq:mixedcols}
+ q\Omega,\ xq\Omega,\ x^2q\Omega,\ G_1\Omega,\ G_2\Omega,\ y\Omega
+\end{equation}
+belong to $I_1,J_1,J_2$ and have total metric weight two: only $G_2$ is a
+toric square. Monic division by $q$ and evaluation at $a_1,t$ gives
+\begin{equation}\label{eq:mixeddet}
+ \det(q,xq,x^2q,G_1,G_2,y)
+   =(a_1-t)R(t)R(a_1).
+\end{equation}
+The right side is a unit at $t=0$. Thus the five bounded directions and the
+one weight-two direction are simultaneously independent. This is not an
+assumption that a convenient weighted minor must exist.
+
+\section{A positive rescaled limit proves the metric theorem}\label{sec:limit}
+
+For either $\mathcal P_4$ or $\mathcal P_{\rm all}$, let $w_j$ be the metric
+weights and put
+\[
+ D=\diag(L^{-w_j/2}),\qquad
+ \widetilde G=D G_{\mathcal P}D,\qquad N=\diag(L,1,1,1,1,1).
+\]
+By Lemma~\ref{lem:symplumbing}, $\widetilde G$ tends to a positive definite
+matrix $\widetilde G_0$. Smooth blocks retain their full Hodge metrics;
+only the nodal blocks become diagonal in this normalization.
+
+The multiplication matrix has a limit $A_0$. Lemma~\ref{lem:filtration}
+shows that $N A_{\mathcal P}D$ tends to a matrix $Z$ with the following
+structure: weight-zero columns lie in $W$; weight-one columns vanish;
+weight-two columns lie only in the node-coordinate row. In the first case
+$L\,O(t)\to0$, so a hidden small node coefficient cannot survive rescaling.
+There is no connection between this limit argument and the false general
+inference that branch-distance valuations determine arbitrary minors.
+
+It follows that
+\begin{equation}\label{eq:blocklimit}
+ N Q_{\mathcal P}N
+ =(N A_{\mathcal P}D)\widetilde G^{-1}(N A_{\mathcal P}D)^*
+ \longrightarrow Z\widetilde G_0^{-1}Z^*
+ =\begin{pmatrix}\alpha_{\mathcal P}&0\\0&B_{\mathcal P}\end{pmatrix}.
+\end{equation}
+There is no cross block in the limit: in every nodal normalized source
+metric, the bounded square and the toric square are orthogonal in the
+limit. The $W$-matrix $B_{\mathcal P}$ is positive definite by the
+five-direction spanning in Lemma~\ref{lem:filtration}. The node scalar is
+positive by \eqref{eq:mixeddet}, or directly from any toric square.
+
+\begin{proposition}[Leading residue coefficient]\label{prop:alpha}
+In the target frame \eqref{eq:target} and the metric normalization
+\eqref{eq:covermetric},
+\[
+ \alpha_{\mathcal P_4}=\frac{|g(0)|^2}{16\pi^2},\qquad
+ \alpha_{\mathcal P_{\rm all}}=\frac{30|g(0)|^2}{16\pi^2}.
+\]
+Consequently
+\begin{equation}\label{eq:leading}
+ L^2\det Q_{\mathcal P}
+ \longrightarrow\alpha_{\mathcal P}\det B_{\mathcal P}>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a nodal factor $f_{\rm tor}=x(x-t)h$, its squared residue form maps to
+$f_{\rm other}\Omega$. Its contribution to the node limit is
+\[
+ \frac{|f_{\rm other}(0)|^2}{\kappa^2}
+ =\frac{|h(0)f_{\rm other}(0)|^2}{16\pi^2}
+ =\frac{|g(0)|^2}{16\pi^2}.
+\]
+There is one such factor in $\mathcal P_4$ and thirty in the full packet.
+The source is an orthogonal direct sum, so their nonnegative contributions
+add. Taking determinants in \eqref{eq:blocklimit} and using $\det N=L$
+proves \eqref{eq:leading}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Equations \eqref{eq:normdet} and \eqref{eq:leading} give
+\[
+ \frac{\|e_t\|_{q,\mathcal P}}{L}
+ \longrightarrow
+ \bigl(\alpha_{\mathcal P}\det B_{\mathcal P}\bigr)^{-1/2}
+\]
+for $\mathcal P_4$ and $\mathcal P_{\rm all}$.
+
+For the original pair the two source Hodge matrices have positive limits
+and its square multiplication determinant is $t$ times a holomorphic unit.
+Thus $\det Q_{\rm old}$ is $|t|^2$ times a positive function with positive
+limit. For the repair pair its multiplication determinant has a nonzero
+limit, while precisely one rank-two Hodge block has determinant comparable
+to $L$. By \eqref{eq:symmetricmetric}, the determinant of that block's
+symmetric-square metric is comparable to $L^3$. Hence
+$\det Q_{\rm rep}$ is $L^{-3}$ times a function with positive limit.
+These give \eqref{eq:old} and \eqref{eq:rep}.
+
+All limiting source-component norms, multiplication coefficients and
+residue coefficients vary continuously on the separated boundary stratum.
+The spanning certificate never vanishes there. The locally uniform
+plumbing bounds in Lemma~\ref{lem:plumbing} and compactness on a fixed
+compact subchart complete the uniform assertions.
+\end{proof}
+
+\begin{remark}[The constant is not graph data alone]
+The factor $\alpha_{\mathcal P}$ is explicit residue data. The factor
+$\det B_{\mathcal P}$ contains the limiting Hodge metrics on smooth factor
+curves and normalization components. It is \emph{not} determined by the
+source graph's single edge or by its vertex genus. The theorem gives an
+exact singular exponent and a continuous positive component-dependent
+coefficient, not a graph-only formula for the full metric.
+\end{remark}
+
+\section{Meaning, invariance and the boundary of the result}
+
+In a stable determinant frame, the comparisons are
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}p{.28\textwidth}Y@{}}
+\toprule
+Source packet & Algebra at the central trait & Logarithm of quotient determinant norm\\
+\midrule
+Original pair & Cyclic defect $R/(t)$ & $L+O(1)$\\
+Repair pair & Integral isomorphism & $\tfrac32\log L+O(1)$\\
+Their four-Prym union & Surjective; no new Prym & $\log L+O(1)$\\
+Full 63-Prym packet & Surjective & $\log L+O(1)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The finite statements in this table are the preceding one-node results,
+with odd-residue-characteristic geometric interpretation \cite{RepoBoundary}.
+The new column is the actual archimedean calculation. It shows both that
+integral surjectivity does not imply bounded quotient metric and that
+mixing columns can improve a metric exponent even after a unit minor exists.
+
+The quotient-norm monotonicity is used with the old source embedded
+isometrically into the larger orthogonal sum. We never replace the source
+metric after adding or compressing generators. In a general target
+reference metric $H$, the squared exterior-map norm is
+$\det H\det(A G^{-1}A^*)$. If $H$ is continuous and positive in the stable
+frame, this changes the constant, not the singular exponent. The coordinate
+covariance with the source cometric and target metric is exactly the one
+certified in \cite{Repo}; it is not bare invariance of $\det(AA^*)$ under
+arbitrary basis change.
+
+The calculation gives a particularly explicit interpretation of the
+remaining cost. A bounded Hodge packet fills the five-dimensional kernel
+of the node double-pole coefficient. Filling the remaining coefficient
+requires a square of a residue differential. Its squared source norm is
+of order $L^2$, so its contribution to the target cometric is of order
+$L^{-2}$. A fixed repair pair uses an additional weight-one mixed product
+unnecessarily for spanning; the larger packet avoids that cost. This is
+why the determinant exponent falls from three to two.
+
+No global height saving has been derived. In particular a favorable
+$\log\log$ term can cancel against another Arakelov term in a complete
+comparison; it is not claimed as a free contribution toward BMY. A
+nonhyperelliptic stable boundary, separating-node metric, two independent
+plumbing parameters, global descent, residue characteristic two, and the
+arithmetic degree of the quotient determinant line remain outside this
+one-node theorem.
+
+\section{Verification and next formalization target}
+
+The companion \nolinkurl{verify_prym_one_node_metric.py} checks the actual
+polynomial products, the original and mixed determinant formulas, the
+complex Hermitian symmetric-square metric, its non-diagonal normalized
+inverse limit, the 30/33 Prym census, the 129/30/30 column grading, and the
+positive leading-weight model determinants. There are 35 exact check groups,
+with 84 additional exact filtration-rank regressions over all 28 collision
+placements and 30 factor-residue identities.
+
+The weighted Gram tests deliberately use an explicitly named algebraic
+\emph{leading-weight model}. They are not numerical evaluations of Hodge
+periods. The analytic and geometric content of Lemma~\ref{lem:plumbing}
+is supplied by its proof using the cited standard results, not by the
+computational checks. This manuscript has not been independently reviewed
+or Lean-certified, and makes no priority claim.
+
+A narrowly scoped formalization can now prove the following chain without
+assuming its final metric exponent: construct the symmetric-square Gram
+matrix and normalized cometric limit; prove the $5,5,6$ product filtration
+and the explicit weight-two mixed minor; derive the positive block limit
+\eqref{eq:blocklimit}; take its determinant and logarithm. The geometric
+realization inputs should be the displayed cover forms, the chosen Hodge
+integrals, and the one-node plumbing Gram estimate, \emph{not} a supplied
+asymptotic for the quotient determinant itself.
+
+The next research step after this calculation is a separating-node metric
+test in the already studied isolated-triple family, with the same metric
+conventions. It should retain both the finite stable-frame scaling and
+the actual Hodge growth; neither is an optional correction to the other.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Independent attack on the stable
+Pl\"ucker gaps}, \nolinkurl{docs/Parshin/PRYM_INDEPENDENT.md},
+\nolinkurl{prym-independent-validation.json}, and the confirmed triple
+report, commit \nolinkurl{69bea922eb61b9ff1a60944a67ecba4a369f00ea}.
+Checked for this iteration; targeted build and audit records are distinguished
+from an interrupted optional full build.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{RepoBoundary}
+Arithmetic cohomology repository, \emph{One-node stable Prym-pair comparison},
+\nolinkurl{docs/Parshin/PRYM_PAIR_BOUNDARY.md}, and
+\emph{Mixed-column Prym packets}, \nolinkurl{docs/Parshin/PRYM_MIXED_PACKET.md}.
+Previous local integral comparisons with explicit geometric realization inputs.
+\bibitem{LNR}
+M. Lahoz, J. C. Naranjo and A. Rojas,
+\emph{Geometry of Prym semicanonical pencils and an application to cubic threefolds},
+Mathematische Nachrichten \textbf{296} (2023), 2918--2941.
+Section 4 recalls the genus-three hyperelliptic factor description.
+\url{https://arxiv.org/abs/2106.08683}.
+\bibitem{HN}
+X. Hu and C. Norton, \emph{General variational formulas for Abelian differentials},
+International Mathematics Research Notices \textbf{2020}, no. 12, 3540--3581.
+Theorem 1.1, Corollary 1.3, and Section 5.1.2 supply stable-differential and
+period expansions at a nonseparating node.
+\url{https://arxiv.org/abs/1706.05366}.
+\bibitem{dJ}
+R. de Jong, \emph{Faltings delta-invariant and semistable degeneration},
+Preprint arXiv:1511.06567 (published in Journal of Differential Geometry).
+Equation (3.8) and Proposition 11.2 give the Hodge/period interpretation
+and the logarithmic period block with its component limit.
+\url{https://arxiv.org/abs/1511.06567}.
+\end{thebibliography}
+\end{document}

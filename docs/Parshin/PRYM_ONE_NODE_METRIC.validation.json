@@ -1,0 +1,55 @@
+{
+  "scope": "Only the PrymOneNodeMetric package and archived attachments; conditional matrix-limit theorem, not geometric plumbing realization.",
+  "base_head_at_validation": "a43dae0d2feb98d8bb030f235db50c0e042ab385",
+  "declaration_counts": {
+    "theorems": 50,
+    "definitions": 14
+  },
+  "build": {
+    "command": "lake build RequestProject.Parshin.PrymOneNodeMetric",
+    "passed": true,
+    "jobs": 3559,
+    "new_package_warning_count": 0
+  },
+  "source_gate": {
+    "passed": true,
+    "findings": []
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 64,
+    "observed_count": 64,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "python_verifier": {
+    "passed": true,
+    "exact_check_groups": 35,
+    "supplementary_counts": {
+      "toric_residue_factor_identities": 30,
+      "collision_placement_filtration_rank_regressions": 84
+    },
+    "scope": "Exact polynomial, Hermitian-matrix, leading-weight-model, and finite-label checks only. No Hodge period evaluation, stable-model construction, plumbing theorem proof, or Lean build."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymOneNodeMetric.lean": "9f9a6c86ff3c919fbc8755176fda468a2d7451c0e6b01e0bf4797a4428e61c6a",
+    "RequestProject/Parshin/PrymOneNodeMetric/Audit.lean": "2f9af6d7697be724ab92a964a7425fc01aa978c57d9d3c52dda0ea53bb5762b4",
+    "RequestProject/Parshin/PrymOneNodeMetric/Census.lean": "ba91d38654f7f45ba19ea253f3d186b7af673035a79d30c37c2a43e51177e5a5",
+    "RequestProject/Parshin/PrymOneNodeMetric/LeadingMinor.lean": "a280bbfa95d60a5924d1c494d87ebb4e70f6c321a85c711dd7966943d826a2f6",
+    "RequestProject/Parshin/PrymOneNodeMetric/Limits.lean": "8281da75f6f0793eea65eea3cb08e9b5fb166c37f13fcc10b806cc1da2912012",
+    "RequestProject/Parshin/PrymOneNodeMetric/Products.lean": "cc46ae06154b0fc7f95be674e69fb4b74c822952deda4dd7df099682e4257dfd",
+    "RequestProject/Parshin/PrymOneNodeMetric/Results.lean": "e98914fdc5ce878d68a6157e821b079739280f1fe75ac0ab8a777b5a6f432126",
+    "RequestProject/Parshin/PrymOneNodeMetric/SymmetricSquare.lean": "9bce29e16557c7fd111e189d254f4538bc9b244527abc74ba48ba565769f6ddd",
+    "RequestProject/Parshin/PrymOneNodeMetric/TensorMetric.lean": "81bbf78a0936b5c153bad39c5eda689b01f39539d2353139440fb3fb5992601c",
+    "docs/Parshin/sources/prym-one-node-metric/prym_one_node_metric_iteration.tex": "7dc3f2f7deb843bc4db2f21c38f4d2c73904563125ace0db3a6bb8037c7b7142",
+    "docs/Parshin/sources/prym-one-node-metric/prym_one_node_metric_verification.txt": "c178f23a98ba636d9a292960d411ab2d023f932602d87a7d8b01d3cdae58c1c8",
+    "docs/Parshin/sources/prym-one-node-metric/verify_prym_one_node_metric.py": "9b19b088e1437e8eb23d620f8ecb696f2c8c3bee69b128354108624e57e92a2e",
+    "docs/Parshin/PRYM_ONE_NODE_METRIC.md": "51456904e7268e3bbc56d82aa5adf087953d0ad0454fa36c0ca7a8b58e111cda",
+    "docs/Parshin/PRYM_ONE_NODE_METRIC.axioms.log": "2cd374c933206aedbdee83c7ee5145dfa34c5d72e774e45557b9961d91ccfda0"
+  },
+  "passed": true
+}
