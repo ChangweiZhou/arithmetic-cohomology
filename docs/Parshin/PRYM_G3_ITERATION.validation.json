@@ -1,0 +1,63 @@
+{
+  "lean_version": "4.28.0",
+  "baseline_commit": "9a8bdb97dd0c1c7e5b3b43f94b1ceda65823d268",
+  "proof_modules": 10,
+  "declarations": {
+    "theorem": 60,
+    "def": 30,
+    "abbrev": 7,
+    "structure": 1
+  },
+  "build": {
+    "passed": true,
+    "jobs": 3365,
+    "targets": [
+      "RequestProject.Parshin.PrymG3Iteration",
+      "RequestProject.Parshin.PrymG3Iteration.Audit"
+    ],
+    "new_package_warnings": 2
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 98,
+    "observed_count": 98,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 12,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 936,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymG3Iteration/Audit.lean": "06f736ffbf068d798a1cbca60e36d65fb1e5d59ff6dad5c925ed51b6a98b61eb",
+    "RequestProject/Parshin/PrymG3Iteration/AverageLedger.lean": "aae7f9804c64b35db7bca99773d8f701f2cf027c11d57fdca24af9a6645e6412",
+    "RequestProject/Parshin/PrymG3Iteration/ExtensionClasses.lean": "335e98f27d932bfe6a32805fbad57b7b93f38383b4dc634b11024263cc72b773",
+    "RequestProject/Parshin/PrymG3Iteration/ExteriorProjective.lean": "f830adde7fa09ff65a8e334aee5916e029bb9076253983f1ea47749e5eacc7a5",
+    "RequestProject/Parshin/PrymG3Iteration/GhostRepresentation.lean": "0ea18c4ba918b0bcf099c7e4956cf04a96c98bd3f06caa3e2b558ed558ac0523",
+    "RequestProject/Parshin/PrymG3Iteration/HermitianIdeal.lean": "24b49e95a2ad6383a4a877c3c9dc71e3c7ee3100c51c6418cbcf476cfc22cab5",
+    "RequestProject/Parshin/PrymG3Iteration/Projectivity.lean": "f5782ae0400bebd93302df96b6fb3ece4eea483e900dc83d88013eccf58e6087",
+    "RequestProject/Parshin/PrymG3Iteration/QuadraticChart.lean": "6674081b96d2c1783f28ecdd217246c4b89e436f5462c0d0d1bb37a5794ea043",
+    "RequestProject/Parshin/PrymG3Iteration/RootOrbits.lean": "115a7feb3f9677ceee0cdea8d8f08c1d6ed82554b4e60b380634455ed3af638e",
+    "RequestProject/Parshin/PrymG3Iteration/SymmetricGram.lean": "5019ab4d86a0700aa279bbe65fb8f130bac080b6e662ea502eb145cf7a76a667",
+    "RequestProject/Parshin/PrymG3Iteration/Transvection.lean": "29a9c719a07ade7a3583e30d472f9d0059eb86428a8963f460edc84a0a670971",
+    "RequestProject/Parshin/PrymG3Iteration.lean": "f2d85a3017d20554cf9cb1dfc9c283f044d7f359ac953b68a9a8ffbb3bd03d68",
+    "docs/Parshin/PRYM_G3_ITERATION.md": "f9abf9c67710f325d06ad0f93d32895575070fcd948b3585a3cdc58808ab8c95"
+  },
+  "input_sources": {
+    "/Users/pencilbard/Downloads/g3_parshin_iteration_2026-10-07.md": "2378452ce8155fe7d531133b61fb40bcb0aa0e46e78cde198480092fe0ad78ae",
+    "/Users/pencilbard/.codex/attachments/02dad9a2-200f-4349-a0ea-c94e8042f264/Pasted text.txt": "25b3c3215134f137e8f8c5283d897b44efa2035c7c8a7dfc9fd1440207307a73"
+  },
+  "scope": "Actual Dedekind projectivity and exterior projectivity, explicit transvection/ghost representation, actual character-framed quadratic invariant lattice, concrete minimum-energy symmetric quotient, actual fractional-ideal arithmetic degree. Geometric source/frame production and the complete canonical metric-compatible projective determinant bridge remain unfinished. RR and extension/metric identifications are explicit hypotheses."
+}

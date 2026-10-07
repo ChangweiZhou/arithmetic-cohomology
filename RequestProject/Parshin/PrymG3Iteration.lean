@@ -1,0 +1,10 @@
+import RequestProject.Parshin.PrymG3Iteration.AverageLedger
+import RequestProject.Parshin.PrymG3Iteration.ExtensionClasses
+import RequestProject.Parshin.PrymG3Iteration.ExteriorProjective
+import RequestProject.Parshin.PrymG3Iteration.GhostRepresentation
+import RequestProject.Parshin.PrymG3Iteration.HermitianIdeal
+import RequestProject.Parshin.PrymG3Iteration.Projectivity
+import RequestProject.Parshin.PrymG3Iteration.QuadraticChart
+import RequestProject.Parshin.PrymG3Iteration.RootOrbits
+import RequestProject.Parshin.PrymG3Iteration.SymmetricGram
+import RequestProject.Parshin.PrymG3Iteration.Transvection
