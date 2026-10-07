@@ -1,0 +1,94 @@
+@ArithCoh.Archimedean.complexFibreScalarInChart_contDiffAt : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target →
+      ContDiffAt ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth f p) z
+'ArithCoh.Archimedean.complexFibreScalarInChart_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffAt : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target →
+      ContDiffAt ℝ (↑⊤)
+        (ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth f p)) z
+'ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffAt : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target →
+      ContDiffAt ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f p) z
+'ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffOn : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth f p))
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target
+'ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffOn : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f p)
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target
+'ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_smooth_overlap : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm.trans
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth q);
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ T.source →
+      ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth f p) z =
+        ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth f q) (↑T z) *
+          star (deriv (↑T) z)
+'ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_smooth_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarDbarForm_smooth_overlap : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm.trans
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth q);
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ T.source →
+      ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f p z =
+        (ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f q (↑T z)).comp (fderiv ℝ (↑T) z)
+'ArithCoh.Archimedean.complexFibreScalarDbarForm_smooth_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarDbarForm_add : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f g : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) g →
+      z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target →
+        ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth (f + g) p z =
+          ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f p z +
+            ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth g p z
+'ArithCoh.Archimedean.complexFibreScalarDbarForm_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreScalarDbarForm_const_smul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (a : ℂ)
+  (f : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) (↑⊤) f →
+    z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target →
+      ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth (a • f) p z =
+        a • ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth f p z
+'ArithCoh.Archimedean.complexFibreScalarDbarForm_const_smul' depends on axioms: [propext, Classical.choice, Quot.sound]

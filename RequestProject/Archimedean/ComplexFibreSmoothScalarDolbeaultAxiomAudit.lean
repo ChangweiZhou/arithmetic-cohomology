@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault
+
+-- Separate plain downstream audit candidate. Not run or accepted.
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_contDiffAt
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_contDiffAt
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffAt
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffAt
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffAt
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffAt
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffOn
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffOn
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffOn
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_contDiffOn
+#check @ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_smooth_overlap
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_smooth_overlap
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_smooth_overlap
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_smooth_overlap
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_add
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_add
+#check @ArithCoh.Archimedean.complexFibreScalarDbarForm_const_smul
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_const_smul
