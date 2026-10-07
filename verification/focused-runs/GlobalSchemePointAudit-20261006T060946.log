@@ -1,0 +1,49 @@
+@ArithCoh.Archimedean.GlobalSchemePoint : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → Type
+@ArithCoh.Archimedean.GlobalSchemePoint.ext : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  {p q : ArithCoh.Archimedean.GlobalSchemePoint f}, ↑p.point = ↑q.point → p = q
+@ArithCoh.Archimedean.GlobalSchemePoint.equivRawPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint f ≃
+      { p //
+        CategoryTheory.CategoryStruct.comp p f =
+          CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) }
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → ArithCoh.Archimedean.AffineSchemePoint f U → ArithCoh.Archimedean.GlobalSchemePoint f
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_point : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens)
+  (p : ArithCoh.Archimedean.AffineSchemePoint f U),
+  ↑(ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U p).point = CategoryTheory.CategoryStruct.comp (↑p) U.ι
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_injective : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens),
+  Function.Injective (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_mapOfLE : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U V : X.Opens} (e : V ≤ U)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f V),
+  ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e q) =
+    ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f V q
+@ArithCoh.Archimedean.AffineSchemePoint.mem_range_toGlobalPoint_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens)
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f),
+  p ∈ Set.range (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U) ↔ ↑p.point default ∈ U
+@ArithCoh.Archimedean.GlobalSchemePoint.exists_affinePoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f),
+  ∃ U q, ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑U) q = p
+'ArithCoh.Archimedean.GlobalSchemePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.equivRawPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_mapOfLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mem_range_toGlobalPoint_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.exists_affinePoint' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,66 @@
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:51:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_basicOpen : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i j : Fin (C.dimension + 1)),
+  (ArithCoh.Archimedean.complexFibre C σ).basicOpen (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j) =
+    ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i ⊓ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:149:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_basicOpen_res : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i j : Fin (C.dimension + 1))
+  {W : (ArithCoh.Archimedean.complexFibre C σ).Opens} (hi : W ≤ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i),
+  (ArithCoh.Archimedean.complexFibre C σ).basicOpen
+      ((ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction hi))
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)) =
+    W ⊓ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:151:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_self : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i i = 1
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:153:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_comp_of_le : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i j k : Fin (C.dimension + 1))
+  {W : (ArithCoh.Archimedean.complexFibre C σ).Opens} (hi : W ≤ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)
+  (hj : W ≤ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j),
+  (ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction hi))
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j) *
+      (ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction hj))
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ j k) =
+    (ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction hi))
+      (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i k)
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:155:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (p :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+      (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i i) =
+    1
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:157:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_ne_zero_iff : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i j : Fin (C.dimension + 1))
+  (p :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j) ≠
+      0 ↔
+    (↑p ≫ (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i).ι) default ∈
+      ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:159:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_comp_of_le : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i j k : Fin (C.dimension + 1))
+  {W : (ArithCoh.Archimedean.complexFibre C σ).Opens} (hi : W ≤ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)
+  (hj : W ≤ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j)
+  (q : ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ) W),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) hi q)
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j) *
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) hj q)
+        (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ j k) =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) hi q)
+      (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i k)
+/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean:161:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file

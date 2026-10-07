@@ -1,0 +1,388 @@
+@ArithCoh.Archimedean.AffineComplexPoint.tensorPair : {A : Type u_1} →
+  {B : Type u_2} →
+    [inst : CommRing A] →
+      [inst_1 : CommRing B] →
+        [inst_2 : Algebra ℂ A] →
+          [inst_3 : Algebra ℂ B] →
+            ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B →
+              ArithCoh.Archimedean.AffineComplexPoint (TensorProduct ℂ A B)
+@ArithCoh.Archimedean.AffineComplexPoint.tensorPair_apply_tmul : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B) (a : A) (b : B),
+  (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom (a ⊗ₜ[ℂ] b) = p.1.toAlgHom a * p.2.toAlgHom b
+@ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeLeft : ∀ {A : Type u_1} {B : Type u_2}
+  [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.comp Algebra.TensorProduct.includeLeft = p.1.toAlgHom
+@ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeRight : ∀ {A : Type u_1} {B : Type u_2}
+  [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.comp Algebra.TensorProduct.includeRight = p.2.toAlgHom
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_tensorPair : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B],
+  Continuous ArithCoh.Archimedean.AffineComplexPoint.tensorPair
+@ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint : {A : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℂ A] →
+      ArithCoh.Archimedean.AffineComplexPoint A → ↥(AlgebraicGeometry.Spec { carrier := A, commRing := inst })
+@ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_mem_basicOpen : ∀ {A : Type} [inst : CommRing A]
+  [inst_1 : Algebra ℂ A] (p : ArithCoh.Archimedean.AffineComplexPoint A) (a : A),
+  p.underlyingPoint ∈ ↑(PrimeSpectrum.basicOpen a) ↔ p.toAlgHom a ≠ 0
+@ArithCoh.Archimedean.AffineComplexPoint.preimage_underlyingPoint_basicOpen : ∀ {A : Type} [inst : CommRing A]
+  [inst_1 : Algebra ℂ A] (a : A),
+  ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint ⁻¹' ↑(PrimeSpectrum.basicOpen a) = {p | p.toAlgHom a ≠ 0}
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_underlyingPoint : ∀ {A : Type} [inst : CommRing A]
+  [inst_1 : Algebra ℂ A], Continuous ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint
+@ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.toRingHom))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeft.toRingHom)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.1.toAlgHom.toRingHom)
+@ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft_assoc : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B)
+  {Z : AlgebraicGeometry.Scheme} (h : AlgebraicGeometry.Spec { carrier := A, commRing := inst } ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.toRingHom))
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeft.toRingHom)) h) =
+    CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.1.toAlgHom.toRingHom)) h
+@ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.toRingHom))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.2.toAlgHom.toRingHom)
+@ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight_assoc : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B)
+  {Z : AlgebraicGeometry.Scheme} (h : AlgebraicGeometry.Spec { carrier := B, commRing := inst_1 } ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).toAlgHom.toRingHom))
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) h) =
+    CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.2.toAlgHom.toRingHom)) h
+@ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_fst : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeft.toRingHom))
+      (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).underlyingPoint =
+    p.1.underlyingPoint
+@ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_snd : ∀ {A B : Type} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B]
+  (p : ArithCoh.Archimedean.AffineComplexPoint A × ArithCoh.Archimedean.AffineComplexPoint B),
+  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom))
+      (ArithCoh.Archimedean.AffineComplexPoint.tensorPair p).underlyingPoint =
+    p.2.underlyingPoint
+@ArithCoh.Archimedean.AffineSchemePoint.eq_of_underlying_eq : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (p q : ArithCoh.Archimedean.AffineSchemePoint f U),
+      (CategoryTheory.CategoryStruct.comp (↑p) U.ι) default = (CategoryTheory.CategoryStruct.comp (↑q) U.ι) default →
+        p = q
+@ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint f → ↥X
+@ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint_injective : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  Function.Injective (ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint f)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f →
+      (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ CategoryTheory.Limits.pullback f f)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f p)
+      (CategoryTheory.Limits.pullback.fst f f) =
+    ↑p.1.point
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst_assoc : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f)
+  {Z : AlgebraicGeometry.Scheme} (h : X ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f p)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst f f) h) =
+    CategoryTheory.CategoryStruct.comp (↑p.1.point) h
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f p)
+      (CategoryTheory.Limits.pullback.snd f f) =
+    ↑p.2.point
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd_assoc : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f)
+  {Z : AlgebraicGeometry.Scheme} (h : X ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f p)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.snd f f) h) =
+    CategoryTheory.CategoryStruct.comp (↑p.2.point) h
+@ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f →
+      ↥(CategoryTheory.Limits.pullback f f)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_fst : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f),
+  (CategoryTheory.Limits.pullback.fst f f) (ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f p) =
+    ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint f p.1
+@ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_snd : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f),
+  (CategoryTheory.Limits.pullback.snd f f) (ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f p) =
+    ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint f p.2
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U V : ↑X.affineOpens) →
+      AlgebraicGeometry.Spec
+          { carrier := TensorProduct ℂ ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(X.presheaf.obj (Opposite.op ↑V)),
+            commRing := Algebra.TensorProduct.instCommRing } ⟶
+        CategoryTheory.Limits.pullback f f
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V)
+      (CategoryTheory.Limits.pullback.fst f f) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom))
+      (AlgebraicGeometry.IsAffineOpen.fromSpec ⋯)
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst_assoc : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens)
+  {Z : AlgebraicGeometry.Scheme} (h : X ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst f f) h) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom))
+      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.IsAffineOpen.fromSpec ⋯) h)
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V)
+      (CategoryTheory.Limits.pullback.snd f f) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom))
+      (AlgebraicGeometry.IsAffineOpen.fromSpec ⋯)
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd_assoc : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens)
+  {Z : AlgebraicGeometry.Scheme} (h : X ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.snd f f) h) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom))
+      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.IsAffineOpen.fromSpec ⋯) h)
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U V : ↑X.affineOpens) →
+      ArithCoh.Archimedean.AffineSchemePoint f ↑U × ArithCoh.Archimedean.AffineSchemePoint f ↑V →
+        ArithCoh.Archimedean.AffineComplexPoint
+          (TensorProduct ℂ ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(X.presheaf.obj (Opposite.op ↑V)))
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_affinePairCoordinates : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens),
+  Continuous (ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates f U V)
+@ArithCoh.Archimedean.GlobalSchemePoint.affinePairMorphism_eq : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens)
+  (p : ArithCoh.Archimedean.AffineSchemePoint f ↑U × ArithCoh.Archimedean.AffineSchemePoint f ↑V),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates f U V p).toAlgHom.toRingHom))
+      (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V) =
+    ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f
+      (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑U) p.1,
+        ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑V) p.2)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_affine : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens)
+  (p : ArithCoh.Archimedean.AffineSchemePoint f ↑U × ArithCoh.Archimedean.AffineSchemePoint f ↑V),
+  ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f
+      (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑U) p.1,
+        ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑V) p.2) =
+    (ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback f U V)
+      (ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates f U V p).underlyingPoint
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affine : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U V : ↑X.affineOpens),
+  Continuous fun p =>
+    ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f
+      (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑U) p.1,
+        ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑V) p.2)
+@ArithCoh.Archimedean.GlobalSchemePoint.AffinePointCover : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → Type
+@ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint.AffinePointCover f → ArithCoh.Archimedean.GlobalSchemePoint f
+@ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap_surjective : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  Function.Surjective (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_affineCoverMap : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  Continuous (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+@ArithCoh.Archimedean.GlobalSchemePoint.isOpenMap_affineCoverMap : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  IsOpenMap (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+@ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  IsOpenQuotientMap (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+@ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap_prod : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  IsOpenQuotientMap
+    (Prod.map (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+      (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f))
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affineCover : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  Continuous
+    (ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f ∘
+      Prod.map (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f)
+        (ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap f))
+@ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  Continuous (ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_self : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f),
+  ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism f (p, p) =
+    CategoryTheory.CategoryStruct.comp (↑p.point) (CategoryTheory.Limits.pullback.diagonal f)
+@ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_mem_range_diagonal_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f × ArithCoh.Archimedean.GlobalSchemePoint f),
+  ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f p ∈ Set.range ⇑(CategoryTheory.Limits.pullback.diagonal f) ↔
+    p.1 = p.2
+@ArithCoh.Archimedean.GlobalSchemePoint.preimage_range_diagonal : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying f ⁻¹' Set.range ⇑(CategoryTheory.Limits.pullback.diagonal f) =
+    Set.diagonal (ArithCoh.Archimedean.GlobalSchemePoint f)
+@ArithCoh.Archimedean.GlobalSchemePoint.isClosed_range_diagonal : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) [AlgebraicGeometry.IsSeparated f],
+  IsClosed (Set.range ⇑(CategoryTheory.Limits.pullback.diagonal f))
+@ArithCoh.Archimedean.GlobalSchemePoint.isClosed_analytic_diagonal : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) [AlgebraicGeometry.IsSeparated f],
+  IsClosed (Set.diagonal (ArithCoh.Archimedean.GlobalSchemePoint f))
+@ArithCoh.Archimedean.GlobalSchemePoint.t2Space_of_isSeparated : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) [AlgebraicGeometry.IsSeparated f],
+  T2Space (ArithCoh.Archimedean.GlobalSchemePoint f)
+'ArithCoh.Archimedean.AffineComplexPoint.tensorPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.tensorPair_apply_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.tensorPair_comp_includeRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_tensorPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_mem_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.preimage_underlyingPoint_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_underlyingPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeLeft_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.spec_tensorPair_comp_includeRight_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineComplexPoint.underlyingPoint_tensorPair_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.eq_of_underlying_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.underlyingPoint_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_fst_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_snd_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_fst_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairToPullback_snd_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_affinePairCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affinePairMorphism_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.AffinePointCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.affineCoverMap_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_affineCoverMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isOpenMap_affineCoverMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isOpenQuotientMap_affineCoverMap_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying_affineCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.continuous_pairUnderlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairMorphism_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.pairUnderlying_mem_range_diagonal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.preimage_range_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isClosed_range_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.isClosed_analytic_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.GlobalSchemePoint.t2Space_of_isSeparated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

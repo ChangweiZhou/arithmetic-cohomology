@@ -1,0 +1,284 @@
+{
+  "abbreviation_count": 1,
+  "accepted_check_count": 2,
+  "accepted_checks": [
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreGlobalScalarDolbeault.ilean": {
+          "bytes": 28426,
+          "sha256": "a9e9fc20f2ddd197e7bf06f9a60998694b3b6bf6a07d9af896a79ef1fb7f5b68"
+        },
+        "ComplexFibreGlobalScalarDolbeault.ir": {
+          "bytes": 2960,
+          "sha256": "694ce230802d1f2311c487f040886277610af35bf4086862155166520bfc6e25"
+        },
+        "ComplexFibreGlobalScalarDolbeault.olean": {
+          "bytes": 243176,
+          "sha256": "3e8a01cc2f18d386bfb55ab2ec8da0b1fb631a3192cb94ac2dada598d040b2a3"
+        },
+        "ComplexFibreGlobalScalarDolbeault.olean.private": {
+          "bytes": 215888,
+          "sha256": "07c2670377907c24a596f520bd32c10f92e961e6495d61590fa361877dace9f7"
+        },
+        "ComplexFibreGlobalScalarDolbeault.olean.server": {
+          "bytes": 6168,
+          "sha256": "339f347bac4d48aa44740f0343104ddc53f4cdcef628f837c70bb2eb13d766db"
+        }
+      },
+      "elapsed_seconds": 170.12545471299381,
+      "finished_at_utc": "2026-10-07T11:45:24.144370+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "global_scalar_dolbeault",
+      "immutable_private_archive_sha256": "576ff0693b85eea9de1d0a25be8c5333d3d8c7a6594a0099082c7da1ec51999c",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordered_closures": [],
+      "original_receipt_bytes": 1356119,
+      "original_receipt_sha256": "e50d4d400837aa12f1ce4edbff1402c962c4beeaa1bb4636f11f62dcd576e954",
+      "peak_sampled_rss_bytes": 3600580608,
+      "receipt_projection": {
+        "bytes": 29664,
+        "git_blob_sha": "65a146183f535cb8583596e8ab91aac03f98f808",
+        "path": "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault.json",
+        "sha256": "96645046824e708eceebee31e7ba3dcbc32613c44a0b42d2e633ebc1a86177f3"
+      },
+      "rss_limit_bytes": 4831838208,
+      "source": {
+        "bytes": 9791,
+        "git_blob_sha": "1a94f6eac9aacb75995d68607fcc4a3268bce14d",
+        "path": "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeault.lean",
+        "sha256": "8725b2ab8276a2062517b37760f1fc05b8cff884e222e013b33ff50e75c33533"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    },
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreGlobalScalarDolbeaultAxiomAudit.ilean": {
+          "bytes": 1383,
+          "sha256": "28413da0d6270c7201d72fbe56a955cf0e9ad8f54e2e978e9d017e5311c2479d"
+        },
+        "ComplexFibreGlobalScalarDolbeaultAxiomAudit.olean": {
+          "bytes": 40696,
+          "sha256": "ab96649d0b3725f3e4ba6695b1762b6f62cfb2f2cc965c078d5fa24f4d63e9da"
+        }
+      },
+      "elapsed_seconds": 171.1192427950009,
+      "finished_at_utc": "2026-10-07T12:22:42.258252+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "global_scalar_dolbeault_audit",
+      "immutable_private_archive_sha256": "9fdfd683a036d43ca317291f8fa7be0e006c76826212525e00fa470f9bd9d5d4",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 2941,
+        "git_blob_sha": "037cfae3aad5f26dc8d2772d09a89e51b897ea8e",
+        "path": "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault_audit.log",
+        "sha256": "c40ba0f6a990a4c5d4ef5d4a697a1c080da8fade6aea00946245f905a4588391"
+      },
+      "ordered_closures": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobalScalarDbar"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobalScalarDbar_apply"
+        }
+      ],
+      "original_receipt_bytes": 1379298,
+      "original_receipt_sha256": "a4f64e3b8b866922678460930149a58f9c51f8bb01e6f74029a3c929c94cd521",
+      "peak_sampled_rss_bytes": 5460688896,
+      "receipt_projection": {
+        "bytes": 30632,
+        "git_blob_sha": "c99f75e692dc56476cba746b2e8eb92be26913aa",
+        "path": "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault_audit.json",
+        "sha256": "a78ac217b6b295a423d17a74b62228c05d40ddae0627d07990bfb4b53b428e73"
+      },
+      "rss_limit_bytes": 7516192768,
+      "source": {
+        "bytes": 729,
+        "git_blob_sha": "7a2a6ede730ece0f237c30fb1d189a6abfdab6e5",
+        "path": "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeaultAxiomAudit.lean",
+        "sha256": "eb573394b15098dfebcf145a1da9242414cc141703b30da760826aabebcc9006"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    }
+  ],
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "failed_attempts": [
+    {
+      "accepted": false,
+      "id": "rejected_global_scalar_ordinary_audit",
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/global-scalar-dolbeault-20261007/rejected_global_scalar_ordinary_audit.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "rss_limit under the ordinary 4.5 GiB profile; strict drain; no accepted closure or output artifact.",
+      "receipt_projection": {
+        "bytes": 28872,
+        "git_blob_sha": "cb3eb63558d8df0359dffb8c80565dc10f5d62bd",
+        "path": "verification/global-scalar-dolbeault-20261007/rejected_global_scalar_ordinary_audit.json",
+        "sha256": "458a79ede645630a6997efb325538ec690ece40ebaa85803b5bc5c40ec30f3ed"
+      }
+    },
+    {
+      "accepted": false,
+      "id": "rejected_initial_global_scalar_producer",
+      "reason": "Lean elaboration failure; exit 1; no accepted closure or artifact.",
+      "receipt_projection": {
+        "bytes": 28827,
+        "git_blob_sha": "2064231932930e7551b79820a8933eb08658e0bd",
+        "path": "verification/global-scalar-dolbeault-20261007/rejected_initial_global_scalar_producer.json",
+        "sha256": "a20f4624328b34af3e2df2a5ecb9a57f58eda751ee03acdd17a3e79f0fd364fa"
+      }
+    }
+  ],
+  "full_build_run": false,
+  "inherited_origins": "Runtime, nineteen historical tuples, actual and generic covariance, scalar and smooth scalar Dolbeault, and publication barriers retain their original recorded acceptance origins.",
+  "main_expected_unchanged": "2777471f40eb178f82870062970658610d6c4ed6",
+  "new_definition_count": 3,
+  "ordered_named_closure_count": 5,
+  "predecessor_publication_archive": {
+    "bytes": 220784,
+    "sha256": "659dadf204d2e1bab7fb2b4c3e1d82fd85052b420f514e2d22ece0eafcb0fbdc"
+  },
+  "predecessor_tree_sha": "bba22ac41b869d1f7db9fac39087fd784db6f036",
+  "private_archives": [
+    {
+      "archive_bytes": 1219786,
+      "archive_sha256": "576ff0693b85eea9de1d0a25be8c5333d3d8c7a6594a0099082c7da1ec51999c",
+      "manifest_sha256": "910b6d2ed450a82263aa8e699ad6aefdf9d4328a9c9f624379c3765b26d50a0d",
+      "phase": "global_scalar_dolbeault_source",
+      "readback_receipt_sha256": "c5bb2e9a58eca44bd689783dcbd99236ac80e6c3c551816250aee10457773f36",
+      "version": 0
+    },
+    {
+      "archive_bytes": 499898,
+      "archive_sha256": "9fdfd683a036d43ca317291f8fa7be0e006c76826212525e00fa470f9bd9d5d4",
+      "manifest_sha256": "82343b8ef5661689520479d29bdd7ee481f80b37817d3995dc0f3de8cca437ee",
+      "phase": "global_scalar_dolbeault_audit",
+      "readback_receipt_sha256": "e66446347e7fccd5e5cc138d1eef627f827bad7640af91af461fef7534be4784",
+      "version": 0
+    }
+  ],
+  "published_evidence_files": {
+    "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeault.lean": {
+      "bytes": 9791,
+      "git_blob_sha": "1a94f6eac9aacb75995d68607fcc4a3268bce14d",
+      "sha256": "8725b2ab8276a2062517b37760f1fc05b8cff884e222e013b33ff50e75c33533"
+    },
+    "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeaultAxiomAudit.lean": {
+      "bytes": 729,
+      "git_blob_sha": "7a2a6ede730ece0f237c30fb1d189a6abfdab6e5",
+      "sha256": "eb573394b15098dfebcf145a1da9242414cc141703b30da760826aabebcc9006"
+    },
+    "docs/GLOBAL_SCALAR_DOLBEAULT_2026-10-07.md": {
+      "bytes": 12067,
+      "git_blob_sha": "53fa104a8691a969b0fd4b2f75e6e0abd1cfd48e",
+      "sha256": "9fd89de66aac21a4c2d91d99db62d1c3517801b32c53d957c6d71c5c5e69f34f"
+    },
+    "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault.json": {
+      "bytes": 29664,
+      "git_blob_sha": "65a146183f535cb8583596e8ab91aac03f98f808",
+      "sha256": "96645046824e708eceebee31e7ba3dcbc32613c44a0b42d2e633ebc1a86177f3"
+    },
+    "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault_audit.json": {
+      "bytes": 30632,
+      "git_blob_sha": "c99f75e692dc56476cba746b2e8eb92be26913aa",
+      "sha256": "a78ac217b6b295a423d17a74b62228c05d40ddae0627d07990bfb4b53b428e73"
+    },
+    "verification/global-scalar-dolbeault-20261007/global_scalar_dolbeault_audit.log": {
+      "bytes": 2941,
+      "git_blob_sha": "037cfae3aad5f26dc8d2772d09a89e51b897ea8e",
+      "sha256": "c40ba0f6a990a4c5d4ef5d4a697a1c080da8fade6aea00946245f905a4588391"
+    },
+    "verification/global-scalar-dolbeault-20261007/rejected_global_scalar_ordinary_audit.json": {
+      "bytes": 28872,
+      "git_blob_sha": "cb3eb63558d8df0359dffb8c80565dc10f5d62bd",
+      "sha256": "458a79ede645630a6997efb325538ec690ece40ebaa85803b5bc5c40ec30f3ed"
+    },
+    "verification/global-scalar-dolbeault-20261007/rejected_global_scalar_ordinary_audit.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/global-scalar-dolbeault-20261007/rejected_initial_global_scalar_producer.json": {
+      "bytes": 28827,
+      "git_blob_sha": "2064231932930e7551b79820a8933eb08658e0bd",
+      "sha256": "a20f4624328b34af3e2df2a5ecb9a57f58eda751ee03acdd17a3e79f0fd364fa"
+    }
+  },
+  "published_predecessor_commit": "64f5ca9cdd0bb5273c30a3e23cfda4e1cfd19850",
+  "receipt_representation": "Explicit public projections; original raw receipts remain byte-exact in the content-addressed private archives.",
+  "schema": "ACTUAL-COMPLEX-FIBRE-GLOBAL-SCALAR-DOLBEAULT-v1",
+  "scope": "Genuine algebraic complex-linear map from globally real ContMDiff infinity scalar functions to coherent smooth target-restricted chart-form families. Smooth ambient representatives are existential witnesses in Prop, not off-target section data. Full complex anti-linearity and actual-transition pullback coherence are derived by the constructor from global smoothness. Explicit hSmooth, exact topology and ChartedSpace retained. No section-space topology, continuous global operator, intrinsic cotangent bundle, coefficient-line differential, current complex, determinant or full-build claim.",
+  "source_specific_audit_exception": {
+    "accepted_receipt_sha256": "a4f64e3b8b866922678460930149a58f9c51f8bb01e6f74029a3c929c94cd521",
+    "audit_only_fresh_output_paths": true,
+    "audit_only_metadata_ceiling_bytes": 113246208,
+    "concurrent_helpers_observed": false,
+    "consumed": true,
+    "earlier_exceptions_reopened": false,
+    "ordinary_metadata_ceiling_bytes": 109051904,
+    "ordinary_profile_modified": false,
+    "original_producer_origin_unchanged": true,
+    "original_terminal_receipt_capacity_bytes": 4194304,
+    "prior_96MiB_and_104MiB_scopes_unchanged": true,
+    "prospective_total_reservation_bytes": 5570560,
+    "rss_limit_bytes": 7516192768,
+    "scope_sha256": "8bbf18490521312b21865f97621778ffbece374ca3706ce78d6397f3b57c8943",
+    "serialization_preflight_sha256": "51b04ccc959a2be01b51c5a238b3cdd697473c02f3db4610d5b6b738a4007b93",
+    "source_sha256": "eb573394b15098dfebcf145a1da9242414cc141703b30da760826aabebcc9006",
+    "terminal_receipt_capacity_bytes": 4194304
+  },
+  "standard_axioms_only": true,
+  "theorem_count": 1,
+  "verified_at_utc": "2026-10-07T12:44:40.668877+00:00"
+}

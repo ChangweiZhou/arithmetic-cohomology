@@ -1,0 +1,321 @@
+@ArithCoh.Archimedean.polynomialFDeriv : {𝕜 : Type u_1} →
+  {ι : Type u_2} → [inst : NontriviallyNormedField 𝕜] → [Fintype ι] → MvPolynomial ι 𝕜 → (ι → 𝕜) → (ι → 𝕜) →L[𝕜] 𝕜
+@ArithCoh.Archimedean.polynomialFDeriv_apply : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (p : MvPolynomial ι 𝕜) (z v : ι → 𝕜),
+  (ArithCoh.Archimedean.polynomialFDeriv p z) v = ∑ i, (MvPolynomial.eval z) ((MvPolynomial.pderiv i) p) * v i
+@ArithCoh.Archimedean.polynomialFDeriv_C : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (c : 𝕜) (z : ι → 𝕜), ArithCoh.Archimedean.polynomialFDeriv (MvPolynomial.C c) z = 0
+@ArithCoh.Archimedean.polynomialFDeriv_X : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (i : ι) (z : ι → 𝕜),
+  ArithCoh.Archimedean.polynomialFDeriv (MvPolynomial.X i) z = ContinuousLinearMap.proj i
+@ArithCoh.Archimedean.polynomialFDeriv_add : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (p q : MvPolynomial ι 𝕜) (z : ι → 𝕜),
+  ArithCoh.Archimedean.polynomialFDeriv (p + q) z =
+    ArithCoh.Archimedean.polynomialFDeriv p z + ArithCoh.Archimedean.polynomialFDeriv q z
+@ArithCoh.Archimedean.polynomialFDeriv_mul : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (p q : MvPolynomial ι 𝕜) (z : ι → 𝕜),
+  ArithCoh.Archimedean.polynomialFDeriv (p * q) z =
+    (MvPolynomial.eval z) p • ArithCoh.Archimedean.polynomialFDeriv q z +
+      (MvPolynomial.eval z) q • ArithCoh.Archimedean.polynomialFDeriv p z
+@ArithCoh.Archimedean.hasFDerivAt_polynomialEval : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (p : MvPolynomial ι 𝕜) (z : ι → 𝕜),
+  HasFDerivAt (fun w => (MvPolynomial.eval w) p) (ArithCoh.Archimedean.polynomialFDeriv p z) z
+@ArithCoh.Archimedean.fderiv_polynomialEval : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] (p : MvPolynomial ι 𝕜) (z : ι → 𝕜),
+  fderiv 𝕜 (fun w => (MvPolynomial.eval w) p) z = ArithCoh.Archimedean.polynomialFDeriv p z
+@ArithCoh.Archimedean.polynomialFDeriv_single : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (p : MvPolynomial ι 𝕜) (z : ι → 𝕜) (i : ι),
+  (ArithCoh.Archimedean.polynomialFDeriv p z) (Pi.single i 1) = (MvPolynomial.eval z) ((MvPolynomial.pderiv i) p)
+@ArithCoh.Archimedean.polynomialMapFDeriv : {𝕜 : Type u_1} →
+  {ι : Type u_2} →
+    {σ : Type u_3} →
+      [inst : NontriviallyNormedField 𝕜] → [Fintype ι] → (σ → MvPolynomial ι 𝕜) → (ι → 𝕜) → (ι → 𝕜) →L[𝕜] σ → 𝕜
+@ArithCoh.Archimedean.polynomialMapFDeriv_apply : ∀ {𝕜 : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : Fintype ι] [Fintype σ] (p : σ → MvPolynomial ι 𝕜) (z v : ι → 𝕜) (j : σ),
+  (ArithCoh.Archimedean.polynomialMapFDeriv p z) v j = ∑ i, (MvPolynomial.eval z) ((MvPolynomial.pderiv i) (p j)) * v i
+@ArithCoh.Archimedean.hasFDerivAt_polynomialMap : ∀ {𝕜 : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : Fintype ι] [Fintype σ] (p : σ → MvPolynomial ι 𝕜) (z : ι → 𝕜),
+  HasFDerivAt (fun w j => (MvPolynomial.eval w) (p j)) (ArithCoh.Archimedean.polynomialMapFDeriv p z) z
+@ArithCoh.Archimedean.polynomialMapFDeriv_single : ∀ {𝕜 : Type u_1} {ι : Type u_2} {σ : Type u_3}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : Fintype ι] [Fintype σ] [inst_3 : DecidableEq ι]
+  (p : σ → MvPolynomial ι 𝕜) (z : ι → 𝕜) (i : ι) (j : σ),
+  (ArithCoh.Archimedean.polynomialMapFDeriv p z) (Pi.single i 1) j =
+    (MvPolynomial.eval z) ((MvPolynomial.pderiv i) (p j))
+@ArithCoh.Archimedean.coordinateInclusion : {ι : Type u_1} →
+  {σ : Type u_2} → [Fintype σ] → [DecidableEq ι] → (σ → ι) → (σ → ℂ) →L[ℂ] ι → ℂ
+@ArithCoh.Archimedean.coordinateInclusion_single : ∀ {ι : Type u_1} {σ : Type u_2} [Fintype ι] [inst : Fintype σ]
+  [inst_1 : DecidableEq ι] [inst_2 : DecidableEq σ] (m : σ → ι) (j : σ),
+  (ArithCoh.Archimedean.coordinateInclusion m) (Pi.single j 1) = Pi.single (m j) 1
+@ArithCoh.Archimedean.presentationPolynomials : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] → [Algebra R ℂ] → Algebra.PreSubmersivePresentation R S ι σ → σ → MvPolynomial ι ℂ
+@ArithCoh.Archimedean.presentationPoint : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [inst_3 : Algebra R ℂ] → Algebra.PreSubmersivePresentation R S ι σ → (S →ₐ[R] ℂ) → ι → ℂ
+@ArithCoh.Archimedean.eval_presentationPolynomial : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [Fintype ι] [Fintype σ]
+  [DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ)
+  (p : MvPolynomial ι R),
+  (MvPolynomial.eval (ArithCoh.Archimedean.presentationPoint P x)) ((MvPolynomial.map (algebraMap R ℂ)) p) =
+    x ((MvPolynomial.aeval P.val) p)
+@ArithCoh.Archimedean.presentationPolynomials_vanish : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [Fintype ι] [Fintype σ]
+  [DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ) (j : σ),
+  (MvPolynomial.eval (ArithCoh.Archimedean.presentationPoint P x)) (ArithCoh.Archimedean.presentationPolynomials P j) =
+    0
+@ArithCoh.Archimedean.presentationDerivativeMinor : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Algebra R ℂ] →
+                [Fintype ι] →
+                  [Fintype σ] →
+                    [DecidableEq ι] → Algebra.PreSubmersivePresentation R S ι σ → (ι → ℂ) → (σ → ℂ) →L[ℂ] σ → ℂ
+@ArithCoh.Archimedean.hasFDerivAt_presentationEquations : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [Fintype σ] [DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (z : ι → ℂ),
+  HasFDerivAt (fun w j => (MvPolynomial.eval w) (ArithCoh.Archimedean.presentationPolynomials P j))
+    (ArithCoh.Archimedean.polynomialMapFDeriv (ArithCoh.Archimedean.presentationPolynomials P) z) z
+@ArithCoh.Archimedean.hasFDerivAt_presentationSlice : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (z : ι → ℂ),
+  HasFDerivAt
+    (fun v j =>
+      (MvPolynomial.eval (z + (ArithCoh.Archimedean.coordinateInclusion P.map) v))
+        (ArithCoh.Archimedean.presentationPolynomials P j))
+    (ArithCoh.Archimedean.presentationDerivativeMinor P z) 0
+@ArithCoh.Archimedean.presentationDerivativeMinor_matrix : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (z : ι → ℂ),
+  LinearMap.toMatrix' ↑(ArithCoh.Archimedean.presentationDerivativeMinor P z) =
+    (((MvPolynomial.eval z).comp (MvPolynomial.map (algebraMap R ℂ))).mapMatrix P.jacobiMatrix).transpose
+@ArithCoh.Archimedean.presentationDerivativeMinor_det : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (x : S →ₐ[R] ℂ),
+  LinearMap.det ↑(ArithCoh.Archimedean.presentationDerivativeMinor P (ArithCoh.Archimedean.presentationPoint P x)) =
+    x P.jacobian
+@ArithCoh.Archimedean.presentationDerivativeMinor_det_isUnit : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  IsUnit
+    (LinearMap.det
+      ↑(ArithCoh.Archimedean.presentationDerivativeMinor P.toPreSubmersivePresentation
+          (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x)))
+@ArithCoh.Archimedean.presentationDerivativeMinor_bijective : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  Function.Bijective
+    ⇑(ArithCoh.Archimedean.presentationDerivativeMinor P.toPreSubmersivePresentation
+        (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+@ArithCoh.Archimedean.presentationDerivativeMinorEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [inst_3 : Algebra R ℂ] →
+                [Fintype ι] →
+                  [inst_5 : Fintype σ] →
+                    [DecidableEq ι] →
+                      [DecidableEq σ] → Algebra.SubmersivePresentation R S ι σ → (S →ₐ[R] ℂ) → (σ → ℂ) ≃L[ℂ] σ → ℂ
+@ArithCoh.Archimedean.presentationDerivativeMinorEquiv_apply : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ) (v : σ → ℂ),
+  (ArithCoh.Archimedean.presentationDerivativeMinorEquiv P x) v =
+    (ArithCoh.Archimedean.presentationDerivativeMinor P.toPreSubmersivePresentation
+        (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+      v
+@ArithCoh.Archimedean.presentationParameterLinear : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Fintype σ] → [DecidableEq ι] → Algebra.PreSubmersivePresentation R S ι σ → (ι → ℂ) × (σ → ℂ) →L[ℂ] ι → ℂ
+@ArithCoh.Archimedean.presentationParameterLinear_apply : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra R ℂ] [Fintype ι] [inst_5 : Fintype σ]
+  [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ) (uv : (ι → ℂ) × (σ → ℂ)),
+  (ArithCoh.Archimedean.presentationParameterLinear P) uv = uv.1 + (ArithCoh.Archimedean.coordinateInclusion P.map) uv.2
+@ArithCoh.Archimedean.presentationEquationFamily : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Algebra R ℂ] →
+                [Fintype σ] →
+                  [DecidableEq ι] → Algebra.PreSubmersivePresentation R S ι σ → (ι → ℂ) → (ι → ℂ) × (σ → ℂ) → σ → ℂ
+@ArithCoh.Archimedean.presentationEquationFamily_apply : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (z u : ι → ℂ) (v : σ → ℂ) (j : σ),
+  ArithCoh.Archimedean.presentationEquationFamily P z (u, v) j =
+    (MvPolynomial.eval (z + u + (ArithCoh.Archimedean.coordinateInclusion P.map) v))
+      (ArithCoh.Archimedean.presentationPolynomials P j)
+@ArithCoh.Archimedean.presentationFamilyFDeriv : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [Algebra R ℂ] →
+                [Fintype ι] →
+                  [Fintype σ] →
+                    [DecidableEq ι] →
+                      Algebra.PreSubmersivePresentation R S ι σ → (ι → ℂ) → (ι → ℂ) × (σ → ℂ) →L[ℂ] σ → ℂ
+@ArithCoh.Archimedean.hasFDerivAt_presentationEquationFamily : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.PreSubmersivePresentation R S ι σ) (z : ι → ℂ),
+  HasFDerivAt (ArithCoh.Archimedean.presentationEquationFamily P z) (ArithCoh.Archimedean.presentationFamilyFDeriv P z)
+    0
+@ArithCoh.Archimedean.contDiff_presentationEquationFamily : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.PreSubmersivePresentation R S ι σ) (z : ι → ℂ),
+  ContDiff ℂ (↑⊤) (ArithCoh.Archimedean.presentationEquationFamily P z)
+@ArithCoh.Archimedean.presentationFamilyFDeriv_inr : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (z : ι → ℂ),
+  (ArithCoh.Archimedean.presentationFamilyFDeriv P z).comp (ContinuousLinearMap.inr ℂ (ι → ℂ) (σ → ℂ)) =
+    ArithCoh.Archimedean.presentationDerivativeMinor P z
+@ArithCoh.Archimedean.presentationEquationFamily_zero : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ] (P : Algebra.PreSubmersivePresentation R S ι σ)
+  (x : S →ₐ[R] ℂ), ArithCoh.Archimedean.presentationEquationFamily P (ArithCoh.Archimedean.presentationPoint P x) 0 = 0
+@ArithCoh.Archimedean.isContDiffImplicitAt_presentationFamily : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  IsContDiffImplicitAt (↑⊤)
+    (ArithCoh.Archimedean.presentationEquationFamily P.toPreSubmersivePresentation
+      (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+    (ArithCoh.Archimedean.presentationFamilyFDeriv P.toPreSubmersivePresentation
+      (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x))
+    0
+@ArithCoh.Archimedean.presentationImplicitSolution : {R : Type u_1} →
+  {S : Type u_2} →
+    {ι : Type u_3} →
+      {σ : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Algebra R S] →
+              [inst_3 : Algebra R ℂ] →
+                [Fintype ι] →
+                  [inst_5 : Fintype σ] →
+                    [DecidableEq ι] →
+                      [DecidableEq σ] → Algebra.SubmersivePresentation R S ι σ → (S →ₐ[R] ℂ) → (ι → ℂ) → σ → ℂ
+@ArithCoh.Archimedean.contDiffAt_presentationImplicitSolution : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  ContDiffAt ℂ (↑⊤) (ArithCoh.Archimedean.presentationImplicitSolution P x) 0
+@ArithCoh.Archimedean.presentationImplicitSolution_zero : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3} {σ : Type u_4}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ] [inst_4 : Fintype ι]
+  [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ] (P : Algebra.SubmersivePresentation R S ι σ)
+  (x : S →ₐ[R] ℂ), ArithCoh.Archimedean.presentationImplicitSolution P x 0 = 0
+@ArithCoh.Archimedean.presentationImplicitSolution_equation : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  ∀ᶠ (u : ι → ℂ) in nhds 0,
+    ArithCoh.Archimedean.presentationEquationFamily P.toPreSubmersivePresentation
+        (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x)
+        (u, ArithCoh.Archimedean.presentationImplicitSolution P x u) =
+      0
+@ArithCoh.Archimedean.presentationImplicitSolution_solves_relations : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  ∀ᶠ (u : ι → ℂ) in nhds 0,
+    ∀ (j : σ),
+      (MvPolynomial.eval
+            (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x + u +
+              (ArithCoh.Archimedean.coordinateInclusion P.map)
+                (ArithCoh.Archimedean.presentationImplicitSolution P x u)))
+          (ArithCoh.Archimedean.presentationPolynomials P.toPreSubmersivePresentation j) =
+        0
+@ArithCoh.Archimedean.presentationImplicitSolution_locally_unique : ∀ {R : Type u_1} {S : Type u_2} {ι : Type u_3}
+  {σ : Type u_4} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Algebra R ℂ]
+  [inst_4 : Fintype ι] [inst_5 : Fintype σ] [inst_6 : DecidableEq ι] [inst_7 : DecidableEq σ]
+  (P : Algebra.SubmersivePresentation R S ι σ) (x : S →ₐ[R] ℂ),
+  ∀ᶠ (uv : (ι → ℂ) × (σ → ℂ)) in nhds 0,
+    ArithCoh.Archimedean.presentationEquationFamily P.toPreSubmersivePresentation
+          (ArithCoh.Archimedean.presentationPoint P.toPreSubmersivePresentation x) uv =
+        0 →
+      ArithCoh.Archimedean.presentationImplicitSolution P x uv.1 = uv.2
+'ArithCoh.Archimedean.polynomialFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_polynomialEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.fderiv_polynomialEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialFDeriv_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialMapFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialMapFDeriv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_polynomialMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.polynomialMapFDeriv_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.coordinateInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.coordinateInclusion_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPolynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.eval_presentationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationPolynomials_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_presentationEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_presentationSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinor_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinor_det_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinor_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationDerivativeMinorEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationParameterLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationParameterLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationEquationFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationEquationFamily_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFamilyFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.hasFDerivAt_presentationEquationFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.contDiff_presentationEquationFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationFamilyFDeriv_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationEquationFamily_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.isContDiffImplicitAt_presentationFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationImplicitSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.contDiffAt_presentationImplicitSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationImplicitSolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationImplicitSolution_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationImplicitSolution_solves_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationImplicitSolution_locally_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

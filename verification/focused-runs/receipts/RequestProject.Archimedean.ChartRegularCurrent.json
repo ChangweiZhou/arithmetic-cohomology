@@ -1,0 +1,82 @@
+{
+  "module": "RequestProject.Archimedean.ChartRegularCurrent",
+  "source": "RequestProject/Archimedean/ChartRegularCurrent.lean",
+  "source_sha256": "0774a37f3cd4fb4bec2a3d84972eacc85cc2e5331f15250dbc33634bed02449d",
+  "input_sha256": "f07f977d762aef47ec1f8c77cb8908351bd48af0c4a33cc0afcb0285ee6a2c78",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ChartRegularCurrent.lean": "0774a37f3cd4fb4bec2a3d84972eacc85cc2e5331f15250dbc33634bed02449d",
+    "RequestProject/Archimedean/ChartStokes.lean": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+    "RequestProject/Archimedean/ChartForms.lean": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+    "RequestProject/Archimedean/ChartWirtinger.lean": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+    "RequestProject/Archimedean/TestFunctionDerivative.lean": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartRegularCurrent-20261006T015411/ChartRegularCurrent.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartRegularCurrent-20261006T015411/ChartRegularCurrent.ilean",
+    "RequestProject/Archimedean/ChartRegularCurrent.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/ChartRegularCurrent-20261006T015411.log",
+  "started_at_utc": "2026-10-06T01:54:11.819270+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8960331776,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:54:11.819285+00:00",
+  "elapsed_seconds": 10.01670217514038,
+  "log_bytes": 0,
+  "mem_available_bytes": 8960086016,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 131072,
+      "minor_faults": 56,
+      "major_faults": 0,
+      "io": {
+        "rchar": 3132,
+        "wchar": 0,
+        "syscr": 7,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 4.562262,
+    "system_seconds": 1.273584,
+    "peak_rss_bytes": 1971269632,
+    "major_faults": 0,
+    "minor_faults": 57635
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:54:21.836113+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean": "b581f2e26f4f77d9fa41f1f08374654da272fd96676fb40e4f21778e93b90a26",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.ilean": "ab5eff10ecf289a5d19554c020e4bb2599287e78503177cd9f9fd2bd5fb0805b",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean.private": "ab661079cc2722eeafe2f9183bd6f975e93269a422801a96db4e869638f7c62b",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.olean.server": "71c9e59a56f8b18b81555dfa98e48b183c3f76d29732d9820c67d300b24a6fdd",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartRegularCurrent.ir": "2f17df81523a6e3bd6cbbc117b29457e82a83bd7b123f4c24c0a963ef8bb5b2d"
+  },
+  "olean_sha256": "b581f2e26f4f77d9fa41f1f08374654da272fd96676fb40e4f21778e93b90a26"
+}

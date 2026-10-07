@@ -1,0 +1,41 @@
+@ArithCoh.Archimedean.complexFibreAffinePoint_secondCountableTopology : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U → SecondCountableTopology (ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U)
+@ArithCoh.Archimedean.complexFibreAffinePoint_range_secondCountableTopology : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    SecondCountableTopology ↑(Set.range (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U))
+@ArithCoh.Archimedean.complexRationalPoint_exists_finite_affine_open_cover : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  ∃ s,
+    s.Finite ∧
+      (∀ U ∈ s, IsOpen (Set.range (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ ↑U))) ∧
+        ⋃ U ∈ s, Set.range (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ ↑U) = Set.univ
+@ArithCoh.Archimedean.complexRationalPoint_secondCountableTopology : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  SecondCountableTopology (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.complexRationalPoint_locallyCompactSpace : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    LocallyCompactSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.complexRationalPoint_t2Space : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  T2Space (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+'ArithCoh.Archimedean.complexFibreAffinePoint_secondCountableTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAffinePoint_range_secondCountableTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_exists_finite_affine_open_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_secondCountableTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_locallyCompactSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_t2Space' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.SerreLambda.LinearEquivSandwichCoherence",
+  "source": "RequestProject/SerreLambda/LinearEquivSandwichCoherence.lean",
+  "source_sha256": "024ae9fa9c9f4bdb929f8ac054d687332f0a0a7cb403d675244b0756f4169f85",
+  "input_sha256": "c0d40f3574616bdf6a3606895099e9a23258f3dbf48b4a07d4307569914b46de",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/SerreLambda/LinearEquivSandwichCoherence.lean": "024ae9fa9c9f4bdb929f8ac054d687332f0a0a7cb403d675244b0756f4169f85",
+    "RequestProject/SerreLambda/LinearEquivSandwich.lean": "c66747b805da11acc662950165f9d3ef6f32594c4b1afa673c2dca000143534b",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/LinearEquivSandwichCoherence-20261005T122636/LinearEquivSandwichCoherence.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/LinearEquivSandwichCoherence-20261005T122636/LinearEquivSandwichCoherence.ilean",
+    "RequestProject/SerreLambda/LinearEquivSandwichCoherence.lean"
+  ],
+  "pid": 15,
+  "log": "verification/focused-runs/LinearEquivSandwichCoherence-20261005T122636.log",
+  "started_at_utc": "2026-10-05T12:26:36.230277+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "1f9eaaba69bcd65605c22e4d44003164f44413b4eaf20938d00b2ed9f3246441",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8581906432,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-05T12:26:36.230298+00:00",
+  "elapsed_seconds": 10.00351357460022,
+  "log_bytes": 0,
+  "mem_available_bytes": 8581439488,
+  "process_samples": [
+    {
+      "pid": 15,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 29,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 1.913938,
+    "system_seconds": 0.711992,
+    "peak_rss_bytes": 940257280,
+    "major_faults": 11,
+    "minor_faults": 28450
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-05T12:26:46.233644+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/SerreLambda/LinearEquivSandwichCoherence.olean": "b7851f358bd6524edb1c32d8d3a0156ae9f2624f05a3bf666b95897e3e0a23d7",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/LinearEquivSandwichCoherence.ir": "931fafec7bb8e0f2b56cad8b3279475f1b94b0d743f779601b9c8b4feabc7e6f",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/LinearEquivSandwichCoherence.ilean": "9a8aea1067df0d98ebe84130290e14d308a0fb8ab63229436b5d6c7433655614",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/LinearEquivSandwichCoherence.olean.private": "97b155b2adf9d23c5cc35d5053695a82085b5222d924a70925d94016b5c55e1b",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/LinearEquivSandwichCoherence.olean.server": "b2b800484a083b8f1992851802ce8fd435d5363b3d75b3efa7069ef2e8e48ef7"
+  },
+  "olean_sha256": "b7851f358bd6524edb1c32d8d3a0156ae9f2624f05a3bf666b95897e3e0a23d7"
+}

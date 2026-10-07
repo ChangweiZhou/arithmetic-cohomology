@@ -1,0 +1,176 @@
+@ArithCoh.Archimedean.coordinateEvaluation : {S : Type u_1} →
+  {ι : Type u_2} →
+    [inst : CommRing S] → [inst_1 : Algebra ℂ S] → (ι → S) → ArithCoh.Archimedean.AffineComplexPoint S → ι → ℂ
+'ArithCoh.Archimedean.coordinateEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.coordinateEvaluation_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),
+  ArithCoh.Archimedean.coordinateEvaluation v x i = x.toAlgHom (v i)
+'ArithCoh.Archimedean.coordinateEvaluation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generator_aeval_surjective : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S), Algebra.adjoin ℂ (Set.range v) = ⊤ → Function.Surjective ⇑(MvPolynomial.aeval v)
+'ArithCoh.Archimedean.generator_aeval_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorKernelZeroSet : {S : Type u_1} →
+  {ι : Type u_2} → [inst : CommRing S] → [Algebra ℂ S] → (ι → S) → Set (ι → ℂ)
+'ArithCoh.Archimedean.generatorKernelZeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.GeneratorKernelZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} → [inst : CommRing S] → [Algebra ℂ S] → (ι → S) → Type u_2
+'ArithCoh.Archimedean.GeneratorKernelZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.eval_coordinateEvaluation : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (p : MvPolynomial ι ℂ),
+  (MvPolynomial.eval (ArithCoh.Archimedean.coordinateEvaluation v x)) p = x.toAlgHom ((MvPolynomial.aeval v) p)
+'ArithCoh.Archimedean.eval_coordinateEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S),
+  ArithCoh.Archimedean.coordinateEvaluation v x ∈ ArithCoh.Archimedean.generatorKernelZeroSet v
+'ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorToZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} →
+    [inst : CommRing S] →
+      [inst_1 : Algebra ℂ S] →
+        (v : ι → S) → ArithCoh.Archimedean.AffineComplexPoint S → ArithCoh.Archimedean.GeneratorKernelZeroLocus v
+'ArithCoh.Archimedean.generatorToZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorToZeroLocus_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),
+  ↑(ArithCoh.Archimedean.generatorToZeroLocus v x) i = x.toAlgHom (v i)
+'ArithCoh.Archimedean.generatorToZeroLocus_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorKernelZeroLocus_ker : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v),
+  RingHom.ker (MvPolynomial.aeval v).toRingHom ≤ RingHom.ker (MvPolynomial.aeval ↑z).toRingHom
+'ArithCoh.Archimedean.generatorKernelZeroLocus_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.descendAlgebraMap : {A : Type u_1} →
+  {B : Type u_2} →
+    [inst : CommRing A] →
+      [inst_1 : CommRing B] →
+        [inst_2 : Algebra ℂ A] →
+          [inst_3 : Algebra ℂ B] →
+            (f : A →ₐ[ℂ] B) → (g : A →ₐ[ℂ] ℂ) → Function.Surjective ⇑f → (∀ (p : A), f p = 0 → g p = 0) → B →ₐ[ℂ] ℂ
+'ArithCoh.Archimedean.descendAlgebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.descendAlgebraMap_apply : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B] (f : A →ₐ[ℂ] B) (g : A →ₐ[ℂ] ℂ)
+  (hf : Function.Surjective ⇑f) (hfg : ∀ (p : A), f p = 0 → g p = 0) (p : A),
+  (ArithCoh.Archimedean.descendAlgebraMap f g hf hfg) (f p) = g p
+'ArithCoh.Archimedean.descendAlgebraMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorFromZeroLocus : {S : Type u_1} →
+  {ι : Type u_2} →
+    [inst : CommRing S] →
+      [inst_1 : Algebra ℂ S] →
+        (v : ι → S) →
+          Algebra.adjoin ℂ (Set.range v) = ⊤ →
+            ArithCoh.Archimedean.GeneratorKernelZeroLocus v → ArithCoh.Archimedean.AffineComplexPoint S
+'ArithCoh.Archimedean.generatorFromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorFromZeroLocus_aeval : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)
+  (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v) (p : MvPolynomial ι ℂ),
+  (ArithCoh.Archimedean.generatorFromZeroLocus v hv z).toAlgHom ((MvPolynomial.aeval v) p) = (MvPolynomial.eval ↑z) p
+'ArithCoh.Archimedean.generatorFromZeroLocus_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)
+  (x : ArithCoh.Archimedean.AffineComplexPoint S),
+  ArithCoh.Archimedean.generatorFromZeroLocus v hv (ArithCoh.Archimedean.generatorToZeroLocus v x) = x
+'ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)
+  (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v),
+  ArithCoh.Archimedean.generatorToZeroLocus v (ArithCoh.Archimedean.generatorFromZeroLocus v hv z) = z
+'ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.continuous_coordinateEvaluation : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S), Continuous (ArithCoh.Archimedean.coordinateEvaluation v)
+'ArithCoh.Archimedean.continuous_coordinateEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.continuous_generatorToZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S), Continuous (ArithCoh.Archimedean.generatorToZeroLocus v)
+'ArithCoh.Archimedean.continuous_generatorToZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.continuous_generatorFromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤),
+  Continuous (ArithCoh.Archimedean.generatorFromZeroLocus v hv)
+'ArithCoh.Archimedean.continuous_generatorFromZeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorPointHomeomorph : {S : Type u_1} →
+  {ι : Type u_2} →
+    [inst : CommRing S] →
+      [inst_1 : Algebra ℂ S] →
+        (v : ι → S) →
+          Algebra.adjoin ℂ (Set.range v) = ⊤ →
+            ArithCoh.Archimedean.AffineComplexPoint S ≃ₜ ArithCoh.Archimedean.GeneratorKernelZeroLocus v
+'ArithCoh.Archimedean.generatorPointHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorPointHomeomorph_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)
+  (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),
+  ↑((ArithCoh.Archimedean.generatorPointHomeomorph v hv) x) i = x.toAlgHom (v i)
+'ArithCoh.Archimedean.generatorPointHomeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.generatorKernelZeroSet_isClosed : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S), IsClosed (ArithCoh.Archimedean.generatorKernelZeroSet v)
+'ArithCoh.Archimedean.generatorKernelZeroSet_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S),
+  Algebra.adjoin ℂ (Set.range v) = ⊤ → Topology.IsClosedEmbedding (ArithCoh.Archimedean.coordinateEvaluation v)
+'ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact : ∀ (ι : Type u_1), IsCompact {z | ∀ (i : ι), ‖z i‖ ≤ 1}
+'ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]
+  [inst_1 : Algebra ℂ S] (v : ι → S),
+  Algebra.adjoin ℂ (Set.range v) = ⊤ → IsCompact {x | ∀ (i : ι), ‖x.toAlgHom (v i)‖ ≤ 1}
+'ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_iff : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] (f : X → ArithCoh.Archimedean.AffineComplexPoint S),
+  Continuous f ↔ ∀ (s : S), Continuous fun x => (f x).toAlgHom s
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.AffineComplexPoint.continuous_eval : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]
+  (s : S), Continuous fun x => x.toAlgHom s
+'ArithCoh.Archimedean.AffineComplexPoint.continuous_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Algebra.adjoin_range_eq_range_aeval : ∀ (R : Type u_1) {S₁ : Type u_2} {σ : Type u_3} [inst : CommSemiring R]
+  [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁] (f : σ → S₁),
+  Algebra.adjoin R (Set.range f) = (MvPolynomial.aeval f).range
+'Algebra.adjoin_range_eq_range_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlgHom.range_eq_top : ∀ {R : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommSemiring R] [inst_1 : Semiring A]
+  [inst_2 : Algebra R A] [inst_3 : Semiring B] [inst_4 : Algebra R B] (f : A →ₐ[R] B),
+  f.range = ⊤ ↔ Function.Surjective ⇑f
+'AlgHom.range_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlgHom.liftOfSurjective : {R : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      {C : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing A] →
+            [inst_2 : CommRing B] →
+              [inst_3 : CommRing C] →
+                [inst_4 : Algebra R A] →
+                  [inst_5 : Algebra R B] →
+                    [inst_6 : Algebra R C] →
+                      (f : A →ₐ[R] B) →
+                        Function.Surjective ⇑f →
+                          (g : A →ₐ[R] C) → RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom → B →ₐ[R] C
+'AlgHom.liftOfSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlgHom.liftOfSurjective_apply : ∀ {R : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4} [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : CommRing B] [inst_3 : CommRing C] [inst_4 : Algebra R A] [inst_5 : Algebra R B]
+  [inst_6 : Algebra R C] (f : A →ₐ[R] B) (hf : Function.Surjective ⇑f) (g : A →ₐ[R] C)
+  (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom) (x : A), (f.liftOfSurjective hf g H) (f x) = g x
+'AlgHom.liftOfSurjective_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MvPolynomial.comp_aeval_apply : ∀ {R : Type u_1} {S₁ : Type u_2} {σ : Type u_3} [inst : CommSemiring R]
+  [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁] (f : σ → S₁) {B : Type u_4} [inst_3 : CommSemiring B]
+  [inst_4 : Algebra R B] (φ : S₁ →ₐ[R] B) (p : MvPolynomial σ R),
+  φ ((MvPolynomial.aeval f) p) = (MvPolynomial.aeval fun i => φ (f i)) p
+'MvPolynomial.comp_aeval_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MvPolynomial.continuous_eval : ∀ {X : Type u_1} {σ : Type u_2} [inst : TopologicalSpace X] [inst_1 : CommSemiring X]
+  [IsTopologicalSemiring X] (p : MvPolynomial σ X), Continuous fun x => (MvPolynomial.eval x) p
+'MvPolynomial.continuous_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isClosed_biInter : ∀ {X : Type u_1} {α : Type u_2} [inst : TopologicalSpace X] {s : Set α} {f : α → Set X},
+  (∀ i ∈ s, IsClosed (f i)) → IsClosed (⋂ i ∈ s, f i)
+'isClosed_biInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isClosed_eq : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [T2Space X]
+  {f g : Y → X}, Continuous f → Continuous g → IsClosed {y | f y = g y}
+'isClosed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Homeomorph.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y), Topology.IsClosedEmbedding ⇑h
+'Homeomorph.isClosedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsClosed.isClosedEmbedding_subtypeVal : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},
+  IsClosed s → Topology.IsClosedEmbedding Subtype.val
+'IsClosed.isClosedEmbedding_subtypeVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isCompact_pi_infinite : ∀ {ι : Type u_1} {X : ι → Type u_2} [inst : (i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)}, (∀ (i : ι), IsCompact (s i)) → IsCompact {x | ∀ (i : ι), x i ∈ s i}
+'isCompact_pi_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isCompact_closedBall : ∀ {α : Type u_1} {inst : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ),
+  IsCompact (Metric.closedBall x r)
+'ProperSpace.isCompact_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Topology.IsClosedEmbedding.isCompact_preimage : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : X → Y},
+  Topology.IsClosedEmbedding f → ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K)
+'Topology.IsClosedEmbedding.isCompact_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]

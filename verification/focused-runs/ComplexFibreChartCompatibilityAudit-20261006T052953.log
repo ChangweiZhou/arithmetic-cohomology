@@ -1,0 +1,93 @@
+@ArithCoh.Archimedean.complexFibre_exists_affineRegularChart : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ U,
+        ∃ (_ : AlgebraicGeometry.IsAffineOpen U),
+          ∃ q e s,
+            ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U q = p ∧
+              q ∈ e.source ∧
+                ↑e q = 0 ∧
+                  (∀ (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U),
+                      ↑e r =
+                        ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                            (ArithCoh.Archimedean.complexFibreMap C σ) r s -
+                          ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                            (ArithCoh.Archimedean.complexFibreMap C σ) q s) ∧
+                    ∀ (a : ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U))),
+                      AnalyticOnNhd ℂ
+                        (fun z =>
+                          ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                            (ArithCoh.Archimedean.complexFibreMap C σ) (↑e.symm z) a)
+                        e.target
+@ArithCoh.Archimedean.complexFibre_exists_pair_affineRegularCharts_compatible : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (r₀ r₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ U,
+        ∃ (hU : AlgebraicGeometry.IsAffineOpen U),
+          ∃ V,
+            ∃ (hV : AlgebraicGeometry.IsAffineOpen V),
+              ∃ qU qV eU eV sU sV,
+                ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U qU = r₀ ∧
+                  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ V qV = r₁ ∧
+                    qU ∈ eU.source ∧
+                      qV ∈ eV.source ∧
+                        ↑eU qU = 0 ∧
+                          ↑eV qV = 0 ∧
+                            (∀ (p : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U),
+                                ↑eU p =
+                                  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                      (ArithCoh.Archimedean.complexFibreMap C σ) p sU -
+                                    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                      (ArithCoh.Archimedean.complexFibreMap C σ) qU sU) ∧
+                              (∀ (p : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ V),
+                                  ↑eV p =
+                                    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                        (ArithCoh.Archimedean.complexFibreMap C σ) p sV -
+                                      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                        (ArithCoh.Archimedean.complexFibreMap C σ) qV sV) ∧
+                                (∀ (s : ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U))),
+                                    AnalyticOnNhd ℂ
+                                      (fun z =>
+                                        ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                          (ArithCoh.Archimedean.complexFibreMap C σ) (↑eU.symm z) s)
+                                      eU.target) ∧
+                                  (∀ (s : ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op V))),
+                                      AnalyticOnNhd ℂ
+                                        (fun z =>
+                                          ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                                            (ArithCoh.Archimedean.complexFibreMap C σ) (↑eV.symm z) s)
+                                        eV.target) ∧
+                                    ∀ (pU : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U)
+                                      (pV : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ V),
+                                      CategoryTheory.CategoryStruct.comp (↑pU) U.ι =
+                                          CategoryTheory.CategoryStruct.comp (↑pV) V.ι →
+                                        pU ∈ eU.source →
+                                          pV ∈ eV.source →
+                                            ∃ W,
+                                              ∃ (iU : W ≤ U) (iV : W ≤ V),
+                                                ∃ a b,
+                                                  ∃ (hWU : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a) (hWV
+                                                    : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b),
+                                                    ∃ q,
+                                                      ArithCoh.Archimedean.AffineSchemePoint.mapOfLE
+                                                            (ArithCoh.Archimedean.complexFibreMap C σ) iU q =
+                                                          pU ∧
+                                                        ArithCoh.Archimedean.AffineSchemePoint.mapOfLE
+                                                              (ArithCoh.Archimedean.complexFibreMap C σ) iV q =
+                                                            pV ∧
+                                                          have hiU := ⋯;
+                                                          have hiV := ⋯;
+                                                          have dU :=
+                                                            ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+                                                              (ArithCoh.Archimedean.complexFibreMap C σ) iU hiU q eU;
+                                                          have dV :=
+                                                            ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+                                                              (ArithCoh.Archimedean.complexFibreMap C σ) iV hiV q eV;
+                                                          q ∈ dU.source ∧
+                                                            q ∈ dV.source ∧ ↑dU q ∈ ⋯.source ∧ ⋯ = ⋯ ∧ ⋯ ∧ ⋯
+'ArithCoh.Archimedean.complexFibre_exists_affineRegularChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibre_exists_pair_affineRegularCharts_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

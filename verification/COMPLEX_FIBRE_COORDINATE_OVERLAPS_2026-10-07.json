@@ -1,0 +1,262 @@
+{
+  "accepted_check_count": 2,
+  "accepted_checks": [
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreCoordinateOverlaps.ilean": {
+          "bytes": 26735,
+          "sha256": "e9f370a07a1b76f58da7a6cf22761e9ea839faabdf55e6373116f3423930196e"
+        },
+        "ComplexFibreCoordinateOverlaps.ir": {
+          "bytes": 1304,
+          "sha256": "0821558a3f41c74bd97b34afe0dd66cca6e3897713f16b3315efa7cd8be0b480"
+        },
+        "ComplexFibreCoordinateOverlaps.olean": {
+          "bytes": 104056,
+          "sha256": "8dc18381edcc10e625c540213458ac9cdab9657dd0aa7b7a0c59bd36fe43e6dd"
+        },
+        "ComplexFibreCoordinateOverlaps.olean.private": {
+          "bytes": 146656,
+          "sha256": "41caccc35698d7406027f175f53011571a57d90c41f4800222303082d3393d22"
+        },
+        "ComplexFibreCoordinateOverlaps.olean.server": {
+          "bytes": 7040,
+          "sha256": "9950418b215f553b0436c4c0344f063598ac677a3809f9af32e7b25549a7b765"
+        }
+      },
+      "elapsed_seconds": 153.55287814599797,
+      "finished_at_utc": "2026-10-07T00:33:31.154218+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "coordinate_overlaps",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/coordinate-overlaps-20261007/coordinate_overlaps.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordered_closures": [],
+      "peak_sampled_rss_bytes": 3524067328,
+      "receipt": {
+        "bytes": 224231,
+        "git_blob_sha": "dbfba81d5192eb5a617dc7f6d0628129b0d54faa",
+        "path": "verification/coordinate-overlaps-20261007/coordinate_overlaps.json",
+        "sha256": "e57dcfca238981422696cbec89d258c25d00720d2ae695d632771aa83134229c"
+      },
+      "rss_limit_bytes": 4831838208,
+      "source": {
+        "bytes": 7452,
+        "git_blob_sha": "dfa026e770bfa46fb298a90fd652718204d56a8c",
+        "path": "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean",
+        "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    },
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreCoordinateOverlapsAudit.ilean": {
+          "bytes": 1948,
+          "sha256": "d0c2cc93faff3b1ebe71d896875d8b1ca92ec350afaed9c2145ba10a885edbbd"
+        },
+        "ComplexFibreCoordinateOverlapsAudit.olean": {
+          "bytes": 40688,
+          "sha256": "abeb938d7e08645985938519aaab2d1721295a0b548f2ec5c2dca058cd91f63f"
+        }
+      },
+      "elapsed_seconds": 155.3467652429972,
+      "finished_at_utc": "2026-10-07T01:37:25.144760+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "coordinate_overlaps_audit",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 6033,
+        "git_blob_sha": "1d5640313e05d235a19cf0e8690cf8317575caa3",
+        "path": "verification/coordinate-overlaps-20261007/coordinate_overlaps_audit.log",
+        "sha256": "45b441bc9e86241e149196211f3e389c7c3bb472850ecb2279fd8809209cf231"
+      },
+      "ordered_closures": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_basicOpen"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_basicOpen_res"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_self"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_comp_of_le"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_self"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_ne_zero_iff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_evaluation_comp_of_le"
+        }
+      ],
+      "peak_sampled_rss_bytes": 5797294080,
+      "receipt": {
+        "bytes": 240635,
+        "git_blob_sha": "267af2f10cf6c671b2cf291b0b332fb23d3d5b99",
+        "path": "verification/coordinate-overlaps-20261007/coordinate_overlaps_audit.json",
+        "sha256": "5b9f281687918682ce11cc1b23cb6a52473b12f5bc682d3cecf368734e4b27e6"
+      },
+      "rss_limit_bytes": 7516192768,
+      "source": {
+        "bytes": 1206,
+        "git_blob_sha": "40e89b691790df6fc697129b9cd302b1514c58ad",
+        "path": ".verification/finite-cover-audits/ComplexFibreCoordinateOverlapsAudit.lean",
+        "sha256": "9b40a6a5bf357a204d8a591940beaff8def064cbdafd98847ce80b213ac3e650"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    }
+  ],
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "failed_attempts": [
+    {
+      "accepted": false,
+      "id": "rejected_inline_module_queries",
+      "log": {
+        "bytes": 7110,
+        "git_blob_sha": "84aeec0ae18e8e925b03a67c8462735401f7268e",
+        "path": "verification/coordinate-overlaps-20261007/rejected_inline_module_queries.log",
+        "sha256": "920c732bbd0a447ddc8145c9523714969a9388c9544e8f71fb03b50aad972e57"
+      },
+      "reason": null,
+      "receipt": {
+        "bytes": 210865,
+        "git_blob_sha": "889d9bc59f5504432a00948cc6d548fe9930a66e",
+        "path": "verification/coordinate-overlaps-20261007/rejected_inline_module_queries.json",
+        "sha256": "5e88a21b169e4e2227fa2aabf8269b256f798adddb1bf9775a2b7f686f1e7a7a"
+      }
+    },
+    {
+      "accepted": false,
+      "id": "rejected_ordinary_audit_rss",
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/coordinate-overlaps-20261007/rejected_ordinary_audit_rss.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "rss_limit",
+      "receipt": {
+        "bytes": 230468,
+        "git_blob_sha": "597ba93fbd1051c11336ab4ad11ca58c25851687",
+        "path": "verification/coordinate-overlaps-20261007/rejected_ordinary_audit_rss.json",
+        "sha256": "a5b297619b97c8ca49dc8aa241168513c37c4c94b879bb5c4012c9f1420ccd64"
+      }
+    }
+  ],
+  "full_build_run": false,
+  "inherited_s4_full_tuple_qualification_sha256": "6ca9ccc68c4e5ab5daa57e13182bb5c762351abb2da9f6262768ef60d79e2db4",
+  "inherited_s4_restoration_receipt_sha256": "6e3fc4d02d544c0e645e37084e0e9158bc57765ff3c75e53e72cd81ea1d8483e",
+  "new_declaration_count": 7,
+  "ordered_named_closure_count": 7,
+  "private_audit_archive_sha256": "125c0489752fa034d69d5000d3e9373ee67ba7bff380b4b5adb128438109ae2b",
+  "private_audit_readback_receipt_sha256": "6063ad3aa9436df81eb33a4662837e2823bb973f6da2bc219a27d935a921e969",
+  "published_evidence_files": {
+    ".verification/finite-cover-audits/ComplexFibreCoordinateOverlapsAudit.lean": {
+      "bytes": 1206,
+      "git_blob_sha": "40e89b691790df6fc697129b9cd302b1514c58ad",
+      "sha256": "9b40a6a5bf357a204d8a591940beaff8def064cbdafd98847ce80b213ac3e650"
+    },
+    "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean": {
+      "bytes": 7452,
+      "git_blob_sha": "dfa026e770bfa46fb298a90fd652718204d56a8c",
+      "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907"
+    },
+    "docs/COMPLEX_FIBRE_COORDINATE_OVERLAPS_2026-10-07.md": {
+      "bytes": 8573,
+      "git_blob_sha": "7d5038091bcc30a1f0507455d96cf2b605fbb183",
+      "sha256": "cec73df630cb9621446408b2db7911483e860fa13b05f5da7ce1aa4c77627ce2"
+    },
+    "verification/coordinate-overlaps-20261007/coordinate_overlaps.json": {
+      "bytes": 224231,
+      "git_blob_sha": "dbfba81d5192eb5a617dc7f6d0628129b0d54faa",
+      "sha256": "e57dcfca238981422696cbec89d258c25d00720d2ae695d632771aa83134229c"
+    },
+    "verification/coordinate-overlaps-20261007/coordinate_overlaps.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/coordinate-overlaps-20261007/coordinate_overlaps_audit.json": {
+      "bytes": 240635,
+      "git_blob_sha": "267af2f10cf6c671b2cf291b0b332fb23d3d5b99",
+      "sha256": "5b9f281687918682ce11cc1b23cb6a52473b12f5bc682d3cecf368734e4b27e6"
+    },
+    "verification/coordinate-overlaps-20261007/coordinate_overlaps_audit.log": {
+      "bytes": 6033,
+      "git_blob_sha": "1d5640313e05d235a19cf0e8690cf8317575caa3",
+      "sha256": "45b441bc9e86241e149196211f3e389c7c3bb472850ecb2279fd8809209cf231"
+    },
+    "verification/coordinate-overlaps-20261007/rejected_inline_module_queries.json": {
+      "bytes": 210865,
+      "git_blob_sha": "889d9bc59f5504432a00948cc6d548fe9930a66e",
+      "sha256": "5e88a21b169e4e2227fa2aabf8269b256f798adddb1bf9775a2b7f686f1e7a7a"
+    },
+    "verification/coordinate-overlaps-20261007/rejected_inline_module_queries.log": {
+      "bytes": 7110,
+      "git_blob_sha": "84aeec0ae18e8e925b03a67c8462735401f7268e",
+      "sha256": "920c732bbd0a447ddc8145c9523714969a9388c9544e8f71fb03b50aad972e57"
+    },
+    "verification/coordinate-overlaps-20261007/rejected_ordinary_audit_rss.json": {
+      "bytes": 230468,
+      "git_blob_sha": "597ba93fbd1051c11336ab4ad11ca58c25851687",
+      "sha256": "a5b297619b97c8ca49dc8aa241168513c37c4c94b879bb5c4012c9f1420ccd64"
+    },
+    "verification/coordinate-overlaps-20261007/rejected_ordinary_audit_rss.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "published_predecessor_commit": "aea739a40188a4fb6b92574364e83a430cbb3892",
+  "schema": "ACTUAL-COMPLEX-FIBRE-OVERLAPS-v1",
+  "scope": "Actual complex-fibre ratio-open, restriction, diagonal, two-denominator and genuine point-evaluation identities; finite bounded cover and whole-fibre compactness remain uncompiled.",
+  "standard_axioms_only": true,
+  "verified_at_utc": "2026-10-07T01:47:32.129428+00:00"
+}

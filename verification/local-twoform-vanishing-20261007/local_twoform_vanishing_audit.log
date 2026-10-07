@@ -1,0 +1,31 @@
+ArithCoh.Archimedean.IsAntiComplexTwoForm : ℂ [⋀^Fin 2]→L[ℝ] ℂ → Prop
+'ArithCoh.Archimedean.IsAntiComplexTwoForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.isAntiComplexTwoForm_zero : ArithCoh.Archimedean.IsAntiComplexTwoForm 0
+'ArithCoh.Archimedean.isAntiComplexTwoForm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.isAntiComplexTwoForm_add : ∀ (η θ : ℂ [⋀^Fin 2]→L[ℝ] ℂ),
+  ArithCoh.Archimedean.IsAntiComplexTwoForm η →
+    ArithCoh.Archimedean.IsAntiComplexTwoForm θ → ArithCoh.Archimedean.IsAntiComplexTwoForm (η + θ)
+'ArithCoh.Archimedean.isAntiComplexTwoForm_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.isAntiComplexTwoForm_smul : ∀ (b : ℂ) (η : ℂ [⋀^Fin 2]→L[ℝ] ℂ),
+  ArithCoh.Archimedean.IsAntiComplexTwoForm η → ArithCoh.Archimedean.IsAntiComplexTwoForm (b • η)
+'ArithCoh.Archimedean.isAntiComplexTwoForm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.antiComplexTwoForm_apply : ∀ (η : ℂ [⋀^Fin 2]→L[ℝ] ℂ),
+  ArithCoh.Archimedean.IsAntiComplexTwoForm η → ∀ (u v : ℂ), η ![u, v] = star u * (star v * η ![1, 1])
+'ArithCoh.Archimedean.antiComplexTwoForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.antiComplexTwoForm_eq_zero : ∀ (η : ℂ [⋀^Fin 2]→L[ℝ] ℂ),
+  ArithCoh.Archimedean.IsAntiComplexTwoForm η → η = 0
+'ArithCoh.Archimedean.antiComplexTwoForm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.wedgeOne_isAntiComplexTwoForm : ∀ (α β : ℂ →L[ℝ] ℂ),
+  (∀ (c v : ℂ), α (c * v) = star c * α v) →
+    (∀ (c v : ℂ), β (c * v) = star c * β v) →
+      ArithCoh.Archimedean.IsAntiComplexTwoForm (ArithCoh.Archimedean.wedgeOne α β)
+'ArithCoh.Archimedean.wedgeOne_isAntiComplexTwoForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.form01_smul_antilinear : ∀ (a c v : ℂ),
+  (ArithCoh.Archimedean.form01 a) (c * v) = star c * (ArithCoh.Archimedean.form01 a) v
+'ArithCoh.Archimedean.form01_smul_antilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.localDbar01_isAntiComplexTwoForm : ∀ (a : ℂ → ℂ) (z : ℂ),
+  ArithCoh.Archimedean.IsAntiComplexTwoForm (ArithCoh.Archimedean.localDbar01 a z)
+'ArithCoh.Archimedean.localDbar01_isAntiComplexTwoForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.localDbar01_eq_zero_from_antilinearity : ∀ (a : ℂ → ℂ) (z : ℂ),
+  ArithCoh.Archimedean.localDbar01 a z = 0
+'ArithCoh.Archimedean.localDbar01_eq_zero_from_antilinearity' depends on axioms: [propext, Classical.choice, Quot.sound]

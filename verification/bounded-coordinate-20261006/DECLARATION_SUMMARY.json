@@ -1,0 +1,704 @@
+{
+  "schema": "bounded-coordinate-declaration-review-v1",
+  "review_date_utc": "2026-10-06",
+  "review_method": "Read-only source, exact successful log, and receipt review; no compilation or dependency-tree hashing. Only new review artifacts were written.",
+  "generic_context": [
+    "{S ι : Type*}",
+    "[CommRing S]",
+    "[Algebra ℂ S]",
+    "v : ι → S",
+    "hv : Algebra.adjoin ℂ (Set.range v) = ⊤ for descent, homeomorphism, closed embedding, and bounded affine compactness"
+  ],
+  "generic_topology": "AffineComplexPoint S has the topology induced by all regular-function evaluations into usual ℂ; ι → ℂ has the product topology; kernel zero locus has the subtype topology.",
+  "actual_context": [
+    "{K : Type}",
+    "[Field K]",
+    "[NumberField K]",
+    "C : ProjectiveFlatRelativeCurve K",
+    "σ : K →+* ℂ",
+    "i : Fin (C.dimension + 1)"
+  ],
+  "inherited_curve_fields": {
+    "X": "Scheme",
+    "f": "X ⟶ Spec (CommRingCat.of (𝓞 K))",
+    "dimension": "ℕ (ambient projective-space index)",
+    "embedding": "X ⟶ ArithCoh.Projective.space (𝓞 K) dimension",
+    "closed": "IsClosedImmersion embedding",
+    "overBase": "embedding ≫ ArithCoh.Projective.structureMap (𝓞 K) dimension = f",
+    "flat": "Flat f",
+    "relDimOne": "∀ s, topologicalKrullDim (f.fiber s) = 1"
+  },
+  "actual_scalar_action": "affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i), induced by the actual structure morphism, not transported by choosing new generators.",
+  "global_image_topology": "The source theorem begins with letI := complexRationalPointTopology C σ. The log pretty-printer omits that local instance from its displayed statement.",
+  "scope_limits": [
+    "No finiteness hypothesis in the generic theorem; its infinite-index endpoint uses product topology and Tychonoff compactness.",
+    "Actual coordinate index is Fin (C.dimension + 1), with dimension the ambient projective-space dimension.",
+    "No bounded finite-cover theorem or whole complex-rational-point compactness theorem.",
+    "No extra smoothness or analytic relative-dimension-one hypothesis, and no inference of smoothness from the inherited curve fields.",
+    "No forms, Dolbeault/current complex, pairing, harmonic, spectral, regularization, or Quillen endpoint is proved in these two files.",
+    "No full-project build."
+  ],
+  "semantic_review": "No defect found in the stated endpoints; exact scope and topology qualifications are necessary.",
+  "audits": [
+    {
+      "kind": "generic",
+      "source": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/AffineGeneratorPointAudit.lean",
+      "source_sha256": "df2be92a8348de249fbd366bc0bb2d6842229da3f1068bac56b2209872fc0789",
+      "log": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/source-check-preparation/records/20261006T214739.669451Z-51abbc3eaf3f473fa95839d8b209ae9f-generic_audit.log",
+      "log_sha256": "1279c9a89fb67a9773d7b80267313d179835dc0ab7727018495c122e5eb30280",
+      "new_declaration_count": 25,
+      "reused_interface_count": 15,
+      "ordered_declaration_count": 40,
+      "entries": [
+        {
+          "ordinal": 1,
+          "query": "ArithCoh.Archimedean.coordinateEvaluation",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.coordinateEvaluation : {S : Type u_1} →\n  {ι : Type u_2} →\n    [inst : CommRing S] → [inst_1 : Algebra ℂ S] → (ι → S) → ArithCoh.Archimedean.AffineComplexPoint S → ι → ℂ",
+          "axiom_closure_target": "ArithCoh.Archimedean.coordinateEvaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "query": "ArithCoh.Archimedean.coordinateEvaluation_apply",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.coordinateEvaluation_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),\n  ArithCoh.Archimedean.coordinateEvaluation v x i = x.toAlgHom (v i)",
+          "axiom_closure_target": "ArithCoh.Archimedean.coordinateEvaluation_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "query": "ArithCoh.Archimedean.generator_aeval_surjective",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generator_aeval_surjective : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S), Algebra.adjoin ℂ (Set.range v) = ⊤ → Function.Surjective ⇑(MvPolynomial.aeval v)",
+          "axiom_closure_target": "ArithCoh.Archimedean.generator_aeval_surjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "query": "ArithCoh.Archimedean.generatorKernelZeroSet",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorKernelZeroSet : {S : Type u_1} →\n  {ι : Type u_2} → [inst : CommRing S] → [Algebra ℂ S] → (ι → S) → Set (ι → ℂ)",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorKernelZeroSet",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 5,
+          "query": "ArithCoh.Archimedean.GeneratorKernelZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.GeneratorKernelZeroLocus : {S : Type u_1} →\n  {ι : Type u_2} → [inst : CommRing S] → [Algebra ℂ S] → (ι → S) → Type u_2",
+          "axiom_closure_target": "ArithCoh.Archimedean.GeneratorKernelZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "query": "ArithCoh.Archimedean.eval_coordinateEvaluation",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.eval_coordinateEvaluation : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (p : MvPolynomial ι ℂ),\n  (MvPolynomial.eval (ArithCoh.Archimedean.coordinateEvaluation v x)) p = x.toAlgHom ((MvPolynomial.aeval v) p)",
+          "axiom_closure_target": "ArithCoh.Archimedean.eval_coordinateEvaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 7,
+          "query": "ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S),\n  ArithCoh.Archimedean.coordinateEvaluation v x ∈ ArithCoh.Archimedean.generatorKernelZeroSet v",
+          "axiom_closure_target": "ArithCoh.Archimedean.coordinateEvaluation_mem_kernelZeroSet",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "query": "ArithCoh.Archimedean.generatorToZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorToZeroLocus : {S : Type u_1} →\n  {ι : Type u_2} →\n    [inst : CommRing S] →\n      [inst_1 : Algebra ℂ S] →\n        (v : ι → S) → ArithCoh.Archimedean.AffineComplexPoint S → ArithCoh.Archimedean.GeneratorKernelZeroLocus v",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorToZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "query": "ArithCoh.Archimedean.generatorToZeroLocus_apply",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorToZeroLocus_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),\n  ↑(ArithCoh.Archimedean.generatorToZeroLocus v x) i = x.toAlgHom (v i)",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorToZeroLocus_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "query": "ArithCoh.Archimedean.generatorKernelZeroLocus_ker",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorKernelZeroLocus_ker : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v),\n  RingHom.ker (MvPolynomial.aeval v).toRingHom ≤ RingHom.ker (MvPolynomial.aeval ↑z).toRingHom",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorKernelZeroLocus_ker",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 11,
+          "query": "ArithCoh.Archimedean.descendAlgebraMap",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.descendAlgebraMap : {A : Type u_1} →\n  {B : Type u_2} →\n    [inst : CommRing A] →\n      [inst_1 : CommRing B] →\n        [inst_2 : Algebra ℂ A] →\n          [inst_3 : Algebra ℂ B] →\n            (f : A →ₐ[ℂ] B) → (g : A →ₐ[ℂ] ℂ) → Function.Surjective ⇑f → (∀ (p : A), f p = 0 → g p = 0) → B →ₐ[ℂ] ℂ",
+          "axiom_closure_target": "ArithCoh.Archimedean.descendAlgebraMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 12,
+          "query": "ArithCoh.Archimedean.descendAlgebraMap_apply",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.descendAlgebraMap_apply : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]\n  [inst_1 : CommRing B] [inst_2 : Algebra ℂ A] [inst_3 : Algebra ℂ B] (f : A →ₐ[ℂ] B) (g : A →ₐ[ℂ] ℂ)\n  (hf : Function.Surjective ⇑f) (hfg : ∀ (p : A), f p = 0 → g p = 0) (p : A),\n  (ArithCoh.Archimedean.descendAlgebraMap f g hf hfg) (f p) = g p",
+          "axiom_closure_target": "ArithCoh.Archimedean.descendAlgebraMap_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 13,
+          "query": "ArithCoh.Archimedean.generatorFromZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorFromZeroLocus : {S : Type u_1} →\n  {ι : Type u_2} →\n    [inst : CommRing S] →\n      [inst_1 : Algebra ℂ S] →\n        (v : ι → S) →\n          Algebra.adjoin ℂ (Set.range v) = ⊤ →\n            ArithCoh.Archimedean.GeneratorKernelZeroLocus v → ArithCoh.Archimedean.AffineComplexPoint S",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorFromZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 14,
+          "query": "ArithCoh.Archimedean.generatorFromZeroLocus_aeval",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorFromZeroLocus_aeval : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)\n  (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v) (p : MvPolynomial ι ℂ),\n  (ArithCoh.Archimedean.generatorFromZeroLocus v hv z).toAlgHom ((MvPolynomial.aeval v) p) = (MvPolynomial.eval ↑z) p",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorFromZeroLocus_aeval",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 15,
+          "query": "ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)\n  (x : ArithCoh.Archimedean.AffineComplexPoint S),\n  ArithCoh.Archimedean.generatorFromZeroLocus v hv (ArithCoh.Archimedean.generatorToZeroLocus v x) = x",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorFromZeroLocus_toZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 16,
+          "query": "ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)\n  (z : ArithCoh.Archimedean.GeneratorKernelZeroLocus v),\n  ArithCoh.Archimedean.generatorToZeroLocus v (ArithCoh.Archimedean.generatorFromZeroLocus v hv z) = z",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorToZeroLocus_fromZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 17,
+          "query": "ArithCoh.Archimedean.continuous_coordinateEvaluation",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.continuous_coordinateEvaluation : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S), Continuous (ArithCoh.Archimedean.coordinateEvaluation v)",
+          "axiom_closure_target": "ArithCoh.Archimedean.continuous_coordinateEvaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 18,
+          "query": "ArithCoh.Archimedean.continuous_generatorToZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.continuous_generatorToZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S), Continuous (ArithCoh.Archimedean.generatorToZeroLocus v)",
+          "axiom_closure_target": "ArithCoh.Archimedean.continuous_generatorToZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 19,
+          "query": "ArithCoh.Archimedean.continuous_generatorFromZeroLocus",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.continuous_generatorFromZeroLocus : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤),\n  Continuous (ArithCoh.Archimedean.generatorFromZeroLocus v hv)",
+          "axiom_closure_target": "ArithCoh.Archimedean.continuous_generatorFromZeroLocus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 20,
+          "query": "ArithCoh.Archimedean.generatorPointHomeomorph",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorPointHomeomorph : {S : Type u_1} →\n  {ι : Type u_2} →\n    [inst : CommRing S] →\n      [inst_1 : Algebra ℂ S] →\n        (v : ι → S) →\n          Algebra.adjoin ℂ (Set.range v) = ⊤ →\n            ArithCoh.Archimedean.AffineComplexPoint S ≃ₜ ArithCoh.Archimedean.GeneratorKernelZeroLocus v",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorPointHomeomorph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 21,
+          "query": "ArithCoh.Archimedean.generatorPointHomeomorph_apply",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorPointHomeomorph_apply : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S) (hv : Algebra.adjoin ℂ (Set.range v) = ⊤)\n  (x : ArithCoh.Archimedean.AffineComplexPoint S) (i : ι),\n  ↑((ArithCoh.Archimedean.generatorPointHomeomorph v hv) x) i = x.toAlgHom (v i)",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorPointHomeomorph_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 22,
+          "query": "ArithCoh.Archimedean.generatorKernelZeroSet_isClosed",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.generatorKernelZeroSet_isClosed : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S), IsClosed (ArithCoh.Archimedean.generatorKernelZeroSet v)",
+          "axiom_closure_target": "ArithCoh.Archimedean.generatorKernelZeroSet_isClosed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 23,
+          "query": "ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S),\n  Algebra.adjoin ℂ (Set.range v) = ⊤ → Topology.IsClosedEmbedding (ArithCoh.Archimedean.coordinateEvaluation v)",
+          "axiom_closure_target": "ArithCoh.Archimedean.coordinateEvaluation_isClosedEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 24,
+          "query": "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact : ∀ (ι : Type u_1), IsCompact {z | ∀ (i : ι), ‖z i‖ ≤ 1}",
+          "axiom_closure_target": "ArithCoh.Archimedean.unitCoordinatePolydisk_isCompact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 25,
+          "query": "ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact : ∀ {S : Type u_1} {ι : Type u_2} [inst : CommRing S]\n  [inst_1 : Algebra ℂ S] (v : ι → S),\n  Algebra.adjoin ℂ (Set.range v) = ⊤ → IsCompact {x | ∀ (i : ι), ‖x.toAlgHom (v i)‖ ≤ 1}",
+          "axiom_closure_target": "ArithCoh.Archimedean.boundedGeneratorCoordinates_isCompact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 26,
+          "query": "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.AffineComplexPoint.continuous_iff : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]\n  {X : Type u_2} [inst_2 : TopologicalSpace X] (f : X → ArithCoh.Archimedean.AffineComplexPoint S),\n  Continuous f ↔ ∀ (s : S), Continuous fun x => (f x).toAlgHom s",
+          "axiom_closure_target": "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 27,
+          "query": "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.AffineComplexPoint.continuous_eval : ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : Algebra ℂ S]\n  (s : S), Continuous fun x => x.toAlgHom s",
+          "axiom_closure_target": "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 28,
+          "query": "Algebra.adjoin_range_eq_range_aeval",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "Algebra.adjoin_range_eq_range_aeval : ∀ (R : Type u_1) {S₁ : Type u_2} {σ : Type u_3} [inst : CommSemiring R]\n  [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁] (f : σ → S₁),\n  Algebra.adjoin R (Set.range f) = (MvPolynomial.aeval f).range",
+          "axiom_closure_target": "Algebra.adjoin_range_eq_range_aeval",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 29,
+          "query": "AlgHom.range_eq_top",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@AlgHom.range_eq_top : ∀ {R : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommSemiring R] [inst_1 : Semiring A]\n  [inst_2 : Algebra R A] [inst_3 : Semiring B] [inst_4 : Algebra R B] (f : A →ₐ[R] B),\n  f.range = ⊤ ↔ Function.Surjective ⇑f",
+          "axiom_closure_target": "AlgHom.range_eq_top",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 30,
+          "query": "AlgHom.liftOfSurjective",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@AlgHom.liftOfSurjective : {R : Type u_1} →\n  {A : Type u_2} →\n    {B : Type u_3} →\n      {C : Type u_4} →\n        [inst : CommRing R] →\n          [inst_1 : CommRing A] →\n            [inst_2 : CommRing B] →\n              [inst_3 : CommRing C] →\n                [inst_4 : Algebra R A] →\n                  [inst_5 : Algebra R B] →\n                    [inst_6 : Algebra R C] →\n                      (f : A →ₐ[R] B) →\n                        Function.Surjective ⇑f →\n                          (g : A →ₐ[R] C) → RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom → B →ₐ[R] C",
+          "axiom_closure_target": "AlgHom.liftOfSurjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 31,
+          "query": "AlgHom.liftOfSurjective_apply",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@AlgHom.liftOfSurjective_apply : ∀ {R : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4} [inst : CommRing R]\n  [inst_1 : CommRing A] [inst_2 : CommRing B] [inst_3 : CommRing C] [inst_4 : Algebra R A] [inst_5 : Algebra R B]\n  [inst_6 : Algebra R C] (f : A →ₐ[R] B) (hf : Function.Surjective ⇑f) (g : A →ₐ[R] C)\n  (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom) (x : A), (f.liftOfSurjective hf g H) (f x) = g x",
+          "axiom_closure_target": "AlgHom.liftOfSurjective_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 32,
+          "query": "MvPolynomial.comp_aeval_apply",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@MvPolynomial.comp_aeval_apply : ∀ {R : Type u_1} {S₁ : Type u_2} {σ : Type u_3} [inst : CommSemiring R]\n  [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁] (f : σ → S₁) {B : Type u_4} [inst_3 : CommSemiring B]\n  [inst_4 : Algebra R B] (φ : S₁ →ₐ[R] B) (p : MvPolynomial σ R),\n  φ ((MvPolynomial.aeval f) p) = (MvPolynomial.aeval fun i => φ (f i)) p",
+          "axiom_closure_target": "MvPolynomial.comp_aeval_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 33,
+          "query": "MvPolynomial.continuous_eval",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@MvPolynomial.continuous_eval : ∀ {X : Type u_1} {σ : Type u_2} [inst : TopologicalSpace X] [inst_1 : CommSemiring X]\n  [IsTopologicalSemiring X] (p : MvPolynomial σ X), Continuous fun x => (MvPolynomial.eval x) p",
+          "axiom_closure_target": "MvPolynomial.continuous_eval",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 34,
+          "query": "isClosed_biInter",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@isClosed_biInter : ∀ {X : Type u_1} {α : Type u_2} [inst : TopologicalSpace X] {s : Set α} {f : α → Set X},\n  (∀ i ∈ s, IsClosed (f i)) → IsClosed (⋂ i ∈ s, f i)",
+          "axiom_closure_target": "isClosed_biInter",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 35,
+          "query": "isClosed_eq",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@isClosed_eq : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [T2Space X]\n  {f g : Y → X}, Continuous f → Continuous g → IsClosed {y | f y = g y}",
+          "axiom_closure_target": "isClosed_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 36,
+          "query": "Homeomorph.isClosedEmbedding",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@Homeomorph.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]\n  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y), Topology.IsClosedEmbedding ⇑h",
+          "axiom_closure_target": "Homeomorph.isClosedEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 37,
+          "query": "IsClosed.isClosedEmbedding_subtypeVal",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@IsClosed.isClosedEmbedding_subtypeVal : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},\n  IsClosed s → Topology.IsClosedEmbedding Subtype.val",
+          "axiom_closure_target": "IsClosed.isClosedEmbedding_subtypeVal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 38,
+          "query": "isCompact_pi_infinite",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@isCompact_pi_infinite : ∀ {ι : Type u_1} {X : ι → Type u_2} [inst : (i : ι) → TopologicalSpace (X i)]\n  {s : (i : ι) → Set (X i)}, (∀ (i : ι), IsCompact (s i)) → IsCompact {x | ∀ (i : ι), x i ∈ s i}",
+          "axiom_closure_target": "isCompact_pi_infinite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 39,
+          "query": "isCompact_closedBall",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@isCompact_closedBall : ∀ {α : Type u_1} {inst : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ),\n  IsCompact (Metric.closedBall x r)",
+          "axiom_closure_target": "ProperSpace.isCompact_closedBall",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 40,
+          "query": "Topology.IsClosedEmbedding.isCompact_preimage",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@Topology.IsClosedEmbedding.isCompact_preimage : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]\n  [inst_1 : TopologicalSpace Y] {f : X → Y},\n  Topology.IsClosedEmbedding f → ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K)",
+          "axiom_closure_target": "Topology.IsClosedEmbedding.isCompact_preimage",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "actual_complex_fibre",
+      "source": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/reset2-bounded-coordinate-audits/ComplexFibreBoundedCoordinatesAudit.lean",
+      "source_sha256": "d706ecd480f39bf451a85cfc213b526abc27f06c849ca4e0fd6326d220000458",
+      "log": "/workspace/scratch/cbb599bc73b9/arith-restart-20261006T1635/actual-audit-one-use-7g/records/20261006T222522.229785Z-f17e65e1849049c69ed0ff1087511b55-actual_audit.log",
+      "log_sha256": "eecd8e9f5b641182f0febb662d4d4e6b3dfdfefcf59ff4941b3e22322312c171",
+      "new_declaration_count": 6,
+      "reused_interface_count": 7,
+      "ordered_declaration_count": 13,
+      "entries": [
+        {
+          "ordinal": 1,
+          "query": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation : {K : Type} →\n  [inst : Field K] →\n    [inst_1 : NumberField K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : K →+* ℂ) →\n          (i : Fin (C.dimension + 1)) →\n            ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)\n                (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) →\n              Fin (C.dimension + 1) → ℂ",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "query": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_apply",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_apply : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))\n  (p :\n    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)\n      (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i))\n  (j : Fin (C.dimension + 1)),\n  ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i p j =\n    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p\n      (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "query": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_eq_coordinateEvaluation",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_eq_coordinateEvaluation : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (i : Fin (C.dimension + 1)),\n  ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i =\n    ArithCoh.Archimedean.coordinateEvaluation (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i) ∘\n      ⇑(ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint (ArithCoh.Archimedean.complexFibreMap C σ)\n          ⋯)",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_eq_coordinateEvaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "query": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_isClosedEmbedding",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_isClosedEmbedding : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (i : Fin (C.dimension + 1)),\n  Topology.IsClosedEmbedding (ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i)",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_isClosedEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 5,
+          "query": "ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_isCompact",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_isCompact : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (i : Fin (C.dimension + 1)),\n  IsCompact\n    {p |\n      ∀ (j : Fin (C.dimension + 1)),\n        ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p\n              (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)‖ ≤\n          1}",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_isCompact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "query": "ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_image_isCompact",
+          "new_in_checkpoint": true,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_image_isCompact : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (i : Fin (C.dimension + 1)),\n  IsCompact\n    (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ\n        (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) ''\n      {p |\n        ∀ (j : Fin (C.dimension + 1)),\n          ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p\n                (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)‖ ≤\n            1})",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_image_isCompact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 7,
+          "query": "ArithCoh.Archimedean.affineSectionAlgebra",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.affineSectionAlgebra : {X : AlgebraicGeometry.Scheme} →\n  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →\n    (U : X.Opens) → Algebra ℂ ↑(X.presheaf.obj (Opposite.op U))",
+          "axiom_closure_target": "ArithCoh.Archimedean.affineSectionAlgebra",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "query": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (i : Fin (C.dimension + 1)),\n  Algebra.adjoin ℂ (Set.range (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i)) = ⊤",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "query": "ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),\n  AlgebraicGeometry.IsAffineOpen (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "query": "ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →\n  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →\n    {U : X.Opens} →\n      AlgebraicGeometry.IsAffineOpen U →\n        ArithCoh.Archimedean.AffineSchemePoint f U ≃ₜ ArithCoh.Archimedean.AffineSectionComplexPoint f U",
+          "axiom_closure_target": "ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 11,
+          "query": "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply : ∀ {X : AlgebraicGeometry.Scheme}\n  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}\n  (hU : AlgebraicGeometry.IsAffineOpen U) (p : ArithCoh.Archimedean.AffineSchemePoint f U)\n  (s : ↑(X.presheaf.obj (Opposite.op U))),\n  (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint f hU p).toAlgHom s =\n    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s",
+          "axiom_closure_target": "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 12,
+          "query": "ArithCoh.Archimedean.complexRationalPointTopology",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.complexRationalPointTopology : {K : Type} →\n  [inst : Field K] →\n    [inst_1 : NumberField K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : K →+* ℂ) → TopologicalSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)",
+          "axiom_closure_target": "ArithCoh.Archimedean.complexRationalPointTopology",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "ordinal": 13,
+          "query": "ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint",
+          "new_in_checkpoint": false,
+          "exact_successful_log_type_display": "@ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),\n  AlgebraicGeometry.IsAffineOpen U →\n    Continuous (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)",
+          "axiom_closure_target": "ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}

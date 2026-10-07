@@ -1,0 +1,107 @@
+@ArithCoh.Archimedean.ImplicitZeroSlice : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] → [Zero B] → OpenPartialHomeomorph X (A × B) → Type u_1
+@ArithCoh.Archimedean.implicitZeroSlice_coordinates : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z : ArithCoh.Archimedean.ImplicitZeroSlice e), ((↑e ↑z).1, 0) = ↑e ↑z
+@ArithCoh.Archimedean.implicitZeroSliceInverse : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            [inst_3 : Zero B] →
+              (e : OpenPartialHomeomorph X (A × B)) →
+                ArithCoh.Archimedean.ImplicitZeroSlice e → A → ArithCoh.Archimedean.ImplicitZeroSlice e
+@ArithCoh.Archimedean.implicitZeroSliceInverse_val : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e) {u : A},
+  (u, 0) ∈ e.target → ↑(ArithCoh.Archimedean.implicitZeroSliceInverse e z0 u) = ↑e.symm (u, 0)
+@ArithCoh.Archimedean.implicitZeroSliceInverse_of_notMem : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e) {u : A},
+  (u, 0) ∉ e.target → ArithCoh.Archimedean.implicitZeroSliceInverse e z0 u = z0
+@ArithCoh.Archimedean.implicitZeroSliceChart : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            [inst_3 : Zero B] →
+              (e : OpenPartialHomeomorph X (A × B)) →
+                ArithCoh.Archimedean.ImplicitZeroSlice e →
+                  OpenPartialHomeomorph (ArithCoh.Archimedean.ImplicitZeroSlice e) A
+@ArithCoh.Archimedean.implicitZeroSliceChart_source : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  (ArithCoh.Archimedean.implicitZeroSliceChart e z0).source = {z | ↑z ∈ e.source}
+@ArithCoh.Archimedean.implicitZeroSliceChart_target : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  (ArithCoh.Archimedean.implicitZeroSliceChart e z0).target = {u | (u, 0) ∈ e.target}
+@ArithCoh.Archimedean.implicitZeroSliceChart_mem_source : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 z : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  z ∈ (ArithCoh.Archimedean.implicitZeroSliceChart e z0).source ↔ ↑z ∈ e.source
+@ArithCoh.Archimedean.implicitZeroSliceChart_mem_target : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e) (u : A),
+  u ∈ (ArithCoh.Archimedean.implicitZeroSliceChart e z0).target ↔ (u, 0) ∈ e.target
+@ArithCoh.Archimedean.implicitZeroSliceChart_apply : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 z : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  ↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0) z = (↑e ↑z).1
+@ArithCoh.Archimedean.implicitZeroSliceChart_symm_apply_val : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e) {u : A},
+  (u, 0) ∈ e.target → ↑(↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0).symm u) = ↑e.symm (u, 0)
+@ArithCoh.Archimedean.implicitZeroSliceChart_left_inv : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e)
+  {z : ArithCoh.Archimedean.ImplicitZeroSlice e},
+  ↑z ∈ e.source →
+    ↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0).symm (↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0) z) = z
+@ArithCoh.Archimedean.implicitZeroSliceChart_right_inv : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e) {u : A},
+  (u, 0) ∈ e.target →
+    ↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0) (↑(ArithCoh.Archimedean.implicitZeroSliceChart e z0).symm u) = u
+@ArithCoh.Archimedean.implicitZeroSliceChart_open_source : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)), IsOpen {z | ↑z ∈ e.source}
+@ArithCoh.Archimedean.implicitZeroSliceChart_open_target : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)), IsOpen {u | (u, 0) ∈ e.target}
+@ArithCoh.Archimedean.implicitZeroSliceChart_center_mem_source : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  ↑z0 ∈ e.source → z0 ∈ (ArithCoh.Archimedean.implicitZeroSliceChart e z0).source
+@ArithCoh.Archimedean.implicitZeroSliceChart_center_mem_target : ∀ {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace A] [inst_2 : TopologicalSpace B] [inst_3 : Zero B]
+  (e : OpenPartialHomeomorph X (A × B)) (z0 : ArithCoh.Archimedean.ImplicitZeroSlice e),
+  ↑z0 ∈ e.source → (↑e ↑z0).1 ∈ (ArithCoh.Archimedean.implicitZeroSliceChart e z0).target
+'ArithCoh.Archimedean.ImplicitZeroSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSlice_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceInverse_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceInverse_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_mem_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_mem_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_symm_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_left_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_right_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_open_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_open_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.implicitZeroSliceChart_center_mem_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

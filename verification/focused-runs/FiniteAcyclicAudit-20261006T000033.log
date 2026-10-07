@@ -1,0 +1,103 @@
+@ArithCoh.FiniteHermitian.detCoordinate : {n : ℕ} →
+  {V : Type u_1} → [inst : AddCommGroup V] → [inst_1 : Module ℂ V] → Module.Basis (Fin n) ℂ V → ↥(⋀[ℂ]^n V) ≃ₗ[ℂ] ℂ
+@ArithCoh.FiniteHermitian.detLineCoordinate : {n m : ℕ} →
+  {V : Type u_1} →
+    {W : Type u_2} →
+      [inst : AddCommGroup V] →
+        [inst_1 : Module ℂ V] →
+          [inst_2 : AddCommGroup W] →
+            [inst_3 : Module ℂ W] →
+              Module.Basis (Fin n) ℂ V → Module.Basis (Fin m) ℂ W → ArithCoh.FiniteHermitian.DetLine n m V W ≃ₗ[ℂ] ℂ
+@ArithCoh.FiniteHermitian.detLineNorm_tmul : ∀ {n m : ℕ} {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℂ W]
+  (e : OrthonormalBasis (Fin n) ℂ V) (f : OrthonormalBasis (Fin m) ℂ W) (x : ↥(⋀[ℂ]^n V))
+  (φ : Module.Dual ℂ ↥(⋀[ℂ]^m W)),
+  ArithCoh.FiniteHermitian.detLineNorm e f (x ⊗ₜ[ℂ] φ) =
+    ‖(ArithCoh.FiniteHermitian.detCoordinate e.toBasis) x‖ * ‖φ (ArithCoh.FiniteHermitian.detVector f.toBasis)‖
+@ArithCoh.FiniteHermitian.detLineNorm_basis_independent : ∀ {n m : ℕ} {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] (e e' : OrthonormalBasis (Fin n) ℂ V) (f f' : OrthonormalBasis (Fin m) ℂ W)
+  (t : ArithCoh.FiniteHermitian.DetLine n m V W),
+  ArithCoh.FiniteHermitian.detLineNorm e' f' t = ArithCoh.FiniteHermitian.detLineNorm e f t
+@ArithCoh.FiniteHermitian.acyclicContraction : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : AddCommGroup V] →
+      [inst_1 : Module ℂ V] →
+        [inst_2 : AddCommGroup W] →
+          [inst_3 : Module ℂ W] → {n : ℕ} → (V ≃ₗ[ℂ] W) → ArithCoh.FiniteHermitian.DetLine n n V W →ₗ[ℂ] ℂ
+@ArithCoh.FiniteHermitian.acyclicTrivialization : {V : Type u_1} →
+  {W : Type u_2} →
+    [inst : AddCommGroup V] →
+      [inst_1 : Module ℂ V] →
+        [inst_2 : AddCommGroup W] →
+          [inst_3 : Module ℂ W] →
+            {n : ℕ} →
+              Module.Basis (Fin n) ℂ V →
+                Module.Basis (Fin n) ℂ W → (V ≃ₗ[ℂ] W) → ArithCoh.FiniteHermitian.DetLine n n V W ≃ₗ[ℂ] ℂ
+@ArithCoh.FiniteHermitian.acyclicTrivialization_basis_independent : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : AddCommGroup V] [inst_1 : Module ℂ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℂ W] {n : ℕ}
+  (b b' : Module.Basis (Fin n) ℂ V) (c c' : Module.Basis (Fin n) ℂ W) (d : V ≃ₗ[ℂ] W),
+  ArithCoh.FiniteHermitian.acyclicTrivialization b c d = ArithCoh.FiniteHermitian.acyclicTrivialization b' c' d
+@ArithCoh.FiniteHermitian.acyclicTrivialization_symm_one : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V]
+  [inst_1 : Module ℂ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℂ W] {n : ℕ} (b : Module.Basis (Fin n) ℂ V)
+  (c : Module.Basis (Fin n) ℂ W) (d : V ≃ₗ[ℂ] W),
+  (ArithCoh.FiniteHermitian.acyclicTrivialization b c d).symm 1 =
+    (ArithCoh.FiniteHermitian.differentialDeterminant b c d)⁻¹ • ArithCoh.FiniteHermitian.detLineVector b c
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_one : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℂ W] {n : ℕ}
+  (e : OrthonormalBasis (Fin n) ℂ V) (f : OrthonormalBasis (Fin n) ℂ W) (d : V ≃ₗ[ℂ] W),
+  ArithCoh.FiniteHermitian.transportedAcyclicNorm e f d 1 =
+    ‖ArithCoh.FiniteHermitian.differentialDeterminant e.toBasis f.toBasis d‖⁻¹
+@ArithCoh.FiniteHermitian.transportedAcyclicNorm_rankOne : ∀ {V : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℂ V] [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℂ W]
+  (e : OrthonormalBasis (Fin 1) ℂ V) (f : OrthonormalBasis (Fin 1) ℂ W) (d : V ≃ₗ[ℂ] W) (s : ℂ),
+  d (e 0) = s • f 0 →
+    (ArithCoh.FiniteHermitian.acyclicTrivialization e.toBasis f.toBasis d)
+          (ArithCoh.FiniteHermitian.detLineVector e.toBasis f.toBasis) =
+        s ∧
+      ArithCoh.FiniteHermitian.transportedAcyclicNorm e f d 1 = ‖s‖⁻¹
+ArithCoh.FiniteHermitian.scalarComplex_determinant_transport : ∀ (s : ℂ) (hs : s ≠ 0),
+  (ArithCoh.FiniteHermitian.acyclicTrivialization ArithCoh.FiniteHermitian.scalarOrthonormalBasis.toBasis
+          ArithCoh.FiniteHermitian.scalarOrthonormalBasis.toBasis (ArithCoh.FiniteHermitian.scalarDifferential s hs))
+        (ArithCoh.FiniteHermitian.detLineVector ArithCoh.FiniteHermitian.scalarOrthonormalBasis.toBasis
+          ArithCoh.FiniteHermitian.scalarOrthonormalBasis.toBasis) =
+      s ∧
+    ArithCoh.FiniteHermitian.transportedAcyclicNorm ArithCoh.FiniteHermitian.scalarOrthonormalBasis
+        ArithCoh.FiniteHermitian.scalarOrthonormalBasis (ArithCoh.FiniteHermitian.scalarDifferential s hs) 1 =
+      ‖s‖⁻¹
+ArithCoh.FiniteHermitian.scalarComplex_one_norm : ArithCoh.FiniteHermitian.transportedAcyclicNorm
+    ArithCoh.FiniteHermitian.scalarOrthonormalBasis ArithCoh.FiniteHermitian.scalarOrthonormalBasis
+    (ArithCoh.FiniteHermitian.scalarDifferential 1 ⋯) 1 =
+  1
+ArithCoh.FiniteHermitian.scalarComplex_two_norm : ArithCoh.FiniteHermitian.transportedAcyclicNorm
+    ArithCoh.FiniteHermitian.scalarOrthonormalBasis ArithCoh.FiniteHermitian.scalarOrthonormalBasis
+    (ArithCoh.FiniteHermitian.scalarDifferential 2 ArithCoh.FiniteHermitian.scalarComplex_two_norm._proof_1) 1 =
+  2⁻¹
+ArithCoh.FiniteHermitian.scalarComplex_unitPhase_norm : ∀ (s : ℂ) (hs : s ≠ 0),
+  ‖s‖ = 1 →
+    ArithCoh.FiniteHermitian.transportedAcyclicNorm ArithCoh.FiniteHermitian.scalarOrthonormalBasis
+        ArithCoh.FiniteHermitian.scalarOrthonormalBasis (ArithCoh.FiniteHermitian.scalarDifferential s hs) 1 =
+      1
+ArithCoh.FiniteHermitian.scalarComplex_I_norm : ArithCoh.FiniteHermitian.transportedAcyclicNorm
+    ArithCoh.FiniteHermitian.scalarOrthonormalBasis ArithCoh.FiniteHermitian.scalarOrthonormalBasis
+    (ArithCoh.FiniteHermitian.scalarDifferential Complex.I Complex.I_ne_zero) 1 =
+  1
+'ArithCoh.FiniteHermitian.detCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.detLineCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.detLineNorm_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.detLineNorm_basis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicTrivialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicTrivialization_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.acyclicTrivialization_symm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.transportedAcyclicNorm_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.scalarComplex_determinant_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.scalarComplex_one_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.scalarComplex_two_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.scalarComplex_unitPhase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.FiniteHermitian.scalarComplex_I_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

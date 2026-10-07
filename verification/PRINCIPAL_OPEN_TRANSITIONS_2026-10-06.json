@@ -1,0 +1,1635 @@
+{
+  "schema": "PRINCIPAL-OPEN-TRANSITIONS-CHECKPOINT-v1",
+  "verified_at_utc": "2026-10-06T05:37:26.277121+00:00",
+  "s6_base_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "published_predecessor_commit": "d07fc6de297a4b35a4634335bc4e1eb1ccff7a80",
+  "published_predecessor_tree": "e74e51e3bfbaeb53226ad924a00dac3204e0fff8",
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "full_build_run": false,
+  "hypothesis": "hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)",
+  "scope": "Genuine regular-coordinate charts, actual principal-open point homeomorphisms and open embeddings, localization-derived inverse evaluations, and local analytic transition compatibility on a common principal refinement of two independent actual affine charts.",
+  "endpoints": [
+    "ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph",
+    "ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_basicOpen",
+    "ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition",
+    "ArithCoh.Archimedean.complexFibre_exists_affineRegularChart",
+    "ArithCoh.Archimedean.complexFibre_exists_pair_affineRegularCharts_compatible"
+  ],
+  "endpoint_features": [
+    "forward coordinate is evaluation of an actual section minus its center value",
+    "principal-open points homeomorphic to the literal nonvanishing evaluation locus, including empty cases",
+    "actual geometric scalar restriction and evaluation naturality",
+    "genuine localization fraction equations and denominator nonvanishing",
+    "all inverse evaluations analytic on the whole true restricted target",
+    "an actual q0 supplies totality only for the restricted chart",
+    "independent affine opens, presentations and chart centers",
+    "common point retained by both actual inclusion maps",
+    "the common-point coordinate belongs to the actual transition source and maps to its other coordinate",
+    "both transitions analytic on their genuine open domains",
+    "actual presentation and hSmooth fibre constructions discharge the generic analytic hypotheses"
+  ],
+  "exclusions": [
+    "global topology on all complex rational points",
+    "identification of the full global chart overlap domain",
+    "global analytic atlas or manifold gluing",
+    "analytic compactness and coefficient-line or metric gluing",
+    "literal global Dolbeault/current complex or integration transpose identity",
+    "harmonic/integral comparison or geometric spectral cutoffs",
+    "regularization, geometric analytic torsion or Quillen comparison"
+  ],
+  "accepted_modules": [
+    {
+      "module": "RequestProject.Archimedean.AffineChartCoordinate",
+      "source": "RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "source_sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "recursive_local_input_sha256": "4cd3a9ebd326ed7d6ecda7852cd2e34c5dd322565519a165f073f6ea440b967c",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineChartCoordinate.json",
+      "receipt_sha256": "dcb1ec51a4dd4510513fc475361f06d7592cd88ae9ec877654968cbfecfd797f",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineChartCoordinate-20261006T050536.json",
+        "sha256": "dcb1ec51a4dd4510513fc475361f06d7592cd88ae9ec877654968cbfecfd797f"
+      },
+      "log": "verification/focused-runs/AffineChartCoordinate-20261006T050536.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.private": "90650f00c05414c6187ce390f911d170c126b37f9c664817b27d0cfe79189526",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean": "404be1351bc8d82e9224cc18d4ceb823d7f7746058b1b1589fda026632b522f2",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ir": "ca327625207fd7d40878425e0d157714c4733cb685b520120f430bb9e651f779",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.server": "d6674ba5f48cd1480437faaf4309f91b28a711af8862329b90db8eae32759f48",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ilean": "4095ca7a45bfee67304654d800748a6ac77df7504357f4fea5d0143dbddbfb5b"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T050536.json",
+      "guard_sha256": "88d6599c8ece4241d2fd7058289a6cf28a6ff30f836a1e19d3021c8ee2da437d",
+      "completed_at_utc": "2026-10-06T05:05:46.830125+00:00",
+      "peak_rss_bytes": 1753956352,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineChartTransitions",
+      "source": "RequestProject/Archimedean/AffineChartTransitions.lean",
+      "source_sha256": "737e693ee8cf38f795483abe7d1aaa8cb25b00167a98ff85b0dc8ae31ad79bf0",
+      "recursive_local_input_sha256": "62f77f6f61f4c154f6a4920566a41d87bde75cadc57ca72a29bfa9fac6f87ee5",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineChartTransitions.lean": "737e693ee8cf38f795483abe7d1aaa8cb25b00167a98ff85b0dc8ae31ad79bf0",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineChartTransitions.json",
+      "receipt_sha256": "5eb0be1b1d489bb8d9c0c18558095b60964920a69218376260232646af0504f3",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineChartTransitions-20261006T050715.json",
+        "sha256": "5eb0be1b1d489bb8d9c0c18558095b60964920a69218376260232646af0504f3"
+      },
+      "log": "verification/focused-runs/AffineChartTransitions-20261006T050715.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitions.olean.private": "746e19fe366c8cff22b3ee992f90f2a41c05628ce14434a36fbc53a59d1a1279",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitions.olean.server": "3984363515f2f93fc18f93820e6188397638e255d95246ee2136f46459463e6a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitions.ir": "3922c61fdca326181eacf1b7aa7e22f897383073c8143eab4fb3def2cb38f5ba",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitions.olean": "e4ff2078943c1fc8bd91e5529fbee631f51f15d768c9251811fe2a23534d5c9e",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitions.ilean": "36dd33c5b0f6333e6455a23b283f4ec0708e50dd399e451b9c89730c718fa1c9"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T050715.json",
+      "guard_sha256": "b83e8d349cb546700d27d37379e216f1f668c85f1ecba8a043e41b026aab528f",
+      "completed_at_utc": "2026-10-06T05:07:25.640872+00:00",
+      "peak_rss_bytes": 1758609408,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRegularChart",
+      "source": "RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "source_sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "recursive_local_input_sha256": "30c150343a05d6e4ca45615911b84a4fce8e65e67c0ad447e8b50c8292ee9b8a",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/ComplexFibreRegularChart.lean": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject/Archimedean/ComplexFibreLocalChart.lean": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+        "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreRegularChart.json",
+      "receipt_sha256": "99d4cd753b42a89a32948845e92b9960da33d90eb292fcc7c0f75d78d8aae1cb",
+      "run_receipt": {
+        "path": "verification/focused-runs/ComplexFibreRegularChart-20261006T052158.json",
+        "sha256": "99d4cd753b42a89a32948845e92b9960da33d90eb292fcc7c0f75d78d8aae1cb"
+      },
+      "log": "verification/focused-runs/ComplexFibreRegularChart-20261006T052158.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.olean": "fe97b4c8797ebc431c0475ba9b6e30e576b8703d43846db4cc71eb07f94c5748",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.ir": "696568a05d60b97306e02767e7fad365cab5764bd5ef2cc2151d68bdee4bd6d0",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.olean.server": "cda5b900d4f8a1d29e6c3b83444d2829cf762c59e747a4c9acb0ae9bb4826726",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.olean.private": "b1a64a4dc36b37bb759ba8ce5a1bec3664b7dba41c6140b65cbe131726e2ab38",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.ilean": "e7bc583296bef6afc70ee9a9bf39b4371868b690a0709cb4bc6014d6267c143e"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T052158.json",
+      "guard_sha256": "aece841c84a50984540a5cb2b683940d38ca30dfd43f450ccdbc446c73cd1a68",
+      "completed_at_utc": "2026-10-06T05:22:08.413674+00:00",
+      "peak_rss_bytes": 3901091840,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreRegularChart-20261006T0521.pre.json",
+          "sha256": "bf10cc52597e30f6ff5e8b02895da3d7d3480cc86f3a3311ce5c3e0bfc899ae0"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreRegularChart-20261006T0521.post.json",
+          "sha256": "6e96cd0b4a03966e87474f0f531e92915db32b94e94094e7fe349db8db9e071f"
+        }
+      ],
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestriction",
+      "source": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "source_sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "recursive_local_input_sha256": "da1f711638b8ede08b01094f9fc2180ef446119a495f5d9ab398258491fb8efc",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffinePointRestriction.json",
+      "receipt_sha256": "015deef9ca534661323629dab38e961bfc5584f34b36b072150e32c5ed28c197",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffinePointRestriction-20261006T050624.json",
+        "sha256": "015deef9ca534661323629dab38e961bfc5584f34b36b072150e32c5ed28c197"
+      },
+      "log": "verification/focused-runs/AffinePointRestriction-20261006T050624.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.server": "bfada29a18063ffa6d8479c181da3ed0c31766e6371c4fdac7af7c1dc56890fd",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.private": "99b76acc37e0c70797b3f51ef9711ee0ce0edba389587468b59328492e73a0d7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean": "c403b5ba507d0cc6b4bf34531c66c8d326ec81741e784e5edc219b7a9ca5971c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ir": "9e982cd3207ff2cb1c4037eaa648bfe7a800b093c035015cd0a1bd653d221ab9",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ilean": "f4c4c1a251f9eab05aa073476681f8a780fb11eeea76ab98cfb2755cf6ed1a9e"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T050624.json",
+      "guard_sha256": "51bb276e53298c00dcb9032cc7d4fcb18db964189004d6414744170bc206ef0a",
+      "completed_at_utc": "2026-10-06T05:06:34.406859+00:00",
+      "peak_rss_bytes": 1846939648,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquiv",
+      "source": "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "source_sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "recursive_local_input_sha256": "efdb47dfdfed77dfbf0a4bda37f79071bf4c2553a142becadf6a06cce2310c54",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PrincipalAffinePointEquiv.json",
+      "receipt_sha256": "47d62af5ba4b086539a5092afa32b401b95c6e8bfa92a0f184a0d1200e8c704f",
+      "run_receipt": {
+        "path": "verification/focused-runs/PrincipalAffinePointEquiv-20261006T050911.json",
+        "sha256": "47d62af5ba4b086539a5092afa32b401b95c6e8bfa92a0f184a0d1200e8c704f"
+      },
+      "log": "verification/focused-runs/PrincipalAffinePointEquiv-20261006T050911.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ilean": "f0450d3d85f238738d8ddf0578fa6b3b46db3393cc1031f364f4cbc787a38a36",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.server": "ff2ff76743a262191291e75d6251fbdf97042ce4dd4c73f374bf12e2363c8c63",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean": "5effe8dc30189786bab0f5204f93b3383237241a43e1e6dd9f41b458a8a1d69a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ir": "2c98d5011b9845ed6198c536b8df7f799c5bde9f71aae9bb451377e73d857547",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.private": "aabe0012e31458adf4a735fe01d3b21d13026c25e19a9f6d812fb6c1a507d36f"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T050911.json",
+      "guard_sha256": "16a90e082f9924066385c6a6e5cbceb113e9540cbde671ca3dbe1dd692ee3ec5",
+      "completed_at_utc": "2026-10-06T05:09:22.013308+00:00",
+      "peak_rss_bytes": 2073010176,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePoints",
+      "source": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "source_sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "recursive_local_input_sha256": "17ecd901c09c1c27f377400edd0862d73a2d95fa0ab135a74e8f88c3d57fcfb1",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PrincipalAffinePoints.json",
+      "receipt_sha256": "3b70cc2d382eaa50d9f7abe8145b50b65a7e77040136fd703b9035ec00f51d0e",
+      "run_receipt": {
+        "path": "verification/focused-runs/PrincipalAffinePoints-20261006T051415.json",
+        "sha256": "3b70cc2d382eaa50d9f7abe8145b50b65a7e77040136fd703b9035ec00f51d0e"
+      },
+      "log": "verification/focused-runs/PrincipalAffinePoints-20261006T051415.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ilean": "8cc9d54de32376d3ace2d372355cda3428f3de476832893f24d02f764e7ac6f1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean": "143cae78f8f129bcb07631b0d0994085fa86707019b90aa48ea8e9b3b6ac34ea",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.private": "ab82115e8d44a00ba3ece7e0b41c7c2a01af3acf014764050eba596a0d043a0e",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.server": "86eec7096e26daf185bef29d80ff6d34536aa7784fe3f0a2a70ed85c933548ab",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ir": "4cc418162741c3dd92f6282cc3d117036e5fa96ee5750f2f3edd5c16f336a0e4"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051415.json",
+      "guard_sha256": "d41465b60098e23c92ba7a60be26ebbad6876850986cef018061e37b481f177e",
+      "completed_at_utc": "2026-10-06T05:14:25.807353+00:00",
+      "peak_rss_bytes": 2070175744,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemeChartRestriction",
+      "source": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "source_sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "recursive_local_input_sha256": "5b76b27b064db6bad0ad5cc77fd5e420eb12e81da2f384775469235cf99e7ac0",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSchemeChartRestriction.json",
+      "receipt_sha256": "84f4de35f48cdfcabca5868507dc3c48041ce1ff1fd152704e995beb72f301cb",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSchemeChartRestriction-20261006T051447.json",
+        "sha256": "84f4de35f48cdfcabca5868507dc3c48041ce1ff1fd152704e995beb72f301cb"
+      },
+      "log": "verification/focused-runs/AffineSchemeChartRestriction-20261006T051447.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.server": "e20d0f26212154d8e8b2d2e25068b224c39a098b30253c9ae8990f4a3736c1f4",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.private": "37fdf7cebd281590785af06da7a061c15e19928531813980bc4c75b0d3b03aa1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ilean": "fe97f8e5d46d8976cc187c8deb78a4d58855137a4fa1abb87d7094672aca232a",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean": "64b5530a43390cd8b3b8fefa4d015316370014e5266ebf7c3b0f97cbd8e51608",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ir": "a396e80c00b97331b56bec1c21311d6103f9e65cbcab4e934472f38a74d7b092"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051447.json",
+      "guard_sha256": "362723df7b4d1b81469d07b2f76e29b9b138c538928fa95d0343a7df0e9fa448",
+      "completed_at_utc": "2026-10-06T05:14:57.676102+00:00",
+      "peak_rss_bytes": 1951997952,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalChartAnalytic",
+      "source": "RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "source_sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "recursive_local_input_sha256": "c2c7fe9a0f2d2a70970521d5217fe4b52680631da9467d98dccd16bef1fd2b6f",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PrincipalChartAnalytic.json",
+      "receipt_sha256": "99bb843877d09d8e820232ebf300369aeb3d8aa8967d64d270cd9f254ac76e05",
+      "run_receipt": {
+        "path": "verification/focused-runs/PrincipalChartAnalytic-20261006T051609.json",
+        "sha256": "99bb843877d09d8e820232ebf300369aeb3d8aa8967d64d270cd9f254ac76e05"
+      },
+      "log": "verification/focused-runs/PrincipalChartAnalytic-20261006T051609.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ilean": "35b7292d6370fb1e2439a73d75695ac7d023c59b981d161300f71fa4f3670517",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.server": "f2360d9d931c3304e102e42c9f2f79681ce27b068c73a828d298cf1dd5578cb7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.private": "220136220ecc4093efa0b95d8ed882628e534dbab20e7dde1332e52047110826",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean": "5b5258041647e7a3d868b12a4058743a4480f7f5cc2fbd6731b1c893ef4fd971",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ir": "3be2cc0388aa6c8e90cebb671385221074e3ebabcb671e8cf865d5287804e921"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051609.json",
+      "guard_sha256": "28a6332ee800e49955c1a189624690f41f6af3562540b04ef4c143e5d1a4c2ed",
+      "completed_at_utc": "2026-10-06T05:16:19.668785+00:00",
+      "peak_rss_bytes": 2131869696,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransition",
+      "source": "RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "source_sha256": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+      "recursive_local_input_sha256": "28ee153c19c3810bcc68649da6a39afa219315ab3db784f12ec375b737329b17",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/CommonPrincipalChartTransition.lean": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.CommonPrincipalChartTransition.json",
+      "receipt_sha256": "31cf6b54c038b375931e4f11cf57a3f46a52ae40e260c7f4add82e5fce78f460",
+      "run_receipt": {
+        "path": "verification/focused-runs/CommonPrincipalChartTransition-20261006T051827.json",
+        "sha256": "31cf6b54c038b375931e4f11cf57a3f46a52ae40e260c7f4add82e5fce78f460"
+      },
+      "log": "verification/focused-runs/CommonPrincipalChartTransition-20261006T051827.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransition.ir": "ccef7385eb5df19532c412a2c584ced7282f82306ba4a564f9b0ca61f1f2ef2c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransition.olean.private": "dc8902d6baa2b61f6d7326403106e13e7a8df86fa52d815d8b6cad298d30992d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransition.ilean": "d5be23caa3998a1127cc9ce3bfd9657bbd7715407078eed44c2497ab8bcba2d7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransition.olean": "dd123966be831512ef42082ac079ed56cb56390dbc72919bc491dfd326f555d7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransition.olean.server": "79a7a8456e76df313b8dbe57196b0c34ff203ed2cf971d305db2f7ca4c48a3ce"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051827.json",
+      "guard_sha256": "8ac5eab8fa0df84ea0c69f676c421ba6aa36051811e05ed944b49cb90f57b74e",
+      "completed_at_utc": "2026-10-06T05:18:37.355179+00:00",
+      "peak_rss_bytes": 2131877888,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePresentationChart",
+      "source": "RequestProject/Archimedean/AffineSchemePresentationChart.lean",
+      "source_sha256": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+      "recursive_local_input_sha256": "27e169a97998c8709f4b8d875c8995ad9d1a85d71e588633f2bdf18a97c6663d",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSchemePresentationChart.lean": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSchemePresentationChart.json",
+      "receipt_sha256": "dc050fe8f323dd0e448d17b553beca13bccf6588ad6e555f2369e372922a8c78",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSchemePresentationChart-20261006T052253.json",
+        "sha256": "dc050fe8f323dd0e448d17b553beca13bccf6588ad6e555f2369e372922a8c78"
+      },
+      "log": "verification/focused-runs/AffineSchemePresentationChart-20261006T052253.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationChart.olean.private": "2671dd2b1fab587e73bbe7eb55b3fe2bd8c8492b6f3356312ad07f398f54c44c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationChart.olean.server": "40aff2a9fb5b1effd7be5574b5eed88cd09f58ab29a5291cb4c4d7133d230611",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationChart.ir": "de90ffe1037608a59095e869b608b1cd2f2a4b76cffc38075fbaeb46a25c9028",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationChart.olean": "3650e9a76f74e8d6ef78cdd204a98003111ecb6d66f7cb18e342285d82101b64",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationChart.ilean": "c5bb1fc42167f6fb1e3be277d2b58cf479169590b8bcb31c3056c319a15626f3"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T052253.json",
+      "guard_sha256": "938301ecaa5d2b825cb43ce8fe45d16d24aa74359a8542d703a7b544ac334abe",
+      "completed_at_utc": "2026-10-06T05:23:03.849233+00:00",
+      "peak_rss_bytes": 2004828160,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePresentationTransitions",
+      "source": "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean",
+      "source_sha256": "6a91a2ca5cb0d935df46911b532037995d09ac2a925329d832136d80332c6d74",
+      "recursive_local_input_sha256": "402da26a384da38092a96483796a3a5ce4bb70aab76841a25a46b04d10b8cf42",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean": "6a91a2ca5cb0d935df46911b532037995d09ac2a925329d832136d80332c6d74",
+        "RequestProject/Archimedean/CommonPrincipalChartTransition.lean": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject/Archimedean/AffineSchemePresentationChart.lean": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSchemePresentationTransitions.json",
+      "receipt_sha256": "e62ddc8834739d947969befdce9c869c05b11cbaeb17ba8a5701f60612320a8a",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSchemePresentationTransitions-20261006T052351.json",
+        "sha256": "e62ddc8834739d947969befdce9c869c05b11cbaeb17ba8a5701f60612320a8a"
+      },
+      "log": "verification/focused-runs/AffineSchemePresentationTransitions-20261006T052351.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationTransitions.ir": "15d1e50f2ddc83a7eb374ee77b50a380c6cf2dea07440cbf30fba1cab0894f93",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationTransitions.ilean": "61e9f8afab9a842fe7ccc9fd039d45e7f4e3acc4e8ccda1fb523579401c6450c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationTransitions.olean": "a6681e43022e3aeb0b4360ec8bbc06498e1c6eb6f2ab2e49a88ad704e65bbf5f",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationTransitions.olean.private": "d9334977d1359e15f66f4d8b5c7208dbea45ddb3e6f1ad1c7cb6dea7782bb5d3",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePresentationTransitions.olean.server": "e6d32d4da20c528cf314bdadcccc0a4961037a041843414e12ef4d88c46e0ecf"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T052351.json",
+      "guard_sha256": "0ea297c4b2c941c92d8d49c27399f90d82645a58f5939920ccc964f07c40a7b9",
+      "completed_at_utc": "2026-10-06T05:24:01.678713+00:00",
+      "peak_rss_bytes": 2146463744,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartCompatibility",
+      "source": "RequestProject/Archimedean/ComplexFibreChartCompatibility.lean",
+      "source_sha256": "7008505f0b6e4914c86e9790e328f633bceaa25309a89dc900d06c436aa3a8dd",
+      "recursive_local_input_sha256": "8442dbd751c2069eb5ac4071281294c893ac2b8a437d271d7c8a1147b08e7429",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/ComplexFibreChartCompatibility.lean": "7008505f0b6e4914c86e9790e328f633bceaa25309a89dc900d06c436aa3a8dd",
+        "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean": "6a91a2ca5cb0d935df46911b532037995d09ac2a925329d832136d80332c6d74",
+        "RequestProject/Archimedean/CommonPrincipalChartTransition.lean": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject/Archimedean/AffineSchemePresentationChart.lean": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject/Archimedean/ComplexFibreRegularChart.lean": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+        "RequestProject/Archimedean/ComplexFibreLocalChart.lean": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+        "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+        "RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreChartCompatibility.json",
+      "receipt_sha256": "eb2e4f1c5e2bd3801c7df82ea93630c9569ca630954f50a45bea0c59163a4d35",
+      "run_receipt": {
+        "path": "verification/focused-runs/ComplexFibreChartCompatibility-20261006T052649.json",
+        "sha256": "eb2e4f1c5e2bd3801c7df82ea93630c9569ca630954f50a45bea0c59163a4d35"
+      },
+      "log": "verification/focused-runs/ComplexFibreChartCompatibility-20261006T052649.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibility.olean": "5121489a2b300ad9154438b782fea277df13df1b7a688a4aad0ea89555ad50b3",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibility.olean.server": "678ab1168c6e73f0bba44cb6589284847fdc0ce9471956796cbc8ae5db8f1ead",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibility.olean.private": "231e14dc9c8722bffb78d5573243a142258672a501ce5966ba2150754fbebb0d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibility.ir": "259f86ca2884de5c7eba607553f6987262fd4ed467c10edbca16cc10945e9665",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibility.ilean": "a4affb72e58e12c2929f679679ac4c9567c22fcca7dfb98a173e3cda30948998"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T052649.json",
+      "guard_sha256": "b061aaacc440736f6ada8abbe35b61fbc2ae48e4d397f96837182510ab34af09",
+      "completed_at_utc": "2026-10-06T05:26:59.542904+00:00",
+      "peak_rss_bytes": 3935883264,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibility-20261006T0526.pre.json",
+          "sha256": "8d985466e7daf32ec2efef1eb83a004e4e7333af4842ee7afef1b9bfb1865253"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibility-20261006T0526.post.json",
+          "sha256": "4f6a774d3c43ad27a815a9309bcedb4a6844680f1640e443b4323c41c15ddae7"
+        }
+      ],
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineChartTransitionsAudit",
+      "source": "RequestProject/Archimedean/AffineChartTransitionsAudit.lean",
+      "source_sha256": "9e34320dce93418e6274d2f22bac25d70cba24fe8f54c5d26ba043f4362269ce",
+      "recursive_local_input_sha256": "0ad7305b539f181d285fa7597d2b4482e338a886491db408b9219821ecc59c3b",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineChartTransitionsAudit.lean": "9e34320dce93418e6274d2f22bac25d70cba24fe8f54c5d26ba043f4362269ce",
+        "RequestProject/Archimedean/AffineChartTransitions.lean": "737e693ee8cf38f795483abe7d1aaa8cb25b00167a98ff85b0dc8ae31ad79bf0",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineChartTransitionsAudit.json",
+      "receipt_sha256": "892770eeca28d01a9b47894f0849238e104f326b74678e8ea2b6c4fa376e8510",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineChartTransitionsAudit-20261006T051256.json",
+        "sha256": "892770eeca28d01a9b47894f0849238e104f326b74678e8ea2b6c4fa376e8510"
+      },
+      "log": "verification/focused-runs/AffineChartTransitionsAudit-20261006T051256.log",
+      "log_sha256": "e052256be285f7f3cc11dcd2d5a7066dc8965987557fe69f9e44c275ff4d1723",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitionsAudit.ilean": "6a12e0d12c83e6f93acb9fe7294320a608363d3d80f5e2b07c420ffdeeb7c52c",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartTransitionsAudit.olean": "d0a9699ed155090015bffb284b3d47f619312d98be87c7b211926fa546a5dd01"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051256.json",
+      "guard_sha256": "883f8acc54555f966ddca99dd6f38e0d96a54c8d50e82b2c3c08098d72ddd5e8",
+      "completed_at_utc": "2026-10-06T05:13:26.940276+00:00",
+      "peak_rss_bytes": 2993623040,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestrictionAudit",
+      "source": "RequestProject/Archimedean/AffinePointRestrictionAudit.lean",
+      "source_sha256": "7a2ce6fc45e1e377166b3293e5c8ee60e3db9bd2d6b3a0629faf5ef2b7886f93",
+      "recursive_local_input_sha256": "cd1bef0210fe54132798a353003099189fc86cd6df4b5872352cf352937f68b7",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffinePointRestrictionAudit.lean": "7a2ce6fc45e1e377166b3293e5c8ee60e3db9bd2d6b3a0629faf5ef2b7886f93",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffinePointRestrictionAudit.json",
+      "receipt_sha256": "d11aecf19b51d1ac4c03390ae8b7f61a8cae99842c9c907fbdf2f1932c97abf0",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffinePointRestrictionAudit-20261006T050820.json",
+        "sha256": "d11aecf19b51d1ac4c03390ae8b7f61a8cae99842c9c907fbdf2f1932c97abf0"
+      },
+      "log": "verification/focused-runs/AffinePointRestrictionAudit-20261006T050820.log",
+      "log_sha256": "b7c5eb5281b55f7f1d50b28bca238b36d90b674fdfd86f76abcf9596654fa2ec",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestrictionAudit.ilean": "475f8d3b88a57dac6eb08029e15b3d456b824466f77db6c5c17ff756e383dd74",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestrictionAudit.olean": "dd165cf7f7c1d0ea67f73b39d64afb21f34e752983754061d2a296e321282621"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T050820.json",
+      "guard_sha256": "36c5b0618218fce4a523cc21136e973070fdbafb24647ef10b7c55937344602b",
+      "completed_at_utc": "2026-10-06T05:08:40.368495+00:00",
+      "peak_rss_bytes": 3078483968,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquivAudit",
+      "source": "RequestProject/Archimedean/PrincipalAffinePointEquivAudit.lean",
+      "source_sha256": "b5fef6e33ee47803bf94750b4d0f1ca0e70583c7cfb41d834a5f5bbcf00aa46b",
+      "recursive_local_input_sha256": "0f90686dbf894c03ce182df63f49a6e00da7e208f6e08d055b0b730c8558e8c6",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PrincipalAffinePointEquivAudit.lean": "b5fef6e33ee47803bf94750b4d0f1ca0e70583c7cfb41d834a5f5bbcf00aa46b",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PrincipalAffinePointEquivAudit.json",
+      "receipt_sha256": "fd83a1eecf70172664638fa95eef5b38c9c5588324d7eed1b19c6878ed216f3e",
+      "run_receipt": {
+        "path": "verification/focused-runs/PrincipalAffinePointEquivAudit-20261006T051112.json",
+        "sha256": "fd83a1eecf70172664638fa95eef5b38c9c5588324d7eed1b19c6878ed216f3e"
+      },
+      "log": "verification/focused-runs/PrincipalAffinePointEquivAudit-20261006T051112.log",
+      "log_sha256": "783dd3d9f9c4ee3c1c6982c0a757b0c2b4284512e14a19e397dd692c5b99108a",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquivAudit.ilean": "87442734136731fa9bfffcf29ab1ab81ff71054018ee73fcbcc96824f455dccc",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquivAudit.olean": "62f5bb8150e7cdabca3550553c5b435677a2419ce2dd0f97e6d2d4b98e76b836"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051112.json",
+      "guard_sha256": "b06323110c1e1adc93f23ab3d2edfc2a3d3a3357046696c8f3ca51d3a4b5a9a5",
+      "completed_at_utc": "2026-10-06T05:11:32.554057+00:00",
+      "peak_rss_bytes": 3432267776,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointsAudit",
+      "source": "RequestProject/Archimedean/PrincipalAffinePointsAudit.lean",
+      "source_sha256": "f086b68b1044359e38d69f2f7244497a77a01fd0152bb3b35ac793099cb81159",
+      "recursive_local_input_sha256": "04fd5db57fc424d0e13c7721889c6c4baeec43052b025925ce48e6d82ba728c4",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PrincipalAffinePointsAudit.lean": "f086b68b1044359e38d69f2f7244497a77a01fd0152bb3b35ac793099cb81159",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PrincipalAffinePointsAudit.json",
+      "receipt_sha256": "fa1d071943e8be6c42553372203f18d4f4730736f4395756fc0f4cd1e1bad6db",
+      "run_receipt": {
+        "path": "verification/focused-runs/PrincipalAffinePointsAudit-20261006T051709.json",
+        "sha256": "fa1d071943e8be6c42553372203f18d4f4730736f4395756fc0f4cd1e1bad6db"
+      },
+      "log": "verification/focused-runs/PrincipalAffinePointsAudit-20261006T051709.log",
+      "log_sha256": "7ee7f48c23e5ebea74f270c3c925ede5873a96ab8be5ec1abea70a31a73fd716",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointsAudit.olean": "a08d19ab7cb7fdebc835d8233179ae81f70dc421661f7060bf56d0e4d52990b2",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointsAudit.ilean": "931a61503ba66679e7abb016d20da7dc393022ae6d94fd3708a55f45599cace4"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T051709.json",
+      "guard_sha256": "dd9e50d8a2cfdd2a09fdf388bb016461a0aea3eee7ba18d553c11e29946de000",
+      "completed_at_utc": "2026-10-06T05:17:19.667653+00:00",
+      "peak_rss_bytes": 3435425792,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransitionAudit",
+      "source": "RequestProject/Archimedean/CommonPrincipalChartTransitionAudit.lean",
+      "source_sha256": "d30bda2dd91f3566c520f1fd633f670e7455d0d2ad1ea5ad8fae2720526467a4",
+      "recursive_local_input_sha256": "e9b95e749273c62d5ac99bc947da760fd040736d8c0d0e8dfd5ea7f5a25e8356",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/CommonPrincipalChartTransitionAudit.lean": "d30bda2dd91f3566c520f1fd633f670e7455d0d2ad1ea5ad8fae2720526467a4",
+        "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean": "6a91a2ca5cb0d935df46911b532037995d09ac2a925329d832136d80332c6d74",
+        "RequestProject/Archimedean/CommonPrincipalChartTransition.lean": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject/Archimedean/AffineSchemePresentationChart.lean": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.CommonPrincipalChartTransitionAudit.json",
+      "receipt_sha256": "e506002d66100c6f5ea18e19ed3f5f06c4899a12c51f8dc264f22588d775911b",
+      "run_receipt": {
+        "path": "verification/focused-runs/CommonPrincipalChartTransitionAudit-20261006T052458.json",
+        "sha256": "e506002d66100c6f5ea18e19ed3f5f06c4899a12c51f8dc264f22588d775911b"
+      },
+      "log": "verification/focused-runs/CommonPrincipalChartTransitionAudit-20261006T052458.log",
+      "log_sha256": "76f3c4afd10f48e743efc7a6e3628b2c864dfcf1f8b62e991074ca48a8450f1b",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransitionAudit.ilean": "04729d80af327eb287c0d7e7a5042748c8156b53e28e88376e2b00645016f2b1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/CommonPrincipalChartTransitionAudit.olean": "a55ae5a269c843d8663e27f7c80dd569232f16365415b1abaa41a98326536a65"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T052458.json",
+      "guard_sha256": "24d4941524589599503cfcc5f3eb59191078d28d54c46a6f952803c2c87666d8",
+      "completed_at_utc": "2026-10-06T05:25:38.989662+00:00",
+      "peak_rss_bytes": 3605458944,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartCompatibilityAudit",
+      "source": "RequestProject/Archimedean/ComplexFibreChartCompatibilityAudit.lean",
+      "source_sha256": "c6bad9b7f98a59be6afcca4de70a4928f6d98111962f7079ebaba3464012ef0a",
+      "recursive_local_input_sha256": "3ecdfa9f042af74a426440b696e31c06a10ad4d430ace04e8bc07ce4a768adc6",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/ComplexFibreChartCompatibilityAudit.lean": "c6bad9b7f98a59be6afcca4de70a4928f6d98111962f7079ebaba3464012ef0a",
+        "RequestProject/Archimedean/ComplexFibreChartCompatibility.lean": "7008505f0b6e4914c86e9790e328f633bceaa25309a89dc900d06c436aa3a8dd",
+        "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean": "6a91a2ca5cb0d935df46911b532037995d09ac2a925329d832136d80332c6d74",
+        "RequestProject/Archimedean/CommonPrincipalChartTransition.lean": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+        "RequestProject/Archimedean/PrincipalChartAnalytic.lean": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject/Archimedean/PrincipalAffinePoints.lean": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject/Archimedean/AffineSchemeChartRestriction.lean": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject/Archimedean/AffineSchemePresentationChart.lean": "4492748ec3b581101ca39cb06d9f7917911cc0afd8c5fb46a66b185939141283",
+        "RequestProject/Archimedean/AffineChartCoordinate.lean": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject/Archimedean/PolynomialZeroLocusChart.lean": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/ImplicitZeroSliceChart.lean": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject/Archimedean/PolynomialComplementImplicit.lean": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject/Archimedean/PresentationComplement.lean": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject/Archimedean/PolynomialJacobian.lean": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject/Archimedean/PolynomialDerivative.lean": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject/Archimedean/ComplexFibreRegularChart.lean": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+        "RequestProject/Archimedean/ComplexFibreLocalChart.lean": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+        "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+        "RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreChartCompatibilityAudit.json",
+      "receipt_sha256": "a644d3d686c44218adcd36b07054be3b54c41d445d0bfab3b55c05cb1f07f8ba",
+      "run_receipt": {
+        "path": "verification/focused-runs/ComplexFibreChartCompatibilityAudit-20261006T052953.json",
+        "sha256": "a644d3d686c44218adcd36b07054be3b54c41d445d0bfab3b55c05cb1f07f8ba"
+      },
+      "log": "verification/focused-runs/ComplexFibreChartCompatibilityAudit-20261006T052953.log",
+      "log_sha256": "0ec582efd5cad3b87e84da3197f87e383ffd9111390bcda08fbea01d081de177",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibilityAudit.ilean": "7bf03a8fe2cabb4d09acef5c541e09f99a1c45bf27916f88cf9a39cd1a4e3f5f",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartCompatibilityAudit.olean": "2b09f9c1ddd71176a3697c046e70992eea752b10ae571dea3b27fc217be5fd42"
+      },
+      "guard": ".verification/guarded-principal-transition-audit7g-20261006T052953.json",
+      "guard_sha256": "611270aff69cfeeed4650c56916a51ee1f41e7cadaf0c1c9d0856a0266f9424a",
+      "completed_at_utc": "2026-10-06T05:30:13.425027+00:00",
+      "peak_rss_bytes": 6507495424,
+      "rss_ceiling_bytes": 7516192768,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "43be2911900382ce4571fa766f085f06dff48c6f80e43af051a9884746356a08",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibilityAudit-20261006T0529.pre.json",
+          "sha256": "b12ccc7b80eca026c6a47c39d07ed0a44d472f04cffedf4a51f325fda13b5621"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibilityAudit-20261006T0529.post.json",
+          "sha256": "1fae3286db925eb0fe5b3aff961b1c6e4cd88beeede123f4af794bb92a780c89"
+        }
+      ],
+      "compiler_warnings": [],
+      "exact_source_one_use_exception": {
+        "approval": {
+          "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_APPROVAL.json",
+          "sha256": "3bf0876b439f312345f9eaed6786b39b34013a3c6046dcee0ce6917038dca6f0"
+        },
+        "one_use_marker": {
+          "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_ONE_USE.json",
+          "sha256": "828885e25dce5b87f431efb769779048e45697b2cddfdd1e9c79c0f4d231272b"
+        },
+        "wrapper": {
+          "path": ".verification/run_principal_transition_audit_7g_once.py",
+          "sha256": "43be2911900382ce4571fa766f085f06dff48c6f80e43af051a9884746356a08"
+        },
+        "source_sha256": "c6bad9b7f98a59be6afcca4de70a4928f6d98111962f7079ebaba3464012ef0a",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 2,
+        "automatic_retry_allowed": false,
+        "allowance_consumed": true,
+        "prior_failed_guard": {
+          "path": ".verification/guarded-hermitian-20261006T052746.json",
+          "sha256": "41e10700d7db788e0d1769b5ede31166c83194d3c9389e99487a207c2733899e"
+        }
+      }
+    }
+  ],
+  "audits": [
+    {
+      "module": "RequestProject.Archimedean.AffineChartTransitionsAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.presentationLineCoordinateIndex",
+        "ArithCoh.Archimedean.presentationComplementLine_apply",
+        "ArithCoh.Archimedean.presentationLineCoordinateSection",
+        "ArithCoh.Archimedean.presentationAffinePointChart_apply",
+        "ArithCoh.Archimedean.presentationAffinePointLineChart_apply",
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition",
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_source",
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_target",
+        "ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source",
+        "ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target",
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_apply",
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_symm",
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates",
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition",
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.presentationLineCoordinateIndex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationComplementLine_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationLineCoordinateSection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointChart_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineChart_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationAffinePointLineTransition_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/AffineChartTransitionsAudit-20261006T051256.log",
+        "sha256": "e052256be285f7f3cc11dcd2d5a7066dc8965987557fe69f9e44c275ff4d1723"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestrictionAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.affineSectionRestriction",
+        "ArithCoh.Archimedean.affineSectionScalarMap_restrict",
+        "ArithCoh.Archimedean.affineSectionRestriction_topIso_inv",
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE",
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_comp_\u03b9",
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_injective",
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE",
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_mapOfLE",
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_ne_zero_iff_mem_basicOpen"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.affineSectionRestriction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionScalarMap_restrict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionRestriction_topIso_inv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_comp_\u03b9": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_mapOfLE": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_ne_zero_iff_mem_basicOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/AffinePointRestrictionAudit-20261006T050820.log",
+        "sha256": "b7c5eb5281b55f7f1d50b28bca238b36d90b674fdfd86f76abcf9596654fa2ec"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquivAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE_basicOpen_ne_zero",
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap",
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap_bijective",
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv",
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv_apply_coe",
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_basicOpenPointEquiv_symm",
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_eq_div_of_fraction",
+        "ArithCoh.Archimedean.AffineSchemePoint.exists_section_fraction"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE_basicOpen_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointMap_bijective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv_apply_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_basicOpenPointEquiv_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_eq_div_of_fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.exists_section_fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/PrincipalAffinePointEquivAudit-20261006T051112.log",
+        "sha256": "783dd3d9f9c4ee3c1c6982c0a757b0c2b4284512e14a19e397dd692c5b99108a"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointsAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpen_sectionEvaluation_ne_zero",
+        "ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph",
+        "ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph_apply_coe",
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_basicOpen"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpen_sectionEvaluation_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.principalOpenPointHomeomorph_apply_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_basicOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/PrincipalAffinePointsAudit-20261006T051709.log",
+        "sha256": "7ee7f48c23e5ebea74f270c3c925ede5873a96ab8be5ec1abea70a31a73fd716"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransitionAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart",
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply",
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm",
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both",
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen",
+        "ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval",
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition",
+        "ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition",
+        "ArithCoh.Archimedean.AffineSectionSubmersivePresentation",
+        "ArithCoh.Archimedean.affineSchemePresentationCoordinate",
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart",
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_apply",
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source",
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_center",
+        "ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval",
+        "ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSectionSubmersivePresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePresentationCoordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePresentationLineChart_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/CommonPrincipalChartTransitionAudit-20261006T052458.log",
+        "sha256": "76f3c4afd10f48e743efc7a6e3628b2c864dfcf1f8b62e991074ca48a8450f1b"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartCompatibilityAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.complexFibre_exists_affineRegularChart",
+        "ArithCoh.Archimedean.complexFibre_exists_pair_affineRegularCharts_compatible"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.complexFibre_exists_affineRegularChart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibre_exists_pair_affineRegularCharts_compatible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/ComplexFibreChartCompatibilityAudit-20261006T052953.log",
+        "sha256": "0ec582efd5cad3b87e84da3197f87e383ffd9111390bcda08fbea01d081de177"
+      }
+    }
+  ],
+  "accepted_module_count": 18,
+  "implementation_module_count": 12,
+  "audit_module_count": 6,
+  "named_closure_count": 59,
+  "standard_axioms_only": true,
+  "frozen_predecessors": [
+    {
+      "path": "verification/SMOOTH_AFFINE_LOCAL_CHARTS_2026-10-06.json",
+      "sha256": "518795d168bc3606f7e7f086822ec460c94c15332ef6c6afa9290ab1b71425ed",
+      "accepted_module_count": 12,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/AFFINE_COMPLEX_POINTS_2026-10-06.json",
+      "sha256": "84ec56956a56c0d69d21cab171e8db1e2f382b72c134a254f1aa8f821b1d1486",
+      "accepted_module_count": 8,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/ARCHIMEDEAN_LITERAL_CHART_2026-10-06.json",
+      "sha256": "0299f45aef050e2f6aaf2f68aafe8fd666edd8da7ce3c38d7719f6494f5d5e5d",
+      "accepted_module_count": 13,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/FINITE_HERMITIAN_COMPLETE_2026-10-06.json",
+      "sha256": "98f4b4e598826bdeddf8766026183e8f1be29968edaa88947f725d1ec97e3f28",
+      "accepted_module_count": 19,
+      "accepted_sources_and_artifacts_unchanged": true
+    }
+  ],
+  "preserved_failed_attempts": [
+    {
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T050450.json",
+        "sha256": "d5466a60ba8f7ad0add7ae775532b49d44ba3bbbf6b48ef312a83c08cb5c19cf"
+      },
+      "receipt": {
+        "path": "verification/focused-runs/AffinePointRestriction-20261006T050450.json",
+        "sha256": "902ed466638cf015ace359f77d246ae8cd7644d939ee6daa2d84bd01506dc868"
+      },
+      "log": {
+        "path": "verification/focused-runs/AffinePointRestriction-20261006T050450.log",
+        "sha256": "e445f0ef6909cb86adc1b5ce707e8bc41153efdf5edea97a12910eea8243dff1"
+      },
+      "source": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "source_sha256": "817498c23f392bfa82eae848a4bc2c194cc9a833b0702d7ed9644d3a4dcd5d39",
+      "exit_code": 1,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": "RequestProject/Archimedean/AffinePointRestriction.lean:78:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "controlled_interruption_reason": "Concrete Lean error in assigned consumer; stop before later declarations",
+      "peak_rss_bytes": 1824239616,
+      "rss_ceiling_bytes": 4831838208
+    },
+    {
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T051015.json",
+        "sha256": "938835c06469690e274f64ac8136056f2a755c07de0a9ca3c4450c682cf0dc60"
+      },
+      "receipt": {
+        "path": "verification/focused-runs/AffineSchemeChartRestriction-20261006T051015.json",
+        "sha256": "771625468d9c980d6a0a7b641f07a08eb344af79189d0396e4769a8f5f027e80"
+      },
+      "log": {
+        "path": "verification/focused-runs/AffineSchemeChartRestriction-20261006T051015.log",
+        "sha256": "8fb806adebd68fe6840daad82fd8aa44694a2a1be7e3adff8fd98b9e0b1ba100"
+      },
+      "source": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "source_sha256": "7c1bf2d4ef6c7a0fc1c92661faf6f9acf2e9b9a9210bd1aacc8b1ec5949576da",
+      "exit_code": 1,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean:31:36: error: Function expected at",
+      "controlled_interruption_reason": "Concrete Lean error in assigned consumer; stop before later declarations",
+      "peak_rss_bytes": 1941856256,
+      "rss_ceiling_bytes": 4831838208
+    },
+    {
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T051154.json",
+        "sha256": "51e39baf5d813608d0339640e6176d2e7af298ae93fcdfb0a23faa8f63bf1887"
+      },
+      "receipt": {
+        "path": "verification/focused-runs/PrincipalAffinePoints-20261006T051154.json",
+        "sha256": "6d625ef8634e404f20a3dd994c4b26584fe25059e0ba640bfa70e2ce8d233db7"
+      },
+      "log": {
+        "path": "verification/focused-runs/PrincipalAffinePoints-20261006T051154.log",
+        "sha256": "1d600bac6751b4beec8497cbeae90ae3d64ccc6b3757201669cef8963d0e2331"
+      },
+      "source": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "source_sha256": "4f1e658967505cc8c4cf6d167e2415237312c67ad5f6a39796700d0d9e576007",
+      "exit_code": 1,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": "RequestProject/Archimedean/PrincipalAffinePoints.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "controlled_interruption_reason": "Concrete Lean error in assigned consumer; stop before later declarations",
+      "peak_rss_bytes": 2057482240,
+      "rss_ceiling_bytes": 4831838208
+    },
+    {
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T051915.json",
+        "sha256": "439b3a19bb6d8694564416a385c1a4be595314c6ff07354976b1a2de12de106c"
+      },
+      "receipt": {
+        "path": "verification/focused-runs/AffineSchemePresentationChart-20261006T051915.json",
+        "sha256": "20f397e4cf76d377371e10c450504a0e096b168a2f4ca98bb8d9271b6b2e0ca3"
+      },
+      "log": {
+        "path": "verification/focused-runs/AffineSchemePresentationChart-20261006T051915.log",
+        "sha256": "731d3a8024ac58aa179ad67b65f424701806813c058d50e3aa9b9bf655c8f833"
+      },
+      "source": "RequestProject/Archimedean/AffineSchemePresentationChart.lean",
+      "source_sha256": "9aced33dbca34324ecf299417fd6391e16586c7fef058da4d187b79b4ae41ba6",
+      "exit_code": 1,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": "RequestProject/Archimedean/AffineSchemePresentationChart.lean:35:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+      "controlled_interruption_reason": "Concrete Lean error in assigned consumer; stop before later declarations",
+      "peak_rss_bytes": 2011062272,
+      "rss_ceiling_bytes": 4831838208
+    },
+    {
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T052746.json",
+        "sha256": "41e10700d7db788e0d1769b5ede31166c83194d3c9389e99487a207c2733899e"
+      },
+      "receipt": {
+        "path": "verification/focused-runs/ComplexFibreChartCompatibilityAudit-20261006T052746.json",
+        "sha256": "5f3cbe3704cf7643a2975a388d97d48deed1efb764b8ee902a1b302a68113fb1"
+      },
+      "log": {
+        "path": "verification/focused-runs/ComplexFibreChartCompatibilityAudit-20261006T052746.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": "RequestProject/Archimedean/ComplexFibreChartCompatibilityAudit.lean",
+      "source_sha256": "c6bad9b7f98a59be6afcca4de70a4928f6d98111962f7079ebaba3464012ef0a",
+      "exit_code": -2,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": null,
+      "controlled_interruption_reason": "Lean sampled RSS above 4.5 GiB",
+      "peak_rss_bytes": 4886130688,
+      "rss_ceiling_bytes": 4831838208,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibilityAudit-20261006T0527.pre.json",
+          "sha256": "7000a4e3c6984194e2863618a9064e5638cb611ae8f3adb9c01212897c2fdeea"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreChartCompatibilityAudit-20261006T0527.post.json",
+          "sha256": "6b827720d30194a1db04665a7f2ed59e1ebc5412012c211c3736c1f51a4a2ce1"
+        }
+      ]
+    }
+  ],
+  "preserved_precompiler_events": [
+    {
+      "path": ".verification/PRINCIPAL_TRANSITION_PIN_BLOCK_20261006T052037.json",
+      "sha256": "e818cafe403e42f9c9ab912f48197385905cee8d0d676de0170c222d0c2d3fa3",
+      "blocked_source": "RequestProject/Archimedean/AffineSchemePresentationTransitions.lean",
+      "compiler_launched": false,
+      "guard_launched": false,
+      "accepted_as_module_check": false,
+      "provenance": "After-the-fact coordination transcription of a terminal tool result; not a compiler receipt."
+    }
+  ],
+  "report": {
+    "path": "docs/PRINCIPAL_OPEN_TRANSITIONS_2026-10-06.md",
+    "sha256": "0a7403e57ee562b95e84e100c546cd2efb01f91778720f493f180913accd95e4"
+  },
+  "excluded_unchecked_audit": "RequestProject.Archimedean.ComplexFibreRegularChartAudit",
+  "external_accepted_tuple": {
+    "path": ".verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+    "sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981",
+    "verifier": {
+      "path": ".verification/archimedean-external/verify_external_imports_v2.py",
+      "sha256": "46b0404cb2478922744b48041eeb3a071f415c6d87a94b51a4417741fdbdced3"
+    },
+    "current_read_only_qualification": {
+      "all_package_prefix_import_resolutions_match": true,
+      "artifact_tuple_sha256": "0c0e2fe8e24181086b0f856e29732282c97cd85161c15ac979746dc985026e43",
+      "compiler_environment_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "consumer_artifact_symlinks_verified": 198,
+      "counts": {
+        "artifact_and_sidecar_files": 198,
+        "configuration_inputs": 3,
+        "union_project_sources": 18
+      },
+      "frozen_s6_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+      "manifest": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+      "manifest_sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981",
+      "materialization_record_sha256": "b0f3c7174eda756025f02291d076be7662b29c931573fd7c5e5cfa797ea53a17",
+      "mode": "read-only; no compiler, subprocess, copying, or writes",
+      "passed": true,
+      "recursive_input_sha256": "f5318778ca5b7335583022e2d08468c0b7ee6b2dccf43e37952bd063d888e904",
+      "verified_at_utc": "2026-10-06T05:37:26.080770+00:00"
+    },
+    "note": "Exact recursive local inputs supplemented by pinned matching runtime-v2 captures around all three actual-fibre guards and any failed actual-fibre guards."
+  },
+  "resource_profile": {
+    "rss_ceiling_bytes": 4831838208,
+    "admission_bytes": 8589934592,
+    "live_reserve_bytes": 3489660928,
+    "maximum_seconds": 180,
+    "compiler_slots": 1,
+    "ordinary_wrapper": {
+      "path": ".verification/run_guarded.py",
+      "sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd"
+    },
+    "predecessor_allowances_consumed_and_not_reused": true,
+    "preserved_predecessor_allowance_records": [
+      {
+        "path": ".verification/ALGEBRAIC_AUDIT_6G_APPROVAL.json",
+        "sha256": "b7b0ef1f7e1cb9d2134b495a5ea69ac547ba8d9aeb9579378b08ff09c487d8de"
+      },
+      {
+        "path": ".verification/ALGEBRAIC_AUDIT_6G_ONE_USE.json",
+        "sha256": "bd935ff53eeb181c78b156303445bce11e816433bfa756ef7256b307b773ec86"
+      },
+      {
+        "path": ".verification/run_algebraic_audit_6g_once.py",
+        "sha256": "0d252975f61c6aa6cb989593245cd3fc3e58385b8870549b792586bd227c5a7d"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_6G_APPROVAL.json",
+        "sha256": "2234f24ae7ad13801b377417ad99e8b790efaedb3f438f222cde1800f78e8912"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_6G_ONE_USE.json",
+        "sha256": "1488c94c44f609560bb14fa73323b0af7c9d6c54452bd0a2d84f4fc436ea72c3"
+      },
+      {
+        "path": ".verification/run_affine_point_audit_6g_once.py",
+        "sha256": "3c477e635133db4bdbdd25b101b69929a962daf8660c06b65fbcda79e2f40285"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_7G_APPROVAL.json",
+        "sha256": "6bdcb21acf9e00655aa20481f78d765d3c950d549983ccc5c1a69a3347cb4a29"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_7G_ONE_USE.json",
+        "sha256": "c13426ea6982251b938c2e07596b3391dacdd91b6d42ce560107f87875255b10"
+      },
+      {
+        "path": ".verification/run_affine_point_audit_7g_once.py",
+        "sha256": "4f775c00b233393e94761f1b4ac52ee66d49d06a8ae4fc575aae6719f6df5dae"
+      },
+      {
+        "path": ".verification/LOCAL_CHART_AUDIT_7G_APPROVAL.json",
+        "sha256": "2d3de1a25cbbee35a223c50cd8dc046cb4378ce3e00f3a710b8a34bc5bf3fca7"
+      },
+      {
+        "path": ".verification/LOCAL_CHART_AUDIT_7G_ONE_USE.json",
+        "sha256": "43434092eff2a18e1c26b6b7c7de4dd422cf6761b4cabf0ce012bedfd13336a8"
+      },
+      {
+        "path": ".verification/run_local_chart_audit_7g_once.py",
+        "sha256": "014a8ba1ce066212b6acbaa8ab97163c700055bb6e0d0e58b39d5339735e0834"
+      }
+    ],
+    "new_exceptions": [
+      {
+        "approval": {
+          "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_APPROVAL.json",
+          "sha256": "3bf0876b439f312345f9eaed6786b39b34013a3c6046dcee0ce6917038dca6f0"
+        },
+        "one_use_marker": {
+          "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_ONE_USE.json",
+          "sha256": "828885e25dce5b87f431efb769779048e45697b2cddfdd1e9c79c0f4d231272b"
+        },
+        "wrapper": {
+          "path": ".verification/run_principal_transition_audit_7g_once.py",
+          "sha256": "43be2911900382ce4571fa766f085f06dff48c6f80e43af051a9884746356a08"
+        },
+        "source_sha256": "c6bad9b7f98a59be6afcca4de70a4928f6d98111962f7079ebaba3464012ef0a",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 2,
+        "automatic_retry_allowed": false,
+        "allowance_consumed": true,
+        "prior_failed_guard": {
+          "path": ".verification/guarded-hermitian-20261006T052746.json",
+          "sha256": "41e10700d7db788e0d1769b5ede31166c83194d3c9389e99487a207c2733899e"
+        }
+      }
+    ]
+  },
+  "verifier": {
+    "path": ".verification/verify_principal_transitions.py",
+    "sha256": "25da045439e72cc801e7fd3893e99b78dd89fa5081e2a99cf998cd10ce016622"
+  }
+}

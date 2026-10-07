@@ -1,0 +1,81 @@
+{
+  "module": "RequestProject.FiniteHermitian.FiniteSpectralCutoff",
+  "source": "RequestProject/FiniteHermitian/FiniteSpectralCutoff.lean",
+  "source_sha256": "089450024319c095b3b9fc76432c44f9e53d5578707ad99ce3198a045a942cd7",
+  "input_sha256": "1ad56aaa3f5a880177bc9f5c8ab2ce7ef6555c90abd5a91ff20197038dca5096",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/FiniteHermitian/FiniteSpectralCutoff.lean": "089450024319c095b3b9fc76432c44f9e53d5578707ad99ce3198a045a942cd7",
+    "RequestProject/FiniteHermitian/OrthogonalBlocks.lean": "44e35955570a244f9eeed3d005127ba721706d80ffe081e9d8e7ec2b8021155e",
+    "RequestProject/FiniteHermitian/AcyclicTransport.lean": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+    "RequestProject/FiniteHermitian/DeterminantLine.lean": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/FiniteSpectralCutoff-20261006T010039/FiniteSpectralCutoff.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/FiniteSpectralCutoff-20261006T010039/FiniteSpectralCutoff.ilean",
+    "RequestProject/FiniteHermitian/FiniteSpectralCutoff.lean"
+  ],
+  "pid": 9,
+  "log": "verification/focused-runs/FiniteSpectralCutoff-20261006T010039.log",
+  "started_at_utc": "2026-10-06T01:00:39.781375+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8979939328,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:00:39.781390+00:00",
+  "elapsed_seconds": 10.017378091812134,
+  "log_bytes": 0,
+  "mem_available_bytes": 8979939328,
+  "process_samples": [
+    {
+      "pid": 9,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 131072,
+      "minor_faults": 47,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 5.630951,
+    "system_seconds": 1.062402,
+    "peak_rss_bytes": 1852071936,
+    "major_faults": 663,
+    "minor_faults": 51886
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:00:49.798843+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean.server": "430d0111ad4cd7efdf1b6a26dfc3591389b37c78139b610048a881b0b13dc6ce",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean.private": "ca22c5ebc940c999d3c8e237594c9107e5103be3818953f62a5894ed041d4fab",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.olean": "006721cd0419a69ed4e9197d30c0a179cb06e390be9a046ac5f992dc422ac3e5",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.ir": "681ab0aeb2ed6036e6284a22ae4862c9f30d40072ed6f86e38b5323caab28572",
+    ".lake/build/lib/lean/RequestProject/FiniteHermitian/FiniteSpectralCutoff.ilean": "3c390f84b0938890d5197b841ef8d1ce9b60891800fb93f7abc936ca39ebafb7"
+  },
+  "olean_sha256": "006721cd0419a69ed4e9197d30c0a179cb06e390be9a046ac5f992dc422ac3e5"
+}

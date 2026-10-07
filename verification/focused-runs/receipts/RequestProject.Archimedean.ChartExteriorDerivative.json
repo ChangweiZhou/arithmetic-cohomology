@@ -1,0 +1,81 @@
+{
+  "module": "RequestProject.Archimedean.ChartExteriorDerivative",
+  "source": "RequestProject/Archimedean/ChartExteriorDerivative.lean",
+  "source_sha256": "0d5c31b472ba6616c5a58f4d3b1707936daec73b00ad6efd38fb0d418ee9c390",
+  "input_sha256": "e49d93219c4fe297806e6d1ce546fc8b34082eb9e92355caae3be73570d25124",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ChartExteriorDerivative.lean": "0d5c31b472ba6616c5a58f4d3b1707936daec73b00ad6efd38fb0d418ee9c390",
+    "RequestProject/Archimedean/ChartForms.lean": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+    "RequestProject/Archimedean/ChartWirtinger.lean": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+    "RequestProject/Archimedean/TestFunctionDerivative.lean": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartExteriorDerivative-20261006T015445/ChartExteriorDerivative.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ChartExteriorDerivative-20261006T015445/ChartExteriorDerivative.ilean",
+    "RequestProject/Archimedean/ChartExteriorDerivative.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/ChartExteriorDerivative-20261006T015445.log",
+  "started_at_utc": "2026-10-06T01:54:45.841318+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8953106432,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:54:45.841337+00:00",
+  "elapsed_seconds": 10.008447647094727,
+  "log_bytes": 0,
+  "mem_available_bytes": 8953106432,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 307200,
+      "minor_faults": 72,
+      "major_faults": 0,
+      "io": {
+        "rchar": 7308,
+        "wchar": 0,
+        "syscr": 12,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 4.852127,
+    "system_seconds": 1.140614,
+    "peak_rss_bytes": 1735876608,
+    "major_faults": 0,
+    "minor_faults": 53075
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:54:55.849699+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean.private": "8e5bc71c14c698aad38dc6f77c34fa19d7593accaeb21b58703e2c0b16481507",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.ilean": "d568fa17291991ba2f8ae0aed8fe3155458e282ae743bce9405e39ec33c681d2",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean.server": "601a775a3e7858ecd4c2d75104155a5734e0a9281e3c64b94aab18bec29ae80c",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.olean": "c1035ba04df851812e3ae78c467e3dbbc3a9a85eccf4c45dd1105e9f07f300c7",
+    ".lake/build/lib/lean/RequestProject/Archimedean/ChartExteriorDerivative.ir": "d55368f07dca1ab303b8b0e52f78fa80864a2765e2a77a86115964b9cb12078b"
+  },
+  "olean_sha256": "c1035ba04df851812e3ae78c467e3dbbc3a9a85eccf4c45dd1105e9f07f300c7"
+}

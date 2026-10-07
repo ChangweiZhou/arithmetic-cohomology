@@ -1,0 +1,219 @@
+{
+  "accepted_check_count": 2,
+  "accepted_checks": [
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreCompact.ilean": {
+          "bytes": 22024,
+          "sha256": "d46f39f6f437bedbe0317f39a603e602e8fa079d7293866518eb2f191d387bba"
+        },
+        "ComplexFibreCompact.ir": {
+          "bytes": 1432,
+          "sha256": "2f04af3072eeece56d5fc2c0507ca026c1d3f39f5747ea5b4dd2b27640a32456"
+        },
+        "ComplexFibreCompact.olean": {
+          "bytes": 66096,
+          "sha256": "6c254327e23499766aee3a0d61f7876f86f7884fc35f2c78245bc83169f5d423"
+        },
+        "ComplexFibreCompact.olean.private": {
+          "bytes": 145968,
+          "sha256": "c0a1aaf740c344e99d2b418dbc9ff730a1bd5d01e930387649a9464d73f388a9"
+        },
+        "ComplexFibreCompact.olean.server": {
+          "bytes": 6248,
+          "sha256": "ca952aadb7e65e8168819b3a38053fda8a8cead26dbe9262532ae11b46cfeaf0"
+        }
+      },
+      "elapsed_seconds": 158.8397468779949,
+      "finished_at_utc": "2026-10-07T01:59:30.175539+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "finite_cover",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/finite-cover-20261007/finite_cover.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordered_closures": [],
+      "peak_sampled_rss_bytes": 3545247744,
+      "receipt": {
+        "bytes": 343845,
+        "git_blob_sha": "186c62eae60c5da9e07f700dc8d57b562eba2562",
+        "path": "verification/finite-cover-20261007/finite_cover.json",
+        "sha256": "bbe3dfeaf13a7c0044d4140d87adaf05af91398eb7fc19173ca44364e8591437"
+      },
+      "rss_limit_bytes": 4831838208,
+      "source": {
+        "bytes": 8038,
+        "git_blob_sha": "b3598a41b35d8c34a3268058cd9271598cdddca5",
+        "path": "RequestProject/Archimedean/ComplexFibreCompact.lean",
+        "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    },
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreCompactAudit.ilean": {
+          "bytes": 1327,
+          "sha256": "91f52e4b6c5381a4321649afb6743d0214770abd1b471720f1e31704b984ee69"
+        },
+        "ComplexFibreCompactAudit.olean": {
+          "bytes": 40680,
+          "sha256": "a2fe506a907e74dd34b5e98e41580a4860c8653daf12b75cc4f05906cdea86db"
+        }
+      },
+      "elapsed_seconds": 170.16402756600291,
+      "finished_at_utc": "2026-10-07T02:38:20.194823+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "finite_cover_audit",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 2736,
+        "git_blob_sha": "7af7d29da56c16d1353d5b6618cee98bfefb7168",
+        "path": "verification/finite-cover-20261007/finite_cover_audit.log",
+        "sha256": "69cb211483c9c91f455483b629fc201eb36a427a0b07d0006e4e897231b65f1f"
+      },
+      "ordered_closures": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveChartOpen_exists"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexRationalPoint_exists_boundedCoordinates"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_iUnion_eq_univ"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexRationalPoint_isCompact_univ"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexRationalPoint_compactSpace"
+        }
+      ],
+      "peak_sampled_rss_bytes": 5850157056,
+      "receipt": {
+        "bytes": 363456,
+        "git_blob_sha": "a1a94ab35e735bdc5ebaed012c5ebce10737d5c6",
+        "path": "verification/finite-cover-20261007/finite_cover_audit.json",
+        "sha256": "b77772c9d58ca992696e4625bb1c3021755c7f3517bc942bf73ab5b2f012ffa1"
+      },
+      "rss_limit_bytes": 7516192768,
+      "source": {
+        "bytes": 779,
+        "git_blob_sha": "4a14d0e45f6e93eb8ed5aa3edc6626cdbc78c664",
+        "path": ".verification/finite-cover-audits/ComplexFibreCompactAudit.lean",
+        "sha256": "593989a936197259f7e9637514a02fd99685e97fc23e35c042abcb64f3d664a9"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    }
+  ],
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "failed_attempts": [
+    {
+      "accepted": false,
+      "id": "rejected_ordinary_audit_rss",
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/finite-cover-20261007/rejected_ordinary_audit_rss.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "rss_limit",
+      "receipt": {
+        "bytes": 352522,
+        "git_blob_sha": "80fee63e8ad3d7d7585058d04d360469db8c2888",
+        "path": "verification/finite-cover-20261007/rejected_ordinary_audit_rss.json",
+        "sha256": "aec97ed7b8e8389aea8b62651b3b8783964cf3d9f5bbd2e48fd0aac95b70f741"
+      }
+    }
+  ],
+  "full_build_run": false,
+  "inherited_s4_full_tuple_qualification_sha256": "6ca9ccc68c4e5ab5daa57e13182bb5c762351abb2da9f6262768ef60d79e2db4",
+  "inherited_s4_restoration_receipt_sha256": "6e3fc4d02d544c0e645e37084e0e9158bc57765ff3c75e53e72cd81ea1d8483e",
+  "new_declaration_count": 5,
+  "ordered_named_closure_count": 5,
+  "private_audit_archive_sha256": "ba8b29188373936a1d62312dea68b37eaa52925333e06437112b01ce657954a1",
+  "private_audit_readback_receipt_sha256": "1c51b8a0b483715564cb87ee4d086e4b96af41f7a9de8e0f9dc124aa8a0dd85c",
+  "published_evidence_files": {
+    ".verification/finite-cover-audits/ComplexFibreCompactAudit.lean": {
+      "bytes": 779,
+      "git_blob_sha": "4a14d0e45f6e93eb8ed5aa3edc6626cdbc78c664",
+      "sha256": "593989a936197259f7e9637514a02fd99685e97fc23e35c042abcb64f3d664a9"
+    },
+    "RequestProject/Archimedean/ComplexFibreCompact.lean": {
+      "bytes": 8038,
+      "git_blob_sha": "b3598a41b35d8c34a3268058cd9271598cdddca5",
+      "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38"
+    },
+    "docs/COMPLEX_FIBRE_COMPACTNESS_2026-10-07.md": {
+      "bytes": 6288,
+      "git_blob_sha": "98d9982c3ca43f45ffca1f9036f86bbe11eec125",
+      "sha256": "d32e6aa3ad4dbccbb24e5de74eceb158af048c9c2810166a5ff0a1d8b19c4209"
+    },
+    "verification/finite-cover-20261007/finite_cover.json": {
+      "bytes": 343845,
+      "git_blob_sha": "186c62eae60c5da9e07f700dc8d57b562eba2562",
+      "sha256": "bbe3dfeaf13a7c0044d4140d87adaf05af91398eb7fc19173ca44364e8591437"
+    },
+    "verification/finite-cover-20261007/finite_cover.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/finite-cover-20261007/finite_cover_audit.json": {
+      "bytes": 363456,
+      "git_blob_sha": "a1a94ab35e735bdc5ebaed012c5ebce10737d5c6",
+      "sha256": "b77772c9d58ca992696e4625bb1c3021755c7f3517bc942bf73ab5b2f012ffa1"
+    },
+    "verification/finite-cover-20261007/finite_cover_audit.log": {
+      "bytes": 2736,
+      "git_blob_sha": "7af7d29da56c16d1353d5b6618cee98bfefb7168",
+      "sha256": "69cb211483c9c91f455483b629fc201eb36a427a0b07d0006e4e897231b65f1f"
+    },
+    "verification/finite-cover-20261007/rejected_ordinary_audit_rss.json": {
+      "bytes": 352522,
+      "git_blob_sha": "80fee63e8ad3d7d7585058d04d360469db8c2888",
+      "sha256": "aec97ed7b8e8389aea8b62651b3b8783964cf3d9f5bbd2e48fd0aac95b70f741"
+    },
+    "verification/finite-cover-20261007/rejected_ordinary_audit_rss.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "published_predecessor_commit": "a76704186d98170703897e008e343fa383f164cb",
+  "schema": "ACTUAL-COMPLEX-FIBRE-COMPACTNESS-v1",
+  "scope": "Actual finite bounded-coordinate cover and whole-fibre compactness for the unchanged genuine complex-point type with its explicitly installed existing analytic topology. No added smoothness, dimension, compactness, Hausdorffness, or third-chart hypothesis. No Dolbeault, torsion, determinant, or full-build claim.",
+  "standard_axioms_only": true,
+  "verified_at_utc": "2026-10-07T02:43:45.749859+00:00"
+}

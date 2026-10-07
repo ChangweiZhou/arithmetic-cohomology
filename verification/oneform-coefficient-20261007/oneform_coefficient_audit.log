@@ -1,0 +1,66 @@
+ArithCoh.Archimedean.realAntilinear_eq_form01 : ∀ (form : ℂ →L[ℝ] ℂ),
+  (∀ (a v : ℂ), form (a * v) = star a * form v) → form = ArithCoh.Archimedean.form01 (form 1)
+'ArithCoh.Archimedean.realAntilinear_eq_form01' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ComplexFibreChartTargetCoefficientFamily : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (K →+* ℂ) → AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) → Type
+'ArithCoh.Archimedean.ComplexFibreChartTargetCoefficientFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ↥(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C σ hSmooth) →ₗ[ℂ]
+              ArithCoh.Archimedean.ComplexFibreChartTargetCoefficientFamily C σ hSmooth
+'ArithCoh.Archimedean.complexFibre01Coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient_reconstruct : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (form : ↥(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C σ hSmooth))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (z : { z // z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target }),
+  ↑form p z = ArithCoh.Archimedean.form01 ((ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth) form p z)
+'ArithCoh.Archimedean.complexFibre01Coefficient_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient_injective : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  Function.Injective ⇑(ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth)
+'ArithCoh.Archimedean.complexFibre01Coefficient_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient_exists_smoothRepresentative : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (form : ↥(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C σ hSmooth))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ a,
+    ContDiffOn ℝ (↑⊤) a (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target ∧
+      ∀ (z : { z // z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target }),
+        a ↑z = (ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth) form p z
+'ArithCoh.Archimedean.complexFibre01Coefficient_exists_smoothRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient_overlap : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (form : ↥(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C σ hSmooth))
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  let φ := ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth;
+  let T := (φ p).symm.trans (φ q);
+  ∀ (hz : z ∈ T.source),
+    (ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth) form p ⟨z, ⋯⟩ =
+      (ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth) form q ⟨↑T z, ⋯⟩ * star (deriv (↑T) z)
+'ArithCoh.Archimedean.complexFibre01Coefficient_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibre01Coefficient_globalDbar : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ↥(ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule C σ hSmooth))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ)
+  (hz : z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target),
+  (ArithCoh.Archimedean.complexFibre01Coefficient C σ hSmooth)
+      ((ArithCoh.Archimedean.complexFibreGlobalScalarDbar C σ hSmooth) f) p ⟨z, hz⟩ =
+    ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C σ hSmooth (↑f) p) z
+'ArithCoh.Archimedean.complexFibre01Coefficient_globalDbar' depends on axioms: [propext, Classical.choice, Quot.sound]

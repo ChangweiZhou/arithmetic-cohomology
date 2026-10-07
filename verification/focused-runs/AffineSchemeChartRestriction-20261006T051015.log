@@ -1,0 +1,72 @@
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:31:36: error: Function expected at
+  IsOpenEmbedding
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (mapOfLE f i)
+
+Hint: The identifier `IsOpenEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:37:46: error: Function expected at
+  IsOpenEmbedding
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (mapOfLE f i)
+
+Hint: The identifier `IsOpenEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:40:55: error: Type mismatch
+  rfl
+has type
+  ?m.29 = ?m.29
+but is expected to have type
+  ↑(restrictChart f i hi q0 e) q = ↑e (mapOfLE f i q)
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:43:53: error: Function expected at
+  IsOpenEmbedding
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (mapOfLE f i)
+
+Hint: The identifier `IsOpenEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:46:67: error: unsolved goals
+X : Scheme
+U V : X.Opens
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+x✝ : Sort u_1
+IsOpenEmbedding : x✝
+i : V ≤ U
+hi : sorry
+q0 : AffineSchemePoint f V
+e : OpenPartialHomeomorph (AffineSchemePoint f U) ℂ
+z : ℂ
+hz : z ∈ (restrictChart f i hi q0 e).target
+this : Nonempty (AffineSchemePoint f V) := Nonempty.intro q0
+⊢ mapOfLE f i (↑(restrictChart f i hi q0 e).symm z) = ↑e.symm z
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:53:58: error: Function expected at
+  IsOpenEmbedding
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (mapOfLE f i)
+
+Hint: The identifier `IsOpenEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:59:6: error(lean.unknownIdentifier): Unknown identifier `restrictChart_apply`
+RequestProject/Archimedean/AffineSchemeChartRestriction.lean:58:66: error: unsolved goals
+X : Scheme
+U V : X.Opens
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+x✝ : Sort u_1
+IsOpenEmbedding : x✝
+i : V ≤ U
+hi : sorry
+q0 : AffineSchemePoint f V
+e : OpenPartialHomeomorph (AffineSchemePoint f U) ℂ
+s : ↑Γ(X, U)
+c : ℂ
+he : ∀ (q : AffineSchemePoint f U), ↑e q = sectionEvaluation f q s - c
+q : AffineSchemePoint f V
+⊢ ↑(restrictChart f i hi q0 e) q = sectionEvaluation f q ((ConcreteCategory.hom (affineSectionRestriction i)) s) - c

@@ -1,0 +1,72 @@
+import RequestProject.FiniteHermitian.CohomologyDeterminant
+import RequestProject.FiniteHermitian.AcyclicNaturality
+import RequestProject.FiniteHermitian.FiniteSpectralCutoff
+import RequestProject.FiniteHermitian.SpectralBasisTransport
+
+/-! Exact finite cohomology/naturality/cutoff/weight audit. Natural-number
+weights mean repeated complex copies; no arithmetic fixed-fibre or Gaussian
+volume identification, graded/S6 comparison, or analytic result is asserted. -/
+
+#check @ArithCoh.FiniteHermitian.cokernelHarmonicEquiv
+#check @ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk
+#check @ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply
+#check @ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv
+#check @ArithCoh.FiniteHermitian.cokernelHarmonicIsometry
+#check @ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant
+#check @ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv
+#check @ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent
+#check @ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic
+#check @ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm
+#check @ArithCoh.FiniteHermitian.acyclicContraction_detLineMap
+#check @ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap
+#check @ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality
+#check @ArithCoh.FiniteHermitian.spectralCutoffDifferential
+#check @ArithCoh.FiniteHermitian.differentialDeterminant_cutoff
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq
+#check @ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines
+#check @ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm
+#check @ArithCoh.FiniteHermitian.spectralCutoffIsometry
+#check @ArithCoh.FiniteHermitian.weightedComplexRank_eq
+#check @ArithCoh.FiniteHermitian.weightedSpectralDifferential
+#check @ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres
+#check @ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis
+#check @ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq
+
+#print axioms ArithCoh.FiniteHermitian.cokernelHarmonicEquiv
+#print axioms ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_apply_mk
+#print axioms ArithCoh.FiniteHermitian.cokernelHarmonicEquiv_symm_apply
+#print axioms ArithCoh.FiniteHermitian.norm_cokernelHarmonicEquiv
+#print axioms ArithCoh.FiniteHermitian.cokernelHarmonicIsometry
+#print axioms ArithCoh.FiniteHermitian.cohomologyToHarmonicDeterminant
+#print axioms ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv
+#print axioms ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent
+#print axioms ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_harmonic
+#print axioms ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm
+#print axioms ArithCoh.FiniteHermitian.acyclicContraction_detLineMap
+#print axioms ArithCoh.FiniteHermitian.acyclicTrivialization_detLineMap
+#print axioms ArithCoh.FiniteHermitian.acyclicTrivialization_symm_detLineMap
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_isometric_naturality
+#print axioms ArithCoh.FiniteHermitian.spectralCutoffDifferential
+#print axioms ArithCoh.FiniteHermitian.differentialDeterminant_cutoff
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_cutoff_sq
+#print axioms ArithCoh.FiniteHermitian.spectralCutoffInclusion_intertwines
+#print axioms ArithCoh.FiniteHermitian.spectralCutoffInclusion_norm
+#print axioms ArithCoh.FiniteHermitian.spectralCutoffIsometry
+#print axioms ArithCoh.FiniteHermitian.weightedComplexRank_eq
+#print axioms ArithCoh.FiniteHermitian.weightedSpectralDifferential
+#print axioms ArithCoh.FiniteHermitian.differentialDeterminant_weightedSpectral
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_sq
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_weightedSpectral_as_fibres
+#print axioms ArithCoh.FiniteHermitian.differentialDeterminant_of_basis_action
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_basis_action
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis
+#print axioms ArithCoh.FiniteHermitian.transportedAcyclicNorm_of_spectral_basis_sq

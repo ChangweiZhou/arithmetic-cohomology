@@ -1,0 +1,35 @@
+RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean:93:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (OpenPartialHomeomorph (AffineSchemePoint (complexFibreMap C σ) W) ℂ) (Set ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean:93:33: error: Application type mismatch: The argument
+  z
+has type
+  OpenPartialHomeomorph (AffineSchemePoint (complexFibreMap C σ) W) ℂ
+but is expected to have type
+  ℂ
+in the application
+  ↑d₀.symm z
+RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean:130:21: error: Application type mismatch: The argument
+  z
+has type
+  OpenPartialHomeomorph (AffineSchemePoint (complexFibreMap C σ) W) ℂ
+but is expected to have type
+  ℂ
+in the application
+  ↑d₀.symm z
+RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean:131:52: error: Application type mismatch: The argument
+  z
+has type
+  OpenPartialHomeomorph (AffineSchemePoint (complexFibreMap C σ) W) ℂ
+but is expected to have type
+  ℂ
+in the application
+  ↑(complexFibreGlobalChartAt C σ hSmooth p).symm z
+RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean:173:9: error: Type mismatch
+  z ∈ φ₀.target ∧ ↑φ₀.symm z ∈ φ₁.source
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1`

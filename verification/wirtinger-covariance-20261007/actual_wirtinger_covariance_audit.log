@@ -1,0 +1,38 @@
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_hasDerivAt : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm.trans
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth q);
+  z ∈ T.source → HasDerivAt (↑T) (deriv (↑T) z) z
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (f : ℂ → ℂ) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm.trans
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth q);
+  z ∈ T.source →
+    DifferentiableAt ℝ f (↑T z) →
+      ArithCoh.Archimedean.localDbar (f ∘ ↑T) z = ArithCoh.Archimedean.localDbar f (↑T z) * star (deriv (↑T) z)
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbarForm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (f : ℂ → ℂ) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm.trans
+      (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth q);
+  z ∈ T.source →
+    DifferentiableAt ℝ f (↑T z) →
+      ArithCoh.Archimedean.localDbarForm (f ∘ ↑T) z =
+        (ArithCoh.Archimedean.localDbarForm f (↑T z)).comp (fderiv ℝ (↑T) z)
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbarForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

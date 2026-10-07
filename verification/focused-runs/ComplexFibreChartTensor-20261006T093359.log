@@ -1,0 +1,29 @@
+RequestProject/Archimedean/ComplexFibreChartTensor.lean:163:56: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+i : Fin (C.dimension + 1)
+this✝ : Algebra (𝓞 K) ℂ := complexFibreChartComplexAlgebra σ
+this : Algebra (𝓞 K) ↑Γ(C.X, C.curveStandardOpen i) := complexFibreCurveChartAlgebra C i
+⊢ ⋯.isoPullback.hom ≫
+      (pullbackSpecIso (𝓞 K) ℂ ↑Γ(C.X, C.curveStandardOpen i)).hom ≫
+        Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) =
+    complexFibreι C σ ∣_ C.curveStandardOpen i ≫ ⋯.isoSpec.hom
+RequestProject/Archimedean/ComplexFibreChartTensor.lean:168:4: warning: This simp argument is unused:
+  pullbackSpecIso_hom_snd
+
+Hint: Omit it from the simp argument list.
+  simp only [complexFibreCurveChartTensorIso, Iso.trans_hom, Category.assoc,
+      p̵u̵l̵l̵b̵a̵c̵k̵S̵p̵e̵c̵I̵s̵o̵_̵h̵o̵m̵_̵s̵n̵d̵,̵ ̵IsPullback.isoPullback_hom_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ComplexFibreChartTensor.lean:168:29: warning: This simp argument is unused:
+  IsPullback.isoPullback_hom_snd
+
+Hint: Omit it from the simp argument list.
+  simp only [complexFibreCurveChartTensorIso, Iso.trans_hom, Category.assoc,
+      pullbackSpecIso_hom_snd,̵ ̵I̵s̵P̵u̵l̵l̵b̵a̵c̵k̵.̵i̵s̵o̵P̵u̵l̵l̵b̵a̵c̵k̵_̵h̵o̵m̵_̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,75 @@
+import RequestProject.Archimedean.ComplexFibreChartSections
+
+/-!
+Plain downstream audit of the actual complex-chart tensor and section bridge.
+Every public declaration introduced by the two source modules, including the
+two generated reassociation lemmas, has one type check and one axiom query.
+The minimal reused endpoints expose the original coordinate generation,
+existing geometric scalar map, and the two naturality/generation tools.
+
+The section-algebra action remains the existing one from `complexFibreMap`.
+No smoothness, new dimension, analytic compactness, or Dolbeault conclusion is
+part of this algebraic base-change checkpoint. There is no module header.
+-/
+
+#check @ArithCoh.Archimedean.complexFibreChartComplexAlgebra
+#check @ArithCoh.Archimedean.complexFibreCurveChartAlgebra
+#check @ArithCoh.Archimedean.complexFibreCurveChartOpen
+#check @ArithCoh.Archimedean.complexFibreCurveChartOpen_eq_projective_preimage
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensor
+#check @ArithCoh.Archimedean.complexFibre_isPullback
+#check @ArithCoh.Archimedean.curveChartScalar_spec
+#check @ArithCoh.Archimedean.complexFibreCurveChart_isPullback
+#check @ArithCoh.Archimedean.complexFibreCurveChart_tensor_isPullback
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensorIso
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left_assoc
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right
+#check @ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right_assoc
+#check @ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_apply
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeLeft
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeRight
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_apply
+#check @ArithCoh.Archimedean.complexFibreCurveCoordinateSection
+#check @ArithCoh.Archimedean.complexFibreCurveCoordinateSection_eq_composite
+#check @ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_one_tmul_coordinate
+#check @ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top
+#check @ArithCoh.Archimedean.affineSectionScalarMap
+#check @ArithCoh.Archimedean.affineSectionAlgebra
+#check @ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top
+#check @AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
+#check @Algebra.TensorProduct.adjoin_one_tmul_image_eq_top
+
+#print axioms ArithCoh.Archimedean.complexFibreChartComplexAlgebra
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartAlgebra
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartOpen
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartOpen_eq_projective_preimage
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensor
+#print axioms ArithCoh.Archimedean.complexFibre_isPullback
+#print axioms ArithCoh.Archimedean.curveChartScalar_spec
+#print axioms ArithCoh.Archimedean.complexFibreCurveChart_isPullback
+#print axioms ArithCoh.Archimedean.complexFibreCurveChart_tensor_isPullback
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensorIso
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_left_assoc
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartTensorIso_hom_right_assoc
+#print axioms ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_apply
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeLeft
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionRingEquiv_includeRight
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_apply
+#print axioms ArithCoh.Archimedean.complexFibreCurveCoordinateSection
+#print axioms ArithCoh.Archimedean.complexFibreCurveCoordinateSection_eq_composite
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv_one_tmul_coordinate
+#print axioms ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top
+#print axioms ArithCoh.Archimedean.affineSectionScalarMap
+#print axioms ArithCoh.Archimedean.affineSectionAlgebra
+#print axioms ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top
+#print axioms AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
+#print axioms Algebra.TensorProduct.adjoin_one_tmul_image_eq_top

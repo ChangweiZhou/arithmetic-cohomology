@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.SerreLambda.S3BSerreTruncationKernel",
+  "source": "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean",
+  "source_sha256": "f12d6c21313e5d90585a38b0167d6352c7b9fe7efcb0df7fabde0005d39c66d0",
+  "input_sha256": "ef64fb21e113e7942cafbfdcfe3deb91476faa3331816731e1fc10fdfd807122",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean": "f12d6c21313e5d90585a38b0167d6352c7b9fe7efcb0df7fabde0005d39c66d0",
+    "RequestProject/SerreLambda/S3BSerreTruncationCore.lean": "48b0973266a5d4db545b4cc28cd8b9a8b9543e3f7af365de485046185e22188e",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/S3BSerreTruncationKernel-20261004T192528/S3BSerreTruncationKernel.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/arithmetic-claude-derived-20261003/verification/focused-runs/artifact-staging/S3BSerreTruncationKernel-20261004T192528/S3BSerreTruncationKernel.ilean",
+    "RequestProject/SerreLambda/S3BSerreTruncationKernel.lean"
+  ],
+  "pid": 6,
+  "log": "verification/focused-runs/S3BSerreTruncationKernel-20261004T192528.log",
+  "started_at_utc": "2026-10-04T19:25:28.246081+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "1f9eaaba69bcd65605c22e4d44003164f44413b4eaf20938d00b2ed9f3246441",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8630116352,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-04T19:25:28.246093+00:00",
+  "elapsed_seconds": 10.001256704330444,
+  "log_bytes": 0,
+  "mem_available_bytes": 8630116352,
+  "process_samples": [
+    {
+      "pid": 6,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 0,
+      "minor_faults": 30,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 1.598808,
+    "system_seconds": 0.351327,
+    "peak_rss_bytes": 1442373632,
+    "major_faults": 0,
+    "minor_faults": 43191
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-04T19:25:38.247287+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/SerreLambda/S3BSerreTruncationKernel.olean.server": "4f4f13eb2a2039ede5315212cc1db40f62410f661bc699466f8edbe9ff4508fb",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/S3BSerreTruncationKernel.olean.private": "e945cfc4476ee8c909215c728f46efaf6218083c09326c1761a5775ab85c04f0",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/S3BSerreTruncationKernel.ir": "37caaa4e8f59667f7838dbe24ab7f39178351dd3461dafda5987136a8b511067",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/S3BSerreTruncationKernel.olean": "ad0431f458b36fddcda7c08a4a04c3ebd29da5e9461a43c8626e5a0ad08ca2c5",
+    ".lake/build/lib/lean/RequestProject/SerreLambda/S3BSerreTruncationKernel.ilean": "d03af5675a13527bd628a692073199bdb689f7ad6083b03534a306a95cb76fad"
+  },
+  "olean_sha256": "ad0431f458b36fddcda7c08a4a04c3ebd29da5e9461a43c8626e5a0ad08ca2c5"
+}

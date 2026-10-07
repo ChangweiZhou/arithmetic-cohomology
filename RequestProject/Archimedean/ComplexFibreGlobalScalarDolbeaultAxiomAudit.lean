@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreGlobalScalarDolbeault
+
+#check @ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule
+#check @ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily
+#print axioms ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily
+#check @ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule
+#print axioms ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule
+#check @ArithCoh.Archimedean.complexFibreGlobalScalarDbar
+#print axioms ArithCoh.Archimedean.complexFibreGlobalScalarDbar
+#check @ArithCoh.Archimedean.complexFibreGlobalScalarDbar_apply
+#print axioms ArithCoh.Archimedean.complexFibreGlobalScalarDbar_apply

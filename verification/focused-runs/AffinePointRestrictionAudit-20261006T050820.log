@@ -1,0 +1,50 @@
+@ArithCoh.Archimedean.affineSectionRestriction : {X : AlgebraicGeometry.Scheme} →
+  {U V : X.Opens} → V ≤ U → (X.presheaf.obj (Opposite.op U) ⟶ X.presheaf.obj (Opposite.op V))
+@ArithCoh.Archimedean.affineSectionScalarMap_restrict : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (e : V ≤ U),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.affineSectionScalarMap f U)
+      (ArithCoh.Archimedean.affineSectionRestriction e) =
+    ArithCoh.Archimedean.affineSectionScalarMap f V
+@ArithCoh.Archimedean.affineSectionRestriction_topIso_inv : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (e : V ≤ U),
+  CategoryTheory.CategoryStruct.comp U.topIso.inv (AlgebraicGeometry.Scheme.Hom.appTop (X.homOfLE e)) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.affineSectionRestriction e) V.topIso.inv
+@ArithCoh.Archimedean.AffineSchemePoint.mapOfLE : {X : AlgebraicGeometry.Scheme} →
+  {U V : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      V ≤ U → ArithCoh.Archimedean.AffineSchemePoint f V → ArithCoh.Archimedean.AffineSchemePoint f U
+@ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_comp_ι : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (e : V ≤ U)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f V),
+  CategoryTheory.CategoryStruct.comp (↑(ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e q)) U.ι =
+    CategoryTheory.CategoryStruct.comp (↑q) V.ι
+@ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_injective : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (e : V ≤ U),
+  Function.Injective (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e)
+@ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (e : V ≤ U)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f V) (a : ↑(X.presheaf.obj (Opposite.op U))),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e q) a =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q
+      ((CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction e)) a)
+@ArithCoh.Archimedean.AffineSchemePoint.continuous_mapOfLE : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (e : V ≤ U),
+  Continuous (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e)
+@ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_ne_zero_iff_mem_basicOpen : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.AffineSchemePoint f U) (s : ↑(X.presheaf.obj (Opposite.op U))),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s ≠ 0 ↔
+    (CategoryTheory.CategoryStruct.comp (↑p) U.ι) default ∈ X.basicOpen s
+'ArithCoh.Archimedean.affineSectionRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionScalarMap_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionRestriction_topIso_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mapOfLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_comp_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_mapOfLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.continuous_mapOfLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation_ne_zero_iff_mem_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

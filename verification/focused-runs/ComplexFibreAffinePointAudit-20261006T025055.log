@@ -1,0 +1,67 @@
+@ArithCoh.Archimedean.complexFibreMap_locallyOfFiniteType : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.LocallyOfFiniteType (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.ComplexFibreAffinePoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → (ArithCoh.Archimedean.complexFibre C σ).Opens → Type
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) →
+            ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U → ArithCoh.Archimedean.ComplexRationalPoint C σ
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  Function.Injective (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)
+@ArithCoh.Archimedean.complexFibreAffineSections_finitePresentation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    Algebra.FinitePresentation ℂ ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.complexFibreAffinePresentation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) →
+            (hU : AlgebraicGeometry.IsAffineOpen U) →
+              Algebra.Presentation ℂ (↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U)))
+                (Fin (ArithCoh.Archimedean.affineSectionPresentationVars (ArithCoh.Archimedean.complexFibreMap C σ) hU))
+                (Fin (ArithCoh.Archimedean.affineSectionPresentationRels (ArithCoh.Archimedean.complexFibreMap C σ) hU))
+@ArithCoh.Archimedean.complexFibreAffinePointHomeomorph : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) →
+            (hU : AlgebraicGeometry.IsAffineOpen U) →
+              ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U ≃ₜ
+                ArithCoh.Archimedean.PresentationZeroLocus
+                  (ArithCoh.Archimedean.complexFibreAffinePresentation C σ U hU)
+@ArithCoh.Archimedean.complexFibreAffinePointHomeomorph_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (U : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (hU : AlgebraicGeometry.IsAffineOpen U) (p : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U)
+  (i : Fin (ArithCoh.Archimedean.affineSectionPresentationVars (ArithCoh.Archimedean.complexFibreMap C σ) hU)),
+  ↑((ArithCoh.Archimedean.complexFibreAffinePointHomeomorph C σ U hU) p) i =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+      ((ArithCoh.Archimedean.complexFibreAffinePresentation C σ U hU).val i)
+'ArithCoh.Archimedean.complexFibreMap_locallyOfFiniteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAffineSections_finitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAffinePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAffinePointHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAffinePointHomeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

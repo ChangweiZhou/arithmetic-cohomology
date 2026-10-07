@@ -1,0 +1,159 @@
+@ArithCoh.Archimedean.presentationLineCoordinateIndex : {S : Type u_1} →
+  {ι : Type u_2} →
+    {ρ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [Fintype ρ] →
+              [DecidableEq ι] →
+                [DecidableEq ρ] →
+                  (P : Algebra.PreSubmersivePresentation ℂ S ι ρ) →
+                    P.dimension = 1 → ArithCoh.Archimedean.PresentationComplement P
+@ArithCoh.Archimedean.presentationComplementLine_apply : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq ρ] (P : Algebra.PreSubmersivePresentation ℂ S ι ρ) (h : P.dimension = 1)
+  (u : ArithCoh.Archimedean.PresentationComplement P → ℂ),
+  (ArithCoh.Archimedean.presentationComplementLine P h) u = u (ArithCoh.Archimedean.presentationLineCoordinateIndex P h)
+@ArithCoh.Archimedean.presentationLineCoordinateSection : {S : Type u_1} →
+  {ι : Type u_2} →
+    {ρ : Type u_3} →
+      [inst : CommRing S] →
+        [inst_1 : Algebra ℂ S] →
+          [Fintype ι] →
+            [inst_3 : Fintype ρ] →
+              [DecidableEq ι] → [DecidableEq ρ] → (P : Algebra.SubmersivePresentation ℂ S ι ρ) → P.dimension = 1 → S
+@ArithCoh.Archimedean.presentationAffinePointChart_apply : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq ρ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (x : S →ₐ[ℂ] ℂ)
+  (q : ArithCoh.Archimedean.AffineComplexPoint S)
+  (i : ArithCoh.Archimedean.PresentationComplement P.toPreSubmersivePresentation),
+  ↑(ArithCoh.Archimedean.presentationAffinePointChart P x) q i = q.toAlgHom (P.val ↑i) - x (P.val ↑i)
+@ArithCoh.Archimedean.presentationAffinePointLineChart_apply : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι]
+  [inst_5 : DecidableEq ρ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (x : S →ₐ[ℂ] ℂ) (h : P.dimension = 1)
+  (q : ArithCoh.Archimedean.AffineComplexPoint S),
+  ↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x h) q =
+    q.toAlgHom (ArithCoh.Archimedean.presentationLineCoordinateSection P h) -
+      x (ArithCoh.Archimedean.presentationLineCoordinateSection P h)
+@ArithCoh.Archimedean.presentationAffinePointLineTransition : {S : Type u_1} →
+  {ι : Type u_2} →
+    {ρ : Type u_3} →
+      {κ : Type u_4} →
+        {τ : Type u_5} →
+          [inst : CommRing S] →
+            [inst_1 : Algebra ℂ S] →
+              [Fintype ι] →
+                [inst_3 : Fintype ρ] →
+                  [DecidableEq ι] →
+                    [DecidableEq ρ] →
+                      [Fintype κ] →
+                        [inst_7 : Fintype τ] →
+                          [DecidableEq κ] →
+                            [DecidableEq τ] →
+                              (P : Algebra.SubmersivePresentation ℂ S ι ρ) →
+                                (Q : Algebra.SubmersivePresentation ℂ S κ τ) →
+                                  (S →ₐ[ℂ] ℂ) →
+                                    (S →ₐ[ℂ] ℂ) → P.dimension = 1 → Q.dimension = 1 → OpenPartialHomeomorph ℂ ℂ
+@ArithCoh.Archimedean.presentationAffinePointLineTransition_source : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ] [inst_8 : DecidableEq κ]
+  [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (Q : Algebra.SubmersivePresentation ℂ S κ τ)
+  (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).source =
+    (ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).target ∩
+      ↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).symm ⁻¹'
+        (ArithCoh.Archimedean.presentationAffinePointLineChart Q y hQ).source
+@ArithCoh.Archimedean.presentationAffinePointLineTransition_target : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ] [inst_8 : DecidableEq κ]
+  [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (Q : Algebra.SubmersivePresentation ℂ S κ τ)
+  (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).target =
+    (ArithCoh.Archimedean.presentationAffinePointLineChart Q y hQ).target ∩
+      ↑(ArithCoh.Archimedean.presentationAffinePointLineChart Q y hQ).symm ⁻¹'
+        (ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).source
+@ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source : ∀ {S : Type u_1} {ι : Type u_2}
+  {ρ : Type u_3} {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι]
+  [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ]
+  [inst_8 : DecidableEq κ] [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ)
+  (Q : Algebra.SubmersivePresentation ℂ S κ τ) (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  IsOpen (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).source
+@ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target : ∀ {S : Type u_1} {ι : Type u_2}
+  {ρ : Type u_3} {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι]
+  [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ]
+  [inst_8 : DecidableEq κ] [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ)
+  (Q : Algebra.SubmersivePresentation ℂ S κ τ) (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  IsOpen (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).target
+@ArithCoh.Archimedean.presentationAffinePointLineTransition_apply : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ] [inst_8 : DecidableEq κ]
+  [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (Q : Algebra.SubmersivePresentation ℂ S κ τ)
+  (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1) (z : ℂ),
+  ↑(ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ) z =
+    (↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).symm z).toAlgHom
+        (ArithCoh.Archimedean.presentationLineCoordinateSection Q hQ) -
+      y (ArithCoh.Archimedean.presentationLineCoordinateSection Q hQ)
+@ArithCoh.Archimedean.presentationAffinePointLineTransition_symm : ∀ {S : Type u_1} {ι : Type u_2} {ρ : Type u_3}
+  {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι] [inst_3 : Fintype ρ]
+  [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ] [inst_8 : DecidableEq κ]
+  [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ) (Q : Algebra.SubmersivePresentation ℂ S κ τ)
+  (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).symm =
+    ArithCoh.Archimedean.presentationAffinePointLineTransition Q P y x hQ hP
+@ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates : ∀ {S : Type u_1} {ι : Type u_2}
+  {ρ : Type u_3} {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι]
+  [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ]
+  [inst_8 : DecidableEq κ] [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ)
+  (Q : Algebra.SubmersivePresentation ℂ S κ τ) (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  AnalyticOnNhd ℂ
+    (fun z =>
+      ↑(ArithCoh.Archimedean.presentationAffinePointLineChart Q y hQ)
+        (↑(ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).symm z))
+    (ArithCoh.Archimedean.presentationAffinePointLineChart P x hP).target
+@ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition : ∀ {S : Type u_1} {ι : Type u_2}
+  {ρ : Type u_3} {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι]
+  [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ]
+  [inst_8 : DecidableEq κ] [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ)
+  (Q : Algebra.SubmersivePresentation ℂ S κ τ) (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  AnalyticOnNhd ℂ (↑(ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ))
+    (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).source
+@ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm : ∀ {S : Type u_1} {ι : Type u_2}
+  {ρ : Type u_3} {κ : Type u_4} {τ : Type u_5} [inst : CommRing S] [inst_1 : Algebra ℂ S] [inst_2 : Fintype ι]
+  [inst_3 : Fintype ρ] [inst_4 : DecidableEq ι] [inst_5 : DecidableEq ρ] [inst_6 : Fintype κ] [inst_7 : Fintype τ]
+  [inst_8 : DecidableEq κ] [inst_9 : DecidableEq τ] (P : Algebra.SubmersivePresentation ℂ S ι ρ)
+  (Q : Algebra.SubmersivePresentation ℂ S κ τ) (x y : S →ₐ[ℂ] ℂ) (hP : P.dimension = 1) (hQ : Q.dimension = 1),
+  AnalyticOnNhd ℂ (↑(ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).symm)
+    (ArithCoh.Archimedean.presentationAffinePointLineTransition P Q x y hP hQ).target
+'ArithCoh.Archimedean.presentationLineCoordinateIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationComplementLine_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationLineCoordinateSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineTransition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineTransition_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineTransition_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.isOpen_presentationAffinePointLineTransition_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineTransition_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.presentationAffinePointLineTransition_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineChart_changeCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_presentationAffinePointLineTransition_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

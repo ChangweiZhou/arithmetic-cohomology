@@ -1,0 +1,714 @@
+{
+  "abbreviation_count": 1,
+  "accepted": [
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreGradedScalarDolbeault.ilean": {
+          "bytes": 39249,
+          "sha256": "2cec24f90faa584b8ac78ad811f6251fec1a856aff9633eb386ae0ac33d9e2a9"
+        },
+        "ComplexFibreGradedScalarDolbeault.ir": {
+          "bytes": 23824,
+          "sha256": "a8eb8e11e69189100fc4a63179b1e9fbe978bc089f551a10dfb3734f6f8f05c0"
+        },
+        "ComplexFibreGradedScalarDolbeault.olean": {
+          "bytes": 278976,
+          "sha256": "a915b33f976a540fdddc2dbfc4b3116ceb43e5e5ed31bba093016899b0027c48"
+        },
+        "ComplexFibreGradedScalarDolbeault.olean.private": {
+          "bytes": 136872,
+          "sha256": "23eb791adae5e5336b48373d263d1aadd8d101dd2ca5327ef63e9a4cb0d0647d"
+        },
+        "ComplexFibreGradedScalarDolbeault.olean.server": {
+          "bytes": 12592,
+          "sha256": "60c8ad0af705a7744f641eb19fb0da266b7b12719317f55d7e4c1dc4920788a0"
+        }
+      },
+      "elapsed_seconds": 171.4832046359952,
+      "exact_printed_types": [],
+      "finished_at_utc": "2026-10-07T17:25:25.571557+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "graded_scalar_dolbeault",
+      "immutable_private_archive_sha256": "c23a1b94ca664105e1c727cb680fee27797afb92ab760ce766eb652aadded345",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 0,
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log_representation": "Exact complete raw log; warning-free",
+      "ordered_closures": [],
+      "original_raw_log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_receipt_bytes": 1650142,
+      "original_receipt_sha256": "a112481058bac278a1d95da4d1d786b85f9ba73296bcdf5935097a622281240d",
+      "peak_sampled_rss_bytes": 3625168896,
+      "receipt_projection": {
+        "bytes": 9061,
+        "git_blob_sha": "6bd2b0bc45e172b7d04e1b90960cca93c573ec2e",
+        "path": "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault.json",
+        "sha256": "07797d5a326b7ec0e2f468a6d9c4f60908b6e10681552e08f49f502500edf0da"
+      },
+      "rss_limit_bytes": 4831838208,
+      "source": {
+        "bytes": 15162,
+        "git_blob_sha": "31eb127e85417f943f676d59f318fe22a00358af",
+        "path": "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeault.lean",
+        "sha256": "ae960ec47c53058caa887a87a23d4f113e3812650cd3c670c67bde59d5f3dec9"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    },
+    {
+      "admission_bytes": 8589934592,
+      "artifacts": {
+        "ComplexFibreGradedScalarDolbeaultAxiomAudit.ilean": {
+          "bytes": 5010,
+          "sha256": "446ffb4eef4792790ed13b8ef314c466926137bd088ce5368378c107cefa1038"
+        },
+        "ComplexFibreGradedScalarDolbeaultAxiomAudit.olean": {
+          "bytes": 40696,
+          "sha256": "0ca9377c0887547b7ce595a0ff81c1185909a623e6158431b9cedb09850cbfa3"
+        }
+      },
+      "elapsed_seconds": 194.85719537099067,
+      "exact_printed_types": [
+        {
+          "name": "ArithCoh.Archimedean.ComplexFibreChartTargetTwoFormFamily",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (K \u2192+* \u2102) \u2192 AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) \u2192 Type"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre02Submodule",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (\u03c3 : K \u2192+* \u2102) \u2192\n          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) \u2192\n            Submodule \u2102 (ArithCoh.Archimedean.ComplexFibreChartTargetTwoFormFamily C \u03c3 hSmooth)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre02Submodule_eq_bot",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),\n  ArithCoh.Archimedean.complexFibre02Submodule C \u03c3 hSmooth = \u22a5"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre02_smoothRepresentative",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (form : \u21a5(ArithCoh.Archimedean.complexFibre02Submodule C \u03c3 hSmooth))\n  (p : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3),\n  \u2203 F,\n    ContDiffOn \u211d (\u2191\u22a4) F (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target \u2227\n      \u2200 (z : { z // z \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target }), F \u2191z = \u2191form p z"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre02_overlap",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (form : \u21a5(ArithCoh.Archimedean.complexFibre02Submodule C \u03c3 hSmooth))\n  (p q : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3) (z : \u2102),\n  let \u03c6 := ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth;\n  let T := (\u03c6 p).symm.trans (\u03c6 q);\n  \u2200 (hz : z \u2208 T.source), \u2191form p \u27e8z, \u22ef\u27e9 = (\u2191form q \u27e8\u2191T z, \u22ef\u27e9).compContinuousLinearMap (fderiv \u211d (\u2191T) z)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre01CoefficientRepresentative",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (\u03c3 : K \u2192+* \u2102) \u2192\n          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) \u2192\n            \u21a5(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C \u03c3 hSmooth) \u2192\n              ArithCoh.Archimedean.ComplexRationalPoint C \u03c3 \u2192 \u2102 \u2192 \u2102"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibre01CoefficientRepresentative_spec",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (form : \u21a5(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C \u03c3 hSmooth))\n  (p : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3),\n  ContDiffOn \u211d (\u2191\u22a4) (ArithCoh.Archimedean.complexFibre01CoefficientRepresentative C \u03c3 hSmooth form p)\n      (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target \u2227\n    \u2200 (z : { z // z \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target }),\n      ArithCoh.Archimedean.complexFibre01CoefficientRepresentative C \u03c3 hSmooth form p \u2191z =\n        (ArithCoh.Archimedean.complexFibre01Coefficient C \u03c3 hSmooth) form p z"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (\u03c3 : K \u2192+* \u2102) \u2192\n          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) \u2192\n            \u21a5(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C \u03c3 hSmooth) \u2192\u2097[\u2102]\n              \u21a5(ArithCoh.Archimedean.complexFibre02Submodule C \u03c3 hSmooth)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (form : \u21a5(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C \u03c3 hSmooth))\n  (p : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3) (z : \u2102)\n  (hz : z \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target),\n  \u2191((ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth) form) p \u27e8z, hz\u27e9 =\n    ArithCoh.Archimedean.localDbar01 (ArithCoh.Archimedean.complexFibre01CoefficientRepresentative C \u03c3 hSmooth form p) z"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply_of_representative",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (form : \u21a5(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C \u03c3 hSmooth))\n  (p : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3) (a : \u2102 \u2192 \u2102) (z : \u2102),\n  ContDiffOn \u211d (\u2191\u22a4) a (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target \u2192\n    (\u2200 (w : { w // w \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target }),\n        a \u2191w = (ArithCoh.Archimedean.complexFibre01Coefficient C \u03c3 hSmooth) form p w) \u2192\n      \u2200 (hz : z \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target),\n        \u2191((ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth) form) p \u27e8z, hz\u27e9 =\n          ArithCoh.Archimedean.localDbar01 a z"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_globalScalarDbar_apply",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))\n  (f : \u21a5(ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule C \u03c3 hSmooth))\n  (p : ArithCoh.Archimedean.ComplexRationalPoint C \u03c3) (z : \u2102)\n  (hz : z \u2208 (ArithCoh.Archimedean.complexFibreGlobalChartAt C \u03c3 hSmooth p).target),\n  \u2191((ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth)\n          ((ArithCoh.Archimedean.complexFibreGlobalScalarDbar C \u03c3 hSmooth) f))\n      p \u27e8z, hz\u27e9 =\n    ArithCoh.Archimedean.localDbar01\n      (ArithCoh.Archimedean.localDbar (ArithCoh.Archimedean.complexFibreScalarInChart C \u03c3 hSmooth (\u2191f) p)) z"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_eq_zero",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),\n  ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth = 0"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreGlobalScalarDbar_comp_Dbar01",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),\n  ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth \u2218\u2097\n      ArithCoh.Archimedean.complexFibreGlobalScalarDbar C \u03c3 hSmooth =\n    0"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultObject",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (K \u2192+* \u2102) \u2192\n          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) \u2192 \u2115 \u2192 ModuleCat \u2102"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (\u03c3 : K \u2192+* \u2102) \u2192\n          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) \u2192\n            (n : \u2115) \u2192\n              ArithCoh.Archimedean.complexFibreScalarDolbeaultObject C \u03c3 hSmooth n \u27f6\n                ArithCoh.Archimedean.complexFibreScalarDolbeaultObject C \u03c3 hSmooth (n + 1)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential_comp",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (n : \u2115),\n  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential C \u03c3 hSmooth n)\n      (ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential C \u03c3 hSmooth (n + 1)) =\n    0"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex",
+          "type_as_printed": "{K : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : NumberField K] \u2192\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) \u2192\n        (K \u2192+* \u2102) \u2192\n          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) \u2192\n            CochainComplex (ModuleCat \u2102) \u2115"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_zero_one",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),\n  (ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex C \u03c3 hSmooth).d 0 1 =\n    ModuleCat.ofHom (ArithCoh.Archimedean.complexFibreGlobalScalarDbar C \u03c3 hSmooth)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_one_two",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K]\n  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),\n  (ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex C \u03c3 hSmooth).d 1 2 =\n    ModuleCat.ofHom (ArithCoh.Archimedean.complexFibreGlobal01Dbar C \u03c3 hSmooth)"
+        },
+        {
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_isZero",
+          "type_as_printed": "\u2200 {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (\u03c3 : K \u2192+* \u2102)\n  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (n : \u2115),\n  CategoryTheory.Limits.IsZero ((ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex C \u03c3 hSmooth).X (n + 2))"
+        }
+      ],
+      "finished_at_utc": "2026-10-07T19:13:57.700734+00:00",
+      "full_input_pre_post_passed": true,
+      "id": "graded_scalar_dolbeault_audit",
+      "immutable_private_archive_sha256": "2a198ac665be2792ceb819e52c6905a142d6b9a9baa0d72ee0a58bc5163f8e67",
+      "live_reserve_bytes": 3489660928,
+      "log": {
+        "bytes": 13273,
+        "git_blob_sha": "b5fbda63a8f7cc0d0066879c2237d27cfa38f198",
+        "path": "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault_audit.log",
+        "sha256": "e977c7da211ca3761fa0984d85658e5504a8872aa9257b1f5616c4f448bc38b6"
+      },
+      "log_representation": "Exact complete raw log; warning-free",
+      "ordered_closures": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.ComplexFibreChartTargetTwoFormFamily"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre02Submodule"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre02Submodule_eq_bot"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre02_smoothRepresentative"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre02_overlap"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre01CoefficientRepresentative"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibre01CoefficientRepresentative_spec"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply_of_representative"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_globalScalarDbar_apply"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobal01Dbar_eq_zero"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreGlobalScalarDbar_comp_Dbar01"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultObject"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential_comp"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_zero_one"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_one_two"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_isZero"
+        }
+      ],
+      "original_raw_log": {
+        "bytes": 13273,
+        "sha256": "e977c7da211ca3761fa0984d85658e5504a8872aa9257b1f5616c4f448bc38b6"
+      },
+      "original_receipt_bytes": 1687334,
+      "original_receipt_sha256": "4011602820eaac4b5aae67952f6e21c02957661dcc78c7ae72f78f390e30faa3",
+      "peak_sampled_rss_bytes": 5665886208,
+      "receipt_projection": {
+        "bytes": 13335,
+        "git_blob_sha": "13d3a57a0cf27d302575b17243c6652d090ff62e",
+        "path": "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault_audit.json",
+        "sha256": "ee66a80520f8f00bd4aaf6ad482147534e62d34eb00e01c9385c9c5bb87b90ce"
+      },
+      "rss_limit_bytes": 7516192768,
+      "source": {
+        "bytes": 2929,
+        "git_blob_sha": "306d238e02056c86e46ab1e2f1ac682746a437df",
+        "path": "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeaultAxiomAudit.lean",
+        "sha256": "24952c4bc73dba822d7ff2dd802507baaa95c55ee0d27631aa3ea8f78e30aa5a"
+      },
+      "strict_drain": true,
+      "wall_limit_seconds": 180.0
+    }
+  ],
+  "accepted_check_count": 2,
+  "accepted_source_header_policy": "Historical source-only comments are preserved byte-for-byte. These comments describe preparation before the later accepted producer and audit receipts recorded here.",
+  "assumptions": [
+    "hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)",
+    "The actual complex rational point topology and actual global chart family"
+  ],
+  "audit_warning_free": true,
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "definition_count": 6,
+  "external_input_file_count": 108623,
+  "external_input_module_count": 10018,
+  "full_build_run": false,
+  "integration_handoff": "docs/PARSHIN_ARITHMETIC_INTEGRATION.md",
+  "main_expected_unchanged": "2777471f40eb178f82870062970658610d6c4ed6",
+  "memory_exception": {
+    "admission_bytes": 8589934592,
+    "audit_specific_metadata_ceiling_bytes": 134217728,
+    "concurrent_helpers_allowed": false,
+    "exact_source_sha256": "24952c4bc73dba822d7ff2dd802507baaa95c55ee0d27631aa3ea8f78e30aa5a",
+    "live_reserve_bytes": 3489660928,
+    "one_use": true,
+    "ordinary_metadata_ceiling_bytes": 134217728,
+    "prior_exceptions_reopened": false,
+    "rss_limit_bytes": 7516192768,
+    "scope_sha256": "34a9dd4534984eaf4a126d56b0a82d337e17ad7f560b1af84af5f887af527005",
+    "target_count": 20,
+    "wall_limit_seconds": 180
+  },
+  "memory_exception_used": true,
+  "not_claimed": [
+    "topology_on_section_space",
+    "continuous_global_operator",
+    "current_complex",
+    "coefficient_line_valued_differential",
+    "cohomology_comparison",
+    "torsion",
+    "Quillen_metric",
+    "determinant_realization",
+    "full_project_build",
+    "Parshin_integration_completed"
+  ],
+  "ordered_named_closure_count": 20,
+  "ordinary_profile_unchanged": true,
+  "predecessor_tree_sha": "2e61dc68a713420460df2571d0ed0d0c6559f581",
+  "private_preservation": [
+    {
+      "archive_bytes": 1528006,
+      "archive_sha256": "c23a1b94ca664105e1c727cb680fee27797afb92ab760ce766eb652aadded345",
+      "manifest_sha256": "f0ea9a3e67bce93545c75c5fa5eed0986b6dbdcf666ca9c38a066df03480b93f",
+      "phase": "graded_scalar_dolbeault_source",
+      "readback_receipt_sha256": "376f67d4b2a7df7a42dc0f6fdacf854553d14311e5d921a5b909fa3ecd56e22a",
+      "version": 0
+    },
+    {
+      "archive_bytes": 599886,
+      "archive_sha256": "2a198ac665be2792ceb819e52c6905a142d6b9a9baa0d72ee0a58bc5163f8e67",
+      "manifest_sha256": "ae7e0ba276e067db55914e7ea29a5da5a6f8a214e1788c331c3854c3316d2721",
+      "phase": "graded_scalar_dolbeault_audit",
+      "readback_receipt_sha256": "8ad4fb403ec936a9f18d3a80fc748f16272ecbc6f46fbaad87d5c172c0cd2ffb",
+      "version": 0
+    }
+  ],
+  "producer_warning_free": true,
+  "published_evidence_files": {
+    "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeault.lean": {
+      "bytes": 15162,
+      "git_blob_sha": "31eb127e85417f943f676d59f318fe22a00358af",
+      "sha256": "ae960ec47c53058caa887a87a23d4f113e3812650cd3c670c67bde59d5f3dec9"
+    },
+    "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeaultAxiomAudit.lean": {
+      "bytes": 2929,
+      "git_blob_sha": "306d238e02056c86e46ab1e2f1ac682746a437df",
+      "sha256": "24952c4bc73dba822d7ff2dd802507baaa95c55ee0d27631aa3ea8f78e30aa5a"
+    },
+    "docs/GRADED_SCALAR_DOLBEAULT_2026-10-07.md": {
+      "bytes": 18776,
+      "git_blob_sha": "cb2fccd100fa43c888a995b6be6a3647f99c241c",
+      "sha256": "f38d85fc8fa6f5bdd8244796733f4e6b2d9d262dd305dd3e7e8836a494816027"
+    },
+    "docs/PARSHIN_ARITHMETIC_INTEGRATION.md": {
+      "bytes": 6273,
+      "git_blob_sha": "2fc171a39f96d535f7f34a94e14b3964b9891093",
+      "sha256": "4ca7582ca1238de3b945ad783611fea09bd2d249af4e9c2ec95daace56de1d47"
+    },
+    "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault.json": {
+      "bytes": 9061,
+      "git_blob_sha": "6bd2b0bc45e172b7d04e1b90960cca93c573ec2e",
+      "sha256": "07797d5a326b7ec0e2f468a6d9c4f60908b6e10681552e08f49f502500edf0da"
+    },
+    "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault.log": {
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault_audit.json": {
+      "bytes": 13335,
+      "git_blob_sha": "13d3a57a0cf27d302575b17243c6652d090ff62e",
+      "sha256": "ee66a80520f8f00bd4aaf6ad482147534e62d34eb00e01c9385c9c5bb87b90ce"
+    },
+    "verification/graded-scalar-dolbeault-20261007/graded_scalar_dolbeault_audit.log": {
+      "bytes": 13273,
+      "git_blob_sha": "b5fbda63a8f7cc0d0066879c2237d27cfa38f198",
+      "sha256": "e977c7da211ca3761fa0984d85658e5504a8872aa9257b1f5616c4f448bc38b6"
+    }
+  },
+  "published_predecessor_commit": "d0b5a44f6c9ea8d86be2ebb833ade986f17e572a",
+  "raw_receipt_policy": "Published JSON evidence is an explicitly labelled projection, never an original or newly issued acceptance receipt. The complete immutable raw receipts are restored by archive SHA256 and exact MANIFEST.json member byte count and SHA256.",
+  "schema": "ACTUAL-GRADED-SCALAR-DOLBEAULT-v1",
+  "scope": "Standard nonnegative scalar CochainComplex (ModuleCat complex numbers). Degree zero to one is the accepted global scalar Dolbeault map. Degree one to two is the actual local derivative-and-wedge expression on smooth representatives of the input section coefficients. Its actual alternating real anti-complex two-form carrier vanishes in complex dimension one; higher terms are zero.",
+  "separately_qualified_historical_project_count": 19,
+  "standard_axioms_only": true,
+  "terminal_receipt_limit_bytes": 4194304,
+  "theorem_count": 13,
+  "timing_policy": "Raw elapsed_seconds is total guarded receipt time including input qualification; wall_limit_seconds applies to the child. Preserve both fields without interpreting total elapsed as child runtime.",
+  "unaccepted_ordinary_audit": {
+    "accepted": false,
+    "classification": "UNACCEPTED ordinary 4.5 GiB audit terminated at the RSS limit; no completed ordered audit and no output artifacts.",
+    "command_id": "graded_scalar_dolbeault_audit",
+    "input_qualification": {
+      "canonical_json_hash_encoding": "UTF-8; sort_keys=True; separators=(comma,colon); ensure_ascii=True",
+      "command_input_count": 380,
+      "command_inputs_canonical_json_sha256": "2412d327a04563560a6f8fddd7b36330f22483c7ad256773dc62dbcead368424",
+      "compactness_note": "Complete input mapping is committed by its canonical JSON hash and preserved in the immutable raw receipt; content-hash listing omitted.",
+      "external_pre_post": [
+        {
+          "complete_qualification_canonical_json_sha256": "643626654c9bfef83f78dfe1d28224cf0c4b04213772077d172e5d5b5252e043",
+          "input_tuple_sha256": "b28e14514c6aa9a0383dfe2faa9549b00a5cf0c38066d32b223fcfb791932c76",
+          "manifest_view_sha256": "47c9806e28e4d753823f31d952e6a20d87baf85b190c28948621798bf96fc810",
+          "original_provenance_sections_canonical_json_sha256": {
+            "accepted_actual_covariance_tuple": "f675bc5658cb9b223a5efb7ed2542fa62d3792b51a06e28fe1f8597f5ea48ff0",
+            "accepted_generic_covariance_tuple": "7ac709e2eedb40d398aaf6d3473d3ece964d7172252149f3c43ad10e4c23da4c",
+            "accepted_global_scalar_producer_tuple": "194ba17d7ce6c48a17d3f5aa5cee72263ddb5ccd7e84434776e818e3f0213413",
+            "accepted_local_twoform_tuple": "c165ccc405ec1df14d0fc9d0028493fbad0192281cf5088bd6319045eb621d11",
+            "accepted_oneform_coefficient_tuple": "61f97d82ac735ea216434d757f75d3e24b6d0b0125ba3846f189f7dee4aa6914",
+            "accepted_original_producer_tuples": "7d71b3c740be7ab23d596f470a25e61f591f45c81797667388f1fca364982b23",
+            "accepted_private_barriers": "f04acd0b01eda5d2cce0a01ba4c2b3e4c1c72db5e6d9821b12b18539271478b3",
+            "accepted_scalar_dolbeault_tuple": "cd8205f7d9a1bd6190dc383843e32f4ff429e97ea2f567f7534789f993ee50d3",
+            "accepted_smooth_scalar_dolbeault_tuple": "56b8829956993629932115d3e1d3ba01cb4e0d7a4439eef2c780861a47cac74c",
+            "fresh_producer_tuples": "6d9e7e07f2a66c02ab682ff4d06c37dbfc892a685473de0bd5baf04c2669c9fe",
+            "historical_metadata_origin": "95743c86e8d04ae2513c3c677d0ad6339cf6dd5766c86488849793172b5947f3",
+            "historical_project_tuples": "5b2dc47d1ed0eda19c2a780dfee30dbcea71c776eda06837e0641d64b4fe06e4",
+            "inherited_s4_coordinate_tuple": "17d84afa0b3a4e041197d2d7d967d135e83bd98a5b861ad31abedb6869b9a54d",
+            "source_pre_post": "41cf06a4df6781122496680c624e87aa81038c99b41097b0b2f94c6c0b7a9e8a"
+          },
+          "passed": true,
+          "recursive_module_count": 10018,
+          "separate_historical_project_tuple_count": 19,
+          "verified_file_count": 108623
+        },
+        {
+          "complete_qualification_canonical_json_sha256": "bde4b95564bf9f13a8c8aa3f3040c0cbf73e21b7f14e46a622d30ce5c2b9c4f4",
+          "input_tuple_sha256": "b28e14514c6aa9a0383dfe2faa9549b00a5cf0c38066d32b223fcfb791932c76",
+          "manifest_view_sha256": "47c9806e28e4d753823f31d952e6a20d87baf85b190c28948621798bf96fc810",
+          "original_provenance_sections_canonical_json_sha256": {
+            "accepted_actual_covariance_tuple": "f675bc5658cb9b223a5efb7ed2542fa62d3792b51a06e28fe1f8597f5ea48ff0",
+            "accepted_generic_covariance_tuple": "7ac709e2eedb40d398aaf6d3473d3ece964d7172252149f3c43ad10e4c23da4c",
+            "accepted_global_scalar_producer_tuple": "194ba17d7ce6c48a17d3f5aa5cee72263ddb5ccd7e84434776e818e3f0213413",
+            "accepted_local_twoform_tuple": "c165ccc405ec1df14d0fc9d0028493fbad0192281cf5088bd6319045eb621d11",
+            "accepted_oneform_coefficient_tuple": "61f97d82ac735ea216434d757f75d3e24b6d0b0125ba3846f189f7dee4aa6914",
+            "accepted_original_producer_tuples": "7d71b3c740be7ab23d596f470a25e61f591f45c81797667388f1fca364982b23",
+            "accepted_private_barriers": "f04acd0b01eda5d2cce0a01ba4c2b3e4c1c72db5e6d9821b12b18539271478b3",
+            "accepted_scalar_dolbeault_tuple": "cd8205f7d9a1bd6190dc383843e32f4ff429e97ea2f567f7534789f993ee50d3",
+            "accepted_smooth_scalar_dolbeault_tuple": "56b8829956993629932115d3e1d3ba01cb4e0d7a4439eef2c780861a47cac74c",
+            "fresh_producer_tuples": "6d9e7e07f2a66c02ab682ff4d06c37dbfc892a685473de0bd5baf04c2669c9fe",
+            "historical_metadata_origin": "95743c86e8d04ae2513c3c677d0ad6339cf6dd5766c86488849793172b5947f3",
+            "historical_project_tuples": "5b2dc47d1ed0eda19c2a780dfee30dbcea71c776eda06837e0641d64b4fe06e4",
+            "inherited_s4_coordinate_tuple": "17d84afa0b3a4e041197d2d7d967d135e83bd98a5b861ad31abedb6869b9a54d",
+            "source_pre_post": "41cf06a4df6781122496680c624e87aa81038c99b41097b0b2f94c6c0b7a9e8a"
+          },
+          "passed": true,
+          "recursive_module_count": 10018,
+          "separate_historical_project_tuple_count": 19,
+          "verified_file_count": 108623
+        }
+      ],
+      "external_pre_post_canonical_json_sha256": "c26b5b0e6c91dadfd71c4ba392d1c9b723a6b9f444d34616aeb7f079d140ba3f",
+      "inputs_after_canonical_json_sha256": "018bd94edd6250e3368667e6bfdb12418d46c9108bd3d07d3401bdf5d7c1b1fa",
+      "inputs_before_canonical_json_sha256": "018bd94edd6250e3368667e6bfdb12418d46c9108bd3d07d3401bdf5d7c1b1fa",
+      "inputs_before_equal_after": true
+    },
+    "last_child_sample_elapsed_seconds": 17.7143900749943,
+    "log_bytes": 0,
+    "log_evidence": {
+      "error_count": 0,
+      "original_raw_bytes": 0,
+      "original_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_representation": "Exact empty raw log identified by zero byte count and SHA256; retained privately.",
+      "raw_log_retained_in_immutable_private_archive": true,
+      "warning_count": 0
+    },
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ordered_axiom_audit": null,
+    "original_authorization_sha256": "72ca4d6fd507633bca3f6f73c64cd2deebbca69eac0bf6948a4ce6140140e594",
+    "original_command_environment_canonical_json_sha256": "17d43aab3017089657d81d07cedaecced286085a75ec9c630652428d6322a049",
+    "original_guard_sha256": "3754d1f629f230cbe47123b8f9697a0c62bedc4636b1746a8332aaf99a03c66c",
+    "original_origin_canonical_json_sha256": "92d854091634f1344ff3aa3141e8149c0832417e3aa8d6c16a77fb9c253c6555",
+    "original_raw_receipt": {
+      "bytes": 1661252,
+      "immutable_private_archive_sha256": "2a198ac665be2792ceb819e52c6905a142d6b9a9baa0d72ee0a58bc5163f8e67",
+      "restore": "Obtain the separately authorized private archive by SHA256, verify its archive hash, and locate the MANIFEST.json member with this exact original raw receipt SHA256 and byte count. Verify the extracted member before inspecting its complete provenance.",
+      "sha256": "c258ae6fefb36863c033f03ab69fc414742bc9852dc9c03e0c7e72e7f3cfd109"
+    },
+    "original_registry_sha256": "2edf5cd6b65b71ccbe3d3a1353269b18ebee22c22969cf7101e9a9225a3532ab",
+    "original_source_binding_sha256": "7e3f2a4823c399b4d3d47074ac3237692a25eb62801db54bdc776eab2e2a1dc0",
+    "output_artifacts": {},
+    "output_artifacts_recorded": false,
+    "representation": "A publication projection, not the original raw receipt and not a new acceptance receipt.",
+    "result": {
+      "admission_bytes": 8589934592,
+      "child_exit_code": -15,
+      "elapsed_seconds": 160.73811833899526,
+      "error_count": 0,
+      "finished_at_utc": "2026-10-07T18:33:00.489849+00:00",
+      "live_reserve_bytes": 3489660928,
+      "original_result_record_canonical_json_sha256": "5c7b84722a455bda679c42ae67180e061209e1fb30355c0bbd1b69e8fc62cf02",
+      "peak_sampled_rss_bytes": 5018320896,
+      "reason": "rss_limit",
+      "remaining_zombie_count": 0,
+      "rss_limit_bytes": 4831838208,
+      "strict_owned_group_empty": true,
+      "success": false,
+      "terminal": true,
+      "verification_error_count": 0,
+      "wall_limit_seconds": 180.0
+    },
+    "schema": "PUBLIC-RECEIPT-PROJECTION-v1",
+    "scope": "Exact graded scalar Dolbeault phase only; inherited acceptance origins retained. No full project build.",
+    "source": {
+      "bytes": 2929,
+      "path": "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeaultAxiomAudit.lean",
+      "sha256": "24952c4bc73dba822d7ff2dd802507baaa95c55ee0d27631aa3ea8f78e30aa5a"
+    },
+    "timing_semantics": "elapsed_seconds is total guarded receipt time including qualification; wall_limit_seconds applies to the child. last_child_sample_elapsed_seconds is a sampled observation, not exact child elapsed time."
+  },
+  "unaccepted_original_producer": {
+    "accepted": false,
+    "classification": "UNACCEPTED original producer: terminal Lean elaboration exit 1; no output artifacts. Repaired source has a separate accepted receipt.",
+    "command_id": "graded_scalar_dolbeault",
+    "input_qualification": {
+      "canonical_json_hash_encoding": "UTF-8; sort_keys=True; separators=(comma,colon); ensure_ascii=True",
+      "command_input_count": 359,
+      "command_inputs_canonical_json_sha256": "b82d066eef2dfc815decc85be128b80439a67bed8b1f126b566842b236a0c743",
+      "compactness_note": "Complete input mapping is committed by its canonical JSON hash and preserved in the immutable raw receipt; content-hash listing omitted.",
+      "external_pre_post": [
+        {
+          "complete_qualification_canonical_json_sha256": "8d950b7307d06a773f67bdaa8a1147b336d4af4e4e1a85b81b3dd11a858651e9",
+          "input_tuple_sha256": "b28e14514c6aa9a0383dfe2faa9549b00a5cf0c38066d32b223fcfb791932c76",
+          "manifest_view_sha256": "47c9806e28e4d753823f31d952e6a20d87baf85b190c28948621798bf96fc810",
+          "original_provenance_sections_canonical_json_sha256": {
+            "accepted_actual_covariance_tuple": "f675bc5658cb9b223a5efb7ed2542fa62d3792b51a06e28fe1f8597f5ea48ff0",
+            "accepted_generic_covariance_tuple": "7ac709e2eedb40d398aaf6d3473d3ece964d7172252149f3c43ad10e4c23da4c",
+            "accepted_global_scalar_producer_tuple": "194ba17d7ce6c48a17d3f5aa5cee72263ddb5ccd7e84434776e818e3f0213413",
+            "accepted_local_twoform_tuple": "7856c11f9d59d2194f5cb116c90ff6b1dcb74628156a606b90d45f5214bd8989",
+            "accepted_oneform_coefficient_tuple": "7d11af4e8a689079a719e2d65df919471ba177925b863929b501cb78ad0f98f7",
+            "accepted_original_producer_tuples": "7d71b3c740be7ab23d596f470a25e61f591f45c81797667388f1fca364982b23",
+            "accepted_private_barriers": "ab388e1be5bdfc05ddcf9be3b69fe758fb75a0c361581335e6d6a9be869917b9",
+            "accepted_scalar_dolbeault_tuple": "cd8205f7d9a1bd6190dc383843e32f4ff429e97ea2f567f7534789f993ee50d3",
+            "accepted_smooth_scalar_dolbeault_tuple": "56b8829956993629932115d3e1d3ba01cb4e0d7a4439eef2c780861a47cac74c",
+            "fresh_producer_tuples": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "historical_metadata_origin": "95743c86e8d04ae2513c3c677d0ad6339cf6dd5766c86488849793172b5947f3",
+            "historical_project_tuples": "5b2dc47d1ed0eda19c2a780dfee30dbcea71c776eda06837e0641d64b4fe06e4",
+            "inherited_s4_coordinate_tuple": "17d84afa0b3a4e041197d2d7d967d135e83bd98a5b861ad31abedb6869b9a54d",
+            "source_pre_post": "62a98cce1f2e766d275d1fa7fd1a9b23ecfd702cbc7a40fdc855878dfc428f91"
+          },
+          "passed": true,
+          "recursive_module_count": 10018,
+          "separate_historical_project_tuple_count": 19,
+          "verified_file_count": 108623
+        },
+        {
+          "complete_qualification_canonical_json_sha256": "8d950b7307d06a773f67bdaa8a1147b336d4af4e4e1a85b81b3dd11a858651e9",
+          "input_tuple_sha256": "b28e14514c6aa9a0383dfe2faa9549b00a5cf0c38066d32b223fcfb791932c76",
+          "manifest_view_sha256": "47c9806e28e4d753823f31d952e6a20d87baf85b190c28948621798bf96fc810",
+          "original_provenance_sections_canonical_json_sha256": {
+            "accepted_actual_covariance_tuple": "f675bc5658cb9b223a5efb7ed2542fa62d3792b51a06e28fe1f8597f5ea48ff0",
+            "accepted_generic_covariance_tuple": "7ac709e2eedb40d398aaf6d3473d3ece964d7172252149f3c43ad10e4c23da4c",
+            "accepted_global_scalar_producer_tuple": "194ba17d7ce6c48a17d3f5aa5cee72263ddb5ccd7e84434776e818e3f0213413",
+            "accepted_local_twoform_tuple": "7856c11f9d59d2194f5cb116c90ff6b1dcb74628156a606b90d45f5214bd8989",
+            "accepted_oneform_coefficient_tuple": "7d11af4e8a689079a719e2d65df919471ba177925b863929b501cb78ad0f98f7",
+            "accepted_original_producer_tuples": "7d71b3c740be7ab23d596f470a25e61f591f45c81797667388f1fca364982b23",
+            "accepted_private_barriers": "ab388e1be5bdfc05ddcf9be3b69fe758fb75a0c361581335e6d6a9be869917b9",
+            "accepted_scalar_dolbeault_tuple": "cd8205f7d9a1bd6190dc383843e32f4ff429e97ea2f567f7534789f993ee50d3",
+            "accepted_smooth_scalar_dolbeault_tuple": "56b8829956993629932115d3e1d3ba01cb4e0d7a4439eef2c780861a47cac74c",
+            "fresh_producer_tuples": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "historical_metadata_origin": "95743c86e8d04ae2513c3c677d0ad6339cf6dd5766c86488849793172b5947f3",
+            "historical_project_tuples": "5b2dc47d1ed0eda19c2a780dfee30dbcea71c776eda06837e0641d64b4fe06e4",
+            "inherited_s4_coordinate_tuple": "17d84afa0b3a4e041197d2d7d967d135e83bd98a5b861ad31abedb6869b9a54d",
+            "source_pre_post": "62a98cce1f2e766d275d1fa7fd1a9b23ecfd702cbc7a40fdc855878dfc428f91"
+          },
+          "passed": true,
+          "recursive_module_count": 10018,
+          "separate_historical_project_tuple_count": 19,
+          "verified_file_count": 108623
+        }
+      ],
+      "external_pre_post_canonical_json_sha256": "6a65bf97201cbe34cba356f9e1f853cab4dc7dbc3870928a88ff39c7b17f94e7",
+      "inputs_after_canonical_json_sha256": "493d3532d9ad590c8fdc3f09ae260505046df3a5b3a4612bae941c711b67f157",
+      "inputs_before_canonical_json_sha256": "493d3532d9ad590c8fdc3f09ae260505046df3a5b3a4612bae941c711b67f157",
+      "inputs_before_equal_after": true
+    },
+    "last_child_sample_elapsed_seconds": 18.70362457500596,
+    "log_bytes": 1284,
+    "log_evidence": {
+      "error_count": 3,
+      "original_raw_bytes": 1284,
+      "original_raw_sha256": "7a90ec9d3f7380357a26cd3203c50fc0812a16868787377b1e6f30e44144b0bc",
+      "published_representation": "Raw failure log retained privately with its exact byte count and SHA256; compiler diagnostics are not published as accepted output.",
+      "raw_log_retained_in_immutable_private_archive": true,
+      "warning_count": 1
+    },
+    "log_sha256": "7a90ec9d3f7380357a26cd3203c50fc0812a16868787377b1e6f30e44144b0bc",
+    "ordered_axiom_audit": null,
+    "original_authorization_sha256": "bc0286b7fe27fd103637724d0ddbfb7f3e683ac8ab60e8da696287238005d52e",
+    "original_command_environment_canonical_json_sha256": "17d43aab3017089657d81d07cedaecced286085a75ec9c630652428d6322a049",
+    "original_guard_sha256": "3754d1f629f230cbe47123b8f9697a0c62bedc4636b1746a8332aaf99a03c66c",
+    "original_origin_canonical_json_sha256": "3e33247764e3fecf43a6fd21f27a99305350459be28b9794af6851bee00ac5cb",
+    "original_raw_receipt": {
+      "bytes": 1601161,
+      "immutable_private_archive_sha256": "c23a1b94ca664105e1c727cb680fee27797afb92ab760ce766eb652aadded345",
+      "restore": "Obtain the separately authorized private archive by SHA256, verify its archive hash, and locate the MANIFEST.json member with this exact original raw receipt SHA256 and byte count. Verify the extracted member before inspecting its complete provenance.",
+      "sha256": "197bd49f3f5094fd5618147f27ae47366d13bdd47afe893872f3d615015dd128"
+    },
+    "original_registry_sha256": "5f431f32e2e20db2bdb14839cfb53df4fcee8fa7197dd46186d0b95bec57dc63",
+    "original_source_binding_sha256": "a6702882cb5ae3d08960ebbdb0c7cfeca8b0c2a2789b78c045bf573f397aeb2f",
+    "output_artifacts": {},
+    "output_artifacts_recorded": false,
+    "representation": "A publication projection, not the original raw receipt and not a new acceptance receipt.",
+    "result": {
+      "admission_bytes": 8589934592,
+      "child_exit_code": 1,
+      "elapsed_seconds": 169.63250898399565,
+      "error_count": 0,
+      "finished_at_utc": "2026-10-07T16:46:01.126493+00:00",
+      "live_reserve_bytes": 3489660928,
+      "original_result_record_canonical_json_sha256": "aca961b4e9e77dea172d7eae9430114e6805d8350a3c87b4d14166ad6204707e",
+      "peak_sampled_rss_bytes": 3601813504,
+      "reason": null,
+      "remaining_zombie_count": 0,
+      "rss_limit_bytes": 4831838208,
+      "strict_owned_group_empty": true,
+      "success": false,
+      "terminal": true,
+      "verification_error_count": 0,
+      "wall_limit_seconds": 180.0
+    },
+    "schema": "PUBLIC-RECEIPT-PROJECTION-v1",
+    "scope": "Exact graded scalar Dolbeault phase only; inherited acceptance origins retained. No full project build.",
+    "source": {
+      "bytes": 15094,
+      "path": "RequestProject/Archimedean/ComplexFibreGradedScalarDolbeault.lean",
+      "sha256": "89576128b919cdfbb680bca594adc3e0c647a5cab00dc54f711299001872e72b"
+    },
+    "timing_semantics": "elapsed_seconds is total guarded receipt time including qualification; wall_limit_seconds applies to the child. last_child_sample_elapsed_seconds is a sampled observation, not exact child elapsed time."
+  },
+  "verified_at_utc": "2026-10-07T20:18:39.925620+00:00"
+}

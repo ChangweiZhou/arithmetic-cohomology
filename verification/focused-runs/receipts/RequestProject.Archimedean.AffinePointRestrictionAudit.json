@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.Archimedean.AffinePointRestrictionAudit",
+  "source": "RequestProject/Archimedean/AffinePointRestrictionAudit.lean",
+  "source_sha256": "7a2ce6fc45e1e377166b3293e5c8ee60e3db9bd2d6b3a0629faf5ef2b7886f93",
+  "input_sha256": "cd1bef0210fe54132798a353003099189fc86cd6df4b5872352cf352937f68b7",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/AffinePointRestrictionAudit.lean": "7a2ce6fc45e1e377166b3293e5c8ee60e3db9bd2d6b3a0629faf5ef2b7886f93",
+    "RequestProject/Archimedean/AffinePointRestriction.lean": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+    "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+    "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AffinePointRestrictionAudit-20261006T050820/AffinePointRestrictionAudit.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AffinePointRestrictionAudit-20261006T050820/AffinePointRestrictionAudit.ilean",
+    "RequestProject/Archimedean/AffinePointRestrictionAudit.lean"
+  ],
+  "pid": 8,
+  "log": "verification/focused-runs/AffinePointRestrictionAudit-20261006T050820.log",
+  "started_at_utc": "2026-10-06T05:08:20.362282+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8941633536,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T05:08:30.363151+00:00",
+  "elapsed_seconds": 20.00626826286316,
+  "log_bytes": 0,
+  "mem_available_bytes": 8607776768,
+  "process_samples": [
+    {
+      "pid": 8,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 7.95,
+      "cpu_system_seconds": 1.37,
+      "rss_bytes": 3066294272,
+      "minor_faults": 73869,
+      "major_faults": 1783,
+      "io": {
+        "rchar": 1551688,
+        "wchar": 1,
+        "syscr": 17498,
+        "syscw": 1,
+        "read_bytes": 436854784,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 8.632863,
+    "system_seconds": 1.5545930000000001,
+    "peak_rss_bytes": 3078483968,
+    "major_faults": 1784,
+    "minor_faults": 77930
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T05:08:40.368495+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestrictionAudit.ilean": "475f8d3b88a57dac6eb08029e15b3d456b824466f77db6c5c17ff756e383dd74",
+    ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestrictionAudit.olean": "dd165cf7f7c1d0ea67f73b39d64afb21f34e752983754061d2a296e321282621"
+  },
+  "olean_sha256": "dd165cf7f7c1d0ea67f73b39d64afb21f34e752983754061d2a296e321282621"
+}

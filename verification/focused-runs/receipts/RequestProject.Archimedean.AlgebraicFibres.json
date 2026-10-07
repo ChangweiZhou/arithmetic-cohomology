@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.Archimedean.AlgebraicFibres",
+  "source": "RequestProject/Archimedean/AlgebraicFibres.lean",
+  "source_sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+  "input_sha256": "e340fb0edf6f11e1c2307d56b5208a30572b13ff08f385cb02990139631ab3b4",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AlgebraicFibres-20261006T014725/AlgebraicFibres.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/AlgebraicFibres-20261006T014725/AlgebraicFibres.ilean",
+    "RequestProject/Archimedean/AlgebraicFibres.lean"
+  ],
+  "pid": 10,
+  "log": "verification/focused-runs/AlgebraicFibres-20261006T014725.log",
+  "started_at_utc": "2026-10-06T01:47:25.122275+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8966807552,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T01:47:35.122994+00:00",
+  "elapsed_seconds": 20.02793788909912,
+  "log_bytes": 0,
+  "mem_available_bytes": 8318185472,
+  "process_samples": [
+    {
+      "pid": 10,
+      "comm": "lean",
+      "state": "S",
+      "cpu_user_seconds": 4.34,
+      "cpu_system_seconds": 2.77,
+      "rss_bytes": 3716382720,
+      "minor_faults": 99058,
+      "major_faults": 1929,
+      "io": {
+        "rchar": 3075885,
+        "wchar": 1,
+        "syscr": 34717,
+        "syscw": 1,
+        "read_bytes": 379887616,
+        "write_bytes": 14835712,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 6.230739,
+    "system_seconds": 3.22541,
+    "peak_rss_bytes": 3926405120,
+    "major_faults": 3229,
+    "minor_faults": 105329
+  },
+  "exit_code": 0,
+  "interruption_signal": null,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T01:47:45.150341+00:00",
+  "artifact_sha256": {
+    ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean": "7cb242f71db690990d56884d9caf46377638aaa7a72004aac8436913f43a5b7b",
+    ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.ir": "a3fb612ffb26493f15e87a3645934008a84159f2148819340d53787a7b146df1",
+    ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.ilean": "5402daddb7845aad901b8441c8b05b3b7885c61ef86e6211bcd39d62ae31dce0",
+    ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean.private": "2bceffefff7c74f60e10a222c93abca17820a0a8fa47d2a4c15219da2604b31d",
+    ".lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean.server": "b49a9e9a79ed0fa19faa3e65e0144b2a858a4d6def02d1516943aaa085d2a427"
+  },
+  "olean_sha256": "7cb242f71db690990d56884d9caf46377638aaa7a72004aac8436913f43a5b7b"
+}

@@ -1,0 +1,934 @@
+{
+  "schema": "AFFINE-COMPLEX-POINTS-CHECKPOINT-v1",
+  "verified_at_utc": "2026-10-06T02:53:56.058456+00:00",
+  "s6_base_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "previous_chart_commit": "632d63035f0fd71d3f5bdd7e6cdcc4198c1e940b",
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "full_build_run": false,
+  "scope": "Genuine over-C Spec C points of affine opens, their actual sheaf-section evaluation topology, derived finite presentations over Noetherian C, and homeomorphisms to literal finite polynomial zero loci with standard complex product/subspace topology; instantiated on the existing actual complexFibreMap without smoothness assumptions.",
+  "exclusions": [
+    "submersive or dimension-one presentations",
+    "affine-open overlap and open-embedding compatibility",
+    "global complex-rational-point topology, analytic atlas and analytic compactness",
+    "analytic coefficient-line and metric gluing",
+    "global Dolbeault/current complex and integral comparison",
+    "harmonic reduction, geometric spectral cutoffs, regularization, geometric torsion and Quillen comparison"
+  ],
+  "accepted_modules": [
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "source": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "source_sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "recursive_local_input_sha256": "1f9d7075e632a9b96da390f18fd26e148b1f4947cd8b86fb4ac8ca938dd7567b",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineComplexPoint.json",
+      "receipt_sha256": "f913b18f02545b918985b00778a93204015088624340e7a39eba8868a96cc091",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineComplexPoint-20261006T023127.json",
+        "sha256": "f913b18f02545b918985b00778a93204015088624340e7a39eba8868a96cc091"
+      },
+      "log": "verification/focused-runs/AffineComplexPoint-20261006T023127.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean": "1f1acbdfbd696f5099c1593c4632ce3008de961d4a58c1e161c2271fd8853814",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.server": "f838aec50e9fbf5d9e777a1cb5beba332e8e2c308845484d0af1539d1ac3aa98",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ir": "55095037cf4b5a6925947427f808e27ba1bc150953d7a0b6baf38ff1419445f7",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ilean": "09b574d60899f05176b75583945e159792fa5d56690afe4f1abcc2b20068f1f3",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.private": "58f38e4f9a46d469b8bd5c6abda224b4c35d807d619cb969efac47d6cfa14a88"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T023127.json",
+      "guard_sha256": "aa8b368471ba6243026aafed6277ae796d9eb56d07d460b6eba64b5b56181638",
+      "completed_at_utc": "2026-10-06T02:31:37.246683+00:00",
+      "peak_rss_bytes": 1504092160,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointHomeomorph",
+      "source": "RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "source_sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "recursive_local_input_sha256": "29ac7ac2f130599eda9ddc8e47b475e67a0a150242c2576f1e7083995dec315b",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PresentationPointHomeomorph.json",
+      "receipt_sha256": "df532aebbee61844de7cbc9519c644f216113fdb73e119e4c4fa82d94c908081",
+      "run_receipt": {
+        "path": "verification/focused-runs/PresentationPointHomeomorph-20261006T023248.json",
+        "sha256": "df532aebbee61844de7cbc9519c644f216113fdb73e119e4c4fa82d94c908081"
+      },
+      "log": "verification/focused-runs/PresentationPointHomeomorph-20261006T023248.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ir": "9f70627544778d03d4afb080beb1575a109924ab6dceef47da8fed6c647d92cf",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.private": "8a053d11d2e30c8c734b3c6e0cf37a83f4fc85e4db3e6343c34ee32887a40268",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean": "fb35dc11385f01799785081a1ecb25eaf2ee013fc842d325ab53735ad39e5a81",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ilean": "bcffdaf46eeab8a8ee372f5de2cf3423c1b056b30537bb4b687167ef4f05334b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.server": "52c045ca707d6035e0fa6d991fc3b796660f04bc5b0039a7ef53602e0658da92"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T023248.json",
+      "guard_sha256": "faf5d7f5d0657361f68b4e55ec64bffe4bcf0b951212440914dc296e96663263",
+      "completed_at_utc": "2026-10-06T02:32:58.101528+00:00",
+      "peak_rss_bytes": 1616646144,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointAudit",
+      "source": "RequestProject/Archimedean/PresentationPointAudit.lean",
+      "source_sha256": "0081d5ab3405a9cd33a8a4d8f2d0a4ab9e145e37439c40f6e6f6955de6b51786",
+      "recursive_local_input_sha256": "f4ab44e4b1169f9e8621c83651a5af8a55ca14200b39998802a65eeb4e436001",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/PresentationPointAudit.lean": "0081d5ab3405a9cd33a8a4d8f2d0a4ab9e145e37439c40f6e6f6955de6b51786",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.PresentationPointAudit.json",
+      "receipt_sha256": "93e84b574e641046ebf0afd36eb05e96ce495058a045f12ee49dd82c2ea2a9cb",
+      "run_receipt": {
+        "path": "verification/focused-runs/PresentationPointAudit-20261006T023553.json",
+        "sha256": "93e84b574e641046ebf0afd36eb05e96ce495058a045f12ee49dd82c2ea2a9cb"
+      },
+      "log": "verification/focused-runs/PresentationPointAudit-20261006T023553.log",
+      "log_sha256": "cd25ed5d85ea9a58a49439e303b69a9745b766340a15ef5bb922ff8d3e386d5e",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointAudit.ilean": "7f63689924908b639dfd5ea40bbc1541db07834f5690b7e9e64f0a41f2ec4d38",
+        ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointAudit.olean": "9dc08ca50b17e22d96b16d3fb792eb55ca95cf6d7720d4d92d525bbc02b660f5"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T023553.json",
+      "guard_sha256": "7bfd832c6c59d0bfdebd8968b3eeb10ebd0e1ca8cbf352591f84ff77f8f09a28",
+      "completed_at_utc": "2026-10-06T02:36:13.557009+00:00",
+      "peak_rss_bytes": 2674135040,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "source": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "source_sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "recursive_local_input_sha256": "6a7a9b1b33a426ab8a2f220d3bda653dad5b35528e995bd17e2f154620ec1755",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSchemePoint.json",
+      "receipt_sha256": "87fe30aa621df0a8b95c8bf5127b77548a399ad695e4f3769a4c84b458d0e507",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSchemePoint-20261006T023956.json",
+        "sha256": "87fe30aa621df0a8b95c8bf5127b77548a399ad695e4f3769a4c84b458d0e507"
+      },
+      "log": "verification/focused-runs/AffineSchemePoint-20261006T023956.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.server": "10bf1a10445e67824c73a08ab0c60538e5d4f2f76078748c50758f095b9956e5",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ir": "da94777994070d1043c2b726900a0cad41704e5c753b76524f8baf5c6e36970d",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ilean": "ccd0c62f7446690ba1efdec13956937d67270983cb528704494e291d17cff0ea",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean": "3549b3d8797a77fae6a321277ab73e2f20b389377f1559148b5ae9ab3c9dd46b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.private": "d0724a8a914051ab78935415aeb0960f8c29f930578f2e17aaea387614266a0c"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T023956.json",
+      "guard_sha256": "288bcaf61b12e7d58a1570d79feedac4369f98161d72c7e30f6a2a6f24b88e10",
+      "completed_at_utc": "2026-10-06T02:40:06.425925+00:00",
+      "peak_rss_bytes": 1855856640,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPresentation",
+      "source": "RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "source_sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "recursive_local_input_sha256": "eaff5c9f8c8b76178c836e0c138eea5201c26e4bb3e68180a148d55e359e0b41",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSectionPresentation.json",
+      "receipt_sha256": "d14156fd69bff632923f5e261565b9f79d4af3e9539d99d08d98a51b1ba3b4d9",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSectionPresentation-20261006T024503.json",
+        "sha256": "d14156fd69bff632923f5e261565b9f79d4af3e9539d99d08d98a51b1ba3b4d9"
+      },
+      "log": "verification/focused-runs/AffineSectionPresentation-20261006T024503.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.private": "fcedea97cc43544c0bfe3f78864822130e7728cd7efaf55e4673add306187714",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ilean": "0b071ffeda6d7a15ea0ae2b3c890ac651807040553a61066e4668828b8506aae",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean": "fb12819f2f6306da02e7d982af668b5cf69c06df4347241cb27c66bcf60f01d0",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ir": "d215ef4094ca0a223c52f902a8c4b9f40d59957cc25ac75733d35dd9a1fc6abb",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.server": "444dd2476fb6a7697b53f7e53858ce10356353a4c199d66712f6cdd98187d11f"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T024503.json",
+      "guard_sha256": "40eea35885c19c011ae8af62abb34e3a5c62205f56b004c7fa2c9fcbe1e4a879",
+      "completed_at_utc": "2026-10-06T02:45:13.438875+00:00",
+      "peak_rss_bytes": 1895882752,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePointAudit",
+      "source": "RequestProject/Archimedean/AffineSchemePointAudit.lean",
+      "source_sha256": "e328dde3f4e33595cd799cc86b24a9e8610a15dfbee32dff9f65717941e3fc81",
+      "recursive_local_input_sha256": "1f2e82174d3387e0fc6997ed3d9391cecd4a64260d65c928d979915d38315ab6",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/AffineSchemePointAudit.lean": "e328dde3f4e33595cd799cc86b24a9e8610a15dfbee32dff9f65717941e3fc81",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.AffineSchemePointAudit.json",
+      "receipt_sha256": "7c392e5f751a948831c74f75275785b97df45e0970171e5de2777f03cec77c9a",
+      "run_receipt": {
+        "path": "verification/focused-runs/AffineSchemePointAudit-20261006T024531.json",
+        "sha256": "7c392e5f751a948831c74f75275785b97df45e0970171e5de2777f03cec77c9a"
+      },
+      "log": "verification/focused-runs/AffineSchemePointAudit-20261006T024531.log",
+      "log_sha256": "495b817a15de60f3feecc4994d9751f1d8cc33d98e5a03a25194e8af9ced5391",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePointAudit.ilean": "fced4410369468a51f8e2f0519860f1399cb99dbc8182cebd7ac9562518d432b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePointAudit.olean": "c347121cafdb75de67d50047ad5ab7736a834ada21e8a4b0687762638f3497f4"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T024531.json",
+      "guard_sha256": "235a661b8e45828734ffcc04280e7ac0bafbb1c13168a3c04bf9dee7d3877992",
+      "completed_at_utc": "2026-10-06T02:46:01.037266+00:00",
+      "peak_rss_bytes": 3175239680,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePoints",
+      "source": "RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "source_sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "recursive_local_input_sha256": "2e18aa9e19254f7d54a39cecc6732c80ea1cad866e082afad5ccc26371438cfe",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreAffinePoints.json",
+      "receipt_sha256": "bec941cc92739c5bdc60dcece220f27faad4ac5288e52e430c1eb98c821628fb",
+      "run_receipt": {
+        "path": "verification/focused-runs/ComplexFibreAffinePoints-20261006T024634.json",
+        "sha256": "bec941cc92739c5bdc60dcece220f27faad4ac5288e52e430c1eb98c821628fb"
+      },
+      "log": "verification/focused-runs/ComplexFibreAffinePoints-20261006T024634.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.ir": "2612ca61809dca353ddaadebc171d8739ed31112b06ff673a98326a847255fe0",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.olean.private": "752f166b55f9989a83c856f0085a422825a9fd861c4e37b3fd1bb461f546832b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.ilean": "0463677560370e0f8b8c8a205a6eebf684fab05008624c20ccac4fd26af11ef1",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.olean": "65c25aba9364b2716e77566f623fc92f9478b3355df2d1f6705b26e3018a3619",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.olean.server": "8af4b11a512e111f66f5784ae95d8c76c26e6d38ccd57197492c99c02cb2aee8"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T024634.json",
+      "guard_sha256": "21244f60d60bb5d965523dd86e3d743f8de43d2d798de3599ece4c2147447f8a",
+      "completed_at_utc": "2026-10-06T02:46:44.854477+00:00",
+      "peak_rss_bytes": 3901566976,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreAffinePoints-20261006T0246.pre.json",
+          "sha256": "6c1ed79a8b7eb4ae37e2c87f0ba2be6d4a98c68f7393dcdf46de13234fb726e3"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreAffinePoints-20261006T0246.post.json",
+          "sha256": "099d3eff1b03c566e8ce2587b4040a39725041e8487a221a226ab1ff3b0e57da"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePointAudit",
+      "source": "RequestProject/Archimedean/ComplexFibreAffinePointAudit.lean",
+      "source_sha256": "f4d83fdf0c7bbb56ece264b4a12c683f8dcdf8f37ed6657c5390f299a81ce7f3",
+      "recursive_local_input_sha256": "0f9a070a0aefc5dbe86c9211b3bbe90bcd4b8114b22ad5e57f25aa533d838d6a",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/ComplexFibreAffinePointAudit.lean": "f4d83fdf0c7bbb56ece264b4a12c683f8dcdf8f37ed6657c5390f299a81ce7f3",
+        "RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+        "RequestProject/Archimedean/AffineSectionPresentation.lean": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject/Archimedean/PresentationPointHomeomorph.lean": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreAffinePointAudit.json",
+      "receipt_sha256": "dc458bd8af6bb7c125fdb1c63600399a2ff5521d64e52a2003680e760a9b7682",
+      "run_receipt": {
+        "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T025055.json",
+        "sha256": "dc458bd8af6bb7c125fdb1c63600399a2ff5521d64e52a2003680e760a9b7682"
+      },
+      "log": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T025055.log",
+      "log_sha256": "0f3dbad5558b564de68c0aa793292fe6e0f6894b43d53469d085fdfd85958dc9",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePointAudit.ilean": "c916220f2ae04b7a2f87cce51408056f20e869bf6d8af9d3c68072a4c4b60ae5",
+        ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePointAudit.olean": "f2f3b2d5a5cf7d17acaedefb58b46b13ca2da756b3327cf2419a2eab2f3dede4"
+      },
+      "guard": ".verification/guarded-affine-point-audit7g-20261006T025055.json",
+      "guard_sha256": "e4674ad0cb60a64bc92d7ec866ea9cb7b70227e7ae8eff68ed7ab4979c7b90e9",
+      "completed_at_utc": "2026-10-06T02:51:25.797391+00:00",
+      "peak_rss_bytes": 6499540992,
+      "rss_ceiling_bytes": 7516192768,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "4f775c00b233393e94761f1b4ac52ee66d49d06a8ae4fc575aae6719f6df5dae",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/archimedean-external/ComplexFibreAffinePointAudit-20261006T0250.pre.json",
+          "sha256": "96890bd6e228ed70feee730b1d4c971336465af844e6bbad8334ca0d59244fef"
+        },
+        {
+          "path": ".verification/archimedean-external/ComplexFibreAffinePointAudit-20261006T0250.post.json",
+          "sha256": "ea998c533433977c578cb7b23d7a740a545e359f47205ca7298292e0bb69ccda"
+        }
+      ],
+      "exact_source_one_use_exception": {
+        "approval": {
+          "path": ".verification/AFFINE_POINT_AUDIT_7G_APPROVAL.json",
+          "sha256": "6bdcb21acf9e00655aa20481f78d765d3c950d549983ccc5c1a69a3347cb4a29"
+        },
+        "one_use_marker": {
+          "path": ".verification/AFFINE_POINT_AUDIT_7G_ONE_USE.json",
+          "sha256": "c13426ea6982251b938c2e07596b3391dacdd91b6d42ce560107f87875255b10"
+        },
+        "wrapper": {
+          "path": ".verification/run_affine_point_audit_7g_once.py",
+          "sha256": "4f775c00b233393e94761f1b4ac52ee66d49d06a8ae4fc575aae6719f6df5dae"
+        },
+        "source_sha256": "f4d83fdf0c7bbb56ece264b4a12c683f8dcdf8f37ed6657c5390f299a81ce7f3",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 8,
+        "automatic_retry_allowed": false,
+        "prior_failed_attempts": [
+          {
+            "guard": {
+              "path": ".verification/guarded-hermitian-20261006T024710.json",
+              "sha256": "e5e03eae58ce9e56220fb95e27e1c92f3119f85958bba66720fd83b31aa78ccc"
+            },
+            "receipt": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024710.json",
+              "sha256": "950d89fd9c5ff469aaf3c441d2b7e09fef3206b328d1511c34cad95d450fa319"
+            },
+            "log": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024710.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          {
+            "guard": {
+              "path": ".verification/guarded-affine-point-audit6g-20261006T024859.json",
+              "sha256": "54aa2f592e252e23dc38d47917c76160716532edeb568e5fd390008601e4a1ae"
+            },
+            "receipt": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024859.json",
+              "sha256": "77b41304eb847781b29956b42d8f3ff04326f2027131f6dfe4584d7f8d71237b"
+            },
+            "log": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024859.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        ],
+        "consumed_affine_6g_evidence": [
+          {
+            "path": ".verification/AFFINE_POINT_AUDIT_6G_APPROVAL.json",
+            "sha256": "2234f24ae7ad13801b377417ad99e8b790efaedb3f438f222cde1800f78e8912"
+          },
+          {
+            "path": ".verification/AFFINE_POINT_AUDIT_6G_ONE_USE.json",
+            "sha256": "1488c94c44f609560bb14fa73323b0af7c9d6c54452bd0a2d84f4fc436ea72c3"
+          },
+          {
+            "path": ".verification/run_affine_point_audit_6g_once.py",
+            "sha256": "3c477e635133db4bdbdd25b101b69929a962daf8660c06b65fbcda79e2f40285"
+          }
+        ]
+      }
+    }
+  ],
+  "audits": [
+    {
+      "module": "RequestProject.Archimedean.PresentationPointAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.AffineComplexPoint",
+        "ArithCoh.Archimedean.AffineComplexPoint.toAlgHom",
+        "ArithCoh.Archimedean.AffineComplexPoint.toAlgHom_apply",
+        "ArithCoh.Archimedean.AffineComplexPoint.ext",
+        "ArithCoh.Archimedean.AffineComplexPoint.instTopologicalSpace",
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_toFun",
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff",
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval",
+        "ArithCoh.Archimedean.AffineComplexPoint.instT2Space",
+        "ArithCoh.Archimedean.PresentationZeroLocus",
+        "ArithCoh.Archimedean.presentationCoordinates",
+        "ArithCoh.Archimedean.eval_presentationCoordinates",
+        "ArithCoh.Archimedean.presentationCoordinates_relation",
+        "ArithCoh.Archimedean.presentationToZeroLocus",
+        "ArithCoh.Archimedean.presentationToZeroLocus_apply",
+        "ArithCoh.Archimedean.presentationZeroLocus_ker",
+        "ArithCoh.Archimedean.presentationQuotientEvaluation",
+        "ArithCoh.Archimedean.presentationFromZeroLocus",
+        "ArithCoh.Archimedean.presentationFromZeroLocus_apply",
+        "ArithCoh.Archimedean.presentationFromZeroLocus_aeval",
+        "ArithCoh.Archimedean.presentationFromZeroLocus_toZeroLocus",
+        "ArithCoh.Archimedean.presentationToZeroLocus_fromZeroLocus",
+        "ArithCoh.Archimedean.continuous_presentationToZeroLocus",
+        "ArithCoh.Archimedean.continuous_presentationFromZeroLocus",
+        "ArithCoh.Archimedean.presentationPointHomeomorph",
+        "ArithCoh.Archimedean.presentationPointHomeomorph_apply",
+        "ArithCoh.Archimedean.presentationPointHomeomorph_symm_apply"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.AffineComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.toAlgHom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.toAlgHom_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.ext": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.instTopologicalSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_toFun": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.continuous_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineComplexPoint.instT2Space": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.PresentationZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.eval_presentationCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationCoordinates_relation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationToZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationToZeroLocus_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationZeroLocus_ker": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationQuotientEvaluation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFromZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFromZeroLocus_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFromZeroLocus_aeval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationFromZeroLocus_toZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationToZeroLocus_fromZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.continuous_presentationToZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.continuous_presentationFromZeroLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPointHomeomorph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPointHomeomorph_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.presentationPointHomeomorph_symm_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/PresentationPointAudit-20261006T023553.log",
+        "sha256": "cd25ed5d85ea9a58a49439e303b69a9745b766340a15ef5bb922ff8d3e386d5e"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePointAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.affineSectionScalarMap",
+        "ArithCoh.Archimedean.affineSectionAlgebra",
+        "ArithCoh.Archimedean.AffineSectionComplexPoint",
+        "ArithCoh.Archimedean.spec_affineSectionScalarMap",
+        "ArithCoh.Archimedean.AffineSchemePoint",
+        "ArithCoh.Archimedean.affinePointSectionHom",
+        "ArithCoh.Archimedean.spec_affinePointSectionHom",
+        "ArithCoh.Archimedean.affinePointSectionHom_spec",
+        "ArithCoh.Archimedean.affinePointSectionHom_eq_appTop",
+        "ArithCoh.Archimedean.affinePoint_over_iff_sectionHom",
+        "ArithCoh.Archimedean.affinePoint_over_iff_commutes",
+        "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint",
+        "ArithCoh.Archimedean.AffineSchemePoint.ofAffineComplexPoint",
+        "ArithCoh.Archimedean.AffineSchemePoint.equivAffineComplexPoint",
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation",
+        "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply",
+        "ArithCoh.Archimedean.AffineSchemePoint.instTopologicalSpace",
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_iff",
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_sectionEvaluation",
+        "ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint",
+        "ArithCoh.Archimedean.affineSectionScalarMap_finiteType",
+        "ArithCoh.Archimedean.affineSectionScalarMap_finitePresentation",
+        "ArithCoh.Archimedean.affineSection_finitePresentation",
+        "ArithCoh.Archimedean.affineSectionPresentationVars",
+        "ArithCoh.Archimedean.affineSectionPresentationRels",
+        "ArithCoh.Archimedean.affineSectionPresentation",
+        "ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph",
+        "ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph_apply"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.affineSectionScalarMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionAlgebra": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSectionComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.spec_affineSectionScalarMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affinePointSectionHom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.spec_affinePointSectionHom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affinePointSectionHom_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affinePointSectionHom_eq_appTop": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affinePoint_over_iff_sectionHom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affinePoint_over_iff_commutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.ofAffineComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.equivAffineComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.instTopologicalSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.continuous_sectionEvaluation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionScalarMap_finiteType": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionScalarMap_finitePresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSection_finitePresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionPresentationVars": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionPresentationRels": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSectionPresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/AffineSchemePointAudit-20261006T024531.log",
+        "sha256": "495b817a15de60f3feecc4994d9751f1d8cc33d98e5a03a25194e8af9ced5391"
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePointAudit",
+      "named_declarations": [
+        "ArithCoh.Archimedean.complexFibreMap_locallyOfFiniteType",
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint",
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint",
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_injective",
+        "ArithCoh.Archimedean.complexFibreAffineSections_finitePresentation",
+        "ArithCoh.Archimedean.complexFibreAffinePresentation",
+        "ArithCoh.Archimedean.complexFibreAffinePointHomeomorph",
+        "ArithCoh.Archimedean.complexFibreAffinePointHomeomorph_apply"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Archimedean.complexFibreMap_locallyOfFiniteType": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreAffineSections_finitePresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreAffinePresentation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreAffinePointHomeomorph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Archimedean.complexFibreAffinePointHomeomorph_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_types_and_closures_log": {
+        "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T025055.log",
+        "sha256": "0f3dbad5558b564de68c0aa793292fe6e0f6894b43d53469d085fdfd85958dc9"
+      }
+    }
+  ],
+  "accepted_module_count": 8,
+  "implementation_module_count": 5,
+  "audit_module_count": 3,
+  "named_closure_count": 63,
+  "standard_axioms_only": true,
+  "frozen_predecessors": [
+    {
+      "path": "verification/ARCHIMEDEAN_LITERAL_CHART_2026-10-06.json",
+      "sha256": "0299f45aef050e2f6aaf2f68aafe8fd666edd8da7ce3c38d7719f6494f5d5e5d",
+      "accepted_module_count": 13,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/FINITE_HERMITIAN_COMPLETE_2026-10-06.json",
+      "sha256": "98f4b4e598826bdeddf8766026183e8f1be29968edaa88947f725d1ec97e3f28",
+      "accepted_module_count": 19,
+      "accepted_sources_and_artifacts_unchanged": true
+    }
+  ],
+  "external_accepted_tuple": {
+    "path": ".verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+    "sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981",
+    "verifier": {
+      "path": ".verification/archimedean-external/verify_external_imports_v2.py",
+      "sha256": "46b0404cb2478922744b48041eeb3a071f415c6d87a94b51a4417741fdbdced3"
+    },
+    "current_read_only_qualification": {
+      "all_package_prefix_import_resolutions_match": true,
+      "artifact_tuple_sha256": "0c0e2fe8e24181086b0f856e29732282c97cd85161c15ac979746dc985026e43",
+      "compiler_environment_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+      "consumer_artifact_symlinks_verified": 198,
+      "counts": {
+        "artifact_and_sidecar_files": 198,
+        "configuration_inputs": 3,
+        "union_project_sources": 18
+      },
+      "frozen_s6_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+      "manifest": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+      "manifest_sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981",
+      "materialization_record_sha256": "b0f3c7174eda756025f02291d076be7662b29c931573fd7c5e5cfa797ea53a17",
+      "mode": "read-only; no compiler, subprocess, copying, or writes",
+      "passed": true,
+      "recursive_input_sha256": "f5318778ca5b7335583022e2d08468c0b7ee6b2dccf43e37952bd063d888e904",
+      "verified_at_utc": "2026-10-06T02:53:55.913199+00:00"
+    },
+    "note": "Cwd-only input hashes are supplemented by matching v2 captures around both actual-fibre guards."
+  },
+  "resource_profile": {
+    "rss_ceiling_bytes": 4831838208,
+    "admission_bytes": 8589934592,
+    "live_reserve_bytes": 3489660928,
+    "maximum_seconds": 180,
+    "compiler_slots": 1,
+    "ordinary_wrapper": {
+      "path": ".verification/run_guarded.py",
+      "sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd"
+    },
+    "prior_6g_allowances_consumed_and_not_reused": true,
+    "fresh_exact_affine_audit_exceptions": [
+      {
+        "approval": {
+          "path": ".verification/AFFINE_POINT_AUDIT_7G_APPROVAL.json",
+          "sha256": "6bdcb21acf9e00655aa20481f78d765d3c950d549983ccc5c1a69a3347cb4a29"
+        },
+        "one_use_marker": {
+          "path": ".verification/AFFINE_POINT_AUDIT_7G_ONE_USE.json",
+          "sha256": "c13426ea6982251b938c2e07596b3391dacdd91b6d42ce560107f87875255b10"
+        },
+        "wrapper": {
+          "path": ".verification/run_affine_point_audit_7g_once.py",
+          "sha256": "4f775c00b233393e94761f1b4ac52ee66d49d06a8ae4fc575aae6719f6df5dae"
+        },
+        "source_sha256": "f4d83fdf0c7bbb56ece264b4a12c683f8dcdf8f37ed6657c5390f299a81ce7f3",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 8,
+        "automatic_retry_allowed": false,
+        "prior_failed_attempts": [
+          {
+            "guard": {
+              "path": ".verification/guarded-hermitian-20261006T024710.json",
+              "sha256": "e5e03eae58ce9e56220fb95e27e1c92f3119f85958bba66720fd83b31aa78ccc"
+            },
+            "receipt": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024710.json",
+              "sha256": "950d89fd9c5ff469aaf3c441d2b7e09fef3206b328d1511c34cad95d450fa319"
+            },
+            "log": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024710.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          {
+            "guard": {
+              "path": ".verification/guarded-affine-point-audit6g-20261006T024859.json",
+              "sha256": "54aa2f592e252e23dc38d47917c76160716532edeb568e5fd390008601e4a1ae"
+            },
+            "receipt": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024859.json",
+              "sha256": "77b41304eb847781b29956b42d8f3ff04326f2027131f6dfe4584d7f8d71237b"
+            },
+            "log": {
+              "path": "verification/focused-runs/ComplexFibreAffinePointAudit-20261006T024859.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        ],
+        "consumed_affine_6g_evidence": [
+          {
+            "path": ".verification/AFFINE_POINT_AUDIT_6G_APPROVAL.json",
+            "sha256": "2234f24ae7ad13801b377417ad99e8b790efaedb3f438f222cde1800f78e8912"
+          },
+          {
+            "path": ".verification/AFFINE_POINT_AUDIT_6G_ONE_USE.json",
+            "sha256": "1488c94c44f609560bb14fa73323b0af7c9d6c54452bd0a2d84f4fc436ea72c3"
+          },
+          {
+            "path": ".verification/run_affine_point_audit_6g_once.py",
+            "sha256": "3c477e635133db4bdbdd25b101b69929a962daf8660c06b65fbcda79e2f40285"
+          }
+        ]
+      }
+    ]
+  },
+  "verifier": {
+    "path": ".verification/verify_affine_points_complete.py",
+    "sha256": "6b49e571d0b307811200ae7ffdd7e92b84a4e75a1902433175a472b195ae0857"
+  }
+}

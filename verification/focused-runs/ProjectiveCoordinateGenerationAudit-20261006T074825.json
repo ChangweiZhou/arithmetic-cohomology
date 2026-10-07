@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.Archimedean.ProjectiveCoordinateGenerationAudit",
+  "source": "RequestProject/Archimedean/ProjectiveCoordinateGenerationAudit.lean",
+  "source_sha256": "9a65839f0cdcf7d00f8b3c9f1443a3d838196634dd9e8b46ef142ce58a24dd5d",
+  "input_sha256": "8324932b0c920b0628be3dcc1594a553dbfbe38c9389fdca1d53d79e3d91df85",
+  "input_hash_algorithm": "sha256(sorted-json(project-recursive-source-and-toolchain-manifest-hashes))",
+  "project_import_source_hashes": {
+    "RequestProject/Archimedean/ProjectiveCoordinateGenerationAudit.lean": "9a65839f0cdcf7d00f8b3c9f1443a3d838196634dd9e8b46ef142ce58a24dd5d",
+    "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "command": [
+    "/workspace/scratch/cbb599bc73b9/math-recovery-20261003T0743/toolchain/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-o",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveCoordinateGenerationAudit-20261006T074825/ProjectiveCoordinateGenerationAudit.olean",
+    "-i",
+    "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/artifact-staging/ProjectiveCoordinateGenerationAudit-20261006T074825/ProjectiveCoordinateGenerationAudit.ilean",
+    "RequestProject/Archimedean/ProjectiveCoordinateGenerationAudit.lean"
+  ],
+  "pid": 11,
+  "log": "verification/focused-runs/ProjectiveCoordinateGenerationAudit-20261006T074825.log",
+  "started_at_utc": "2026-10-06T07:48:25.506034+00:00",
+  "terminal": true,
+  "compiler_slot": 1,
+  "cached_lake_env_sha256": "870b9868e880d187d52df9de36574a28aacbb847b8cd6a006673cc2937b6ecaf",
+  "exported_cache_manifest_sha256": null,
+  "admission_profile": "single-compiler",
+  "admission_measurement": null,
+  "admission_mem_available_bytes": 8957112320,
+  "admission_required_bytes": 2684354560,
+  "heartbeat_at_utc": "2026-10-06T07:48:25.506051+00:00",
+  "elapsed_seconds": 10.020141124725342,
+  "log_bytes": 0,
+  "mem_available_bytes": 8957112320,
+  "process_samples": [
+    {
+      "pid": 11,
+      "comm": "lean",
+      "state": "R",
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_bytes": 131072,
+      "minor_faults": 52,
+      "major_faults": 0,
+      "io": {
+        "rchar": 1468,
+        "wchar": 0,
+        "syscr": 5,
+        "syscw": 0,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "child_usage": {
+    "user_seconds": 1.430702,
+    "system_seconds": 2.679182,
+    "peak_rss_bytes": 4852457472,
+    "major_faults": 2214,
+    "minor_faults": 102855
+  },
+  "exit_code": -2,
+  "interruption_signal": 2,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "completed_at_utc": "2026-10-06T07:48:35.526346+00:00"
+}

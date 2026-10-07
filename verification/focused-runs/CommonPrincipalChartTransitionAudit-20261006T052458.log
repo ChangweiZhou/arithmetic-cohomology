@@ -1,0 +1,330 @@
+@ArithCoh.Archimedean.AffineSchemePoint.restrictChart : {X : AlgebraicGeometry.Scheme} →
+  {U V : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      (i : V ≤ U) →
+        Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i) →
+          ArithCoh.Archimedean.AffineSchemePoint f V →
+            OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ →
+              OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f V) ℂ
+@ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (i : V ≤ U)
+  (hi : Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i))
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f V)
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f V),
+  ↑(ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e) q =
+    ↑e (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i q)
+@ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm : ∀ {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (i : V ≤ U)
+  (hi : Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i))
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f V)
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ) {z : ℂ},
+  z ∈ (ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e).target →
+    ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i
+        (↑(ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e).symm z) =
+      ↑e.symm z
+@ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (i : V ≤ U)
+  (hi : Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i))
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f V)
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ) (s : ↑(X.presheaf.obj (Opposite.op U)))
+  (c : ℂ),
+  (∀ (q : ArithCoh.Archimedean.AffineSchemePoint f U),
+      ↑e q = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q s - c) →
+    ∀ (q : ArithCoh.Archimedean.AffineSchemePoint f V),
+      ↑(ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e) q =
+        ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q
+            ((CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.affineSectionRestriction i)) s) -
+          c
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (e e' : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ) (s : ↑(X.presheaf.obj (Opposite.op U)))
+  (c : ℂ),
+  (∀ (q : ArithCoh.Archimedean.AffineSchemePoint f U),
+      ↑e' q = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q s - c) →
+    (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+        AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) a) e.target) →
+      AnalyticOnNhd ℂ (↑(e.symm.trans e')) (e.symm.trans e').source
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both : ∀ {X : AlgebraicGeometry.Scheme}
+  {U : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (e e' : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ)
+  (s s' : ↑(X.presheaf.obj (Opposite.op U))) (c c' : ℂ),
+  (∀ (q : ArithCoh.Archimedean.AffineSchemePoint f U),
+      ↑e q = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q s - c) →
+    (∀ (q : ArithCoh.Archimedean.AffineSchemePoint f U),
+        ↑e' q = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q s' - c') →
+      (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+          AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) a)
+            e.target) →
+        (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+            AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e'.symm z) a)
+              e'.target) →
+          AnalyticOnNhd ℂ (↑(e.symm.trans e')) (e.symm.trans e').source ∧
+            AnalyticOnNhd ℂ (↑(e.symm.trans e').symm) (e.symm.trans e').target
+@ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U))) (i : V ≤ U),
+      V = X.basicOpen s → Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i)
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen : ∀
+  {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U)))
+      (hi : Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f ⋯))
+      (q0 : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s))
+      (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ),
+      (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+          AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) a)
+            e.target) →
+        ∀ (b : ↑(X.presheaf.obj (Opposite.op (X.basicOpen s)))),
+          AnalyticOnNhd ℂ
+            (fun z =>
+              ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f
+                (↑(ArithCoh.Archimedean.AffineSchemePoint.restrictChart f ⋯ hi q0 e).symm z) b)
+            (ArithCoh.Archimedean.AffineSchemePoint.restrictChart f ⋯ hi q0 e).target
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen : ∀
+  {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U))) (i : V ≤ U),
+      V = X.basicOpen s →
+        ∀ (hi : Topology.IsOpenEmbedding (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i))
+          (q0 : ArithCoh.Archimedean.AffineSchemePoint f V)
+          (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ),
+          (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+              AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) a)
+                e.target) →
+            ∀ (b : ↑(X.presheaf.obj (Opposite.op V))),
+              AnalyticOnNhd ℂ
+                (fun z =>
+                  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f
+                    (↑(ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e).symm z) b)
+                (ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q0 e).target
+@ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+      AlgebraicGeometry.IsAffineOpen U →
+        (s : ↑(X.presheaf.obj (Opposite.op U))) →
+          ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s) →
+            OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ →
+              OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s)) ℂ
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval : ∀
+  {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (hU : AlgebraicGeometry.IsAffineOpen U) (s : ↑(X.presheaf.obj (Opposite.op U)))
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f (X.basicOpen s))
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ),
+  (∀ (a : ↑(X.presheaf.obj (Opposite.op U))),
+      AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) a) e.target) →
+    ∀ (b : ↑(X.presheaf.obj (Opposite.op (X.basicOpen s)))),
+      AnalyticOnNhd ℂ
+        (fun z =>
+          ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f
+            (↑(ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart f hU s q0 e).symm z) b)
+        (ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart f hU s q0 e).target
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V W : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (a : ↑(X.presheaf.obj (Opposite.op U))) (b : ↑(X.presheaf.obj (Opposite.op V))) (iU : W ≤ U) (iV : W ≤ V)
+  (hWU : W = X.basicOpen a) (hWV : W = X.basicOpen b) (q : ArithCoh.Archimedean.AffineSchemePoint f W)
+  (eU : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ)
+  (eV : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f V) ℂ) (sU : ↑(X.presheaf.obj (Opposite.op U)))
+  (sV : ↑(X.presheaf.obj (Opposite.op V))) (cU cV : ℂ),
+  (∀ (p : ArithCoh.Archimedean.AffineSchemePoint f U),
+      ↑eU p = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p sU - cU) →
+    (∀ (p : ArithCoh.Archimedean.AffineSchemePoint f V),
+        ↑eV p = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p sV - cV) →
+      (∀ (s : ↑(X.presheaf.obj (Opposite.op U))),
+          AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑eU.symm z) s)
+            eU.target) →
+        (∀ (s : ↑(X.presheaf.obj (Opposite.op V))),
+            AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑eV.symm z) s)
+              eV.target) →
+          have hiU := ⋯;
+          have hiV := ⋯;
+          have dU := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iU hiU q eU;
+          have dV := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iV hiV q eV;
+          AnalyticOnNhd ℂ (↑(dU.symm.trans dV)) (dU.symm.trans dV).source ∧
+            AnalyticOnNhd ℂ (↑(dU.symm.trans dV).symm) (dU.symm.trans dV).target
+@ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (eU : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ)
+  (eV : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f V) ℂ) (sU : ↑(X.presheaf.obj (Opposite.op U)))
+  (sV : ↑(X.presheaf.obj (Opposite.op V))) (cU cV : ℂ),
+  (∀ (p : ArithCoh.Archimedean.AffineSchemePoint f U),
+      ↑eU p = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p sU - cU) →
+    (∀ (p : ArithCoh.Archimedean.AffineSchemePoint f V),
+        ↑eV p = ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p sV - cV) →
+      (∀ (s : ↑(X.presheaf.obj (Opposite.op U))),
+          AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑eU.symm z) s)
+            eU.target) →
+        (∀ (s : ↑(X.presheaf.obj (Opposite.op V))),
+            AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑eV.symm z) s)
+              eV.target) →
+          ∀ (pU : ArithCoh.Archimedean.AffineSchemePoint f U) (pV : ArithCoh.Archimedean.AffineSchemePoint f V),
+            CategoryTheory.CategoryStruct.comp (↑pU) U.ι = CategoryTheory.CategoryStruct.comp (↑pV) V.ι →
+              pU ∈ eU.source →
+                pV ∈ eV.source →
+                  ∃ W,
+                    ∃ (iU : W ≤ U) (iV : W ≤ V),
+                      ∃ a b,
+                        ∃ (hWU : W = X.basicOpen a) (hWV : W = X.basicOpen b),
+                          ∃ q,
+                            ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iU q = pU ∧
+                              ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iV q = pV ∧
+                                have hiU := ⋯;
+                                have hiV := ⋯;
+                                have dU := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iU hiU q eU;
+                                have dV := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iV hiV q eV;
+                                q ∈ dU.source ∧
+                                  q ∈ dV.source ∧
+                                    ↑dU q ∈ (dU.symm.trans dV).source ∧
+                                      ↑(dU.symm.trans dV) (↑dU q) = ↑dV q ∧
+                                        AnalyticOnNhd ℂ (↑(dU.symm.trans dV)) (dU.symm.trans dV).source ∧
+                                          AnalyticOnNhd ℂ (↑(dU.symm.trans dV).symm) (dU.symm.trans dV).target
+@ArithCoh.Archimedean.AffineSectionSubmersivePresentation : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    X.Opens → Type u_1 → (ρ : Type u_2) → [Finite ρ] → Type (max u_2 u_1)
+@ArithCoh.Archimedean.affineSchemePresentationCoordinate : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      {ι : Type u_1} →
+        {ρ : Type u_2} →
+          [Fintype ι] →
+            [inst : Fintype ρ] →
+              [DecidableEq ι] →
+                [DecidableEq ρ] →
+                  (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ) →
+                    P.dimension = 1 → ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.affineSchemePresentationLineChart : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      {ι : Type u_1} →
+        {ρ : Type u_2} →
+          [Fintype ι] →
+            [inst : Fintype ρ] →
+              [DecidableEq ι] →
+                [DecidableEq ρ] →
+                  AlgebraicGeometry.IsAffineOpen U →
+                    (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ) →
+                      ArithCoh.Archimedean.AffineSchemePoint f U →
+                        P.dimension = 1 → OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f U) ℂ
+@ArithCoh.Archimedean.affineSchemePresentationLineChart_apply : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens} {ι : Type u_1}
+  {ρ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype ρ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq ρ]
+  (hU : AlgebraicGeometry.IsAffineOpen U) (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ)
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f U) (h : P.dimension = 1)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f U),
+  ↑(ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P q0 h) q =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q
+        (ArithCoh.Archimedean.affineSchemePresentationCoordinate f P h) -
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q0
+        (ArithCoh.Archimedean.affineSchemePresentationCoordinate f P h)
+@ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens} {ι : Type u_1}
+  {ρ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype ρ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq ρ]
+  (hU : AlgebraicGeometry.IsAffineOpen U) (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ)
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f U) (h : P.dimension = 1),
+  q0 ∈ (ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P q0 h).source
+@ArithCoh.Archimedean.affineSchemePresentationLineChart_center : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens} {ι : Type u_1}
+  {ρ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype ρ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq ρ]
+  (hU : AlgebraicGeometry.IsAffineOpen U) (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ)
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f U) (h : P.dimension = 1),
+  ↑(ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P q0 h) q0 = 0
+@ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens} {ι : Type u_1}
+  {ρ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype ρ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq ρ]
+  (hU : AlgebraicGeometry.IsAffineOpen U) (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ)
+  (q0 : ArithCoh.Archimedean.AffineSchemePoint f U) (h : P.dimension = 1) (s : ↑(X.presheaf.obj (Opposite.op U))),
+  AnalyticOnNhd ℂ
+    (fun z =>
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f
+        (↑(ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P q0 h).symm z) s)
+    (ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P q0 h).target
+@ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {ι : Type u_1}
+  {ρ : Type u_2} {κ : Type u_3} {τ : Type u_4} [inst : Fintype ι] [inst_1 : Fintype ρ] [inst_2 : DecidableEq ι]
+  [inst_3 : DecidableEq ρ] [inst_4 : Fintype κ] [inst_5 : Fintype τ] [inst_6 : DecidableEq κ] [inst_7 : DecidableEq τ]
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (P : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f U ι ρ)
+  (Q : ArithCoh.Archimedean.AffineSectionSubmersivePresentation f V κ τ)
+  (qU : ArithCoh.Archimedean.AffineSchemePoint f U) (qV : ArithCoh.Archimedean.AffineSchemePoint f V)
+  (hP : P.dimension = 1) (hQ : Q.dimension = 1) (pU : ArithCoh.Archimedean.AffineSchemePoint f U)
+  (pV : ArithCoh.Archimedean.AffineSchemePoint f V),
+  CategoryTheory.CategoryStruct.comp (↑pU) U.ι = CategoryTheory.CategoryStruct.comp (↑pV) V.ι →
+    pU ∈ (ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P qU hP).source →
+      pV ∈ (ArithCoh.Archimedean.affineSchemePresentationLineChart f hV Q qV hQ).source →
+        have eU := ArithCoh.Archimedean.affineSchemePresentationLineChart f hU P qU hP;
+        have eV := ArithCoh.Archimedean.affineSchemePresentationLineChart f hV Q qV hQ;
+        ∃ W,
+          ∃ (iU : W ≤ U) (iV : W ≤ V),
+            ∃ a b,
+              ∃ (hWU : W = X.basicOpen a) (hWV : W = X.basicOpen b),
+                ∃ q,
+                  ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iU q = pU ∧
+                    ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iV q = pV ∧
+                      have hiU := ⋯;
+                      have hiV := ⋯;
+                      have dU := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iU hiU q eU;
+                      have dV := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f iV hiV q eV;
+                      q ∈ dU.source ∧
+                        q ∈ dV.source ∧
+                          ↑dU q ∈ (dU.symm.trans dV).source ∧
+                            ↑(dU.symm.trans dV) (↑dU q) = ↑dV q ∧
+                              AnalyticOnNhd ℂ ↑⋯ ⋯.source ∧ AnalyticOnNhd ℂ ↑⋯ ⋯.target
+'ArithCoh.Archimedean.AffineSchemePoint.restrictChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.restrictChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.mapOfLE_restrictChart_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.restrictChart_regularCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_chartTransition_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.isOpenEmbedding_mapOfLE_of_eq_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.principalRestrictChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_principalRestrictChart_symm_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_commonPrincipalTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_chartTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSectionSubmersivePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSchemePresentationCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSchemePresentationLineChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSchemePresentationLineChart_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSchemePresentationLineChart_center_mem_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSchemePresentationLineChart_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.analyticOnNhd_affineSchemePresentationLineChart_symm_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.exists_commonPrincipal_presentationChartTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

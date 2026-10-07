@@ -1,0 +1,17 @@
+@ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_pointLift : ∀ {X : AlgebraicGeometry.Scheme}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }),
+  AlgebraicGeometry.IsAffineOpen U →
+    AlgebraicGeometry.IsAffineOpen V →
+      ∀ (pU : ArithCoh.Archimedean.AffineSchemePoint f U) (pV : ArithCoh.Archimedean.AffineSchemePoint f V),
+        CategoryTheory.CategoryStruct.comp (↑pU) U.ι = CategoryTheory.CategoryStruct.comp (↑pV) V.ι →
+          ∃ W,
+            ∃ (iU : W ≤ U) (iV : W ≤ V),
+              ∃ a b,
+                W = X.basicOpen a ∧
+                  W = X.basicOpen b ∧
+                    ∃ q,
+                      ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iU q = pU ∧
+                        ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f iV q = pV
+'ArithCoh.Archimedean.AffineSchemePoint.exists_commonPrincipal_pointLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,81 @@
+import RequestProject.SerreLambda.ArithmeticSerreCoverGeometry
+import RequestProject.SerreLambda.ArithmeticSerreModelRecovery
+import RequestProject.SerreLambda.IntegralDualDeterminantRegressions
+import RequestProject.SerreLambda.ArithmeticSerreClass
+
+/-! Focused named audit of the actual chosen integral Serre map and its
+model/cover coherence. This does not assert naturality in L, actual canonical
+P1 normalization, a full-repository build, or full S6 completion. -/
+
+#check @ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_comp
+#print axioms ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_comp
+
+#check @ArithCoh.SerreLambda.twoTermDetTransport_id
+#print axioms ArithCoh.SerreLambda.twoTermDetTransport_id
+
+#check @ArithCoh.SerreLambda.twoTermDetTransport_homotopy
+#print axioms ArithCoh.SerreLambda.twoTermDetTransport_homotopy
+
+#check @ArithCoh.SerreLambda.integralDualDeterminant_naturality
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_naturality
+
+#check @ArithCoh.SerreLambda.SERRE_lambda_chosen
+#print axioms ArithCoh.SerreLambda.SERRE_lambda_chosen
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_source
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_source
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_target
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_target
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_chosen
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnModels_chosen
+
+#check @ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison
+
+#check @ArithCoh.SerreLambda.arithmeticSerreGeometricModelInverse_comparison
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricModelInverse_comparison
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnModels_eq
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnModels_eq
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor
+
+#check @ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers
+
+#check @ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_isQuasiIso
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_isQuasiIso
+
+#check @ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_comparison
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricInverseOnCovers_comparison
+
+#check @ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnCovers_eq
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaGeometricOnCovers_eq
+
+#check @ArithCoh.SerreLambda.arithmeticSerre_lambdaClass
+#print axioms ArithCoh.SerreLambda.arithmeticSerre_lambdaClass
+
+#check @ArithCoh.SerreLambda.degreeZero_dualDeterminant_normalization
+#print axioms ArithCoh.SerreLambda.degreeZero_dualDeterminant_normalization
+
+#check @ArithCoh.SerreLambda.degreeOne_dualDeterminant_normalization
+#print axioms ArithCoh.SerreLambda.degreeOne_dualDeterminant_normalization
+
+#check @ArithCoh.SerreLambda.contractible_dualDeterminant_normalization
+#print axioms ArithCoh.SerreLambda.contractible_dualDeterminant_normalization
+
+#check @ArithCoh.SerreLambda.contractible_projection_dualDeterminant_square
+#print axioms ArithCoh.SerreLambda.contractible_projection_dualDeterminant_square
+
+#check @ArithCoh.SerreLambda.harmonicPair_projection_dualDeterminant_square
+#print axioms ArithCoh.SerreLambda.harmonicPair_projection_dualDeterminant_square
+

@@ -1,0 +1,15 @@
+ArithCoh.Archimedean.dbarCoefficient_comp_complex_smul : ∀ (A : ℂ →L[ℝ] ℂ) (a : ℂ),
+  ArithCoh.Archimedean.dbarCoefficient (A.comp (a • 1)) = ArithCoh.Archimedean.dbarCoefficient A * star a
+'ArithCoh.Archimedean.dbarCoefficient_comp_complex_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_comp_of_hasDerivAt : ∀ {f g : ℂ → ℂ} {z a : ℂ},
+  DifferentiableAt ℝ f (g z) →
+    HasDerivAt g a z → ArithCoh.Archimedean.localDbar (f ∘ g) z = ArithCoh.Archimedean.localDbar f (g z) * star a
+'ArithCoh.Archimedean.localDbar_comp_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.form01_comp_complex_smul : ∀ (b a : ℂ),
+  (ArithCoh.Archimedean.form01 b).comp (a • 1) = ArithCoh.Archimedean.form01 (b * star a)
+'ArithCoh.Archimedean.form01_comp_complex_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbarForm_comp_of_hasDerivAt : ∀ {f g : ℂ → ℂ} {z a : ℂ},
+  DifferentiableAt ℝ f (g z) →
+    HasDerivAt g a z →
+      ArithCoh.Archimedean.localDbarForm (f ∘ g) z = (ArithCoh.Archimedean.localDbarForm f (g z)).comp (fderiv ℝ g z)
+'ArithCoh.Archimedean.localDbarForm_comp_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]

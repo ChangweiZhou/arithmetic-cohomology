@@ -1,0 +1,842 @@
+{
+  "schema": "ORIGINAL-CURVE-SECTION-GENERATION-CHECKPOINT-v1",
+  "verified_at_utc": "2026-10-06T09:14:54.108967+00:00",
+  "s6_base_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+  "published_predecessor_commit": "aa9cdd91ea0be82a0359a96ad25ba788d6ace9ff",
+  "branch": "iteration-11-sparkie-internal-dolbeault-determinant",
+  "full_build_run": false,
+  "scope": "For the existing ProjectiveFlatRelativeCurve K over the actual ring of integers \ud835\udcde K, inverse images of standard ambient projective opens are affine, their literal section pullbacks along C.embedding are surjective, and the pulled-back coordinate sections generate their section rings under exactly (C.curveChartScalar i).toAlgebra. The scalar map is defined from C.f and is identified with the pulled-back projective scalar map using C.overBase and sheaf naturality.",
+  "hypotheses": [
+    "{K : Type}",
+    "[Field K]",
+    "[NumberField K]",
+    "C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K",
+    "i : Fin (C.dimension + 1)"
+  ],
+  "hypothesis_scope": "Uses the given closed immersion C.closed and structural equality C.overBase. The existing curve input retains flatness and relDimOne, which this proof does not use. No added smoothness or dimension hypothesis.",
+  "endpoints": [
+    "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine",
+    "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective",
+    "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar",
+    "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top"
+  ],
+  "exclusions": [
+    "complex affine base change",
+    "new smoothness or dimension statements",
+    "bounded projective patches",
+    "analytic compactness of the actual complex fibre",
+    "global coefficient-line/metric gluing",
+    "literal global Dolbeault/current complex and transpose",
+    "harmonic/integral comparison",
+    "geometric spectral cutoffs",
+    "regularization, geometric analytic torsion, and Quillen comparison"
+  ],
+  "accepted_modules": [
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "source": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "source_sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "recursive_local_input_sha256": "ddc6f2f58cdd6c3fb633b8efba0a2c6735e2595e371fddf75df175c7106d96a2",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+        "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+        "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.OriginalCurveSectionGeneration.json",
+      "receipt_sha256": "4cb68e96b0a8e5d7fed9faf311c2483859a523a1ea8e96a6bf11a2bbb2354e97",
+      "run_receipt": {
+        "path": "verification/focused-runs/OriginalCurveSectionGeneration-20261006T090646.json",
+        "sha256": "4cb68e96b0a8e5d7fed9faf311c2483859a523a1ea8e96a6bf11a2bbb2354e97"
+      },
+      "log": "verification/focused-runs/OriginalCurveSectionGeneration-20261006T090646.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean.private": "16dabdc00098bbd3088c099add81916421e715681886988b7406772f0f58acb9",
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean": "950112f3a8af63e0330f6c7facc9122e63523dce210d437b90a0a9c7fdbde4d6",
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.ilean": "6c0fb0656292196d8b28e0b88851d08750bbc782de0fc3bc3e709b25fe03dde0",
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean.server": "cdb273ab5eda147623bcbbd21289b4945b3b8ab0259572fbe3793a6c0bc6027b",
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.ir": "7ed8785986b927328317401066e3ae0019fcaca415e1cd86f7ef24fd80021def"
+      },
+      "guard": ".verification/guarded-hermitian-20261006T090646.json",
+      "guard_sha256": "f8376d844b8876267694d43775124e1c589b8dd528709eea3c41c028efed8a6f",
+      "completed_at_utc": "2026-10-06T09:07:06.237477+00:00",
+      "peak_rss_bytes": 3900563456,
+      "rss_ceiling_bytes": 4831838208,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGeneration-20261006T0906.pre.json",
+          "sha256": "2c2ae012c992b10d7e8a13e785cb13198da92465abe51e19e5bd115c299586f7"
+        },
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGeneration-20261006T0906.post.json",
+          "sha256": "9d0b260269cbcdb7505cfb56a46f4b82905ce4aeb758f482bfecd64b1e5a594e"
+        }
+      ],
+      "compiler_warnings": []
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGenerationAudit",
+      "source": "RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.lean",
+      "source_sha256": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+      "recursive_local_input_sha256": "3c11e1aa5190bb954b4cbf43a2d2ec09813936ac5551120fa475a85041e23a38",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.lean": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+        "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+        "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+        "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "receipt": "verification/focused-runs/receipts/RequestProject.Archimedean.OriginalCurveSectionGenerationAudit.json",
+      "receipt_sha256": "e1b4de9ea31f39c09b334f5d00c526aa05ffbcedfc654b0fcadbe1cf111eb6b0",
+      "run_receipt": {
+        "path": "verification/focused-runs/OriginalCurveSectionGenerationAudit-20261006T090955.json",
+        "sha256": "e1b4de9ea31f39c09b334f5d00c526aa05ffbcedfc654b0fcadbe1cf111eb6b0"
+      },
+      "log": "verification/focused-runs/OriginalCurveSectionGenerationAudit-20261006T090955.log",
+      "log_sha256": "fbfe99f20557423ca1e2729a038ac0eca338f377560914101a4a01de3f244296",
+      "artifact_sha256": {
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.ilean": "47c87d78c14d1b9200cbb2a209abf60fa778188734fce233e1802eba7fbcc141",
+        ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.olean": "ecb7ef9983c5f3db215c8491c1c196946e42ddcbbe81cdc629d2247d28c52847"
+      },
+      "guard": ".verification/guarded-original-curve-section-audit7g-20261006T090955.json",
+      "guard_sha256": "54d62508fead78feaabee64e8ae6c1ef5db0c0b1e2ad1696b129b0d7832805cb",
+      "completed_at_utc": "2026-10-06T09:10:25.608422+00:00",
+      "peak_rss_bytes": 6488997888,
+      "rss_ceiling_bytes": 7516192768,
+      "admission_bytes": 8589934592,
+      "wrapper_sha256": "a7596032572782670bb55f4c2709f9f27c042d27b9bf73b7f179cbae35b47903",
+      "owned_process_group_drained": true,
+      "external_pre_post": [
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGenerationAudit-20261006T0909-exception.pre.json",
+          "sha256": "d9f4d450c3b4ba87a48086b5d2a3ea3b2de667d14be5d36ca66b5cc4d66aefea"
+        },
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGenerationAudit-20261006T0909-exception.post.json",
+          "sha256": "f1d3e476efa8f4a11216e6dbf7a50a04d2eb626770d74e90bd2114db8cb009a0"
+        }
+      ],
+      "compiler_warnings": [],
+      "exact_source_one_use_exception": {
+        "approval": {
+          "path": ".verification/ORIGINAL_CURVE_SECTION_AUDIT_7G_APPROVAL.json",
+          "sha256": "265c18338d6b5bb17b5d47505708ff52d3d3e1da9b52a7f2b2a5424ed0b06e4e"
+        },
+        "one_use_marker": {
+          "path": ".verification/ORIGINAL_CURVE_SECTION_AUDIT_7G_ONE_USE.json",
+          "sha256": "9f25bd02061fbc466c012ae6042ddc6f29fdb2e412527bf0f515fec65a1866bc"
+        },
+        "wrapper": {
+          "path": ".verification/run_original_curve_section_audit_7g_once.py",
+          "sha256": "a7596032572782670bb55f4c2709f9f27c042d27b9bf73b7f179cbae35b47903"
+        },
+        "source_sha256": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 13,
+        "automatic_retry_allowed": false,
+        "allowance_consumed": true,
+        "prior_failed_guard": {
+          "path": ".verification/guarded-hermitian-20261006T090730.json",
+          "sha256": "64bf5b9db98c3d39ae99ecb993b9a0d2e29ce1b27c0a493eaa9cbe9d791bd291"
+        }
+      }
+    }
+  ],
+  "audits": [
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGenerationAudit",
+      "named_declarations": [
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve",
+        "ArithCoh.Projective.standardOpen_isAffine",
+        "AlgebraicGeometry.IsAffineOpen.preimage",
+        "AlgebraicGeometry.Scheme.Hom.app_surjective",
+        "ArithCoh.Projective.standardChartScalar",
+        "ArithCoh.Projective.coordinateSection_adjoin_top",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveChartScalar",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top"
+      ],
+      "axiom_closures": {
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Projective.standardOpen_isAffine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AlgebraicGeometry.IsAffineOpen.preimage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AlgebraicGeometry.Scheme.Hom.app_surjective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Projective.standardChartScalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Projective.coordinateSection_adjoin_top": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveChartScalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "type_checked_declarations": [
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve",
+        "ArithCoh.Projective.standardOpen_isAffine",
+        "AlgebraicGeometry.IsAffineOpen.preimage",
+        "AlgebraicGeometry.Scheme.Hom.app_surjective",
+        "ArithCoh.Projective.standardChartScalar",
+        "ArithCoh.Projective.coordinateSection_adjoin_top",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveChartScalar",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_surjective",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveSectionPullback_standardChartScalar",
+        "ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveCoordinateSection_adjoin_top"
+      ],
+      "checked_pretty_printed_types_and_closures_log": {
+        "path": "verification/focused-runs/OriginalCurveSectionGenerationAudit-20261006T090955.log",
+        "sha256": "fbfe99f20557423ca1e2729a038ac0eca338f377560914101a4a01de3f244296"
+      },
+      "type_display_note": "Checked printer output may contain ellipses. Pinned sources retain unabridged types and definitions."
+    }
+  ],
+  "accepted_module_count": 2,
+  "implementation_module_count": 1,
+  "audit_module_count": 1,
+  "named_closure_count": 13,
+  "checked_type_count": 13,
+  "standard_axioms_only": true,
+  "type_display_note": "Logs may pretty-print ellipses; pinned source retains exact unabridged declarations.",
+  "frozen_predecessors": [
+    {
+      "path": "verification/GLOBAL_COMPLEX_ANALYTIC_MANIFOLD_2026-10-06.json",
+      "sha256": "4573536175e385de51d20ccd50e595a08b1e8921d4e7b37747727aa9b1378882",
+      "accepted_module_count": 3,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/GLOBAL_COMPLEX_POINT_COVER_2026-10-06.json",
+      "sha256": "6c5f50cce216ea36d8dd4bcd1aa0a73ad84dd441563ec348d2663c90fe587eda",
+      "accepted_module_count": 10,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/PRINCIPAL_OPEN_TRANSITIONS_2026-10-06.json",
+      "sha256": "921fc4773f4b6077a3e5b8c00ccfc2f2726c4155fc74f41c1695f7e878b5c182",
+      "accepted_module_count": 18,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/SMOOTH_AFFINE_LOCAL_CHARTS_2026-10-06.json",
+      "sha256": "518795d168bc3606f7e7f086822ec460c94c15332ef6c6afa9290ab1b71425ed",
+      "accepted_module_count": 12,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/AFFINE_COMPLEX_POINTS_2026-10-06.json",
+      "sha256": "84ec56956a56c0d69d21cab171e8db1e2f382b72c134a254f1aa8f821b1d1486",
+      "accepted_module_count": 8,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/ARCHIMEDEAN_LITERAL_CHART_2026-10-06.json",
+      "sha256": "0299f45aef050e2f6aaf2f68aafe8fd666edd8da7ce3c38d7719f6494f5d5e5d",
+      "accepted_module_count": 13,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/FINITE_HERMITIAN_COMPLETE_2026-10-06.json",
+      "sha256": "98f4b4e598826bdeddf8766026183e8f1be29968edaa88947f725d1ec97e3f28",
+      "accepted_module_count": 19,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/COMPLEX_POINT_TOPOLOGICAL_PROPERTIES_2026-10-06.json",
+      "sha256": "76ab116d479578f5d0425383ae454f4cf5aa7e05a976c6ddb36445fe076de9f3",
+      "accepted_module_count": 7,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/PROJECTIVE_COORDINATE_GENERATION_2026-10-06.json",
+      "sha256": "c3e7596928bd5e26688aa9d1a7e2def11e6c1e6e44cc325109f4b91479915c8a",
+      "accepted_module_count": 2,
+      "accepted_sources_and_artifacts_unchanged": true
+    },
+    {
+      "path": "verification/PROJECTIVE_SECTION_GENERATION_2026-10-06.json",
+      "sha256": "e6d7d07edb4f4cbf6028df489a018f4c8a812420a50278f862d732f59bbb6ff1",
+      "accepted_module_count": 2,
+      "accepted_sources_and_artifacts_unchanged": true
+    }
+  ],
+  "frozen_section_boundary": [
+    {
+      "path": "docs/PROJECTIVE_SECTION_GENERATION_2026-10-06.md",
+      "sha256": "75055b912fb43405979301687761b764b28b62c63285f31d8eb6cc8ce46b4035"
+    },
+    {
+      "path": ".verification/verify_projective_section_generation.py",
+      "sha256": "6e57e8033990f0a2f37df4ed79366605c7dc541a839294f088e1337b05e42bc8"
+    },
+    {
+      "path": ".verification/PROJECTIVE_SECTION_HANDOFF.json",
+      "sha256": "0c5c4537350daf11c3aa1dc7dba5b447ef28bf6f8e4e101da89320dd1edfe69c"
+    }
+  ],
+  "preserved_failed_attempts": [
+    {
+      "receipt": {
+        "path": "verification/focused-runs/OriginalCurveSectionGeneration-20261006T090450.json",
+        "sha256": "8722baff210ecd341b7455ff6ce13d3f1696138b2af6a77efcb239472d4fc2e6"
+      },
+      "log": {
+        "path": "verification/focused-runs/OriginalCurveSectionGeneration-20261006T090450.log",
+        "sha256": "2590e79008618e7a65ad8256505a971650b33589571cab9cf19a05c466537dde"
+      },
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T090450.json",
+        "sha256": "33092f8641e9ecb8b9cedab63363b8ecc7d0ef3984feec26c90a5c87e7c6a291"
+      },
+      "source": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "source_sha256": "0570cfa566528a93f46a9d0bce853351d90cbc2838992605aa03e6c932dac971",
+      "recursive_local_input_sha256": "3795166f5dd8cc921109d123dacc8a4e2277eeab1dfe2b0ceb84e086d32770bd",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "0570cfa566528a93f46a9d0bce853351d90cbc2838992605aa03e6c932dac971",
+        "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+        "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "exit_code": 1,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean:119:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+      "controlled_interruption_reason": "Concrete Lean error in assigned consumer; stop before later declarations",
+      "peak_rss_bytes": 3879772160,
+      "rss_ceiling_bytes": 4831838208,
+      "compiler_warnings": [],
+      "concrete_error_lines": [
+        "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean:119:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+      ],
+      "external_pre_post": [
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGeneration-20261006T0904.pre.json",
+          "sha256": "93438f78103abd5bff78246c9b792c98eb4f1739e9e402d18d39a580b1e29926"
+        },
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGeneration-20261006T0904.post.json",
+          "sha256": "74d80a71f5fc4bc6bf9de5635afce3788f3ca69d323ffab263bd7a89b3d74294"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "path": "verification/focused-runs/OriginalCurveSectionGenerationAudit-20261006T090730.json",
+        "sha256": "9d544605c26a5c9215e949c64952d314b3d27ee50e506e2feb9a19624aab7aaa"
+      },
+      "log": {
+        "path": "verification/focused-runs/OriginalCurveSectionGenerationAudit-20261006T090730.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "guard": {
+        "path": ".verification/guarded-hermitian-20261006T090730.json",
+        "sha256": "64bf5b9db98c3d39ae99ecb993b9a0d2e29ce1b27c0a493eaa9cbe9d791bd291"
+      },
+      "source": "RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.lean",
+      "source_sha256": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+      "recursive_local_input_sha256": "3c11e1aa5190bb954b4cbf43a2d2ec09813936ac5551120fa475a85041e23a38",
+      "project_import_source_hashes": {
+        "RequestProject/Archimedean/OriginalCurveSectionGenerationAudit.lean": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+        "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+        "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+        "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+      },
+      "exit_code": -2,
+      "accepted": false,
+      "owned_process_group_drained": true,
+      "first_concrete_error": null,
+      "controlled_interruption_reason": "Lean sampled RSS above 4.5 GiB",
+      "peak_rss_bytes": 4873142272,
+      "rss_ceiling_bytes": 4831838208,
+      "compiler_warnings": [],
+      "concrete_error_lines": [],
+      "external_pre_post": [
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGenerationAudit-20261006T0907.pre.json",
+          "sha256": "d8584bcb1689e12f0834928a1fb9db3ec767a9d1ef9d93d25734610e799d1e81"
+        },
+        {
+          "path": ".verification/original-curve-section-external/OriginalCurveSectionGenerationAudit-20261006T0907.post.json",
+          "sha256": "3fe132bb6edde7bd069f40584b12dc6825488607a16d1b56da8205fdf6f18772"
+        }
+      ]
+    }
+  ],
+  "report": {
+    "path": "docs/ORIGINAL_CURVE_SECTION_GENERATION_2026-10-06.md",
+    "sha256": "47cabd83f87c3e6e4e6b9d67620be0cde771bb5698e0c1bd0cce27454b95e1bd"
+  },
+  "external_accepted_tuple": {
+    "path": ".verification/original-curve-section-external/OriginalCurveSectionGeneration.external-imports.json",
+    "sha256": "d99621b4dda022ad41c9ab62949ca7c14bf2dea3d33858877057ea1074f796bb",
+    "verifier": {
+      "path": ".verification/original-curve-section-external/verify_external_imports.py",
+      "sha256": "c9069dc88067503327ef4a9b0517bdbb2fc9702b4d4a28bade0cc41a98f18020"
+    },
+    "immutable_section_manifest": {
+      "path": ".verification/projective-section-external/ProjectiveSectionGeneration.external-imports.json",
+      "sha256": "33ff077ef1262017eef980de5826cdf2f71fba491842cb87661a30f646cf6617"
+    },
+    "immutable_section_verifier": {
+      "path": ".verification/projective-section-external/verify_external_imports.py",
+      "sha256": "b32fabbf442282490b66d97b57124964002e54cb999b784435f9505ef09f87f3"
+    },
+    "immutable_coordinate_manifest": {
+      "path": ".verification/projective-coordinate-external/ProjectiveCoordinateGeneration.external-imports.json",
+      "sha256": "82d511cd7eb158218a861e9aac80a8f46d402a724f7dd179ec9114542fa17e63"
+    },
+    "immutable_coordinate_verifier": {
+      "path": ".verification/projective-coordinate-external/verify_external_imports.py",
+      "sha256": "1de8a41ad2e1641e2adcf3e784efc4ce775976d7c07ba6348d3f8024bdca42f7"
+    },
+    "immutable_v2_manifest": {
+      "path": ".verification/archimedean-external/AlgebraicFibres.external-imports.v2.json",
+      "sha256": "9f113069e6ea796ad028a240a95b95038986aae99a7731c7ec4c838db0129981"
+    },
+    "immutable_v2_verifier": {
+      "path": ".verification/archimedean-external/verify_external_imports_v2.py",
+      "sha256": "46b0404cb2478922744b48041eeb3a071f415c6d87a94b51a4417741fdbdced3"
+    },
+    "current_read_only_qualifications": {
+      "OriginalCurveSectionGeneration": {
+        "passed": true,
+        "consumer": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+        "consumer_source_sha256": {
+          "RequestProject.Archimedean.OriginalCurveSectionGeneration": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88"
+        },
+        "actual_direct_imports": {
+          "RequestProject.Archimedean.OriginalCurveSectionGeneration": [
+            "RequestProject.Archimedean.ProjectiveSectionGeneration"
+          ],
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": [
+            "RequestProject.ProjectiveTwists.CoordinateRatios"
+          ],
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": [
+            "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+            "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+            "RequestProject.Round4E.ProjectiveCurve"
+          ]
+        },
+        "manifest_sha256": "d99621b4dda022ad41c9ab62949ca7c14bf2dea3d33858877057ea1074f796bb",
+        "helper_sha256": "c9069dc88067503327ef4a9b0517bdbb2fc9702b4d4a28bade0cc41a98f18020",
+        "published_predecessor_commit": "aa9cdd91ea0be82a0359a96ad25ba788d6ace9ff",
+        "frozen_s6_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+        "counts": {
+          "additional_artifact_symlinks": 0,
+          "additional_frozen_tuples": 0,
+          "frozen_artifact_and_sidecar_files": 121,
+          "frozen_configuration_inputs": 3,
+          "frozen_project_sources": 11,
+          "inherited_v2_artifact_and_sidecar_files": 198,
+          "inherited_v2_project_sources": 18
+        },
+        "required_input_sha256": "5166235dc10d87e1289acd9e5317dedc7af7d3fb14cb677425b37e1339c5a9c7",
+        "required_artifact_tuple_sha256": "733e0518adf2fbb4185e3b47e69fd202aeb42d03d2f89587813e4e5998ee87cf",
+        "source_resolution_sha256": "1a13fa7298a9c66e34d1ef7bae0c983052148ad2ac7c4db360f8e391a69e9fad",
+        "artifact_resolution_sha256": "3a0c7786d012bfde59924382fccb767e22c356e8998ed7c621e38f96c2a91379",
+        "local_source_resolution_sha256": "79a2594059b3173760098d54c723fde6f83fc5fc78f54d1a0f3729a403ab737f",
+        "local_artifact_resolution_sha256": "0fbd9a106b667a1d0b47f4295317c97091447f7a487a6711f921efc2f85c2fdd",
+        "new_production_receipt_required": false,
+        "standalone_s6_frozen_receipts_claimed": false,
+        "all_project_package_prefix_resolutions_match": true,
+        "frozen_source_fallback_claimed": false,
+        "bracket_comparison_ignored_fields": [
+          "verified_at_utc"
+        ],
+        "full_timestamp_normalized_qualification_sha256": "8f5465c6ed28f6556769ff1bff0fee7cfd6db397d2496c673a98d18033b49a9d",
+        "accepted_section_handoff": {
+          "published_commit": "aa9cdd91ea0be82a0359a96ad25ba788d6ace9ff",
+          "handoff_sha256": "0c5c4537350daf11c3aa1dc7dba5b447ef28bf6f8e4e101da89320dd1edfe69c"
+        },
+        "local_dependency_receipts": {
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": {
+            "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/receipts/RequestProject.Archimedean.ProjectiveCoordinateGeneration.json",
+            "sha256": "fdecc11e4a965539206edacdf0d64363b74aedd6e1a0743ca74afab46c8adaad",
+            "source_sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+            "input_sha256": "19ddd20dbc0375f57e3270ae388386fe1f03dc9a20265b21bffa22a2b4691e05",
+            "artifact_tuple_sha256": "c411a48138994d0eb604552ed2e447dcaa9e56a656a230fc09e6407344e2762e",
+            "artifact_count": 5,
+            "resolved_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/ProjectiveCoordinateGeneration.olean",
+            "project_import_source_hashes": {
+              "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+              "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+              "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+              "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+            }
+          },
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": {
+            "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/receipts/RequestProject.Archimedean.ProjectiveSectionGeneration.json",
+            "sha256": "065838dfbbaa9746840ae20d85baddb2fb74071228d962ccb094fb8041c67c04",
+            "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+            "input_sha256": "05e0552f2abda193d88105000068a73dc585f151f2a9ce2d975c48e2f366ecd8",
+            "artifact_tuple_sha256": "f4bc923b9d02a428b56c279fb6412cef73bdd02df94c7885198bc7463a18856b",
+            "artifact_count": 5,
+            "resolved_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.olean",
+            "project_import_source_hashes": {
+              "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+              "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+              "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+              "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+              "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+            }
+          }
+        },
+        "inherited_qualification_sha256": {
+          "section": "b2537187ffe6d7578787de903fb470ff984e2922dd8833d9879d815eb619761e",
+          "coordinate": "09ab33ae47e94082e246b809930167e8f1fd17bd97da2bac1c08a58648bd3fad",
+          "v2": "e0deb4e0c70681f0008e583cab03efdf9f3d555ff65bef530dff707ac040f82c"
+        }
+      },
+      "OriginalCurveSectionGenerationAudit": {
+        "passed": true,
+        "consumer": "RequestProject.Archimedean.OriginalCurveSectionGenerationAudit",
+        "consumer_source_sha256": {
+          "RequestProject.Archimedean.OriginalCurveSectionGeneration": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+          "RequestProject.Archimedean.OriginalCurveSectionGenerationAudit": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88"
+        },
+        "actual_direct_imports": {
+          "RequestProject.Archimedean.OriginalCurveSectionGeneration": [
+            "RequestProject.Archimedean.ProjectiveSectionGeneration"
+          ],
+          "RequestProject.Archimedean.OriginalCurveSectionGenerationAudit": [
+            "RequestProject.Archimedean.OriginalCurveSectionGeneration"
+          ],
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": [
+            "RequestProject.ProjectiveTwists.CoordinateRatios"
+          ],
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": [
+            "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+            "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+            "RequestProject.Round4E.ProjectiveCurve"
+          ]
+        },
+        "manifest_sha256": "d99621b4dda022ad41c9ab62949ca7c14bf2dea3d33858877057ea1074f796bb",
+        "helper_sha256": "c9069dc88067503327ef4a9b0517bdbb2fc9702b4d4a28bade0cc41a98f18020",
+        "published_predecessor_commit": "aa9cdd91ea0be82a0359a96ad25ba788d6ace9ff",
+        "frozen_s6_commit": "e1af08190c8834e0d0b8c28a7532f9c060ae628b",
+        "counts": {
+          "additional_artifact_symlinks": 0,
+          "additional_frozen_tuples": 0,
+          "frozen_artifact_and_sidecar_files": 121,
+          "frozen_configuration_inputs": 3,
+          "frozen_project_sources": 11,
+          "inherited_v2_artifact_and_sidecar_files": 198,
+          "inherited_v2_project_sources": 18
+        },
+        "required_input_sha256": "5166235dc10d87e1289acd9e5317dedc7af7d3fb14cb677425b37e1339c5a9c7",
+        "required_artifact_tuple_sha256": "733e0518adf2fbb4185e3b47e69fd202aeb42d03d2f89587813e4e5998ee87cf",
+        "source_resolution_sha256": "1a13fa7298a9c66e34d1ef7bae0c983052148ad2ac7c4db360f8e391a69e9fad",
+        "artifact_resolution_sha256": "3a0c7786d012bfde59924382fccb767e22c356e8998ed7c621e38f96c2a91379",
+        "local_source_resolution_sha256": "86c01c04e13fc37858500f9e720f38831feb56bce48efedf36f0ea16e453e25a",
+        "local_artifact_resolution_sha256": "d515d7346f03cc162999dcc047d4929c5f3165822e6b0cd2cc29cdab4a510fca",
+        "new_production_receipt_required": true,
+        "standalone_s6_frozen_receipts_claimed": false,
+        "all_project_package_prefix_resolutions_match": true,
+        "frozen_source_fallback_claimed": false,
+        "bracket_comparison_ignored_fields": [
+          "verified_at_utc"
+        ],
+        "full_timestamp_normalized_qualification_sha256": "171a01fa976c19787bd40b1a2b5c57e4641b5fe7fe9db9508a9db4cbd5ddc110",
+        "accepted_section_handoff": {
+          "published_commit": "aa9cdd91ea0be82a0359a96ad25ba788d6ace9ff",
+          "handoff_sha256": "0c5c4537350daf11c3aa1dc7dba5b447ef28bf6f8e4e101da89320dd1edfe69c"
+        },
+        "local_dependency_receipts": {
+          "RequestProject.Archimedean.OriginalCurveSectionGeneration": {
+            "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/receipts/RequestProject.Archimedean.OriginalCurveSectionGeneration.json",
+            "sha256": "4cb68e96b0a8e5d7fed9faf311c2483859a523a1ea8e96a6bf11a2bbb2354e97",
+            "source_sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+            "input_sha256": "ddc6f2f58cdd6c3fb633b8efba0a2c6735e2595e371fddf75df175c7106d96a2",
+            "artifact_tuple_sha256": "a0d2329752d733833727acf6ec45b6c46c8f8970344d803a2b8c470e187c2fd0",
+            "artifact_count": 5,
+            "resolved_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean",
+            "project_import_source_hashes": {
+              "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+              "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+              "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+              "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+              "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+              "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+            }
+          },
+          "RequestProject.Archimedean.ProjectiveCoordinateGeneration": {
+            "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/receipts/RequestProject.Archimedean.ProjectiveCoordinateGeneration.json",
+            "sha256": "fdecc11e4a965539206edacdf0d64363b74aedd6e1a0743ca74afab46c8adaad",
+            "source_sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+            "input_sha256": "19ddd20dbc0375f57e3270ae388386fe1f03dc9a20265b21bffa22a2b4691e05",
+            "artifact_tuple_sha256": "c411a48138994d0eb604552ed2e447dcaa9e56a656a230fc09e6407344e2762e",
+            "artifact_count": 5,
+            "resolved_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/ProjectiveCoordinateGeneration.olean",
+            "project_import_source_hashes": {
+              "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+              "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+              "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+              "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+            }
+          },
+          "RequestProject.Archimedean.ProjectiveSectionGeneration": {
+            "path": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/verification/focused-runs/receipts/RequestProject.Archimedean.ProjectiveSectionGeneration.json",
+            "sha256": "065838dfbbaa9746840ae20d85baddb2fb74071228d962ccb094fb8041c67c04",
+            "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+            "input_sha256": "05e0552f2abda193d88105000068a73dc585f151f2a9ce2d975c48e2f366ecd8",
+            "artifact_tuple_sha256": "f4bc923b9d02a428b56c279fb6412cef73bdd02df94c7885198bc7463a18856b",
+            "artifact_count": 5,
+            "resolved_olean": "/workspace/scratch/cbb599bc73b9/successor-work-20261005/hermitian/.lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.olean",
+            "project_import_source_hashes": {
+              "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+              "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+              "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+              "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+              "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+            }
+          }
+        },
+        "inherited_qualification_sha256": {
+          "section": "b2537187ffe6d7578787de903fb470ff984e2922dd8833d9879d815eb619761e",
+          "coordinate": "09ab33ae47e94082e246b809930167e8f1fd17bd97da2bac1c08a58648bd3fad",
+          "v2": "e0deb4e0c70681f0008e583cab03efdf9f3d555ff65bef530dff707ac040f82c"
+        }
+      }
+    },
+    "historical_provenance": "The three frozen roots inherit the exact successful S5B dependency closure restored at frozen S6. No fresh standalone S6 focused receipt is claimed for these imports.",
+    "note": "Every attempt retains complete private consumer-specific pre/post qualification files and exact hashes. Full comparison recursively ignores only fields named verified_at_utc, with historical source maps matched to exact attempt receipts. Public output uses an explicit whitelist and the SHA-256 of each complete timestamp-normalized qualification; it excludes private Library identities."
+  },
+  "resource_profile": {
+    "rss_ceiling_bytes": 4831838208,
+    "admission_bytes": 8589934592,
+    "live_reserve_bytes": 3489660928,
+    "maximum_seconds": 180,
+    "compiler_slots": 1,
+    "ordinary_wrapper": {
+      "path": ".verification/run_guarded.py",
+      "sha256": "847e4bdb7a1aacfb6f63ff52315295d60cd989791b3fb2a3018d4a1ff3ecc0dd"
+    },
+    "predecessor_allowances_consumed_and_not_reused": true,
+    "preserved_predecessor_allowance_records": [
+      {
+        "path": ".verification/ALGEBRAIC_AUDIT_6G_APPROVAL.json",
+        "sha256": "b7b0ef1f7e1cb9d2134b495a5ea69ac547ba8d9aeb9579378b08ff09c487d8de"
+      },
+      {
+        "path": ".verification/ALGEBRAIC_AUDIT_6G_ONE_USE.json",
+        "sha256": "bd935ff53eeb181c78b156303445bce11e816433bfa756ef7256b307b773ec86"
+      },
+      {
+        "path": ".verification/run_algebraic_audit_6g_once.py",
+        "sha256": "0d252975f61c6aa6cb989593245cd3fc3e58385b8870549b792586bd227c5a7d"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_6G_APPROVAL.json",
+        "sha256": "2234f24ae7ad13801b377417ad99e8b790efaedb3f438f222cde1800f78e8912"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_6G_ONE_USE.json",
+        "sha256": "1488c94c44f609560bb14fa73323b0af7c9d6c54452bd0a2d84f4fc436ea72c3"
+      },
+      {
+        "path": ".verification/run_affine_point_audit_6g_once.py",
+        "sha256": "3c477e635133db4bdbdd25b101b69929a962daf8660c06b65fbcda79e2f40285"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_7G_APPROVAL.json",
+        "sha256": "6bdcb21acf9e00655aa20481f78d765d3c950d549983ccc5c1a69a3347cb4a29"
+      },
+      {
+        "path": ".verification/AFFINE_POINT_AUDIT_7G_ONE_USE.json",
+        "sha256": "c13426ea6982251b938c2e07596b3391dacdd91b6d42ce560107f87875255b10"
+      },
+      {
+        "path": ".verification/run_affine_point_audit_7g_once.py",
+        "sha256": "4f775c00b233393e94761f1b4ac52ee66d49d06a8ae4fc575aae6719f6df5dae"
+      },
+      {
+        "path": ".verification/LOCAL_CHART_AUDIT_7G_APPROVAL.json",
+        "sha256": "2d3de1a25cbbee35a223c50cd8dc046cb4378ce3e00f3a710b8a34bc5bf3fca7"
+      },
+      {
+        "path": ".verification/LOCAL_CHART_AUDIT_7G_ONE_USE.json",
+        "sha256": "43434092eff2a18e1c26b6b7c7de4dd422cf6761b4cabf0ce012bedfd13336a8"
+      },
+      {
+        "path": ".verification/run_local_chart_audit_7g_once.py",
+        "sha256": "014a8ba1ce066212b6acbaa8ab97163c700055bb6e0d0e58b39d5339735e0834"
+      },
+      {
+        "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_APPROVAL.json",
+        "sha256": "3bf0876b439f312345f9eaed6786b39b34013a3c6046dcee0ce6917038dca6f0"
+      },
+      {
+        "path": ".verification/PRINCIPAL_TRANSITION_AUDIT_7G_ONE_USE.json",
+        "sha256": "828885e25dce5b87f431efb769779048e45697b2cddfdd1e9c79c0f4d231272b"
+      },
+      {
+        "path": ".verification/run_principal_transition_audit_7g_once.py",
+        "sha256": "43be2911900382ce4571fa766f085f06dff48c6f80e43af051a9884746356a08"
+      },
+      {
+        "path": ".verification/GLOBAL_POINT_COVER_AUDIT_7G_APPROVAL.json",
+        "sha256": "2229bc7f9e6fe38672265f084c65cd6569a9e4672658f79d28fd63e26848722e"
+      },
+      {
+        "path": ".verification/GLOBAL_POINT_COVER_AUDIT_7G_ONE_USE.json",
+        "sha256": "5ce9918596605f13024976d70cf3562bb85d04914b6dbecc33a07bac10d48bbf"
+      },
+      {
+        "path": ".verification/run_global_point_cover_audit_7g_once.py",
+        "sha256": "ac735e27cecd851d8561a844f692649787ae6262bd135f20ee43eebdde40cb33"
+      },
+      {
+        "path": ".verification/GLOBAL_ANALYTIC_MANIFOLD_AUDIT_7G_APPROVAL.json",
+        "sha256": "f02e075b2d0297a8e6e33e7b379acd3034fd139699c71c7923a1664c93a3c5ba"
+      },
+      {
+        "path": ".verification/GLOBAL_ANALYTIC_MANIFOLD_AUDIT_7G_ONE_USE.json",
+        "sha256": "95ce638e7390ade1194e6e0e2bd901275ecc6ae4933d4c2e41f1992ba4708e45"
+      },
+      {
+        "path": ".verification/run_global_analytic_manifold_audit_7g_once.py",
+        "sha256": "62935a2414c08354aa3d09c0143860ddbf48b2e1fe3b2194cfcd5d243aa9dbee"
+      },
+      {
+        "path": ".verification/TOPOLOGICAL_PROPERTIES_AUDIT_7G_APPROVAL.json",
+        "sha256": "7445a3871d7e7a119a128e5444b77c87b57e458b42b10906f8e0ee7ebf8d4ed0"
+      },
+      {
+        "path": ".verification/TOPOLOGICAL_PROPERTIES_AUDIT_7G_ONE_USE.json",
+        "sha256": "48c7c3a170f2177392049e6878d71a6d2f647d11f77ed17149d19cb088c828b2"
+      },
+      {
+        "path": ".verification/run_topological_properties_audit_7g_once.py",
+        "sha256": "9820865b13f1d6a75c168f9291ed9e8e70ddd10639fe0f8bef2cf9eb6e20dff2"
+      },
+      {
+        "path": ".verification/PROJECTIVE_COORDINATE_AUDIT_7G_APPROVAL.json",
+        "sha256": "8eedf450b4520e2cd31a58d4593bdaa7c304095f198e36dadd78673c93b7b770"
+      },
+      {
+        "path": ".verification/PROJECTIVE_COORDINATE_AUDIT_7G_ONE_USE.json",
+        "sha256": "924fc78255deaa3592d65eaac340e995c5563fbdd10fbe4ef6bd5086da9f394c"
+      },
+      {
+        "path": ".verification/run_projective_coordinate_audit_7g_once.py",
+        "sha256": "5561ff46176ef5757b1124159dded10cb909fec294f362df1153b4310836d01a"
+      },
+      {
+        "path": ".verification/PROJECTIVE_SECTION_AUDIT_7G_APPROVAL.json",
+        "sha256": "38d69d49c69bb6dbaac1bb03a7be74271c3b74faf918cd70bcad892d3eb761aa"
+      },
+      {
+        "path": ".verification/PROJECTIVE_SECTION_AUDIT_7G_ONE_USE.json",
+        "sha256": "d221bc3279cae2e500aafb32d1b4f31f9fa7209ddf13b26bdb4da13b9eee613f"
+      },
+      {
+        "path": ".verification/run_projective_section_audit_7g_once.py",
+        "sha256": "0b367150f0f6f953c60c714e620306106707dd6d247bd748ace1927e0432795f"
+      }
+    ],
+    "new_exceptions": [
+      {
+        "approval": {
+          "path": ".verification/ORIGINAL_CURVE_SECTION_AUDIT_7G_APPROVAL.json",
+          "sha256": "265c18338d6b5bb17b5d47505708ff52d3d3e1da9b52a7f2b2a5424ed0b06e4e"
+        },
+        "one_use_marker": {
+          "path": ".verification/ORIGINAL_CURVE_SECTION_AUDIT_7G_ONE_USE.json",
+          "sha256": "9f25bd02061fbc466c012ae6042ddc6f29fdb2e412527bf0f515fec65a1866bc"
+        },
+        "wrapper": {
+          "path": ".verification/run_original_curve_section_audit_7g_once.py",
+          "sha256": "a7596032572782670bb55f4c2709f9f27c042d27b9bf73b7f179cbae35b47903"
+        },
+        "source_sha256": "a96212147dae55c7928801aa05de41a5032b670c5c803aaf009e18c3bad67a51",
+        "rss_ceiling_bytes": 7516192768,
+        "named_targets": 13,
+        "automatic_retry_allowed": false,
+        "allowance_consumed": true,
+        "prior_failed_guard": {
+          "path": ".verification/guarded-hermitian-20261006T090730.json",
+          "sha256": "64bf5b9db98c3d39ae99ecb993b9a0d2e29ce1b27c0a493eaa9cbe9d791bd291"
+        }
+      }
+    ]
+  },
+  "verifier": {
+    "path": ".verification/verify_original_curve_section_generation.py",
+    "sha256": "3b856673beb95fcb472da6805e1beec606b7c18b3f0f8661fb4a4b30775f890b"
+  }
+}

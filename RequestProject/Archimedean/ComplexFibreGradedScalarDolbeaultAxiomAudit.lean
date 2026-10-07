@@ -1,0 +1,43 @@
+import RequestProject.Archimedean.ComplexFibreGradedScalarDolbeault
+
+-- Plain audit candidate. Not executed. Twenty matched public endpoint queries.
+#check @ArithCoh.Archimedean.ComplexFibreChartTargetTwoFormFamily
+#print axioms ArithCoh.Archimedean.ComplexFibreChartTargetTwoFormFamily
+#check @ArithCoh.Archimedean.complexFibre02Submodule
+#print axioms ArithCoh.Archimedean.complexFibre02Submodule
+#check @ArithCoh.Archimedean.complexFibre02Submodule_eq_bot
+#print axioms ArithCoh.Archimedean.complexFibre02Submodule_eq_bot
+#check @ArithCoh.Archimedean.complexFibre02_smoothRepresentative
+#print axioms ArithCoh.Archimedean.complexFibre02_smoothRepresentative
+#check @ArithCoh.Archimedean.complexFibre02_overlap
+#print axioms ArithCoh.Archimedean.complexFibre02_overlap
+#check @ArithCoh.Archimedean.complexFibre01CoefficientRepresentative
+#print axioms ArithCoh.Archimedean.complexFibre01CoefficientRepresentative
+#check @ArithCoh.Archimedean.complexFibre01CoefficientRepresentative_spec
+#print axioms ArithCoh.Archimedean.complexFibre01CoefficientRepresentative_spec
+#check @ArithCoh.Archimedean.complexFibreGlobal01Dbar
+#print axioms ArithCoh.Archimedean.complexFibreGlobal01Dbar
+#check @ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply
+#print axioms ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply
+#check @ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply_of_representative
+#print axioms ArithCoh.Archimedean.complexFibreGlobal01Dbar_apply_of_representative
+#check @ArithCoh.Archimedean.complexFibreGlobal01Dbar_globalScalarDbar_apply
+#print axioms ArithCoh.Archimedean.complexFibreGlobal01Dbar_globalScalarDbar_apply
+#check @ArithCoh.Archimedean.complexFibreGlobal01Dbar_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreGlobal01Dbar_eq_zero
+#check @ArithCoh.Archimedean.complexFibreGlobalScalarDbar_comp_Dbar01
+#print axioms ArithCoh.Archimedean.complexFibreGlobalScalarDbar_comp_Dbar01
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultObject
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultObject
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential_comp
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultDifferential_comp
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_zero_one
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_zero_one
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_one_two
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_d_one_two
+#check @ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_isZero
+#print axioms ArithCoh.Archimedean.complexFibreScalarDolbeaultComplex_isZero

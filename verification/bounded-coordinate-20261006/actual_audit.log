@@ -1,0 +1,111 @@
+@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) →
+              Fin (C.dimension + 1) → ℂ
+@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (p :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i))
+  (j : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i p j =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+      (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)
+@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_eq_coordinateEvaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i =
+    ArithCoh.Archimedean.coordinateEvaluation (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i) ∘
+      ⇑(ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint (ArithCoh.Archimedean.complexFibreMap C σ)
+          ⋯)
+@ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_isClosedEmbedding : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  Topology.IsClosedEmbedding (ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation C σ i)
+@ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_isCompact : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  IsCompact
+    {p |
+      ∀ (j : Fin (C.dimension + 1)),
+        ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+              (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)‖ ≤
+          1}
+@ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_image_isCompact : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  IsCompact
+    (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+        (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) ''
+      {p |
+        ∀ (j : Fin (C.dimension + 1)),
+          ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+                (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)‖ ≤
+            1})
+@ArithCoh.Archimedean.affineSectionAlgebra : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → Algebra ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  Algebra.adjoin ℂ (Set.range (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i)) = ⊤
+@ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  AlgebraicGeometry.IsAffineOpen (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i)
+@ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSchemePoint f U ≃ₜ ArithCoh.Archimedean.AffineSectionComplexPoint f U
+@ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (p : ArithCoh.Archimedean.AffineSchemePoint f U)
+  (s : ↑(X.presheaf.obj (Opposite.op U))),
+  (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint f hU p).toAlgHom s =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s
+@ArithCoh.Archimedean.complexRationalPointTopology : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → TopologicalSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    Continuous (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)
+'ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_eq_coordinateEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateEvaluation_isClosedEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_isCompact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_image_isCompact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSectionAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveCoordinateSection_adjoin_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCurveChart_isAffineOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

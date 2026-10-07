@@ -1,0 +1,94 @@
+ArithCoh.Projective.structureMap : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) → ArithCoh.Projective.space R N ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }
+ArithCoh.Projective.constants : (R : Type) → [inst : CommRing R] → (N : ℕ) → R →+* ↥(ArithCoh.Projective.grading R N 0)
+ArithCoh.Projective.constants_bijective : ∀ (R : Type) [inst : CommRing R] (N : ℕ),
+  Function.Bijective ⇑(ArithCoh.Projective.constants R N)
+ArithCoh.Projective.coordinateFraction : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        Fin (N + 1) → HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) (MvPolynomial.X i)
+ArithCoh.Projective.coordinateSection : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        Fin (N + 1) →
+          ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op (ArithCoh.Projective.standardOpen R N i)))
+ArithCoh.Projective.coordinateFraction_adjoin_top : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)),
+  Algebra.adjoin (↥(ArithCoh.Projective.grading R N 0)) (Set.range (ArithCoh.Projective.coordinateFraction R N i)) = ⊤
+ArithCoh.Projective.basicSectionRingEquiv : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (f : MvPolynomial (Fin (N + 1)) R) →
+        {d : ℕ} →
+          f ∈ ArithCoh.Projective.grading R N d →
+            0 < d →
+              ↑((ArithCoh.Projective.space R N).presheaf.obj
+                    (Opposite.op (AlgebraicGeometry.Proj.basicOpen (ArithCoh.Projective.grading R N) f))) ≃+*
+                HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) f
+ArithCoh.Projective.basicSectionRingEquiv_symm : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  (f : MvPolynomial (Fin (N + 1)) R) {d : ℕ} (hf : f ∈ ArithCoh.Projective.grading R N d) (hd : 0 < d)
+  (a : HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) f),
+  (ArithCoh.Projective.basicSectionRingEquiv R N f hf hd).symm a =
+    (CommRingCat.Hom.hom (AlgebraicGeometry.Proj.awayToSection (ArithCoh.Projective.grading R N) f)) a
+ArithCoh.Projective.standardChartScalar : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      (i : Fin (N + 1)) →
+        R →+* ↑((ArithCoh.Projective.space R N).presheaf.obj (Opposite.op (ArithCoh.Projective.standardOpen R N i)))
+ArithCoh.Projective.standardChartScalar_apply : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)) (r : R),
+  (ArithCoh.Projective.standardChartScalar R N i) r =
+    (ArithCoh.Geom.resO ⋯)
+      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (ArithCoh.Projective.structureMap R N)))
+        ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := R, commRing := inst }).inv) r))
+ArithCoh.Projective.basicOpen_ι_structureMap : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  {f : MvPolynomial (Fin (N + 1)) R} {m : ℕ},
+  f ∈ ArithCoh.Projective.grading R N m →
+    0 < m →
+      CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Proj.basicOpen (ArithCoh.Projective.grading R N) f).ι
+          (ArithCoh.Projective.structureMap R N) =
+        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Proj.basicOpenToSpec (ArithCoh.Projective.grading R N) f)
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom
+              ((algebraMap (↥(ArithCoh.Projective.grading R N 0))
+                    (HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) f)).comp
+                (ArithCoh.Projective.constants R N))))
+ArithCoh.Projective.standardChartScalar_eq_awayToSection : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1))
+  (r : R),
+  (ArithCoh.Projective.standardChartScalar R N i) r =
+    (CommRingCat.Hom.hom (AlgebraicGeometry.Proj.awayToSection (ArithCoh.Projective.grading R N) (MvPolynomial.X i)))
+      ((algebraMap (↥(ArithCoh.Projective.grading R N 0))
+          (HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) (MvPolynomial.X i)))
+        ((ArithCoh.Projective.constants R N) r))
+ArithCoh.Projective.basicSectionRingEquiv_standardChartScalar : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  (i : Fin (N + 1)) (r : R),
+  (ArithCoh.Projective.basicSectionRingEquiv R N (MvPolynomial.X i) ⋯ ⋯)
+      ((ArithCoh.Projective.standardChartScalar R N i) r) =
+    (algebraMap (↥(ArithCoh.Projective.grading R N 0))
+        (HomogeneousLocalization.Away (ArithCoh.Projective.grading R N) (MvPolynomial.X i)))
+      ((ArithCoh.Projective.constants R N) r)
+ArithCoh.Projective.basicSectionRingEquiv_coordinateSection : ∀ (R : Type) [inst : CommRing R] (N : ℕ)
+  (i j : Fin (N + 1)),
+  (ArithCoh.Projective.basicSectionRingEquiv R N (MvPolynomial.X i) ⋯ ⋯)
+      (ArithCoh.Projective.coordinateSection R N i j) =
+    ArithCoh.Projective.coordinateFraction R N i j
+ArithCoh.Projective.coordinateSection_adjoin_top : ∀ (R : Type) [inst : CommRing R] (N : ℕ) (i : Fin (N + 1)),
+  Algebra.adjoin R (Set.range (ArithCoh.Projective.coordinateSection R N i)) = ⊤
+'ArithCoh.Projective.structureMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.constants_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateFraction_adjoin_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.basicSectionRingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.basicSectionRingEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.standardChartScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.standardChartScalar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.basicOpen_ι_structureMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.standardChartScalar_eq_awayToSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.basicSectionRingEquiv_standardChartScalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Projective.basicSectionRingEquiv_coordinateSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Projective.coordinateSection_adjoin_top' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:35:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:42:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:51:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:54:95: error: unsolved goals
+X : Scheme
+f : X ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }
+U : X.Opens
+ι : Type u_1
+ρ : Type u_2
+inst✝³ : Fintype ι
+inst✝² : Fintype ρ
+inst✝¹ : DecidableEq ι
+inst✝ : DecidableEq ρ
+hU : IsAffineOpen U
+P : AffineSectionSubmersivePresentation f U ι ρ
+q0 : AffineSchemePoint f U
+h : sorry = 1
+q : AffineSchemePoint f U
+this : Algebra ℂ ↑Γ(X, U) := affineSectionAlgebra f U
+⊢ AffineSchemePoint.sectionEvaluation f q (presentationLineCoordinateSection P ⋯) -
+      AffineSchemePoint.sectionEvaluation f q0 (presentationLineCoordinateSection P ⋯) =
+    AffineSchemePoint.sectionEvaluation f q (affineSchemePresentationCoordinate f P h) -
+      AffineSchemePoint.sectionEvaluation f q0 (affineSchemePresentationCoordinate f P h)
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:66:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:75:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/AffineSchemePresentationChart.lean:82:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(X, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

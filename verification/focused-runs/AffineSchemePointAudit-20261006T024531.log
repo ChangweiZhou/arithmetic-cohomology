@@ -1,0 +1,182 @@
+@ArithCoh.Archimedean.affineSectionScalarMap : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → { carrier := ℂ, commRing := Complex.commRing } ⟶ X.presheaf.obj (Opposite.op U)
+@ArithCoh.Archimedean.affineSectionAlgebra : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → Algebra ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.AffineSectionComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → X.Opens → Type
+@ArithCoh.Archimedean.spec_affineSectionScalarMap : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens)
+  (hU : AlgebraicGeometry.IsAffineOpen U),
+  AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.affineSectionScalarMap f U) =
+    CategoryTheory.CategoryStruct.comp hU.fromSpec f
+@ArithCoh.Archimedean.AffineSchemePoint : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → X.Opens → Type
+@ArithCoh.Archimedean.affinePointSectionHom : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    AlgebraicGeometry.IsAffineOpen U →
+      (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U) →
+        (X.presheaf.obj (Opposite.op U) ⟶ { carrier := ℂ, commRing := Complex.commRing })
+@ArithCoh.Archimedean.spec_affinePointSectionHom : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U),
+  AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.affinePointSectionHom hU p) =
+    CategoryTheory.CategoryStruct.comp p hU.isoSpec.hom
+@ArithCoh.Archimedean.affinePointSectionHom_spec : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U)
+  (φ : X.presheaf.obj (Opposite.op U) ⟶ { carrier := ℂ, commRing := Complex.commRing }),
+  ArithCoh.Archimedean.affinePointSectionHom hU
+      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map φ) hU.isoSpec.inv) =
+    φ
+@ArithCoh.Archimedean.affinePointSectionHom_eq_appTop : ∀ {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U),
+  ArithCoh.Archimedean.affinePointSectionHom hU p =
+    CategoryTheory.CategoryStruct.comp U.topIso.inv
+      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.appTop p)
+        (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom)
+@ArithCoh.Archimedean.affinePoint_over_iff_sectionHom : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U),
+  CategoryTheory.CategoryStruct.comp p (CategoryTheory.CategoryStruct.comp U.ι f) =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) ↔
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.affineSectionScalarMap f U)
+        (ArithCoh.Archimedean.affinePointSectionHom hU p) =
+      CategoryTheory.CategoryStruct.id { carrier := ℂ, commRing := Complex.commRing }
+@ArithCoh.Archimedean.affinePoint_over_iff_commutes : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U),
+  CategoryTheory.CategoryStruct.comp p (CategoryTheory.CategoryStruct.comp U.ι f) =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) ↔
+    ∀ (c : ℂ),
+      (CommRingCat.Hom.hom (ArithCoh.Archimedean.affinePointSectionHom hU p))
+          ((algebraMap ℂ ↑(X.presheaf.obj (Opposite.op U))) c) =
+        (algebraMap ℂ ℂ) c
+@ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSchemePoint f U → ArithCoh.Archimedean.AffineSectionComplexPoint f U
+@ArithCoh.Archimedean.AffineSchemePoint.ofAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSectionComplexPoint f U → ArithCoh.Archimedean.AffineSchemePoint f U
+@ArithCoh.Archimedean.AffineSchemePoint.equivAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSchemePoint f U ≃ ArithCoh.Archimedean.AffineSectionComplexPoint f U
+@ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} → ArithCoh.Archimedean.AffineSchemePoint f U → ↑(X.presheaf.obj (Opposite.op U)) → ℂ
+@ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (p : ArithCoh.Archimedean.AffineSchemePoint f U)
+  (s : ↑(X.presheaf.obj (Opposite.op U))),
+  (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint f hU p).toAlgHom s =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s
+@ArithCoh.Archimedean.AffineSchemePoint.instTopologicalSpace : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} → TopologicalSpace (ArithCoh.Archimedean.AffineSchemePoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.continuous_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens} {T : Type u_1}
+  [inst : TopologicalSpace T] (g : T → ArithCoh.Archimedean.AffineSchemePoint f U),
+  Continuous g ↔
+    ∀ (s : ↑(X.presheaf.obj (Opposite.op U))),
+      Continuous fun t => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (g t) s
+@ArithCoh.Archimedean.AffineSchemePoint.continuous_sectionEvaluation : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  (s : ↑(X.presheaf.obj (Opposite.op U))),
+  Continuous fun p => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s
+@ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSchemePoint f U ≃ₜ ArithCoh.Archimedean.AffineSectionComplexPoint f U
+@ArithCoh.Archimedean.affineSectionScalarMap_finiteType : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  [AlgebraicGeometry.LocallyOfFiniteType f],
+  AlgebraicGeometry.IsAffineOpen U → (CommRingCat.Hom.hom (ArithCoh.Archimedean.affineSectionScalarMap f U)).FiniteType
+@ArithCoh.Archimedean.affineSectionScalarMap_finitePresentation : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  [AlgebraicGeometry.LocallyOfFiniteType f],
+  AlgebraicGeometry.IsAffineOpen U →
+    (CommRingCat.Hom.hom (ArithCoh.Archimedean.affineSectionScalarMap f U)).FinitePresentation
+@ArithCoh.Archimedean.affineSection_finitePresentation : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  [AlgebraicGeometry.LocallyOfFiniteType f],
+  AlgebraicGeometry.IsAffineOpen U → Algebra.FinitePresentation ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.affineSectionPresentationVars : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} → [AlgebraicGeometry.LocallyOfFiniteType f] → AlgebraicGeometry.IsAffineOpen U → ℕ
+@ArithCoh.Archimedean.affineSectionPresentationRels : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} → [AlgebraicGeometry.LocallyOfFiniteType f] → AlgebraicGeometry.IsAffineOpen U → ℕ
+@ArithCoh.Archimedean.affineSectionPresentation : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      [inst : AlgebraicGeometry.LocallyOfFiniteType f] →
+        (hU : AlgebraicGeometry.IsAffineOpen U) →
+          Algebra.Presentation ℂ (↑(X.presheaf.obj (Opposite.op U)))
+            (Fin (ArithCoh.Archimedean.affineSectionPresentationVars f hU))
+            (Fin (ArithCoh.Archimedean.affineSectionPresentationRels f hU))
+@ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      [inst : AlgebraicGeometry.LocallyOfFiniteType f] →
+        (hU : AlgebraicGeometry.IsAffineOpen U) →
+          ArithCoh.Archimedean.AffineSchemePoint f U ≃ₜ
+            ArithCoh.Archimedean.PresentationZeroLocus (ArithCoh.Archimedean.affineSectionPresentation f hU)
+@ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph_apply : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U : X.Opens}
+  [inst : AlgebraicGeometry.LocallyOfFiniteType f] (hU : AlgebraicGeometry.IsAffineOpen U)
+  (p : ArithCoh.Archimedean.AffineSchemePoint f U) (i : Fin (ArithCoh.Archimedean.affineSectionPresentationVars f hU)),
+  ↑((ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph f hU) p) i =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p
+      ((ArithCoh.Archimedean.affineSectionPresentation f hU).val i)
+'ArithCoh.Archimedean.affineSectionScalarMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSectionComplexPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.spec_affineSectionScalarMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affinePointSectionHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.spec_affinePointSectionHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affinePointSectionHom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affinePointSectionHom_eq_appTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affinePoint_over_iff_sectionHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affinePoint_over_iff_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.ofAffineComplexPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.equivAffineComplexPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.instTopologicalSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.continuous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.continuous_sectionEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSectionScalarMap_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionScalarMap_finitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSection_finitePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionPresentationVars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionPresentationRels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSectionPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

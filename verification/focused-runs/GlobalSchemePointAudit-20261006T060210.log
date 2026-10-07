@@ -1,0 +1,35 @@
+@ArithCoh.Archimedean.GlobalSchemePoint : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → Type
+@ArithCoh.Archimedean.GlobalSchemePoint.equivRawPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    ArithCoh.Archimedean.GlobalSchemePoint f ≃
+      { p //
+        CategoryTheory.CategoryStruct.comp p f =
+          CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) }
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → ArithCoh.Archimedean.AffineSchemePoint f U → ArithCoh.Archimedean.GlobalSchemePoint f
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_injective : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens),
+  Function.Injective (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U)
+@ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint_mapOfLE : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) {U V : X.Opens} (e : V ≤ U)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f V),
+  ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f e q) =
+    ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f V q
+@ArithCoh.Archimedean.AffineSchemePoint.mem_range_toGlobalPoint_iff : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens)
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f),
+  p ∈ Set.range (ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f U) ↔ ↑p.point default ∈ U
+@ArithCoh.Archimedean.GlobalSchemePoint.exists_affinePoint : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (p : ArithCoh.Archimedean.GlobalSchemePoint f),
+  ∃ U q, ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint f (↑U) q = p
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:15:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:16:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:17:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:18:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:19:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:20:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:21:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+RequestProject/Archimedean/GlobalSchemePointAudit.lean:22:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
