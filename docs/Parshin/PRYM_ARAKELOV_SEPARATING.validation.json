@@ -1,0 +1,124 @@
+{
+  "lean_version": "4.28.0",
+  "baseline_commit": "9548c2c497e8b10a0f0dddf5f2dbfeb7fa559fb7",
+  "proof_modules": 10,
+  "new_package_linter_warnings": 3,
+  "declarations": {
+    "def": 20,
+    "theorem": 106
+  },
+  "per_module": {
+    "BranchDivisibility": {
+      "def": 2,
+      "theorem": 14
+    },
+    "CollarIntegrals": {
+      "def": 2,
+      "theorem": 15
+    },
+    "GramBounds": {
+      "def": 6,
+      "theorem": 19
+    },
+    "GreenModel": {
+      "def": 5,
+      "theorem": 26
+    },
+    "LocalBudget": {
+      "def": 2,
+      "theorem": 13
+    },
+    "MetricBridge": {
+      "theorem": 4
+    },
+    "MetricConvention": {
+      "def": 3,
+      "theorem": 6
+    },
+    "PatchBounds": {
+      "theorem": 3
+    },
+    "PatchVanishing": {
+      "theorem": 5
+    },
+    "SourceExpansion": {
+      "theorem": 1
+    }
+  },
+  "builds": {
+    "full_repository": {
+      "passed": true,
+      "exit_code": 0,
+      "jobs": 9012,
+      "path": "docs/Parshin/PRYM_TORSION_BUDGET.build.log"
+    },
+    "integration": {
+      "passed": true,
+      "exit_code": 0,
+      "jobs": 3642,
+      "path": "docs/Parshin/PRYM_TORSION_BUDGET.integration-build.log"
+    }
+  },
+  "fresh_audit": {
+    "passed": true,
+    "exit_code": 0,
+    "command": "lake env lean RequestProject/Parshin/PrymArakelovSeparating/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymArakelovSeparating/Audit.setup.json"
+  },
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 126,
+    "observed_count": 126,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "audit_coverage": {
+    "passed": true,
+    "named_declarations": 126,
+    "requested": 126
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 12,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 986,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "independent_semantic_review": {
+    "passed": true,
+    "cutoff_adapter_review": "Actual coefficients, metric and smallness are restricted to the cutoff collar. No final determinant bound or budget sign is an input.",
+    "scope_wording": "Source normalized matrix limit requires positive real determinant, not a PosDef matrix."
+  },
+  "input_sha256": {
+    "/Users/pencilbard/Downloads/g3_separating_arakelov_metric_2026-10-07.md": "4035835a6042c14094ecddb68c568e4eee67569bc0ac27bdd7c6a82ae045b725"
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymArakelovSeparating.lean": "cd78844e976b0161f18830957f8f2b28d43709529d5dfcf1a2cb51101aadfceb",
+    "RequestProject/Parshin/PrymArakelovSeparating/Audit.lean": "9e536a186161ca2d95ff559c09ee9b2c6f980756e158e6dea55cdd149fdfd7eb",
+    "RequestProject/Parshin/PrymArakelovSeparating/BranchDivisibility.lean": "fa0aabfd4cc1e3dce374552f3fe0356d92c4816d77ec85be8abbf51249f22a24",
+    "RequestProject/Parshin/PrymArakelovSeparating/CollarIntegrals.lean": "4944045f2dbafc7d5b329499f299e04b1d09bd87cf9b14450f58014bbe727190",
+    "RequestProject/Parshin/PrymArakelovSeparating/GramBounds.lean": "a34403065f05911ab1850bba5edcaf7591488e160732be1cec9dbfd54f7bc19e",
+    "RequestProject/Parshin/PrymArakelovSeparating/GreenModel.lean": "5f635475888631c44c5e7b4a9cf99cfe8e6a9643f8eca5531ca3e9bcfa51ebd1",
+    "RequestProject/Parshin/PrymArakelovSeparating/LocalBudget.lean": "f7e88e307d4c733cad9047ed9792986c634aa3ab13875a89f8d7429e1554ea2a",
+    "RequestProject/Parshin/PrymArakelovSeparating/MetricBridge.lean": "aceee6c25d3d1e182437a01d76c366f70d289cd6eb9bb7296ed7066dde7f28f5",
+    "RequestProject/Parshin/PrymArakelovSeparating/MetricConvention.lean": "40a8adc3ffcc2e833613fb0d3fb5913e72160c7d0ad77facbe03e7cc102811f4",
+    "RequestProject/Parshin/PrymArakelovSeparating/PatchBounds.lean": "afe6fd60f8c0733e1fa33678b7c4ebb006fe19fb2a6a69d99d21763feb0dbf54",
+    "RequestProject/Parshin/PrymArakelovSeparating/PatchVanishing.lean": "3e1ba7e6718b3e18f163aba93c563bac9337be825676616fa20e179a4a821f9f",
+    "RequestProject/Parshin/PrymArakelovSeparating/SourceExpansion.lean": "fb12514412783ec0f54600e7eb8a696caec11c24f155c3ca0d23c6630403da0f",
+    "docs/Parshin/PRYM_ARAKELOV_SEPARATING.md": "edae5d51e00d2f3f516a21ae8b7d520d26fc2129e29a727db9e2079bd57bf4a1",
+    "docs/Parshin/PRYM_ARAKELOV_SEPARATING.axioms.log": "3ed96ec1aaa5ec34bb6a5ca8fcac4e4310ea5ef5622da3b45395b91275ac9385",
+    "docs/Parshin/PRYM_ARAKELOV_SEPARATING.axioms.json": "1033ca91d2d7d38ff9f690f5278b12c0cd7c7e7bbdf3b1867d892a1ab0d9a8e4",
+    "docs/Parshin/PRYM_ARAKELOV_SEPARATING.source.json": "de6b1b7bd3d0dbdd504b5981c83be9c708b71c1c5879d70a88fbe8c4b256af59",
+    "docs/Parshin/PRYM_TORSION_BUDGET.build.log": "92c867b82a89082cb36fae30a83a63af3729b196fb3c8cb2ac731d0a466156ad",
+    "docs/Parshin/PRYM_TORSION_BUDGET.integration-build.log": "ad9e50109265e28f5597aed8e147f0d8d3c1c9c701a78343bf51bdd2bfd917d3"
+  },
+  "scope": "Explicit graph/integral/patch/Gram producers and local metric consumers. Actual Green comparison, curve/cohomology/Prym realization and all-place arithmetic adapters are open."
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-07",
+  "lean_version": "4.28.0",
+  "baseline_commit": "9548c2c497e8b10a0f0dddf5f2dbfeb7fa559fb7",
+  "branch": "codex/parshin-ramification",
+  "proof_modules": 5,
+  "declarations": {
+    "theorem": 54,
+    "def": 12
+  },
+  "per_module": {
+    "Archimedean": {
+      "theorem": 10
+    },
+    "Bosonization": {
+      "def": 3,
+      "theorem": 14
+    },
+    "FullPacket": {
+      "def": 6,
+      "theorem": 11
+    },
+    "InsertionChain": {
+      "def": 3,
+      "theorem": 12
+    },
+    "OneSided": {
+      "theorem": 7
+    }
+  },
+  "full_repository_build": {
+    "command": "lake build",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 9012,
+    "new_package_warnings": 0,
+    "companion_linter_warnings": 3,
+    "log": "docs/Parshin/PRYM_TORSION_BUDGET.build.log"
+  },
+  "integration_build": {
+    "command": "lake build RequestProject.Parshin.PrymTorsionBudget RequestProject.Parshin.PrymTorsionBudget.Audit RequestProject.Parshin.PrymArakelovSeparating RequestProject.Parshin.PrymArakelovSeparating.Audit RequestProject.Parshin.PrymSeparating RequestProject.Parshin.PrymSeparating.Audit",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 3642,
+    "new_package_warnings": 0,
+    "companion_linter_warnings": 3,
+    "log": "docs/Parshin/PRYM_TORSION_BUDGET.integration-build.log"
+  },
+  "fresh_audit_command": "lake env lean RequestProject/Parshin/PrymTorsionBudget/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymTorsionBudget/Audit.setup.json",
+  "fresh_audit_exit_code": 0,
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 66,
+    "observed_count": 66,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "companion_axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 126,
+    "observed_count": 126,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "compatibility_axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 74,
+    "observed_count": 74,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 7,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 986,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymTorsionBudget/Archimedean.lean": "f2a9610655ee76419abdaef4ab42829b4d1a51b19096766c19ba754995528438",
+    "RequestProject/Parshin/PrymTorsionBudget/Bosonization.lean": "dbf2e0a4e769e39dfeb206063d0d928e362268171408e499c844d1cd0f23a2c1",
+    "RequestProject/Parshin/PrymTorsionBudget/FullPacket.lean": "9e3a15ed8669d6e53d2acb82d0d1ed18dc7fa6e94e1c4acaaf8f12a8e33eefbe",
+    "RequestProject/Parshin/PrymTorsionBudget/InsertionChain.lean": "722e07633b7831c65f066f1e7551c1becef2770f2f826be850f60e590df25c34",
+    "RequestProject/Parshin/PrymTorsionBudget/OneSided.lean": "7852e714aecd370d4d97924868f8a5269d8f3f9331f5aa611cc63cdc6208c8d2",
+    "RequestProject/Parshin/PrymTorsionBudget/Audit.lean": "6a4eb7249f94500f9ec0bc010009f9d6788e2e9c31497e6d6cd0f78b2bee294c",
+    "RequestProject/Parshin/PrymTorsionBudget.lean": "bbbba683919f7e7421b4fc8b000d5f8c2e8dfa53a48a18ca8739ecaf61ffb0d3",
+    "docs/Parshin/PRYM_TORSION_BUDGET.axioms.json": "9c9d6708919882973840bb06e02ecfae7de1ee49cbb6c74c75942bce7318a004",
+    "docs/Parshin/PRYM_TORSION_BUDGET.axioms.log": "fcaae2fc44d55e5ed0370ad66e09d5e73e9ad206ce3e9a0f564c933fb9331dcf",
+    "docs/Parshin/PRYM_TORSION_BUDGET.build.log": "92c867b82a89082cb36fae30a83a63af3729b196fb3c8cb2ac731d0a466156ad",
+    "docs/Parshin/PRYM_TORSION_BUDGET.compatibility-axioms.json": "6c5b49a82755d2e2ad6aa796407962b55c50f090676b6b73f62959e8edcc2d1c",
+    "docs/Parshin/PRYM_TORSION_BUDGET.compatibility-axioms.log": "87e9f961a3987216b23dedb3c40a76fe70e112d1046287ead1ed70d3b88c252d",
+    "docs/Parshin/PRYM_TORSION_BUDGET.integration-build.log": "ad9e50109265e28f5597aed8e147f0d8d3c1c9c701a78343bf51bdd2bfd917d3",
+    "docs/Parshin/PRYM_TORSION_BUDGET.md": "35520627ed6b147f8793b08dc1c5e958fadb20b664cf13aef2757a12de201bac",
+    "docs/Parshin/PRYM_TORSION_BUDGET.source.json": "de6b1b7bd3d0dbdd504b5981c83be9c708b71c1c5879d70a88fbe8c4b256af59"
+  },
+  "scope": "Exact finite-root RR and symmetric-quotient metric ledger, with independent RR errors, H1 torsion and source/target corrections; actual ordered-pair averaging; positive partition product/log and normalized period/mass conversion; finite archimedean aggregation; indexed four-point insertion telescope; correctly signed one-sided numerical consumers. Standard geometric and analytic identities remain explicit inputs.",
+  "remaining_bottlenecks": "The normalized geometric partition ratio lower estimate, global vertical/cohomological correction lower control, actual Hermitian determinant/RR realization, and independent global Hodge/kernel budget upper inequality remain unproved. No arithmetic BMY theorem is claimed.",
+  "publication_status": "Validated source snapshot; publication identity is supplied by the containing Git commit."
+}
