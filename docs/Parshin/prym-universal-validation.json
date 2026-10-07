@@ -1,0 +1,63 @@
+{
+  "checked_at_utc": "2026-10-07T00:35:46.816971+00:00",
+  "branch": "codex/parshin-ramification",
+  "base_commit": "a8ea3491f803087a824cf993e7de4a0345e658a6",
+  "lake_build": {
+    "passed": true,
+    "jobs": 8850,
+    "command": "lake build"
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 824,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 120,
+    "observed_count": 120,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "new_theorems": 84,
+  "new_nonabbreviated_definitions": 36,
+  "diff_check": {
+    "passed": true,
+    "tracked_git_diff_check": true,
+    "all_added_sources_whitespace_check": true
+  },
+  "attachment_copy": {
+    "byte_identical": true,
+    "sha256": "f162fba3a4ea370f345b3bd64bef99a134f6f30add6f3102ac90c34e702a8a1d"
+  },
+  "file_sha256": {
+    "RequestProject/Parshin/PrymUniversal/Audit.lean": "839eaabfd2a67b09d8d9bd9f9f389e5d74eb25a897aa8bf9dbdf6bf5f63d073b",
+    "RequestProject/Parshin/PrymUniversal/Bound.lean": "8e944e1a22cffaa4a9b0cc6f427bf4be3b929cbb6308ab1df4d364220853a2ad",
+    "RequestProject/Parshin/PrymUniversal/CRT.lean": "9c1b12f875d9acfa34723c4bbe214eabf3a70818a5c2aa36fa03f843f00a42b2",
+    "RequestProject/Parshin/PrymUniversal/Compression.lean": "f78e10646191ee5ed8168fd494fcdcedd14d2292d58400d1b135660f9158902a",
+    "RequestProject/Parshin/PrymUniversal/FourField.lean": "2028ad978daf6fefb6264c762c2bdb8cba19b3626e68b834cf283425d24522e7",
+    "RequestProject/Parshin/PrymUniversal/FourMatrix.lean": "f880f3bdb969b6c662ed1a49423898ccf99730f2ba4f5c09f9327cf4cca896c8",
+    "RequestProject/Parshin/PrymUniversal/FourPolynomial.lean": "9876a23201237fbc7ad237ec0eae42528e500b7347a599bc1c94032077334b41",
+    "RequestProject/Parshin/PrymUniversal/Frames.lean": "71ba16fe7e74057abc75054495494f661454ad79b661e120a510c38120f78497",
+    "RequestProject/Parshin/PrymUniversal/MatrixImage.lean": "80c56924e5afd1d0a144f4ca019d479163a2a67a567b80ef0473143d141d5e3c",
+    "RequestProject/Parshin/PrymUniversal/Minors.lean": "ac8226c4bb02f2e2e31398790e24fdb180b1f45ba7937cf4aab21322295f4565",
+    "RequestProject/Parshin/PrymUniversal/Polynomial.lean": "6fa63eb2c9939f9096646d6a4093d136292f27567227a35f6c4f505d3155d4a4",
+    "RequestProject/Parshin/PrymUniversal/Raw.lean": "6e0119bf7fee368950c183b5e32b3342f12e6ee8d84bc7a69068b2e50da28c9a",
+    "RequestProject/Parshin/PrymUniversal/Results.lean": "e53aa864d96a7972be3a91f802aeeaf9415f268095e967e28c60f2d8ed7ffd25",
+    "RequestProject/Parshin/PrymUniversal/Stabilization.lean": "65bcba317882833853d881b753fbed820247a9e56e4146e1ef5aec9200f5a060",
+    "RequestProject/Parshin/PrymUniversal/Triangles.lean": "0625d2a869af3a650dc540cf5e6600b4d26fd9a9465ad81587ec5438da03c7c6",
+    "RequestProject/Parshin/PrymUniversal.lean": "87ee07ae13067797d92dc2a221ba445fd62a9e2e3a1de60346da3ebcdefe5d98",
+    "RequestProject/Parshin.lean": "2a4a93ac2d6edb5973986a00facffcbf5baf90d585df8c9e30c9ae06e3ddb51c",
+    "docs/Parshin/PRYM_UNIVERSAL.md": "966c7f939a27b9e39713530e1e2bbba75bfddaf612cfb51c9d562461a5f69c84",
+    "docs/Parshin/README.md": "f90713d531fc863fd83c769abc5d5fc207daa31ec3c0cab569e07f3713ed3526",
+    "docs/Parshin/sources/prym-triple-cluster/prym_triple_cluster_iteration.tex": "f162fba3a4ea370f345b3bd64bef99a134f6f30add6f3102ac90c34e702a8a1d"
+  },
+  "scope": "General-genus hyperelliptic polynomial packets, all mixed even minors, raw bound including odd identity, CRT quotients, four-block local coverage with no triple collision, arbitrary-rank row-column law and weighted minimum. No scheme construction, full stable triple-cluster calculation, or global height bound.",
+  "triple_cluster_manuscript_scope": "Used for the generic integral frame law; explicit stable bases, 560-pair census, fixed R/(r) defect and one-Prym repair remain outside this formalization."
+}

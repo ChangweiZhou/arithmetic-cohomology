@@ -113,3 +113,8 @@ in [DETERMINANT_ENVELOPE.md](DETERMINANT_ENVELOPE.md), with public entry
 The full raw cokernel, sharp unit-separated raw bound, and simultaneous
 four-Prym packet theorem are documented in
 [PRYM_MIXED_PACKET.md](PRYM_MIXED_PACKET.md).
+
+The general-genus polynomial compression, raw discriminant bound,
+four-block collision coverage, and arbitrary-rank stable frame law are
+documented in [PRYM_UNIVERSAL.md](PRYM_UNIVERSAL.md), with public entry
+`RequestProject.Parshin.PrymUniversal`.

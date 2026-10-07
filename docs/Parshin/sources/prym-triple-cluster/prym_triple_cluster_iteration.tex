@@ -1,0 +1,617 @@
+% !TeX program = pdflatex
+% Standalone research note; compile twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A first separating-cluster test for genus-three Prym packets},pdfauthor={Arithmetic cohomology project},pdfsubject={Actual stable lattices, weighted determinant correction, and a fixed-packet defect}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A separating-cluster test for Prym packets}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+\newcommand{\OO}{\mathcal O}\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\length}{\operatorname{length}}
+\newcommand{\sat}{\operatorname{sat}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Jac}{\operatorname{Jac}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\st}{\mathrm{st}}\newcommand{\raw}{\mathrm{raw}}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{A first separating-cluster test\newline for genus-three Prym packets}\\[5pt]
+\large Stable row--column correction, an integral two-Prym detector,\\
+and a genuine defect of the previously fixed four-Prym packet}
+\author{Arithmetic cohomology project --- research calculation}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine an isolated three-point branch cluster, the first degeneration beyond
+ordinary disjoint pair collisions. With cluster coordinates $a_i=r^2b_i$, the
+stable genus-three source has an elliptic tail and one separating node of thickness
+$v(r)$. Its stable bicanonical frame is
+$(r^2,x,x^2,x^3,x^4,y)(\dd x)^2/y^2$. Fifteen of the 63 Prym Hodge frames
+also change. Consequently the stable multiplication matrix is obtained by a
+specified row--column transformation, not by saturating its image or simply
+subtracting a nonnegative raw-model penalty.
+
+A previously available pair has a unit determinant in these actual stable
+frames. By relabelling, the full packet is integrally surjective at every
+isolated triple cluster of this type. Among the 560 smooth good pairs,
+180 remain stable isomorphisms. However, the fixed four-Prym packet that handled
+all disjoint pair collisions has cokernel $R/(r)$ at a different placement of the
+triple cluster, although its raw matrix is surjective. One additional specified
+Prym repairs that case. These are local lattice results with named standard
+geometric inputs. No global height, metric, or BMY inequality is claimed.
+\end{abstract}
+
+\paragraph{Inspected checkpoint.}
+The published branch \nolinkurl{codex/parshin-ramification} was inspected at
+\nolinkurl{a8ea3491f803087a824cf993e7de4a0345e658a6},
+``Prove mixed Prym packet cokernel and simultaneous collision control.''
+The report records 8834 successful Lake build jobs and 81 matching fresh audit
+receipts \cite{Repo}. We read the report and scope, not a rerun of Lake, and made
+no repository changes. The established convention is retained: standard model,
+Prym, and integral-Hodge constructions are identified inputs; the new matrices,
+orders, cokernels, and selection conclusions are deductions.
+
+\section{The precise question, and a correction to the proposed definition}
+
+The preceding round computed the full raw image and its determinantal ideal,
+and treated the actual stable packet when no three branch labels have the same
+reduction. The next question is not another raw rank test: that rank is already
+six for a three-point residue cluster \cite{Repo}. It is whether the raw source
+and target lattices are the stable ones, and how their changes affect the actual
+multiplication map.
+
+A proposed definition in the subsequent discussion used
+\[
+ \length\bigl(\F^{\st}/\sat(\im M)\bigr).
+\]
+This cannot measure a generically full-rank finite defect.
+\begin{lemma}[Saturation would erase the quantity being studied]\label{lem:saturation}
+Let $R$ be a DVR with fraction field $K$, let $F$ be finite free, and let
+$L\subset F$ satisfy $L\otimes_RK=F\otimes_RK$. Then $\sat_F(L)=F$.
+\end{lemma}
+\begin{proof}
+Every $z\in F$ is a $K$-linear combination of finitely many elements of $L$.
+Clearing denominators gives $0\ne a\in R$ with $az\in L$, which is precisely
+membership in the saturation. For example, saturating $rR\subset R$ would discard
+the real quotient $R/(r)$.
+\end{proof}
+The comparison used here is instead
+\begin{equation}\label{eq:actualdefect}
+ u_{\st}(M)=\length_R\coker\left(
+  \bigoplus_S\Sym^2\E_S^{\st}\longrightarrow\F^{\st}\right),
+\end{equation}
+\emph{after proving that the generic map is integral on these actual lattices}.
+No image is saturated. Both the source lattice and the target lattice must be
+tracked. The word ``stable'' in this note refers to these geometric lattices,
+not to an operation making the answer zero by definition.
+
+\section{An isolated triple cluster and its separating node}\label{sec:model}
+
+Let $R$ be a complete DVR with fraction field $K$, residue field $k$, and
+$2\in R^\times$. Put $n=v_R(r)>0$, and consider
+\begin{equation}\label{eq:family}
+ C_K:\quad y^2=\prod_{i=1}^3(x-r^2b_i)\,G(x),
+ \qquad G(x)=\prod_{j=4}^8(x-c_j).
+\end{equation}
+Assume $b_i-b_j\in R^\times$ for $i\ne j$, $c_j\in R^\times$, and
+$c_j-c_l\in R^\times$ for $j\ne l$. Thus $\{1,2,3\}$ is the only proper
+nontrivial cluster: its three internal differences have valuation $2n$.
+A translation has placed its centre at zero. An arbitrary isolated triple of
+odd depth can be put in this form after a tame quadratic base extension; all
+orders below are normalized in the displayed $R$.
+
+After an unramified residue extension when necessary, the usual tame stable
+model has special fibre
+\begin{equation}\label{eq:components}
+ E:\quad w^2=\overline G(0)\prod_{i=1}^3(z-\overline b_i),
+ \qquad
+ D:\quad v^2=x\overline G(x),
+\end{equation}
+with $g(E)=1$, $g(D)=2$. The point at infinity of $E$ is attached to the
+Weierstrass point $x=0$ of $D$.
+
+\begin{proposition}[Source geometry]\label{prop:source}
+The stable source is of compact type, with one separating node. Its local
+smoothing equation is $UV=r$ up to a unit, and
+\[
+ \delta_0(C/R)=0,\qquad \delta_1(C/R)=n.
+\]
+\end{proposition}
+\begin{proof}
+On the inner chart substitute $x=r^2z$, $y=r^3w$ to obtain
+\[
+ w^2=\prod_{i=1}^3(z-b_i)G(r^2z).
+\]
+This gives the first smooth component in \eqref{eq:components}. On the outer
+chart the normalization coordinate $v=y/x$ gives the second. Both are smooth
+because the displayed branch points are distinct, including the attaching
+branch points. On the marked rational base the node has equation $xk=r^2$,
+where $k=1/z$. The double cover is ramified at this node: after an etale local
+unit adjustment $x=V^2$, $k=U^2$, and $UV=r$. The two positive-genus components
+are stable, and the sole edge is a bridge. Its thickness is $v_R(r)=n$.
+
+We use the standard tame double-cover normalization and contraction of unstable
+rational components. The model and length calculation agree with
+\cite[Theorems 1.8 and 1.10]{DDMM}: the odd child of relative depth $2n$ gives
+one chain of $n-1$ rational curves in the regular model, hence one stable node
+of thickness $n$. This standard input constructs the model; the explicit charts
+above identify the components and smoothing parameter used here.
+\end{proof}
+
+\begin{remark}
+The raw branch discriminant has valuation $12n$ (three internal differences,
+each squared), whereas the stable source contribution is $\delta_1=n$.
+The Jacobian of the source has good reduction, since the source is of compact
+type. Neither statement makes its curve smooth over $R$.
+\end{remark}
+
+\section{The actual bicanonical lattice}\label{sec:target}
+
+Write $\phi=\dd x/y$ and $\Omega=\phi^2$. The generic raw basis is
+\[
+ f_{\raw}=(1,x,x^2,x^3,x^4,y)\Omega.
+\]
+\begin{proposition}[Stable target frame]\label{prop:target}
+In the common generic bicanonical space the stable lattice has basis
+\begin{equation}\label{eq:target}
+ \boxed{f_{\st}=(r^2,x,x^2,x^3,x^4,y)\Omega.}
+\end{equation}
+Thus $T_F=\diag(r^2,1,1,1,1,1)$ is the raw-to-stable target frame matrix,
+and $\length(\F^{\raw}/\F^{\st})=2n$.
+The analogous canonical basis is $(r\phi,x\phi,x^2\phi)$.
+\end{proposition}
+\begin{proof}
+Near the stable node set
+\[
+ x=V^2,\quad r=UV,\quad y=V^3H,
+ \qquad H^2=G(V^2)\prod_{i=1}^3(1-b_iU^2),
+\]
+where $H$ is a unit after an etale localization. Let
+$\theta=\dd V/V=-\dd U/U$ be a relative dualizing frame. The six coefficients
+of \eqref{eq:target} in $\theta^2$ are
+\begin{equation}\label{eq:nodecoeff}
+ \frac{4U^2}{H^2},\quad\frac4{H^2},\quad
+ \frac{4V^2}{H^2},\quad\frac{4V^4}{H^2},\quad
+ \frac{4V^6}{H^2},\quad\frac{4V}{H}.
+\end{equation}
+They are regular on the nodal total space. Away from this chart regularity
+follows directly on the inner and outer double-cover charts and at infinity.
+
+On $E$, the first section limits to $(\dd z)^2/w^2$, a nonzero regular
+bicanonical differential. The second has a double pole at the attaching point
+on each component, with matching leading coefficient. On $D$, the next three
+sections give
+\[
+ \frac{(\dd x)^2}{v^2},\quad
+ \frac{x(\dd x)^2}{v^2},\quad
+ \frac{x^2(\dd x)^2}{v^2},
+\]
+a basis of $H^0(D,\omega_D^2)$. The last section limits on $D$ to
+$(\dd x)^2/(xv)$, with a nonzero simple-pole coefficient at the attaching point,
+and is zero on $E$. These six restrictions are independent: first separate the
+matched double-pole coefficient, then the simple-pole coefficient on $D$,
+then the one regular $E$ section and three regular $D$ sections.
+
+The normalization description of the dualizing square gives dimensions
+$h^0(E,\omega_E^2(2p))=2$ and $h^0(D,\omega_D^2(2q))=5$, with one matching
+condition, so the special bicanonical space has dimension six. Relative
+cohomology and base change and Nakayama now prove that the displayed sections
+are a basis of the stable lattice. The same argument for the three canonical
+forms gives coefficients $2U/H$, $2V/H$, $2V^3/H$ at the node and independent
+component restrictions. We use the standard dualizing-sheaf and base-change
+facts; the explicit sections and independence are the new identification.
+\end{proof}
+
+\section{The Prym source lattices also change}\label{sec:sourceframes}
+
+For an even subset $S$ of the eight labels put $f_S=\prod_{i\in S}(x-a_i)$,
+with $a_i=r^2b_i$ for $i\le3$ and $a_j=c_j$ otherwise. The unramified generic
+double cover is
+\[
+ z_S^2=f_S,\quad z_{S^c}^2=f_{S^c},\quad y=z_Sz_{S^c}.
+\]
+The Prym has the classical hyperelliptic factor-Jacobian description
+\cite[Section 4]{LNR}. For $|S|=2$ its raw Hodge basis is
+$(\dd x/z_{S^c},x\dd x/z_{S^c})$. For $|S|=4$ we order its basis as
+$(\dd x/z_{S^c},\dd x/z_S)$, and its square columns as
+$(f_S\Omega,f_{S^c}\Omega,y\Omega)$.
+
+\begin{lemma}[Factor-curve Hodge lattices]\label{lem:factor}
+For a factor double cover of degree four or six, the displayed usual differential
+basis remains stable if it contains zero, one, or two of the three cluster
+roots. If it contains all three, its stable basis is
+\[
+ \left(r\frac{\dd x}{z}\right)\quad\text{in degree four},
+ \qquad
+ \left(r\frac{\dd x}{z},\frac{x\dd x}{z}\right)\quad\text{in degree six}.
+\]
+\end{lemma}
+\begin{proof}
+With at most one cluster root the factor has smooth reduction. With two it has
+one ordinary node; the usual dualizing basis remains regular and independent,
+including its differential with nonzero opposite node residues. With three,
+the inner substitution scales $z$ by $r^3$, so $\dd x/z$ has factor $r^{-1}$.
+The factor $r$ removes it. The node calculation is the same $U,V$ calculation
+as above. In degree six the restrictions of the two displayed forms lie on
+its two elliptic components and are independent. In degree four the other
+component is rational and is contracted; the displayed form is a nonzero
+regular differential on the remaining elliptic component. Dualizing
+cohomology is unchanged by the intervening rational contractions. These
+calculations, followed by base change and Nakayama, identify the lattices.
+\end{proof}
+
+The factor pullback/norm identifications have power-of-two quasi-inverses. Since
+$2$ is invertible, they identify these integral factor lattices with the stable
+Prym Hodge lattice, not just their generic vector spaces. The functorial
+integral-Hodge and semistable Picard/Neron comparisons are the same standard
+inputs as before; see \cite[Theorem 5.11]{Cais} and \cite{CaisNeron}.
+We do not infer an integral comparison merely from a generic isogeny.
+
+Let $k_S=|S\cap\{1,2,3\}|$. The resulting diagonal exponents $w_{S,j}$ of the
+three symmetric-square columns are
+\begin{equation}\label{eq:weights}
+\begin{array}{c|c|c}
+ |S|& k_S& (w_{S,1},w_{S,2},w_{S,3})\\\hline
+ 2&0&(2,1,0)\\
+ 2&1\text{ or }2&(0,0,0)\\
+ 4&0&(2,0,1)\\
+ 4&3&(0,2,1)\\
+ 4&1\text{ or }2&(0,0,0)
+\end{array}
+\end{equation}
+There are ten changed two-point blocks and five changed four-partition blocks.
+Thus fifteen Prym Hodge determinants gain a factor $r$; their symmetric-square
+determinants gain $r^3$.
+
+\begin{remark}[A separating source can have toric Pryms]\label{rem:toric}
+The 15 two-point blocks meeting the cluster in one label, and the 30 four-partition
+blocks splitting it $1+2$, have toric rank one. The other 18 Pryms have toric
+rank zero. In the rank-one cases a factor curve has two colliding branch points,
+so its node has thickness $4n$, whereas the source has only a separating node
+of thickness $n$.
+
+This is compatible with the standard three boundary types for two-torsion
+restrictions on a compact-type curve \cite[Section 6]{Farkas}. When the
+two-torsion restrictions on both source components are nontrivial, the two
+connected covering components meet at two nodes; their graph has a cycle
+even though the source graph is a tree. No inequality controlling all these
+Prym toric contributions by $\delta_0(C)$ alone can hold. This does not refute
+control involving $\delta_1$ or a global height statement. We make no identification
+of arbitrary Prym monodromy lengths with unpolarized covering-graph lengths.
+\end{remark}
+
+\section{The actual row--column correction law}\label{sec:law}
+
+Let $M_{\raw}$ denote the full $6\times189$ raw coefficient matrix, in the same
+column convention as the preceding round. Let $T_E$ be block diagonal with
+entries $r^{w_{S,j}}$ from \eqref{eq:weights}.
+\begin{theorem}[Stable matrix and weighted-minor formula]\label{thm:law}
+The generic multiplication map is integral on the stable lattices, and in the
+specified stable frames its matrix is
+\begin{equation}\label{eq:matrixlaw}
+ \boxed{M_{\st}=T_F^{-1}M_{\raw}T_E.}
+\end{equation}
+All entries of $M_{\st}$ lie in $R$. For any six-column selection $B$,
+\begin{equation}\label{eq:minorlaw}
+ v_R(\det M_{\st,B})
+ =v_R(\det M_{\raw,B})+n\sum_{j\in B}w_j-2n.
+\end{equation}
+Zero determinants have value $+\infty$. Consequently the full determinantal
+order is the \emph{weighted} minimum
+\begin{equation}\label{eq:minlaw}
+ \boxed{u_{\st}=\min_B\left(v_R(\det M_{\raw,B})+n\sum_{j\in B}w_j\right)-2n.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The generic product identities are the existing coefficient identities. Lemma
+\ref{lem:factor} changes each source frame, and Proposition~\ref{prop:target}
+changes the target frame, giving \eqref{eq:matrixlaw}. To check integrality
+without presupposing an extension, only the first row needs attention. A
+quadratic containing a cluster root has constant coefficient divisible by $r^2$.
+If neither root is in the cluster, its square column has factor $r^2$, while
+its other columns have zero constant coefficient. A quartic containing at
+least one cluster root has constant coefficient divisible by $r^2$; a quartic
+containing none is multiplied by $r^2$. The $y$ column has zero first coordinate.
+Thus division of the first row by $r^2$ leaves every entry integral.
+
+The submatrix determinant in \eqref{eq:minorlaw} picks up the product of the
+selected column scalars and the reciprocal target determinant $r^{-2}$.
+For a generically surjective matrix over a DVR, the full maximal-minor ideal
+has order equal to the minimum over \emph{all} selections; this is the
+previously checked determinantal theorem \cite{Repo,StacksFit}.
+No restriction to two complete blocks is made in \eqref{eq:minlaw}.
+\end{proof}
+This law can increase or decrease an individual determinant order. The
+source-column term cannot be suppressed in favour of a single nonnegative
+``presentation penalty'' to subtract from the raw answer.
+
+\subsection{The complete order census for the 560 selected smooth pairs}
+For a good mixed pair $(I,J)$ let $e_{I,J}$ be the number of its seven
+balanced-bistar edges lying entirely inside the three-label cluster, and put
+\[
+ \varepsilon_I=\mathbf1_{I\cap\{1,2,3\}=\varnothing},\qquad
+ \varepsilon_J=\mathbf1_{k_J\in\{0,3\}}.
+\]
+The previous exact seven-factor determinant and \eqref{eq:minorlaw} give
+\begin{equation}\label{eq:grade}
+ \frac1n v_R(\det M^{\st}_{I,J})
+ =2e_{I,J}+3\varepsilon_I+3\varepsilon_J-2.
+\end{equation}
+In particular the stable values and their counts are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Raw order/$n$ & Changed Hodge blocks & Stable order/$n$ & Number\\\midrule
+2&0&0&180\\
+0&1&1&240\\
+4&0&2&120\\
+0&2&4&20\\\bottomrule
+\end{tabular}
+\end{center}
+Here is a direct count. If both anchors lie in the cluster there are $3\cdot20=60$
+pairs of stable order $2n$. If exactly one anchor lies there, there are fifteen
+anchor pairs. According as zero, one, or two of the remaining cluster labels
+join that anchor in its four-part, the numbers of partitions are $4,12,4$ and
+the stable orders are $2n,0,n$. If neither anchor lies there, there are ten
+anchor pairs: two partitions put the whole cluster in one part and give order
+$4n$, while the other eighteen give $n$. This proves all counts, with no
+valuation sampling. It does not say these 560 minors exhaust the full packet.
+
+\section{A stable isomorphism, and examples in both directions}\label{sec:pairs}
+
+For the cluster $\{1,2,3\}$, retain the previous repair pair
+\[
+ I_2=\{3,6\},\qquad J_2=\{2,3,4,5\}.
+\]
+Neither source Hodge frame changes. Its raw determinant contains exactly one
+cluster difference. Its stable determinant is, up to the fixed sign convention,
+\begin{equation}\label{eq:unitdet}
+\begin{split}
+ D^{\st}_{I_2,J_2}={}&(c_6-r^2b_3)(c_6-r^2b_2)(c_6-c_4)(c_6-c_5)\\
+ &\hspace{7mm}\cdot(b_3-b_1)(r^2b_3-c_7)(r^2b_3-c_8).
+\end{split}
+\end{equation}
+All seven factors are units.
+\begin{theorem}[Integral detection at an isolated triple cluster]\label{thm:unit}
+The stable joint multiplication map for $(I_2,J_2)$ is an isomorphism.
+Consequently the full Prym packet is integrally surjective in this regime.
+By relabelling, an appropriate pair gives the same conclusion at every
+isolated triple cluster satisfying Section~\ref{sec:model}.
+\end{theorem}
+\begin{proof}
+The determinant formula is the previously proved branch determinant divided
+by the target factor $r^2$, replacing $a_3-a_1$ by $b_3-b_1$.
+The factorization proves unit determinant in the actual stable bases.
+The full packet contains these columns.
+\end{proof}
+
+The same calculation produces two useful checks that the correction is not
+one-directional:
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.37\textwidth}rrY@{}}\toprule
+Pair & Raw order & Stable order & Stable cokernel\\\midrule
+$\{1,2\},\{1,3,4,5\}$ & $4n$ & $2n$ & $R/(r^2)$\\
+$\{3,6\},\{2,3,4,5\}$ & $2n$ & $0$ & $0$\\
+$\{4,5\},\{1,2,4,6\}$ & $0$ & $n$ & $R/(r)$\\\bottomrule
+\end{tabularx}
+\end{center}
+The first and third cokernel assertions follow without assuming a Smith form.
+For the first pair, the five columns $q_{12},xq_{12},x^2q_{12},f_{\{2,6,7,8\}},y$
+in rows $x,x^2,x^3,x^4,y$ have determinant congruent, up to sign, to
+$c_6c_7c_8$ modulo $r$. For the third pair, a five-minor in rows
+$1,x,x^2,x^3,y$ is congruent, up to sign, to
+$c_4^3c_5^2c_7c_8(c_5-c_6)$. These are units. Unit-pivot elimination reduces the
+map to five identity pivots and one scalar. The determinant orders in the table
+then give the asserted cyclic quotients.
+
+For the full packet, $u_{\raw}=0$ by the preceding raw rank theorem, and
+$u_{\st}=0$ by Theorem~\ref{thm:unit}. This equality in this example is a
+conclusion of the actual frame calculation, not a general invariance assertion.
+
+\section{The previously fixed four-Prym packet has a real new defect}\label{sec:four}
+
+There is an important limitation to Theorem~\ref{thm:unit}: relabelling the
+successful pair is allowed. The four fixed labels from the preceding round are
+\begin{equation}\label{eq:four}
+ I_1=\{1,2\},\quad J_1=\{1,3,4,5\},\qquad
+ I_2=\{3,6\},\quad J_2=\{2,3,4,5\}.
+\end{equation}
+Place the isolated triple at $\{3,4,5\}$ instead:
+\[
+ a_i=r^2b_i\quad(i=3,4,5),
+\]
+with all the other labels units and mutually separated, and the three normalized
+$b_i$ mutually separated. Use the same stable target frame as before.
+
+\begin{theorem}[Exact fixed-packet failure and one-Prym repair]\label{thm:four}
+In this regime the four-Prym packet \eqref{eq:four} has
+\begin{equation}\label{eq:fourcoker}
+ \boxed{\coker M_{\mathrm{four}}^{\st}\simeq R/(r),
+ \qquad I_6(M_{\mathrm{four}}^{\st})=(r).}
+\end{equation}
+Its raw packet is surjective. Adding the single class
+\[
+ J_3=\{1,3,6,7\}
+\]
+makes the stable packet surjective at this cluster.
+\end{theorem}
+\begin{proof}
+Both $J_1$ and $J_2$ contain the entire triple. In each four-partition block
+the mixed-product column is therefore $r\,y\Omega$, by
+\eqref{eq:weights}. The two-point blocks have no $y$ column. The odd-coordinate
+image of the entire fixed packet is exactly $rR\,y\Omega$.
+
+The even-coordinate image is all of $R^5$. To see this, put
+$u=a_1$, $v=a_2$, $w=a_6$, all units with pairwise unit differences.
+Choose the five columns
+\[
+ r^2q_{12}\Omega,\quad x^2q_{12}\Omega,\quad
+ q_{36}\Omega,\quad xq_{36}\Omega,\quad x^2q_{36}\Omega.
+\]
+They belong to the stable two-point blocks of $I_1,I_2$.
+Their determinant in the five even stable rows is congruent modulo $r$,
+up to sign, to
+\[
+ uvw(u-w)(v-w)\in R^\times.
+\]
+After the constant and $x$ pivots are separated, the remaining matrix in rows
+$x^2,x^3,x^4$ is
+\[
+ \begin{pmatrix}-w&0&uv\\1&-w&-(u+v)\\0&1&1\end{pmatrix},
+ \qquad \det=(w-u)(w-v).
+\]
+This also proves the displayed five-minor formula directly.
+Thus the whole image is
+$R^5\oplus rR\,y\Omega$, proving \eqref{eq:fourcoker}.
+
+For the raw matrix, $q_{12}$ and $q_{36}$ have disjoint root sets modulo the
+maximal ideal. Their quadratic-multiple spaces span all five even directions,
+and the raw four-partition mixed column is $y\Omega$. Hence it is surjective.
+
+Finally $J_3$ splits the triple as one label and two labels. Neither factor
+Hodge frame is rescaled, and its mixed column is exactly $y\Omega$.
+It repairs the sole missing coordinate; the five even pivots remain available.
+\end{proof}
+
+\begin{remark}
+This does not contradict the earlier four-Prym theorem: that theorem explicitly
+excluded triple residue clusters. It disproves the stronger expectation that
+the same fixed four would automatically remain surjective after stable
+normalization. Here the full packet still has zero stable cokernel, and one
+specified extra block repairs the restricted packet. No minimal fixed packet
+for all boundary strata is asserted.
+\end{remark}
+
+\section{What the calculation says about the proposed envelope}
+
+The useful new object is not obtained by saturating the image. In this
+calculation it is the same generic multiplication map with two independently
+specified geometric lattice systems:
+\[
+ (\E_S^{\raw},\F^{\raw})\qquad\text{and}\qquad
+ (\E_S^{\st},\F^{\st}).
+\]
+The actual comparison is \eqref{eq:matrixlaw}. Its finite optimization is
+\eqref{eq:minlaw}, which adds \emph{column-dependent Hodge costs} before taking
+the complete minor minimum, and then subtracts the target determinant cost.
+This is more information than a raw branch-distance design.
+
+Three conclusions are established in the isolated-triple regime.
+First, the stable full packet remains surjective. Second, raw unit minors can
+lose integrality after the source is put in stable frames, while other raw
+nonunits become stable units. Third, an auxiliary cover can acquire a cycle
+over a separating source node. These are explicit local statements. They
+neither provide a graph-only formula for arbitrary component Hodge metrics nor
+identify the envelope with Zhang's admissible pairing.
+
+\begin{scope}[Remaining restrictions]
+The source is hyperelliptic with exactly one isolated three-point cluster,
+all normalized cluster separations and all other branch differences units,
+and $2$ invertible. The calculation includes arbitrary positive $n$ and
+arbitrary smooth residual branch configurations satisfying these conditions.
+It does not cover nested clusters, multiple independent clusters, arbitrary
+nonhyperelliptic stable curves, characteristic two, or an archimedean norm
+comparison. It yields no all-prime global height or BMY inequality.
+The standard geometry is used to realize the explicitly computed lattices;
+no new end-to-end scheme or Arakelov formalization is claimed.
+\end{scope}
+
+\section{Formalization targets and verification}
+
+A narrow Lean handoff can proceed in the following order.
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}Y@{}}\toprule
+Target & Deduction and explicit realization boundary\\\midrule
+Saturation correction & Prove that a full-rank submodule has full saturation;
+retain the actual image and its cokernel instead.\\
+Stable target & Verify \eqref{eq:nodecoeff}, the frame matrix $T_F$, and its
+determinant. The stable model, relative dualizing realization, and component
+restriction/base-change interpretation are standard inputs.\\
+Prym frames & Prove the five cases in \eqref{eq:weights} from the two possible
+rank-two frame changes. Factor-curve models and their Prym/Neron identification
+remain explicit geometric inputs.\\
+Integral comparison & Construct $M_{\st}$ with polynomial entries and prove
+$T_FM_{\st}=M_{\raw}T_E$. Do not assume integrality or a final index.\\
+Determinants & Reuse the proved seven-factor determinant, derive
+\eqref{eq:minorlaw}, \eqref{eq:unitdet}, and the 560-pair census.\\
+Actual cokernels & Use explicit unit pivots for the two cyclic pair quotients,
+and prove the fixed four-packet image $R^5\oplus rR$ directly.\\
+Repair & The extra split block supplies $y$; derive surjectivity. No final
+surjectivity field is needed in a realization record.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The included script \nolinkurl{verify_prym_triple_cluster.py} passed
+\textbf{36 exact check groups}. It constructs the full 189-column raw and
+stable polynomial matrices and checks the row--column identity and polynomial
+integrality, the local dualizing coefficients, determinant corrections,
+unit five-minors, and the fixed-packet odd-coordinate defect and repair.
+Supplementary tests comprise 31360 pair/cluster grading checks (all 560 pairs
+in all 56 triple placements), 54 exact DVR pair Smith-form tests, 36 fixed
+packet failure/repair tests, and 18 raw fixed-packet tests. The DVR tests use
+primes 7, 11 and 13 and depths 1, 2 and 3 with two branch configurations.
+They supplement the universal unit-factor and counting proofs.
+
+These tests do not construct stable schemes, certify the geometric Hodge
+bases, compute Faltings heights, or run Lean. The present result is a paper
+argument with the named standard inputs; it has not been independently
+reviewed. The natural next mixed test is one isolated triple together with a
+disjoint pair collision, with their depths kept independent.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{Repo}
+Arithmetic cohomology repository, \emph{Mixed-column Prym packets},
+\nolinkurl{docs/Parshin/PRYM_MIXED_PACKET.md} and
+\nolinkurl{docs/Parshin/prym-mixed-validation.json}, commit
+\nolinkurl{a8ea3491f803087a824cf993e7de4a0345e658a6}.
+The preceding PrymPair, PrymBoundary, PrymDesign and Envelope interfaces are retained.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\bibitem{DDMM}
+T. Dokchitser, V. Dokchitser, C. Maistret, A. Morgan,
+\emph{Arithmetic of hyperelliptic curves over local fields},
+Mathematische Annalen \textbf{385} (2023), 1213--1322.
+Theorem numbering cited from arXiv:1808.02936v2, Theorems 1.8 and 1.10.
+\url{https://arxiv.org/abs/1808.02936}.
+\bibitem{LNR}
+M. Lahoz, J. C. Naranjo, A. Rojas,
+\emph{Geometry of Prym semicanonical pencils and an application to cubic threefolds},
+Mathematische Nachrichten \textbf{296} (2023), 2918--2941; Section 4 and the
+recalled Mumford description of hyperelliptic Pryms.
+\url{https://arxiv.org/abs/2106.08683}.
+\bibitem{Cais}
+B. Cais, \emph{Canonical integral structures on the de Rham cohomology of curves},
+Annales de l'Institut Fourier \textbf{59} (2009), 2255--2300; Theorem 5.11.
+\url{https://arxiv.org/abs/0806.2688}.
+\bibitem{CaisNeron}
+B. Cais, \emph{Canonical extensions of Neron models of Jacobians},
+preprint arXiv:0909.1849. Used for the standard Jacobian/integral-Hodge
+interpretation, not for the new matrix calculations.
+\url{https://arxiv.org/abs/0909.1849}.
+\bibitem{Farkas}
+G. Farkas, \emph{Prym varieties and their moduli},
+Contributions to Algebraic Geometry: Impanga Lecture Notes (2012), 215--255;
+Section 6, compact-type two-torsion boundary types.
+\url{https://arxiv.org/abs/1104.2886}.
+\bibitem{StacksFit}
+The Stacks Project, Section 15.8, \emph{Fitting ideals}, Tag 07Z6.
+\url{https://stacks.math.columbia.edu/tag/07Z6}.
+\end{thebibliography}
+\end{document}
