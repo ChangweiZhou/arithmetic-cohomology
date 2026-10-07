@@ -1,0 +1,1367 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["8e5bf2f4d10fc27e.olean"],
+  "i": "a7047dc890cecb58.ilean",
+  "c": "f530ef4108f600d0.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/Cli/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/batteries/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/Qq/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/aesop/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/importGraph/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/plausible/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/packages/mathlib/.lake/build/lib/lean:/Users/pencilbard/Documents/arithmetic-cohomology/.lake/build/lib/lean /Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean /Users/pencilbard/Documents/arithmetic-cohomology/RequestProject/Parshin/PrymDoubleConic/Audit.lean -o /Users/pencilbard/Documents/arithmetic-cohomology/.lake/build/lib/lean/RequestProject/Parshin/PrymDoubleConic/Audit.olean -i /Users/pencilbard/Documents/arithmetic-cohomology/.lake/build/lib/lean/RequestProject/Parshin/PrymDoubleConic/Audit.ilean -c /Users/pencilbard/Documents/arithmetic-cohomology/.lake/build/ir/RequestProject/Parshin/PrymDoubleConic/Audit.c --setup /Users/pencilbard/Documents/arithmetic-cohomology/.lake/build/ir/RequestProject/Parshin/PrymDoubleConic/Audit.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:8:0: 'ArithCoh.Parshin.PrymDoubleConic.produced_fixed_model_packet_closure' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:9:0: 'ArithCoh.Parshin.PrymDoubleConic.ComparisonPair' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:10:0: 'ArithCoh.Parshin.PrymDoubleConic.horizontalValue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:11:0: 'ArithCoh.Parshin.PrymDoubleConic.horizontalDegree' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:12:0: 'ArithCoh.Parshin.PrymDoubleConic.horizontalDegree_boundary_eq_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:13:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:14:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.errorConstant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:15:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.errorConstant_nonnegative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:16:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:17:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization.mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:18:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization.mass_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:19:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization.petri_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:20:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization.hodge_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:21:0: 'ArithCoh.Parshin.PrymDoubleConic.FixedComparisonModel.Specialization.separating_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:22:0: 'ArithCoh.Parshin.PrymDoubleConic.lower_degree_product_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:23:0: 'ArithCoh.Parshin.PrymDoubleConic.enumeratedWeightedMonomialMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:24:0: 'ArithCoh.Parshin.PrymDoubleConic.enumeratedWeightedMonomialMap_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:25:0: 'ArithCoh.Parshin.PrymDoubleConic.enumeratedWeightedMonomialEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:26:0: 'ArithCoh.Parshin.PrymDoubleConic.linearExponents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:27:0: 'ArithCoh.Parshin.PrymDoubleConic.linearExponents_weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:28:0: 'ArithCoh.Parshin.PrymDoubleConic.linearExponents_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:29:0: 'ArithCoh.Parshin.PrymDoubleConic.linearExponents_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:30:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteLinearPolynomialEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:31:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearRelations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:32:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearRelations_eq_bot' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:33:0: 'ArithCoh.Parshin.PrymDoubleConic.WeightedLinearPiece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:34:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearPieceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:35:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:36:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearRingMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:37:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearRingMap_kernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:38:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:39:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:40:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityWeights' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:41:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityConic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:42:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:43:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityEquation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:44:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuartic_rename' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:45:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityConic_rename' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:46:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityPencilIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:47:0: 'ArithCoh.Parshin.PrymDoubleConic.InfinityPencilRing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:48:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityEquation_homogeneous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:49:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticExponents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:50:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticExponents_weight' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:51:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticExponents_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:52:0: 'ArithCoh.Parshin.PrymDoubleConic.infinity_weight_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:53:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticExponents_exhaust' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:54:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticPolynomialEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:55:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticRelations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:56:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticRelations_eq_bot' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:57:0: 'ArithCoh.Parshin.PrymDoubleConic.InfinityQuadraticPiece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:58:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticPieceEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:59:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:60:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticRingMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:61:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticRingMap_kernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:62:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticCoordinateRingMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:63:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticCoordinateRingMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:64:0: 'ArithCoh.Parshin.PrymDoubleConic.discriminant_error_from_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:65:0: 'ArithCoh.Parshin.PrymDoubleConic.noether_fixed_family_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:66:0: 'ArithCoh.Parshin.PrymDoubleConic.noether_slope_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:67:0: 'ArithCoh.Parshin.PrymDoubleConic.horikawa_slope_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:68:0: 'ArithCoh.Parshin.PrymDoubleConic.corrected_packet_tail_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:69:0: 'ArithCoh.Parshin.PrymDoubleConic.normalized_corrected_degree_tail_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:70:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_family_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:71:0: 'ArithCoh.Parshin.PrymDoubleConic.shifted_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:72:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_family_shifted_ratio_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:73:0: 'ArithCoh.Parshin.PrymDoubleConic.corrected_packet_upper_from_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:74:0: 'ArithCoh.Parshin.PrymDoubleConic.InfinityTail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:75:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityParameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:76:0: 'ArithCoh.Parshin.PrymDoubleConic.compact_log_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:77:0: 'ArithCoh.Parshin.PrymDoubleConic.compact_delta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:78:0: 'ArithCoh.Parshin.PrymDoubleConic.realizedHodgeHeight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:79:0: 'ArithCoh.Parshin.PrymDoubleConic.realizedHodgeHeight_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:80:0: 'ArithCoh.Parshin.PrymDoubleConic.realizedHodgeHeight_uniform' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:81:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticEquation_affine_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:82:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_affine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:83:0: 'ArithCoh.Parshin.PrymDoubleConic.quarticEquation_affine_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:84:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:85:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_affine_pderivX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:86:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_affine_pderivY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:87:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_branch_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:88:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_scalar_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:89:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_scalar_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:90:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_scalar_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:91:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_scalar_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:92:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal_eq_certified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:93:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_mod101_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:94:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_mod101_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:95:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_mod101_branch_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:96:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_pderivX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:97:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_pderivY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:98:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_infinity_pderivX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:99:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_infinity_pderivY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:100:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_infinity_pderivZ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:101:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_pderivXX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:102:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_pderivYY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:103:0: 'ArithCoh.Parshin.PrymDoubleConic.planePencil_affine_pderivXY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:104:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticEquation_conic_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:105:0: 'ArithCoh.Parshin.PrymDoubleConic.quarticEquation_vertex_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:106:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_mod101_pderivX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:107:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic_mod101_pderivY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:108:0: 'ArithCoh.Parshin.PrymDoubleConic.RawQuadratics' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:109:0: 'ArithCoh.Parshin.PrymDoubleConic.QuadraticCoordinates' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:110:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticRelation' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:111:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticRelations' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:112:0: 'ArithCoh.Parshin.PrymDoubleConic.QuadraticPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:113:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticNormalForm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:114:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticSection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:115:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticNormalForm_relation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:116:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticNormalForm_section' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:117:0: 'ArithCoh.Parshin.PrymDoubleConic.quadratic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:118:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticRelations_le_kernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:119:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticQuotientNormalForm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:120:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticQuotientSection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:121:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticQuotientNormalForm_mk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:122:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticQuotientNormalForm_section' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:123:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticQuotientSection_normalForm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:124:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPresentationEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:125:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPresentationBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:126:0: 'ArithCoh.Parshin.PrymDoubleConic.ordinaryQuadraticInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:127:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticMultiplication' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:128:0: 'ArithCoh.Parshin.PrymDoubleConic.petriCoordinateMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:129:0: 'ArithCoh.Parshin.PrymDoubleConic.petriCoordinateMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:130:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:131:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_entry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:132:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_upperTriangular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:133:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_eq_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:134:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:135:0: 'ArithCoh.Parshin.PrymDoubleConic.petriColumnOperation' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:136:0: 'ArithCoh.Parshin.PrymDoubleConic.petriColumnOperation_det' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:137:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_diagonalized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:138:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_special_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:139:0: 'ArithCoh.Parshin.PrymDoubleConic.petriMatrix_nonspecial_rank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:140:0: 'ArithCoh.Parshin.PrymDoubleConic.chartWeights' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:141:0: 'ArithCoh.Parshin.PrymDoubleConic.chartWeights_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:142:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticEquation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:143:0: 'ArithCoh.Parshin.PrymDoubleConic.pencilQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:144:0: 'ArithCoh.Parshin.PrymDoubleConic.quarticEquation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:145:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedPencilIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:146:0: 'ArithCoh.Parshin.PrymDoubleConic.WeightedPencilRing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:147:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticEquation_homogeneous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:148:0: 'ArithCoh.Parshin.PrymDoubleConic.quarticEquation_homogeneous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:149:0: 'ArithCoh.Parshin.PrymDoubleConic.degree_two_product_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:150:0: 'ArithCoh.Parshin.PrymDoubleConic.degree_four_product_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:151:0: 'ArithCoh.Parshin.PrymDoubleConic.degree_two_relations_in_pencil_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:152:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticExponents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:153:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticExponents_weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:154:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticExponents_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:155:0: 'ArithCoh.Parshin.PrymDoubleConic.chart_weight_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:156:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticExponents_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:157:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:158:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticPolynomial_homogeneous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:159:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticPolynomial_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:160:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticPolynomial_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:161:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticWeightedMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:162:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticWeightedMap_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:163:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticWeightedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:164:0: 'ArithCoh.Parshin.PrymDoubleConic.rawQuadraticPolynomial_relation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:165:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticRelations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:166:0: 'ArithCoh.Parshin.PrymDoubleConic.WeightedQuadraticPiece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:167:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticRelations_comap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:168:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticRelations_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:169:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPresentationWeightedEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:170:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:171:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticRingMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:172:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticRingMap_kernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:173:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:174:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:175:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap_presentation_mk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:176:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:177:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication_ring' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:178:0: 'ArithCoh.Parshin.PrymDoubleConic.ordinaryQuadraticPolynomials' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:179:0: 'ArithCoh.Parshin.PrymDoubleConic.ordinaryQuadraticPolynomial_basis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:180:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication_basis_ring' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:181:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:182:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteQuadraticBasisPolynomials' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:183:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticBasisPolynomials' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:184:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteQuadraticBasis_ring' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:185:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityQuadraticBasis_ring' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:186:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticBasisOverlapImages' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:187:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:188:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap_basis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:189:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap_ring' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:190:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:191:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPolynomialTransitionMatrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:192:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPolynomialTransitionMatrix_entry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:193:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPolynomialTransitionMatrix_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:194:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPolynomialTransitionMatrix_residue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:195:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap_residue_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:196:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticPieceOverlapMap_residue_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:197:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearExponents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:198:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearExponents_weight' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:199:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearExponents_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:200:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearExponents_exhaust' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:201:0: 'ArithCoh.Parshin.PrymDoubleConic.InfinityLinearPiece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:202:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearPolynomialEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:203:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:204:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearCoordinateRingMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:205:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearCoordinateRingMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:206:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteLinearBasis_ring' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:207:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityLinearBasis_ring' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:208:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:209:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_basis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:210:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_ring' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:211:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:212:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:213:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_residue_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:214:0: 'ArithCoh.Parshin.PrymDoubleConic.linearPieceOverlapMap_residue_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:215:0: 'ArithCoh.Parshin.PrymDoubleConic.hodgeFrameTransition' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:216:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticFrameTransition' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:217:0: 'ArithCoh.Parshin.PrymDoubleConic.hodgeFrameTransition_det' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:218:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticFrameTransition_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:219:0: 'ArithCoh.Parshin.PrymDoubleConic.quadraticFrameTransition_multiplication' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:220:0: 'ArithCoh.Parshin.PrymDoubleConic.symmetricQuadraticTransition_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:221:0: 'ArithCoh.Parshin.PrymDoubleConic.petriFrameTransition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:222:0: 'ArithCoh.Parshin.PrymDoubleConic.petriSectionInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:223:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedResidueJacobian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:224:0: 'ArithCoh.Parshin.PrymDoubleConic.finitePlaneGradient' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:225:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityPlaneGradient' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:226:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedResidueJacobian_elimination' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:227:0: 'ArithCoh.Parshin.PrymDoubleConic.planeGradient_chart_change' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:228:0: 'ArithCoh.Parshin.PrymDoubleConic.residue_frame_change' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:229:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryValue_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:230:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_model_boundary_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:231:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_model_noether_closure' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:232:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_model_noether_ratio_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:233:0: 'ArithCoh.Parshin.PrymDoubleConic.fixed_model_horikawa_closure' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:234:0: 'ArithCoh.Parshin.PrymDoubleConic.prime101' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:235:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_order101' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:236:0: 'ArithCoh.Parshin.PrymDoubleConic.petri_order101' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:237:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_petrii_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:238:0: 'ArithCoh.Parshin.PrymDoubleConic.primePower_on_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:239:0: 'ArithCoh.Parshin.PrymDoubleConic.goodPrime_boundary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:240:0: 'ArithCoh.Parshin.PrymDoubleConic.goodPrime_interior_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:241:0: 'ArithCoh.Parshin.PrymDoubleConic.goodPrime_away_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:242:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:243:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:244:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.fX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:245:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.fY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:246:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:247:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.C' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:248:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.r' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:249:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.rDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:250:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.p' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:251:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.pDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:252:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:253:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavicDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:254:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:255:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinityX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:256:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinityY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:257:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.branch_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:258:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.shape_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:259:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.value_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:260:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.affine_f_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:261:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.p_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:262:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinity_gradients_no_common_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:263:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinityGradientX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:264:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinityGradientY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:265:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinityGradientZ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:266:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinity_no_singular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:267:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.infinity_Y_zero_gradient_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:268:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.fInfinityX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:269:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.fInfinityZ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:270:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.f_infinity_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:271:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.homogeneousOctavic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:272:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.branch_no_root_at_infinity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:273:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.branch_chart_restriction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:274:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavicPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:275:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavicPolynomial_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:276:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavicPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:277:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.octavicPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:278:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.rPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:279:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.rPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:280:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.rPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:281:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.rPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:282:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.pPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:283:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.pPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:284:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.pPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:285:0: 'ArithCoh.Parshin.PrymDoubleConic.Mod101.pPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:286:0: 'ArithCoh.Parshin.PrymDoubleConic.chartQuotient_C' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:287:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteChartVariable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:288:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartVariable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:289:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteChartConic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:290:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteChartQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:291:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartConic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:292:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:293:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteChart_conic_relation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:294:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteChart_quartic_relation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:295:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChart_quartic_relation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:296:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinityPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:297:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinityPolynomial_quartic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:298:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinityPolynomial_quadratic_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:299:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinityPolynomial_quartic_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:300:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinityPolynomial_kills_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:301:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:302:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity_mk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:303:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinitePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:304:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinitePolynomial_conic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:305:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinitePolynomial_quartic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:306:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinitePolynomial_equation_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:307:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinitePolynomial_kills_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:308:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:309:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinite_mk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:310:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinite_finite_variable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:311:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity_infinity_variable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:312:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity_w' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:313:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinite_conic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:314:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity_conic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:315:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityToFinite_comp_finiteToInfinity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:316:0: 'ArithCoh.Parshin.PrymDoubleConic.finiteToInfinity_comp_infinityToFinite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:317:0: 'ArithCoh.Parshin.PrymDoubleConic.weightedPencilOverlapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:318:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:319:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:320:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:321:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:322:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:323:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.C' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:324:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.r' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:325:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:326:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.p' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:327:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:328:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.octavic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:329:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.octavicDerivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:330:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:331:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinityX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:332:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinityY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:333:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.xRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:334:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalValue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:335:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.yRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:336:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affine_f_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:337:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_shape' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:338:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_q_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:339:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_f_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:340:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_jacobian_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:341:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.shape_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:342:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_value_coordinate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:343:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.shape_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:344:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.value_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:345:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.branch_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:346:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.value_root_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:347:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.value_inverse_at_shape_root' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:348:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.value_relation_at_shape_root' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:349:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_value_annihilates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:350:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_values_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:351:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinityGradientX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:352:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinityGradientY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:353:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinityGradientZ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:354:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinity_no_singular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:355:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.infinity_Y_zero_gradient_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:356:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fInfinityX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:357:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fInfinityZ' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:358:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.f_infinity_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:359:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.homogeneousOctavic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:360:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.branch_no_root_at_infinity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:361:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.branch_chart_restriction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:362:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.gradient_numerator_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:363:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_shape_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:364:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:365:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rPolynomial_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:366:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:367:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:368:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.rPolynomial_rootSet_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:369:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:370:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:371:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:372:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:373:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial_rootSet_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:374:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.CriticalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:375:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalPointRootEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:376:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalPointFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:377:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalPoint_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:378:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalValueRootMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:379:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalValueRootMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:380:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalValueRootMap_bijective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:381:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.critical_values_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:382:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.criticalPointValueEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:383:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.pPolynomial_derivative_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:384:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:385:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:386:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial_derivative_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:387:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundary_derivative_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:388:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial_separable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:389:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:390:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial_rootSet_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:391:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affinePencil' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:392:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affineGradientX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:393:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affineGradientY' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:394:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affine_singular_q_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:395:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affine_singular_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:396:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fXX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:397:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fXY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:398:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.fYY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:399:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affineHessianDet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:400:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.affine_hessian_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:401:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.half_critical_point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:402:0: 'ArithCoh.Parshin.PrymDoubleConic.Certificates.half_critical_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:403:0: 'ArithCoh.Parshin.PrymDoubleConic.leading' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:404:0: 'ArithCoh.Parshin.PrymDoubleConic.coefficients' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:405:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:406:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:407:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:408:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:409:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_leadingCoeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:410:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_natDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:411:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_leadingCoeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:412:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:413:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:414:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:415:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryReal_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:416:0: 'ArithCoh.Parshin.PrymDoubleConic.leading_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:417:0: 'ArithCoh.Parshin.PrymDoubleConic.coefficients_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:418:0: 'ArithCoh.Parshin.PrymDoubleConic.finite_polynomial_tail_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:419:0: 'ArithCoh.Parshin.PrymDoubleConic.degree13_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:420:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:421:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryReal_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:422:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryReal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:423:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:424:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalReal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:425:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryReal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:426:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_eval_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:427:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryReal_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:428:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryLogConstant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:429:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_log_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:430:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:431:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:432:0: 'ArithCoh.Parshin.PrymDoubleConic.criticalPolynomial_zero_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:433:0: 'ArithCoh.Parshin.PrymDoubleConic.boundaryPolynomial_zero_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:434:0: 'ArithCoh.Parshin.PrymDoubleConic.polynomial_eval_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:435:0: 'ArithCoh.Parshin.PrymDoubleConic.polynomial_gcd_divides_constant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:436:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_constant_mod101' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:437:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_prime_power_mod101' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:438:0: 'ArithCoh.Parshin.PrymDoubleConic.boundary_prime_power_unit101' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:439:0: 'ArithCoh.Parshin.PrymDoubleConic.produced_normalized_packet_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:440:0: 'ArithCoh.Parshin.PrymDoubleConic.normalizedCorrectedInvariant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:441:0: 'ArithCoh.Parshin.PrymDoubleConic.produced_normalized_corrected_invariant_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:442:0: 'ArithCoh.Parshin.PrymDoubleConic.producedHodgeLine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:443:0: 'ArithCoh.Parshin.PrymDoubleConic.produced_hodge_height_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:444:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityAffine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:445:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityAffineX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:446:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityAffineY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:447:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityAffine_smooth_on_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:448:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartX' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:449:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartY' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:450:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChartZ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:451:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChart_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "RequestProject/Parshin/PrymDoubleConic/Audit.lean:452:0: 'ArithCoh.Parshin.PrymDoubleConic.infinityChart_Y_zero_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "level": "info"}],
+ "inputs":
+ [["RequestProject.Parshin.PrymDoubleConic.Audit:deps",
+   [["deps",
+     [["RequestProject/RequestProject:extraDep",
+       [["@RequestProject:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["RequestProject.Parshin.PrymDoubleConic transitive imports (legacy)",
+         "78bbdb5aabc612e7"],
+        ["RequestProject.Parshin.PrymDoubleConic:importAllArts",
+         "456e4f99464e1ab0"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["/Users/pencilbard/Documents/arithmetic-cohomology/RequestProject/Parshin/PrymDoubleConic/Audit.lean",
+   "bb3255278f24f16e"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "7f29e526a9f91376"}
