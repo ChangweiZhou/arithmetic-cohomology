@@ -1,0 +1,96 @@
+{
+  "recorded_at_utc": "2026-10-07T02:18:04.266352+00:00",
+  "base_commit": "54f341f800c5edbfcd1ec2038bd541b50cefd038",
+  "public_entry": "RequestProject.Parshin.PrymTripleConfirmed",
+  "namespace": "ArithCoh.Parshin.PrymTriple",
+  "scope": "Twenty compiled isolated-triple modules; external geometric realization remains qualified. Complete census and final all-triple result are not published.",
+  "modules": [
+    "RequestProject/Parshin/PrymTriple/BlockCokernel.lean",
+    "RequestProject/Parshin/PrymTriple/Canonical.lean",
+    "RequestProject/Parshin/PrymTriple/Charts.lean",
+    "RequestProject/Parshin/PrymTriple/EvenOdd.lean",
+    "RequestProject/Parshin/PrymTriple/Examples.lean",
+    "RequestProject/Parshin/PrymTriple/Fixed.lean",
+    "RequestProject/Parshin/PrymTriple/GoodPairs.lean",
+    "RequestProject/Parshin/PrymTriple/Grade.lean",
+    "RequestProject/Parshin/PrymTriple/Ideals.lean",
+    "RequestProject/Parshin/PrymTriple/ModelAlgebra.lean",
+    "RequestProject/Parshin/PrymTriple/Pivots.lean",
+    "RequestProject/Parshin/PrymTriple/PolynomialColumns.lean",
+    "RequestProject/Parshin/PrymTriple/Raw.lean",
+    "RequestProject/Parshin/PrymTriple/Regime.lean",
+    "RequestProject/Parshin/PrymTriple/Repair.lean",
+    "RequestProject/Parshin/PrymTriple/SourceFrames.lean",
+    "RequestProject/Parshin/PrymTriple/Stable.lean",
+    "RequestProject/Parshin/PrymTriple/SupportOrders.lean",
+    "RequestProject/Parshin/PrymTriple/Target.lean",
+    "RequestProject/Parshin/PrymTriple/Weights.lean"
+  ],
+  "declarations": {
+    "def": 81,
+    "theorem": 130,
+    "structure": 1,
+    "abbrev": 3
+  },
+  "targeted_build": {
+    "command": "lake build RequestProject.Parshin.PrymTripleConfirmed",
+    "passed": true,
+    "jobs": 3600,
+    "log": "/private/tmp/prym-triple-confirmed-build.log",
+    "log_sha256": "9dc8eb8b5e3fe8fba417c7b2e6c161a6db32024094569e9d6cce065c9ea72505",
+    "scope": "Exact unchanged source hashes, incremental dependency build."
+  },
+  "fresh_axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 215,
+    "observed_count": 215,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "audit_command": "lake env lean RequestProject/Parshin/PrymTripleConfirmedAudit.lean > docs/Parshin/prym-triple-confirmed-axioms.log",
+  "source_gate": {
+    "passed": true,
+    "files_scanned": 22,
+    "findings": []
+  },
+  "whitespace_gate": {
+    "passed": true
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymTriple/BlockCokernel.lean": "ac0e64beaca0e583a66cd71713db7543ed8c2497b9d35fab50cb0dc1f567c8cd",
+    "RequestProject/Parshin/PrymTriple/Canonical.lean": "976b6b223daec515f123b27d3f5be6b15c2e67b3ff0bb476e58025e471f5cc64",
+    "RequestProject/Parshin/PrymTriple/Charts.lean": "c40cd377682181ff17bb5e09fa2ecd17fe6b148c221a6b299941149c752cd48f",
+    "RequestProject/Parshin/PrymTriple/EvenOdd.lean": "69f6265e4ec1fa32b3e18b06061ea3bd4b6d5519075c24aa7c97349f8c6aabf6",
+    "RequestProject/Parshin/PrymTriple/Examples.lean": "f620d27751597c61eabe2829b556a11ed2958f01e6f43f78808df6bf1d77c1ac",
+    "RequestProject/Parshin/PrymTriple/Fixed.lean": "9db2606705314894d6f97ef80941274c22eebdd692dd556fcaea610cd94b2ff9",
+    "RequestProject/Parshin/PrymTriple/GoodPairs.lean": "68d0ef0bb9af422ce75e9d9c7f9542cd7cd1f326c97c8f276d71ed6f721ba91a",
+    "RequestProject/Parshin/PrymTriple/Grade.lean": "7b620e4e7f85e2852f310c07b3e23117232de7b2627ec28e1590c969134e96ca",
+    "RequestProject/Parshin/PrymTriple/Ideals.lean": "1bc9f18dd2c8d5f5157aa6bb58f56cfc304d03453186ecea99195c573fe5d2e8",
+    "RequestProject/Parshin/PrymTriple/ModelAlgebra.lean": "d16b7e67da6763bb07a509da5f56cdcf4cab75581f2919e374f2fdcdaec1568d",
+    "RequestProject/Parshin/PrymTriple/Pivots.lean": "26de62edf85f9c6d69ca6acc989eee3c5056e54d6944159f2c08083074359ff8",
+    "RequestProject/Parshin/PrymTriple/PolynomialColumns.lean": "cad0e023552bce90b18024bc8c3e5ce9019fa634a2eacb21db7d6966ece71a5d",
+    "RequestProject/Parshin/PrymTriple/Raw.lean": "672534351a806832eee8464ef8a52e61e3c0b3a614d8f43533ce8be6a54491fd",
+    "RequestProject/Parshin/PrymTriple/Regime.lean": "47a013ef1367b78910ac7f0b53885782970a69125133320546f19ad84c74acb8",
+    "RequestProject/Parshin/PrymTriple/Repair.lean": "b7e6b4405d3caad9e7f07cad1b02aa020ed5b1aa96e12ecd5b27fb9f30c5f5ba",
+    "RequestProject/Parshin/PrymTriple/SourceFrames.lean": "78960b57df93f5c5e3cda6db77b945c828e5d05691eb1f3b80bdfdb8b688b289",
+    "RequestProject/Parshin/PrymTriple/Stable.lean": "6b47772f73ccfcad435ac16b7ec3d43d819c61588f0fe92eece63f102ce69b09",
+    "RequestProject/Parshin/PrymTriple/SupportOrders.lean": "26c03fb29383bc1f9b0b66a3e9126ebccaa699b0a650b872003c2ff9109c36b9",
+    "RequestProject/Parshin/PrymTriple/Target.lean": "543e61363b43f60191760152325e430c785f65ed7b40e21dd863bed8b68ce626",
+    "RequestProject/Parshin/PrymTriple/Weights.lean": "04d12368d03cb900856e949cc0074506c6843f8160842b690969efb96fe09e70",
+    "RequestProject/Parshin/PrymTripleConfirmed.lean": "85b43790f7226f0daa6b9ef18d4b20aebb51edb50680047bf1737602c6c8ee8c",
+    "RequestProject/Parshin/PrymTripleConfirmedAudit.lean": "2ff55fd647455dd3497b947b82eb4f5f6f2b23564e6818dc2b60701251a4085e",
+    "docs/Parshin/PRYM_TRIPLE_CONFIRMED.md": "243674f710d595229ff65d28dfd97c2145c7a860ea34e22189971861fb847f6d",
+    "docs/Parshin/prym-triple-confirmed-axioms.log": "2ff41e3d56f1f1fa1b7f563ff63767c64cf0990375961c9012f5f5644438b436"
+  },
+  "excluded_unconfirmed_modules": [
+    "RequestProject.Parshin.PrymTriple.Audit",
+    "RequestProject.Parshin.PrymTriple.Labels",
+    "RequestProject.Parshin.PrymTriple.Orders",
+    "RequestProject.Parshin.PrymTriple.Results"
+  ],
+  "publication_note": "The current working tree also contains continuing unconfirmed aggregate/root/documentation edits. The commit publishes only the closed confirmed module set and the independent development."
+}

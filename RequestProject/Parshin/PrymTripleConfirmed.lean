@@ -1,0 +1,21 @@
+module
+public import RequestProject.Parshin.PrymTriple.BlockCokernel
+public import RequestProject.Parshin.PrymTriple.Canonical
+public import RequestProject.Parshin.PrymTriple.Charts
+public import RequestProject.Parshin.PrymTriple.EvenOdd
+public import RequestProject.Parshin.PrymTriple.Examples
+public import RequestProject.Parshin.PrymTriple.Fixed
+public import RequestProject.Parshin.PrymTriple.GoodPairs
+public import RequestProject.Parshin.PrymTriple.Grade
+public import RequestProject.Parshin.PrymTriple.Ideals
+public import RequestProject.Parshin.PrymTriple.ModelAlgebra
+public import RequestProject.Parshin.PrymTriple.Pivots
+public import RequestProject.Parshin.PrymTriple.PolynomialColumns
+public import RequestProject.Parshin.PrymTriple.Raw
+public import RequestProject.Parshin.PrymTriple.Regime
+public import RequestProject.Parshin.PrymTriple.Repair
+public import RequestProject.Parshin.PrymTriple.SourceFrames
+public import RequestProject.Parshin.PrymTriple.Stable
+public import RequestProject.Parshin.PrymTriple.SupportOrders
+public import RequestProject.Parshin.PrymTriple.Target
+public import RequestProject.Parshin.PrymTriple.Weights

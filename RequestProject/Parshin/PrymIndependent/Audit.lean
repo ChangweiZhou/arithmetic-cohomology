@@ -1,0 +1,140 @@
+import RequestProject.Parshin.PrymIndependent
+
+/-! Fresh dependency receipts for every declaration in this independent development. -/
+
+-- Cancellation.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationRoots
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationResidues
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationResidues_injective
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationRoots_residue
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationRoots_distinct
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationRoots_pair_order
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationMatrix
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationMatrix_det
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationMatrix_order
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationOrderData
+#print axioms ArithCoh.Parshin.PrymIndependent.cancellationOrderData_eq_zero
+#print axioms ArithCoh.Parshin.PrymIndependent.determinant_order_not_determined_by_branch_orders
+
+-- FractionalFrames.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.fractional_valuation_product
+#print axioms ArithCoh.Parshin.PrymIndependent.fractionalPacketOrder
+#print axioms ArithCoh.Parshin.PrymIndependent.fractional_packet_order_attained
+#print axioms ArithCoh.Parshin.PrymIndependent.fractional_frame_minor_order
+#print axioms ArithCoh.Parshin.PrymIndependent.fractional_weighted_packet_minimum
+#print axioms ArithCoh.Parshin.PrymIndependent.fractional_packet_order_subtraction
+
+-- GeneralFrames.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.general_frame_minor_identity
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_source_mul_le
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_source_right_inverse
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_source_unit
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_target_mul_le
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_target_unit
+#print axioms ArithCoh.Parshin.PrymIndependent.minorIdeal_unit_frame_identity
+#print axioms ArithCoh.Parshin.PrymIndependent.adapted_frame_minor_identity
+#print axioms ArithCoh.Parshin.PrymIndependent.adapted_weighted_packet_minimum
+#print axioms ArithCoh.Parshin.PrymIndependent.packet_order_source_unit
+
+-- HermitianPresentation.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_one
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_hermitian
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_posDef
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_det_re_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.gram_right_unitary
+#print axioms ArithCoh.Parshin.PrymIndependent.minorMass_right_unitary
+#print axioms ArithCoh.Parshin.PrymIndependent.logEnvelope_right_unitary
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometric_transport_hermitian
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometric_transport_posDef
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometric_determinant_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricLogEnvelope
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricLogEnvelope_one
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricLogEnvelope_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentationZ
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentationZ
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentationC
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentationC
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentation_complex_cast
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentation_complex_cast
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentationZ_surjective
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentationZ_surjective
+#print axioms ArithCoh.Parshin.PrymIndependent.presentations_same_integral_image
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentationZ_minorIdeal
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentationZ_minorIdeal
+#print axioms ArithCoh.Parshin.PrymIndependent.presentations_same_minorIdeal
+#print axioms ArithCoh.Parshin.PrymIndependent.singletonPresentationC_minorMass
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentationC_minorMass
+#print axioms ArithCoh.Parshin.PrymIndependent.redundantPresentation_logEnvelope_lt
+#print axioms ArithCoh.Parshin.PrymIndependent.same_integral_image_different_minorMass
+
+-- MetrizedFrames.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.sourceCometricGram_target_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.targetFrameQuotientMetric
+#print axioms ArithCoh.Parshin.PrymIndependent.targetFrameQuotientMetric_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.targetFrameQuotientMetric_posDef
+#print axioms ArithCoh.Parshin.PrymIndependent.metricMinorMass
+#print axioms ArithCoh.Parshin.PrymIndependent.metricMinorMass_orthonormal
+#print axioms ArithCoh.Parshin.PrymIndependent.metricMinorMass_source_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.targetMetric_transport_hermitian
+#print axioms ArithCoh.Parshin.PrymIndependent.targetMetric_transport_posDef
+#print axioms ArithCoh.Parshin.PrymIndependent.metric_determinant_target_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.metricMinorMass_target_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.metricMinorMass_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.metricLogEnvelope
+#print axioms ArithCoh.Parshin.PrymIndependent.metricLogEnvelope_orthonormal
+#print axioms ArithCoh.Parshin.PrymIndependent.metricLogEnvelope_source_transport
+#print axioms ArithCoh.Parshin.PrymIndependent.metricLogEnvelope_target_transport
+
+-- ParallelEnergy.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelConductance
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelResistance
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelMinFlow
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelPotential
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelConductance_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.parallelMinFlow_sum
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_poisson
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_potential_energy
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_flow_charge
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_energy_decomposition
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_energy_minimum
+#print axioms ArithCoh.Parshin.PrymIndependent.parallel_minimum_attained
+#print axioms ArithCoh.Parshin.PrymIndependent.fourParallelResistance_eq_energy
+
+-- Quadrics.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.quadraticProduct
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProducts
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix_col
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix_upperTriangular
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix_det
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix_isUnit
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProductMatrix_surjective
+#print axioms ArithCoh.Parshin.PrymIndependent.sixProducts_span
+#print axioms ArithCoh.Parshin.PrymIndependent.realized_sixProducts_surjective
+
+-- Tropical.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.fourParallelResistance
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaEpsilon
+#print axioms ArithCoh.Parshin.PrymIndependent.fourParallel_denominator_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.fourParallelResistance_bounds
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaEpsilon_bounds
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaSlice
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaSlice_formula
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaSlice_midpoint_gap
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaSlice_strict_midpoint
+#print axioms ArithCoh.Parshin.PrymIndependent.fourBananaSlice_not_affine_on_interval
+
+-- WeightedGram.lean
+#print axioms ArithCoh.Parshin.PrymIndependent.diagonalCometric
+#print axioms ArithCoh.Parshin.PrymIndependent.weightedMinorMass
+#print axioms ArithCoh.Parshin.PrymIndependent.selected_row_diagonal_identity
+#print axioms ArithCoh.Parshin.PrymIndependent.weighted_gram_cauchy_binet
+#print axioms ArithCoh.Parshin.PrymIndependent.real_weighted_gram_determinant
+#print axioms ArithCoh.Parshin.PrymIndependent.weightedMinorMass_one
+#print axioms ArithCoh.Parshin.PrymIndependent.weightedMinorMass_nonneg
+#print axioms ArithCoh.Parshin.PrymIndependent.weighted_selected_minor_le_mass
+#print axioms ArithCoh.Parshin.PrymIndependent.weightedMinorMass_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.weighted_gram_det_re_pos
+#print axioms ArithCoh.Parshin.PrymIndependent.diagonal_cometric_logEnvelope

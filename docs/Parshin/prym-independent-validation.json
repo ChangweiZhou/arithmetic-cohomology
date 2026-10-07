@@ -1,0 +1,127 @@
+{
+  "recorded_at_utc": "2026-10-07T01:59:16.033169+00:00",
+  "baseline_commit": "54f341f800c5edbfcd1ec2038bd541b50cefd038",
+  "head_at_recording": "54f341f800c5edbfcd1ec2038bd541b50cefd038",
+  "public_entry": "RequestProject.Parshin.PrymIndependent",
+  "namespace": "ArithCoh.Parshin.PrymIndependent",
+  "scope": "Nine independent matrix, valuation, metric and graph proof modules. External smooth-quartic geometry and actual stable Hodge lattices/metrics are not constructed.",
+  "declarations": {
+    "def": 26,
+    "theorem": 93
+  },
+  "per_module": {
+    "Cancellation.lean": {
+      "definitions": 4,
+      "theorems": 8
+    },
+    "FractionalFrames.lean": {
+      "definitions": 1,
+      "theorems": 5
+    },
+    "GeneralFrames.lean": {
+      "definitions": 0,
+      "theorems": 10
+    },
+    "HermitianPresentation.lean": {
+      "definitions": 6,
+      "theorems": 25
+    },
+    "MetrizedFrames.lean": {
+      "definitions": 3,
+      "theorems": 13
+    },
+    "ParallelEnergy.lean": {
+      "definitions": 4,
+      "theorems": 9
+    },
+    "Quadrics.lean": {
+      "definitions": 3,
+      "theorems": 7
+    },
+    "Tropical.lean": {
+      "definitions": 3,
+      "theorems": 7
+    },
+    "WeightedGram.lean": {
+      "definitions": 2,
+      "theorems": 9
+    }
+  },
+  "targeted_build": {
+    "command": "lake build RequestProject.Parshin.PrymIndependent",
+    "passed": true,
+    "jobs": 3579,
+    "log": "/private/tmp/prym-independent-build.log",
+    "log_sha256": "4165fd516bf22a1c5616ca103b40bf1196ef332ca17ab6a3fcad33338c16cd30",
+    "scope": "Incremental Lake build; newly added proof modules compiled, dependencies cached."
+  },
+  "full_build": {
+    "command": "lake build",
+    "status": "interrupted",
+    "exit_code": 130,
+    "passed": false,
+    "reason": "Stopped the optional broad build while its remaining active compilation was the concurrent PrymTriple.Labels module. New independent proof modules and their audit had already built successfully; no theorem error was reported in this attempt.",
+    "last_completed_job": "RequestProject.Parshin.PrymIndependent.Audit",
+    "last_completed_job_index": 8878,
+    "total_jobs_discovered": 8885,
+    "log": "/private/tmp/prym-independent-full-build.log",
+    "log_sha256": "890c2c7ec88f216c4ee6599187ad9e812b65d03fe1c77b7289f1ceedfd9f9426",
+    "scope": "The broad build is not claimed as passed. It included a separate concurrent development."
+  },
+  "fresh_axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 119,
+    "observed_count": 119,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "audit_command": "lake env lean RequestProject/Parshin/PrymIndependent/Audit.lean > docs/Parshin/prym-independent-axioms.log",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "independent_source_scan": {
+    "passed": true,
+    "files_scanned": 11,
+    "findings": []
+  },
+  "repository_source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 860,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "new_artifact_whitespace": {
+    "passed": true,
+    "findings": []
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymIndependent/Cancellation.lean": "a271dd6d02ebdaaf4d5e3bea1a060a40b3ad97dc440e94ccab9d7ae6b0b9602e",
+    "RequestProject/Parshin/PrymIndependent/FractionalFrames.lean": "121939c4be2a5dd1b3a2440ca3ddeab8943ab4c7e12f5d0fccffc70d82b41784",
+    "RequestProject/Parshin/PrymIndependent/GeneralFrames.lean": "cccf2db9287babe479aaf778e63b2328894960d0ff82c8197898ae355bbddd1e",
+    "RequestProject/Parshin/PrymIndependent/HermitianPresentation.lean": "ebb4ea22edf41302a6778ce1e8c24f111e615f65f9888f0a7d876f90a94f4f21",
+    "RequestProject/Parshin/PrymIndependent/MetrizedFrames.lean": "203400948d854cf15a26b781a48a4c3212ffe891745653e0a6a5cf832fd6f4bb",
+    "RequestProject/Parshin/PrymIndependent/ParallelEnergy.lean": "cd92d923830a6b01290f492e2fe34d5aa17ddb905e72666831d4f0ff7ac0e472",
+    "RequestProject/Parshin/PrymIndependent/Quadrics.lean": "11d90053fb8a1ed641fd1f866f97111a9945416e29e2fdd057790ee360e2815d",
+    "RequestProject/Parshin/PrymIndependent/Tropical.lean": "52dad28b7e8bffd7f63b0676a836b4484240f35430ebc11fdb9d64fed6979e4d",
+    "RequestProject/Parshin/PrymIndependent/WeightedGram.lean": "f2358b35d0e6e7e9bf5047aa439198d230fb0dd15762b93a41712442752bcc08",
+    "RequestProject/Parshin/PrymIndependent/Audit.lean": "a91de56cc2efe4376287e6a8a6fcb1016714a42ba7d124197cb1133e768e0847",
+    "RequestProject/Parshin/PrymIndependent.lean": "c8357ea9eee74c140c7f68965626fa17871a3033121a3e15de1a5ec9b285c5be",
+    "docs/Parshin/PRYM_INDEPENDENT.md": "8389b460a45e6848fef76a63ff453eac526f8ba7b5a215fe37ad2c8c42434990",
+    "docs/Parshin/prym-independent-axioms.log": "ea368bec58ed43925848f4cb831b29583b473489bab03b74891a822083966a41"
+  },
+  "unresolved": [
+    "Stable target bicanonical and source Prym lattice construction and comparison",
+    "Geometric identification of the supplied Hodge cometrics and target metric",
+    "Uniform admissible-cover boundary extension and descent",
+    "Special no-cancellation theorem for full packet minima",
+    "Arithmetic degree comparison yielding a specified global height inequality"
+  ],
+  "concurrent_work": "Existing Parshin.lean and README edits and PrymTriple additions belong to a separate concurrent development; this attack did not modify them."
+}
