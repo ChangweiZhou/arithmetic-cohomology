@@ -1,0 +1,40 @@
+@ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            Submodule ℂ (ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ)
+'ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (K →+* ℂ) → AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) → Type
+'ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            Submodule ℂ (ArithCoh.Archimedean.ComplexFibreChartTargetFormFamily C σ hSmooth)
+'ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalScalarDbar : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ↥(ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule C σ hSmooth) →ₗ[ℂ]
+              ↥(ArithCoh.Archimedean.complexFibreCoherentSmooth01Submodule C σ hSmooth)
+'ArithCoh.Archimedean.complexFibreGlobalScalarDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalScalarDbar_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (f : ↥(ArithCoh.Archimedean.complexFibreSmoothScalarSubmodule C σ hSmooth))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ)
+  (hz : z ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target),
+  ↑((ArithCoh.Archimedean.complexFibreGlobalScalarDbar C σ hSmooth) f) p ⟨z, hz⟩ =
+    ArithCoh.Archimedean.complexFibreScalarDbarForm C σ hSmooth (↑f) p z
+'ArithCoh.Archimedean.complexFibreGlobalScalarDbar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
