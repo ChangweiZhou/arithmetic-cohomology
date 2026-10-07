@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-07",
+  "lean_version": "4.28.0",
+  "baseline_commit": "19edd0f7b19d19a6e44984f06b086c4ebf95997b",
+  "branch": "codex/parshin-ramification",
+  "proof_modules": 7,
+  "declarations": {
+    "theorem": 71,
+    "instance": 5,
+    "def": 29
+  },
+  "per_module": {
+    "AlgebraicLine": {
+      "theorem": 15,
+      "instance": 5,
+      "def": 8
+    },
+    "BoundaryClass": {
+      "def": 3,
+      "theorem": 9
+    },
+    "FractionalPacket": {
+      "def": 7,
+      "theorem": 10
+    },
+    "PetriLedger": {
+      "def": 5,
+      "theorem": 10
+    },
+    "RRBridge": {
+      "def": 1,
+      "theorem": 5
+    },
+    "RootObstruction": {
+      "theorem": 9,
+      "def": 2
+    },
+    "SectionAssembly": {
+      "def": 3,
+      "theorem": 13
+    }
+  },
+  "full_repository_build": {
+    "command": "lake build",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 9021,
+    "new_package_warnings": 0,
+    "log": "docs/Parshin/PRYM_ADELIC_PACKET.build.log"
+  },
+  "integration_build": {
+    "command": "lake build RequestProject.Parshin.PrymAdelicPacket RequestProject.Parshin.PrymAdelicPacket.Audit",
+    "passed": true,
+    "exit_code": 0,
+    "jobs": 3495,
+    "new_package_warnings": 0,
+    "log": "docs/Parshin/PRYM_ADELIC_PACKET.integration-build.log"
+  },
+  "fresh_audit_command": "lake env lean RequestProject/Parshin/PrymAdelicPacket/Audit.lean --setup .lake/build/ir/RequestProject/Parshin/PrymAdelicPacket/Audit.setup.json",
+  "fresh_audit_exit_code": 0,
+  "axioms": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 105,
+    "observed_count": 105,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "package_source_gate": {
+    "passed": true,
+    "files": 9,
+    "findings": []
+  },
+  "whole_project_source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 995,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "sha256": {
+    "RequestProject/Parshin/PrymAdelicPacket/AlgebraicLine.lean": "9cf8a66ec24593cdde6f21229afe93f69df01a004f292c552cb70e6f8b0b3bb7",
+    "RequestProject/Parshin/PrymAdelicPacket/Audit.lean": "829e8cb0ef90008d295205bc8714126e46b4e7d7686405ef49d3f9a4ef2b3b08",
+    "RequestProject/Parshin/PrymAdelicPacket/BoundaryClass.lean": "98840ca0f3cb5453d91b5735a47566e8e78a0a133ee5352f9f9df1923322e730",
+    "RequestProject/Parshin/PrymAdelicPacket/FractionalPacket.lean": "41c6df48f8b9d6f8683f096bfa66b82a97038b9e72d1ee0787105ecfd2ca08d2",
+    "RequestProject/Parshin/PrymAdelicPacket/PetriLedger.lean": "0b43704688e7beef662ea3a64fc0e0bb557617967f578bc236827f23fd571351",
+    "RequestProject/Parshin/PrymAdelicPacket/RRBridge.lean": "cb52f88ecf541c381d0f22625a08a51bcfb58eb60304c21cec786117ee6bc7cd",
+    "RequestProject/Parshin/PrymAdelicPacket/RootObstruction.lean": "9152a4fa9cea19d38c84114220b98128e940ceac2a1402da4718174b6957cb3c",
+    "RequestProject/Parshin/PrymAdelicPacket/SectionAssembly.lean": "2807ad274dbb4d13e3dbec3a0030346d9d2024abc1e0d05e7349ceea2b39f4d8",
+    "RequestProject/Parshin/PrymAdelicPacket.lean": "b6d581c143395442356be1efae81d58f5d4ef06d4f5de8c2fdb5dfe91e33a53a",
+    "docs/Parshin/PRYM_ADELIC_PACKET.axioms.json": "b3cd9c38c5122637db5d726572a1e2b1f53eeb96d30551ee7e2f6811243a787b",
+    "docs/Parshin/PRYM_ADELIC_PACKET.axioms.log": "691da549aaa19ff34ebc84caa2570f2db2cea8b93f7cfc2c83a6bc10e229d204",
+    "docs/Parshin/PRYM_ADELIC_PACKET.build.log": "15d9cbdbdb700c0f553b0c9af0f9ce67dc07fd85a688f2457b56c1116be20e7b",
+    "docs/Parshin/PRYM_ADELIC_PACKET.integration-build.log": "0bf6e09119bdcffe2f7a049ad58edc88c66912c73f83593c2ca72caca7fdbb73",
+    "docs/Parshin/PRYM_ADELIC_PACKET.md": "7a8cda41077d66f7ae0bae4c13b242fb00bcda1b832c211e3ba66cd968684e8c",
+    "docs/Parshin/PRYM_ADELIC_PACKET.remote-interface.json": "8edb11fd3be6d2345638e70358192f363bfcc0c5d5a5b7d5b07c091111d9663b",
+    "docs/Parshin/PRYM_ADELIC_PACKET.source.json": "cfb3268f431aa22992926d4a72c8625c3f1ec6f8325a32ff5a3a14729a2cf161"
+  },
+  "configuration_and_gate_sha256": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "scripts/check_source.py": "f2ec8bfa24139b07de5442e0265a65178855f6433ece642e56e98ddb02eb3b73",
+    "scripts/check_axioms.py": "3f6ad18fad3d0d58b6eaf1c144916aa714e0f01e674b0530e39d2b6cea8ac7ec"
+  },
+  "scope": "Actual finite tensor invertibility, canonical evaluation, model and label maps, Picard formulas; actual metrized fractional packet and log2 degree normalization; common-section transition identity and concrete arithmetic-line counterexample; actual Petri comparison line and exact interior cost; actual DVR and sign obstructions; conditional boundary class relations with a proved 32-label census; specialized RR consumer on actual metric-shift lines with the required lower remainder estimate.",
+  "remaining_bottlenecks": "Actual geometric root extensions and coefficient sheaves, specialization to S6 determinant lines, geometric Hodge/Quillen metrics and specialized arithmetic RR, the common-section finite/interior and metric upper estimate, and the lower RR remainder estimate. No global adelic Prym upper inequality or arithmetic BMY is proved.",
+  "publication_status": "Validated source snapshot; publication identity is supplied by the containing Git commit."
+}
