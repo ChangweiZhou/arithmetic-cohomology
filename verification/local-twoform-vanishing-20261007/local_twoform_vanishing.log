@@ -1,0 +1,17 @@
+PUBLIC-PRODUCER-LOG-PROJECTION-v1
+Representation: Publication projection, not the original raw producer log.
+Original raw log: 636 UTF-8 bytes; SHA256 4755bf5cbc8b2a12c226f3e2e1397560b262745be5208b24173dba4eeedc0acc.
+Transform: Remove only the canonical project-root prefix from the start of the two diagnostic paths, yielding source-relative paths. Preserve every other warning, hint, character, and newline.
+The exact original raw log is retained in the independently verified private source archive.
+
+Projected diagnostic text follows:
+RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:16: warning: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
