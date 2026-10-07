@@ -1,0 +1,73 @@
+ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv.{u_1, u_2} {V : Type u_1} {W : Type u_2} [NormedAddCommGroup V]
+  [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
+  {p q r : ℕ} (d : V →ₗ[ℂ] W) (bH0 : Module.Basis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (bH1 : Module.Basis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (bA : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (bB : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)) :
+  ArithCoh.FiniteHermitian.DetLine (p + r) (q + r) V W ≃ₗ[ℂ]
+    ArithCoh.FiniteHermitian.DetLine p q (↥(ArithCoh.FiniteHermitian.H0 d)) (W ⧸ d.range)
+ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_inverse_norm.{u_1, u_2} {V : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+  [FiniteDimensional ℂ W] {p q r : ℕ} (d : V →ₗ[ℂ] W)
+  (eH0 : OrthonormalBasis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (eH1 : OrthonormalBasis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (eA : OrthonormalBasis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (eB : OrthonormalBasis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)) (eV : OrthonormalBasis (Fin (p + r)) ℂ V)
+  (eW : OrthonormalBasis (Fin (q + r)) ℂ W)
+  (y : ArithCoh.FiniteHermitian.DetLine p q (↥(ArithCoh.FiniteHermitian.H0 d)) (W ⧸ d.range)) :
+  ArithCoh.FiniteHermitian.detLineNorm eV eW
+      ((ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d eH0.toBasis eH1.toBasis eA.toBasis eB.toBasis).symm y) =
+    ‖ArithCoh.FiniteHermitian.differentialDeterminant eA.toBasis eB.toBasis (ArithCoh.FiniteHermitian.dA d)‖⁻¹ *
+      ArithCoh.FiniteHermitian.cohomologyDeterminantNorm d eH0 eH1 y
+ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv_basis_independent.{u_1, u_2} {V : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+  [FiniteDimensional ℂ W] {p q r : ℕ} (d : V →ₗ[ℂ] W)
+  (bH0 bH0' : Module.Basis (Fin p) ℂ ↥(ArithCoh.FiniteHermitian.H0 d))
+  (bH1 bH1' : Module.Basis (Fin q) ℂ ↥(ArithCoh.FiniteHermitian.H1 d))
+  (bA bA' : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.A d))
+  (bB bB' : Module.Basis (Fin r) ℂ ↥(ArithCoh.FiniteHermitian.B d)) :
+  ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d bH0 bH1 bA bB =
+    ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv d bH0' bH1' bA' bB'
+ArithCoh.SerreLambda.SERRE_lambda {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ArithCoh.SerreLambda.arithmeticLambdaLine C L hL ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL) ⋯
+ArithCoh.Parshin.PrymProducerBridge.bicanonicalFractionalLine {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (metric : NumberField.InfinitePlace K → ℝ) :
+  ArithCoh.Parshin.MetrizedFractionalLine K
+ArithCoh.Parshin.PrymProducerBridge.rootFractionalLine {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (η : C.X.Modules)
+  (hη : ArithCoh.RelativeCanonical.LocallyRankOne η) (metric : NumberField.InfinitePlace K → ℝ) :
+  ArithCoh.Parshin.MetrizedFractionalLine K
+ArithCoh.Parshin.PrymProducerBridge.prymCorrectedLine_RR_degree {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (η : Fin 63 → C.X.Modules)
+  (hη : ∀ (i : Fin 63), ArithCoh.RelativeCanonical.LocallyRankOne (η i))
+  (targetMetric : NumberField.InfinitePlace K → ℝ) (rootMetric : Fin 63 → NumberField.InfinitePlace K → ℝ)
+  (verticalLines : Fin 63 → ArithCoh.Parshin.MetrizedFractionalLine K)
+  (constantLine errorTarget : ArithCoh.Parshin.MetrizedFractionalLine K)
+  (errorRootLines : Fin 63 → ArithCoh.Parshin.MetrizedFractionalLine K) (W D : ℝ)
+  (hTarget :
+    12 * (ArithCoh.Parshin.PrymProducerBridge.bicanonicalFractionalLine C targetMetric).degree =
+      13 * W + D + constantLine.degree + errorTarget.degree)
+  (hRoots :
+    ∀ (i : Fin 63),
+      12 * (ArithCoh.Parshin.PrymProducerBridge.rootFractionalLine C (η i) ⋯ (rootMetric i)).degree =
+        W + D + 6 * (verticalLines i).degree + constantLine.degree + (errorRootLines i).degree) :
+  (ArithCoh.Parshin.PrymProducerBridge.prymCorrectedLine C η hη targetMetric rootMetric verticalLines constantLine
+        errorTarget errorRootLines).degree =
+    441 * W - 315 * D
+ArithCoh.Parshin.PrymGramMetricAdapter.ofCohomologyBases.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {ι₀ : Type u_2}
+  {ι₁ : Type u_3} [Field K] [Fintype ι₀] [DecidableEq ι₀] [Fintype ι₁] [DecidableEq ι₁]
+  {V₀ : NumberField.InfinitePlace K → Type u_4} {V₁ : NumberField.InfinitePlace K → Type u_5}
+  [(w : NumberField.InfinitePlace K) → NormedAddCommGroup (V₀ w)]
+  [(w : NumberField.InfinitePlace K) → InnerProductSpace ℂ (V₀ w)]
+  [(w : NumberField.InfinitePlace K) → NormedAddCommGroup (V₁ w)]
+  [(w : NumberField.InfinitePlace K) → InnerProductSpace ℂ (V₁ w)]
+  (I : FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers K)) K) (hI : I ≠ 0)
+  (b₀ : (w : NumberField.InfinitePlace K) → Module.Basis ι₀ ℂ (V₀ w))
+  (b₁ : (w : NumberField.InfinitePlace K) → Module.Basis ι₁ ℂ (V₁ w)) : ArithCoh.Parshin.MetrizedFractionalLine K
+ArithCoh.Parshin.PrymGramMetricAdapter.withDeterminantCorrection_degree.{u_1} {K : Type u_1} [Field K] [NumberField K]
+  (L : ArithCoh.Parshin.MetrizedFractionalLine K) (correction : NumberField.InfinitePlace K → ℝ) :
+  (ArithCoh.Parshin.PrymGramMetricAdapter.withDeterminantCorrection L correction).degree =
+    L.degree - ∑ w, ↑w.mult * correction w

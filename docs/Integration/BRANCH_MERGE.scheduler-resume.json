@@ -1,0 +1,13 @@
+{
+  "initial_build_exit_code": 130,
+  "reason": "Controlled interrupt to increase Lake scheduler concurrency from one to two; each real Lean worker remains single threaded and bounded by two advisory slots.",
+  "source_or_toolchain_changes": false,
+  "initial_log": "docs/Integration/BRANCH_MERGE.partial-build.log",
+  "resumed_full_build_log": "docs/Integration/BRANCH_MERGE.full-build.log",
+  "cache": "Retain successful checked module outputs; Lake rebuilds incomplete outputs as needed.",
+  "audit_repair": {
+    "failed_build_exit_code": 1,
+    "log": "docs/Integration/BRANCH_MERGE.failed-audit-build.log",
+    "change": "Open Lean Elab Command in the new aggregate audit; imported mathematical sources unchanged."
+  }
+}
