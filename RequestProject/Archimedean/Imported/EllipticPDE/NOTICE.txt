@@ -1,0 +1,37 @@
+This directory contains modified proof sources from EllipticPDE and Mathlib.
+The original Apache License 2.0 texts are retained as upstream/LICENSE and
+upstream/Mathlib-LICENSE. Exact source revisions and Git blob identifiers are
+recorded in upstream/provenance.json. The copied originals are in upstream/.
+
+EllipticPDE CompactOperator.lean
+Copyright (c) 2026 Alejandro Soto Franco. All rights reserved.
+Authors: Alejandro Soto Franco
+
+Mathlib Compact/FredholmAlternative.lean
+Copyright (c) 2026 Bhavik Mehta. All rights reserved.
+Authors: Bhavik Mehta
+
+Mathlib Compact/Basic.lean
+Copyright (c) 2022 Anatole Dedecker. All rights reserved.
+Authors: Anatole Dedecker
+
+Mathlib Compact/FiniteDimension.lean
+Copyright (c) 2026 Anatole Dedecker. All rights reserved.
+Authors: Anatole Dedecker, Bhavik Mehta, Thomas Browning
+
+Mathlib InnerProductSpace/Spectrum.lean
+Copyright (c) 2021 Heather Macbeth. All rights reserved.
+Authors: Heather Macbeth
+
+Local modifications dated 2026-10-08 split the required proofs into focused
+modules, adapt imports and theorem/tactic names for Lean 4.28, spell out the
+compact eigenspace restriction with the existing API, replace a newer
+linear-injection existence lemma by the existing finite-basis construction,
+and derive a genuine cokernel equivalence from the imported closed-range
+and finite-dimensional kernel results. No upstream project script was run;
+the shared Lean and Mathlib runtimes were not changed.
+
+EllipticPDE GardingForm.lean
+Copyright (c) 2026 Alejandro Soto Franco. All rights reserved.
+Authors: Alejandro Soto Franco
+The solvability and finite-dimensional-kernel sections are extracted into separate proof modules, with existing4.28 ContinuousLinearMap API spellings.

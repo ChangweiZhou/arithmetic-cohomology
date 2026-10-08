@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.CompactOperator
+
+#print axioms IsCompactOperator.finiteDimensional_ker_one_sub
+#print axioms IsCompactOperator.fredholm_alternative
+#print axioms IsCompactOperator.fredholm_dichotomy
+#print axioms IsCompactOperator.finrank_coker_one_sub_eq_ker
+#print axioms ContinuousLinearMap.finrank_ker_adjoint_of_eq_comp_equiv
+

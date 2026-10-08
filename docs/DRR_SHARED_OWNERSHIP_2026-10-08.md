@@ -69,3 +69,7 @@ Codex's [nonacyclic geometric insertion](DRR_NONACYCLIC_GEOMETRIC_INSERTION_HAND
 ## Analytic update: faithful H0 comparison and reused operator proofs
 
 The actual comparison is complex linear in every degree/open for independent scalar actions; smooth affine point detection now proves every-open section injectivity and actual H0 comparison injectivity. The first licensed EllipticPDE real/complex compact-operator closed-range and compact-adjoint proofs are compiled on the unchanged4.28 environment. See [the integration checkpoint](COMPARISON_INJECTIVITY_AND_COMPACT_OPERATOR_2026-10-08.md). Next is the genuine curve operator/domain compactness adapter, alongside global GAGA surjectivity and H1 bijectivity. Full Hodge/Quillen and integral determinant-map normalization remain unproved; no supplied conclusion replaces them.
+
+## Analytic update: licensed Fredholm/Gårding integration complete
+
+The selected real/complex compact-operator Fredholm engine and abstract real-Hilbert Gårding solvability/finite-kernel producers now compile on4.28, with original Apache sources and attribution preserved. See [the imported analysis checkpoint](IMPORTED_FREDHOLM_GARDING_2026-10-08.md). Actual curve L2 graph domains, closability, cutoff energy, compact embedding and weak-solution regularity are the next proofs. Apply the index-zero engine to a graded self-adjoint block or Laplacian; dbar itself may have nonzero index. GAGA bijectivity and normalized Hodge/Quillen determinant comparison remain genuine open requirements.

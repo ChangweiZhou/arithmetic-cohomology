@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.GardingSolvability
+
+#print axioms EllipticPdes.GardingForm.shifted_coercive
+#print axioms EllipticPdes.GardingForm.opA_factor
+#print axioms EllipticPdes.GardingForm.opK_isCompact
+#print axioms EllipticPdes.GardingForm.solSpace_eq_eigenspace
+#print axioms EllipticPdes.GardingForm.isClosed_range_opA
+#print axioms EllipticPdes.GardingForm.solvable_iff_orthogonal_solSpaceStar

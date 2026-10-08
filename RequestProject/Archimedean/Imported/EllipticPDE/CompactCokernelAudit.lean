@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.CompactCokernel
+
+#print axioms ContinuousLinearMap.finite_dimensional_eigenspace
+#print axioms IsCompactOperator.finiteDimensional_ker_one_sub
+#print axioms IsCompactOperator.cokerOneSubEquivAdjointKer
+#print axioms IsCompactOperator.finiteDimensional_coker_one_sub
+
