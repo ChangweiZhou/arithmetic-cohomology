@@ -1,0 +1,70 @@
+{
+  "date_utc": "2026-10-08",
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "lean_version": "4.28.0",
+  "lean_commit": "7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "local_source_base": "bacd8e777db85d54809ede1730f61c6b8a5e5809",
+  "publication_parent": "9cd39520f8d81b7dd5ffe335052889bd476db7d0",
+  "compatibility": "The four focused project prerequisite sources and dependency manifests are unchanged between the restored base and publication parent. This is an additive focused checkpoint, not a full-tree build.",
+  "owned_sources": {
+    "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean": {
+      "bytes": 4524,
+      "sha256": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d"
+    },
+    "RequestProject/Archimedean/ChartComplementaryWirtingerCovarianceAudit.lean": {
+      "bytes": 821,
+      "sha256": "c1e34081d5a0c0ae0ce7880efadd4db0354f7011ca9cc738de591c2ae7f79c81"
+    }
+  },
+  "checks": [
+    {
+      "module": "RequestProject.Archimedean.TestFunctionDerivative",
+      "command": "lean -j1 -o RequestProject/Archimedean/TestFunctionDerivative.olean RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 6.432602476001193
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtinger",
+      "command": "lean -j1 -o RequestProject/Archimedean/ChartWirtinger.olean RequestProject/Archimedean/ChartWirtinger.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.630656583998643
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartForms",
+      "command": "lean -j1 -o RequestProject/Archimedean/ChartForms.olean RequestProject/Archimedean/ChartForms.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.5840538940028637
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtingerCovariance",
+      "command": "lean -j1 -o RequestProject/Archimedean/ChartWirtingerCovariance.olean RequestProject/Archimedean/ChartWirtingerCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.472673415999452
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartComplementaryWirtingerCovariance",
+      "command": "lean -j1 -o RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.olean RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.523958202000358
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartComplementaryWirtingerCovarianceAudit",
+      "command": "lean -j1 -o RequestProject/Archimedean/ChartComplementaryWirtingerCovarianceAudit.olean RequestProject/Archimedean/ChartComplementaryWirtingerCovarianceAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.730344174000493
+    }
+  ],
+  "actual_tool_session": 9413,
+  "actual_terminal_chunk": "c3bd2b",
+  "actual_tool_exit_code": 0,
+  "axiom_queries": 6,
+  "allowed_and_observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_output_sha256": "70066bd473566540ee2d24738d1c00faeb3305eb80c7213b42e10de0f19b25d6",
+  "full_build_executed": false,
+  "actual_chart_draft_compiled": false
+}

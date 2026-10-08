@@ -1,0 +1,465 @@
+--- /dev/null
++++ b/RequestProject/RelativeCanonical/LineTransitionIdentities.lean
+@@ -0,0 +1,39 @@
++module
++
++public import RequestProject.RelativeCanonical.LineCoordinates
++
++/-! Scalar identities derived from genuine line-sheaf coordinate changes. -/
++
++@[expose] public section
++noncomputable section
++
++open AlgebraicGeometry CategoryTheory
++
++namespace ArithCoh.RelativeCanonical
++
++open ArithCoh.Curves
++
++variable {X : Scheme.{0}} {F : X.Modules} {U V T : X.Opens}
++
++/-- Changing a genuine frame to itself gives the unit section. -/
++@[simp]
++theorem lineTransition_self (A : ModuleTrivialOn F U)
++    (W : X.Opens) (hU : W ≤ U) :
++    lineTransition A A W hU hU = 1 :=
++  LinearEquiv.apply_symm_apply _ _
++
++/-- The scalar coordinate changes compose in the same order as the coordinates. -/
++theorem lineTransition_comp (A : ModuleTrivialOn F U)
++    (B : ModuleTrivialOn F V) (D : ModuleTrivialOn F T)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T) :
++    lineTransition A B W hU hV * lineTransition B D W hV hT =
++      lineTransition A D W hU hT :=
++  (lineTransition_apply A B W hU hV ((D.e W hT).symm 1)).symm
++
++/-- The reverse genuine frame change is an explicit multiplicative inverse. -/
++theorem lineTransition_mul_reverse (A : ModuleTrivialOn F U)
++    (B : ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) :
++    lineTransition A B W hU hV * lineTransition B A W hV hU = 1 := by
++  rw [lineTransition_comp, lineTransition_self]
++
++end ArithCoh.RelativeCanonical
+--- /dev/null
++++ b/RequestProject/Archimedean/ChartLineTransitions.lean
+@@ -0,0 +1,159 @@
++module
++
++public import RequestProject.RelativeCanonical.LineTransitionIdentities
++public import RequestProject.Archimedean.PrincipalChartAnalytic
++
++/-!
++# Evaluating genuine line-sheaf transitions in complex point charts
++
++The functions here evaluate the actual regular section `lineTransition` using
++the sheaf map of a genuine complex point. Inverse and cocycle identities come
++from the sheaf frames. Analyticity on a restricted chart comes from the already
++proved localization theorem for section evaluation.
++-/
++
++@[expose] public section
++noncomputable section
++
++open AlgebraicGeometry CategoryTheory
++
++namespace ArithCoh.Archimedean.AffineSchemePoint
++
++open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Geom
++
++variable {X : Scheme.{0}} {F : X.Modules} {U V T W : X.Opens}
++variable (f : X ⟶ Spec (CommRingCat.of ℂ))
++
++/-- The actual line-frame coefficient at a genuine complex point. -/
++def evaluatedLineTransition (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (q : AffineSchemePoint f W) : ℂ :=
++  sectionEvaluation f q (lineTransition A B W hU hV)
++
++/-- The evaluated transition actually changes coefficients of the same sheaf
++section, with convention `A-coordinate = g_AB * B-coordinate`. -/
++theorem evaluatedLineTransition_apply
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (q : AffineSchemePoint f W)
++    (s : Γ(F, W)) :
++    sectionEvaluation f q (A.e W hU s) =
++      evaluatedLineTransition f A B W hU hV q * sectionEvaluation f q (B.e W hV s) := by
++  have h := congrArg (sectionEvaluation f q) (lineTransition_apply A B W hU hV s)
++  simpa only [evaluatedLineTransition, sectionEvaluation, map_mul] using h
++
++/-- Evaluation preserves the actual three-frame cocycle. -/
++theorem evaluatedLineTransition_comp
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V) (D : ModuleTrivialOn F T)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T)
++    (q : AffineSchemePoint f W) :
++    evaluatedLineTransition f A B W hU hV q *
++        evaluatedLineTransition f B D W hV hT q =
++      evaluatedLineTransition f A D W hU hT q := by
++  have h := congrArg (sectionEvaluation f q) (lineTransition_comp A B D W hU hV hT)
++  simpa only [evaluatedLineTransition, sectionEvaluation, map_mul] using h
++
++/-- The evaluated reverse transition is the explicit inverse at every actual point. -/
++theorem evaluatedLineTransition_mul_reverse
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (q : AffineSchemePoint f W) :
++    evaluatedLineTransition f A B W hU hV q *
++      evaluatedLineTransition f B A W hV hU q = 1 := by
++  have h := congrArg (sectionEvaluation f q) (lineTransition_mul_reverse A B W hU hV)
++  simpa only [evaluatedLineTransition, sectionEvaluation, map_mul, map_one] using h
++
++/-- Nonvanishing is a consequence of the genuine reverse frame change. -/
++theorem evaluatedLineTransition_ne_zero
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (q : AffineSchemePoint f W) :
++    evaluatedLineTransition f A B W hU hV q ≠ 0 := by
++  intro h
++  have hinv := evaluatedLineTransition_mul_reverse f A B W hU hV q
++  rw [h, zero_mul] at hinv
++  exact zero_ne_one hinv
++
++/-- Restricting the regular transition does not change its value at the same point. -/
++theorem evaluatedLineTransition_mapOfLE
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W W' : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (i : W' ≤ W)
++    (q : AffineSchemePoint f W') :
++    evaluatedLineTransition f A B W hU hV (mapOfLE f i q) =
++      evaluatedLineTransition f A B W' (i.trans hU) (i.trans hV) q := by
++  unfold evaluatedLineTransition
++  rw [sectionEvaluation_mapOfLE]
++  change sectionEvaluation f q (resO i (lineTransition A B W hU hV)) = _
++  rw [lineTransition_res]
++
++/-- The transition coefficient in a literal complex point chart. -/
++def lineTransitionInChart (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V)
++    (e : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ) : ℂ → ℂ :=
++  fun z => evaluatedLineTransition f A B W hU hV (e.symm z)
++
++/-- Actual coefficient transformation for a sheaf section in the same chart. -/
++theorem lineTransitionInChart_apply
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V)
++    (e : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ) (z : ℂ) (s : Γ(F, W)) :
++    sectionEvaluation f (e.symm z) (A.e W hU s) =
++      lineTransitionInChart f A B W hU hV e z *
++        sectionEvaluation f (e.symm z) (B.e W hV s) :=
++  evaluatedLineTransition_apply f A B W hU hV (e.symm z) s
++
++/-- Actual chart coefficients inherit nonvanishing from the algebraic frames. -/
++theorem lineTransitionInChart_ne_zero
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V)
++    (e : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ) (z : ℂ) :
++    lineTransitionInChart f A B W hU hV e z ≠ 0 :=
++  evaluatedLineTransition_ne_zero f A B W hU hV (e.symm z)
++
++/-- The same actual scalar agrees under the literal transition between point charts. -/
++theorem lineTransitionInChart_transport
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V)
++    (e₀ e₁ : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ)
++    {z : ℂ} (hz : z ∈ (e₀.symm.trans e₁).source) :
++    lineTransitionInChart f A B W hU hV e₁ ((e₀.symm.trans e₁) z) =
++      lineTransitionInChart f A B W hU hV e₀ z := by
++  change evaluatedLineTransition f A B W hU hV (e₁.symm (e₁ (e₀.symm z))) = _
++  rw [e₁.left_inv hz.2]
++  rfl
++
++/-- Opposite frame coefficients in opposite point charts multiply to one on the
++genuine overlap, with the second coefficient evaluated at the transitioned coordinate. -/
++theorem lineTransitionInChart_mul_reverse_transport
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V)
++    (e₀ e₁ : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ)
++    {z : ℂ} (hz : z ∈ (e₀.symm.trans e₁).source) :
++    lineTransitionInChart f A B W hU hV e₀ z *
++      lineTransitionInChart f B A W hV hU e₁ ((e₀.symm.trans e₁) z) = 1 := by
++  rw [lineTransitionInChart_transport f B A W hV hU e₀ e₁ hz]
++  exact evaluatedLineTransition_mul_reverse f A B W hU hV (e₀.symm z)
++
++/-- Three actual frame coefficients satisfy the cocycle identity in every chart. -/
++theorem lineTransitionInChart_comp
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V) (D : ModuleTrivialOn F T)
++    (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T)
++    (e : OpenPartialHomeomorph (AffineSchemePoint f W) ℂ) (z : ℂ) :
++    lineTransitionInChart f A B W hU hV e z *
++        lineTransitionInChart f B D W hV hT e z =
++      lineTransitionInChart f A D W hU hT e z :=
++  evaluatedLineTransition_comp f A B D W hU hV hT (e.symm z)
++
++/-- Localization proves the actual frame coefficient analytic on the whole
++restricted target. Only the original chart's regular-evaluation theorem is used. -/
++theorem analyticOnNhd_lineTransitionInChart_restrict
++    (A : ModuleTrivialOn F U) (B : ModuleTrivialOn F V)
++    (hU : W ≤ U) (hV : W ≤ V) {P : X.Opens} (hP : IsAffineOpen P)
++    (a : Γ(X, P)) (i : W ≤ P) (hW : W = X.basicOpen a)
++    (q : AffineSchemePoint f W)
++    (e : OpenPartialHomeomorph (AffineSchemePoint f P) ℂ)
++    (heval : ∀ s : Γ(X, P),
++      AnalyticOnNhd ℂ (fun z => sectionEvaluation f (e.symm z) s) e.target) :
++    let hi := isOpenEmbedding_mapOfLE_of_eq_basicOpen f hP a i hW
++    let d := restrictChart f i hi q e
++    AnalyticOnNhd ℂ (lineTransitionInChart f A B W hU hV d) d.target := by
++  exact analyticOnNhd_restrictChart_symm_eval_of_eq_basicOpen f hP a i hW _ q e heval
++    (lineTransition A B W hU hV)
++
++end ArithCoh.Archimedean.AffineSchemePoint
+--- /dev/null
++++ b/RequestProject/Archimedean/ComplexFibreLineTransitions.lean
+@@ -0,0 +1,208 @@
++module
++
++public import RequestProject.Archimedean.ChartLineTransitions
++public import RequestProject.Archimedean.ComplexFibreChosenChart
++
++/-!
++# Holomorphic frame transitions of the actual complex coefficient sheaf
++
++For the actual pullback `complexLine C σ L`, genuine algebraic frame changes
++are evaluated in the already constructed complex-fibre charts. Their analytic
++regularity is proved from localization, and their nonvanishing and inverse
++identities are proved from the reverse algebraic frame change.
++
++At every genuine point belonging to two chart sources and two frame domains,
++the endpoint constructs a common principal refinement inside both frame
++domains. The retained coordinate changes use the literal restricted charts.
++The hypotheses keep generic-fibre smooth relative dimension one, the genuine
++frames, and membership in their actual domains explicit.
++
++This is a local analytification bridge. It does not yet construct the total
++analytic line bundle, smooth coefficient-valued forms, or their differential.
++-/
++
++@[expose] public section
++noncomputable section
++
++open AlgebraicGeometry CategoryTheory NumberField
++
++namespace ArithCoh.Archimedean
++
++open ArithCoh.Curves ArithCoh.RelativeCanonical AffineSchemePoint
++
++/-- A common principal neighborhood can also be required to lie in any given
++open neighborhood. This will enforce the actual algebraic frame domains. -/
++theorem exists_commonPrincipal_le_open
++    {X : Scheme.{0}} {U V P : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
++    (x : X) (hxU : x ∈ U) (hxV : x ∈ V) (hxP : x ∈ P) :
++    ∃ (a : Γ(X, U)) (b : Γ(X, V)),
++      X.basicOpen a = X.basicOpen b ∧ X.basicOpen a ≤ P ∧ x ∈ X.basicOpen a := by
++  obtain ⟨b, hbP, hxb⟩ := hV.exists_basicOpen_le ⟨x, hxP⟩ hxV
++  obtain ⟨a, c, hac, hxa⟩ :=
++    exists_basicOpen_le_affine_inter hU (hV.basicOpen b) x ⟨hxU, hxb⟩
++  obtain ⟨b', hb'⟩ := IsAffineOpen.basicOpen_basicOpen_is_basicOpen hV b c
++  refine ⟨a, b', hac.trans hb'.symm, ?_, hxa⟩
++  rw [hac]
++  exact (X.basicOpen_le c).trans hbP
++
++variable {K : Type} [Field K] [NumberField K]
++  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
++
++/-- Actual local scalar frames are obtained from the proved rank-one pullback,
++not supplied by a new analytic bundle interface. -/
++theorem complexLine_exists_scalarFrame (L : C.X.Modules) (hL : LocallyRankOne L)
++    (p : ComplexRationalPoint C σ) :
++    ∃ U : (complexFibre C σ).Opens, p.1 default ∈ U ∧
++      Nonempty (ModuleTrivialOn (complexLine C σ L) U) := by
++  obtain ⟨U, hp, ⟨e⟩⟩ := complexLine_locallyRankOne C σ L hL (p.1 default)
++  exact ⟨U, hp, ⟨lineCoordinatesOfRestrictionIso e⟩⟩
++
++/-- Both opposite genuine frame coefficients are analytic and nonzero in the
++two restricted chosen charts. Their product, after the literal coordinate
++transition, is one on its actual source. No line-transition analyticity or
++inverse identity is an input. -/
++theorem complexLineTransition_analyticOnNhd_commonPrincipal
++    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
++    (L : C.X.Modules) (p₀ p₁ : ComplexRationalPoint C σ)
++    {U V W : (complexFibre C σ).Opens}
++    (A : ModuleTrivialOn (complexLine C σ L) U)
++    (B : ModuleTrivialOn (complexLine C σ L) V)
++    (hU : W ≤ U) (hV : W ≤ V)
++    (i₀ : W ≤ (complexFibreChosenChart C σ hSmooth p₀).affineOpen)
++    (i₁ : W ≤ (complexFibreChosenChart C σ hSmooth p₁).affineOpen)
++    (a : Γ(complexFibre C σ, (complexFibreChosenChart C σ hSmooth p₀).affineOpen))
++    (b : Γ(complexFibre C σ, (complexFibreChosenChart C σ hSmooth p₁).affineOpen))
++    (hW₀ : W = (complexFibre C σ).basicOpen a)
++    (hW₁ : W = (complexFibre C σ).basicOpen b)
++    (r : ComplexFibreAffinePoint C σ W) :
++    let D₀ := complexFibreChosenChart C σ hSmooth p₀
++    let D₁ := complexFibreChosenChart C σ hSmooth p₁
++    let hi₀ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++      D₀.isAffineOpen a i₀ hW₀
++    let hi₁ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++      D₁.isAffineOpen b i₁ hW₁
++    let d₀ := restrictChart (complexFibreMap C σ) i₀ hi₀ r D₀.chart
++    let d₁ := restrictChart (complexFibreMap C σ) i₁ hi₁ r D₁.chart
++    let g₀₁ := lineTransitionInChart (complexFibreMap C σ) A B W hU hV d₀
++    let g₁₀ := lineTransitionInChart (complexFibreMap C σ) B A W hV hU d₁
++    AnalyticOnNhd ℂ g₀₁ d₀.target ∧ AnalyticOnNhd ℂ g₁₀ d₁.target ∧
++      (∀ z ∈ d₀.target, g₀₁ z ≠ 0) ∧ (∀ z ∈ d₁.target, g₁₀ z ≠ 0) ∧
++      ∀ z ∈ (d₀.symm.trans d₁).source, g₀₁ z * g₁₀ ((d₀.symm.trans d₁) z) = 1 := by
++  dsimp only
++  refine ⟨?_, ?_, ?_, ?_, ?_⟩
++  · exact analyticOnNhd_lineTransitionInChart_restrict (complexFibreMap C σ) A B hU hV
++      (complexFibreChosenChart C σ hSmooth p₀).isAffineOpen a i₀ hW₀ r
++      (complexFibreChosenChart C σ hSmooth p₀).chart
++      (complexFibreChosenChart C σ hSmooth p₀).analytic_inverse_evaluation
++  · exact analyticOnNhd_lineTransitionInChart_restrict (complexFibreMap C σ) B A hV hU
++      (complexFibreChosenChart C σ hSmooth p₁).isAffineOpen b i₁ hW₁ r
++      (complexFibreChosenChart C σ hSmooth p₁).chart
++      (complexFibreChosenChart C σ hSmooth p₁).analytic_inverse_evaluation
++  · intro z _
++    exact lineTransitionInChart_ne_zero (complexFibreMap C σ) A B W hU hV _ z
++  · intro z _
++    exact lineTransitionInChart_ne_zero (complexFibreMap C σ) B A W hV hU _ z
++  · intro z hz
++    exact lineTransitionInChart_mul_reverse_transport (complexFibreMap C σ)
++      A B W hU hV _ _ hz
++
++/-- A genuine common chart point in both algebraic frame domains produces a
++common principal restriction with nonempty actual overlap and holomorphic,
++nowhere-zero coefficient transitions. The frame domains need not themselves
++be affine or coincide with the chosen affine chart domains. -/
++theorem complexLineTransition_exists_commonPrincipal
++    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
++    (L : C.X.Modules) (p₀ p₁ : ComplexRationalPoint C σ)
++    {U V : (complexFibre C σ).Opens}
++    (A : ModuleTrivialOn (complexLine C σ L) U)
++    (B : ModuleTrivialOn (complexLine C σ L) V)
++    (q₀ : ComplexFibreAffinePoint C σ (complexFibreChosenChart C σ hSmooth p₀).affineOpen)
++    (q₁ : ComplexFibreAffinePoint C σ (complexFibreChosenChart C σ hSmooth p₁).affineOpen)
++    (hp : q₀.1 ≫ (complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι =
++      q₁.1 ≫ (complexFibreChosenChart C σ hSmooth p₁).affineOpen.ι)
++    (hq₀ : q₀ ∈ (complexFibreChosenChart C σ hSmooth p₀).chart.source)
++    (hq₁ : q₁ ∈ (complexFibreChosenChart C σ hSmooth p₁).chart.source)
++    (hA : (q₀.1 ≫ (complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι) default ∈ U)
++    (hB : (q₀.1 ≫ (complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι) default ∈ V) :
++    let D₀ := complexFibreChosenChart C σ hSmooth p₀
++    let D₁ := complexFibreChosenChart C σ hSmooth p₁
++    ∃ (W : (complexFibre C σ).Opens) (i₀ : W ≤ D₀.affineOpen) (i₁ : W ≤ D₁.affineOpen)
++      (hU : W ≤ U) (hV : W ≤ V)
++      (a : Γ(complexFibre C σ, D₀.affineOpen))
++      (b : Γ(complexFibre C σ, D₁.affineOpen))
++      (hW₀ : W = (complexFibre C σ).basicOpen a)
++      (hW₁ : W = (complexFibre C σ).basicOpen b)
++      (r : ComplexFibreAffinePoint C σ W),
++      mapOfLE (complexFibreMap C σ) i₀ r = q₀ ∧
++      mapOfLE (complexFibreMap C σ) i₁ r = q₁ ∧
++      (let hi₀ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++         D₀.isAffineOpen a i₀ hW₀
++       let hi₁ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++         D₁.isAffineOpen b i₁ hW₁
++       let d₀ := restrictChart (complexFibreMap C σ) i₀ hi₀ r D₀.chart
++       let d₁ := restrictChart (complexFibreMap C σ) i₁ hi₁ r D₁.chart
++       let g₀₁ := lineTransitionInChart (complexFibreMap C σ) A B W hU hV d₀
++       let g₁₀ := lineTransitionInChart (complexFibreMap C σ) B A W hV hU d₁
++       r ∈ d₀.source ∧ r ∈ d₁.source ∧ d₀ r ∈ (d₀.symm.trans d₁).source ∧
++       IsOpen (d₀.symm.trans d₁).source ∧
++       AnalyticOnNhd ℂ g₀₁ d₀.target ∧ AnalyticOnNhd ℂ g₁₀ d₁.target ∧
++       (∀ z ∈ d₀.target, g₀₁ z ≠ 0) ∧ (∀ z ∈ d₁.target, g₁₀ z ≠ 0) ∧
++       ∀ z ∈ (d₀.symm.trans d₁).source,
++         g₀₁ z * g₁₀ ((d₀.symm.trans d₁) z) = 1) := by
++  dsimp only
++  let D₀ := complexFibreChosenChart C σ hSmooth p₀
++  let D₁ := complexFibreChosenChart C σ hSmooth p₁
++  let x : complexFibre C σ := (q₀.1 ≫ D₀.affineOpen.ι) default
++  have hx₀ : x ∈ D₀.affineOpen := (q₀.1 default).property
++  have hx₁ : x ∈ D₁.affineOpen := by
++    change (q₀.1 ≫ D₀.affineOpen.ι) default ∈ D₁.affineOpen
++    rw [hp]
++    exact (q₁.1 default).property
++  obtain ⟨a, b, hab, hAB, hx⟩ := exists_commonPrincipal_le_open
++    D₀.isAffineOpen D₁.isAffineOpen x hx₀ hx₁ (show x ∈ U ⊓ V from ⟨hA, hB⟩)
++  let W := (complexFibre C σ).basicOpen a
++  have i₀ : W ≤ D₀.affineOpen := (complexFibre C σ).basicOpen_le a
++  have i₁ : W ≤ D₁.affineOpen := by
++    change (complexFibre C σ).basicOpen a ≤ D₁.affineOpen
++    rw [hab]
++    exact (complexFibre C σ).basicOpen_le b
++  have hU : W ≤ U := hAB.trans inf_le_left
++  have hV : W ≤ V := hAB.trans inf_le_right
++  obtain ⟨r, hr⟩ := exists_affineSchemePoint_of_mem (complexFibreMap C σ) W
++    (q₀.1 ≫ D₀.affineOpen.ι) (by simpa only [Category.assoc] using q₀.2) hx
++  have hr₀ : mapOfLE (complexFibreMap C σ) i₀ r = q₀ := by
++    apply Subtype.ext
++    apply (cancel_mono D₀.affineOpen.ι).1
++    change (mapOfLE (complexFibreMap C σ) i₀ r).1 ≫ D₀.affineOpen.ι =
++      q₀.1 ≫ D₀.affineOpen.ι
++    rw [mapOfLE_comp_ι]
++    exact hr
++  have hr₁ : mapOfLE (complexFibreMap C σ) i₁ r = q₁ := by
++    apply Subtype.ext
++    apply (cancel_mono D₁.affineOpen.ι).1
++    change (mapOfLE (complexFibreMap C σ) i₁ r).1 ≫ D₁.affineOpen.ι =
++      q₁.1 ≫ D₁.affineOpen.ι
++    rw [mapOfLE_comp_ι]
++    exact hr.trans hp
++  refine ⟨W, i₀, i₁, hU, hV, a, b, rfl, hab, r, hr₀, hr₁, ?_⟩
++  let hi₀ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++    D₀.isAffineOpen a i₀ rfl
++  let hi₁ := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C σ)
++    D₁.isAffineOpen b i₁ hab
++  let d₀ := restrictChart (complexFibreMap C σ) i₀ hi₀ r D₀.chart
++  let d₁ := restrictChart (complexFibreMap C σ) i₁ hi₁ r D₁.chart
++  have hs₀ : r ∈ d₀.source := by
++    change r ∈ Set.univ ∧ mapOfLE (complexFibreMap C σ) i₀ r ∈ D₀.chart.source
++    exact ⟨Set.mem_univ _, hr₀.symm ▸ hq₀⟩
++  have hs₁ : r ∈ d₁.source := by
++    change r ∈ Set.univ ∧ mapOfLE (complexFibreMap C σ) i₁ r ∈ D₁.chart.source
++    exact ⟨Set.mem_univ _, hr₁.symm ▸ hq₁⟩
++  refine ⟨hs₀, hs₁, ?_, (d₀.symm.trans d₁).open_source, ?_⟩
++  · change d₀ r ∈ d₀.target ∧ d₀.symm (d₀ r) ∈ d₁.source
++    refine ⟨d₀.map_source hs₀, ?_⟩
++    rw [d₀.left_inv hs₀]
++    exact hs₁
++  · exact complexLineTransition_analyticOnNhd_commonPrincipal C σ hSmooth L p₀ p₁
++      A B hU hV i₀ i₁ a b rfl hab r
++
++end ArithCoh.Archimedean
+--- /dev/null
++++ b/RequestProject/Archimedean/ComplexFibreLineTransitionsAudit.lean
+@@ -0,0 +1,47 @@
++module
++
++public import RequestProject.Archimedean.ComplexFibreLineTransitions
++
++/-! Named declaration and dependency audit for actual holomorphic line transitions. -/
++
++#check @ArithCoh.RelativeCanonical.lineTransition_self
++#check @ArithCoh.RelativeCanonical.lineTransition_comp
++#check @ArithCoh.RelativeCanonical.lineTransition_mul_reverse
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero
++#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport
++#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp
++#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict
++#check @ArithCoh.Archimedean.exists_commonPrincipal_le_open
++#check @ArithCoh.Archimedean.complexLine_exists_scalarFrame
++#check @ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal
++#check @ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal
++
++#print axioms ArithCoh.RelativeCanonical.lineTransition_self
++#print axioms ArithCoh.RelativeCanonical.lineTransition_comp
++#print axioms ArithCoh.RelativeCanonical.lineTransition_mul_reverse
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp
++#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict
++#print axioms ArithCoh.Archimedean.exists_commonPrincipal_le_open
++#print axioms ArithCoh.Archimedean.complexLine_exists_scalarFrame
++#print axioms ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal
++#print axioms ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal

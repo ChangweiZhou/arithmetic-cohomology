@@ -1,0 +1,30 @@
+@ArithCoh.Archimedean.localDbar_of_hasDerivAt : ∀ {f : ℂ → ℂ} {z a : ℂ},
+  HasDerivAt f a z → ArithCoh.Archimedean.localDbar f z = 0
+'ArithCoh.Archimedean.localDbar_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_mul : ∀ {f g : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ f z →
+    DifferentiableAt ℝ g z →
+      ArithCoh.Archimedean.localDbar (fun w => f w * g w) z =
+        ArithCoh.Archimedean.localDbar f z * g z + f z * ArithCoh.Archimedean.localDbar g z
+'ArithCoh.Archimedean.localDbar_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_mul_of_hasDerivAt : ∀ {f g : ℂ → ℂ} {z a : ℂ},
+  DifferentiableAt ℝ f z →
+    HasDerivAt g a z → ArithCoh.Archimedean.localDbar (fun w => f w * g w) z = ArithCoh.Archimedean.localDbar f z * g z
+'ArithCoh.Archimedean.localDbar_mul_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.form10_comp_complex_smul : ∀ (t a : ℂ),
+  (ArithCoh.Archimedean.form10 t).comp (a • 1) = ArithCoh.Archimedean.form10 (t * a)
+'ArithCoh.Archimedean.form10_comp_complex_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_comp_mul_deriv_of_analyticAt : ∀ {t T : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ t (T z) →
+    AnalyticAt ℂ T z →
+      ArithCoh.Archimedean.localDbar (fun w => t (T w) * deriv T w) z =
+        ArithCoh.Archimedean.localDbar t (T z) * star (deriv T z) * deriv T z
+'ArithCoh.Archimedean.localDbar_comp_mul_deriv_of_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbarComplementary_comp_mul_deriv_of_analyticAt : ∀ {t T : ℂ → ℂ} {z : ℂ},
+  DifferentiableAt ℝ t (T z) →
+    AnalyticAt ℂ T z →
+      ArithCoh.Archimedean.localDbarComplementary (fun w => t (T w) * deriv T w) z =
+        (ArithCoh.Archimedean.localDbarComplementary t (T z)).compContinuousLinearMap (fderiv ℝ T z)
+'ArithCoh.Archimedean.localDbarComplementary_comp_mul_deriv_of_analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+
+#check @ArithCoh.Archimedean.localDbar_of_hasDerivAt
+#print axioms ArithCoh.Archimedean.localDbar_of_hasDerivAt
+#check @ArithCoh.Archimedean.localDbar_mul
+#print axioms ArithCoh.Archimedean.localDbar_mul
+#check @ArithCoh.Archimedean.localDbar_mul_of_hasDerivAt
+#print axioms ArithCoh.Archimedean.localDbar_mul_of_hasDerivAt
+#check @ArithCoh.Archimedean.form10_comp_complex_smul
+#print axioms ArithCoh.Archimedean.form10_comp_complex_smul
+#check @ArithCoh.Archimedean.localDbar_comp_mul_deriv_of_analyticAt
+#print axioms ArithCoh.Archimedean.localDbar_comp_mul_deriv_of_analyticAt
+#check @ArithCoh.Archimedean.localDbarComplementary_comp_mul_deriv_of_analyticAt
+#print axioms ArithCoh.Archimedean.localDbarComplementary_comp_mul_deriv_of_analyticAt
