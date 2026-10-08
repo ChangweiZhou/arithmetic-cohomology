@@ -1,0 +1,88 @@
+{
+  "status": "focused Lean checks passed",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "actual_sessions": [
+    23314,
+    29588
+  ],
+  "new_queries": 33,
+  "results": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf",
+      "exit_code": 0,
+      "elapsed_seconds": 10.947816428990336,
+      "source_sha256": "266ffe0db452eb0530f12ffd32385dd9da92aebd1a3ec356417f91ed58db0676",
+      "audit_queries": [],
+      "axioms": []
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicLineSheafAudit",
+      "exit_code": 0,
+      "elapsed_seconds": 90.00151376701251,
+      "source_sha256": "60509010860bdc72dbda71b34c387450cda8d2a77c3951c522d1afec7d90b1d2",
+      "audit_queries": [
+        "ArithCoh.Archimedean.complexFibreOpenLineDbar_eq_zero_iff_localDbarForm",
+        "ArithCoh.Archimedean.complexFibreOpenLineDbar_eq_zero_iff_differentiableOn",
+        "ArithCoh.Archimedean.complexFibreOpenLineDbar_eq_zero_iff_analyticOnNhd",
+        "ArithCoh.Archimedean.complexFibreOpenLineDbar_eq_zero_iff_analyticOnNhd_of_representatives",
+        "ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic",
+        "ArithCoh.Archimedean.complexFibreOpenLineDbar_eq_zero_iff_holomorphic",
+        "ArithCoh.Archimedean.complexFibreOpenHolomorphicLineSubmodule",
+        "ArithCoh.Archimedean.complexFibreOpenHolomorphicLineSubmodule_eq_ker",
+        "ArithCoh.Archimedean.complexFibreOpenLineZeroHolomorphic_restrict",
+        "ArithCoh.Archimedean.complexFibreOpenHolomorphicLineRestrict",
+        "ArithCoh.Archimedean.complexFibreOpenHolomorphicLineRestrict_id",
+        "ArithCoh.Archimedean.complexFibreOpenHolomorphicLineRestrict_comp",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLinePresheaf",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLinePresheafInclusion",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLine_compatibleSmooth",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLine_glue_holomorphic",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLinePresheaf_isSheaf",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf",
+        "ArithCoh.Archimedean.complexFibreLineSheafPreadditive",
+        "ArithCoh.Archimedean.complexFibreLineDbarSheafHom",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheafInclusion",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheafInclusion_comp_dbar",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheafLift",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheafLift_fac",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheafInclusion_mono",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf_isKernel",
+        "ArithCoh.Archimedean.complexFibreOpenLineZeroHolomorphic_top_iff",
+        "ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf_topEquiv"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafExact",
+      "exit_code": 0,
+      "elapsed_seconds": 4.878452572011156,
+      "source_sha256": "0c50dacf7f001d2baba1ca0cabc88086c08e8702bfc5be58baa7bc7e6fdf44a9",
+      "audit_queries": [],
+      "axioms": []
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafExactAudit",
+      "exit_code": 0,
+      "elapsed_seconds": 19.120398216997273,
+      "source_sha256": "0396c22cdee899b55f6b9df4d9feb993bb94ed2185de6e0deb85cdbefe008c8d",
+      "audit_queries": [
+        "ArithCoh.Archimedean.complexFibreLineSheafAbelian",
+        "ArithCoh.Archimedean.complexFibreLineDbarPresheafHom_isLocallySurjective",
+        "ArithCoh.Archimedean.complexFibreLineDbarSheafHom_epi",
+        "ArithCoh.Archimedean.complexFibreLineDolbeaultSheafShortComplex",
+        "ArithCoh.Archimedean.complexFibreLineDolbeaultSheaf_shortExact"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "Actual intrinsic holomorphic line sheaf, kernel universal property, and locally exact Dolbeault short exact sequence. No global surjectivity, sheaf acyclicity, GAGA, Hodge/Quillen metric, or full DRR claim. Full repository build not run."
+}

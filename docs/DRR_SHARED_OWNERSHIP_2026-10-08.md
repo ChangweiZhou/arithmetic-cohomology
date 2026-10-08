@@ -38,3 +38,8 @@ The [integral pairing handoff](DRR_INTEGRAL_PAIRING_HANDOFF_2026-10-08.md), publ
 The [complete cross-effect base-change handoff](DRR_CROSS_EFFECT_BASE_CHANGE_HANDOFF_2026-10-08.md), published at `dff4183b`, now closes the full ordinary-line scalar-extension square through `PairingMaps.crossEffect_baseChange`, using the actual dual/tensor identifications. Its positive cancellation component is `quotient_baseChange`. Reuse both results; they require the stated invertibility hypotheses, but no flatness of the scalar algebra or free integral generator. Full graded geometric normalization and Hodge/Quillen compatibility remain separate.
 
 The [insertion coherence and units handoff](DRR_INSERTION_COHERENCE_UNITS_HANDOFF_2026-10-08.md), published at `a12f0df6`, constructs successive ordinary insertion/cancellation coherences and the unique integral comparison unit of two already-integral line isomorphisms. Its cross-effect discrepancy is the actual unit ratio u/v. Reuse these outputs; applying this unit construction to a merely generic Mumford map before proving integrality would be circular, and no metric normalization follows automatically.
+
+
+## Analytic update: intrinsic holomorphic kernel and sheaf exactness
+
+The actual intrinsic holomorphic line sheaf and universal kernel identification are checked (28 queries), and the genuine line Dolbeault sheaf sequence is short exact (five queries). Local surjectivity is derived from the existing Cauchy-transform solution. All 33 closures are standard three. Next: smooth degree-zero H¹ vanishing and genuine holomorphic H¹/Dolbeault-cokernel comparison. Global surjectivity, acyclicity, GAGA, Hodge metrics and Quillen torsion are not claimed. See `Holomorphic_LINE_DOLBEAULT_EXACT_2026-10-08.md`.

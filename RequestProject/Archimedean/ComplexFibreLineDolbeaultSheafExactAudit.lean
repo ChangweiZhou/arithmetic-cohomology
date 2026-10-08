@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafExact
+
+#print axioms ArithCoh.Archimedean.complexFibreLineSheafAbelian
+#print axioms ArithCoh.Archimedean.complexFibreLineDbarPresheafHom_isLocallySurjective
+#print axioms ArithCoh.Archimedean.complexFibreLineDbarSheafHom_epi
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultSheafShortComplex
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultSheaf_shortExact
