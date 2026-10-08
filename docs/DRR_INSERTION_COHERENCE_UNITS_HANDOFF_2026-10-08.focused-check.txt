@@ -1,0 +1,259 @@
+⚠ [2306/2329] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8042/8054] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8048/8054] Replayed RequestProject.DRR.InsertionMaps.TwoTerm
+warning: RequestProject/DRR/InsertionMaps/TwoTerm.lean:106:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.InsertionMaps.insertionScalar_lattices`:
+  [FaithfulSMul R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FaithfulSMul R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8050/8054] Replayed RequestProject.DRR.PairingMaps.BaseChange
+warning: RequestProject/DRR/PairingMaps/BaseChange.lean:143:23: This simp argument is unused:
+  LinearEquiv.coe_toLinearMap
+
+Hint: Omit it from the simp argument list.
+  simp only [L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵L̵i̵n̵e̵a̵r̵M̵a̵p̵,̵ ̵TensorProduct.tmul_zero, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/DRR/PairingMaps/BaseChange.lean:202:23: This simp argument is unused:
+  LinearEquiv.coe_toLinearMap
+
+Hint: Omit it from the simp argument list.
+  simp only [L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵L̵i̵n̵e̵a̵r̵M̵a̵p̵,̵ ̵TensorProduct.tmul_zero, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8053/8054] Built RequestProject.DRR.PairingMaps (28s)
+ℹ [8054/8054] Built RequestProject.DRR.PairingMaps.KernelAudit (315s)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.Evaluation 16
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.Naturality 8
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.Normalization 9
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.ExactModels 31
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.BaseChange 29
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.InsertionCoherence 17
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_MODULE RequestProject.DRR.PairingMaps.UnitComparison 28
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_AXIOMS [Quot.sound, propext, Classical.choice]
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_TOTAL_MODULES 7
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_TOTAL_DECLARATIONS 138
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:9:0: DRR_PAIRING_KERNEL_PASSED
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:53:0: ArithCoh.DRR.PairingMaps.quotientDual_tmul_apply.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} {C : Type u_4} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B]
+  [AddCommGroup C] [_root_.Module R C] [Module.Invertible R B] (i : TensorProduct R A C ≃ₗ[R] B) (a : A)
+  (b : Module.Dual R B) (c : C) : ((ArithCoh.DRR.PairingMaps.quotientDual i) (a ⊗ₜ[R] b)) c = b (i (a ⊗ₜ[R] c))
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:54:0: ArithCoh.DRR.PairingMaps.crossEffect.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} [AddCommGroup A] [_root_.Module R A]
+  [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D] [_root_.Module R D]
+  [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F] [Module.Invertible R B]
+  [Module.Invertible R D] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R D F ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.CrossEffectLine R A B D E ≃ₗ[R] TensorProduct R (Module.Dual R C) F
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:55:0: ArithCoh.DRR.PairingMaps.crossEffect_naturality.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13}
+  {R : Type u_1} [CommRing R] {A : Type u_2} {B : Type u_3} {C : Type u_4} {A' : Type u_5} {B' : Type u_6}
+  {C' : Type u_7} {D : Type u_8} {E : Type u_9} {F : Type u_10} {D' : Type u_11} {E' : Type u_12} {F' : Type u_13}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup A'] [_root_.Module R A'] [AddCommGroup B'] [_root_.Module R B'] [AddCommGroup C'] [_root_.Module R C']
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [AddCommGroup D'] [_root_.Module R D'] [AddCommGroup E'] [_root_.Module R E'] [AddCommGroup F'] [_root_.Module R F']
+  [Module.Invertible R B] [Module.Invertible R B'] [Module.Invertible R D] [Module.Invertible R D'] (a : A ≃ₗ[R] A')
+  (b : B ≃ₗ[R] B') (c : C ≃ₗ[R] C') (d : D ≃ₗ[R] D') (e : E ≃ₗ[R] E') (f : F ≃ₗ[R] F') (i : TensorProduct R A C ≃ₗ[R] B)
+  (j : TensorProduct R D F ≃ₗ[R] E) :
+  TensorProduct.congr (TensorProduct.congr a b.symm.dualMap) (TensorProduct.congr d.symm.dualMap e) ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.crossEffect (ArithCoh.DRR.PairingMaps.conjugateInsertion a b c i)
+        (ArithCoh.DRR.PairingMaps.conjugateInsertion d e f j) =
+    ArithCoh.DRR.PairingMaps.crossEffect i j ≪≫ₗ TensorProduct.congr c.symm.dualMap f
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:56:0: ArithCoh.DRR.PairingMaps.crossEffect_scale.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R]
+  {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} [AddCommGroup A]
+  [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D]
+  [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F] [Module.Invertible R B]
+  [Module.Invertible R D] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R D F ≃ₗ[R] E) (u v : Rˣ) :
+  ArithCoh.DRR.PairingMaps.crossEffect (ArithCoh.DRR.PairingMaps.scaleInsertion i u)
+      (ArithCoh.DRR.PairingMaps.scaleInsertion j v) =
+    ArithCoh.DRR.PairingMaps.crossEffect i j ≪≫ₗ LinearEquiv.smulOfUnit (u * v⁻¹)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:57:0: ArithCoh.DRR.PairingMaps.crossEffect_common_normalization.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [Module.Invertible R B] [Module.Invertible R D] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R D F ≃ₗ[R] E)
+  (u : Rˣ) :
+  ArithCoh.DRR.PairingMaps.crossEffect (ArithCoh.DRR.PairingMaps.scaleInsertion i u)
+      (ArithCoh.DRR.PairingMaps.scaleInsertion j u) =
+    ArithCoh.DRR.PairingMaps.crossEffect i j
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:58:0: ArithCoh.DRR.PairingMaps.canonicalPairing.{u, v, w} {R : Type u} [CommRing R] {K : Type v} [Field K] [Algebra R K]
+  [FaithfulSMul R K] (A B C D E F : ArithCoh.DRR.PairingMaps.IntegralModel R K) (S : A.Exact B C) (T : D.Exact E F)
+  [Module.Projective R ↑C.term0] [Module.Projective R ↑C.term1] [Module.Projective R ↑F.term0]
+  [Module.Projective R ↑F.term1] :
+  ArithCoh.DRR.PairingMaps.CrossEffectLine R A.line B.line D.line E.line ≃ₗ[R]
+    TensorProduct R (Module.Dual R C.line) F.line
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:59:0: ArithCoh.DRR.PairingMaps.insertionPairing_section_independent.{u, v, w} {R : Type u} [CommRing R] {K : Type v} [Field K]
+  [Algebra R K] [FaithfulSMul R K] (A B C D E F : ArithCoh.DRR.PairingMaps.IntegralModel R K) (S : A.Exact B C)
+  (T : D.Exact E F) (s0 s0' : S.row0.Section) (s1 s1' : S.row1.Section) (t0 t0' : T.row0.Section)
+  (t1 t1' : T.row1.Section) :
+  ArithCoh.DRR.PairingMaps.insertionPairing A B C D E F S T s0 s1 t0 t1 =
+    ArithCoh.DRR.PairingMaps.insertionPairing A B C D E F S T s0' s1' t0' t1'
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:60:0: ArithCoh.DRR.PairingMaps.canonicalPairing_eq_insertionPairing.{u, v, w} {R : Type u} [CommRing R] {K : Type v} [Field K]
+  [Algebra R K] [FaithfulSMul R K] (A B C D E F : ArithCoh.DRR.PairingMaps.IntegralModel R K) (S : A.Exact B C)
+  (T : D.Exact E F) [Module.Projective R ↑C.term0] [Module.Projective R ↑C.term1] [Module.Projective R ↑F.term0]
+  [Module.Projective R ↑F.term1] (s0 : S.row0.Section) (s1 : S.row1.Section) (t0 : T.row0.Section)
+  (t1 : T.row1.Section) :
+  ArithCoh.DRR.PairingMaps.canonicalPairing A B C D E F S T =
+    ArithCoh.DRR.PairingMaps.insertionPairing A B C D E F S T s0 s1 t0 t1
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:61:0: ArithCoh.DRR.PairingMaps.dualExtension_tmul_apply.{u_1, u_2, u_6} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_6} [AddCommGroup M] [_root_.Module R M] [Module.Invertible R M] (s t : S)
+  (f : Module.Dual R M) (m : M) :
+  ((ArithCoh.DRR.PairingMaps.dualExtension S) (s ⊗ₜ[R] f)) (t ⊗ₜ[R] m) = s * t * (algebraMap R S) (f m)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:62:0: ArithCoh.DRR.PairingMaps.dualExtension_one_tmul.{u_1, u_2, u_6} {R : Type u_1} [CommRing R] (S : Type u_2) [CommRing S]
+  [Algebra R S] {M : Type u_6} [AddCommGroup M] [_root_.Module R M] [Module.Invertible R M] (f : Module.Dual R M) :
+  (ArithCoh.DRR.PairingMaps.dualExtension S) (1 ⊗ₜ[R] f) = (Module.Dual.baseChange S) f
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:63:0: ArithCoh.DRR.PairingMaps.quotientDual_baseChange.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {A : Type u_3} {B : Type u_4} {C : Type u_5} [AddCommGroup A] [_root_.Module R A]
+  [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [Module.Invertible R B]
+  [Module.Invertible R C] (i : TensorProduct R A C ≃ₗ[R] B) :
+  TensorProduct.AlgebraTensorModule.distribBaseChange R S A (Module.Dual R B) ≪≫ₗ
+        TensorProduct.congr (LinearEquiv.refl S (TensorProduct R S A)) (ArithCoh.DRR.PairingMaps.dualExtension S) ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.quotientDual (ArithCoh.DRR.PairingMaps.extendedInsertion S i) =
+    LinearEquiv.baseChange R S (TensorProduct R A (Module.Dual R B)) (Module.Dual R C)
+        (ArithCoh.DRR.PairingMaps.quotientDual i) ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.dualExtension S
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:64:0: ArithCoh.DRR.PairingMaps.quotient_baseChange.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {A : Type u_3} {B : Type u_4} {C : Type u_5} [AddCommGroup A] [_root_.Module R A]
+  [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [Module.Invertible R A]
+  (i : TensorProduct R A C ≃ₗ[R] B) :
+  ArithCoh.DRR.PairingMaps.dualTensorExtension S ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.quotient (ArithCoh.DRR.PairingMaps.extendedInsertion S i) =
+    LinearEquiv.baseChange R S (TensorProduct R (Module.Dual R A) B) C (ArithCoh.DRR.PairingMaps.quotient i)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:65:0: ArithCoh.DRR.PairingMaps.crossEffectExtension.{u_1, u_2, u_3, u_4, u_7, u_8} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {A : Type u_3} {B : Type u_4} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B]
+  [_root_.Module R B] {D : Type u_7} {E : Type u_8} [AddCommGroup D] [_root_.Module R D] [AddCommGroup E]
+  [_root_.Module R E] [Module.Invertible R B] [Module.Invertible R D] :
+  TensorProduct R S (ArithCoh.DRR.PairingMaps.CrossEffectLine R A B D E) ≃ₗ[S]
+    ArithCoh.DRR.PairingMaps.CrossEffectLine S (TensorProduct R S A) (TensorProduct R S B) (TensorProduct R S D)
+      (TensorProduct R S E)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:66:0: ArithCoh.DRR.PairingMaps.crossEffect_baseChange.{u_1, u_2, u_3, u_4, u_5, u_7, u_8, u_9} {R : Type u_1} [CommRing R]
+  (S : Type u_2) [CommRing S] [Algebra R S] {A : Type u_3} {B : Type u_4} {C : Type u_5} [AddCommGroup A]
+  [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] {D : Type u_7}
+  {E : Type u_8} {F : Type u_9} [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E]
+  [AddCommGroup F] [_root_.Module R F] [Module.Invertible R B] [Module.Invertible R C] [Module.Invertible R D]
+  (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R D F ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.crossEffectExtension S ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.crossEffect (ArithCoh.DRR.PairingMaps.extendedInsertion S i)
+        (ArithCoh.DRR.PairingMaps.extendedInsertion S j) =
+    LinearEquiv.baseChange R S (ArithCoh.DRR.PairingMaps.CrossEffectLine R A B D E)
+        (TensorProduct R (Module.Dual R C) F) (ArithCoh.DRR.PairingMaps.crossEffect i j) ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.dualTensorExtension S
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:67:0: ArithCoh.DRR.PairingMaps.quotient_compose.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B]
+  [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D] [_root_.Module R D] [AddCommGroup E]
+  [_root_.Module R E] [Module.Invertible R A] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R B D ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.quotient (ArithCoh.DRR.PairingMaps.composeInsertion i j) =
+    ArithCoh.DRR.PairingMaps.iteratedQuotient i j
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:68:0: ArithCoh.DRR.PairingMaps.quotientDual_compose.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B]
+  [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D] [_root_.Module R D] [AddCommGroup E]
+  [_root_.Module R E] [Module.Invertible R E] [Module.Invertible R D] (i : TensorProduct R A C ≃ₗ[R] B)
+  (j : TensorProduct R B D ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.quotientDual (ArithCoh.DRR.PairingMaps.composeInsertion i j) =
+    ArithCoh.DRR.PairingMaps.iteratedQuotientDual i j
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:69:0: ArithCoh.DRR.PairingMaps.composeInsertion_assoc.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} [CommRing R]
+  {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} {G : Type u_8}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [AddCommGroup G] [_root_.Module R G] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R B D ≃ₗ[R] E)
+  (k : TensorProduct R E F ≃ₗ[R] G) :
+  ArithCoh.DRR.PairingMaps.composeInsertion (ArithCoh.DRR.PairingMaps.composeInsertion i j) k =
+    TensorProduct.congr (LinearEquiv.refl R A) (TensorProduct.assoc R C D F) ≪≫ₗ
+      ArithCoh.DRR.PairingMaps.composeInsertion i (ArithCoh.DRR.PairingMaps.composeInsertion j k)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:70:0: ArithCoh.DRR.PairingMaps.crossEffect_compose.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11} {R : Type u_1}
+  [CommRing R] {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} {G : Type u_8}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [AddCommGroup G] [_root_.Module R G] {H : Type u_9} {I : Type u_10} {J : Type u_11} [AddCommGroup H]
+  [_root_.Module R H] [AddCommGroup I] [_root_.Module R I] [AddCommGroup J] [_root_.Module R J] [Module.Invertible R E]
+  [Module.Invertible R D] [Module.Invertible R F] (i : TensorProduct R A C ≃ₗ[R] B) (j : TensorProduct R B D ≃ₗ[R] E)
+  (k : TensorProduct R F G ≃ₗ[R] H) (l : TensorProduct R H I ≃ₗ[R] J) :
+  ArithCoh.DRR.PairingMaps.crossEffect (ArithCoh.DRR.PairingMaps.composeInsertion i j)
+      (ArithCoh.DRR.PairingMaps.composeInsertion k l) =
+    TensorProduct.congr (ArithCoh.DRR.PairingMaps.iteratedQuotientDual i j)
+      (ArithCoh.DRR.PairingMaps.iteratedQuotient k l)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:71:0: ArithCoh.DRR.PairingMaps.existsUnique_comparisonUnit.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} [AddCommMonoid A] [_root_.Module R A] [AddCommMonoid B] [_root_.Module R B] [Module.Invertible R B]
+  (i j : A ≃ₗ[R] B) : ∃! u, i ≪≫ₗ LinearEquiv.smulOfUnit u = j
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:72:0: ArithCoh.DRR.PairingMaps.comparisonUnit_cocycle.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} [AddCommMonoid A] [_root_.Module R A] [AddCommMonoid B] [_root_.Module R B] [Module.Invertible R B]
+  (i j k : A ≃ₗ[R] B) :
+  ArithCoh.DRR.PairingMaps.comparisonUnit i k =
+    ArithCoh.DRR.PairingMaps.comparisonUnit i j * ArithCoh.DRR.PairingMaps.comparisonUnit j k
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:73:0: ArithCoh.DRR.PairingMaps.comparisonUnit_baseChange.{u_1, u_2, u_3, u_5} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} [AddCommMonoid A] [_root_.Module R A] [AddCommMonoid B] [_root_.Module R B] [Module.Invertible R B]
+  (S : Type u_5) [CommRing S] [Algebra R S] (i j : A ≃ₗ[R] B) :
+  ArithCoh.DRR.PairingMaps.comparisonUnit (LinearEquiv.baseChange R S A B i) (LinearEquiv.baseChange R S A B j) =
+    (Units.map ↑(algebraMap R S)) (ArithCoh.DRR.PairingMaps.comparisonUnit i j)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:74:0: ArithCoh.DRR.PairingMaps.crossEffect_comparisonUnit.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R]
+  {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} [AddCommGroup A]
+  [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D]
+  [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F] [Module.Invertible R B]
+  [Module.Invertible R D] [Module.Invertible R E] (i i' : TensorProduct R A C ≃ₗ[R] B)
+  (j j' : TensorProduct R D F ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.crossEffect i' j' =
+    ArithCoh.DRR.PairingMaps.crossEffect i j ≪≫ₗ
+      LinearEquiv.smulOfUnit
+        (ArithCoh.DRR.PairingMaps.comparisonUnit i i' * (ArithCoh.DRR.PairingMaps.comparisonUnit j j')⁻¹)
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:75:0: ArithCoh.DRR.PairingMaps.crossEffect_equal_of_comparisonUnit_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [Module.Invertible R B] [Module.Invertible R D] [Module.Invertible R E] (i i' : TensorProduct R A C ≃ₗ[R] B)
+  (j j' : TensorProduct R D F ≃ₗ[R] E)
+  (h : ArithCoh.DRR.PairingMaps.comparisonUnit i i' = ArithCoh.DRR.PairingMaps.comparisonUnit j j') :
+  ArithCoh.DRR.PairingMaps.crossEffect i' j' = ArithCoh.DRR.PairingMaps.crossEffect i j
+info: RequestProject/DRR/PairingMaps/KernelAudit.lean:76:0: ArithCoh.DRR.PairingMaps.crossEffect_eq_iff_comparisonUnit_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7}
+  [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  [Module.Invertible R B] [Module.Invertible R C] [Module.Invertible R D] [Module.Invertible R E]
+  [Module.Invertible R F] (i i' : TensorProduct R A C ≃ₗ[R] B) (j j' : TensorProduct R D F ≃ₗ[R] E) :
+  ArithCoh.DRR.PairingMaps.crossEffect i j = ArithCoh.DRR.PairingMaps.crossEffect i' j' ↔
+    ArithCoh.DRR.PairingMaps.comparisonUnit i i' = ArithCoh.DRR.PairingMaps.comparisonUnit j j'
+Build completed successfully (8054 jobs).

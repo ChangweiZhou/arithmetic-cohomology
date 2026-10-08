@@ -5,6 +5,8 @@ public import RequestProject.DRR.PairingMaps.Naturality
 public import RequestProject.DRR.PairingMaps.Normalization
 public import RequestProject.DRR.PairingMaps.ExactModels
 public import RequestProject.DRR.PairingMaps.BaseChange
+public import RequestProject.DRR.PairingMaps.InsertionCoherence
+public import RequestProject.DRR.PairingMaps.UnitComparison
 
 /-! Actual integral negative horizontal cross-effect maps, normalized by
 dual evaluation, natural under integral line isomorphisms and independent

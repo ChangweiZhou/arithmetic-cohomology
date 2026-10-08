@@ -4,7 +4,7 @@ open Lean Elab Command
 set_option maxHeartbeats 0
 
 /-! Exhaustive public/private/generated declaration and transitive-axiom
-audit of the five new pairing implementation modules. -/
+audit of the seven pairing implementation modules. -/
 
 run_cmd do
   let env ← getEnv
@@ -15,7 +15,9 @@ run_cmd do
     `RequestProject.DRR.PairingMaps.Naturality,
     `RequestProject.DRR.PairingMaps.Normalization,
     `RequestProject.DRR.PairingMaps.ExactModels,
-    `RequestProject.DRR.PairingMaps.BaseChange
+    `RequestProject.DRR.PairingMaps.BaseChange,
+    `RequestProject.DRR.PairingMaps.InsertionCoherence,
+    `RequestProject.DRR.PairingMaps.UnitComparison
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
@@ -62,3 +64,13 @@ run_cmd do
 #check ArithCoh.DRR.PairingMaps.quotient_baseChange
 #check ArithCoh.DRR.PairingMaps.crossEffectExtension
 #check ArithCoh.DRR.PairingMaps.crossEffect_baseChange
+#check ArithCoh.DRR.PairingMaps.quotient_compose
+#check ArithCoh.DRR.PairingMaps.quotientDual_compose
+#check ArithCoh.DRR.PairingMaps.composeInsertion_assoc
+#check ArithCoh.DRR.PairingMaps.crossEffect_compose
+#check ArithCoh.DRR.PairingMaps.existsUnique_comparisonUnit
+#check ArithCoh.DRR.PairingMaps.comparisonUnit_cocycle
+#check ArithCoh.DRR.PairingMaps.comparisonUnit_baseChange
+#check ArithCoh.DRR.PairingMaps.crossEffect_comparisonUnit
+#check ArithCoh.DRR.PairingMaps.crossEffect_equal_of_comparisonUnit_eq
+#check ArithCoh.DRR.PairingMaps.crossEffect_eq_iff_comparisonUnit_eq
