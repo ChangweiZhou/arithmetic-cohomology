@@ -1,0 +1,133 @@
+import RequestProject.Parshin.PrymCommonCover
+
+/-!
+# Common-cover deduction audit
+
+See `docs/Parshin/PrymCoverResearch/FORMALIZATION.md` for section coverage,
+standard foundations and uninstantiated source-specific realizations.
+These receipts concern the listed declarations and do not discharge their
+geometric hypotheses. No global kernel bound or arithmetic BMY is claimed.
+-/
+
+-- Packet and character structure
+#print axioms ArithCoh.Parshin.PrymCommonCover.deckGroup_card
+#print axioms ArithCoh.Parshin.PrymCommonCover.rank_normalization_six
+#print axioms ArithCoh.Parshin.PrymCommonCover.common_cover_packet_class
+#print axioms ArithCoh.Parshin.PrymCommonCover.boundary_coefficient
+#print axioms ArithCoh.Parshin.PrymCommonCover.packet_partial_picard_from_single_root
+#print axioms ArithCoh.Parshin.PrymCommonCover.genus_three_partial_picard
+#print axioms ArithCoh.Parshin.PrymCommonCover.deckCharacter_injective
+#print axioms ArithCoh.Parshin.PrymCommonCover.deckCharacter_orthogonality
+#print axioms ArithCoh.Parshin.PrymCommonCover.walsh64_mul_transpose
+#print axioms ArithCoh.Parshin.PrymCommonCover.walsh64_abs_det
+#print axioms ArithCoh.Parshin.PrymCommonCover.walsh64_determinant_index
+#print axioms ArithCoh.Parshin.PrymCommonCover.linearCharacterSector_product
+#print axioms ArithCoh.Parshin.PrymCommonCover.graded_degree_one_square_invariant
+#print axioms ArithCoh.Parshin.PrymCommonCover.characterProjector_mem_sector
+#print axioms ArithCoh.Parshin.PrymCommonCover.characterProjector_idempotent
+#print axioms ArithCoh.Parshin.PrymCommonCover.characterProjector_range
+#print axioms ArithCoh.Parshin.PrymCommonCover.characterProjector_sum
+#print axioms ArithCoh.Parshin.PrymCommonCover.characterDecomposition
+#print axioms ArithCoh.Parshin.PrymCommonCover.distinct_character_sectors_orthogonal
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_pullback_product
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_degree64_product
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_degree64_inner
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_degree64_unitary
+#print axioms ArithCoh.Parshin.PrymCommonCover.cohomologyDeterminantScalar_ne_zero
+#print axioms ArithCoh.Parshin.PrymCommonCover.cohomologyDeterminantScalar_mapped_bases
+#print axioms ArithCoh.Parshin.PrymCommonCover.exteriorComparison
+#print axioms ArithCoh.Parshin.PrymCommonCover.actualCohomologyLineComparison
+#print axioms ArithCoh.Parshin.PrymCommonCover.actualCohomologyLineComparison_tmul
+#print axioms ArithCoh.Parshin.PrymCommonCover.actualCohomologyLineFrame_tmul
+#print axioms ArithCoh.Parshin.PrymCommonCover.actualCharacterCohomologyLineComparison
+#print axioms ArithCoh.Parshin.PrymCommonCover.walsh64_lattice_quotient_card
+#print axioms ArithCoh.Parshin.PrymCommonCover.coverL2Scalar_normalization
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_cover_inner
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_cover_isometry
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_cover_unitary
+#print axioms ArithCoh.Parshin.PrymCommonCover.coverL2Scalar_degree64
+
+-- Electrical finite and harmonic cover deductions
+#print axioms ArithCoh.Parshin.PrymCommonCover.weighted_square_le
+#print axioms ArithCoh.Parshin.PrymCommonCover.flowEnergy_weighted_le
+#print axioms ArithCoh.Parshin.PrymCommonCover.potentialEnergy_eq_of_laplacian_eq
+#print axioms ArithCoh.Parshin.PrymCommonCover.SimpleEdgePath.flow_divergence
+#print axioms ArithCoh.Parshin.PrymCommonCover.SimpleEdgePath.flowEnergy_eq_pathLength
+#print axioms ArithCoh.Parshin.PrymCommonCover.SimpleEdgePath.flowEnergy_le_totalLength
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.resistance_eq_voltage_difference
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.resistance_self
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.resistance_symmetric
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.resistance_le_path
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.probabilityPotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.probabilityEnergy_le_average
+#print axioms ArithCoh.Parshin.PrymCommonCover.UnitPoissonSystem.probabilityEnergy_diameter_totalLength
+#print axioms ArithCoh.Parshin.PrymCommonCover.continuous_energy_bounds
+#print axioms ArithCoh.Parshin.PrymCommonCover.HarmonicGraphCover.pullback_laplacian
+#print axioms ArithCoh.Parshin.PrymCommonCover.HarmonicGraphCover.pullback_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.HarmonicGraphCover.normalized_pullback_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.HarmonicGraphCover.pushWeight_mass_one
+#print axioms ArithCoh.Parshin.PrymCommonCover.HarmonicGraphCover.normalizedPullbackWeight_mass_one
+#print axioms ArithCoh.Parshin.PrymCommonCover.GaloisDeckData.pull_push
+#print axioms ArithCoh.Parshin.PrymCommonCover.GaloisDeckData.normalized_cover_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.GaloisDeckData.normalized_cover_probability_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.continuous_normalized_cover_energy_bounds
+
+-- Explicit boundary electrical and interval computations
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.affine_gradient_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.general_separating_genus
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.general_probability_mass
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.general_probability_charge
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separating_probability_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.nonseparating_probability_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separating_normalized_probability_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.nonseparating_normalized_probability_energy
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.crossPotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.leftPairPotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.rightPairPotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.bipartitePotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.bipartiteUnitPoisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separating_resistance_all_pairs
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separatingTheta_value
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separatingTau_value
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.separating_epsilon_value
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.banana_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.banana_effective_resistance
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.bananaTheta_value
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.bananaTau_value
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.nonseparating_epsilon_value
+
+-- Analytic deductions and sign checks
+#print axioms ArithCoh.Parshin.PrymCommonCover.pulledBack_zeta_logDeterminant_sum
+#print axioms ArithCoh.Parshin.PrymCommonCover.normalized_period_determinant
+#print axioms ArithCoh.Parshin.PrymCommonCover.period_logdet_remainder_limit
+#print axioms ArithCoh.Parshin.PrymCommonCover.period_determinant_eventually_positive
+#print axioms ArithCoh.Parshin.PrymCommonCover.period_hodgeGram_expansion
+#print axioms ArithCoh.Parshin.PrymCommonCover.smoothingLogLength_pow
+#print axioms ArithCoh.Parshin.PrymCommonCover.IntrinsicArakelovInputs.of_length_rescaling
+#print axioms ArithCoh.Parshin.PrymCommonCover.IntrinsicArakelovInputs.delta_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.IntrinsicArakelovInputs.hodge_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.IntrinsicArakelovInputs.quillen_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.delta_cover_defect_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.quillen_cover_defect_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.norm_power_and_archimedean_degree_profile
+#print axioms ArithCoh.Parshin.PrymCommonCover.separating_delta_defect
+#print axioms ArithCoh.Parshin.PrymCommonCover.separating_quillen_defect
+#print axioms ArithCoh.Parshin.PrymCommonCover.nonseparating_delta_defect
+#print axioms ArithCoh.Parshin.PrymCommonCover.nonseparating_quillen_defect
+#print axioms ArithCoh.Parshin.PrymCommonCover.nonseparating_defects_after_double_base_change
+#print axioms ArithCoh.Parshin.PrymCommonCover.separating_inverse_sixth_and_archimedean_sign
+#print axioms ArithCoh.Parshin.PrymCommonCover.nonseparating_inverse_sixth_and_archimedean_sign
+#print axioms ArithCoh.Parshin.PrymCommonCover.symmetricSquare_log_gram_norm
+#print axioms ArithCoh.Parshin.PrymCommonCover.symmetricSquare_packet_log_gram_norm
+#print axioms ArithCoh.Parshin.PrymCommonCover.separating_source_profile_of_gradedGram
+#print axioms ArithCoh.Parshin.PrymCommonCover.separating_source_from_actual_root_grams
+
+
+-- Continuous deductions from actual finite stages
+#print axioms ArithCoh.Parshin.PrymCommonCover.atomic_stage_diameter_bounds
+#print axioms ArithCoh.Parshin.PrymCommonCover.continuous_energy_diameter_totalLength
+#print axioms ArithCoh.Parshin.PrymCommonCover.FiniteGaloisEnergyStage.energy_eq_baseEnergy_div_degree
+#print axioms ArithCoh.Parshin.PrymCommonCover.AtomicGaloisEnergyComparison.energy_eq_baseEnergy_div_degree
+#print axioms ArithCoh.Parshin.PrymCommonCover.AtomicGaloisEnergyComparison.exact_identity_and_bounds
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.bananaPairPotential_poisson
+#print axioms ArithCoh.Parshin.PrymCommonCover.BoundaryGraphs.banana_resistance_all_pairs

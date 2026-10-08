@@ -23,9 +23,11 @@ abelian cover. This is a reorganization of classical constructions, with an
 explicit integral and metric comparison problem. We compute the common cover
 on both genus-three one-node boundaries, its admissible measure, and its
 Faltings delta and Quillen asymptotics. We also prove a graph-energy bound
-valid in arbitrary genus. These are mathematical deductions with exact SymPy
-checks; they have not been checked in Lean. No arithmetic BMY inequality or
-kernel-degree lower bound is asserted.
+valid in arbitrary genus. The accompanying Lean modules formalize the
+class, character, graph-energy and analytic deductions with explicit standard
+geometric and analytic realization inputs. Exact SymPy checks are retained
+as supplemental verification. No arithmetic BMY inequality or kernel-degree
+lower bound is asserted.
 \end{abstract}
 
 \section{What the classical class calculation gives}
@@ -566,8 +568,13 @@ types, graph invariants, probability masses, interval energy, delta
 coefficients, rank normalization, and symbolic formula (12), using exact
 integer/rational arithmetic. Its result is saved in
 \texttt{cover\_graph\_checks.json}. The geometric and analytic deductions
-above have written proofs with their classical inputs identified; they are
-not Lean formalizations. No changes to the shared repository were needed.
+above are formalized in the repository entry point
+\texttt{RequestProject.Parshin.PrymCommonCover}, with coverage and remaining
+realization obligations recorded in the companion
+\texttt{FORMALIZATION.md}. In particular, the actual arithmetic cover,
+integral lattices, period maps and metric anomaly are not constructed by
+the abstract character and graph adapters. Axiom receipts audit the Lean
+deductions without discharging their stated geometric hypotheses.
 No priority claim for the classical constructions is made.
 
 \begin{thebibliography}{9}

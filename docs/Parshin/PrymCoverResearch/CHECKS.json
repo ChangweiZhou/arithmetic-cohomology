@@ -1,0 +1,128 @@
+{
+  "scope": "Common-cover Prym deductions with explicit geometric and analytic realization inputs; no global kernel-degree inequality or arithmetic BMY.",
+  "branch": "codex/parshin-ramification",
+  "validation_base_commit": "43d0d15ae4145f807fbe2b13319980753cc7835e",
+  "owned_lean_files": 14,
+  "source_hashes": {
+    "RequestProject/Parshin/PrymCommonCover/Analytic.lean": "a954333e36df7e677e433dbd42e3a343c2e4deed6edcc20fa40409123437bd0e",
+    "RequestProject/Parshin/PrymCommonCover/Audit.lean": "7cad797c73881aa2861442d338410153113763385a4ea04d975034bd65eb9411",
+    "RequestProject/Parshin/PrymCommonCover/BoundaryGraphs.lean": "5d7aefce2829094f7bfc9acafbc730db4d0d3b28dc1ee32e1d841c2b0f5de7ba",
+    "RequestProject/Parshin/PrymCommonCover/Characters.lean": "547b3dd729393b65fa7b8860dc664c0e498ad846171db62d83c517c8eb7bf527",
+    "RequestProject/Parshin/PrymCommonCover/CharactersDeterminant.lean": "71af197ee65937495a06cb14f991155ab8c6309aa02401c4cc40602a41a0f8ae",
+    "RequestProject/Parshin/PrymCommonCover/CharactersLattice.lean": "f1aaae723c3cb8b103831cde06499dfec43d3ad212de63cc8d504f302287b5ba",
+    "RequestProject/Parshin/PrymCommonCover/EnergyLimits.lean": "5fd29f7d5f10fdede8c245ef3742b99da07d5ca074beb137c604e26eacefb8df",
+    "RequestProject/Parshin/PrymCommonCover/GraphCover.lean": "5d0de2847ddd2b4adab8f17fad3a7778a2cfeb687b5470371d1c47a6bc605e06",
+    "RequestProject/Parshin/PrymCommonCover/GraphEnergy.lean": "04cf3599149e6d3eda2ab68ac899a8aaa4b6ef7f0880add4f7a34f4b0bffaea5",
+    "RequestProject/Parshin/PrymCommonCover/IntervalEnergy.lean": "c09a49a6d1b7101704b11d3a4c22a6b1aff32c243101693686cce06ffa003f7b",
+    "RequestProject/Parshin/PrymCommonCover/KernelAudit.lean": "83b21459b1d82aa21403db75fe54d3c5fe70e8e322fd205c3356c9ede943a33b",
+    "RequestProject/Parshin/PrymCommonCover/MetricNormalization.lean": "d71d6ba32772e7603f249d80904e725a002cf85c1f490eebcd79ab1aaa7d9ac1",
+    "RequestProject/Parshin/PrymCommonCover/PacketClass.lean": "ad986f57b6166a06aca4f0d91a2ee31f360590b96ff1dd8ed39d48cbf03919f0",
+    "RequestProject/Parshin/PrymCommonCover.lean": "28c21e74fe6a30b91fb63bbf4322f8b8944e1f03910989f31c86be823aac28a3"
+  },
+  "joint_parallel_source_hashes": {
+    "RequestProject/Parshin/PrymCoverDiagnostics/ChainCertificate.lean": "d24b8082b9bae6c24b553240b637f1a217d7a8718c866e2fe802fa69620cfeec",
+    "RequestProject/Parshin/PrymCoverDiagnostics/ClosedFormula.lean": "829e29db28aa9df9734fdbd5566abac264ab4f38cffed8765a1c0340e7087de3",
+    "RequestProject/Parshin/PrymCoverDiagnostics/DirichletBlocks.lean": "6bb3ec7b3585564ea00043061a1cee94a1d3dd16458509645eb5d07e38ddbf8a",
+    "RequestProject/Parshin/PrymCoverDiagnostics/DoubleCoverDiagnostic.lean": "d8fc03810c9f9d06dc8bae0b7e30932103ef4932bd956e8573e8c09bfb9e6ca7",
+    "RequestProject/Parshin/PrymCoverDiagnostics/TripodCertificate.lean": "0da47f659ec3101f3e37990807a03576f3bf83dd2f48d6c15dc653f4fd84db81",
+    "RequestProject/Parshin/PrymCoverDiagnostics/TripodNetwork.lean": "6786550a87de8c6e3f7c4add095973d6e562e0b677ca2d027fb43dfaf52008ec",
+    "RequestProject/Parshin/PrymCoverDiagnostics.lean": "8571b5a720ccb94c6b61f889dc650c321b8007a54de9aa811dff076fcf574a3c",
+    "RequestProject/Parshin/PrymDoubleConicPell/Boundary.lean": "3746c6595b732dd24492b1287820b69b5860c2f8ff5e843d240a2948d658220d",
+    "RequestProject/Parshin/PrymDoubleConicPell/Cofactor.lean": "dbbea63d0abacccd2cb570555c3d4d5dddff8214e45a04d3b5be5388d726e68c",
+    "RequestProject/Parshin/PrymDoubleConicPell/ConditionalClosure.lean": "ee16a887e5729dc40efcb188a96ad0c176980f8572b88379d5092991b9318077",
+    "RequestProject/Parshin/PrymDoubleConicPell/Noether.lean": "43d4f20795ace0a0c212339e1deac96ce4deb612e597c9e378d80aece1805120",
+    "RequestProject/Parshin/PrymDoubleConicPell/Normalization.lean": "a530d48ba62899ed92a5307b6dbed396ce75bd98d9c775560ba697bbf1accb3e",
+    "RequestProject/Parshin/PrymDoubleConicPell/Pell.lean": "a4c0131fc5d8e1f896cbf29b16110bc798558f821d1836e5fab0645764087d86",
+    "RequestProject/Parshin/PrymDoubleConicPell/SmoothPath.lean": "4cacf513a39181a0910c1cc8907463571d1bb0ff7f47a3b4c4344a1c414edb6a",
+    "RequestProject/Parshin/PrymDoubleConicPell.lean": "53f38865f76dd505724b23fa8afdfbdfb335b7ca0c801d6287396f6c2920a2c5",
+    "RequestProject/Parshin/PrymFeedbackAudit.lean": "761e7353a2714f8a7d80937dc833fb9ef8577ed8d691e1ab0e794980811afd94"
+  },
+  "full_source_fingerprint": "158df7ff6cf985a537348ef0588e350f3dbd1892213258dfe9066823ff0e5747",
+  "full_source_fingerprint_format": "SHA256 of sorted path + space + fileSHA256 + newline, for every RequestProject Lean file plus lean-toolchain/lake-manifest.json/lakefile.toml.",
+  "ordinary_full_lake_build": {
+    "passed": true,
+    "actual_exit_code": 0,
+    "jobs": 9456,
+    "source_unchanged": true,
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "maximum_compiler_processes": 2,
+    "compiler_threads": 1,
+    "official_compiler_sha256": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "valid_local_cache_reuse": true,
+    "log_sha256": "c1ba851eef6b2b573022a93a08e7df1b0768eace73acf405300ca75d9a2519d6",
+    "local_report_sha256": "04398817eecb0d46ec44ecf2d143937c7c2dcc6d2848b5357ed9204e021c8d3f"
+  },
+  "source_scan": {
+    "gate": "source_scan",
+    "files_scanned": 1430,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "listed_axiom_audit": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 112,
+    "observed_count": 112,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source.",
+    "actual_lake_exit_code": 0,
+    "fresh_focused_log_sha256": "1000af7c5db21fc0b3105c081aa01f8ce143fbd0934426b1845fc66a046a2fc8",
+    "extracted_log_sha256": "43db1df7a21243207401c983f7635033849a5f9975f1b274297170c9514d8394",
+    "extraction": "Remove only the Lake info/source-position prefix; retain multiline axiom-list continuations."
+  },
+  "exhaustive_kernel_audit": {
+    "passed": true,
+    "actual_lake_exit_code": 0,
+    "modules": {
+      "RequestProject.Parshin.PrymCommonCover.PacketClass": 26,
+      "RequestProject.Parshin.PrymCommonCover.Characters": 83,
+      "RequestProject.Parshin.PrymCommonCover.CharactersDeterminant": 19,
+      "RequestProject.Parshin.PrymCommonCover.CharactersLattice": 12,
+      "RequestProject.Parshin.PrymCommonCover.MetricNormalization": 10,
+      "RequestProject.Parshin.PrymCommonCover.GraphEnergy": 147,
+      "RequestProject.Parshin.PrymCommonCover.GraphCover": 139,
+      "RequestProject.Parshin.PrymCommonCover.EnergyLimits": 49,
+      "RequestProject.Parshin.PrymCommonCover.IntervalEnergy": 18,
+      "RequestProject.Parshin.PrymCommonCover.BoundaryGraphs": 137,
+      "RequestProject.Parshin.PrymCommonCover.Analytic": 96
+    },
+    "total_declarations": 736,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "scope": "Every declaration in the 11 selected implementation modules, including private/generated declarations, plus transitive axiom dependencies. Theorem hypotheses remain explicit.",
+    "log_sha256": "cd6bd20aacd8cac3cd219aaa7887205a3e99f83f39e34bce4366d768d85e3059"
+  },
+  "supplemental_exact_computations": {
+    "actual_exit_code": 0,
+    "python": "/private/tmp/prym-mixed-venv/bin/python",
+    "sympy": "1.14.0",
+    "log_sha256": "42910de985defcc85aec9cd165bfc276d3d248bc90b6de85bcf00823d2484b56",
+    "script_sha256": "0e94c2a929a70413ee8bad78187db06c01aed06e12af9a6708befaacfb2845a8",
+    "result_sha256": "42910de985defcc85aec9cd165bfc276d3d248bc90b6de85bcf00823d2484b56",
+    "scope": "Exact rational computations, supplemental to Lean proofs."
+  },
+  "latex": {
+    "native_editor_compiler": "success",
+    "source_sha256": "ceb93b91c4dc08b6490aae84edbc4484f862be47d493144c05c93f1b97c1d289"
+  },
+  "build_driver_sha256": "ce54bbaf0bfcd24867539ebf3ed545c96a8acd76f0c9f3ee8d692767d7f567eb",
+  "historical_receipts": "Integration and fixed-model-first-pass records were retained unchanged.",
+  "limitations": [
+    "Actual arithmetic cover/root-family realizations and determinant direct-sum/descent comparisons remain explicit obligations.",
+    "Continuous graph statements use actual atomic stages and standard kernel/diameter convergence inputs.",
+    "Spectral factorization uses the pulled-back metric; no intrinsic Arakelov isometry is inferred.",
+    "The Walsh quotient is the regular representation lattice, not geometric cohomology at 2.",
+    "The global multiplication-kernel lower bound, global packet upper bound and arithmetic BMY are not proved."
+  ]
+}
