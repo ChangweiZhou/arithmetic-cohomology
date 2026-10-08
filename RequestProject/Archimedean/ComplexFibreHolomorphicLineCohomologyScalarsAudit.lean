@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreHolomorphicLineCohomologyScalars
+
+#print axioms ArithCoh.Archimedean.complexFibreModuleSheafScalar
+#print axioms ArithCoh.Archimedean.complexFibreModuleSheafScalar_naturality
+#print axioms ArithCoh.Archimedean.complexFibreModuleSheafCohomologyModule
+#print axioms ArithCoh.Archimedean.complexFibreHolomorphicLineSheafHModule
+#print axioms ArithCoh.Archimedean.complexFibreHolomorphicLineSheafH_smul_def
+#print axioms ArithCoh.Archimedean.complexFibreHolomorphicLineH0EquivSections
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultScalar
+#print axioms ArithCoh.Archimedean.complexFibreAdditiveDolbeaultScalar
+#print axioms ArithCoh.Archimedean.complexFibreLineConnectingSections_smul
+#print axioms ArithCoh.Archimedean.complexFibreLineConnectingSectionsLinear

@@ -50,3 +50,10 @@ The actual intrinsic holomorphic line sheaf and universal kernel identification 
 The smooth degree-zero line coefficient sheaf now has proved derived H′¹ vanishing, from actual subordinate smooth partitions, supported extension and an explicit finite Cech contraction. The genuine global Dolbeault complex is additively equivalent to intrinsic holomorphic-sheaf derived cohomology in degrees zero and one. All43 focused new queries passed with the standard three axioms; see `ANALYTIC_LINE_SHEAF_COHOMOLOGY_2026-10-08.md`. Intrinsic complex-linearity, algebraic GAGA, finite-dimensional Hodge realization and spectral Quillen norms remain separate.
 
 Codex head `9e5ea5a3` supplies actual normalized acyclic geometric insertion into the original S6 line and actual integral short-filtration coherence. Its full integral H¹(N(-E)) vanishing premise is not discharged by smooth coefficient-sheaf H¹ vanishing. The later comparison must connect the actual integral/coherent cohomology to the actual analytic holomorphic cohomology, retaining torsion, duals, graded signs and metric normalization.
+
+
+## Analytic update: intrinsic complex linearity and smooth coefficient metric
+
+The actual Dolbeault/intrinsic-holomorphic-sheaf H⁰/H¹ comparisons are now complex linear for the independently constructed Ext scalar action, with explicit equality to the previously checked additive maps. A genuine smooth positive metric and compatible Hermitian pairings are constructed on actual descent coefficients. All36 focused queries passed; see `COMPLEX_LINEAR_DOLBEAULT_AND_METRIC_2026-10-08.md`. These do not yet supply intrinsic point-fibre identification, integrated L²/Hodge metrics, GAGA or Quillen spectral comparison.
+
+The next analytic map is actual openwise algebraic-section evaluation into the pushforward intrinsic holomorphic sheaf, followed by the exact inverse-image/free-representable Ext comparison. Global bijectivity remains the substantive GAGA theorem. Codex5c8a85ee/HodgePatch is retained; no patch measure, compact Hodge-pairing identification, node mass, or integral basis index is inferred from the new coefficient metric.

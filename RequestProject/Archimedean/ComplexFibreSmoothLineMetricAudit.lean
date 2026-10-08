@@ -1,0 +1,19 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricPairing
+
+#print axioms ArithCoh.Archimedean.complexFibre_exists_finite_frame_cover
+#print axioms ArithCoh.Archimedean.complexFibre_exists_finite_frame_partition
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_inv_normSq_smooth
+#print axioms ArithCoh.Archimedean.complexFibreLineMetric_summand_smooth
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricWeight_smooth
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricWeight_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricWeight_transition
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetric
+#print axioms ArithCoh.Archimedean.complexFibreLineMetric_normSq_invariant
+#print axioms ArithCoh.Archimedean.complexFibreLineMetric_normSq_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_conj_symm
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_smul_left
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_smul_right
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_self
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_transition
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_section_invariant
