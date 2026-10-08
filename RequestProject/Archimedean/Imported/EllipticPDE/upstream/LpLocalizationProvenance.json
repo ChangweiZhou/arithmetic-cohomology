@@ -1,0 +1,52 @@
+{
+  "retrieved_date": "2026-10-08",
+  "upstream_repository": "alejandro-soto-franco/EllipticPDE",
+  "commit": "ae5e3390b889404f64f1a308f4934c72c60556d9",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "original_sources": [
+    {
+      "name": "LpExtendByZero",
+      "path": "lean/EllipticPdes/Analysis/LpExtendByZero.lean",
+      "git_blob_sha": "09851d4a5af09c6b55a5e33904d4e9a466a7ac88",
+      "url": "https://github.com/alejandro-soto-franco/EllipticPDE/blob/ae5e3390b889404f64f1a308f4934c72c60556d9/lean/EllipticPdes/Analysis/LpExtendByZero.lean",
+      "archive": "LpExtendByZero.lean.txt",
+      "port": "RequestProject/Archimedean/Imported/EllipticPDE/LpExtendByZero.lean",
+      "source_sha256": "954e4fc579921bea5487765c110d6589fe1554cded293f1805d34210cbbc664d",
+      "bytes": 4693
+    },
+    {
+      "name": "PoincareInequality",
+      "path": "lean/EllipticPdes/Analysis/PoincareInequality.lean",
+      "git_blob_sha": "553885bd97bb750f87dcedf9515826e699f875e6",
+      "url": "https://github.com/alejandro-soto-franco/EllipticPDE/blob/ae5e3390b889404f64f1a308f4934c72c60556d9/lean/EllipticPdes/Analysis/PoincareInequality.lean",
+      "archive": "PoincareInequality.lean.txt",
+      "port": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "source_sha256": "bba1d2435e94223fbfc0b6771d23960d624926ffd0a82bd07f342de0e490eebc",
+      "bytes": 8941
+    },
+    {
+      "name": "LpTranslation",
+      "path": "lean/EllipticPdes/Analysis/LpTranslation.lean",
+      "git_blob_sha": "d85ebe67b9603f4a8feb694a90dcb2fdcb76bc24",
+      "url": "https://github.com/alejandro-soto-franco/EllipticPDE/blob/ae5e3390b889404f64f1a308f4934c72c60556d9/lean/EllipticPdes/Analysis/LpTranslation.lean",
+      "archive": "LpTranslation.lean.txt",
+      "port": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "source_sha256": "3dd8dc518a58ab12a6377e529c24ad69bcccfb73f50a00e2429a1bd096095ad8",
+      "bytes": 10651
+    }
+  ],
+  "local_changes": [
+    "LpExtendByZero: use Mathlib4.28 memLp_indicator_iff_restrict instead of the newer memLp_iff spelling.",
+    "PoincareInequality: replace broad Sobolev import by Mathlib L2Space and prove missing real L2 inner-product/norm formulas locally.",
+    "LpTranslation: use the local PoincareInequality port; replace the newer integrability-by-zero-extension helper by a local proof from integrability on a union and a zero remainder."
+  ],
+  "hypotheses": "Original finite dimensional real domain, additive Haar measure, actual C1 regularity and compact support are retained.",
+  "toolchain_policy": "No upstream setup scripts executed. Project Lean4.28 and Mathlib pin unchanged.",
+  "not_claimed": [
+    "Global curve L2/H1 graph domain",
+    "Global compact embedding",
+    "Hodge or Quillen realization",
+    "Full arithmetic DRR"
+  ]
+}

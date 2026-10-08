@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-08",
+  "project_toolchain": "leanprover/lean4:v4.28.0",
+  "references": [
+    {
+      "repository": "alejandro-soto-franco/EllipticPDE",
+      "commit": "ae5e3390b889404f64f1a308f4934c72c60556d9",
+      "upstream_toolchain": "leanprover/lean4:v4.35.0-rc3",
+      "use": "Ported extension by zero, one-dimensional Cauchy-Schwarz/Poincare and L2 translation estimates. Applied the translation proof to the real and imaginary components of the actual complex chart test function and combined with the proved dbar energy identity.",
+      "provenance": "RequestProject/Archimedean/Imported/EllipticPDE/upstream/LpLocalizationProvenance.json",
+      "further_candidates": [
+        "lean/EllipticPdes/Analysis/FrechetKolmogorov.lean",
+        "lean/EllipticPdes/Spectrum/RellichGeneral.lean"
+      ],
+      "remaining_application": "Prove actual curve cutoff/metric localization and compact graph embedding. The upstream bounded-domain real H01 result is not yet a theorem about the compact complex curve's Dolbeault domain."
+    },
+    {
+      "repository": "deancureton/sphere-six-complex",
+      "commit": "b783b990d46c5f5ce02a4ecbbb2c02408b452cde",
+      "upstream_toolchain": "leanprover/lean4:v4.35.0-rc3",
+      "inspected_helpers": [
+        {
+          "path": "ForMathlib/Analysis/Complex/CauchyGreenInfinity.lean",
+          "git_blob_sha": "e698002f4050180d5727e4a02e4a19527406ab6e",
+          "url": "https://github.com/deancureton/sphere-six-complex/blob/b783b990d46c5f5ce02a4ecbbb2c02408b452cde/ForMathlib/Analysis/Complex/CauchyGreenInfinity.lean",
+          "use": "Derivative and analyticity proofs for a Cauchy-Green kernel at infinity."
+        },
+        {
+          "path": "ForMathlib/Geometry/Manifold/PartitionOfUnity/Cocycle.lean",
+          "git_blob_sha": "eb377c9e759004025702e017b99a8c98db80699f",
+          "url": "https://github.com/deancureton/sphere-six-complex/blob/b783b990d46c5f5ce02a4ecbbb2c02408b452cde/ForMathlib/Geometry/Manifold/PartitionOfUnity/Cocycle.lean",
+          "use": "Normalized smooth partitions and smooth additive cocycle splitting."
+        }
+      ],
+      "decision": "Keep as helper references: these overlap with existing local Cauchy solver and fine-sheaf/Cech proofs. No source imported in this checkpoint.",
+      "audit_scope": "Inspected selected helper proofs only; no audit or endorsement of the repository's main six-sphere result. Smooth cocycle splitting does not establish vanishing of holomorphic cohomology."
+    },
+    {
+      "repository": "jjaassoonn/GAGA",
+      "commit": "00e56b75158849699d39980e9f6cd650d831681d",
+      "upstream_toolchain": "leanprover/lean4:v4.7.0-rc2",
+      "inspected_source": {
+        "path": "GAGA/SchemeOfFiniteTypeOverComplex.lean",
+        "git_blob_sha": "777831ad6efa1ae876cc3ba0ce588bd170a5f89f",
+        "url": "https://github.com/jjaassoonn/GAGA/blob/00e56b75158849699d39980e9f6cd650d831681d/GAGA/SchemeOfFiniteTypeOverComplex.lean"
+      },
+      "finding": "README describes a work-in-progress blueprint. The source develops finite-type schemes over C, but SchemeOfFiniteTypeOverComplex.restrict contains a sorry. No proved GAGA cohomology comparison was found in the inspected source tree.",
+      "decision": "Design reference only. No imported declarations and no discharge of the project's GAGA bijectivity obligation."
+    }
+  ],
+  "new_endpoints": [
+    "ArithCoh.Archimedean.test_localDbar_energy",
+    "ArithCoh.Archimedean.chartDbar_formalAdjoint",
+    "ArithCoh.Archimedean.chartDpartial_dbar",
+    "ArithCoh.Archimedean.chartDbar_adjoint_comp",
+    "ArithCoh.Archimedean.test_translation_le_dbar_energy"
+  ],
+  "verification_receipt": "docs/DRR_CHART_ENERGY_2026-10-08.verification.json",
+  "continuation": [
+    "Apply a proved local Frechet-Kolmogorov criterion to bounded-support families with bounded actual dbar energy.",
+    "Prove cutoff and line-metric estimates for a finite atlas of the original compact complex curve.",
+    "Construct and prove compactness of the actual Dolbeault graph embedding, then Hodge realization and GAGA bijectivity.",
+    "Build spectral regularization and Quillen compatibility before asserting the arithmetic DRR endpoint."
+  ]
+}

@@ -1,0 +1,38 @@
+⚠ [2057/2274] Replayed RequestProject.Archimedean.ChartForms
+warning: RequestProject/Archimedean/ChartForms.lean:73:16: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2746/2747] Built RequestProject.Archimedean.ChartDbarTranslation (4.5s)
+ℹ [2747/2747] Built RequestProject.Archimedean.ChartDbarEnergyAudit (47s)
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:12:0: @ArithCoh.Archimedean.test_localDbar_energy : ∀ {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤),
+  ∫ (z : ℂ), ‖(fderiv ℝ (⇑f) z) 1‖ ^ 2 + ‖(fderiv ℝ (⇑f) z) Complex.I‖ ^ 2 =
+    4 * ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:13:0: @ArithCoh.Archimedean.chartDbar_formalAdjoint : ∀ {Ω : TopologicalSpace.Opens ℂ} (f g : TestFunction Ω ℂ ⊤),
+  ArithCoh.Archimedean.chartHermitianPair ((ArithCoh.Archimedean.chartDbar Ω) f) g =
+    ArithCoh.Archimedean.chartHermitianPair f (-(ArithCoh.Archimedean.chartDpartial Ω) g)
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:14:0: @ArithCoh.Archimedean.chartDpartial_dbar : ∀ {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤),
+  (ArithCoh.Archimedean.chartDpartial Ω) ((ArithCoh.Archimedean.chartDbar Ω) f) =
+    4⁻¹ • (ArithCoh.Archimedean.chartLaplacian Ω) f
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:15:0: @ArithCoh.Archimedean.test_translation_le_dbar_energy : ∀ {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤)
+  (v : ℂ), ∫ (z : ℂ), ‖f (z + v) - f z‖ ^ 2 ≤ 4 * ‖v‖ ^ 2 * ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:16:0: @MeasureTheory.lpExtendByZero : {α : Type u_1} →
+  [inst : MeasurableSpace α] →
+    (μ : MeasureTheory.Measure α) →
+      (p : ENNReal) →
+        (s : Set α) →
+          [inst_1 : Fact (1 ≤ p)] →
+            MeasurableSet s → ↥(MeasureTheory.Lp ℝ p (μ.restrict s)) →ₗᵢ[ℝ] ↥(MeasureTheory.Lp ℝ p μ)
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.ChartDbarEnergy 29
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.ChartDbarAdjoint 27
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.ChartDbarTranslation 9
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.Imported.EllipticPDE.LpExtendByZero 9
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.Imported.EllipticPDE.PoincareInequality 9
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_MODULE RequestProject.Archimedean.Imported.EllipticPDE.LpTranslation 13
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_TOTAL_DECLARATIONS 96
+info: RequestProject/Archimedean/ChartDbarEnergyAudit.lean:18:0: DRR_CHART_ENERGY_KERNEL_PASSED
+Build completed successfully (2747 jobs).
