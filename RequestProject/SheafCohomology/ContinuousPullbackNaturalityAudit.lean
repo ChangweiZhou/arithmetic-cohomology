@@ -1,0 +1,7 @@
+import RequestProject.SheafCohomology.ContinuousPullbackNaturality
+
+#print axioms CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀
+#print axioms CategoryTheory.Abelian.Ext.mapExactFunctor_comp
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso_inv_comp
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso_sections
+#print axioms ArithCoh.SheafCoh.continuousSheafCohomologyMap_degree_zero
