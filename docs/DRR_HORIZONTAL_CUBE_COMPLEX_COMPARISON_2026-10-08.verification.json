@@ -1,0 +1,104 @@
+{
+  "base_commit": "9cd39520f8d81b7dd5ffe335052889bd476db7d0",
+  "branch": "codex/parshin-ramification",
+  "focused_check": {
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build",
+      "RequestProject.DRR.HorizontalCube.KernelAudit"
+    ],
+    "compiler_output": "docs/DRR_HORIZONTAL_CUBE_COMPLEX_COMPARISON_2026-10-08.focused-check.txt",
+    "compiler_output_sha256": "76ba0e9d8d1a47a45ffd5fbb5d4e5bb98ad90bed181bcab676620b35b3a77965",
+    "exit_code": 0,
+    "jobs": 8499,
+    "log_sha256": "2355af05d53e6c7a1d15ad0913c01a5ba236fdd0014e5980a56519905c49e76e",
+    "source_unchanged": true
+  },
+  "kernel_audit": {
+    "checked_declarations": 195,
+    "module_counts": {
+      "RequestProject.DRR.ComplexComparison.BaseChange": 25,
+      "RequestProject.DRR.ComplexComparison.ExteriorComparison": 29,
+      "RequestProject.DRR.ComplexComparison.FiniteCone": 20,
+      "RequestProject.DRR.ComplexComparison.Hermitian": 14,
+      "RequestProject.DRR.HorizontalCube.CrossEffect": 35,
+      "RequestProject.DRR.HorizontalCube.RelativeRR": 9,
+      "RequestProject.DRR.HorizontalCube.Tensor": 18,
+      "RequestProject.DRR.HorizontalCube.Word": 45
+    },
+    "modules": 8,
+    "passed": true,
+    "scope": "All public, private and generated declarations of eight implementation modules, with transitive axiom dependencies.",
+    "transitive_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "lean_version": "4.28.0",
+  "limitations": [
+    "Horizontal CUBE and relative RR endpoints are Picard-class equalities for finite signed horizontal presentations; existence for every line bundle and coherent geometric insertion determinant maps are not proved.",
+    "S6-to-exterior comparison retains the actual integral map and graded scalar, but a separate analytic/geometric finite model still needs actual comparison maps.",
+    "Finite cohomology norm transfer retains the target acyclic determinant and source reciprocal; identifying its conjugated map with an independently normalized induced cohomology map remains open.",
+    "Global Mumford normalization is still an explicit hmum hypothesis; no geometric Hodge/Quillen isometry or infinite analytic torsion comparison is constructed."
+  ],
+  "owned_import_footprint": {
+    "hashes_identical_in_shared_build_and_published_projection": true,
+    "project_source_files": 474,
+    "scope": "Static source import-closure check, separate from compiler/kernel gates.",
+    "source_fingerprint": "d9d6403a28478292757d4c0c0395c69e7d1fb964c69f5d42d2edd41dbac2087d",
+    "unpublished_m12_intersection": []
+  },
+  "owned_source_hashes": {
+    "RequestProject/DRR/ComplexComparison.lean": "160b146fa0f7cde5460282b0660024e14e60d6ceba9f2ada0608532983195a57",
+    "RequestProject/DRR/ComplexComparison/BaseChange.lean": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+    "RequestProject/DRR/ComplexComparison/ExteriorComparison.lean": "2844b916e6da5f5bf49bb962371a454741fb4b2dba3628eff39d4e26f0b0b0fe",
+    "RequestProject/DRR/ComplexComparison/FiniteCone.lean": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+    "RequestProject/DRR/ComplexComparison/Hermitian.lean": "f52c6b61d09ff676b74f85a1a7f5341b87df4b6de588b2a860b8b46509c4f26e",
+    "RequestProject/DRR/HorizontalCube.lean": "55f242d87119818e9051d0a5526a729de425f10e2733f22a0609327392b3e36b",
+    "RequestProject/DRR/HorizontalCube/CrossEffect.lean": "3d36a22453b9238669266092ef803f4c45a6fc831722bd233569daf251602b2c",
+    "RequestProject/DRR/HorizontalCube/KernelAudit.lean": "5e7feeda1e2e1495564a5b9a19db17b7099b703f016395d021034dc8ae16b863",
+    "RequestProject/DRR/HorizontalCube/RelativeRR.lean": "a5328f7ec358a5d938fa58622ad1d19b328484bd3b57b71f261ebcfd9e7ca8ff",
+    "RequestProject/DRR/HorizontalCube/Tensor.lean": "a7f078be558de4ad4cb28e0cce9bfb4142b814d5c687bc2132065a42921cca9d",
+    "RequestProject/DRR/HorizontalCube/Word.lean": "4888fac10a29f070a94e02401403f2391b2c264c2358e8deb72385b6c920d87a"
+  },
+  "published_source_projection": {
+    "lean_files": 1570,
+    "scope": "Shared frozen manifest with six unpublished M12 source files removed and two modified existing M12 files restored to the base commit. Projection is a source fingerprint, not a separate full-build receipt.",
+    "source_files": 1573,
+    "source_fingerprint": "154cbfb6c653a26ff2ee6cb781983326255eea4ea8a701945fced58a04acb2c2",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)"
+  },
+  "shared_full_build": {
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "compiler_execution_chain_sha256": {
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+      "/Users/pencilbard/Documents/arithmetic-cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+      "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+    },
+    "compiler_threads": 1,
+    "completed_at_utc": "2026-10-08T15:33:45.490199+00:00",
+    "exit_code": 0,
+    "jobs": 9602,
+    "log_sha256": "96989e99df5a4696c4d4ec04b2b201c74f7072831fbc74d4afd53664d088acff",
+    "maximum_compiler_processes": 2,
+    "owned_hashes_match_focused_freeze": true,
+    "peer_receipt_sha256": "63c0cb095b6230713b210d9a04e6af1d382d6a16265b0ea640f9534f6103ee38",
+    "scope": "Frozen shared working tree, including the other chat's unpublished M12 package. M12 files are excluded from this DRR checkpoint; this is not a separate full build of the projected publication tree.",
+    "source_files": 1579,
+    "source_fingerprint": "7b7927c8b20b1b124383646f61e6e7b8c773771f9a1f5625d6d7f0499960aec5",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)",
+    "source_hashes_unchanged": true,
+    "source_scan": {
+      "files_scanned": 1576,
+      "log_sha256": "2813a7f2f40783e6deac44b2263677051c4f33a13b25d9b8b8f138a2cc431c47",
+      "passed": true
+    },
+    "started_at_utc": "2026-10-08T15:33:20.314281+00:00"
+  }
+}
