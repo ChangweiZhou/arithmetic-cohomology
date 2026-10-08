@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.SmoothAlgebraPointDetection
+
+#check @ArithCoh.Archimedean.isReduced_of_flat_unramified_domain
+#check @ArithCoh.Archimedean.isReduced_of_smooth_field
+#check @ArithCoh.Archimedean.isNilpotent_iff_all_algebraPoints_zero
+#check @ArithCoh.Archimedean.algebraPoints_evaluation_injective
+#check @ArithCoh.Archimedean.smoothAlgebraPoints_evaluation_injective
+
+#print axioms ArithCoh.Archimedean.isReduced_of_flat_unramified_domain
+#print axioms ArithCoh.Archimedean.isReduced_of_smooth_field
+#print axioms ArithCoh.Archimedean.isNilpotent_iff_all_algebraPoints_zero
+#print axioms ArithCoh.Archimedean.algebraPoints_evaluation_injective
+#print axioms ArithCoh.Archimedean.smoothAlgebraPoints_evaluation_injective

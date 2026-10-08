@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.AffineSchemePointDetection
+
+#check @ArithCoh.Archimedean.affineSectionAlgebra_smooth
+#check @ArithCoh.Archimedean.affineSchemePoint_sectionEvaluation_injective
+#print axioms ArithCoh.Archimedean.affineSectionAlgebra_smooth
+#print axioms ArithCoh.Archimedean.affineSchemePoint_sectionEvaluation_injective

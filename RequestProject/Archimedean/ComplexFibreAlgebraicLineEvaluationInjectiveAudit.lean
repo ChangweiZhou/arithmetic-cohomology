@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreAlgebraicLineEvaluationInjective
+
+#check @ArithCoh.Archimedean.complexOpenLineSectionAt_eq_of_evaluation_eq
+#check @ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_injective
+#print axioms ArithCoh.Archimedean.complexOpenLineSectionAt_eq_of_evaluation_eq
+#print axioms ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_injective

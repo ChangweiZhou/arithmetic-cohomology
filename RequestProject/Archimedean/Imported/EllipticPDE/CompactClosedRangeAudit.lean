@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange
+
+#print axioms IsCompactOperator.exists_pos_bound_on_orthogonal_ker
+#print axioms IsCompactOperator.isClosed_range_one_sub
+#print axioms ContinuousLinearMap.range_eq_orthogonal_ker_adjoint
+#print axioms IsCompactOperator.adjoint
+

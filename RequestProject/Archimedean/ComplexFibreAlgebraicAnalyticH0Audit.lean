@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticH0
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyMap_degree_zero
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicAnalyticH0Map_injective
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAlgebraicAnalyticH0Map_injective
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0_injective
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel_injective
