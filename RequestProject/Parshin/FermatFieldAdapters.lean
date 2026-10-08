@@ -1,0 +1,4 @@
+import RequestProject.Parshin.FermatFieldAdapters.CoprimeRamification
+import RequestProject.Parshin.FermatFieldAdapters.HenselComplement
+import RequestProject.Parshin.FermatFieldAdapters.PointFieldTower
+import RequestProject.Parshin.FermatFieldAdapters.Results

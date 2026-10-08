@@ -1,0 +1,50 @@
+{
+  "scope": "Focused build and exhaustive implementation-module kernel audit; cached dependencies allowed, no new full-repository build claimed.",
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.PrymOneNodeComparison.KernelAudit"
+  ],
+  "exit_code": 0,
+  "source_hashes": {
+    "RequestProject/Parshin/PrymOneNodeComparison/DeterminantBridge.lean": "07175a0975891e71b03cca3b00ac1c97b9eedbddfd19546277461901a5f30902",
+    "RequestProject/Parshin/PrymOneNodeComparison/KernelAudit.lean": "6bfbd77639dc5f4021f9c97234c46ed92876831fd9614062cdaa3c3f78c522ca",
+    "RequestProject/Parshin/PrymOneNodeComparison/LocalCost.lean": "524973de298263af47de68f11d37f5257816b0dd306c9dd8a81856352bc37488",
+    "RequestProject/Parshin/PrymOneNodeComparison/PetriBridge.lean": "dcc72716a40d73653e6c0d9845616f9d6c4992efb3cde131a5197edfaa177d97",
+    "RequestProject/Parshin/PrymOneNodeComparison.lean": "945fbd0b273062c5bdfdb56545d20bf26cc49fadf57eaef5ee898bdc2d0faea6"
+  },
+  "sources_unchanged": true,
+  "audit_passed": true,
+  "audit_modules": [
+    [
+      "RequestProject.Parshin.PrymOneNodeComparison.DeterminantBridge",
+      "18"
+    ],
+    [
+      "RequestProject.Parshin.PrymOneNodeComparison.LocalCost",
+      "18"
+    ],
+    [
+      "RequestProject.Parshin.PrymOneNodeComparison.PetriBridge",
+      "7"
+    ]
+  ],
+  "audit_declarations": [
+    "43"
+  ],
+  "axioms": [
+    "[propext, Quot.sound, Classical.choice]"
+  ],
+  "log": "/private/tmp/prym-one-node-comparison-verified.log",
+  "log_sha256": "9d8fc100448677ce1099a5ebb38aa381d0db6ac5ee8de4003d4dff0bdd0eb9f2",
+  "static_scan_exit_code": 0,
+  "static_scan": {
+    "gate": "source_scan",
+    "files_scanned": 1521,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "passed": true
+}

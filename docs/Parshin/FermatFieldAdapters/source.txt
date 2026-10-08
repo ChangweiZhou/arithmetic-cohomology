@@ -1,0 +1,177 @@
+可以，而且 Fermat curves 恰恰是 Vojta covering trick 最自然的应用对象之一。 重新查阅我们此前的 Fermat–Vojta 研究稿后，我发现这里应当沿用旧方案，而不是重新发明一条 genus-nine covering route。
+
+此前已经研究过的核心对象是
+
+\\[ F_n:\quad X^n+Y^n=Z^n,\qquad n\ge4, \\]
+
+以及高度分歧的三点覆盖
+
+\\[ \pi_n:F_n\longrightarrow\mathbf P^1,\qquad (x,y)\longmapsto t=x^n. \\]
+
+它的性质非常精确：
+
+\\[ \begin{aligned} \deg\pi_n&=n^2,\\\ D_0&=[0]+[1]+[\infty],\\\ \pi_n^\*D_0&=nD_n,\\\ R\_{\pi_n}&=(n-1)D_n,\\\ g(F_n)&=\frac{(n-1)(n-2)}2. \end{aligned} \\]
+
+Riemann–Hurwitz 因而给出一个关键恒等式：
+
+\\[ \boxed{ K\_{F_n}+D_n =\pi_n^\*(K\_{\mathbf P^1}+D_0) =\pi_n^\*\mathcal O(1). } \tag{1} \\]
+
+所以，对 \\(t\in\mathbf P^1(K)\setminus D_0\\) 选择一个提升 \\(P_t\in F_n(\overline K)\\)，有
+
+\\[ h\_{K\_{F_n}+D_n}(P_t)=h(t)+O_n(1). \\]
+
+这正是把 Fermat 曲线上的 Vojta inequality 降到 \\(\mathbf P^1\\) 上的理论基础。
+
+真正吸引人的结论是：假如拥有适当的 field-discriminant 版本的 Vojta 不等式，covering trick 可以产生形如
+
+\\[ \boxed{ \left(1-\frac3n-\varepsilon\right)h(t) \le N^{(1)}(D_0,t)+O\_{n,\varepsilon,K}(1) } \tag{2} \\]
+
+的估计。这是通向 \\(abc\\) 的标准路径，和 Vojta 1998 年关于 truncated counting 的 covering argument 一致。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+然而，我们此前的研究并没有停留在“还没想到使用 Fermat cover”。它已经使用过，并且发现了一道具体障碍 B3：算术判别式 \\(d_a(P)\\) 转换成数域判别式 \\(d(P)\\) 时，新增的 normalization defect 可能恰好耗尽分歧带来的节省。
+
+这就是现在需要结合新 arithmetic cohomology 工具重新审视的地方。
+
+## 旧方案的 B3 障碍，比此前理解的还要尖锐
+
+回看 2026 年早些时候的 Fermat–Vojta 研究稿，核心问题是
+
+\\[ d_a(P)-d(P), \\]
+
+即 arithmetic discriminant 与 field discriminant 的差。研究稿将它分解为有限处 horizontal order 的 normalization defect 和无穷处共轭点的 Green energy。
+
+vojta_streamlined_merged_v13(1).tex
+
+
+
+这里有一个值得重新强调的局部反例计算，说明为什么旧方法始终无法留下严格的 saving。
+
+取 Fermat 指数为素数 \\(p\ge5\\)，并在一个剩余特征不等于 \\(p\\)、包含 \\(\mu_p\\) 的局部域 \\(K_v\\) 上工作。记整数环为 \\(R\\)，uniformizer 为 \\(\varpi\\)，剩余域大小为 \\(q\\)。
+
+选择单位 \\(a\in R^\times\\)，使
+
+\\[ E=K_v(\alpha),\qquad \alpha^p=a \\]
+
+是一个不分歧的 \\(p\\) 次扩张，且 \\(\mathcal O_E=R[\alpha]\\)。
+
+对任意 \\(N\ge1\\)，令
+
+\\[ x_N=\varpi^N\alpha,\qquad t_N=\varpi^{pN}a. \\]
+
+因为 \\(1-t_N\equiv1\pmod\varpi\\)，Hensel 引理给出 \\(y_N\in R^\times\\)，满足
+
+\\[ y_N^p=1-t_N. \\]
+
+所以
+
+\\[ P_N=(x_N,y_N)\in F_p(E). \\]
+
+注意：所有 \\(P_N\\) 的局部定义域都是同一个不分歧扩张 \\(E\\)。
+
+但是 \\(R[x_N]\subset\mathcal O_E\\) 的整格指数满足
+
+\\[ \\#\left(\mathcal O_E/R[x_N]\right) =q^{Np(p-1)/2}. \\]
+
+原因只是基底转换
+
+\\[ 1,\alpha,\ldots,\alpha^{p-1} \longmapsto 1,\varpi^N\alpha,\ldots,\varpi^{(p-1)N}\alpha^{p-1}. \\]
+
+因此，按扩张次数归一化的判别式指数差为
+
+\\[ \frac2p\log\\#(\mathcal O_E/R[x_N]) =(p-1)N\log q. \\]
+
+另一方面，
+
+\\[ R\_{\pi_p}=(p-1)D_p, \\]
+
+而 \\(x_N\\) 与 \\(D_p\\) 的局部接触阶数为 \\(N\\)。所以
+
+\\[ \boxed{ \text{归一化的有限 order defect} = N_v(R\_{\pi_p},P_N). } \tag{3} \\]
+
+这说明旧 B3 估计的系数 \\(1\\)，在这种 tame local model 上实际上可以达到等号。
+
+其后果相当重要：
+
+我们不能期待仅凭更精细的局部 normalization 计算，就普遍获得
+
+\\[ d_a(P)-d(P)\le \theta\\,N(R\_{\pi_p},P)+O(1), \qquad \theta<1. \\]
+
+这里严格来说，上述局部计算排除的是有限处逐点系数改进；它没有排除利用所有有限处与无穷处之间的全局相关性获得节省。
+
+这正是最新二维算术上同调理论可能有用、但尚未解决的问题。
+
+## Vojta 原文实际上提示了另一种处理方法
+
+Vojta 1998 年的 Lemma 3.5 并不是分别估计所有 normalization defects，而是把 field discriminant、ramification 和 truncated counting 放在同一个不等式中：
+
+\\[ \boxed{ d(P')-d(P) \le N^{(1)}(D,P)-N(D',P') +\frac1e h_D(P)+O(1). } \tag{4} \\]
+
+其中 \\(P'\\) 是 \\(P\\) 在高度分歧覆盖上的提升，\\(e\\) 是所要求的分歧指数。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+这种组织方式允许扩张的 field discriminant 代价被 truncated counting 的差吸收。
+
+而我们的旧方案恰恰是在将 \\(d_a\\) 转换为 \\(d\\) 的过程中，把原本应当相互抵消的项分开估计了。
+
+因此，我认为现在更合理的做法是：
+
+利用新 arithmetic cohomology 的 determinant/trace 和积分格工具，尝试构造一个覆盖下的相关算术判别式比较，而不是再次单独追求 \\(d_a-d\\) 的较小上界。
+
+这里必须防止另一个陷阱：仅仅把 (4) 和已有等式重写成一个 corrected determinant line，仍不构成新结果。我们需要证明的是真正能保留 truncated saving 的联合不等式。
+
+## 当前 genus-three 成果能够如何帮助 Fermat？
+
+有一个明确的层级关系。
+
+| 对象                                          | 可以立即利用什么                                    | 限制                                  |
+| ------------------------------------------- | ------------------------------------------- | ----------------------------------- |
+| Fermat quartic \\(F_4\\)，亏格 3               | 现有 genus-three Prym、Petri、算术上同调接口           | 分歧指数固定为 4，不能直接获得趋近 1 的 \\(abc\\) 系数 |
+| Fermat \\(F_p\\)，\\(p\ge5\\)                | 显式 Kummer characters、分歧除子、已知 regular models | 亏格随 \\(p\\) 增长，需要更高亏格的一致理论          |
+| Parshin 的 \\(P\\)-dependent ramified covers | 可将点高度问题转化为曲线族的算术不变量                         | 新增分歧、水平 divisor 和度量代价必须控制           |
+
+这里还可以利用一个特别具体的塔。对 \\(n=4m\\)，存在
+
+\\[ F\_{4m}\longrightarrow F_4,\qquad [X:Y:Z]\longmapsto[X^m:Y^m:Z^m]. \\]
+
+它的次数是 \\(m^2\\)，并且
+
+\\[ R=(m-1)D\_{4m},\qquad K\_{F\_{4m}}+D\_{4m} =\rho_m^\*(K\_{F_4}+D_4). \\]
+
+这使 \\(F_4\\) 成为一个固定的 genus-three 基础测试对象，同时允许上方的分歧指数 \\(m\\) 增长。
+
+但是它不能只凭 \\(F_4\\) 的 BMY 上界就完成 Vojta descent：上方曲线的亏格增长，分歧及 field-discriminant correction 仍然需要独立估计。
+
+还有一个更基本的区别值得记住。固定 \\(F_p\\) 时，变化的是代数点 \\(P_t\\)，不是曲线本身。\\(F_p\\) 的稳定约化判别式不会随 \\(t\\) 自动记录 \\(abc\\) radical。要编码这些变化，必须研究 horizontal point divisor，或者真正随 \\(P_t\\) 变化的 Parshin covering family。已有 Fermat 曲线算术自交数研究为固定曲线提供了重要基础，但没有解决这一转换。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+## 我的判断
+
+Vojta covering trick 对 Fermat family 不仅可以用，而且已经是我们项目中研究得相当深入的一条路线。
+
+现在的新工具可能改变的是 如何处理覆盖产生的积分和度量修正，而不是覆盖本身。
+
+我建议下一轮固定 \\(F_p\to\mathbf P^1\\)，以旧研究稿的 B3 为唯一验收关口，比较三种真正不同的量：
+
+\\[ \boxed{ \text{arithmetic order discriminant} \quad\leftrightarrow\quad \text{field discriminant} \quad\leftrightarrow\quad \text{truncated ramification cost}. } \\]
+
+先在上面的 tame Kummer 模型中证明准确的格指数，再用现有二维 adelic–Dolbeault determinant 结构研究能否通过一个全局相关比较保留剩余分歧 saving；之后再处理指数 \\(p\\) 上方的 wild primes。
+
+如果仍然只能重现 (3) 的系数 \\(1\\)，就说明新工具尚未攻破 B3；如果能找到一个全局 cancellation theorem，那会比再证明若干 Fermat 曲线的 \\(\widehat\omega^2\\) 上界重要得多。
+
+所以我支持重新启动 Fermat/Vojta 分支，但不建议把此前失败过的 covering descent 当成一项新发现。最值得做的是借助现在已有的算术上同调基础，正面攻克那个已被精确定位、而且局部估计确实达到临界系数的 B3 障碍。
