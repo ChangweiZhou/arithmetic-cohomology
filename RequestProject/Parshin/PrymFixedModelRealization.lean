@@ -10,6 +10,7 @@ import RequestProject.Parshin.PrymFixedModelRealization.TraitComparisonNumberFie
 import RequestProject.Parshin.PrymFixedModelRealization.NumberFieldClosure
 import RequestProject.Parshin.PrymFixedModelRealization.CompactRationalTraits
 import RequestProject.Parshin.PrymFixedModelRealization.CompactRationalNumberField
+import RequestProject.Parshin.PrymFixedModelRealization.AffineSurface
 
 /-!
 # Fixed-model realization of the double-conic pencil

@@ -59,3 +59,6 @@ run_cmd do
 #check ArithCoh.DRR.PairingMaps.dualExtension_tmul_apply
 #check ArithCoh.DRR.PairingMaps.dualExtension_one_tmul
 #check ArithCoh.DRR.PairingMaps.quotientDual_baseChange
+#check ArithCoh.DRR.PairingMaps.quotient_baseChange
+#check ArithCoh.DRR.PairingMaps.crossEffectExtension
+#check ArithCoh.DRR.PairingMaps.crossEffect_baseChange

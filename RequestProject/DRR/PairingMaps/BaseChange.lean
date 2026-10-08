@@ -8,8 +8,10 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 
 The dual/base-change equivalence for an invertible integral line is built
 from its extended evaluation map. No integral free generator is assumed.
-The quotient-dual comparison uses the scalar extension of the actual
-insertion map. It asserts no Hermitian or Quillen norm formula.
+Both quotient comparisons and the complete cross-effect square use the
+scalar extensions of the actual insertion maps. They require neither a
+flat scalar extension nor integral free generators. No Hermitian or Quillen
+norm formula is asserted.
 -/
 
 @[expose] public section
@@ -92,5 +94,123 @@ theorem quotientDual_baseChange [Module.Invertible R B] [Module.Invertible R C]
       quotientDual_tmul_apply, extendedInsertion_tmul, dualExtension_tmul_apply,
       LinearEquiv.baseChange_tmul]
     ring
+
+/-- The tensor/base-change comparison on actual pure tensors. -/
+@[simp] theorem distribBaseChange_tmul (s : S) (a : A) (c : C) :
+    TensorProduct.AlgebraTensorModule.distribBaseChange R S A C
+      (s ⊗ₜ[R] (a ⊗ₜ[R] c)) = (s ⊗ₜ[R] a) ⊗ₜ[S] (1 ⊗ₜ[R] c) := by
+  rfl
+
+/-- Tensor extension with the right-hand dual comparison retained. -/
+def tensorDualExtension [Module.Invertible R B] :
+    S ⊗[R] (A ⊗[R] Module.Dual R B) ≃ₗ[S]
+      (S ⊗[R] A) ⊗[S] Module.Dual S (S ⊗[R] B) :=
+  (TensorProduct.AlgebraTensorModule.distribBaseChange R S A (Module.Dual R B)).trans
+    (TensorProduct.congr (LinearEquiv.refl S (S ⊗[R] A)) (dualExtension (M := B) S))
+
+@[simp] theorem tensorDualExtension_tmul [Module.Invertible R B]
+    (s : S) (a : A) (f : Module.Dual R B) :
+    tensorDualExtension S (s ⊗ₜ[R] (a ⊗ₜ[R] f)) =
+      (s ⊗ₜ[R] a) ⊗ₜ[S] dualExtension S (1 ⊗ₜ[R] f) := by
+  simp only [tensorDualExtension, LinearEquiv.trans_apply, distribBaseChange_tmul,
+    TensorProduct.congr_tmul, LinearEquiv.refl_apply]
+
+/-- Tensor extension with the left-hand dual comparison retained. -/
+def dualTensorExtension [Module.Invertible R A] :
+    S ⊗[R] (Module.Dual R A ⊗[R] B) ≃ₗ[S]
+      Module.Dual S (S ⊗[R] A) ⊗[S] (S ⊗[R] B) :=
+  (TensorProduct.AlgebraTensorModule.distribBaseChange R S (Module.Dual R A) B).trans
+    (TensorProduct.congr (dualExtension (M := A) S) (LinearEquiv.refl S (S ⊗[R] B)))
+
+@[simp] theorem dualTensorExtension_tmul [Module.Invertible R A]
+    (s : S) (f : Module.Dual R A) (b : B) :
+    dualTensorExtension S (s ⊗ₜ[R] (f ⊗ₜ[R] b)) =
+      dualExtension S (s ⊗ₜ[R] f) ⊗ₜ[S] (1 ⊗ₜ[R] b) := by
+  simp only [dualTensorExtension, LinearEquiv.trans_apply, distribBaseChange_tmul,
+    TensorProduct.congr_tmul, LinearEquiv.refl_apply]
+
+/-- Positive quotient cancellation commutes with every commutative scalar
+extension, including nonflat ones. The dual of the integral line is compared
+by its extended evaluation map; an integral free generator is not required. -/
+theorem quotient_baseChange [Module.Invertible R A]
+    (i : A ⊗[R] C ≃ₗ[R] B) :
+    (dualTensorExtension S).trans (quotient (extendedInsertion S i)) =
+      LinearEquiv.baseChange R S _ _ (quotient i) := by
+  apply LinearEquiv.toLinearMap_injective
+  apply TensorProduct.AlgebraTensorModule.ext
+  intro s z
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.coe_toLinearMap, TensorProduct.tmul_zero, map_zero]
+  | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
+  | tmul f y =>
+    obtain ⟨z, rfl⟩ := i.surjective y
+    induction z using TensorProduct.induction_on with
+    | zero =>
+      simp only [map_zero, TensorProduct.tmul_zero]
+    | add x y hx hy =>
+      simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
+    | tmul a c =>
+      simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
+        dualTensorExtension_tmul, LinearEquiv.baseChange_tmul, quotient_tmul_insert]
+      have hi : (1 : S) ⊗ₜ[R] i (a ⊗ₜ[R] c) =
+          extendedInsertion S i (((1 : S) ⊗ₜ[R] a) ⊗ₜ[S] (1 ⊗ₜ[R] c)) := by
+        rw [extendedInsertion_tmul, one_mul]
+      rw [hi, quotient_tmul_insert, dualExtension_tmul_apply, mul_one]
+      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one,
+        TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def]
+      rw [mul_comm]
+
+variable {D E F : Type*}
+  [AddCommGroup D] [Module R D] [AddCommGroup E] [Module R E]
+  [AddCommGroup F] [Module R F]
+
+/-- Scalar extension of the whole cross-effect source, with both dual
+comparisons explicit. -/
+def crossEffectExtension [Module.Invertible R B] [Module.Invertible R D] :
+    S ⊗[R] CrossEffectLine R A B D E ≃ₗ[S]
+      CrossEffectLine S (S ⊗[R] A) (S ⊗[R] B) (S ⊗[R] D) (S ⊗[R] E) :=
+  (TensorProduct.AlgebraTensorModule.distribBaseChange R S
+    (A ⊗[R] Module.Dual R B) (Module.Dual R D ⊗[R] E)).trans
+      (TensorProduct.congr (tensorDualExtension S) (dualTensorExtension S))
+
+@[simp] theorem crossEffectExtension_tmul
+    [Module.Invertible R B] [Module.Invertible R D]
+    (s : S) (x : A ⊗[R] Module.Dual R B) (y : Module.Dual R D ⊗[R] E) :
+    crossEffectExtension S (s ⊗ₜ[R] (x ⊗ₜ[R] y)) =
+      tensorDualExtension S (s ⊗ₜ[R] x) ⊗ₜ[S] dualTensorExtension S (1 ⊗ₜ[R] y) := by
+  rfl
+
+/-- The complete actual cross-effect map commutes with scalar extension.
+The two cancellation components, both dual comparisons, and their tensor
+ordering are retained. This is an equality of linear equivalences, without
+any assumed metric or geometric realization. -/
+theorem crossEffect_baseChange
+    [Module.Invertible R B] [Module.Invertible R C] [Module.Invertible R D]
+    (i : A ⊗[R] C ≃ₗ[R] B) (j : D ⊗[R] F ≃ₗ[R] E) :
+    (crossEffectExtension (A := A) (B := B) (D := D) (E := E) S).trans
+        (crossEffect (extendedInsertion S i) (extendedInsertion S j)) =
+      (LinearEquiv.baseChange R S _ _ (crossEffect i j)).trans
+        (dualTensorExtension S) := by
+  have hi : (tensorDualExtension S).trans (quotientDual (extendedInsertion S i)) =
+      (LinearEquiv.baseChange R S _ _ (quotientDual i)).trans (dualExtension (M := C) S) :=
+    quotientDual_baseChange S i
+  have hj := quotient_baseChange S j
+  apply LinearEquiv.toLinearMap_injective
+  apply TensorProduct.AlgebraTensorModule.ext
+  intro s z
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.coe_toLinearMap, TensorProduct.tmul_zero, map_zero]
+  | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
+  | tmul x y =>
+    have hx := DFunLike.congr_fun hi (s ⊗ₜ[R] x)
+    have hy := DFunLike.congr_fun hj ((1 : S) ⊗ₜ[R] y)
+    change quotientDual (extendedInsertion S i) (tensorDualExtension S (s ⊗ₜ[R] x)) =
+      dualExtension S (s ⊗ₜ[R] quotientDual i x) at hx
+    change quotient (extendedInsertion S j) (dualTensorExtension S ((1 : S) ⊗ₜ[R] y)) =
+      (1 : S) ⊗ₜ[R] quotient j y at hy
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
+      crossEffectExtension_tmul, TensorProduct.congr_tmul,
+      crossEffect, LinearEquiv.baseChange_tmul, dualTensorExtension_tmul]
+    rw [hx, hy]
 
 end ArithCoh.DRR.PairingMaps
