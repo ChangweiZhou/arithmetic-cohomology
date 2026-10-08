@@ -82,3 +82,8 @@ The actual comparison is complex linear in every degree/open for independent sca
 ## Analytic update: licensed Fredholm/Gårding integration complete
 
 The selected real/complex compact-operator Fredholm engine and abstract real-Hilbert Gårding solvability/finite-kernel producers now compile on4.28, with original Apache sources and attribution preserved. See [the imported analysis checkpoint](IMPORTED_FREDHOLM_GARDING_2026-10-08.md). Actual curve L2 graph domains, closability, cutoff energy, compact embedding and weak-solution regularity are the next proofs. Apply the index-zero engine to a graded self-adjoint block or Laplacian; dbar itself may have nonzero index. GAGA bijectivity and normalized Hodge/Quillen determinant comparison remain genuine open requirements.
+
+
+## Integral update: actual finite-kernel-model coherence
+
+The [kernel-model checkpoint](DRR_KERNEL_MODEL_COHERENCE_2026-10-08.md) now constructs the comparison between independent finite kernel models over the original ambient divisor sequence. Its actual integral cone factorization proves the insertion square with arbitrary determinant frames and both graded exchange signs. `curveInsertionFromLift_modelsChange` handles simultaneous source/target-model and auxiliary-lift changes; full kernel/middle H¹ and torsion are retained. The exhaustive focused gate checked 56 declarations, 8,492 jobs and a 467-file unchanged source closure. Changes of projective embedding, agreement with the independently normalized acyclic frontend, geometric iteration, Deligne identification and global Mumford/Quillen normalization remain separate. Codex is continuing with actual common-Čech H⁰ naturality and the acyclic-frontend comparison.
