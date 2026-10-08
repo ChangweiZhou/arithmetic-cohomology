@@ -129,3 +129,11 @@ compact-type and one-node product calculations, and computational boundary
 atlas are documented in [PRYM_M3.md](PRYM_M3.md), with public entry
 `RequestProject.Parshin.PrymM3`. The report distinguishes Lean deductions
 from geometric inputs and the computational graph classification.
+
+The actual tripod-cover Poisson solution, resistance, ordered theta and
+edge-integral tau computation are documented in
+[PrymTripodGreen/FORMALIZATION.md](PrymTripodGreen/FORMALIZATION.md), with
+entry `RequestProject.Parshin.PrymTripodGreen`. This proves the sharp
+electrical defect bound for all positive tripod lengths and supplies a
+conditional analytic consumer; the geometric and metric realizations remain
+explicit obligations.

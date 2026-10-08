@@ -2,6 +2,15 @@
 
 This is a written mathematical proof, accompanied by exact Python/SymPy checks. It is not a Lean formalization, and it does not identify graph energy with an analytic anomaly.
 
+Update, 2026-10-08: the tripod finite Poisson/Green, resistance, theta and
+edge-integral calculations described below are now proved in
+`RequestProject.Parshin.PrymTripodGreen`. See the
+[formalization receipt](../../PrymTripodGreen/FORMALIZATION.md). That package
+certifies all positive tripod lengths, with a conditional analytic consumer;
+the continuous admissible and geometric metric realizations remain separate.
+The later path and all-compact-type discussion below remains research source
+material outside that new package.
+
 ## Graph and actual covering construction
 
 Let the genus-three base graph be a tripod: rational center o, three genus-one tails v_1,v_2,v_3, with positive edge lengths a,b,c. Let H_i=(F_2)^2, G=H_1 x H_2 x H_3. The common-cover graph has central vertices G and tail-i vertices G/H_i. For every g in G there is an edge of length ell_i joining central vertex g to tail-i vertex g+H_i. Give every central vertex genus zero and every tail vertex genus one.
