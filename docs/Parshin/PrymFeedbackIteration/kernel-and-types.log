@@ -1,0 +1,49 @@
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.Cofactor 68
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.Pell 35
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.Boundary 13
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.Noether 5
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.Normalization 100
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.SmoothPath 7
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymDoubleConicPell.ConditionalClosure 2
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.TripodNetwork 34
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.DirichletBlocks 33
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.TripodCertificate 31
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.ClosedFormula 23
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.ChainCertificate 20
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_MODULE RequestProject.Parshin.PrymCoverDiagnostics.DoubleCoverDiagnostic 23
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_TOTAL_MODULES 13
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_TOTAL_DECLARATIONS 394
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:12:0: PRYM_FEEDBACK_KERNEL_PASSED
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:62:0: ArithCoh.Parshin.PrymDoubleConicPell.boundary_log_error (n : ℕ) :
+  |Real.log |↑(ArithCoh.Parshin.PrymDoubleConicPell.boundaryCoordinate n)| -
+        24 * Real.log (ArithCoh.Parshin.PrymDoubleConicPell.denominator n)| ≤
+    ArithCoh.Parshin.PrymDoubleConicPell.boundaryErrorConstant
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:63:0: ArithCoh.Parshin.PrymDoubleConicPell.Normalization.not_isSquare_ratFunc_of_simple_root.{u_1} {K : Type u_1} [Field K]
+  (D : Polynomial K) (a : K) (hD : Polynomial.eval a D = 0) (hD' : Polynomial.eval a (Polynomial.derivative D) ≠ 0) :
+  ¬IsSquare ((algebraMap (Polynomial K) (RatFunc K)) D)
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:64:0: ArithCoh.Parshin.PrymDoubleConicPell.Normalization.quadraticPolynomial_irreducible {K : Type} [Field K] [CharZero K] :
+  Irreducible ArithCoh.Parshin.PrymDoubleConicPell.Normalization.quadraticPolynomial
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:65:0: ArithCoh.Parshin.PrymDoubleConicPell.conditional_pell_closure {F N W D delta : ℕ → ℝ} {constant CF CN CD Cdelta : ℝ}
+  (hNoether : ∀ (n : ℕ), 12 * (F n - N n) = W n + D n + delta n + constant)
+  (hFiniteSection : ∀ (n : ℕ), |F n - Real.log |↑((ArithCoh.Parshin.PrymDoubleConicPell.pell n).1 ^ 3)|| ≤ CF)
+  (hNorm : ∀ (n : ℕ), |N n - 1 / 2 * Real.log (ArithCoh.Parshin.PrymDoubleConicPell.nodeLength n)| ≤ CN)
+  (hBoundarySection : ∀ (n : ℕ), |D n - Real.log |↑(ArithCoh.Parshin.PrymDoubleConicPell.boundaryCoordinate n)|| ≤ CD)
+  (hDelta :
+    ∀ (n : ℕ),
+      |delta n -
+            (11 / 9 * ArithCoh.Parshin.PrymDoubleConicPell.nodeLength n -
+              6 * Real.log (ArithCoh.Parshin.PrymDoubleConicPell.nodeLength n))| ≤
+        Cdelta) :
+  (∀ (n : ℕ),
+      |D n - 24 * Real.log (ArithCoh.Parshin.PrymDoubleConicPell.denominator n)| ≤
+        CD + ArithCoh.Parshin.PrymDoubleConicPell.boundaryErrorConstant) ∧
+    (∀ (n : ℕ),
+        |W n + 11 / 9 * Real.log 2 - 86 / 9 * Real.log (ArithCoh.Parshin.PrymDoubleConicPell.denominator n)| ≤
+          12 * CF + 12 * CN + CD + ArithCoh.Parshin.PrymDoubleConicPell.boundaryErrorConstant + Cdelta + |constant|) ∧
+      Filter.Tendsto (fun n => W n / D n) Filter.atTop (nhds (43 / 108)) ∧ Filter.Tendsto D Filter.atTop Filter.atTop
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:66:0: ArithCoh.Parshin.PrymCoverDiagnostics.tripod_closed_defect_upper {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+  ArithCoh.Parshin.PrymCoverDiagnostics.tripodClosedDefect a b c ≤ -(1244 / 43) * (a + b + c)
+info: RequestProject/Parshin/PrymFeedbackAudit.lean:67:0: ArithCoh.Parshin.PrymCoverDiagnostics.double_cover_closed_defect_pos {ell : ℝ} (hell : 0 < ell) :
+  0 < ArithCoh.Parshin.PrymCoverDiagnostics.doubleCoverClosedDefect ell
+Build completed successfully (3469 jobs).

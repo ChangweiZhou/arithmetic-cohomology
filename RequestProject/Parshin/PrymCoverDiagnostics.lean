@@ -1,0 +1,6 @@
+import RequestProject.Parshin.PrymCoverDiagnostics.TripodNetwork
+import RequestProject.Parshin.PrymCoverDiagnostics.DirichletBlocks
+import RequestProject.Parshin.PrymCoverDiagnostics.TripodCertificate
+import RequestProject.Parshin.PrymCoverDiagnostics.ClosedFormula
+import RequestProject.Parshin.PrymCoverDiagnostics.ChainCertificate
+import RequestProject.Parshin.PrymCoverDiagnostics.DoubleCoverDiagnostic
