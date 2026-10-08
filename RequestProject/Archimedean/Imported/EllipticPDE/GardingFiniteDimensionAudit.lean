@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.GardingFiniteDimension
+
+#print axioms EllipticPdes.GardingForm.finiteDimensional_solSpace

@@ -1,0 +1,65 @@
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRangeAudit ===
+'IsCompactOperator.exists_pos_bound_on_orthogonal_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.isClosed_range_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousLinearMap.range_eq_orthogonal_ker_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactFiniteDimension ===
+RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean:47:0: warning: automatically included section variable(s) unused in theorem `ContinuousLinearMap.finite_dimensional_eigenspace`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean:56:15: warning: This simp argument is unused:
+  Module.End.mem_eigenspace_iff
+
+Hint: Omit it from the simp argument list.
+  simp [S, M̵o̵d̵u̵l̵e̵.̵E̵n̵d̵.̵m̵e̵m̵_̵e̵i̵g̵e̵n̵s̵p̵a̵c̵e̵_̵i̵f̵f̵,̵ ̵LinearMap.mem_ker, ContinuousLinearMap.one_def, sub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactCokernel ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactCokernelAudit ===
+'ContinuousLinearMap.finite_dimensional_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.finiteDimensional_ker_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.cokerOneSubEquivAdjointKer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.finiteDimensional_coker_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.BanachFredholmAlternative ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactOperator ===
+RequestProject/Archimedean/Imported/EllipticPDE/CompactOperator.lean:137:6: warning: This simp argument is unused:
+  ContinuousLinearMap.adjoint_id
+
+Hint: Omit it from the simp argument list.
+  simp [LinearMap.mem_ker, hA, ContinuousLinearMap.adjoint_comp, C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵j̵o̵i̵n̵t̵_̵i̵d̵,̵ ̵ContinuousLinearMap.one_def, T]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactOperatorAudit ===
+'IsCompactOperator.finiteDimensional_ker_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.fredholm_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.fredholm_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.finrank_coker_one_sub_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousLinearMap.finrank_ker_adjoint_of_eq_comp_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.GardingSolvability ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.GardingSolvabilityAudit ===
+'EllipticPdes.GardingForm.shifted_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticPdes.GardingForm.opA_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticPdes.GardingForm.opK_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticPdes.GardingForm.solSpace_eq_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticPdes.GardingForm.isClosed_range_opA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticPdes.GardingForm.solvable_iff_orthogonal_solSpaceStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.GardingFiniteDimension ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.GardingFiniteDimensionAudit ===
+'EllipticPdes.GardingForm.finiteDimensional_solSpace' depends on axioms: [propext, Classical.choice, Quot.sound]

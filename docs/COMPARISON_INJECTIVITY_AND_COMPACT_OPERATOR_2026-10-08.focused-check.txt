@@ -1,0 +1,142 @@
+=== RequestProject.Archimedean.SmoothAlgebraPointDetection ===
+
+=== RequestProject.Archimedean.SmoothAlgebraPointDetectionAudit ===
+ArithCoh.Archimedean.isReduced_of_flat_unramified_domain : ∀ (R : Type u_1) (A : Type u_2) [inst : CommRing R]
+  [IsDomain R] [inst_2 : CommRing A] [inst_3 : Algebra R A] [Module.Flat R A] [Algebra.FormallyUnramified R A]
+  [Algebra.EssFiniteType R A], IsReduced A
+ArithCoh.Archimedean.isReduced_of_smooth_field : ∀ (k : Type u_1) (A : Type u_2) [inst : Field k] [inst_1 : CommRing A]
+  [inst_2 : Algebra k A] [Algebra.Smooth k A], IsReduced A
+ArithCoh.Archimedean.isNilpotent_iff_all_algebraPoints_zero : ∀ (k : Type u_1) (A : Type u_2) [inst : Field k]
+  [IsAlgClosed k] [inst_2 : CommRing A] [inst_3 : Algebra k A] [Algebra.FiniteType k A] (a : A),
+  IsNilpotent a ↔ ∀ (φ : A →ₐ[k] k), φ a = 0
+ArithCoh.Archimedean.algebraPoints_evaluation_injective : ∀ (k : Type u_1) (A : Type u_2) [inst : Field k]
+  [IsAlgClosed k] [inst_2 : CommRing A] [inst_3 : Algebra k A] [Algebra.FiniteType k A] [IsReduced A],
+  Function.Injective fun a φ => φ a
+ArithCoh.Archimedean.smoothAlgebraPoints_evaluation_injective : ∀ (k : Type u_1) (A : Type u_2) [inst : Field k]
+  [IsAlgClosed k] [inst_2 : CommRing A] [inst_3 : Algebra k A] [Algebra.Smooth k A], Function.Injective fun a φ => φ a
+'ArithCoh.Archimedean.isReduced_of_flat_unramified_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.isReduced_of_smooth_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.isNilpotent_iff_all_algebraPoints_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.algebraPoints_evaluation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.smoothAlgebraPoints_evaluation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.AffineSchemePointDetection ===
+
+=== RequestProject.Archimedean.AffineSchemePointDetectionAudit ===
+@ArithCoh.Archimedean.affineSectionAlgebra_smooth : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens),
+  AlgebraicGeometry.IsAffineOpen U → ∀ [AlgebraicGeometry.Smooth f], Algebra.Smooth ℂ ↑(X.presheaf.obj (Opposite.op U))
+@ArithCoh.Archimedean.affineSchemePoint_sectionEvaluation_injective : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) (U : X.Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    ∀ [AlgebraicGeometry.Smooth f],
+      Function.Injective fun s p => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f p s
+'ArithCoh.Archimedean.affineSectionAlgebra_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.affineSchemePoint_sectionEvaluation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicLineEvaluationInjective ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicLineEvaluationInjectiveAudit ===
+@ArithCoh.Archimedean.complexOpenLineSectionAt_eq_of_evaluation_eq : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  {s t : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U))},
+  (ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation C σ hSmooth L U) s =
+      (ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation C σ hSmooth L U) t →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hpU : ↑p default ∈ U) (hpV : ↑p default ∈ V),
+      ArithCoh.Archimedean.complexOpenLineSectionAt C σ A s p hpU hpV =
+        ArithCoh.Archimedean.complexOpenLineSectionAt C σ A t p hpU hpV
+@ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+      Function.Injective ⇑(ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation C σ hSmooth L U)
+'ArithCoh.Archimedean.complexOpenLineSectionAt_eq_of_evaluation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.SheafCohomology.ContinuousPullbackMapNaturality ===
+
+=== RequestProject.SheafCohomology.ContinuousPullbackMapNaturalityAudit ===
+'ArithCoh.SheafCoh.continuousSheafCohomologyMap_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomologyScalars ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomologyScalarsAudit ===
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafHModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafH_smul_def' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyMap_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyLinearMap_toAddMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0Linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH1Linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0Linear_toAddMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH1Linear_toAddMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticH0 ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticH0Audit ===
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyMap_degree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticH0Map_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalAlgebraicAnalyticH0Map_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange ===
+
+=== RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRangeAudit ===
+'IsCompactOperator.exists_pos_bound_on_orthogonal_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.isClosed_range_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousLinearMap.range_eq_orthogonal_ker_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactOperator.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
