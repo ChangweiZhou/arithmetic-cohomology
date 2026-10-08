@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ChartCauchySquareLimit
+
+#print axioms ArithCoh.Archimedean.norm_squareBoundaryIntegral_le
+#print axioms ArithCoh.Archimedean.norm_squareBoundaryIntegral_sub_div_le
+#print axioms ArithCoh.Archimedean.norm_squareBoundaryIntegral_div_sub_le
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_div_sub
+#print axioms ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_eventually_integrable
+#print axioms ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div
+#print axioms ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_continuousOn

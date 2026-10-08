@@ -1,0 +1,124 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "date_utc": "2026-10-08",
+  "owned_sources": {
+    "RequestProject/Archimedean/ChartCauchyKernel.lean": {
+      "bytes": 6081,
+      "sha256": "098a7409951bfcf0faac69e220bfc32f0372e19addb75c2d946aceda396eb39d"
+    },
+    "RequestProject/Archimedean/ChartCauchyKernelAudit.lean": {
+      "bytes": 705,
+      "sha256": "3ff47e118dd1cfa75c6844bb09d6a57b3fe9450960b5c99b237eb08358646bcd"
+    },
+    "RequestProject/Archimedean/ChartCauchyWirtinger.lean": {
+      "bytes": 1873,
+      "sha256": "de8ab993f6b38afb29a3324a9adffdc43718d0e5aadb2846f7cdf41f1d1e57aa"
+    },
+    "RequestProject/Archimedean/ChartCauchyWirtingerAudit.lean": {
+      "bytes": 191,
+      "sha256": "d40e4358fb3894db0b764e507285ea7cee8f89fa5792073ac3770b9d3e2d53d8"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyKernel",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchyKernel.olean RequestProject/Archimedean/ChartCauchyKernel.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.37353214599716,
+      "log_group": "cauchy-kernel-build-20261008T1800"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyKernelAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchyKernelAudit.olean RequestProject/Archimedean/ChartCauchyKernelAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 17.31579083899851,
+      "log_group": "cauchy-kernel-build-20261008T1800"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyWirtinger",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchyWirtinger.olean RequestProject/Archimedean/ChartCauchyWirtinger.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.972192257999268,
+      "log_group": "cauchy-kernel-build-20261008T1800"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyWirtingerAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchyWirtingerAudit.olean RequestProject/Archimedean/ChartCauchyWirtingerAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 6.192166513996199,
+      "log_group": "cauchy-kernel-build-20261008T1800"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexInv_integrableOn_ball": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexInv_locallyIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyKernel_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyKernel_locallyIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_fderiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_localDbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.cauchyTransform_localDbar_eq_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_session": 94137,
+  "final_exit_code": 0,
+  "full_repository_build_executed": false
+}

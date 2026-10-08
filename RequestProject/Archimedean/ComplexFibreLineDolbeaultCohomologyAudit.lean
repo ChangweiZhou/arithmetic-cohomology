@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreLineDolbeaultCohomology
+
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH0IsoKernel
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH0IsoHolomorphic
+#print axioms ArithCoh.Archimedean.ComplexFibreLineDolbeaultH1Quotient
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1IsoCokernel
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1Class
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1Class_surjective
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1Class_eq_zero_iff
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1Class_eq_iff
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultCohomology_isZero

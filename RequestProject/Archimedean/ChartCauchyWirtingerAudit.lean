@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ChartCauchyWirtinger
+
+#print axioms ArithCoh.Archimedean.cauchyTransform_localDbar
+#print axioms ArithCoh.Archimedean.cauchyTransform_localDbar_eq_transform

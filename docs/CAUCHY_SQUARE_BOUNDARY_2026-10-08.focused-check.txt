@@ -1,0 +1,85 @@
+RequestProject.Archimedean.ChartCauchySquareBoundary
+exit0; 3.2760709290014347 seconds
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:15: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵p̵o̵w̵,̵ ̵←̵ ̵Complex.ofReal_add, ← Complex.ofReal_inv, ← Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:59: warning: This simp argument is unused:
+  ← Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵n̵v̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵←̵ ̵Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:28: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:47: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_re,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+
+RequestProject.Archimedean.ChartCauchySquareBoundaryAudit
+exit0; 6.835983175995352 seconds
+'ArithCoh.Archimedean.squareBoundaryIntegral_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.squareBoundaryIntegral_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.squareBoundaryIntegral_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.squareBoundaryIntegral_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+RequestProject.Archimedean.ChartCauchySquareLimit
+exit0; 4.484665762000077 seconds
+RequestProject/Archimedean/ChartCauchySquareLimit.lean:23:6: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im,
+  ̵  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵sub_zero, add_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲add_im, mul_im, mul_one, zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:48: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:48: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+
+RequestProject.Archimedean.ChartCauchySquareLimitAudit
+exit0; 12.453885720999097 seconds
+'ArithCoh.Archimedean.norm_squareBoundaryIntegral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.norm_squareBoundaryIntegral_sub_div_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.norm_squareBoundaryIntegral_div_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.squareBoundaryIntegral_div_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_eventually_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

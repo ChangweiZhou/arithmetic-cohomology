@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ChartCauchySquareBoundary
+
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_inv
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_eq_integral
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_const_mul
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_sub

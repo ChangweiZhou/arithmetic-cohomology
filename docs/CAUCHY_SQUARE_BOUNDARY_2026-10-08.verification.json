@@ -1,0 +1,115 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ChartCauchySquareBoundary.lean": {
+      "bytes": 5459,
+      "sha256": "b57210e16da477d94a94312d39038cf3a0471a62943af53b59e64429a5fc1624"
+    },
+    "RequestProject/Archimedean/ChartCauchySquareBoundaryAudit.lean": {
+      "bytes": 323,
+      "sha256": "76834b350cc30a720a8107ebf62b4cdf79ba618f8958f52cc53470c60b377242"
+    },
+    "RequestProject/Archimedean/ChartCauchySquareLimit.lean": {
+      "bytes": 10627,
+      "sha256": "e32abece5a4262cecf449f8718bd956a4419b3661e728d70e2911daf7b94a256"
+    },
+    "RequestProject/Archimedean/ChartCauchySquareLimitAudit.lean": {
+      "bytes": 589,
+      "sha256": "409f28aa1bd893cdcb66773125a5ebbf91167a088c7079afaed74a91edfc0f43"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareBoundary",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchySquareBoundary.olean RequestProject/Archimedean/ChartCauchySquareBoundary.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.2760709290014347,
+      "log_group": "cauchy-square-boundary-check3-20261008T1803"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareBoundaryAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchySquareBoundaryAudit.olean RequestProject/Archimedean/ChartCauchySquareBoundaryAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 6.835983175995352,
+      "log_group": "cauchy-square-boundary-check3-20261008T1803"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareLimit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchySquareLimit.olean RequestProject/Archimedean/ChartCauchySquareLimit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.484665762000077,
+      "log_group": "cauchy-square-boundary-check4-20261008T1806"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareLimitAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartCauchySquareLimitAudit.olean RequestProject/Archimedean/ChartCauchySquareLimitAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 12.453885720999097,
+      "log_group": "cauchy-square-boundary-check4-20261008T1806"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.squareBoundaryIntegral_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.squareBoundaryIntegral_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.squareBoundaryIntegral_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.squareBoundaryIntegral_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.norm_squareBoundaryIntegral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.norm_squareBoundaryIntegral_sub_div_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.norm_squareBoundaryIntegral_div_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.squareBoundaryIntegral_div_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_eventually_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.tendsto_squareBoundaryIntegral_div_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_session": 43227,
+  "final_exit_code": 0,
+  "full_repository_build_executed": false,
+  "scope": "Actual positively oriented four-interval square boundary integral of inverse, uniform weighted error bound, and shrinking-square limit from local continuity. No area fundamental identity or local dbar solver assumed."
+}
