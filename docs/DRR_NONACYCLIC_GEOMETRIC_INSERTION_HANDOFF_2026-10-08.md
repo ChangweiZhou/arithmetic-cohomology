@@ -142,3 +142,13 @@ The shared full integration gate passed: **9784 Lake jobs**, with all **1772 loc
 The strict source scan passed for all **1758 configured `RequestProject.+` library sources**. Four existing `sorry` placeholders remain in the tracked exploratory files `Probes/P1.lean` and `Probes/P2.lean`, outside the configured Lake target and not imported by its sources. Those files are included in the unchanged hash inventory, but are not certified proofs. The outside-target findings are preserved explicitly in the receipt.
 
 Both gates used one thread per compiler and the existing shared two-process pool. Exact receipt: `DRR_NONACYCLIC_GEOMETRIC_INSERTION_HANDOFF_2026-10-08.verification.json`; unchanged logs: `DRR_NONACYCLIC_GEOMETRIC_INSERTION_HANDOFF_2026-10-08.focused-check.txt` and `DRR_NONACYCLIC_GEOMETRIC_INSERTION_HANDOFF_2026-10-08.full-build.txt`.
+
+## Concurrent analytic integration
+
+GitHub advanced during the original shared integration gate. The DRR source checkpoint `07b2e480996f89906404235f90e566db8bd00e64` was merged without conflicts with analytic checkpoint `893d86ddd66869fcae8cf3825774619434747dc6`, preserving both as parents of `e65c0043534eb1e57d2a56ff37e2bb9d432bb469`. The analytic update adds five producers and three audits for actual complex-linear Dolbeault/sheaf comparisons and a smooth coefficient metric. Its eight source hashes match its focused receipt.
+
+The merged shared integration gate passed: **9792 Lake jobs**, all **1780 local Lean source hashes** and the inventory/config/compiler chain unchanged. The strict scan passed for all **1766 configured library sources**, with no outside-target local imports. The same four pre-existing outside-target Probes placeholders remain explicitly recorded. The original DRR 197-declaration audit/import closure remains unchanged; it was not repeated.
+
+This extra integration gate was required by the eight newly arrived Lean files. No extra full build is required merely for the separately requested repository cleanup. The new analytic constructions do not identify the integral insertion with a Hermitian/Hodge/Quillen determinant map; that comparison and full DRR remain open.
+
+Exact merged receipt: `DRR_NONACYCLIC_GEOMETRIC_INSERTION_HANDOFF_2026-10-08.merged-integration.verification.json`; unchanged merged log: `DRR_NONACYCLIC_GEOMETRIC_INSERTION_HANDOFF_2026-10-08.merged-full-build.txt`. The original receipts and logs above retain their original verified snapshot and exact hashes.
