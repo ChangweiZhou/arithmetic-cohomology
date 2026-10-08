@@ -1,0 +1,105 @@
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.Geometry 42
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.Iteration 35
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.Serre 4
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.TensorCancellation 21
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.RelativeRR 17
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.HorizontalIteration.AbsoluteReduction 5
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.Noether.Boundary 18
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_MODULE RequestProject.DRR.Noether.Comparison 10
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_TOTAL_MODULES 8
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_TOTAL_DECLARATIONS 152
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:11:0: DRR_HORIZONTAL_NOETHER_KERNEL_PASSED
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:56:0: ArithCoh.DRR.HorizontalIteration.relativeRR_up {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : ArithCoh.DRR.HorizontalIteration.CurveLine C.toProjectiveFlatRelativeCurve) (n : ℕ) :
+  ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve
+        (ArithCoh.DRR.HorizontalIteration.CurveLine.upIter C.toProjectiveFlatRelativeCurve E N n) ^
+      2 =
+    ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve N ^ 2 *
+          (ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E N ^ 2) ^ n *
+        ArithCoh.DRR.HorizontalIteration.selfNorm C.toProjectiveFlatRelativeCurve E ^ (n * n) *
+      (ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E
+            (ArithCoh.DRR.HorizontalIteration.omegaLine C))⁻¹ ^
+        n
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:57:0: ArithCoh.DRR.HorizontalIteration.relativeRR_down {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : ArithCoh.DRR.HorizontalIteration.CurveLine C.toProjectiveFlatRelativeCurve) (n : ℕ) :
+  ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve
+        (ArithCoh.DRR.HorizontalIteration.CurveLine.downIter C.toProjectiveFlatRelativeCurve E N n) ^
+      2 =
+    ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve N ^ 2 *
+          ((ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E N)⁻¹ ^ 2) ^ n *
+        ArithCoh.DRR.HorizontalIteration.selfNorm C.toProjectiveFlatRelativeCurve E ^ (n * n) *
+      ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E
+          (ArithCoh.DRR.HorizontalIteration.omegaLine C) ^
+        n
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:58:0: ArithCoh.DRR.HorizontalIteration.horizontal_adjunction {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) :
+  ArithCoh.DRR.HorizontalIteration.baseDet C.toProjectiveFlatRelativeCurve E ^ 2 =
+    (ArithCoh.DRR.HorizontalIteration.selfNorm C.toProjectiveFlatRelativeCurve E *
+        ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E
+          (ArithCoh.DRR.HorizontalIteration.omegaLine C))⁻¹
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:59:0: ArithCoh.DRR.HorizontalIteration.curveLambda_arithmeticSerre {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ArithCoh.DRR.Divisor.curveLambda C.toProjectiveFlatRelativeCurve (ArithCoh.SerreLambda.arithmeticSerreTarget C L hL)
+      ⋯ =
+    ArithCoh.DRR.Divisor.curveLambda C.toProjectiveFlatRelativeCurve L hL
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:60:0: ArithCoh.DRR.HorizontalIteration.absoluteRR_up_of_mumford {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (kappa delta : CommRing.Pic (NumberField.RingOfIntegers K))
+  (hmum :
+    ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve
+          (ArithCoh.DRR.HorizontalIteration.unitLine C.toProjectiveFlatRelativeCurve) ^
+        12 =
+      kappa * delta)
+  (n : ℕ) :
+  ArithCoh.DRR.HorizontalIteration.CurveLine.lambda C.toProjectiveFlatRelativeCurve
+        (ArithCoh.DRR.HorizontalIteration.CurveLine.upIter C.toProjectiveFlatRelativeCurve E
+          (ArithCoh.DRR.HorizontalIteration.unitLine C.toProjectiveFlatRelativeCurve) n) ^
+      12 =
+    kappa * delta *
+      (ArithCoh.DRR.HorizontalIteration.selfNorm C.toProjectiveFlatRelativeCurve E ^ (n * n) *
+          (ArithCoh.DRR.HorizontalIteration.CurveLine.norm C.toProjectiveFlatRelativeCurve E
+                (ArithCoh.DRR.HorizontalIteration.omegaLine C))⁻¹ ^
+            n) ^
+        6
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:61:0: ArithCoh.DRR.Noether.cotangentCorrection_degree {K : Type} [Field K] [NumberField K]
+  (P : Ideal (NumberField.RingOfIntegers K)) [P.IsMaximal] (hP : P ≠ ⊥) {S : Type} [CommRing S]
+  [Algebra (NumberField.RingOfIntegers K) S] (t : S) (ht : ∀ (s : S), t * s = 0 → s = 0) (e : ℕ)
+  [_root_.Module (NumberField.RingOfIntegers K ⧸ P) (S ⧸ Ideal.span {t})]
+  [IsScalarTower (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers K ⧸ P) (S ⧸ Ideal.span {t})]
+  [Module.Finite (NumberField.RingOfIntegers K ⧸ P) (S ⧸ Ideal.span {t})] :
+  (ArithCoh.DRR.Noether.cotangentCorrection P hP t e).degree =
+    ↑(e * Module.finrank (NumberField.RingOfIntegers K ⧸ P) (S ⧸ Ideal.span {t})) *
+      Real.log ↑(Nat.card (NumberField.RingOfIntegers K ⧸ P))
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:62:0: ArithCoh.DRR.Noether.boundaryCorrection_degree {K : Type} [Field K] [NumberField K] {Z : Type} [Fintype Z]
+  (P : Z → Ideal (NumberField.RingOfIntegers K)) [∀ (z : Z), (P z).IsMaximal] (hP : ∀ (z : Z), P z ≠ ⊥) (S : Z → Type)
+  [(z : Z) → CommRing (S z)] [(z : Z) → Algebra (NumberField.RingOfIntegers K) (S z)] (t : (z : Z) → S z)
+  (ht : ∀ (z : Z) (s : S z), t z * s = 0 → s = 0) (e : Z → ℕ)
+  [(z : Z) → _root_.Module (NumberField.RingOfIntegers K ⧸ P z) (S z ⧸ Ideal.span {t z})]
+  [∀ (z : Z),
+      IsScalarTower (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers K ⧸ P z) (S z ⧸ Ideal.span {t z})]
+  [∀ (z : Z), Module.Finite (NumberField.RingOfIntegers K ⧸ P z) (S z ⧸ Ideal.span {t z})] :
+  (ArithCoh.DRR.Noether.boundaryCorrection P hP S t e).degree =
+    ∑ z,
+      ↑(e z * Module.finrank (NumberField.RingOfIntegers K ⧸ P z) (S z ⧸ Ideal.span {t z})) *
+        Real.log ↑(Nat.card (NumberField.RingOfIntegers K ⧸ P z))
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:63:0: ArithCoh.DRR.Noether.noether_degree_ledger {K : Type} [Field K] [NumberField K]
+  (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) (c : K) (hc : c ≠ 0) :
+  12 * lambda.degree =
+    kappa.degree + boundary.degree -
+        ArithCoh.DRR.Noether.finiteDefect (lambda.tensorPower 12) (kappa.tensor boundary) c +
+      ∑ w, ↑w.mult * ArithCoh.DRR.Noether.infiniteDefect (lambda.tensorPower 12) (kappa.tensor boundary) c w
+info: RequestProject/DRR/HorizontalIteration/KernelAudit.lean:64:0: ArithCoh.DRR.Noether.noether_degree_of_integral_isometry {K : Type} [Field K] [NumberField K]
+  (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) (c : K) (hc : c ≠ 0)
+  (hlattice :
+    FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) c * (lambda.tensorPower 12).lattice =
+      (kappa.tensor boundary).lattice)
+  (hmetric :
+    ∀ (w : NumberField.InfinitePlace K),
+      Real.log (w c) + (kappa.tensor boundary).logMetric w = (lambda.tensorPower 12).logMetric w) :
+  12 * lambda.degree = kappa.degree + boundary.degree
+Build completed successfully (8480 jobs).
