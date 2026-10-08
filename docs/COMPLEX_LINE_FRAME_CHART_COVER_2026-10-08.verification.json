@@ -1,0 +1,116 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean": {
+      "bytes": 11995,
+      "sha256": "552ea7e417178024be612bdf097513cb3769f6f6a26402015b3ae4d3870b59f9"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineFrameChartsAudit.lean": {
+      "bytes": 2598,
+      "sha256": "97e013f6b7f330d9d0f66f7a0df2b8f8bbf527382459dc1f5b72396fcdfa23df"
+    }
+  },
+  "actual_session": 6350,
+  "actual_exit_code": 0,
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCharts",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineFrameCharts.olean RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.8786486349999905
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameChartsAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineFrameChartsAudit.olean RequestProject/Archimedean/ComplexFibreLineFrameChartsAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 40.83601634500519
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexRationalPoint_isOpen_preimage_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexRationalPoint_continuous_underlyingPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_source_mem_frameOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_target_mem_frameOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_mem_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_exists_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_sources_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_transition_source_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_repository_build_executed": false,
+  "scope": "Actual algebraic-frame-subordinate chart cover, underlying-point continuity and analytic coordinate transitions. Global frame coefficient cocycle and line-valued descent differential remain subsequent steps."
+}

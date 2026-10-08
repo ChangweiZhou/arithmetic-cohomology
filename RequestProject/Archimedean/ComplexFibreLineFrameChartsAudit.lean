@@ -1,0 +1,39 @@
+import RequestProject.Archimedean.ComplexFibreLineFrameCharts
+
+/-! Plain-import named declaration and axiom-closure audit for the actual
+frame-subordinate complex-fibre chart cover. -/
+
+#check @ArithCoh.Archimedean.complexRationalPoint_isOpen_preimage_open
+#check @ArithCoh.Archimedean.complexRationalPoint_continuous_underlyingPoint
+#check @ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_source
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_target
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_apply
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_symm_apply
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_source_mem_frameOpen
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_target_mem_frameOpen
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_mem_source
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_center
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_exists_at
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_sources_cover
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_transition_source_subset
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd
+#check @ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd_both
+
+#print axioms ArithCoh.Archimedean.complexRationalPoint_isOpen_preimage_open
+#print axioms ArithCoh.Archimedean.complexRationalPoint_continuous_underlyingPoint
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_source
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_target
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_apply
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_symm_apply
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_source_mem_frameOpen
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_target_mem_frameOpen
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_mem_source
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_center
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_exists_at
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_sources_cover
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_transition_source_subset
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd_both

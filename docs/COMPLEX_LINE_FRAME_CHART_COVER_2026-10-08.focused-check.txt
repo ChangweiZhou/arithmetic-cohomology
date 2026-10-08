@@ -1,0 +1,131 @@
+@ArithCoh.Archimedean.complexRationalPoint_isOpen_preimage_open : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  IsOpen {p | ↑p default ∈ U}
+@ArithCoh.Archimedean.complexRationalPoint_continuous_underlyingPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  Continuous fun p => ↑p default
+@ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] → (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) → (K →+* ℂ) → C.X.Modules → Type
+@ArithCoh.Archimedean.complexFibreLineFrameChart : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (L : C.X.Modules) →
+              ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L →
+                OpenPartialHomeomorph (ArithCoh.Archimedean.ComplexRationalPoint C σ) ℂ
+@ArithCoh.Archimedean.complexFibreLineFrameChart_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source =
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center).source ∩ {p | ↑p default ∈ i.frameOpen}
+@ArithCoh.Archimedean.complexFibreLineFrameChart_target : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target =
+    (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center).target ∩
+      {z | ↑(↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center).symm z) default ∈ i.frameOpen}
+@ArithCoh.Archimedean.complexFibreLineFrameChart_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i) p =
+    ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center) p
+@ArithCoh.Archimedean.complexFibreLineFrameChart_symm_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm z =
+    ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center).symm z
+@ArithCoh.Archimedean.complexFibreLineFrameChart_source_mem_frameOpen : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ∀ p ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source, ↑p default ∈ i.frameOpen
+@ArithCoh.Archimedean.complexFibreLineFrameChart_target_mem_frameOpen : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ∀ z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target,
+    ↑(↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm z) default ∈ i.frameOpen
+@ArithCoh.Archimedean.complexFibreLineFrameChart_mem_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  i.center ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source
+@ArithCoh.Archimedean.complexFibreLineFrameChart_center : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i) i.center = 0
+@ArithCoh.Archimedean.complexFibreLineFrameChart_exists_at : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ i, i.center = p ∧ p ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source
+@ArithCoh.Archimedean.complexFibreLineFrameChart_sources_cover : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ⋃ i, (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source = Set.univ
+@ArithCoh.Archimedean.complexFibreLineFrameChart_transition_source_subset : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source ⊆
+    ((ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth i.center).symm.trans
+        (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth j.center)).source
+@ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j);
+  AnalyticOnNhd ℂ (↑T) T.source
+@ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd_both : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j);
+  AnalyticOnNhd ℂ (↑T) T.source ∧ AnalyticOnNhd ℂ (↑T.symm) T.target
+'ArithCoh.Archimedean.complexRationalPoint_isOpen_preimage_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_continuous_underlyingPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_source_mem_frameOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_target_mem_frameOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_mem_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_exists_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_sources_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_transition_source_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameChart_transition_analyticOnNhd_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
