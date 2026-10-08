@@ -1,0 +1,5 @@
+import RequestProject.Parshin.IterationEleven.Arithmetic
+import RequestProject.Parshin.IterationEleven.Graph
+import RequestProject.Parshin.IterationEleven.Noether
+import RequestProject.Parshin.IterationEleven.Automorphism
+import RequestProject.Parshin.IterationEleven.Gaussian
