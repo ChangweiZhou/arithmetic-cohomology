@@ -1,0 +1,7 @@
+import RequestProject.Parshin.PrymCanonicalCover.Quadratic
+import RequestProject.Parshin.PrymCanonicalCover.FrameChange
+import RequestProject.Parshin.PrymCanonicalCover.Coordinates
+import RequestProject.Parshin.PrymCanonicalCover.Sections
+import RequestProject.Parshin.PrymCanonicalCover.DegreeTwo
+import RequestProject.Parshin.PrymCanonicalCover.Infinity
+import RequestProject.Parshin.PrymCanonicalCover.Uniformity

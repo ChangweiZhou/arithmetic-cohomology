@@ -1,0 +1,81 @@
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.Quadratic 81
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.FrameChange 37
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.Coordinates 52
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.Sections 43
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.DegreeTwo 47
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.Infinity 60
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_MODULE RequestProject.Parshin.PrymCanonicalCover.Uniformity 34
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_TOTAL_MODULES 7
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_TOTAL_DECLARATIONS 354
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:11:0: PRYM_CANONICAL_COVER_KERNEL_PASSED
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:55:0: ArithCoh.Parshin.PrymCanonicalCover.coverPresentationEquiv.{u_1} {R : Type u_1} [CommRing R] (s : R) :
+  ArithCoh.Parshin.PrymCanonicalCover.CoverCoordinateRing s ≃ₐ[R] ArithCoh.Parshin.PrymCanonicalCover.CoverExtension s
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:56:0: ArithCoh.Parshin.PrymCanonicalCover.doubleCoverEquivAdjoinRoot.{u_1} {R : Type u_1} [CommRing R] (w : R) :
+  ArithCoh.Parshin.PrymCanonicalCover.DoubleCover R w ≃ₐ[R]
+    AdjoinRoot (ArithCoh.Parshin.PrymCanonicalCover.quadraticRelation w)
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:57:0: ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange_cocycle.{u_1} {R : Type u_1} [CommRing R] (u v : Rˣ) (w : R) :
+  (ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange u
+          (ArithCoh.Parshin.PrymCanonicalCover.rescaledCoefficient v w)).trans
+      (ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange v w) =
+    (ArithCoh.Parshin.PrymCanonicalCover.coefficientTransport ⋯).trans
+      (ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange (u * v) w)
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:58:0: ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange_basis_det.{u_1} {R : Type u_1} [CommRing R] (u : Rˣ) (w : R) :
+  ((LinearMap.toMatrix
+          (ArithCoh.Parshin.PrymCanonicalCover.coverBasis (ArithCoh.Parshin.PrymCanonicalCover.rescaledCoefficient u w))
+          (ArithCoh.Parshin.PrymCanonicalCover.coverBasis w))
+        (ArithCoh.Parshin.PrymCanonicalCover.unitFrameChange u w).toLinearMap).det =
+    ↑u
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:59:0: ArithCoh.Parshin.PrymCanonicalCover.coverSection_finrank.{u_1} {R : Type u_1} [CommRing R] [StrongRankCondition R]
+  (s : R) : Module.finrank R (ArithCoh.Parshin.PrymCanonicalCover.CoverSectionPiece s) = 9
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:60:0: ArithCoh.Parshin.PrymCanonicalCover.coverDegreeTwo_range_eq.{u_1} {R : Type u_1} [CommRing R] (s : R) :
+  (ArithCoh.Parshin.PrymCanonicalCover.coverSectionCoordinateMap s).range =
+    (ArithCoh.Parshin.PrymCanonicalCover.coverDegreeTwoRingMap s).range
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:61:0: ArithCoh.Parshin.PrymCanonicalCover.coverDegreeTwo_finrank.{u_1} {R : Type u_1} [CommRing R] [StrongRankCondition R]
+  (s : R) : Module.finrank R ↥(ArithCoh.Parshin.PrymCanonicalCover.CoverDegreeTwoPiece s) = 9
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:62:0: ArithCoh.Parshin.PrymCanonicalCover.coverSection_product_blocks.{u_1} {R : Type u_1} [CommRing R] (s : R)
+  (p q : ArithCoh.Parshin.PrymCanonicalCover.CoverSectionPiece s) :
+  (ArithCoh.Parshin.PrymCanonicalCover.coverSectionRingMap s) p *
+      (ArithCoh.Parshin.PrymCanonicalCover.coverSectionRingMap s) q =
+    {
+      re :=
+        ArithCoh.Parshin.PrymDoubleConic.finiteChartVariable s 3 *
+            ((ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap s) p.1 *
+              (ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap s) q.1) +
+          (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap s) p.2 *
+            (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap s) q.2,
+      im :=
+        (ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap s) p.1 *
+            (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap s) q.2 +
+          (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticCoordinateRingMap s) p.2 *
+            (ArithCoh.Parshin.PrymDoubleConic.weightedLinearCoordinateRingMap s) q.1 }
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:63:0: ArithCoh.Parshin.PrymCanonicalCover.invariantProductMap_factorization.{u_1} {R : Type u_1} [CommRing R] (s : R) :
+  ArithCoh.Parshin.PrymCanonicalCover.invariantProductMap s =
+    ArithCoh.Parshin.PrymCanonicalCover.branchMultiply s ∘ₗ
+      ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication s
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:64:0: ArithCoh.Parshin.PrymCanonicalCover.invariantProductMap_kernel.{u_1} {R : Type u_1} [CommRing R] (s : R)
+  (hRegular : Function.Injective fun x => ArithCoh.Parshin.PrymDoubleConic.finiteChartVariable s 3 * x) :
+  (ArithCoh.Parshin.PrymCanonicalCover.invariantProductMap s).ker =
+    (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication s).ker
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:65:0: ArithCoh.Parshin.PrymCanonicalCover.invariantPetri_det.{u_1} {R : Type u_1} [CommRing R] (s : R) :
+  ((LinearMap.toMatrix (Pi.basisFun R (Fin 6)) (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticBasis s))
+        (ArithCoh.Parshin.PrymDoubleConic.weightedQuadraticMultiplication s)).det =
+    s
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:66:0: ArithCoh.Parshin.PrymCanonicalCover.Infinity.centralProjective_rank_two {K : Type} [Field K] [CharZero K] {X Y Z z : K}
+  (hp : X ≠ 0 ∨ Y ≠ 0 ∨ Z ≠ 0 ∨ z ≠ 0)
+  (h : ArithCoh.Parshin.PrymCanonicalCover.Infinity.centralProjectiveEquations X Y Z z) :
+  (ArithCoh.Parshin.PrymCanonicalCover.Infinity.projectiveJacobian X Y Z z).rank = 2
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:67:0: ArithCoh.Parshin.PrymCanonicalCover.familywise_does_not_imply_uniform :
+  (∀ (n : ℕ),
+      ∃ C,
+        ∀ p ∈ ArithCoh.Parshin.PrymCanonicalCover.indexedFamily n,
+          ArithCoh.Parshin.PrymCanonicalCover.indexedExcess p ≤ C) ∧
+    (∀ (p : ℕ × ℝ), ∃! n, p ∈ ArithCoh.Parshin.PrymCanonicalCover.indexedFamily n) ∧
+      (∀ (n : ℕ), (ArithCoh.Parshin.PrymCanonicalCover.indexedFamily n).Infinite) ∧
+        ¬∃ C, ∀ (p : ℕ × ℝ), ArithCoh.Parshin.PrymCanonicalCover.indexedExcess p ≤ C
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:68:0: ArithCoh.Parshin.PrymCanonicalCover.no_uniform_det_bound_from_surjectivity :
+  ¬∃ c, 0 < c ∧ ∀ (f : ℝ →L[ℝ] ℝ), Function.Surjective ⇑f → c ≤ ‖LinearMap.det ↑f‖
+info: RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean:69:0: ArithCoh.Parshin.PrymCanonicalCover.geometricSlope_scaling (m hodge boundary : ℝ) (hm : m ≠ 0) :
+  ArithCoh.Parshin.PrymCanonicalCover.geometricSlope (m * hodge) (m * boundary) =
+    ArithCoh.Parshin.PrymCanonicalCover.geometricSlope hodge boundary
+Build completed successfully (3445 jobs).

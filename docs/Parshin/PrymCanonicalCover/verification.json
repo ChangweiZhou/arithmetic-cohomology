@@ -1,0 +1,97 @@
+{
+  "artifacts": {
+    "FORMALIZATION.md": "d23417adb6749043366a767e7d2c7b4b68a8b170d49081707b40a5be72bbdaa2",
+    "kernel-and-types.log": "5c409c5d9c2b4870e18243e18168e64dcb50afccc72a5f91445117446c4bf021"
+  },
+  "branch": "codex/parshin-ramification",
+  "configuration_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "focused_kernel_audit": {
+    "all_declarations": 354,
+    "exit_code": 0,
+    "implementation_modules": 7,
+    "jobs": 3445,
+    "marker": "PRYM_CANONICAL_COVER_KERNEL_PASSED",
+    "original_log_sha256": "ada5e4f887236f24ca945e4a97f4e195e3829f7bbc7401bd646c8eb5f3ce1d8d",
+    "passed": true,
+    "per_module_declarations": {
+      "RequestProject.Parshin.PrymCanonicalCover.Coordinates": 52,
+      "RequestProject.Parshin.PrymCanonicalCover.DegreeTwo": 47,
+      "RequestProject.Parshin.PrymCanonicalCover.FrameChange": 37,
+      "RequestProject.Parshin.PrymCanonicalCover.Infinity": 60,
+      "RequestProject.Parshin.PrymCanonicalCover.Quadratic": 81,
+      "RequestProject.Parshin.PrymCanonicalCover.Sections": 43,
+      "RequestProject.Parshin.PrymCanonicalCover.Uniformity": 34
+    },
+    "private_and_generated_included": true,
+    "published_receipt": "kernel-and-types.log",
+    "published_receipt_sha256": "5c409c5d9c2b4870e18243e18168e64dcb50afccc72a5f91445117446c4bf021",
+    "source_unchanged": true,
+    "transitive_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "limitations": [
+    "No new arithmetic BMY or conductor-only estimate on the whole genus-three moduli space.",
+    "The determinant s belongs to the intermediate six-dimensional Petri map, not the ambient covering product block.",
+    "The genus-nine and canonical eigenspace interpretation remain geometric realization statements, not consequences proved in Lean from a rank-nine polynomial module.",
+    "The uniformity counterexamples test inference rules; they do not construct Prym or moduli counterexamples."
+  ],
+  "ordinary_full_lake_build": {
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "compiler_threads": 1,
+    "exit_code": 0,
+    "jobs": 9503,
+    "kernel_markers": {
+      "FERMAT_VOJTA_KERNEL_PASSED": true,
+      "PRYM_CANONICAL_COVER_KERNEL_PASSED": true
+    },
+    "log_sha256": "63a96cefbc3b443acbe160d981c083971f274512893c3815669827b84be9e574",
+    "maximum_compiler_processes": 2,
+    "official_compiler_sha256": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "passed": true,
+    "scope": "Ordinary full default-target Lake build, with valid cache reuse",
+    "snapshotted_configurations": 3,
+    "snapshotted_lean_files": 1477,
+    "source_fingerprint": "548bcde230f5da2a9bf28110e41d565efdc2a103ab7544402092f9c4f65ec07e",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)",
+    "source_scan": {
+      "files_scanned": 1477,
+      "findings": [],
+      "gate": "source_scan",
+      "limitation": "Static token scan only; build and axiom audit are separate gates.",
+      "passed": true
+    },
+    "source_unchanged": true,
+    "validation_base_commit": "2c288371c33e0009a9cd63a99b7e14eb0614a1b2"
+  },
+  "owned_lean_files": 9,
+  "remaining_realizations": [
+    "The global smooth projective cover, equivariant adjunction, and identification of the coordinate degree-two module with H0 of the canonical bundle.",
+    "Flatness, properness, normalization and stable-model realization of the rescaled family.",
+    "Actual integral Hodge lattice and Arakelov/Quillen metric comparisons.",
+    "Uniform arithmetic control of the chosen branch section, discriminant, extension field and comparison costs."
+  ],
+  "scope": "Canonical ramified cover coordinate algebra, complete degree-two piece, coefficient frame changes, central Jacobian certificates, and uniformity counterexamples",
+  "source_hashes": {
+    "RequestProject/Parshin/PrymCanonicalCover.lean": "8aafb597481525947003ed3f11de69e7432905591998dc88b264cc02f67b4d7b",
+    "RequestProject/Parshin/PrymCanonicalCover/Coordinates.lean": "b3da40fe1e1aa1ff3866ee0c9873ef482321c0fc150473eb905853bf6aa32a8f",
+    "RequestProject/Parshin/PrymCanonicalCover/DegreeTwo.lean": "6106594084abcce8f6c027388d4515e42bc87b094e0e0ed607cd3b48481e28af",
+    "RequestProject/Parshin/PrymCanonicalCover/FrameChange.lean": "be784797b285e417b7c8a6b3311c108bb2e824ef69ba2d798c0aac645e34c5ba",
+    "RequestProject/Parshin/PrymCanonicalCover/Infinity.lean": "8aa2eec375a10317c3d3562938de8f1209022e9a165c8bcf3832ff2c4c77ba2f",
+    "RequestProject/Parshin/PrymCanonicalCover/KernelAudit.lean": "df9ee74959e5cf6fc8446d2a681115a70296079aedf2c39f7f63ab069261467f",
+    "RequestProject/Parshin/PrymCanonicalCover/Quadratic.lean": "36b1d50c60cb82a1c6c83f699716bf324d13d5ca403e99cd940cdd8de92af6bc",
+    "RequestProject/Parshin/PrymCanonicalCover/Sections.lean": "e5a78b26db79c07c3daf35dcd935f1d334930262855c2a9b23a86ac1db93fd08",
+    "RequestProject/Parshin/PrymCanonicalCover/Uniformity.lean": "da5dc3ae56bb43328236e134d1eda5b4977310cba142aa7cf4266d60538afdc7"
+  },
+  "validation_base_commit": "2c288371c33e0009a9cd63a99b7e14eb0614a1b2"
+}
