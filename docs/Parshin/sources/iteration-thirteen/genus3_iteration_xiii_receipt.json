@@ -1,0 +1,72 @@
+{
+  "status": "Exact symbolic/CAS checks; all-characteristic proof in markdown; NOT a Lean proof",
+  "github_base": "ee75a67029c10a99fd13daa59a7166ee9c1c15c7",
+  "slice_jacobian": {
+    "rank": 15,
+    "determinant": "262144",
+    "coefficient_matrix_diagonal": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "node": {
+    "equation": "X^4+Y^4+Z^4-XYZ(X+Y+Z)",
+    "unique_projective_singular_point": "[1:1:1]",
+    "affine_groebner_basis": [
+      "x-1",
+      "y-1"
+    ],
+    "hessian_at_node": [
+      [
+        10,
+        -5
+      ],
+      [
+        -5,
+        10
+      ]
+    ],
+    "hessian_determinant": 75,
+    "tangent_quadratic": "5*(u^2-u*v+v^2)",
+    "node_residue_squared": "-1/75",
+    "node_residue_absolute_squared": "1/75"
+  },
+  "deformation": {
+    "direction": "X^2 Y^2",
+    "parameter_derivative_at_node": 1,
+    "critical_diagonal_equation": "(4+2*t)*q^2-3*q-1",
+    "critical_q_derivative_at_basepoint": 5,
+    "critical_q_prime_at_zero": "-2/5",
+    "critical_value_prime_at_zero": 1,
+    "local_smoothing_order": 1
+  },
+  "sampled_primes_not_universal_proof": [
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    101
+  ],
+  "arithmetic_BMY_proved": false
+}
