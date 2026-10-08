@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexFibreOpenLineDescent
+
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_source
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_target
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_transition_coe
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_sources_cover
+#print axioms ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule
+#print axioms ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_target_mono
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineFrameChart_transition_source_mono
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineOneRestrict
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict_id
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict_comp
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineOneRestrict_id
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineOneRestrict_comp
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroPresheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroTopEquiv
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineOneTopEquiv

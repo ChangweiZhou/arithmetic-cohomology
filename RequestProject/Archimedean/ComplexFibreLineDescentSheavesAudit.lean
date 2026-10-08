@@ -1,0 +1,20 @@
+import RequestProject.Archimedean.ComplexFibreLineDescentSheaves
+
+#print axioms ArithCoh.Archimedean.ComplexFibreOpenLineValueFamily
+#print axioms ArithCoh.Archimedean.ComplexFibreLineValuesCompatible
+#print axioms ArithCoh.Archimedean.complexFibreLineValuesGlue
+#print axioms ArithCoh.Archimedean.complexFibreLineValuesGlue_eq
+#print axioms ArithCoh.Archimedean.complexFibreLineValuesGlue_smooth
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineTransition_cover
+#print axioms ArithCoh.Archimedean.complexFibreLineZero_compatibleValues
+#print axioms ArithCoh.Archimedean.complexFibreLineOne_compatibleValues
+#print axioms ArithCoh.Archimedean.complexFibreLineZeroGlue
+#print axioms ArithCoh.Archimedean.complexFibreLineOneGlue
+#print axioms ArithCoh.Archimedean.complexFibreLineZeroGlue_restrict
+#print axioms ArithCoh.Archimedean.complexFibreLineOneGlue_restrict
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroPresheaf_isSheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf_isSheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf_topEquiv
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf_topEquiv

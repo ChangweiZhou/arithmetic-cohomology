@@ -1,0 +1,351 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean": {
+      "bytes": 17155,
+      "sha256": "69f965f52c44fd6cd437d1b5b3106f5ea5d22ef804a702d1fd52ce899f61927c"
+    },
+    "RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.lean": {
+      "bytes": 1447,
+      "sha256": "f72334818bab15642379f9e78d84c67e01d4612a532ef34da88b917eb780d107"
+    },
+    "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean": {
+      "bytes": 17507,
+      "sha256": "f456c269673a5080430218340f1f4c60de38067c7fd929cd4bb774f74ff2215f"
+    },
+    "RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.lean": {
+      "bytes": 1362,
+      "sha256": "30fc1f44c149463bc51146faf4de3741e0f9d7d95e8cd73ca1fd00dc1c6b5f02"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean": {
+      "bytes": 14799,
+      "sha256": "f9682f694e1b5dbfd8b4c1f56aea00985dc60d98e63cbaa520ff4c2279b28991"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.lean": {
+      "bytes": 1309,
+      "sha256": "4169e60b897ab19e251125ec8c5cf4bae526fcc2fa44c47a628c2719f0b7470b"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescent",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDescent.olean RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 17.22284097400552,
+      "log_group": "open-line-descent-check-20261008T1834"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescentAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.olean RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 49.5194847160019,
+      "log_group": "open-line-descent-check-20261008T1834"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbar",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDbar.olean RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 8.437395831992035,
+      "log_group": "open-line-dbar-check-20261008T1840"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbarAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.olean RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 42.7410504490108,
+      "log_group": "open-line-dbar-check-20261008T1840"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheaves",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDescentSheaves.olean RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 7.385118407008122,
+      "log_group": "line-descent-sheaves-check-20261008T1843"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheavesAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.olean RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 45.89705151300586,
+      "log_group": "line-descent-sheaves-check-20261008T1843"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_transition_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_sources_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_target_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_transition_source_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineOneRestrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineOneRestrict_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineOneRestrict_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineZeroPresheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroTopEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineOneTopEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameChart_transition_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineFrameCoefficient_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_localDbarForm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_localDbarForm_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_localDbarForm_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_localDbarForm_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative_localDbarForm_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_apply_of_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineDbarPresheafHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.ComplexFibreOpenLineValueFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.ComplexFibreLineValuesCompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineValuesGlue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineValuesGlue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineValuesGlue_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineTransition_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZero_compatibleValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineOne_compatibleValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroGlue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineOneGlue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroGlue_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineOneGlue_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineZeroPresheaf_isSheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf_isSheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf_topEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf_topEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sessions": {
+    "open_descent": 85668,
+    "open_dbar": 39467,
+    "actual_sheaf_gluing": 68808
+  },
+  "all_listed_exit_codes": 0,
+  "full_repository_build_executed": false,
+  "scope": "Actual analytic-open smooth line degree0/1 restriction presheaves, representative-independent natural dbar and top compatibility, genuine gluing and TopCat.Sheaf packages on the same carriers. No assumed IsSheaf, sheafification substitution, acyclicity or cohomology comparison."
+}
