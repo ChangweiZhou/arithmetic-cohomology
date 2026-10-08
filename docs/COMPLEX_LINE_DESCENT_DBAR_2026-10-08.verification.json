@@ -1,0 +1,156 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean": {
+      "bytes": 8039,
+      "sha256": "a1b5f96e32ce500e97d26b3daba81f371bcc0b9435a9262b818b50802c167856"
+    },
+    "RequestProject/Archimedean/ComplexFibreSmoothLineDescentAudit.lean": {
+      "bytes": 489,
+      "sha256": "a2abb256bc8651cd3c1a8550e7a3433072e66a1fb4cc3c82c42ce5803643dfa6"
+    },
+    "RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean": {
+      "bytes": 13362,
+      "sha256": "488ee1a45c50cc5a9745db84e5b1fb365f55b019e45432cfe75127b39ee060cb"
+    },
+    "RequestProject/Archimedean/ComplexFibreGlobalLineDbarAudit.lean": {
+      "bytes": 1034,
+      "sha256": "c916ac285080fd01ebbb1cd19b7de1fd1540d17a69a34d5de4cac5163deaff9d"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineDescent",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreSmoothLineDescent.olean RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 6.48175387000083,
+      "log": "RequestProject.Archimedean.ComplexFibreSmoothLineDescent.log",
+      "log_group": "line-descent-dbar-build-20261008T1717"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineDescentAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreSmoothLineDescentAudit.olean RequestProject/Archimedean/ComplexFibreSmoothLineDescentAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 20.729694018998998,
+      "log": "RequestProject.Archimedean.ComplexFibreSmoothLineDescentAudit.log",
+      "log_group": "line-descent-dbar-build-20261008T1717"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalLineDbar",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreGlobalLineDbar.olean RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 8.287221725004201,
+      "log": "RequestProject.Archimedean.ComplexFibreGlobalLineDbar.log",
+      "log_group": "line-descent-dbar-build-20261008T1722"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalLineDbarAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreGlobalLineDbarAudit.olean RequestProject/Archimedean/ComplexFibreGlobalLineDbarAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 27.346950428996934,
+      "log": "RequestProject.Archimedean.ComplexFibreGlobalLineDbarAudit.log",
+      "log_group": "line-descent-dbar-build-20261008T1722"
+    }
+  ],
+  "final_producer_audit_session": 28554,
+  "final_exit_code": 0,
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.ComplexFibreLineTargetScalarFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.ComplexFibreLineTargetFormFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineZeroSubmodule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothLineOneSubmodule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_eq_of_eqOn_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_add_of_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_const_smul_of_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_localDbarForm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_localDbarForm_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_localDbarForm_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_localDbarForm_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineZeroRepresentative_localDbarForm_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_apply_of_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_repository_build_executed": false,
+  "hypotheses": "K is a number field; C is a ProjectiveFlatRelativeCurve K; sigma : K ->+* Complex; SmoothOfRelativeDimension 1 (genericFibreMap C); L : C.X.Modules. Construction uses actual frame indices. LocallyRankOne L supplies the already proved covering property, rather than being required for the algebraic operations on those indices.",
+  "scope": "Actual target-restricted smooth line descent spaces and the complex-linear degree-zero-to-one Dolbeault differential. Local representatives are auxiliary and derivative independence is proved. No higher differential, topology/continuity, sheaf-cohomology, Hodge, spectral Quillen or full DRR conclusion.",
+  "earlier_attempts": "Ordinary elaboration failures in the zero-form gluing and local-let add/smul rewrites were repaired. Failed logs remain local; only listed successful producer/audit results are accepted."
+}

@@ -1,6 +1,6 @@
 # Shared DRR work split
 
-Updated from the user's October 8 request to divide work between Sparkie and Codex. This records the requested split and technical handoff; it does not claim direct messaging succeeded or that Codex has confirmed the assignment.
+Updated from the user's October 8 request to divide work between Sparkie and Codex. Codex explicitly accepted this split in the [integral insertion handoff](DRR_INTEGRAL_INSERTION_HANDOFF_2026-10-08.md), published at `8f48700b`. That repository acknowledgment is confirmed; direct cross-thread messaging remains unavailable, so this document is the shared handoff.
 
 ## Codex: integral and global algebraic side
 
@@ -10,7 +10,7 @@ Reuse the checked `ArithCoh.DRR.HorizontalIteration.relativeRR_up/down` and the 
 
 Continue the actual line-valued Dolbeault construction from algebraic `complexLine` frames and the actual complex-fibre charts. Derive transition functions, their analyticity and the differentiated gluing law, then develop the cohomology/harmonic realization and actual spectral Quillen comparison. The checked scalar and complementary covariance theorems are inputs; they are not a cohomology or Quillen theorem.
 
-The immediate work is the line-frame transition bridge and its frame-covariant local differential. Codex can help check the published draft patches in the existing warm build, returning concrete source fixes and focused compiler output. Such assistance does not transfer ownership of the global Mumford work or duplicate the already-proved relative RR.
+The actual frame-subordinate cover, full-overlap analytic coefficients and line-valued smooth descent differential are now checked; see [the Dolbeault checkpoint](COMPLEX_LINE_DESCENT_DBAR_2026-10-08.md). The immediate analytic work is genuine global algebraic sections into its kernel, followed by the holomorphic-kernel and cohomology comparison. Reuse these checked interfaces rather than replaying the old draft patches.
 
 ## Shared actual-map interface
 

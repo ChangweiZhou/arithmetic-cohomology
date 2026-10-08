@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreSmoothLineDescent
+
+#print axioms ArithCoh.Archimedean.ComplexFibreLineTargetScalarFamily
+#print axioms ArithCoh.Archimedean.ComplexFibreLineTargetFormFamily
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroSubmodule
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOneSubmodule
+#print axioms ArithCoh.Archimedean.complexFibreLineZeroRepresentative
+#print axioms ArithCoh.Archimedean.complexFibreLineZeroRepresentative_spec
