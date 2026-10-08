@@ -1,0 +1,331 @@
+# Fermat/Vojta iteration: exact tame normalization and a sharper conditional descent
+
+## Status and pinned source
+
+Repository: `ChangweiZhou/arithmetic-cohomology`, branch `codex/parshin-ramification`.
+Published checkpoint inspected: `2c288371c33e0009a9cd63a99b7e14eb0614a1b2`,
+“Formalize Roth proximity and conditional sharp pencil slopes.” Its parent is
+`118fe3615952a82a2bd1348febd9f5b7d69cb67a`, the all-rational fixed-pencil result.
+The published update checked here is the Roth/fixed-pencil formalization. The
+recursive tree at this checkpoint has no path containing `Fermat`; the Fermat
+claims below are not described as published Lean results.
+
+The new work in this note is a self-contained local-algebra reconstruction and
+its conditional global consequence. It does not assert originality for
+classical tame Kummer or discriminant/conductor identities. It does not prove
+an arithmetic BMY inequality, a field-discriminant Vojta inequality, or abc.
+No repository files were edited and no Lean compiler was run.
+
+The original project Fermat/Vojta manuscript isolated B3: separately bounding
+the normalization defect by the full ramification counting term can consume
+the covering gain. The present note computes the integral normalization and
+trace pairing exactly, instead of guessing a coefficient smaller than one.
+
+## 1. A constructed normalization, not an assumed index
+
+Let R be a discrete valuation ring, F its fraction field, pi a uniformizer,
+and v(pi)=1. Fix n >= 2 invertible in R and a primitive n-th root of unity in
+R. Let a be a unit and m >= 0. Put
+
+    A = R[x]/(x^n-a*pi^m),   E = F[x]/(x^n-a*pi^m).
+
+E is a finite etale F-algebra of rank n; it need not be a field. Write alpha
+for x, q_i=floor(i*m/n), and
+
+    b_i = pi^(-q_i)*alpha^i,     0 <= i < n.
+
+### Proposition 1
+
+The integral closure B of R in E is
+
+    B = direct_sum_(i=0)^(n-1) R*b_i.
+
+The inclusion A -> B has elementary divisors pi^(q_i). In particular
+
+    length_R(B/A) = sum_i floor(i*m/n)
+                  = ((n-1)*m - n + gcd(n,m))/2.             (1)
+
+### Proof
+
+The cyclic action sigma(alpha)=zeta_n*alpha has integral projectors
+
+    e_i = (1/n) sum_(j=0)^(n-1) zeta_n^(-ij) sigma^j.
+
+An integral element z of E has integral e_i(z): all conjugates, coefficients,
+and finite sums involved remain integral over R. In the power basis the
+projector e_i has image F*alpha^i. A term c*alpha^i is integral if and only if
+
+    n*v(c)+i*m >= 0.
+
+For necessity, take its n-th power, which lies in F; integrality and normality
+of R force it into R. For sufficiency, its n-th power lies in R, so the term
+satisfies a monic polynomial over R. Since v(c) is integral, the condition is
+v(c) >= -floor(i*m/n). This proves both inclusions in the displayed B.
+
+Each power alpha^i equals pi^(q_i)*b_i, proving the quotient description.
+For the length formula, pair i and n-i, for i=1,...,n-1. Their floors add to
+m if n divides i*m, and to m-1 otherwise. There are gcd(n,m)-1 indices of the
+first kind and n-gcd(n,m) of the second. Dividing the resulting twice-sum by
+two gives (1). This includes m=0 with gcd(n,0)=n.
+
+The algebra structure is also explicit. If i+j=k+c*n with c=0 or 1, then
+
+    b_i*b_j = a^c * pi^(c*m+q_k-q_i-q_j) * b_k.
+
+The exponent is floor((i+j)*m/n)-floor(i*m/n)-floor(j*m/n), hence is either
+zero or one. Thus the displayed module is an actual finite algebra, not
+just a diagonal lattice assigned an index.
+
+## 2. Compute the actual trace Gram and discriminant
+
+In the power basis,
+
+    Tr_E/F(alpha^k)=0             if n does not divide k,
+    Tr_E/F(1)=n,
+    Tr_E/F(alpha^n)=n*a*pi^m.
+
+Consequently the trace Gram matrix in the b_i basis has entry n in position
+(0,0), zero off the anti-diagonal in the remaining block, and
+
+    Tr_E/F(b_i*b_(n-i)) = n*a*pi^epsilon_i,
+    epsilon_i = 0 if n divides i*m, and 1 otherwise.
+
+A row permutation and unit scalings put it into diagonal form with g=gcd(n,m)
+unit entries and n-g entries equal to pi. Hence
+
+    v(disc(B/R)) = n-g.                                 (2)
+
+The power-basis discriminant has valuation (n-1)*m, and
+
+    disc(A/R) = disc(B/R) * pi^(2*length_R(B/A))           (3)
+
+as discriminant ideals. Equations (1)-(3) are independently recovered from
+the trace matrix; no desired discriminant exponent is an input.
+
+The normalized finite identity is
+
+    ((n-1)/n)*m = (1-g/n) + (2/n)*length_R(B/A).           (4)
+
+Thus high contact can be concentrated entirely in a non-normal order while
+the normalized field-algebra discriminant stays bounded.
+
+Increasing m by n gives q_i(m+n)=q_i(m)+i. Under alpha_(m+n)=pi*alpha_m the
+normalized bases agree, while the index increases by n*(n-1)/2. This is a
+precise way to separate field/integral-normalization information from the
+choice of a highly non-normal defining order.
+
+### Genus-three specialization n=4
+
+For m=4N+r the exact data are:
+
+| r | length(B/A) | normalized trace discriminant (4-g)/4 | tame e |
+|---|---:|---:|---:|
+| 0 | 6N | 0 | 1 |
+| 1 | 6N | 3/4 | 4 |
+| 2 | 6N+2 | 1/2 | 2 |
+| 3 | 6N+3 | 3/4 | 4 |
+
+At positive contact m=4N, the normalized order-index contribution is 3N,
+exactly the full ramification contact for F_4 -> P1. The coefficient-one
+local obstruction is therefore retained, not contradicted.
+
+A concrete field example is R=Z_5, alpha^4=2. The reduction x^4-2 is
+irreducible and separable over F_5, so R[alpha] is the unramified degree-four
+integer ring. Put x_N=5^N*alpha and choose y_N congruent to 1 with
+
+    y_N^4=1-2*5^(4N)
+
+by Hensel. This gives a local point on the fixed genus-three Fermat quartic.
+Its x-order has index length 6N, while its field extension is unramified.
+This example is local and is not a global counterexample to a height estimate.
+
+### Essential scope warning
+
+A is the FULL rank-n Kummer fiber algebra. It is not automatically the order
+of a single chosen closed point when the polynomial is reducible. For example
+if a=1 and m=n*N, the chosen root pi^N is rational and its individual order is
+R, even though the full n-branch algebra has the nonzero index in (1).
+Applying (1) to a horizontal point divisor requires the actual orbit/order
+identification. The field-ramification statements below do not require the
+full fiber to be globally irreducible.
+
+## 3. Exact tame identity for an actual Fermat lift
+
+Fix a number field K containing mu_n; replacing an original field once by
+K(mu_n) is a fixed field change for a fixed n. Let
+
+    F_n: X^n+Y^n=Z^n,
+    pi_n:F_n -> P1,   t=(X/Z)^n,
+    D0={0,1,infinity},   Dn=(pi_n^*D0)_red.
+
+For t in K\{0,1}, choose x^n=t, y^n=1-t and P=(x:y:1), and put
+L=K(x,y). This is a Galois Kummer extension of degree at most n^2, not
+necessarily exactly n^2. Let S contain archimedean places and primes dividing n.
+For a finite v outside S, define m_v as the positive contact order with one
+of 0,1,infinity, or zero if there is no contact. Let
+
+    w_v = log(Nv)/[K:Q].
+
+If m_v>0, the other Kummer coordinate is a unit. Adjoining its root is an
+unramified extension, since n is invertible. After a further unramified
+extension containing a root of the unit in the ramified coordinate, the
+ramified equation becomes alpha^n=pi^(m_v). Its g_v=gcd(n,m_v) branches have
+ramification index
+
+    e_v=n/g_v.
+
+Indeed each branch reduces to a coprime equation of degree e_v, and the
+valuation of alpha forces a denominator e_v; the equation bounds the degree
+by e_v. Unramified descent preserves the index. The unit coordinate adds no
+ramification. All places above v have this e_v.
+
+The different exponent of a tame local extension is e_v-1. Using
+sum_(w|v) e_v*f(w/v)=[L:K], the local normalized relative field discriminant is
+
+    (1-1/e_v)*w_v = (1-g_v/n)*w_v.
+
+The reduced pullback boundary meets every place above v, so its TRUNCATED
+count is (1/e_v)*w_v. Its UNTRUNCATED count is (m_v/n)*w_v, since a local
+parameter upstairs has order m_v/g_v.
+
+Let d_f^S(L/K) be log norm of the relative discriminant outside S, divided
+by [L:Q], and use absolute degree normalization for both counting functions.
+We have the exact identities
+
+    d_f^S(L/K) + N^1_(S_L)(Dn,P) = N^1_S(D0,t),          (5)
+
+    d_f^S(L/K) + N_(S_L)(Dn,P)
+      = N^1_S(D0,t) + (1/n) sum_(v notin S,m_v>0)
+                              (m_v-g_v)*w_v.             (6)
+
+At a place with m_v=0 all three local contributions vanish. Formula (5) is a
+finite log-different/truncation identity. It concerns the field discriminant,
+NOT Vojta's arithmetic discriminant d_a(P).
+
+The term retained in (6) is nonnegative and at most (1/n)N_S(D0,t). A standard
+height decomposition gives N_S(D0,t)<=3h(t)+O(1). This reconstructs the finite
+mechanism of Vojta's Lemma 3.5 without estimating the normalization defect
+by a guessed strict fraction of the ramification contact.
+
+At primes in S, the relative FIELD discriminant has a bound depending only
+on K,n,S, because local extensions have degree <=n^2 and each completion has
+only finitely many extensions of bounded degree. This is the bounded-degree
+local discriminant input also used by Vojta (1.1). It does not bound horizontal
+order indices or Green interactions at those primes.
+
+Since e_v<=n, (5) also gives
+
+    d_f(L/K) <= (1-1/n) N^1_S(D0,t) + O_(K,n,S)(1).     (7)
+
+The constant is independent of t and its varying lift field L. No assertion
+of independence from n is needed here.
+
+## 4. A sharper, explicitly conditional descent coefficient
+
+For the Fermat plane curve, adjunction gives omega_Fn=O_Fn(n-3), and
+pi_n^*O_P1(1)=O_Fn(n). Therefore
+
+    h_omega(P) = ((n-3)/n)*h(t) + O_(K,n)(1).
+
+The geometric relation is between actual line bundles, not merely their
+degrees, so its height error is bounded on the fixed curve.
+
+Assume, as a SEPARATE and presently unproved point-height input, that for the
+lifted points in question, outside a fixed finite exceptional set,
+
+    h_omega(P_t) <= d_f(K(P_t)/K) + beta*h(t) + C,        (V_beta)
+
+with beta < (n-3)/n, and with C independent of t and K(P_t). All lift degrees
+are at most n^2; a premise with a smaller fixed degree bound would not suffice.
+The field-discriminant version of Vojta with arbitrarily small positive errors
+would imply this input. Roth on P1 does not.
+
+Combining (7) and (V_beta) yields
+
+    ((n-3-n*beta)/(n-1))*h(t)
+       <= N^1_S(D0,t) + O_(K,n,S,beta)(1).               (8)
+
+With arbitrarily small beta the coefficient is
+
+    (n-3)/(n-1) - epsilon,
+
+rather than the coarser 1-3/n-epsilon obtained by bounding the field
+discriminant simply by the full truncated count.
+
+For F_4 this is 1/3-epsilon instead of 1/4-epsilon. More modestly, for a
+first nontrivial fixed-quartic application it would suffice to prove
+(V_beta) for ONE beta<1/4. For instance beta=1/8 would yield coefficient 1/6.
+Neither such a point-height input nor an unconditional truncated-height
+inequality is proved in this note.
+
+For a full abc-style limiting argument, n may be chosen after a target epsilon
+is fixed. Constants may depend on that fixed n; an n-independent constant is
+not required. Uniformity in the varying point and its lift field is required.
+
+## 5. What the present work does and does not improve
+
+The new proof interface consists of an actual normalizing basis, an actual
+trace Gram matrix, an exact field-discriminant/truncated-boundary identity,
+and a sharpened conditional coefficient. It works for every tame contact
+multiplicity rather than just m=n*N or a few trial primes. It is a classical
+finite-place calculation reconstructed at the level needed by this project.
+
+It does not replace d_a by d_f inside an already proved inequality. Doing so
+would discard the normalization index (and the archimedean conjugate-point
+term) that B3 records. An isomorphism of corrected determinant lines is not
+itself an inequality on their Arakelov degrees. The large order index is real:
+formula (4) records it exactly. The cohomological/metric comparison needed for
+(V_beta) must retain it, or prove a genuine global cancellation involving it.
+
+A surface-level bound for W(F_4) also does not imply (V_beta): F_4 is fixed,
+whereas the horizontal point P_t and its field vary. This is the point-versus-
+curve invariant distinction in the old Fermat audit.
+
+Roth/fixed-pencil consumers in the new commit remain valid and separate. In
+particular the sharp double-conic endpoints 5/13 and 43/108 do not discharge
+(V_beta) for moving bounded-degree points on a fixed Fermat curve.
+
+## 6. Narrow formalization handoff
+
+1. Construct the actual finite Kummer algebra and integral cyclic projectors
+   for n invertible and mu_n split. Prove their preservation of integrality.
+2. Prove the eigenterm integrality criterion, construct B with its b_i basis,
+   and identify B with the integral closure. Do not assume the final index.
+3. Compute the actual trace form and its elementary divisors. Derive (1)-(4)
+   from the matrices and floor-counting identities; include m=0 and n|m.
+4. Separately instantiate Fermat local branch coordinates and prove e=n/gcd
+   at every place outside n, with the other coordinate finite etale. Do not
+   identify the full fiber order with an individual point order by default.
+5. Reuse number-field e/f/d normalization to prove (5)-(7), with actual
+   different and divisor pullbacks. Retain the bounded-degree local theorem
+   for the excluded finite places as an explicit foundation until implemented.
+6. Add (8) as a consumer whose point-height premise (V_beta) is explicit and
+   absent from any claim of unconditional arithmetic BMY or abc.
+
+No new all-genus Prym slope, arbitrary metric comparison, or bounded root-field
+height is introduced as a shortcut.
+
+## Sources
+
+- Repository checkpoint and `PrymRothSlope/FORMALIZATION.md` and
+  `ActualClosure.lean`: published formalization scope and remaining inputs.
+- Project Library: `vojta_streamlined_merged_v13(1).tex`, B3 and the explicitly
+  conditional field-discriminant covering inequality. Historical assertions
+  in that manuscript are not automatically promoted to externally verified
+  theorems.
+- P. Vojta, *A more general abc conjecture* (1998), Conjecture 2.1, Theorem 3.1,
+  Lemma 3.5, and (1.1): https://arxiv.org/pdf/math/9806171 . The field-
+  discriminant point-height inequality is a conjectural input in that source;
+  the covering lemma is a proved implication. Displayed PDF formulas checked.
+- Stacks Project, extensions of DVRs: https://stacks.math.columbia.edu/tag/0EXQ .
+- I. Del Corso and L. P. Rossi, *Normal integral bases and tameness conditions
+  for Kummer extensions*, Acta Arithmetica 160 (2013), 1-23: background showing
+  this is classical Kummer-lattice territory, not a novelty claim.
+
+## Verification scope
+
+`verify_tame_kummer.py` passes 2,139 finite floor/product/periodicity cases and
+49 actual companion-operator trace-matrix regressions, and checks the stated
+conditional coefficients. These finite checks are supplemental: they do not
+prove integral-closure maximality, instantiate number-field ramification, or
+certify a Lean theorem. All such status distinctions are retained here.

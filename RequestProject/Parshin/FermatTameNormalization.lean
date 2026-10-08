@@ -1,0 +1,22 @@
+module
+public import RequestProject.Parshin.FermatTameNormalization.ActualIntrinsicTrace
+public import RequestProject.Parshin.FermatTameNormalization.Arithmetic
+public import RequestProject.Parshin.FermatTameNormalization.Balance
+public import RequestProject.Parshin.FermatTameNormalization.ContactShift
+public import RequestProject.Parshin.FermatTameNormalization.DegreeBound
+public import RequestProject.Parshin.FermatTameNormalization.Etale
+public import RequestProject.Parshin.FermatTameNormalization.IntegralClosure
+public import RequestProject.Parshin.FermatTameNormalization.IntegralCriterion
+public import RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+public import RequestProject.Parshin.FermatTameNormalization.Lattice
+public import RequestProject.Parshin.FermatTameNormalization.Multiplication
+public import RequestProject.Parshin.FermatTameNormalization.Normalization
+public import RequestProject.Parshin.FermatTameNormalization.OrderIndex
+public import RequestProject.Parshin.FermatTameNormalization.Projectors
+public import RequestProject.Parshin.FermatTameNormalization.RamificationBridge
+public import RequestProject.Parshin.FermatTameNormalization.RawDiscriminant
+public import RequestProject.Parshin.FermatTameNormalization.SharpClosure
+public import RequestProject.Parshin.FermatTameNormalization.SharperDescent
+public import RequestProject.Parshin.FermatTameNormalization.TameCounting
+public import RequestProject.Parshin.FermatTameNormalization.Trace
+public import RequestProject.Parshin.FermatTameNormalization.TraceMatrix

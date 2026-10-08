@@ -1,0 +1,250 @@
+⚠ [3102/3138] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8036/8054] Replayed RequestProject.Parshin.FermatTameNormalization.Projectors
+warning: RequestProject/Parshin/FermatTameNormalization/Projectors.lean:21:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummer_character_sum`:
+  hn
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hn in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/Projectors.lean:27:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/FermatTameNormalization/Projectors.lean:121:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerProjector_integral`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8037/8054] Replayed RequestProject.Parshin.FermatTameNormalization.Normalization
+warning: RequestProject/Parshin/FermatTameNormalization/Normalization.lean:31:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.tameIntegralRoot_coe`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [IsFractionRing R F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/Normalization.lean:35:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.tameRoot_power`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [IsFractionRing R F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/Normalization.lean:42:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.tame_components_integral`:
+  [IsDiscreteValuationRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8041/8054] Replayed RequestProject.Parshin.FermatTameNormalization.ContactShift
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:22:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:34:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:38:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:46:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:46:12: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:52:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:101:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/ContactShift.lean:101:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8049/8054] Replayed RequestProject.Parshin.FermatTameNormalization.SharperDescent
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:47:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:47:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:78:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:78:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:87:66: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:87:66: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:104:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/SharperDescent.lean:104:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8051/8054] Replayed RequestProject.Parshin.FermatTameNormalization.TameCounting
+warning: RequestProject/Parshin/FermatTameNormalization/TameCounting.lean:43:49: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/FermatTameNormalization/TameCounting.lean:108:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/FermatTameNormalization/TameCounting.lean:108:72: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8052/8054] Replayed RequestProject.Parshin.FermatTameNormalization.SharpClosure
+warning: RequestProject/Parshin/FermatTameNormalization/SharpClosure.lean:46:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8053/8054] Built RequestProject.Parshin.FermatTameNormalization (15s)
+ℹ [8054/8054] Built RequestProject.Parshin.FermatTameNormalization.KernelAudit (240s)
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.ActualIntrinsicTrace 11
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Arithmetic 57
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Balance 12
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.ContactShift 27
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.DegreeBound 5
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Etale 6
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.IntegralClosure 8
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.IntegralCriterion 15
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.KummerAlgebra 32
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Lattice 30
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Multiplication 29
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Normalization 15
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.OrderIndex 31
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Projectors 30
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.RamificationBridge 7
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.RawDiscriminant 6
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.SharpClosure 3
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.SharperDescent 42
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.TameCounting 21
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.Trace 55
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_MODULE RequestProject.Parshin.FermatTameNormalization.TraceMatrix 25
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_TOTAL_MODULES 21
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_TOTAL_DECLARATIONS 467
+info: RequestProject/Parshin/FermatTameNormalization/KernelAudit.lean:10:0: FERMAT_TAME_NORMALIZATION_KERNEL_PASSED
+Build completed successfully (8054 jobs).
