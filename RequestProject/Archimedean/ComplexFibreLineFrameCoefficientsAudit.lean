@@ -1,0 +1,43 @@
+import RequestProject.Archimedean.ComplexFibreLineFrameCoefficients
+
+#check @ArithCoh.Archimedean.complexRationalPointLift
+#check @ArithCoh.Archimedean.complexRationalPointLift_inclusion
+#check @ArithCoh.Archimedean.complexRationalPointLift_eq
+#check @ArithCoh.Archimedean.complexLineTransitionAt
+#check @ArithCoh.Archimedean.complexLineTransitionAt_eq_evaluated
+#check @ArithCoh.Archimedean.complexLineTransitionAt_ne_zero
+#check @ArithCoh.Archimedean.complexLineTransitionAt_self
+#check @ArithCoh.Archimedean.complexLineTransitionAt_mul_reverse
+#check @ArithCoh.Archimedean.complexLineTransitionAt_comp
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_at
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_zero_off_overlap
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_ne_zero
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_apply
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_self
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_mul_reverse_transport
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_comp_transport
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_restrict_source_subset
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eqOn_commonPrincipal
+#check @ArithCoh.Archimedean.complexFibreLineFrameCoefficient_analyticOnNhd
+
+#print axioms ArithCoh.Archimedean.complexRationalPointLift
+#print axioms ArithCoh.Archimedean.complexRationalPointLift_inclusion
+#print axioms ArithCoh.Archimedean.complexRationalPointLift_eq
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt_eq_evaluated
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt_ne_zero
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt_self
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt_mul_reverse
+#print axioms ArithCoh.Archimedean.complexLineTransitionAt_comp
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_at
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_zero_off_overlap
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_ne_zero
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_apply
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_self
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_mul_reverse_transport
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_comp_transport
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_restrict_source_subset
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eqOn_commonPrincipal
+#print axioms ArithCoh.Archimedean.complexFibreLineFrameCoefficient_analyticOnNhd

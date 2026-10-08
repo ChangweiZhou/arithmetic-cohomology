@@ -1,0 +1,150 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean": {
+      "bytes": 6310,
+      "sha256": "3adfb19c58d65144844483ed94eff45dd87e040b226916937fc13e3e04f2ca2a"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean": {
+      "bytes": 14307,
+      "sha256": "9ad96ec9bfe1383880ff02e6ba067f56c83b9df224d6b1aa3c856deca9173016"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineFrameCoefficientsAudit.lean": {
+      "bytes": 2906,
+      "sha256": "5692f21241d71df14ea4569832bc3a478d6e0a0f22f78328f8bb9f5d36b36686"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointLineTransitions",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibrePointLineTransitions.olean RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.326603318004345,
+      "log_group": "global-frame-coefficients-check2-20261008T1630"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCoefficients",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.olean RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 16.816060860001016,
+      "log_group": "global-frame-coefficients-check3-20261008T1638"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCoefficientsAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineFrameCoefficientsAudit.olean RequestProject/Archimedean/ComplexFibreLineFrameCoefficientsAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 42.79377213699627,
+      "log_group": "global-frame-coefficients-check3-20261008T1638"
+    }
+  ],
+  "final_producer_audit_session": 82029,
+  "final_exit_code": 0,
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexRationalPointLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexRationalPointLift_inclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexRationalPointLift_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt_eq_evaluated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt_mul_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransitionAt_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_zero_off_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_mul_reverse_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_comp_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_restrict_source_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eqOn_commonPrincipal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineFrameCoefficient_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_repository_build_executed": false,
+  "draft_fixes": "Explicitly normalize retained lets and source/anchor expressions before introductions or rewriting; remove two no-progress simplifications. The failed logs remain local; only final successful checks are accepted.",
+  "scope": "Actual point evaluation and full-overlap frame coefficient functions, self/nonzero/inverse/cocycle and analyticity. Smooth descent differential and cohomology/Hodge/Quillen comparisons remain separate."
+}
