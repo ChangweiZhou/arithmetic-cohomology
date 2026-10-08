@@ -1,0 +1,4 @@
+import RequestProject.SheafCohomology.H1CokerAcyclic
+
+#print axioms ArithCoh.SheafCoh.connectingSections_surjective_of_H1_subsingleton
+#print axioms ArithCoh.SheafCoh.H1_equiv_coker_sections_of_H1_subsingleton

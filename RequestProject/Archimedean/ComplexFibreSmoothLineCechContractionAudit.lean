@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreSmoothLineCechContraction
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZero_cechH1Trivial
+#print axioms ArithCoh.Archimedean.complexFibreAdditiveSheaves_isGrothendieckAbelian
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZero_H1_subsingleton

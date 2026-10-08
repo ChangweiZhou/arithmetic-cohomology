@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreSmoothLineCechPrimitive
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroEval
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroEval_restrict
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineCechPrimitive
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineCechPrimitive_coboundary

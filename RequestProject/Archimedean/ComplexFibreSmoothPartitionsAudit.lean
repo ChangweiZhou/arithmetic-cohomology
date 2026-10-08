@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreSmoothPartitions
+
+#print axioms ArithCoh.Archimedean.complexFibre_isRealSmoothManifold
+#print axioms ArithCoh.Archimedean.complexFibre_exists_smoothPartition
+#print axioms ArithCoh.Archimedean.complexFibre_contMDiff_chart_pullback
+#print axioms ArithCoh.Archimedean.complexFibre_contMDiff_frame_pullback

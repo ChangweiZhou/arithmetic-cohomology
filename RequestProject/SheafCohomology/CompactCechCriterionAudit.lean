@@ -1,0 +1,4 @@
+import RequestProject.SheafCohomology.CompactCechCriterion
+
+#print axioms ArithCoh.SheafCoh.cechRefinable_top_of_finite_cover
+#print axioms ArithCoh.SheafCoh.H1_top_subsingleton_of_finite_cover

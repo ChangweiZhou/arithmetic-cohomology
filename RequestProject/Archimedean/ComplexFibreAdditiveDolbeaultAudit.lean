@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreAdditiveDolbeault
+
+#print axioms ArithCoh.Archimedean.complexFibreLineForgetAdditive
+#print axioms ArithCoh.Archimedean.complexFibreLineForgetAdditive_additive
+#print axioms ArithCoh.Archimedean.complexFibreLineForgetAdditive_preservesZeroMorphisms
+#print axioms ArithCoh.Archimedean.complexFibreLineForgetAdditive_preservesLimits
+#print axioms ArithCoh.Archimedean.complexFibreAdditiveDolbeaultShortComplex
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineZeroAdditiveSheaf
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineOneAdditiveSheaf
+#print axioms ArithCoh.Archimedean.complexFibreHolomorphicLineAdditiveSheaf
+#print axioms ArithCoh.Archimedean.complexFibreAdditiveDolbeault_g_locallySurjective
+#print axioms ArithCoh.Archimedean.complexFibreAdditiveDolbeault_shortExact

@@ -43,3 +43,10 @@ The [insertion coherence and units handoff](DRR_INSERTION_COHERENCE_UNITS_HANDOF
 ## Analytic update: intrinsic holomorphic kernel and sheaf exactness
 
 The actual intrinsic holomorphic line sheaf and universal kernel identification are checked (28 queries), and the genuine line Dolbeault sheaf sequence is short exact (five queries). Local surjectivity is derived from the existing Cauchy-transform solution. All 33 closures are standard three. Next: smooth degree-zero H¹ vanishing and genuine holomorphic H¹/Dolbeault-cokernel comparison. Global surjectivity, acyclicity, GAGA, Hodge metrics and Quillen torsion are not claimed. See `Holomorphic_LINE_DOLBEAULT_EXACT_2026-10-08.md`.
+
+
+## Analytic update: actual derived cohomology comparison
+
+The smooth degree-zero line coefficient sheaf now has proved derived H′¹ vanishing, from actual subordinate smooth partitions, supported extension and an explicit finite Cech contraction. The genuine global Dolbeault complex is additively equivalent to intrinsic holomorphic-sheaf derived cohomology in degrees zero and one. All43 focused new queries passed with the standard three axioms; see `ANALYTIC_LINE_SHEAF_COHOMOLOGY_2026-10-08.md`. Intrinsic complex-linearity, algebraic GAGA, finite-dimensional Hodge realization and spectral Quillen norms remain separate.
+
+Codex head `9e5ea5a3` supplies actual normalized acyclic geometric insertion into the original S6 line and actual integral short-filtration coherence. Its full integral H¹(N(-E)) vanishing premise is not discharged by smooth coefficient-sheaf H¹ vanishing. The later comparison must connect the actual integral/coherent cohomology to the actual analytic holomorphic cohomology, retaining torsion, duals, graded signs and metric normalization.

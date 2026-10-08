@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafCohomology
+
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH0EquivSheafH0
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLineConnecting
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLineConnecting_surjective
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLineConnecting_ker
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLineCokernelEquivSheafH1
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultCokernelAddEquiv
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultH1EquivSheafH1
