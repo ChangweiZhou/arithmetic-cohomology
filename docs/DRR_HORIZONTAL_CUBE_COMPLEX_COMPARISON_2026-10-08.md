@@ -242,3 +242,12 @@ that scope and the projected publication fingerprint explicitly, rather than
 claiming a separate full build of the projected tree. A static import-closure
 check of this package covers 474 project source files, contains no M12 source
 files, and has identical hashes in the shared build and publication projection.
+
+Before publication, upstream advanced to `0a820af`. Its additive covariance
+commits were merged without conflicts. A separate integration gate passed
+**9,606 full-build jobs**, scanned **1,580 Lean files**, and preserved all
+1,583 shared proof/configuration hashes. DRR's eleven source hashes and all
+unpublished M12 hashes were unchanged. The JSON records this later gate and
+the updated publication projection separately from the original shared gate.
+The upstream complex-line transition draft remains a documentation patch;
+it was not applied or included as a verified source result.

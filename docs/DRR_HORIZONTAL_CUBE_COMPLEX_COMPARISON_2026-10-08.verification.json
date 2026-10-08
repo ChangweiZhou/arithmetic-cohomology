@@ -44,6 +44,7 @@
     "Global Mumford normalization is still an explicit hmum hypothesis; no geometric Hodge/Quillen isometry or infinite analytic torsion comparison is constructed."
   ],
   "owned_import_footprint": {
+    "hashes_identical_in_integration_build": true,
     "hashes_identical_in_shared_build_and_published_projection": true,
     "project_source_files": 474,
     "scope": "Static source import-closure check, separate from compiler/kernel gates.",
@@ -63,11 +64,18 @@
     "RequestProject/DRR/HorizontalCube/Tensor.lean": "a7f078be558de4ad4cb28e0cce9bfb4142b814d5c687bc2132065a42921cca9d",
     "RequestProject/DRR/HorizontalCube/Word.lean": "4888fac10a29f070a94e02401403f2391b2c264c2358e8deb72385b6c920d87a"
   },
-  "published_source_projection": {
+  "pre_integration_source_projection": {
     "lean_files": 1570,
     "scope": "Shared frozen manifest with six unpublished M12 source files removed and two modified existing M12 files restored to the base commit. Projection is a source fingerprint, not a separate full-build receipt.",
     "source_files": 1573,
     "source_fingerprint": "154cbfb6c653a26ff2ee6cb781983326255eea4ea8a701945fced58a04acb2c2",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)"
+  },
+  "published_source_projection": {
+    "lean_files": 1574,
+    "scope": "Integrated shared frozen manifest with six unpublished M12 sources removed and two existing M12 revisions restored to the checked base commit. Path set equals the publication commit; this is a source projection, not a separate full-build receipt.",
+    "source_files": 1577,
+    "source_fingerprint": "bebd667c873fb29f8e6eabd010f41394d24859e3a437774835a8151b0a3e4f58",
     "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)"
   },
   "shared_full_build": {
@@ -100,5 +108,43 @@
       "passed": true
     },
     "started_at_utc": "2026-10-08T15:33:20.314281+00:00"
+  },
+  "upstream_integration": {
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "compiler_execution_chain_sha256": {
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+      "/Users/pencilbard/Documents/arithmetic-cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+      "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+    },
+    "compiler_threads": 1,
+    "completed_at_utc": "2026-10-08T15:44:18.950865+00:00",
+    "exit_code": 0,
+    "integration_commit": "c719520040e88da1d535926cb8683b9984364ad4",
+    "jobs": 9606,
+    "log_sha256": "af8696b49cc4bafd497fee859cfc2810705ddeb9ffe6a29a47b0181524f22f30",
+    "maximum_compiler_processes": 2,
+    "owned_hashes_match_focused_freeze": true,
+    "passed": true,
+    "scope": "Frozen shared working tree after merging upstream 0a820af, still including unpublished M12 changes; all DRR sources unchanged since their focused audit.",
+    "source_files": 1583,
+    "source_fingerprint": "319013963f518c020298a651a636808f293abff82f3f20d0c0d8f739a9609ed8",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)",
+    "source_hashes_match_current_working_tree": true,
+    "source_hashes_unchanged": true,
+    "source_scan": {
+      "files_scanned": 1580,
+      "findings": [],
+      "gate": "source_scan",
+      "limitation": "Static token scan only; build and axiom audit are separate gates.",
+      "passed": true
+    },
+    "source_scan_log_sha256": "01c40bfbcfc0a10f207107013e2cb60d6e0879c5e868d2bd7b4c875cf40ffb61",
+    "started_at_utc": "2026-10-08T15:41:11.998081+00:00",
+    "unpublished_m12_hashes_preserved": true,
+    "upstream_commit": "0a820af910e90e1b75a9294478bf3d46030a8d9e"
   }
 }
