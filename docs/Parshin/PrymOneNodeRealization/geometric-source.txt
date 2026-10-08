@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Genus-three BMY: one-node realization}
+\fancyhead[R]{\small Research iteration}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{\textbf{Geometric realization of the full one-node Prym metric profile}\\[4pt]
+\large A genus-two evaluation theorem and an induced kernel bound}
+\author{Genus-three arithmetic BMY project --- research note}
+\date{Pinned to the repository checkpoint of 7 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The checked repository already proves a conditional full nonseparating one-node
+quotient-volume profile of order $L=-\log|t|$. It explicitly leaves the global
+sections on the genus-two normalization unconstructed. We prove the required
+section lemma: if $X$ has genus two and $p\ne q$, among the sixteen line bundles
+$R$ with $R^2\simeq\OO_X(p+q)$, the two-point evaluation on
+$H^0(X,K_X\otimes R)$ is an isomorphism for all sixteen when $p+q\not\sim K_X$,
+and for exactly ten when $p+q\sim K_X$. These sections give the two bounded
+simple-pole directions missing from an ordinary-root-only construction.
+Together with the Wirtinger root and one ordinary root, they produce a genuine
+six-column boundary multiplication minor. With standard admissible-cover,
+base-change and plumbing foundations, the already formalized weighted-metric
+argument applies to the actual one-node family. For the full split stable
+$189$-dimensional source, the induced rank-$183$ kernel has determinant norm
+$\exp(O(1))L^{44}$. This is a local metric estimate, not a global arithmetic
+BMY theorem or an intrinsic Quillen isometry.
+\end{abstract}
+
+\section{Checkpoint, scope, and the exact increment}
+The inspected repository is \nolinkurl{ChangweiZhou/arithmetic-cohomology}.\\
+Branch: \nolinkurl{codex/parshin-ramification}. Commit:
+\begin{center}\small\texttt{2c288371c33e0009a9cd63a99b7e14eb0614a1b2}.\end{center}
+The existing modules distinguish the following already checked deductions:
+\begin{itemize}
+\item \nolinkurl{PrymM3/Nonseparating.lean}: normalization-coordinate multiplication,
+with the ordinary-root minor $-2uv$, conditional on the geometric products.
+\item \texttt{PrymBoundaryAnalytic}: actual collar integrals, ramified local
+descent, positive normalized Hodge limits for analytic models, and the
+conditional full $\Delta_0$ weight profile $(1,1,1,1,1,L)$.
+\item \nolinkurl{PrymOneNodeMetric/Census.lean}: in the branch-label model, thirty
+toric Hodge blocks, thirty-three bounded blocks, and symmetric-square squared
+weights with multiplicities $129,30,30$ at weights $0,1,2$.
+\item \texttt{PrymCorrelatedPacket}: the exact corrected-degree identity and its
+Petri-cost consumer. It does not prove the needed arithmetic upper bound.
+\end{itemize}
+The exponent $L$ is therefore \emph{not} a new numerical prediction. The increment
+here is a geometric producer for its missing global-section premise, the
+geometric interpretation of the source weights, and the consequent induced
+kernel estimate. No new Lean compilation was performed in this iteration.
+
+The accepted general foundations are ordinary curve Riemann--Roch and Serre
+duality, the hyperelliptic description of genus-two curves in characteristic
+not two, the standard boundary description of admissible double covers,
+cohomology/base change, and the usual regular plumbing/period description.
+We do not assume an invertible evaluation map, a final quotient-volume bound,
+a kernel-degree inequality, or the desired BMY inequality.
+
+\section{Global ramified-root evaluation}
+Let $k$ be algebraically closed of characteristic different from two. Let $X/k$
+be a smooth projective connected genus-two curve and let $p,q\in X(k)$ be
+\emph{distinct}. Write $D=p+q$ and
+\[
+\mathscr R_D=\{R\in\Pic^1(X):R^{\otimes2}\simeq\OO_X(D)\}.
+\]
+There are sixteen isomorphism classes in $\mathscr R_D$: it is a torsor under
+$\Pic^0(X)[2]$. We always fix a square-root isomorphism when forming products.
+
+\begin{theorem}[Exact evaluation census]\label{thm:eval}
+For $R\in\mathscr R_D$, put $A_R=K_X\otimes R$. Then $h^0(A_R)=2$ and
+\[
+\ev_R:H^0(X,A_R)\longrightarrow (A_R)_p\oplus(A_R)_q
+\]
+is an isomorphism if and only if $h^0(X,R)=0$. More precisely,
+\[
+\#\{R:\ev_R\text{ is an isomorphism}\}=
+\begin{cases}
+16,&D\not\sim K_X,\\
+10,&D\sim K_X.
+\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The line $A_R$ has degree three, so Riemann--Roch and the vanishing of sections
+of negative-degree lines give $h^0(A_R)=2$. Its evaluation kernel is
+\[
+H^0(A_R(-D))=H^0(K_X\otimes R^{-1}).
+\]
+Riemann--Roch for the degree-one line $R$ gives
+$h^0(R)=h^0(K_X\otimes R^{-1})$. Since source and target of evaluation both
+have dimension two, the asserted equivalence follows.
+
+If $h^0(R)>0$, then $R\simeq\OO_X(r)$ for a point $r$. Thus $2r\sim p+q$.
+The effective divisors $2r$ and $p+q$ are different because $p\ne q$.
+Consequently $h^0(\OO_X(D))\ge2$. Riemann--Roch in degree two now forces
+$\OO_X(D)\simeq K_X$: indeed a degree-zero line with a nonzero section is
+trivial. This proves that no root is bad when $D\not\sim K_X$.
+
+When $D\sim K_X$, an effective square root is precisely $\OO_X(w)$ with
+$2w\sim K_X$. These are the six distinct Weierstrass points of the separable
+genus-two hyperelliptic double cover. There are no others. Subtracting these
+six roots from sixteen proves the second count.
+\end{proof}
+
+\begin{corollary}[Two global simple-pole products]\label{cor:poles}
+For every $(X,p,q)$ as above there is a ramified root $R$ and two global sections
+$a,b\in H^0(K_X\otimes R)$ whose squared products span
+\[
+H^0(K_X^{\otimes2}(D))/H^0(K_X^{\otimes2}).
+\]
+\end{corollary}
+\begin{proof}
+Choose a good root and sections with values $(1,0)$ and $(0,1)$ in local fiber
+trivializations. The square-root isomorphism identifies their squares with
+sections of $K_X^{\otimes2}(D)$. Their simple principal parts are nonzero on
+opposite branches and zero on the other. The principal-part exact sequence
+is surjective on global sections because $H^1(K_X^{\otimes2})=0$.
+\end{proof}
+
+This is a global cohomological argument. It does not replace global sections
+with affine interpolation polynomials. It also covers $q=\iota(p)$, where
+$\iota$ is the hyperelliptic involution; six roots fail there, but ten remain.
+In a family, the good-root locus covers the base after an etale localization
+of the root space. The full collection of products, rather than a globally
+chosen individual root, avoids any claim of a canonical selection.
+
+\section{The actual one-node multiplication map}
+Let $C_0=X/(p\sim q)$ and $\nu:X\to C_0$ be its normalization. Set
+$F_0=H^0(C_0,\omega_{C_0}^{\otimes2})$. Normalization gives a filtration
+\[
+F^{(0)}=H^0(K_X^{\otimes2})\subset
+F^{(1)}=H^0(K_X^{\otimes2}(D))\subset F_0
+\]
+with dimensions $3,5,6$. The last space consists of quadratic differentials
+with at most double poles at $p,q$ and matching quadratic residues. Thus the
+successive quotient dimensions are $3,2,1$.
+
+We use the standard root types from Farkas--Ludwig, Example 1.4. There is one
+Wirtinger root, thirty ordinary roots whose restriction to $X$ is nontrivial
+2-torsion, and sixteen ramified limiting roots, each of multiplicity two in
+the generic $63$-label cover. The following construction works on a local
+base change where those labels are separated.
+
+\paragraph{Three regular products.}
+For the Wirtinger root, the Prym Hodge space is $H^0(K_X)$. If $\alpha_1,\alpha_2$
+is a basis, then
+\[
+\alpha_1^2,\quad\alpha_1\alpha_2,\quad\alpha_2^2
+\]
+form a basis of $H^0(K_X^{\otimes2})$. This follows directly from the genus-two
+canonical double cover and the dimension-three quadratic canonical system.
+
+\paragraph{Two simple-pole products.}
+The ramified double cover associated with $R^2=\OO_X(D)$ has anti-invariant
+Hodge space $H^0(K_X\otimes R)$. Its products land in $K_X^{\otimes2}(D)$.
+Locally, if $z=w^2$, the anti-invariant form $\phi(w^2)dw$ has square descending as
+\[
+\frac{\phi(z)^2}{4z}\,dz^2.
+\]
+The local identity and order computation are already formalized. Theorem
+\ref{thm:eval} supplies the previously missing \emph{global} forms $a,b$ with
+nonzero principal coefficients on opposite branches. The factor $1/4$ is
+retained; it is a unit only away from characteristic two.
+
+\paragraph{One double-pole product.}
+Choose nontrivial $\xi\in\Pic^0(X)[2]$ and one ordinary gluing. The residue
+map on $H^0(K_X(D)\otimes\xi)$ is onto the two-dimensional residue space,
+since $H^1(K_X\otimes\xi)=H^0(\xi^{-1})^*=0$. The gluing condition imposes
+one linear relation. Hence there is a global twisted differential $\beta$
+with nonzero residues satisfying that relation. Its square has nonzero
+matching double-pole coefficients.
+
+\begin{theorem}[Geometric full boundary minor]\label{thm:minor}
+The six actual products
+\[
+\alpha_1^2,\ \alpha_1\alpha_2,\ \alpha_2^2,\ a^2,\ b^2,\ \beta^2
+\]
+span $F_0$. In target coordinates adapted to the above filtration their matrix
+has the form
+\[
+\begin{pmatrix}
+I_3& *& *& *\\
+0&u&0&h\\
+0&0&v&k\\
+0&0&0&c
+\end{pmatrix},\qquad uvc\ne0.
+\]
+In particular its determinant is $uvc$, independently of the unspecified
+regular coefficients.
+\end{theorem}
+\begin{proof}
+The first three columns span $F^{(0)}$, the next two give a basis of
+$F^{(1)}/F^{(0)}$ by Corollary \ref{cor:poles}, and the last maps nontrivially
+to $F_0/F^{(1)}$. This proves both assertions.
+\end{proof}
+
+\begin{corollary}[Tame integral image saturation]\label{cor:saturation}
+Consider an actual stable one-node family over a DVR with residue characteristic
+not two, on a suitable root-label cover. Assume the standard integral
+admissible-cover and cohomology/base-change identifications for its Hodge
+source and bicanonical target. The full stable multiplication map is surjective
+at this trait, and its cokernel length is zero.
+\end{corollary}
+\begin{proof}
+After a faithfully flat residue-field extension, the special fiber satisfies
+Theorem \ref{thm:minor}. Base change lifts its source products. Their determinant
+is a unit at the closed point. Nakayama's lemma gives surjectivity of the
+finite free modules over the DVR.
+\end{proof}
+The statement concerns the specified stable source on the root cover, not an
+arbitrary raw plane-model lattice. It makes no dyadic claim and does not erase
+the separate descent comparison between split and invariant source lattices.
+
+\section{From global products to the formalized metric profile}
+Now work over $\mathbf C$. Let $C_t$ be a plumbing smoothing of $C_0$. After
+a finite local root-label base change write $t=z^m$, and set $L=-\log|t|$.
+The discussion is local with $(X,p,q)$ fixed, or uniform over a fixed compact
+subset of the smooth pointed genus-two moduli space with $p\ne q$.
+
+Equip each $V_{\eta,t}=H^0(C_t,K_{C_t}\otimes\eta_t)$ with its Hodge metric,
+using the usual anti-invariant-cover interpretation. Put
+\[
+E_t=\bigoplus_{\eta\ne0}\Sym^2 V_{\eta,t},\qquad
+F_t=H^0(C_t,K_{C_t}^{\otimes2}),\qquad
+\mu_t:E_t\to F_t.
+\]
+Use the quotient symmetric-square convention, including the mixed-monomial
+factor $1/2$. Let $A(t)$ be the multiplication matrix in stable holomorphic
+frames and $G(t)$ the source Gram matrix. The \emph{quotient cometric} and
+quotient determinant norm of the chosen target determinant frame are
+\[
+\mathsf C(t)=A(t)G(t)^{-1}A(t)^*,\qquad
+q(t)=\det(\mathsf C(t))^{-1/2}.
+\]
+The target here has the metric induced as a quotient of $E_t$. It is not being
+assigned an intrinsic Arakelov or Quillen metric.
+
+\subsection{The Hodge weights come from actual residues}
+For an ordinary root with nontrivial restriction to $X$, one Hodge direction
+is regular and one has nonzero collar residue. Collar integration gives squared
+norm weights $1,L$ and a positive normalized limiting Gram matrix. For the
+Wirtinger root both directions are bounded. For ramified covers the node
+residue is invariant under the deck involution; anti-invariant differentials
+therefore have zero node residue and both directions are bounded.
+
+This can also be read from the three admissible-cover graphs. An ordinary
+nontrivial root has one anti-invariant toric direction; the Wirtinger and
+ramified types have none. Positivity on the regular subspace follows from
+integration on the normalization. The standard period expansion in de Jong,
+Proposition 11.2, gives the same conclusion. The repository's collar integral
+and positive-limit theorems provide the corresponding analytic consumers.
+
+Consequently the source symmetric-square squared weights are
+\[
+\underbrace{0,\ldots,0}_{129},\quad
+\underbrace{1,\ldots,1}_{30},\quad
+\underbrace{2,\ldots,2}_{30}.
+\]
+Let $S(t)$ normalize these source coordinates by $L^{-w/2}$ and set
+\[
+T(t)=\diag(1,1,1,1,1,L).
+\]
+Then $S(t)^*G(t)S(t)\to G_\infty>0$.
+
+\subsection{Why the whole normalized multiplication matrix converges}
+The regular frames and multiplication are holomorphic in $z$. At $z=0$ all
+products of bounded source forms have zero double-pole coefficient. Their
+last-row coefficients therefore vanish to positive order in $z$; multiplying
+by any fixed power of $L$ still gives a quantity tending to zero. Mixed products
+in an ordinary block have source normalization $L^{-1/2}$ and likewise vanish
+in the normalized limit. Residue squares have normalization $L^{-1}$, which
+is canceled by the final target weight $L$.
+
+It follows that
+\[
+T(t)A(t)S(t)\longrightarrow B_\infty.
+\]
+The five bounded products from Theorem \ref{thm:minor} span the first five
+limiting target directions. The normalized $\beta^2$ column gives the last.
+Thus $B_\infty$ has a specified invertible six-column minor. This supplies
+geometric content to both the column identification and the rank hypothesis;
+rank is not assumed from the desired metric result.
+
+\begin{theorem}[Actual one-node quotient profile]\label{thm:metric}
+Under the stated standard admissible-cover and plumbing foundations, there
+is a positive constant
+\[
+c_\infty=\det(B_\infty G_\infty^{-1}B_\infty^*)
+\]
+such that
+\[
+L^2\det\mathsf C(t)\longrightarrow c_\infty,
+\qquad
+\frac{q(t)}L\longrightarrow c_\infty^{-1/2},
+\]
+and hence
+\[
+\log q(t)=\log L-\tfrac12\log c_\infty+o(1).
+\]
+The associated two-sided bounds are uniform over a fixed compact set of
+pointed smooth normalizations.
+\end{theorem}
+\begin{proof}
+The exact covariance identity is
+\[
+T\mathsf C T^*
+=(TAS)(S^*GS)^{-1}(TAS)^*.
+\]
+The right side converges to a positive definite matrix because the limiting
+source metric is positive and the identified limiting minor is invertible.
+Taking determinants and using $\det T=L$ proves the assertions. This is the
+already formalized weighted-metric argument, now supplied with the geometric
+sections and weights above. Compact uniformity follows by a finite cover of
+the compact normalizations and continuity. It does not hold with an asserted
+universal constant over all degenerating pointed normalizations.
+\end{proof}
+
+The ordinary-root-only construction supplies two simple-pole columns of norm
+$O(\sqrt L)$, giving the older $L^2$ quotient-volume profile. Ramified roots
+replace them with bounded columns. This is the geometric reason for the
+pre-existing full-packet exponent $L$.
+
+\section{The induced kernel determinant}
+Let $\KK=\ker\mu$ on the local root-label cover. By Theorem \ref{thm:minor}
+and base change it is a rank-$183$ holomorphic vector bundle. Give it the
+induced source metric. For nonvanishing local determinant frames compatible
+with the exact-sequence determinant isomorphism,
+\[
+\norm{\sigma_E}=\norm{\sigma_K}\norm{\sigma_F}_q.
+\]
+This is the finite-dimensional determinant isometry for induced and quotient
+metrics; it is not a Quillen exact-sequence theorem.
+
+\begin{corollary}[Sublinear one-node kernel cost]\label{cor:kernel}
+In split stable-cover frames,
+\[
+\log\norm{\sigma_E}=45\log L+O(1),\qquad
+\boxed{\log\norm{\sigma_K}=44\log L+O(1).}
+\]
+Thus for every $\varepsilon>0$ there is $C_\varepsilon$ such that
+\[
+-\log\norm{\sigma_K}\ge-\varepsilon L-C_\varepsilon.
+\]
+All constants have the local or compact-normalization uniformity specified
+in Theorem \ref{thm:metric}.
+\end{corollary}
+\begin{proof}
+Each of the thirty toric rank-two Hodge blocks has unsquared determinant
+norm $\exp(O(1))L^{1/2}$. Its symmetric-square determinant has norm
+$\exp(O(1))L^{3/2}$; the quotient symmetric convention contributes only a
+fixed nonzero factor. The other thirty-three blocks are bounded above and
+below. Thus the source exponent is $30\cdot3/2=45$. Subtract the quotient
+exponent one in the determinant isometry. Finally $\log L=o(L)$.
+\end{proof}
+
+The known invariant/descent frame factor $t^{24}$ is not an additional saving.
+When the target extension is unchanged, its determinant factor occurs in both
+source and kernel and cancels from the quotient comparison. The displayed
+$44\log L$ law is stated in split stable-cover frames. A different lattice
+requires its actual transition factor; none is silently discarded.
+
+\section{What this does, and does not, settle}
+The new global root-evaluation theorem removes a specific missing hypothesis
+listed by \texttt{PRYM\_BOUNDARY\_ANALYTIC.md}. It does not prove a bound for
+arithmetic points of the whole genus-three moduli space. In particular:
+\begin{itemize}
+\item $L$ is an archimedean plumbing length, not the finite stable nodal mass.
+No replacement of one by the other is made.
+\item The kernel metric is induced from the Hodge symmetric-square source.
+Its comparison with the actual corrected Petri/Quillen line, including
+analytic torsion, Hodge-$H^1$ trace conventions, and integral discrepancies,
+is still separate.
+\item Characteristic two, arbitrary moving normalizations, deeper boundary
+strata, and global kernel degrees are not covered by the uniform claim.
+\end{itemize}
+The corrected Petri consumer remains
+\[
+I_{\rm hyp}-\operatorname{av}_\infty\log\norm{s_{\rm Petri}}
+ +\frac{\widehat{\deg}E}{588}-2D_0
+\le \text{the permitted number-field error},
+\]
+with normalization by the arithmetic field degree understood consistently.
+This note supplies a local non-scalar estimate entering the comparison problem;
+it does not infer that consumer from a Picard identity or from one-node rank.
+The full multiplicity-weighted discriminant target is unchanged. There is no
+conductor/radical claim.
+
+\section{Focused formalization handoff}
+Do not re-prove the collar integrals, the existing ordinary minor, the weighted
+profile theorem, or any fixed-pencil slope. The next producer package should:
+\begin{enumerate}
+\item Prove Theorem \ref{thm:eval}, retaining $p\ne q$ and characteristic not two.
+Use ordinary curve Riemann--Roch and the root/Weierstrass classification as
+explicit named standard inputs where the library does not yet supply them;
+do not use evaluation invertibility as an input.
+\item Build the actual global ramified products and their normalization
+principal parts. The local $1/4$ factor must agree with the existing ramified
+descent theorem. Derive the six-column minor and tame saturation.
+\item Supply the normalized multiplication and Hodge limits to
+\texttt{full\_delta0\_metric\_asymptotics}, deriving the full weight profile from
+residue vanishing and ordinary toric directions.
+\item Prove the induced/quotient determinant comparison for these bundles and
+the $44\log L$ kernel law. Keep any $t^{24}$ source/kernel transition explicit.
+\end{enumerate}
+An accepted standard plumbing theorem is different from assuming the final
+matrix limit: the latter must be obtained from the actual products and their
+residue orders as in Section 4. No claim is made here that these new producer
+modules have been compiled or pushed.
+
+\section*{Evidence register}
+The attached exact checker verifies thirteen elementary matrix/census
+identities. It proves neither the global section theorem nor a plumbing
+realization and is not a Lean receipt. The geometric proof is the argument in
+Sections 2--4; its standard foundations and remaining interfaces are stated
+above. No repository files were changed during this iteration.
+
+\begin{thebibliography}{9}
+\bibitem{FL} G.~Farkas and K.~Ludwig,
+\emph{The Kodaira dimension of the moduli space of Prym varieties},
+Example 1.4 and its admissible-cover dictionary.
+\url{https://arxiv.org/abs/0804.4616}.
+\bibitem{dJ} R.~de Jong,
+\emph{Faltings delta-invariant and semistable degeneration},
+Proposition 11.2 and the Hodge/period pairing convention.
+\url{https://arxiv.org/abs/1511.06567}.
+\bibitem{repo} Pinned repository,
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/2c288371c33e0009a9cd63a99b7e14eb0614a1b2}.
+In particular \texttt{docs/Parshin/PRYM\_BOUNDARY\_ANALYTIC.md},
+\nolinkurl{RequestProject/Parshin/PrymBoundaryAnalytic/WeightedProfiles.lean},
+\nolinkurl{RequestProject/Parshin/PrymM3/Nonseparating.lean},
+\nolinkurl{RequestProject/Parshin/PrymOneNodeMetric/Census.lean}, and
+\texttt{docs/Parshin/PRYM\_CORRELATED\_PACKET.md}.
+\end{thebibliography}
+\end{document}

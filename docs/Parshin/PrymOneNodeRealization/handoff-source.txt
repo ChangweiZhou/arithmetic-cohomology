@@ -1,0 +1,118 @@
+# Genus-three one-node realization: formalization handoff
+
+## Checkpoint and scope
+
+Repository: `ChangweiZhou/arithmetic-cohomology`  
+Branch: `codex/parshin-ramification`  
+Pinned commit: `2c288371c33e0009a9cd63a99b7e14eb0614a1b2`
+
+This iteration provides a paper-level geometric producer, not another fixed-pencil inequality. No repository files were changed and no new Lean build was run. The accompanying PDF/TeX contains the proofs. The thirteen exact Python checks concern matrix identities and numerical consistency only; they are not geometric or Lean certificates.
+
+The target remains genus-three arithmetic BMY with the full stable nodal multiplicities and the originally allowed number-field error. Do not switch to conductor/ABC. Do not restart the Frey, Pell, graph-sampling, or generic DRR programs.
+
+## Existing results to reuse unchanged
+
+- `PrymM3/Nonseparating.lean`: ordinary normalization-coordinate minor `-2*u*v` and its geometric-input consumer.
+- `PrymBoundaryAnalytic`: collar Parseval identities, normalized positive Hodge limits, local anti-invariant ramified descent `phi(z)^2/(4*z)`, and weighted cometric covariance.
+- `PrymBoundaryAnalytic/WeightedProfiles.lean`: `full_delta0_metric_asymptotics`, with weights `(1,1,1,1,1,L)` after setting `r = sqrt L`.
+- `PrymOneNodeMetric/Census.lean`: 30 toric and 33 bounded blocks; source symmetric-square squared-weight multiplicities 129, 30, 30.
+- `PrymG3Iteration`: the actual symmetric quotient convention and the source/kernel descent correction bookkeeping.
+- `PrymCorrelatedPacket`: the combined Petri target, with all remaining metric and finite discrepancies retained.
+
+The exponent `L` is already formalized as a conditional profile. The new task is to produce its global sections and actual geometric limits, then obtain the induced-kernel estimate.
+
+## New geometric lemma: exact good-root count
+
+Let `X` be a smooth projective genus-two curve over an algebraically closed field of characteristic different from two. Let `p != q`, `D = p+q`, and let `R` range over the sixteen degree-one roots `R^2 = O(D)`.
+
+Set `A_R = K_X tensor R`. Prove:
+
+1. `h0(A_R) = 2`.
+2. The kernel of evaluation at `(p,q)` is `H0(K_X tensor R^-1)`.
+3. Riemann–Roch in degree one gives `h0(K_X tensor R^-1) = h0(R)`.
+4. Thus evaluation is an isomorphism exactly when `h0(R) = 0`.
+5. If `R` is effective, write `R = O(r)`. Then `2r ~ p+q`. Since `p != q`, these are distinct effective degree-two divisors; hence `p+q ~ K_X`.
+6. If `p+q` is not canonical, all 16 roots work. If it is canonical, precisely the six Weierstrass roots are effective, leaving exactly 10 good roots.
+
+This is the new global-section argument. An affine interpolation polynomial is not a substitute. General curve Riemann–Roch, Serre duality, the 16-root torsor, and the six-Weierstrass-point theorem may be named accepted standard inputs at this stage. Do not require a complete new end-to-end implementation of arithmetic curves before proving the deduction. Do not assume evaluation invertibility or its final count as input fields.
+
+## Actual six-product producer
+
+For `C0 = X/(p~q)`, use the filtration
+
+```
+H0(K_X^2) < H0(K_X^2(p+q)) < H0(omega_C0^2)
+    dim 3          dim 5                dim 6.
+```
+
+Produce actual columns as follows:
+
+- Three regular products from the Wirtinger root: `alpha1^2`, `alpha1*alpha2`, `alpha2^2`.
+- Two simple-pole products from one good ramified root: select global `a,b` by the proved evaluation isomorphism, then use `a^2,b^2`.
+- One double-pole product `beta^2` from any ordinary root with nontrivial normalization restriction and nonzero matched residues. Surjectivity of its residue map follows from `H1(K_X tensor xi) = 0`, not from a presumed global meromorphic section.
+
+The selected target matrix is block triangular, with diagonal `I3,u,v,c`; its determinant is `u*v*c != 0`. The local ramified factor `1/4` remains in the principal-part normalization. At odd-characteristic traits with actual stable-cover/base-change realizations, the selected determinant is a unit, and Nakayama gives zero cokernel for the full stable map on the root cover. No dyadic conclusion or automatic comparison with another descended lattice is permitted.
+
+## Actual metric producer
+
+On a local root-label cover `t = z^m`, let `L = -log |t|`. Use actual anti-invariant Hodge metrics on the double covers and the quotient symmetric-square metric.
+
+For the 30 ordinary nontrivial-normalization roots, a Hodge frame has one bounded and one residue direction: squared weights `(1,L)`. The Wirtinger block and the 32 generic labels approaching ramified roots have two bounded directions. Derive these facts from residues, cover normalization, and the standard plumbing representation, using the existing integral lemmas.
+
+Consequently the 189 source columns have squared weights:
+
+```
+weight 0: 129 columns
+weight 1:  30 columns
+weight 2:  30 columns.
+```
+
+Let `S` normalize source column weight `w` by `L^(-w/2)`, and set `T = diag(1,1,1,1,1,L)`. Prove rather than assume:
+
+```
+S* G S -> G_infinity > 0,
+T A S -> B_infinity,
+B_infinity has the selected invertible six-column minor.
+```
+
+Why the entire multiplication matrix converges: multiplication is holomorphic in stable cover frames. Bounded products have vanishing double-pole coefficient at `z=0`, so their last coefficients are `O(z)` and remain negligible after multiplication by powers of `L`. Mixed ordinary products are normalized by `L^-1/2`; residue squares by `L^-1`. The latter supply the final row after multiplication by `T`.
+
+Use the frozen weighted-profile theorem to conclude, for `C = A G^-1 A*` and the quotient determinant norm `q = det(C)^(-1/2)`,
+
+```
+L^2 det(C) -> c_infinity > 0,
+q/L -> c_infinity^(-1/2),
+log q = log L + O(1).
+```
+
+The standard admissible-cover/base-change/plumbing theorems are accepted geometric foundations. The final matrix limits, nonzero selected minor, quotient bound, and kernel bound are not accepted inputs. Uniform constants are local or uniform on a fixed compact subset of smooth pointed genus-two normalizations, including conjugate pairs but excluding the diagonal and further degeneration.
+
+## Kernel estimate
+
+For `K = ker(mu)`, rank is 183. Use the induced source metric and the quotient target metric, not intrinsic Quillen metrics. Construct or invoke the canonical exact-sequence determinant isometry in this concrete local setting.
+
+The source unsquared determinant exponent is `30*(3/2) = 45`; the quotient exponent is 1. Therefore, in compatible nonvanishing split stable-cover determinant frames,
+
+```
+log ||sigma_K|| = 44 log L + O(1).
+```
+
+For every `eps > 0`, infer the local lower bound
+
+```
+-log ||sigma_K|| >= -eps*L - C_eps.
+```
+
+Retain the known `t^24` transition when passing to invariant/descent source frames. Its determinant factor occurs in source and kernel and cancels from the quotient. It is not an additional positive saving.
+
+## Acceptance boundary
+
+A successful iteration supplies the global-root evaluation proof and the actual section/matrix producer; re-proving the existing block determinant or scalar exponent is not sufficient. Report remaining geometric foundations separately from new deductions.
+
+Do not infer a global bound on the corrected Petri cost from this local result. Still outstanding are the comparison with the actual corrected Petri/Quillen line, global finite indices, characteristic two, deeper strata, and the global arithmetic estimate with the allowed number-field error. In particular, never identify archimedean `L` with finite nodal mass.
+
+## Sources
+
+Farkas–Ludwig, *The Kodaira dimension of the moduli space of Prym varieties*, Example 1.4 and the admissible-cover dictionary, arXiv:0804.4616.  
+De Jong, *Faltings delta-invariant and semistable degeneration*, Proposition 11.2 and the Hodge/period convention, arXiv:1511.06567.  
+All repository references above are pinned to the specified commit.
