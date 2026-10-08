@@ -14,7 +14,12 @@ run_cmd do
     `RequestProject.Parshin.MovingQuartic.TriangularCertificate,
     `RequestProject.Parshin.MovingQuartic.PrimeSpecialization,
     `RequestProject.Parshin.MovingQuartic.QuarticOverlap,
-    `RequestProject.Parshin.MovingQuartic.CentralSingular
+    `RequestProject.Parshin.MovingQuartic.CentralSingular,
+    `RequestProject.Parshin.MovingQuartic.CentralProjective,
+    `RequestProject.Parshin.MovingQuartic.PrimitiveBoundary,
+    `RequestProject.Parshin.MovingQuartic.SimpleRootLift,
+    `RequestProject.Parshin.MovingQuartic.FivePrimeCRT,
+    `RequestProject.Parshin.MovingQuartic.FiveNodeChart
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts : Array Nat := Array.replicate selectedModules.size 0

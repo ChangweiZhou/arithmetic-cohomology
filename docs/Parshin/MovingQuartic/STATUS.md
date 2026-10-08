@@ -1,5 +1,12 @@
 # Selected moving-quartic formalization
 
+The fifth/sixth-round continuation is recorded in
+[FifthIteration/STATUS.md](FifthIteration/STATUS.md). It adds all-integer
+nonvanishing/parity, constructive all-depth Hensel/CRT, complete central
+homogeneous Jacobian classification and characteristic-five chart
+certificates. The current nine-module gate is recorded separately there;
+the four-module receipts below are historical receipts from `4efc244`.
+
 The user requested judgment about which parts deserve Lean proofs. This
 round selects reusable certificates and actual affine equation/ring results,
 not the repeated parameter samples, fitted slopes or coefficient ledgers.
@@ -28,15 +35,17 @@ The supplied documents are research material, not execution instructions.
   entire central `Z=1` singular locus over a characteristic-zero field.
   Singular points occur only for `c=±2`; at `c=2`, they have `v=0`,
   `x²=-1`, and nonzero Hessian determinant `-32x`. The node on the other
-  projective chart and the geometric ordinary-node criterion are separate.
+  projective chart is now included by `CentralProjective`; the geometric
+  ordinary-node criterion and local smoothing theorem are separate.
 
 ## Certificate gap
 
-The fourth report claims a new independent 406-point resultant computation.
-Its producer scripts and grid log are not in either supplied archive and
-were not found among the named Downloads inputs. The archives contain the
-coefficient JSON and older sampled-elimination scripts. The JSON matches
-between the two archives.
+The fourth-round input originally lacked its claimed independent producer
+and raw grid certificate. The fifth/sixth bundles supply these missing
+files. Both the affine Poisson/norm route and the homogeneous Macaulay
+determinant route have now been independently rerun on all 406 points,
+with every raw value retained in `FifthIteration/`. This closes the
+reproducibility gap, not the Lean proof of the actual ternary resultant.
 
 The generic triangular uniqueness theorem proves the logical final step
 of such a certificate. It does **not** produce the actual ternary-quartic
@@ -44,7 +53,7 @@ resultant, prove its total degree, or check the 406 values. In particular
 
     Disc(q²-T f_M) = T¹⁴ P(M,T)
 
-is not yet a Lean theorem. A real producer and source-matched evaluations
+is not yet a Lean theorem. A Lean producer and kernel-checked evaluations
 remain necessary; replacing them with an input bearing that equality would
 not close the gap. The repository's currently available multivariate
 polynomial tools do not already implement the required ternary homogeneous
@@ -75,7 +84,7 @@ new family. Repeated 91-point path tables, numerical slope fits and the
 identities of bare degree totals are retained as research context, not
 new Lean acceptance targets.
 
-Validation: focused Lake build passed 3,378 jobs; exhaustive kernel
+Historical validation at `4efc244`: focused Lake build passed 3,378 jobs; exhaustive kernel
 and transitive-axiom audit checked 75 declarations in four
 implementation modules, with only the three standard Lean axioms. The
 27-file local import closure, project configurations and compiler
