@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreFrameDbarCovariance
+
+#check @ArithCoh.Archimedean.complexLineTransition_hasDerivAt
+#print axioms ArithCoh.Archimedean.complexLineTransition_hasDerivAt
+#check @ArithCoh.Archimedean.complexLineTransition_localDbar_mul
+#print axioms ArithCoh.Archimedean.complexLineTransition_localDbar_mul
+#check @ArithCoh.Archimedean.complexFibreChosenChart_commonPrincipal_hasDerivAt
+#print axioms ArithCoh.Archimedean.complexFibreChosenChart_commonPrincipal_hasDerivAt
+#check @ArithCoh.Archimedean.complexLineTransition_localDbar_covariance
+#print axioms ArithCoh.Archimedean.complexLineTransition_localDbar_covariance
+#check @ArithCoh.Archimedean.complexLineTransition_localDbarForm_covariance
+#print axioms ArithCoh.Archimedean.complexLineTransition_localDbarForm_covariance

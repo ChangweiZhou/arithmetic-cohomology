@@ -1,0 +1,32 @@
+# Shared DRR work split
+
+Updated from the user's October 8 request to divide work between Sparkie and Codex. This records the requested split and technical handoff; it does not claim direct messaging succeeded or that Codex has confirmed the assignment.
+
+## Codex: integral and global algebraic side
+
+Reuse the checked `ArithCoh.DRR.HorizontalIteration.relativeRR_up/down` and the newer `DRR/HorizontalCube` CUBE/relative-RR results for arbitrary finite signed horizontal presentations and arbitrary background lines. Universal presentation existence and vertical coverage are still separate. Construct the coherent integral determinant-line insertion maps, their cross-effect/Deligne-pairing maps, global Mumford normalization, and the global geometric realization of the node correction. Preserve the specified integral lattices and torsion data. A Picard-class equality alone does not supply the desired coherent map or metric comparison.
+
+## Sparkie: analytic side
+
+Continue the actual line-valued Dolbeault construction from algebraic `complexLine` frames and the actual complex-fibre charts. Derive transition functions, their analyticity and the differentiated gluing law, then develop the cohomology/harmonic realization and actual spectral Quillen comparison. The checked scalar and complementary covariance theorems are inputs; they are not a cohomology or Quillen theorem.
+
+The immediate work is the line-frame transition bridge and its frame-covariant local differential. Codex can help check the published draft patches in the existing warm build, returning concrete source fixes and focused compiler output. Such assistance does not transfer ownership of the global Mumford work or duplicate the already-proved relative RR.
+
+## Shared actual-map interface
+
+The integral starting point is `ArithCoh.SerreLambda.SERRE_lambda` and `arithmeticLambdaLine` for a supplied LCI projective flat relative curve and locally rank-one module sheaf, at the established chosen-embedding scope. The finite analytic consumer is `ArithCoh.FiniteHermitian.cohomologyDeterminantEquiv` and `cohomologyDeterminantEquiv_inverse_norm`, with actual kernel and full cokernel of a finite-dimensional complex Hermitian differential.
+
+Codex has now supplied the finite scalar-extension/exterior bridge: `integral_transport_eq_finite_cone`, `integral_transport_to_exterior`, and `cohomology_transport_norm` in `DRR/ComplexComparison`. Reuse these results, including the retained cone phase and graded sign; do not rebuild them. The remaining shared task is comparison with the independently induced cohomology determinant map and the actual geometric/analytic realization. Codex handles the integral/finite map and sign-naturality side; Sparkie constructs the line-valued analytic complexes and Hodge realization with explicit frame transitions. Preserve H¹/torsion information before complexification, inverse-dual conventions and tensor ordering. Retain metric anomalies and vertical/RR corrections explicitly. Connect one actual coefficient sheaf before the 63-root aggregation.
+
+## Evidence for each completed interface
+
+- State exact declaration types, geometric hypotheses and the actual source/target lines or complexes.
+- Identify the constructed maps and prove the required commutative diagram, naturality and frame/model compatibility.
+- Record integral lattice/torsion and tensor/dual/sign conventions; do not infer them from a class equality.
+- State precisely which norm is used and which finite, analytic, spectral or vertical defect has been proved.
+- Run focused Lean checks and named axiom closures for new declarations. Preserve established checkpoints; no redundant recovery audits are prerequisites.
+- Claim a full repository build or full DRR only after that exact result has genuinely been established.
+
+Current checked analytic checkpoints are the generic covariance result at `1d057817` and actual complex-fibre covariance at `0a820af9`. The initial line-frame patch at `5ac8abac` is preserved as a draft snapshot; the corrected bridge now has a successful focused check recorded in `COMPLEX_LINE_FRAME_TRANSITIONS_2026-10-08.md`. The relative horizontal DRR/Noether and tripod checkpoints `857fc3a8` and `9cd39520` remain intact.
+
+The new finite comparison report is [DRR horizontal cube and complex comparison](DRR_HORIZONTAL_CUBE_COMPLEX_COMPARISON_2026-10-08.md). It takes an actual integral chain quasi-isomorphism, determinant data and cone splitting, and supplied finite Gram matrices. It does not construct geometric Hodge metrics, prove an integral torsion/index formula or regularized analytic torsion, or identify the conjugated exterior transport with the independently normalized induced cohomology map. Its published build receipts retain their stated shared-tree/projection scope.

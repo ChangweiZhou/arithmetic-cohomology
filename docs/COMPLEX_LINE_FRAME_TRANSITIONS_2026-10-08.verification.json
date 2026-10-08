@@ -1,0 +1,267 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/RelativeCanonical/LineTransitionIdentities.lean": {
+      "bytes": 1380,
+      "sha256": "b8e0ef692866d11da23828630af16177b0975fa42300e8d16377c5ba0e470876"
+    },
+    "RequestProject/Archimedean/ChartLineTransitions.lean": {
+      "bytes": 8010,
+      "sha256": "86c2ace8af69fa6067779ef941f52a3e772f4e4f0c924843e4a41c042c5f5223"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineTransitions.lean": {
+      "bytes": 11506,
+      "sha256": "bb67ce34497c3b0db9cc38a2f2f5aa2d428c5fd54ad33d098b987c024cdeffef"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineTransitionsAudit.lean": {
+      "bytes": 3210,
+      "sha256": "78d9094d97b2ab4355040e611f9a10285e09e61cdf07db8b9aca92994eb2685d"
+    },
+    "RequestProject/Archimedean/ChartFrameDbarCovariance.lean": {
+      "bytes": 2619,
+      "sha256": "d4fc428f63c89f207ef66cfb83b3a791994d87c2a2bf09a508f73769240ee4b7"
+    },
+    "RequestProject/Archimedean/ChartFrameDbarCovarianceAudit.lean": {
+      "bytes": 556,
+      "sha256": "471e65442cbe719b65bb54ba5880537facf2a7d431edf01687473c8868d9e0f3"
+    },
+    "RequestProject/Archimedean/ComplexFibreFrameDbarCovariance.lean": {
+      "bytes": 9885,
+      "sha256": "af99df3f7663b2869a6570bfdbdf44cd9656560bbf9475a328fb2c711cd6f34a"
+    },
+    "RequestProject/Archimedean/ComplexFibreFrameDbarCovarianceAudit.lean": {
+      "bytes": 807,
+      "sha256": "35201455ac206988faef00507cc197bc3193a35898361ca0cf69d5c5c63d1e03"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.RelativeCanonical.LineTransitionIdentities",
+      "command": "lean -j1 -M6500 -o RequestProject/RelativeCanonical/LineTransitionIdentities.olean RequestProject/RelativeCanonical/LineTransitionIdentities.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.129034432997287,
+      "log_group": "line-transition-build-20261008T1547"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLineTransitions",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartLineTransitions.olean RequestProject/Archimedean/ChartLineTransitions.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.576556690997677,
+      "log_group": "line-transition-build-20261008T1557"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineTransitions",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineTransitions.olean RequestProject/Archimedean/ComplexFibreLineTransitions.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.280539986000804,
+      "log_group": "line-transition-build-20261008T1557"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineTransitionsAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineTransitionsAudit.olean RequestProject/Archimedean/ComplexFibreLineTransitionsAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 23.844997588996193,
+      "log_group": "line-transition-audit-20261008T1600"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartFrameDbarCovariance",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartFrameDbarCovariance.olean RequestProject/Archimedean/ChartFrameDbarCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.120214162998309,
+      "log_group": "frame-dbar-check1"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartFrameDbarCovarianceAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartFrameDbarCovarianceAudit.olean RequestProject/Archimedean/ChartFrameDbarCovarianceAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.4743262400006643,
+      "log_group": "frame-dbar-check1"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFrameDbarCovariance",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreFrameDbarCovariance.olean RequestProject/Archimedean/ComplexFibreFrameDbarCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.480382230998657,
+      "log_group": "actual-frame-dbar-build-20261008T1606"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFrameDbarCovarianceAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreFrameDbarCovarianceAudit.olean RequestProject/Archimedean/ComplexFibreFrameDbarCovarianceAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 15.311241755996889,
+      "log_group": "actual-frame-dbar-build-20261008T1606"
+    }
+  ],
+  "geometric_audit_session": 54744,
+  "geometric_audit_exit_code": 0,
+  "generic_dbar_session": 77889,
+  "generic_dbar_terminal_chunk": "d79b1d",
+  "generic_dbar_exit_code": 0,
+  "named_axiom_closures": {
+    "ArithCoh.RelativeCanonical.lineTransition_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.RelativeCanonical.lineTransition_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.RelativeCanonical.lineTransition_mul_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.exists_commonPrincipal_le_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLine_exists_scalarFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbar_eq_of_eventuallyEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbar_mul_comp_of_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbar_frame_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_frame_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_localDbar_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChosenChart_commonPrincipal_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_localDbar_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineTransition_localDbarForm_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "geometric_named_queries": 20,
+  "generic_dbar_named_queries": 4,
+  "additional_missing_dependency_outputs_built": 28,
+  "full_repository_build_executed": false,
+  "draft_corrections": [
+    "Normalize the chart transition source witness before inverse rewriting.",
+    "Use a plain-import audit file because Lean4.28 rejects #print axioms under a module header."
+  ],
+  "failed_attempts_preserved": [
+    "First chart transport rewrite failed before a source normalization fix.",
+    "Initial geometric audit printed types but rejected #print axioms under a module header. Neither attempt was treated as a successful audit."
+  ],
+  "scope": "Actual local complexLine frame transitions; generic and actual geometric frame/coordinate dbar covariance. Global descent-space differential, cohomology/harmonic and Quillen comparisons remain open.",
+  "actual_frame_session": 90821,
+  "actual_frame_exit_code": 0,
+  "actual_frame_named_queries": 5,
+  "publication_parent": "52df45f7004f50f3be1dc897e2b0605b3bb0f789"
+}

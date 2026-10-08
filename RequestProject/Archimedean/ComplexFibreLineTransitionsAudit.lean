@@ -1,0 +1,45 @@
+import RequestProject.Archimedean.ComplexFibreLineTransitions
+
+/-! Named declaration and dependency audit for actual holomorphic line transitions. -/
+
+#check @ArithCoh.RelativeCanonical.lineTransition_self
+#check @ArithCoh.RelativeCanonical.lineTransition_comp
+#check @ArithCoh.RelativeCanonical.lineTransition_mul_reverse
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero
+#check @ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport
+#check @ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp
+#check @ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict
+#check @ArithCoh.Archimedean.exists_commonPrincipal_le_open
+#check @ArithCoh.Archimedean.complexLine_exists_scalarFrame
+#check @ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal
+#check @ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal
+
+#print axioms ArithCoh.RelativeCanonical.lineTransition_self
+#print axioms ArithCoh.RelativeCanonical.lineTransition_comp
+#print axioms ArithCoh.RelativeCanonical.lineTransition_mul_reverse
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict
+#print axioms ArithCoh.Archimedean.exists_commonPrincipal_le_open
+#print axioms ArithCoh.Archimedean.complexLine_exists_scalarFrame
+#print axioms ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal
+#print axioms ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal

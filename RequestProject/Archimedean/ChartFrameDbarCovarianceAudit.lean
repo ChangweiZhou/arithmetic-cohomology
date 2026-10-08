@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ChartFrameDbarCovariance
+
+#check @ArithCoh.Archimedean.localDbar_eq_of_eventuallyEq
+#print axioms ArithCoh.Archimedean.localDbar_eq_of_eventuallyEq
+#check @ArithCoh.Archimedean.localDbar_mul_comp_of_hasDerivAt
+#print axioms ArithCoh.Archimedean.localDbar_mul_comp_of_hasDerivAt
+#check @ArithCoh.Archimedean.localDbar_frame_covariance
+#print axioms ArithCoh.Archimedean.localDbar_frame_covariance
+#check @ArithCoh.Archimedean.localDbarForm_frame_covariance
+#print axioms ArithCoh.Archimedean.localDbarForm_frame_covariance

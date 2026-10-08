@@ -1,6 +1,6 @@
 # Draft: actual complex-line holomorphic frame transitions
 
-**Source draft only. None of these four files has been compiled or axiom-audited.** This is the next producer for the shared single-coefficient-sheaf DRR task, supplied as a patch for collaboration in Codex's existing project build. It is excluded from the checked RequestProject source tree.
+**Historical draft snapshot.** Corrected versions of these four files now compile and have a successful 20-query axiom audit. See [the checked line-frame bridge](COMPLEX_LINE_FRAME_TRANSITIONS_2026-10-08.md). The adjacent patch preserves the initial handoff bytes; it should not be applied over the checked files now present in RequestProject. The proposal and hashes below describe that original draft.
 
 The draft starts with genuine `ModuleTrivialOn` frames of a module sheaf. It derives actual `lineTransition` self/composition/reverse-product identities, then evaluates their regular sections using the actual structure-sheaf evaluation at complex points. The intended consequences are inverse coefficients, nonvanishing, restriction compatibility, and cocycles.
 

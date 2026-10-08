@@ -1,0 +1,435 @@
+@ArithCoh.RelativeCanonical.lineTransition_self : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules} {U : X.Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (W : X.Opens) (hU : W ≤ U),
+  ArithCoh.RelativeCanonical.lineTransition A A W hU hU = 1
+@ArithCoh.RelativeCanonical.lineTransition_comp : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules} {U V T : X.Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V)
+  (D : ArithCoh.Curves.ModuleTrivialOn F T) (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T),
+  ArithCoh.RelativeCanonical.lineTransition A B W hU hV * ArithCoh.RelativeCanonical.lineTransition B D W hV hT =
+    ArithCoh.RelativeCanonical.lineTransition A D W hU hT
+@ArithCoh.RelativeCanonical.lineTransition_mul_reverse : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V : X.Opens} (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens)
+  (hU : W ≤ U) (hV : W ≤ V),
+  ArithCoh.RelativeCanonical.lineTransition A B W hU hV * ArithCoh.RelativeCanonical.lineTransition B A W hV hU = 1
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition : {X : AlgebraicGeometry.Scheme} →
+  {F : X.Modules} →
+    {U V : X.Opens} →
+      (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+        ArithCoh.Curves.ModuleTrivialOn F U →
+          ArithCoh.Curves.ModuleTrivialOn F V →
+            (W : X.Opens) → W ≤ U → W ≤ V → ArithCoh.Archimedean.AffineSchemePoint f W → ℂ
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (q : ArithCoh.Archimedean.AffineSchemePoint f W) (s : ↑(F.presheaf.obj (Opposite.op W))),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q ((A.e W hU) s) =
+    ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W hU hV q *
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f q ((B.e W hV) s)
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V T : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V)
+  (D : ArithCoh.Curves.ModuleTrivialOn F T) (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T)
+  (q : ArithCoh.Archimedean.AffineSchemePoint f W),
+  ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W hU hV q *
+      ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f B D W hV hT q =
+    ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A D W hU hT q
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (q : ArithCoh.Archimedean.AffineSchemePoint f W),
+  ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W hU hV q *
+      ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f B A W hV hU q =
+    1
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (q : ArithCoh.Archimedean.AffineSchemePoint f W),
+  ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W hU hV q ≠ 0
+@ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W W' : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (i : W' ≤ W) (q : ArithCoh.Archimedean.AffineSchemePoint f W'),
+  ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W hU hV
+      (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE f i q) =
+    ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition f A B W' ⋯ ⋯ q
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart : {X : AlgebraicGeometry.Scheme} →
+  {F : X.Modules} →
+    {U V : X.Opens} →
+      (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+        ArithCoh.Curves.ModuleTrivialOn F U →
+          ArithCoh.Curves.ModuleTrivialOn F V →
+            (W : X.Opens) → W ≤ U → W ≤ V → OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ → ℂ → ℂ
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ) (z : ℂ)
+  (s : ↑(F.presheaf.obj (Opposite.op W))),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) ((A.e W hU) s) =
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e z *
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) ((B.e W hV) s)
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ) (z : ℂ),
+  ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e z ≠ 0
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (e₀ e₁ : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ) {z : ℂ},
+  z ∈ (e₀.symm.trans e₁).source →
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e₁ (↑(e₀.symm.trans e₁) z) =
+      ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e₀ z
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (W : X.Opens) (hU : W ≤ U)
+  (hV : W ≤ V) (e₀ e₁ : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ) {z : ℂ},
+  z ∈ (e₀.symm.trans e₁).source →
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e₀ z *
+        ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f B A W hV hU e₁ (↑(e₀.symm.trans e₁) z) =
+      1
+@ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp : ∀ {X : AlgebraicGeometry.Scheme} {F : X.Modules}
+  {U V T : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V)
+  (D : ArithCoh.Curves.ModuleTrivialOn F T) (W : X.Opens) (hU : W ≤ U) (hV : W ≤ V) (hT : W ≤ T)
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f W) ℂ) (z : ℂ),
+  ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV e z *
+      ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f B D W hV hT e z =
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A D W hU hT e z
+@ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict : ∀ {X : AlgebraicGeometry.Scheme}
+  {F : X.Modules} {U V W : X.Opens} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (A : ArithCoh.Curves.ModuleTrivialOn F U) (B : ArithCoh.Curves.ModuleTrivialOn F V) (hU : W ≤ U) (hV : W ≤ V)
+  {P : X.Opens} (hP : AlgebraicGeometry.IsAffineOpen P) (a : ↑(X.presheaf.obj (Opposite.op P))) (i : W ≤ P)
+  (hW : W = X.basicOpen a) (q : ArithCoh.Archimedean.AffineSchemePoint f W)
+  (e : OpenPartialHomeomorph (ArithCoh.Archimedean.AffineSchemePoint f P) ℂ),
+  (∀ (s : ↑(X.presheaf.obj (Opposite.op P))),
+      AnalyticOnNhd ℂ (fun z => ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation f (↑e.symm z) s) e.target) →
+    have hi := ⋯;
+    have d := ArithCoh.Archimedean.AffineSchemePoint.restrictChart f i hi q e;
+    AnalyticOnNhd ℂ (ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart f A B W hU hV d) d.target
+@ArithCoh.Archimedean.exists_commonPrincipal_le_open : ∀ {X : AlgebraicGeometry.Scheme} {U V P : X.Opens},
+  AlgebraicGeometry.IsAffineOpen U →
+    AlgebraicGeometry.IsAffineOpen V →
+      ∀ x ∈ U, x ∈ V → x ∈ P → ∃ a b, X.basicOpen a = X.basicOpen b ∧ X.basicOpen a ≤ P ∧ x ∈ X.basicOpen a
+@ArithCoh.Archimedean.complexLine_exists_scalarFrame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ U, ↑p default ∈ U ∧ Nonempty (ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+@ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (p₀ p₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U V W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V) (hU : W ≤ U) (hV : W ≤ V)
+  (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)
+  (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)))
+  (b :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)))
+  (hW₀ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (hW₁ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W),
+  let D₀ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀;
+  let D₁ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁;
+  have hi₀ := ⋯;
+  have hi₁ := ⋯;
+  have d₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r D₀.chart;
+  have d₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r D₁.chart;
+  have g₀₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV
+      d₀;
+  have g₁₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) B A W hV hU
+      d₁;
+  AnalyticOnNhd ℂ g₀₁ d₀.target ∧
+    AnalyticOnNhd ℂ g₁₀ d₁.target ∧
+      (∀ z ∈ d₀.target, g₀₁ z ≠ 0) ∧
+        (∀ z ∈ d₁.target, g₁₀ z ≠ 0) ∧ ∀ z ∈ (d₀.symm.trans d₁).source, g₀₁ z * g₁₀ (↑(d₀.symm.trans d₁) z) = 1
+@ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (p₀ p₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (q₀ :
+    ArithCoh.Archimedean.ComplexFibreAffinePoint C σ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)
+  (q₁ :
+    ArithCoh.Archimedean.ComplexFibreAffinePoint C σ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen),
+  CategoryTheory.CategoryStruct.comp (↑q₀) (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι =
+      CategoryTheory.CategoryStruct.comp (↑q₁)
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen.ι →
+    q₀ ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).chart.source →
+      q₁ ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).chart.source →
+        (CategoryTheory.CategoryStruct.comp (↑q₀)
+                (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι)
+              default ∈
+            U →
+          (CategoryTheory.CategoryStruct.comp (↑q₀)
+                  (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen.ι)
+                default ∈
+              V →
+            let D₀ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀;
+            let D₁ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁;
+            ∃ W,
+              ∃ (i₀ : W ≤ D₀.affineOpen) (i₁ : W ≤ D₁.affineOpen) (hU : W ≤ U) (hV : W ≤ V),
+                ∃ a b,
+                  ∃ (hW₀ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a) (hW₁ :
+                    W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b),
+                    ∃ r,
+                      ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₀ r =
+                          q₀ ∧
+                        ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₁ r =
+                            q₁ ∧
+                          have hi₀ := ⋯;
+                          have hi₁ := ⋯;
+                          have d₀ :=
+                            ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+                              (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r D₀.chart;
+                          have d₁ :=
+                            ArithCoh.Archimedean.AffineSchemePoint.restrictChart
+                              (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r D₁.chart;
+                          have g₀₁ :=
+                            ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
+                              (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV d₀;
+                          have g₁₀ :=
+                            ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart
+                              (ArithCoh.Archimedean.complexFibreMap C σ) B A W hV hU d₁;
+                          r ∈ d₀.source ∧
+                            r ∈ d₁.source ∧
+                              ↑d₀ r ∈ (d₀.symm.trans d₁).source ∧
+                                IsOpen (d₀.symm.trans d₁).source ∧
+                                  AnalyticOnNhd ℂ g₀₁ d₀.target ∧
+                                    AnalyticOnNhd ℂ g₁₀ d₁.target ∧
+                                      (∀ z ∈ d₀.target, g₀₁ z ≠ 0) ∧
+                                        (∀ z ∈ d₁.target, g₁₀ z ≠ 0) ∧ ∀ z ∈ ⋯.source, g₀₁ z * g₁₀ ⋯ = 1
+'ArithCoh.RelativeCanonical.lineTransition_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.RelativeCanonical.lineTransition_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.RelativeCanonical.lineTransition_mul_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mul_reverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition_mapOfLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_mul_reverse_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.AffineSchemePoint.analyticOnNhd_lineTransitionInChart_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.exists_commonPrincipal_le_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLine_exists_scalarFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransition_analyticOnNhd_commonPrincipal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexLineTransition_exists_commonPrincipal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+@ArithCoh.Archimedean.localDbar_eq_of_eventuallyEq : ∀ {f g : ℂ → ℂ} {z : ℂ},
+  f =ᶠ[nhds z] g → ArithCoh.Archimedean.localDbar f z = ArithCoh.Archimedean.localDbar g z
+'ArithCoh.Archimedean.localDbar_eq_of_eventuallyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_mul_comp_of_hasDerivAt : ∀ {g t T : ℂ → ℂ} {z a b : ℂ},
+  DifferentiableAt ℝ t (T z) →
+    HasDerivAt T a z →
+      HasDerivAt g b z →
+        ArithCoh.Archimedean.localDbar (fun w => g w * t (T w)) z =
+          g z * ArithCoh.Archimedean.localDbar t (T z) * star a
+'ArithCoh.Archimedean.localDbar_mul_comp_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbar_frame_covariance : ∀ {f g t T : ℂ → ℂ} {z a b : ℂ},
+  (f =ᶠ[nhds z] fun w => g w * t (T w)) →
+    DifferentiableAt ℝ t (T z) →
+      HasDerivAt T a z →
+        HasDerivAt g b z → ArithCoh.Archimedean.localDbar f z = g z * ArithCoh.Archimedean.localDbar t (T z) * star a
+'ArithCoh.Archimedean.localDbar_frame_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.localDbarForm_frame_covariance : ∀ {f g t T : ℂ → ℂ} {z a b : ℂ},
+  (f =ᶠ[nhds z] fun w => g w * t (T w)) →
+    DifferentiableAt ℝ t (T z) →
+      HasDerivAt T a z →
+        HasDerivAt g b z →
+          ArithCoh.Archimedean.localDbarForm f z =
+            g z • (ArithCoh.Archimedean.localDbarForm t (T z)).comp (fderiv ℝ T z)
+'ArithCoh.Archimedean.localDbarForm_frame_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@ArithCoh.Archimedean.complexLineTransition_hasDerivAt : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U V W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V) (hU : W ≤ U) (hV : W ≤ V)
+  (i : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen)))
+  (hW : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W) (z : ℂ),
+  let D := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p;
+  have hi := ⋯;
+  have d :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i hi r D.chart;
+  have g :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV
+      d;
+  z ∈ d.target → HasDerivAt g (deriv g z) z
+'ArithCoh.Archimedean.complexLineTransition_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexLineTransition_localDbar_mul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U V W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V) (hU : W ≤ U) (hV : W ≤ V)
+  (i : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen)))
+  (hW : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W) (v : ℂ → ℂ) (z : ℂ),
+  let D := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p;
+  have hi := ⋯;
+  have d :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i hi r D.chart;
+  have g :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV
+      d;
+  z ∈ d.target →
+    DifferentiableAt ℝ v z →
+      ArithCoh.Archimedean.localDbar (fun w => g w * v w) z = g z * ArithCoh.Archimedean.localDbar v z
+'ArithCoh.Archimedean.complexLineTransition_localDbar_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreChosenChart_commonPrincipal_hasDerivAt : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p₀ p₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ) {W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)
+  (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)))
+  (b :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)))
+  (hW₀ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (hW₁ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W) (z : ℂ),
+  let D₀ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀;
+  let D₁ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁;
+  have hi₀ := ⋯;
+  have hi₁ := ⋯;
+  have d₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r D₀.chart;
+  have d₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r D₁.chart;
+  have T := d₀.symm.trans d₁;
+  z ∈ T.source → HasDerivAt (↑T) (deriv (↑T) z) z
+'ArithCoh.Archimedean.complexFibreChosenChart_commonPrincipal_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexLineTransition_localDbar_covariance : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p₀ p₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ) {W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)
+  (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)))
+  (b :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)))
+  (hW₀ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (hW₁ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W) (L : C.X.Modules)
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V) (hU : W ≤ U) (hV : W ≤ V)
+  (f v : ℂ → ℂ) (z : ℂ),
+  let D₀ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀;
+  let D₁ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁;
+  have hi₀ := ⋯;
+  have hi₁ := ⋯;
+  have d₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r D₀.chart;
+  have d₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r D₁.chart;
+  have T := d₀.symm.trans d₁;
+  have g :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV
+      d₀;
+  z ∈ T.source →
+    DifferentiableAt ℝ v (↑T z) →
+      Set.EqOn f (fun w => g w * v (↑T w)) T.source →
+        ArithCoh.Archimedean.localDbar f z = g z * ArithCoh.Archimedean.localDbar v (↑T z) * star (deriv (↑T) z)
+'ArithCoh.Archimedean.complexLineTransition_localDbar_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexLineTransition_localDbarForm_covariance : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p₀ p₁ : ArithCoh.Archimedean.ComplexRationalPoint C σ) {W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)
+  (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)
+  (a :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀).affineOpen)))
+  (b :
+    ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+        (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁).affineOpen)))
+  (hW₀ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen a)
+  (hW₁ : W = (ArithCoh.Archimedean.complexFibre C σ).basicOpen b)
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W) (L : C.X.Modules)
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V) (hU : W ≤ U) (hV : W ≤ V)
+  (f v : ℂ → ℂ) (z : ℂ),
+  let D₀ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₀;
+  let D₁ := ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p₁;
+  have hi₀ := ⋯;
+  have hi₁ := ⋯;
+  have d₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r D₀.chart;
+  have d₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r D₁.chart;
+  have T := d₀.symm.trans d₁;
+  have g :=
+    ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU hV
+      d₀;
+  z ∈ T.source →
+    DifferentiableAt ℝ v (↑T z) →
+      Set.EqOn f (fun w => g w * v (↑T w)) T.source →
+        ArithCoh.Archimedean.localDbarForm f z =
+          g z • (ArithCoh.Archimedean.localDbarForm v (↑T z)).comp (fderiv ℝ (↑T) z)
+'ArithCoh.Archimedean.complexLineTransition_localDbarForm_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
