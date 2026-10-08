@@ -1,0 +1,19 @@
+import RequestProject.Archimedean.ComplexFibreComplementaryWirtingerCovariance
+import RequestProject.Archimedean.ComplexFibreFrameDbarCovariance
+import RequestProject.Archimedean.ComplexFibreAlgebraicLineSections
+import RequestProject.Archimedean.ComplexFibreLineDolbeaultCohomology
+import RequestProject.Archimedean.ComplexFibreLineLocalDolbeault
+import RequestProject.Archimedean.ComplexFibreOpenLineDbar
+import RequestProject.Archimedean.ComplexFibreLineDescentSheaves
+import RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault
+
+/-! Combined-import regression check for the checked line Dolbeault branches.
+The individual named axiom audits are recorded in their own modules. -/
+
+#check ArithCoh.Archimedean.complexFibreGlobalLineDbar
+#check ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel
+#check ArithCoh.Archimedean.complexFibreLineDolbeaultH1IsoCokernel
+#check ArithCoh.Archimedean.complexFibreLineDbarPresheafHom
+#check ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf
+#check ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf
+#check ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective

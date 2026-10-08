@@ -1,0 +1,83 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean": {
+      "bytes": 11635,
+      "sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7"
+    },
+    "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeaultAudit.lean": {
+      "bytes": 613,
+      "sha256": "c8c3fc1c9d1a722130a6960eaaf70b9d2ada527f3b4f719c0b66756b6c6b90df"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineIntegrationAudit.lean": {
+      "bytes": 1132,
+      "sha256": "07a071cca6b29a5ddb41e9feff066de66f3e5b3bac26e88cbfbf437ba2d455b0"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.olean RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 6.483326048008166,
+      "log_group": "topology-instance-rebuild4-20261008T1906"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeaultAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeaultAudit.olean RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeaultAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 23.183895519992802,
+      "log_group": "topology-instance-rebuild4-20261008T1906"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineIntegrationAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineIntegrationAudit.olean RequestProject/Archimedean/ComplexFibreLineIntegrationAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.975296568009071,
+      "log_group": "topology-instance-rebuild4-20261008T1906"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexFibreOpenLine01_reconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLine01_exists_smoothCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLine01_exists_frameLocalPotential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_session": 72192,
+  "full_repository_build_executed": false,
+  "scope": "Genuine local lifting of arbitrary-open smooth line one-forms; combined-import regression check. Local topology instance is explicitly named. No global surjectivity or acyclicity assertion."
+}

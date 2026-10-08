@@ -1,0 +1,72 @@
+RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault
+exit0; 6.483326048008166 seconds
+
+
+RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeaultAudit
+exit0; 23.183895519992802 seconds
+'ArithCoh.Archimedean.complexFibreOpenLine01_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLine01_exists_smoothCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLine01_exists_frameLocalPotential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+RequestProject.Archimedean.ComplexFibreLineIntegrationAudit
+exit0; 3.975296568009071 seconds
+ArithCoh.Archimedean.complexFibreGlobalLineDbar {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules) :
+  ↥(ArithCoh.Archimedean.complexFibreSmoothLineZeroSubmodule C σ hSmooth L) →ₗ[ℂ]
+    ↥(ArithCoh.Archimedean.complexFibreSmoothLineOneSubmodule C σ hSmooth L)
+ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) :
+  ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L →ₗ[ℂ]
+    ↥(ArithCoh.Archimedean.complexFibreGlobalLineDbar C σ hSmooth L).ker
+ArithCoh.Archimedean.complexFibreLineDolbeaultH1IsoCokernel {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules) :
+  HomologicalComplex.homology (ArithCoh.Archimedean.complexFibreLineDolbeaultComplex C σ hSmooth L) 1 ≅
+    ModuleCat.of ℂ (ArithCoh.Archimedean.ComplexFibreLineDolbeaultH1Quotient C σ hSmooth L)
+ArithCoh.Archimedean.complexFibreLineDbarPresheafHom {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules) :
+  ArithCoh.Archimedean.complexFibreSmoothLineZeroPresheaf C σ hSmooth L ⟶
+    ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf C σ hSmooth L
+ArithCoh.Archimedean.complexFibreSmoothLineZeroSheaf {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules) :
+  TopCat.Sheaf (ModuleCat ℂ)
+    { carrier := ArithCoh.Archimedean.ComplexRationalPoint C σ,
+      str := ArithCoh.Archimedean.lineDescentSheavesPointTopology C σ }
+ArithCoh.Archimedean.complexFibreSmoothLineOneSheaf {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules) :
+  TopCat.Sheaf (ModuleCat ℂ)
+    { carrier := ArithCoh.Archimedean.ComplexRationalPoint C σ,
+      str := ArithCoh.Archimedean.lineDescentSheavesPointTopology C σ }
+ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (Ω : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hp : p ∈ Ω)
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L Ω)) :
+  ∃ V,
+    ∃ (hVΩ : V ≤ Ω),
+      p ∈ V ∧
+        ∃ β,
+          (ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth L V) β =
+            (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth L hVΩ) α
+

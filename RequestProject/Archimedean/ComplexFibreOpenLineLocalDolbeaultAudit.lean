@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault
+
+#print axioms ArithCoh.Archimedean.complexFibreOpenLine01_reconstruct
+#print axioms ArithCoh.Archimedean.complexFibreOpenLine01_exists_smoothCoefficient
+#print axioms ArithCoh.Archimedean.complexFibreOpenLine01_exists_frameLocalPotential
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_apply
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_eq
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective

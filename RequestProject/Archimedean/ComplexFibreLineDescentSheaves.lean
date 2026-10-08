@@ -27,7 +27,7 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
 
-local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+local instance lineDescentSheavesPointTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
 /-- A common coefficient-family type for scalar and continuous-linear-map values. -/

@@ -5,24 +5,24 @@
   "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
   "owned_sources": {
     "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean": {
-      "bytes": 17155,
-      "sha256": "69f965f52c44fd6cd437d1b5b3106f5ea5d22ef804a702d1fd52ce899f61927c"
+      "bytes": 17184,
+      "sha256": "165ec7b2bcbcbf65d562798dd2a6bd2633c3b4f0cbf9b73e4f808e2b28c263de"
     },
     "RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.lean": {
       "bytes": 1447,
       "sha256": "f72334818bab15642379f9e78d84c67e01d4612a532ef34da88b917eb780d107"
     },
     "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean": {
-      "bytes": 17507,
-      "sha256": "f456c269673a5080430218340f1f4c60de38067c7fd929cd4bb774f74ff2215f"
+      "bytes": 17533,
+      "sha256": "b9fbab8252158a2b22175b1c2e739ad05752ab63fe540f365d19b1fafe51ab78"
     },
     "RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.lean": {
       "bytes": 1362,
       "sha256": "30fc1f44c149463bc51146faf4de3741e0f9d7d95e8cd73ca1fd00dc1c6b5f02"
     },
     "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean": {
-      "bytes": 14799,
-      "sha256": "f9682f694e1b5dbfd8b4c1f56aea00985dc60d98e63cbaa520ff4c2279b28991"
+      "bytes": 14831,
+      "sha256": "49f0432fd38b8757a4313f4a53594e9833f564a487b09b2355e6350c9f407190"
     },
     "RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.lean": {
       "bytes": 1309,
@@ -34,43 +34,43 @@
       "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescent",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDescent.olean RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
       "exit_code": 0,
-      "elapsed_seconds": 17.22284097400552,
-      "log_group": "open-line-descent-check-20261008T1834"
+      "elapsed_seconds": 16.262319353001658,
+      "log_group": "topology-instance-rebuild1-20261008T1852"
     },
     {
       "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescentAudit",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.olean RequestProject/Archimedean/ComplexFibreOpenLineDescentAudit.lean",
       "exit_code": 0,
-      "elapsed_seconds": 49.5194847160019,
-      "log_group": "open-line-descent-check-20261008T1834"
+      "elapsed_seconds": 51.830035779988975,
+      "log_group": "topology-instance-rebuild1-20261008T1852"
     },
     {
       "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbar",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDbar.olean RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
       "exit_code": 0,
-      "elapsed_seconds": 8.437395831992035,
-      "log_group": "open-line-dbar-check-20261008T1840"
+      "elapsed_seconds": 8.54097238999384,
+      "log_group": "topology-instance-rebuild2-20261008T1857"
     },
     {
       "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbarAudit",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.olean RequestProject/Archimedean/ComplexFibreOpenLineDbarAudit.lean",
       "exit_code": 0,
-      "elapsed_seconds": 42.7410504490108,
-      "log_group": "open-line-dbar-check-20261008T1840"
+      "elapsed_seconds": 44.05684516299516,
+      "log_group": "topology-instance-rebuild2-20261008T1857"
     },
     {
       "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheaves",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDescentSheaves.olean RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
       "exit_code": 0,
-      "elapsed_seconds": 7.385118407008122,
-      "log_group": "line-descent-sheaves-check-20261008T1843"
+      "elapsed_seconds": 8.193294277007226,
+      "log_group": "topology-instance-rebuild3-20261008T1901"
     },
     {
       "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheavesAudit",
       "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.olean RequestProject/Archimedean/ComplexFibreLineDescentSheavesAudit.lean",
       "exit_code": 0,
-      "elapsed_seconds": 45.89705151300586,
-      "log_group": "line-descent-sheaves-check-20261008T1843"
+      "elapsed_seconds": 48.367202533991076,
+      "log_group": "topology-instance-rebuild3-20261008T1901"
     }
   ],
   "named_axiom_closures": {
@@ -341,11 +341,17 @@
     ]
   },
   "sessions": {
-    "open_descent": 85668,
-    "open_dbar": 39467,
-    "actual_sheaf_gluing": 68808
+    "open_descent": 78446,
+    "open_dbar": 37179,
+    "actual_sheaf_gluing": 57011
   },
   "all_listed_exit_codes": 0,
   "full_repository_build_executed": false,
-  "scope": "Actual analytic-open smooth line degree0/1 restriction presheaves, representative-independent natural dbar and top compatibility, genuine gluing and TopCat.Sheaf packages on the same carriers. No assumed IsSheaf, sheafification substitution, acyclicity or cohomology comparison."
+  "scope": "Actual analytic-open smooth line degree0/1 restriction presheaves, representative-independent natural dbar and top compatibility, genuine gluing and TopCat.Sheaf packages on the same carriers. No assumed IsSheaf, sheafification substitution, acyclicity or cohomology comparison.",
+  "integration_repair": {
+    "change": "Explicit unique names for three previously published local topology instances; their values and all mathematical proof bodies are unchanged.",
+    "previous_individual_checkpoint": "2bc70a49911df16f7f95e76692a264a4624ca56f",
+    "reason": "Two independently checked branches generated the same exported instTopologicalSpaceComplexRationalPoint_1 name, preventing their combined import.",
+    "combined_import_check": "ComplexFibreLineIntegrationAudit; actual72192 exit0,3.975296568009071seconds"
+  }
 }
