@@ -10,6 +10,7 @@ end-to-end construction of the pencil as a stable arithmetic family.
 | Source argument | Lean implementation |
 | --- | --- |
 | Regular-pair incidence equation and Rees presentation | `ReesPencil` |
+| Actual surface base ideal, local maximal-ideal generators at all eight geometric basepoints, original-coordinate equivalence and instantiated Rees presentation | `BasepointSurface`, `BasepointLocal`, `BasepointCoordinates`, `BasepointCensus`, `BasepointProducer` |
 | Surface blow-up intersection consequences, including relative canonical square 10 | `Intersection` |
 | Sections of the actual coefficient sheaf multiply into its tensor square | `GeometricPiecesCore` |
 | Koszul/adjunction comparison yields Petri coordinates `s` and `1` | `GeometricPiecesCore` |
@@ -54,15 +55,22 @@ is deduced from an algebraic line identification.
 The general proper-stack cover, finite normalization, cohomology/base-change,
 adjunction and arithmetic Noether statements remain explicit standard
 foundations. Several additional obligations belong to this particular
-pencil: constructing the stable weighted-Proj family, proving the complete
-regularity assertion at its eight basepoints, instantiating the sheaf
-comparison and residue diagrams, and constructing the global Cartier pairs.
-The generic regular-pair Rees theorem proves its implication; it does not
-prove the basepoint regularity premise. The new defining-equation regularity
-theorem does discharge the complete-intersection algebra for every finite
-field parameter, including zero, but concerns the ambient equations
-`(q-s w, w^2-f)`. The surface pencil generators `(q,w)` at the eight
-basepoints are a different regularity assertion.
+pencil: constructing the stable weighted-Proj family and identifying its
+scheme charts, instantiating the sheaf comparison and residue diagrams,
+and constructing the global Cartier pairs.
+
+The M12 iteration now discharges the different assertion concerning the
+surface pencil generators `(q,w)`. `BasepointSurface` proves their regularity
+in the explicit hypersurface ring, and `BasepointLocal` proves that their
+images generate the actual localized maximal ideal at every octavic root.
+`BasepointCoordinates` constructs an equivalence with the original affine
+surface equation and proves that every projective basepoint has `Z != 0`.
+`BasepointProducer` connects these results to the repository equations and
+identifies their normalized solution set with exactly eight distinct roots.
+The existing Rees consumer is instantiated on this base ideal, with no
+regularity premise. This is stronger than the older ambient defining-equation
+regularity, but does not construct the global stable family or its direct
+images. [M12_STATUS.md](M12_STATUS.md) lists the precise remaining bridges.
 
 Likewise, a whole-characteristic-zero-fibre identification is stronger than
 an agreement of function fields, and is explicitly required. Proper valuative

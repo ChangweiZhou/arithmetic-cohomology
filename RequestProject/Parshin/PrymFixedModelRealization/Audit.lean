@@ -12,6 +12,13 @@ Proved deductions:
   second equation remains monic over the conic coefficient quotient, without
   assuming that quotient to be a domain. This is separate from regularity
   of the pencil generators q,w on the double-plane surface at its basepoints.
+* The actual Z=1 double-plane surface ring has a proved regular base
+  pair q,w, with its Rees presentation instantiated. At every characteristic
+  zero octavic root, its actual local ring has maximal ideal (q,w). An actual
+  coordinate-ring equivalence identifies the translated and original frozen
+  equations; every projective basepoint is in Z!=0, and the normalized
+  solution set of the repository equations has eight distinct points.
+  See BasepointAudit for the exhaustive dependency audit of this producer.
 * Actual coefficient-sheaf sections multiply into the actual tensor square;
   generic Koszul/adjunction comparisons give the Petri coordinates s and 1.
 * Residue naturality forces the actual local Hodge and bicanonical overlaps.
@@ -36,15 +43,17 @@ Proved deductions:
 
 Uninstantiated source-specific geometric obligations:
 * The frozen weighted equations must be constructed as an actual stable
-  family, with basepoint local regularity, adjunction and global base change.
+  family, with its scheme chart identifications, adjunction and global base change.
   `FiniteKoszulAdjunctionInput`, `InfinityKoszulAdjunctionInput` and
   `ResidueOverlapInput` expose the local comparison/naturality statements;
   they do not assert the final global E₁/E₂ splitting as fields.
   Adjunction is relative LCI adjunction on the vertex-avoiding ambient locus;
   a quasismooth weighted canonical formula alone does not cover nodal fibres.
   These are obligations for this pencil, not all consequences of a general
-  foundation theorem. In particular the regular-pair Rees theorem does not
-  itself prove regularity of q,w at this pencil's eight basepoints.
+  foundation theorem. BasepointLocal now proves the previously missing
+  local parameter condition from the surface equation and exact simple-root
+  certificate; it does not construct the weighted-Proj atlas or identify
+  that atlas with the global blow-up pencil.
   The section adapters use the actual curve-open ring Γ(X,W). Their use as
   relative direct-image bases over an affine parameter open also needs the
   connected-proper-family identification of this ring with the base ring,
@@ -135,3 +144,6 @@ hypotheses or turn the uninstantiated geometric inputs into constructed data.
 #print axioms ArithCoh.Parshin.PrymFixedModelRealization.RationalNumberFieldSectionLift.GlobalBoundaryTraitCompatibility.fullBoundaryMass_eq_boundaryMass
 #print axioms ArithCoh.Parshin.PrymFixedModelRealization.compact_rational_all_numberFields_noether_closure
 #print axioms ArithCoh.Parshin.PrymFixedModelRealization.compact_rational_varying_numberFields_ratio_limit
+
+#print axioms ArithCoh.Parshin.PrymFixedModelRealization.Basepoints.frozen_basepoint_parameters
+#print axioms ArithCoh.Parshin.PrymFixedModelRealization.Basepoints.normalizedBasepoints_card
