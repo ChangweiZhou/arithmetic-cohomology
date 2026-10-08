@@ -1,0 +1,70 @@
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Proximity 8
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Approximation 24
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Pencil 9
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Slopes 18
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Endpoints 23
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.RationalParameters 35
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.Closure 3
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.ActualProximity 19
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_MODULE RequestProject.Parshin.PrymRothSlope.ActualClosure 11
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_TOTAL_MODULES 9
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_TOTAL_DECLARATIONS 150
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:11:0: PRYM_ROTH_SLOPE_KERNEL_PASSED
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:57:0: ArithCoh.Parshin.PrymRothSlope.actual_boundary_roth_proximity (hRoth : ArithCoh.Parshin.Atlas.RothTheorem) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∃ C,
+    ∀ (q : ℚ),
+      Polynomial.eval (↑q) ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial ≠ 0 →
+        -Real.log
+              (|Polynomial.eval (↑q) ArithCoh.Parshin.PrymDoubleConic.Certificates.boundaryPolynomial| /
+                (↑q ^ 2 + 1) ^ 13) ≤
+          (2 + ε) * ArithCoh.Parshin.PrymRothSlope.rationalRadialHeight q + C
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:58:0: ArithCoh.Parshin.PrymRothSlope.actual_sharp_endpoints_from_roth (hRoth : ArithCoh.Parshin.Atlas.RothTheorem)
+  {h W D delta : ArithCoh.Parshin.PrymRothSlope.PrimitiveSmoothParameter → ℝ} {constant Ch CD CF : ℝ}
+  (hNoether :
+    ∀ (s : ArithCoh.Parshin.PrymRothSlope.PrimitiveSmoothParameter), 12 * h s = W s + D s + delta s + constant)
+  (hh :
+    ∀ (s : ArithCoh.Parshin.PrymRothSlope.PrimitiveSmoothParameter),
+      |h s -
+            (3 * ArithCoh.Parshin.PrymRothSlope.parameterHeight s -
+              1 / 2 * Real.log (ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity s))| ≤
+        Ch)
+  (hd :
+    ∀ (s : ArithCoh.Parshin.PrymRothSlope.PrimitiveSmoothParameter),
+      |D s -
+            (26 * ArithCoh.Parshin.PrymRothSlope.parameterHeight s -
+              ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity s)| ≤
+        CD)
+  (hf :
+    ∀ (s : ArithCoh.Parshin.PrymRothSlope.PrimitiveSmoothParameter),
+      |delta s -
+            (11 / 9 * ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity s -
+              6 * Real.log (ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity s))| ≤
+        CF) :
+  Filter.liminf (fun s => W s / D s) ArithCoh.Parshin.PrymRothSlope.rationalHeightFilter = 5 / 13 ∧
+    Filter.limsup (fun s => W s / D s) ArithCoh.Parshin.PrymRothSlope.rationalHeightFilter = 43 / 108
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:59:0: ArithCoh.Parshin.PrymRothSlope.fixed_pencil_half_epsilon_bound.{u_1} {Q : Type u_1} {H L h W D delta : Q → ℝ}
+  {a N chi k2 c2 constant Ch CD CF C : ℝ} (ha : a = chi + 2) (hN : N = c2 + 8) (hSurfaceNoether : 12 * chi = k2 + c2)
+  (hSurface : k2 ≤ 3 * c2) (hHeight : ∀ (q : Q), 0 ≤ H q) (hProximity : ∀ (q : Q), L q ≤ 5 / 2 * H q + C)
+  (hNoether : ∀ (q : Q), 12 * h q = W q + D q + delta q + constant)
+  (hh : ∀ (q : Q), |h q - (a * H q - 1 / 2 * Real.log (L q))| ≤ Ch) (hd : ∀ (q : Q), |D q - (N * H q - L q)| ≤ CD)
+  (hf : ∀ (q : Q), |delta q - (11 / 9 * L q - 6 * Real.log (L q))| ≤ CF) (q : Q) :
+  W q ≤ 3 * D q - 19 / 18 * H q + 25 / 9 * C + (12 * Ch + CD + CF + |constant|) + 3 * CD
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:60:0: ArithCoh.Parshin.PrymRothSlope.all_genus_half_epsilon_upper {a N g H L W D C CW CD : ℝ} (hg : 3 ≤ g) (hH : 0 ≤ H)
+  (hL0 : 0 ≤ L) (hbudget : 3 * a + (g - 1) ≤ N) (hL : L ≤ 5 / 2 * H + C)
+  (hw : |W - ((12 * a - N) * H - (g - 1) / (3 * g) * L)| ≤ CW) (hd : |D - (N * H - L)| ≤ CD) :
+  W ≤ 3 * D - 19 / 18 * H + 25 / 9 * C + CW + 3 * CD
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:61:0: ArithCoh.Parshin.PrymRothSlope.integerParameter_normalized_proximity_rate :
+  Filter.Tendsto
+    (fun n =>
+      ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity (ArithCoh.Parshin.PrymRothSlope.integerParameter n) /
+        ArithCoh.Parshin.PrymRothSlope.parameterHeight (ArithCoh.Parshin.PrymRothSlope.integerParameter n))
+    Filter.atTop (nhds 0)
+info: RequestProject/Parshin/PrymRothSlope/KernelAudit.lean:62:0: ArithCoh.Parshin.PrymRothSlope.pellParameter_normalized_proximity_rate :
+  Filter.Tendsto
+    (fun n =>
+      ArithCoh.Parshin.PrymRothSlope.normalizedParameterProximity (ArithCoh.Parshin.PrymRothSlope.pellParameter n) /
+        ArithCoh.Parshin.PrymRothSlope.parameterHeight (ArithCoh.Parshin.PrymRothSlope.pellParameter n))
+    Filter.atTop (nhds 2)
+Build completed successfully (3475 jobs).

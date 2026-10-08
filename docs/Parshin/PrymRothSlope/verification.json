@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "FORMALIZATION.md": "bc10a98fb99fccd2ce12786e7eb45ba651027c7ba677b487ed087fd69e97da8e",
+    "kernel-and-types.log": "40bc619d15cfd50b68179dd47a4e83284beca8da655a98b7e665e2d625f0ff97"
+  },
+  "branch": "codex/parshin-ramification",
+  "configuration_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "domain": "Primitive coprime integer coordinates with positive denominator and nonzero actual boundary section. This constructs parameter coordinates, not curve families; infinity is a bounded-height point outside this domain.",
+  "focused_kernel_audit": {
+    "all_declarations": 150,
+    "exit_code": 0,
+    "implementation_modules": 9,
+    "jobs": 3475,
+    "original_log_sha256": "68fc6c4070800fb2811e621d18fd4d1e132e015cb42e2913881b2749185567ba",
+    "passed": true,
+    "per_module_declarations": {
+      "RequestProject.Parshin.PrymRothSlope.ActualClosure": 11,
+      "RequestProject.Parshin.PrymRothSlope.ActualProximity": 19,
+      "RequestProject.Parshin.PrymRothSlope.Approximation": 24,
+      "RequestProject.Parshin.PrymRothSlope.Closure": 3,
+      "RequestProject.Parshin.PrymRothSlope.Endpoints": 23,
+      "RequestProject.Parshin.PrymRothSlope.Pencil": 9,
+      "RequestProject.Parshin.PrymRothSlope.Proximity": 8,
+      "RequestProject.Parshin.PrymRothSlope.RationalParameters": 35,
+      "RequestProject.Parshin.PrymRothSlope.Slopes": 18
+    },
+    "private_and_generated_included": true,
+    "published_receipt": "kernel-and-types.log",
+    "published_receipt_sha256": "40bc619d15cfd50b68179dd47a4e83284beca8da655a98b7e665e2d625f0ff97",
+    "transitive_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "ordinary_full_lake_build": {
+    "command": [
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+      "--no-cache",
+      "build"
+    ],
+    "compiler_threads": 1,
+    "exit_code": 0,
+    "jobs": 9481,
+    "kernel_markers": {
+      "ALL_RATIONAL_KERNEL_PASSED": true,
+      "PRYM_ROTH_SLOPE_KERNEL_PASSED": true
+    },
+    "log_sha256": "b1b2414350dbe049bb48f2582c56497a59c15b1d61ba11270a16146140460c74",
+    "maximum_compiler_processes": 2,
+    "official_compiler_sha256": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "passed": true,
+    "scope": "Ordinary full default-target Lake build, with valid cache reuse",
+    "source_fingerprint": "b5b57e70cde875c4f88234ccb4eeb669399e2361d203ffc7da6b5ae2a4e828fb",
+    "source_fingerprint_format": "sha256(UTF-8 compact sorted JSON mapping relative paths to sha256 bytes)",
+    "source_scan": {
+      "files_scanned": 1455,
+      "findings": [],
+      "gate": "source_scan",
+      "limitation": "Static token scan only; build and axiom audit are separate gates.",
+      "passed": true
+    },
+    "source_unchanged": true,
+    "validation_base_commit": "118fe3615952a82a2bd1348febd9f5b7d69cb67a"
+  },
+  "owned_lean_files": 11,
+  "remaining_inputs": [
+    "Actual stable arithmetic model and finite integral comparisons.",
+    "Actual Hodge/delta uniform expansions for the specified metric and normalized proximity.",
+    "Numerical arithmetic Noether for those same objects.",
+    "Generic pencil surface Euler/Noether identities and K2<=3c2 are explicit numerical inputs, not geometric theorems proved here."
+  ],
+  "root_deep_input": "Atlas.RothTheorem is an explicit proposition hypothesis, not a new axiom and not a proved theorem.",
+  "scope": "Actual double-conic Roth application, exact conditional rational height-filter endpoints, and generic fixed-pencil numerical criteria",
+  "source_hashes": {
+    "RequestProject/Parshin/PrymRothSlope.lean": "af7c28fe02253a211f058ba2171a474a126ced3cbe147e896af5fb68a7abff62",
+    "RequestProject/Parshin/PrymRothSlope/ActualClosure.lean": "c66b6c8daf90438338f27a69966866489d264f248e6ee2f81dbb8d332917e610",
+    "RequestProject/Parshin/PrymRothSlope/ActualProximity.lean": "6a30b8157115646b0f844d54fc2fedc2c29a5dc383f29af127dbbf6d31c382e7",
+    "RequestProject/Parshin/PrymRothSlope/Approximation.lean": "56d3e3eaf5ec7a3d031e3c7f6c0dc35bf05e47779c3bdb6b22304c8bea46b673",
+    "RequestProject/Parshin/PrymRothSlope/Closure.lean": "af748b488739897ddac50d8d6e1c09f19ea25e114e50072340161b6d5dcfc6a7",
+    "RequestProject/Parshin/PrymRothSlope/Endpoints.lean": "32c63ab413f536b95d6d20d51138db383ec734a101c634941399caac75c1a614",
+    "RequestProject/Parshin/PrymRothSlope/KernelAudit.lean": "e8e3e90e1d1eac0daaa9933b62e4a28f246233bf9f7a1f77c17fe4c48d70234e",
+    "RequestProject/Parshin/PrymRothSlope/Pencil.lean": "228c71111935e328fff4c6c84b9c6bc7a74ed26c7ddf9a16c59bcb25173ba7d8",
+    "RequestProject/Parshin/PrymRothSlope/Proximity.lean": "a1268651cfc090cbe26a4fec3e49398be2689540bf5cc734c1edc0706db38df6",
+    "RequestProject/Parshin/PrymRothSlope/RationalParameters.lean": "aaa7a19fc4bad85d0e0cf2960823d9ea9fe87003642cdd9feeb7b84cbd2d3e31",
+    "RequestProject/Parshin/PrymRothSlope/Slopes.lean": "2f6838b7fcffdd913531f7badb77c0f19c919cd254c0531e823b1fbe2922d97d"
+  },
+  "validation_base_commit": "118fe3615952a82a2bd1348febd9f5b7d69cb67a"
+}
