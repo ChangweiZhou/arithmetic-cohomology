@@ -1,0 +1,96 @@
+{
+  "base_commit": "a12f0df60743d2ab54a568dac230078f665aebc1",
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "build",
+    "RequestProject.Parshin.MovingQuartic.KernelAudit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic-cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-08T19:15:44.416091+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "diagnostic_input_sha256": "295b220b212c91aebb8774ee24fb177cb68ab923b5eefc29645226d9ff2eb73d",
+  "diagnostic_output_sha256": "963983a05370d1a54b0c8bd5a855858d72afb74f14af5101c53e940f381c3cd6",
+  "exit_code": 0,
+  "frozen_hashes_unchanged": true,
+  "jobs": 3378,
+  "kernel_audit": {
+    "all_declarations_checked": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declarations": 75,
+    "log_sha256": "f0a662e8b8f86b9afd5dd50b71c4b1cb07311e07f9b6ae16703e37ee9471d879",
+    "module_counts": {
+      "RequestProject.Parshin.MovingQuartic.CentralSingular": 18,
+      "RequestProject.Parshin.MovingQuartic.PrimeSpecialization": 12,
+      "RequestProject.Parshin.MovingQuartic.QuarticOverlap": 29,
+      "RequestProject.Parshin.MovingQuartic.TriangularCertificate": 16
+    },
+    "modules": 4
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/DiskEvaluation.lean": "1428791efbf007b0747a197510182407059da095ce911777e84ec83bf07e985d",
+    "RequestProject/Parshin/Evaluation.lean": "07478fed24c32a24233726b3a05501aa8fa2b585a34e0c672ddf875cfb9f0fd3",
+    "RequestProject/Parshin/EvaluationSelection.lean": "d345f886205f9c6f83c91803888a1fdf2f600927d4430744f63408f34b16f980",
+    "RequestProject/Parshin/FreyAdaptive.lean": "fc5bbeff2c90a56cd9e86683bd9a91fc06420c50cbff91ca7cdbef2fa3138a1f",
+    "RequestProject/Parshin/FreyDiscriminant.lean": "65c23d2f8c70f51d8834acabac5011bb36048a6a624ffc3635064c0f02fd2f94",
+    "RequestProject/Parshin/FreyFiniteArithmetic.lean": "15bcd873d7ccd68b8c8772b37de644bf314cafa634791ecda9908bb3ba7b8ce9",
+    "RequestProject/Parshin/FreyLattice.lean": "adb41adb1fd1efcaa9d8d7f39e9d8388f5dbbb7423baff91cec7832b3cc252f0",
+    "RequestProject/Parshin/FreyNodes.lean": "cc1e0e649396e17b7267ba9eeadf6718cdfefc74ab03e3fbd7b96e25754016db",
+    "RequestProject/Parshin/FreyOddPart.lean": "fdacfa229a011f6382360a936d45cbe67eabaa148577ea805400aab4989c61e3",
+    "RequestProject/Parshin/FreyPrimitive.lean": "e7f2375e99794342a822f8cc3c7926ac1d1c9961841ecc1debee81ccd0067082",
+    "RequestProject/Parshin/JetComparison.lean": "e671e14fda63edf65ccfb59c1f81dea6bb5c65c82b059476994fd24f7e8efb95",
+    "RequestProject/Parshin/K4Pencil/Congruence.lean": "bf080e357415c9e5e46b1919fa0199a04458a7191fec76ee1893e242dabfe465",
+    "RequestProject/Parshin/K4Pencil/Growth.lean": "df11d77a5f7e692dc5ae3e84f10108278c78e6cad777a5c89e58c1c33a6eaae7",
+    "RequestProject/Parshin/K4Pencil/Polynomials.lean": "4b54f980fa422b2c602daca4d6e262703078a0eb569e1eeb8e44f46e9c2d041c",
+    "RequestProject/Parshin/MetrizedLine.lean": "49eb9e7b8d489923a575753dae0681a377cf6d2b40751f68ecddbc52d70f9956",
+    "RequestProject/Parshin/MovingQuartic.lean": "3138f4548facaac47943a8ca02096d08980cfafabe5a0cc42e96ba98a4172636",
+    "RequestProject/Parshin/MovingQuartic/CentralSingular.lean": "86ebab1ab3f2a3c28813a2601e2a6cf9a92bc5835e4e2cfb378e983181ea2e21",
+    "RequestProject/Parshin/MovingQuartic/KernelAudit.lean": "691d33fafc1f9dc95ab77b2bf494b31011b292627dd05f891243ee6cfe313f93",
+    "RequestProject/Parshin/MovingQuartic/PrimeSpecialization.lean": "14932a2be6ad0cea078985fe0f9d814f00da07dd47b0a7d1c98a60c78f85faa3",
+    "RequestProject/Parshin/MovingQuartic/QuarticOverlap.lean": "c3adeafcc430a5edb65bf631d8d8a13bdc2ef65ae0a0124eb9ce4bc2ee2a4a99",
+    "RequestProject/Parshin/MovingQuartic/TriangularCertificate.lean": "b21d560a676db0a4a4ea23edfdbcc5c4c0bf6611ad05608db2e8d523be0764f1",
+    "RequestProject/Parshin/Multipoint.lean": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+    "RequestProject/Parshin/MultipointAnalysis.lean": "18f4f1c7dd4d1f40d8905ce3fe1997d205f122f1159f1182c5d3be0afcf01eb5",
+    "RequestProject/Parshin/Ramification/Invariants.lean": "bd79008bb1ce4acf7e25df70405761550454478fb010ee1646b2cf9ec091aac4",
+    "RequestProject/Parshin/Ramification/K4.lean": "82e74fa264b4fe8a8fbdd84c56d2a6f6582b4390b1d42b1550118b56d1962ded",
+    "RequestProject/Parshin/Results.lean": "9507adf177d51a7c1019eead70f4d1013207fbffba597fdbb9151d3deca3d401",
+    "RequestProject/Parshin/Skeleton.lean": "e35e9e17dce0770b09d3eac69b2c837533ffc0468b623b61632cc5b9983b629f"
+  },
+  "maximum_compiler_processes": 2,
+  "not_established": [
+    "Universal ternary-quartic resultant/discriminant producer and full grid certificate",
+    "Global stable family, dualizing/direct-image bundle realization",
+    "Projective singularity classification and thickness-two smoothing",
+    "Stable discriminant, dyadic reduction, Hermitian/Quillen comparisons",
+    "Unconditional genus-three arithmetic BMY"
+  ],
+  "owned_source_hashes": {
+    "RequestProject/Parshin/MovingQuartic.lean": "3138f4548facaac47943a8ca02096d08980cfafabe5a0cc42e96ba98a4172636",
+    "RequestProject/Parshin/MovingQuartic/CentralSingular.lean": "86ebab1ab3f2a3c28813a2601e2a6cf9a92bc5835e4e2cfb378e983181ea2e21",
+    "RequestProject/Parshin/MovingQuartic/KernelAudit.lean": "691d33fafc1f9dc95ab77b2bf494b31011b292627dd05f891243ee6cfe313f93",
+    "RequestProject/Parshin/MovingQuartic/PrimeSpecialization.lean": "14932a2be6ad0cea078985fe0f9d814f00da07dd47b0a7d1c98a60c78f85faa3",
+    "RequestProject/Parshin/MovingQuartic/QuarticOverlap.lean": "c3adeafcc430a5edb65bf631d8d8a13bdc2ef65ae0a0124eb9ce4bc2ee2a4a99",
+    "RequestProject/Parshin/MovingQuartic/TriangularCertificate.lean": "b21d560a676db0a4a4ea23edfdbcc5c4c0bf6611ad05608db2e8d523be0764f1"
+  },
+  "passed": true,
+  "scope": "Focused selected moving-quartic package; no full shared repository build executed in this round",
+  "source_guard": {
+    "files_scanned": 27,
+    "findings": [],
+    "passed": true,
+    "scope": "Frozen local project import closure; supplementary static check"
+  },
+  "started_at_utc": "2026-10-08T19:13:05.782999+00:00"
+}
