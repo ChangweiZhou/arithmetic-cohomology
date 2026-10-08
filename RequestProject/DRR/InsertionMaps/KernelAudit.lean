@@ -17,7 +17,11 @@ run_cmd do
     `RequestProject.DRR.InsertionMaps.TwoTerm,
     `RequestProject.DRR.InsertionMaps.Naturality,
     `RequestProject.DRR.InsertionMaps.BaseChange,
-    `RequestProject.DRR.InsertionMaps.Connecting
+    `RequestProject.DRR.InsertionMaps.Connecting,
+    `RequestProject.DRR.InsertionMaps.Filtration,
+    `RequestProject.DRR.InsertionMaps.FiltrationTwoTerm,
+    `RequestProject.DRR.InsertionMaps.SubmoduleFiltration,
+    `RequestProject.DRR.InsertionMaps.SubcomplexFiltration
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
@@ -63,3 +67,17 @@ run_cmd do
 #check ArithCoh.DRR.InsertionMaps.extensionInsertion_square
 #check ArithCoh.DRR.InsertionMaps.ExactTwoTerm.connecting_eq_extension
 #check ArithCoh.DRR.InsertionMaps.ExactTwoTerm.extensionMap_class_section_independent
+#check ArithCoh.DRR.InsertionMaps.FiltrationSquare.split_square
+#check ArithCoh.DRR.InsertionMaps.genericRowSplit_square
+#check ArithCoh.DRR.InsertionMaps.rowScalar_filtration
+#check ArithCoh.DRR.InsertionMaps.rowDeterminantMap_filtration
+#check ArithCoh.DRR.InsertionMaps.insertionScalar_filtration
+#check ArithCoh.DRR.InsertionMaps.filtrationSign
+#check ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_filtration
+#check ArithCoh.DRR.InsertionMaps.canonicalInsertionMap_filtration
+#check ArithCoh.DRR.InsertionMaps.submoduleExactRow
+#check ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.quotient_exact
+#check ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.square
+#check ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.innerSequence
+#check ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.quotientSequence
+#check ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.canonicalInsertion_coherent

@@ -1,0 +1,410 @@
+⚠ [2306/2307] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8042/8056] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8045/8056] Replayed RequestProject.DRR.InsertionMaps.TwoTerm
+warning: RequestProject/DRR/InsertionMaps/TwoTerm.lean:106:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.InsertionMaps.insertionScalar_lattices`:
+  [FaithfulSMul R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FaithfulSMul R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [8047/8056] Replayed RequestProject.SerreLambda.IntegralDeterminantComposition
+info: RequestProject/SerreLambda/IntegralDeterminantComposition.lean:132:10: Try this:
+  [apply] abel_nf
+info: RequestProject/SerreLambda/IntegralDeterminantComposition.lean:132:10: Try this:
+  [apply] abel_nf
+✔ [8055/8056] Built RequestProject.DRR.InsertionMaps (17s)
+ℹ [8056/8056] Built RequestProject.DRR.InsertionMaps.KernelAudit (245s)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.ExactRow 51
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.Tensor 32
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.TwoTerm 36
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.Naturality 14
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.BaseChange 10
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.Connecting 12
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.Filtration 22
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.FiltrationTwoTerm 7
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.SubmoduleFiltration 24
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_MODULE RequestProject.DRR.InsertionMaps.SubcomplexFiltration 27
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_TOTAL_MODULES 10
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_TOTAL_DECLARATIONS 235
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:10:0: DRR_INSERTION_KERNEL_PASSED
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:57:0: ArithCoh.DRR.InsertionMaps.ExactRow.chooseSection.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {A : Type u_2}
+  {B : Type u_3} {C : Type u_4} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B]
+  [AddCommGroup C] [_root_.Module R C] (E : ArithCoh.DRR.InsertionMaps.ExactRow R A B C) [Module.Projective R C] :
+  E.Section
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:58:0: ArithCoh.DRR.InsertionMaps.rowDeterminantMap.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2} [CommRing R]
+  [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} [AddCommGroup A] [_root_.Module R A]
+  [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A) (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B)
+  (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C) (E : ArithCoh.DRR.InsertionMaps.ExactRow R A B C)
+  [FaithfulSMul R K] (s : E.Section) : TensorProduct R ↥↑a.lattice ↥↑c.lattice ≃ₗ[R] ↥↑b.lattice
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:59:0: ArithCoh.DRR.InsertionMaps.rowDeterminantMap_section_independent.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2}
+  [CommRing R] [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} [AddCommGroup A] [_root_.Module R A]
+  [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C]
+  (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A) (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B)
+  (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C) (E : ArithCoh.DRR.InsertionMaps.ExactRow R A B C)
+  [FaithfulSMul R K] (s t : E.Section) :
+  ArithCoh.DRR.InsertionMaps.rowDeterminantMap a b c E t = ArithCoh.DRR.InsertionMaps.rowDeterminantMap a b c E s
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:60:0: ArithCoh.DRR.InsertionMaps.gradedTensorLambda_assoc.{u_1, u_2} {R : Type u_1} {K : Type u_2} [CommRing R] [Field K]
+  [Algebra R K] [FaithfulSMul R K] (I0 I1 J0 J1 K0 K1 : (Submodule R K)ˣ) (a1 b0 b1 c0 : ℕ) :
+  TensorProduct.congr (ArithCoh.DRR.InsertionMaps.gradedTensorLambda I0 I1 J0 J1 a1 b0)
+          (LinearEquiv.refl R (ArithCoh.SerreLambda.LambdaLine K0 K1)) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.gradedTensorLambda (I0 * J0) (I1 * J1) K0 K1 (a1 + b1) c0 ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.lambdaLineCongr ⋯ ⋯ =
+    TensorProduct.assoc R (ArithCoh.SerreLambda.LambdaLine I0 I1) (ArithCoh.SerreLambda.LambdaLine J0 J1)
+        (ArithCoh.SerreLambda.LambdaLine K0 K1) ≪≫ₗ
+      (TensorProduct.congr (LinearEquiv.refl R (ArithCoh.SerreLambda.LambdaLine I0 I1))
+          (ArithCoh.DRR.InsertionMaps.gradedTensorLambda J0 J1 K0 K1 b1 c0) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.gradedTensorLambda I0 I1 (J0 * K0) (J1 * K1) a1 (b0 + c0))
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:61:0: ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential_apply.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A0 : Type u_2} {A1 : Type u_3} {B0 : Type u_4} {B1 : Type u_5} {C0 : Type u_6} {C1 : Type u_7}
+  [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0]
+  [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (s0 : E.row0.Section) (s1 : E.row1.Section) (a : A0) (c : C0) :
+  (E.splitDifferential s0 s1) (a, c) = (dA a + (E.extensionMap s0 s1) c, dC c)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:62:0: ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle_isQuasiIso.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A0 : Type u_2} {A1 : Type u_3} {B0 : Type u_4} {B1 : Type u_5} {C0 : Type u_6} {C1 : Type u_7}
+  [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0]
+  [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (s0 : E.row0.Section) (s1 : E.row1.Section) : ArithCoh.IsQuasiIso (E.splitToMiddle s0 s1)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:63:0: ArithCoh.DRR.InsertionMaps.canonicalInsertionMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} {K : Type u_2}
+  [CommRing R] [Field K] [Algebra R K] [FaithfulSMul R K] {A0 : Type u_3} {A1 : Type u_4} {B0 : Type u_5}
+  {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1]
+  [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0]
+  [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1}
+  (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0) (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1)
+  (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0) (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1)
+  (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0) (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1)
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) [Module.Projective R C0] [Module.Projective R C1] :
+  TensorProduct R (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+      (ArithCoh.SerreLambda.LambdaLine c0.lattice c1.lattice) ≃ₗ[R]
+    ArithCoh.SerreLambda.LambdaLine b0.lattice b1.lattice
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:64:0: ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_section_independent.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8}
+  {R : Type u_1} {K : Type u_2} [CommRing R] [Field K] [Algebra R K] [FaithfulSMul R K] {A0 : Type u_3} {A1 : Type u_4}
+  {B0 : Type u_5} {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} [AddCommGroup A0] [_root_.Module R A0]
+  [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1]
+  [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1}
+  {dC : C0 →ₗ[R] C1} (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0)
+  (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1) (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1) (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0)
+  (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1) (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (s0 t0 : E.row0.Section) (s1 t1 : E.row1.Section) :
+  ArithCoh.DRR.InsertionMaps.twoTermInsertionMap a0 a1 b0 b1 c0 c1 E t0 t1 =
+    ArithCoh.DRR.InsertionMaps.twoTermInsertionMap a0 a1 b0 b1 c0 c1 E s0 s1
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:65:0: ArithCoh.DRR.InsertionMaps.rowScalar_naturality.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} {K : Type u_2}
+  [CommRing R] [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} {A' : Type u_6} {B' : Type u_7}
+  {C' : Type u_8} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C]
+  [_root_.Module R C] [AddCommGroup A'] [_root_.Module R A'] [AddCommGroup B'] [_root_.Module R B'] [AddCommGroup C']
+  [_root_.Module R C'] (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A)
+  (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C)
+  (E : ArithCoh.DRR.InsertionMaps.ExactRow R A B C) (E' : ArithCoh.DRR.InsertionMaps.ExactRow R A' B' C')
+  (α : A ≃ₗ[R] A') (β : B ≃ₗ[R] B') (γ : C ≃ₗ[R] C') (hi : ↑β ∘ₗ E.i = E'.i ∘ₗ ↑α) (hq : E'.q ∘ₗ ↑β = ↑γ ∘ₗ E.q)
+  (s : E.Section) :
+  ArithCoh.DRR.InsertionMaps.rowScalar (ArithCoh.DRR.InsertionMaps.mapDeterminantData a α)
+      (ArithCoh.DRR.InsertionMaps.mapDeterminantData b β) (ArithCoh.DRR.InsertionMaps.mapDeterminantData c γ) E'
+      (ArithCoh.DRR.InsertionMaps.transportedSection E E' β γ hq s) =
+    ArithCoh.DRR.InsertionMaps.rowScalar a b c E s
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:66:0: ArithCoh.DRR.InsertionMaps.rowDeterminantMap_naturality.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1}
+  {K : Type u_2} [CommRing R] [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} {A' : Type u_6}
+  {B' : Type u_7} {C' : Type u_8} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B]
+  [AddCommGroup C] [_root_.Module R C] [AddCommGroup A'] [_root_.Module R A'] [AddCommGroup B'] [_root_.Module R B']
+  [AddCommGroup C'] [_root_.Module R C'] [FaithfulSMul R K] (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A)
+  (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C)
+  (E : ArithCoh.DRR.InsertionMaps.ExactRow R A B C) (E' : ArithCoh.DRR.InsertionMaps.ExactRow R A' B' C')
+  (α : A ≃ₗ[R] A') (β : B ≃ₗ[R] B') (γ : C ≃ₗ[R] C') (hi : ↑β ∘ₗ E.i = E'.i ∘ₗ ↑α) (hq : E'.q ∘ₗ ↑β = ↑γ ∘ₗ E.q)
+  (s : E.Section) (t : E'.Section) :
+  ArithCoh.DRR.InsertionMaps.rowDeterminantMap (ArithCoh.DRR.InsertionMaps.mapDeterminantData a α)
+      (ArithCoh.DRR.InsertionMaps.mapDeterminantData b β) (ArithCoh.DRR.InsertionMaps.mapDeterminantData c γ) E' t =
+    ArithCoh.DRR.InsertionMaps.rowDeterminantMap a b c E s
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:67:0: ArithCoh.DRR.InsertionMaps.extensionInsertion_square.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {R : Type u_1}
+  {K : Type u_2} {F : Type u_3} [CommRing R] [Field K] [Field F] [Algebra R K] [Algebra K F] [Algebra R F]
+  [IsScalarTower R K F] [FaithfulSMul R K] {A0 : Type u_4} {A1 : Type u_5} {B0 : Type u_6} {B1 : Type u_7}
+  {C0 : Type u_8} {C1 : Type u_9} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1]
+  [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0]
+  [AddCommGroup C1] [_root_.Module R C1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1}
+  (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0) (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1)
+  (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0) (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1)
+  (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0) (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1)
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) (s0 : E.row0.Section) (s1 : E.row1.Section) :
+  ArithCoh.DRR.ComplexComparison.extensionCoordinate b0.lattice b1.lattice ∘ₗ
+      ↑(ArithCoh.DRR.InsertionMaps.extensionInsertion a0 a1 b0 b1 c0 c1 E s0 s1) =
+    (algebraMap K F) (ArithCoh.DRR.InsertionMaps.insertionScalar a0 a1 b0 b1 c0 c1 E s0 s1) •
+      ArithCoh.DRR.InsertionMaps.insertionSourceCoordinate a0 a1 c0 c1
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:68:0: ArithCoh.DRR.InsertionMaps.ExactTwoTerm.connecting_eq_extension.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1}
+  [CommRing R] {A0 : Type u_2} {A1 : Type u_3} {B0 : Type u_4} {B1 : Type u_5} {C0 : Type u_6} {C1 : Type u_7}
+  [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0]
+  [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (s0 : E.row0.Section) (s1 : E.row1.Section) (c : ↥(ArithCoh.TwoTermH0 dC)) :
+  E.connecting c = Submodule.Quotient.mk ((E.extensionMap s0 s1) ↑c)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:69:0: ArithCoh.DRR.InsertionMaps.ExactTwoTerm.extensionMap_class_section_independent.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+  {R : Type u_1} [CommRing R] {A0 : Type u_2} {A1 : Type u_3} {B0 : Type u_4} {B1 : Type u_5} {C0 : Type u_6}
+  {C1 : Type u_7} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0]
+  [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1]
+  [_root_.Module R C1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1}
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) (s0 t0 : E.row0.Section) (s1 t1 : E.row1.Section)
+  (c : ↥(ArithCoh.TwoTermH0 dC)) :
+  Submodule.Quotient.mk ((E.extensionMap t0 t1) ↑c) = Submodule.Quotient.mk ((E.extensionMap s0 s1) ↑c)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:70:0: ArithCoh.DRR.InsertionMaps.FiltrationSquare.split_square.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R]
+  {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {E : Type u_6} {F : Type u_7} [AddCommGroup A]
+  [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C] [_root_.Module R C] [AddCommGroup D]
+  [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F] [_root_.Module R F]
+  {P : ArithCoh.DRR.InsertionMaps.ExactRow R A B C} {Q : ArithCoh.DRR.InsertionMaps.ExactRow R B D E}
+  {U : ArithCoh.DRR.InsertionMaps.ExactRow R C F E} {V : ArithCoh.DRR.InsertionMaps.ExactRow R A D F}
+  (H : ArithCoh.DRR.InsertionMaps.FiltrationSquare P Q U V) (s : P.Section) (t : Q.Section) :
+  (P.split s).prodCongr (LinearEquiv.refl R E) ≪≫ₗ Q.split t =
+    LinearEquiv.prodAssoc R A C E ≪≫ₗ
+      ((LinearEquiv.refl R A).prodCongr (U.split (H.quotientSection t)) ≪≫ₗ V.split (H.totalSection s t))
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:71:0: ArithCoh.DRR.InsertionMaps.genericRowSplit_square.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} {K : Type u_2}
+  [CommRing R] [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} {D : Type u_6} {E : Type u_7}
+  {F : Type u_8} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C]
+  [_root_.Module R C] [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F]
+  [_root_.Module R F] (p : (A × C) ≃ₗ[R] B) (q : (B × E) ≃ₗ[R] D) (u : (C × E) ≃ₗ[R] F) (v : (A × F) ≃ₗ[R] D)
+  (h :
+    p.prodCongr (LinearEquiv.refl R E) ≪≫ₗ q =
+      LinearEquiv.prodAssoc R A C E ≪≫ₗ ((LinearEquiv.refl R A).prodCongr u ≪≫ₗ v)) :
+  (ArithCoh.DRR.InsertionMaps.genericRowSplit p).prodCongr (LinearEquiv.refl K (TensorProduct R K E)) ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.genericRowSplit q =
+    LinearEquiv.prodAssoc K (TensorProduct R K A) (TensorProduct R K C) (TensorProduct R K E) ≪≫ₗ
+      ((LinearEquiv.refl K (TensorProduct R K A)).prodCongr (ArithCoh.DRR.InsertionMaps.genericRowSplit u) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.genericRowSplit v)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:72:0: ArithCoh.DRR.InsertionMaps.rowScalar_filtration.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} {K : Type u_2}
+  [CommRing R] [Field K] [Algebra R K] {A : Type u_3} {B : Type u_4} {C : Type u_5} {D : Type u_6} {E : Type u_7}
+  {F : Type u_8} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B] [AddCommGroup C]
+  [_root_.Module R C] [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E] [AddCommGroup F]
+  [_root_.Module R F] (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A)
+  (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C)
+  (d : ArithCoh.SerreLambda.IntegralDeterminantData R K D) (e : ArithCoh.SerreLambda.IntegralDeterminantData R K E)
+  (f : ArithCoh.SerreLambda.IntegralDeterminantData R K F) {P : ArithCoh.DRR.InsertionMaps.ExactRow R A B C}
+  {Q : ArithCoh.DRR.InsertionMaps.ExactRow R B D E} {U : ArithCoh.DRR.InsertionMaps.ExactRow R C F E}
+  {V : ArithCoh.DRR.InsertionMaps.ExactRow R A D F} (H : ArithCoh.DRR.InsertionMaps.FiltrationSquare P Q U V)
+  (s : P.Section) (t : Q.Section) (r : U.Section) (w : V.Section) :
+  ArithCoh.DRR.InsertionMaps.rowScalar b d e Q t * ArithCoh.DRR.InsertionMaps.rowScalar a b c P s =
+    ArithCoh.DRR.InsertionMaps.rowScalar a d f V w * ArithCoh.DRR.InsertionMaps.rowScalar c f e U r
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:73:0: ArithCoh.DRR.InsertionMaps.rowDeterminantMap_filtration.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1}
+  {K : Type u_2} [CommRing R] [Field K] [Algebra R K] [FaithfulSMul R K] {A : Type u_3} {B : Type u_4} {C : Type u_5}
+  {D : Type u_6} {E : Type u_7} {F : Type u_8} [AddCommGroup A] [_root_.Module R A] [AddCommGroup B] [_root_.Module R B]
+  [AddCommGroup C] [_root_.Module R C] [AddCommGroup D] [_root_.Module R D] [AddCommGroup E] [_root_.Module R E]
+  [AddCommGroup F] [_root_.Module R F] (a : ArithCoh.SerreLambda.IntegralDeterminantData R K A)
+  (b : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (c : ArithCoh.SerreLambda.IntegralDeterminantData R K C)
+  (d : ArithCoh.SerreLambda.IntegralDeterminantData R K D) (e : ArithCoh.SerreLambda.IntegralDeterminantData R K E)
+  (f : ArithCoh.SerreLambda.IntegralDeterminantData R K F) {P : ArithCoh.DRR.InsertionMaps.ExactRow R A B C}
+  {Q : ArithCoh.DRR.InsertionMaps.ExactRow R B D E} {U : ArithCoh.DRR.InsertionMaps.ExactRow R C F E}
+  {V : ArithCoh.DRR.InsertionMaps.ExactRow R A D F} (H : ArithCoh.DRR.InsertionMaps.FiltrationSquare P Q U V)
+  (s : P.Section) (t : Q.Section) (r : U.Section) (w : V.Section) :
+  LinearEquiv.rTensor (↥↑e.lattice) (ArithCoh.DRR.InsertionMaps.rowDeterminantMap a b c P s) ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.rowDeterminantMap b d e Q t =
+    TensorProduct.assoc R ↥↑a.lattice ↥↑c.lattice ↥↑e.lattice ≪≫ₗ
+      (LinearEquiv.lTensor (↥↑a.lattice) (ArithCoh.DRR.InsertionMaps.rowDeterminantMap c f e U r) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.rowDeterminantMap a d f V w)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:74:0: ArithCoh.DRR.InsertionMaps.insertionScalar_filtration.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12,
+    u_13, u_14}
+  {R : Type u_1} {K : Type u_2} [CommRing R] [Field K] [Algebra R K] {A0 : Type u_3} {A1 : Type u_4} {B0 : Type u_5}
+  {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} {D0 : Type u_9} {D1 : Type u_10} {E0 : Type u_11} {E1 : Type u_12}
+  {F0 : Type u_13} {F1 : Type u_14} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1]
+  [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0]
+  [AddCommGroup C1] [_root_.Module R C1] [AddCommGroup D0] [_root_.Module R D0] [AddCommGroup D1] [_root_.Module R D1]
+  [AddCommGroup E0] [_root_.Module R E0] [AddCommGroup E1] [_root_.Module R E1] [AddCommGroup F0] [_root_.Module R F0]
+  [AddCommGroup F1] [_root_.Module R F1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1}
+  {dE : E0 →ₗ[R] E1} {dF : F0 →ₗ[R] F1} (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0)
+  (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1) (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1) (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0)
+  (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1) (d0 : ArithCoh.SerreLambda.IntegralDeterminantData R K D0)
+  (d1 : ArithCoh.SerreLambda.IntegralDeterminantData R K D1) (e0 : ArithCoh.SerreLambda.IntegralDeterminantData R K E0)
+  (e1 : ArithCoh.SerreLambda.IntegralDeterminantData R K E1) (f0 : ArithCoh.SerreLambda.IntegralDeterminantData R K F0)
+  (f1 : ArithCoh.SerreLambda.IntegralDeterminantData R K F1) (P : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (Q : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dB dD dE) (U : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dC dF dE)
+  (V : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dD dF)
+  (H0 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row0 Q.row0 U.row0 V.row0)
+  (H1 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row1 Q.row1 U.row1 V.row1) (s0 : P.row0.Section)
+  (s1 : P.row1.Section) (t0 : Q.row0.Section) (t1 : Q.row1.Section) (r0 : U.row0.Section) (r1 : U.row1.Section)
+  (w0 : V.row0.Section) (w1 : V.row1.Section) :
+  ArithCoh.DRR.InsertionMaps.insertionScalar b0 b1 d0 d1 e0 e1 Q t0 t1 *
+      ArithCoh.DRR.InsertionMaps.insertionScalar a0 a1 b0 b1 c0 c1 P s0 s1 =
+    ArithCoh.DRR.InsertionMaps.insertionScalar a0 a1 d0 d1 f0 f1 V w0 w1 *
+      ArithCoh.DRR.InsertionMaps.insertionScalar c0 c1 f0 f1 e0 e1 U r0 r1
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:75:0: ArithCoh.DRR.InsertionMaps.filtrationSign.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_11, u_12, u_13, u_14}
+  {R : Type u_1} {K : Type u_2} [CommRing R] [Field K] [Algebra R K] {A0 : Type u_3} {A1 : Type u_4} {B0 : Type u_5}
+  {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} {E0 : Type u_11} {E1 : Type u_12} {F0 : Type u_13} {F1 : Type u_14}
+  [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1] [AddCommGroup B0] [_root_.Module R B0]
+  [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0] [AddCommGroup C1] [_root_.Module R C1]
+  [AddCommGroup E0] [_root_.Module R E0] [AddCommGroup E1] [_root_.Module R E1] [AddCommGroup F0] [_root_.Module R F0]
+  [AddCommGroup F1] [_root_.Module R F1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} {dE : E0 →ₗ[R] E1}
+  {dF : F0 →ₗ[R] F1} (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1) (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0)
+  (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1) (e0 : ArithCoh.SerreLambda.IntegralDeterminantData R K E0)
+  (f0 : ArithCoh.SerreLambda.IntegralDeterminantData R K F0) (P : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (U : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dC dF dE) (s1 : P.row1.Section) (r0 : U.row0.Section) :
+  (-1) ^ (b1.rank * e0.rank) * (-1) ^ (a1.rank * c0.rank) = (-1) ^ (a1.rank * f0.rank) * (-1) ^ (c1.rank * e0.rank)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:76:0: ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_filtration.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12, u_13, u_14}
+  {R : Type u_1} {K : Type u_2} [CommRing R] [Field K] [Algebra R K] {A0 : Type u_3} {A1 : Type u_4} {B0 : Type u_5}
+  {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} {D0 : Type u_9} {D1 : Type u_10} {E0 : Type u_11} {E1 : Type u_12}
+  {F0 : Type u_13} {F1 : Type u_14} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1]
+  [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0]
+  [AddCommGroup C1] [_root_.Module R C1] [AddCommGroup D0] [_root_.Module R D0] [AddCommGroup D1] [_root_.Module R D1]
+  [AddCommGroup E0] [_root_.Module R E0] [AddCommGroup E1] [_root_.Module R E1] [AddCommGroup F0] [_root_.Module R F0]
+  [AddCommGroup F1] [_root_.Module R F1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1}
+  {dE : E0 →ₗ[R] E1} {dF : F0 →ₗ[R] F1} (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0)
+  (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1) (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1) (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0)
+  (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1) (d0 : ArithCoh.SerreLambda.IntegralDeterminantData R K D0)
+  (d1 : ArithCoh.SerreLambda.IntegralDeterminantData R K D1) (e0 : ArithCoh.SerreLambda.IntegralDeterminantData R K E0)
+  (e1 : ArithCoh.SerreLambda.IntegralDeterminantData R K E1) (f0 : ArithCoh.SerreLambda.IntegralDeterminantData R K F0)
+  (f1 : ArithCoh.SerreLambda.IntegralDeterminantData R K F1) (P : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (Q : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dB dD dE) (U : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dC dF dE)
+  (V : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dD dF)
+  (H0 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row0 Q.row0 U.row0 V.row0)
+  (H1 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row1 Q.row1 U.row1 V.row1) [FaithfulSMul R K]
+  (s0 : P.row0.Section) (s1 : P.row1.Section) (t0 : Q.row0.Section) (t1 : Q.row1.Section) (r0 : U.row0.Section)
+  (r1 : U.row1.Section) (w0 : V.row0.Section) (w1 : V.row1.Section) :
+  LinearEquiv.rTensor (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice)
+        (ArithCoh.DRR.InsertionMaps.twoTermInsertionMap a0 a1 b0 b1 c0 c1 P s0 s1) ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.twoTermInsertionMap b0 b1 d0 d1 e0 e1 Q t0 t1 =
+    TensorProduct.assoc R (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine c0.lattice c1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice) ≪≫ₗ
+      (LinearEquiv.lTensor (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+          (ArithCoh.DRR.InsertionMaps.twoTermInsertionMap c0 c1 f0 f1 e0 e1 U r0 r1) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.twoTermInsertionMap a0 a1 d0 d1 f0 f1 V w0 w1)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:77:0: ArithCoh.DRR.InsertionMaps.canonicalInsertionMap_filtration.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12, u_13, u_14}
+  {R : Type u_1} {K : Type u_2} [CommRing R] [Field K] [Algebra R K] {A0 : Type u_3} {A1 : Type u_4} {B0 : Type u_5}
+  {B1 : Type u_6} {C0 : Type u_7} {C1 : Type u_8} {D0 : Type u_9} {D1 : Type u_10} {E0 : Type u_11} {E1 : Type u_12}
+  {F0 : Type u_13} {F1 : Type u_14} [AddCommGroup A0] [_root_.Module R A0] [AddCommGroup A1] [_root_.Module R A1]
+  [AddCommGroup B0] [_root_.Module R B0] [AddCommGroup B1] [_root_.Module R B1] [AddCommGroup C0] [_root_.Module R C0]
+  [AddCommGroup C1] [_root_.Module R C1] [AddCommGroup D0] [_root_.Module R D0] [AddCommGroup D1] [_root_.Module R D1]
+  [AddCommGroup E0] [_root_.Module R E0] [AddCommGroup E1] [_root_.Module R E1] [AddCommGroup F0] [_root_.Module R F0]
+  [AddCommGroup F1] [_root_.Module R F1] {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1}
+  {dE : E0 →ₗ[R] E1} {dF : F0 →ₗ[R] F1} (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K A0)
+  (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K A1) (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K B0)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K B1) (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K C0)
+  (c1 : ArithCoh.SerreLambda.IntegralDeterminantData R K C1) (d0 : ArithCoh.SerreLambda.IntegralDeterminantData R K D0)
+  (d1 : ArithCoh.SerreLambda.IntegralDeterminantData R K D1) (e0 : ArithCoh.SerreLambda.IntegralDeterminantData R K E0)
+  (e1 : ArithCoh.SerreLambda.IntegralDeterminantData R K E1) (f0 : ArithCoh.SerreLambda.IntegralDeterminantData R K F0)
+  (f1 : ArithCoh.SerreLambda.IntegralDeterminantData R K F1) (P : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (Q : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dB dD dE) (U : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dC dF dE)
+  (V : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dD dF)
+  (H0 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row0 Q.row0 U.row0 V.row0)
+  (H1 : ArithCoh.DRR.InsertionMaps.FiltrationSquare P.row1 Q.row1 U.row1 V.row1) [FaithfulSMul R K]
+  [Module.Projective R C0] [Module.Projective R C1] [Module.Projective R E0] [Module.Projective R E1]
+  [Module.Projective R F0] [Module.Projective R F1] :
+  LinearEquiv.rTensor (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice)
+        (ArithCoh.DRR.InsertionMaps.canonicalInsertionMap a0 a1 b0 b1 c0 c1 P) ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.canonicalInsertionMap b0 b1 d0 d1 e0 e1 Q =
+    TensorProduct.assoc R (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine c0.lattice c1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice) ≪≫ₗ
+      (LinearEquiv.lTensor (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+          (ArithCoh.DRR.InsertionMaps.canonicalInsertionMap c0 c1 f0 f1 e0 e1 U) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.canonicalInsertionMap a0 a1 d0 d1 f0 f1 V)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:78:0: ArithCoh.DRR.InsertionMaps.submoduleExactRow.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommRing R] [AddCommGroup M]
+  [_root_.Module R M] (N : Submodule R M) : ArithCoh.DRR.InsertionMaps.ExactRow R (↥N) M (M ⧸ N)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:79:0: ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.quotient_exact.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [_root_.Module R M] (A B : Submodule R M) (h : A ≤ B) :
+  Function.Exact ⇑(ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.quotientInjection A B)
+    ⇑(ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.quotientProjection A B h)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:80:0: ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.square.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [_root_.Module R M] (A B : Submodule R M) (h : A ≤ B) :
+  ArithCoh.DRR.InsertionMaps.FiltrationSquare (ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.smallRow A B h)
+    (ArithCoh.DRR.InsertionMaps.submoduleExactRow B) (ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.quotientRow A B h)
+    (ArithCoh.DRR.InsertionMaps.submoduleExactRow A)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:81:0: ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.innerSequence.{u_1, u_2, u_3} {R : Type u_1} {M0 : Type u_2}
+  {M1 : Type u_3} [CommRing R] [AddCommGroup M0] [_root_.Module R M0] [AddCommGroup M1] [_root_.Module R M1]
+  (d : M0 →ₗ[R] M1) (A0 B0 : Submodule R M0) (A1 B1 : Submodule R M1) (h0 : A0 ≤ B0) (h1 : A1 ≤ B1)
+  (hA : A0 ≤ Submodule.comap d A1) (hB : B0 ≤ Submodule.comap d B1) :
+  ArithCoh.DRR.InsertionMaps.ExactTwoTerm (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.smallDifferential d A0 A1 hA)
+    (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.middleDifferential d B0 B1 hB)
+    (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.innerQuotientDifferential d A0 B0 A1 B1 hA hB)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:82:0: ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.quotientSequence.{u_1, u_2, u_3} {R : Type u_1} {M0 : Type u_2}
+  {M1 : Type u_3} [CommRing R] [AddCommGroup M0] [_root_.Module R M0] [AddCommGroup M1] [_root_.Module R M1]
+  (d : M0 →ₗ[R] M1) (A0 B0 : Submodule R M0) (A1 B1 : Submodule R M1) (h0 : A0 ≤ B0) (h1 : A1 ≤ B1)
+  (hA : A0 ≤ Submodule.comap d A1) (hB : B0 ≤ Submodule.comap d B1) :
+  ArithCoh.DRR.InsertionMaps.ExactTwoTerm
+    (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.innerQuotientDifferential d A0 B0 A1 B1 hA hB)
+    (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.totalQuotientDifferential d A0 A1 hA)
+    (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.outerQuotientDifferential d B0 B1 hB)
+info: RequestProject/DRR/InsertionMaps/KernelAudit.lean:83:0: ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.canonicalInsertion_coherent.{u_1, u_2, u_3, u_4} {R : Type u_1}
+  {M0 : Type u_2} {M1 : Type u_3} [CommRing R] [AddCommGroup M0] [_root_.Module R M0] [AddCommGroup M1]
+  [_root_.Module R M1] (d : M0 →ₗ[R] M1) (A0 B0 : Submodule R M0) (A1 B1 : Submodule R M1) (h0 : A0 ≤ B0) (h1 : A1 ≤ B1)
+  (hA : A0 ≤ Submodule.comap d A1) (hB : B0 ≤ Submodule.comap d B1) {K : Type u_4} [Field K] [Algebra R K]
+  [FaithfulSMul R K] (a0 : ArithCoh.SerreLambda.IntegralDeterminantData R K ↥A0)
+  (a1 : ArithCoh.SerreLambda.IntegralDeterminantData R K ↥A1)
+  (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K ↥B0)
+  (b1 : ArithCoh.SerreLambda.IntegralDeterminantData R K ↥B1)
+  (c0 :
+    ArithCoh.SerreLambda.IntegralDeterminantData R K
+      (↥B0 ⧸ ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.inside A0 B0))
+  (c1 :
+    ArithCoh.SerreLambda.IntegralDeterminantData R K
+      (↥B1 ⧸ ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.inside A1 B1))
+  (d0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M0) (d1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M1)
+  (e0 : ArithCoh.SerreLambda.IntegralDeterminantData R K (M0 ⧸ B0))
+  (e1 : ArithCoh.SerreLambda.IntegralDeterminantData R K (M1 ⧸ B1))
+  (f0 : ArithCoh.SerreLambda.IntegralDeterminantData R K (M0 ⧸ A0))
+  (f1 : ArithCoh.SerreLambda.IntegralDeterminantData R K (M1 ⧸ A1))
+  [Module.Projective R (↥B0 ⧸ ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.inside A0 B0)]
+  [Module.Projective R (↥B1 ⧸ ArithCoh.DRR.InsertionMaps.SubmoduleFiltration.inside A1 B1)]
+  [Module.Projective R (M0 ⧸ B0)] [Module.Projective R (M1 ⧸ B1)] [Module.Projective R (M0 ⧸ A0)]
+  [Module.Projective R (M1 ⧸ A1)] :
+  LinearEquiv.rTensor (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice)
+        (ArithCoh.DRR.InsertionMaps.canonicalInsertionMap a0 a1 b0 b1 c0 c1
+          (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.innerSequence d A0 B0 A1 B1 h0 h1 hA hB)) ≪≫ₗ
+      ArithCoh.DRR.InsertionMaps.canonicalInsertionMap b0 b1 d0 d1 e0 e1
+        (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.middleSequence d B0 B1 hB) =
+    TensorProduct.assoc R (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine c0.lattice c1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine e0.lattice e1.lattice) ≪≫ₗ
+      (LinearEquiv.lTensor (ArithCoh.SerreLambda.LambdaLine a0.lattice a1.lattice)
+          (ArithCoh.DRR.InsertionMaps.canonicalInsertionMap c0 c1 f0 f1 e0 e1
+            (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.quotientSequence d A0 B0 A1 B1 h0 h1 hA hB)) ≪≫ₗ
+        ArithCoh.DRR.InsertionMaps.canonicalInsertionMap a0 a1 d0 d1 f0 f1
+          (ArithCoh.DRR.InsertionMaps.SubcomplexFiltration.totalSequence d A0 A1 hA))
+Build completed successfully (8056 jobs).
