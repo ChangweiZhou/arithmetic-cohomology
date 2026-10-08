@@ -1,0 +1,228 @@
+=== RequestProject.SheafCohomology.ContinuousPullback ===
+
+=== RequestProject.SheafCohomology.ContinuousPullbackAudit ===
+'ArithCoh.SheafCoh.continuousSheafPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousSheafPullback_preservesFiniteLimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SheafCoh.continuousSheafPullback_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousSheafCohomologyMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.SheafCohomology.ContinuousPullbackNaturality ===
+
+=== RequestProject.SheafCohomology.ContinuousPullbackNaturalityAudit ===
+'CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Abelian.Ext.mapExactFunctor_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso_inv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SheafCoh.continuousSheafCohomologyMap_degree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomology ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomologyAudit ===
+'ArithCoh.Archimedean.complexFibreAlgebraicSheaves_isGrothendieckAbelian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicAnalyticCohomologyMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalAlgebraicAnalyticCohomologyMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH0_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicToDolbeaultH1_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== RequestProject.Archimedean.ComplexFibreOpenAlgebraicLineCoefficients ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicLineSheafEvaluation ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicLineSheafScalars ===
+
+=== RequestProject.Archimedean.ComplexFibreAlgebraicLineSheafEvaluationAudit ===
+@ArithCoh.Archimedean.complexFibreAnalytificationMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          { carrier := ArithCoh.Archimedean.ComplexRationalPoint C σ,
+              str := ArithCoh.Archimedean.openAlgebraicLinePointTopology C σ } ⟶
+            (ArithCoh.Archimedean.complexFibre C σ).toTopCat
+@ArithCoh.Archimedean.complexOpenLineSectionAt_eq_evaluated : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hpU : ↑p default ∈ U) (hpV : ↑p default ∈ V)
+  (W : (ArithCoh.Archimedean.complexFibre C σ).Opens) (hU : W ≤ U) (hV : W ≤ V)
+  (q : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W),
+  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ W q = p →
+    ArithCoh.Archimedean.complexOpenLineSectionAt C σ A s p hpU hpV =
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) q
+        ((A.e W hV) ((ArithCoh.Projective.resL (ArithCoh.Archimedean.complexLine C σ L) hU) s))
+@ArithCoh.Archimedean.complexOpenLineSectionAt_restrict : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  {U' : (ArithCoh.Archimedean.complexFibre C σ).Opens} (h : U' ≤ U)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hpU' : ↑p default ∈ U') (hpV : ↑p default ∈ V),
+  ArithCoh.Archimedean.complexOpenLineSectionAt C σ A
+      ((ArithCoh.Projective.resL (ArithCoh.Archimedean.complexLine C σ L) h) s) p hpU' hpV =
+    ArithCoh.Archimedean.complexOpenLineSectionAt C σ A s p ⋯ hpV
+@ArithCoh.Archimedean.complexOpenLineSectionAt_overlap : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V V' : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V')
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hpU : ↑p default ∈ U) (hpV : ↑p default ∈ V)
+  (hpV' : ↑p default ∈ V'),
+  ArithCoh.Archimedean.complexOpenLineSectionAt C σ A s p hpU hpV =
+    ArithCoh.Archimedean.complexLineTransitionAt C σ A B p hpV hpV' *
+      ArithCoh.Archimedean.complexOpenLineSectionAt C σ B s p hpU hpV'
+@ArithCoh.Archimedean.complexOpenLineSectionAt_top : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op ⊤)))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hpV : ↑p default ∈ V),
+  ArithCoh.Archimedean.complexOpenLineSectionAt C σ A s p ⋯ hpV =
+    ArithCoh.Archimedean.complexLineSectionAt C σ A s p hpV
+@ArithCoh.Archimedean.complexFibreOpenAlgebraicLineCoefficient_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  AnalyticOnNhd ℂ (ArithCoh.Archimedean.complexFibreOpenAlgebraicLineCoefficient C σ hSmooth L U s i)
+    (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L
+        (ArithCoh.Archimedean.complexFibreAlgebraicOpenPreimage C σ U) i).target
+@ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) →
+                ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)) →+
+                  ↥(ArithCoh.Archimedean.complexFibreOpenHolomorphicLineSubmodule C σ hSmooth L
+                      (ArithCoh.Archimedean.complexFibreAlgebraicOpenPreimage C σ U))
+@ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_restrict : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  {U U' : (ArithCoh.Archimedean.complexFibre C σ).Opens} (h : U' ≤ U)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U))),
+  (ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation C σ hSmooth L U')
+      ((ArithCoh.Projective.resL (ArithCoh.Archimedean.complexLine C σ L) h) s) =
+    (ArithCoh.Archimedean.complexFibreOpenHolomorphicLineRestrict C σ hSmooth L ⋯)
+      ((ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation C σ hSmooth L U) s)
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ArithCoh.Curves.modAb (ArithCoh.Archimedean.complexLine C σ L) ⟶
+                (TopCat.Sheaf.pushforward AddCommGrpCat (ArithCoh.Archimedean.complexFibreAnalytificationMap C σ)).obj
+                  (ArithCoh.Archimedean.complexFibreHolomorphicLineAdditiveSheaf C σ hSmooth L)
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (s : ↑((ArithCoh.Archimedean.complexLine C σ L).presheaf.obj (Opposite.op U)))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ)
+  (hz :
+    z ∈
+      (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L
+          (ArithCoh.Archimedean.complexFibreAlgebraicOpenPreimage C σ U) i).target),
+  ↑↑((CategoryTheory.ConcreteCategory.hom
+              ((ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation C σ hSmooth L).val.app (Opposite.op U)))
+            s)
+      i ⟨z, hz⟩ =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.complexRationalPointLift C σ (U ⊓ i.frameOpen)
+        (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm z) ⋯)
+      ((i.frame.e (U ⊓ i.frameOpen) ⋯) ((ArithCoh.Projective.resL (ArithCoh.Archimedean.complexLine C σ L) ⋯) s))
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_top_agrees : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (s : ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L),
+  ↑((ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf_topEquiv C σ hSmooth L)
+        ((CategoryTheory.ConcreteCategory.hom
+            ((ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation C σ hSmooth L).val.app (Opposite.op ⊤)))
+          s)) =
+    ↑((ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel C σ L hSmooth) s)
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_top_toDbarKernel : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (s : ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L),
+  have t :=
+    (ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf_topEquiv C σ hSmooth L)
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation C σ hSmooth L).val.app (Opposite.op ⊤)))
+        s);
+  ⟨↑t, ⋯⟩ = (ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel C σ L hSmooth) s
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            ℂ →
+              (ArithCoh.Curves.modAb (ArithCoh.Archimedean.complexLine C σ L) ⟶
+                ArithCoh.Curves.modAb (ArithCoh.Archimedean.complexLine C σ L))
+@ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_scalar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (a : ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar C σ L a)
+      (ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation C σ hSmooth L) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation C σ hSmooth L)
+      ((TopCat.Sheaf.pushforward AddCommGrpCat (ArithCoh.Archimedean.complexFibreAnalytificationMap C σ)).map
+        (ArithCoh.Archimedean.complexFibreModuleSheafScalarAdditive C σ
+          (ArithCoh.Archimedean.complexFibreHolomorphicLineSheaf C σ hSmooth L) a))
+'ArithCoh.Archimedean.complexFibreAnalytificationMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexOpenLineSectionAt_eq_evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexOpenLineSectionAt_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexOpenLineSectionAt_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexOpenLineSectionAt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenAlgebraicLineCoefficient_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenAlgebraicLineEvaluation_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_top_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_top_toDbarKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreAlgebraicLineSheafEvaluation_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

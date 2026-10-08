@@ -1,0 +1,10 @@
+import RequestProject.SheafCohomology.ContinuousPullback
+
+#print axioms ArithCoh.SheafCoh.continuousSheafPullback
+#print axioms ArithCoh.SheafCoh.continuousSheafPullback_preservesFiniteLimits
+#print axioms ArithCoh.SheafCoh.continuousSheafPullback_additive
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv_sections
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaHomEquiv_natural
+#print axioms ArithCoh.SheafCoh.continuousPullbackFreeYonedaIso
+#print axioms ArithCoh.SheafCoh.continuousSheafCohomologyMap
