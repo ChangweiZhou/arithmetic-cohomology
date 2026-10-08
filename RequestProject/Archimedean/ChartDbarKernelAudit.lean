@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ChartDbarKernel
+
+#print axioms ArithCoh.Archimedean.form01_eq_zero_iff
+#print axioms ArithCoh.Archimedean.dbarCoefficient_eq_zero_iff
+#print axioms ArithCoh.Archimedean.localDbarForm_eq_zero_iff_differentiableAt
+#print axioms ArithCoh.Archimedean.localDbarForm_eq_zero_on_iff_differentiableOn
+#print axioms ArithCoh.Archimedean.localDbarForm_eq_zero_on_iff_analyticOnNhd

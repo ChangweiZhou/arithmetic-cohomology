@@ -1,0 +1,120 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ChartDbarKernel.lean": {
+      "bytes": 3504,
+      "sha256": "ae4f7ea0cd160c1673ce76ed25d14fa7ccb8e237f09df16dd97210566e12a427"
+    },
+    "RequestProject/Archimedean/ChartDbarKernelAudit.lean": {
+      "bytes": 405,
+      "sha256": "4ff42a8ddcf999dbe5b31585faa031cf3766c58b2790e7de5f5034741a544ef1"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineDbarKernel.lean": {
+      "bytes": 7955,
+      "sha256": "0940534845f26a29bf35a0d2f5bbf4cdb71e99fd4f685bd93de1c4edb3e4f313"
+    },
+    "RequestProject/Archimedean/ComplexFibreLineDbarKernelAudit.lean": {
+      "bytes": 681,
+      "sha256": "5a92e71c491a8296d7ddc0b1b481d1033d4d4be65c88f3bcd380c4169136aeb5"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ChartDbarKernel",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartDbarKernel.olean RequestProject/Archimedean/ChartDbarKernel.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.5219708059958066,
+      "log_group": "dbar-kernel-check-20261008T1741"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarKernelAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ChartDbarKernelAudit.olean RequestProject/Archimedean/ChartDbarKernelAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.881011405996105,
+      "log_group": "dbar-kernel-check-20261008T1741"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDbarKernel",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDbarKernel.olean RequestProject/Archimedean/ComplexFibreLineDbarKernel.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.079953756001487,
+      "log_group": "dbar-kernel-check-20261008T1744"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDbarKernelAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLineDbarKernelAudit.olean RequestProject/Archimedean/ComplexFibreLineDbarKernelAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 27.444284655997762,
+      "log_group": "dbar-kernel-check-20261008T1744"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.form01_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.dbarCoefficient_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_eq_zero_iff_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_eq_zero_on_iff_differentiableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.localDbarForm_eq_zero_on_iff_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_eq_zero_iff_localDbarForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_eq_zero_iff_differentiableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_eq_zero_iff_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_eq_zero_iff_analyticOnNhd_of_representatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalLineDbar_eq_zero_iff_holomorphic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreHolomorphicLineZeroSubmodule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreHolomorphicLineZeroSubmodule_eq_ker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_session": 1463,
+  "final_exit_code": 0,
+  "full_repository_build_executed": false,
+  "scope": "Actual local Cauchy-Riemann criterion and equality of the intrinsic holomorphic local coefficient subspace with the actual line-valued dbar kernel; no algebraic sheaf-cohomology/GAGA/Hodge/Quillen assertion."
+}

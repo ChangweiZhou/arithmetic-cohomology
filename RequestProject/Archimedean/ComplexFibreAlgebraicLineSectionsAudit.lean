@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexFibreAlgebraicLineSections
+
+#check @ArithCoh.Archimedean.complexLineSectionAt_eq_evaluated
+#check @ArithCoh.Archimedean.complexLineSectionAt_overlap
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineCoefficient_analyticOnNhd
+#check @ArithCoh.Archimedean.sectionEvaluation_affineSectionScalarMap
+#check @ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineSection_smul
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineRealization
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_apply
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_dbar_zero
+#check @ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel
+
+#print axioms ArithCoh.Archimedean.complexLineSectionAt_eq_evaluated
+#print axioms ArithCoh.Archimedean.complexLineSectionAt_overlap
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineCoefficient_analyticOnNhd
+#print axioms ArithCoh.Archimedean.sectionEvaluation_affineSectionScalarMap
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineRealization
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_apply
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_dbar_zero
+#print axioms ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel

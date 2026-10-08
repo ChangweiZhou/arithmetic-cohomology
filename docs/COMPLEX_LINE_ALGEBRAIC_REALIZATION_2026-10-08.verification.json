@@ -1,0 +1,90 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreAlgebraicLineCoefficients.lean": {
+      "bytes": 8974,
+      "sha256": "1398953d0ab029fda67b7c53c2b0d7b9a3e442b59971a8d094afb4c0fc25d176"
+    },
+    "RequestProject/Archimedean/ComplexFibreAlgebraicLineSections.lean": {
+      "bytes": 10598,
+      "sha256": "5ca0eb9f7c636dd37adb077e45d721c2d9ebc3ed7d6ab42ac502da375f296468"
+    },
+    "RequestProject/Archimedean/ComplexFibreAlgebraicLineSectionsAudit.lean": {
+      "bytes": 1351,
+      "sha256": "078550763f62a80ab568fd54177f8481897d4303245ca1ac46b3a0f93d406198"
+    }
+  },
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAlgebraicLineCoefficients",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreAlgebraicLineCoefficients.olean RequestProject/Archimedean/ComplexFibreAlgebraicLineCoefficients.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.5815978050013655,
+      "log_group": "algebraic-line-sections-check4-20261008T1747"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAlgebraicLineSections",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreAlgebraicLineSections.olean RequestProject/Archimedean/ComplexFibreAlgebraicLineSections.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 7.636330344997987,
+      "log_group": "algebraic-line-sections-check6-20261008T1749"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAlgebraicLineSectionsAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreAlgebraicLineSectionsAudit.olean RequestProject/Archimedean/ComplexFibreAlgebraicLineSectionsAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 20.024323787001777,
+      "log_group": "algebraic-line-sections-check6-20261008T1749"
+    }
+  ],
+  "named_axiom_closures": {
+    "ArithCoh.Archimedean.complexLineSectionAt_eq_evaluated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexLineSectionAt_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAlgebraicLineCoefficient_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.sectionEvaluation_affineSectionScalarMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAlgebraicLineRealization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAlgebraicLineRealization_dbar_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_session": 41086,
+  "final_exit_code": 0,
+  "necessary_dependency_rebuild": "Projective.QcohAffineVanishing accepted source rebuilt normally,exit0,18.01771679599915seconds; old audit not repeated",
+  "full_repository_build_executed": false,
+  "scope": "Actual global algebraic sections with canonical complex scalar action map linearly into smooth descent and factor through the genuine dbar kernel. Neither injectivity/surjectivity nor RSec/Cech/GAGA/cohomology comparison is claimed."
+}
