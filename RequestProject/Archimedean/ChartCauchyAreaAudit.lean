@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ChartCauchyArea
+
+#print axioms ArithCoh.Archimedean.integrable_complexToProduct
+#print axioms ArithCoh.Archimedean.integral_complexToProduct
+#print axioms ArithCoh.Archimedean.tendsto_volume_product_square
+#print axioms ArithCoh.Archimedean.tendsto_rectAreaIntegral_square_zero
+#print axioms ArithCoh.Archimedean.rectAreaIntegral_square_eq_integral

@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ChartSmoothCompactLocalization
+
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff_apply
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff_hasCompactSupport
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff_tsupport_subset
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff_eqOn_ball
+#print axioms ArithCoh.Archimedean.chartSmoothCutoff_contDiff
+#print axioms ArithCoh.Archimedean.exists_smoothCompactSupport_tsupport_subset_eqOn_ball
+#print axioms ArithCoh.Archimedean.exists_smoothCompactSupport_eqOn_ball

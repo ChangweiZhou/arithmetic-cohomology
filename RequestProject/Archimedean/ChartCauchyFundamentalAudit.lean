@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartCauchyFundamental
+
+#print axioms ArithCoh.Archimedean.localDbar_continuous
+#print axioms ArithCoh.Archimedean.localDbar_hasCompactSupport
+#print axioms ArithCoh.Archimedean.complexInv_mul_localDbar_integrable
+#print axioms ArithCoh.Archimedean.localDbar_div_id
+#print axioms ArithCoh.Archimedean.green_integrand_eq_localDbar
+#print axioms ArithCoh.Archimedean.integral_boundary_rect_div_id

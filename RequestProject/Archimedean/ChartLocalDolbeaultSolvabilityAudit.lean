@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ChartLocalDolbeaultSolvability
+
+#print axioms ArithCoh.Archimedean.exists_contDiff_localDbar_eq_of_hasCompactSupport
+#print axioms ArithCoh.Archimedean.exists_contDiff_localDbar_eqOn_ball

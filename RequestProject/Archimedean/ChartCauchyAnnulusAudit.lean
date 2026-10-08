@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ChartCauchyAnnulus
+
+#print axioms ArithCoh.Archimedean.squareAnnulus_boundary_assembly
+#print axioms ArithCoh.Archimedean.squareAnnulus_area_assembly
+#print axioms ArithCoh.Archimedean.squareAnnulus_green_of_rectangles

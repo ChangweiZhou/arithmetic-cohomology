@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ChartCauchyFundamentalIdentity
+
+#print axioms ArithCoh.Archimedean.rectBoundaryIntegral_div_id
+#print axioms ArithCoh.Archimedean.squareAnnulus_div_id
+#print axioms ArithCoh.Archimedean.squareBoundaryIntegral_div_eq_zero
+#print axioms ArithCoh.Archimedean.complexInv_mul_localDbar_integral

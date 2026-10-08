@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreLineLocalDolbeault
+
+#check @ArithCoh.Archimedean.complexFibreLine01_exists_localPotential
+#check @ArithCoh.Archimedean.complexFibreLine01_exists_localPotential_at_complexPoint
+
+#print axioms ArithCoh.Archimedean.complexFibreLine01_exists_localPotential
+#print axioms ArithCoh.Archimedean.complexFibreLine01_exists_localPotential_at_complexPoint

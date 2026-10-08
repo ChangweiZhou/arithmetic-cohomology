@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ChartCauchyRightInverse
+
+#print axioms ArithCoh.Archimedean.localDbar_comp_sub_left
+#print axioms ArithCoh.Archimedean.cauchyTransform_localDbar_rightInverse
+#print axioms ArithCoh.Archimedean.localDbar_cauchyTransform
