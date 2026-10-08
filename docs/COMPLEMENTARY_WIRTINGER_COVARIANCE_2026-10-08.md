@@ -19,7 +19,7 @@ The exact declarations and hypotheses are in the adjacent compiler output. No de
 
 ## Draft for the existing Codex build
 
-The adjacent `actual-chart-DRAFT.patch` contains two **uncompiled** new files: the three-theorem actual complex-fibre specialization and its plain axioms audit. It is excluded from the checked source tree. Applying the patch and running the focused audit in the existing warm build is the requested collaboration step; this document does not claim that step has passed.
+The adjacent `actual-chart-DRAFT.patch` preserves the initial two-file handoff. Both files were subsequently compiled without source changes and are now in the checked source tree. See the [actual complex-fibre covariance result](ACTUAL_COMPLEX_FIBRE_COMPLEMENTARY_COVARIANCE_2026-10-08.md) for the three successful axiom queries, exact hypotheses and focused verification records. The paragraph below records the original dependency context; the draft no longer needs a first compilation.
 
 The proposed endpoints are `complexFibreGlobalChartAt_transition_form10`, `complexFibreGlobalChartAt_transition_localDbar_mul_deriv`, and `complexFibreGlobalChartAt_transition_localDbarComplementary`. They take the actual projective flat relative curve, an embedding into ℂ, an explicit smooth generic-fibre hypothesis, actual fixed-chart points and membership in the literal transition source. The two differential statements additionally assume real differentiability of the coefficient at the transitioned point. Existing full-source chart-transition analyticity supplies the analytic hypothesis.
 

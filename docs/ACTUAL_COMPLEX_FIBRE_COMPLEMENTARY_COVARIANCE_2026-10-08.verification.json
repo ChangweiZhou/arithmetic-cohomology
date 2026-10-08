@@ -1,0 +1,361 @@
+{
+  "state": "FOCUSED_LEAN_CHECK_PASSED",
+  "date_utc": "2026-10-08",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "owned_sources": {
+    "RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovariance.lean": {
+      "bytes": 4059,
+      "sha256": "a2309464578d1cd155b9f20d655bb1bfd3ad757c044cc8a2a6e6d9030b45c2f0"
+    },
+    "RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovarianceAxiomAudit.lean": {
+      "bytes": 346,
+      "sha256": "fc7467118a39383d475669b4e847c77ea35edd556e1082bd1f7d26a886b0a45c"
+    }
+  },
+  "source_matches_previously_published_draft": true,
+  "new_theorems": [
+    "ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_form10",
+    "ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbar_mul_deriv",
+    "ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbarComplementary"
+  ],
+  "axiom_closures": {
+    "complexFibreGlobalChartAt_transition_form10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "complexFibreGlobalChartAt_transition_localDbar_mul_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "complexFibreGlobalChartAt_transition_localDbarComplementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_final_session": 44724,
+  "actual_final_terminal_chunk": "cd8da1",
+  "actual_final_exit_code": 0,
+  "required_dependency_rebuilds": 50,
+  "full_repository_build_executed": false,
+  "checks": [
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "command": "lean -j1 -M6500 -o RequestProject/Round4E/GradedPieces.olean RequestProject/Round4E/GradedPieces.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 1.368050746001245
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "command": "lean -j1 -M6500 -o RequestProject/Round4E/ProjectiveSpaceCover.olean RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.1701909769981285
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "command": "lean -j1 -M6500 -o RequestProject/Round4E/ProjectiveCurve.olean RequestProject/Round4E/ProjectiveCurve.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7720261619979283
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "command": "lean -j1 -M6500 -o RequestProject/RelativeCanonical/PullbackUnit.olean RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.2202147650023107
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "command": "lean -j1 -M6500 -o RequestProject/Geometry/TwoChartGluing.olean RequestProject/Geometry/TwoChartGluing.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 25.362433313996007
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "command": "lean -j1 -M6500 -o RequestProject/Geometry/TwoChartMorphisms.olean RequestProject/Geometry/TwoChartMorphisms.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 12.399558782002714
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "command": "lean -j1 -M6500 -o RequestProject/Geometry/TwoChartCharts.olean RequestProject/Geometry/TwoChartCharts.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 33.81809857500048
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/FiniteChartGluing.olean RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 31.010090744006447
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/CoordinateRatios.olean RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 9.854431034997106
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/LocalizedDegree.olean RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.5208666500038817
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/LocalizationRestriction.olean RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.7323790080045
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/BasicSectionLocalization.olean RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.629984031002095
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/CoordinateFrame.olean RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.8718430640001316
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/IntersectionFrame.olean RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.8733905280023464
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/CoordinateOverlap.olean RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 14.331057770003099
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/FiniteChartTrivial.olean RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 18.377002387001994
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "command": "lean -j1 -M6500 -o RequestProject/ProjectiveTwists/PNTwist.olean RequestProject/ProjectiveTwists/PNTwist.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.830902687004709
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFrames",
+      "command": "lean -j1 -M6500 -o RequestProject/RelativeCanonical/PullbackLocalFrames.olean RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.4264955860053306
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AlgebraicFibres.olean RequestProject/Archimedean/AlgebraicFibres.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.426974310001242
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffineComplexPoint.olean RequestProject/Archimedean/AffineComplexPoint.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 1.7198587659950135
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffineSchemePoint.olean RequestProject/Archimedean/AffineSchemePoint.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.4709973389981315
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointHomeomorph",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PresentationPointHomeomorph.olean RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.271330550996936
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPresentation",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffineSectionPresentation.olean RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.271106995998707
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePoints",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreAffinePoints.olean RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.227145157004998
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePresentation",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/SmoothAffinePresentation.olean RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.3200346599987824
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePointPresentation",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/SmoothAffinePointPresentation.olean RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.520820673002163
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothPresentation",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreSmoothPresentation.olean RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.377141767996363
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialDerivative",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PolynomialDerivative.olean RequestProject/Archimedean/PolynomialDerivative.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.734220831996936
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialJacobian",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PolynomialJacobian.olean RequestProject/Archimedean/PolynomialJacobian.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.9264798019939917
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationComplement",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PresentationComplement.olean RequestProject/Archimedean/PresentationComplement.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.0265824960006285
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialComplementImplicit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PolynomialComplementImplicit.olean RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.985256306004885
+    },
+    {
+      "module": "RequestProject.Archimedean.ImplicitZeroSliceChart",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ImplicitZeroSliceChart.olean RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 1.8713728849979816
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialZeroLocusChart",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PolynomialZeroLocusChart.olean RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 3.6764513590023853
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLocalChart",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreLocalChart.olean RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.38451027499832
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineChartCoordinate",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffineChartCoordinate.olean RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7228337900014594
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRegularChart",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreRegularChart.olean RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.532885550004721
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChosenChart",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreChosenChart.olean RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.833398490998661
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestriction",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffinePointRestriction.olean RequestProject/Archimedean/AffinePointRestriction.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.723844135995023
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalSchemePoint",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/GlobalSchemePoint.olean RequestProject/Archimedean/GlobalSchemePoint.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.320282740998664
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalPoint",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/CommonPrincipalPoint.olean RequestProject/Archimedean/CommonPrincipalPoint.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.371201415997348
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquiv",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PrincipalAffinePointEquiv.olean RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.9249615380031173
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePoints",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PrincipalAffinePoints.olean RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.570984829995723
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalPointAffineTopology",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/GlobalPointAffineTopology.olean RequestProject/Archimedean/GlobalPointAffineTopology.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.2705372819982585
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointTopology",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibrePointTopology.olean RequestProject/Archimedean/ComplexFibrePointTopology.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.124950174998958
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartedSpace",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreChartedSpace.olean RequestProject/Archimedean/ComplexFibreChartedSpace.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.278408779995516
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemeChartRestriction",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/AffineSchemeChartRestriction.olean RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.270863500001724
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalChartAnalytic",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/PrincipalChartAnalytic.olean RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.571450499999628
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransition",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/CommonPrincipalChartTransition.olean RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.772536445998412
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalTransitions",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreGlobalTransitions.olean RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 5.385735798001406
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreWirtingerCovariance",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreWirtingerCovariance.olean RequestProject/Archimedean/ComplexFibreWirtingerCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.127080940997985
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryWirtingerCovariance",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovariance.olean RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovariance.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 4.526662092997867
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryWirtingerCovarianceAxiomAudit",
+      "command": "lean -j1 -M6500 -o RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovarianceAxiomAudit.olean RequestProject/Archimedean/ComplexFibreComplementaryWirtingerCovarianceAxiomAudit.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 14.261900549005077
+    }
+  ],
+  "local_source_base": "bacd8e777db85d54809ede1730f61c6b8a5e5809",
+  "publication_parent": "5ac8abac1a6ce3abc74b88d8332d8178c907b1be",
+  "dependency_compatibility": "The complete base-to-parent changed-path comparison contains no changed accepted module in this dependency cone or dependency/toolchain manifest. The only changed Archimedean inputs are the previously checked and published generic covariance source/audit."
+}

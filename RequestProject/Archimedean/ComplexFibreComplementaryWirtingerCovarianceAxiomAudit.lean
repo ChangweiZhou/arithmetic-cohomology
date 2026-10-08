@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreComplementaryWirtingerCovariance
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_form10
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbar_mul_deriv
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbarComplementary
