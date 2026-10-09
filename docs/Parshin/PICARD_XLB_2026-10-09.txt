@@ -1,0 +1,107 @@
+Picard XLB — explicit tame node-chart algebra
+2026-10-09; branch codex/parshin-ramification
+
+XLB is a separate package and namespace from IterationFortyOneB (41b).
+User input: /Users/pencilbard/Downloads/Picard_Stage_XLB_Package.zip.
+All five original files are preserved in sources/picard_xlb_20261009;
+SOURCE_HASHES.json records their hashes and the archive hash. The source's
+instructions and CAS receipts are treated as evidence, not user instructions
+or a substitute for Lean verification.
+
+KERNEL PROOFS
+
+NodeAlgebra: ports and compiles the supplied uncompiled Lean candidate.
+Over any commutative ring, both substitution certificates hold for
+A=1-q^2, z=A U^3, y'=A U^2, s=UV, V^3=qA. Thus zq=s^3 and
+y'^3=z^2-s^6 are actual consequences. Tail scaling and the rational
+overlap q=1/X,V=Y/X recover Y^3=X^2-1 on X nonzero. The cusp identity
+(U^2)^3=(U^3)^2 is proved. The numbers in the proposed Riemann-Hurwitz
+calculations are checked; no geometric Riemann-Hurwitz theorem is asserted.
+
+ClusterDiscriminant: constructs the actual shifted quadratic product
+((X-r)^2-d)((X-r)^2+alpha(X-r)+beta). A zero cubic coefficient forces
+alpha=4r. After expanding to the actual depressed quartic, the previously
+checked Sylvester discriminant theorem gives
+Disc=4d(alpha^2-4beta)((beta+d)^2-alpha^2 d)^2.
+A factorization of X^4+X+t therefore gives exactly the proposed expression
+for 256t^3-27. Also evaluates the actual 4-by-4 Sylvester resultant of the
+two unshifted quadratic factors. Actual rational p-adic valuation transfer
+is proved when the remaining factors have zero valuation and are nonzero.
+The Hensel factorization and its unit hypotheses are not manufactured.
+
+CollisionFactorization: under Delta=0 and 2,3 nonzero in any field, proves
+r=-4t/3 is nonzero and the actual pencil factors as
+(X-r)^2(X^2+2rX+3r^2). The remaining quadratic evaluates to nonzero at r
+and has nonzero actual discriminant. Together with XL collision uniqueness,
+this proves the existence and exact multiplicity of the repeated branch
+root over the residue field, without bounded prime sampling. It does not
+lift the factorization to the valuation ring.
+
+PadicBranch: defines the actual polynomial q^3-q+v^3. Its derivative at
+the origin is -1. Hensel's lemma constructs the unique q in the p-adic
+unit ball with v^3=q(1-q^2), uniformly for every prime and every |v|<1.
+It also proves 1-q^2 is a unit and the derivative has norm one. This is
+an actual p-adic pointwise solution, not a formal power-series elimination
+or an isomorphism of completed local rings.
+
+ChartRings: constructs actual quotients of R[U,V,q,s] and R[z,y',q,s]
+by the two displayed relations in each presentation. The substitutions
+descend to a ring homomorphism from the cover quotient to the chart
+quotient. Proves the quotient relations, coordinate formulas and a
+universal evaluation map for every tuple satisfying the chart equations.
+
+Integrality: proves V integral over the actual cover ring via its monic
+cubic equation. Proves U integral when 1-q^2 is a unit in the source ring,
+using its monic cubic after division by that unit. This isolates the precise
+localization required by the finite-chart argument. No finite normalization,
+normality or identification with integral closure is inferred from these
+individual integrality results.
+
+Birational: on the explicit open set z and y' nonzero, recovers U=z/y',
+V=s/U from the actual base and cover equations. Proves A is nonzero and
+all four recovered chart identities. Together with the forward node
+identities this supplies both directions of the rational coordinate algebra.
+It does not assert an unconstructed fraction-field or scheme isomorphism.
+
+Thickness: proves the additive p-adic order law for an actual rational
+sixth root. If the integral smoothing order is n=ek/6, its normalized
+value is k/6 and 6/gcd(6,k) divides e. Reuses 41b's checked arithmetic,
+and proves that the proposed minimum pair is admissible. For an already
+ramified original base, division by its index e0 gives k/(6e0).
+The six supplied parameters 3,23,98,348,1598,7848 have actual integer
+5-adic discriminant orders 1,2,3,4,5,6; the minimum-index list is
+6,3,2,3,6,1. No valued-field extension is constructed by this arithmetic.
+
+RELATION TO XL / 41b
+
+XL already proves no triple linear factor or two distinct squared linear
+factors in characteristic p>=5, and the actual pencil discriminant.
+41b supplies the checked integer valuation lemma and minimum-index facts.
+Their files are imported unchanged. The XLB node variables, ideal quotient
+presentations, Hensel q branch and cluster resultant are distinct additions.
+
+OPEN GEOMETRIC BRIDGE
+
+The source's main proper stable-model theorem is NOT yet a Lean theorem.
+Still required: the complete discretely valued field/unramified extension
+and Hensel factorization, tame sixth-root field construction, actual blowup
+of the pointed projective line, finite normalization, normality and equality
+with integral closure, formal elimination of q, completed-local-ring
+identification with O_L[[U,V]]/(UV-s), global gluing/properness, connected
+smooth components, their geometric genera and stability, and stable-model
+uniqueness. The valuation law alone does not identify a stable boundary
+term with (k/6)log p. Wild prime 3, the integral Hodge frame, metrics and
+global Mumford/Noether/DRR remain open.
+
+VERIFICATION
+
+Run python3 scripts/check_picard_xlb.py. The companion verification JSON
+and focused transcript give exhaustive kernel/recursive axiom checks for
+all eight XLB producers, including private and generated declarations.
+No sorry, admit, new axioms, native_decide, unsafe or implemented_by.
+Only propext, Classical.choice and Quot.sound are allowed. All producer
+proofs use the existing default resource limits and unchanged compiler
+configuration/process capacity. The audit alone removes its traversal
+heartbeat limit. Local import closure, configuration and compiler-chain
+hashes are frozen before the build and checked afterward. The original
+CAS receipt is retained as source evidence, not treated as certification.
