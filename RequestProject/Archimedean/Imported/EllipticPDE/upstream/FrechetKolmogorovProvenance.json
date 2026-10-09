@@ -1,0 +1,42 @@
+{
+  "retrieved_date": "2026-10-08",
+  "upstream_repository": "alejandro-soto-franco/EllipticPDE",
+  "commit": "ae5e3390b889404f64f1a308f4934c72c60556d9",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "original_sources": [
+    {
+      "name": "Translation",
+      "path": "lean/EllipticPdes/Analysis/Translation.lean",
+      "git_blob_sha": "49828854eedc425404ec29b924bf67f34554167e",
+      "url": "https://github.com/alejandro-soto-franco/EllipticPDE/blob/ae5e3390b889404f64f1a308f4934c72c60556d9/lean/EllipticPdes/Analysis/Translation.lean",
+      "archive": "Translation.lean.txt",
+      "port": "RequestProject/Archimedean/Imported/EllipticPDE/Translation.lean",
+      "bytes": 2984,
+      "source_sha256": "955faf94bfcd6c23b00c4957b3307e3d0da6ba42bcc4a0bf75b4488b1d17ca86"
+    },
+    {
+      "name": "FrechetKolmogorov",
+      "path": "lean/EllipticPdes/Analysis/FrechetKolmogorov.lean",
+      "git_blob_sha": "67b8fd5aed2019b2dd32aedb7abe67d92355c083",
+      "url": "https://github.com/alejandro-soto-franco/EllipticPDE/blob/ae5e3390b889404f64f1a308f4934c72c60556d9/lean/EllipticPdes/Analysis/FrechetKolmogorov.lean",
+      "archive": "FrechetKolmogorov.lean.txt",
+      "port": "RequestProject/Archimedean/Imported/EllipticPDE/FrechetKolmogorov.lean",
+      "bytes": 44461,
+      "source_sha256": "235b180768a084b0ac85ae10651f825b6526f0386a0c381e960e5ba472d23856"
+    }
+  ],
+  "local_changes": [
+    "Translation: replace broad Sobolev import with the local PoincareInequality port and use its proved real L2 norm formula.",
+    "FrechetKolmogorov: redirect project imports to local ports; adapt antilipschitz and integral_finset_sum/integrable_finset_sum API names; make finite-grid membership coercion explicit."
+  ],
+  "toolchain_policy": "Shared Lean 4.28, Mathlib pin and two-slot compiler wrapper unchanged; no upstream setup scripts executed.",
+  "scope": "The actual complex chart test-family L2 compactness theorem is proved by real/imag component recombination and volume-preserving orthonormal coordinates.",
+  "not_claimed": [
+    "Global curve compact graph embedding",
+    "Global Hodge realization",
+    "GAGA bijectivity",
+    "Quillen compatibility",
+    "Full arithmetic DRR"
+  ]
+}

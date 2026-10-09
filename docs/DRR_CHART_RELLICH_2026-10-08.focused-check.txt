@@ -1,0 +1,38 @@
+⚠ [2057/2262] Replayed RequestProject.Archimedean.ChartForms
+warning: RequestProject/Archimedean/ChartForms.lean:73:16: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [2755/2755] Built RequestProject.Archimedean.ChartRellichAudit (39s)
+info: RequestProject/Archimedean/ChartRellichAudit.lean:5:0: @ArithCoh.Archimedean.chartTestL2_translation_le : ∀ {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤) {B : ℝ},
+  0 ≤ B →
+    ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2 ≤ B ^ 2 →
+      ∀ (v : ℂ),
+        ‖(ArithCoh.Archimedean.chartL2Translate v) (ArithCoh.Archimedean.chartTestL2 f) -
+              ArithCoh.Archimedean.chartTestL2 f‖ ≤
+          2 * B * ‖v‖
+info: RequestProject/Archimedean/ChartRellichAudit.lean:6:0: @ArithCoh.Archimedean.totallyBounded_chartTestL2 : ∀ {Ω : TopologicalSpace.Opens ℂ} (S : Set (TestFunction Ω ℂ ⊤))
+  {R M B : ℝ},
+  0 ≤ B →
+    (∀ f ∈ S, ‖ArithCoh.Archimedean.chartTestL2 f‖ ≤ M) →
+      (∀ f ∈ S, tsupport ⇑f ⊆ Metric.closedBall 0 R) →
+        (∀ f ∈ S, ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2 ≤ B ^ 2) →
+          TotallyBounded (ArithCoh.Archimedean.chartTestL2 '' S)
+info: RequestProject/Archimedean/ChartRellichAudit.lean:7:0: @ArithCoh.Archimedean.isCompact_closure_chartTestL2 : ∀ {Ω : TopologicalSpace.Opens ℂ} (S : Set (TestFunction Ω ℂ ⊤))
+  {R M B : ℝ},
+  0 ≤ B →
+    (∀ f ∈ S, ‖ArithCoh.Archimedean.chartTestL2 f‖ ≤ M) →
+      (∀ f ∈ S, tsupport ⇑f ⊆ Metric.closedBall 0 R) →
+        (∀ f ∈ S, ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2 ≤ B ^ 2) →
+          IsCompact (closure (ArithCoh.Archimedean.chartTestL2 '' S))
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_MODULE RequestProject.Archimedean.ChartL2 13
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_MODULE RequestProject.Archimedean.ChartRellich 36
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_MODULE RequestProject.Archimedean.Imported.EllipticPDE.Translation 11
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_MODULE RequestProject.Archimedean.Imported.EllipticPDE.FrechetKolmogorov 83
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_TOTAL_DECLARATIONS 143
+info: RequestProject/Archimedean/ChartRellichAudit.lean:9:0: DRR_CHART_RELLICH_KERNEL_PASSED
+Build completed successfully (2755 jobs).
