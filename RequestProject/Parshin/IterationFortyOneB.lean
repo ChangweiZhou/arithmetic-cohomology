@@ -1,0 +1,5 @@
+import RequestProject.Parshin.IterationFortyOneB.NodeChart
+import RequestProject.Parshin.IterationFortyOneB.ThreeAdicDiscriminant
+import RequestProject.Parshin.IterationFortyOneB.Ramification
+import RequestProject.Parshin.IterationFortyOneB.ModularBudget
+import RequestProject.Parshin.IterationFortyOneB.SexticTwists
