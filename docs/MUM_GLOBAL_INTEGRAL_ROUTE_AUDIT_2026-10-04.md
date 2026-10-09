@@ -91,23 +91,33 @@ The moduli dependence is entirely in the global normalisation.
 ### 3b. Functorial Adams–Riemann–Roch with two coprime degrees [D, M]
 
 - **Statement used [M].** Adams–Riemann–Roch for `ψ^k` holds after inverting `k`.
-  - At class level it gives the relation `M^{k^a} ≅ 𝒪` up to inverting `k`, i.e. `k^a [M] = 0`.
-  - With `k = 2` and `k = 3`, `2^a [M] = 0` and `3^b [M] = 0` give `[M] = 0`. **The integral class
-    equation follows [D].**
-- **Isomorphism level [D].** Write `φ_2` for the trivialisation of `M^{2^a}` and `φ_3` for that of
-  `M^{3^b}`. They glue by Bézout to a trivialisation of `M` iff
-  `φ_2^{3^b} = φ_3^{2^a}` on `M^{6^{ab}}`. That requires both to be canonical and compatible with a
-  common normalisation, which has to be proved separately.
+  - If its specialization proves that the fixed Mumford error line `M` vanishes after inverting
+    `k`, then some `k^a [M] = 0` follows. That specialization and its denominator control still
+    need proof; the arithmetic `K₀` statement alone does not establish this premise.
+  - If both `2^a [M] = 0` and `3^b [M] = 0` are established, they give `[M] = 0` by Bézout [D].
+- **Isomorphism level [D], corrected 2026-10-08.** Write `φ_2` for an actual integral
+  trivialisation of `M^{2^a}` and `φ_3` for one of `M^{3^b}`. Bézout constructs an actual integral
+  trivialisation of `M` without a compatibility premise. To recover **both supplied powers
+  exactly**, one additionally needs `φ_2^{3^b} = φ_3^{2^a}` on `M^{2^a 3^b}`. Canonical
+  normalization remains a separate issue. The explicit scalar and integral linear equivalence
+  are now proved in `RequestProject/Mumford/CoprimeComparison.lean`.
 - **Requirements.** A functorial ARR with explicit control for projective lci morphisms between
   regular schemes, including singular fibres.
-  - Eriksson's functorial ARR imposes regularity conditions, and Rössler's ARR with explicit
-    denominators needs hypotheses such as smoothness [P, introduction, "Relations to other works"].
-  - Whether either covers `X → Spec 𝓞_K` with singular fibres has to be checked [M]. The
-    compatibility `φ_2^{3^b} = φ_3^{2^a}` is not addressed in [P].
+  - **Hypothesis correction 2026-10-08:** Rössler's arithmetic ARR, Theorem 3.6, allows projective,
+    flat, smooth-over-`ℚ`, lci morphisms. It does not require smooth finite fibres. Its statement
+    is in arithmetic `K₀ ⊗ ℤ[1/k]`, with an explicit `R`-genus correction; it does not itself
+    supply the two scalar lattice maps above. See the
+    [author's primary paper](https://people.maths.ox.ac.uk/rossler/mypage/pdf-files/arr.pdf).
+  - Passing from that theorem to the **fixed** Mumford error line requires determinant/Chern
+    calculations, denominator control, actual lattice realization, and metric normalization.
+    In particular, pure coprime powers of that line are not established by this audit.
 - **Lean.** This means λ-operations on determinant categories, Bott cannibalistic classes and a
   fixed-point formula: larger than EFiM.
-- **Assessment.** The most promising moduli-free idea for the **class** equation, and a research
-  problem. Not a near-term plan.
+- **Assessment, updated 2026-10-08.** Coprime descent at the integral-map level is now proved,
+  conditional on actual powered comparisons. Their geometric construction remains a research
+  problem. Numerical Noether needs only one nonzero powered integral comparison and its actual
+  norm, so it need not wait for a canonical unpowered root. See
+  `docs/DRR_MUMFORD_NOETHER_BRIDGE_2026-10-08.txt` for the precise formalized endpoints.
 
 ### 3c. Hilbert-scheme rigidity [D, M]
 

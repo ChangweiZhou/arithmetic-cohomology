@@ -1,0 +1,176 @@
+Mumford / numerical Noether bridge — 2026-10-08
+
+What changed
+
+The specified-generic-root descent in Mumford/GlobalMumford.lean is no longer
+the only formalized route to an integral comparison. The new
+Mumford/CoprimeComparison.lean computes an actual scalar and integral
+R-linear equivalence from two coprime powered comparisons of the SAME
+nonzero fractional lattices I,J:
+
+  (c) I^m = J^m,  (d) I^n = J^n,  gcd(m,n)=1,
+  a = Nat.gcdA m n, b = Nat.gcdB m n,
+  e = c^a d^b,  (e) I = J.
+
+The equivalence is literally x |-> e*x, with inverse multiplication by e^-1.
+Neither an original generic Mumford map nor a root of c/d nor a separate
+universal unit is supplied. Compatibility c^n=d^m is unnecessary for
+existence; it is necessary and sufficient to recover both powered maps
+exactly. The code proves this recovery and uniqueness of their common root.
+For example, multiplication by -1 at power 2 and by 1 at power 3 both
+identify the unit lattice over Z. They are incompatible as powers of one
+map, but Bézout still gives an integral map of the original lattice.
+
+DRR/Noether/CoprimeComparison.lean specializes the constructed map to
+metrized number-field lines. Its norm is not silently set to one:
+
+  infiniteDefect(L,M,e,w)
+    = a*poweredInfiniteDefect(L,M,m,c,w)
+      + b*poweredInfiniteDefect(L,M,n,d,w).
+
+The integral-only Noether theorem retains this correction. If both
+powered comparisons are actual isometries, the constructed integral map
+is an isometry and the existing unpowered numerical Noether endpoint
+applies. These are comparisons of actual submodules, not Picard classes.
+
+The shorter route for numerical Noether
+
+DRR/Noether/PoweredComparison.lean proves that ONE nonzero powered
+integral comparison suffices for the degree formula. Let L=lambda^12 and
+M=kappa tensor boundary. For N != 0 and nonzero b with
+
+  (b) lambda.lattice^(12*N)
+    = (kappa.lattice * boundary.lattice)^N,
+
+the exact conclusion is
+
+  12*deg(lambda) = deg(kappa)+deg(boundary)
+    + sum_w mult(w)*poweredInfiniteDefect(L,M,N,b,w)/N.
+
+An actual powered norm calculation of the form
+
+  log(w b) + N*(metric(kappa,w)+metric(boundary,w))
+    = N*(12*metric(lambda,w)+A(w))
+
+gives the same formula with correction sum_w mult(w)*A(w). An isometry
+is the specialization A=0. No root of b is required. This does NOT claim
+that uncorrected Quillen metrics have A=0; the geometric metric theorem
+must calculate the correction in the project's fixed convention.
+
+Residual torsion does not force root extraction for numerical Noether.
+If actual comparisons eventually arrive at exponents 2^a and 2*3^b
+(a >= 1), apply coprime descent to the SQUARED error line with exponents
+2^(a-1) and 3^b. This constructs a comparison at power 2, which is enough
+for the powered numerical theorem. This is an application of the proved
+lemmas, not a claim that ARR has furnished those geometric maps.
+
+Primary-source assessment
+
+Rössler, “An Adams-Riemann-Roch theorem in Arakelov geometry”, introduction
+and Theorem 3.6, applies to projective flat smooth-over-Q lci morphisms.
+Thus singular finite fibres do not by themselves disqualify this source.
+The theorem is an equality in arithmetic K0 after inverting k, with the
+Bott class multiplied by 1+R(T)-k*phi^k R(T). The determinant of its
+pushforward has the Quillen metric. It is a plausible source of a powered
+comparison, not an existing Lean producer of one. Extracting the fixed
+12th Mumford line requires explicit determinant/Chern and localized c2
+calculations; pure 2-power and 3-power comparisons are NOT established.
+https://people.maths.ox.ac.uk/rossler/mypage/pdf-files/arr.pdf
+
+Rössler's rational GRR step (section 8, Lemma 8.4 and Theorem 8.6) loses
+torsion; using it as a denominator-free Mumford trivialization is invalid.
+
+An independent formal expansion explains a possible residual 2-torsion
+obstruction. For a smooth rank-one cotangent class omega, put t=omega-1.
+Modulo t^3, the inverse Bott classes are
+
+  theta^2(omega)^-1 = 1/2 - t/4 + t^2/8,
+  theta^3(omega)^-1 = 1/3 - t/3 + 2*t^2/9.
+
+IF integral cubic determinant truncation, actual duality and the pairing
+identification are proved, the smooth algebraic determinant calculation
+would yield M=0 in Pic[1/2] but only 2*M=0 in Pic[1/3], for
+M=12*lambda-kappa. These are an inference from the expansion, not the
+statement of Rössler's theorem and not a Lean theorem in this checkpoint.
+For singular lci virtual cotangent classes there is an additional gamma^2
+term to identify with the actual boundary. None of these unsupplied
+identifications may be omitted. The squared-line numerical bridge above
+explains how residual 2-torsion could be bypassed once actual maps and
+their analytic correction are constructed.
+
+Gillet–Rössler–Soulé, “An arithmetic Riemann-Roch theorem in higher degrees”,
+Theorem 3.2 and Definition 3.1, gives a direct rational arithmetic Chow
+formula for regular arithmetic varieties and a projective flat morphism
+smooth over Q, retaining 1-a(R(T)). It confirms that the analytic term is
+part of the theorem. Its arithmetic Chow pushforward, Chern/Todd machinery,
+localized c2 interpretation and analytic torsion are not formalized here.
+https://arxiv.org/pdf/0802.1400
+
+Eriksson–Freixas i Montplet, “The Deligne–Riemann–Roch isomorphism”, Theorem A,
+constructs canonical Q-line isomorphisms for flat locally projective lci
+morphisms. Bounded-denominator realizations can furnish honest powers.
+No denominator-free 12th root, integral boundary identification or metric
+comparison is imported from this paper as a premise or axiom. Numerical
+Noether can use a proved powered comparison without extracting that root.
+https://arxiv.org/html/2509.05077v2
+
+There is also a concrete generic-fibre route in Rössler's “A local
+refinement of the Adams-Riemann-Roch theorem in degree one”, Theorem 1.1
+and Remark 1.2. For smooth cohomologically flat curves over Z[1/2] it
+constructs lambda(L)^16 = lambda(L^2)^7 lambda(L^2*omega)^-4
+lambda(L^2*omega^2), compatibly with base change. Taking L=O and using
+duality gives lambda(omega^2)=lambda(omega)^13 without a moduli proof.
+This can supply a generic map in characteristic zero once its actual
+geometric fixed-point construction is formalized. Its normalization
+relative to Mumford is only conjectured to differ by +/-2^k, and it
+does not furnish the nodal/integral-at-2 extension or a Quillen isometry.
+It is a possible replacement for the existing generic-section input,
+not a theorem imported into Lean.
+https://people.maths.ox.ac.uk/rossler/mypage/pdf-files/GRR-loc.pdf
+
+The parallel plane-quartic investigation yields a restricted, noncircular
+geometric route: actual adjunction and projective restriction cohomology
+would identify the existing quotient Petri bases with pi_*omega and
+pi_*omega^2. Then lambda_2=lambda^4, kappa=lambda^3, and the primitive
+quartic discriminant section in lambda^9 gives lambda^12=kappa*O(Delta)
+after a direct node-valuation theorem. The primitive polynomial is
+4^-7 times the resultant of the three partials, normalized over Z before
+specialization. Existing Parshin XVIII/XXI modules prove coordinate and
+module statements; they do not provide these adjunction/cohomology maps.
+The other chat confirmed those geometric producers are not yet present.
+This route is restricted to genuine canonical plane families. It does not
+cover arbitrary genus, hyperelliptic/separating charts, or integral metric
+normalization. Source: Lachaud–Ritzenthaler–Zykin, sections 3.1–3.2.
+https://gaati.org/zykin/zykin/2010_Klein.pdf
+
+Remaining producer obligations
+
+1. Construct ONE actual powered comparison on the geometric lambda,
+   kappa and boundary lattices, plus its proved norm, for numerical Noether.
+2. Alternatively construct TWO such algebraic comparisons with coprime
+   exponents to obtain an actual integral Mumford map. Prove compatibility
+   and normalization only if the designated canonical map is required.
+3. Identify boundary with the global localized cotangent c2/node term.
+4. Prove the Quillen correction on the same map and actual metrics.
+
+The genuine lambda fractional producer already exists in
+Parshin/PrymProducerBridge/FractionalProducer.lean. Reuse it. The new
+comparison hypotheses do not assume numerical Noether, but they remain
+unproved geometric inputs. Full Mumford and full DRR are not proved by
+this checkpoint.
+
+Verification
+
+Final focused gate passed: 8,057 Lake jobs; all 40 producer declarations
+kernel checked (13 Mumford, 15 powered Noether, 12 coprime Noether).
+Recursive axioms are exactly propext, Quot.sound and Classical.choice.
+The 32-file local import closure contains no forbidden proof escapes;
+source, configuration and compiler hashes stayed unchanged during the gate.
+
+The focused combined audit checks every declaration in the three new
+producer modules and recursively collects its axioms. The source gate
+scans the entire local import closure for proof placeholders, unsafe code,
+native_decide and implemented_by, and hashes the closure plus the fixed
+compiler/configuration before and after the build. See the adjacent
+.verification.json and .focused-check.txt receipts. The compiler version,
+Mathlib pin, wrapper, thread count and two-process capacity are unchanged.
