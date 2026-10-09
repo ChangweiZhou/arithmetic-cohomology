@@ -1,0 +1,35 @@
+Mumford geometric product checkpoint — 2026-10-09
+
+TensorTotalQuasiIso and TensorTotalLeftQuasiIso prove that the genuine tensor
+complex preserves actual quasi-isomorphisms with bounded flat terms on either
+side, retaining the total differential and its signs. AtlasFiniteTensor applies
+this to both genuine finite curve model maps into the original full atlas tensor
+complex. It retains degree two and cohomology torsion.
+
+ExternalTensorOpenIso constructs the actual external section isomorphism on
+product opens, including its normalized inverse. ProductCechComparison and
+ProductCechTermIso give a genuine all-degree cochain isomorphism from the full
+product tensor atlas complex to the original double rectangle total, proving
+both actual differential equations and deriving the coefficient inverses.
+
+ProductCechGeometry constructs the actual finite affine rectangle cover and
+external tensor line frames, derives quasicoherence, and proves every positive
+sheaf cohomology group vanishes on every nonempty original rectangle.
+NatBicomplexCoordinates constructs finite antidiagonal coordinates of the real
+natural-degree total. DoubleCechFreeResolution constructs actual free abelian
+sheaves on rectangle intersections and the Hom-to-double-total equivalence,
+including both original alternating free-sheaf boundary formulas.
+
+PlaneDiagonalConormalBaseChange and PlaneDiagonalConormalSwap construct the
+actual localized cotangent-conormal isomorphism and transport the original
+factor swap, proving it acts by negation.
+
+The global Mumford isomorphism and Noether formula are still unproved. The
+augmented double free resolution and its actual derived cohomology comparison,
+Nat/Z tensor compatibility, geometric surface models and restriction rows,
+global determinant descent, and integral/boundary extension remain open.
+
+The accompanying private-import kernel audit checks every declaration in all
+eleven modules and recursively permits only propext, Classical.choice and
+Quot.sound. The fixed driver scans the local source import closure for proof
+escapes and verifies all source, configuration and compiler hashes stay unchanged.
