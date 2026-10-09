@@ -1,0 +1,753 @@
+{
+  "scope": "Supplementary exact Python checks only; not Lean proofs or geometric/analytic realization. Original supplied receipts remain unchanged.",
+  "runtime": "/private/tmp/genus3-mixed-check-venv/bin/python",
+  "results": {
+    "xxiv_attachment_check_log": {
+      "sha256": "13440811cd0aac847f9a702bb78cdfd7da63eb335d71fdd16d2bd56551cd7ee2",
+      "contents": "PASS: five maximal genus-3 stable graphs, 42 contraction types including smooth, 41 singular.\nPASS: edge histogram {0: 1, 1: 2, 2: 5, 3: 9, 4: 12, 5: 8, 6: 5}\nPASS: cycle Gram equals cotree polynomial on all five types.\nPASS: exact determinant response = weighted cotree probabilities; Hessian is covariance.\nPASS: nonpositive mixed Hessian entries, zero row sums, resistance forest formulas.\nPASS: all edge weights equal 1 - effective resistance / edge length.\nPASS: plumbing unit-perturbation bound on all five maximal graphs.\nPASS: 30 edge contraction/deletion identities and tropical max-monomial slopes.\nTYPE 1: edges=['0-1', '0-1', '0-2', '1-3', '2-3', '2-3'], spanning_trees=12, r=3, tropical=13\nTYPE 2: edges=['0-0', '0-1', '1-2', '1-2', '2-3', '3-3'], spanning_trees=2, r=3, tropical=11\nTYPE 3: edges=['0-0', '0-1', '1-2', '1-3', '2-3', '2-3'], spanning_trees=5, r=3, tropical=12\nTYPE 4: edges=['0-1', '0-2', '0-3', '1-2', '1-3', '2-3'], spanning_trees=16, r=3, tropical=15\nTYPE 5: edges=['0-0', '0-1', '1-2', '1-3', '2-2', '3-3'], spanning_trees=1, r=3, tropical=12\nReceipt: /private/tmp/genus3-iteration24-extra-check/verification.json\n"
+    },
+    "xxiv_attachment_check_receipt": {
+      "sha256": "ecdf4302f60a69df5dc0cc4c9539e540863aacb4b04c031077343714032bcb4a",
+      "contents": {
+        "method": "exact SymPy graph identities, NOT complex-analytic Hodge or number-field BMY",
+        "maximal_topologies": 5,
+        "contraction_isomorphism_types": 42,
+        "edge_histogram": {
+          "0": 1,
+          "1": 2,
+          "2": 5,
+          "3": 9,
+          "4": 12,
+          "5": 8,
+          "6": 5
+        },
+        "nonsmooth_types": 41,
+        "all_polynomial_and_forest_tests_passed": true,
+        "models": [
+          {
+            "edges": [
+              "0-1",
+              "0-1",
+              "0-2",
+              "1-3",
+              "2-3",
+              "2-3"
+            ],
+            "r": 3,
+            "tree_count": 12,
+            "polynomial": "L0*L1*L4 + L0*L1*L5 + L0*L2*L4 + L0*L2*L5 + L0*L3*L4 + L0*L3*L5 + L0*L4*L5 + L1*L2*L4 + L1*L2*L5 + L1*L3*L4 + L1*L3*L5 + L1*L4*L5",
+            "weighted_lengths": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "weighted_projection_q": [
+              "129/343",
+              "236/343",
+              "99/343",
+              "132/343",
+              "205/343",
+              "228/343"
+            ],
+            "max_tropical_exponent": 13,
+            "hessian_offdiag_negative": true,
+            "resistance_forest_tests": 6,
+            "contraction_tests": 6
+          },
+          {
+            "edges": [
+              "0-0",
+              "0-1",
+              "1-2",
+              "1-2",
+              "2-3",
+              "3-3"
+            ],
+            "r": 3,
+            "tree_count": 2,
+            "polynomial": "L0*L2*L5 + L0*L3*L5",
+            "weighted_lengths": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "weighted_projection_q": [
+              "1",
+              "0",
+              "3/7",
+              "4/7",
+              "0",
+              "1"
+            ],
+            "max_tropical_exponent": 11,
+            "hessian_offdiag_negative": true,
+            "resistance_forest_tests": 6,
+            "contraction_tests": 6
+          },
+          {
+            "edges": [
+              "0-0",
+              "0-1",
+              "1-2",
+              "1-3",
+              "2-3",
+              "2-3"
+            ],
+            "r": 3,
+            "tree_count": 5,
+            "polynomial": "L0*L2*L4 + L0*L2*L5 + L0*L3*L4 + L0*L3*L5 + L0*L4*L5",
+            "weighted_lengths": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "weighted_projection_q": [
+              "1",
+              "0",
+              "33/107",
+              "44/107",
+              "65/107",
+              "72/107"
+            ],
+            "max_tropical_exponent": 12,
+            "hessian_offdiag_negative": true,
+            "resistance_forest_tests": 6,
+            "contraction_tests": 6
+          },
+          {
+            "edges": [
+              "0-1",
+              "0-2",
+              "0-3",
+              "1-2",
+              "1-3",
+              "2-3"
+            ],
+            "r": 3,
+            "tree_count": 16,
+            "polynomial": "L0*L1*L3 + L0*L1*L4 + L0*L1*L5 + L0*L2*L3 + L0*L2*L4 + L0*L2*L5 + L0*L3*L5 + L0*L4*L5 + L1*L2*L3 + L1*L2*L4 + L1*L2*L5 + L1*L3*L4 + L1*L4*L5 + L2*L3*L4 + L2*L3*L5 + L3*L4*L5",
+            "weighted_lengths": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "weighted_projection_q": [
+              "129/571",
+              "220/571",
+              "267/571",
+              "360/571",
+              "365/571",
+              "372/571"
+            ],
+            "max_tropical_exponent": 15,
+            "hessian_offdiag_negative": true,
+            "resistance_forest_tests": 6,
+            "contraction_tests": 6
+          },
+          {
+            "edges": [
+              "0-0",
+              "0-1",
+              "1-2",
+              "1-3",
+              "2-2",
+              "3-3"
+            ],
+            "r": 3,
+            "tree_count": 1,
+            "polynomial": "L0*L4*L5",
+            "weighted_lengths": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "weighted_projection_q": [
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "1"
+            ],
+            "max_tropical_exponent": 12,
+            "hessian_offdiag_negative": true,
+            "resistance_forest_tests": 6,
+            "contraction_tests": 6
+          }
+        ]
+      }
+    },
+    "xxv_integral_jump_check_log": {
+      "sha256": "56445c473da24425ab4dd9cc069cefd42fbfb4bad313d0e7ce90009e3a735915",
+      "contents": "PASS: 5 maximal graphs, 41 singular genus-3 types plus smooth.\nPASS: integral cycle lattice determinant = subdivided graph tree count for 168 assignments.\nPASS: Smith normal forms give exact finite discriminant group order.\nPASS: K4 unit-weight discriminant group has Smith diagonal [1, 4, 4]\nPASS: Thomson minimum jump equals nonnegative sum of weighted squared differences for 123 charges.\nPASS: strictly positive generic mixed-scale jumps 61 /  123 .\nPASS: proportional scalings have identically zero jump on 123 charge tests.\nPASS: P(n) <= D^r/r! for r>=1 and D>0; Phi=1 when r=0.\nRESTRICTION: tests do not certify actual Neron realization, Faltings asymptotic, or arithmetic Parshin bound.\nRECEIPT: /private/tmp/genus3-iteration25-check/verification.json\n"
+    },
+    "xxv_integral_jump_check_receipt": {
+      "sha256": "aca941ec2530efdee420f17b2f899885e08cb95ec79bc3e01397b2d0431597a4",
+      "contents": {
+        "method": "EXACT sympy rational/integer tests; RAYNAUD AND FALTINGS EXTERNAL",
+        "genus": 3,
+        "maximal_types": 5,
+        "all_stable_types": 42,
+        "singular_types": 41,
+        "edge_census": {
+          "0": 1,
+          "1": 2,
+          "2": 5,
+          "3": 9,
+          "4": 12,
+          "5": 8,
+          "6": 5
+        },
+        "graph_length_assignments_per_type": 4,
+        "tests_integral_component_formula": 168,
+        "charge_jump_tests": 123,
+        "strictly_positive_jump_tests": 61,
+        "proportional_jump_zero_tests": 123,
+        "K4_smith_diagonal": [
+          1,
+          4,
+          4
+        ],
+        "all_passed": true,
+        "examples": [
+          {
+            "vertices": 4,
+            "edges": 6,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 6,
+            "graph_component_orders": {
+              "n": "343",
+              "m": "483"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 6,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 4,
+            "graph_component_orders": {
+              "n": "42",
+              "m": "70"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 6,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 5,
+            "graph_component_orders": {
+              "n": "107",
+              "m": "118"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 6,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 6,
+            "graph_component_orders": {
+              "n": "571",
+              "m": "624"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 6,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "30",
+              "m": "20"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 5,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "47",
+              "m": "52"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 5,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 3,
+            "graph_component_orders": {
+              "n": "199",
+              "m": "244"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 5,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "35",
+              "m": "28"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 5,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 3,
+            "graph_component_orders": {
+              "n": "65",
+              "m": "102"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 5,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 4,
+            "graph_component_orders": {
+              "n": "7",
+              "m": "14"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 5,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 5,
+            "graph_component_orders": {
+              "n": "65",
+              "m": "51"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 5,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "20",
+              "m": "12"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 5,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "5",
+              "m": "4"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 4,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "44",
+              "m": "114"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 4,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "50",
+              "m": "154"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "7",
+              "m": "14"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 3,
+            "graph_component_orders": {
+              "n": "33",
+              "m": "61"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "20",
+              "m": "27"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "26",
+              "m": "47"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "4",
+              "m": "6"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 4,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 4,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 4,
+            "graph_component_orders": {
+              "n": "5",
+              "m": "9"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 4,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "4",
+              "m": "6"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 4,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "12",
+              "m": "24"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 4,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "20",
+              "m": "54"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 3,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "11",
+              "m": "38"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 3,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 2,
+            "graph_component_orders": {
+              "n": "5",
+              "m": "9"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 3,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 4,
+            "edges": 3,
+            "graph_cycle_rank": 0,
+            "resistance_charge_tests": 6,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "1"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 3,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "3",
+              "m": "8"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 3,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 3,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "5",
+              "m": "18"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 3,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "3",
+              "m": "8"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 2,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 1,
+            "edges": 3,
+            "graph_cycle_rank": 3,
+            "resistance_charge_tests": 0,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "6",
+              "m": "40"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 2,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 2,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 1,
+            "graph_component_orders": {
+              "n": "3",
+              "m": "7"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 3,
+            "edges": 2,
+            "graph_cycle_rank": 0,
+            "resistance_charge_tests": 3,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "1"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 1,
+            "edges": 2,
+            "graph_cycle_rank": 2,
+            "resistance_charge_tests": 0,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "2",
+              "m": "10"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 2,
+            "edges": 1,
+            "graph_cycle_rank": 0,
+            "resistance_charge_tests": 1,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "1"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 1,
+            "edges": 1,
+            "graph_cycle_rank": 1,
+            "resistance_charge_tests": 0,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "2"
+            },
+            "uniform_component_group_bound_passed": true
+          },
+          {
+            "vertices": 1,
+            "edges": 0,
+            "graph_cycle_rank": 0,
+            "resistance_charge_tests": 0,
+            "strictly_positive_jump_tests": 0,
+            "graph_component_orders": {
+              "n": "1",
+              "m": "1"
+            },
+            "uniform_component_group_bound_passed": true
+          }
+        ]
+      }
+    },
+    "xxv_epsilon_probe_log": {
+      "sha256": "2356124ca52a44399987b98dfe398bcd7edc87c261981a8f7726047fdaa3c4a3",
+      "contents": "EPSILON jump: 328 exact samples; negative 0 positive 176 zero 152\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 190099585/314938827\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 64603742/325571103\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 26999321/400269303\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 74788467071/89441481393\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 1489944268/2175921279\nPOS Graph(genera=(0, 0, 0, 0), edges=((0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 3))) 20088014/126769203\nK4 equal epsilon [11/6]\n"
+    },
+    "xxv_epsilon_probe_receipt": {
+      "sha256": "d0540abd08587fac0f2312557672586c0574c2081622eaaad412d1dc515bc173",
+      "contents": {
+        "nature": "FINITE EXACT RATIONAL SAMPLES ONLY: NOT A CONCAVITY THEOREM",
+        "stable_singular_types": 41,
+        "length_vector_pairs": 328,
+        "positive": 176,
+        "zero": 152,
+        "negative": 0,
+        "proposed_target": "epsilon_Gamma(a+b)>=epsilon_Gamma(a)+epsilon_Gamma(b) on every genus-three stable graph",
+        "proof_status": "OPEN"
+      }
+    }
+  }
+}

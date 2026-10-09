@@ -1,0 +1,8 @@
+import RequestProject.Parshin.IterationTwentySeven.CompactNorm
+import RequestProject.Parshin.IterationTwentySeven.DyadicCompact
+import RequestProject.Parshin.IterationTwentySeven.DyadicJacobian
+import RequestProject.Parshin.IterationTwentySeven.QuarticCorrection
+import RequestProject.Parshin.IterationTwentySeven.EpsilonUpper
+import RequestProject.Parshin.IterationTwentySeven.OddBoundary
+import RequestProject.Parshin.IterationTwentySeven.CompactFamily
+import RequestProject.Parshin.IterationTwentySeven.FamilyEpsilon
