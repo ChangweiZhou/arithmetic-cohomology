@@ -1,0 +1,166 @@
+⚠ [2394/2487] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8048/8057] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8055/8057] Built RequestProject.DRR.Noether.PoweredComparison (106s)
+✔ [8056/8057] Built RequestProject.DRR.Noether.CoprimeComparison (94s)
+ℹ [8057/8057] Built RequestProject.DRR.Noether.MumfordBridgeAudit (283s)
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:5:0: @ArithCoh.Mumford.coprimeScalar_lattice : ∀ {K : Type u_1} [inst : Field K] {R : Type u_2} [inst_1 : CommRing R]
+  [IsDedekindDomain R] [inst_3 : Algebra R K] [inst_4 : IsFractionRing R K] {m n : ℕ},
+  m.Coprime n →
+    ∀ {I J : FractionalIdeal (nonZeroDivisors R) K},
+      I ≠ 0 →
+        J ≠ 0 →
+          ∀ {c d : K},
+            c ≠ 0 →
+              d ≠ 0 →
+                FractionalIdeal.spanSingleton (nonZeroDivisors R) c * I ^ m = J ^ m →
+                  FractionalIdeal.spanSingleton (nonZeroDivisors R) d * I ^ n = J ^ n →
+                    FractionalIdeal.spanSingleton (nonZeroDivisors R) (ArithCoh.Mumford.coprimeScalar m n c d) * I = J
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:6:0: @ArithCoh.Mumford.coprimeLatticeEquiv_apply : ∀ {K : Type u_1} [inst : Field K] {R : Type u_2} [inst_1 : CommRing R]
+  [inst_2 : IsDedekindDomain R] [inst_3 : Algebra R K] [inst_4 : IsFractionRing R K] {m n : ℕ} (hmn : m.Coprime n)
+  {I J : FractionalIdeal (nonZeroDivisors R) K} (hI : I ≠ 0) (hJ : J ≠ 0) {c d : K} (hc : c ≠ 0) (hd : d ≠ 0)
+  (hm : FractionalIdeal.spanSingleton (nonZeroDivisors R) c * I ^ m = J ^ m)
+  (hn : FractionalIdeal.spanSingleton (nonZeroDivisors R) d * I ^ n = J ^ n) (x : ↥↑I),
+  ↑((ArithCoh.Mumford.coprimeLatticeEquiv hmn hI hJ hc hd hm hn) x) = ArithCoh.Mumford.coprimeScalar m n c d * ↑x
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:7:0: @ArithCoh.Mumford.coprimeScalar_powers : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ},
+  m.Coprime n →
+    ∀ {c d : K},
+      c ≠ 0 →
+        d ≠ 0 →
+          c ^ n = d ^ m →
+            ArithCoh.Mumford.coprimeScalar m n c d ^ m = c ∧ ArithCoh.Mumford.coprimeScalar m n c d ^ n = d
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:8:0: @ArithCoh.Mumford.coprime_commonRoot_unique : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ},
+  m.Coprime n → ∀ {e f : K}, e ≠ 0 → f ≠ 0 → e ^ m = f ^ m → e ^ n = f ^ n → e = f
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:9:0: @ArithCoh.DRR.Noether.infiniteDefect_coprimeScalar : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (L M : ArithCoh.Parshin.MetrizedFractionalLine K) {m n : ℕ},
+  m.Coprime n →
+    ∀ {c d : K},
+      c ≠ 0 →
+        d ≠ 0 →
+          ∀ (w : NumberField.InfinitePlace K),
+            ArithCoh.DRR.Noether.infiniteDefect L M (ArithCoh.Mumford.coprimeScalar m n c d) w =
+              ↑(m.gcdA n) * ArithCoh.DRR.Noether.poweredInfiniteDefect L M m c w +
+                ↑(m.gcdB n) * ArithCoh.DRR.Noether.poweredInfiniteDefect L M n d w
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:10:0: @ArithCoh.DRR.Noether.noether_degree_of_coprime_integral_comparisons : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) {m n : ℕ},
+  m.Coprime n →
+    ∀ {c d : K},
+      c ≠ 0 →
+        d ≠ 0 →
+          FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) c * lambda.lattice ^ (12 * m) =
+              (kappa.lattice * boundary.lattice) ^ m →
+            FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) d *
+                  lambda.lattice ^ (12 * n) =
+                (kappa.lattice * boundary.lattice) ^ n →
+              12 * lambda.degree =
+                kappa.degree + boundary.degree +
+                  ∑ w,
+                    ↑w.mult *
+                      (↑(m.gcdA n) *
+                          ArithCoh.DRR.Noether.poweredInfiniteDefect (lambda.tensorPower 12) (kappa.tensor boundary) m c
+                            w +
+                        ↑(m.gcdB n) *
+                          ArithCoh.DRR.Noether.poweredInfiniteDefect (lambda.tensorPower 12) (kappa.tensor boundary) n d
+                            w)
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:11:0: @ArithCoh.DRR.Noether.noether_degree_of_coprime_integral_isometries : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) {m n : ℕ},
+  m.Coprime n →
+    ∀ {c d : K},
+      c ≠ 0 →
+        d ≠ 0 →
+          FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) c * lambda.lattice ^ (12 * m) =
+              (kappa.lattice * boundary.lattice) ^ m →
+            FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) d *
+                  lambda.lattice ^ (12 * n) =
+                (kappa.lattice * boundary.lattice) ^ n →
+              (∀ (w : NumberField.InfinitePlace K),
+                  Real.log (w c) + ↑m * (kappa.logMetric w + boundary.logMetric w) = ↑m * (12 * lambda.logMetric w)) →
+                (∀ (w : NumberField.InfinitePlace K),
+                    Real.log (w d) + ↑n * (kappa.logMetric w + boundary.logMetric w) = ↑n * (12 * lambda.logMetric w)) →
+                  12 * lambda.degree = kappa.degree + boundary.degree
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:12:0: @ArithCoh.DRR.Noether.noether_degree_of_powered_integral_comparison : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) {N : ℕ},
+  N ≠ 0 →
+    ∀ (b : K),
+      b ≠ 0 →
+        FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) b * lambda.lattice ^ (12 * N) =
+            (kappa.lattice * boundary.lattice) ^ N →
+          12 * lambda.degree =
+            kappa.degree + boundary.degree +
+              (∑ w,
+                  ↑w.mult *
+                    ArithCoh.DRR.Noether.poweredInfiniteDefect (lambda.tensorPower 12) (kappa.tensor boundary) N b w) /
+                ↑N
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:13:0: @ArithCoh.DRR.Noether.noether_degree_of_powered_integral_norm : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) {N : ℕ},
+  N ≠ 0 →
+    ∀ (b : K),
+      b ≠ 0 →
+        FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) b * lambda.lattice ^ (12 * N) =
+            (kappa.lattice * boundary.lattice) ^ N →
+          ∀ (a : NumberField.InfinitePlace K → ℝ),
+            (∀ (w : NumberField.InfinitePlace K),
+                Real.log (w b) + ↑N * (kappa.logMetric w + boundary.logMetric w) =
+                  ↑N * (12 * lambda.logMetric w + a w)) →
+              12 * lambda.degree = kappa.degree + boundary.degree + ∑ w, ↑w.mult * a w
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:14:0: @ArithCoh.DRR.Noether.noether_degree_of_powered_integral_isometry : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (lambda kappa boundary : ArithCoh.Parshin.MetrizedFractionalLine K) {N : ℕ},
+  N ≠ 0 →
+    ∀ (b : K),
+      b ≠ 0 →
+        FractionalIdeal.spanSingleton (nonZeroDivisors (NumberField.RingOfIntegers K)) b * lambda.lattice ^ (12 * N) =
+            (kappa.lattice * boundary.lattice) ^ N →
+          (∀ (w : NumberField.InfinitePlace K),
+              Real.log (w b) + ↑N * (kappa.logMetric w + boundary.logMetric w) = ↑N * (12 * lambda.logMetric w)) →
+            12 * lambda.degree = kappa.degree + boundary.degree
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_MODULE RequestProject.Mumford.CoprimeComparison 13
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_MODULE RequestProject.DRR.Noether.PoweredComparison 15
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_MODULE RequestProject.DRR.Noether.CoprimeComparison 12
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_TOTAL_DECLARATIONS 40
+info: RequestProject/DRR/Noether/MumfordBridgeAudit.lean:16:0: DRR_MUMFORD_BRIDGE_KERNEL_PASSED
+Build completed successfully (8057 jobs).
