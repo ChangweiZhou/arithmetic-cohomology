@@ -1,0 +1,63 @@
+{
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.IterationForty.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-09T20:12:55.909136+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "08be5d59b65d68fcddaebbb9be2cd26f4efbdd1a",
+  "head_at_start": "08be5d59b65d68fcddaebbb9be2cd26f4efbdd1a",
+  "jobs": 3124,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 130,
+    "module_counts": {
+      "RequestProject.Parshin.IterationForty.ArchimedeanScaling": 21,
+      "RequestProject.Parshin.IterationForty.CollisionClassification": 12,
+      "RequestProject.Parshin.IterationForty.DefectBudget": 10,
+      "RequestProject.Parshin.IterationForty.IntegralDiscriminant": 13,
+      "RequestProject.Parshin.IterationForty.ProjectiveJacobian": 10,
+      "RequestProject.Parshin.IterationForty.QuarticAlgebra": 64
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/IterationForty.lean": "537b360a7ebdb3285c13018688782878084aa515b06c3db47bc2e1474884da5c",
+    "RequestProject/Parshin/IterationForty/ArchimedeanScaling.lean": "b21e99ae4c6af8327129ed331dc8899a9a78bd4a0d70806ff876fadff032df52",
+    "RequestProject/Parshin/IterationForty/Audit.lean": "930fad24104aa738b93eaab843fc7db8f401b23750545076bd872da11d0681cf",
+    "RequestProject/Parshin/IterationForty/CollisionClassification.lean": "7b641977c365909d54540bc0208106036f663613a92684e272b5593c74be0aaf",
+    "RequestProject/Parshin/IterationForty/DefectBudget.lean": "54b6dd3613578c9723aa5b6fa5ca706c6f50c6241cf211a7a81fd355ff618749",
+    "RequestProject/Parshin/IterationForty/IntegralDiscriminant.lean": "f6920dd0bb53e6319fbfdd40a50bf12b83211f7c4a3e86f5a61c93ac284c7b3c",
+    "RequestProject/Parshin/IterationForty/ProjectiveJacobian.lean": "bef501614ee06c4dd87ebeb2e43dc6f989fb9a418ef7b97643662efcd3d4dd08",
+    "RequestProject/Parshin/IterationForty/QuarticAlgebra.lean": "1f0cb8f7de98c0d542a2c95ee9de7d932e09dc42ff8659fe5a34c0fe27beecba",
+    "RequestProject/Parshin/IterationThirtySix/NetWitness.lean": "1129f65588c65897d85552a28e91a2949029240e3e16098cbbddd6a04585935f"
+  },
+  "log": "docs/Parshin/ITERATION_40_2026-10-09.focused-check.txt",
+  "log_sha256": "59605a1a864e4349645b33f8beb76de91a022247bd2186e343f35a14198c4495",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "XL: actual quartic polynomial and mathlib Sylvester discriminant formula, weighted scaling, triple-root factorization; actual polynomial factor multiplicity exclusions and residue-field collision uniqueness for all primes >=5; actual homogeneous multivariate polynomial, evaluated formal partial derivatives and projective Jacobian nonvanishing; actual integer discriminant prime valuations and exact prime-factor logarithmic sum; actual complex coordinate rescaling, derivative/scalar differential weights and determinant/Gram laws, coefficient convergence, compact continuous-invariant consumer; proved discriminant logarithmic residual bound and explicit conditional Hodge/Noether/boundary defect budget and Kodaira ratio. Stable models, node smoothing/thickness, regular differential basis and integral Hodge lattice/index, wild prime 3 comparison, actual Arakelov metric continuity, global Noether/DRR and exceptional blowup multiplicities remain unconstructed. The bounded-degree finiteness claim in the supplied note is false in general and is not asserted.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 9,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-09T20:11:13.567493+00:00"
+}

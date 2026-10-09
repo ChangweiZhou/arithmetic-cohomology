@@ -1,0 +1,332 @@
+# Iteration XL — Picard curves as a sharp test of Parshin's inequality
+
+The Picard-family proposal is substantially stronger than the previous integral-\\(j\\) experiments. Its main geometric insight survives the initial audit: the coefficient 3 can be saturated at the level of algebraic intersection theory, without approaching the hyperelliptic divisor.
+
+However, three distinctions are essential:
+
+1. Geometric saturation is not automatically an asymptotic equality for Arakelov invariants.
+2. The exact tame stable-reduction calculation must be separated from the wild prime \\(3\\).
+3. A Lean-certified algebraic identity is not yet a certified stable model or arithmetic height theorem.
+
+I checked the current [`codex/parshin-ramification`](https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-ramification) branch at commit `6221369`. Iteration XXXIX genuinely formalized the dyadic Hensel and valuation calculations, but its own audit says that the mixed-characteristic tropicalization application and metric comparisons remain unconstructed. We must not inherit those as proved inputs.
+
+## 1. The central geometric mechanism is correct
+
+For a smooth genus-three curve, the standard relations are
+
+\\[ 12\lambda=\kappa_1+\delta_0+\delta_1, \qquad [\overline{\mathcal H}\_3]=9\lambda-\delta_0-3\delta_1. \\]
+
+Consequently,
+
+\\[ \boxed{\kappa_1-3\delta =\frac43\bigl([\overline{\mathcal H}\_3]-2\delta_0\bigr).} \\]
+
+This makes the proposed mechanism quite specific: a family avoiding the hyperelliptic divisor and having only separating \\(\delta_1\\)-degenerations satisfies
+
+\\[ \kappa_1=3\delta. \\]
+
+The Picard family
+
+\\[ C\_{a,b,c}:\quad y^3=x^4+ax^2+bx+c \\]
+
+is a particularly natural candidate. For nonzero quartic discriminant, its projective closure is a smooth plane quartic, and hence nonhyperelliptic.
+
+The computer algebra check also confirms the proposed discriminant:
+
+\\[ \begin{aligned} \operatorname{Disc}(f)={}&256c^3-128a^2c^2+144ab^2c\\\ &+16a^4c-4a^3b^2-27b^4. \end{aligned} \\]
+
+It has weighted degree \\(12\\) for weights \\((2,3,4)\\).
+
+For the one-parameter specialization,
+
+\\[ \boxed{\operatorname{Disc}(x^4+x+t)=256t^3-27.} \\]
+
+Thus the proposed pencil is arithmetically simple enough to support genuinely exact tests.
+
+## 2. Corrections to Claude's proposal
+
+| Claim                                                      | Audit                                  | Correction                                                          |
+| ---------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------- |
+| Double roots produce elliptic tails                        | Correct geometrically                  | Must distinguish tail formation from the node's smoothing thickness |
+| \\(D_p=v_p(\operatorname{Disc})\log p/6\\) for \\(p\ge5\\) | Strongly supported                     | Requires construction of the tame stable model                      |
+| \\(D_3=O(1)\\) by ACP                                      | Not established by XXXIX               | Needs a genuine mixed-characteristic stable-reduction argument      |
+| \\(\delta_F=O(1)\\) at infinity                            | Correct approach                       | Needs analytic control of the smoothly rescaled complex family      |
+| \\(h_F=(1/6)\log t+O(1)\\)                                 | Plausible, structurally well motivated | Not yet a theorem from the weighted-degree calculation alone        |
+| Triple-root correction \\(-8E\\)                           | Compatible with the expected geometry  | Exceptional-divisor multiplicities need verification                |
+| \\(K+\Delta=3L\\) proves ball-quotient uniformization      | Too strong                             | Numerical proportionality alone does not establish uniformization   |
+| A1 saturates coefficient 3                                 | Conditional                            | Depends on exact Hodge and stable-discriminant comparison           |
+
+There is an additional correction to the statement that the whole Picard locus avoids the hyperelliptic closure.
+
+The smooth Picard locus is nonhyperelliptic, but its compactification includes singular stable curves. The hyperelliptic closure can meet singular strata, so the pullback of \\(\overline{\mathcal H}\_3\\) must be checked on exceptional divisors. Avoidance on the smooth locus is not sufficient for the entire weighted-projective compactification.
+
+For reference, the Picard modular interpretation is established in work by Cléry and van der Geer, while Bouw and collaborators have studied minimal models and discriminants of Picard curves over number fields. These provide a better foundation for A-geo and the local arithmetic than extrapolation from the earlier cyclic-four-cover experiments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
++1
+
+
+
+## 3. A1: the strongest calculation
+
+Set
+
+\\[ C_t:\quad y^3=x^4+x+t,\qquad \Delta_t=256t^3-27, \quad t\in\mathbb Z,\quad 3\nmid t. \\]
+
+### 3.1 Tame finite places
+
+Let \\(p\ge5\\).
+
+Since the coefficient of \\(x\\) equals \\(1\\), the quartic cannot have a triple root in characteristic \\(p\ne2,3\\). It also cannot have two distinct double roots: such a quartic with zero cubic coefficient would have zero linear coefficient.
+
+Therefore every singular reduction at \\(p\ge5\\) has exactly one double root.
+
+For a local collision of two branch points with difference \\(q\\), the quartic discriminant contains \\(q^2\\). The stable cyclic-triple cover has a separating node, and after the necessary cubic base change its smoothing parameter has valuation \\(v(q)/3\\).
+
+Thus the predicted normalized stable thickness is
+
+\\[ \ell_p=\frac{v_p(\Delta_t)}6. \\]
+
+Consequently,
+
+\\[ D\_{\ge5}(C_t) =\frac16\sum\_{p\ge5}v_p(\Delta_t)\log p =\frac16\log|\Delta_t|. \\]
+
+The last equality uses that \\(\Delta_t\\) is odd and a \\(3\\)-adic unit for \\(3\nmid t\\).
+
+The important structural feature is that the local node is separating. Each bad place contributes a \\(\delta_1\\) term and no \\(\delta_0\\) term.
+
+### 3.2 Archimedean geometry
+
+For \\(t>0\\), introduce
+
+\\[ x=t^{1/4}X,\qquad y=t^{1/3}Y. \\]
+
+Then
+
+\\[ Y^3=X^4+1+t^{-3/4}X. \\]
+
+As \\(t\to+\infty\\), this converges to
+
+\\[ C\_\infty:\quad Y^3=X^4+1. \\]
+
+The limiting curve is smooth. Therefore its Faltings delta-invariant is finite, and continuity on a compact neighborhood of the smooth limit gives
+
+\\[ \delta_F(C_t)=O(1). \\]
+
+This differs sharply from the integral-\\(j\\) Clover family, whose complex fibers approached a nodal curve and accumulated a large archimedean delta cost.
+
+### 3.3 The saturation identity
+
+Assuming the stable Hodge-lattice formula
+
+\\[ h_F(C_t)= \frac23\log t-\frac16\log|\Delta_t|+O(1), \\]
+
+we obtain
+
+\\[ h_F(C_t)=\frac16\log t+O(1). \\]
+
+The normalized arithmetic Noether formula then gives
+
+\\[ \begin{aligned} 12h_F(C_t)&=2\log t+O(1),\\\ D(C_t)&=\frac12\log t+O(1),\\\ W(C_t)&=\frac32\log t+O(1). \end{aligned} \\]
+
+Hence
+
+\\[ \boxed{ W(C_t)-3\bigl(D(C_t)+\delta_F(C_t)\bigr)=O(1). } \\]
+
+Predicted normalized leading coefficients
+
+00.551.11.652.212h_FW3Dδ_F
+
+Conditional on stable Hodge-lattice and tame stable-reduction comparisons
+
+This is a valuable pressure test because the difference between the two sides is predicted to be bounded, not to have a favorable linear gap.
+
+But I would not yet promote the displayed \\(O(1)\\) equality to an unconditional theorem. The remaining issue is the arithmetic Hodge-lattice calculation at all places, especially at \\(3\\), not the quartic discriminant identity.
+
+## 4. A new stress test: the error term, rather than the leading coefficient
+
+The key improvement I would make is to study the exact arithmetic defect
+
+\\[ \mathcal E(t) = W(C_t)-3\bigl(D(C_t)+\delta_F(C_t)\bigr). \\]
+
+Using arithmetic Noether,
+
+\\[ \boxed{ \mathcal E(t) = 12h_F(C_t)-4D(C_t)-4\delta_F(C_t)+O(1). } \\]
+
+Under the proposed tame-boundary calculation and \\(3\\)-adic boundedness,
+
+\\[ \mathcal E(t) = 12h_F(C_t) -\frac23\log|\Delta_t| -4\delta_F(C_t)+O(1). \\]
+
+This formulation is considerably better than comparing the leading coefficients of \\(W\\) and \\(D\\).
+
+It isolates the exact phenomenon that could invalidate saturation: an arithmetic Hodge-height correction that grows more rapidly than predicted.
+
+In particular, I propose proving or disproving
+
+\\[ \boxed{ \sup\_{\substack{t\in\mathbb Z\_{>0}\\\3\nmid t}} \left( 12h_F(C_t)-\frac23\log|\Delta_t| \right)<\infty. } \tag{XL.1} \\]
+
+Since \\(\delta_F(C_t)=O(1)\\), this is equivalent to the desired upper boundedness of \\(\mathcal E(t)\\), subject to the local-boundary assertions.
+
+A counterexample to (XL.1) would expose an actual failure of the predicted arithmetic cancellation rather than a discrepancy in geometric bookkeeping.
+
+It would not, by itself, contradict Parshin's original inequality: the field-discriminant contribution remains available.
+
+### Why this is a better experimental target
+
+The proposed formula predicts
+
+\\[ 12h_F(C_t)-\frac23\log|\Delta_t|=O(1). \\]
+
+It therefore excludes unbounded corrections such as \\(\log\log t\\). Such corrections were significant in the earlier Clover experiments, even though they canceled in the eventual arithmetic self-intersection.
+
+The Picard family provides a setting in which there should be no archimedean nodal degeneration capable of producing those terms.
+
+We should also test a stronger assertion: does the defect \\(\mathcal E(t)\\) remain bounded on both sides, or merely above?
+
+The proposed asymptotics predict two-sided boundedness. Parshin-type inequalities require only the upper bound. Distinguishing these statements will prevent us from treating a failure of a stronger diagnostic as a failure of the original conjecture.
+
+## 5. The next exact computation: Hodge lattices
+
+Claude's calculation of the Hodge weights deserves an independent derivation.
+
+For
+
+\\[ y^3=x^4+x+t, \\]
+
+a basis of regular differentials is
+
+\\[ \omega_1=\frac{dx}{y^2}, \qquad \omega_2=\frac{x\\,dx}{y^2}, \qquad \omega_3=\frac{dx}{y}. \\]
+
+Under \\(x=t^{1/4}X,\ y=t^{1/3}Y\\), their scaling exponents are
+
+\\[ -\frac5{12},\quad-\frac16,\quad-\frac1{12}. \\]
+
+Their determinant therefore scales as
+
+\\[ t^{-2/3}. \\]
+
+This independently recovers the proposed naive Hodge-height contribution
+
+\\[ \frac23\log t. \\]
+
+The local correction at a discriminant prime comes from replacing the naive differential lattice by the lattice of sections of the stable relative dualizing sheaf.
+
+For a double-root collision, the conjectured correction is
+
+\\[ \frac{v_p(\Delta_t)}6\log p. \\]
+
+It is important to prove this directly using a regular semistable model and its dualizing sheaf, rather than inferring it from the geometric boundary coefficient.
+
+These are related quantities, but their equality is precisely part of what we need to establish.
+
+I would split this into two independent certified objects:
+
+- A local stable-model producer for the cyclic triple cover of a collision \\(x^2-s^n\\), including the exact normalized node thickness.
+- A basis-comparison producer that computes the determinant of the integral Hodge lattice in the stable model.
+
+The second computation is the more informative one. If it has an unexpected index, it may reveal a mechanism absent from the original geometric argument.
+
+## 6. Revisit the triple-root degeneration
+
+The proposed triple-root locus is algebraically correct:
+
+\\[ x^4-6r^2x^2+8r^3x-3r^4 =(x-r)^3(x+3r). \\]
+
+At a generic transverse degeneration of this locus, stable reduction should have a genus-one component and a genus-zero component joined by three nodes.
+
+The resulting arithmetic genus is
+
+\\[ 1+0+(3-2+1)=3. \\]
+
+All three nodes are nonseparating. Consequently the appearance of a positive \\(\delta_0\\) contribution is geometrically natural.
+
+What is not yet verified is the proposed exceptional-divisor coefficient
+
+\\[ \kappa_1-3\delta=-8E. \\]
+
+To verify it properly, we need to compute the pullback of the Hodge line, the total boundary divisor, and the hyperelliptic closure under the relevant weighted blowup. The incidence geometry alone does not determine the multiplicity \\(-8\\).
+
+This suggests a second experiment within the Picard family: approach a triple-root point simultaneously at several primes. Such paths can test whether the exceptional-divisor correction is genuinely favorable after arithmetic normalization.
+
+One should not presume that a negative intersection coefficient automatically produces a negative arithmetic defect; archimedean and nonarchimedean metrics still have to be included.
+
+## 7. The dangerous regime and Kodaira fibrations
+
+The proposed quantity
+
+\\[ r=\frac{\kappa_1-3\delta}{4\deg(K_B+\Delta_B)} \\]
+
+is useful, provided the family and the orbifold structure on the base have been specified precisely.
+
+For a smooth Kodaira fibration \\(S\to B\\) of genus three, \\(\delta=0\\). Standard surface identities give
+
+\\[ c_2(S)=8(g(B)-1) \\]
+
+and
+
+\\[ K_S^2=\kappa_1+16(g(B)-1). \\]
+
+Therefore
+
+\\[ \boxed{ r=\frac{K_S^2}{c_2(S)}-2. } \\]
+
+Liu's strict inequality \\(K_S^2<3c_2(S)\\) establishes \\(r<1\\).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.math.ucla.edu\&sz=32)
+
+math.ucla.edu
+
++1
+
+
+
+This is a valid second regime, but I would revise Claude's characterization of its experimental accessibility.
+
+A fixed algebraic base curve \\(B\\) of genus at least two has only finitely many points of bounded degree over a fixed number field. Thus varying the number field is indeed necessary to obtain arbitrarily large arithmetic sequences of points on the same base.
+
+However, that does not make the proposed test numerically useless. We can study finite collections of points of increasing degree, their discriminants, and the associated heights. What we cannot obtain from finite computation alone is a uniform Vojta-type theorem.
+
+The first goal should be to identify a Kodaira fibration with explicitly computable moduli map, invariants, and arithmetic specializations. Zaal's construction is a candidate, but I have not verified its precise numerical invariants here.
+
+## 8. Revised certification sequence
+
+I would replace Claude's seven-step checklist with the following sequence. The distinction between algebraic, geometric, and arithmetic certification is deliberate.
+
+| Stage | Required result                                   | Acceptance criterion                                                  |
+| ----- | ------------------------------------------------- | --------------------------------------------------------------------- |
+| XL-A  | Quartic discriminant and collision classification | Exact symbolic checks; Lean theorems                                  |
+| XL-B  | Generic double-root stable model                  | Actual semistable family and dual graph, not a stipulated graph       |
+| XL-C  | Normalized node thickness                         | Derive \\(v_p(\Delta)/6\\) from smoothing equations                   |
+| XL-D  | Stable Hodge lattice                              | Actual differential-basis determinant and index                       |
+| XL-E  | Prime \\(3\\)                                     | Uniform stable-model/Hodge control across \\(3\nmid t\\)              |
+| XL-F  | Archimedean comparison                            | Smooth-limit metric continuity and bounded \\(\delta_F\\)             |
+| XL-G  | Arithmetic Noether assembly                       | Prove (XL.1), or obtain a certified counterexample                    |
+| XL-H  | Triple-root and Kodaira tests                     | Compute the exceptional coefficients and \\(r\\) from actual examples |
+
+The end-to-end requirement means XL-G is not complete simply because a Lean theorem proves an implication from hypotheses named `stableHodgeFormula` or `threeAdicBound`.
+
+Those hypotheses must have independently certified producers, or the output must explicitly remain conditional.
+
+### What would constitute a meaningful result?
+
+Outcome I: proven saturation
+
+Establish \\(\mathcal E(t)=O(1)\\) for A1, with the stable models and arithmetic comparisons justified. This gives the project a genuine example of coefficient-3 sharpness for its intrinsic diagnostic.
+
+Outcome II: unbounded defect
+
+Produce a sequence \\(t_n\\) with \\(\mathcal E(t_n)\to+\infty\\). This disproves the stronger intrinsic inequality and identifies the missing arithmetic cost. We then test whether the field discriminant compensates for it.
+
+Outcome III: new structural inequality
+
+Find a direct inequality controlling the stable Hodge metric by the quartic discriminant, with explicit local correction terms. This would have greater scope than A1 and might extend to a substantial part of the Picard modular surface.
+
+## Conclusion
+
+The Picard proposal represents a genuine change of strategy. Instead of producing another collection of favorable examples, it targets a locus where the geometric budget has no leading-order slack.
+
+My refinement is to make the arithmetic defect \\(\mathcal E(t)\\) the central object and to prioritize an independently derived stable Hodge-lattice comparison. The next serious obstruction is not the discriminant polynomial; it is proving that the expected cancellation survives the actual integral models and arithmetic metrics.
+
+Iteration XL verdict: the saturation mechanism is mathematically credible, but the end-to-end theorem is not yet certified. The next milestone should be the tame stable-model and Hodge-lattice pair, followed by a direct proof or disproof of (XL.1). No new repository commit was made in this iteration.
