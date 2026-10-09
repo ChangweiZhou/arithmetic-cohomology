@@ -1,0 +1,109 @@
+DRR analytic handoff to Sparkie — 2026-10-08
+Repository: /Users/pencilbard/Documents/arithmetic_cohomology
+Merged branch: codex/parshin-ramification
+
+This takeover stops after the current integrated L2 checkpoint is audited and
+pushed. Full DRR is not yet proved.
+
+Verified progression
+
+c9332f1: actual chart dbar energy, adjoint and translation estimates.
+65e4bb4: actual complex-chart Rellich compactness, with the proved EllipticPDE
+  grid compactness argument ported to the fixed local Mathlib/compiler.
+67b3a3d: closability of actual chart dbar, closed graph and supported Rellich.
+32cf53d: actual finite partition coefficient tests, injective finite L2
+  coordinates and compact input projection of the localized closed graph.
+68bc6a8: literal dbar(psi_i F_i) = psi_i dbar(F_i) + dbar(psi_i) F_i;
+  partition derivative constants and local Garding bound are proved;
+  Rellich is stated with only ORIGINAL section/global dbar patch energies.
+ed8feae: actual coordinate derivative cocycle/nonvanishing; real Jacobian
+  equals normSq complex derivative; actual Lebesgue change of variables;
+  positive smooth area density; original scalar/dbar energy integrals agree
+  across genuine overlaps.
+
+Current endpoint
+
+RequestProject/Archimedean/ComplexFibreIntegratedLineEnergy.lean:
+  finite, continuous supported integrands for ORIGINAL section/global dbar;
+  every summand integrable and nonnegative.
+RequestProject/Archimedean/ComplexFibreLineEnergyDefinite.lean:
+  complexFibreIntegratedScalarEnergy_eq_zero_iff;
+  positivity for nonzero sections and normSq complex homogeneity.
+RequestProject/Archimedean/ComplexFibreIntegratedLinePairing.lean:
+  actual mixed Hermitian integrands are integrable;
+  diagonal equals the integrated scalar energy;
+  conjugate symmetry, additivity and conjugate linearity;
+  complexFibreIntegratedLineInnerProductCore constructs the inner product.
+RequestProject/Archimedean/ComplexFibreLineL2Completion.lean:
+  actual integrated norm on the smooth descent space;
+  Hilbert completion with injective dense linear isometric embedding;
+  norm squared equals literal integrated scalar energy;
+  completed inner product agrees with the actual pairing on smooth sections.
+
+Verification entry:
+  RequestProject/Archimedean/ComplexFibreIntegratedL2Audit.lean
+  scripts/check_complex_fibre_integrated_l2.py
+  docs/DRR_INTEGRATED_L2_2026-10-08.verification.json
+  docs/DRR_INTEGRATED_L2_2026-10-08.focused-check.txt
+Final audit passed: 67 declarations in 4 producer modules, 8,167 focused jobs,
+142 local source files; source/config/compiler hashes stayed unchanged.
+The JSON receipt records all producer declaration counts, recursive axioms,
+local source closure hashes, compiler/config hashes and licensed archive hashes.
+No sorry/admit/new axioms/native_decide were used. Only propext,
+Classical.choice and Quot.sound are allowed by the exhaustive kernel audits.
+
+Exact mathematical frontier
+
+The L2 completion carries the choices of actual finite partition P, constructed
+positive area density A and Hermitian metric H. Independence from partition
+has not been proved. The coordinate integral comparison needed for refinement
+is already proved in ComplexFibreLineEnergyChangeVariables.lean.
+
+Next construct the analogous integrated Hilbert space for ALL smooth line
+(0,1)-forms, using their original antilinear descent coefficients. The present
+dbar energy integrates only images of the original smooth global dbar.
+Then prove closability and closed range of the ORIGINAL global dbar between
+these completions, with global-to-patch estimates. The existing compact
+localized graph uses derivatives of psi_i F_i; it is not itself the graph of
+original global dbar. Its exact Leibniz comparison is proved in 68bc6a8.
+Global Hodge decomposition, algebraic/analytic GAGA comparison, Quillen metric
+and full metric DRR remain open.
+
+Concurrent ownership
+
+The Codex chat “Build arithmetic cohomology repo” owns integral acyclic
+insertion agreement and S6 determinant normalization. Its active modules are
+under RequestProject/DRR/Divisor and RequestProject/DRR/InsertionMaps; no
+changes to those were made in this takeover. The explicit full integral H1
+vanishing premise remains in its acyclic endpoint.
+The chat “Verify Plücker mechanism claims” owns Parshin iterations. Its
+8aa5e35 XVII constructs actual holomorphic quartic patches and actual local
+patch Gram lower bounds. Global Hodge Gram identification is still separate.
+
+Build setup retained
+
+Focused command, substituting the required producer/audit module:
+LAKE_OVERRIDE_LEAN=true \
+LEAN_SYSROOT=/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain \
+/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake --no-cache build MODULE
+
+The existing wrapper uses the fixed compile runtime with -j1 and two lock
+slots. Compiler, Mathlib, configs and capacity were not changed. A blank log
+can mean the compiler version call is waiting for a slot. Avoid duplicate
+producer invocations. Use focused checks, not a full repository build.
+
+Upstream assessment
+
+EllipticPDE at ae5e3390b889404f64f1a308f4934c72c60556d9 supplied proved
+translation/grid Rellich mathematics, ported with Apache 2 licensing and
+archived originals/provenance preserved.
+sphere-six-complex helper overlaps existing Cauchy/fine-sheaf proofs; no code
+or main six-sphere claim was imported.
+GAGA at 00e56b75158849699d39980e9f6cd650d831681d is unfinished and includes
+sorry in restriction; no cohomology comparison was imported.
+
+Preserve other work
+
+The pre-existing dirty uppercase Imported/EllipticPDE/upstream/PROVENANCE.json,
+.DS_Store files, active integral DRR modules and Parshin source materials belong
+to other work. Only explicit takeover paths were staged and committed.
