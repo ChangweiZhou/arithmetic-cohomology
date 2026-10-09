@@ -1,0 +1,126 @@
+⚠ [8025/8054] Replayed RequestProject.RelativeCanonical.DeterminantLocalFrame
+warning: RequestProject/RelativeCanonical/DeterminantLocalFrame.lean:21:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8039/8054] Replayed RequestProject.Mumford.SymmetricSquareAntiLine
+warning: RequestProject/Mumford/SymmetricSquareAntiLine.lean:66:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [8054/8054] Built RequestProject.Mumford.GeometricDescentAudit (327s)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:15:0: ArithCoh.Mumford.PlaneAdjunctionWedge.adjunction_unique : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R)
+  (hF : F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R))
+  (g :
+    TensorProduct (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+        (↥(ArithCoh.Mumford.PlaneChartAdjunction.ChartAmbientDeterminant R F))
+        (Module.Dual (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+          (ArithCoh.Mumford.PlaneChartAdjunction.ChartConormal R
+            F)) →ₗ[ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F]
+      Ω[ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F⁄R]),
+  (∀ (e : ArithCoh.Mumford.PlaneSmoothResidue.ChartForms R F)
+      (φ :
+        Module.Dual (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+          (ArithCoh.Mumford.PlaneChartAdjunction.ChartConormal R F)),
+      g
+          (ArithCoh.Mumford.PlaneAdjunctionWedge.conormalWedge R F
+              e ⊗ₜ[ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F]
+            φ) =
+        φ (ArithCoh.Mumford.PlaneChartAdjunction.chartEquationClass R F) •
+          (ArithCoh.Mumford.PlaneSmoothResidue.chartFormsMap R F) e) →
+    g = ↑(ArithCoh.Mumford.PlaneChartAdjunction.adjunctionEquiv R F hF)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:16:0: ArithCoh.Mumford.PlaneResidueBaseChange.chartResidueMap_baseChange : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R),
+  ArithCoh.Mumford.PlaneSmoothResidue.chartResidueMap R F ∘ₗ
+      ↑(ArithCoh.Mumford.PlaneSmoothResidue.chartDifferentials R F) =
+    ArithCoh.Mumford.PlaneResidueBaseChange.extendedResidue R F
+info: RequestProject/Mumford/GeometricDescentAudit.lean:17:0: ArithCoh.Mumford.PlaneUnimodularResidue.residueEquiv : (R : Type u_1) →
+  [inst : CommRing R] →
+    (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+      ArithCoh.Mumford.PlaneUnimodularResidue.BezoutGradient R F →
+        Ω[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F⁄R] ≃ₗ[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F]
+          ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F
+info: RequestProject/Mumford/GeometricDescentAudit.lean:18:0: ArithCoh.Mumford.PlaneSmoothJacobian.existsJacobianBezout : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R)
+  [Algebra.FormallySmooth R (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)],
+  F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+    ∃ u v,
+      u * ArithCoh.Mumford.PlaneSmoothResidue.partialCoordinate R F 0 +
+          v * ArithCoh.Mumford.PlaneSmoothResidue.partialCoordinate R F 1 =
+        1
+info: RequestProject/Mumford/GeometricDescentAudit.lean:19:0: ArithCoh.Mumford.PlaneSmoothAdjunction.adjunctionSheafIso : (R : Type u_1) →
+  [inst : CommRing R] →
+    (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+      [Algebra.FormallySmooth R (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)] →
+        F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+          (ArithCoh.Mumford.PlaneSmoothAdjunction.adjunctionSheaf R F ≅
+            ArithCoh.Mumford.PlaneSmoothAdjunction.differentialSheaf R F)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:20:0: ArithCoh.Mumford.PlaneSmoothNormalization.adjunction_unique : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) (h : ArithCoh.Mumford.PlaneUnimodularResidue.BezoutGradient R F)
+  (hF : F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R))
+  (g :
+    TensorProduct (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)
+        (↥(ArithCoh.Mumford.PlaneResidueNaturality.AmbientDeterminant R F))
+        (Module.Dual (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)
+          (ArithCoh.Mumford.PlaneResidueNaturality.EquationIdeal R
+              F).Cotangent) →ₗ[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F]
+      Ω[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F⁄R]),
+  (∀ (e : ArithCoh.Mumford.PlaneSmoothResidue.Forms R F)
+      (φ :
+        Module.Dual (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)
+          (ArithCoh.Mumford.PlaneResidueNaturality.EquationIdeal R F).Cotangent),
+      g
+          (ArithCoh.Mumford.PlaneSmoothNormalization.conormalWedge R F
+              e ⊗ₜ[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F]
+            φ) =
+        φ (ArithCoh.Mumford.PlaneResidueNaturality.equationClass R F) •
+          (ArithCoh.Mumford.PlaneSmoothResidue.formsMap R F) e) →
+    g = ↑(ArithCoh.Mumford.PlaneUnimodularResidue.adjunctionEquiv R F hF h)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:21:0: ArithCoh.Mumford.PlaneSmoothNormalization.equationAdjunction_independent : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) (h : ArithCoh.Mumford.PlaneUnimodularResidue.BezoutGradient R F)
+  (hF : F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R))
+  (w : (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R)ˣ),
+  ArithCoh.Mumford.PlaneResidueNaturality.frameAdjunction R F
+      (ArithCoh.Mumford.PlaneResidueNaturality.rescaledEquationClass R F w)
+      ((ArithCoh.Mumford.PlaneSmoothNormalization.rescaledResidueEquiv R F h w).symm 1) =
+    ↑(ArithCoh.Mumford.PlaneUnimodularResidue.adjunctionEquiv R F hF h)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:22:0: ArithCoh.Mumford.SurfaceCartierIntersection.secondSheafRow_shortExact : ∀ (A : Type u_1) [inst : CommRing A] (f g : A),
+  IsRegular ((Ideal.Quotient.mk (ArithCoh.Mumford.SurfaceCartierIntersection.firstIdeal A f)) g) →
+    (ArithCoh.Mumford.SurfaceCartierIntersection.secondSheafRow A f g).ShortExact
+info: RequestProject/Mumford/GeometricDescentAudit.lean:23:0: ArithCoh.Mumford.SurfaceCartierPoint.intersection_finite : ∀ (R : Type u_1) [inst : CommRing R],
+  Module.Finite R
+    (ArithCoh.Mumford.SurfaceCartierIntersection.IntersectionRing (ArithCoh.Mumford.SurfaceCartierPoint.PlaneRing R)
+      (ArithCoh.Mumford.SurfaceCartierPoint.firstEquation R) (ArithCoh.Mumford.SurfaceCartierPoint.secondEquation R))
+info: RequestProject/Mumford/GeometricDescentAudit.lean:24:0: ArithCoh.Mumford.SymmetricSquareAntiLine.eigenVectors_determinant : ∀ (R : Type u_1) [inst : CommRing R],
+  (ArithCoh.Mumford.SymmetricSquareChart.coverBasis R).det (ArithCoh.Mumford.SymmetricSquareAntiLine.eigenVectors R) = 2
+info: RequestProject/Mumford/GeometricDescentAudit.lean:25:0: ArithCoh.Mumford.SymmetricSquareAntiLine.antiGenerator_square : ∀ (R : Type u_1) [inst : CommRing R],
+  ArithCoh.Mumford.SymmetricSquareAntiLine.antiGenerator R * ArithCoh.Mumford.SymmetricSquareAntiLine.antiGenerator R =
+    (algebraMap (ArithCoh.Mumford.SymmetricSquareChart.CoefficientRing R)
+        (ArithCoh.Mumford.SymmetricSquareChart.CoverRing R))
+      (ArithCoh.Mumford.SymmetricSquareAntiLine.branchDiscriminant R)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:26:0: ArithCoh.Mumford.SymmetricSquareAffineCover.affineCover_flat_and_surjective : ∀ (R : Type u_1) [inst : CommRing R],
+  AlgebraicGeometry.Flat (ArithCoh.Mumford.SymmetricSquareAffineCover.affineCover R) ∧
+    AlgebraicGeometry.Surjective (ArithCoh.Mumford.SymmetricSquareAffineCover.affineCover R)
+info: RequestProject/Mumford/GeometricDescentAudit.lean:27:0: ArithCoh.Mumford.SymmetricSquareAffineCover.algebraNorm_eq_quadraticNorm : ∀ (R : Type u_1) [inst : CommRing R]
+  (z : ArithCoh.Mumford.SymmetricSquareChart.CoverRing R),
+  (Algebra.norm (ArithCoh.Mumford.SymmetricSquareChart.CoefficientRing R)) z = QuadraticAlgebra.norm z
+info: RequestProject/Mumford/GeometricDescentAudit.lean:28:0: ArithCoh.Mumford.SymmetricSquareAffineCover.tracePairing_determinant : ∀ (R : Type u_1) [inst : CommRing R],
+  (Matrix.det fun i j =>
+      (Algebra.trace (ArithCoh.Mumford.SymmetricSquareChart.CoefficientRing R)
+          (ArithCoh.Mumford.SymmetricSquareChart.CoverRing R))
+        ((ArithCoh.Mumford.SymmetricSquareChart.coverBasis R) i *
+          (ArithCoh.Mumford.SymmetricSquareChart.coverBasis R) j)) =
+    ArithCoh.Mumford.SymmetricSquareAntiLine.branchDiscriminant R
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneAdjunctionWedge 12
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneResidueBaseChange 19
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneUnimodularResidue 21
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneSmoothJacobian 33
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneSmoothAdjunction 13
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.PlaneSmoothNormalization 19
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.SurfaceCartierIntersection 31
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.SurfaceCartierPoint 34
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.SymmetricSquareAntiLine 50
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_MODULE RequestProject.Mumford.SymmetricSquareAffineCover 25
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_TOTAL_DECLARATIONS 257
+info: RequestProject/Mumford/GeometricDescentAudit.lean:30:0: DRR_MUMFORD_DESCENT_KERNEL_PASSED
+Build completed successfully (8054 jobs).
