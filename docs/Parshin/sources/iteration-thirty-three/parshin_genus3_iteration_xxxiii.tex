@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+ pdfauthor={Independent arithmetic geometry research note},
+ pdftitle={Genus-three Parshin iteration XXXIII: simultaneous Ciani discriminant squares}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setlist{topsep=3pt,itemsep=2pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\bfseries Genus-three arithmetic BMY: an escape from the one-pencil barrier}\\[5pt]
+{\large Simultaneous four-node discriminant squares and a Chebyshev--Pell hierarchy}\\[5pt]
+{\small Independent research iteration XXXIII -- 9 October 2026}
+\end{center}
+\begin{abstract}
+Iteration XXXII established a sharp \emph{function-field} reduced-node obstruction for rational base changes of one fixed plane-quartic pencil. Here we leave that pencil, work on a two-parameter Ciani slice, and construct a smooth nonhyperelliptic genus-three family in which \emph{two distinct four-node discriminant components are squares simultaneously}. The primitive plane discriminant is determined using Ciani's classical formula; the elementary specialization has thickness-weighted polynomial degree $47$ but reduced weighted degree $31$. For an explicit infinite arithmetic progression, the first family is nodal and stable at every prime $p\ge7$, giving a genuine finite-place difference of at least $16\log t-O(1)$ between thickness and distinct-node costs. An elliptic-quotient $j$-invariant detects the phenomenon intrinsically and shows that the family is nonisotrivial. An infinite Chebyshev--Cassini hierarchy generalizes the algebraic square mechanism. We identify a limitation: higher members can have non-nodal intersections, and neither polynomial coefficient height nor a reduced-node proxy is the Arakelov self-intersection in Parshin's conjecture. No new global BMY, height, or conductor inequality is asserted.
+\end{abstract}
+
+\section{Precise target and evidence boundary}
+Parshin's arithmetic analogue of BMY includes a reduced finite singularity cost, archimedean Faltings-delta terms, the discriminant of the base number field, and constants \cite{Parshin}. We must not replace the entire right-hand side with $3D_{\rm thick}$: the latter is known to be the wrong universal target. The present work asks a narrower, falsifiable question: can a genuine higher-dimensional genus-three family simultaneously force high multiplicity in two geometrically independent discriminant components, rather than merely reparametrize the old pencil?
+
+Throughout, $\disc(F)$ means the \emph{primitive ternary-quartic discriminant}, in the normalization of Lachaud--Ritzenthaler--Zykin \cite[Proposition~3.1.1 and Example~3.1.2]{LRZ}. A local thickness cost weights a node by its smoothing exponent; the reduced geometric-node cost counts each geometric node once. The number-field cost in Parshin's original formulation may also require rationality of residue-field singular points and field/base-discriminant bookkeeping. Such conditions are not imposed by our polynomial calculations.
+
+\section{The two-parameter Ciani quartic}
+Let
+\begin{equation}
+ Q=XZ-Y^2,\qquad
+ F_{n,b}=nQ^2-\bigl(X^4+Y^4+Z^4+bX^2Z^2\bigr),
+ \qquad (n,b)\in\mathbb A^2_{\QQ}.\label{eq:quartic}
+\end{equation}
+Set
+\begin{equation}
+ \begin{aligned}
+ A&=n-b-2, & C&=n-b+2, &H&=n-1,\\
+ P&=(b-1)n-b+2, &M&=(b+3)n-b-2.
+ \end{aligned}\label{eq:components}
+\end{equation}
+
+\begin{theorem}[Exact primitive Ciani discriminant]\label{thm:discriminant}
+With the above normalization, there is an identity in $\ZZ[n,b]$:
+\begin{equation}
+ \boxed{\disc(F_{n,b})=2^{28}\,A^2C^2H\,P^4M^4.}\label{eq:disc}
+\end{equation}
+Over characteristic zero, the generic points of the five components $A,C,H,P,M$ respectively represent $2,2,1,4,4$ geometrically ordinary nodes.
+\end{theorem}
+\begin{proof}
+Make the linear change $(X,Y,Z)=(U+V,W,U-V)$, whose determinant is $2$. The transformed quartic is Ciani's form associated with the symmetric matrix
+\[
+ \mathsf M=\begin{pmatrix}
+ n-b-2&b-n-6&-n\\
+ b-n-6&n-b-2&n\\
+ -n&n&n-1
+ \end{pmatrix}.
+\]
+Its diagonal entries are $A,A,H$; the three principal $2\times2$ cofactors are $-M,-M,-16C$ and its determinant is $16P$. Ciani's formula is
+\[
+ \disc(F_{\mathsf M})=2^{40}a_1a_2a_3(c_1c_2c_3)^2\det(\mathsf M)^4.
+\]
+Substitution gives $2^{64}A^2C^2HP^4M^4$. The ternary quartic discriminant has $\mathrm{GL}_3$ weight $36$ \cite[Proposition~3.1.1]{LRZ}; divide by $2^{36}$ to return to the $(X,Y,Z)$ frame. This proves \eqref{eq:disc}.
+
+For the geometric node census set $Z=1$, $x=X/Z$, $y=Y/Z$. The affine equation is
+\[
+ f=n(x-y^2)^2-x^4-y^4-1-bx^2,
+ \quad f_x=2n(x-y^2)-4x^3-2bx,\quad
+ f_y=-4y\bigl(nx+(1-n)y^2\bigr).
+\]
+If $y=0$, the equations give $x^2=\pm1$ and $n-b=\pm2$; this produces two nodes on each of $A,C$. At these points the affine Hessian determinant is $32nx^3$. If $y\ne0$, $n\ne1$, the equations give
+\[
+ y^2=\frac{nx}{n-1},\qquad
+ \frac n{n-1}+b=\pm2,\qquad x^2=\mp1,
+\]
+which gives four distinct nodes on each of $P,M$. The Hessian determinant is $\pm64nx$. On $Z=0$, the only candidate point is $[0:1:0]$; it is a node precisely when $n=1$, with Hessian determinant $-4$. All determinants are nonzero at generic points of their respective parameter divisors. \qedhere
+\end{proof}
+\begin{remark}[What is actually new]
+The one-parameter $b=0$ pencil forces $A=0$ and $P=0$ to coincide at $n=2$, giving a six-node $K_4$ fibre. Allowing $b$ to vary separates the two components: their multiplicities are $2$ and $4$. In particular, distinct square conditions on $P$ and $M$ become possible. This is a geometric deformation direction, not another rational base change of the $b=0$ pencil.
+\end{remark}
+
+\section{The first explicit simultaneous-square specialization}
+\begin{theorem}[A genuine smooth nonhyperelliptic family]\label{thm:first}
+Put
+\begin{equation}
+ n=t^3-t+1,\qquad b=t-1.\label{eq:firstmap}
+\end{equation}
+Then
+\begin{equation}
+\begin{array}{c|c|r}
+\text{discriminant component}&\text{specialized polynomial}&\text{node weight}\\ \hline
+A&t(t^2-2)&2\\
+C&(t+2)(t^2-2t+2)&2\\
+H&t(t-1)(t+1)&1\\
+P&(t^2-t-1)^2&4\\
+M&(t^2+t-1)^2&4
+\end{array}\label{eq:table}
+\end{equation}
+For every integer $t\ge2$, the fibre $F_{n(t),b(t)}=0$ is a smooth nonhyperelliptic genus-three curve over $\QQ$. The specialized primitive discriminant is
+\begin{equation}
+ \boxed{\disc(F_t)=2^{28}\,\bigl[t(t^2-2)\bigr]^2
+ \bigl[(t+2)(t^2-2t+2)\bigr]^2
+ \bigl[t(t^2-1)\bigr]
+ (t^2-t-1)^8(t^2+t-1)^8.}\label{eq:discSpecial}
+\end{equation}
+Its nonconstant factor product has degree $47$ in $t$, whereas its distinct-root weighted count is $31$.
+\end{theorem}
+\begin{proof}
+Direct substitution gives the five identities in \eqref{eq:table}; the last two are genuine squares. Each polynomial is strictly positive for integers $t\ge2$, except that only its nonzero value is needed for the discriminant. Therefore $\disc(F_t)\ne0$. The adjunction theorem identifies the canonical map of a smooth plane quartic with its plane embedding; such a curve has genus three and is nonhyperelliptic. The weighted polynomial degree is
+\[
+ 2(3)+2(3)+1(3)+4(4)+4(4)=47.
+\]
+Removing repeated factors gives degrees $3,3,3,2,2$, so the weighted distinct-root degree is
+\[
+ 2(3)+2(3)+1(3)+4(2)+4(2)=31.
+\]
+The two factors $A$ and $H$ share the root $t=0$, but correspond to \emph{different} node packets there; hence their weights must still be added.\qedhere
+\end{proof}
+
+The identity linking the two square factors is particularly informative. Put
+\[
+ U=t^2-t-1,\qquad V=t^2+t-1.
+\]
+Then $V-U=2t$, $V+U=2(t^2-1)$, so
+\begin{equation}
+ \boxed{V^2-U^2=4t(t^2-1)=4H.}\label{eq:compensation}
+\end{equation}
+Thus forcing both four-node factors to be squares simultaneously also makes the \emph{one-node} component factor as $t(t-1)(t+1)$. It is an exact coupling among boundary divisors, not a new global conductor inequality. Extremely small radicals for all three factors would require additional Diophantine input.
+
+
+\subsection*{A geometric anti-gauge test: an elliptic quotient}
+There is a stronger reason these two square factors are not a disguised Fermat coordinate change. The curve has an involution
+\[
+ \iota:[X:Y:Z]\longmapsto[X:-Y:Z].
+\]
+When $A,C\ne0$ there are four distinct fixed points on $Y=0$; Riemann--Hurwitz gives a genus-one quotient. Let $E_{n,b}$ be the Jacobian of that quotient, which is defined over $\QQ$ even if the quotient has no rational point.
+\begin{theorem}[Intrinsic elliptic-quotient detection]\label{thm:elliptic}
+Put $H=n-1$, $L=n+bH$ and $c=L/H=b+n/(n-1)$. When $HPM\ne0$, the elliptic quotient has
+\begin{equation}
+ \boxed{j(E_{n,b})
+ =16\frac{(c^2+12)^3}{(c^2-4)^2}
+ =16\frac{(L^2+12H^2)^3}{H^2(PM)^2}.}\label{eq:j}
+\end{equation}
+For the family \eqref{eq:firstmap}, $j(E_t)/t^2\to16$ as $t\to+\infty$. Consequently the family is \emph{nonisotrivial}, not a family of alternative plane equations for one fixed curve.
+
+For each $p\ge7$, whenever $p$ divides $U(t)=t^2-t-1$, respectively $V(t)=t^2+t-1$, one has the exact pole orders
+\begin{equation}
+ \boxed{v_p(j(E_t))=-4v_p(U(t)),\qquad
+ p\mid U(t),}\label{eq:jpole1}
+\end{equation}
+respectively $v_p(j(E_t))=-4v_p(V(t))$ for $p\mid V(t)$. Hence the associated elliptic Jacobians have potentially multiplicative reduction at such primes.
+\end{theorem}
+\begin{proof}
+Set $q=Y^2$ and complete the square in the quadratic equation for $q$. With $w=Hq-nXZ$, one obtains
+\[
+ w^2=H(X^4+Z^4)+L X^2Z^2.
+\]
+After adjoining $\sqrt H$, this is a double cover of $\PP^1$ with branch quartic $X^4+cX^2Z^2+Z^4$. Its binary-quartic invariants are $I=c^2+12$ and $J=72c-2c^3$, and they satisfy
+\[
+ 4I^3-J^2=432(c^2-4)^2.
+\]
+The standard formula $j=1728\cdot4I^3/(4I^3-J^2)$ gives the first equality of \eqref{eq:j}. Directly from \eqref{eq:components},
+\[
+ c-2=P/H,\qquad c+2=M/H,\qquad L^2-4H^2=PM;
+\]
+the second equality follows. For $t\to\infty$, $c=t+O(t^{-2})$, hence $j(E_t)=16t^2(1+o(1))$. If the genus-three family were isotrivial, a single fixed genus-three curve could support only finitely many involutions and hence finitely many elliptic-quotient $j$-invariants; this contradicts the computed variation.
+
+Finally, at a prime $p\ge7$ dividing $U(t)$, the resultant checks give $H$ and $V$ units. Modulo $p$, $c=2$ and $c^2+12=16\ne0$. The denominator of \eqref{eq:j} contributes exactly $4v_p(U(t))$ and the numerator none. The case of $V$ is identical, with $c=-2$. Negative $j$-valuation is the standard criterion for potentially multiplicative elliptic reduction.\qedhere
+\end{proof}
+\begin{remark}[A possible route back to Szpiro]
+The two weight-four genus-three discriminant divisors are also the two poles of an actual elliptic-quotient moduli parameter. Thus the reduced-node versus thickness gap is witnessed by an intrinsic genus-one invariant, not only a polynomial factorization. This observation motivates computing the other two Ciani elliptic quotients and their integral isogeny comparisons. It does \emph{not} prove an upper bound on $W$ or on any elliptic conductor by itself.
+\end{remark}
+
+\section{Actual finite-place stress test: a progression with controlled small primes}
+For $t\ge2$ and a prime $p$, let $v_p$ denote the usual valuation. Define two explicit arithmetic costs, excluding $2,3,5$:
+\begin{align}
+ \mathcal T_{\ge7}(t)
+ &=\sum_{p\ge7}\bigl(2v_p(A_t)+2v_p(C_t)+v_p(H_t)+4v_p(P_t)+4v_p(M_t)\bigr)\log p,\label{eq:thick}\\
+ \mathcal R_{\ge7}(t)
+ &=\sum_{p\ge7}\bigl(2\mathbf1_{p\mid A_t}+2\mathbf1_{p\mid C_t}+\mathbf1_{p\mid H_t}
+ +4\mathbf1_{p\mid P_t}+4\mathbf1_{p\mid M_t}\bigr)\log p.\label{eq:rad}
+\end{align}
+The expressions are defined by actual integers. For this first specialization, they also admit a genuine stable-model interpretation at primes $p\ge7$.
+
+\begin{proposition}[Stable reduction at all primes at least seven]\label{prop:nodal}
+For every integer $t\ge2$ and every rational prime $p\ge7$, the relative plane model $F_t=0$ over $\ZZ_p$ has geometrically nodal special fibre and is a stable family. Its thickness-weighted geometric node contribution equals the $p$-summand in \eqref{eq:thick}, and its reduced \emph{geometric} node contribution equals the $p$-summand in \eqref{eq:rad}.
+\end{proposition}
+\begin{proof}
+The coefficient of $X^4$ is always $-1$, so the quartic is an effective relative Cartier divisor in $\PP^2_{\ZZ_p}$ and is proper and flat. The two square-root polynomials $U,V$, the remaining factors $A,C,H$, and their discriminants are all separable modulo $p\ge7$; pairwise resultants are supported at $2,3,5$, except for the \emph{intentional} common factor $t$ of $A,H$. If $p\mid t$, then $(n,b)\equiv(1,-1)\pmod p$, and the two axis nodes and the node at $[0:1:0]$ are distinct. Other bad residues activate only one node packet.
+
+The Hessian computations in Theorem~\ref{thm:discriminant} show that every singularity is an ordinary node in characteristic $p\ge7$; the possible vanishing of $n$ on the four-point or axis packets is ruled out by the explicit factor resultants (any exceptional case is supported at $p=5$). Each local discriminant component is a transverse parameter for its ordinary-node deformation. Accordingly the smoothing equation is, after an etale extension, $xy=u\pi^{m}$ where $u$ is a unit and $m$ is the valuation of the corresponding component $A,C,H,P$ or $M$. At $p\mid t$ the two distinct node packets have separately these valuations. Finally, for a nodal plane quartic, the relative dualizing line is $\mathcal O(1)$ by adjunction and is relatively ample; hence the nodal family is stable.\qedhere
+\end{proof}
+\begin{remark}[Geometric versus Parshin's original node convention]
+The reduced cost in \eqref{eq:rad} counts nodes after extension to an algebraic closure of $\mathbf F_p$. Parshin's original formulation includes conditions concerning rationality of singular points over residue fields and may require passage to suitable number fields. This proposition does not assert a number-field-uniform splitting field or control its discriminant. The $2$-adic stable model is not determined here.
+\end{remark}
+
+\begin{theorem}[Uniform, explicit conductor-type saving]\label{thm:arith}
+Along the infinite arithmetic progression
+\begin{equation}
+ \boxed{t\equiv227\pmod{360}},\label{eq:progression}
+\end{equation}
+we have
+\begin{equation}
+ \mathcal T_{\ge7}(t)=47\log t-3\log2-\log3-8\log5+o(1),\qquad
+ \mathcal R_{\ge7}(t)\le31\log t+O(1).
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{\mathcal T_{\ge7}(t)-\mathcal R_{\ge7}(t)
+ \ge16\log t-O(1).}\label{eq:saving}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Chinese remaindering gives $t\equiv3\pmod8$, $t\equiv2\pmod9$, and $t\equiv2\pmod5$. The five specialized polynomials $(A_t,C_t,H_t,P_t,M_t)$ then have valuation vectors
+\[
+ \begin{array}{c|ccccc}
+ &A&C&H&P&M\\\hline
+ v_2&0&0&3&0&0\\
+ v_3&0&0&1&0&0\\
+ v_5&0&0&0&0&2
+ \end{array}.
+\]
+Note that $M_t=V(t)^2$, explaining the $v_5(M_t)=2$. All five polynomial factors are monic (and positive for large $t$); their weighted product has degree $47$. Removing the displayed fixed small-prime valuations gives
+\begin{align*}
+ \mathcal T_{\ge7}(t)&=2\log A_t+2\log C_t+\log H_t\\
+ &\quad+4\log P_t+4\log M_t
+ -3\log2-\log3-8\log5\\
+ &=47\log t-3\log2-\log3-8\log5+o(1).
+\end{align*}
+For the reduced cost, $\rad(m^2)=\rad(m)$; therefore the two weight-four square factors contribute at most $4\log|U(t)|+4\log|V(t)|$. Bounding the radicals of the other three factors by their absolute values gives
+\begin{align*}
+ \mathcal R_{\ge7}(t)
+ &\le2\log A_t+2\log C_t+\log H_t\\
+ &\quad+4\log|U(t)|+4\log|V(t)|\\
+ &=31\log t+O(1).
+\end{align*}
+Subtract and use Proposition~\ref{prop:nodal}.\qedhere
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\caption{Exact-factorization diagnostics for the first two-square family. The quantities are computed for all primes $p\ge7$; displayed ratios are divided by $\log t$. They do not measure the global Arakelov height.}
+\begin{tabular}{@{}rccc@{}}\toprule
+$t$ &$\mathcal T_{\ge7}(t)/\log t$&$\mathcal R_{\ge7}(t)/\log t$&Difference$/\log t$\\\midrule
+227&44.0407&26.7446&17.2961\\
+587&44.4818&29.1864&15.2954\\
+947&44.6575&29.5969&15.0606\\
+1307&44.7627&29.6599&15.1028\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{An infinite Chebyshev--Cassini extension}
+The preceding integer example is the first member of an unlimited polynomial hierarchy.
+\begin{theorem}[Chebyshev simultaneous-square mechanism]\label{thm:cheb}
+Define $S_0=1$, $S_1=t$ and
+\begin{equation}
+ S_{j+1}=tS_j-S_{j-1}\qquad(j\ge1).
+\end{equation}
+For every $j\ge1$, set
+\begin{equation}
+ n_j=1+S_jS_{j+1},\qquad b_j=t-1.
+\end{equation}
+Then
+\begin{align}
+ &(S_j)^2+(S_{j+1})^2-tS_jS_{j+1}=1,\label{eq:cassini}\\
+ &P(n_j,b_j)=(S_j-S_{j+1})^2,\quad
+ M(n_j,b_j)=(S_j+S_{j+1})^2.\label{eq:twoSquares}
+\end{align}
+For all integers $t\ge2$, the corresponding smooth fibre is a nonhyperelliptic genus-three curve. If $d_j=2j+1$, then its primitive-discriminant factor product has polynomial degree
+\begin{equation}
+ \boxed{\deg_t\bigl(\disc(F_{n_j,b_j})\bigr)=13d_j+8,}
+\end{equation}
+and the degree of the weighted squarefree polynomial \emph{packet} is at most
+\begin{equation}
+ \boxed{9d_j+4.}\label{eq:packet}
+\end{equation}
+The ratio of the stated squarefree-degree \emph{upper bound} to the full degree tends to $9/13$ as $j\to\infty$. No matching lower bound is asserted.
+\end{theorem}
+\begin{proof}
+For $j=0$, identity \eqref{eq:cassini} reads $1+t^2-t^2=1$. Replacing $(S_{j-1},S_j)$ with $(S_j,tS_j-S_{j-1})$ leaves the quadratic expression invariant, so the identity holds by induction. Directly,
+\[
+ P(n_j,b_j)=1+(t-2)S_jS_{j+1}=(S_j-S_{j+1})^2,
+\]
+\[
+ M(n_j,b_j)=1+(t+2)S_jS_{j+1}=(S_j+S_{j+1})^2.
+\]
+The polynomials $S_j$ are monic of degree $j$, and $S_{j+1}(t)>S_j(t)>0$ for $t\ge2$, by induction using the recurrence. In particular, $S_jS_{j+1}>t$ for $j\ge1$, so none of $A=S_jS_{j+1}-t$, $C=A+4$, $H=S_jS_{j+1}$, or $P,M$ vanish at an integer $t\ge2$. Theorem~\ref{thm:discriminant} gives smoothness.
+
+The degrees of $A,C,H$ are $d_j,d_j,d_j$. Each of $P,M$ has degree $2(j+1)=d_j+1$ and is a square of a polynomial of degree $j+1$. Weighting by $(2,2,1,4,4)$ gives full degree $5d_j+8(d_j+1)=13d_j+8$ and squarefree packet degree at most $5d_j+4(d_j+1)=9d_j+4$.\qedhere
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\caption{Verified hierarchy: $R_{\rm sf}$ is the algebraic weighted squarefree degree, not an asserted global stable-conductor degree.}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$j$&$d_j$&Full degree&Upper bound $9d_j+4$&Actual $R_{\rm sf}$\\\midrule
+1&3&47&31&31\\
+2&5&73&49&49\\
+3&7&99&67&63\\
+4&9&125&85&85\\
+5&11&151&103&103\\
+6&13&177&121&117\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[A genuine singular-model warning]
+For $j=3$, the polynomial $A_j$ has double roots at $t=\pm1$. At $t=-1$, we have $(n_j,b_j)=(0,-2)$ and
+\[
+ F_{0,-2}=-\bigl((X^2-Z^2)^2+Y^4\bigr).
+\]
+Over $\QQ(i)$, this is the product of two conics
+$X^2-Z^2\pm iY^2=0$, tangent at $[1:0:1]$ and $[-1:0:1]$. It has tacnodal intersections, not a six-node stable special fibre. Hence a repeated factor or a small squarefree degree cannot be promoted to a \emph{stable} reduced-node count without resolving such collisions. This is why the genuinely stable prime-$\ge7$ assertion above was proved specifically for the $j=1$ family.
+\end{remark}
+
+\section{Interpretation, comparison, and the next mathematical question}
+\textbf{A real mechanism, but not yet a dangerous Parshin example.}
+The Chebyshev identity produces two independent highly multiple discriminant components, and the first family gives a rigorously interpreted stable arithmetic saving at every $p\ge7$. It escapes the logical assumptions of Iteration XXXII's single-pencil rational-base-change theorem. But it does \emph{not} follow that it is numerically closer to the Parshin boundary.
+
+The naive projective height of the plane equation in the first family is $3\log t+O(1)$, since $n(t)$ has degree $3$. Its reduced finite-node proxy satisfies $\mathcal R_{\ge7}\le31\log t+O(1)$, a slope upper bound $31/3$. By contrast, degree-$d$ extremal base changes of the old $Q^2-s^2G$ pencil have plane-coefficient height $2d\log t+O_d(1)$ and reduced \emph{function-field} count $14d+12$; their formal ratio approaches $7$, \emph{less} than $31/3$. Even this comparison uses a presentation-dependent coefficient height, not the invariant $h_F$ or $W$. One must compute the stable global Hodge and metric data before calling either family a worst-case arithmetic example.
+
+\textbf{A further concrete obstruction.} The identity
+\[
+ M-P=4(n-1)
+\]
+means that forcing $P=U^2$ and $M=V^2$ creates $V^2-U^2=4H$. The one-node boundary component is compelled to factor with $(V-U)(V+U)$. For our initial example it becomes $t(t-1)(t+1)$, so the two square savings automatically coexist with a \emph{third arithmetic divisor}. This is a precise potential compensation channel; proving a quantitative lower bound for its integer radical would require Diophantine input not present here.
+
+\textbf{Most valuable next computation.} Construct the stable reduction of the $j=1$ family at $t=\infty$, where the naive plane fibre is nonreduced. After $s=1/t$, its local equation begins
+\[
+ (1-s^2+s^3)Q^2-s^2(1-s)X^2Z^2-s^3(X^4+Y^4+Z^4)=0.
+\]
+An appropriately scaled weighted model has limiting equation $W^2=X^2Z^2$ over the conic $Q=0$; this limit is not yet a stable model. Determine its genuine stable dual graph, integral Hodge transition and associated Faltings-delta asymptotic. This would reveal the \emph{actual} archimedean and moduli-height price of the two-square conductor saving, and it could be compared with the Gu\`ardia--de Jong two-node genus-three degeneration theory. It is not legitimate to omit this infinity correction when claiming a complete genus-three Parshin stress test.
+
+\textbf{Proof-status ledger.}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Exact algebra proved:} full two-parameter discriminant factorization from Ciani's published theorem, Jacobian packet census, elliptic-quotient $j$-formula, explicit simultaneous-square identities, the Chebyshev hierarchy, degree estimates and arithmetic radical upper bounds.
+\item \emph{Geometric local theorem:} the first specialization has nodal stable fibres and the stated thickness/reduced geometric-node costs at rational primes $p\ge7$.
+\item \emph{Not established:} stable models and metrics at $2,3,5$ for the full family, global stable completion at infinity, arithmetic Faltings heights and self-intersections, residue-field splitting in one bounded-discriminant number field, or any violation/proof of Parshin's original inequality.
+\end{enumerate}
+
+\section*{Reproducibility and references}
+The accompanying Python/SymPy verification file checks the Ciani matrix/cofactor algebra, Jacobian Hessians, exact discriminant, all square identities, the degree computations, pairwise resultants, the $t\equiv227\pmod{360}$ valuation table, selected fully factored arithmetic examples, and the Chebyshev--Cassini identities for $j=1,\ldots,9$. Numerical runs are diagnostics and not a substitute for the displayed general proofs or the classical normalization theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Parshin} A. N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sbornik \textbf{66} (1990), 249--264, especially \S\S1--3. \url{https://doi.org/10.1070/SM1990V066N01ABEH001171}.
+\bibitem{LRZ} G. Lachaud, C. Ritzenthaler and A. Zykin, \emph{Jacobians among abelian threefolds: a formula of Klein and a question of Serre}, arXiv:0802.4017, especially Proposition~3.1.1, Example~3.1.2, and Theorem~4.1.2. \url{https://arxiv.org/pdf/0802.4017}.
+\bibitem{RepoXXIX} ChangweiZhou/arithmetic-cohomology, \emph{Iteration XXIX: concrete singular-fibre census}, audited mathematical/Lean scope report. \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/GENUS3_ITERATION29_2026-10-09.md}.
+\bibitem{RepoXXXI} ChangweiZhou/arithmetic-cohomology, \emph{Iteration XXXI: radical stress tests}, audit of the original Pell family and multiplicity-versus-radical distinction. \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/GENUS3_ITERATION31_2026-10-09.md}.
+\end{thebibliography}
+\end{document}
