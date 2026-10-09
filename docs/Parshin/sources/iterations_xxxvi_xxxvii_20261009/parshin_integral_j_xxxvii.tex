@@ -1,0 +1,480 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black,citecolor=blue!40!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{tikz}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.8em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Genus-three Parshin stress test: the integral-$j$ line}
+\fancyhead[R]{\footnotesize Iteration XXXVII}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Proof obligation}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\NS}{\operatorname{NS}}
+\title{\bfseries An Integral-$j$ Stress Test for Parshin's Genus-Three Inequality\\[5pt]
+\large A one-cusp cyclic-quartic family, its banana boundary, and a necessary discriminant-of-the-field correction}
+\author{Arithmetic cohomology research notes --- independent mathematical audit}
+\date{9 October 2026 --- Iteration XXXVII}
+\begin{document}
+\maketitle
+\begin{abstract}
+We independently audit the proposed genus-three family
+\(
+C_j:y^4=x^3-3j(j-1728)x-2j(j-1728)^2
+\)
+for integers \(j\to+\infty\).  Exact algebra confirms that this is a smooth
+nonhyperelliptic plane quartic for \(j\ne0,1728\), and that its elliptic
+quotient has \(j\)-invariant precisely \(j\).  Using the Legendre cover,
+we show potential good reduction at every odd prime for integral \(j\).
+The one complex cusp has stable reduction of type \((1)\!\!\Longleftrightarrow\!\!(1)\),
+with two graph lengths \(1/4\) in the normalized \(\log j\) scale; hence
+\(\mu=1/2\), \(\varepsilon=5/18\), and de Jong's theorem gives
+\(\delta_F(C_j)=\tfrac79\log j-6\log\log j+O(1)\).
+The Prym surface is constant (Torres-Teigell--Zachhuber, Proposition 4.1),
+so the stable Faltings height satisfies
+\(12h_F(C_j)=\log j-6\log\log j+O(1)\).
+\emph{Conditional on a uniform dyadic stable-boundary bound}, numerical
+Noether yields \(W(C_j)=\tfrac29\log j+O(1)\).
+We give a separate unconditional arithmetic obstruction to using this as
+a counterexample to Parshin's complete assertion: for prime \(j=p\ge5\),
+any number field over which \(C_p\) has semistable reduction has normalized
+field discriminant at least \(\tfrac56\log p\).  The proposed one-cusp
+family is therefore a useful test of the necessity of archimedean and
+base-field terms, not a refutation of the full conjecture.
+\end{abstract}
+
+\noindent\textbf{Evidence levels.}\quad
+\textsf{[E]} independently verified symbolic/elementary algebra;
+\textsf{[L]} published mathematical source (cited precisely);
+\textsf{[D]} deduction using stated sources;
+\textsf{[G]} independent geometric realization or normalization still required.
+No new Lean build, GitHub commit, or unconditional arithmetic BMY theorem is claimed.
+
+\section{The curve is genuine and its elliptic parameter really is $j$}
+Let \(j\in\ZZ\setminus\{0,1728\}\), \(u=j-1728\), and set
+\begin{equation}\label{eq:curve}
+ C_j:\quad y^4=x^3+Ax+B,\qquad A=-3ju,\quad B=-2ju^2.
+\end{equation}
+This is a smooth plane quartic after homogenizing to
+\[
+ Y^4=X^3Z+AXZ^3+BZ^4.
+\]
+The elliptic discriminant and \(j\)-formula are
+\begin{align}
+ \Delta_E&=-16(4A^3+27B^2)=2985984\,j^2(j-1728)^3,\label{eq:discE}\\
+ j(E)&=1728\frac{4A^3}{4A^3+27B^2}=j.\label{eq:jE}
+\end{align}
+The cubic has distinct roots because \(j\notin\{0,1728\}\).  Every finite affine
+point with \(y=0\) has \(f'(x)\ne0\), while the only point at infinity,
+\([1:0:0]\), has \(\partial F/\partial Z\ne0\).  Hence the plane quartic
+is smooth. Its genus is three and its canonical map is the plane embedding,
+so it is nonhyperelliptic.  The involution \((x,y)\mapsto(x,-y)\) has
+quotient
+\begin{equation}\label{eq:elliptic}
+ E_j:\quad v^2=x^3+Ax+B,\qquad v=y^2.
+\end{equation}
+All these statements are \textsf{[E]}, including the exact discriminant
+constant, which the independent SymPy script checks.
+
+\section{A single coarse cusp and good reduction away from two}
+Over an algebraic closure the four branch points of \(C_j\to\PP^1_x\)
+are the three roots of the cubic and infinity.  An affine change of \(x\)
+and a fourth-root scaling of \(y\) put the curve in Legendre--Clover form
+\begin{equation}\label{eq:clover}
+ X_\lambda:\quad z^4=x(x-1)(x-\lambda),\qquad
+ \lambda\in\PP^1\setminus\{0,1,\infty\}.
+\end{equation}
+For the quotient elliptic curve \(z^2=v\), its coarse modular invariant is
+\begin{equation}\label{eq:jlambda}
+ j(\lambda)=256\frac{(1-\lambda+\lambda^2)^3}
+ {\lambda^2(1-\lambda)^2}.
+\end{equation}
+The map \(\PP^1_\lambda\to\PP^1_j\) has degree six, with quadratic poles at
+\(\lambda=0,1,\infty\).  Permuting the four equally weighted branch points
+preserves the geometric isomorphism class of the cyclic cover.  Thus its
+coarse moduli family descends to a single-cusp \(j\)-line.  This is the
+\emph{Clover family} of Torres-Teigell--Zachhuber \cite[Sections~3--4]{TTZ}.
+
+\begin{proposition}[Potential good reduction at every odd prime]\label{prop:odd}
+For \(j\in\ZZ\setminus\{0,1728\}\) and every odd prime \(p\),
+\(C_j\) has potentially good reduction at \(p\).
+\end{proposition}
+\begin{proof}
+Work in a finite extension where \(\lambda\) and the branch points are
+rational. If \(v_p(\lambda)>0\), then \(1-\lambda\) and
+\(1-\lambda+\lambda^2\) are units, and because \(256\) is a \(p\)-adic unit,
+\(v_p(j)=-2v_p(\lambda)<0\), contradiction.  The same argument applies
+near \(1\). If \(v_p(\lambda)<0\), then \(v_p(j)=2v_p(\lambda)<0\),
+again impossible. Thus \(\lambda\) and \(1-\lambda\) are units, so the
+four marked points stay distinct on the special fibre.  As \(p\nmid4\),
+the cyclic Kummer cover is tame. After a further finite extension ensuring
+its global cyclic-cover data extend, this gives a smooth model.  The tame
+cover construction is classical; see \cite{JLM,TTZ}.
+\end{proof}
+\begin{remark}
+Potentially good is \emph{not} synonymous with good or semistable over
+\(\QQ_p\). In particular, the input curve in \eqref{eq:curve} can have
+additive inertia at large odd primes.  We will use this distinction in
+Section~\ref{sec:fielddiscr}.
+\end{remark}
+
+\section{The actual boundary graph at $j=\infty$}
+From \eqref{eq:jlambda}, as \(\lambda\to0\),
+\begin{equation}\label{eq:lambdascale}
+ j=\frac{256}{\lambda^2}(1+O(\lambda)),\qquad
+ \lambda=16j^{-1/2}(1+O(j^{-1/2}))
+\end{equation}
+on an appropriate real branch; the same absolute-value asymptotic holds
+for every branch. The degeneration of \eqref{eq:clover} has two groups of
+two colliding branch points. On the stable four-pointed rational base,
+there are two components meeting in one node. Each component lifts to a
+\emph{genus-one} component: the cyclic-four local branching indices are
+\((4,4,2,2)\) when the two preimages of the base node are counted, and
+Riemann--Hurwitz gives genus one. There are two nodes upstairs, since the
+local monodromy around the base node has order two. To make the cover
+semistable one may use a quadratic base change; the two upstairs nodes
+then each have thickness one.  This is the standard cyclic-cover
+stable-reduction calculation (cf. \cite[Section~3.4]{TTZ}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[thick] (-2,0) circle (0.51); \draw[thick] (2,0) circle (0.51);
+\node at (-2,0) {$g=1$}; \node at (2,0) {$g=1$};
+\draw[thick,bend left=52] (-1.49,0) to (1.49,0);
+\draw[thick,bend right=52] (-1.49,0) to (1.49,0);
+\node at (0,0.88) {$\ell_1$};\node at (0,-0.88) {$\ell_2$};
+\end{tikzpicture}
+\end{center}
+There is one independent cycle, \(b_1(\Gamma)=1\).  Relative to the
+\(\log j\) scale, equation \eqref{eq:lambdascale} gives
+\begin{equation}\label{eq:lengths}
+ \ell_1=\ell_2=\frac12\cdot\frac12=\frac14.
+\end{equation}
+The first factor comes from the quadratic ramification at the base node;
+the second comes from \(\lambda\asymp j^{-1/2}\).  These lengths are
+\emph{not} \(1/2,1/2\): those occur in a different parameter normalization
+in the earlier Ciani degeneration.
+
+For a two-edge graph with two genus-one vertices, let \(a,b>0\) be the
+edge lengths. Its electrical resistance, tau and theta invariants give
+\begin{equation}\label{eq:eps}
+ \varepsilon_\Gamma(a,b)
+ =\frac29(a+b)+\frac43\frac{ab}{a+b}.
+\end{equation}
+The arithmetic-cohomology repository proves this graph identity in its
+\texttt{Banana.lean} module (Iteration XXV), but does not prove the
+geometric stable-reduction identification. Substituting \(a=b=1/4\) yields
+\begin{equation}\label{eq:mu-eps}
+ \boxed{\mu=\ell_1+\ell_2=\tfrac12,\quad
+ \varepsilon=\tfrac5{18},\quad \mu+\varepsilon=\tfrac79.}
+\end{equation}
+
+\begin{theorem}[Archimedean Faltings delta slope]\label{thm:delta}
+As positive integers \(j\to+\infty\), in de Jong's normalization,
+\begin{equation}\label{eq:delta-asymp}
+ \boxed{\delta_F(C_j)=\frac79\log j-6\log\log j+O(1).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply de Jong's semistable degeneration formula \cite[Theorem~1.1]{deJong}
+\[
+ \delta_F(C_t)=-(\mu+\varepsilon)\log|t|
+                  -6\log\det\operatorname{Im}\Omega_t+O(1)
+\]
+after a finite analytic base change. The dual graph has one independent
+cycle, so \(\det\operatorname{Im}\Omega\asymp -\log|t|\). The normalized
+node data \eqref{eq:mu-eps} yield the coefficient \(7/9\) relative to
+\(\log j\). Replacing \(t\) by a fixed root of \(1/j\) changes
+\(\log(-\log|t|)\) by \(O(1)\), giving \eqref{eq:delta-asymp}.
+\end{proof}
+
+\section{The Hodge slope via the \emph{constant} Prym variety}
+The involution \(z\mapsto-z\) gives a double covering of the elliptic
+curve \(E_\lambda\), ramified at its four two-torsion points. For every
+\(\lambda\), the associated Prym variety \(P_\lambda\) has dimension two
+and polarization type \((1,2)\).  A crucial fact is \emph{known}, rather
+than conjectured:
+\begin{quote}
+Torres-Teigell--Zachhuber \cite[Proposition~4.1]{TTZ} explicitly identify
+the period lattice of \(P_\lambda\) and show that the Prym--Torelli map of
+the Clover family is constant.
+\end{quote}
+Thus \(\Jac(C_j)\) is linked, by the canonical Prym/elliptic splitting
+with degree bounded independently of \(j\), to \(E_j\times P_0\), where
+\(P_0\) is a fixed abelian surface up to stable isomorphism. The isogeny
+inequality for the stable Faltings height implies
+\begin{equation}\label{eq:HFcomp}
+ h_F(C_j)=h_F(E_j)+O(1),
+\end{equation}
+with a constant independent of integer \(j\). Hodge heights of a curve
+and its Jacobian agree in the standard convention up to a genus-dependent
+constant.
+
+For elliptic curves, the stable Faltings--Silverman modular formula
+expresses the height via \(\Delta(\tau)\) and \(\operatorname{Im}\tau\)
+\cite{SilvermanHeight}. Since \(j(\tau)=q^{-1}+744+O(q)\) and
+\(\Delta(\tau)=q+O(q^2)\), when real \(j\to+\infty\) one has
+\(\operatorname{Im}\tau=(2\pi)^{-1}\log j+O(1)\). Consequently
+\begin{equation}\label{eq:HFasymp}
+ \boxed{12h_F(C_j)=\log j-6\log\log j+O(1).}
+\end{equation}
+This is a height statement for the \emph{stable} model, invariant under
+finite extensions; using the uncorrected integral Weierstrass discriminant
+\eqref{eq:discE} instead would give the wrong slope.
+
+\section{Numerical Noether and the remaining dyadic condition}
+Let \(D^{\mathrm{st}}(C_j)\) denote the normalized finite stable node-thickness
+height after a field extension granting semistable reduction.  By
+Proposition~\ref{prop:odd}, it is supported above two.  The statement
+\begin{equation}\label{eq:dyadic}
+ \tag{$\mathrm{DyadicBound}$}\boxed{D^{\mathrm{st}}_2(C_j)=O(1)
+ \quad(j\in\ZZ,\ j\to\infty)}
+\end{equation}
+is the one remaining family-specific comparison that we do not claim to
+have reconstructed at the scheme/stack metric level in this note.
+
+\begin{proposition}[A useful elementary dyadic constraint]\label{prop:2}
+Let \(v_2(j)\ge0\) and let \(\lambda\) satisfy \eqref{eq:jlambda}
+(in an algebraic extension of \(\QQ_2\)). Then
+\begin{align*}
+ v_2(\lambda)>0&\Longrightarrow v_2(\lambda)\le4,\\
+ v_2(1-\lambda)>0&\Longrightarrow v_2(1-\lambda)\le4,\\
+ v_2(\lambda)<0&\Longrightarrow v_2(\lambda)\ge-4.
+\end{align*}
+Here \(v_2(2)=1\), and the three cases concern the three cusps of the
+level-two parameter line.
+\end{proposition}
+\begin{proof}
+Near \(0\), the numerator \(1-\lambda+\lambda^2\) and
+\(1-\lambda\) are units. Thus \(v_2(j)=8-2v_2(\lambda)\ge0\).
+The argument at \(1\) is identical. Near \(\infty\), the dominant
+terms give \(v_2(j)=8+2v_2(\lambda)\ge0\).
+\end{proof}
+
+\begin{warning}[What Proposition~\ref{prop:2} does \emph{not} prove]
+It bounds the proximity of the branch-point moduli to the three cusps,
+but does not itself identify the wild cyclic-four stable model at two or its
+normalized thickness. A complete proof of \eqref{eq:dyadic} can be based on
+an integral stable-moduli/model-metric comparison for the Clover map on the
+compact preimage of \(\ZZ_2\) in the Legendre line, or on explicit wild
+cyclic-cover stable reduction. The model-metric approach must identify the
+boundary section's norm with normalized nodal thickness after ramified
+extensions; compactness alone cannot substitute for that identification.
+\end{warning}
+
+Take numerical arithmetic Noether for a regular semistable model over
+a suitable finite extension, with a consistent Faltings normalization:
+\begin{equation}\label{eq:noether}
+ 12h_F(C_j)=W(C_j)+D^{\mathrm{st}}(C_j)+\delta_F(C_j)+O(1).
+\end{equation}
+The \(O(1)\) is just the fixed genus-three metric normalization constant,
+not an unknown parameter-dependent error. Combining
+\eqref{eq:delta-asymp}, \eqref{eq:HFasymp}, and \eqref{eq:dyadic}
+yields the conditional assertion
+\begin{equation}\label{eq:W}
+ \boxed{W(C_j)=\frac29\log j+O(1).}
+\end{equation}
+Crucially, the \(-6\log\log j\) terms cancel. The related archimedean
+full-cost expression is
+\begin{equation}\label{eq:fullcost}
+ W(C_j)-3\bigl(D^{\mathrm{st}}(C_j)+\delta_F(C_j)\bigr)
+ =-\frac{19}{9}\log j+18\log\log j+O(1).
+\end{equation}
+Thus the coefficient-three \emph{archimedean-complete} bound has a
+large negative margin along this family, despite a possible failure of
+all node-only bounds. In particular, this is a \emph{calibration} of the
+necessary archimedean term, not an extremal challenge to its coefficient
+three.  In the idealized node-free normalization, the limiting ratio
+\(W/\delta_F=2/7\).
+
+\section{A genuine field-discriminant obstruction}\label{sec:fielddiscr}
+A tempting but incorrect assertion is: \emph{``The odd stable discriminant
+vanishes, so we have a counterexample over the fixed base field \(\QQ\).''}
+The stable model at an odd prime may require a ramified extension. Parshin's
+original formulation \cite[Section~1, formula (10)]{Parshin} is over the
+\emph{actual} field of the arithmetic semistable surface and retains its
+field discriminant.  Replacing this by \(D_{\QQ}=1\) while using stable data
+computed only after moving fields is not legitimate without a separately
+proved descent or ramification budget.
+
+\begin{theorem}[Unavoidable root discriminant for prime \(j\)]\label{thm:root}
+Let \(j=p\ge5\) be prime. Let \(L/\QQ\) be any number field over which
+\(C_p\) has semistable reduction at every prime above \(p\). Then
+\begin{equation}\label{eq:rootlower}
+ \boxed{\frac{\log|D_L|}{[L:\QQ]}\ge\frac56\log p.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+At \(j=p\), the coefficients of \(E_p\) in \eqref{eq:elliptic} satisfy
+\(v_p(A)=v_p(B)=1\), since \(p\nmid1728\). The integral elliptic
+model is minimal: its discriminant has valuation
+\(v_p(\Delta(E_p))=2\), and a change of variables decreasing that
+valuation would require division by a \(p\)-adic uniformizer to the
+fourth and sixth powers in the Weierstrass coefficients. Equivalently
+\(E_p\) has Kodaira type II, potentially good additive reduction.
+
+The map \(C_p\to E_p\) exhibits \(E_p\) as an isogeny factor of
+\(\Jac(C_p)\). If \(C_p\) acquires semistable reduction over a completion
+\(L_w\), then \(\Jac(C_p)\) and hence \(E_p\) are semistable there.
+Because \(j(E_p)=p\) is integral, \(E_p\) is potentially good, so
+semistability forces \emph{good} reduction over \(L_w\).
+
+Let \(e_w=e(L_w/\QQ_p)\).  Since Weierstrass discriminants change
+by twelfth powers under a change to a good model,
+\(12\mid2e_w\), hence \(6\mid e_w\).  For every such completion, the
+different exponent \(d_w\) satisfies \(d_w\ge e_w-1\). Therefore
+\[
+ \frac{v_p(D_L)}{[L:\QQ]}
+ =\frac{\sum_{w\mid p}f_wd_w}{\sum_{w\mid p}f_we_w}
+ \ge \frac{\sum_{w\mid p}f_w(e_w-1)}{\sum_{w\mid p}f_we_w}
+ \ge\frac56.
+\]
+Multiplying by \(\log p\), and discarding the nonnegative contributions
+from other primes, proves \eqref{eq:rootlower}.
+\end{proof}
+
+\begin{remark}
+This is an \emph{unconditional arithmetic compensation} in the explicit
+prime-parameter subfamily: potential good reduction forces large field
+discriminants for every common semistable field. It is different from a
+hypothetical numerical bound \(D_2^{\mathrm{st}}=O(1)\). It also explains
+why the original conjecture's \(d(K)\) term is indispensable when moving
+to semistable fields. The curve's presentation may be changed by twists,
+but the quotient elliptic curve displayed in \eqref{eq:elliptic} fixes the
+needed local obstruction.
+\end{remark}
+
+\section{Audit of the proposed ``one-parameter master ledger''}
+The suggested ledger for a family \(B\to\overline{\mathcal M}_3\) is
+\begin{align}\label{eq:ledger}
+ 12h_F(t)&=12\lambda_B\,h(t)+O(\log h(t)),\notag\\
+ D(t)&=\delta_Bh(t)-\sum_j\mu_jm_j(t)+O(\log h(t)),\\
+ \delta_F(t)&=\sum_j(\mu_j+\varepsilon_j)m_j(t)+O(\log h(t)),\notag\\
+ W(t)&=(12\lambda_B-\delta_B)h(t)
+               -\sum_j\varepsilon_jm_j(t)+O(\log h(t)).\notag
+\end{align}
+It is a useful \emph{conditional} family template, not a universal theorem
+without further hypotheses. To use it, one must specify an integral
+stable-moduli model for finite-place comparison; a common number field
+for all rational points; the correct adelic (chordal) proximity to each
+cusp (including infinity); and compatible metric normalizations.  In
+particular, proximity to the infinite cusp is not literally
+\(-\log|t-\infty|\).  Denominators, tame/wild vertical defects, and
+possible stack orbifold corrections cannot be discarded.
+
+For the Clover family, the normalized coarse-moduli data are
+\begin{equation}\label{eq:coarse}
+ \begin{array}{c|c|c|c}
+ &\deg\lambda&\deg\delta&\deg\kappa_1=12\lambda-\delta\\\hline
+ \text{Legendre }\lambda\text{-line}&1/2&3&3\\
+ \text{coarse }j\text{-line}&1/12&1/2&1/2
+ \end{array}
+\end{equation}
+under the standard rational-line/stack normalization. These follow from
+\(\deg(j:\PP^1_\lambda\to\PP^1_j)=6\), the fixed Prym variety, and
+three geometric boundary fibres of weighted thickness one on the
+\(\lambda\)-line.  At the unique coarse \(j\)-cusp one has
+\(\mu=1/2\) and \(\varepsilon=5/18\). Consequently
+\[
+ \deg\kappa_1-\varepsilon=\frac12-\frac5{18}=\frac29.
+\]
+This matches both the Prym height argument and the graph degeneration,
+but \emph{does not} prove the dyadic arithmetic height comparison.
+
+\section{Implications and next acceptance gates}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{First close the dyadic invariant honestly.}
+Either exhibit a stable genus-three model over a \emph{uniformly bounded}
+local extension for \(j\in\ZZ_2\) with a uniform node-thickness bound,
+or construct the actual stable boundary model norm on the preimage of
+\(\ZZ_2\) under \eqref{eq:jlambda} and verify its normalization under
+field extension. Proposition~\ref{prop:2} is a preliminary explicit
+constraint, not the desired model theorem.
+\item \textbf{Then conclude the integral-$j$ test.}
+Combine \eqref{eq:HFasymp}, \eqref{eq:delta-asymp} and the certified
+dyadic bound through classical numerical Noether to turn
+\eqref{eq:W} and \eqref{eq:fullcost} into unconditional statements.
+\item \textbf{Keep the base field visible.}
+For primes \(j=p\), Theorem~\ref{thm:root} already shows a
+\(\tfrac56\log p\) discriminant budget in any semistable field.
+Thus a proposed counterexample to Parshin formula (10) cannot silently
+use \(K=\QQ\) while invoking reduction only achieved over \(L_p\).
+\item \textbf{Use the family as a calibration, not the whole program.}
+This family tests that the \emph{archimedean} delta term is required.
+It does not test a sharp coefficient three, since
+\(W/\delta_F\to2/7\). A future tight-family test needs a genuinely
+large ratio of complete \(W\) to finite-plus-archimedean cost, including
+the necessary field discriminant.
+\end{enumerate}
+
+\paragraph{Code and source boundary.}
+The accompanying \texttt{verify\_integral\_j.py} verifies the exact
+Weierstrass discriminant, the modular \(j\)-identity, cusp degrees,
+weighted banana identities and sample valuations; it is not a Lean or
+stable-model proof.  GitHub's \texttt{IterationTwentyFive/Banana.lean}
+provides a verified finite-graph formula.  The quoted \emph{constant Prym}
+statement and Faltings-delta asymptotic are independent published
+geometric results, not theorem parameters silently discharged by algebra.
+
+\begin{thebibliography}{99}\small
+\bibitem{Parshin}
+A.~N. Parshin,
+\emph{On the application of ramified coverings in the theory of Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), 249--264, \S1, (9)--(10).
+\url{https://www.mathnet.ru/php/getFT.phtml?jrnid=sm&option_lang=rus&paperid=1608&what=fullteng}.
+\bibitem{deJong}
+R. de Jong,
+\emph{Faltings delta-invariant and semistable degeneration},
+J. Differential Geom. \textbf{111} (2019), 241--301,
+Theorem~1.1 and equation (1.6).
+\url{https://arxiv.org/pdf/1511.06567}.
+\bibitem{TTZ}
+D. Torres-Teigell and J. Zachhuber,
+\emph{Orbifold points on Prym--Teichm\"uller curves in genus three},
+Int. Math. Res. Not. \textbf{2018} (2018), 1228--1280,
+\S\S3--4, especially Proposition~4.1.
+\url{https://doi.org/10.1093/imrn/rnw277}.
+\bibitem{SilvermanHeight}
+See e.g. \emph{Faltings heights of CM elliptic curves and special Gamma values},
+Research in Number Theory \textbf{3} (2017), Section 6, quoting Silverman's
+Proposition~1.1, for the modular \(\Delta(\tau)\) height formula.
+\url{https://link.springer.com/article/10.1007/s40993-017-0077-7}.
+\bibitem{JLM}
+A. Javanpeykar, D. Loughran and S. Mathur,
+\emph{Good reduction and cyclic covers},
+J. Inst. Math. Jussieu \textbf{23} (2024), 463--494.
+\url{https://doi.org/10.1017/S1474748022000457}.
+\bibitem{Repo}
+\emph{Arithmetic-cohomology project},
+\texttt{RequestProject/Parshin/IterationTwentyFive/Banana.lean},
+\texttt{docs/Parshin/README.md} and
+\texttt{docs/DRR\_MUMFORD\_GEOMETRIC\_PRODUCT\_2026-10-09.txt}.
+\url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\end{thebibliography}
+\end{document}

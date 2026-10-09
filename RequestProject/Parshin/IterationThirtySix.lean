@@ -1,0 +1,4 @@
+import RequestProject.Parshin.IterationThirtySix.NetWitness
+import RequestProject.Parshin.IterationThirtySix.CharacteristicTwo
+import RequestProject.Parshin.IterationThirtySix.NodalDiagonal
+import RequestProject.Parshin.IterationThirtySix.NodalLocalization
