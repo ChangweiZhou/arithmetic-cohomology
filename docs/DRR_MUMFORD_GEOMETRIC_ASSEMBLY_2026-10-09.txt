@@ -1,0 +1,66 @@
+Actual geometry and determinant-line assembly for Mumford
+========================================================
+
+Nine new producer modules pass the focused private-import kernel audit:
+8165 jobs, all 253 declarations checked, only propext, Quot.sound and
+Classical.choice, 140 local source files scanned with no forbidden proof
+escapes, and unchanged source/configuration/compiler hashes. The adjacent
+focused log and verification JSON record the complete evidence.
+
+AffineDiagonalGeometry identifies the actual Scheme self-product of Spec S
+with Spec(S tensor_R S). The actual diagonal is proved a closed immersion,
+its actual global-section kernel is the Kaehler diagonal ideal, and the
+actual geometric factor symmetry is proved to be tensor interchange.
+
+AffineLineDiagonal and AffineLineProductCoordinates prove this actual
+diagonal ideal is principal for the affine line. Its difference equation
+is regular over any commutative base by its monic polynomial coordinate.
+Actual multiplication frames of its powers and graded pieces are produced.
+This does not assert an etale-local-to-global Cartier theorem for every
+smooth curve.
+
+PrincipalConormalFrame constructs the quotient-ring frame of the actual
+I/I^2 of a regular principal ideal. Surjectivity uses ideal generation;
+injectivity uses cancellation by the regular equation. The actual normal
+dual frame is evaluation at the actual equation class, with bijectivity
+derived rather than supplied.
+
+PlaneAdjunctionIsomorphism proves the preceding actual local plane
+adjunction map is the underlying map of an actual linear equivalence.
+PlaneChartAdjunction constructs the same adjunction expression on the
+actual localization away from F_v: the residue equivalence and the
+localized conormal frame supply the map. It requires regular F but no
+unit-derivative premise in the original quotient. Global coordinate
+gluing and comparison with the dualizing sheaf remain to be constructed.
+
+SurfaceCartierRestriction uses the actual projective-twist section
+multiplication O(-d) -> O. Cancellation of its regular actual chart
+coefficients proves Mono. Its actual sheaf cokernel gives a proved short
+exact row. Regular coefficients are geometric inputs; projective-space
+integrality and a nonzero homogeneous-polynomial section constructor are
+not established in this module.
+
+SymmetricSquareChart constructs the actual R-algebra equivalence between
+R[x_1,x_2] and the quadratic algebra over R[s,p] with theta^2=s*theta-p.
+Both inverse laws and conjugation/factor-swap compatibility are proved.
+Its concrete basis is 1,theta. The coefficient map is identified with
+the actual symmetric invariant subalgebra through the proved fundamental
+theorem of symmetric polynomials. These statements work over arbitrary
+commutative R; global symmetric-square gluing is not asserted.
+
+TensorDeterminantCharacter proves, for every actual finite-dimensional
+endomorphism over a field with invertible 2,
+
+ det(plus(f tensor f)) = det(minus(f tensor f)) * det(f)^2.
+
+Matrix diagonal/transvection induction and the actual tensor nilpotence
+calculation establish the identity. It produces an actual equivalence
+det(plus tensor square) tensor dual(det(minus tensor square)) -> det(V)^2.
+Its exact basis independence follows from the proved character; neither
+that identity nor the resulting line map is an assumed producer field.
+
+The global Mumford isomorphism remains open. The next construction needs
+the geometric product-cohomology comparison, the canonical surface fourth
+difference, global residue/Cartier descent and the integral comparison
+at primes above 2. These producers are intended to replace portions of
+the previous conditional bridges, not to relabel those bridges as proofs.
