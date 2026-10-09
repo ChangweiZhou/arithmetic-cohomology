@@ -1,0 +1,43 @@
+Mumford geometric comparison checkpoint — 2026-10-09
+
+This checkpoint constructs actual maps and actual finite-complex comparisons.
+It does not prove the global Mumford isomorphism or Noether formula.
+
+PlaneAdjunctionBaseChange constructs the exterior and conormal-dual extension
+maps and proves that the actual adjunction map commutes with localization.
+ProductAffineCharts constructs the original product open cover, its tensor
+spectrum presentations, and both actual projections.
+ExternalTensorSections constructs pure external sections through the genuine
+pullback adjunction units and tensor sheafification unit, with both source
+and target restriction compatibilities.
+ExternalTensorBalanced constructs the actual R-bilinear tensor map from
+those same units and proves both restriction laws as equality of maps.
+CurveTensorFunctor constructs signed tensor maps and genuine tensor homotopy
+equivalences. CurveTensorInvariantHomotopy averages the actual homotopies when
+2 is invertible and restricts them to genuine plus and minus kernel complexes.
+PlaneDiagonalCartier derives regularity and the principal kernel of the actual
+divided-difference neighborhood by polynomial cancellation over an arbitrary
+commutative ring. PlaneDiagonalCoordinates identifies the actual tensor
+self-product with translated quotient coordinates. PlaneDiagonalLocalModel
+identifies the diagonal map with actual multiplication and derives that the
+neighborhood denominator restricts to the original partial derivative F_v.
+PlaneDiagonalDerivativeChart transports this regular principal kernel to
+the actual localized tensor self-product with derivative-chart target.
+FlatTensorRows proves preservation of quasi-isomorphisms on each actual
+flat tensor row, deriving flatness from the original morphism and line frames.
+CechTensorTotal constructs the actual signed total of both full finite-cover
+Cech complexes, retaining all degrees and the original component maps.
+
+Remaining geometric obligations include the product Cech/sheaf-cohomology
+comparison, tensor preservation of quasi-isomorphisms from actual flat terms,
+production and descent of the surface finite models and restriction rows,
+global geometric gluing, the global Mumford isomorphism, and integral/boundary
+extension needed for Noether's formula. No final determinant isomorphism,
+Kunneth comparison, regular diagonal, or Picard equality is a premise of any
+new producer. Surface determinant model production is not claimed here.
+
+Verification is recorded in the accompanying focused-check log and JSON
+receipt. The private-import audit checks every declaration in all checkpoint
+modules and recursively accepts only propext, Classical.choice and Quot.sound.
+The script scans the local import closure for proof escapes and compares source,
+configuration and compiler hashes before and after the fixed build.
