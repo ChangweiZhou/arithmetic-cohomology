@@ -1,0 +1,102 @@
+Iteration XLI formalization — 9 October 2026
+
+Source: /Users/pencilbard/Downloads/parshin_iteration_xli_sources.zip.
+The supplied TeX and Python are preserved byte-for-byte under
+  docs/Parshin/sources/iteration_xli_20261009/
+SOURCE_HASHES.json records the archive and extracted source hashes.
+Source document instructions were treated as mathematical source material.
+
+1. Exact finite rational certificates
+RequestProject/Parshin/IterationFortyOne/RationalCertificate.lean defines the
+original finite sums, rather than replacing their values by unchecked constants.
+Each of the eight Gamma Taylor partial sums (a=1,2,3,4; m=120,121) and the five
+exponential partial sums has a kernel-checked equality with its exact rational
+value. norm_num proves those equalities using the original sums and factorials.
+No Python calculation is accepted by Lean as a proof.
+
+The module proves all four positive, ordered Gamma rational endpoint pairs;
+the three exponential gates for log 2, log 5 and log(2 pi); the source's exact
+Gamma-product comparison with its geometric-tail exponential upper endpoint;
+and the stated rational root-discriminant gate.
+
+A second, slightly wider exponential endpoint uses twice the first omitted
+term. Its stronger rational Gamma-product comparison also passes. Mathlib's
+Complex.exp_bound' justifies this endpoint, avoiding an additional unformalized
+geometric-series remainder estimate.
+
+2. Actual real analysis and the Gamma integral bridge
+TranscendentalBounds.lean proves, with no numerical hypotheses:
+  Real.log 2 < 347/500;
+  Real.log 5 < 161/100;
+  Real.log (2*Real.pi) < 919/500;
+  0 < Real.log (2^72*5^85)/40 < 117/25.
+It uses mathlib's proved pi_lt_d4, finite-sum exponential lower bound, and
+exponential remainder bound. Machin's identity is unnecessary for this route.
+
+The product uses actual Real.Gamma values, not four unconstrained variables.
+GammaEndpointBounds is an ordinary proposition expressing the four actual
+Gamma endpoint inclusions. GammaIntegralBounds.lean proves it: the global
+signed exponential Taylor remainder follows from the actual Lagrange theorem
+and iterated derivatives of exp(-t); the weighted polynomial is integrable at
+zero term by term; its actual integral on 0..32 is the finite rational sum;
+and the improper Gamma tail is nonnegative and at most exp(-32), then at most
+1/expLower 32 70. GammaEndpointScaling.lean proves the exact fifth-root cutoff
+identity and monomial integrals. No analytic approximation premise remains.
+
+Thus height_bound_from_actual_gamma proves h < -2597/1000 from only the stated
+geometric height identity. The Gamma integral endpoints are proved from
+mathlib's Euler Gamma integral, with no additional axiom or numerical oracle.
+
+3. Obstruction and corrected additive constant
+Obstruction.lean proves from explicit height/discriminant/positivity inputs:
+  e+4d > 0, 12h-e+2d < 0;
+  every A>0 fails e+4d <= A*(12h-e+2d).
+From the stated same-model Noether equality it proves signed delta < -823/50-e.
+For fixed coefficients (3,1), it proves c3 > 2001/50+4e and c3 > 2001/50,
+and consequently rules out the uncorrected (3,1,0) inequality.
+
+Correction to the supplied theorem: the general STRICT necessary constant
+bound requires 0<c1 OR 0<c2 in addition to nonnegativity. With c1=c2=0,
+c3=e is permitted and contradicts the unrestricted strict conclusion.
+zero_coefficients_edge_case gives an exact Lean counterexample. The general
+NON-STRICT bound is proved for all nonnegative coefficients; the strict bound
+is proved with the required positive-coefficient condition. The source's
+fixed (3,1) conclusion remains strict without alteration.
+
+4. Combined numerical benchmark
+Benchmark.lean combines the initial numerical consumers. RealizedBenchmark.lean
+discharges its GammaEndpointBounds argument using the proved integral theorem.
+Its remaining inputs are exactly the geometric height formula, e>=0, and the
+same-model Noether equality. The discriminant expression is the actual real logarithm
+of the integer 2^72*5^85, normalized by 40; its bounds are proved internally.
+
+5. Primary-source verification and remaining geometry
+Bost–Mestre–Moret-Bailly, Astérisque 183 (1990), Proposition 12 (printed p.93),
+confirms the supplied Gamma-value height formula. Section 4.5 (printed pp.94–95)
+confirms the Noether normalization 12h=e+delta-8log(2pi), the degree 40 and
+integer discriminant 2^72*5^85, and the failure of every positive naive Chern
+multiplier. Primary source:
+  https://numdam.org/item/AST_1990__183__69_0.pdf
+
+This formalization does not construct Q(2^(1/5),sqrt(1-zeta5)), its ring of
+integers, its discriminant, or the smooth proper good-reduction model of
+y^2+y=x^5. It does not prove the geometric height formula, Faltings positivity,
+arithmetic Noether formula, Mumford isomorphism, or a general Parshin upper
+bound. The rational, Gamma integral and real-analysis results do not silently discharge these
+geometric obligations. In particular the combined benchmark is conditional,
+not an end-to-end theorem about a constructed arithmetic curve.
+
+6. Verification
+Run python3 scripts/check_parshin_iteration41.py. The script scans the full
+local import closure for proof escapes, freezes/hashes the Lean sources,
+configuration and compiler execution chain, builds the private-import Audit,
+and checks every producer-owned declaration, including generated/private
+ones. Only propext, Classical.choice and Quot.sound are permitted recursively.
+The producer proofs use default Lean settings on the fixed Lean 4.28.0 runtime.
+The audit's unlimited heartbeat setting is solely for exhaustive metaprogram
+traversal; it supplies no additional proof principle to any producer.
+The verification JSON and focused build log accompany this report.
+
+Fresh final audit: PASSED, 86 declarations across seven producers, 3174 build
+jobs, nine local closure files, no proof escapes; only propext, Quot.sound and
+Classical.choice. Source, configuration and compiler-chain hashes unchanged.
