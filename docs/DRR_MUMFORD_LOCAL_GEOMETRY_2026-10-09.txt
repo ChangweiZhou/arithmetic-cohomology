@@ -1,0 +1,113 @@
+Actual local geometric producers for the Mumford construction
+===========================================================
+
+This checkpoint constructs geometric and determinant maps which were absent
+from the previous conditional Mumford/Noether bridges. It does not prove the
+global Mumford isomorphism or Noether formula. All eleven producer modules
+are covered by LocalGeometricAudit and check_mumford_local_geometry.py.
+The adjacent verification JSON and focused log record the exact source,
+configuration and compiler hashes, declaration counts and recursive axioms.
+
+Actual affine diagonal
+----------------------
+DiagonalCotangent identifies the diagonal ideal with the actual kernel of
+S tensor_R S -> S. Factor interchange preserves this ideal. Its induced
+map on I/I^2 is proved to be minus the identity; negation is not an input.
+This calculation is valid over every commutative base ring.
+
+DiagonalPowers proves the induced action on every actual I^n/I^(n+1) is
+(-1)^n, using multiplication and ideal-power induction. DiagonalPowerRows
+produces I^(n+1) -> I^n -> I^n/I^(n+1) from actual inclusions/quotients,
+with injectivity, surjectivity, exactness and swap compatibility proved.
+Its diagonalMultiplicationRow is the actual I -> S tensor_R S -> S row.
+
+InvolutionSplit constructs the half-sum/half-difference projections when
+2 is invertible. Projected ordinary preimages prove exactness on both
+eigenspaces. For an actual equivariant exact row with trivial action on
+the quotient, minusInclusionEquiv is the actual inclusion isomorphism.
+DiagonalPowerRows.diagonalMinusIdealEquiv applies it to the actual
+diagonal multiplication row; this supplies the local J=F identification.
+The invertibility-of-2 assumption is explicit and is not an integral
+extension at primes above 2.
+
+Cartier power frames
+--------------------
+CartierPowerFrame uses a regular equation f in an arbitrary commutative
+ring A. Multiplication by f^n gives an actual frame A -> (f)^n. The
+preimage of (f)^(n+1) is proved to be (f), producing an actual equivalence
+A/(f) -> (f)^n/(f)^(n+1). A unit change f -> u*f transports the actual
+ideal powers, and its frame transition is proved to be u^n. Regularity
+of the local equation remains a geometric input; this file does not
+prove that the diagonal of a given smooth curve is Cartier globally.
+
+Signed tensor square
+--------------------
+EquivariantTensor constructs the ordinary and negative tensor flips.
+The negative flip exchanges the symmetric/antisymmetric kernels. The
+mixed degree-one eigenspaces are actual graphs of tensor symmetry.
+Their top-exterior determinant ratio is trivialized by intrinsic
+evaluation, with independence of the auxiliary basis proved.
+
+TensorEigenspaceBasis constructs actual coordinate equivalences and bases
+for the flip kernels. Basis vectors are the unscaled diagonal tensors,
+symmetric sums and antisymmetric differences. Cardinalities and the
+ranks n(n+1)/2 and n(n-1)/2 are derived from these bases, not assumed.
+The skew diagonal calculation uses invertibility of 2.
+
+CurveTensorComplex constructs the actual three-term tensor square of
+V -> W, including the nonzero degree-two term W tensor_R W. The two
+Leibniz differentials square to zero. The degree-zero flip, mixed swap
+and negative degree-two flip commute with the actual differentials.
+The plus and minus subcomplexes are actual restrictions.
+CurveTensorCochain packages this as a bounded categorical cochain
+complex and proves the actual swap chain map is an involutive isomorphism.
+No comparison to cohomology of a product scheme is assumed or proved.
+
+Finite norm square
+------------------
+FiniteNormSquare constructs the actual equivalence
+
+ det_K(P tensor_B Q) tensor_K det_K(B)
+       -> det_K(P) tensor_K det_K(Q).
+
+The framed construction works over a commutative base with an actual
+finite free basis of B and actual B-linear frames for P and Q. The
+determinant of each multiplication/frame-transition map is its algebra
+norm. Multiplicativity of that norm proves exact frame independence;
+the auxiliary B-basis change also cancels. Naturality uses actual
+induced exterior maps. The free-invertible endpoint chooses the frames
+over a commutative base. For a finite algebra over a field, Artinianity
+and invertibility derive the frames, so finiteNormSquareCanonical has
+no supplied rank-one-frame or final determinant-map premise.
+
+Actual plane-curve residue
+--------------------------
+PlaneSmoothResidue works with the actual quotient R[u,v]/(F). The first
+fundamental sequence proves the presentation of its Kaehler module by
+the free ambient differentials modulo dF. The kernel is derived, not
+assumed. The gradient functional sends du to F_v and dv to -F_u.
+After actual localization away from F_v, flat tensor exactness and the
+localization differential equivalence prove this functional induces
+an actual residue equivalence Omega -> A[1/F_v]. Thus this endpoint
+does not merely assume F_v was a unit in the original quotient.
+This is a local intrinsic differential calculation; it is not yet a
+global comparison between a curve's adjunction and dualizing sheaves.
+
+Remaining geometric work
+------------------------
+The concrete smooth generic route is the Cartier-diagonal specialization
+of Roessler, sections 6-7:
+https://people.maths.ox.ac.uk/rossler/mypage/pdf-files/GRR-loc.pdf
+
+Missing producers include the actual product/symmetric-square geometry
+and quotient line, the geometric product-Cech Kuenneth comparison,
+the diagonal eigenspace determinant character, and the canonical fourth
+determinant difference on the quotient surface. That surface construction
+must keep degree-two cohomology and prove independence of its Cartier
+presentations. The finite norm square above supplies its zero-dimensional
+norm step, but not its global Cartier restriction and descent maps.
+
+An integral semistable extension must additionally identify the genuine
+boundary correction, including primes above 2, and the arithmetic result
+must establish the Quillen normalization. No supplied final Mumford map,
+Noether identity, or disappeared comparison defect closes these gaps.
