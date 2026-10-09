@@ -1,0 +1,33 @@
+Mumford geometric cohomology checkpoint — 2026-10-09
+
+AtlasFiniteModel constructs the actual finite projective curve model from
+actual H0 and H1 on the supplied arithmetic curve atlas, and an all-degree
+quasi-isomorphism into its original full Cech complex.
+FiniteBicomplexAcyclic and FiniteBicomplexQuasiIso prove finite-horizontal row
+acyclicity and row quasi-isomorphisms imply the actual total comparisons,
+using the original finite coordinates and mapping-cone differentials.
+AtlasCechTotal and AtlasCechQuasiIso construct arbitrary finite-atlas sheaf
+complex totals and prove preservation of actual evaluation quasi-isomorphisms
+on the original intersections. Arbitrary sheaf evaluation is not assumed exact.
+ExternalTensorAffineIso constructs the genuine affine product section-ring
+presentation, proves the exact external tensor map coordinate formula,
+constructs its inverse, and proves independence from actual frame choices.
+SurfaceFourthDifference constructs the actual determinant reduction from all
+sixteen original three-term surface models through original Cartier restriction
+rows and finite norm evaluation. It proves independence from section and basis
+choices, while retaining the surface H2 term. The geometric production of these
+surface models and restriction rows remains an independent obligation.
+PlaneDiagonalClosedImmersion, PlaneDiagonalScheme and
+PlaneDiagonalConormalDifferentials construct the actual regular closed plane
+diagonal, its actual quotient conormal frame, its derivative-chart differential
+coordinates, and the original conormal localization map and flip negation.
+
+This checkpoint does not prove the global Mumford isomorphism or Noether formula.
+The geometric product double-Cech/sheaf-cohomology comparison, actual flat tensor
+total comparison, geometric surface model production and descent, global
+Mumford gluing, and integral/boundary extension remain open.
+
+The accompanying private-import kernel audit checks every declaration in all
+ten modules and recursively allows only propext, Classical.choice and Quot.sound.
+The driver scans the local import closure for proof escapes and verifies source,
+configuration and compiler hashes remain unchanged throughout the fixed build.
