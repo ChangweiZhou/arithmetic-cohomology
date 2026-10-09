@@ -1,0 +1,218 @@
+⚠ [8029/8063] Replayed RequestProject.RelativeCanonical.DeterminantLocalFrame
+warning: RequestProject/RelativeCanonical/DeterminantLocalFrame.lean:21:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8034/8063] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8047/8063] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8053/8063] Replayed RequestProject.DRR.Duality
+warning: RequestProject/DRR/Duality.lean:90:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.exists_dual_family`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/DRR/Duality.lean:117:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.dualChart_apply`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8056/8063] Replayed RequestProject.SerreLambda.IntegralDualDeterminant
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:225:8: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.genericDifferentialRank_zero`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+  [Module.Projective R P0]
+  [Module.Finite R P1]
+  [Module.Projective R P1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDedekindDomain
+  R] [IsFractionRing R K] [Module.Projective R P0] [Module.Finite R P1] [Module.Projective R P1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:276:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.genericDifferentialRank_equiv`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+  [Module.Finite R P0]
+  [Module.Projective R P0]
+  [Module.Finite R P1]
+  [Module.Projective R P1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDedekindDomain
+  R] [IsFractionRing R
+  K] [Module.Finite R P0] [Module.Projective R P0] [Module.Finite R P1] [Module.Projective R P1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:320:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:323:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:324:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:327:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:68: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:319:68: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:320:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:324:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:327:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:340:62: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:344:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:345:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:349:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:340:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:344:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:349:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralDualDeterminant.lean:358:8: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+⚠ [8057/8063] Replayed RequestProject.Mumford.TensorUnipotence
+warning: RequestProject/Mumford/TensorUnipotence.lean:56:6: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, tensorSquareIncrement_tmul, hN, TensorProduct.zero_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲TensorProduct.tmul_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵add_zero, LinearMap.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorUnipotence.lean:56:26: This simp argument is unused:
+  LinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, tensorSquareIncrement_tmul, hN, TensorProduct.zero_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲TensorProduct.tmul_zero, zero_add, a̵d̵d̵_̵z̵e̵r̵o̵,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵]̵a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8059/8063] Replayed RequestProject.DRR.InsertionMaps.TwoTerm
+warning: RequestProject/DRR/InsertionMaps/TwoTerm.lean:106:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.InsertionMaps.insertionScalar_lattices`:
+  [FaithfulSMul R K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FaithfulSMul R K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [8063/8063] Built RequestProject.Mumford.GeometricContinuationAudit (281s)
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:8:0: ArithCoh.Mumford.PlaneResidueNaturality.equationAdjunction_independent : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) (w : (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R)ˣ)
+  (hunit : IsUnit (ArithCoh.Mumford.PlaneSmoothResidue.partialCoordinate R F 1)),
+  ArithCoh.Mumford.PlaneResidueNaturality.rescaledEquationAdjunction R F w hunit =
+    ArithCoh.Mumford.PlaneResidueNaturality.equationAdjunction R F hunit
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:9:0: @ArithCoh.Mumford.SurfaceDeterminantInsertion.canonicalInsert : {R : Type u_1} →
+  [inst : CommRing R] →
+    {K : Type u_2} →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          [FaithfulSMul R K] →
+            (A B C : ArithCoh.Mumford.SurfaceDeterminantInsertion.IntegralSurfaceModel R K) →
+              ArithCoh.Mumford.SurfaceDeterminantInsertion.ExactSurfaceRows A B C →
+                TensorProduct R A.line C.line ≃ₗ[R] B.line
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:10:0: @ArithCoh.Mumford.SurfaceDeterminantInsertion.insert_coordinate : ∀ {R : Type u_1} [inst : CommRing R] {K : Type u_2}
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : FaithfulSMul R K]
+  (A B C : ArithCoh.Mumford.SurfaceDeterminantInsertion.IntegralSurfaceModel R K)
+  (E : ArithCoh.Mumford.SurfaceDeterminantInsertion.ExactSurfaceRows A B C) (s0 : E.row0.Section) (s1 : E.row1.Section)
+  (s2 : E.row2.Section) (x : ArithCoh.SerreLambda.LambdaLine A.frame0.lattice A.frame1.lattice)
+  (u2 : ↥↑A.frame2.lattice) (y : ArithCoh.SerreLambda.LambdaLine C.frame0.lattice C.frame1.lattice)
+  (v2 : ↥↑C.frame2.lattice),
+  ↑(B.coordinates
+        ((ArithCoh.Mumford.SurfaceDeterminantInsertion.insert A B C E s0 s1 s2) (x ⊗ₜ[R] u2 ⊗ₜ[R] (y ⊗ₜ[R] v2)))) =
+    ArithCoh.Mumford.SurfaceDeterminantInsertion.insertionScalar A B C E s0 s1 s2 *
+        (-1) ^ ArithCoh.Mumford.SurfaceDeterminantInsertion.signExponent A C *
+      (↑(A.coordinates (x ⊗ₜ[R] u2)) * ↑(C.coordinates (y ⊗ₜ[R] v2)))
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:11:0: @ArithCoh.Mumford.SurfaceDeterminantInsertion.insert_section_independent : ∀ {R : Type u_1} [inst : CommRing R]
+  {K : Type u_2} [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : FaithfulSMul R K]
+  (A B C : ArithCoh.Mumford.SurfaceDeterminantInsertion.IntegralSurfaceModel R K)
+  (E : ArithCoh.Mumford.SurfaceDeterminantInsertion.ExactSurfaceRows A B C) (s0 t0 : E.row0.Section)
+  (s1 t1 : E.row1.Section) (s2 t2 : E.row2.Section),
+  ArithCoh.Mumford.SurfaceDeterminantInsertion.insert A B C E t0 t1 t2 =
+    ArithCoh.Mumford.SurfaceDeterminantInsertion.insert A B C E s0 s1 s2
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:12:0: @ArithCoh.Mumford.TensorUnipotence.tensorSquareIncrement_isNilpotent : ∀ {R : Type u_1} {V : Type u_2}
+  [inst : CommRing R] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module R V] (N : V →ₗ[R] V),
+  (∀ (x : V), N (N x) = 0) → IsNilpotent (ArithCoh.Mumford.TensorUnipotence.tensorSquareIncrement N)
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_MODULE RequestProject.Mumford.PlaneResidueNaturality 67
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_MODULE RequestProject.Mumford.SurfaceDeterminantInsertion 70
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_MODULE RequestProject.Mumford.TensorUnipotence 6
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_TOTAL_DECLARATIONS 143
+info: RequestProject/Mumford/GeometricContinuationAudit.lean:14:0: DRR_MUMFORD_CONTINUATION_KERNEL_PASSED
+Build completed successfully (8063 jobs).
