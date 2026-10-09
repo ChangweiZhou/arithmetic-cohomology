@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Archimedean.ChartRellich
 public import RequestProject.Archimedean.ChartSmoothCompactLocalization
-public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
 
 /-!
 # Actual smooth cutoff estimates for the dbar graph energy
@@ -26,14 +26,6 @@ def chartTestMul (χ : ℂ → ℂ) (hχ : ContDiff ℝ ∞ χ) (f : 𝓓(Ω, �
   contDiff' := hχ.mul f.contDiff
   hasCompactSupport' := f.hasCompactSupport.mul_left
   tsupport_subset' := tsupport_mul_subset_right.trans f.tsupport_subset
-
-theorem localDbar_mul {χ f : ℂ → ℂ} {z : ℂ}
-    (hχ : DifferentiableAt ℝ χ z) (hf : DifferentiableAt ℝ f z) :
-    localDbar (fun w => χ w * f w) z = χ z * localDbar f z + localDbar χ z * f z := by
-  simp only [localDbar, dbarCoefficient_apply, fderiv_fun_mul hχ hf,
-    ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, smul_eq_mul]
-  ring
 
 theorem norm_sq_add_le (a b : ℂ) : ‖a + b‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 * ‖b‖ ^ 2 := by
   have h := norm_add_le a b
