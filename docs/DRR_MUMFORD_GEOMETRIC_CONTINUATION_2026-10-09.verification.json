@@ -1,0 +1,89 @@
+{
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Mumford.GeometricContinuationAudit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-09T04:22:27.824113+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "4cf53e2ff49877ed19380c0faf39a157c19345a5",
+  "head_at_start": "4cf53e2ff49877ed19380c0faf39a157c19345a5",
+  "jobs": 8063,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 143,
+    "module_counts": {
+      "RequestProject.Mumford.PlaneResidueNaturality": 67,
+      "RequestProject.Mumford.SurfaceDeterminantInsertion": 70,
+      "RequestProject.Mumford.TensorUnipotence": 6
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Arith/Codifferent.lean": "f3da82cbad164f0220e9e398920b0ff5a45076ad48cc561c55d781538085adff",
+    "RequestProject/Arith/CodifferentDuality.lean": "e5bb19e170a5dd392eae83e6b94c7a5268b25d4a6e32471e0cce401fcc79eba6",
+    "RequestProject/Arith/ConeDuality.lean": "9393bc9a05105cfbdf74a6b46200ebb233bb9fac1b34a31df34d8864a089f5dd",
+    "RequestProject/Arith/ConeNaturality.lean": "e3c3cc98f185472f2c067f20b903917899dd2d343f3fad62b388075a540ab04b",
+    "RequestProject/Arith/ConeTopology.lean": "0bb773d04a8e0a6a3726fb9468a1b17b8d95a25392ec43e1bcb1d00f94119bcb",
+    "RequestProject/Arith/RealChar.lean": "ab914363201632a68fd5929e1536fd8e262a87a5b54cfb9f6f56603dbd43301d",
+    "RequestProject/Arith/ReversedDual.lean": "f96f8db6a02ce8c156ddd6debe78779d0cd7057aa474469d83fb36795bbdc65b",
+    "RequestProject/Arith/TwoTermCone.lean": "6f8ed7c78b2c2392a2b07bbdadc8e423d24ed8c6d97014a00ad60daa4b4019f1",
+    "RequestProject/Arith/TwoTermQuasiIso.lean": "936114e5c07a5cc93f82fe24ac5d8893c99e964e3c8062c7edefee8086b620ed",
+    "RequestProject/DRR/CauchyBinet.lean": "0f20a3b90116bd057f8f113f29745019a3464d46aaa847cee4875c7ba27c4ba5",
+    "RequestProject/DRR/Chart.lean": "ec24f268661aa175327c7d6fa510c5a24c1de7983bbd8252d00305a37305557b",
+    "RequestProject/DRR/DetSum.lean": "9a0c674b65e770eb28fcea23e990bd4b6d17d604dbd8980f43e4deb7b9cc7a6c",
+    "RequestProject/DRR/Duality.lean": "e139f67a7d7daa567ec1a799a0de57ed8a33edab2cd4ad7c203cd41b0c68a66c",
+    "RequestProject/DRR/InsertionMaps/ExactRow.lean": "acd91608639d9c7660bd0f1dca38ed7f634dfe026eb2b5c346876997006e0ccf",
+    "RequestProject/DRR/InsertionMaps/Tensor.lean": "c19b0e95088aaaa64b0d2d148f3c8dcd351058455c0a532e3ed9bbaff2ecfa4b",
+    "RequestProject/DRR/InsertionMaps/TwoTerm.lean": "6ebce22bc7238dc4954ce66cbd6e38dc6778b866cf0f1976739329eaf0cf8912",
+    "RequestProject/DRR/LambdaClass.lean": "24e12a53eb910302835185818e943e53fccd9d231a4be96cbaa8dbb2df17cc94",
+    "RequestProject/DRR/Lattice.lean": "f9f2f2744f693cc269bc5afa63d923ca1b082508ed7a850a65a0cd6791e7e09f",
+    "RequestProject/DRR/ModuleDet.lean": "f1cd6cf2e7c820e1fe056a09e3cb8377cecf396fd059eaf274342f9f9a786a7b",
+    "RequestProject/DRR/PairingMaps/Evaluation.lean": "2d394ae750ba94926101bc57084b8c38278e678ea8f6c66b067ce02cddd80bad",
+    "RequestProject/DRR/PairingMaps/ExactModels.lean": "3bf11f3b8f9c1062ebf6352f9e84920dced0b05c5e35f98ac7850979f70d3e16",
+    "RequestProject/DRR/ReversedDual.lean": "deed44f9181d964b4e1e20cd051ace1ec061091c756988f0b946a8325ac0056b",
+    "RequestProject/DRR/Steinitz.lean": "20df4fbbc44d5004b5d1593028a3d79e72fc34f3f3a85ace9c35863545b89d27",
+    "RequestProject/DRR/SteinitzDual.lean": "cfd6b9a63d66b93d4a055ec0ca6ee4d971d83aa2787672650c98cffebe59c752",
+    "RequestProject/Lattice/CompactDuality.lean": "27c01a47b585c36a4a3e9884b909f4f45774c826af40e9da056434df064c590e",
+    "RequestProject/Lattice/Defs.lean": "3772bf4d927b636530ec119f54eaabe1c54eb5eb2cff8476f46f50ff5306fdea",
+    "RequestProject/Lattice/NodeAlgebra.lean": "51e0d490fcccd6ae4449ab0f9dfdf3534af044840e762777508f0d307b07d13f",
+    "RequestProject/Mumford/GeometricContinuationAudit.lean": "d14c1c8d48b87a26ff1b87ac8ac58ed619317255c049e143e1915f1cc5b405b7",
+    "RequestProject/Mumford/NodeCotangentDefect.lean": "9bfe73b0f5caa0e57481188ee072236ff4870a65043251dd4bf5b0110c42ad5b",
+    "RequestProject/Mumford/PlaneResidueNaturality.lean": "85909168d684acf2a7936ef8d314688d0f85216cddc15ad4a7151bc2607e9715",
+    "RequestProject/Mumford/PlaneSmoothResidue.lean": "f85d533330327794e1b575e48e7a627678abedde310aea7c6dbb0187abf4fca7",
+    "RequestProject/Mumford/SurfaceDeterminantInsertion.lean": "e1a534f783c6c6c86096d9ada745e9b1cea2bd97c06d74099531c6703ded46b4",
+    "RequestProject/Mumford/TensorUnipotence.lean": "57f490ac5f292c7f0f18e9c8e47ea2913715a076c99706ad54c67ae9f1ad6d8d",
+    "RequestProject/RelativeCanonical/DeterminantLocalFrame.lean": "69f7c79bb52985a3b44df104d2b1540a67ffdc1b76d2b758df48a1dab784386a",
+    "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean": "7ca9a2c9f78cb8fb744c0f5130ba37355101d3ec01293ac21f806224804659ad",
+    "RequestProject/SerreLambda/IntegralDualDeterminant.lean": "e65c99a3046f9ce20dd17d13c06ddf4c07d005a8a9e043d1349245ef8d748a8c",
+    "RequestProject/SerreLambda/IntegralDualLatticeCoordinates.lean": "55a707025a158faecd9a53d19e023ab08f537029517345f5b51dd74689ca6706",
+    "RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean": "9398164575124812cd66b677755fa9968a836e7547cc4f166ab61f257e51e865"
+  },
+  "log": "docs/DRR_MUMFORD_GEOMETRIC_CONTINUATION_2026-10-09.focused-check.txt",
+  "log_sha256": "9db60676ebc5123f4f8ce78cbb9ebc3d8f399f33b342b25ce040c8d0a025adc1",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Actual equation-independent local residue/adjunction tensor map under arbitrary polynomial units; actual three-term integral surface determinant insertion with degree-two term, full graded sign and three-section independence; square-zero endomorphism induces actual cube-zero tensor increment. Global scheme adjunction, product-Cech Kunneth, surface fourth difference, generic Mumford and integral extension remain open.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 38,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-09T04:17:42.085761+00:00"
+}
