@@ -1,33 +1,9 @@
-Mumford geometric cohomology checkpoint — 2026-10-09
+Actual geometric Mumford cohomology checkpoint
 
-AtlasFiniteModel constructs the actual finite projective curve model from
-actual H0 and H1 on the supplied arithmetic curve atlas, and an all-degree
-quasi-isomorphism into its original full Cech complex.
-FiniteBicomplexAcyclic and FiniteBicomplexQuasiIso prove finite-horizontal row
-acyclicity and row quasi-isomorphisms imply the actual total comparisons,
-using the original finite coordinates and mapping-cone differentials.
-AtlasCechTotal and AtlasCechQuasiIso construct arbitrary finite-atlas sheaf
-complex totals and prove preservation of actual evaluation quasi-isomorphisms
-on the original intersections. Arbitrary sheaf evaluation is not assumed exact.
-ExternalTensorAffineIso constructs the genuine affine product section-ring
-presentation, proves the exact external tensor map coordinate formula,
-constructs its inverse, and proves independence from actual frame choices.
-SurfaceFourthDifference constructs the actual determinant reduction from all
-sixteen original three-term surface models through original Cartier restriction
-rows and finite norm evaluation. It proves independence from section and basis
-choices, while retaining the surface H2 term. The geometric production of these
-surface models and restriction rows remains an independent obligation.
-PlaneDiagonalClosedImmersion, PlaneDiagonalScheme and
-PlaneDiagonalConormalDifferentials construct the actual regular closed plane
-diagonal, its actual quotient conormal frame, its derivative-chart differential
-coordinates, and the original conormal localization map and flip negation.
+The original rectangle total computes genuine sheaf cohomology in every degree over its original base ring. The proof constructs the actual free-Yoneda augmented double Cech resolution, proves injective Hom exactness from both original covers, derives every kernel-stage epimorphism, and computes the original Ext classes. The original signed total differential and original scalar action are retained. Both geometric factor transposition and native Koszul tensor transposition are constructed and their original product comparison intertwining is proved.
 
-This checkpoint does not prove the global Mumford isomorphism or Noether formula.
-The geometric product double-Cech/sheaf-cohomology comparison, actual flat tensor
-total comparison, geometric surface model production and descent, global
-Mumford gluing, and integral/boundary extension remain open.
+Actual finite projective three-term models of the same original complex have chain comparisons unique up to homotopy; these give actual H0/H1/H2 bijections. Original arithmetic curve tensor models also produce actual integral determinant lattices internally and compare quasi-isomorphically to the original geometric rectangle. The integral quadratic chart quotient A/(B*1) has basis [theta], conjugation -1, and the actual difference map onto B*(2theta-s), over every commutative ring without inverting two. This B-line is distinct from the full A-principal diagonal ideal and from a claimed eigenspace splitting.
 
-The accompanying private-import kernel audit checks every declaration in all
-ten modules and recursively allows only propext, Classical.choice and Quot.sound.
-The driver scans the local import closure for proof escapes and verifies source,
-configuration and compiler hashes remain unchanged throughout the fixed build.
+Not claimed: coherent determinant descent, geometric common restriction models, global symmetric-square gluing, global Mumford isomorphism, or Noether formula. The remaining proofs continue in separate leaves.
+
+Verification: scripts/check_mumford_geometric_cohomology.py builds a private-import audit that selects every public/private/generated declaration owned by all fourteen new modules, confirms kernel checked flags and recursively permits only propext, Classical.choice, and Quot.sound. The complete local import closure is scanned for forbidden proof escapes. Source/config/compiler-chain hashes must remain unchanged across the build. Fixed Lean 4.28.0 compiler settings and two-process single-thread limits are preserved.

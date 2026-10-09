@@ -1,4 +1,4 @@
-"""Build and audit ten actual geometric Mumford cohomology producers."""
+"""Build and audit fourteen actual geometric Mumford cohomology producers."""
 from pathlib import Path
 import datetime
 import hashlib
@@ -84,11 +84,11 @@ totals = re.findall(r'DRR_MUMFORD_COHOMOLOGY_TOTAL_DECLARATIONS (\d+)', output)
 axioms = re.findall(r'DRR_MUMFORD_COHOMOLOGY_AXIOMS (\[[^\n]+\])', output)
 jobs = re.findall(r'Build completed successfully \((\d+) jobs\)', output)
 passed = (result.returncode == 0 and 'PANIC' not in output and unchanged
-          and len(counts) == 10 and bool(totals)
+          and len(counts) == 14 and bool(totals)
           and int(totals[-1]) == sum(counts.values())
           and 'DRR_MUMFORD_COHOMOLOGY_KERNEL_PASSED' in output)
 receipt = {
-    'scope': 'Actual finite curve models map quasi-isomorphically to the full original atlas Cech complex; actual finite-horizontal bicomplex row acyclicity and row quasi-isomorphisms imply actual total comparisons through finite coordinates and the original mapping-cone differential; arbitrary actual finite affine atlas totals preserve explicitly evaluated sheaf-complex quasi-isomorphisms; actual affine external tensor map has a constructed inverse and frame independence; actual surface fourth-difference determinant reduction on sixteen three-term models is constructed from original restriction rows and finite norm evaluation with choice independence; actual regular plane diagonal is a closed immersion with its actual quotient conormal frame, derivative-chart differential coordinates and genuine localized original conormal map. Product double-Cech/sheaf-cohomology comparison, surface model production and descent, global Mumford and integral extension remain open.',
+    'scope': 'Actual sheafified tensor commutation and genuine original geometric rectangle-axis swap with native Koszul compatibility; actual injective double Cech resolution exactness and all-degree Ext class comparison; original finite total differential and base scalar action yield an actual all-degree R-linear equivalence between original geometric rectangle homology and sheaf cohomology; actual finite model comparisons over the original target with H0/H1/H2 bijections and actual integral determinant frames for the arithmetic curve product tensor model; actual integral symmetric-square quotient basis and difference line over every commutative ring without inverting two. Coherent determinant transport and geometric restriction models, global symmetric-square gluing and determinant descent, global Mumford and integral/boundary Noether extension remain open.',
     'environment': settings, 'command': command, 'started_at_utc': started,
     'completed_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
     'head_at_start': head_start,
