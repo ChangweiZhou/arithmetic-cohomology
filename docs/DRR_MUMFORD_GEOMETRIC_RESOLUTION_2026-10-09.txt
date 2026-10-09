@@ -1,0 +1,40 @@
+Mumford geometric resolution checkpoint — 2026-10-09
+
+NatZTensorComparison constructs the actual signed tensor-total extension iso
+and proves naturality for the actual tensor of two maps. CurveTensorTotalIso
+identifies the actual two-term tensor total with the original native three-term
+complex, including explicit inverse and both signed differentials.
+CurveTensorKoszulSwap constructs native braiding and the true total flip, proves
+its naturality and involution, and intertwines it with the original three-term
+swap. In degree two this is the negative flip, proved from the genuine total.
+AtlasTensorRectangle constructs the actual finite signed three-term tensor map
+into the unchanged geometric product rectangle total and proves it is an
+all-degree quasi-isomorphism. The arithmetic curve produces the finite model.
+
+DoubleCechFreeChain, DoubleCechAugmented and DoubleCechTotalBoundary construct
+the actual free-sheaf double chain, genuine signed total and augmentation,
+including squared-zero and explicit actual total-boundary equations.
+DoubleCechExtAcyclic proves positive Ext vanishing on these actual finite free
+terms from the original affine rectangle geometry. ProductDoubleFreeCoordinates
+and ProductDoubleFreeScalars identify the actual free-Yoneda Hom coefficients
+with the original R-linear rectangle total and prove compatibility with the
+original base scalar sheaf action.
+
+SurfaceFiniteModel constructs a genuine finite projective three-term model
+from finite original H0/H1/H2 and torsion-free H0 over a Dedekind domain.
+No torsion-free or projectivity condition is imposed on H1 or H2.
+SurfaceFiniteCochain proves its actual comparison is a categorical all-degree
+quasi-isomorphism. SurfaceFiniteDeterminantModel supplies the actual image
+integral determinant lattices internally in all three degrees, including H2,
+and retains that original geometric comparison.
+
+The global Mumford isomorphism and Noether formula remain unproved. Remaining
+steps include injective augmented-total exactness and the derived geometric
+cohomology comparison, actual common restriction models and determinant model
+independence, global equivariant surface determinant descent, and integral and
+boundary extension. This checkpoint assumes none of these conclusions.
+
+The private-import kernel audit checks every declaration in all thirteen
+modules, allowing only propext, Classical.choice and Quot.sound recursively.
+The fixed driver scans all local imports for proof escapes and verifies source,
+configuration and compiler hashes remain unchanged throughout the build.
