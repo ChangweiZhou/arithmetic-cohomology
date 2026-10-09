@@ -1,0 +1,46 @@
+⚠ [2057/2227] Replayed RequestProject.Archimedean.ChartForms
+warning: RequestProject/Archimedean/ChartForms.lean:73:16: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [2823/2823] Built RequestProject.Archimedean.ChartGraphAudit (61s)
+info: RequestProject/Archimedean/ChartGraphAudit.lean:6:0: @ArithCoh.Archimedean.chartDbar_closable : ∀ {u : ℕ → TestFunction ⊤ ℂ ⊤} {v : ↥ArithCoh.Archimedean.ChartL2},
+  Filter.Tendsto (fun k => ArithCoh.Archimedean.chartTestL2 (u k)) Filter.atTop (nhds 0) →
+    Filter.Tendsto (fun k => ArithCoh.Archimedean.chartTestL2 ((ArithCoh.Archimedean.chartDbar ⊤) (u k))) Filter.atTop
+        (nhds v) →
+      v = 0
+info: RequestProject/Archimedean/ChartGraphAudit.lean:7:0: ArithCoh.Archimedean.chartDbarClosedOperator_isClosed : ArithCoh.Archimedean.chartDbarClosedOperator.IsClosed
+info: RequestProject/Archimedean/ChartGraphAudit.lean:8:0: ArithCoh.Archimedean.chartDbarClosedOperator_denseDomain : Dense ↑ArithCoh.Archimedean.chartDbarClosedOperator.domain
+info: RequestProject/Archimedean/ChartGraphAudit.lean:9:0: ArithCoh.Archimedean.chartDbarClosedOperator_onTest : ∀ (f : TestFunction ⊤ ℂ ⊤),
+  ↑ArithCoh.Archimedean.chartDbarClosedOperator ⟨ArithCoh.Archimedean.chartTestL2 f, ⋯⟩ =
+    ArithCoh.Archimedean.chartTestL2 ((ArithCoh.Archimedean.chartDbar ⊤) f)
+info: RequestProject/Archimedean/ChartGraphAudit.lean:10:0: ArithCoh.Archimedean.chartDbarGraphInput_injective : Function.Injective ⇑ArithCoh.Archimedean.chartDbarGraphInput
+info: RequestProject/Archimedean/ChartGraphAudit.lean:11:0: ArithCoh.Archimedean.isCompact_closure_closedGraph_input : ∀ (S : Set ↥ArithCoh.Archimedean.chartDbarClosedGraph)
+  {R M B : ℝ},
+  (∀ g ∈ S, ‖ArithCoh.Archimedean.chartDbarGraphInput g‖ ≤ M) →
+    (∀ g ∈ S, ‖ArithCoh.Archimedean.chartDbarGraphDerivative g‖ ≤ B) →
+      (∀ g ∈ S, ∀ᵐ (z : ℂ), z ∉ Metric.closedBall 0 R → ↑↑(ArithCoh.Archimedean.chartDbarGraphInput g) z = 0) →
+        IsCompact (closure (⇑ArithCoh.Archimedean.chartDbarGraphInput '' S))
+info: RequestProject/Archimedean/ChartGraphAudit.lean:12:0: @ArithCoh.Archimedean.exists_chartTestCutoff_energy_bound : ∀ {Ω : TopologicalSpace.Opens ℂ} {a : ℂ}
+  (b : ContDiffBump a),
+  ∃ D ≥ 0,
+    ∀ (f : TestFunction Ω ℂ ⊤),
+      ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑(ArithCoh.Archimedean.chartTestCutoff b f)) z‖ ^ 2 ≤
+        (2 * ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2) + 2 * D ^ 2 * ∫ (z : ℂ), ‖f z‖ ^ 2
+info: RequestProject/Archimedean/ChartGraphAudit.lean:13:0: @ArithCoh.Archimedean.isCompact_closure_chartTestCutoff : ∀ {Ω : TopologicalSpace.Opens ℂ} {a : ℂ} (b : ContDiffBump a)
+  (S : Set (TestFunction Ω ℂ ⊤)) {M B : ℝ},
+  0 ≤ M →
+    0 ≤ B →
+      (∀ f ∈ S, ‖ArithCoh.Archimedean.chartTestL2 f‖ ≤ M) →
+        (∀ f ∈ S, ∫ (z : ℂ), ‖ArithCoh.Archimedean.localDbar (⇑f) z‖ ^ 2 ≤ B ^ 2) →
+          IsCompact (closure (ArithCoh.Archimedean.chartTestL2 '' (ArithCoh.Archimedean.chartTestCutoff b '' S)))
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_MODULE RequestProject.Archimedean.ChartCutoffEnergy 21
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_MODULE RequestProject.Archimedean.ChartDbarClosure 29
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_MODULE RequestProject.Archimedean.ChartClosedGraphRellich 3
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_TOTAL_DECLARATIONS 53
+info: RequestProject/Archimedean/ChartGraphAudit.lean:15:0: DRR_CHART_GRAPH_KERNEL_PASSED
+Build completed successfully (2823 jobs).
