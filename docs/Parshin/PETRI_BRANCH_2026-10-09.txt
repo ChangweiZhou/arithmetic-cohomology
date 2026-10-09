@@ -1,0 +1,82 @@
+Petri_branch — integral Plucker algebra checkpoint
+2026-10-09
+
+Name and repository scope
+The requested name is Petri_branch, used as a Lean module directory and
+namespace. Work remains on codex/parshin-ramification in the existing checkout;
+no separate Git branch was created. Original bundle files are archived unchanged
+under docs/Parshin/sources/petri_branch_20261009 with SHA256.json.
+
+Established results
+1. Plucker.lean: for every commutative ring, every rectangular E, and every
+square M of the matching rank, all row-maximal minors satisfy
+  minor_j(E M) = minor_j(E) det(M),
+  I_r(E M) = (det(M)) I_r(E).
+This retains mixed selections; it does not choose a different minor at each
+place. One unit minor proves primitivity of the whole ideal. Over C the complete
+coordinate minor-vector norm has exactly the factor ||det(M)||. The vector is
+indexed by all row-selection functions, including ordered and repeated indices;
+its normalization is not claimed to be a geometric Hermitian wedge metric.
+
+2. Centres.lean: evaluates the actual quartic at all four centres, obtaining
+(a-1), (3a+1), (2a+1), and 3(5a+3). The linear-factor cross determinants are
+nonzero in every field in which 2 and 3 are nonzero. Consequently at most one
+centre factor vanishes. This is not yet a global projection/section construction
+or a classification of singular fibres.
+
+3. FibreAlgebras.lean: constructs the actual monic inverse conic fibre algebra
+and its quadratic octic-cover algebra. The fibres at zero and infinity are
+products of explicit quadratic algebras. Their combined unsplit algebra has a
+constructed twelve-vector basis, is module-finite, and has rank twelve. This
+works without adjoining twelve independently chosen global points. It is an
+algebraic special-conic construction, not yet a divisor on a stable model.
+
+4. Evaluation.lean: constructs evaluation matrices by actual row operations
+and proves their generic Vandermonde determinant formula. The integer packet
+has determinant -576 w_0; the adapted packet at 0,1,-1,c,2c with c^2=2 has
+determinant -112 c w_0. The canonical three-row matrix has determinant 2.
+Composition uses the existing Petri matrix from PrymDoubleConic.FiniteChart,
+whose determinant s is already derived from the quadratic quotient presentation.
+No target determinant is assumed as an input.
+
+5. SpecialFibre.lean: in characteristic five, the inverse conic equation
+factors at c and 2c, and the octic takes value one at both points. These are exact
+ring identities. They do not assert existence of sqrt(2) inside Z_5.
+
+6. PrimeFive.lean: the actual integer evaluation matrix with w_0=1 and the
+canonical three-row matrix have unit minor ideals over Z_5. The full ideal of
+the Petri composite is (s), and the composite determinant has norm ||s||.
+The w entries here are arbitrary integral coordinates, not geometric Hensel
+lifts on the original quartic. No valuation m is supplied or asserted without
+constructing the parameter s and the geometric evaluations.
+
+Remaining geometric gates
+- Identify the unsplit algebra with a finite flat degree-twelve divisor on an
+  actual integral stable model and construct its line-bundle evaluation maps.
+- Prove distinctness/etaleness and the actual evaluation rank conditions in
+  that model; construct the appropriate quadratic residue extension at 5.
+- Produce s for a=5^(2m) with its exact norm using Hensel lifting, and connect
+  actual geometric point/module evaluations to the primitive algebra matrices.
+- Prove the actual node charts and signed net Fitting cost at primes dividing
+  3a+1 and a-1, retaining the dependence on node thickness.
+- Construct the globally coordinated four-projection packet and geometric
+  Hermitian norms, including transition costs.
+- Prove the required single-sided arithmetic estimate. Separate upper bounds
+  on numerator and denominator do not bound their quotient.
+The source's branch resultant and thick-node assertions have not been imported
+as axioms or treated as consequences of the determinant identities. No BMY
+claim, reduced-support bound, or global arithmetic conclusion is made here.
+
+Verification
+The companion focused-check log and verification JSON record an exhaustive
+kernel audit of every declaration in the six new modules, the actual focused
+Lake command, recursive axiom dependencies, source closure and input hashes.
+The gate freezes the source archive, compiler, wrapper and build configuration.
+It rejects forbidden proof bypass tokens and changes to the frozen inputs.
+No full-repository rebuild was run for this checkpoint. The original Python
+script is archived research material, not a Lean proof oracle.
+
+Acceptance receipt: 76 declarations across six modules; 3,442 focused Lake
+jobs completed successfully. Recursive axiom dependencies were exactly
+propext, Classical.choice and Quot.sound. The 75-file local source closure
+and all frozen inputs were unchanged; source scan found no bypass tokens.
