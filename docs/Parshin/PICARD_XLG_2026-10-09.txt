@@ -1,0 +1,67 @@
+Picard XLG — primitive scalar normalization and compact upper wall
+2026-10-09
+
+Scope and sources
+Work remains on the shared codex/parshin-ramification branch. Original bundle
+files are archived unchanged under sources/picard_xlg_20261009 with SHA256.json.
+The Python/JSON outputs are research material, not Lean proof certificates.
+The source's proposed next producers are not silently treated as proved inputs.
+
+Established results
+Normalization.lean constructs the actual homogeneous coordinate matrix and
+proves its determinant lambda^7. It proves the residue-frame scalar identity
+3^9 D^2 (3^(-3))^9 = 3^(-18) D^2. Reusing XLE's computed wild transition
+matrix, it proves
+  (3^(-18) D^2) det(frameMatrix)^9 = D^2,
+and the squared, weight-eighteen coefficient analogue. These are exact field
+identities with 3 nonzero, not a constructed primitive discriminant section
+on an integral moduli presentation. In particular, a unit in the coefficient
+field is not confused with a unit in a valuation ring.
+
+SectionNorm.lean defines the explicit scalar candidate
+  N(e,P)=3^(-18) (256-27e^4)^2 P^(9/2),
+proves its positivity and exact log formula for positive P and discriminant
+factor, and reconciles the XLF normalized defect with
+  12log(2pi) - (4/3)log N(e,P) - 4 delta.
+The exact Hodge section degree plus Noether implication is proved with those
+two geometric identities listed as explicit premises. No Hodge line or global
+arithmetic section is manufactured by a structure assuming the conclusion.
+
+CompactBound.lean proves that a continuous, strictly positive period function
+P on [0,1] attains a positive minimum m. The lower bound m is a conclusion
+from compactness, not a target estimate inserted as an input. It proves
+256-27e^4 >= 229 on this interval and derives the uniform normalized-defect wall
+  12log(2pi)+24log3-(8/3)log229-6log m-4L
+whenever delta >= L. No spectral determinant value is needed. Actual positive
+continuous Hodge periods and the genus-three delta lower wall remain analytic
+inputs to applying this theorem to the given Picard curves. The theorem does
+not produce an effective decimal lower bound for m.
+
+Important unclosed parts
+- Actual ternary quartic discriminant and the published primitive normalization
+  formula, including its relative residue/Hodge interpretation. The scalar D
+  is an argument of the algebraic normalization theorem, not a verified
+  geometric discriminant producer.
+- An actual global primitive squared section chi18', its descent, absence of
+  extraneous vertical divisors, and de Jong's divisor formula on the model.
+- Actual local differential orders 0 and 1 at the genus-two attachment, the
+  non-Weierstrass conclusion, and the hyperelliptic-boundary classification.
+  Existing XLD coefficient independence does not establish these orders.
+- Proper tame and wild stable models, geometric adjunction, Hodge pushforward,
+  integral lattice gluing and the metric/Noether comparison.
+- The analytic genus-three delta lower wall itself and the actual compact smooth
+  family/Hodge continuity and positivity. These are not proved by scalar algebra.
+- The claimed arithmetic ratio limit/sharpness and a universal genus-three or
+  Parshin inequality. No such unconditional conclusion is recorded here.
+
+Verification
+The focused-check log and verification JSON record an exhaustive recursive
+kernel audit of these three new modules, frozen source closure/compiler/build
+configuration/archive hashes and forbidden-token scan. Only standard Lean
+logical axioms are permitted. No extra full-repository Lake build is used.
+Parallel Petri_branch_2 and Mumford/PDE work is preserved outside this commit.
+
+Acceptance receipt: 34 declarations across three modules; 3,112 focused Lake
+jobs completed successfully. Exhaustive recursive axiom audit found only
+propext, Classical.choice and Quot.sound. All eight source-closure files and
+frozen inputs were unchanged; forbidden-token scan found no bypasses.
