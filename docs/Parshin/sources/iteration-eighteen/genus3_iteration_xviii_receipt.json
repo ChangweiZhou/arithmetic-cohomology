@@ -1,0 +1,147 @@
+{
+  "status": "PASS exact SymPy and rational arithmetic; no Lean check",
+  "quartic": "X*Y*Z*(X+Y+Z)+7*(X**4+Y**4+Z**4)",
+  "all_three_generic_affine_charts_smooth_over_Q": true,
+  "special_fibre": "four lines in general position, six ordinary intersections",
+  "nodes": [
+    {
+      "P": [
+        0,
+        0,
+        1
+      ],
+      "patch": "Z=1",
+      "unit_F_over_7": 1,
+      "Hessian_det_mod7": 6
+    },
+    {
+      "P": [
+        0,
+        1,
+        0
+      ],
+      "patch": "Y=1",
+      "unit_F_over_7": 1,
+      "Hessian_det_mod7": 6
+    },
+    {
+      "P": [
+        1,
+        0,
+        0
+      ],
+      "patch": "X=1",
+      "unit_F_over_7": 1,
+      "Hessian_det_mod7": 6
+    },
+    {
+      "P": [
+        0,
+        1,
+        -1
+      ],
+      "patch": "Y=1",
+      "unit_F_over_7": 2,
+      "Hessian_det_mod7": 6
+    },
+    {
+      "P": [
+        1,
+        0,
+        -1
+      ],
+      "patch": "X=1",
+      "unit_F_over_7": 2,
+      "Hessian_det_mod7": 6
+    },
+    {
+      "P": [
+        1,
+        -1,
+        0
+      ],
+      "patch": "X=1",
+      "unit_F_over_7": 2,
+      "Hessian_det_mod7": 6
+    }
+  ],
+  "local_thickness_at_7": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "graph": {
+    "vertices": 4,
+    "edges": 6,
+    "genus": 3,
+    "tau": "5/16",
+    "theta": "6",
+    "delta": "6",
+    "epsilon": "11/6",
+    "phi": "17/48",
+    "phi_over_delta": "17/288",
+    "lambda": "75/112",
+    "integrals": [
+      {
+        "edge": [
+          0,
+          1
+        ],
+        "resistance_polynomial": "-x**2/2 + x",
+        "derivative_sq_integral": "1/3"
+      },
+      {
+        "edge": [
+          0,
+          2
+        ],
+        "resistance_polynomial": "-x**2/2 + x",
+        "derivative_sq_integral": "1/3"
+      },
+      {
+        "edge": [
+          0,
+          3
+        ],
+        "resistance_polynomial": "-x**2/2 + x",
+        "derivative_sq_integral": "1/3"
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "resistance_polynomial": "-x**2/2 + x/2 + 1/2",
+        "derivative_sq_integral": "1/12"
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "resistance_polynomial": "-x**2/2 + x/2 + 1/2",
+        "derivative_sq_integral": "1/12"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "resistance_polynomial": "-x**2/2 + x/2 + 1/2",
+        "derivative_sq_integral": "1/12"
+      }
+    ]
+  },
+  "Petri_determinant": "1",
+  "Horikawa_index": "0",
+  "chi18_order": "12",
+  "GS_finite_local_coefficient": "-1/336",
+  "GS_finite_local_contribution_times_21": "-1/16",
+  "one_vertex_bouquet_finite_local_coefficient": "D/252",
+  "petri_chi18_noether_master_identity": "PASS",
+  "Zhang_GS_noether_master_identity": "PASS",
+  "caveat": "The checked negative term is a local contribution to the Gross-Schoen height, not a counterexample to W<3D."
+}
