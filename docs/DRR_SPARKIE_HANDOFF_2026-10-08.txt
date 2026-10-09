@@ -162,3 +162,22 @@ The actual global graph derivative now also has proved closed range and a
 positive bound off its kernel. The finite-kernel and weak-resolvent consumers
 are still being checked; their conclusions are not included in this checkpoint. The new compact-graph closed-range helper is already proved; it
 does not impose an index-zero 1-K form on the Dolbeault operator.
+
+Finite H0 and actual Laplacian resolvent accepted — 2026-10-09
+
+The original integrated global dbar kernel is finite-dimensional. The literal
+smooth kernel injects into it, yielding proved finite-dimensional Dolbeault H0
+and intrinsic holomorphic-sheaf H0 through the existing complex-linear maps.
+The actual R=J J* is compact, positive, self-adjoint, injective and contractive,
+with a unique graph-valued variational solution. Using Mathlib's unbounded
+adjoint, Rf belongs to dom(dbar), dbar(Rf) belongs to dom(dbar*), and
+  dbar* dbar(Rf) = f - Rf.
+The actual unbounded operator's range is proved closed as well.
+
+The minimal licensed compact spectral theorem port is accepted on Lean4.28;
+its application to R also passed: dense span of actual eigenspaces, finite
+nonzero eigenspaces, trivial zero eigenspace, and real eigenvalues in (0,1]. The adjoint-side regularity path is
+reusing the licensed complex-valued L2 mollifier/convolution proofs.
+See DRR_ACTUAL_LAPLACIAN_RESOLVENT_2026-10-09.md. Smooth regularity, degree-one
+cokernel finiteness, full Hodge, GAGA bijectivity, spectral zeta and Quillen
+normalization remain open. Finite H0 alone does not prove GAGA surjectivity.
