@@ -30,7 +30,7 @@ Both differential equations and the boundary initial conditions are proved from 
 
 3. **GalerkinInverse.lean:** If \(P\) is linear, construct \(E_t\) as a linear endomorphism of the finite Fourier coefficient space. Energy coercivity yields injectivity; finite-dimensionality yields an actual linear inverse; its squared Euclidean norm is at most that of its input.
 
-The branch's focused CI builds and prints kernel axioms for these endpoints. No theorem is claimed checked until the corresponding run passes.
+**Verified:** [focused Actions run 38071400185](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38071400185) passed on the final proof-source commit `06677fd432ab9580e1527f5f0650b52da0028967`: 3,108 Lake build jobs, 14 listed `#print axioms` endpoints, each using only `propext`, `Classical.choice`, and `Quot.sound`. Both actual cosh/sinh derivative modules and finite linear inverse compile. This is not a full repository build or external comparator. Initial CI iterations exposed binding, conversion, and pinned-Mathlib API problems, all corrected without changing the theorem hypotheses.
 
 ## Remaining necessary mathematical producers
 
