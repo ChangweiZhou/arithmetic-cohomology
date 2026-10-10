@@ -165,4 +165,61 @@ theorem corrected9_consistent (c0 lam eps' δ : ℝ) (hl : 0 < lam) (hd : 0 < δ
   rw [Real.sq_sqrt (by positivity), hs]
   ring
 
+
+/-- `exp(k · log 2π) = (2π)^k` for integers `k`. -/
+lemma exp_int_mul_Lg (k : ℤ) : Real.exp ((k : ℝ) * Lg) = (2 * Real.pi) ^ k := by
+  have hpos : (0 : ℝ) < 2 * Real.pi := by positivity
+  rw [← Real.exp_log (zpow_pos hpos k), Real.log_zpow, Lg]
+
+/-- Addendum (5), (6), (8), (15) fix the Mumford constant for the tensor square,
+`κ_{g,2} = 4π² c₀(M)² λ(M)`, as a function of genus and `c_g`:
+`κ_{g,2} = (2π)^{2g+4} e^{c_g/2}`. This agrees with equation (7) at `n = 2`. -/
+theorem kappa2_from_relations (g : ℕ) (cgv c0M c1M lam δg kap : ℝ) (hl : 0 < lam)
+    (h5 : c0M = δg * c1M)
+    (h8 : c1M = Real.exp (cgv / 12) * (1 / Real.sqrt lam))
+    (h6 : kap = 4 * Real.pi ^ 2 * c0M ^ 2 * lam)
+    (h15 : δg = (2 * Real.pi) ^ ((g : ℤ) + 1) * Real.exp (cgv / 6)) :
+    kap = (2 * Real.pi) ^ (2 * (g : ℤ) + 4) * Real.exp (cgv / 2) := by
+  have hs : Real.sqrt lam ^ 2 = lam := Real.sq_sqrt hl.le
+  have hpos : (0 : ℝ) < 2 * Real.pi := by positivity
+  have hE2 : Real.exp (cgv / 12) ^ 2 = Real.exp (cgv / 6) := by
+    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  have hc0sq : c0M ^ 2 = δg ^ 2 * Real.exp (cgv / 6) / lam := by
+    rw [h5, h8, mul_pow, mul_pow, hE2, div_pow, one_pow, hs]
+    ring
+  have hkap : kap = (2 * Real.pi) ^ 2 * (δg * δg) * Real.exp (cgv / 6) := by
+    rw [h6, hc0sq, mul_pow]
+    field_simp
+    ring
+  have h4 : (2 * Real.pi) ^ 2 = (2 * Real.pi) ^ (2 : ℤ) := by rw [zpow_two, sq]
+  have hA : (2 * Real.pi) ^ ((g : ℤ) + 1) * (2 * Real.pi) ^ ((g : ℤ) + 1)
+      = (2 * Real.pi) ^ ((g : ℤ) + 1 + ((g : ℤ) + 1)) := (zpow_add₀ hpos.ne' _ _).symm
+  have zA : (2 * Real.pi) ^ (2 : ℤ) * ((2 * Real.pi) ^ ((g : ℤ) + 1) * (2 * Real.pi) ^ ((g : ℤ) + 1))
+      = (2 * Real.pi) ^ (2 * (g : ℤ) + 4) := by
+    rw [hA, ← zpow_add₀ hpos.ne']; congr 1; ring
+  have eE : Real.exp (cgv / 6) * Real.exp (cgv / 6) * Real.exp (cgv / 6) = Real.exp (cgv / 2) := by
+    rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
+  rw [hkap, h15, h4]
+  calc _ = ((2 * Real.pi) ^ (2 : ℤ) * ((2 * Real.pi) ^ ((g : ℤ) + 1) * (2 * Real.pi) ^ ((g : ℤ) + 1)))
+          * (Real.exp (cgv / 6) * Real.exp (cgv / 6) * Real.exp (cgv / 6)) := by ring
+    _ = _ := by rw [zA, eE]
+
+/-- Closed form with `c₁ = −8 log 2π` and `c_g = (1−g)c₀ + g c₁`:
+`κ_{g,2} = (2π)^{4−2g} e^{(1−g)c₀/2}`, depending only on the genus and `c₀`. -/
+theorem kappa2_closed_form (g : ℕ) (T : WentworthThm13) (cgv c0M c1M lam δg kap : ℝ) (hl : 0 < lam)
+    (hcg : cgv = (1 - (g : ℝ)) * T.c0 + (g : ℝ) * T.c1)
+    (h5 : c0M = δg * c1M)
+    (h8 : c1M = Real.exp (cgv / 12) * (1 / Real.sqrt lam))
+    (h6 : kap = 4 * Real.pi ^ 2 * c0M ^ 2 * lam)
+    (h15 : δg = (2 * Real.pi) ^ ((g : ℤ) + 1) * Real.exp (cgv / 6)) :
+    kap = (2 * Real.pi) ^ (4 - 2 * (g : ℤ)) * Real.exp ((1 - (g : ℝ)) * T.c0 / 2) := by
+  rw [kappa2_from_relations g cgv c0M c1M lam δg kap hl h5 h8 h6 h15]
+  have hsplit : cgv / 2 = (1 - (g : ℝ)) * T.c0 / 2 + ((-4 * (g : ℤ) : ℤ) : ℝ) * Lg := by
+    rw [hcg, T.c1_eq, Lg]; push_cast; ring
+  rw [hsplit, Real.exp_add, exp_int_mul_Lg]
+  have hpos : (2 * Real.pi) ≠ 0 := by positivity
+  rw [mul_left_comm, ← zpow_add₀ hpos, mul_comm]
+  congr 2
+  ring
+
 end ArithCoh.Archimedean.ConstantLedger

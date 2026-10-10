@@ -59,6 +59,19 @@ Notation: `L = log 2π`, `z = ζ'(−1)`, `c₁ = −8L`, `c₀ = −24z + 1 −
   `a(0)` from the Addendum) is consistent with (2). Any statement that also uses Remark 1.5's
   `a₀ = c₀ − c₁` should be treated as inconsistent until the source is checked.
 
+6. **Mumford constant for the tensor square is fixed by genus and `c₀`** (`kappa2_closed_form`).
+   From (5), (6), (8), (15): `κ_{g,2} = (2π)^{2g+4} e^{c_g/2}`, which agrees with (7) at `n = 2`. With
+   Theorem 1.3 (`c_g = (1−g)c₀ + g c₁`, `c₁ = −8 log 2π`): `κ_{g,2} = (2π)^{4−2g} e^{(1−g)c₀/2}`.
+   The factor `(2π)^{−4g}` comes from `g·c₁/2`, the same kind of `log 2π`-shift as the `−4g log 2π`
+   in the repository's Noether relation `(N)`. This is a consistency check, not a proof of `(N)`.
+
+## Exponent ledger (Faltings p. 411)
+
+`MumfordNoetherLedger.lean` records that Mumford (`13 λ₁ = λ₂ + Δ`) and Noether (`12 λ₁ = W + δ`) force
+`λ₂ = λ₁ + W + δ − Δ` in any additive group of classes (`lambda2_from_mumford_noether`). It does not
+assert either isomorphism. The DRR target `λπ(L)^{12} ≅ O(Δπ) ⊗ ⟨ω,ω⟩ ⊗ …` needs the Deligne
+pairing relation for `L`, which this file does not cover.
+
 ## Repository claims that depend on the disputed constants
 
 - `DeligneConstant_Lemma4.delta_P1` concludes `δ(P¹) = −4·log 2π`. Its hypothesis `h96` uses

@@ -8,3 +8,6 @@ import RequestProject.Archimedean.ConstantLedger
 #print axioms ArithCoh.Archimedean.ConstantLedger.eps_mul_delta
 #print axioms ArithCoh.Archimedean.ConstantLedger.printed9_forces_lambda_one
 #print axioms ArithCoh.Archimedean.ConstantLedger.corrected9_consistent
+#print axioms ArithCoh.Archimedean.ConstantLedger.kappa2_from_relations
+#print axioms ArithCoh.Archimedean.ConstantLedger.kappa2_closed_form
+#print axioms ArithCoh.Archimedean.ConstantLedger.exp_int_mul_Lg
