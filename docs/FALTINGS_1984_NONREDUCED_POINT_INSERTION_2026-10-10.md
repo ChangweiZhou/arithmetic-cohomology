@@ -26,7 +26,7 @@ The algebraic theorem works for signed real coefficient vectors; its geometric d
 
 ## Concurrent main and nonduplication
 
-Concurrent main commit `6cf225e` adds `M5GreenFiniteMetricBridge`, identifying the **existing** reduced Green factors with off-diagonal Green data at actual complex points. This new module is different: it handles repetitions and the diagonal contribution, and the current branch now adds `M5RepeatedPointMetricBridge`, instantiating the nonreduced formula on finite injective indexings of these same complex points. The off-diagonal sign, symmetry, and positivity come from existing M5 theorems. Merge both streams; never copy a second kernel.
+Concurrent main commit `6cf225e` adds `M5GreenFiniteMetricBridge`, identifying the **existing** reduced Green factors with off-diagonal Green data at actual complex points. This new module is different: it handles repetitions and the diagonal contribution, and the current branch now adds `M5RepeatedPointMetricBridge`, instantiating the nonreduced formula on finite injective indexings of these same complex points. The off-diagonal symmetry and positivity come from existing M5 theorems. The paper's p. 393 notation is `g_F=log G_F` with **`-g_F`** the positive Laplacian inverse, whereas the existing M5 spectral field named `green` uses the inverse-kernel sign. Consequently its factor `exp(-G.green)` has the appropriate sign. Identification with the genuine analytic Arakelov Green function remains conditional on the missing analytic comparison. Merge both streams; never copy a second kernel.
 
 ## Still-unproved genuine geometric steps
 
