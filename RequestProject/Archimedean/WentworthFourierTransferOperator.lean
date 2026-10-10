@@ -144,7 +144,7 @@ theorem transferRaw_squareSummable (eps : ℝ)
     (heps0 : 0 ≤ eps) (heps1 : eps < 1) (f : H) :
     SquareSummable (transferRaw eps (fun n => f n)) := by
   have hC : Summable (fun n : ℕ => (transferNormBound eps * f n)^2) := by
-    have h := (hilbert_squareSummable f).mul_left (transferNormBound eps)^2
+    have h := (hilbert_squareSummable f).mul_left ((transferNormBound eps)^2)
     simpa only [mul_pow] using h
   exact Summable.of_nonneg_of_le
     (fun n => sq_nonneg _) (transferRaw_sq_le eps heps0 heps1 _) hC
@@ -165,7 +165,7 @@ theorem transferHilbert_norm_le (eps : ℝ)
     ‖transferHilbert eps heps0 heps1 f‖ ≤
       transferNormBound eps * ‖f‖ := by
   have hC : Summable (fun n : ℕ => (transferNormBound eps * f n)^2) := by
-    have h := (hilbert_squareSummable f).mul_left (transferNormBound eps)^2
+    have h := (hilbert_squareSummable f).mul_left ((transferNormBound eps)^2)
     simpa only [mul_pow] using h
   have hsum : (∑' n : ℕ, (transferRaw eps (fun n => f n) n)^2) ≤
       ∑' n : ℕ, (transferNormBound eps * f n)^2 :=
