@@ -31,6 +31,29 @@ For 0≤r<1:
 
 Thus the model two-sided Fourier correction is ℓ¹ and its summed magnitude is O(r) as r→0. A limit theorem is a subsequent small attachment, not a substitute for this explicit quantitative estimate.
 
+### Separate transfer-factor symbol
+
+`RequestProject/Archimedean/WentworthFourierTransferTraceBound.lean` handles the second summand of Proposition 3.5 *before* multiplication by the harmonic-extension inverse:
+
+    V (U^-_eps)^(-1) E_R(eps)^(-1).
+
+For frequency m≥1, the literal U-minus multiplier is
+    U^-_eps(m) = (eps^m − eps^(−m))/2,
+whose inverse is −2 eps^m/(1−eps^(2m)). The Lean declarations
+`uMinus_inverse_reciprocal` and `twoSidedTransferSymbolWeight_eq_uMinus`
+connect the coefficient to the already formalized U-minus algebra.
+With both Fourier orientations the scalar weight is
+
+    H_m(eps) = 4m eps^m / (1−eps^(2m)).
+
+For 0≤eps<1, this is bounded by 4m eps^m/(1−eps^m), and hence
+
+    0 ≤ Σ_(m≥1) H_m(eps) ≤ 4eps/(1−eps)^3.
+
+This does not bound the full product with E_R(eps)^(-1) until the
+geometric harmonic-extension map, its operator norm, and the
+trace-ideal multiplication inequality have been constructed.
+
 ### Genuine remaining gap, intentionally NOT assumed away
 
 The 2008 paper's Proposition 3.5 reads schematically
@@ -43,4 +66,4 @@ Once the transfer map has been built, combine the diagonal estimate with a trace
 
 ### Verification
 
-The source and separate eight-entry `#print axioms` driver are published for a focused GitHub Actions check with Lean 4.28.0 and locked Mathlib. Until that run passes, this note does not call them verified. No work is copied from Sparkie's or Claude's branches.
+The initial eight-endpoint CI passed (run 38068439536: 3,106 jobs, standard-only axiom printouts). The separate thirteen-endpoint transfer bound snapshot passed (run 38068530353). The latest U-minus inversion extension and its fifteen-entry audit remain **pending** their own focused CI. No work is copied from Sparkie's or Claude's branches.
