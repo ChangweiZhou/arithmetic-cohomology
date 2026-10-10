@@ -86,9 +86,12 @@ theorem transferAbsWeight_le_normBound (eps : ℝ)
     transferAbsWeight eps n ≤ transferNormBound eps := by
   have hsingle : twoSidedTransferSymbolWeight eps n ≤
       ∑' k : ℕ, twoSidedTransferSymbolWeight eps k := by
-    have hsum := (twoSidedTransferSymbolWeight_summable eps heps0 heps1).sum_le_tsum
-      {n}
-      (by intro k hk; exact twoSidedTransferSymbolWeight_nonneg eps heps0 heps1 k)
+    have hsum :
+        (∑ k ∈ ({n} : Finset ℕ), twoSidedTransferSymbolWeight eps k) ≤
+          ∑' k : ℕ, twoSidedTransferSymbolWeight eps k :=
+      Summable.sum_le_tsum {n}
+        (fun k hk => twoSidedTransferSymbolWeight_nonneg eps heps0 heps1 k)
+        (twoSidedTransferSymbolWeight_summable eps heps0 heps1)
     simpa using hsum
   have htotal := (twoSidedTransferSymbolWeight_tsum_bound eps heps0 heps1).2
   calc
