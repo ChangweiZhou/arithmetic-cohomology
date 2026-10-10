@@ -67,7 +67,6 @@ theorem harmonicModePosition_hasDerivAt
   convert h using 1
   · unfold harmonicModeVelocity
     field_simp [hω]
-    ring
 
 /-- The displayed velocity differentiates to omega² times the position. -/
 theorem harmonicModeVelocity_hasDerivAt
@@ -80,7 +79,6 @@ theorem harmonicModeVelocity_hasDerivAt
   convert h using 1
   · unfold harmonicModePosition
     field_simp [hω]
-    ring
 
 variable {ι : Type*} [Fintype ι]
 
