@@ -71,7 +71,19 @@ arbitrary compact surface.
 
 ## Verification
 
-The branch-scoped focused Lean 4.28.0 workflow builds the audit module and prints recursive axioms of all new endpoints. Until the run passes, the proof targets here are **source candidates**, not accepted theorems. After a successful build, record the exact Actions run, proof-source SHA, standard-only axiom set, and integrate atop a refreshed `main`.
+**Verified.** [Focused GitHub Actions run #38076101404](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38076101404) compiled **3,116 Lake jobs** with Lean 4.28.0 and the pinned Mathlib, including the infinite graph-domain, the finite Galerkin disk bridge, unboundedness, and proper-domain witness modules. Exactly **26 `#print axioms` endpoints** were reported. The union of their recursive axiom dependencies is **`propext`, `Classical.choice`, `Quot.sound`**; there is no `sorryAx` or newly assumed theorem among the audited endpoints. The final executable source checkpoint is `f85e29e9977ca5d25b127d1ed61276a050ecf142`; subsequent branch commits in this handoff are documentation-only. This is a scoped proof build and audit, not a fresh full-repository CI or a proof of the geometric Riemann-surface continuation.
+
+## Reconciliation against updated main
+
+Since branch creation, `main` also merged the checked Faltings general
+finite graph-projection and connected-fibre radical results at
+[`bde9535`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/bde95356094340ea02694cdf593e5f2510d230cd).
+That merge modifies only the independent `RequestProject/Faltings/**`
+sources, their workflow and handoff. No Faltings theorem is recapitulated
+or copied here. This proof branch adds only four new
+`RequestProject/Archimedean/WentworthInfiniteFourier*.lean` proof modules,
+its dedicated audit and workflow, and this handoff. Merge atop the
+updated Faltings-inclusive main; do not replace it.
 
 ## Genuine remaining obligations
 
