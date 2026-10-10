@@ -35,6 +35,10 @@ theorem twoCoordinate_root_relation (w s : A) :
   simp only [twoCoordinatePolynomial, Polynomial.eval₂_add,
     Polynomial.eval₂_sub,Polynomial.eval₂_mul,Polynomial.eval₂_pow,
     Polynomial.eval₂_X,Polynomial.eval₂_C] at h
+  change (AdjoinRoot.root (twoCoordinatePolynomial w s))^2 -
+      (algebraMap A (AdjoinRoot (twoCoordinatePolynomial w s)) w) *
+        AdjoinRoot.root (twoCoordinatePolynomial w s) +
+      algebraMap A (AdjoinRoot (twoCoordinatePolynomial w s)) s = 0 at h
   linear_combination h
 
 /-- A faithful quadratic coordinate model of the actual monic root algebra.
@@ -51,9 +55,11 @@ def twoCoordinateEquiv (w s : A) :
       Polynomial.eval₂_sub,Polynomial.eval₂_mul,Polynomial.eval₂_pow,
       Polynomial.eval₂_X,Polynomial.eval₂_C]
     have he := QuadraticAlgebra.omega_mul_omega_eq_add (R:=A) (a:=(-s)) (b:=w)
-    rw [show (QuadraticAlgebra.omega : Q)^2 =
-      -(algebraMap A Q s) + algebraMap A Q w * QuadraticAlgebra.omega from by
-        simpa [pow_two,Algebra.smul_def,←map_neg] using he]
+    have hω² : (QuadraticAlgebra.omega : Q)^2 =
+        (algebraMap A Q) (-s) +
+          (algebraMap A Q) w * QuadraticAlgebra.omega := by
+      simpa only [pow_two, Algebra.smul_def, mul_one] using he
+    rw [hω², map_neg]
     ring
   let f : P →ₐ[A] Q :=
     AdjoinRoot.liftAlgHom (twoCoordinatePolynomial w s)
@@ -63,17 +69,27 @@ def twoCoordinateEquiv (w s : A) :
     have hh := twoCoordinate_root_relation w s
     change root^2 =
       -(algebraMap A P s) + algebraMap A P w * root at hh
-    simpa only [pow_two,Algebra.smul_def,Algebra.algebraMap_eq_smul_one] using hh
+    calc
+      root * root = root^2 := (pow_two root).symm
+      _ = -(algebraMap A P s) + algebraMap A P w * root := hh
+      _ = (-s) • (1:P) + w • root := by
+        simp only [Algebra.smul_def, map_neg, mul_one]
   let g : Q →ₐ[A] P :=
     QuadraticAlgebra.lift
       (R:=A) (a:=(-s)) (b:=w)
       (A:=P) ⟨root,hrel⟩
+  have hfroot : f root = (QuadraticAlgebra.omega : Q) := by
+    simp [f,root]
+  have hgroot : g (QuadraticAlgebra.omega : Q) = root := by
+    change (QuadraticAlgebra.lift (R:=A) (a:=(-s)) (b:=w)
+      (A:=P) ⟨root,hrel⟩) QuadraticAlgebra.omega = root
+    exact congr($(QuadraticAlgebra.lift.symm_apply_apply ⟨root,hrel⟩).val)
   apply AlgEquiv.ofAlgHom f g
   · apply QuadraticAlgebra.algHom_ext
     change f (g (QuadraticAlgebra.omega : Q)) = QuadraticAlgebra.omega
-    simp [f,g]
+    rw [hgroot,hfroot]
   · apply AdjoinRoot.algHom_ext
     change g (f root) = root
-    simp [f,g,root]
+    rw [hfroot,hgroot]
 
 end ArithCoh.Parshin.PicardNodeWeierstrass
