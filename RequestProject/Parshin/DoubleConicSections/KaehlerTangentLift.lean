@@ -55,7 +55,9 @@ def tangentChartHom (a : R) : Chart R a →ₐ[R] ChartDual a := by
   change F (algebraMap R (Chart R a) r) = algebraMap R (ChartDual a) r
   have hbaseR : algebraMap R (Chart R a) r =
       algebraMap R[X] (Chart R a) (C r) := by
-    simp [IsScalarTower.algebraMap_apply]
+    change algebraMap R (Chart R a) r =
+      algebraMap R[X] (Chart R a) (algebraMap R R[X] r)
+    exact IsScalarTower.algebraMap_apply R R[X] (Chart R a) r
   rw [hbaseR, F.commutes (C r)]
   change f (C r) = algebraMap R (ChartDual a) r
   simp [f, tangentBaseMap]
