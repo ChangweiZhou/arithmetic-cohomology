@@ -1,0 +1,34 @@
+name: Wentworth analytic finite-mode and insertion proofs
+on:
+  push:
+    branches:
+      - codex/wentworth-fourier-insertion-20261010
+    paths:
+      - 'RequestProject/Archimedean/WentworthFourierJump.lean'
+      - 'RequestProject/Archimedean/WentworthInsertionTelescope.lean'
+      - 'RequestProject/Archimedean/WentworthFocusedAudit.lean'
+      - '.github/workflows/wentworth-focused.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and print trusted axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthFocusedAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
