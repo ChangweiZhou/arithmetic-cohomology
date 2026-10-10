@@ -2,8 +2,10 @@
 
 **Branch:** `claude/drr-gap-attack-20261010` (do not apply directly to `main`).
 **Status:** source committed; no successful Lean build receipt at the time of this
-note. Initial GitHub Actions attempt 38091864040 failed with no recorded
-job steps and no accessible logs; it is **not** a Lean typechecking receipt.
+note. GitHub Actions run 38091864040 failed on both its initial attempt and a
+retry. The latest job reports `runner_id=0`, an empty `runner_name`,
+no job steps, and unavailable logs (`BlobNotFound`). This is a failure
+**before a usable Lean check**, not a Lean typechecking receipt.
 
 ## 1. External source audit before implementation
 
@@ -103,9 +105,9 @@ has sign **+1**.
   lake build --no-cache RequestProject.DRR.GagaMumfordBridgeAudit
   lake env lean RequestProject/DRR/GagaMumfordBridgeAudit.lean
   ```
-* **No success has been recorded yet.** The initial Actions run failed
-  before any job steps were logged (and the attempted job-log retrieval
-  returned `BlobNotFound`); this does not diagnose the Lean source.
+* **No success has been recorded yet.** Both the initial Actions attempt and a retry failed without allocating
+  a runner (`runner_id=0`, `steps=[]`); the job log was missing
+  (`BlobNotFound`). This does not diagnose the Lean source.
   A successful typecheck is required before any theorem is labeled
   "machine-verified" in a final status report.
 
