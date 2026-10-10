@@ -1,4 +1,5 @@
 import RequestProject.Archimedean.ComplexFibreIntegratedFullOneTraceLedger
+import RequestProject.Archimedean.ComplexFibreIntegratedFullOneOperatorUniqueness
 import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
 
 /-!
@@ -30,6 +31,8 @@ open ArithCoh.Archimedean
 #check @complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
 #check @complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
 #check @complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#check @complexFibreIntegratedFullOneBoundedOperator_ext
+#check @complexFibreIntegratedFullOneBoundedFamily_ext
 
 #print axioms complexFibreIntegratedNonfixedDbarBasis_span_closure
 #print axioms complexFibreIntegratedDbarBasis_inner
@@ -43,3 +46,5 @@ open ArithCoh.Archimedean
 #print axioms complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
 #print axioms complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
 #print axioms complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#print axioms complexFibreIntegratedFullOneBoundedOperator_ext
+#print axioms complexFibreIntegratedFullOneBoundedFamily_ext
