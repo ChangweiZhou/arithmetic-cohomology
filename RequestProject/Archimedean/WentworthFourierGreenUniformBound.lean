@@ -71,8 +71,8 @@ theorem sqrtGreenHilbertEquiv_symm_opNorm_le_two
     (t : ℝ) (ht : 0 ≤ t) (Q : H →L[ℝ] H)
     (hGreen : GreenPositive Q) :
     ‖(sqrtGreenHilbertEquiv t ht Q hGreen).symm.toContinuousLinearMap‖ ≤ 2 := by
-  apply ((sqrtGreenHilbertEquiv t ht Q hGreen).symm.toContinuousLinearMap).
-    opNorm_le_bound (by norm_num)
+  apply ((sqrtGreenHilbertEquiv t ht Q hGreen).symm.toContinuousLinearMap).opNorm_le_bound
+    (by norm_num)
   intro g
   exact sqrtGreenHilbertEquiv_symm_norm_le_two t ht Q hGreen g
 
