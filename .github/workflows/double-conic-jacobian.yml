@@ -1,14 +1,15 @@
-name: Double-conic derivation frame
+name: Double-conic actual Kahler frame
 on:
   push:
     branches:
-      - codex/double-conic-derivation-frame-20261010
+      - codex/double-conic-actual-kahler-20261010
     paths:
       - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificate.lean'
       - 'RequestProject/Parshin/DoubleConicSections/JacobianTransition.lean'
       - 'RequestProject/Parshin/DoubleConicSections/JacobianFrame.lean'
       - 'RequestProject/Parshin/DoubleConicSections/OverlapRelations.lean'
       - 'RequestProject/Parshin/DoubleConicSections/JacobianFiveAdic.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerFrame.lean'
       - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificateAudit.lean'
       - '.github/workflows/double-conic-jacobian.yml'
       - 'lean-toolchain'
