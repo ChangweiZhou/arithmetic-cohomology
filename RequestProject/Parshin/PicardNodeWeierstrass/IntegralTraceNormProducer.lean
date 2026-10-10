@@ -37,10 +37,15 @@ theorem quadratic_conjugation_fixes_base :
   intro r
   change star (algebraMap A (QuadraticAlgebra K a b) r) =
     algebraMap A (QuadraticAlgebra K a b) r
-  rw [IsScalarTower.algebraMap_apply A K (QuadraticAlgebra K a b)]
+  have hc : algebraMap A (QuadraticAlgebra K a b) r =
+      algebraMap K (QuadraticAlgebra K a b) (algebraMap A K r) :=
+    IsScalarTower.algebraMap_apply A K (QuadraticAlgebra K a b) r
+  rw [hc]
   apply QuadraticAlgebra.ext
-  · simp [QuadraticAlgebra.re_star]
-  · simp [QuadraticAlgebra.im_star]
+  · simp only [QuadraticAlgebra.re_star, QuadraticAlgebra.algebraMap_re]
+    ring
+  · simp only [QuadraticAlgebra.im_star, QuadraticAlgebra.algebraMap_im]
+    ring
 
 /-- The genuine quadratic conjugate of an integral element is integral over
 the *same* base ring. -/
@@ -71,18 +76,25 @@ theorem quadratic_integral_trace_norm
       z + star z =
         algebraMap K Q ((2:K)*z.re + b*z.im) := by
     apply QuadraticAlgebra.ext
-    · simp [QuadraticAlgebra.re_star]; ring
-    · simp [QuadraticAlgebra.im_star]
+    · change z.re + (z.re + b*z.im) =
+        (2:K)*z.re + b*z.im
+      ring
+    · change z.im + -z.im = (0:K)
+      ring
   have htrace : IsIntegral A (algebraMap K Q ((2:K)*z.re+b*z.im)) := by
     rw [←htrace_eq]
     exact hz.add hzstar
   have hnorm : IsIntegral A (algebraMap K Q (QuadraticAlgebra.norm z)) := by
     rw [QuadraticAlgebra.algebraMap_norm_eq_mul_star]
     exact hz.mul hzstar
-  have hcoe : Function.Injective (IsScalarTower.toAlgHom A K Q) :=
+  let baseAlgHom : K →ₐ[A] (QuadraticAlgebra K a b) :=
+    { toRingHom := algebraMap K (QuadraticAlgebra K a b)
+      commutes' := fun r =>
+        (IsScalarTower.algebraMap_apply A K (QuadraticAlgebra K a b) r).symm }
+  have hcoe : Function.Injective baseAlgHom :=
     QuadraticAlgebra.algebraMap_injective
   constructor
-  · exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom A K Q) hcoe).mp htrace
-  · exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom A K Q) hcoe).mp hnorm
+  · exact (isIntegral_algHom_iff baseAlgHom hcoe).mp htrace
+  · exact (isIntegral_algHom_iff baseAlgHom hcoe).mp hnorm
 
 end ArithCoh.Parshin.PicardNodeWeierstrass
