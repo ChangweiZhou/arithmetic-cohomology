@@ -24,26 +24,33 @@ This is the thin assembly: all proofs live in
 `ArithmeticDRRIsometry_Lemma1`–`Lemma6`. This file only re-exports them
 and states the dependency ledger.
 
-**Weakening status.**
-* HEAT-ZETA: LANDED (Lemma 6) — `quillenMetrizedLine` constructed, anomaly
-  proved (`quillen_anomaly_eq`), `arithmeticDRR_isometry_quillen`;
+**Evidence-bounded status (Claude DRR audit, 2026-10-10).**
+* HEAT-ZETA: model-level norm algebra landed (Lemma 6) —
+  `quillenMetrizedLine` is an explicitly rescaled one-generator
+  `M5MetrizedLine`; `quillen_anomaly_eq` is definitional for freely
+  supplied `logT`, not the geometric Quillen/Bott–Chern theorem.
+  The formerly impossible `anomaly_ag` field was removed.
+  `arithmeticDRR_isometry_quillen` proves only the model cocycle;
 * WENTWORTH: LANDED (Lemmas 6–7) — `WentworthConstants` with proved sum
   relation (`ofWentworth`, `totalDefect_wentworth_sum`); the 4·log(2π) shift
   reconciled with the Bose2008–Jorgenson sign ledger (`shift_reconciliation`,
   `shift_reconciliation_genus`);
 * DELIGNE-CONSTANT: PARTIAL — `ag_factor` proved from defs; the `a(0)`
-  evaluation stays conditional on the named `A0SpectralData`, and
-  `anomaly_ag` (torsion = a(g)) needs the Bott–Chern input;
+  evaluation stays conditional on named `A0SpectralData`. The universal
+  comparison is now `DeligneUniversalComparison`, an explicit missing
+  *composite* Quillen-to-Arakelov geometric statement, not equality of
+  the fibre-dependent Quillen/L² anomaly to `a(g)`;
 * MUMFORD-GLUE: LANDED as a theorem family — `global_mumford_canonical`,
   `global_mumford_geometric_hodge`, 2-torsion isolation
   (`comparisonDefect_sq_eq_one`, `mumfordDifference_exact_of_odd`); the
   Pic-level `hmum` bridge to `absoluteRR_up_zero` is NOT derived (system
   formalism vs `CommRing.Pic` formalism — no proved identification; tracked
   as its own ledger entry);
-* GAGA-DET: LANDED (Lemma 7) — comparison isos (`gagaH0AddEquiv`,
-  `gagaH1AddEquiv`), analytic↔integral determinant defect = log of the
-  unique scalar (`gaga_det_defect_log_scalar` from
-  `det_identification_scalar`).
+* GAGA-DET: conditional comparison algebra (Lemma 7) —
+  the data `GagaComparisonData` supply the H⁰ surjectivity and H¹
+  bijectivity; the modeled determinant defect equals a scalar log
+  only after a supplied identification and proportionality premise.
+  None constructs those comparison maps for the actual curve.
 -/
 
 @[expose] public section
@@ -64,23 +71,24 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Defect tensor-power scaling (normDefect_pow)", true)
   , ("Riemann–Roch metric exactness (normDefect_adjust_exact)", true)
   , ("Master defect equation (arithmeticDRR_isometry)", true)
-  , ("Constant pinning: a(g), c_g, 4log(2π) (totalDefect_constants)", true)
-  , ("Deligne factorization a(g)=(1−g)a(0) applied (totalDefect_ag_factor)", true)
-  , ("Exact isometry via RR metric (arithmeticDRR_exact_isometry)", true)
+  , ("Constant pinning algebra after explicit DeligneUniversalComparison hypothesis", true)
+  , ("Conditional Deligne factorization after composite geometric comparison", true)
+  , ("Algebraic exactness after adjusting target by its observed defect (tautology)", true)
   , ("Degree form / (N) shape (noether_shape_of_isometry)", true)
   , ("δF as norm defect, decision A (m5DeltaF, defined)", true)
-  , ("Quillen metric construction + anomaly = −logT (quillen_anomaly_eq)", true)
+  , ("Modeled generator norm and algebraic anomaly = −logT", true)
   , ("Wentworth c_g/a(g)/a(0) defs + sum relation (WentworthConstants)", true)
   , ("a(g)=(1−g)a(0) factorization from defs (ofWentworth.ag_factor)", true)
   , ("Master equation with Quillen metric (arithmeticDRR_isometry_quillen)", true)
   , ("a_g + c_g collapse via sum relation (totalDefect_wentworth_sum)", true)
   , ("Small-time heat expansion details (HEAT-ZETA ongoing)", false)
   , ("Bott–Chern anomaly formula (named analytic input)", false)
-  , ("GAGA comparison isos + analytic↔integral det defect = log a \
-      (gagaH0AddEquiv/gagaH1AddEquiv, gaga_det_defect_log_scalar)", true)
-  , ("Global Mumford gluing + 2-torsion isolation \
-      (global_mumford_canonical, global_mumford_geometric_hodge, \
-      mumfordDifference_exact_of_odd; MumfordDictionary/OddMumfordDatum named)", true)
+  , ("Actual cohomological determinant Quillen metric identification", false)
+  , ("Geometric composite Deligne universal constant comparison", false)
+  , ("Actual GAGA H0 onto and H1 bijective constructed from the curve", false)
+  , ("Global integral Mumford normalization and canonical Pic comparison", false)
+  , ("GAGA data-to-defect comparison with supplied maps and scalar", true)
+  , ("Conditional Mumford gluing/2-torsion statements with supplied dictionary/data", true)
   , ("Mumford normalization hmum at Pic level (bridge: system-level gluing \
       → absoluteRR_up_zero hypothesis; formalisms unidentified)", false)
   , ("Faltings-correction = c_g + shift identification (WENTWORTH; \
@@ -91,5 +99,25 @@ def drrIsometryLedger : List (String × Bool) :=
       (shift_reconciliation, shift_reconciliation_genus)", true)
   , ("Degree-detects-defect bridge (IsometryDegreeBridge)", false)
   ]
+
+
+/-- A source-level regression: the geometric Quillen metric is NOT
+constructed by the one-generator norm model. This verifies the ledger
+classification rather than assuming the missing geometric theorem. -/
+theorem drrIsometryLedger_noGeometricQuillen :
+    ("Actual cohomological determinant Quillen metric identification", false) ∈
+      drrIsometryLedger := by decide
+
+/-- A source-level regression: a conditional comparison using supplied
+`GagaComparisonData` is not an actual H⁰/H¹ GAGA equivalence. -/
+theorem drrIsometryLedger_noGeometricGaga :
+    ("Actual GAGA H0 onto and H1 bijective constructed from the curve", false) ∈
+      drrIsometryLedger := by decide
+
+/-- A source-level regression: exact global MUM normalization in the
+project's actual integral Picard formalism is a separate goal. -/
+theorem drrIsometryLedger_noGlobalMumford :
+    ("Global integral Mumford normalization and canonical Pic comparison", false) ∈
+      drrIsometryLedger := by decide
 
 end ArithCoh.DRR.Isometry

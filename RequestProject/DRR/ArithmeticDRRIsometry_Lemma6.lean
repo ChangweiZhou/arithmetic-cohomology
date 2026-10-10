@@ -6,14 +6,16 @@ public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma3
 public import RequestProject.Archimedean.QuillenHeatZeta
 
 /-!
-# DRR isometry — Lemma 6: feeder weakening, HEAT-ZETA + Wentworth (proved)
+# DRR isometry — Lemma 6: feeder weakening, HEAT-ZETA model norm + Wentworth constants (conditional)
 
-The HEAT-ZETA stream has landed `QuillenHeatZeta.lean`: the Quillen metric
-is *constructed* (`quillenMetrizedLine`), the log ratio is proved, and
-Wentworth's constants land as `WentworthConstants` with the proved sum
-relation `a(g) + c_g + 4(g+1)·log(2π) = 0` (`wc_sum_relation`).
-This file weakens the corresponding `MetrizedDRRInput` fields into proved
-results.
+The HEAT-ZETA stream has constructed a *modeled-line* norm
+(`quillenMetrizedLine`) with a freely supplied `logT`, not an
+identified geometric cohomological determinant Quillen metric.
+The log-ratio identity is valid for that model. Wentworth's constants
+are tracked in `WentworthConstants` with their stated sum relation.
+No universal `a(g)` equality is assumed for the fibre-dependent
+Quillen/L² anomaly. It belongs, if proved geometrically, to the
+composite Deligne comparison from Lemma 2.
 -/
 
 @[expose] public section
@@ -24,8 +26,9 @@ open ArithCoh.Archimedean
 
 namespace ArithCoh.DRR.Isometry
 
-/-- The Quillen anomaly, computed: the defect of id : Quillen → L² is −logT.
-    PROVED from HEAT-ZETA's `quillenMetrizedLine` construction. -/
+/-- The modeled-line anomaly is `−logT` by the explicit metric
+definition, not by a Bott–Chern comparison on geometric determinants.
+The input `logT` remains a free real parameter here. -/
 theorem quillen_anomaly_eq (l2 : M5MetrizedLine) (logT : ℝ) :
     m5NormDefect (quillenMetrizedLine l2 logT) l2 1 = -logT := by
   have heq : l2.genNorm / (quillenMetrizedLine l2 logT).genNorm
@@ -54,8 +57,11 @@ def NormalizationConstants.ofWentworth (C : WentworthConstants) :
   shift_2pi := 4 * Real.log (2 * Real.pi)
   shift_2pi_eq := rfl
 
-/-- The master defect equation with HEAT-ZETA's Quillen metric:
-    the anomaly is PROVED to be −logT (analytic torsion). -/
+/-- The unconditional *modeled-line* norm-defect cocycle.
+The fibre-dependent anomaly equals `-logT` by definition of the
+supplied model-line norm. This does **not** identify `-logT` with
+Deligne's universal constant `a(g)`, nor construct a Quillen metric
+on the actual cohomological determinant line. -/
 theorem arithmeticDRR_isometry_quillen {g : ℕ}
     (NC : NormalizationConstants g)
     (l2 : M5MetrizedLine) (logT : ℝ)
@@ -63,8 +69,7 @@ theorem arithmeticDRR_isometry_quillen {g : ℕ}
     (faltingsCorrection : ℝ)
     (hFC : m5NormDefect rhsArakelov rhsFaltings 1 = faltingsCorrection)
     (hFCcg : faltingsCorrection = NC.c_g + NC.shift_2pi)
-    (mu : ℂ) (hmu : mu ≠ 0)
-    (hanom : -logT = NC.a_g) :
+    (mu : ℂ) (hmu : mu ≠ 0) :
     m5NormDefect (quillenMetrizedLine l2 logT) rhsFaltings mu
       = (-logT) + m5DeltaF l2 rhsArakelov mu + faltingsCorrection := by
   let I : MetrizedDRRInput g :=
@@ -73,7 +78,6 @@ theorem arithmeticDRR_isometry_quillen {g : ℕ}
       lamL2 := l2
       anomaly := -logT
       anomaly_eq := quillen_anomaly_eq l2 logT
-      anomaly_ag := hanom
       rhsArakelov := rhsArakelov
       rhsFaltings := rhsFaltings
       faltingsCorrection := faltingsCorrection

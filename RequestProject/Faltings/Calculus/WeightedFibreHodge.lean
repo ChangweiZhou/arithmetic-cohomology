@@ -116,7 +116,6 @@ theorem componentIntersection_eq_scaled
   intro j _
   unfold scaledFibreMatrix fibreRatio
   field_simp [ne_of_gt (ha i), ne_of_gt (ha j)]
-  ring
 
 /-- Faltings 1984 p.409's literal weighted difference-square identity:
 (D,D) = -1/2 sum_ij (a_i C_i,a_j C_j)*(b_i-b_j)^2. -/
