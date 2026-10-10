@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthHarmonicFiniteGalerkin
+import RequestProject.Archimedean.WentworthHarmonicGalerkinInverse
 
 #print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryFlux_hasDerivAt
 #print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryFlux_monotone
@@ -12,3 +12,7 @@ import RequestProject.Archimedean.WentworthHarmonicFiniteGalerkin
 #print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicPosition_hasDerivAt
 #print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicVelocity_hasDerivAt
 #print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicExtension_energy_ge
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicExtensionLinear_injective
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicExtensionEquiv
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicExtensionEquiv_inverse_energy_le
