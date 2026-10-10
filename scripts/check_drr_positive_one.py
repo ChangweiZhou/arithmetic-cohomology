@@ -30,7 +30,6 @@ SOURCES = [
     "RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspace.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedFullOneHilbertBasis.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedFullOneSpectrum.lean",
-    "RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean",
 ]
 CONFIGS = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
@@ -148,6 +147,7 @@ def main() -> int:
         "logical_dependency_review": "MANUAL_INSPECTION_REQUIRED",
         "limits": [
             "No complete DRR, GAGA, Mumford normalization or Quillen comparison is claimed.",
+            "ConstructedSpectralMetricCandidate.lean is an independent uncompiled modeled-line candidate, not part of this spectral audit.",
             "A focused build is not a full repository acceptance test.",
             "The accompanying #print axioms messages must be inspected for standard axioms.",
         ],
