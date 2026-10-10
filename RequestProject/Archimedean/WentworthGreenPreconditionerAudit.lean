@@ -1,0 +1,17 @@
+import RequestProject.Archimedean.WentworthGreenPreconditioner
+
+/-!
+Focused kernel audit. All declarations must typecheck in pinned Lean/Mathlib.
+A statement with an externally supplied hGreen hypothesis is *conditional*;
+no Riemann-surface Green identity has been constructed here.
+-/
+
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.finiteSymmetrizedGreen_coercive
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.finiteSymmetrizedGreen_kernel_zero
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.symmetrizedLinear_injective
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.swappedComposition_injective
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.preconditionedLinear_injective
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.finitePreconditionedEquiv
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.frequency_mul_normalizedWeight_le_half
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.frequency_sqrt_normalizedWeight_le_half
+#print axioms ArithCoh.Archimedean.WentworthGreenPreconditioner.finiteHarmonicGreenEquiv
