@@ -33,6 +33,7 @@ the canonical theta/Jacobian descent remain open (Issue #24).
 set_option autoImplicit false
 noncomputable section
 open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
