@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthGreenHilbertLaxMilgram
+
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.symmetricConjugate_quadratic
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.symmetricConjugate_half_coercive
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.hilbertForm_representation
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.hilbertForm_isCoercive
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.greenHilbertEquiv
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.greenHilbertEquiv_apply
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.symmetricConjugate_surjective
+#print axioms ArithCoh.Archimedean.WentworthGreenHilbert.symmetricConjugate_injective
