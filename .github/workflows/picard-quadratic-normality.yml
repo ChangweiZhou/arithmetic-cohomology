@@ -11,6 +11,10 @@ on:
       - "lake-manifest.json"
   workflow_dispatch:
 
+concurrency:
+  group: picard-quadratic-normality-20261010
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
