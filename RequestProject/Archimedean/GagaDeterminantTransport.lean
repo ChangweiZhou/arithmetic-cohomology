@@ -135,4 +135,35 @@ noncomputable def gagaDolbeaultDeterminantEquiv
   detLineMap (D.h0DolbeaultEquiv C σ hSmooth L Ldual)
     (D.h1DolbeaultEquiv C σ hSmooth L Ldual)
 
+
+/-- Coherence: the GAGA determinant map to actual Dolbeault cohomology
+is exactly the sheaf-cohomology GAGA determinant map followed by the
+previously proved Dolbeault/sheaf determinant transport.
+
+This is an equality of concrete exterior-power tensor/dual maps, not an
+equality of scalars after choosing a trivialization. -/
+theorem gagaDolbeaultDeterminant_factorization
+    (D : GagaSerreDeterminantInput C σ hSmooth L Ldual) :
+    gagaDolbeaultDeterminantEquiv C σ hSmooth L Ldual D =
+      (gagaHolomorphicDeterminantEquiv C σ hSmooth L Ldual D).trans
+        (detLineMap
+          (complexFibreLineDolbeaultH0LinearEquivSheafH0 C σ hSmooth L).symm
+          (complexFibreLineDolbeaultH1LinearEquivSheafH1 C σ hSmooth L D.hL).symm) := by
+  change
+    detLineMap
+        ((D.h0Equiv C σ hSmooth L Ldual).trans
+          (complexFibreLineDolbeaultH0LinearEquivSheafH0 C σ hSmooth L).symm)
+        ((D.h1Equiv C σ hSmooth L Ldual).trans
+          (complexFibreLineDolbeaultH1LinearEquivSheafH1 C σ hSmooth L D.hL).symm) =
+      (detLineMap (D.h0Equiv C σ hSmooth L Ldual)
+        (D.h1Equiv C σ hSmooth L Ldual)).trans
+        (detLineMap
+          (complexFibreLineDolbeaultH0LinearEquivSheafH0 C σ hSmooth L).symm
+          (complexFibreLineDolbeaultH1LinearEquivSheafH1 C σ hSmooth L D.hL).symm)
+  exact detLineMap_trans
+    (D.h0Equiv C σ hSmooth L Ldual)
+    (D.h1Equiv C σ hSmooth L Ldual)
+    (complexFibreLineDolbeaultH0LinearEquivSheafH0 C σ hSmooth L).symm
+    (complexFibreLineDolbeaultH1LinearEquivSheafH1 C σ hSmooth L D.hL).symm
+
 end ArithCoh.Archimedean
