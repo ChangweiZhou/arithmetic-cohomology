@@ -33,7 +33,6 @@ derivation. -/
 def tangentChartHom (a : R) : Chart R a →ₐ[R] ChartDual a := by
   let f := tangentBaseMap a
   letI : Algebra R[X] (ChartDual a) := f.toRingHom.toAlgebra
-  letI : IsScalarTower R R[X] (ChartDual a) := IsScalarTower.of_algHom f
   have hbaseX : algebraMap R[X] (ChartDual a) X = dualZ a := by
     change f X = dualZ a
     simp [f, tangentBaseMap]
@@ -43,8 +42,8 @@ def tangentChartHom (a : R) : Chart R a →ₐ[R] ChartDual a := by
     simp [f, tangentBaseMap, TrivSqZeroExt.algebraMap_eq_inl']
   have hU : (dualU a)^2 =
       algebraMap R[X] (ChartDual a) ((1 : R[X])^4 + X^4) := by
-    rw [map_add, map_pow, map_one, hbaseX]
-    simpa using dual_u_relation a
+    simpa only [map_add, map_pow, map_one, one_pow, hbaseX] using
+      dual_u_relation a
   have hY : (dualY a)^2 =
       algebraMap R[X] (ChartDual a) ((1 : R[X])*X) -
         algebraMap R[X] (ChartDual a) (C a)*dualU a := by
@@ -52,6 +51,13 @@ def tangentChartHom (a : R) : Chart R a →ₐ[R] ChartDual a := by
     exact dual_y_relation a
   let F : Chart R a →ₐ[R[X]] ChartDual a :=
     liftCoordinates (C a) (1 : R[X]) X (dualU a) (dualY a) hU hY
-  exact F.restrictScalars R
+  refine { F.toRingHom with commutes' := fun r => ?_ }
+  change F (algebraMap R (Chart R a) r) = algebraMap R (ChartDual a) r
+  have hbaseR : algebraMap R (Chart R a) r =
+      algebraMap R[X] (Chart R a) (C r) := by
+    simp [IsScalarTower.algebraMap_apply]
+  rw [hbaseR, F.commutes (C r)]
+  change f (C r) = algebraMap R (ChartDual a) r
+  simp [f, tangentBaseMap]
 
 end ArithCoh.Parshin.DoubleConicSections
