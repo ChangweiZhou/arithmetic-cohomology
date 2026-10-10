@@ -97,7 +97,8 @@ theorem exp_mul_normalizedWeight (t : ℝ) (n : ℕ) (hn : n ≠ 0) :
     ring
   rw [normalizedWeight, if_neg hn, Real.sinh_eq]
   field_simp [hnr]
-  rw [mul_sub, mul_one, hE]
+  rw [mul_sub, mul_one]
+  rw [show -((n : ℝ) * t * 2) = -(2 * (n : ℝ) * t) by ring, hE]
   ring
 
 end ArithCoh.Archimedean.WentworthHarmonicQ
