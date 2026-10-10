@@ -12,11 +12,14 @@ operator. The earlier Laplacian-eigenvector construction also supplies
 domain membership for its adjoint on `dbar (B i)`.
 
 The formal adjoint identity and the ACTUAL degree-zero eigenvector
-equation give the exact complex Gram matrix
+equation give the intrinsic complex Gram identity
 
-  <dbar (B i), dbar (B j)> = lambda_i • (if i = j then 1 else 0),
+  <dbar (B i), dbar (B j)> = lambda_i • <B i, B j>,
 
-where lambda_i = (Re(mu_i))^(-1)-1 is real. Consequently distinct
+where lambda_i = (Re(mu_i))^(-1)-1 is real. The indexed Kronecker
+delta follows from the already proved original Hilbert basis's
+orthonormality, without demanding DecidableEq on the complex spectral
+index in the theorem STATEMENT. Consequently distinct
 nonfixed degree-one vectors are orthogonal. This calculation is the
 required input for normalizing their norms and combining the already
 proved dense range span into an orthonormal Hilbert basis of the closed
@@ -30,7 +33,6 @@ DRAFT: Requires fresh Lean compilation and #print axioms audit.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
-attribute [local instance] Classical.propDecidable
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -67,8 +69,7 @@ eigenvalue equation + degree-zero orthonormality. -/
 theorem complexFibreIntegratedDbarBasis_inner (i j : I) :
     ⟪complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i,
       complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H j⟫_ℂ =
-        (ev i) • (if i = j then (1 : ℂ) else 0) := by
-  classical
+        (ev i) • ⟪B i, B j⟫_ℂ := by
   obtain ⟨hiDom, hiAdj, hiEig⟩ :=
     (complexFibreIntegratedResolventHilbertBasis_laplacian
       C σ hSmooth L P A H i).2
@@ -82,8 +83,6 @@ theorem complexFibreIntegratedDbarBasis_inner (i j : I) :
       (⟨B i, complexFibreIntegratedResolventBasis_mem_dbarDomain
         C σ hSmooth L P A H i⟩ : (T).domain) = ⟨B i, hiDom⟩ :=
     Subtype.ext rfl
-  have ho : ⟪B i, B j⟫_ℂ = if i = j then (1 : ℂ) else 0 :=
-    (orthonormal_iff_ite.mp (B).orthonormal) i j
   unfold complexFibreIntegratedDbarBasisVector
   rw [hiEq]
   calc
@@ -93,7 +92,6 @@ theorem complexFibreIntegratedDbarBasis_inner (i j : I) :
     _ = ⟪(ev i : ℂ) • (B i : E), (B j : E)⟫_ℂ := by rw [hiEig]
     _ = (ev i) • ⟪B i, B j⟫_ℂ :=
       inner_smul_real_left (B i : E) (B j : E) (ev i)
-    _ = (ev i) • (if i = j then (1 : ℂ) else 0) := by rw [ho]
 
 /-- The original dbar images of different nonfixed basis indices are orthogonal.
 No normalized basis or heat-trace assumption is used. -/
@@ -106,7 +104,8 @@ theorem complexFibreIntegratedNonfixedDbarBasis_inner_zero
     exact hij (Subtype.ext h)
   change ⟪complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i.val,
     complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H j.val⟫_ℂ = 0
-  simpa only [if_neg hv, smul_zero] using
-    complexFibreIntegratedDbarBasis_inner C σ hSmooth L P A H i.val j.val
+  rw [complexFibreIntegratedDbarBasis_inner]
+  rw [(B).orthonormal.inner_eq_zero hv]
+  exact smul_zero _
 
 end ArithCoh.Archimedean

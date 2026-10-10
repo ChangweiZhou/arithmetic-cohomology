@@ -1,5 +1,7 @@
 # DRR gap attack: actual positive degree-one range and spectral norm candidate
 
+**Integrated verification update (2026-10-10):** These sources now pass the full Lean 4.28.0 build and originating-declaration kernel/axiom audit on local main. Receipts are in `verification/main-integration-20261010-round2/`. Draft-status statements below describe the branch handoff before integration; geometric heat-semigroup, operator-trace and Quillen comparison limitations remain.
+
 **Date:** 2026-10-10  
 **Work branch:** `codex/drr-spectral-determinant-line-bridge-20261010`  
 **Frozen base:** `3bb71859cf82a801c7d6595b9e25213f6393621e`  

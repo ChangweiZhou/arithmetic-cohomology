@@ -1,0 +1,11 @@
+Merged the three selected DRR branches into main.
+
+Merge commits: cd20602 (zero eigenspace), 7f28946 (positive prefix), c4e3bae4ae7188cf09c50c6844eb918100674a16 (spectral continuation).
+Resolved overlaps using proof repairs while preserving main documentation and unrelated work. Repaired pinned Lean syntax, imports, local notation projections, Gram normalization and Hilbert basis/completion evaluation.
+
+Verification: six focused audit targets, 8729 jobs, 35 axiom endpoints, standard axioms only. See the adjacent log and JSON receipt for frozen proof-source hashes.
+
+Excluded: Parshin branch, Parshin-only audit additions and finite Poisson branch.
+No claim of full DRR, global Mumford, geometric Quillen comparison, or full-repository build.
+
+Remote main advanced independently to e6a77fc during verification. Merge b03d763 preserves that concurrent Faltings/Poisson update. The same six DRR audit targets passed again on the reconciled state (8729 jobs). The Poisson branch was not selected by this task.

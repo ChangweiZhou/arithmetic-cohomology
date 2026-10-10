@@ -87,7 +87,7 @@ theorem complexFibreIntegratedDbarBasis_norm_sq (i : I) :
   calc
     ‖v‖ ^ 2 = (⟪v, v⟫_ℂ).re := norm_sq_eq_re_inner (𝕜 := ℂ) v
     _ = ((ev i) • (1 : ℂ)).re := by
-      simpa only [if_pos rfl] using
+      simpa only [v, inner_self_eq_one_of_norm_eq_one ((B).orthonormal.norm_eq_one i)] using
         congrArg Complex.re
           (complexFibreIntegratedDbarBasis_inner C σ hSmooth L P A H i i)
     _ = ev i := by

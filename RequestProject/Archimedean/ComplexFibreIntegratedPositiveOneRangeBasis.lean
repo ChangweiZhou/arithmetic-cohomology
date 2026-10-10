@@ -27,7 +27,6 @@ DRAFT: Requires focused compilation and #print axioms; not kernel-checked.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
-set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -52,7 +51,7 @@ local notation "D" => complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L
 local notation "T" => complexFibreIntegratedDbarOperator C σ hSmooth L P A H
 local notation "I" => ComplexFibreIntegratedResolventBasisIndex C σ hSmooth L P A H
 local notation "B" => complexFibreIntegratedResolventHilbertBasis C σ hSmooth L P A H
-local notation "Q" => LinearMap.range (D).toLinearMap
+local notation "Q" => LinearMap.range (ContinuousLinearMap.toLinearMap (D))
 local notation "raw" => complexFibreIntegratedNonfixedDbarBasisVector C σ hSmooth L P A H
 local notation "unitOne" => complexFibreIntegratedNormalizedOneVector C σ hSmooth L P A H
 

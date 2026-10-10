@@ -9,8 +9,13 @@ import RequestProject.Faltings.OneLoopDelta
 import RequestProject.Faltings.RRVariation
 import RequestProject.Faltings.IntersectionMatrix
 import RequestProject.Faltings.IntersectionMatrixRadical
+import RequestProject.Faltings.Calculus.WeightedFibreHodge
+import RequestProject.Faltings.Calculus.FormalArakelovDivisor
 import RequestProject.Faltings.WeightedProjectionBound
 import RequestProject.Faltings.WeightedProjectionOperator
+import RequestProject.Faltings.FinitePoissonExistence
+import RequestProject.Faltings.FinitePoissonNormalization
+import RequestProject.Faltings.Degenerating.PrintedSignRegression
 import RequestProject.Faltings.GreenInsertion
 
 /-!

@@ -15,6 +15,3 @@ is asserted by these declarations.
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaledEmbeddings_norm
 #print axioms ArithCoh.Archimedean.complexFibreLineL2AreaScaleUnitary
 #print axioms ArithCoh.Archimedean.complexFibreLineL2AreaScaleUnitary_onSmooth
-
-/-! Recheck source identical to the 2026-10-10 verified main producer;
-    the local branch retained the original separate audit workflow. -/

@@ -1,5 +1,7 @@
 # Fourth DRR iteration: spectral weak-Hodge index and operator uniqueness
 
+**Integrated verification update (2026-10-10):** These sources now pass the full Lean 4.28.0 build and originating-declaration kernel/axiom audit on local main. Receipts are in `verification/main-integration-20261010-round2/`. Draft-status statements below describe the branch handoff before integration; geometric heat-semigroup, operator-trace and Quillen comparison limitations remain.
+
 **Date:** 2026-10-10  
 **Branch:** `codex/drr-spectral-determinant-line-bridge-20261010`  
 **Acceptance:** NEW SOURCE IS **DRAFT / NOT YET LEAN-KERNEL VERIFIED**. This document is a mathematical and exact-code handoff, not a compiler receipt.

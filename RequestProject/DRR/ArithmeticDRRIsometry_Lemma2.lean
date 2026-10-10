@@ -43,7 +43,7 @@ structure MetrizedDRRInput (g : ℕ) where
   /-- The Quillen anomaly (HEAT-ZETA): defect of id : Quillen → L². -/
   anomaly : ℝ
   anomaly_eq : m5NormDefect lamQuillen lamL2 1 = anomaly
-  /-- The Quillen/L² defect is fibre-dependent: it is NOT the universal
+  /- The Quillen/L² defect is fibre-dependent: it is NOT the universal
       Deligne constant a(g). The missing geometric comparison is separately
       named in `DeligneUniversalComparison`, rather than assumed here. -/
   /-- The right-hand side with the Arakelov metric. -/
