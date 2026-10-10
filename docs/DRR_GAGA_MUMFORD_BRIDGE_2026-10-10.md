@@ -127,3 +127,97 @@ has sign **+1**.
 **Audit principle:** no `axiom`, `sorry`, or invented basis is used
 to claim either deep theorem; any unproved condition is visible in
 a theorem parameter and remains on the dependency ledger.
+
+
+## 6. Iteration 2: Serre-dual GAGA and concrete Hodge determinant (2026-10-10)
+
+New Lean modules:
+* `RequestProject/Archimedean/GagaSerreDualityBridge.lean`
+* `RequestProject/DRR/MumfordCechBridge.lean`
+
+### 6.1 Degree-one GAGA without a free H¹ hypothesis
+
+The generic lemma `serrePairing_naturality_h1_bijective` considers actual
+linear maps `f0 : A0 →ₗ[ℂ] B0` and `f1 : A1 →ₗ[ℂ] B1`, two perfect
+Serre duality maps
+
+```text
+algPair : A1 ≃ₗ[ℂ] Dual ℂ A0
+anPair  : B1 ≃ₗ[ℂ] Dual ℂ B0
+```
+
+and the single pairing naturality square
+
+```text
+algPair x a = anPair (f1 x) (f0 a).
+```
+
+If `f0` is surjective, the lemma proves `f1` bijective using the
+linear-algebra argument directly, without `FiniteDimensional` for H¹:
+- Injectivity: `f1 x = f1 y` forces `algPair x = algPair y`
+  by naturality, hence `x = y`.
+- Surjectivity: for `y : B1`, define
+  `x = algPair.symm ((anPair y).comp f0)`. The pairings of
+  `f1 x` and `y` agree on the **entire** `B0` because `f0`
+  is onto; injectivity of `anPair` gives `f1 x = y`.
+
+`SerreGagaPairingData C σ hSmooth L Ldual` instantiates the pairings
+on real sheaf cohomology, with `Ldual` intended to be
+`ω ⊗ L⁻¹` and **with the actual existing evaluation-derived maps**.
+
+`gagaH1_bijective_of_serre` obtains the required H⁰ surjectivity
+for `Ldual` from `gagaH0_surjective_of_finrank`: the latter reuses
+the existing injectivity of algebraic evaluation and analytic
+finite-dimensionality. Thus H¹ algebraization reduces to geometric
+H⁰ rank equality for the dual coefficient, existence of both
+perfect Serre pairings, and the naturality square; **no independent
+H¹ rank equality or H¹ injectivity remains**.
+
+`gagaComparisonDataOfSerre` finally supplies the legacy GAGA
+interface from H⁰ rank comparisons for `L` and `Ldual` and
+Serre pairing naturality.
+
+**Open geometry:** construct the actual algebraic Serre trace pairing
+and its analytic Hodge/Dolbeault counterpart, and prove that algebraic
+evaluation commutes with cup product/trace. Neither perfectness nor
+naturality is supplied by this file. Independently prove H⁰ rank
+equalities without appealing to the desired full DRR conclusion.
+
+### 6.2 The Hodge class comes from an actual Čech model
+
+`MumfordCechBridge.curve_hodge_identification_of_cech` uses
+`Moduli.hodgeSystem_bundle_dedekind` to prove that the moduli Hodge
+class specializes to `detComplexClass (inp.cech F)` on
+`Spec(𝓞 K)`. The sole model-comparison assumption is now the exact
+equality
+
+```text
+detComplexClass (inp.cech F) =
+  (unitLine C.toProjectiveFlatRelativeCurve).lambda
+    C.toProjectiveFlatRelativeCurve
+```
+
+rather than an unexplained equality between Hodge and DRR classes.
+`curve_normalization_of_cech_global_mumford` uses this alongside
+the existing `global_mumford_comparison` and distinct geometric
+Deligne/discriminant identifications. The up/down theorems compose it
+with the pre-existing horizontal absolute DRR formulas.
+
+**Open geometry:** construct the quasi-isomorphism comparing the
+two-term Čech complex in `Moduli.DetCohomologyInput` to the actual
+arithmetic S6 sheaf-cohomology model and show determinant-class
+naturality. The powered Mumford and odd-exponent data, the
+moduli-to-lattice dictionary, and the canonical line/metric comparison
+are separate. Picard-class identities do not give an isometry.
+
+### 6.3 CI and verification
+
+The import-closure axiom audit now includes eight additional
+`#print axioms` declarations and the exact CI workflow includes
+all four new Lean proof modules. The earlier no-runner failure is
+no longer the only evidence: [focused GitHub Actions
+run 38092474564](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38092474564)
+has actually allocated a runner and reached the Lean build step.
+
+**At the time of this note, no successful build or axiom receipt has
+yet been confirmed for iteration 2.** A running build is not a proof.
