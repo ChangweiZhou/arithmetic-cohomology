@@ -1,0 +1,31 @@
+PICARD ACTUAL COMPLETED BASE INJECTION
+
+Source: archived PICARD_MU3_COMPLETED_NORMALIZATION.md (2026-10-09).
+This checkpoint implements a smaller direct producer for its A1 injection.
+
+For every commutative ring R and parameter s, completedBaseMap s is
+injective on the ACTUAL formal quotient SeriesNode(s^3) -> SeriesNode(s).
+There is no supplied injection, domain, DVR, completeness, root-of-unity,
+normality or grading hypothesis. The coefficient ring can be nonreduced.
+
+The raw formula rho(p) is the sum of the (0,0),(1,1),(2,2) cube slices
+mapped to SeriesNode(s^3), with coefficients 1,s,s^2. All formal series
+are handled by coefficient identities, not a polynomial approximation.
+The slice identities prove rho(expand3(p))=mk(p) and
+rho((UV-s)*a)=0. The latter uses the ACTUAL base relation zq=s^3.
+A quotient-kernel argument then proves completedBaseMap_injective.
+
+No new conclusion-containing Input structure or arithmetic hypothesis
+is introduced. No infinite convergence assertion is needed: each slice
+is an already defined formal series and rho is a finite sum.
+
+Remaining: bundled descended linear retraction; actual signed grading
+and zero-part ring equivalence; target IsDomain/IsIntegrallyClosed;
+actual completed cubic-cover injection and unconditional integral closure;
+global blowup/stable Scheme and Hodge/metric realization. Theorems
+requiring target normality do not become unconditional from this injection.
+Sparkie's separate conductor checkpoint is neither duplicated nor modified.
+
+Validation: companion focused-check.txt and verification.json.
+Focused build and recursive kernel audit; default producer budgets,
+source/config/compiler hash freeze. No full-repository build claimed.
