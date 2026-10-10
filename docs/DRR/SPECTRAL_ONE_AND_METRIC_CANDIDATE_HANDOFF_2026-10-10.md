@@ -107,8 +107,8 @@ For the final arithmetic degree identity, the actual integral lattice must be tr
 All commands below are **instructions to run in an environment with pinned Lean 4.28.0 and Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365`**; they were not run when this note was written:
 
 ```sh
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpan.lean
-lake env lean RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpan
+lake build RequestProject.Archimedean.ConstructedSpectralMetricCandidate
 ```
 
 After successful focused compilation, create a separate `import` audit module with `#print axioms` for the two new endpoints. Verify only `propext`, `Classical.choice`, and `Quot.sound` (or their subsets) appear, record source/import/toolchain hashes, and only then mark the producers checked. Integration into `main` should happen after this gate, independently of later analytic geometric comparisons.
