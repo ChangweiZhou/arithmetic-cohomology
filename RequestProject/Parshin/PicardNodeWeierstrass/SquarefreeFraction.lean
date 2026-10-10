@@ -61,7 +61,7 @@ theorem squarefree_fraction_denominator
     exact (dvd_gcd hyx2 (dvd_refl y)).trans
       (gcd_pow_left_dvd_pow_gcd.trans
         (pow_dvd_pow_of_dvd (isUnit_iff_dvd_one.mp hcop) _))
-  refine ⟨x * (hyunit.unit⁻¹ : A), ?_⟩
+  refine ⟨x * (((hyunit.unit : Aˣ)⁻¹ : Aˣ) : A), ?_⟩
   rw [map_mul]
   have coe_map_inv :=
     Units.coe_map_inv
