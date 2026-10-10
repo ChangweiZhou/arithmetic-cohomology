@@ -1,4 +1,22 @@
 import RequestProject.Archimedean.ComplexFibreAreaScalingResolventMultiplicities
 
+/-!
+One end-to-end originating-declaration gate for genuine geometric M2:
+actual T*T eigenvalue scaling (both directions), unitary eigenspace
+equivalence, true multiplicities and actual compact resolvent comparison.
+It does not identify two arbitrarily indexed Hilbert bases.
+-/
+
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_norm
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_finrank
 #check @ArithCoh.Archimedean.complexFibreIntegratedResolventEigenspace_areaScale_finrank
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_norm
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_finrank
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedResolventEigenspace_areaScale_finrank
