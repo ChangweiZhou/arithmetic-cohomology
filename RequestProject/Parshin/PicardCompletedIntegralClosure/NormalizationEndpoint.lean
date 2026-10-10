@@ -47,6 +47,12 @@ theorem actual_completed_picard_integralClosure_of_node_normal
   letI : Algebra (CompletedCover s c) (SeriesNode s) := f.toAlgebra
   letI : Algebra (CompletedCover s c) (FractionRing (SeriesNode s)) :=
     ((algebraMap (SeriesNode s) (FractionRing (SeriesNode s))).comp f).toAlgebra
+  -- Make the two composite scalar actions the canonical algebra actions,
+  -- not the separate localization-derived smul instances.
+  letI : SMul (CompletedCover s c) (FractionRing (SeriesNode s)) :=
+    Algebra.toSMul
+  letI : SMul (SeriesNode s) (FractionRing (SeriesNode s)) :=
+    Algebra.toSMul
   letI : IsScalarTower (CompletedCover s c) (SeriesNode s)
       (FractionRing (SeriesNode s)) :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
