@@ -40,7 +40,8 @@ def shiftedRaw (f : H) (n : ℕ) : ℝ :=
 theorem shiftedRaw_sq_le (f : H) (n : ℕ) :
     (shiftedRaw f n)^2 ≤ (f (n+1))^2 := by
   by_cases hn : n = 0
-  · simp [shiftedRaw, hn]
+  · subst n
+    simpa [shiftedRaw] using sq_nonneg (f 1)
   · simp [shiftedRaw, hn]
 
 /-- Actual square-summability of the infinitely supported shift. -/
