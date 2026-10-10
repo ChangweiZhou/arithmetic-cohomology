@@ -21,6 +21,18 @@ The residue-compatible dualizing frame metric must therefore satisfy `||dz||=exp
 2. `GreenDiagonalAsymptotic.lean` proves the Green coefficient transport using **Filter.Tendsto**, allowing nonconstant coordinate unit u(Q) tending to the nonzero transition derivative. It also checks the tangent/cotangent reciprocal residue normalization.
 3. `M5ActualChartDiagonalGreen.lean` uses Mathlib's genuine **HasDerivAt slope limit** together with independently checked `ComplexFibreFrameCoordinateDerivatives.lean`. The latter already proves the transition has a nonzero complex derivative for each actual curve-chart overlap. Hence the second chart's Green coefficient normalization follows from ONE starting-chart coefficient limit; the transition derivative is not a new analytical assumption.
 
+## Three-chart coherence (new proof gate, 2026-10-10)
+
+`M5ActualChartScaleCocycle.lean` reuses the source `ComplexFibreFrameCoordinateDerivatives` and constructs, for each *actual* frame-subordinate chart overlap, the positive scalar
+`a_ij(z)=|deriv(T_ij)(z)|`.
+For triple overlaps, the actual derivative chain law supplies
+`a_ik(z)=a_jk(T_ij(z))*a_ij(z)`; the inverse chart gives
+`a_ji(T_ij(z))*a_ij(z)=1`.
+The new mathematical claim, subject to pinned CI, is the logarithmic cocycle
+`log a_ik(z)=log a_jk(T_ij(z))+log a_ij(z)`, proving
+`(rho-log a_ij)-log a_jk=rho-log a_ik`.
+This establishes **path independence of the local normalization transport** from original chart derivatives, NOT existence of an intrinsic Green coefficient, actual Hermitian line-bundle gluing, or geometric determinant-line isometry.
+
 ## Remaining acceptance gates
 
 1. **Hard analytic gap:** the current `M5ArakelovGreenData` structure packages symmetry, mean-zero and a chosen coefficient-line metric; these alone do not construct a Green distribution with a simple logarithmic singularity **of the correct unit coefficient**. With the M5 inverse-kernel convention, the required local form is `G.green(P,Q) = -log|z(Q)-z(P)| + O(1)` with a well-defined regular part, so `exp(-G.green)/|z|` tends to a positive finite scalar. Merely proving `-c log|z|` for unspecified `c>0` would not supply Faltings's simple zero. `ArakelovGreenSpectralData` still takes spectral kernel convergence and the relevant regularity as data. The positive first-order limit `c_z` needs an independent proof from the original complex-curve Laplacian/Green construction. It must not be asserted from the M5 structure merely by naming it Green.
@@ -28,4 +40,4 @@ The residue-compatible dualizing frame metric must therefore satisfy `||dz||=exp
 3. **Actual determinant cohomology:** the geometric `DRR/Divisor/CurveInsertionSequence`, `CurveInsertionMaps`, and Mumford finite determinant transports already exist on main, but their independent archimedean metric identification and insertion isometry remain open. Do not define the norm by transporting through the map being claimed isometric.
 4. Only then address Faltings Theorem 1(i,ii) theta/Jacobian descent and Theorem 3 actual H0/H1 Haar/torsion Euler characteristic. Hodge height, Noether, positivity, and the other degeneration paper are not advanced by this narrow iteration.
 
-CI: parent numerical/limit branch [run 38089108574](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38089108574); actual-chart extension [run 38089611244](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38089611244). Both MUST be green before merging. Focused build is not full repo build. Selected `#print axioms` and source-policy scan required.
+Accepted parent theorem: [PR #34](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/34), green focused [CI 38091083872](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38091083872), merged commit `64b263c`. Accepted actual-chart coefficient transport: [PR #36](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/36), green [CI 38093328741](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38093328741), merged commit `9884354`. New three-chart cocycle: [draft PR #46](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/46), verification pending in [CI 38094453505](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094453505). Keep draft until every gate passes. All checks are focused, not full-repository builds.
