@@ -1,6 +1,8 @@
-import RequestProject.Parshin.DoubleConicSections.JacobianTransition
+import RequestProject.Parshin.DoubleConicSections.JacobianFrame
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
-#print axioms ArithCoh.Parshin.DoubleConicSections.chart_special_jacobian_bezout
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_transition_multiplier_identity
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_transition_cross
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_jacobian_unit_of_scalar_inverses
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_one_coefficient
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_all_derivations_one_coefficient
