@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingResolventMultiplicities
+
+#check @ArithCoh.Archimedean.complexFibreIntegratedResolventEigenspace_areaScale_finrank
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedResolventEigenspace_areaScale_finrank
