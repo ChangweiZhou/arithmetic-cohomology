@@ -53,16 +53,16 @@ theorem hilbertBasisDiagonalHeat_apply_realResolventEigenvector
     (hR : IsSelfAdjoint R)
     (μ : ι → ℝ) (heig : ∀ i, R (b i) = (μ i : ℂ) • b i)
     (ev : ι → ℝ) (hev : ∀ i, 0 ≤ ev i)
-    (μx λ : ℝ) (hcompat : ∀ i, μ i = μx → ev i = λ)
+    (μx targetEigen : ℝ) (hcompat : ∀ i, μ i = μx → ev i = targetEigen)
     (x : E) (hx : R x = (μx : ℂ) • x) (t : ℝ≥0) :
     hilbertBasisDiagonalHeat b ev hev t x =
-      (Real.exp (-(t : ℝ) * λ) : ℂ) • x := by
+      (Real.exp (-(t : ℝ) * targetEigen) : ℂ) • x := by
   apply b.repr.injective
   apply lp.ext
   funext i
   rw [hilbertBasisDiagonalHeat_repr, map_smul]
   change (Real.exp (-(t : ℝ) * ev i) : ℂ) * b.repr x i =
-    (Real.exp (-(t : ℝ) * λ) : ℂ) * b.repr x i
+    (Real.exp (-(t : ℝ) * targetEigen) : ℂ) * b.repr x i
   by_cases hμ : μ i = μx
   · rw [hcompat i hμ]
   · have hmul :
