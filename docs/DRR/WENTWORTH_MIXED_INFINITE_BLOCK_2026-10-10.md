@@ -118,3 +118,15 @@ post-merge build or geometric Wentworth theorem is claimed.
 
 This is thus a nontrivial operator test case and an integration gate,
 not full formalization of Wentworth Lemma 3.3 on every surface.
+
+## Accepted merge receipt
+
+PR [#22](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/22)
+is **merged** at
+[`0690dd54379513b6647db0c85c6803c69e2c6c96`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/0690dd54379513b6647db0c85c6803c69e2c6c96).
+The squash commit's parent is the concurrent DRR/Faltings-verified
+`main@7ebe9da8b4c3024bb18500fc084156a28912c95e`.
+The checked proof source and audit have been retained intact; the
+Faltings finite Poisson producer and other concurrent DRR results are
+also present on merged `main`. No claim is made of a new full-repository
+post-merge build or an actual general Riemann-surface DtN theorem.
