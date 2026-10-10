@@ -1,0 +1,304 @@
+Work on this. ----------- **Yes. There is a coherent general theory to extract from the Parshin work—but it is not yet a general height inequality.** The strongest synthesis is a theory of **determinantal defects on actual geometric sources, with integral-lattice and metric corrections retained**. Its missing quantitative input can be formulated much more precisely than “we need another mechanism.”
+
+My recommendation is to **consolidate that general framework now, while keeping the next research target at the existing genus-three thickness problem**. In particular, the next step should distinguish whether the remaining difficulty is the *support* of the primitive Petri degeneracy, its *order of contact*, or the *arithmetic cost of the comparison*. Those are different problems and require different remedies.
+
+## 1. What the current branch actually says
+
+I checked `codex/parshin-ramification` at the fetched head **`a9a1ae85c62197ec6215516206901085275ae91a`**, dated **October 10, 2026**, whose change adds an explicit remaining-gaps audit. The preceding commits repair the strict zero-sum/no-two-face argument and close signed subset-face and descendant-coefficient calculations. These are substantive algebraic corrections, but the latest audit explicitly separates them from geometric realization and the genus-three thickness estimate.  
+
+This review is a synthesis of the fetched historical route maps, project summaries, and current audit—not a fresh build or an independent verification of every Lean declaration. Several indexed frontier-note paths did not resolve on direct fetch, so I have not treated their detailed contents as verified.
+
+### The accumulated work is best understood as five layers
+
+| Layer | What the branch records as achieved | What does **not** follow automatically |
+|---|---|---|
+| Operator and determinant calculations | Local determinant comparisons and the finite/archimedean framework | A uniform arithmetic saving |
+| Redundant sources and complete minors | Fitting/minor identities, common-factor accounting, more robust alternatives to a selected scalar row | A bound on simultaneous degeneration of all surviving minors |
+| Ramification, descent, and first jets | Ramification/étale separation, finite-cochain descent, trace-quotient and fixed-field bookkeeping | The remaining geometric contact estimate |
+| Actual genus-three Petri geometry | Identification of the relevant stable-source, ideal, admissibility, and normalization issues | A uniform estimate on every actual admissible source |
+| DRR identities | Corrected formal route, sign, coefficient, and gap-deletion calculations under their hypotheses | Realization of all formal slots on curves, or a strict coefficientwise ceiling |
+
+This distinction is consistent across the branch overview and the new audit. In particular, the audit says not to keep reopening determinant envelopes, the ramification split, first-jet trace bookkeeping, or general finite-cochain descent without locating a specific defect.   
+
+**My interpretation of the history is that the project has progressively corrected the object being estimated.** It has moved away from asking whether a convenient expression is nonzero, toward asking whether the *complete, primitively normalized geometric source* has quantitatively controlled degeneration. The countermodels and retractions have therefore not merely removed promising arguments; they have helped identify which information a successful argument must retain.
+
+The latest audit puts the outstanding genus-three task particularly clearly: an **actual-source primitive Petri ideal/jet estimate**, including common-divisor, stable-frame, finite-place, and archimedean corrections. It also retains a separate DRR problem: realizing its formal objects and proving the particular coefficientwise bounds needed by the intended application. 
+
+## 2. What we can distill at a more general level
+
+### A. The natural invariant is a complete determinantal defect—not an individual row
+
+Here is a precise algebraic model for the reusable part.
+
+Let \(R\) be a discrete valuation ring, and let
+\[
+A:R^n\longrightarrow R^r,\qquad n\geq r,
+\]
+be generically surjective. Write \(I_r(A)\) for the ideal of all maximal minors. Then
+\[
+I_r(A)=\operatorname{Fitt}_0(\operatorname{coker}A).
+\]
+Unlike a selected minor, this ideal is intrinsic to the presented cokernel. Fitting ideals are presentation-independent and commute with base change. [The Stacks Project](https://stacks.math.columbia.edu/tag/07Z6)
+
+If the Smith exponents of \(A\) are \(a_1,\ldots,a_r\), the elementary diagonal calculation gives
+\[
+v\!\left(I_r(A)\right)
+=\sum_{i=1}^r a_i
+=\operatorname{length}_R(\operatorname{coker}A).
+\]
+
+At a complex place, in orthonormal bases, expansion of the Gram determinant gives
+\[
+\det(AA^*)
+=\sum_{\substack{J\subset\{1,\ldots,n\}\\ |J|=r}}
+|\det A_J|^2.
+\]
+
+Thus the same complete collection of minors controls:
+
+- the finite-place index through its ideal;
+- the archimedean determinant through its Euclidean norm.
+
+**This is the clean generalization of the branch’s complete-minor/quotient-norm work.** The valuable object is a determinantal ideal together with the correct metric interpretation, not a particular coordinate formula. The branch’s own overview points in exactly this direction. 
+
+There are two essential qualifications.
+
+First, changes of basis over \(R\) preserve the ideal, but changes over its fraction field can change the lattice. A convenient stable frame is not free: its index must be accounted for.
+
+Second, determinant control is volume control, not automatically control of every inverse or quotient operation. For example,
+\[
+A_\varepsilon=
+\begin{pmatrix}
+\varepsilon&0\\
+0&\varepsilon^{-1}
+\end{pmatrix}
+\]
+has determinant \(1\), while its smallest singular value tends to zero. Whenever the application needs a particular direction, an inverse, or a quotient norm, the relevant comparison must be proved rather than inferred from a determinant identity.
+
+So the general package should retain **the module, the complete minors, the lattice, and the metric**. Removing one of those can turn a correct identity into an incorrect estimate.
+
+### B. The remaining contact problem admits a useful algebraic reformulation
+
+This is the most actionable generalization I would extract.
+
+Suppose, on an actual admissible source chart \(S=\operatorname{Spec}R\), that we have:
+
+\[
+I=(m_1,\ldots,m_N),
+\]
+the **primitive stable Petri ideal**, after removing only the common factors whose removal has been justified; and
+\[
+b\in R,
+\]
+a local equation for the boundary quantity permitted by the existing thickness target.
+
+For a permitted DVR-valued family \(\gamma\), the basic shape of the desired local estimate is
+\[
+v_\gamma(I)\leq C\,v_\gamma(b),
+\qquad
+v_\gamma(I)=\min_i v_\gamma(m_i).
+\tag{1}
+\]
+
+This is a schematic local component, not a replacement for the project’s exact final inequality. It suggests looking for an **explicit ideal certificate**
+\[
+b^C=\sum_i a_i m_i,\qquad a_i\in R.
+\tag{2}
+\]
+
+Equation (2) immediately proves (1): every term on the right has valuation at least \(v_\gamma(I)\), whereas the left has valuation \(C\,v_\gamma(b)\).
+
+More generally, a certificate
+\[
+\prod_j b_j^{C_j}\in I
+\]
+gives
+\[
+v_\gamma(I)\leq\sum_j C_jv_\gamma(b_j),
+\]
+but the \(b_j\) must be quantities already authorized by the target. **Adding a new uncontrolled height to the right-hand side would change the problem, not solve it.**
+
+A weaker algebraic certificate,
+\[
+b^C\in\overline I,
+\]
+also suffices. Indeed, an integral equation
+\[
+(b^C)^d+c_1(b^C)^{d-1}+\cdots+c_d=0,
+\qquad c_j\in I^j,
+\]
+cannot hold in a DVR with \(v(b^C)<v(I)\): the leading term would have strictly smaller valuation than every other term. This argument uses only the definition of integrality over an ideal. [The Stacks Project](https://stacks.math.columbia.edu/tag/00H2)
+
+**I am proposing these certificates as a way to organize the next proof, not claiming that the branch has already produced them for the required genus-three source.**
+
+### C. This separates three questions that have repeatedly become entangled
+
+The ideal formulation yields a particularly useful diagnostic.
+
+#### The support question
+
+Does the primitive Petri degeneracy occur only where the permitted boundary quantity vanishes?
+\[
+V(I)\subseteq V(b).
+\tag{3}
+\]
+
+On a fixed affine chart, (3) means \(b\in\sqrt I\), hence
+\[
+b^N\in I
+\]
+for some integer \(N\).
+
+Consequently, **once this exact support statement is proved on a fixed source, the existence of some finite contact exponent is not a separate mysterious phenomenon**. The substantive questions become whether the support statement is true, whether it covers the actual source, and whether the resulting exponent is useful.
+
+Conversely, if there is a genuinely admissible interior point where \(I\) vanishes but \(b\) is a unit, then a boundary-only certificate of this form is impossible on that source. One must establish whether that point is actually relevant to the permitted arithmetic families; an arbitrary point of a larger surrogate space is not enough.
+
+#### The quantitative question
+
+Even if some \(N\) exists, is it small enough?
+
+A qualitative finite exponent need not yield the numerical margin required in the thickness argument. A very large exponent might prove a coarse contact bound while being useless for a strict final inequality.
+
+Thus:
+
+> “There is a uniform finite contact bound” and “there is the contact bound needed by the arithmetic argument” should be separate theorem statements.
+
+#### The arithmetic comparison question
+
+Does the same certificate have acceptable integral and archimedean costs?
+
+For example, a relation established only over \(R[1/M]\) may become
+\[
+M^a b^N\in I
+\]
+over \(R\), yielding
+\[
+v(I)\leq N\,v(b)+a\,v(M).
+\]
+The extra vertical term is real. It cannot disappear because the calculation was first performed over a characteristic-zero field.
+
+These three questions—**support, sharpness, and arithmetic cost**—are more precise than a single label such as “the remaining uniformity gap.”
+
+### D. The same certificate can connect finite and archimedean estimates
+
+There is a further benefit to seeking an explicit relation rather than only an abstract vanishing-order assertion.
+
+At a complex point, equation (2) gives, in the chosen local trivializations,
+\[
+|b|^C
+=\left|\sum_i a_i m_i\right|
+\leq
+\left(\sum_i|a_i|^2\right)^{1/2}
+\left(\sum_i|m_i|^2\right)^{1/2}.
+\]
+Therefore
+\[
+-\log\|m\|
+\leq
+-C\log|b|+\log\|a\|.
+\tag{4}
+\]
+
+So **one explicit algebraic certificate supplies both a finite-place contact estimate and an archimedean estimate**. This does not finish the arithmetic work: \(\|a\|\) must be controlled, and the displayed coordinate norms must be compared with the actual stable/Hodge/quotient metrics.
+
+But it does identify what must be controlled. The missing term is no longer an unspecified “archimedean obstacle”; it is a coefficient-norm and frame-comparison cost attached to a concrete relation.
+
+This also explains why a symbolic identity alone may not yield a height theorem. Its coefficients can carry precisely the uncontrolled dependence one hoped to eliminate.
+
+### E. What is general, and what remains specifically genus three?
+
+The distinction I would make is:
+
+**General now:** complete determinantal invariants; finite-index/archimedean-volume comparison; justified common-factor removal; source-relative ideal certificates; and explicit accounting for lattice and metric changes.
+
+**Potentially general, but conditional:** a theorem converting an ideal certificate on an admissible geometric source, together with controlled comparison costs, into an arithmetic defect bound.
+
+**Not established by that abstraction:** the necessary source geometry, support statement, sharp exponent, or metric estimate for arbitrary genus.
+
+That is a meaningful general theory without claiming that genus-three progress has already solved the higher-genus geometry.
+
+## 3. What to do next
+
+### First: freeze one exact genus-three thickness statement and its objects
+
+The branch currently says that the immediate target remains the \(d=1\), genus-three thickness outlet, rather than a larger-genus or higher-\(d\) expansion. I agree with that prioritization. 
+
+The next theorem should identify, in one place, the actual source, the primitive ideal, the allowed DVR families, the permitted boundary budget, and the precise final coefficient required. Its normalization terms should remain visible throughout.
+
+This is not a request to create another broad framework. It is a way to prevent different rounds from proving estimates for slightly different objects.
+
+In particular, we should distinguish
+\[
+I_{\mathrm{raw}},\qquad
+I_{\mathrm{primitive}},\qquad
+I_{\mathrm{stable}}.
+\]
+An estimate for one is usable for another only through a proved comparison.
+
+### Second: decide the support question on the actual source before doing more contact experiments
+
+The most productive next question is:
+
+> **After the justified common-factor removal and stable normalization, can all the relevant Petri generators vanish away from the boundary budget on an actual admissible source?**
+
+If the answer is no, seek a relation \(b^N=\sum a_i m_i\). This moves the task from an indefinite search for “another mechanism” to a finite algebraic certificate.
+
+If the answer is yes, identify the exact admissible geometric locus and determine whether it is reached by the permitted families. A formal assignment of coefficients is not enough. The latest audit explicitly rejects the inference from unrestricted source countermodels to an obstruction on actual curve geometry. 
+
+This should be checked on the exceptional and collision strata as well as generic slices. Generic success does not settle simultaneous vanishing at intersections of strata.
+
+### Third: aim for two levels of success, not an all-or-nothing final inequality
+
+I would separate the next milestones as follows.
+
+**The first result should be a coarse, honest theorem:** an explicit finite contact bound on the full actual source under the stated hypotheses.
+
+**The second should optimize it:** determine whether the exponent and comparison costs produce the required arithmetic margin.
+
+This separation matters. Otherwise an unhelpfully large bound gets dismissed as “no progress,” or a coarse bound gets promoted to a proof of the target.
+
+For a concrete chart, the useful output is an exact ideal relation with its exponent and coefficient data—not another large collection of numerical samples. Samples can locate the difficult locus; the relation proves the statement.
+
+### Fourth: carry the certificate through the stable lattices and metrics immediately
+
+Do not postpone normalization until after a long sequence of local algebraic successes.
+
+For each proposed relation, record its finite-place denominators and lattice-index changes, and the archimedean coefficient and frame costs appearing in (4). Then substitute these into the actual thickness inequality.
+
+This allows an early decision: does the certificate improve the target, merely repackage an existing estimate, or lose more in normalization than it gains in contact control?
+
+The branch already identifies these stable-frame and norm corrections as part of the remaining estimate, not optional cleanup.  
+
+### Fifth: use the DRR work as a separate, precisely stated dependency
+
+The new DRR audit is useful because it identifies what its formal repairs do and do not accomplish.
+
+It still requires actual geometric meanings for the coefficient ring, quotient/filtration, route slots, signs, and source constraints. It also requires the precise strict coefficientwise ceiling wherever the application uses one. A summed estimate does not establish that ceiling. 
+
+Therefore I would not make the next round “close more DRR algebra” in general. A worthwhile DRR task should name one actual geometric object, realize its route identity with every correction term, and establish exactly the bound consumed downstream.
+
+That work can proceed alongside the Petri estimate, but neither should be advertised as automatically closing the other.
+
+## 4. Overall assessment
+
+The project has not merely accumulated disconnected local identities. **A stable conceptual structure is emerging:**
+
+\[
+\text{actual geometric source}
+\;\longrightarrow\;
+\text{primitive determinantal ideal}
+\;\longrightarrow\;
+\text{contact certificate}
+\;\longrightarrow\;
+\text{integral and metric comparison}
+\;\longrightarrow\;
+\text{arithmetic inequality}.
+\]
+
+The branch records substantial progress on the construction and comparison infrastructure, while explicitly leaving the actual-source quantitative estimate and parts of the DRR realization unfinished.  
+
+My principal recommendation is therefore:
+
+> **Make the next iteration a support-and-certificate calculation for the actual primitive genus-three Petri ideal. First establish whether its degeneracy is supported by the permitted thickness budget; then produce an explicit contact certificate and measure its full arithmetic cost.**
+
+That is both a concrete next step and the right generalization of the past work. It preserves the mechanisms already established, gives the negative examples their proper scope, and replaces a moving collection of “remaining gaps” with three testable questions: **where can the defect occur, how strongly can it occur, and what does controlling it cost?**
