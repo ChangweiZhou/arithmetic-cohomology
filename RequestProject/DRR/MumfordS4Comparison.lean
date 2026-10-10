@@ -8,7 +8,7 @@ public import RequestProject.DRR.MumfordS4ModuliModel
 Unlike the abstract moduli `DetCohomologyInput`, the S4 finite
 projective models come with an actual augmentation to a fixed
 two-term Čech complex. The existing S4 construction proves that
-any two such projective resolutions admit a comparison chain map,
+any two such projective resolutions have a comparison chain map,
 that this comparison is a quasi-isomorphism, and that it lies over
 the original Čech model up to a specified homotopy.
 
