@@ -51,9 +51,8 @@ theorem annularTent_nonneg (r q : ℝ)
 theorem annularTent_diagonal (r : ℝ) :
     annularTent r r = r * (1 - r) := by
   unfold annularTent
-  rw [min_eq_left]
-  · rfl
-  · ring
+  have h : r * (1 - r) = (1 - r) * r := by ring
+  rw [h, min_self]
 
 theorem annularTent_peak (r q : ℝ)
     (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
@@ -90,8 +89,7 @@ private theorem integral_annular_right (r : ℝ) :
   · convert hi using 1 <;> norm_num <;> ring
   · intro q _
     convert (((hasDerivAt_id q).sub
-      (((hasDerivAt_id q).pow 2).div_const 2)).const_mul r
-      using 1 <;> dsimp <;> ring
+      (((hasDerivAt_id q).pow 2).div_const 2)).const_mul r) using 1 <;> dsimp <;> ring
   · exact (by fun_prop : Continuous (fun q : ℝ => r * (1 - q))).intervalIntegrable _ _
 
 /-- Faltings's exact 1/2 average of the non-linear annular correction.
@@ -102,9 +100,11 @@ theorem integral_annularTent (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
   have hcont : Continuous (fun q : ℝ => annularTent r q) := by
     unfold annularTent
     fun_prop
-  have hsplit := intervalIntegral.integral_add_adjacent_intervals
-    (hcont.intervalIntegrable (0 : ℝ) r)
-    (hcont.intervalIntegrable r (1 : ℝ))
+  have hi0 : IntervalIntegrable (fun q : ℝ => annularTent r q) MeasureTheory.volume 0 r :=
+    hcont.intervalIntegrable _ _
+  have hi1 : IntervalIntegrable (fun q : ℝ => annularTent r q) MeasureTheory.volume r 1 :=
+    hcont.intervalIntegrable _ _
+  have hsplit := intervalIntegral.integral_add_adjacent_intervals hi0 hi1
   have hleft :
       (∫ q : ℝ in 0..r, annularTent r q) =
         ∫ q : ℝ in 0..r, (1 - r) * q := by
