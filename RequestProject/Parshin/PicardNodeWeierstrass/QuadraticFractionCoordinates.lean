@@ -63,10 +63,10 @@ theorem quadratic_fraction_denominator_coordinates
   rw [hdn, ht]
   calc
     f (v * star v) * z = f (v * star v) * (f u / f v) := by
-      rw [hz]
+      rw [← hz]
     _ = f (u * star v) := by
       rw [map_mul, map_mul]
-      field_simp
+      field_simp [hvF]
       ring
 
 end ArithCoh.Parshin.PicardNodeWeierstrass
