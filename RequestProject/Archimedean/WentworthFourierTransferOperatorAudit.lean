@@ -1,4 +1,5 @@
 import RequestProject.Archimedean.WentworthFourierTransferRemainder
+import RequestProject.Archimedean.WentworthFourierTransferNuclearCore
 
 /-!
 Wentworth Fourier transfer operator: focused recursive kernel audit.
@@ -28,3 +29,13 @@ Trace norm and geometric Dirichlet-to-Neumann are NOT in scope.
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.harmonicInverseCLM_opNorm_le
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRemainder_opNorm_le
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRemainder_norm_le
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeLinear_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeCLM_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeCLM_opNorm_le_one
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_zero
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_norm_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_operator_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_total_norm_le
