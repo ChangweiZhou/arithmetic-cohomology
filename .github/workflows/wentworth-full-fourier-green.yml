@@ -1,0 +1,30 @@
+name: Wentworth full Fourier Green form
+on:
+  push:
+    branches: [codex/wentworth-unbounded-fourier-green-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthGreenWoodbury*.lean'
+      - 'RequestProject/Archimedean/WentworthFourierGreen*.lean'
+      - '.github/workflows/wentworth-full-fourier-green.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel-check unbounded frequency form and Green Woodbury bridge
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthFourierGreenFormAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
