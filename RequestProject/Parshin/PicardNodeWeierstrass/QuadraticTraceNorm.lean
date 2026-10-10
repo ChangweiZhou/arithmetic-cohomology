@@ -55,7 +55,9 @@ theorem quadratic_coordinates_of_trace_norm
     rw [←htwok, ←map_mul]
     simp
   have hmul : (2:FractionRing A)*x = f (tr-w*b) := by
-    simp only [map_sub,map_mul,hb]
+    simp only [map_sub, map_mul]
+    have hfb : f b = y := hb
+    rw [hfb]
     linear_combination htr
   refine ⟨a, b, ?_, hb⟩
   calc
