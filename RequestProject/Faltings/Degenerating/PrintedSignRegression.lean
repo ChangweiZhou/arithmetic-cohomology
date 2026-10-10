@@ -32,6 +32,5 @@ theorem loopNodePrincipal_agrees_oneLoopDeltaModel
   unfold loopNodePrincipal
   rw [ArithCoh.Faltings.Degeneration.oneLoopDeltaModel_eq
     (g : ℝ) N.se N.se hg]
-  ring
 
 end ArithCoh.Faltings.Degenerating.Bridge
