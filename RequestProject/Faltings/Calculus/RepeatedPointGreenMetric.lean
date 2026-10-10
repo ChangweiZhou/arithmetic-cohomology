@@ -117,6 +117,12 @@ theorem pairOccurrencePotential_insert (M : P → P → ℝ)
   unfold pairOccurrencePotential
   rw [hQuad, hDiagonal, hCross, pairing_mass_mass]
   simp only [pairing_mass_left]
+  have hComm :
+      (∑ q : P, M p q * D q) = (∑ q : P, D q * M p q) := by
+    apply Finset.sum_congr rfl
+    intro q _
+    ring
+  rw [hComm]
   ring
 
 /-- A divisor with exactly one occurrence has no Green pair energy. -/
@@ -218,10 +224,21 @@ theorem repeatedPointGreenLogMetric_double
     (hSym : ∀ p q, G p q = G q p) (p : P) :
     repeatedPointGreenLogMetric G rho
       (insertPointWeight (pointMass p) p) = 3 * rho p := by
+  have hDiagSum :
+      (∑ q : P, pointMass p q *
+        diagonalRegularizedGreenLog G rho p q) = rho p := by
+    calc
+      _ = (∑ q : P, if q = p then rho p else 0) := by
+        apply Finset.sum_congr rfl
+        intro q _
+        by_cases h : q = p
+        · subst q
+          simp [pointMass, diagonalRegularizedGreenLog]
+        · simp [pointMass, h]
+      _ = rho p := by simp [Finset.sum_ite_eq', Finset.mem_univ]
   rw [repeatedPointGreenLogMetric_insert G rho hSym (pointMass p) p,
     repeatedPointGreenLogMetric_single]
-  simp [greenInsertionFibreLog, pointMass, diagonalRegularizedGreenLog,
-    Finset.sum_ite_eq', Finset.mem_univ]
+  simp only [greenInsertionFibreLog, hDiagSum]
   ring
 
 /-- Positive exponential of the EXPLICIT fibre/pair potential.
