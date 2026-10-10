@@ -94,3 +94,46 @@ geometric Quillen metric remain separate proof fronts.
 
 Status is contemporaneous and CI may progress: read exact linked runs,
 not this document, for completed results.
+
+
+## New reconciliation/CI update (same date)
+
+Updated `main` advanced further to
+`1c84b15ad6aabfdba6c8ee8194ca6511af5274e1`, adding five checked
+Wentworth finite Galerkin Neumann/transfer files. These were incorporated
+intact into the broad branch by two-parent merge
+`1b232a7c23e7446578057240a545c4105d6d7695`. No common pathname
+was changed or duplicated. This new finite matrix operator identity
+does not produce the genuine geometric infinite-dimensional boundary
+extension or geometric Quillen torsion.
+
+The *second* original span CI run
+[38072964211](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38072964211)
+finished **failure**, but reduced three elaboration errors to exactly one:
+`PositiveOneSpan.lean:89` required
+`LinearPMap.map_smul T _ _`, not generic `map_smul T _ _`
+(`LinearPMap` is not a `FunLike` instance expected by the latter).
+This focused nonmathematical repair is committed in both broad and
+isolated branches; its identical new source blob is
+`d826987e87ccc30f5de620f1ac761f33862da3ea`.
+
+The new clean, updated-main [PR #19](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/19)
+contains exactly the source `PositiveOneSpan.lean`,
+`PositiveOneGram.lean`, their four-endpoint standard-axiom audit,
+and branch-specific pinned-Lean workflow. It does not import any
+other draft module. The post-repair CI is
+[38074526263](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074526263).
+
+The zero-eigenspace clean [PR #18](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/18)
+remains independent, with focused CI
+[38073322906](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38073322906).
+Its source blob `1a77173716c1b35a0f2b8c9a7a5700c3c3388d1a` is byte-for-byte
+identical to the broad branch version. The isolated positive span and
+Gram blobs also match the broad branch exactly. No parallel proof
+divergence is being maintained.
+
+**Merge order:** only after separate successful Lean builds and
+standard-only `#print axioms` inspections, merge #18 and #19
+independently into main, then merge that *accepted* main history back into
+the broad branch. Do not merge the other still-uncompiled full degree-one
+Hilbert-basis/heat/zeta/Quillen draft files as an undifferentiated PR.
