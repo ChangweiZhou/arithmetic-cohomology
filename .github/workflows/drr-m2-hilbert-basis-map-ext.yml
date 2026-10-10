@@ -1,0 +1,31 @@
+name: DRR M2 bounded maps equal on a genuine Hilbert basis
+on:
+  push:
+    branches:
+      - codex/drr-m2-geometric-heat-via-resolvent-20261010
+    paths:
+      - 'RequestProject/Archimedean/HilbertBasisContinuousMapExt.lean'
+      - 'RequestProject/Archimedean/HilbertBasisContinuousMapExtAudit.lean'
+      - '.github/workflows/drr-m2-hilbert-basis-map-ext.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check bounded-operator equality from full Hilbert basis
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Archimedean.HilbertBasisContinuousMapExtAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
