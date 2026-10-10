@@ -1,0 +1,109 @@
+{
+  "created_at_utc": "2026-10-10T15:38:28.638946+00:00",
+  "base_commit": "6b862f9158b7c973ba2c72c735ca7897b090b310",
+  "base_tree": "c3ca98cc8e43334158cb47cf1f9da93f0e0c98f0",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "sources": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedEigenGraphCore.lean",
+      "sha256": "f8c4b50841e9b783dde89c7f2d7175beb15f7d249b53cf8fa77ff59f8eeb5dd0",
+      "direct_imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedResolventHilbertBasis",
+        "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel",
+        "Mathlib.Topology.Algebra.Module.LinearMap"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/LinearPMapNonzeroEigenspaces.lean",
+      "sha256": "aca7fa8eea33a28537288e44fd80b7c6225a0aa87c43c2cac8649e2d2d276dbc",
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.LinearPMap",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.Data.Complex.Basic"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicOneMetric.lean",
+      "sha256": "b3e4b9c8bb63bce30f309d7f24492e413311b52bbc93be978b494aa55b07ac58",
+      "direct_imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOne",
+        "Mathlib.Analysis.Normed.Group.Quotient"
+      ]
+    }
+  ],
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedEigenGraphCore",
+      "source_sha256": "f8c4b50841e9b783dde89c7f2d7175beb15f7d249b53cf8fa77ff59f8eeb5dd0",
+      "exit_code": 0,
+      "seconds": 19.173297917001037,
+      "log": "ComplexFibreIntegratedEigenGraphCore-actual-eigen-graph-core-rangefix03.log",
+      "finished_at_utc": "2026-10-10T15:31:37.450737+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "94337",
+      "tag": "actual-eigen-graph-core-rangefix03",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "4fe8c29785aa68162013d05af06af813300e2911e35e400474b0771cfb79b86a"
+    },
+    {
+      "module": "RequestProject.Archimedean.LinearPMapNonzeroEigenspaces",
+      "source_sha256": "aca7fa8eea33a28537288e44fd80b7c6225a0aa87c43c2cac8649e2d2d276dbc",
+      "exit_code": 0,
+      "seconds": 2.924441327999375,
+      "log": "LinearPMapNonzeroEigenspaces-nonzero-paired-graph-eigenspaces-castfix04.log",
+      "finished_at_utc": "2026-10-10T15:32:32.138240+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "46023",
+      "tag": "nonzero-paired-graph-eigenspaces-castfix04",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "e470b99ebfa51249469ce3972eb0c065b604f3d4559c216ab486f5aaa3777133"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOneMetric",
+      "source_sha256": "b3e4b9c8bb63bce30f309d7f24492e413311b52bbc93be978b494aa55b07ac58",
+      "exit_code": 0,
+      "seconds": 21.030649578999146,
+      "log": "ComplexFibreIntegratedHarmonicOneMetric-actual-harmonic-one-quotient-isometry-quotientfix03.log",
+      "finished_at_utc": "2026-10-10T14:51:40.664278+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "62971",
+      "tag": "actual-harmonic-one-quotient-isometry-quotientfix03",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "752a39d90c914991241644127e619b4997d2ff5566849e2845e9153ef0c8de0f"
+    }
+  ],
+  "limits": {
+    "threads": 1,
+    "memory_mb": 6500,
+    "timeout_seconds": 180,
+    "default_heartbeats": 200000,
+    "typeclass_heartbeats": 20000
+  },
+  "scope": {
+    "conclusions": [
+      "The actual weak L2 cokernel-to-harmonic representative map preserves the quotient norm.",
+      "The accepted original resolvent eigenbasis is a graph-norm core; its nonfixed derivatives densely span the actual closed Dolbeault range.",
+      "For arbitrary partial linear maps, nonzero eigenspaces of the two compositions are canonically linearly equivalent, with both domain conditions retained."
+    ],
+    "boundary": "The generic equivalence does not supply degree-one spectral completeness or a heat/zeta identification. This checkpoint contains no Quillen normalization, anomaly, GAGA, or Mumford norm comparison."
+  },
+  "dependency_verification": {
+    "base_commit": "6b862f9158b7c973ba2c72c735ca7897b090b310",
+    "exact_public_dependency_source_bytes_matched": {
+      "RequestProject.Archimedean.ComplexFibreIntegratedResolventHilbertBasis": "c7b3c5a542294fd758a3a42d9b54af5bc0189e58eb7095e93d8635cf61727ad5",
+      "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel": "b84b720a0054d7080213217f47e741712c04c761631af6eabe6128c352b55476",
+      "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOne": "c769ba125dd642bae364021fe66f72c6e2faff623f13d218ce93ad2ef658853e"
+    }
+  },
+  "verification_boundary": "Focused source checks passed with empty logs. No separate endpoint axiom traversal or broad repository rebuild is claimed. Receipts retain exact source hashes, timings and bounds; machine-local log paths are replaced by filenames."
+}
