@@ -117,7 +117,7 @@ theorem complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
       _ = ((c : ℂ) * lam) • x0 := by
         calc
           _ = (alpha⁻¹ * (alpha⁻¹ * lam)) • x0 := by
-            rw [((U).symm).map_smul, smul_smul, smul_smul]
+            rw [((U).symm).map_smul, smul_smul, smul_smul, mul_assoc]
           _ = (((c : ℂ) * lam)) • x0 := by
             calc
               (alpha⁻¹ * (alpha⁻¹ * lam)) • x0 =
