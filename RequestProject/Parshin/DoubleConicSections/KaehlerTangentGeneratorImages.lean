@@ -22,6 +22,7 @@ theorem tangentChartHom_u (a : R) :
 
 theorem tangentChartHom_z (a : R) :
     tangentChartHom a (chartZ a) = dualZ a := by
-  simp [tangentChartHom, chartZ, tangentBaseMap, liftCoordinates]
+  simp [tangentChartHom, chartZ, tangentBaseMap, liftCoordinates,
+    AdjoinRoot.lift_of, IsScalarTower.algebraMap_apply]
 
 end ArithCoh.Parshin.DoubleConicSections
