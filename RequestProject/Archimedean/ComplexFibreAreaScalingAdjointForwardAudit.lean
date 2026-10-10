@@ -13,3 +13,5 @@ The reverse adjoint comparison and full T*T eigenvalue law remain open.
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaleAlpha_star
 #print axioms ArithCoh.Archimedean.complexFibreAreaScale_closedDbar_on_invUnitary
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarAdjoint_areaScale_forward
+
+/-! Rerun after original domain-transport fixes and local Hilbert-unitary projection repairs. -/
