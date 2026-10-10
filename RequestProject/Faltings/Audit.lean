@@ -19,6 +19,8 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Degeneration.poisson_unique_of_mean_zero
 #print axioms ArithCoh.Faltings.Degeneration.graphGreen_diagonal_nonpos
 #print axioms ArithCoh.Faltings.Degeneration.graphGreen_symmetric
+#print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_eq_neg_difference
+#print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_nonpos
 #print axioms ArithCoh.Faltings.rrQuadratic_add
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
