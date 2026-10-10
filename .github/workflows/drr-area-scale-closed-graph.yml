@@ -1,0 +1,36 @@
+name: DRR M2 actual closed Dolbeault graph scaling
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingGraphTransportAudit.lean'
+      - '.github/workflows/drr-area-scale-closed-graph.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-closed-graph-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original area-scaled Dolbeault closed-graph comparison
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingGraphTransportAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
