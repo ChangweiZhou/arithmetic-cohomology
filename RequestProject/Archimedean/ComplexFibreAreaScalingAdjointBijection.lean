@@ -60,7 +60,7 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_reverse
     (y : F) (hy1 : y ∈ (T1).adjoint.domain) :
     ∃ hy0 : y ∈ (T0).adjoint.domain,
       (T0).adjoint ⟨y, hy0⟩ =
-        alpha⁻¹ • U.symm ((T1).adjoint ⟨y, hy1⟩) := by
+        alpha⁻¹ • (U).symm ((T1).adjoint ⟨y, hy1⟩) := by
   let w : E1 := (T1).adjoint ⟨y, hy1⟩
   have hstar : (star (alpha⁻¹) : ℂ) = alpha⁻¹ := by
     simp [Complex.star_def]
@@ -68,7 +68,7 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_reverse
     complexFibreAreaScaleAlpha_ne_zero c hc
   have hinner :
       ∀ z : (T0).domain,
-        ⟪alpha⁻¹ • U.symm w, (z : E0)⟫_ℂ = ⟪y, T0 z⟫_ℂ := by
+        ⟪alpha⁻¹ • (U).symm w, (z : E0)⟫_ℂ = ⟪y, T0 z⟫_ℂ := by
     intro z
     have hzscaled : U (z : E0) ∈ (T1).domain :=
       (complexFibreIntegratedDbarOperator_domain_areaScale_iff
@@ -83,11 +83,11 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_reverse
         (complexFibreIntegratedDbarOperator_denseDomain C σ hSmooth L P A1 H)
         ⟨y, hy1⟩ z1
     calc
-      ⟪alpha⁻¹ • U.symm w, (z : E0)⟫_ℂ =
-          ⟪U.symm (alpha⁻¹ • w), (z : E0)⟫_ℂ := by
-            rw [(U.symm).map_smul]
+      ⟪alpha⁻¹ • (U).symm w, (z : E0)⟫_ℂ =
+          ⟪(U).symm (alpha⁻¹ • w), (z : E0)⟫_ℂ := by
+            rw [((U).symm).map_smul]
       _ = ⟪alpha⁻¹ • w, U (z : E0)⟫_ℂ :=
-        (U.symm).inner_map_eq_flip (alpha⁻¹ • w) (z : E0)
+        ((U).symm).inner_map_eq_flip (alpha⁻¹ • w) (z : E0)
       _ = (star (alpha⁻¹) : ℂ) * ⟪w, U (z : E0)⟫_ℂ :=
         inner_smul_left _ _ _
       _ = alpha⁻¹ * ⟪y, T1 z1⟫_ℂ := by
@@ -99,7 +99,7 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_reverse
         rw [← mul_assoc, inv_mul_cancel₀ hnonzero, one_mul]
   have hy0 : y ∈ (T0).adjoint.domain :=
     LinearPMap.mem_adjoint_domain_of_exists (T := T0) y
-      ⟨alpha⁻¹ • U.symm w, hinner⟩
+      ⟨alpha⁻¹ • (U).symm w, hinner⟩
   refine ⟨hy0, ?_⟩
   exact LinearPMap.adjoint_apply_eq
     (complexFibreIntegratedDbarOperator_denseDomain C σ hSmooth L P A H)
