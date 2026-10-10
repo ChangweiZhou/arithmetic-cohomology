@@ -1,0 +1,49 @@
+name: DRR GAGA Mumford absolute bridge
+
+on:
+  push:
+    branches:
+      - claude/drr-gap-attack-20261010
+    paths:
+      - 'RequestProject/Archimedean/GagaFiniteRankBridge.lean'
+      - 'RequestProject/DRR/MumfordAbsoluteBridge.lean'
+      - 'RequestProject/DRR/GagaMumfordBridgeAudit.lean'
+      - '.github/workflows/drr-gaga-mumford-bridge.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drr-gaga-mumford-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the actual GAGA and Mumford bridges and print kernel axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.DRR.GagaMumfordBridgeAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Reject proof escapes in new bridge modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
+               RequestProject/Archimedean/GagaFiniteRankBridge.lean \
+               RequestProject/DRR/MumfordAbsoluteBridge.lean; then
+            echo "Found proof escape in bridge source"
+            exit 1
+          fi
