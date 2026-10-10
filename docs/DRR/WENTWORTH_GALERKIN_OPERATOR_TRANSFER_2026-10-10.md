@@ -77,7 +77,7 @@ build on the moving merged tree.
 - operator equality, not merely equality of diagonal scalars;
 - final exact Wentworth sign and ordering of \(V,T^{-1},(U^-)^{-1},E^{-1}\).
 
-`RequestProject/Archimedean/WentworthGalerkinOperatorAudit.lean` prints eight recursive axiom receipts. The branch-scoped workflow builds the audit under pinned Lean 4.28.0/Mathlib. Verification is **not** claimed until the focused build passes; the full external comparator remains separate.
+`RequestProject/Archimedean/WentworthGalerkinOperatorAudit.lean` prints eight recursive axiom receipts. The branch-scoped workflow builds the audit under pinned Lean 4.28.0/Mathlib. **Kernel-checked.** [GitHub Actions focused build 38073555916](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38073555916) passed on executable Lean source checkpoint `0a1fe6c0d36e5e9b1a3172fb37e154d16d2fcf34`. The workflow compiled 3,112 Lake jobs, including both new theorem modules and the axiom audit. All 8 audited endpoints depend only on `propext`, `Classical.choice`, and `Quot.sound`; no extra axioms or `sorryAx` appear in the reported closures. Initial failed runs exposed only parser/elaboration or over-specified proof-normalization steps, corrected without changing statements. No fresh full-repository build or external comparator is claimed. The new Faltings modules are disjoint and retained by merging into the updated main.
 
 ## Genuine remaining work
 
