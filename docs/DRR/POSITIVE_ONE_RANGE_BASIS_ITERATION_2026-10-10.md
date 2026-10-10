@@ -88,6 +88,46 @@ to check, *not* reasons to weaken the theorem or add an axiom.
 Audit source tokens and `#print axioms` for the new endpoints.
 No whole-project build or successful compiler run is claimed.
 
+## B2. Exact positive heat and Dirichlet series reindexing
+
+The further draft producer
+`ComplexFibreIntegratedPositiveOneSpectralSums.lean`
+defines the exact equivalence
+
+```text
+{ i : I // mu_i != 1 }  ≃  PositiveIndex(lambda)
+```
+
+by `lambda_i = 0 iff mu_i=1`. Therefore the proposed actual positive
+degree-one range Hilbert basis and the accepted degree-zero spectral
+zeta have precisely matching multiplicity indices, yielding
+
+```text
+sum_(mu_i != 1) exp(-t lambda_i)
+  = sum_(lambda_i != 0) exp(-t lambda_i)
+
+sum_(mu_i != 1) lambda_i^(-s)
+  = sum_(lambda_i != 0) lambda_i^(-s).
+```
+
+These are exact reindexing identities, not conditional continuation
+theorems. The right-hand positive trace and Dirichlet series already
+have summability/continuation from the accepted degree-zero stream.
+The remaining analytic theorem must still identify the original
+degree-one unbounded heat semigroup and its positive spectral trace
+with the series on the left. A matching index set alone is not a
+heat-operator construction.
+
+The suggested focused entry point is now
+
+```sh
+python3 scripts/check_drr_positive_one.py
+```
+
+It invokes the `ComplexFibreIntegratedPositiveOneAudit` Lake target and
+records source/config hashes and diagnostic evidence, while retaining a
+separate manual review of the printed logical dependencies.
+
 ## C. Fundamental independence of harmonic H1
 
 This positive-spectrum result does **not** prove finite-dimensional
