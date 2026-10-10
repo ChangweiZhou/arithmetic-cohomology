@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthGalerkinNeumann
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.harmonicMode_wronskian
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonic_neumann_transfer
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonic_neumann_green_pairing
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicInteriorNeumann_green_positive
