@@ -1,5 +1,6 @@
 import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCoordinates
 import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticIntegralTraceNorm
+import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCharacteristic
 
 /-! Recursive kernel and axiom audit for the unconditional two-coordinate
 fraction representation of quadratic algebras. -/
@@ -12,7 +13,8 @@ run_cmd do
     throwError "QUADRATIC_FRACTION_COORDINATES_REQUIRES_PRIVATE_IMPORT_MODE"
   let modules : Array Name := #[
     `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCoordinates,
-    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticIntegralTraceNorm
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticIntegralTraceNorm,
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCharacteristic
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut selected : Array Name := #[]
