@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "exact symbolic identities, local thickness/gcd ledger, explicit Hensel witnesses",
+  "NOT_PROVED": [
+    "global stable-model identification",
+    "Hodge degree comparison",
+    "uniform analytic thick defect",
+    "global reduced-node Parshin inequality"
+  ],
+  "quartic_discriminant": "256*t**3 - 27",
+  "simple_root_mod5": 3,
+  "derivative_mod5": 2,
+  "hen_sel_examples": [
+    {
+      "n": 6,
+      "t": "23473",
+      "mod3": 1,
+      "v5_delta": 6,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 1
+    },
+    {
+      "n": 12,
+      "t": "612867223",
+      "mod3": 1,
+      "v5_delta": 12,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 2
+    },
+    {
+      "n": 18,
+      "t": "8142458570348",
+      "mod3": 2,
+      "v5_delta": 18,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 3
+    },
+    {
+      "n": 24,
+      "t": "116543329226148473",
+      "mod3": 2,
+      "v5_delta": 24,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 4
+    },
+    {
+      "n": 30,
+      "t": "1829323486841189039098",
+      "mod3": 1,
+      "v5_delta": 30,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 5
+    },
+    {
+      "n": 36,
+      "t": "56643936989025629030835973",
+      "mod3": 1,
+      "v5_delta": 36,
+      "min_e5": 1,
+      "R5_upper_over_log5": "1",
+      "D5_over_log5": 6
+    }
+  ],
+  "aux_examples": [
+    {
+      "n": 6,
+      "t": "23473",
+      "v5_delta": 6,
+      "n_plus_1_root": "7848",
+      "local_D_thick_over_log5": "1",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "0"
+    },
+    {
+      "n": 12,
+      "t": "612867223",
+      "v5_delta": 12,
+      "n_plus_1_root": "124585973",
+      "local_D_thick_over_log5": "2",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "3"
+    },
+    {
+      "n": 18,
+      "t": "8142458570348",
+      "v5_delta": 18,
+      "n_plus_1_root": "513064039098",
+      "local_D_thick_over_log5": "3",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "6"
+    },
+    {
+      "n": 24,
+      "t": "116543329226148473",
+      "v5_delta": 24,
+      "n_plus_1_root": "56938684450757848",
+      "local_D_thick_over_log5": "4",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "9"
+    },
+    {
+      "n": 30,
+      "t": "1829323486841189039098",
+      "v5_delta": 30,
+      "n_plus_1_root": "898000912225710523473",
+      "local_D_thick_over_log5": "5",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "12"
+    },
+    {
+      "n": 36,
+      "t": "42092021760658777224195348",
+      "v5_delta": 36,
+      "n_plus_1_root": "12988191303925073610914098",
+      "local_D_thick_over_log5": "6",
+      "local_R_reduced_upper_over_log5": "1",
+      "three_times_gap_over_log5": "15"
+    }
+  ],
+  "squarefree_progression_cubic": "6912*m**3 + 6912*m**2 + 2304*m + 229",
+  "fixed_square_divisor_test": "229",
+  "bound": "D-R >= sum_{p>=5,p|Delta} (k_p-gcd(6,k_p))/6 * log(p)",
+  "tower_consequence": "3(D-R) >= (n/2-3) log(5) >= 0.5 log(t_n)-3.5 log(5)"
+}

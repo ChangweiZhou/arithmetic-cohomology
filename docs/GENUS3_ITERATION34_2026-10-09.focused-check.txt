@@ -1,0 +1,69 @@
+⚠ [3105/3107] Built RequestProject.Parshin.IterationThirtyFour.ResidueJacobian (12s)
+warning: RequestProject/Parshin/IterationThirtyFour/ResidueJacobian.lean:41:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/IterationThirtyFour/ResidueJacobian.lean:79:14: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/IterationThirtyFour/ResidueJacobian.lean:79:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3106/3127] Built RequestProject.Parshin.IterationThirtyFour.GramTransport (4.3s)
+⚠ [3109/3127] Replayed RequestProject.Parshin.Envelope.GraphEnergy
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:31:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.Envelope.divergence_sub`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:38:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:49:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.Envelope.energy_current`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3110/3127] Replayed RequestProject.Parshin.IterationTwentyFive.CurrentJump
+warning: RequestProject/Parshin/IterationTwentyFive/CurrentJump.lean:116:19: 'change laplacian src dst (fun e => a e + b e) us v = _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3136/3140] Replayed RequestProject.Parshin.IterationTwentyFive.EdgeIntegral
+warning: RequestProject/Parshin/IterationTwentyFive/EdgeIntegral.lean:26:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3137/3140] Replayed RequestProject.Parshin.IterationTwentyFive.Banana
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:48:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:77:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:101:42: This simp argument is unused:
+  sq_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  simp [div_eq_zero_iff, hp, mul_eq_zero, sq̵_̵e̵q̵_̵z̵e̵r̵o̵_̵i̵f̵f̵,̵ ̵s̵ub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:110:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:110:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3138/3140] Built RequestProject.Parshin.IterationThirtyFour.ProfileTransport (16s)
+✔ [3139/3140] Built RequestProject.Parshin.IterationThirtyFour (3.5s)
+ℹ [3140/3140] Built RequestProject.Parshin.IterationThirtyFour.Audit (61s)
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_MODULE RequestProject.Parshin.IterationThirtyFour.Reciprocal 33
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_MODULE RequestProject.Parshin.IterationThirtyFour.LocalCharts 26
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_MODULE RequestProject.Parshin.IterationThirtyFour.ResidueJacobian 48
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_MODULE RequestProject.Parshin.IterationThirtyFour.GramTransport 10
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_MODULE RequestProject.Parshin.IterationThirtyFour.ProfileTransport 8
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_TOTAL_MODULES 5
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_TOTAL_DECLARATIONS 125
+info: RequestProject/Parshin/IterationThirtyFour/Audit.lean:8:0: GENUS3_ITERATION34_KERNEL_PASSED
+Build completed successfully (3140 jobs).

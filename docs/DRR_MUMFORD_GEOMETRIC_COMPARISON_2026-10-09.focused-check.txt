@@ -1,0 +1,388 @@
+⚠ [8029/8329] Replayed RequestProject.RelativeCanonical.DeterminantLocalFrame
+warning: RequestProject/RelativeCanonical/DeterminantLocalFrame.lean:21:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8040/8329] Replayed RequestProject.Mumford.ProductAffineCharts
+warning: RequestProject/Mumford/ProductAffineCharts.lean:126:11: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.ProductAffineCharts.productCover_f_fst`:
+  [∀ (i : UX.I₀), IsAffine (UX.X i)]
+  [∀ (j : UY.I₀), IsAffine (UY.X j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : UX.I₀), IsAffine (UX.X i)] [∀ (j : UY.I₀), IsAffine (UY.X j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/ProductAffineCharts.lean:132:11: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.ProductAffineCharts.productCover_f_snd`:
+  [∀ (i : UX.I₀), IsAffine (UX.X i)]
+  [∀ (j : UY.I₀), IsAffine (UY.X j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : UX.I₀), IsAffine (UX.X i)] [∀ (j : UY.I₀), IsAffine (UY.X j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8044/8329] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8075/8329] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8090/8329] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+warning: RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:
+  CommRingCat.id_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv,̵ ̵C̵o̵m̵m̵R̵i̵n̵g̵C̵a̵t̵.̵i̵d̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8102/8329] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+warning: RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8168/8329] Replayed RequestProject.SerreLambda.RegularSequenceComplex
+warning: RequestProject/SerreLambda/RegularSequenceComplex.lean:70:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.equationTerm_subsingleton`:
+  [CommRing B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/RegularSequenceComplex.lean:119:43: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [ih, map_add, map_smul,̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8177/8329] Replayed RequestProject.SerreLambda.RegularSequenceAllCodimensions
+warning: RequestProject/SerreLambda/RegularSequenceAllCodimensions.lean:104:4: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/SerreLambda/RegularSequenceAllCodimensions.lean:109:4: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8180/8329] Replayed RequestProject.SerreLambda.ExtEquationChangeContraction
+warning: RequestProject/SerreLambda/ExtEquationChangeContraction.lean:63:16: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8183/8329] Replayed RequestProject.SerreLambda.ExtEquationChangeOrientation
+warning: RequestProject/SerreLambda/ExtEquationChangeOrientation.lean:41:22: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [pow_succ, mul_s̵m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵m̵u̵l̵_̵assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8186/8329] Replayed RequestProject.SerreLambda.ExtEquationChangeMatrix
+warning: RequestProject/SerreLambda/ExtEquationChangeMatrix.lean:32:4: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateMap, Matrix.toLin'_apply, Pi.basisFun_apply, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵ ̵Matrix.col]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8189/8329] Replayed RequestProject.SerreLambda.ExtEquationLocalization
+warning: RequestProject/SerreLambda/ExtEquationLocalization.lean:139:23: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8197/8329] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8199/8329] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8201/8329] Replayed RequestProject.PNSerreDuality.SystemComplex
+warning: RequestProject/PNSerreDuality/SystemComplex.lean:40:0: automatically included section variable(s) unused in theorem `ArithCoh.PNSerre.concentratedCochains_subsingleton`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8261/8329] Replayed RequestProject.SerreLambda.SerreTargetFrames
+warning: RequestProject/SerreLambda/SerreTargetFrames.lean:32:4: unused variable `W`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/SerreLambda/SerreTargetFrames.lean:33:6: unused variable `W`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/SerreLambda/SerreTargetFrames.lean:33:8: unused variable `W'`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8269/8329] Replayed RequestProject.SerreLambda.ExtSourceConormalUnit
+warning: RequestProject/SerreLambda/ExtSourceConormalUnit.lean:30:48: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app,
+  ̲  ̲ ̲ ̲S̵c̵h̵e̵m̵e̵.̵M̵o̵d̵u̵l̵e̵s̵.̵H̵o̵m̵.̵i̵d̵_̵a̵p̵p̵,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵i̵d̵_̵c̵o̵m̵p̵]̵S̲c̲h̲e̲m̲e̲.̲M̲o̲d̲u̲l̲e̲s̲.̲H̲o̲m̲.̲i̲d̲_̲a̲p̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8273/8329] Replayed RequestProject.SerreLambda.ExtAffineChartComparison
+warning: RequestProject/SerreLambda/ExtAffineChartComparison.lean:32:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.atlasChartEquationIdeal`:
+  [IsClosedImmersion i]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsClosedImmersion i] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8274/8329] Replayed RequestProject.SerreLambda.ExtAtlasRestrictionEquations
+warning: RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean:65:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.atlasRestrictedEquations_regular`:
+  [IsClosedImmersion i]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsClosedImmersion i] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8275/8329] Replayed RequestProject.SerreLambda.ExtAtlasEquationFamily
+warning: RequestProject/SerreLambda/ExtAtlasEquationFamily.lean:44:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.atlasEquationFamily_regular`:
+  [IsClosedImmersion i]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsClosedImmersion i] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/ExtAtlasEquationFamily.lean:48:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.atlasEquationFamily_ideal`:
+  [IsClosedImmersion i]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsClosedImmersion i] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8284/8329] Replayed RequestProject.SerreLambda.ExtAtlasSourceRestrictionCore
+warning: RequestProject/SerreLambda/ExtAtlasSourceRestrictionCore.lean:85:26: unused variable `A`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/SerreLambda/ExtAtlasSourceRestrictionCore.lean:91:35: unused variable `A`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8291/8329] Replayed RequestProject.SerreLambda.ExtConormalFrameGeneratorCore
+warning: RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.lean:368:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.conormalSheafFreeIso_hom`:
+  [SheafOfModules.IsQuasicoherent (immersionIdealSheaf i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SheafOfModules.IsQuasicoherent (immersionIdealSheaf i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8308/8329] Replayed RequestProject.PNSerreDuality.SheafCechComplex
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:21:7: unused variable `I`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:22:9: unused variable `h₁`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/PNSerreDuality/SheafCechComplex.lean:22:12: unused variable `h₂`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8309/8329] Replayed RequestProject.PNSerreDuality.CechCohomology
+warning: RequestProject/PNSerreDuality/CechCohomology.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.PNSerre.baseCechCycles_closed`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8317/8329] Replayed RequestProject.SerreLambda.FullCechCohomology
+warning: RequestProject/SerreLambda/FullCechCohomology.lean:42:47: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [HomologicalComplex.sc', sheafCechComplex, systemCechComplex, fullCechShortComplex,
+  ̲  ̲ ̲ ̲C̵o̵c̵h̵a̵i̵n̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵a̵s̵s̵o̵c̵]̵C̲o̲c̲h̲a̲i̲n̲C̲o̲m̲p̲l̲e̲x̲.̲o̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/FullCechCohomology.lean:106:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.fullCechSectionCocycle_bijective`:
+  [EnoughInjectives (Sh X)]
+  [HasExt (Sh X)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [EnoughInjectives (Sh X)] [HasExt (Sh X)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8320/8329] Replayed RequestProject.Mumford.CurveTensorFunctor
+warning: RequestProject/Mumford/CurveTensorFunctor.lean:181:12: This simp argument is unused:
+  tensorMapOne
+
+Hint: Omit it from the simp argument list.
+  simp [t̵e̵n̵s̵o̵r̵M̵a̵p̵O̵n̵e̵,̵ ̵TensorProduct.map_id, LinearMap.prodMap_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [8329/8329] Built RequestProject.Mumford.GeometricComparisonAudit (240s)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:17:0: ArithCoh.Mumford.PlaneAdjunctionBaseChange.adjunction_baseChange : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R)
+  (hF : F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R))
+  (h : ArithCoh.Mumford.PlaneUnimodularResidue.BezoutGradient R F),
+  ↑(ArithCoh.Mumford.PlaneChartAdjunction.adjunctionEquiv R F hF) ∘ₗ
+      ↑(ArithCoh.Mumford.PlaneAdjunctionBaseChange.adjunctionInputBaseChange R F hF) =
+    ↑(ArithCoh.Mumford.PlaneSmoothResidue.chartDifferentials R F) ∘ₗ
+      (TensorProduct.AlgebraTensorModule.lTensor (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+          (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F))
+        ↑(ArithCoh.Mumford.PlaneUnimodularResidue.adjunctionEquiv R F hF h)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:18:0: ArithCoh.Mumford.ProductAffineCharts.chartTensorIso : (R : Type u_1) →
+  [inst : CommRing R] →
+    {X Y : AlgebraicGeometry.Scheme} →
+      (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) →
+        (g : Y ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) →
+          (UX : X.OpenCover) →
+            (UY : Y.OpenCover) →
+              [∀ (i : UX.I₀), AlgebraicGeometry.IsAffine (UX.X i)] →
+                [∀ (j : UY.I₀), AlgebraicGeometry.IsAffine (UY.X j)] →
+                  (i : UX.I₀) →
+                    (j : UY.I₀) →
+                      ArithCoh.Mumford.ProductAffineCharts.chart R f g UX UY i j ≅
+                        AlgebraicGeometry.Spec
+                          { carrier := ArithCoh.Mumford.ProductAffineCharts.TensorRing R f g UX UY i j,
+                            commRing := Algebra.TensorProduct.instCommRing }
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:19:0: @ArithCoh.Mumford.ExternalTensorSections.externalSection_res : ∀ {P X Y : AlgebraicGeometry.Scheme} (a : P ⟶ X)
+  (b : P ⟶ Y) (F : X.Modules) (G : Y.Modules) (U : X.Opens) (V : Y.Opens) {W W' : P.Opens}
+  (hU : W ≤ (TopologicalSpace.Opens.map a.base).obj U) (hV : W ≤ (TopologicalSpace.Opens.map b.base).obj V) (h : W' ≤ W)
+  (x : ↑(F.presheaf.obj (Opposite.op U))) (y : ↑(G.presheaf.obj (Opposite.op V))),
+  (CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.Mumford.ExternalTensorSections.externalSheaf a b F G).presheaf.map (CategoryTheory.homOfLE h).op))
+      (ArithCoh.Mumford.ExternalTensorSections.externalSection a b F G U V W hU hV x y) =
+    ArithCoh.Mumford.ExternalTensorSections.externalSection a b F G U V W' ⋯ ⋯ x y
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:20:0: @ArithCoh.Mumford.ExternalTensorSections.externalSection_source_res : ∀ {P X Y : AlgebraicGeometry.Scheme} (a : P ⟶ X)
+  (b : P ⟶ Y) (F : X.Modules) (G : Y.Modules) {U U' : X.Opens} {V V' : Y.Opens} (hU : U' ≤ U) (hV : V' ≤ V)
+  (W : P.Opens) (hW1 : W ≤ (TopologicalSpace.Opens.map a.base).obj U')
+  (hW2 : W ≤ (TopologicalSpace.Opens.map b.base).obj V') (x : ↑(F.presheaf.obj (Opposite.op U)))
+  (y : ↑(G.presheaf.obj (Opposite.op V))),
+  ArithCoh.Mumford.ExternalTensorSections.externalSection a b F G U' V' W hW1 hW2
+      ((CategoryTheory.ConcreteCategory.hom (F.presheaf.map (CategoryTheory.homOfLE hU).op)) x)
+      ((CategoryTheory.ConcreteCategory.hom (G.presheaf.map (CategoryTheory.homOfLE hV).op)) y) =
+    ArithCoh.Mumford.ExternalTensorSections.externalSection a b F G U V W ⋯ ⋯ x y
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:21:0: @ArithCoh.Mumford.CurveTensorInvariantHomotopy.plusTensorHomotopyEquiv : {R : Type u_1} →
+  [inst : CommRing R] →
+    [Invertible 2] →
+      {P0 P1 Q0 Q1 : Type u_1} →
+        [inst_2 : AddCommGroup P0] →
+          [inst_3 : _root_.Module R P0] →
+            [inst_4 : AddCommGroup P1] →
+              [inst_5 : _root_.Module R P1] →
+                [inst_6 : AddCommGroup Q0] →
+                  [inst_7 : _root_.Module R Q0] →
+                    [inst_8 : AddCommGroup Q1] →
+                      [inst_9 : _root_.Module R Q1] →
+                        {dP : P0 →ₗ[R] P1} →
+                          {dQ : Q0 →ₗ[R] Q1} →
+                            ArithCoh.TwoTermHomotopyEquiv dP dQ →
+                              HomotopyEquiv (ArithCoh.Mumford.CurveTensorInvariantHomotopy.plusTensorCochain dP)
+                                (ArithCoh.Mumford.CurveTensorInvariantHomotopy.plusTensorCochain dQ)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:22:0: @ArithCoh.Mumford.CurveTensorInvariantHomotopy.minusTensorHomotopyEquiv : {R : Type u_1} →
+  [inst : CommRing R] →
+    [Invertible 2] →
+      {P0 P1 Q0 Q1 : Type u_1} →
+        [inst_2 : AddCommGroup P0] →
+          [inst_3 : _root_.Module R P0] →
+            [inst_4 : AddCommGroup P1] →
+              [inst_5 : _root_.Module R P1] →
+                [inst_6 : AddCommGroup Q0] →
+                  [inst_7 : _root_.Module R Q0] →
+                    [inst_8 : AddCommGroup Q1] →
+                      [inst_9 : _root_.Module R Q1] →
+                        {dP : P0 →ₗ[R] P1} →
+                          {dQ : Q0 →ₗ[R] Q1} →
+                            ArithCoh.TwoTermHomotopyEquiv dP dQ →
+                              HomotopyEquiv (ArithCoh.Mumford.CurveTensorInvariantHomotopy.minusTensorCochain dP)
+                                (ArithCoh.Mumford.CurveTensorInvariantHomotopy.minusTensorCochain dQ)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:23:0: ArithCoh.Mumford.PlaneDiagonalCartier.planeDiagonalEquation_regular : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R),
+  ArithCoh.Mumford.PlaneDiagonalCartier.planeDiagonalEquation R F ∈
+    nonZeroDivisors (ArithCoh.Mumford.PlaneDiagonalCartier.PlaneNeighborhood R F)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:24:0: ArithCoh.Mumford.PlaneDiagonalCoordinates.productCoordinates : (R : Type u_1) →
+  [inst : CommRing R] →
+    (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+      ArithCoh.Mumford.PlaneDiagonalCoordinates.ProductRing R F ≃ₐ[ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F]
+        ArithCoh.Mumford.PlaneDiagonalCoordinates.DifferenceRing R F
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:25:0: ArithCoh.Mumford.PlaneDiagonalLocalModel.restriction_dividedDifference : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R),
+  (ArithCoh.Mumford.PlaneDiagonalLocalModel.restriction R F)
+      (ArithCoh.Mumford.PlaneDiagonalCartier.quotientDividedDifference
+        (ArithCoh.Mumford.PlaneSmoothResidue.PlaneRing R F)
+        (ArithCoh.Mumford.PlaneDiagonalCartier.translatedEquation R F)) =
+    ArithCoh.Mumford.PlaneSmoothResidue.partialCoordinate R F 1
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:26:0: @ArithCoh.Mumford.CechTensorTotal.tensorTotalMap_summand : ∀ {R : Type u_1} [inst : CommRing R]
+  {C D E F : CochainComplex (ModuleCat R) ℕ} (f : C ⟶ E) (g : D ⟶ F) (p q n : ℕ) (h : p + q = n),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Mumford.CechTensorTotal.summand C D p q n h)
+      ((ArithCoh.Mumford.CechTensorTotal.tensorTotalMap f g).f n) =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.MonoidalCategoryStruct.tensorHom (f.f p) (g.f q))
+      (ArithCoh.Mumford.CechTensorTotal.summand E F p q n h)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:28:0: ArithCoh.Mumford.PlaneDiagonalDerivativeChart.localizedDiagonal_kernel : ∀ (R : Type u_1) [inst : CommRing R]
+  (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R),
+  RingHom.ker (ArithCoh.Mumford.PlaneDiagonalDerivativeChart.localizedDiagonal R F) =
+    Ideal.span {ArithCoh.Mumford.PlaneDiagonalDerivativeChart.localEquation R F}
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:29:0: @ArithCoh.Mumford.ExternalTensorBalanced.externalTensorMap_source_res : ∀ {R : Type} [inst : CommRing R]
+  {P X Y : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst })
+  (g : Y ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) (a : P ⟶ X) (b : P ⟶ Y)
+  (hp : CategoryTheory.CategoryStruct.comp a f = CategoryTheory.CategoryStruct.comp b g) (F : X.Modules) (G : Y.Modules)
+  {U U' : X.Opens} {V V' : Y.Opens} (hU : U' ≤ U) (hV : V' ≤ V) (W : P.Opens)
+  (hW1 : W ≤ (TopologicalSpace.Opens.map a.base).obj U') (hW2 : W ≤ (TopologicalSpace.Opens.map b.base).obj V'),
+  ArithCoh.Mumford.ExternalTensorBalanced.externalTensorMap f g a b hp F G U' V' W hW1 hW2 ∘ₗ
+      TensorProduct.map (ArithCoh.Mumford.ExternalTensorBalanced.sectionRestriction f F hU)
+        (ArithCoh.Mumford.ExternalTensorBalanced.sectionRestriction g G hV) =
+    ArithCoh.Mumford.ExternalTensorBalanced.externalTensorMap f g a b hp F G U V W ⋯ ⋯
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:30:0: @ArithCoh.Mumford.FlatTensorRows.atlasTensorRowMap_quasiIso : ∀ {R : Type u_1} [inst : CommRing R]
+  {X : AlgebraicGeometry.Scheme} (g : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst })
+  [AlgebraicGeometry.Flat g] [X.IsSeparated] (F : X.Modules) (U : ArithCoh.Curves.FiniteAffineCover X)
+  [inst_3 : LinearOrder U.ι] (A : ArithCoh.Curves.LineBundleAtlas F U) (p : ℕ) {C D : CochainComplex (ModuleCat R) ℕ}
+  (f : C ⟶ D) [QuasiIso f],
+  QuasiIso (ArithCoh.Mumford.FlatTensorRows.tensorRowMap ((ArithCoh.SerreLambda.fullAtlasCechComplex g F U).X p) f)
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.PlaneAdjunctionBaseChange 43
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.ProductAffineCharts 25
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.ExternalTensorSections 12
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.CurveTensorFunctor 51
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.CurveTensorInvariantHomotopy 63
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.PlaneDiagonalCartier 65
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.PlaneDiagonalCoordinates 47
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.PlaneDiagonalLocalModel 13
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.CechTensorTotal 27
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.PlaneDiagonalDerivativeChart 36
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.ExternalTensorBalanced 23
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_MODULE RequestProject.Mumford.FlatTensorRows 8
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_TOTAL_DECLARATIONS 413
+info: RequestProject/Mumford/GeometricComparisonAudit.lean:32:0: DRR_MUMFORD_COMPARISON_KERNEL_PASSED
+Build completed successfully (8329 jobs).

@@ -1,0 +1,92 @@
+Picard XLD — main/tail coefficient and cover-algebra producers
+2026-10-09
+Baseline: c717ea8 (Picard XLC), existing codex/parshin-ramification checkout.
+
+Scope
+The supplied PICARD_XLD_MAIN_TAIL_HODGE.zip is archived unchanged under
+sources/picard_xld_20261009, with source hashes. Its Python/JSON material is
+provenance, not a kernel proof oracle. This round formalizes the reusable
+algebraic content and a projective tail Jacobian certificate. It does not
+relabel the source's paper-level node completion or Hodge theorem as proved.
+
+New actual producers
+MainNormalization.lean
+  Proves the universal main normalization syzygy and derives y²=zu by
+  cancellation of a unit H from u³=zH² and yH=u². Over a field, proves the
+  fractional coefficient identities z/y²=1/u and 1/y=H/u². The symbol dz
+  is a common formal factor; no geometric differential module is assumed.
+
+MainCoverBasis.lean
+  Constructs the actual monic cubic algebra k[U]/(U³-zH²), reusing the
+  existing FermatTameNormalization KummerAlgebra producer and its actual
+  power basis (1,U,U²). For unit z,H it produces a unit U. The power-basis
+  coordinates prove that U and 1 have no affine linear relation, then prove
+  LinearIndependent k of the coefficient pair U^{-1}, H U^{-2}.
+  No independence conclusion is inserted as a structure field or hypothesis.
+
+GenericMain.lean
+  Constructs H(Z)=Z²+alpha Z+beta and proves it is nonzero from coefficient
+  two. Injectivity into Frac(k[Z]) produces actual units Z and H there.
+  Instantiates the coefficient-independence theorem in the resulting actual
+  cubic cover algebra over the rational function field, for all alpha,beta.
+  This certificate is for a finite free cover algebra: irreducibility or
+  identification with the normalized component function field is not claimed.
+
+MainCoverEquations.lean
+  Produces Y=U²/H inside the actual cover algebra. Proves U³=ZH²,
+  YH=U² and Y²=ZU there. The original coefficients Z/Y² and 1/Y, interpreted
+  via the constructed units, agree with the independent pair above.
+  This connects the coordinate identities to the actual cover construction.
+
+TailJacobian.lean
+  Defines the actual homogeneous cubic Y³-beta X² Z+beta Z³ and computes
+  all three actual formal partial derivatives. For beta nonzero and
+  characteristic different from 2 and 3, proves that no nonzero homogeneous
+  point of the curve annihilates all three partials, including infinity.
+  This is a pointwise Jacobian theorem, not a projective-scheme construction.
+
+TailScaling.lean
+  Proves the original curve equation pulls back to s^6 times the actual
+  tail equation, its s=0 specialization, and the three exact rational
+  differential-coefficient scaling identities. The simplified regular
+  expressions invert Y only and specialize to (w/Y²,0,0) at s=0 on that open.
+  No inverse of s occurs in the simplified expressions.
+
+Reuse and deliberate omissions
+The actual node Jacobian, quotient derivation, regular node coefficients,
+frame determinant/image and scalar valuation already belong to XLB2/XLC;
+we do not repackage them as new discoveries. The finite table of branch
+orders, Riemann--Hurwitz arithmetic and genus additions were not promoted
+into stand-alone numerical theorems pretending to certify geometry.
+
+Remaining proof obligations
+1. Identify the adic completion of the actual node candidate with
+   R[[u,v]]/(uv-s), with inverse maps and uniqueness. Mathlib has general
+   Henselian/adic-completion/formal-smooth lifting infrastructure, but the
+   actual formally etale presentation, its completion maps and the inverse
+   identification for this candidate have not been instantiated here.
+2. Prove normality/integral-closure identification, localization ring
+   equivalences, scheme gluing, properness/flatness and the complete stable
+   curve. XLB2's solution-set overlap equivalence is not substituted for this.
+3. Prove the Kummer local uniformizer and differential-order theorems on the
+   normalized main component and projective tail; construct actual canonical
+   divisors and genus statements. The source's order table is not such a proof.
+4. Construct the relative dualizing sheaf/generator and global sections;
+   identify special-fibre section spaces and prove the geometric Hodge basis
+   through cohomology/base change. Independence of coefficient functions is
+   not a proof of holomorphicity, spanning or global Hodge-pushforward rank.
+5. Identify the integral chi9 section and metrics, wild-prime-3 corrections,
+   and same-model arithmetic comparisons. No arithmetic BMY is claimed.
+
+Verification
+PASS: focused Lake build completed successfully (3,117 jobs). All 61
+declarations across six producer modules passed the exhaustive recursive
+audit, with only propext, Quot.sound and Classical.choice. The twelve-file
+local source closure and all archived input/config/compiler hashes stayed
+unchanged; the forbidden-token scan found no escapes.
+
+The focused build, exhaustive recursive axiom audit, forbidden-token scan,
+and frozen local closure/input/config/compiler hashes are recorded in
+PICARD_XLD_2026-10-09.focused-check.txt and its verification JSON. No new full
+repository build was requested for this scoped iteration. Unrelated Mumford,
+PDE and workspace files were preserved.

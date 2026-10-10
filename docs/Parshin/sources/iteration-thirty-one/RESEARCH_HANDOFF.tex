@@ -1,0 +1,548 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Genus-three arithmetic BMY: radical stress tests},pdfauthor={Research working note}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{question}[proposition]{Research question}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{status}[proposition]{Proof-status warning}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\thick}{\mathrm{thick}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{Hyp}}
+\newcommand{\GS}{\mathrm{GS}}
+\newcommand{\GF}{\mathrm{F}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Genus-three arithmetic BMY: radical stress tests\\[3pt]
+ from a fixed-prime degeneration and a Pell subfamily}\par
+\vspace{8pt}
+{\large Research iteration and proof-obligation audit}\par
+\vspace{3pt}
+{\small 9 October 2026 \quad -- \quad standalone La\TeX\ working note}
+\end{center}
+\vspace{6pt}
+\begin{abstract}
+We distinguish the thickness-weighted discriminant appearing in arithmetic
+Noether and the conductor-like singularity count relevant to Parshin's
+original arithmetic BMY proposal. For the genus-three plane-quartic pencil
+$Q^2-s^2G=0$, where $Q=XZ-Y^2$ and $G=X^4+Y^4+Z^4$, we audit its
+four discriminant factors, study the fixed-prime sequence $s=5^k$, and
+construct a negative-Pell subfamily in which the weighted radical contribution
+admits a deterministic upper bound $20\log s+O(1)$ rather than the
+thickness slope $26\log s$. We give a corrected exact-factorization and
+resultant audit, and isolate the geometric inputs that are still needed to
+turn these computations into a complete number-field arithmetic inequality.
+As a separate stress-test, an inequality of de Jong for a two-node genus-three
+graph yields a uniform strictly positive Gross--Schoen local budget.
+\textbf{No unconditional Parshin inequality, counterexample to its full
+formulation, or new global height bound is claimed.}
+\end{abstract}
+
+\section{What is actually being tested}
+
+Let $C/K$ be a smooth genus-three curve, and let $\cX$ be a semistable
+arithmetic model after a suitable finite extension if needed. At a finite
+place $v$, distinguish two different contributions:
+\begin{align}
+D_v^{\thick}&=\left(\sum_{e\in E(\Gamma_v)}m_e\right)\log Nv,\\
+R_v^{\red}&=\# E(\Gamma_v)\,\log Nv,
+\end{align}
+where $m_e$ is the thickness of a geometric node, with splitting and
+field-normalization conventions stated when passing to arithmetic surfaces.
+A local smoothing $xy=\pi^m$ has one node and thickness $m$:
+\begin{equation}
+D_v^{\thick}=m\log Nv,\qquad R_v^{\red}=\log Nv.
+\label{eq:node-contrast}
+\end{equation}
+The first expression is the boundary or discriminant term used in the
+arithmetic Noether relation and in the usual $\chi'_{18}$ divisor formula.
+The second is a \emph{conductor-like proxy} for the singularity count in
+Parshin's formulation, which counts singularities after contracting the
+$(-2)$-chains; additional hypotheses on residue-field rationality and
+stable contraction are necessary for an exact identification
+\cite{Parshin1990}.
+
+For example, write the schematic numerical Noether relation, in a fixed
+normalization, as
+\begin{equation}
+12h_F(C)=W(C)+D^{\thick}(C)+\delta_F(C)-c_{\rm norm}.
+\label{eq:noether}
+\end{equation}
+An estimate for $W-3D^{\thick}$ is \emph{not} Parshin's original
+conductor-sensitive problem. To stress-test a conjectural inequality one
+must retain the archimedean $\delta_F$-complexity, the base-field
+discriminant, and the actual reduced finite-place costs. In particular,
+large node \emph{thickness} is not sufficient evidence that the original
+finite-place right-hand side is large.
+
+\paragraph{Evidence labels.} We use \textbf{[A]} for elementary polynomial,
+valuation, and Pell identities independently checked below; \textbf{[G]}
+for statements requiring local stable-model or integral Hodge geometry;
+and \textbf{[H]} for global Arakelov-height conclusions requiring a
+matched normalization of the geometric and metric comparisons.
+
+\section{An explicit quartic pencil and its factor support}
+
+Put
+\begin{equation}
+Q=XZ-Y^2,\qquad G=X^4+Y^4+Z^4,\qquad
+F_s=Q^2-s^2G.\label{eq:pencil}
+\end{equation}
+For $s\ne0$ away from the finite set of singular parameters, this is a
+smooth plane quartic, hence a non-hyperelliptic curve of genus three.
+Writing $n=s^{-2}$ identifies its generic fibre with the earlier pencil
+$nQ^2-G=0$.
+
+Introduce the integer polynomial
+\begin{equation}
+\boxed{\cA(s)=(1-2s^2)^6(1-s^2)(3-2s^2)^4(1+2s^2)^2.}
+\label{eq:A}
+\end{equation}
+The working Ciani/discriminant candidate from the repository, transported
+by the degree-$27$ homogeneity of a ternary-quartic discriminant, is
+\begin{equation}
+\Delta^{\rm cand}_{\rm plane}(s)=2^{28}s^{28}\cA(s).
+\label{eq:disc-candidate}
+\end{equation}
+The factorization itself is exact. Identifying the candidate with the
+\emph{primitive} ternary resultant in the required normalization is a
+separate comparison; at primes $q\ge5$, the displayed factors determine
+the intended bad-parameter support once the conventional Ciani identity
+and geometric node classifications are applied
+\cite{RepoXXI,RepoXXVII}.
+
+\begin{proposition}[Elementary polynomial audit, \textbf{A}]
+The polynomial $\cA$ has degree $26$ and leading coefficient $-2^{12}$.
+If
+\[
+ f_1=1-2s^2,\quad f_2=1-s^2,\quad
+ f_3=3-2s^2,\quad f_4=1+2s^2,
+\]
+then their pairwise resultants, indexed by $(12),(13),(14),(23),(24),(34)$,
+are respectively
+\begin{equation}
+1,\quad 16,\quad 16,\quad 1,\quad 9,\quad64.
+\label{eq:resultants}
+\end{equation}
+Thus no two factors vanish simultaneously modulo any prime $q\ge5$.
+\end{proposition}
+\begin{proof}
+The degree and leading coefficient follow by multiplying the dominant
+terms. The six resultants are evaluations of the elementary resultants of
+quadratic binomials; the identities in \eqref{eq:resultants} were also
+recomputed by exact symbolic elimination. They have no prime divisor
+outside $\{2,3\}$.
+\end{proof}
+
+\begin{remark}[Correction to a previous handoff]
+At $n=2$, the correct factorization is
+\begin{equation}
+2Q^2-G=\bigl(Y^2-(X+Z)^2\bigr)
+           \bigl(Y^2+(X-Z)^2\bigr).
+\label{eq:signfix}
+\end{equation}
+The second sign is $+$, not $-$. After adjoining $i$, the factors become
+four distinct lines, with the expected $K_4$ intersection configuration.
+The identity \eqref{eq:signfix} is verified by direct expansion.
+\end{remark}
+
+\section{A deliberately bad local point: $s=5^k$}
+
+Fix $s=5^k$ with $k\ge1$. At $p=5$ use the weighted model
+\begin{equation}
+Q=sW,\qquad W^2=G
+\quad\text{in}\quad\PP(1,1,1,2).
+\label{eq:weighted-model}
+\end{equation}
+Its special fibre at $s=0$ is a degree-two cover of the conic $Q=0$.
+Writing $X=u^2$, $Y=uv$, $Z=v^2$ gives
+\begin{equation}
+W^2=u^8+u^4v^4+v^8.
+\label{eq:octic}
+\end{equation}
+In residue characteristic $5$, the binary octic is square-free: on $v=1$
+its derivative is $4u^3(2u^4+1)$; the possibilities $u=0$ or
+$u^4=-1/2$ give respectively values $1$ and $3/4\ne0$ of the octic.
+The reciprocal chart is analogous.
+
+\paragraph{Geometric conclusion, \textbf{G}.} Once the weighted model is
+proved flat, proper and smooth over $\ZZ_5$, its special fibre is a smooth
+hyperelliptic genus-three curve. Thus it has no stable node contribution
+at $5$: $D^{\thick}_5=R^{\red}_5=0$.
+
+\paragraph{Integral Petri phenomenon, \textbf{G}.} The relation
+\begin{equation}
+XZ=Y^2+sW
+\label{eq:petri}
+\end{equation}
+on the weighted degree-two section module yields the algebraic presentation
+\begin{equation}
+\operatorname{coker}\bigl(\operatorname{Sym}^2V_1\to V_2\bigr)
+\cong\ZZ_5/(s)\cong\ZZ_5/(5^k).
+\label{eq:petri-coker}
+\end{equation}
+Its length is exactly $k$. The equivalence for the \emph{presented modules}
+is verified in the repository's Iteration XXVIII; identifying $V_1,V_2$
+with the actual pushforwards of $\omega,\omega^2$ still requires the
+relative duality and direct-image argument \cite{RepoXXVIII}.
+The phenomenon to be tested is therefore
+\begin{equation}
+\text{good hyperelliptic reduction at }5
+\quad\text{with}\quad \operatorname{length}(\operatorname{coker}\mu)=k.
+\label{eq:local-bad}
+\end{equation}
+An increasing plane discriminant order at $5$ is compatible with this
+good reduction because the plane presentation is not the stable model.
+
+\section{The other primes pay a thickness cost}
+
+For $q\ge7$ dividing $\cA(5^k)$ we have $q\nmid5^k$, so the parameter
+$n=s^{-2}$ is defined modulo $q$. The four roots of the factors
+correspond to the four node configurations already isolated in the
+repo's Ciani/Jacobian work:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Factor of $\cA(s)$ & Geometric special fibre & Nodes\\\midrule
+$1-2s^2$ & four lines, $K_4$ graph & 6\\
+$1-s^2$ & one ordinary node & 1\\
+$3-2s^2$ & two conics crossing transversely & 4\\
+$1+2s^2$ & two ordinary nodes & 2\\\bottomrule
+\end{tabular}
+\end{center}
+The factor weights $6,1,4,2$ encode the number of nodes. The
+scheme-theoretic statement that the node smoothing parameter has the
+claimed $q$-adic order requires the complete local étale node chart;
+existing polynomial Jacobian tests are the principal input, but the
+geometric identification should be retained as an explicit \textbf{[G]}
+condition.
+
+\begin{proposition}[Small-prime valuations, \textbf{A}]
+For $s=5^k$ and $k\equiv1\pmod6$,
+\begin{equation}
+\ord_2\cA(s)=3,\qquad\ord_3\cA(s)=3,\qquad
+\ord_5\cA(s)=0.
+\label{eq:valuations}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The congruence $k\equiv1\pmod6$ implies $s\equiv5\pmod9$
+and, since $k$ is odd, $s\equiv5\pmod8$. Hence
+$\ord_2(1-s^2)=3$, all other factors in \eqref{eq:A} are odd,
+$\ord_3(1-s^2)=1$, and $\ord_3(1+2s^2)=1$; the other two
+factors are $3$-adic units. The displayed weights give
+$1+2=3$ at $3$. Finally $s\equiv0\pmod5$ gives
+$\cA(s)\equiv3^4\not\equiv0\pmod5$.
+\end{proof}
+
+For $k\equiv1\pmod6$, the exact logarithmic weight of $q\ge7$ factors is
+\begin{equation}
+\begin{split}
+D^{\thick}_{\ge7}(s)
+&=\sum_{q\ge7}\Bigl(6\ord_q(f_1)+\ord_q(f_2)
+      +4\ord_q(f_3)+2\ord_q(f_4)\Bigr)\log q\\
+&=\log|\cA(s)|-3\log2-3\log3.
+\end{split}\label{eq:thick-ident}
+\end{equation}
+Consequently, because $\cA(s)=-2^{12}s^{26}(1+O(s^{-2}))$,
+\begin{equation}
+\boxed{D^{\thick}_{\ge7}(5^k)
+ =26k\log5+9\log2-3\log3+O(5^{-2k}).}
+\label{eq:thick-asymptotic}
+\end{equation}
+The equality between the logarithmic factor sum and the \emph{actual
+stable boundary} is conditional on the local geometric identifications
+above; the equality as a sum of valuations is elementary.
+
+\paragraph{Why this is not a Parshin inequality.} The factor sum
+\eqref{eq:thick-ident} counts node \emph{multiplicities}. Parshin's
+reduced singularity cost is modeled instead by distinct prime divisors:
+\begin{equation}
+\boxed{
+R_{\ge7}(s)=
+6\log\rad_{\ge7}(f_1)
++\log\rad_{\ge7}(f_2)
++4\log\rad_{\ge7}(f_3)
++2\log\rad_{\ge7}(f_4),}
+\label{eq:radical7}
+\end{equation}
+where $\rad_{\ge q_0}(n)=\prod_{p\ge q_0,\,p\mid n}p$.
+There is no known fixed lower bound for \eqref{eq:radical7}
+comparable to $26\log s$ along every parameter sequence.
+
+\section{A Pell family suppressing the radical}
+
+The previous test deliberately maximized the Petri index at $5$ but
+also forced $\log|\cA(5^k)|\sim26k\log5$. We now reduce the
+\emph{number of distinct prime factors} instead of their multiplicities.
+Solve the negative Pell equation
+\begin{equation}
+t^2-2s^2=-1.
+\label{eq:pell}
+\end{equation}
+There are infinitely many positive solutions; for example
+\begin{equation}
+(s,t)=(1,1),(5,7),(29,41),(169,239),(985,1393),\ldots.
+\end{equation}
+Their $s$-coordinates satisfy
+\begin{equation}
+s_{j+2}=6s_{j+1}-s_j,\qquad s_0=1,\quad s_1=5.
+\label{eq:recurrence}
+\end{equation}
+The relation \eqref{eq:pell} forces $f_1(s)=1-2s^2=-t^2$.
+For a general Pell parameter $s$ it is natural to include the prime $5$
+in the reduced count, because if $5\mid f_j(s)$ and $5\nmid s$,
+then this prime can contribute genuine ordinary nodes. Define
+\begin{equation}
+R_{\ge5}(s)=
+6\log\rad_{\ge5}(f_1)
++\log\rad_{\ge5}(f_2)
++4\log\rad_{\ge5}(f_3)
++2\log\rad_{\ge5}(f_4).
+\label{eq:radical5}
+\end{equation}
+
+\begin{proposition}[Infinite radical saving, \textbf{A}]
+Along all positive Pell solutions $s\ge5$ of \eqref{eq:pell},
+\begin{equation}
+\boxed{R_{\ge5}(s)\le20\log s+O(1),}
+\label{eq:pell-bound}
+\end{equation}
+with an absolute constant. In contrast,
+$\log|\cA(s)|=26\log s+O(1)$ along the same sequence.
+\end{proposition}
+\begin{proof}
+Since $f_1(s)=-t^2$,
+\[
+\log\rad_{\ge5}(f_1)\le\log|t|=\log s+O(1).
+\]
+For the other three factors, $\rad_{\ge5}(f_j)\le|f_j|$ and
+$\log|f_j(s)|=2\log s+O(1)$. Hence
+\[
+R_{\ge5}(s)
+\le6\log s+(1+4+2)\cdot2\log s+O(1)
+=20\log s+O(1).
+\]
+The weighted product \eqref{eq:A} has degree $26$, proving the
+second assertion.
+\end{proof}
+
+\begin{remark}[Keeping the prime thresholds straight]
+The earlier exploratory table used $R_{\ge7}$, and thus omitted the
+prime $5$ at parameters such as $s=29$ or $169$. Table~\ref{tab:pell}
+uses $R_{\ge5}$ instead; this is the appropriate wider proxy for the
+Pell test. It must still be supplemented by an independent analysis of
+the primes $2,3$ and any splitting field needed to count geometric nodes.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Exact-prime-factorization diagnostics on the negative-Pell
+subfamily. Ratios are shown to five decimals.}
+\label{tab:pell}
+\begin{tabular}{@{}rcc@{}}\toprule
+$s$ & $R_{\ge5}(s)/\log s$ & $D^{\thick}_{\ge5}(s)/\log s$\\\midrule
+$5$ & $20.34405$ & $27.59842$\\
+$29$ & $19.60113$ & $26.21814$\\
+$169$ & $19.60475$ & $26.01010$\\
+$985$ & $20.02465$ & $26.32634$\\
+$5741$ & $19.97278$ & $26.21303$\\
+$33461$ & $19.73119$ & $26.17699$\\
+$195025$ & $18.05498$ & $26.12776$\\\bottomrule
+\end{tabular}
+\end{table}
+The table uses exact integer factorization to identify primes; it is
+\emph{not} a proof of a limiting radical slope. For small $s$, an upper
+bound $20\log s+O(1)$ is consistent with a ratio greater than $20$.
+
+\paragraph{Small-prime congruences.} Modulo $72$, the recurrence
+\eqref{eq:recurrence} has period $12$, and the subsequence
+$j\equiv1\pmod{12}$ satisfies $s_j\equiv5\pmod{72}$.
+This supplies infinitely many Pell parameters in fixed $2$-adic and
+$3$-adic residue classes. It does not itself identify the stable
+models or their Hodge metrics at these primes.
+
+\section{How far does this move the arithmetic BMY problem?}
+
+Assume for the moment the required geometric comparison results and
+matched Noether/modular-form normalizations, so that for a suitable
+integer subfamily one indeed has
+\begin{equation}
+W(C_s)=10\log s+O(1),\quad
+D^{\thick}(C_s)=26\log s+O(1),\quad
+\delta_F(C_s)=O(1).
+\label{eq:conditional-height}
+\end{equation}
+These are \textbf{[H]} statements: existing repo work gives conditional
+families and coefficient ledgers, not an independently closed
+number-field theorem \cite{RepoXXI,RepoXXVII}.
+The formal implication is
+\begin{equation}
+W(C_s)-3D^{\thick}(C_s)=-68\log s+O(1),
+\end{equation}
+but this is a thickness inequality, \emph{not} the original
+Parshin conjecture. For the original finite-place term one must instead
+compare $10\log s$ against a conductor-like reduced cost. On the Pell
+subfamily we have the guaranteed \emph{upper}, not lower, estimate
+$R_{\ge5}\le20\log s+O(1)$. This does not produce a counterexample;
+it merely demonstrates an infinite, controlled reduction of the cost.
+
+A deliberately demanding test of the coefficient $3$ would seek
+\begin{equation}
+R_{\rm node}(s)<\tfrac{10}{3}\log s+O(1),
+\label{eq:target-rad}
+\end{equation}
+while maintaining the archimedean, field-discriminant, and small-prime
+terms in the intended convention. The currently demonstrated Pell bound
+has coefficient $20$ and is far from \eqref{eq:target-rad}. To refute a
+formulation with \emph{some} unspecified absolute coefficient on the
+finite contribution, a much more extreme degeneration would be required
+(e.g., sublinear reduced complexity while the self-intersection retains
+positive logarithmic growth).
+
+\begin{question}[Next genuine arithmetic problem]
+Can one construct a non-hyperelliptic genus-three family, possibly with
+more than one moduli parameter, for which several independent
+stable-discriminant factors have simultaneous high-power divisibility,
+while the full corrected Parshin defect becomes positive or unbounded?
+Alternatively, can a new height/radical inequality rule out such
+simultaneous degenerations?
+\end{question}
+The crucial point is to bound a globally defined \emph{adelic}
+quantity, rather than minimize local terms with unrelated rational
+sections.
+
+\section{A complementary mixed-graph stress test}
+
+An independent adversarial mechanism occurs for the
+Gu\`ardia--de Jong family
+\begin{equation}
+B_n:\qquad y^4=x^4-(4n-2)x^2+1,
+\label{eq:guardia}
+\end{equation}
+which is non-hyperelliptic of genus three in the stated nonsingular
+range. De Jong proves the unboundedness of the canonical Gross--Schoen
+height along a suitable arithmetic progression and analyzes a stable
+degeneration with two genus-one components meeting in two nodes
+\cite[\S\S10--12]{deJong2018}.
+
+Let $m_1,m_2>0$ be their node thicknesses. Lemma 11.3 of
+\cite{deJong2018} gives the local inequality
+\begin{equation}
+\begin{aligned}
+\frac1{18}\ord_v(\chi'_{18})-\lambda(\Gamma_v)
+\ge{}&\frac{m_1+m_2}{252}
+ +\frac{\min(m_1,m_2)}9
+ -\frac{m_1m_2}{7(m_1+m_2)}.
+\end{aligned}
+\label{eq:dejong-local}
+\end{equation}
+Put $u=\min(m_1,m_2)/(m_1+m_2)$. An elementary completion of the square gives
+\begin{equation}
+\frac1{252}+\frac u9-\frac{u(1-u)}7
+=\frac5{2268}+\frac17\left(u-\frac19\right)^2
+\ge\frac5{2268}.
+\label{eq:square}
+\end{equation}
+Consequently, in this \emph{specific} two-edge graph type,
+\begin{equation}
+\boxed{
+\frac1{18}\ord_v(\chi'_{18})-\lambda(\Gamma_v)
+\ge\frac5{2268}(m_1+m_2).}
+\label{eq:strict-gs}
+\end{equation}
+This is a genuine uniform signed lower estimate \emph{for the Gross--Schoen
+local budget}. It does \emph{not} by itself imply an upper bound on $W$,
+or prove Parshin's conjecture; the relevant global metrics and
+height identities are different.
+
+\section{Precise next steps and stopping rules}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item \textbf{Close the geometric interpretation.} For the chosen quartic
+pencil construct the honest stable models at $q\ge5$ where applicable;
+identify node thicknesses and, after fixed splitting or normalization,
+the number of surviving singular points. Do not promote the raw plane
+discriminant to a stable discriminant by definition.
+\item \textbf{Separate thickness from conductor.} Keep both
+$D^{\thick}$ and $R^{\red}$ in every computation. Correct the prime
+threshold when moving from $s=5^k$ to Pell parameters.
+\item \textbf{Close the small-prime comparison.} At $2,3$ prove actual
+bounded stable boundary and Hodge/Horikawa corrections in the needed
+model normalization. Compactness of a $p$-adic parameter set is not,
+by itself, identification with the relevant integral metric.
+\item \textbf{Seek simultaneous radical savings.} Investigate
+multi-parameter quartics or Diophantine intersections of the four
+factor constraints. Report the new constraints imposed by Siegel-type,
+$S$-unit, or high-power divisor equations; do not assert an infinite
+solution family without proof.
+\item \textbf{Use mixed graphs only with their metric meaning.}
+Equation~\eqref{eq:strict-gs} is a valid comparator for a
+Gross--Schoen budget, not a ready-made Parshin BMY estimate.
+\end{enumerate}
+
+\section*{Verification and limitations}
+The elementary polynomial and numerical diagnostics were recomputed in
+exact symbolic or integer arithmetic, including degree and leading
+coefficient of $\cA$, all six resultants, the corrected factorization,
+Pell recurrence modulo $72$, and factorizations behind
+Table~\ref{tab:pell}. These calculations are supplied separately in a
+small reproducibility script. No fresh Lean build or complete arithmetic
+surface construction was performed in preparing this note. In
+particular, \eqref{eq:conditional-height} is explicitly conditional,
+and no direct counterexample to Parshin's complete arithmetic
+inequality has been found.
+
+\begin{thebibliography}{9}
+\bibitem{Parshin1990}
+A.~N. Parshin, \emph{On the application of ramified coverings in the theory
+of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), no.~1,
+249--264, \href{https://doi.org/10.1070/SM1990v066n01ABEH001171}{doi:10.1070/SM1990v066n01ABEH001171}.
+\bibitem{Parshin1988}
+A.~N. Parshin, \emph{The Bogomolov--Miyaoka--Yau inequality for the
+arithmetical surfaces and its applications}, S\'eminaire de Th\'eorie
+des Nombres, Paris 1986--87, Progr. Math. \textbf{75} (1988), 299--312.
+\bibitem{deJong2018}
+R. de Jong, \emph{On the height of Gross--Schoen cycles in genus three},
+Res. Number Theory \textbf{4} (2018), article 38,
+\href{https://doi.org/10.1007/s40993-018-0131-0}{doi:10.1007/s40993-018-0131-0}.
+\bibitem{Cinkir2015}
+Z. Cinkir, \emph{Admissible invariants of genus $3$ curves},
+Manuscripta Math. \textbf{148} (2015), 317--339.
+\bibitem{RepoXXI}
+\emph{Arithmetic cohomology repository},
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/GENUS3_ITERATION20_21_2026-10-08.md}{Genus-three iterations XX--XXI},
+research and focused Lean audit, 2026.
+\bibitem{RepoXXVII}
+\emph{Arithmetic cohomology repository},
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/GENUS3_ITERATION27_2026-10-08.md}{Genus-three iteration XXVII},
+compact model-norm transport and scope report, 2026.
+\bibitem{RepoXXVIII}
+\emph{Arithmetic cohomology repository},
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/GENUS3_ITERATION28_2026-10-08.md}{Genus-three iteration XXVIII},
+weighted Petri cokernel audit, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\usepackage{xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Open problem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\Trop}{\operatorname{Trop}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Genus-three arithmetic BMY: Iteration XXXIX}
+\fancyhead[R]{\small 9 October 2026}
+\fancyfoot[C]{\thepage}
+\title{\textbf{Dyadic Boundary Compactness and Explicit Branch-Field Uniformity}\\
+\large An integral-$j$ genus-three calibration beyond the formalized cross-ratio trichotomy}
+\author{Independent research calculation and source audit}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the genus-three plane quartics
+$C_j:y^4=x^3-3j(j-1728)x-2j(j-1728)^2$ for odd integers $j$.
+The latest repository checkpoint formalizes the dyadic Legendre cross-ratio trichotomy but leaves the uniform dyadic stable discriminant unproved. We obtain two complementary advances. First, an elementary Hensel/discriminant argument proves that \emph{all three finite branch points} already split over $\Q_2(\sqrt j)$, with two points at \emph{exact distance} $2^{-4}$. All these quadratic fields embed in one fixed biquadratic $2$-adic field; after one further fixed extension even the quartic Kummer coordinate twists disappear. Second, using the continuous tropicalization map of Abramovich--Caporaso--Payne, we prove a uniform \emph{normalized stable boundary} bound for $C_j$ at $2$ without constructing wild stable fibres. At every odd prime the stable boundary vanishes. Combining this bound with the classical constant-Prym description, the Faltings--Silverman elliptic height formula, a direct complex stable-graph calculation and de Jong's delta-asymptotic yields
+\[
+\begin{aligned}
+12h_F(C_j)&=\log j-6\log\log j+O(1),\\
+\delta_F(C_j)&=\tfrac79\log j-6\log\log j+O(1),\\
+\widehat\omega_{\mathrm{Ar}}^2(C_j)&=\tfrac29\log j+O(1).
+\end{aligned}
+\]
+Here $j\to+\infty$ through odd integers and all arithmetic quantities are normalized after stable base change. The result calibrates, but does not disprove, Parshin's original inequality containing archimedean and ground-field discriminant costs. The tropical and height theorems are \emph{published mathematical inputs}, not newly formalized Lean facts.
+\end{abstract}
+
+\section{Starting point and normalization}
+The checked branch is \texttt{codex/parshin-ramification}, commit\newline
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/commit/86a11013a072feed5dd09e2989d165865831af1f}{\texttt{86a11013a072}}.
+Its \texttt{IterationThirtyEight} report certifies the genuine dyadic valuation trichotomy
+\[
+\bigl(v_2(\lambda),v_2(1-\lambda)\bigr)=(4,0),(0,4),(-4,-4)
+\]
+for Legendre parameters of odd integral $j$. It explicitly does \emph{not} claim the wild stable model, uniform dyadic boundary, or a global Arakelov self-intersection asymptotic. The present paper neither edits the repository nor claims a new Lean build.
+
+For a curve $C/\Q$ with potentially semistable reduction and a rational prime $p$, choose any finite extension $L/\Q_p$ over which it has a stable model. If the completed local equations of the geometric special-fibre nodes are $ab=\pi_L^{m_e}$ up to units, set
+\begin{equation}\label{eq:boundary}
+ D_p^{\mathrm{st}}(C):=(\log p)\sum_e\frac{m_e}{e(L/\Q_p)}.
+\end{equation}
+The value is unchanged by further extensions and equals $(\log p)$ times the total length of the stable tropical curve for the normalization $v_2(2)=1$ at $p=2$. Put $D_{\mathrm{fin}}^{\mathrm{st}}=\sum_pD_p^{\mathrm{st}}$. It is a \emph{thickness-weighted stable boundary}, distinct from the reduced geometric node count, radical and Artin conductor. The left-hand side $W(C)$ below is the normalized Arakelov self-intersection of the relative dualizing sheaf, calculated after stable base change.
+
+Write
+\begin{equation}\label{eq:family}
+ A_j=-3j(j-1728),\qquad B_j=-2j(j-1728)^2,\qquad
+ C_j:\ y^4=x^3+A_jx+B_j.
+\end{equation}
+The cubic discriminant is
+\begin{equation}\label{eq:disc}
+ \operatorname{disc}(x^3+A_jx+B_j)
+ =-4A_j^3-27B_j^2=2^8 3^6j^2(j-1728)^3.
+\end{equation}
+Thus for odd $j$, the generic curve is smooth, with genus three by the cyclic-cover Riemann--Hurwitz formula, and its plane quartic is nonhyperelliptic.
+
+\section{An exact dyadic branch-field theorem}
+\begin{theorem}[Fixed-field splitting and exact depth]\label{thm:splitting}
+For every odd integer $j$ there is a unique $r=r_j\in2\Z_2$ satisfying
+$r^3+A_jr+B_j=0$. The other two roots $r_1,r_2$ lie in
+$K_j=\Q_2(\sqrt j)$, and
+\begin{equation}\label{eq:rootdepth}
+ v_2(r-r_1)=v_2(r-r_2)=0,\qquad
+ \boxed{v_2(r_1-r_2)=4}.
+\end{equation}
+Consequently the affine transformation $x=r_1+(r-r_1)u$ gives
+\begin{equation}\label{eq:legendre}
+ y^4=(r-r_1)^3u(u-1)(u-\lambda),\qquad
+ \lambda=\frac{r_2-r_1}{r-r_1}=16t,
+\end{equation}
+where $t\in\mathcal O_{K_j}^{\times}$.
+Moreover every $K_j$ embeds in the \emph{same} degree-four local field
+\begin{equation}\label{eq:Kstar}
+ K_*=\Q_2(\sqrt5,\sqrt7).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $A_j$ is odd and $B_j$ is even, the reduction modulo $2$ of
+$f_j(x)=x^3+A_jx+B_j$ is $x(x+1)^2$. The root $x=0$ is simple since $f_j'(0)=A_j$ is odd. Hensel's lemma gives the unique even root $r\in\Z_2$.
+
+Factoring by $x-r$ gives
+\[
+ f_j(x)=(x-r)\bigl(x^2+rx+(A_j+r^2)\bigr),
+ \qquad f_j'(r)=3r^2+A_j\in\Z_2^{\times}.
+\]
+The quadratic discriminant $d_j=-4A_j-3r^2$ satisfies the exact identity
+\begin{equation}\label{eq:qd}
+ d_j(f_j'(r))^2=\operatorname{disc}(f_j)
+ =2^8 3^6 j^2(j-1728)^3.
+\end{equation}
+The oddness of $j$ and $j-1728$, together with the unit $f_j'(r)$, yields $v_2(d_j)=8$. In addition, the square class of $d_j$ is that of $j-1728$. But
+\[
+ \frac{j-1728}{j}=1-\frac{1728}{j}\equiv1\pmod8,
+\]
+and any $2$-adic unit congruent to $1$ modulo $8$ is a square in $\Q_2$. Thus $\sqrt{d_j}\in\Q_2(\sqrt j)$, proving that both quadratic roots lie in $K_j$. They reduce to $1$ in the residue field, whereas $r$ reduces to $0$, so the two differences $r-r_i$ are units. The difference $r_1-r_2=\pm\sqrt{d_j}$ has valuation $4$, proving \eqref{eq:rootdepth} and \eqref{eq:legendre}.
+
+Finally the odd $2$-adic square classes are represented by $1,3,5,7$ modulo $8$. The classes $5$ and $7$ generate all four classes because $35\equiv3\pmod8$. Hence every $\sqrt j$ belongs to $K_*$, as required.
+\end{proof}
+
+\begin{corollary}[A single splitting-and-twist extension]\label{cor:uniform}
+There exists a \emph{single finite extension} $M/\Q_2$, independent of odd $j$, such that every $C_j\otimes M$ can be written in the canonical Clover form
+\[
+ z^4=u(u-1)(u-16t_j),\qquad t_j\in\mathcal O_M^{\times}.
+\]
+\end{corollary}
+\begin{proof}
+All roots in Theorem~\ref{thm:splitting} lie in $K_*$. The scalar $(r-r_1)^3$ of \eqref{eq:legendre} is a unit of $K_*$. Since $K_*$ is a finite extension of $\Q_2$, the finite group $\mathcal O_{K_*}^{\times}/(\mathcal O_{K_*}^{\times})^4$ has finitely many classes. Adjoin to $K_*$ fourth roots of representatives of those classes. In the resulting single finite field $M$, each unit scalar becomes a fourth power, so it can be absorbed into the $y$ coordinate.
+\end{proof}
+
+\begin{remark}[A second Hensel certificate]
+There is also a direct proof that a normalized $\lambda=16t$ exists over $\Q_2(\sqrt j)$, requiring no cubic splitting. For $\alpha^2=j$ set
+\[
+ F_j(t)=jt^2(1-16t)^2-(1-16t+256t^2)^3.
+\]
+Exact polynomial computation yields
+\[
+ \begin{aligned}
+ \alpha^6F_j(\alpha^{-1})&=16\bigl(\alpha^5-80\alpha^4+1792\alpha^3-24576\alpha^2+196608\alpha-1048576\bigr),\\
+ \alpha^5F_j'(\alpha^{-1})&=2(\alpha-32)
+ \bigl(\alpha^5+8\alpha^4-768\alpha^3+18432\alpha^2-196608\alpha+1572864\bigr).
+ \end{aligned}
+\]
+For any unit $\alpha$ the valuations are exactly $4$ and $1$. The strong Hensel inequality $v(F)>2v(F')$ gives a unit root $t\in\Q_2(\alpha)$, with $v_2(t-\alpha^{-1})\ge3$. We retain this as an independent numerical and conceptual cross-check.
+\end{remark}
+
+\section{A general tropical compactness principle}
+\begin{proposition}[Uniform stable boundary on compact smooth families]\label{prop:tropical}
+Let $K$ be a nonarchimedean local field and let $T$ be a compact subset of the $K$-points of a finite-type analytic parameter space. Suppose $t\mapsto C_t$ is a continuous analytic family of \emph{smooth} geometrically connected curves of fixed genus $g\ge2$. Let $\ell(C_t)$ denote the total edge length of the stable tropical curve of $C_t$, using the valuation normalized on $K$. Then
+\[
+ \boxed{\sup_{t\in T}\ell(C_t)<\infty.}
+\]
+\end{proposition}
+\begin{proof}
+The family gives a continuous analytic classifying map $f:T\to\M_g^{\mathrm{an}}$. By Abramovich--Caporaso--Payne \cite[Theorem 1.2.1]{ACP}, the tropicalization
+$\Trop:\overline\M_g^{\mathrm{an}}\to\overline\M_g^{\mathrm{trop}}$
+is continuous and its edge lengths equal the normalized valuations of the node-smoothing parameters in a stable model after finite extension.
+
+On any tropical cone, the function $L(\Gamma)=\sum_{e\in E(\Gamma)}\ell_e$ is continuous; it is invariant under automorphisms and is compatible with contractions of zero-length edges, so it descends to the finite-edge part of the tropical moduli space. If an edge has infinite length then the corresponding \emph{generic} curve is nodal, whereas every $C_t$ here is smooth. Thus $L\circ\Trop\circ f$ is a \emph{finite-valued continuous function} on the compact set $T$. It is therefore bounded above.
+\end{proof}
+
+\begin{corollary}[The previously missing dyadic bound]\label{cor:dyadic}
+For the odd integral family \eqref{eq:family},
+\begin{equation}\label{eq:dyadic}
+ \boxed{D_2^{\mathrm{st}}(C_j)=O(1)}
+\end{equation}
+with an absolute implied constant, independent of odd $j$.
+\end{corollary}
+\begin{proof}
+More canonically, take the closed Berkovich unit annulus $U=\{|T|_2=1\}$; this is a compact affinoid domain. On all its analytic points, $|T-1728|_2=1$ because $|1728|_2<1$, so the polynomial family \eqref{eq:family} is smooth throughout $U$ by \eqref{eq:disc}. It therefore has a continuous analytic classifying map to $\M_3^{\mathrm{an}}$. Apply Proposition~\ref{prop:tropical} to this compact domain, restrict to odd integer parameters, and multiply the bounded edge length by $\log2$ according to \eqref{eq:boundary}.
+\end{proof}
+
+\begin{remark}[Why this does \emph{not} bound the Horikawa index]
+The hyperelliptic divisor intersects the \emph{smooth} genus-three moduli space; a compact smooth family may approach it and the integral Petri index can grow unboundedly. The stable \emph{boundary}, by contrast, lies outside the smooth locus. Only the latter enjoys the above compactness argument. No result about uniform Horikawa proximity follows from Proposition~\ref{prop:tropical}.
+\end{remark}
+
+\section{At every odd prime: zero stable boundary}
+\begin{lemma}\label{lem:odd}
+If $j\in\Z$ and $p\ge3$ is prime, the curve $C_j$ has potentially good reduction at $p$, provided $j\ne0,1728$. Hence
+\[
+ D_p^{\mathrm{st}}(C_j)=0\qquad(p\ge3).
+\]
+\end{lemma}
+\begin{proof}
+Over a finite extension of $\Q_p$ split the roots of the cubic and normalize its cyclic-four cover into Clover form $z^4=u(u-1)(u-\lambda)$. The elliptic $j$-relation is
+\[
+ j=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}.
+\]
+Since $p\ge3$, $256$ is a unit, and $j$ is integral. If $v_p(\lambda)>0$, the numerator is a unit and the right side has negative valuation. If $v_p(\lambda)<0$, its valuation is $2v_p(\lambda)<0$. The same argument applies if $v_p(1-\lambda)>0$. Consequently $\lambda$ and $1-\lambda$ are both units in the splitting field. The four branch points $0,1,\lambda,\infty$ have distinct reductions. As $p\nmid4$, the cyclic-four Kummer cover is tame with simple branch divisor; adjoining the needed fourth root of the coordinate unit gives smooth reduction. This is potential good reduction of the curve, not good reduction over the original $\Q_p$.
+\end{proof}
+\begin{corollary}\label{cor:globalD}
+For odd integers $j\ne0,1728$,
+\[
+ \boxed{D_{\mathrm{fin}}^{\mathrm{st}}(C_j)
+ =D_2^{\mathrm{st}}(C_j)=O(1).}
+\]
+\end{corollary}
+
+\section{Independent archimedean degeneration and graph budget}
+We record the complex degeneration to make the metric normalization checkable. The four-branch Clover form is
+\[
+ C_\lambda:\quad y^4=x(x-1)(x-\lambda),\quad
+ j=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}.
+\]
+For $j\to+\infty$ choose the branch $\lambda\to0$; then
+$\log j=-2\log|\lambda|+O(1)$.
+
+For the stable marked base, the pair $0,\lambda$ forms a bubble. After the base change $\lambda=s^2$ and the coordinates $x=\lambda u$, $y=s w$, the bubble component has equation
+\[
+ w^4=-u(u-1).
+\]
+The other component, after normalization, has equation $y^4=x^2(x-1)$. Riemann--Hurwitz for their respective ramification exponents $(1,1,2)$ and $(2,1,3)$ shows that each has genus one. Over their common base node, the ramification index of each cyclic cover is $4/\gcd(4,2)=2$, hence there are $\gcd(4,2)=2$ covering nodes. Since the base smoothing parameter is $s^2$, both covering smoothing parameters have order one in $s$. After normalization by the quadratic base change, each edge has length $(1/2)(-\log|\lambda|)=(1/4)\log j+O(1)$.
+
+Writing $a=b=1/4$ for lengths per $\log j$, we obtain
+\begin{equation}\label{eq:epsilon}
+ \mu=a+b=\frac12,\qquad
+ \varepsilon=\frac29(a+b)+\frac43\frac{ab}{a+b}=\boxed{\frac5{18}}.
+\end{equation}
+The epsilon expression is the one already proved for the banana graph in the repository's \texttt{IterationTwentyFive/Banana.lean}. The above geometric calculation separately identifies its application to this complex degeneration.
+
+De Jong's semistable degeneration theorem \cite{deJong} then yields
+\begin{equation}\label{eq:deltaF}
+ \boxed{\delta_F(C_j)=\frac79\log j-6\log\log j+O(1).}
+\end{equation}
+The coefficient $7/9=1/2+5/18$ is the sum of total node length and Zhang epsilon, and the $-6\log\log j$ comes from the single nonseparating graph cycle.
+
+\section{Completion of the integral-j self-intersection asymptotic}
+\begin{theorem}[Arakelov asymptotics, using standard published inputs]\label{thm:global}
+As $j\to+\infty$ through odd integers, with stable-base-change normalization,
+\begin{align}
+12h_F(C_j)&=\log j-6\log\log j+O(1),\label{eq:height}\\
+D_{\mathrm{fin}}^{\mathrm{st}}(C_j)&=O(1),\\
+\delta_F(C_j)&=\frac79\log j-6\log\log j+O(1),\\
+\boxed{W(C_j)}&=\boxed{\frac29\log j+O(1)}.\label{eq:W}
+\end{align}
+In particular
+\begin{equation}\label{eq:slopes}
+W(C_j)-3D_{\mathrm{fin}}^{\mathrm{st}}(C_j)
+ =\frac29\log j+O(1)\longrightarrow+\infty,
+\end{equation}
+whereas
+\begin{equation}\label{eq:full}
+W(C_j)-3\bigl(D_{\mathrm{fin}}^{\mathrm{st}}(C_j)+\delta_F(C_j)\bigr)
+ =-\frac{19}{9}\log j+18\log\log j+O(1)
+ \longrightarrow-\infty.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The stable boundary was proved in Corollary~\ref{cor:globalD}, and the delta expansion is \eqref{eq:deltaF}. The involution $y\mapsto-y$ has elliptic quotient $E_j:Y^2=x^3+A_jx+B_j$. The Prym variety for the associated Clover family is \emph{constant} (up to fixed polarised isomorphism) by Torres-Teigell--Zachhuber \cite[Proposition 4.1 and Theorem 1.2]{TTZ}. The standard Prym splitting of $\Jac(C_j)$ has degree bounded independently of $j$. Faltings heights are additive for products and their change under a bounded-degree isogeny is bounded. Hence
+$h_F(C_j)=h_F(E_j)+O(1)$.
+
+The $j$-invariant of $E_j$ is precisely the integer $j$. Its stable elliptic discriminant at each finite place vanishes after potentially good reduction because $j$ is integral. The Faltings--Silverman modular-height formula \cite{SilvermanFormula} and the complex cusp parameter $q=j^{-1}(1+O(j^{-1}))$ give
+\[
+12h_F(E_j)=\log j-6\log\log j+O(1).
+\]
+This proves \eqref{eq:height}. Finally, the normalized arithmetic Noether formula in the established convention is
+\[
+ 12h_F(C_j)=W(C_j)+D_{\mathrm{fin}}^{\mathrm{st}}(C_j)
+ +\delta_F(C_j)-12\log(2\pi).
+\]
+Combining all three expansions cancels the $\log\log j$ terms and gives \eqref{eq:W}; the remaining displayed identities are algebra.
+\end{proof}
+
+\begin{remark}[Evidence boundary]
+The new mathematical work here is the \emph{explicit fixed-field splitting theorem} and the \emph{application of the published tropicalization theorem to compact dyadic boundary control}. The isogeny, Faltings--Silverman height, de Jong degeneration and arithmetic Noether are classical inputs, not new Lean theorems. The present note spells out where each is used. It does not constitute an independent construction of the entire global arithmetic surface in Lean.
+\end{remark}
+
+\section{What this does and does not test in Parshin's inequality}
+Equation~\eqref{eq:slopes} demonstrates the failure of any \emph{intrinsic stable-discriminant-only} bound $W\le A D_{\mathrm{fin}}^{\mathrm{st}}+O(1)$ along the odd integral-$j$ sequence. But these curves need not be semistable over the original ground field $\Q$. Parshin's original formula (10) is stated for a stable arithmetic surface over its actual number field and includes \emph{both} archimedean and field-discriminant costs \cite{Parshin}.
+
+For the full archimedean diagnostic, the limiting ratio is
+\begin{equation}\label{eq:ratio}
+\lim_{j\to\infty,\ j\ \mathrm{odd}}
+\frac{W(C_j)}{D_{\mathrm{fin}}^{\mathrm{st}}(C_j)+\delta_F(C_j)}=\frac27.
+\end{equation}
+Thus coefficient $3$ has a very large margin on this family. Furthermore for $j=p\ge5$ prime, the elliptic quotient has additive type II at $p$; any field rendering $C_p$ semistable must have local ramification index divisible by $6$, hence normalized field discriminant at least $(5/6)\log p$. This is another cost, not included in $D_{\mathrm{fin}}^{\mathrm{st}}$.
+
+\begin{question}[The next genuinely global obstacle]
+Can one prove, for a broad class of genus-three curves or orbifold families, a lower bound for the \emph{sum of reduced bad-place and field-discriminant costs} that quantitatively compensates the variable Hodge height, \emph{uniformly over number fields and moduli parameters}? The fixed-prime tropical compactness argument answers a local boundedness question but does not supply such a global one-sided inequality.
+\end{question}
+
+\section{Proof audit and a testable formalization interface}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}X@{}}
+\toprule
+Claim & Evidence and remaining responsibility\\ \midrule
+Odd-$j$ root $r\in\Z_2$, splitting over $\Q_2(\sqrt j)$, $v_2(r_1-r_2)=4$ & New exact Hensel/field argument, symbolic identity and modular checks.\\
+Fixed $K_*$ and fixed Kummer extension & Local square classes and finite $K_*^\times/(K_*^\times)^4$; mathematical proof here.\\
+Dyadic normalized boundary $O(1)$ & New deduction from published ACP continuous tropicalization plus compactness; still external to Lean.\\
+Zero odd-prime stable boundary & Tame Kummer branch-separation argument; no scheme-level Lean model constructed here.\\
+Archimedean genus-one banana, $\varepsilon=5/18$ & Local semistable chart and Hurwitz argument here; graph formula already in Lean.\\
+Height and $\delta_F$ expansions & Published TTZ, Faltings--Silverman, and de Jong theorems with normalization as written.\\
+Global $W\sim(2/9)\log j$ & Mathematical consequence of the preceding published inputs and normalized Noether; \emph{not} a new complete Lean proof.\\
+General Parshin arithmetic BMY & Open; neither implied nor refuted.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+A productive next formalization milestone is to package the ACP theorem as an accurately scoped \emph{external geometric interface}: a continuous tropicalization map with normalized node-edge interpretation. A finite-dimensional compactness lemma then proves the dyadic $O(1)$ consumer. Separately formalize the cubic branch splitting by $2$-adic Hensel, the quadratic discriminant identity, and the four local unit square classes. Avoid presenting a boundedness assumption as if it were proved by the numeric trichotomy alone.
+
+The accompanying \texttt{verify\_iteration\_xxxix.py} independently checks the cubic/elliptic discriminant constants, exact alternative Hensel polynomials, a sample of $2$-adic root lifts to precision $2^{52}$ for all four odd square classes, genus-one Hurwitz data, the banana epsilon value, and arithmetic coefficients. These checks are only finite/symbolic diagnostics and do not replace the published geometry.
+
+\begin{thebibliography}{9}\small
+\bibitem{ACP} D. Abramovich, L. Caporaso, S. Payne, \emph{The tropicalization of the moduli space of curves}, Ann. Sci. \`Ec. Norm. Sup\'er. \textbf{48} (2015), 765--809, Theorem 1.2.1. \url{https://doi.org/10.24033/asens.2258}.
+\bibitem{TTZ} D. Torres-Teigell, J. Zachhuber, \emph{Orbifold points on Prym--Teichm\"uller curves in genus 3}, Int. Math. Res. Not. \textbf{2018}, 1228--1280, Proposition 4.1 and Theorem 1.2. \url{https://doi.org/10.1093/imrn/rnw277}.
+\bibitem{deJong} R. de Jong, \emph{Faltings delta-invariant and semistable degeneration}, J. Differential Geom. \textbf{111} (2019), 241--301, Theorem 1.1. \url{https://arxiv.org/pdf/1511.06567}.
+\bibitem{SilvermanFormula} Faltings--Silverman stable elliptic height formula, e.g. the formula in \emph{Faltings heights of CM elliptic curves and special Gamma values}, Res. Number Theory (2017), Section 6 (the general formula is quoted there). \url{https://doi.org/10.1007/s40993-017-0077-7}.
+\bibitem{Javanpeykar} A. Javanpeykar, \emph{Polynomial bounds for Arakelov invariants of Belyi curves}, Algebra Number Theory \textbf{8} (2014), 89--142, Lemma 2.4.7. \url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\bibitem{Parshin} A. N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), 249--264, especially formulas (9)--(10). \url{https://doi.org/10.1070/SM1990V066N01ABEH001171}.
+\bibitem{Repo} \emph{Arithmetic-cohomology project}, commit \texttt{86a11013a072}, \texttt{docs/GENUS3\_ITERATION38\_2026-10-09.md} and \texttt{RequestProject/Parshin/IterationTwentyFive/Banana.lean}. \url{https://github.com/ChangweiZhou/arithmetic-cohomology}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\hh}{h_{\mathrm F}}
+\newcommand{\W}{\widehat\omega_{\mathrm{Ar}}^2}
+\newcommand{\dd}{d_K}
+\newcommand{\ep}{\varepsilon}
+\title{\textbf{Iteration XLI: A Closed Obstruction Test for Parshin's Arithmetic BMY Inequality}\\[5pt]
+\large Exact rational certification of an explicit genus-two arithmetic surface and a necessary additive constant}
+\author{Arithmetic cohomology / Parshin research programme}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The research target is Parshin's arithmetic Bogomolov--Miyaoka--Yau inequality, \emph{not} an auxiliary abc or orbifold inequality.  A primary-source audit uncovers the classical Bost--Mestre--Moret-Bailly counterexample to its naive Chern-class version.  We turn their actual genus-two curve, stable good-reduction field, and exact Gamma-value formula into a finite, exact-rational verification certificate.  The result proves that the naive arithmetic inequality $c_1^2\le A c_2$ fails for every $A>0$, and that Parshin's \emph{corrected} formula (10), with fixed coefficients $(c_1,c_2)=(3,1)$, requires $c_3>2001/50=40.02$ in the normalization of the primary source.  The corrected conjecture with unrestricted constants is \emph{not} disproved.  Geometry and positivity cited from published theorems are identified separately from the finite arithmetic certified here.  No fresh Lean compilation or genus-three global theorem is asserted.
+\end{abstract}
+
+\section{The exact conjecture: avoid changing the target}
+Let $X/K$ be a smooth projective curve of genus $g\ge2$ with a semistable arithmetic model over $\mathcal O_K$.  Its relative dualizing sheaf has Arakelov self-intersection $\W(X/K)$.  Write $\delta_v$ for the (signed) Faltings delta invariant at an infinite place and $r_v$ for the non-archimedean singular-point count with the convention of Parshin's 1990 paper.  The normalized form of his corrected proposed inequality (formula (10)) is
+\begin{equation}\label{eq:parshin}
+\frac{\W(X/K)}{[K:\mathbb Q]}
+\le c_1\left(\frac1{[K:\mathbb Q]}\sum_{v\nmid\infty} r_v\log Nv
++\frac1{[K:\mathbb Q]}\sum_{\sigma:K\hookrightarrow\mathbb C}\delta_F(X_\sigma)\right)
++c_2(2g-2)\frac{\log|D_K|}{[K:\mathbb Q]}+c_3.
+\end{equation}
+The constants may depend on the permitted genus convention, but not on a particular curve.  The signed delta and the additive constant are part of this target.  Formula (9) of \cite{Parshin} used the naive coefficients $(3,1,0)$; formula (10) explicitly allows a correction $c_3[K:\mathbb Q]$ and variable constants.  A statement involving $|\delta_F|$, full node thickness, or a fixed base field before stable reduction is a \emph{different} problem.
+
+\section{Actual geometric input: the Bost--Mestre--Moret-Bailly curve}
+Consider the genus-two curve
+\begin{equation}\label{eq:curve}
+ C:\quad y^2+y=x^5.
+\end{equation}
+Bost, Mestre and Moret-Bailly \cite[\S4, pp.~89--95]{BMM} construct an extension
+\[
+K=\mathbb Q\!\left(\sqrt[5]{2},\sqrt{1-\zeta_5}\right),\qquad
+[K:\mathbb Q]=40,\qquad |D_K|=2^{72}5^{85},
+\]
+over which $C$ has \emph{good reduction everywhere}.  Let
+\[
+e=\frac{\W(C/K)}{40},\qquad h=\hh(C),\qquad
+\dd=\frac{\log|D_K|}{40}.
+\]
+The published calculations give the \emph{exact} stable Faltings height
+\begin{equation}\label{eq:hformula}
+h=\log(4\pi)-\frac12\log P,\qquad
+P=\frac{\Gamma(1/5)^5\Gamma(2/5)^3\Gamma(3/5)}{\Gamma(4/5)}.
+\end{equation}
+Faltings's arithmetic positivity theorem yields $e\ge0$ (the paper gives a more precise positive value, but it is not used).  The genus-two arithmetic Noether formula in the same metric convention is
+\begin{equation}\label{eq:noether}
+12h=e+\delta_F(C_\mathbb C)-8\log(2\pi).
+\end{equation}
+These are \textbf{published mathematical inputs}, not fields invented to make the inequality true.  The new certification problem is to deduce \emph{rigorous inequalities} from them with no floating-point assumptions.
+
+\section{An exact rational certificate for the Gamma product}
+\begin{lemma}[Finite rational interval algorithm]\label{lem:gamma}
+For $a\in\{1,2,3,4\}$ set $x=a/5$, $T=32$, and $N=60$.  Define
+\[
+I_{a,m}=2^a\sum_{n=0}^{m}\frac{(-1)^n32^n}{n!(n+a/5)},\quad
+E_{32}=\sum_{n=0}^{69}\frac{32^n}{n!}.
+\]
+Then all quantities on the right are rational and
+\begin{equation}\label{eq:interval}
+0<I_{a,121}\le\Gamma(a/5)\le I_{a,120}+E_{32}^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Taylor's theorem with signed integral remainder gives, for $t\ge0$,
+\[
+\sum_{n=0}^{121}\frac{(-t)^n}{n!}\le e^{-t}\le
+\sum_{n=0}^{120}\frac{(-t)^n}{n!}.
+\]
+Multiply by $t^{a/5-1}$ and integrate from $0$ to $32$.  The integral of the $n$th monomial is $32^{n+a/5}/(n+a/5)=2^a32^n/(n+a/5)$, rational because $32^{a/5}=2^a$.  Since $a/5-1<0$,
+\[
+0<\int_{32}^{\infty}t^{a/5-1}e^{-t}\,dt\le e^{-32}\le E_{32}^{-1}.
+\]
+This proves \eqref{eq:interval}.  The strict positivity of all four lower bounds is an exact rational check.\end{proof}
+
+\begin{lemma}[Certified elementary transcendental bounds]\label{lem:bounds}
+Writing $P$ as in \eqref{eq:hformula}, one has
+\begin{equation}\label{eq:target-bounds}
+P>16\pi^2\exp(2597/500),\quad
+\log(2\pi)<919/500,\quad
+\log2<347/500,\quad\log5<161/100.
+\end{equation}
+In particular
+\begin{equation}\label{eq:hb}
+h<-2597/1000,\qquad \dd<117/25.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ and the alternating Taylor series for $\arctan$ give the rational bound $\pi<31416/10000$.  On $x>0$, the positive Taylor polynomial $\sum_{n=0}^m x^n/n!$ is a rational lower bound for $e^x$ when $x\in\mathbb Q$.  The tail after $m$ is bounded above by its first omitted term divided by $1-x/(m+2)$ whenever $m+2>x$.
+
+Apply Lemma~\ref{lem:gamma} to lower-bound the numerator Gamma factors and upper-bound $\Gamma(4/5)$.  The executable certificate verifies, by exact rational comparison,
+\begin{equation}\label{eq:rational-gamma}
+\frac{I_{1,121}^5 I_{2,121}^3 I_{3,121}}{I_{4,120}+E_{32}^{-1}}
+>16\left(\frac{31416}{10000}\right)^2
+\left(\sum_{n=0}^{40}\frac{(2597/500)^n}{n!}
++\frac{(2597/500)^{41}}{41!\,(1-(2597/500)/42)}\right).
+\end{equation}
+This establishes the first inequality in \eqref{eq:target-bounds}.  The remaining three bounds follow, respectively, by verifying the strictly positive rational comparisons
+\[
+\sum_{n=0}^{14}\frac{(919/500)^n}{n!}>2\frac{31416}{10000},\qquad
+\sum_{n=0}^{10}\frac{(347/500)^n}{n!}>2,\qquad
+\sum_{n=0}^{18}\frac{(161/100)^n}{n!}>5.
+\]
+Finally,
+$\dd=(72\log2+85\log5)/40<
+(72\cdot347/500+85\cdot161/100)/40<117/25$.
+Every displayed strict rational inequality is checked by the accompanying script with Python's standard-library \texttt{fractions.Fraction}; no numerical analytic approximation is accepted as proof.\end{proof}
+
+\section{The closed contradiction and the corrected conjecture}
+\begin{theorem}[A certified necessary additive constant]\label{thm:main}
+For the \emph{actual} curve and good-reduction field of \eqref{eq:curve}, the following hold.
+\begin{enumerate}
+\item The naive arithmetic Chern quantities
+\[
+\mathsf c_1^2=e+4\dd,\qquad
+\mathsf c_2=12h-e+2\dd
+\]
+satisfy $\mathsf c_1^2>0$ and $\mathsf c_2<0$.  Consequently $\mathsf c_1^2\le A\mathsf c_2$ fails for \emph{every} $A>0$.
+\item Suppose Parshin's corrected formula \eqref{eq:parshin} holds for this curve, with $c_1,c_2\ge0$ and an additive constant $c_3$. Then necessarily
+\begin{equation}\label{eq:general}
+\boxed{\ c_3>\frac{823}{50}\,c_1-\frac{234}{25}\,c_2+(1+c_1)e.\ }
+\end{equation}
+In particular if $c_1=3$ and $c_2=1$, then
+\begin{equation}\label{eq:necess}
+\boxed{\ c_3>\frac{2001}{50}+4e\ge\frac{2001}{50}=40.02.\ }
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:hb} and $e\ge0$,
+\[
+\mathsf c_2<12\cdot(-2597/1000)+2\cdot117/25-e
+=-21.804-e<0.
+\]
+The other Chern quantity is strictly positive since $\dd>0$ and $e\ge0$.  This settles (1) with no appeal to a numerical estimate for $e$.
+
+The arithmetic Noether equality \eqref{eq:noether} and Lemma~\ref{lem:bounds} give
+\begin{equation}\label{eq:delta-negative}
+\delta_F(C_\mathbb C)=12h-e+8\log(2\pi)
+<-\frac{823}{50}-e.
+\end{equation}
+As $C/K$ has everywhere good reduction, the finite-node sum in \eqref{eq:parshin} vanishes.  For genus $2$, the normalized conjectured bound reads $e\le c_1\delta_F+2c_2\dd+c_3$.  By \eqref{eq:delta-negative} and $\dd<117/25$,
+\[
+e<-\frac{823}{50}c_1-c_1e+\frac{234}{25}c_2+c_3.
+\]
+Rearrangement proves \eqref{eq:general}.  Substitution gives
+$\frac{823}{50}\cdot3-\frac{234}{25}=\frac{2469-468}{50}=\frac{2001}{50}$.
+\end{proof}
+
+\begin{remark}[Exactly what was and was not decided]
+The theorem rules out the \emph{specific uncorrected coefficient choice} $(3,1,0)$ and all naive $c_1^2\le A c_2$ estimates for this curve, in accordance with \cite{BMM,JK}.  It does \emph{not} rule out formula (10) for sufficiently large $c_3$, nor does it settle the general genus-three conjecture.  The signed Faltings delta is negative in this example; replacing it by $|\delta_F|$ changes the question.  The complete calculation depends on Bost--Mestre--Moret-Bailly's \emph{published and proved} geometric model/height identity, plus Faltings positivity; these ingredients are not yet kernel-formalized in the project's Lean repository.  The newly supplied rational inequalities themselves are completely certified.\end{remark}
+
+\section{Consequences for an end-to-end Parshin research programme}
+The target should henceforth be frozen at the start of every iteration:
+\begin{enumerate}
+\item The \textbf{uncorrected} $c_1=3,c_2=1,c_3=0$ formulation is already false, so no search for its proof is mathematically meaningful.
+\item The \textbf{corrected} original formula (10), with signed $\delta_F$ and a nonzero additive constant, is the relevant conjecture.  Bounds on full node thickness, on $|\delta_F|$, or on fixed-field invariants before acquiring semistable reduction are different statements.
+\item A candidate ``end-to-end'' genus-three theorem must start with an explicit proper semistable arithmetic curve, identify its actual finite singularity counts and normalized field discriminant, prove its Hodge and Arakelov metric comparison, and obtain a final inequality for \emph{the same actual objects}.  An algebraic identity or conditional numerical ledger is not a substitute.
+\item This genus-two benchmark should be a negative control for any claimed universal inequality: if a proposed proof asserts a nonnegative arithmetic $c_2$ in all genera, the actual curve \eqref{eq:curve} already disproves that inference.
+\end{enumerate}
+This closes one precise part of the target, while openly leaving the higher-genus geometric construction and the general Parshin upper bound unresolved.
+
+\section*{Reproducibility and audit boundaries}
+Run \texttt{python3 verify\_xli.py} using only Python's standard library.  The verifier performs exact rational comparisons for all Gamma intervals, Machin $\pi$ interval, exponential inequalities, root discriminant, and the final $2001/50$ bound; it is \emph{not} a Lean kernel proof of the external Arakelov geometry.  The script exits with a nonzero status if any certificate fails.  Proof claims about actual curves are attributed to the primary literature below, not inferred from floating-point experiments.
+
+\begin{thebibliography}{9}\small
+\bibitem{Parshin} A. N. Parshin, \emph{On the Application of Ramified Coverings in the Theory of Diophantine Equations}, Math. USSR Sbornik \textbf{66} (1990), 249--264, \S1, formulas (9)--(10). \url{https://doi.org/10.1070/SM1990V066N01ABEH001171}.
+\bibitem{BMM} J.-B. Bost, J.-F. Mestre, L. Moret-Bailly, \emph{Sur le calcul explicite des ``classes de Chern'' des surfaces arithm\'etiques de genre 2}, Ast\'erisque \textbf{183} (1990), 69--105, especially Proposition 12, \S4.5, pp. 93--95. \url{https://numdam.org/item/AST_1990__183__69_0.pdf}.
+\bibitem{JK} J. Jorgenson and J. Kramer, \emph{Effective bounds for Faltings's delta function}, Ann. Fac. Sci. Toulouse \textbf{23} (2014), 665--698, \S7.1. \url{https://doi.org/10.5802/afst.1420}.
+\bibitem{Faltings} G. Faltings, \emph{Calculus on arithmetic surfaces}, Ann. of Math. \textbf{119} (1984), 387--424.  Positivity input as quoted in \cite[\S4.5]{BMM}.
+\end{thebibliography}
+\end{document}

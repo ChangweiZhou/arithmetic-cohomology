@@ -1,0 +1,314 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/picard-terminal-geometry/ACCEPTANCE_GATES.md": "46102c75f29eb1f6767aa4658005e7a61477bd53c58dba2cfb9aa6c03d7f301a",
+    "docs/Parshin/sources/picard-terminal-geometry/PICARD_TERMINAL_GEOMETRY.md": "5543686f9acfd57c56c188b90d2c8797e2e6258fa812da55a04d11525940a0bc",
+    "docs/Parshin/sources/picard-terminal-geometry/PICARD_TERMINAL_GEOMETRY.pdf": "0e956db84010e6e4f6c1af0d1cd643bba968a70f13f020fc1e17a432b9bb74aa",
+    "docs/Parshin/sources/picard-terminal-geometry/SHA256.json": "ca80d9d932e16546c160d682c8a0147301b432fc4faea38b42db5d3cd48afabc",
+    "docs/Parshin/sources/picard-terminal-geometry/verification.json": "8943d858bdc722732934e100b07f8a3c4a51fbead0582adcf0b062d94b50df78",
+    "docs/Parshin/sources/picard-terminal-geometry/verify_terminal.py": "cd559b8a84966ac5e56a3cfa056718b1d995b66692eb7c195a73cf49b68cd301"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.PicardTerminalGeometry.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-10T00:52:57.822129+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exact_verifier": {
+    "checks": [
+      "base blowup via normalized coordinates",
+      "cover via normalized coordinates",
+      "node Jac zz",
+      "node Jac zq",
+      "node Jac qz",
+      "node Jac qq",
+      "unit near node",
+      "Euler E expanded",
+      "E at node",
+      "tail to node normalized C",
+      "tail node q = C^2 v^3",
+      "tail node uv=s after scaling",
+      "tail node zC\u00b2=u\u00b3",
+      "tail node yC=u\u00b2",
+      "main adjunction derivative",
+      "divided Petri section 1",
+      "divided Petri section 2",
+      "Hodge main B4 pole constant",
+      "Hodge main B5 double-pole constant",
+      "Hodge tail B5 double-pole constant",
+      "Hodge tail theta1 nonzero",
+      "tame Hodge determinant",
+      "Petri determinant",
+      "Fitting minor gcd level 1",
+      "cluster discriminant identity",
+      "pencil discriminant",
+      "limiting complex rescale",
+      "primitive section tame valuation identity",
+      "primitive section wild cancellation",
+      "wild Hodge frame determinant",
+      "affine partial x",
+      "plane infinity derivative",
+      "tail derivative x at branch",
+      "tail derivative y",
+      "ramification ledger k=1..24"
+    ],
+    "count": 35,
+    "ramification": [
+      {
+        "k": 1,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 1,
+        "normalized_primitive_order": "1/2",
+        "normalized_thickness": "1/6"
+      },
+      {
+        "k": 2,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 1,
+        "normalized_primitive_order": "1",
+        "normalized_thickness": "1/3"
+      },
+      {
+        "k": 3,
+        "max_reduced_cost": "1/2",
+        "minimal_ramification": 2,
+        "node_order_over_extension": 1,
+        "normalized_primitive_order": "3/2",
+        "normalized_thickness": "1/2"
+      },
+      {
+        "k": 4,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 2,
+        "normalized_primitive_order": "2",
+        "normalized_thickness": "2/3"
+      },
+      {
+        "k": 5,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 5,
+        "normalized_primitive_order": "5/2",
+        "normalized_thickness": "5/6"
+      },
+      {
+        "k": 6,
+        "max_reduced_cost": "1",
+        "minimal_ramification": 1,
+        "node_order_over_extension": 1,
+        "normalized_primitive_order": "3",
+        "normalized_thickness": "1"
+      },
+      {
+        "k": 7,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 7,
+        "normalized_primitive_order": "7/2",
+        "normalized_thickness": "7/6"
+      },
+      {
+        "k": 8,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 4,
+        "normalized_primitive_order": "4",
+        "normalized_thickness": "4/3"
+      },
+      {
+        "k": 9,
+        "max_reduced_cost": "1/2",
+        "minimal_ramification": 2,
+        "node_order_over_extension": 3,
+        "normalized_primitive_order": "9/2",
+        "normalized_thickness": "3/2"
+      },
+      {
+        "k": 10,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 5,
+        "normalized_primitive_order": "5",
+        "normalized_thickness": "5/3"
+      },
+      {
+        "k": 11,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 11,
+        "normalized_primitive_order": "11/2",
+        "normalized_thickness": "11/6"
+      },
+      {
+        "k": 12,
+        "max_reduced_cost": "1",
+        "minimal_ramification": 1,
+        "node_order_over_extension": 2,
+        "normalized_primitive_order": "6",
+        "normalized_thickness": "2"
+      },
+      {
+        "k": 13,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 13,
+        "normalized_primitive_order": "13/2",
+        "normalized_thickness": "13/6"
+      },
+      {
+        "k": 14,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 7,
+        "normalized_primitive_order": "7",
+        "normalized_thickness": "7/3"
+      },
+      {
+        "k": 15,
+        "max_reduced_cost": "1/2",
+        "minimal_ramification": 2,
+        "node_order_over_extension": 5,
+        "normalized_primitive_order": "15/2",
+        "normalized_thickness": "5/2"
+      },
+      {
+        "k": 16,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 8,
+        "normalized_primitive_order": "8",
+        "normalized_thickness": "8/3"
+      },
+      {
+        "k": 17,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 17,
+        "normalized_primitive_order": "17/2",
+        "normalized_thickness": "17/6"
+      },
+      {
+        "k": 18,
+        "max_reduced_cost": "1",
+        "minimal_ramification": 1,
+        "node_order_over_extension": 3,
+        "normalized_primitive_order": "9",
+        "normalized_thickness": "3"
+      },
+      {
+        "k": 19,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 19,
+        "normalized_primitive_order": "19/2",
+        "normalized_thickness": "19/6"
+      },
+      {
+        "k": 20,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 10,
+        "normalized_primitive_order": "10",
+        "normalized_thickness": "10/3"
+      },
+      {
+        "k": 21,
+        "max_reduced_cost": "1/2",
+        "minimal_ramification": 2,
+        "node_order_over_extension": 7,
+        "normalized_primitive_order": "21/2",
+        "normalized_thickness": "7/2"
+      },
+      {
+        "k": 22,
+        "max_reduced_cost": "1/3",
+        "minimal_ramification": 3,
+        "node_order_over_extension": 11,
+        "normalized_primitive_order": "11",
+        "normalized_thickness": "11/3"
+      },
+      {
+        "k": 23,
+        "max_reduced_cost": "1/6",
+        "minimal_ramification": 6,
+        "node_order_over_extension": 23,
+        "normalized_primitive_order": "23/2",
+        "normalized_thickness": "23/6"
+      },
+      {
+        "k": 24,
+        "max_reduced_cost": "1",
+        "minimal_ramification": 1,
+        "node_order_over_extension": 4,
+        "normalized_primitive_order": "12",
+        "normalized_thickness": "4"
+      }
+    ],
+    "scope": "exact algebra only; scheme-theoretic global conclusions rely on standard theorems separately",
+    "status": "PASS"
+  },
+  "exit_code": 0,
+  "head_at_end": "ce5739e17739718f5cc0dca52f918d218851e1a0",
+  "head_at_start": "ce5739e17739718f5cc0dca52f918d218851e1a0",
+  "jobs": 3119,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 46,
+    "module_counts": {
+      "RequestProject.Parshin.PicardTerminalGeometry.Asymptotics": 9,
+      "RequestProject.Parshin.PicardTerminalGeometry.Injectivity": 4,
+      "RequestProject.Parshin.PicardTerminalGeometry.IntegralClosure": 5,
+      "RequestProject.Parshin.PicardTerminalGeometry.UnitRecovery": 28
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/PicardTerminalGeometry.lean": "723bd284eb5c93a8296d320f831489108a93245f32689f2d3c00518208c5b18f",
+    "RequestProject/Parshin/PicardTerminalGeometry/Asymptotics.lean": "412839fc1d3e0fbe7ae1a73f82a38f72bd1f7d0ce39e1024237f88c0ef3108c8",
+    "RequestProject/Parshin/PicardTerminalGeometry/Audit.lean": "5addabbb61f7d9d544790255878f53950fedfb476212d17438aeb49644af998a",
+    "RequestProject/Parshin/PicardTerminalGeometry/Injectivity.lean": "86ea4ea6af2bab0735a37105041e0d285ab02c44de6605febddd8ea4d2f704a3",
+    "RequestProject/Parshin/PicardTerminalGeometry/IntegralClosure.lean": "c37cac47e247dba155e81c083ff66f803d84a789a715ee7bff9e577c2e411196",
+    "RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean": "31d0e633df0050fff3990280c743ac7473a52d6eebac718c20a83e64f2a3efd6",
+    "RequestProject/Parshin/PicardVerticalClosure/Compact.lean": "9a2f6fe9ee2fbb34294a202c0134bbfd6ae46be2ad6adcadbfa5b11f34bc4133",
+    "RequestProject/Parshin/PicardVerticalClosure/Integration.lean": "2ad1361354fc526688fcc01049ccde1d36e0360462e9d21ed520bb0abefb9e31",
+    "RequestProject/Parshin/PicardXLB/ChartRings.lean": "8ad63f9b6aabfb18baac6402695dfac70659ec2216eaaae215a6782487a00d8f",
+    "RequestProject/Parshin/PicardXLB/Integrality.lean": "10f17526321c73335790f83e97f52969a01f0b2e24e1cfc98b6e8bb90035b310",
+    "RequestProject/Parshin/PicardXLB/NodeAlgebra.lean": "8986ca65ed65262145abd0cd19496675b9aba7e04ebbbfd955ff3a227847b650",
+    "RequestProject/Parshin/PicardXLB2/FiniteNormalization.lean": "acf69b7ef5900addb76e8116cc85443db3fbecc4ed252e630e70f314221fe9ec",
+    "RequestProject/Parshin/PicardXLB2/NormalizationLift.lean": "e4ef124f468bd03e109c1df8e5c88d26ab6d7b0269f3bdfa400812dc0ef84f7e",
+    "RequestProject/Parshin/PicardXLB2/NormalizationRelations.lean": "7f8e50d929aa9096a14aaa8b352138232ec281fa5040667a1f979c41689d5fbd",
+    "RequestProject/Parshin/PicardXLB2/Syzygies.lean": "114a83f40d92b01cdc9d2c20ce234afa57ba1b256f7fd21da5b5a2693fb43778",
+    "RequestProject/Parshin/PicardXLF/Defect.lean": "f610cc0dfdb067f2d304ba4f24647be1495f65cc695369cc2a2f3877cdab135d",
+    "RequestProject/Parshin/PicardXLG/CompactBound.lean": "e88d7d2844aad932d74e2396b7584247f095c7a16fd11ae07e44f02c114f7aaa",
+    "RequestProject/Parshin/PicardXLG/SectionNorm.lean": "ee5f5fefc9d3675d376573aefb5312cbbc45749202be09fc1b0cd67899f8b9ab"
+  },
+  "log": "docs/Parshin/PICARD_TERMINAL_GEOMETRY_2026-10-09.focused-check.txt",
+  "log_sha256": "1024290393798e74e0186ef340a08954ba8372f5df01a790f032f052931e80e7",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Actual unit-open candidate presentation ring equivalence; generic injectivity descended using parameter torsion-freeness; finite normal fraction-field integral-closure identification; conditional continuous-metric defect limits and ratio convergence. Normality, actual blowup/completion/stable geometry, Hodge and Noether metric identities remain uninstantiated inputs.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 18,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-10T00:51:47.159590+00:00"
+}

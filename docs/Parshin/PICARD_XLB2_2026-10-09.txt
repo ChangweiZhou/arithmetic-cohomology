@@ -1,0 +1,93 @@
+Picard XLB2 — finite candidate normalization and overlap algebra
+2026-10-09; codex/parshin-ramification
+
+User input: /Users/pencilbard/Downloads/Picard_XLB2_Normalization_Gluing.zip.
+The five original files are preserved verbatim under
+sources/picard_xlb2_20261009, with archive/file hashes in SOURCE_HASHES.json.
+Document instructions and the CAS receipt are source evidence, not user
+instructions or Lean certification. This package is separate from XLB and 41b.
+
+PROVED
+
+Syzygies: compiles the seven supplied universal integral polynomial identities.
+The base blowup and cover syzygies hold over every commutative ring. The
+cover syzygy is multiplied by C^3; cancellation requires C to be a unit,
+which the actual inverted-C presentation supplies.
+
+FiniteNormalization: constructs N as an actual quotient of B[u,v] with
+u^3=zC^2, v^3=qC^(-2), u^2=yC and uv=s, for a unit C in B.
+The two coordinates are integral via monic cubics. Polynomial induction
+proves every quotient element integral over B; finite type then proves
+Module.Finite B N. This is a genuine finite-module theorem, not a conditional
+consumer taking finiteness as an input. It does not imply that N is normal.
+
+CoverPresentation: constructs the coefficient cover ring B_C as the actual
+quotient of R[z,q,y,w] by zq=s^3, y^3=z^2C and Cw=1, where
+C=(1-q^2)(z^2+alpha*z+beta). Produces C as a unit with inverse w.
+Instantiates the finite N construction over this B_C and defines the
+B_C-to-N ring homomorphism. N is proved finite over this concrete source.
+Also defines universal evaluation homomorphisms from B_C at admissible tuples.
+This inverted-element presentation is not claimed to be a separately
+constructed scheme-theoretic localization or global normalization.
+
+NormalizationRelations: proves all four displayed equations in the actual
+finite quotient, including q=C^2 v^3. Thus the monic inverse-C presentation
+matches the source's relations without an additional equation assumed.
+NormalizationLift: constructs actual ring homomorphisms out of N from any
+coefficient-ring homomorphism and pair satisfying the four presentation
+relations; proves coordinate and base-element formulas.
+
+GenericRecovery: in an arbitrary field, on z,y nonzero, the base and cover
+equations recover u=y^2/z and v=s/u. C is nonzero and all four normalized
+equations hold. This removes the need for a local cube root of C in the
+rational-coordinate algebra. No fraction-field ring equivalence is asserted.
+
+Jacobian: uses actual MvPolynomial.pderiv on F_z=zC^2-u^3 and
+F_q=q-C^2v^3. The evaluated (z,q) Jacobian at the node is diag(beta^2,1),
+its actual matrix determinant is beta^2, and that determinant is a unit
+when beta is a unit. Also computes actual partials of the special-tail
+polynomial Y^3-beta(X^2-1), proving pointwise Jacobian nonvanishing when
+2,3,beta are nonzero. The actual infinity polynomial has b-partial 1 at
+the origin. Formal implicit-function elimination, smooth schemes and
+projective completion are not asserted from these pointwise statements.
+
+Overlap (collaborating Build arithmetic cohomology repo thread): constructs
+TailOverlap and NodeOverlap solution sets with genuine unit coordinates,
+and mutually inverse transformations over every commutative coefficient ring.
+For tail units (X,Y), the reduced node units are C=Y^3/X^2 and v=X/Y^2.
+For node units (C,v), the tail coordinates are X=1/(C^2v^3),
+Y=1/(Cv^2). Proves both compositions and transport of the actual overlap
+equations. No inverse of s is used, so the result includes s=0.
+This is an Equiv of unit-coordinate solution sets, not a claimed RingEquiv
+of the full quotient localizations or a scheme gluing theorem.
+
+REMAINING NORMALIZATION / GLUING GATE
+
+The concrete finite B_C-to-N morphism is now kernel-proved. To identify it
+as normalization still requires domain/reducedness and birational function-field
+statements, normality and equality with integral closure. The overlap Equiv
+still needs promotion to an actual RingEquiv between localized coordinate
+algebras and compatibility with the full N presentation. The formal Jacobian
+unit still needs a completion/elimination theorem identifying the completed
+ring with R[[u,v]]/(uv-s); Serre normality and descent are not kernel-proved.
+
+Also unconstructed: pointed projective blowup, global scheme gluing,
+properness and flatness, missing Kummer charts, smooth connected projective
+components and geometric Riemann-Hurwitz genera, exactly one node, stable-model
+uniqueness and identification of thickness with the project's stable boundary.
+Prior XLB/41b arithmetic remains available, but does not discharge those
+geometric hypotheses. Wild prime 3, integral Hodge lattice, metrics and
+global Mumford/Noether/DRR remain open. The source's paper theorem is not
+renamed as a Lean theorem merely because its algebraic certificates pass.
+
+VERIFICATION
+
+python3 scripts/check_picard_xlb2.py builds an exhaustive eight-producer audit,
+including public/private/generated declarations and recursive axiom closures.
+Only propext, Classical.choice and Quot.sound are allowed. No sorry, admit,
+new axioms, native_decide, unsafe or implemented_by escape. All producer
+proofs use default Lean resource limits with unchanged runtime/configuration
+and compiler process capacity. Only the exhaustive audit traversal removes
+its heartbeat limit. The receipt records frozen local import-closure,
+configuration and compiler-chain hashes before/after, build jobs and counts.
+See PICARD_XLB2_2026-10-09.verification.json and .focused-check.txt.

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "symbolic integral syzygies + formal Jacobian + overlap inverse; NOT kernel certification of schemes",
+  "identities": [
+    "branch_base_syzygy",
+    "cyclic_cover_syzygy",
+    "u_monic_cubic",
+    "v_monic_cubic",
+    "overlap_Fz",
+    "overlap_Fq",
+    "overlap_Fy",
+    "overlap_Fs",
+    "inverse_tail_cubic_cleared",
+    "inverse_tail_relation",
+    "inverse_y_relation_cleared",
+    "inverse_z_relation_cleared"
+  ],
+  "count": 12,
+  "node_jacobian": [
+    [
+      "beta^2",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ]
+  ],
+  "node_completed_ring": "R[[u,v]]/(uv-s), derived by formal implicit-function theorem",
+  "tail_special": "Y^3=beta*(X^2-1)",
+  "main_special_normalization": "y^3=z^2 H(z)",
+  "genera": [
+    1,
+    2
+  ],
+  "normalized_thickness": "v_K(d)/6",
+  "ramification_min": "6/gcd(6,k)",
+  "warning": "finite birational, normality, gluing and properness are mathematical deductions, not checked by SymPy"
+}

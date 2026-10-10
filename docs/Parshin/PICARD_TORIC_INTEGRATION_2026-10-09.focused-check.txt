@@ -1,0 +1,203 @@
+⚠ [3102/3141] Replayed RequestProject.Parshin.PicardXLB.NodeAlgebra
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:69:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:85:33: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:85:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3106/3141] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8039/8049] Replayed RequestProject.Parshin.PicardToricIntegration.NodeDualizing
+warning: RequestProject/Parshin/PicardToricIntegration/NodeDualizing.lean:129:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8042/8049] Replayed RequestProject.Parshin.PicardTerminalGeometry.UnitRecovery
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:22:65: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_pow, mul_assoc, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:28:65: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [mul_assoc, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:28:80: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [mul_assoc, mul_left_comm,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:35:24: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  simp [mul_p̵o̵w̵,̵ ̵m̵u̵l̵_̵assoc, mul_left_comm, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:35:44: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [mul_pow, mul_assoc, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:36:29: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵m̵u̵l̵_̵c̵o̵m̵m̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:57:65: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵m̵u̵l̵_̵p̵o̵w̵,̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵[̲m̲u̲l̲_̲a̲s̲s̲o̲c̲,̲ mul_left_comm,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:57:74: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [mul_pow, m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵mul_left_comm,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardTerminalGeometry/UnitRecovery.lean:121:23: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8044/8049] Replayed RequestProject.Parshin.PicardToricIntegration.LocalCharts
+warning: RequestProject/Parshin/PicardToricIntegration/LocalCharts.lean:16:37: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵a̵i̵l̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲t̲a̲i̲l̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardToricIntegration/LocalCharts.lean:16:48: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵a̵i̵l̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲t̲a̲i̲l̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardToricIntegration/LocalCharts.lean:16:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardToricIntegration/LocalCharts.lean:64:25: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵i̵c̵a̵r̵d̵P̵r̵o̵j̵e̵c̵t̵i̵v̵e̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲p̲i̲c̲a̲r̲d̲P̲r̲o̲j̲e̲c̲t̲i̲v̲e̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardToricIntegration/LocalCharts.lean:64:36: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵i̵c̵a̵r̵d̵P̵r̵o̵j̵e̵c̵t̵i̵v̵e̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲p̲i̲c̲a̲r̲d̲P̲r̲o̲j̲e̲c̲t̲i̲v̲e̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8045/8049] Replayed RequestProject.Parshin.PicardXLC.DeterminantFrame
+warning: RequestProject/Parshin/PicardXLC/DeterminantFrame.lean:29:95: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/PicardXLC/DeterminantFrame.lean:29:95: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [8048/8049] Built RequestProject.Parshin.PicardToricIntegration (193s)
+ℹ [8049/8049] Built RequestProject.Parshin.PicardToricIntegration.Audit (440s)
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.ToricPresentation 18
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.OldChartEquiv 32
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.KummerUnit 15
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.NodeDualizing 34
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.SeriesDecomposition 19
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.CompletedChart 27
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.AffineChart 4
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.LocalCharts 15
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_MODULE RequestProject.Parshin.PicardToricIntegration.SectionBudget 15
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_TOTAL_DECLARATIONS 179
+info: RequestProject/Parshin/PicardToricIntegration/Audit.lean:8:0: PARSHIN_PICARD_TORIC_INTEGRATION_KERNEL_PASSED
+Build completed successfully (8049 jobs).

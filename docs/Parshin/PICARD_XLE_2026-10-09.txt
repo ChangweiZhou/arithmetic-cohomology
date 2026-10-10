@@ -1,0 +1,72 @@
+Picard XLE — wild coordinate and 3-adic cube-class checkpoint
+2026-10-09
+
+Repository scope
+Existing checkout and branch codex/parshin-ramification; no new branch.
+Source archive: docs/Parshin/sources/picard_xle_20261009, unchanged original
+Markdown, Python and JSON, with a SHA256 manifest. The source JSON's assertions
+about stable boundary and the degree-24 field are research claims, not accepted
+Lean certificates. No source-script instruction is treated as user authority.
+
+New established proofs
+Coordinates.lean constructs the actual affine coordinate functions and the
+full homogeneous quartic with its divided coefficient b explicit. It proves
+the cleared coordinate identity modulo lambda^8=3, reduction of the polynomial,
+the cubic residue identity, an actual invertible affine coordinate equivalence
+over any field with lambda nonzero, and equivalence of the two affine equations
+when lambda*b=1-a^2. It does not assume b is integral.
+
+SpecialJacobian.lean defines the actual homogeneous special-fibre polynomial
+in MvPolynomial, computes all three polynomial partial derivatives, and proves
+that they cannot vanish at any nonzero projective coordinate vector over any
+characteristic-three field. This includes infinity and arbitrary residue field
+extensions; it does not construct a smooth projective scheme.
+
+UnitCubes.lean uses actual p-adic Hensel lifting for q+3q^2+3q^3-r to construct
+a unit b with b^3=1+9r for every r in Z_3. It proves the six-class modulo-nine
+certificate by kernel computation, then lifts through the actual kernel of
+PadicInt.toZModPow to prove every unit t=2^k*b^3 for k in Fin 3 and b a unit
+of Z_3. In any supplied field extension containing alpha with alpha^3=2,
+it produces a unit cube root of every t by alpha^k*b. The field extension is
+not constructed here and its ramification degree is not assumed as a conclusion.
+
+Frame.lean constructs the actual affine MvPolynomial and proves its W partial
+equals the square of the transformed y. The actual coefficient transition
+matrix has determinant lambda^16=9. Its rows agree with the transformed
+coordinate coefficient formulas. No module is declared to be a Hodge lattice
+merely because it has the proposed basis.
+
+LocalArithmetic.lean proves that 256*t^3-27 is a unit in Z_3 for every unit t,
+using p-adic norms rather than finite sampling. It proves the determinant norm
+comparison in any normed field containing lambda with lambda^8=3. This is not
+an assertion that lambda lies in Z_3, nor an actual normalized Hodge order.
+
+Remaining bridges
+1. Construct Q_3(cuberoot(2), eighthroot(3)) with its valuation, prove the
+   Eisenstein/coprime-compositum degree and total ramification index 24.
+2. In its valuation ring, prove the residue and fractional coefficient bounds,
+   particularly (1-a^2)/lambda in the maximal ideal. The universal cubic
+   identity is proved, but it is not a substitute for these valuation facts.
+3. Construct the projective quartic scheme over that ring and connect the
+   polynomial Jacobian result to actual smoothness, properness and flatness.
+4. Instantiate relative plane-quartic adjunction and Hodge pushforward. Only
+   then does the proved determinant 9 become the Hodge index +2, and only an
+   actual smooth integral model proves the stable-node discriminant zero.
+5. Prove the ternary discriminant transformation/identification. The unit
+   property of the candidate factor does not identify a geometric discriminant.
+6. Finish the tame stable model, global Hodge sheaf and metric/Noether bridges
+   before claiming arithmetic saturation or a convergent arithmetic defect.
+No conductor vanishing, global fixed-number-field statement or Parshin result
+is claimed. The source explicitly distinguishes these from stable good reduction.
+
+Verification
+The companion focused-check log and verification JSON record the exhaustive
+kernel audit, exact focused Lake command, source closure, compiler/configuration
+hashes and source archive hashes. The guard rejects forbidden proof bypasses
+and requires frozen inputs unchanged. Only standard logical axioms are allowed.
+No full-repository rebuild or Python-as-proof-oracle computation is used.
+
+Acceptance receipt: 46 declarations across five modules; 3,122 focused Lake
+jobs completed successfully. Exhaustive kernel audit allowed exactly propext,
+Classical.choice and Quot.sound. All seven source-closure files and frozen
+inputs were unchanged; no forbidden proof-bypass tokens were found.
