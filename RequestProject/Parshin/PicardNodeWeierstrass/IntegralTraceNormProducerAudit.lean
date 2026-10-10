@@ -2,6 +2,7 @@ import RequestProject.Parshin.PicardNodeWeierstrass.IntegralTraceNormProducer
 import RequestProject.Parshin.PicardNodeWeierstrass.IntegralCoordinatesProducer
 import RequestProject.Parshin.PicardNodeWeierstrass.PicardQuadraticField
 import RequestProject.Parshin.PicardNodeWeierstrass.IntegralClosedDescent
+import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticNormality
 
 open Lean Elab Command
 set_option maxHeartbeats 0
@@ -17,7 +18,8 @@ run_cmd do
     `RequestProject.Parshin.PicardNodeWeierstrass.IntegralCoordinatesProducer,
     `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionEmbedding,
     `RequestProject.Parshin.PicardNodeWeierstrass.PicardQuadraticField,
-    `RequestProject.Parshin.PicardNodeWeierstrass.IntegralClosedDescent
+    `RequestProject.Parshin.PicardNodeWeierstrass.IntegralClosedDescent,
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticNormality
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
