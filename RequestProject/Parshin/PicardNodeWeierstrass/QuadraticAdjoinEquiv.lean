@@ -69,11 +69,11 @@ def twoCoordinateEquiv (w s : A) :
       (R:=A) (a:=(-s)) (b:=w)
       (A:=P) ⟨root,hrel⟩
   apply AlgEquiv.ofAlgHom f g
-  · apply AdjoinRoot.algHom_ext
-    change g (f root) = root
-    simp [f,g,root]
   · apply QuadraticAlgebra.algHom_ext
     change f (g (QuadraticAlgebra.omega : Q)) = QuadraticAlgebra.omega
     simp [f,g]
+  · apply AdjoinRoot.algHom_ext
+    change g (f root) = root
+    simp [f,g,root]
 
 end ArithCoh.Parshin.PicardNodeWeierstrass
