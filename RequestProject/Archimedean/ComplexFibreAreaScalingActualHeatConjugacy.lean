@@ -59,7 +59,7 @@ local notation "ev0" => complexFibreIntegratedResolventBasisLaplacianEigenvalue
 /-- Positive c induces an explicit nonnegative real spectral factor.
 The proof uses positivity of the actual density scale and original
 Laplacian eigenvalue nonnegativity, not a supplied cA spectrum. -/
-theorem complexFibreAreaScaleInvEv_nonneg (i : I0) :
+theorem complexFibreAreaScaleInvEv_nonneg (hc : 0 < c) (i : I0) :
     0 ≤ c⁻¹ * ev0 i :=
   mul_nonneg (inv_nonneg.mpr hc.le)
     (complexFibreIntegratedResolventBasisLaplacianEigenvalue_nonneg
