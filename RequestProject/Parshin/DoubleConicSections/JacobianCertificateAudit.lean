@@ -1,0 +1,4 @@
+import RequestProject.Parshin.DoubleConicSections.JacobianCertificate
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_special_jacobian_bezout
