@@ -1,0 +1,36 @@
+name: DRR degree-one original span and Gram (prefix)
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneCoreAudit.lean'
+      - '.github/workflows/drr-positive-one-prefix.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-positive-one-prefix-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lean-prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original Dolbeault span and exact Gram matrix
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneCoreAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
