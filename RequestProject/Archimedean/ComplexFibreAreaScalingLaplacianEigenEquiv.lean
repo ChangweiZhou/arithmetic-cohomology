@@ -67,7 +67,7 @@ def complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv (lam : ℂ) :
     ⟨(U).symm (y : E1), by
       have hrev := complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
         C σ hSmooth L P A H c hc (((c : ℂ)⁻¹) * lam) y.val y.property
-      simpa only [complexFibreAreaScaleEigScalar_cancel C σ hSmooth L P A H c hc lam] using hrev⟩
+      simpa only [complexFibreAreaScaleEigScalar_cancel c hc lam] using hrev⟩
   left_inv := by
     intro x
     apply Subtype.ext
