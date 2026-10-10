@@ -138,8 +138,9 @@ variable {ω₀ : V} {ℒ : Submodule R V} {Δ : R}
 /-- `ℒ^{⊗12} = R·ω₀^{⊗12}` for a free Hodge line `ℒ = R·ω₀`. -/
 lemma powLattice_hodge (hℒ : ℒ = R ∙ ω₀) :
     powLattice K ℒ 12
-      = lineSpan (1 : Submodule R K) (PiTensorProduct.tprod K fun _ : Fin 12 => ω₀) := by
-  rw [hℒ, ← lineSpan_one, powLattice_lineSpan, one_pow]
+      = lineSpan (1 : Submodule R K)
+          (PiTensorProduct.tprod K fun _ : Fin 12 => ω₀) := by
+  rw [hℒ, ← lineSpan_one (K := K), powLattice_lineSpan, one_pow]
 
 /-- **The discriminant section has order `v(Δ)`.** For the Hodge lattice
 `ℒ = R·ω₀` and `Δ ≠ 0`, the section `Δ·ω₀^{⊗12}` of `ℒ^{⊗12}` vanishes to
@@ -147,28 +148,32 @@ exactly the valuation order of `Δ` at every place: the N4 normalization. -/
 theorem weierstrass_sectionOrd (v : HeightOneSpectrum R) (hω : ω₀ ≠ 0)
     (hℒ : ℒ = R ∙ ω₀) (hΔ : Δ ≠ 0) :
     sectionOrd K v (powLattice K ℒ 12)
-        ((Δ : K) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀))
-      = count K v (spanSingleton R⁰ (Δ : K)) := by
-  have hΔK : (Δ : K) ≠ 0 := by exact_mod_cast hΔ
+        ((algebraMap R K Δ) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀))
+      = count K v (spanSingleton R⁰ (algebraMap R K Δ)) := by
+  have hΔK : (algebraMap R K Δ) ≠ 0 := by
+    intro h
+    exact hΔ (IsFractionRing.injective R K (by rw [h, map_zero]))
   have htprod : PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀) ≠ 0 :=
     tprod_const_ne_zero hω 12
-  have hs : (Δ : K) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀) ≠ 0 :=
+  have hs : (algebraMap R K Δ) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀) ≠ 0 :=
     smul_ne_zero hΔK htprod
-  have hJ : (spanSingleton R⁰ (Δ : K) : FractionalIdeal R⁰ K) ≠ 0 :=
+  have hJ : (spanSingleton R⁰ (algebraMap R K Δ) : FractionalIdeal R⁰ K) ≠ 0 :=
     spanSingleton_ne_zero_iff.mpr hΔK
   -- Rewrite the lattice so the section becomes a generator:
   -- `R·ω₀^{⊗12} = (Δ)⁻¹·(Δ·ω₀^{⊗12})`.
-  have hrewrite : lineSpan (1 : Submodule R K) (PiTensorProduct.tprod K fun _ : Fin 12 => ω₀)
-      = lineSpan (((spanSingleton R⁰ (Δ : K))⁻¹ : FractionalIdeal R⁰ K) : Submodule R K)
-          ((Δ : K) • PiTensorProduct.tprod K fun _ : Fin 12 => ω₀) := by
+  have hrewrite : lineSpan (1 : Submodule R K)
+          (PiTensorProduct.tprod K fun _ : Fin 12 => ω₀)
+      = lineSpan
+          (((spanSingleton R⁰ (algebraMap R K Δ))⁻¹ : FractionalIdeal R⁰ K) : Submodule R K)
+          ((algebraMap R K Δ) • PiTensorProduct.tprod K fun _ : Fin 12 => ω₀) := by
     rw [lineSpan_smul]
     congr 1
     calc (1 : Submodule R K)
-        = ((((spanSingleton R⁰ (Δ : K))⁻¹ * spanSingleton R⁰ (Δ : K) :
+        = ((((spanSingleton R⁰ (algebraMap R K Δ))⁻¹ * spanSingleton R⁰ (algebraMap R K Δ) :
             FractionalIdeal R⁰ K)) : Submodule R K) := by
           rw [inv_mul_cancel₀ hJ, coe_one]
-      _ = (((spanSingleton R⁰ (Δ : K))⁻¹ : FractionalIdeal R⁰ K) : Submodule R K)
-            * Submodule.span R {(Δ : K)} := by
+      _ = (((spanSingleton R⁰ (algebraMap R K Δ))⁻¹ : FractionalIdeal R⁰ K) : Submodule R K)
+            * Submodule.span R {(algebraMap R K Δ)} := by
           rw [coe_mul, coe_spanSingleton]
   rw [powLattice_hodge hℒ, hrewrite, sectionOrd_lineSpan _ _ hs, count_inv, neg_neg]
 
@@ -178,16 +183,16 @@ by the discriminant section — i.e. `ℒ^{⊗12} ≃ 𝒪(div Δ)` via `1 ↦ �
 theorem weierstrass_mumford_trivialization (hω : ω₀ ≠ 0) (hℒ : ℒ = R ∙ ω₀)
     (hΔ : Δ ≠ 0) :
     tensorLattice K (powLattice K ℒ 12)
-        (lineSpan ((spanSingleton R⁰ (Δ : K) : FractionalIdeal R⁰ K) : Submodule R K)
+        (lineSpan
+          ((spanSingleton R⁰ (algebraMap R K Δ) : FractionalIdeal R⁰ K) : Submodule R K)
           (1 : K))
-      = R ∙ ((Δ : K) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀)
+      = R ∙ ((algebraMap R K Δ) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀)
           ⊗ₜ[K] (1 : K)) := by
-  have hΔK : (Δ : K) ≠ 0 := by exact_mod_cast hΔ
-  rw [powLattice_hodge hℒ, tensorLattice_lineSpan, one_mul, ← lineSpan_one]
-  have hsmul : ((Δ : K) • PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀)) ⊗ₜ[K] (1 : K)
-      = (Δ : K) • (PiTensorProduct.tprod K (fun _ : Fin 12 => ω₀) ⊗ₜ[K] (1 : K)) :=
-    (TensorProduct.smul_tmul _ _ _).symm
-  rw [hsmul, lineSpan_smul, one_mul]
+  have hΔK : (algebraMap R K Δ) ≠ 0 := by
+    intro h
+    exact hΔ (IsFractionRing.injective R K (by rw [h, map_zero]))
+  rw [powLattice_hodge hℒ, tensorLattice_lineSpan, one_mul, ← lineSpan_one (K := K)]
+  rw [lineSpan_smul, one_mul]
   congr 1
   rw [coe_spanSingleton]
 
