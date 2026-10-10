@@ -60,7 +60,6 @@ theorem cycleMean_variance (s y : E → ℝ) (c : ℝ)
           2 * (m - c) * (∑ e : E, s e * (y e - m)) +
           (∑ e : E, s e) * (m - c) ^ 2 := by
           simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
-          ring
     _ = _ := by
           rw [hOrth]
           dsimp [m]
@@ -137,6 +136,6 @@ theorem cycleMean_idempotent (s y : E → ℝ)
     cycleMean s (cycleProjection s y) = cycleMean s y := by
   unfold cycleMean cycleProjection
   rw [← Finset.sum_mul]
-  field_simp [hTotal] <;> ring
+  field_simp [hTotal, cycleMean] <;> ring
 
 end ArithCoh.Faltings.Degeneration
