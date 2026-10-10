@@ -42,8 +42,9 @@ theorem dual_u_relation (a : R) :
   apply TrivSqZeroExt.ext
   · change chartU a ^ 2 = 1 + chartZ a ^ 4
     exact chart_u_relation a
-  · change 2 * chartU a * (8 * chartY a * chartZ a ^ 3) =
-      4 * chartZ a ^ 3 * (4 * chartY a * chartU a)
+  · simp [dualU, dualZ, TrivSqZeroExt.snd_pow,
+      TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_one,
+      TrivSqZeroExt.snd_mul, nsmul_eq_mul]
     ring
 
 /-- The lifted Y root satisfies its actual monic quadratic equation. -/
@@ -55,13 +56,9 @@ theorem dual_y_relation (a : R) :
   · change chartY a ^ 2 =
       chartZ a - algebraMap R (Chart R a) a * chartU a
     exact chart_y_relation a
-  · change
-      2 * chartY a *
-        (2 * chartU a -
-          4 * algebraMap R (Chart R a) a * chartZ a ^ 3) =
-      4 * chartY a * chartU a -
-        algebraMap R (Chart R a) a *
-          (8 * chartY a * chartZ a ^ 3)
+  · simp [dualY, dualU, dualZ, TrivSqZeroExt.snd_pow,
+      TrivSqZeroExt.snd_sub, TrivSqZeroExt.snd_mul,
+      TrivSqZeroExt.snd_inl, nsmul_eq_mul]
     ring
 
 /-- Forgetting the tangent component recovers all three actual generators. -/
