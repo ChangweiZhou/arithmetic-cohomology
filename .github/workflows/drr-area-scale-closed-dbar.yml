@@ -1,0 +1,36 @@
+name: DRR M2 original unbounded dbar area scaling
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingClosedDbarAudit.lean'
+      - '.github/workflows/drr-area-scale-closed-dbar.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-closed-dbar-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile domain and action scaling for the genuine original closed dbar
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingClosedDbarAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
