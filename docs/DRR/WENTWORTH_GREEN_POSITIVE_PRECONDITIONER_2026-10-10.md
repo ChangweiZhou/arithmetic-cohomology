@@ -147,3 +147,10 @@ harmonic model or source's final constants already prove a geometric
 Riemann-surface determinant theorem. Equally avoid treating the
 source's printed Proposition 3.3 extra pi as valid; its own Remark 3.4
 and the already checked code give the pi-free identity.
+
+
+## Checked acceptance receipt
+
+**Passed:** [GitHub Actions #38087056751](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38087056751) compiled the final executable Lean theorem sources at commit
+[`28d26d5d343d3567a6bd2dff974ce29cdddb1504`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/28d26d5d343d3567a6bd2dff974ce29cdddb1504).
+Pinned Lean 4.28.0 with locked Mathlib completed **3,120** Lake jobs including the dedicated `WentworthGreenPreconditionerAudit` module. The nine kernel `#print axioms` reports give exclusively `propext`, `Classical.choice` and `Quot.sound`; no nonstandard axioms or `sorryAx` were found. The preceding failed run was solely a redundant `ring` after a tactic had closed its goal; it was removed before the successful build. Some harmless unused-section-variable linter messages remain. This was a **focused** import-closure build, not a full-repository or geometric Riemann-surface proof.
