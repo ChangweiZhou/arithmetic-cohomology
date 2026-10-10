@@ -16,3 +16,5 @@ import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 #print axioms ArithCoh.Parshin.DoubleConicSections.five_not_dvd_discriminant
 #print axioms ArithCoh.Parshin.DoubleConicSections.z5_discriminant_unit
 #print axioms ArithCoh.Parshin.DoubleConicSections.z5_chart_jacobian_bezout
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_chart_derivation_one_coefficient
