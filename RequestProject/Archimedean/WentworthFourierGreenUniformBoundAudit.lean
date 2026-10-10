@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthFourierGreenUniformBound
+
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv_symm_norm_le_two
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv_symm_opNorm_le_two
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalizedInverse_opNorm_le_uniform
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicInverse_norm_le_uniform
