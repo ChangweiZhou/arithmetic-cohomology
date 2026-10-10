@@ -12,7 +12,7 @@ isolated as a single identity.
 * (N)  Noether:        `12 h = W + D + δ - c`
 * (DP) Deligne--Petri: `W = 3 h + Ind + A`
 * (M)  modular:        `18 h = 2 Ind + 2 D - S`
-* (Arch) archimedean compatibility: `S = 24 c - 2 A - 2 δ`.
+* (Arch) archimedean compatibility: `S = 2 c - 2 A - 2 δ`.
 -/
 
 set_option autoImplicit false

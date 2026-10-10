@@ -13,7 +13,11 @@ This record answers the three questions of an external review: support, size of 
 | [repo path:line] | stated in the repo |
 | [open] | not established |
 
-**Verification status at push time.** The workflow ran one computation agent per item, each to be followed by an adversarial verifier.
+**Correction and current scope (10 October 2026).** The three-stratum table below records proposed geometric witnesses supported by symbolic calculations, not completed adversarial verification or Lean proofs of stable models and integral Petri lattices. No finished verifier receipts are supplied here. In particular, agreement of two scripts does not establish that their chosen bases are the actual stable canonical lattices. The stable-source assertions and the integral-closure obstruction remain conditional on those identifications.
+
+The independently kernel-checked results at `19a1353` prove a parameter-ring obstruction for `(a)` versus `1−4a⁴`, explicit DVR certificate bounds retaining vertical costs, coefficient-norm bounds, and a homogeneous Bézout identity. They do **not** prove the three arithmetic geometric witnesses. See [formalization scope](PETRI_SUPPORT_CERTIFICATE_FORMALIZATION_2026-10-10.txt). Its receipt is historical: this documentation correction changes a frozen documentary input, without changing the verified Lean statements.
+
+**Verification status at push time (historical).** The workflow ran one computation agent per item, each to be followed by an adversarial verifier.
 
 - §2.1, §2.2 and §5 were computed by agents and spot-checked by me. Their adversarial verifiers had not run yet.
 - §2.3 was computed twice, independently: by me (`main/s2_lattice.py`) and by an agent (`D1_witness/witness_core.py`). The two agree.
@@ -23,9 +27,9 @@ This record answers the three questions of an external review: support, size of 
 
 ## 0. Results
 
-**R1. Support: no.** The primitive Petri divisor is H_Petri = div(det ν) − 2D₁. Its support is H̄, the closure of the hyperelliptic locus. H̄ is not contained in D₀ ∪ D₁.
+**R1. Proposed geometric support obstruction [pending geometric/adversarial verification].** The primitive Petri divisor is H_Petri = div(det ν) − 2D₁. Its support is H̄, the closure of the hyperelliptic locus. H̄ is not contained in D₀ ∪ D₁.
 
-On each stratum of H̄ there is a smooth plane quartic over Q (p ≥ 5, N ≥ 1) at which:
+The proposed witnesses on the three strata are smooth plane quartics over Q (p ≥ 5, N ≥ 1), with the following claimed stable quantities:
 - the contact at p is v_p(I_prim) = N;
 - the finite budget 2Δ₀ at p does not depend on N.
 
@@ -35,21 +39,21 @@ On each stratum of H̄ there is a smooth plane quartic over Q (p ≥ 5, N ≥ 1)
 | H̄ ∩ Δ₀ | (XZ−Y²)² = p^{2N}(Z−pX)(X³+Z³) | N | 1 | 0 | N | 2 |
 | H̄ ∩ Δ₁ | (XZ−Y²)² = p^{2N}(YZ−p^{6j}X²)(X²+Z²), N > 3j | N+2j | 0 | j | N | 0 |
 
-In all three cases there is no field extension at p: the stable model is defined over Z_p.
+The calculations propose stable models over Z_p without a field extension. Properness, stable fibres, and the integral canonical/Petri lattice identification still need verification.
 
-**R2.** Write (1) for the inequality v_γ(I_prim) ≤ C·v_γ(b), with b the local equation of Δ₀. Then:
+**R2 [conditional on the stable-source witness identification].** Write (1) for the inequality v_γ(I_prim) ≤ C·v_γ(b), with b the local equation of Δ₀. Then:
 - (1) is false on the actual stable source, for every C;
 - no relation b^C ∈ I_prim exists;
 - no relation b^C ∈ the integral closure of I_prim exists, because it has the same radical;
 - no "finite contact bound on the full actual source" exists.
 
-**R3. The global identity.** It is exact, and it replaces the local certificate. From (N), (DP) and Ind = H + 2D₁:
+**R3. The conditional global ledger identity.** It is exact algebraically under the listed ledger identities; realizing those identities on the actual Hermitian lines remains necessary. It is not an independently constructed global certificate or height bound. From (N), (DP) and Ind = H + 2D₁:
 
   **H = 9h − D₀ − 3D₁ − δ − A + c**, with A = −Σ_σ log‖j_ν‖_σ.
 
 So the H-form of (T), H ≤ 2D₀ + 2δ − A + c/4 + 3C/4, is equivalent to **3h ≤ D + δ + (C − c)/4**. Bounding the finite Petri contact is the same statement as the height bound.
 
-**R4. Fixed base curve.** On the double-conic line B there is a principal-divisor certificate, div_B(a⁸/(4a⁴−1)²) = 8H|_B − Δ₀|_B. With the product formula it gives an exact identity at every odd prime:
+**R4. Fixed base curve.** On the double-conic line B there is a principal-divisor certificate, div_B(a⁸/(4a⁴−1)²) = 8H|_B − Δ₀|_B. With the product formula it gives a claimed identity for the sum over odd primes (not a prime-by-prime equality):
 - H_odd(a) = D0_odd(a)/8 − ½ log 2 − ¼ log(1 − 1/(4a⁴)) − v₂(a) log 2.
 
 **R5. Function field.** On a base curve B of genus q, the target in H-form reads:
@@ -178,7 +182,7 @@ Two of the lifts sometimes give a different tail scaling when N ≤ 3j. The cano
 
 This is the global arithmetic genus-3 smoothing with Petri length 2n + m. The contact note on `codex/petri-contact-normal-form-20261010` (§1) and the arithmetic-jet note (§0 item 3) say such a smoothing was not yet exhibited.
 
-### 2.4 Conclusion on support [hand]
+### 2.4 Conclusion on support [hand; conditional on stable lattice identification]
 
 - **No certificate.** Suppose b^C = r·g with g a generator of I_prim. Pulling back along an arc gives C·ord(b) ≥ ord(I_prim). The witnesses give (ord I_prim, ord b) = (N, 0), (N, 1) and (N, 0) with N unbounded.
 - **Collision strata.** They do not change this, because failure already occurs at generic points of each stratum.
@@ -187,7 +191,7 @@ This is the global arithmetic genus-3 smoothing with Petri length 2n + m. The co
 
 ## 3. Size of contact at fixed b
 
-On all three strata the contact is unbounded at fixed b:
+Assuming the claimed stable-source identification, the proposed witnesses give unbounded contact at fixed b:
 
 | Stratum | b at p | Contact |
 |---|---|---|
@@ -195,7 +199,7 @@ On all three strata the contact is unbounded at fixed b:
 | H̄ ∩ Δ₀ | thickness 1 | N |
 | H̄ ∩ Δ₁ | unit for Δ₀; D₁ thickness j | N |
 
-So the review's "quantitative question" (is the exponent small enough?) has no finite exponent to evaluate.
+Under that identification there is no finite exponent to evaluate. The parameter-ring obstruction has already been proved independently; the full stable-source version has not.
 
 ---
 
@@ -269,11 +273,11 @@ This matches `DoubleConicCompensation.finite_compensation`.
 
 It has not been checked whether 2δ_F + L covers Λ_∞/4 on B.
 
-**Correction to FOURTH_SCAN.md:211** [G22]. The claim "|a − c|₂ constant for every critical c" fails for c = 0, where |a|₂ is unbounded, for example at a = 2^k.
+**Correction to FOURTH_SCAN.md:211** [G22]. The claim "|a − c|₂ constant for every critical c" fails for c = 0, where a = 2^k gives |a|₂ = 2^{-k} tending to zero and v₂(a) = k unbounded. It is the valuation, not the norm, that is unbounded.
 
 ---
 
-## 6. Function-field version [hand]
+## 6. Function-field version [hand; conditional geometric inputs]
 
 For a relatively minimal semistable genus-3 fibration S → B with B of genus q:
 - K_S² = 12λ − δ + 16(q − 1);
@@ -305,7 +309,7 @@ A local Petri certificate cannot hold on complete curves, since D·B = 0 there w
 ## 7. Provenance of the review [freeze F25–F27, script `freeze/grep_provenance.sh`]
 
 - **a9a1ae8.** It updates `docs/DRR/DRR_OPEN_ITEMS_2026-10-10.md`. It does not add a Petri/thickness remaining-gaps audit.
-- **Terms not in the repo.** These have 0 matches on all 66 fetched branches:
+- **Terms not in the repo.** The historical script reports 0 matches in its 66 fetched branch snapshots; this is not a claim about the current checkout, which now includes the quoted review:
   - "no-two-face", "subset-face", "descendant", "thickness outlet";
   - "jet estimate", "common-divisor", "primitive Petri ideal".
 - **"zero-sum".** It occurs once, in `PrymM3/CompactTrees.lean:51`, dated 6–7 Oct.
@@ -321,4 +325,4 @@ A local Petri certificate cannot hold on complete curves, since D·B = 0 there w
 4. **Paper.** The 2-adic reduction of the double-conic line, and the comparison Λ_∞/4 ≤ 2δ_F + L + O(1) on B (§5).
 5. **Unchanged.** 3h ≤ D + δ + (C − c)/4 with C independent of x. No local Petri statement reduces it (R2, R3, §6).
 
-The following should not be pursued: local certificates b^C ∈ I_prim, and a uniform finite contact bound on the stable source. Both are refuted by the witnesses in §2.
+The parameter-ring boundary-only certificate is rigorously excluded by the Lean results. Before asserting that the three witnesses refute a bound on the actual stable source, verify their stable models and integral lattice identifications. A global height bound is a separate problem and is not refuted by this local obstruction.

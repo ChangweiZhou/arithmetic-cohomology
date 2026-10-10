@@ -160,7 +160,7 @@ Miyaoka–Yau, K_S² ≤ 3e(S), then gives 3λ·B ≤ δ·B + 2(q − 1).
   with c a power of 2 times the normalization of the Mumford isomorphism.
 - **Checks.**
   - The divisor has degree 1 + 8 = 9 = 9·λ·B on the a-line.
-  - X∧Y∧Z has a pole of order 1 at a = ∞, because λ·B = 1. So Ξ is regular and nonzero there, matching the smooth Fermat limit.
+  - X∧Y∧Z has a zero of order 1 at a = ∞ in the displayed complete-intersection frame; this is a frame-transition calculation, not a consequence of λ·B = 1 alone. So Ξ is regular and nonzero there, matching the smooth Fermat limit.
   - With a = 5ᵐ, the finite part of the divisor of Ξ is m·log 5 + 2·log M with M = 4·5^{4m} − 1. This is 9h from the fourth record, §2.3, and `finiteLedger`.
 
 ### 2.2 A test bed for the archimedean slopes [derived]
@@ -240,7 +240,7 @@ With j_ν = ±a we get L = log|a| + log‖e_P‖, where e_P is the monomial fram
 - **The weighted canonical-ring presentation over ℤ_p for general (q, f),** and ω ≅ O(1) there (§3.1).
 - **The constant c in Ξ_a:** its powers of 2 and the normalization of the Mumford isomorphism (§2.1).
 - **The δ_F slopes and the edge-length normalization** in §2.0. This is inherited from the fourth record (§2.2, §5).
-- **The archimedean behaviour of the frame X∧Y∧Z** as a → ∞ (pole of order 1), checked numerically.
+- **The archimedean behaviour of the frame X∧Y∧Z** as a → ∞ (zero of order 1 in the displayed complete-intersection frame), checked numerically.
 
 ---
 
