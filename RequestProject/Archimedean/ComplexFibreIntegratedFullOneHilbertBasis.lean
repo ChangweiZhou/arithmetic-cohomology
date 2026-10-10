@@ -128,7 +128,7 @@ theorem complexFibreIntegratedFullOneVector_range_le_span_closure :
   have hm : S.map Q.subtype ≤ W := by
     rw [Submodule.map_span]
     apply Submodule.span_le.mpr
-    rintro _ ⟨i, rfl⟩
+    rintro _ ⟨v, ⟨i, rfl⟩, rfl⟩
     exact Submodule.subset_span ⟨Sum.inl i, rfl⟩
   have hd : S.topologicalClosure = ⊤ := bPos.dense_span
   have hc := Submodule.topologicalClosure_map Q.subtypeL S
@@ -150,7 +150,7 @@ theorem complexFibreIntegratedFullOneVector_harmonic_le_span :
   have hm : S.map V.subtype ≤ W := by
     rw [Submodule.map_span]
     apply Submodule.span_le.mpr
-    rintro _ ⟨i, rfl⟩
+    rintro _ ⟨v, ⟨i, rfl⟩, rfl⟩
     exact Submodule.subset_span ⟨Sum.inr i, rfl⟩
   have hd : S = ⊤ := bHarm.toBasis.span_eq
   intro x hx
