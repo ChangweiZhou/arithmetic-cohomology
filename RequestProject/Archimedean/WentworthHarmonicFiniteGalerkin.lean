@@ -3,6 +3,8 @@ module
 public import RequestProject.Archimedean.WentworthHarmonicFiniteEnergy
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
+set_option autoImplicit false
+
 /-!
 # Wentworth 2008 Lemma 3.3: finite-frequency harmonic continuation
 
@@ -104,7 +106,7 @@ def finiteHarmonicExtension (omega : ι → ℝ)
 nonnegativity of the genuine boundary quadratic form. This is an independently
 meaningful input, not the target continuation inequality. -/
 def GreenPositive (P : (ι → ℝ) → (ι → ℝ)) : Prop :=
-  ∀ f : ι → ℝ, 0 ≤ ∑ i : ι, f i * (P f) i
+  ∀ f : ι → ℝ, 0 ≤ Finset.univ.sum (fun i : ι => f i * (P f) i)
 
 /-- The explicitly constructed Galerkin evolution has the asserted ODE,
 without assuming any differentiability or harmonicity of its solution. -/
@@ -128,8 +130,8 @@ theorem finiteHarmonicExtension_energy_ge
     (omega : ι → ℝ) (hω : ∀ i, omega i ≠ 0)
     (P : (ι → ℝ) → (ι → ℝ)) (hP : GreenPositive P)
     (f : ι → ℝ) (t : ℝ) (ht : 0 ≤ t) :
-    (∑ i : ι, (f i)^2) ≤
-      ∑ i : ι, (finiteHarmonicExtension omega P f i t)^2 := by
+    Finset.univ.sum (fun i : ι => (f i)^2) ≤
+      Finset.univ.sum (fun i : ι => (finiteHarmonicExtension omega P f i t)^2) := by
   let u : ι → ℝ → ℝ := finiteHarmonicPosition omega f (P f)
   let v : ι → ℝ → ℝ := finiteHarmonicVelocity omega f (P f)
   have hu : ∀ i s, HasDerivAt (u i) (v i s) s :=
