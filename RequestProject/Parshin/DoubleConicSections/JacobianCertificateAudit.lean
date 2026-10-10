@@ -1,4 +1,5 @@
 import RequestProject.Parshin.DoubleConicSections.JacobianFrame
+import RequestProject.Parshin.DoubleConicSections.OverlapRelations
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_transition_multiplier_identity
@@ -6,3 +7,6 @@ import RequestProject.Parshin.DoubleConicSections.JacobianFrame
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_jacobian_unit_of_scalar_inverses
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_one_coefficient
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_all_derivations_one_coefficient
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_relations_from_inverse
+#print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_roundtrip_from_inverse
