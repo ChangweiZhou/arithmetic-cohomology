@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneEigenbasis
+import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
 import RequestProject.Archimedean.ConstructedSpectralMetricCandidate
 
 /-!
@@ -20,6 +20,9 @@ open ArithCoh.Archimedean
 #check @complexFibreIntegratedNormalizedOneVector_span_closure
 #check @complexFibreIntegratedPositiveOneRangeHilbertBasis
 #check @complexFibreIntegratedPositiveOneRangeHilbertBasis_actualEigenEquation
+#check @complexFibreIntegratedPositiveOneIndexEquiv
+#check @complexFibreIntegratedPositiveOneHeatSeries_eq
+#check @complexFibreIntegratedPositiveOneDirichletSeries_eq
 #check @constructedSpectralMetricScale_logDet
 
 #print axioms complexFibreIntegratedNonfixedDbarBasis_span_closure
@@ -27,4 +30,6 @@ open ArithCoh.Archimedean
 #print axioms complexFibreIntegratedNormalizedOneVector_span_closure
 #print axioms complexFibreIntegratedPositiveOneRangeHilbertBasis
 #print axioms complexFibreIntegratedPositiveOneRangeHilbertBasis_actualEigenEquation
+#print axioms complexFibreIntegratedPositiveOneHeatSeries_eq
+#print axioms complexFibreIntegratedPositiveOneDirichletSeries_eq
 #print axioms constructedSpectralMetricScale_logDet
