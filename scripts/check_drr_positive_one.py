@@ -31,6 +31,7 @@ SOURCES = [
     "RequestProject/Archimedean/ComplexFibreIntegratedFullOneHilbertBasis.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedFullOneSpectrum.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedFullOneTraceLedger.lean",
+    "RequestProject/Archimedean/ComplexFibreIntegratedFullOneOperatorUniqueness.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean",
 ]
 CONFIGS = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
