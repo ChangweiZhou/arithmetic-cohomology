@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.WentworthInfiniteFourierDomain
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.weight_mul_inverse
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_outward
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_inward
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_constant_mode
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_constant_mode
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outwardWeight_le_one
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_square_le
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_energy_le
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.domain_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv_inverse_energy_le
