@@ -40,7 +40,7 @@ def perturbUnit (K : H →L[ℝ] H) (hK : ‖K‖ < 1) :
 /-- Extract the genuinely constructed inverse continuous linear map. -/
 def perturbInverse (K : H →L[ℝ] H) (hK : ‖K‖ < 1) :
     H →L[ℝ] H :=
-  ((perturbUnit K hK)⁻¹ : H →L[ℝ] H)
+  (↑((perturbUnit K hK)⁻¹) : H →L[ℝ] H)
 
 /-- The unit's underlying operator is exactly I+K. -/
 theorem perturbUnit_val (K : H →L[ℝ] H) (hK : ‖K‖ < 1) :
@@ -95,10 +95,10 @@ theorem perturb_inverse_bound
     exact he
   have hnorm : ‖x‖ ≤ ‖y‖ + ‖K‖ * ‖x‖ := by
     calc
-      ‖x‖ = ‖y - K x‖ := by rw [hx]
+      ‖x‖ = ‖y - K x‖ := congrArg norm hx
       _ ≤ ‖y‖ + ‖K x‖ := norm_sub_le _ _
       _ ≤ ‖y‖ + ‖K‖ * ‖x‖ :=
-        add_le_add_left (K.le_opNorm x) _
+        add_le_add_right (K.le_opNorm x) _
   have hpos : 0 < 1 - ‖K‖ := sub_pos.mpr hK
   apply (le_div_iff₀ hpos).2
   nlinarith
