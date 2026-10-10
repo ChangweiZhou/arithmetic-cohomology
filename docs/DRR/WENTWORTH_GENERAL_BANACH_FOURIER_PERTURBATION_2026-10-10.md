@@ -108,3 +108,16 @@ its precise L² trace behavior, mean conservation, and independent
 quantitative smallness or Fredholm estimates. Also still open:
 circle Parseval/complex ±n identification, geometric trace-class
 operator assembly, BFK determinant gluing and full arithmetic DRR.
+
+## Final accepted integration
+
+**Merged:** [PR #25](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/25)
+as [`1c78b140b8556b372fe504d4b70251f4875cb081`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/1c78b140b8556b372fe504d4b70251f4875cb081),
+whose parent is the verified concurrent DRR/Faltings checkpoint
+`e40dd3ce47be5f304d0c0cf06f3b38767dde3ad7`.
+The four new Lean proof files were merged unchanged from the successful
+focused source checkpoint `d72a946e7d47a17d56eb7e4c88dd8aa29984cdec`.
+Exactly 27 standard-only recursive axiom receipts and 3,119 successful
+Lake jobs are recorded in [Actions 38080271572](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38080271572).
+Faltings and DRR files remain present on `main`.
+No fresh post-merge full-repository build or geometric surface theorem is asserted.
