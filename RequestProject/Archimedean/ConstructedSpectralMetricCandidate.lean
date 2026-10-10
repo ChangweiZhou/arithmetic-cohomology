@@ -10,9 +10,11 @@ This file uses the actually constructed zeta continuation and determinant of the
 integrated degree-zero Dolbeault Laplacian to instantiate the abstract norm
 interface `QuillenMetricData` from `GagaComparison`. Its underlying line is
 the model `AnalyticDetLine = ℂ`, not a geometric determinant line constructed
-from cohomology. The chosen factor is exp(-zetaLogNormCorrection), consistent
-with the sign convention of `quillenMetrizedLine` when its `logT` parameter is
-chosen to be the existing zeta log-norm correction.
+from cohomology. The chosen factor is exp(-zetaLogNormCorrection), i.e. the inverse
+square root of the spectral determinant, as required by the fixed
+`det H⁰ ⊗ (det H¹)⁻¹` line orientation. The original raw
+`zetaLogNormCorrection` itself is +half log determinant and must NOT
+be directly multiplied into the cohomological determinant norm.
 
 IMPORTANT: This proves only a constructed, positive homogeneous spectral
 *candidate* norm and its exact zeta normalization. It does NOT prove that
@@ -91,6 +93,16 @@ def constructedSpectralMetricCandidate : QuillenMetricData where
     intro z hz
     exact mul_pos (norm_pos_iff.mpr hz)
       (constructedSpectralMetricScale_pos C σ hSmooth L P A H)
+
+/-- Consistency with the revised cohomological determinant orientation
+of the accepted analytic scalar interface. The result connects actual
+constructed spectral zeta to a modeled complex line; it does NOT identify
+that modeled line with determinant-of-cohomology or prove Quillen geometry. -/
+theorem constructedSpectralMetricCandidate_eq_inverseTorsionNorm (z : ℂ) :
+    (constructedSpectralMetricCandidate C σ hSmooth L P A H).quillenNorm z =
+      HeatZetaBridge.zetaScaledNorm
+        (complexFibreIntegratedHeatZetaContinuation C σ hSmooth L P A H) ‖z‖ := by
+  rfl
 
 /-- Populate the *model-line* anomaly interface with the constructed spectral
 factor. The equality holds by this definition, not by a Bott–Chern theorem. -/
