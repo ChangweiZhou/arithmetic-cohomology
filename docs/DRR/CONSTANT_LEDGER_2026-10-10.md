@@ -1,0 +1,59 @@
+# Constant ledger: Wentworth / Addendum / Deligne constants
+
+Sources (uploaded 2026-10-10):
+- R. A. Wentworth, *Precise constants in bosonization formulas on Riemann surfaces I*, CMP 282 (2008).
+  Theorem 1.3 (p. 340), Remark 1.5 (p. 340).
+- R. A. Wentworth, *Addendum to "Gluing formulas…"*. Fay's constants (§1), Deligne's constant (§3),
+  Definition 3.2, Proposition 3.3 (p. 4), equations (3), (5)–(10), (15).
+- G. Faltings, *Calculus on arithmetic surfaces*, Ann. Math. 119 (1984): context for the Arakelov
+  intersection and Noether's formula. Not needed for the identities below.
+
+Lean: `RequestProject/Archimedean/ConstantLedger.lean`, audit in `ConstantLedgerAudit.lean`.
+All theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
+
+## What is checked
+
+Notation: `L = log 2π`, `z = ζ'(−1)`, `c₁ = −8L`, `c₀ = −24z + 1 − 6L − 2 log 2`.
+
+1. **Printed Proposition 3.3 is inconsistent** with Theorem 1.3 and Remark 1.5
+   (`printed_prop33_inconsistent`). Proposition 3.3 is printed as
+   `a(g) + c_g + 4π(g+1) log 2π = 0`. At `g = 1`, Remark 1.5 gives `a(1) = 0`, so
+   `c₁ + 8π L = 0`, i.e. `c₁ = −8π L`. Theorem 1.3 gives `c₁ = −8L`. Since `L > 0`, these
+   cannot both hold. The factor `π` looks like a typo. The coefficient is probably `4(g+1)`.
+
+2. **With `4(g+1)` in place of `4π(g+1)`, the relation is consistent with `c₁ = −8L`**, and forces
+   `a₀ = −c₀ − 4L` (`corrected_prop33_a0`). Substituting `c₀`:
+   `a₀ = 24z − 1 + 2 log 2 + 2L` (`corrected_a0_value`). This is the value mirrored in
+   `RequestProject/Archimedean/DeligneConstant_Lemma1.lean` as `wentworthDeligneA0`, so the
+   repository's mirror agrees with the corrected relation.
+
+3. **Remark 1.5 conflicts with the corrected relation.** Remark 1.5 gives
+   `a₀ = c₀ − c₁ = −24z + 1 + 2L − 2 log 2`. Setting this equal to the value from (2) forces
+   `z = (1 − 2 log 2)/24` (`remark15_forces_zeta_value`). That is about −0.0161. The true
+   `ζ'(−1) = 1/12 − log A ≈ −0.16542`. So Remark 1.5's `a₀ = c₀ − c₁` cannot hold together with the
+   corrected Proposition 3.3. One of the published statements is misquoted, or they use different
+   conventions for `a(g)`. Jorgenson's sign convention (flagged in the Addendum as "a different sign
+   convention") is a candidate. This needs checking against the published Addendum and Jorgenson [6].
+
+4. **Equation (15) is algebraically consistent** with (10) (`delta_formula`):
+   `δ_g = (2π)² e^{c_g/6} / ε_{g,2g−2} = (2π)^{g+1} e^{c_g/6}`, with `ε_{g,d} = (2π)^{g−1−d}`.
+
+## Consequences for the repository
+
+- `DeligneConstant_Lemma1.lean` (`wentworthDeligneA0`, `wentworthDeligneAg`, `jorgensonAg`) is
+  consistent with the corrected Proposition 3.3 and with `a(g) = (1−g)a(0)` (checked in the
+  definitions). It is *not* consistent with Remark 1.5's `a₀ = c₀ − c₁`.
+- `jorgensonA0 = −24z + 1 − 2 log 2 − 2L` in the same file is neither `a₀` of Remark 1.5 nor
+  `−wentworthDeligneA0` in general. The mirror claims `jorgenson_neg_deligne` as a proved identity;
+  that identity is internally consistent, but the Jorgenson value is not checked here against the
+  source.
+- The Deligne-constant normalization used in the DRR gap analysis (`a(g) = (1−g)a(0)` with
+  `a(0)` from the Addendum) is consistent with (2). Any statement that also uses Remark 1.5's
+  `a₀ = c₀ − c₁` should be treated as inconsistent until the source is checked.
+
+## What is not done
+
+- No geometric input is supplied. The ledger only checks the published relations among constants.
+- Equations (6), (7), (9), (11)–(14) of the Addendum are not encoded. Their derivation needs the Fay
+  insertion formula and the Mumford isomorphism, which are not in this repository.
+- `ζ'(−1)` is treated as a parameter. Mathlib does not evaluate it.

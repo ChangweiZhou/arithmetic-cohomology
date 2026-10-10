@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ConstantLedger
+
+#print axioms ArithCoh.Archimedean.ConstantLedger.printed_prop33_inconsistent
+#print axioms ArithCoh.Archimedean.ConstantLedger.corrected_prop33_a0
+#print axioms ArithCoh.Archimedean.ConstantLedger.corrected_a0_value
+#print axioms ArithCoh.Archimedean.ConstantLedger.remark15_forces_zeta_value
+#print axioms ArithCoh.Archimedean.ConstantLedger.delta_formula
