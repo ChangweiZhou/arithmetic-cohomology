@@ -111,7 +111,8 @@ theorem no_global_forward_energy_bound (t : ℝ) (ht : 0 < t) :
     lt_of_le_of_lt (le_max_left _ _) hk
   have hpos : 0 ≤ inwardWeight t k :=
     (Real.exp_pos _).le
-  have hstrict := mul_pos (sub_pos.mpr h1) (lt_of_lt_of_le zero_lt_one h1).le
+  have hstrict : 0 < (inwardWeight t k - 1) * inwardWeight t k :=
+    mul_pos (sub_pos.mpr h1) (lt_trans zero_lt_one h1)
   nlinarith
 
 end ArithCoh.Archimedean.WentworthFourierDomain
