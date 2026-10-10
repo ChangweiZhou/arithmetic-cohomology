@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\title{The full Prym packet through a common abelian cover}
+\author{Research iteration and exact computational audit}
+\date{7 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The full nonzero two-torsion packet can be recovered from one equivariant
+canonical ring and one determinant of cohomology on the maximal mod-two
+abelian cover. This is a reorganization of classical constructions, with an
+explicit integral and metric comparison problem. We compute the common cover
+on both genus-three one-node boundaries, its admissible measure, and its
+Faltings delta and Quillen asymptotics. We also prove a graph-energy bound
+valid in arbitrary genus. These are mathematical deductions with exact SymPy
+checks; they have not been checked in Lean. No arithmetic BMY inequality or
+kernel-degree lower bound is asserted.
+\end{abstract}
+
+\section{What the classical class calculation gives}
+
+All algebraic determinant identities in this note are over characteristic
+zero. For families we first work on a pointed fine parameter space, with the
+needed level structure and actual root bundles. Descent, integral extension,
+and metric comparison are additional tasks. Write
+\[
+ \lambda_m(C)=\det R\Gamma(C,\omega_C^{\otimes m}),\qquad
+ \Lambda_\eta=\det R\Gamma(C,\omega_C\otimes\eta),\qquad N=4^g-1.
+\]
+For nontrivial two-torsion $\eta$, Serre duality gives
+$H^1(C,\omega_C\otimes\eta)=H^0(C,\eta)^{\vee}=0$.
+Thus $\Lambda_\eta=\det H^0(C,\omega_C\otimes\eta)$ on the smooth locus.
+
+\begin{proposition}
+For $g\geq2$, the rank-normalized determinant packet associated with the full
+Prym source has the integral expression
+\[
+ \mathcal H_g=\lambda_2^N\otimes
+      \left(\bigotimes_{\eta\ne0}\Lambda_\eta\right)^{-6}.
+\]
+Its smooth rational Picard class is $7N\lambda$. On the partial
+compactification consisting of smooth curves and irreducible one-node curves,
+the usual Prym extension has class
+\[
+ c_1(\mathcal H_g)
+   =7(4^g-1)\lambda-(10\cdot4^{g-2}-1)\delta_0.
+\]
+These class calculations do not give a one-sided Hermitian degree bound.
+\end{proposition}
+
+\begin{proof}
+The ranks of $V_\eta=H^0(\omega_C\eta)$, $\Sym^2 V_\eta$, and
+$F=H^0(\omega_C^2)$ are $g-1$, $g(g-1)/2$, and $3(g-1)$.
+For a rank-$r$ bundle $V$, the splitting principle gives
+$\det\Sym^2 V=(\det V)^{r+1}$: each variable in a diagonal transition
+matrix occurs with exponent $r+1$ in the symmetric-square determinant.
+Consequently the rank normalization multiplies the Prym exponent by
+\[
+ \frac{3(g-1)}{g(g-1)/2}\,g=6.
+\]
+Any rational powers used to describe normalization are cleared in the
+displayed integral packet.
+
+For the boundary statement we use the $i=1$ case of Farkas--Ludwig,
+Proposition 1.7, on their partial compactification:
+$c_1(\Lambda_{\rm Pr})=\lambda-\delta_0^{\rm ram}/4$.
+The root census gives
+$\pi_*\delta_0^{\rm ram}=4^{g-1}\delta_0$, hence
+\[
+ c_1\!\left(\Nm_\pi\Lambda_{\rm Pr}\right)
+     =N\lambda-4^{g-2}\delta_0.
+\]
+Together with $c_1(\lambda_2)=13\lambda-\delta_0$ this proves the assertion.
+All Picard statements here are rational and on the stated stack/fine-space
+models. In particular no genus-three use of the $g\geq6$ Prym-map theorem
+in Grushevsky--Salvati Manni is required. Their Proposition 7 gives the
+corresponding push-forward pattern in its stated range.\cite{FL,GSM}
+\end{proof}
+
+For $g=3$ the coefficients are $441$ and $39$. The exponent $-6$ is
+independent of $g$; it is not a special genus-three numerical coincidence.
+
+\section{One cover contains the roots and their multiplication maps}
+
+Choose $P\in C$ and the Abel--Jacobi map $a_P:C\longrightarrow J(C)$.
+Define
+\[
+ \widetilde C=C\mathbin{\times}_{J(C),[2]}J(C),\qquad
+ p:\widetilde C\longrightarrow C.
+\]
+This is a connected etale cover: the Abel--Jacobi map induces the usual
+isomorphism on integral first homology, so its reduction modulo two is
+surjective. Its deck group is $G\simeq(\mathbf Z/2)^{2g}$, its degree is
+$d=4^g$, and Riemann--Hurwitz gives
+\[
+ \widetilde g=d(g-1)+1.
+\]
+The principal polarization identifies the characters with the two-torsion
+line bundles on $C$. After compatible choices of their trivializations on the
+cover, the regular representation and the projection formula give
+\[
+ p_*\OO_{\widetilde C}=\bigoplus_{\eta\in J(C)[2]}\eta,
+ \qquad
+ H^0(\widetilde C,\omega_{\widetilde C}^m)_\chi
+       \simeq H^0(C,\omega_C^m\otimes\eta_\chi).
+ \tag{1}
+\]
+These are compatible with multiplication, not merely vector-space
+decompositions.
+
+\begin{proposition}
+All nontrivial Prym multiplication maps are the character components
+\[
+ \Sym^2 H^0(\widetilde C,\omega_{\widetilde C})_\chi
+       \longrightarrow H^0(\widetilde C,\omega_{\widetilde C}^2)_1
+\]
+of the canonical ring of $\widetilde C$. The determinant identity is
+\[
+ \lambda_1(\widetilde C)
+    \simeq\lambda_1(C)\otimes\bigotimes_{\eta\ne0}\Lambda_\eta.
+ \tag{2}
+\]
+In genus three, with
+$\mathcal A=\lambda_1(\widetilde C)\otimes\lambda_1(C)^{-64}$,
+\[
+ \boxed{\mathcal H_{63}
+   \simeq(\lambda_2(C)\otimes\lambda_1(C)^{-6})^{63}
+            \otimes\mathcal A^{-6}.}
+ \tag{3}
+\]
+This is an algebraic identity, not yet an isometry of integral Hermitian lines.
+\end{proposition}
+
+\begin{proof}
+The multiplication of character-$\chi$ sections has character $\chi^2=1$;
+the invariant quadratic differentials descend to $C$. This recovers the
+map $\mu_\eta$ including its actual multiplication law via (1).
+Finite push-forward and the projection formula also decompose
+$R\Gamma(\widetilde C,\omega_{\widetilde C})$. Applying the determinant
+functor proves (2), retaining both cohomological degrees in the trivial
+character. Substitution into the packet gives (3).
+\end{proof}
+
+For $g=3$ the cover has genus $129$. Its first canonical degree is
+$3+63\cdot2=129$, and its second canonical degree is
+$64\cdot6=384$. Thus this object contains both the determinant line and
+the full map $E\to F$. The determinant line alone still forgets the map;
+one must retain the character-graded canonical ring to study minors.
+
+\section{Spectral factorization and its exact restrictions}
+
+Give the cover the pulled-back base metric and give each $\eta$ its flat
+unitary metric. The deck transformations are isometries. The orthogonal
+projectors are
+\[
+ e_\chi=\frac1d\sum_{\gamma\in G}\chi(\gamma)\gamma.
+\]
+They commute with the Dolbeault differential and the corresponding
+Laplacians. Pull-back divided by $\sqrt d$ identifies each base coefficient
+Hilbert space with the character sector. Thus the Laplacian is a finite
+orthogonal direct sum. In particular, with the same operator conventions
+and all zero modes removed,
+\[
+ \zeta_{\widetilde C}(s)=\sum_\chi\zeta_{C,\eta_\chi}(s),\qquad
+ \log\det{}'\Delta_{\widetilde C}
+       =\sum_\chi\log\det{}'\Delta_{C,\eta_\chi}.
+ \tag{4}
+\]
+The first identity holds in the convergent half-plane and then by
+meromorphic continuation; differentiating at zero gives the second. The
+same reasoning applies degree by degree to holomorphic analytic torsion.
+We do not replace this torsion by real de Rham torsion.
+
+With the induced symmetric-square metric and a target quadratic-differential
+metric pulled back from $C$, the unitary maps $U_\chi=d^{-1/2}p^*$ satisfy
+\[
+ U_1^{-1}\bigl(U_\chi(s)U_\chi(t)\bigr)
+       =d^{-1/2}\mu_\eta(s,t).
+ \tag{5}
+\]
+For $d=64$ the scalar is $1/8$. This known normalization must be retained
+when identifying actual matrices and minors.
+
+Equation (4) does not use the intrinsic Arakelov metric on the cover.
+Replacing the pulled-back metric by that metric introduces a genuine anomaly.
+Jorgenson--Kramer explicitly discuss this obstruction in Remark 3.9:
+hyperbolic Artin formalism does not immediately imply the analogous
+Arakelov assertion.\cite{JK}
+
+Nor do the character projectors give an integral decomposition at $2$.
+For the regular character matrix $H$ of $(\mathbf Z/2)^6$,
+\[
+ HH^{\mathsf T}=64I,\qquad |\det H|=64^{32}=2^{192}.
+\]
+This is the regular representation lattice index only. It is not a computed
+index of integral cohomology lattices. At odd primes the denominators are
+units provided an actual integral equivariant model has been constructed.
+Admissible boundary extensions still require their own comparison. The
+$H^1(\omega)$ trace line and determinant-frame normalization are retained;
+no canonical isometry is inferred just from (2).
+
+\section{The separating cover and its admissible measure}
+
+Consider a compact-type genus-three degeneration $C_1\cup C_2$ with
+$g(C_1)=1$, $g(C_2)=2$ and one node. Its vanishing cycle is zero modulo
+two, so the cover is unramified at that node. Write
+$G=G_1\times G_2$, $|G_1|=4$, $|G_2|=16$. The preimage of $C_1$ has
+$16$ components, each a connected degree-$4$ cover of genus $1$. The
+preimage of $C_2$ has $4$ components, each a connected degree-$16$ cover
+of genus $17$. Labeling the $64$ lifted nodes by $G$ shows that each pair
+of components on opposite sides meets exactly once. Consequently
+\[
+ \widetilde\Gamma=K_{16,4},\qquad
+ b_1(\widetilde\Gamma)=64-20+1=45,
+\]
+and $16\cdot1+4\cdot17+45=129$. These $45$ graph cycles agree with
+the $(4-1)(16-1)=45$ root characters that are nontrivial on both components.
+
+Let every edge have length $\ell>0$. On $K_{m,n}$ the effective resistance
+across an edge is $(m+n-1)\ell/(mn)$. To see this directly, send unit
+current from a specified left vertex $a$ to a right vertex $b$. By symmetry
+the remaining left and right vertices have potentials $x$ and $y$; set
+the potential at $b$ to zero. Kirchhoff's equations give
+\[
+ x=\frac{n-1}{mn}\ell,\quad y=\frac\ell m,\quad
+ u(a)=\frac{m+n-1}{mn}\ell.
+\]
+For $m=16,n=4$ the resistance is $19\ell/64$.
+
+For a polarized metrized graph of weighted genus $G$, the admissible
+probability measure is
+\[
+ \mu_{\rm ad}=
+  \frac1G\left(\sum_vq(v)\delta_v
+        +\sum_e\frac{ds}{L_e+R_e^{\rm deleted}}\right).
+ \tag{6}
+\]
+Here $R_e^{\rm deleted}$ is the resistance after deleting the interior of
+$e$. The parallel-resistance identity rewrites the edge density as
+$\bigl(1-r(a_e,b_e)/L_e\bigr)/L_e$. This is the convention of
+Cinkir's Section 2.\cite{Cinkir}
+
+Write $A,B$ for the ends of the base interval, with genera $1,2$.
+Applying (6) and pushing forward yields
+\[
+ p_*\mu_{\widetilde\Gamma}
+   =\frac{16}{129}\delta_A+\frac{68}{129}\delta_B
+          +\frac{15}{43\ell}\,ds,
+ \qquad \mu_\Gamma=\frac13\delta_A+\frac23\delta_B.
+ \tag{7}
+\]
+Both measures have total mass one. In particular the cover's admissible
+measure is not the normalized pull-back of the base admissible measure.
+
+\begin{proposition}
+For $\rho=p_*\mu_{\widetilde\Gamma}-\mu_\Gamma$, the Dirichlet energy
+on the base interval is
+\[
+ \boxed{\EE_\Gamma(\rho)=\frac{21}{1849}\ell.}
+ \tag{8}
+\]
+For the normalized measure difference on the cover it is
+\[
+ \EE_{\widetilde\Gamma}
+   \left(\mu_{\widetilde\Gamma}-\frac1{64}p^*\mu_\Gamma\right)
+          =\frac{21}{118336}\ell.
+ \tag{9}
+\]
+These are graph energies, not identified with a full Quillen anomaly.
+\end{proposition}
+
+\begin{proof}
+Use the Laplacian convention
+$\Delta u=-u''ds-u'(0)\delta_A+u'(\ell)\delta_B$.
+Equation (7) gives
+$\rho=-9\delta_A/43-6\delta_B/43+15\,ds/(43\ell)$, so a potential has
+\[
+ u'(s)=\frac{9-15s/\ell}{43}.
+\]
+Its squared derivative integrates to
+$\ell(81-135+75)/43^2=21\ell/1849$.
+The pull-back of this potential divided by $64$ solves the normalized
+cover equation. There are $64$ isometric lifted edges, giving (9).
+At a vertex the harmonic pull-back of an atom uses local degree $4$ or
+$16$, as appropriate; this agrees with the vertex masses in (7).
+\end{proof}
+
+\section{A graph estimate in arbitrary genus}
+
+\begin{lemma}
+For probability measures $\mu,\nu$ on any compact connected metrized
+graph $\Gamma$, the energy of $\rho=\mu-\nu$ satisfies
+\[
+ 0\leq\EE_\Gamma(\rho)
+       \leq\operatorname{diam}_{r}(\Gamma)
+       \leq\ell(\Gamma).
+ \tag{10}
+\]
+\end{lemma}
+
+\begin{proof}
+The potential of a mass-zero measure is unique modulo constants. Integration
+by parts gives its nonnegative Dirichlet energy. The Green kernel and the
+resistance kernel satisfy
+$r(x,y)=g(x,x)+g(y,y)-2g(x,y)$; the first two terms vanish on integration
+against $\rho\otimes\rho$. Hence
+\[
+ \EE_\Gamma(\mu-\nu)
+    =\iint r\,d\mu\,d\nu
+       -\frac12\iint r\,d\mu\,d\mu
+       -\frac12\iint r\,d\nu\,d\nu.
+\]
+Resistance is nonnegative and $\mu,\nu$ each have mass one, which proves
+the middle bound. Unit current supported on a shortest path has energy
+its path length; the electrical minimum principle bounds effective
+resistance by that length, and then by the total graph length. The result
+extends from finite atomic measures by continuity of the resistance kernel.
+\end{proof}
+
+\begin{corollary}
+Let $p:\widetilde\Gamma\to\Gamma$ be a finite Galois harmonic morphism
+of degree $d$, with no contracted edges, and let
+$\widetilde\mu$ be a deck-invariant probability measure. For a base
+probability measure $\mu$, use the harmonic Laplacian pull-back of measures.
+Then
+\[
+ \EE_{\widetilde\Gamma}
+   \left(\widetilde\mu-d^{-1}p^*\mu\right)
+     =d^{-1}\EE_\Gamma(p_*\widetilde\mu-\mu)
+     \leq\frac{\ell(\Gamma)}d.
+ \tag{11}
+\]
+\end{corollary}
+
+\begin{proof}
+Deck invariance and transitivity on each fiber give
+$p^*p_*\widetilde\mu=d\widetilde\mu$.
+If $\Delta u=p_*\widetilde\mu-\mu$, harmonicity gives
+$\Delta(p^*u/d)=\widetilde\mu-p^*\mu/d$.
+On a lifted edge of slope $s$, pulling back multiplies the derivative by
+$s$ and divides the edge length by $s$. Summing the edge slopes over a
+base edge gives $d$, so
+$\EE_{\widetilde\Gamma}(p^*u)=d\EE_\Gamma(u)$.
+The assertion now follows from (10).
+\end{proof}
+
+For a single separating node in genus $g=h+k$, $h,k\geq1$, put
+$m=4^k$, $n=4^h$, $G=mn(g-1)+1$.
+The same cover construction gives $K_{m,n}$, with vertex genera
+$n(h-1)+1$ on the left and $m(k-1)+1$ on the right. Its pushed probability
+has masses
+\[
+ a=\frac{m(n(h-1)+1)}G,\quad
+ b=\frac{n(m(k-1)+1)}G,\quad
+ c=\frac{(m-1)(n-1)}G
+\]
+at the left end, right end, and uniformly on the interval. Since
+$a+b+c=1$, put $\alpha=a-h/g$, $\beta=b-k/g$. The interval computation
+generalizes exactly to
+\[
+ \EE=\frac\ell3(\alpha^2-\alpha\beta+\beta^2).
+ \tag{12}
+\]
+Thus the shared-cover reduction and the energy control are not confined
+to genus three.
+
+\section{An actual Faltings delta and Quillen test}
+
+The graph calculation also enters an existing analytic theorem directly.
+For the unit-length $K_{16,4}$ weighted graph, its canonical divisor has
+weight $4$ at each left vertex and $48$ at each right vertex. Resistances
+between distinct left vertices and distinct right vertices are $1/2$ and
+$1/8$. Therefore
+\[
+ \theta=16\cdot15\cdot4^2\cdot\tfrac12
+    +4\cdot3\cdot48^2\cdot\tfrac18
+    +2\cdot16\cdot4\cdot4\cdot48\cdot\tfrac{19}{64}
+    =12672.
+\]
+For an edge $a,b$ of length $1$ and a vertex $y$,
+$r(x,y)=(1-x)r(a,y)+xr(b,y)+x(1-x)(1-r(a,b))$.
+Integrating its squared derivative edge by edge gives
+\[
+ \tau=\frac14\sum_{ab}
+  \left((r(a,y)-r(b,y))^2+\frac{(1-r(a,b))^2}3\right)
+     =\frac{107}{32}.
+\]
+The standard graph-invariant identities then give the following exact values:
+\[
+\begin{array}{c|ccc}
+ &\delta&\epsilon&b_1\\\hline
+ \Gamma\ (g=3)&1&5/3&0\\
+ \widetilde\Gamma\ (g=129)&64&8048/129&45
+\end{array}
+\]
+For example $\epsilon=(4G-4)\tau/G+\theta/(2G)$ on the cover. The
+computer check inverts a grounded Laplacian over $\mathbf Q$ and verifies
+every vertex resistance independently of these closed formulas.
+
+Suppose now that the actual separating family and its common cover have
+the stated semistable models, with all nodes locally $xy=t$ (up to units).
+Let $L=\log|t|^{-1}$. De Jong's Theorem 1.1 gives
+\[
+ \delta_F(X_t)=(\delta+\epsilon)L
+      -6\log\det\operatorname{Im}\Omega_X(t)+O(1).
+ \tag{13}
+\]
+The logarithmic period block has rank $b_1$ and a positive leading form;
+the complementary block has the positive component period limit.
+Its determinant is thus a positive constant times $L^{b_1}(1+o(1))$.
+The base has rank zero and the cover has rank $45$. Substitution gives
+\[
+ \delta_F(C_t)=\frac83L+O(1),\qquad
+ \delta_F(\widetilde C_t)=\frac{16304}{129}L-270\log L+O(1),
+\]
+and hence the nontrivial covering defect
+\[
+ \boxed{\delta_F(\widetilde C_t)-64\delta_F(C_t)
+       =-\frac{1904}{43}L-270\log L+O(1).}
+ \tag{14}
+\]
+This is a deduction for actual Arakelov delta invariants from the stated
+geometric model and the published degeneration theorem. It is not the
+assertion that (8) alone computes an analytic anomaly.
+
+There is also a direct check of the existing source determinant calculation.
+The etale character decomposition extends over this separating family in
+characteristic zero. Its regular frames differ from a regular cover frame
+by an invertible holomorphic matrix. The $H^0(\omega)$ Hodge norm is the
+conformally invariant integral of holomorphic one-forms, and the cover
+decomposition scales each sector by the fixed factor $\sqrt{64}$.
+The trivial sector is the base Hodge space, whose determinant norm is
+bounded above and below in this compact-type degeneration. Therefore
+\[
+ \sum_{\eta\ne0}\log\|\sigma_{\Lambda_\eta}\|_H
+        =\frac{45}{2}\log L+O(1).
+\]
+Since $\det\Sym^2 V_\eta=(\det V_\eta)^3$, including the induced
+Hermitian metrics up to a fixed dimension-dependent normalization, the
+actual full source $E=\bigoplus_{\eta\ne0}\Sym^2 V_\eta$ satisfies
+\[
+ \boxed{\log\|\sigma_{\det E}\|_H
+        =\frac{135}{2}\log L+O(1).}
+ \tag{S}
+\]
+This matches the previously studied separating source profile. It concerns
+the source Hodge metric only; it supplies no target quadratic-differential
+metric comparison and no control of the multiplication kernel.
+
+For regular nonvanishing local determinant frames, de Jong's formulas
+(1.5)--(1.7) give
+$12\log\|\sigma\|_{Q,\mathrm{Ar}}=(\delta+\epsilon)L+O(1)$;
+the $6b_1\log L$ Hodge term cancels the delta logarithmic term.
+Consequently the cover defect line in (3) has
+\[
+ \boxed{\log\|\sigma_{\mathcal A}\|_{Q,\mathrm{Ar}}
+          =-\frac{476}{129}L+O(1).}
+ \tag{15}
+\]
+These conventions and the bounded genus-dependent normalization constants
+are those of de Jong.\cite{deJong}
+The factor $\mathcal A^{-6}$ contributes $952L/43+O(1)$ to the logarithm
+of its norm in this convention. It is therefore essential to keep track of
+the sign in the final arithmetic degree and of the other factor in (3).
+A negative delta defect does not, by itself, imply the desired packet upper
+bound.
+
+\section{The irreducible one-node test}
+
+The other genus-three codimension-one boundary has an equally explicit
+common cover. Let $a$ be the nonseparating vanishing cycle, $b$ a dual
+cycle, and $W\simeq(\mathbf Z/2)^4$ the homology of the genus-two
+normalization. The normalization's punctured fundamental group has image
+$\langle a\rangle\oplus W$ of order $32$ in $G$. Consequently the cover
+normalization has two connected components. Each is a degree-$32$ cover
+of a genus-two curve, branched at the two node preimages with inertia
+of order two. Riemann--Hurwitz gives genus $49$ for each component.
+The nodes are indexed by $G/\langle a\rangle$, and gluing shifts by the
+nonzero coset of $b$. Thus the dual graph has two vertices and $32$
+parallel edges. It has $b_1=31$ and weighted genus $98+31=129$.
+
+After the required base change $t=u^2$, the admissible model has local
+cover nodes with smoothing parameter $u$, whereas the base node has
+parameter $u^2$. Relative to the original base length $\ell$, each lifted
+edge has length $\ell/2$. This convention is necessary: the graph volume
+is $16\ell$, rather than $64\ell$. The harmonic map has edge slope two.
+
+Parallel resistance gives $r=\ell/64$. The canonical divisor has weight
+$128$ at each vertex. Applying the same formulas as above gives
+\[
+ \tau=\frac{241}{192}\ell,\qquad \theta=512\ell,\qquad
+ \epsilon=\frac{2696}{387}\ell.
+\]
+On the base loop, the genus-three admissible measure is
+$2\delta_v/3+ds/(3\ell)$. The cover pushes to
+$98\delta_v/129+31\,ds/(129\ell)$. Their difference and its energy are
+\[
+ \rho=\frac4{43}\delta_v-\frac4{43\ell}ds,\qquad
+ u'(s)=\frac4{43}\left(\frac s\ell-\frac12\right),\qquad
+ \EE_\Gamma(\rho)=\frac4{5547}\ell.
+\]
+The derivative has integral zero around the loop and produces the correct
+atomic jump. Equation (11) divides this energy by $64$ on the cover.
+
+Express the analytic slopes using $L=\log|t|^{-1}$, although the regular
+frames and semistable cover model are taken over the $u$-disc.
+The base and cover have period logarithmic ranks $1$ and $31$.
+Their graph coefficients $\delta+\epsilon$ are $11/9$ and $8888/387$,
+respectively. The same degeneration theorem therefore yields
+\[
+ \boxed{\delta_F(\widetilde C_t)-64\delta_F(C_t)
+     =-\frac{2376}{43}L+198\log L+O(1).}
+ \tag{NS}
+\]
+The Hodge term again cancels the logarithmic term in the Quillen defect:
+\[
+ \log\|\sigma_{\mathcal A}\|_{Q,\mathrm{Ar}}
+           =-\frac{198}{43}L+O(1).
+\]
+These cover-frame assertions are meaningful after the stated base change.
+Unlike the separating case, we do not identify them with regular frames
+of all $63$ Prym source determinants without the ramified boundary lattice
+comparison. The exact graph computation has been verified independently.
+
+\section{Consequences for the next producer and estimate}
+
+There is a concrete producer route: construct the actual degree-$64$ cover
+and its deck action, compare its ordinary analytic and algebraic cohomology,
+and retain the character-graded canonical multiplication. The scalar
+Dolbeault complex on the cover decomposes into coefficient sectors on the
+base. In particular the nontrivial $H^1(\OO)$ sectors are dual to the Prym
+$H^0(\omega\eta)$ sectors by equivariant Serre duality. This can reduce
+repeated coefficient-sheaf work to one equivariant-cover adapter. It still
+requires an actual cover and comparison maps; abstract projectors do not
+construct them.
+
+The full comparison separates into three specified tasks:
+\begin{enumerate}
+\item Integral determinant and multiplication identifications, especially
+the $2$-primary lattice index and admissible boundary extension.
+\item The anomaly between the pulled-back base metric, for which (4) holds,
+and the cover's intrinsic Arakelov metric, for which (14)--(15) apply.
+\item The one-sided global estimate that uses the multiplication map or its
+mixed minors. The norm line and its class alone do not prove this estimate.
+\end{enumerate}
+The graph estimate (11) controls a genuine normalized measure-energy term,
+while (15) supplies an explicit analytic test case. Neither controls all
+finite places, all archimedean normalization terms, or the global degree of
+the multiplication kernel. That remains the principal unresolved inequality.
+
+\paragraph{Verification and scope.}
+The companion \texttt{verify\_cover\_graph.py} verifies the $64$-character
+matrix, grounded Laplacian, spanning-tree count, all pairwise resistance
+types, graph invariants, probability masses, interval energy, delta
+coefficients, rank normalization, and symbolic formula (12), using exact
+integer/rational arithmetic. Its result is saved in
+\texttt{cover\_graph\_checks.json}. The geometric and analytic deductions
+above have written proofs with their classical inputs identified; they are
+not Lean formalizations. No changes to the shared repository were needed.
+No priority claim for the classical constructions is made.
+
+\begin{thebibliography}{9}
+\bibitem{FL} G.~Farkas and K.~Ludwig,
+\emph{The Kodaira dimension of the moduli space of Prym varieties},
+Section 1.1 and Proposition 1.7.
+\url{https://arxiv.org/pdf/0804.4616}.
+\bibitem{GSM} S.~Grushevsky and R.~Salvati Manni, with an appendix by K.~Hulek,
+\emph{The Prym map on divisors, and the slope of $A_5$},
+Lemma 2, Theorem 5 and Proposition 7.
+\url{https://arxiv.org/pdf/1107.3094}.
+\bibitem{Cinkir} Z.~Cinkir,
+\emph{Computation of polarized metrized graph invariants by using discrete
+Laplacian matrix}, Section 2.
+\url{https://arxiv.org/pdf/1202.4641}.
+\bibitem{JK} J.~Jorgenson and J.~Kramer,
+\emph{Bounds on Faltings's delta function through covers},
+Annals of Mathematics 170 (2009), 1--43, Remark 3.9.
+\url{https://annals.math.princeton.edu/2009/170-1/p01}.
+\bibitem{deJong} R.~de Jong,
+\emph{Faltings delta-invariant and semistable degeneration},
+Theorem 1.1 and formulas (1.5)--(1.7).
+\url{https://arxiv.org/pdf/1511.06567}.
+\end{thebibliography}
+\end{document}
