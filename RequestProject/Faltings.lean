@@ -21,6 +21,7 @@ import RequestProject.Faltings.Calculus.ReducedGreenMetricPrimitive
 import RequestProject.Faltings.Calculus.ReducedGreenMetricProduct
 import RequestProject.Faltings.Calculus.M5GreenFiniteMetricBridge
 import RequestProject.Faltings.Calculus.RepeatedPointGreenMetric
+import RequestProject.Faltings.Calculus.M5RepeatedPointMetricBridge
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing
