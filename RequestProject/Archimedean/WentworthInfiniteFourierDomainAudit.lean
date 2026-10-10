@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthInfiniteFourierUnbounded
+import RequestProject.Archimedean.WentworthInfiniteFourierProperDomain
 
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.weight_mul_inverse
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_outward
@@ -25,3 +25,7 @@ import RequestProject.Archimedean.WentworthInfiniteFourierUnbounded
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_singleMode_energy
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardWeight_unbounded
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.no_global_forward_energy_bound
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_one_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_one_not_inward_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_domain_proper
