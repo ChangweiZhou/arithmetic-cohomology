@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualSpectrum
+
+/-! Two genuine original unbounded eigenvector checkpoints. -/
+
+#check @ArithCoh.Archimedean.complexFibreOriginalResolventBasis_mem_originalLaplacian
+#check @ArithCoh.Archimedean.complexFibreAreaScaleTransportedBasis_mem_originalScaledLaplacian
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalResolventBasis_mem_originalLaplacian
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleTransportedBasis_mem_originalScaledLaplacian
