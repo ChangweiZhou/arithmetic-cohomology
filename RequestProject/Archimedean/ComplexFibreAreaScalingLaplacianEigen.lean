@@ -58,15 +58,16 @@ local notation "L1" => complexFibreIntegratedWeakLaplacianEigenspace C σ hSmoot
 
 /-- The two true adjoint scaling factors multiply to c⁻¹.
 Here c is the actual constant area scaling, not a free spectral input. -/
-theorem complexFibreAreaScaleAlpha_mul_self :
-    alpha * alpha = (c : ℂ)⁻¹ := by
-  have hsq : (Real.sqrt c : ℂ) ^ 2 = (c : ℂ) := by
+theorem complexFibreAreaScaleAlpha_mul_self (c0 : ℝ) (hc0 : 0 < c0) :
+    (Real.sqrt c0 : ℂ)⁻¹ * (Real.sqrt c0 : ℂ)⁻¹ = (c0 : ℂ)⁻¹ := by
+  have hsq : (Real.sqrt c0 : ℂ) ^ 2 = (c0 : ℂ) := by
     norm_cast
-    exact Real.sq_sqrt hc.le
+    exact Real.sq_sqrt hc0.le
   calc
-    alpha * alpha = ((Real.sqrt c : ℂ) * (Real.sqrt c : ℂ))⁻¹ := by
+    (Real.sqrt c0 : ℂ)⁻¹ * (Real.sqrt c0 : ℂ)⁻¹ =
+        ((Real.sqrt c0 : ℂ) * (Real.sqrt c0 : ℂ))⁻¹ := by
       rw [mul_inv_rev]
-    _ = (c : ℂ)⁻¹ := by rw [← pow_two, hsq]
+    _ = (c0 : ℂ)⁻¹ := by rw [← pow_two, hsq]
 
 /-- Original domain-exact eigenvectors of T_A* T_A become genuine
 eigenvectors of the ORIGINAL rescaled operator T_(cA)* T_(cA),
@@ -115,7 +116,7 @@ theorem complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
           _ = (alpha * (alpha * lam)) • U x := by
             rw [U.map_smul, smul_smul, smul_smul]
           _ = (((c : ℂ)⁻¹) * lam) • U x := by
-            rw [← mul_assoc, complexFibreAreaScaleAlpha_mul_self C σ hSmooth L P A H c hc]
+            rw [← mul_assoc, complexFibreAreaScaleAlpha_mul_self c hc]
   exact (complexFibreIntegratedWeakLaplacianEigenspace_mem
     C σ hSmooth L P A1 H (((c : ℂ)⁻¹) * lam) (U x)).mpr
       ⟨hx1, hTy, heq⟩
