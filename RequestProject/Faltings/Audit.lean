@@ -21,6 +21,9 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_nonpos
 #print axioms ArithCoh.Faltings.Arithmetic.intersection_square_zero_implies_edge_constant
 #print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_zero_iff_fibre
+#print axioms ArithCoh.Faltings.Calculus.fibreIntersection_weighted_difference_formula
+#print axioms ArithCoh.Faltings.Calculus.fibreIntersection_nonpos
+#print axioms ArithCoh.Faltings.Calculus.fibreIntersection_zero_iff_multiple_of_full_fibre
 #print axioms ArithCoh.Faltings.Degeneration.unit_poisson_current_abs_le_one
 #print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_divergence_zero
 #print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_orthogonal
