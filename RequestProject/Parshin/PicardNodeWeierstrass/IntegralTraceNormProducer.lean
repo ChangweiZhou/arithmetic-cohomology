@@ -24,8 +24,11 @@ namespace ArithCoh.Parshin.PicardNodeWeierstrass
 
 variable {A K : Type*} [CommRing A] [CommRing K]
   [Algebra A K] (a b : K)
-  [Algebra A (QuadraticAlgebra K a b)]
-  [IsScalarTower A K (QuadraticAlgebra K a b)]
+
+/-! `QuadraticAlgebra` already constructs the canonical algebra over A
+by mapping A into K and then into the two-coordinate quadratic algebra.
+Do not introduce a competing `Algebra A (QuadraticAlgebra K a b)`
+or a mismatched `IsScalarTower` instance. -/
 
 /-- The canonical quadratic conjugation fixes the *actual* coefficient
 algebra, not merely the prime subring. -/
@@ -37,15 +40,13 @@ theorem quadratic_conjugation_fixes_base :
   intro r
   change star (algebraMap A (QuadraticAlgebra K a b) r) =
     algebraMap A (QuadraticAlgebra K a b) r
-  have hc : algebraMap A (QuadraticAlgebra K a b) r =
-      algebraMap K (QuadraticAlgebra K a b) (algebraMap A K r) :=
-    IsScalarTower.algebraMap_apply A K (QuadraticAlgebra K a b) r
-  rw [hc]
+  change star (QuadraticAlgebra.C (algebraMap A K r)) =
+    QuadraticAlgebra.C (algebraMap A K r)
   apply QuadraticAlgebra.ext
-  · simp only [QuadraticAlgebra.re_star, QuadraticAlgebra.algebraMap_re]
-    ring
-  · simp only [QuadraticAlgebra.im_star, QuadraticAlgebra.algebraMap_im]
-    ring
+  · change (algebraMap A K r) + b * 0 = algebraMap A K r
+    simp
+  · change -(0:K) = (0:K)
+    simp
 
 /-- The genuine quadratic conjugate of an integral element is integral over
 the *same* base ring. -/
@@ -89,8 +90,7 @@ theorem quadratic_integral_trace_norm
     exact hz.mul hzstar
   let baseAlgHom : K →ₐ[A] (QuadraticAlgebra K a b) :=
     { toRingHom := algebraMap K (QuadraticAlgebra K a b)
-      commutes' := fun r =>
-        (IsScalarTower.algebraMap_apply A K (QuadraticAlgebra K a b) r).symm }
+      commutes' := fun r => rfl }
   have hcoe : Function.Injective baseAlgHom :=
     QuadraticAlgebra.algebraMap_injective
   constructor
