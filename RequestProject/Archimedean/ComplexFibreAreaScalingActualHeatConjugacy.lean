@@ -94,7 +94,7 @@ theorem complexFibreIntegratedHeatNNReal_areaScale_conjugacy_apply
     (t : ℝ≥0) (f : E1) :
     complexFibreIntegratedHeatNNReal C σ hSmooth L P A1 H t f =
       U (complexFibreIntegratedHeatNNReal C σ hSmooth L P A H
-        (t * (⟨c⁻¹, (inv_pos.mpr hc).le⟩ : ℝ≥0)) ((U).symm f)) := by
+        (t * Real.toNNReal (c⁻¹)) ((U).symm f)) := by
   let hnew : ∀ i : I0, 0 ≤ c⁻¹ * ev0 i :=
     complexFibreAreaScaleInvEv_nonneg C σ hSmooth L P A H c hc
   let hold : ∀ i : I0, 0 ≤ ev0 i :=
@@ -110,7 +110,7 @@ theorem complexFibreIntegratedHeatNNReal_areaScale_conjugacy_apply
       hilbertBasisDiagonalHeat_conjugacy_of_unitary
         B0 U (fun i => c⁻¹ * ev0 i) hnew t f
     _ = U (complexFibreIntegratedHeatNNReal C σ hSmooth L P A H
-        (t * (⟨c⁻¹, (inv_pos.mpr hc).le⟩ : ℝ≥0)) ((U).symm f)) := by
+        (t * Real.toNNReal (c⁻¹)) ((U).symm f)) := by
       rw [hilbertBasisDiagonalHeat_scale_eigenvalues
         B0 ev0 hold c⁻¹ (inv_pos.mpr hc).le t]
       rfl
