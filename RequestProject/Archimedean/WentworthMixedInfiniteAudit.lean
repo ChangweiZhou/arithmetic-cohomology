@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthMixedInfiniteEnergy
+import RequestProject.Archimedean.WentworthMixedInfiniteCoupling
 
 #print axioms ArithCoh.Archimedean.WentworthMixed.blockOmega_pos
 #print axioms ArithCoh.Archimedean.WentworthMixed.coupledP_cross_frequency
@@ -23,3 +23,8 @@ import RequestProject.Archimedean.WentworthMixedInfiniteEnergy
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_energy_le
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomainEquiv_inverse_energy_le
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomain_squareSummable
+
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockOf_singleMode_one
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedForward_pureModeOne_two
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedForward_pureModeOne_two_pos
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedForward_not_diagonal
