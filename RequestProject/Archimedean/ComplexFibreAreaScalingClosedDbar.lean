@@ -59,28 +59,28 @@ theorem complexFibreAreaScaleAlpha_ne_zero : alpha ≠ 0 :=
 /-- Actual closed graph membership gives both directions of the original
 unbounded Dolbeault DOMAIN transport. No domain hypothesis is supplied. -/
 theorem complexFibreIntegratedDbarOperator_domain_areaScale_iff (x : E0) :
-    x ∈ T0.domain ↔ U x ∈ T1.domain := by
+    x ∈ (T0).domain ↔ U x ∈ (T1).domain := by
   constructor
   · intro hx
-    have h0 : (x, T0 ⟨x, hx⟩) ∈ T0.graph :=
+    have h0 : (x, T0 ⟨x, hx⟩) ∈ (T0).graph :=
       LinearPMap.mem_graph T0 ⟨x, hx⟩
-    have h1 : (U x, alpha • T0 ⟨x, hx⟩) ∈ T1.graph :=
+    have h1 : (U x, alpha • T0 ⟨x, hx⟩) ∈ (T1).graph :=
       (complexFibreIntegratedDbarOperator_graph_areaScale_iff
         C σ hSmooth L P A H c hc x (T0 ⟨x, hx⟩)).mp h0
     obtain ⟨z, hz, _⟩ := (LinearPMap.mem_graph_iff T1).mp h1
     rw [← hz]
     exact z.property
   · intro hx
-    let z : T1.domain := ⟨U x, hx⟩
+    let z : (T1).domain := ⟨U x, hx⟩
     let y : F := alpha⁻¹ • T1 z
     have hscale : alpha • y = T1 z := by
       dsimp [y]
       rw [smul_smul, mul_inv_cancel₀
         (complexFibreAreaScaleAlpha_ne_zero C σ hSmooth L P A H c hc), one_smul]
-    have h1 : (U x, alpha • y) ∈ T1.graph := by
+    have h1 : (U x, alpha • y) ∈ (T1).graph := by
       rw [hscale]
       exact LinearPMap.mem_graph T1 z
-    have h0 : (x, y) ∈ T0.graph :=
+    have h0 : (x, y) ∈ (T0).graph :=
       (complexFibreIntegratedDbarOperator_graph_areaScale_iff
         C σ hSmooth L P A H c hc x y).mpr h1
     obtain ⟨w, hw, _⟩ := (LinearPMap.mem_graph_iff T0).mp h0
@@ -90,14 +90,14 @@ theorem complexFibreIntegratedDbarOperator_domain_areaScale_iff (x : E0) :
 /-- The original closed operator intertwines with the true completed
 unitary with factor c^(-1/2), on ALL domain elements (not just smooth). -/
 theorem complexFibreIntegratedDbarOperator_areaScale_apply
-    (x : E0) (hx : x ∈ T0.domain) :
+    (x : E0) (hx : x ∈ (T0).domain) :
     T1 ⟨U x,
        (complexFibreIntegratedDbarOperator_domain_areaScale_iff
          C σ hSmooth L P A H c hc x).mp hx⟩ =
       alpha • T0 ⟨x, hx⟩ := by
-  have h0 : (x, T0 ⟨x, hx⟩) ∈ T0.graph :=
+  have h0 : (x, T0 ⟨x, hx⟩) ∈ (T0).graph :=
     LinearPMap.mem_graph T0 ⟨x, hx⟩
-  have h1 : (U x, alpha • T0 ⟨x, hx⟩) ∈ T1.graph :=
+  have h1 : (U x, alpha • T0 ⟨x, hx⟩) ∈ (T1).graph :=
     (complexFibreIntegratedDbarOperator_graph_areaScale_iff
       C σ hSmooth L P A H c hc x (T0 ⟨x, hx⟩)).mp h0
   obtain ⟨z, hz, he⟩ := (LinearPMap.mem_graph_iff T1).mp h1
