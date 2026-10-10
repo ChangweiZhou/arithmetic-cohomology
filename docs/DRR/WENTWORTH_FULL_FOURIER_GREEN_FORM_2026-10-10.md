@@ -110,8 +110,23 @@ Current source modules on this branch:
 - `WentworthFourierGreenFormAudit.lean`: focused recursive
   kernel-axiom report.
 
-**Until the focused CI is successful, all newly added source is a
-proof candidate, not a kernel-checked theorem.**
+**Kernel verification PASSED.** The final executable source at
+[`f7841767939f01e06590e28d6971455425a2e532`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/f7841767939f01e06590e28d6971455425a2e532)
+compiled under pinned Lean 4.28.0 and locked Mathlib in
+[GitHub Actions run #38089769053](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38089769053).
+The focused import closure built **3,133 Lake jobs** and recursively checked
+all **26 listed `#print axioms` declarations**. The *entire union* of
+axioms is exactly `propext`, `Classical.choice` and `Quot.sound`;
+there is no `sorryAx`, custom axiom or unfinished theorem declaration.
+The source is a finite file collection over the accepted project
+infrastructure; this is a focused Lean build, not a full-repository
+post-merge build or a geometric Riemann-surface theorem.
+
+In particular, `greenHarmonicGraphEquiv` and the original literal
+`harmonicPosition` are now connected by verified inverses for all
+`t≥0`, under *only* the explicitly stated Green positivity on the actual
+weighted form domain. No `norm Q<2` or `t*norm Q<1` appears in
+this endpoint.
 
 Geometric gaps remain distinct:
 1. Identify the true boundary Hilbert space of the punctured
