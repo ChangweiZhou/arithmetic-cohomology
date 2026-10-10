@@ -1,0 +1,566 @@
+⚠ [3103/3126] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3104/3126] Replayed RequestProject.Parshin.PetriTraceDuality.QuarticAlgebra
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:14:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.monicQuartic_monic`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:27:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.root_relation`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:40:62: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [residue, ̲Module.Basis.coord_apply, ̲Finsupp.single_apply,̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3105/3126] Replayed RequestProject.Parshin.PetriTraceDuality.ResidueDuality
+warning: RequestProject/Parshin/PetriTraceDuality/ResidueDuality.lean:21:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.residueGram_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/ResidueDuality.lean:33:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PetriTraceDuality/ResidueDuality.lean:55:50: This simp argument is unused:
+  Module.Basis.equivFun_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵r̵e̵s̵i̵d̵u̵e̵E̵q̵u̵i̵v̵,̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵t̵r̵a̵n̵s̵_̵a̵p̵p̵l̵y̵,̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵L̵i̵n̵e̵a̵r̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵t̵o̵D̵u̵a̵l̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵t̵o̵D̵u̵a̵l̵_̵a̵p̵p̵l̵y̵_̵l̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵t̵o̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵t̵o̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵e̵q̵u̵i̵v̵F̵u̵n̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵e̵q̵u̵i̵v̵F̵u̵n̵_̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵r̵e̵p̵r̵_̵s̵e̵l̵f̵]̵[̲r̲e̲s̲i̲d̲u̲e̲E̲q̲u̲i̲v̲,̲ ̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲t̲r̲a̲n̲s̲_̲a̲p̲p̲l̲y̲,̲ ̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲t̲o̲D̲u̲a̲l̲E̲q̲u̲i̲v̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲t̲o̲D̲u̲a̲l̲_̲a̲p̲p̲l̲y̲_̲l̲e̲f̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲o̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲o̲L̲i̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲e̲q̲u̲i̲v̲F̲u̲n̲_̲s̲y̲m̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲r̲e̲p̲r̲_̲s̲e̲l̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/ResidueDuality.lean:56:4: This simp argument is unused:
+  Module.Basis.equivFun_symm_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵r̵e̵s̵i̵d̵u̵e̵E̵q̵u̵i̵v̵,̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵t̵r̵a̵n̵s̵_̵a̵p̵p̵l̵y̵,̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵L̵i̵n̵e̵a̵r̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵t̵o̵D̵u̵a̵l̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵t̵o̵D̵u̵a̵l̵_̵a̵p̵p̵l̵y̵_̵l̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵t̵o̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵t̵o̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵e̵q̵u̵i̵v̵F̵u̵n̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵e̵q̵u̵i̵v̵F̵u̵n̵_̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵,̵M̵o̵d̵u̵l̵e̵.̵B̵a̵s̵i̵s̵.̵r̵e̵p̵r̵_̵s̵e̵l̵f̵]̵[̲r̲e̲s̲i̲d̲u̲e̲E̲q̲u̲i̲v̲,̲ ̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲t̲r̲a̲n̲s̲_̲a̲p̲p̲l̲y̲,̲ ̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲t̲o̲D̲u̲a̲l̲E̲q̲u̲i̲v̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲t̲o̲D̲u̲a̲l̲_̲a̲p̲p̲l̲y̲_̲l̲e̲f̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲o̲L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲o̲L̲i̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲e̲q̲u̲i̲v̲F̲u̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲o̲d̲u̲l̲e̲.̲B̲a̲s̲i̲s̲.̲r̲e̲p̲r̲_̲s̲e̲l̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3106/3126] Replayed RequestProject.Parshin.PetriTraceDuality.IntrinsicTrace
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:44:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.different_formula`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:47:4: This simp argument is unused:
+  ← AdjoinRoot.algebraMap_eq
+
+Hint: Omit it from the simp argument list.
+  simp [̵d̵i̵f̵f̵e̵r̵e̵n̵t̵,̵m̵o̵n̵i̵c̵Q̵u̵a̵r̵t̵i̵c̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵p̵o̵w̵,̵A̵l̵g̵e̵b̵r̵a̵.̵s̵m̵u̵l̵_̵d̵e̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵←̵A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵e̵q̵]̵[̲d̲i̲f̲f̲e̲r̲e̲n̲t̲,̲ ̲m̲o̲n̲i̲c̲Q̲u̲a̲r̲t̲i̲c̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲p̲o̲w̲,̲ ̲A̲l̲g̲e̲b̲r̲a̲.̲s̲m̲u̲l̲_̲d̲e̲f̲]̲
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:47:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:62:17: This simp argument is unused:
+  show (0 : Fin 4).val = 0 by rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲1̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲1̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲2̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲2̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲3̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲3̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲u̲,̲ ̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:62:45: This simp argument is unused:
+  show (1 : Fin 4).val = 1 by rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲0̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲0̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲2̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲2̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲3̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲3̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲u̲,̲ ̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:63:8: This simp argument is unused:
+  show (2 : Fin 4).val = 2 by rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲0̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲0̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲1̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲1̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲3̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲3̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲u̲,̲ ̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:63:36: This simp argument is unused:
+  show (3 : Fin 4).val = 3 by rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲0̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲0̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲1̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲1̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲2̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲2̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲u̲,̲ ̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:64:29: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲0̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲0̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲1̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲1̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲2̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲2̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲3̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲3̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntrinsicTrace.lean:64:32: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [show (̵0̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵0̵(̲0̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲0̲ by r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵1̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵1̵r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲1̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲1̲ by rfl,
+          s̵h̵o̵w̵ ̵(̵2̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵2̵ ̵b̵y̵ ̵r̵f̵l̵,̵s̵h̵o̵w̵ ̵(̵3̵:̵F̵i̵n̵ ̵4̵)̵.̵v̵a̵l̵=̵3̵ ̵b̵y̵ ̵r̵f̵l̵,̵N̵a̵t̵.̵r̵e̵d̵u̵c̵e̵A̵d̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵0̵,̵h̵1̵,̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵,̵h̵6̵,̵h̵u̵,̵h̵t̵]̵s̲h̲o̲w̲ ̲(̲2̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲2̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲s̲h̲o̲w̲ ̲(̲3̲ ̲:̲ ̲F̲i̲n̲ ̲4̲)̲.̲v̲a̲l̲ ̲=̲ ̲3̲ ̲b̲y̲ ̲r̲f̲l̲,̲ ̲N̲a̲t̲.̲r̲e̲d̲u̲c̲e̲A̲d̲d̲,̲ ̲h̲0̲,̲ ̲h̲1̲,̲ ̲h̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲h̲3̲,̲ ̲h̲4̲,̲ ̲h̲5̲,̲ ̲h̲6̲,̲ ̲h̲u̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3108/3126] Replayed RequestProject.Parshin.PetriTraceDuality.Projection
+warning: RequestProject/Parshin/PetriTraceDuality/Projection.lean:19:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.projection_centre`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/Projection.lean:32:13: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [z̵e̵r̵o̵_̵s̵m̵u̵l̵,̵add_zero, ̲Algebra.smul_def, ̲mul_one, ̲map_zero, ̲zero_mul] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3111/3126] Replayed RequestProject.Parshin.PetriTraceDuality.Evaluation
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:41:45: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵a̵n̵o̵n̵i̵c̵a̵l̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵i̵n̵_̵o̵n̵e̵]̵[̲c̲a̲n̲o̲n̲i̲c̲a̲l̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲f̲i̲n̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:41:66: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵a̵n̵o̵n̵i̵c̵a̵l̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵i̵n̵_̵o̵n̵e̵]̵[̲c̲a̲n̲o̲n̲i̲c̲a̲l̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲f̲i̲n̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:42:4: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵a̵n̵o̵n̵i̵c̵a̵l̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵i̵n̵_̵o̵n̵e̵]̵[̲c̲a̲n̲o̲n̲i̲c̲a̲l̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲f̲i̲n̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:42:24: This simp argument is unused:
+  Matrix.cons_val_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵a̵n̵o̵n̵i̵c̵a̵l̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵i̵n̵_̵o̵n̵e̵]̵[̲c̲a̲n̲o̲n̲i̲c̲a̲l̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:58:45: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵q̵u̵a̵d̵r̵a̵t̵i̵c̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵h̵r̵e̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵o̵u̵r̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵[̲q̲u̲a̲d̲r̲a̲t̲i̲c̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲h̲r̲e̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲f̲o̲u̲r̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲,̲ Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:58:66: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [quadraticValues, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_t̲w̲on̵e̵,
+      Matrix.cons_val_tw̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵hree, ̲Matrix.cons_val_four, ̲Matrix.cons_val,
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:59:4: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [quadraticValues, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,
+      Matrix.cons_val_tw̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵hree, ̲Matrix.cons_val_four, ̲Matrix.cons_val,
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:59:24: This simp argument is unused:
+  Matrix.cons_val_three
+
+Hint: Omit it from the simp argument list.
+  simp only [quadraticValues, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,
+      Matrix.cons_val_two, ̲Matrix.cons_val_t̵h̵r̵e̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵four, ̲Matrix.cons_val,
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:59:46: This simp argument is unused:
+  Matrix.cons_val_four
+
+Hint: Omit it from the simp argument list.
+  simp only [quadraticValues, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,
+      Matrix.cons_val_two, ̲Matrix.cons_val_three, ̲Matrix.cons_val_̵f̵o̵u̵r̵,M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:59:67: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [quadraticValues, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,
+      Matrix.cons_val_two, ̲Matrix.cons_val_three, ̲Matrix.cons_val_four,M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:60:4: This simp argument is unused:
+  Matrix.cons_val_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵q̵u̵a̵d̵r̵a̵t̵i̵c̵V̵a̵l̵u̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵h̵r̵e̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵o̵u̵r̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵f̵i̵n̵_̵o̵n̵e̵]̵[̲q̲u̲a̲d̲r̲a̲t̲i̲c̲V̲a̲l̲u̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲h̲r̲e̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲f̲o̲u̲r̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/Evaluation.lean:76:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.canonicalMinor_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3113/3126] Replayed RequestProject.Parshin.PetriTraceDuality.IntegralBase
+warning: RequestProject/Parshin/PetriTraceDuality/IntegralBase.lean:10:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.five_unit`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/IntegralBase.lean:14:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.two_unit`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3114/3126] Replayed RequestProject.Parshin.IterationForty.QuarticAlgebra
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:21:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.quartic_monic`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:38:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.sylvesterDeriv_degree_four`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:52:86: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterDeriv, hf, OfNat.ofNat_ne_zero, ↓reduceDIte, sylvester, Fin.addCases,
+      Nat.add_one_sub_one, Fin.val_castLT, Set.mem_Icc, Fin.val_fin_le, Fin.val_subNat, Fin.val_cast,
+      tsub_le_iff_right, coeff_derivative, eq_rec_constant, dite_eq_ite, Nat.reduceMul, Nat.reduceSub,
+      Nat.cast_ofNat, Matrix.reindex_apply, finCongr_symm, Matrix.submatrix_apply, finCongr_apply,
+      Fin.cast_mk, Matrix.updateRow_apply, Fin.mk.injEq, Matrix.of_apply, Fin.mk_le_mk, ̵o̵n̵e̵_̵m̵u̵l̵,̵
+      Matrix.cons_val', Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:78:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor6_0_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:90:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_0_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:95:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_0_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:109:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_2_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:114:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_2_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:128:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_3_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:133:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_0_3_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:144:36: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_zero, Fin.val_succ,
+  ̵  ̵ ̵ ̵Fin.succ_zero_eq_one,
+  ̲  ̲ ̲ ̲pow_zero, p̵o̵w̵_̵o̵n̵e̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:150:14: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [hr, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, zero_mul, one_mul,
+      mul_zero, m̵u̵l̵_̵o̵n̵e̵,̵ ̵zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:162:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor6_3_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:174:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_0_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:179:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_0_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:193:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_1_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:198:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_1_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:212:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_3_eq`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:217:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.minor5_3_3_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:228:36: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_zero, Fin.val_succ,
+  ̵  ̵ ̵ ̵Fin.succ_zero_eq_one,
+  ̲  ̲ ̲ ̲pow_zero, p̵o̵w̵_̵o̵n̵e̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:234:14: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [hr, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, zero_mul, one_mul,
+      mul_zero, m̵u̵l̵_̵o̵n̵e̵,̵ ̵zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:242:36: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_zero, Fin.val_succ,
+  ̵  ̵ ̵ ̵Fin.succ_zero_eq_one,
+  ̲  ̲ ̲ ̲pow_zero, p̵o̵w̵_̵o̵n̵e̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:246:14: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [hr, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, zero_mul, one_mul,
+      mul_zero, m̵u̵l̵_̵o̵n̵e̵,̵ ̵zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:261:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.discriminant_weighted_scaling`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/IterationForty/QuarticAlgebra.lean:271:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.IterationForty.triple_root_factorization`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3116/3126] Replayed RequestProject.Parshin.PetriTraceDuality.Discriminant
+warning: RequestProject/Parshin/PetriTraceDuality/Discriminant.lean:70:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PetriTraceDuality/Discriminant.lean:96:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.evenTraceGram_det`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3122/3126] Replayed RequestProject.Parshin.PetriTraceDuality.SmoothRegression
+warning: RequestProject/Parshin/PetriTraceDuality/SmoothRegression.lean:33:61: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵h̵2̵,̵h̵3̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵E̵q̵u̵a̵t̵i̵o̵n̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵D̵x̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵D̵y̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵]̵[̲h̲2̲,̲ ̲h̲3̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲D̲x̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲D̲y̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/SmoothRegression.lean:33:72: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵h̵2̵,̵h̵3̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵E̵q̵u̵a̵t̵i̵o̵n̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵D̵x̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵D̵y̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵]̵[̲h̲2̲,̲ ̲h̲3̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲D̲x̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲D̲y̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/SmoothRegression.lean:95:62: This simp argument is unused:
+  pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵f̵i̵n̵i̵t̵y̵M̵a̵p̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵H̵o̵m̵o̵g̵e̵n̵e̵o̵u̵s̵,̵h̵2̵,̵h̵3̵,̵h̵n̵2̵,̵h̵n̵3̵,̵h̵n̵4̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵]̵[̲i̲n̲f̲i̲n̲i̲t̲y̲M̲a̲p̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲H̲o̲m̲o̲g̲e̲n̲e̲o̲u̲s̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲n̲2̲,̲ ̲h̲n̲3̲,̲ ̲h̲n̲4̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PetriTraceDuality/SmoothRegression.lean:95:73: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵f̵i̵n̵i̵t̵y̵M̵a̵p̵,̵r̵e̵g̵r̵e̵s̵s̵i̵o̵n̵H̵o̵m̵o̵g̵e̵n̵e̵o̵u̵s̵,̵h̵2̵,̵h̵3̵,̵h̵n̵2̵,̵h̵n̵3̵,̵h̵n̵4̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵]̵[̲i̲n̲f̲i̲n̲i̲t̲y̲M̲a̲p̲,̲ ̲r̲e̲g̲r̲e̲s̲s̲i̲o̲n̲H̲o̲m̲o̲g̲e̲n̲e̲o̲u̲s̲,̲ ̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲n̲2̲,̲ ̲h̲n̲3̲,̲ ̲h̲n̲4̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3124/3126] Built RequestProject.Parshin.PetriTraceDuality.ParasiticPrime (7.0s)
+✔ [3125/3126] Built RequestProject.Parshin.PetriTraceDuality (11s)
+ℹ [3126/3126] Built RequestProject.Parshin.PetriTraceDuality.Audit (74s)
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.QuarticAlgebra 19
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.ResidueDuality 25
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.IntrinsicTrace 13
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.Projection 12
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.Evaluation 22
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.PluckerPacket 25
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.IntegralBase 7
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.Discriminant 15
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.ParasiticPrime 5
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.SmoothRegression 25
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_MODULE RequestProject.Parshin.PetriTraceDuality.PacketDuality 10
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_TOTAL_DECLARATIONS 178
+info: RequestProject/Parshin/PetriTraceDuality/Audit.lean:8:0: PARSHIN_PETRI_TRACE_DUALITY_KERNEL_PASSED
+Build completed successfully (3126 jobs).
