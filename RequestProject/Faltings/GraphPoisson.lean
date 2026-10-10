@@ -21,6 +21,7 @@ open scoped BigOperators
 namespace ArithCoh.Faltings.Degeneration
 
 open ArithCoh.Faltings
+open ArithCoh.Parshin
 open ArithCoh.Parshin.Envelope
 
 variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
