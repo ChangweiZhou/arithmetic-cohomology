@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthHarmonicQScalar
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_zero
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_time_zero
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.exp_mul_normalizedWeight
