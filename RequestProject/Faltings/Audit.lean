@@ -53,6 +53,12 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
 #print axioms ArithCoh.Faltings.Arithmetic.insertion_order_independent
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenLogMetric_insert
+#print axioms ArithCoh.Faltings.Calculus.exists_reducedGreenInsertionPrimitive
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenInsertionPrimitive_unique
+#print axioms ArithCoh.Faltings.Calculus.greenSymmetry_necessary_for_insertionPrimitive
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenNormScale_pos
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenNormScale_insert
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
