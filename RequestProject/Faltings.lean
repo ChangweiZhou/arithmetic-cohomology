@@ -1,16 +1,14 @@
-module
-
-public import RequestProject.Faltings.SharedGraph
-public import RequestProject.Faltings.GraphPoisson
-public import RequestProject.Faltings.GreenSymmetry
-public import RequestProject.Faltings.CycleProjection
-public import RequestProject.Faltings.TentCorrection
-public import RequestProject.Faltings.EdgeSubdivision
-public import RequestProject.Faltings.TwoVertexGreen
-public import RequestProject.Faltings.OneLoopDelta
-public import RequestProject.Faltings.RRVariation
-public import RequestProject.Faltings.IntersectionMatrix
-public import RequestProject.Faltings.GreenInsertion
+import RequestProject.Faltings.SharedGraph
+import RequestProject.Faltings.GraphPoisson
+import RequestProject.Faltings.GreenSymmetry
+import RequestProject.Faltings.CycleProjection
+import RequestProject.Faltings.TentCorrection
+import RequestProject.Faltings.EdgeSubdivision
+import RequestProject.Faltings.TwoVertexGreen
+import RequestProject.Faltings.OneLoopDelta
+import RequestProject.Faltings.RRVariation
+import RequestProject.Faltings.IntersectionMatrix
+import RequestProject.Faltings.GreenInsertion
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing
