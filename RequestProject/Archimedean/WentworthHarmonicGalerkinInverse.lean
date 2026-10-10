@@ -4,6 +4,8 @@ public import RequestProject.Archimedean.WentworthHarmonicFiniteGalerkin
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option autoImplicit false
+
 /-!
 # Wentworth Lemma 3.3: actual finite-dimensional inverse of the Galerkin map
 
@@ -58,13 +60,13 @@ theorem finiteHarmonicExtensionLinear_injective
       finiteHarmonicExtension omega (fun x => P x) f i t = 0 := by
     intro i
     exact congrFun hf0 i
-  have hh : ∑ i : ι, (f i)^2 ≤
-      ∑ i : ι, (finiteHarmonicExtension omega (fun x => P x) f i t)^2 :=
+  have hh : Finset.univ.sum (fun i : ι => (f i)^2) ≤
+      Finset.univ.sum (fun i : ι => (finiteHarmonicExtension omega (fun x => P x) f i t)^2) :=
     finiteHarmonicExtension_energy_ge omega hω
       (fun x => P x) hGreen f t ht
-  have hsum : ∑ i : ι, (f i)^2 = 0 := by
-    have hRight : ∑ i : ι,
-        (finiteHarmonicExtension omega (fun x => P x) f i t)^2 = 0 := by
+  have hsum : Finset.univ.sum (fun i : ι => (f i)^2) = 0 := by
+    have hRight : Finset.univ.sum (fun i : ι =>
+        (finiteHarmonicExtension omega (fun x => P x) f i t)^2) = 0 := by
       simp [hfZero]
     rw [hRight] at hh
     exact le_antisymm hh (Finset.sum_nonneg (by intro i hi; positivity))
@@ -90,9 +92,9 @@ theorem finiteHarmonicExtensionEquiv_inverse_energy_le
     (P : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
     (hGreen : GreenPositive (fun f => P f))
     (t : ℝ) (ht : 0 ≤ t) (g : ι → ℝ) :
-    (∑ i : ι,
+    Finset.univ.sum (fun i : ι =>
       ((finiteHarmonicExtensionEquiv omega hω P hGreen t ht).symm g i)^2)
-      ≤ ∑ i : ι, (g i)^2 := by
+      ≤ Finset.univ.sum (fun i : ι => (g i)^2) := by
   let E := finiteHarmonicExtensionEquiv omega hω P hGreen t ht
   have h := finiteHarmonicExtension_energy_ge omega hω
     (fun x => P x) hGreen (E.symm g) t ht
