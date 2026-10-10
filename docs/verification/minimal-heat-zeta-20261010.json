@@ -1,0 +1,48 @@
+{
+  "title": "Minimal heat-zeta correction and heat-derived spectral counting",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "sources": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreMinimalHeatZetaInterface",
+      "source_sha256": "44c55dd753615ab05d1877d9551ed1058eeb61cc2bfe97231e6084d0ba00d647",
+      "exit_code": 0,
+      "seconds": 5.52936845899967,
+      "finished_at_utc": "2026-10-10T13:27:41.484908+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_text": "/workspace/shared/diagonal-reconstruction-20261009T1116/RequestProject/Archimedean/ComplexFibreMinimalHeatZetaInterface.lean:64:5: warning: unused variable `S`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+      "log_sha256": "82d9a66c36a88266d28f5150f08da8fad374e8fe466d703e51fca70dadae6614"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatSpectralCounting",
+      "source_sha256": "ae581c47e44706de50906801c2946dcd4038bf23f79da01255d0b611b0108efb",
+      "exit_code": 0,
+      "seconds": 4.074640832001023,
+      "finished_at_utc": "2026-10-10T13:31:04.721188+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "constructed": [
+    "Actual all-time spectral control and original diagonal trace attachment",
+    "Finite full zero-mode index and exact trace split",
+    "Finite bounded spectral sets and N(R) <= exp(1)*C*R on the explicit heat window"
+  ],
+  "repaired_interfaces": [
+    "Named constant coefficient, arbitrary positive remainder exponent",
+    "Zeta value at zero uses the constant coefficient minus the entire kernel multiplicity",
+    "Analytic-to-metric equivalence uses the given zeta derivative and exposes the actual map-norm obligation"
+  ],
+  "unproved": [
+    "Actual global two-term heat expansion",
+    "Meromorphic continuation from that expansion",
+    "Actual anomaly and geometric determinant comparison",
+    "Normalized arithmetic DRR isometry"
+  ],
+  "preservation": "Only two new source modules; no existing Muse or analytic source altered."
+}
