@@ -1,0 +1,30 @@
+name: Wentworth general Banach small perturbation
+on:
+  push:
+    branches: [codex/wentworth-bounded-perturbation-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthSmallPerturbation*.lean'
+      - 'RequestProject/Archimedean/WentworthPerturbedGraph*.lean'
+      - '.github/workflows/wentworth-bounded-perturbation.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel-check general Neumann-series operator inverse and graph domain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthSmallPerturbationAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
