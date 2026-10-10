@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: faltings-lean-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   focused-lean-check:
     runs-on: ubuntu-latest
