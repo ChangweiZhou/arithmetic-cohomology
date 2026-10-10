@@ -1,0 +1,18 @@
+import RequestProject.Archimedean.WentworthMixedInfiniteDomain
+
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockOmega_pos
+#print axioms ArithCoh.Archimedean.WentworthMixed.coupledP_cross_frequency
+#print axioms ArithCoh.Archimedean.WentworthMixed.coupledP_green
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockEquiv_apply
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockForward_blockInverse
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockInverse_blockForward
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockInverse_energy_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockOf_forward
+#print axioms ArithCoh.Archimedean.WentworthMixed.blockOf_backward
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedForward_tail
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_tail
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedForward_backward
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_forward
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomainEquiv
