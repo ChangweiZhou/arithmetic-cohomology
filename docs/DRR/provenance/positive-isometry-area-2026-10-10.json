@@ -1,0 +1,106 @@
+{
+  "created_at_utc": "2026-10-10T15:46:48.039334+00:00",
+  "base_commit": "fd859df0ab0fc7f3ae57eb8da15a4f3f2723f737",
+  "base_tree": "8ed50ecde177454379f7f128f64d27fc7f31226a",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "sources": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedPositiveDegreeComparison.lean",
+      "sha256": "f02a56852d5046765cdcdd9fa8f775823f0cd83770af9f8ac3e3829a4cf1ffe1",
+      "direct_imports": [
+        "RequestProject.Archimedean.LinearPMapNonzeroEigenspaces",
+        "RequestProject.Archimedean.ComplexFibreIntegratedLaplacianEigenvectors"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedPositiveDegreeIsometry.lean",
+      "sha256": "38a25f3b96e500380078f5f24c01146c4b48e352cde08a7d0af2284756d9db24",
+      "direct_imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedPositiveDegreeComparison"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingEnergy.lean",
+      "sha256": "0651843f933b2ef51e43a08f9debe2cb897e3f690ca6987e6d6f1196cc52b16c",
+      "direct_imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion"
+      ]
+    }
+  ],
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedPositiveDegreeComparison",
+      "source_sha256": "f02a56852d5046765cdcdd9fa8f775823f0cd83770af9f8ac3e3829a4cf1ffe1",
+      "exit_code": 0,
+      "seconds": 10.595753301000514,
+      "log": "ComplexFibreIntegratedPositiveDegreeComparison-actual-positive-degree-eigenspaces-betafix02.log",
+      "finished_at_utc": "2026-10-10T15:40:34.582166+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "65481",
+      "tag": "actual-positive-degree-eigenspaces-betafix02",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "3c4f504ba8c4cc4290f9995a781199c61201e217c7dcddfa6f0647a59499be35"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedPositiveDegreeIsometry",
+      "source_sha256": "38a25f3b96e500380078f5f24c01146c4b48e352cde08a7d0af2284756d9db24",
+      "exit_code": 0,
+      "seconds": 10.393343960000493,
+      "log": "ComplexFibreIntegratedPositiveDegreeIsometry-actual-positive-degree-isometry-realpart02.log",
+      "finished_at_utc": "2026-10-10T15:44:18.925130+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "68351",
+      "tag": "actual-positive-degree-isometry-realpart02",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "8386f245a05e325cb0f80ccfd7ebd8fe84cb772f210d7c3da11902a05b958282"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAreaScalingEnergy",
+      "source_sha256": "0651843f933b2ef51e43a08f9debe2cb897e3f690ca6987e6d6f1196cc52b16c",
+      "exit_code": 0,
+      "seconds": 5.481043096002395,
+      "log": "ComplexFibreAreaScalingEnergy-actual-area-scaling-energy-congruence02.log",
+      "finished_at_utc": "2026-10-10T15:44:03.272751+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "captured_session": "68351",
+      "tag": "actual-area-scaling-energy-congruence02",
+      "log_text": "",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "c35799224f44229e2c3a0a0cbb14c8430caed3b9708af317acec25239f5e7d43"
+    }
+  ],
+  "limits": {
+    "threads": 1,
+    "memory_mb": 6500,
+    "timeout_seconds": 180,
+    "default_heartbeats": 200000,
+    "typeclass_heartbeats": 20000
+  },
+  "scope": {
+    "conclusions": [
+      "The original closed dbar and its genuine adjoint give a domain-exact equivalence between the two nonzero composition eigenspaces.",
+      "For lambda nonzero and 1+lambda nonzero, the degree-zero space is the accepted resolvent eigenspace at (1+lambda)^(-1), giving finite multiplicities. In particular this covers every positive real eigenvalue.",
+      "For each positive real eigenvalue, the original dbar divided by its square root is an onto linear isometry between the degree-zero and degree-one eigenspaces.",
+      "Positive constant rescaling c*A constructs a valid smooth area density; the actual scalar pairing and squared norm scale by c, while the smooth dbar image and form pairing remain unchanged."
+    ],
+    "boundary": "This checkpoint does not prove degree-one spectral completeness or identify its heat operator/zeta function. The area identity is on smooth sections; completed unitary, closed-graph, and geometric eigenvalue scaling are separate. No Quillen, anomaly, GAGA, or Mumford norm-comparison claim is made."
+  },
+  "dependency_verification": {
+    "base_commit": "fd859df0ab0fc7f3ae57eb8da15a4f3f2723f737",
+    "exact_public_dependency_source_bytes_matched": {
+      "RequestProject.Archimedean.ComplexFibreIntegratedLaplacianEigenvectors": "659665654664289e6bf370fad3948881ada3cecf911343ad189d28f6d461f53b",
+      "RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion": "7ed173a700394aeaad58f76c5673af19f56041f5b941f48c24f8af7b1da590d6"
+    },
+    "previous_checkpoint_source": "LinearPMapNonzeroEigenspaces aca7fa8eea33a28537288e44fd80b7c6225a0aa87c43c2cac8649e2d2d276dbc was published and exact-diff verified in the base commit."
+  },
+  "verification_boundary": "Focused source checks passed with empty logs. No separate endpoint axiom traversal or broad repository rebuild is claimed. Receipts retain exact source hashes, timings and bounds; machine-local log paths are replaced by filenames."
+}
