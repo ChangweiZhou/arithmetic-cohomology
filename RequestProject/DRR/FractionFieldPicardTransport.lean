@@ -118,22 +118,23 @@ theorem detClass_eq_of_detIdeal_principal_map
       IsUnit (Submodule.map e.toLinearMap (detIdeal b Λ)) := by
     rw [← mapSubmoduleUnit_val e hΛ.unit]
     exact (mapSubmoduleUnit e hΛ.unit).isUnit
-  have eqField :
-      Submodule.unitsToPic R L
-          (mapSubmoduleUnit e hΛ.unit) =
-        detClass b Λ hΛ :=
-    unitsToPic_mapSubmoduleUnit e hΛ.unit
-  have eqPrincipal :
-      detClass c Γ hΓ =
-        Submodule.unitsToPic R L hmapUnit.unit := by
-    unfold detClass
-    exact unitsToPic_eq_of_eq_span_mul hΓ hmapUnit x hx hm
-  rw [eqPrincipal]
-  rw [← mapSubmoduleUnit_val e hΛ.unit] at hmapUnit
-  have heq : hmapUnit.unit = mapSubmoduleUnit e hΛ.unit := by
+  have hval :
+      hmapUnit.unit = mapSubmoduleUnit e hΛ.unit := by
     apply Units.ext
-    rfl
-  rw [heq]
-  exact eqField.symm
+    change Submodule.map e.toLinearMap (detIdeal b Λ) =
+      ((mapSubmoduleUnit e hΛ.unit : (Submodule R L)ˣ) : Submodule R L)
+    exact (mapSubmoduleUnit_val e hΛ.unit).symm
+  have hprincipal :=
+    unitsToPic_eq_of_eq_span_mul hΓ hmapUnit x hx hm
+  change Submodule.unitsToPic R K hΛ.unit =
+    Submodule.unitsToPic R L hΓ.unit
+  calc
+    Submodule.unitsToPic R K hΛ.unit =
+        Submodule.unitsToPic R L (mapSubmoduleUnit e hΛ.unit) :=
+      (unitsToPic_mapSubmoduleUnit e hΛ.unit).symm
+    _ = Submodule.unitsToPic R L hmapUnit.unit :=
+      congrArg (Submodule.unitsToPic R L) hval.symm
+    _ = Submodule.unitsToPic R L hΓ.unit :=
+      hprincipal.symm
 
 end ArithCoh.DRR.FractionFieldPicard
