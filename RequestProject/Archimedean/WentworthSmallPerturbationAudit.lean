@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthPerturbedGraph
+import RequestProject.Archimedean.WentworthInfiniteShiftPerturbation
 
 #print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturbUnit_val
 #print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_left
@@ -20,3 +20,13 @@ import RequestProject.Archimedean.WentworthPerturbedGraph
 #print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv
 #print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_norm_le
 #print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv_symm_norm_le
+
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedCLM_norm_le
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_norm_le_half
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_norm_lt_one
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_zero
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_cross
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedGraphEquiv
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedGraph_inverse_norm_le
