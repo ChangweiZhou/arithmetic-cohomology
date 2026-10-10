@@ -74,7 +74,10 @@ theorem completed_cover_birational_denominators
     algebraMap (SeriesNode (s^3)) (CompletedCover s c)
       ((algebraMap R (SeriesNode (s^3)) s)^4)
   have hd : f d = (algebraMap R (SeriesNode s) s)^4 := by
-    dsimp [f, d]
+    change completedCoverMap s c g hg
+      (algebraMap (SeriesNode (s^3)) (CompletedCover s c)
+        ((algebraMap R (SeriesNode (s^3)) s)^4)) =
+      (algebraMap R (SeriesNode s) s)^4
     rw [completedCoverMap_base, map_pow, completedBaseMap_scalar]
   intro x
   obtain ⟨b, hb⟩ := completed_cover_conductor s c gamma hg x
