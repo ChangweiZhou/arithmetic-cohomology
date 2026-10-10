@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.MumfordNoetherLedger
+
+#print axioms ArithCoh.Archimedean.MumfordNoetherLedger.lambda2_from_mumford_noether
+#print axioms ArithCoh.Archimedean.MumfordNoetherLedger.weight_from_noether
