@@ -36,7 +36,7 @@ theorem cycleMean_orthogonal (s y : E → ℝ)
   unfold cycleMean
   simp_rw [mul_sub]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul]
-  field_simp [hTotal]
+  field_simp [hTotal] <;> ring
 
 /-- The exact quadratic excess of a competing constant flow. This derives
 minimum energy from orthogonality rather than assuming a projection. -/
@@ -128,7 +128,7 @@ theorem cycleMean_scale (s y : E → ℝ) (t : ℝ)
     intro e _
     ring
   rw [hnum]
-  exact mul_div_mul_left _ _ ht
+  field_simp [ht, hTotal] <;> ring
 
 /-- Idempotence is proved for the actual constant projection, with no
 unspecified abstract Hilbert-space projection theorem. -/
@@ -137,6 +137,6 @@ theorem cycleMean_idempotent (s y : E → ℝ)
     cycleMean s (cycleProjection s y) = cycleMean s y := by
   unfold cycleMean cycleProjection
   rw [← Finset.sum_mul]
-  exact mul_div_cancel_left₀ _ hTotal
+  field_simp [hTotal] <;> ring
 
 end ArithCoh.Faltings.Degeneration
