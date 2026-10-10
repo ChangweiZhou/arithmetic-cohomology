@@ -7,14 +7,17 @@ Lean: 4.28.0, Mathlib `v4.28.0`.
 
 ## Epistemic status
 
-**Source written and pushed, NOT Lean-compiled in the present session.**
-The execution container has no `lean` or `lake`; GitHub was accessed through its
-connected repository interface, not a cloned checkout. Consequently the
-declarations below are *proof attempts pending compiler validation*, not
-certified theorems. The source deliberately contains no `sorry`, `admit`,
-`axiom`, or `native_decide`. Existing Mathlib and project dependencies
-are imported, but no new analytical or arithmetic theorem is taken as an
-axiom. An independent Lean build and `#print axioms` audit are mandatory.
+**Lean compiler status: eleven individual source modules compiled successfully**
+under the pinned Lean/Mathlib version in [focused GitHub Actions run 38070772263](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38070772263).
+The enclosing import root then failed solely because it used Lean 4's new
+`module` mode to import legacy modules. That integration mismatch was
+corrected in the following commits; see the [branch CI runs](https://github.com/ChangweiZhou/arithmetic-cohomology/actions)
+for the latest full-build and axiom-receipt status. These are finite-graph
+and algebraic proof declarations, *not* full formalizations of the two papers.
+The environment here cannot run Lean locally; checking is performed by
+pinned GitHub Actions. There are no deliberate `sorry`, `admit`,
+`axiom`, or `native_decide` escapes in the new files. Full library build,
+kernel axiom receipts, and source-policy scan are distinct acceptance gates.
 
 Both attached source papers are by Gerd Faltings:
 
