@@ -77,14 +77,29 @@ postulated or constructed.
 
 ## Verification / acceptance contract
 
-The branch has a dedicated pinned Lean 4.28.0 Mathlib workflow and
-recursive `#print axioms` audit. **All source additions remain
-candidates until a single complete focused build passes.** The
-source tree must contain no `sorry` or `axiom` declarations; accepted
-endpoints may use only `propext`, `Classical.choice`, `Quot.sound`.
-The accepted source SHA and workflow receipt will be recorded after
-verification, then integrated into the moving `main` without
-overwriting other agents' work.
+**Verified, complete focused audit.**
+[GitHub Actions run #38077876859](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38077876859)
+compiled **3,119 Lake jobs** under pinned Lean 4.28.0 and locked Mathlib,
+including all four new proof modules and the focused audit. All **26**
+`#print axioms` declarations report only the standard foundations
+`propext`, `Classical.choice`, and `Quot.sound` (in union);
+there are no additional axioms or `sorryAx` in this receipt. Accepted
+executable proof-source checkpoint is
+`ab70112a4a65c62e23ab5bb2c8df3354ef968226`; following commits
+in this branch only update the handoff documentation.
+
+The final proof was verified **before integration**. While it compiled,
+the shared main advanced to `7ebe9da8b4c3024bb18500fc084156a28912c95e`,
+merging DRR spectral and Faltings Poisson/sign work. Exact GitHub file
+SHA comparisons confirm `WentworthInfiniteFourierDomain.lean`,
+`WentworthInfiniteFourierUnbounded.lean`,
+`WentworthHarmonicFiniteGalerkin.lean`,
+`WentworthHarmonicGalerkinInverse.lean`, `lean-toolchain` and
+`lake-manifest.json` are IDENTICAL between the checked source branch
+and moving main. No common-source reconciliation, redefinition or
+theorem duplication is needed. The final PR merge preserves all
+concurrent DRR/Faltings additions. No fresh whole-repository
+post-merge build or geometric Wentworth theorem is claimed.
 
 ## Precisely open after this test case
 
