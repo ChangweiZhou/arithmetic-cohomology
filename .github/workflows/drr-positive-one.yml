@@ -1,0 +1,36 @@
+name: DRR actual degree-one spectral proofs (focused)
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean'
+      - '.github/workflows/drr-positive-one.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-positive-one-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile DRR positive and full degree-one spectral sources
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

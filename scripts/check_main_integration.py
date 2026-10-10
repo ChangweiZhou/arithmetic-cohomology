@@ -9,7 +9,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / 'verification/main-integration-20261010'
+STATE = ROOT / (sys.argv[1] if len(sys.argv) > 1 else 'verification/main-integration-20261010')
 OFFICIAL = Path.home() / '.elan/toolchains/leanprover--lean4---v4.28.0/bin'
 
 def sha(path):

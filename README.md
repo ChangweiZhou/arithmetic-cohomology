@@ -1,5 +1,11 @@
 # Arithmetic cohomology
 
+## Second main integration, 2026-10-10
+
+New Wentworth, Faltings and full degree-one spectral work is integrated and
+verified. See [the second integration report](docs/MAIN_INTEGRATION_ROUND2_2026-10-10.txt)
+and [its build and audit summary](verification/main-integration-20261010-round2/summary.json).
+
 ## Main integration, 2026-10-10
 
 The current source integration and build evidence are recorded in

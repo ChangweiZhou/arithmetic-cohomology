@@ -88,8 +88,8 @@ theorem complexFibreGlobalChartGraphTest_norm_sq
   congr 1
   · rw [norm_sq_eq_re_inner (𝕜 := ℂ), complexFibreLineL2Embedding_inner]
     simp only [LinearEquiv.apply_symm_apply]
-    rw [complexFibreIntegratedLinePairing_globalChartTest]
-    simp_rw [complexFibreOriginalLineCoefficient_globalChartTest_self]
+    rw [complexFibreIntegratedLinePairing_supportedChartTest]
+    simp_rw [complexFibreOriginalLineCoefficient_supportedChartTest_self]
     rw [integral_real_weight_star_mul]
     rfl
   · rw [norm_sq_eq_re_inner (𝕜 := ℂ), complexFibreSmoothFormToL2_inner,

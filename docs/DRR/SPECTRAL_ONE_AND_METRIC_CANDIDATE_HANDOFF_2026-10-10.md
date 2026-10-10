@@ -1,9 +1,11 @@
 # DRR gap attack: actual positive degree-one range and spectral norm candidate
 
+**Integrated verification update (2026-10-10):** These sources now pass the full Lean 4.28.0 build and originating-declaration kernel/axiom audit on local main. Receipts are in `verification/main-integration-20261010-round2/`. Draft-status statements below describe the branch handoff before integration; geometric heat-semigroup, operator-trace and Quillen comparison limitations remain.
+
 **Date:** 2026-10-10  
 **Work branch:** `codex/drr-spectral-determinant-line-bridge-20261010`  
 **Frozen base:** `3bb71859cf82a801c7d6595b9e25213f6393621e`  
-**Verification:** **COMPILED AND AXIOM-AUDITED** on integrated main. Both sources passed Lean 4.28.0 and the aggregate originating-declaration audit. Evidence is in `verification/main-integration-20261010/`. The span proof uses `LinearPMap.map_smul` and explicit span-membership goals; the geometric limitations described below remain unchanged.
+**Verification:** **DRAFT / UNCOMPILED**. Neither source has a fresh Lean compiler receipt. This note is not evidence that either proof has passed.
 
 ## What is already proved on the frozen base
 
@@ -15,7 +17,7 @@ Do not repeat the established algebra:
 - `Archimedean/ComplexFibreIntegratedEigenGraphCore.lean` proves graph-norm density of resolvent lifts and density of their derivatives in the *actual closed* Dolbeault image. `ComplexFibreIntegratedPositiveDegreeIsometry.lean` proves a domain-exact positive-eigenspace isometry `T / sqrt λ`, but explicitly does not construct a full degree-one basis or trace.
 - `Archimedean/ComplexFibreIntegratedHarmonicOneMetric.lean` proves the weak degree-one quotient/harmonic representative map is a *linear isometry*. Smooth regularity and GAGA comparison are separate.
 
-## Integrated Lean obligations
+## New proposed Lean obligations
 
 ### 1. `ComplexFibreIntegratedPositiveOneSpan.lean`
 
@@ -25,7 +27,7 @@ For each nonfixed resolvent eigenvector `v_i` (`Rv_i = μ_i v_i`, `μ_i ≠ 1)),
 D(S v_i) = T(R v_i) = μ_i · T(v_i).
 ```
 
-The repository already proves `μ_i.re > 0`; consequently `μ_i ≠ 0`. Hence rescaling each generator by `μ_i` preserves the linear span. Combining that identity with the existing `complexFibreIntegratedNonfixedResolventBasis_derivative_span_closure` gives the checked endpoint:
+The repository already proves `μ_i.re > 0`; consequently `μ_i ≠ 0`. Hence rescaling each generator by `μ_i` preserves the linear span. Combining that identity with the existing `complexFibreIntegratedNonfixedResolventBasis_derivative_span_closure` gives the new proposed endpoint:
 
 ```lean
 complexFibreIntegratedNonfixedDbarBasis_span_closure
@@ -46,11 +48,11 @@ a_spec = exp[-zetaLogNormCorrection] = exp[-(log det' Δ₀)/2] > 0,
 norm_spec(z) = |z| · a_spec.
 ```
 
-The checked Lean file constructs `QuillenMetricData` and `AnalyticDetLineData` with this explicit scalar, and states its logarithm as the previously proved convergent finite-part heat integral. This removes an **arbitrary scalar choice from the modeled interface**, not the missing geometry.
+The proposed Lean file constructs `QuillenMetricData` and `AnalyticDetLineData` with this explicit scalar, and states its logarithm as the previously proved convergent finite-part heat integral. This removes an **arbitrary scalar choice from the modeled interface**, not the missing geometry.
 
 **Critical nonimplication:** populating `AnalyticDetLineData.anomaly_relation` by definition proves only a ratio on ℂ. It does **not** identify `norm_spec` with the Quillen norm on a determinant of harmonic/coherent cohomology; nor does it establish Bott–Chern variation or the correct global arithmetic normalization. Its sign is the `quillenMetrizedLine` convention with `logT = zetaLogNormCorrection`; independent analytic conventions must be compared before making a geometric identification.
 
-**To audit:** compile the source, confirm the `complexFibreIntegratedZetaLogNormCorrection_eq_half_logDet` rewrite and `Real.log_exp`; print all endpoint axioms. No new `axiom`, `sorry`, `admit`, or assumed heat continuation has been introduced in these sources.
+**To audit:** compile the source, confirm the `complexFibreIntegratedZetaLogNormCorrection_eq_half_logDet` rewrite and `Real.log_exp`; print all endpoint axioms. No new `axiom`, `sorry`, `admit`, or assumed heat continuation has been introduced in these drafts.
 
 ## Next actual producer: finish degree-one spectral completion
 
@@ -107,8 +109,8 @@ For the final arithmetic degree identity, the actual integral lattice must be tr
 All commands below are **instructions to run in an environment with pinned Lean 4.28.0 and Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365`**; they were not run when this note was written:
 
 ```sh
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpan.lean
-lake env lean RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpan
+lake build RequestProject.Archimedean.ConstructedSpectralMetricCandidate
 ```
 
 After successful focused compilation, create a separate `import` audit module with `#print axioms` for the two new endpoints. Verify only `propext`, `Classical.choice`, and `Quot.sound` (or their subsets) appear, record source/import/toolchain hashes, and only then mark the producers checked. Integration into `main` should happen after this gate, independently of later analytic geometric comparisons.

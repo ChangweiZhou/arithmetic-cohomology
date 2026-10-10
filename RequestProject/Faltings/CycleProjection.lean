@@ -127,7 +127,7 @@ theorem cycleMean_scale (s y : E → ℝ) (t : ℝ)
     intro e _
     ring
   rw [hnum]
-  exact mul_div_mul_left _ _ ht
+  field_simp [ht, hTotal] <;> ring
 
 /-- Idempotence is proved for the actual constant projection, with no
 unspecified abstract Hilbert-space projection theorem. -/
@@ -136,6 +136,8 @@ theorem cycleMean_idempotent (s y : E → ℝ)
     cycleMean s (cycleProjection s y) = cycleMean s y := by
   unfold cycleMean cycleProjection
   rw [← Finset.sum_mul]
-  exact mul_div_cancel_left₀ _ hTotal
+  field_simp [hTotal]
+  unfold cycleMean
+  field_simp [hTotal]
 
 end ArithCoh.Faltings.Degeneration
