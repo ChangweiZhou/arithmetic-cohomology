@@ -2,7 +2,9 @@ import RequestProject.Archimedean.ComplexFibreAreaScalingSmoothUnitary
 
 /-!
 M2 independently check actual positive-area-density smooth complex unitary,
-its exact norm and literal smooth dbar scaling. This audit does NOT
+its exact norm and literal smooth dbar scaling. Constructor grouping has been repaired after the first failed CI; the
+pinned kernel must now check the actual smooth unitary rather than
+accepting a source-only claim. This audit does NOT
 claim the completed Hilbert space or Laplacian eigenvalue rescaling.
 -/
 
