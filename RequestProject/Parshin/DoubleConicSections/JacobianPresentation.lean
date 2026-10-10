@@ -21,6 +21,8 @@ noncomputable section
 
 namespace ArithCoh.Parshin.DoubleConicSections
 
+open ArithCoh.Parshin.ArithmeticWeierstrassContact
+
 variable {A : Type*} [CommRing A]
 
 /-- The Jacobian pair map in the order (dy,du). -/
@@ -46,14 +48,15 @@ theorem jacobianPairMap_kernel (T J P Q : A) (h : P*T+Q*J=1) :
   · intro hv
     have hv' : T*v.1+J*v.2=0 := hv
     refine ⟨Q*v.1-P*v.2, ?_⟩
-    change (J*(Q*v.1-P*v.2), (-T)*(Q*v.1-P*v.2)) = v
     apply Prod.ext
-    · change J*(Q*v.1-P*v.2)=v.1
+    · simp only [Prod.smul_fst, smul_eq_mul]
+      change (Q*v.1-P*v.2)*J=v.1
       calc
         J*(Q*v.1-P*v.2) =
             (P*T+Q*J)*v.1-P*(T*v.1+J*v.2) := by ring
         _ = v.1 := by rw [h,hv']; ring
-    · change (-T)*(Q*v.1-P*v.2)=v.2
+    · simp only [Prod.smul_snd, smul_eq_mul]
+      change (Q*v.1-P*v.2)*(-T)=v.2
       calc
         (-T)*(Q*v.1-P*v.2) =
             (P*T+Q*J)*v.2-Q*(T*v.1+J*v.2) := by ring
