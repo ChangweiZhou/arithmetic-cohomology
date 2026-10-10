@@ -19,15 +19,15 @@
 - RequestProject/DRR/Divisor/CurveInsertionKernelCoherence.lean already proves finite-model change compatibility for the existing insertion, but NOT an archimedean metric isometry.
 - RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean produces a norm on a *modeled C-line*, not the geometric Faltings metric. We do not identify them.
 
-## New proved statements, pending CI
+## Verified statements
 
-**ReducedGreenMetricPrimitive.lean**:
+**ReducedGreenMetricPrimitive.lean** (verified):
 - Explicit global log potential H(S)=1/2 sum_{p,q in S, p != q} g(p,q) on *finite reduced effective divisors S* (Finset of distinct points).
 - H(S∪{p})-H(S)=sum_{q in S} g(p,q), proven from the double sum and symmetric g, never assumed.
 - Existence, uniqueness up to one base scalar, and the **necessary** off-diagonal Green symmetry for such a primitive to exist.
 - Positive exponential H(S) and its multiplicative insertion recurrence.
 
-**ReducedGreenMetricProduct.lean**:
+**ReducedGreenMetricProduct.lean** (verified):
 - When g(p,q)=log G(p,q) for P≠Q, the explicit finite factor C(S)=exp H(S) is strictly positive.
 - Point-fibre insertion factor is the literal product over q in S of G(p,q), positive by off-diagonal positivity.
 - C(S∪{p})=C(S)∏_{q in S}G(p,q), proven from H and the exponential sum formula. C({p,q})=G(p,q).
@@ -48,4 +48,10 @@ The branch reuses .github/workflows/faltings-check.yml and its pinned Lean 4.28 
 - lake env lean RequestProject/Faltings/Audit.lean
 - python3 scripts/check_source.py
 
-The original log-potential proof already passed [Actions 38080002912](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38080002912) with standard-only axioms and 2,822 source files clean. The new positive-product extension awaits its own focused CI. No full repository build and no external semantic comparator claimed.
+The original log-potential proof already passed [Actions 38080002912](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38080002912) with standard-only axioms and 2,822 source files clean. The positive-product extension passed [Actions 38080458616](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38080458616) on executable proof-source commit `d0dd3a64e677941e0a9fa936ce440ba6cc1f99db`: combined Faltings build succeeded, selected 66 axiom receipts report only `propext`, `Classical.choice`, and `Quot.sound`, and the 2,823-file source scan found no proof escapes. No full repository build and no external semantic comparator claimed.
+
+## Main reconciliation, latest check
+
+At the final pre-merge check, `main@b909daeb795727414401b4b2701db387e7591c58` added two unrelated Wentworth bounded Fourier-perturbation commits. No `Faltings/Calculus` file or imported Faltings theorem was changed. The existing geometric insertion code is retained unchanged; only these new metric integrability prerequisites should be considered for merge.
+
+The numerical Green insertion metric potential provides an explicit consistent *factor* but does not yet induce a norm on `DRR.Divisor.arithmeticLambdaLine` or prove an isometry of `DRR.Divisor.arithmeticInsertion`. The missing scalar extension to the actual complex determinant line, analytic Green normalization, off-diagonal-vs-diagonal residue metric and theta descent remain genuine proof obligations. Issue #24 stays open.
