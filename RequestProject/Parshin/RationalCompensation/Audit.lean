@@ -1,0 +1,14 @@
+import RequestProject.Parshin.RationalCompensation
+
+#print axioms ArithCoh.Parshin.RationalCompensation.rational_compensation
+#print axioms ArithCoh.Parshin.RationalCompensation.oddPart_is_odd
+#print axioms ArithCoh.Parshin.RationalCompensation.logarithmic_compensation
+#print axioms ArithCoh.Parshin.RationalCompensation.numerator_correction_identity
+#print axioms ArithCoh.Parshin.RationalCompensation.pell_norm
+#print axioms ArithCoh.Parshin.RationalCompensation.pell_primitive
+#print axioms ArithCoh.Parshin.RationalCompensation.pell_odd_part
+#print axioms ArithCoh.Parshin.RationalCompensation.signed_residual_identity
+#print axioms ArithCoh.Parshin.RationalCompensation.height_bound_of_hodge_comparison
+#print axioms ArithCoh.Parshin.RationalCompensation.signed_degree_bound
+
+#print axioms ArithCoh.Parshin.RationalCompensation.rational_logarithmic_bound

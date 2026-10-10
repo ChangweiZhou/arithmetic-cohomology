@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "scope": "Exact arithmetic identities and finite tests; no Lean, geometry, or analytic certification",
+  "coprime_pairs_tested": 29302,
+  "test_rectangle": {
+    "u": [
+      -120,
+      120
+    ],
+    "v": [
+      1,
+      200
+    ],
+    "u_zero_excluded": true
+  },
+  "minimum_Qodd_over_Bsquared_in_sample": "17/9",
+  "minimum_pair": [
+    -3,
+    4
+  ],
+  "exact_checks": [
+    "homogeneous quartic factorization",
+    "even-denominator factorization",
+    "Pell norm recurrence",
+    "Q dyadic order 0 or 2 on every tested primitive pair",
+    "Qodd >= B^2 on every tested primitive pair",
+    "signed-residual equality",
+    "infinity quartic chart",
+    "Hodge determinant transition nu^2",
+    "quadratic determinant transition nu^10",
+    "Petri determinant section remains -1 at infinity",
+    "node Hessian",
+    "rank-two residue minor",
+    "Gram determinant leading coefficient A*k^2"
+  ],
+  "pell_examples": [
+    {
+      "n": 1,
+      "u": "3",
+      "v": "4",
+      "Q_odd": "17",
+      "H_num_over_D_odd_illustrative": 0.19388096751924505
+    },
+    {
+      "n": 2,
+      "u": "17",
+      "v": "24",
+      "Q_odd": "577",
+      "H_num_over_D_odd_illustrative": 0.2228124908808326
+    },
+    {
+      "n": 3,
+      "u": "99",
+      "v": "140",
+      "Q_odd": "19601",
+      "H_num_over_D_odd_illustrative": 0.2324680610481456
+    },
+    {
+      "n": 4,
+      "u": "577",
+      "v": "816",
+      "Q_odd": "665857",
+      "H_num_over_D_odd_illustrative": 0.23707669371990517
+    },
+    {
+      "n": 5,
+      "u": "3363",
+      "v": "4756",
+      "Q_odd": "22619537",
+      "H_num_over_D_odd_illustrative": 0.23976712750040005
+    },
+    {
+      "n": 6,
+      "u": "19601",
+      "v": "27720",
+      "Q_odd": "768398401",
+      "H_num_over_D_odd_illustrative": 0.24153038472165325
+    },
+    {
+      "n": 7,
+      "u": "114243",
+      "v": "161564",
+      "Q_odd": "26102926097",
+      "H_num_over_D_odd_illustrative": 0.24277529572864126
+    },
+    {
+      "n": 8,
+      "u": "665857",
+      "v": "941664",
+      "Q_odd": "886731088897",
+      "H_num_over_D_odd_illustrative": 0.24370113747172958
+    },
+    {
+      "n": 9,
+      "u": "3880899",
+      "v": "5488420",
+      "Q_odd": "30122754096401",
+      "H_num_over_D_odd_illustrative": 0.24441664166667867
+    },
+    {
+      "n": 10,
+      "u": "22619537",
+      "v": "31988856",
+      "Q_odd": "1023286908188737",
+      "H_num_over_D_odd_illustrative": 0.24498617509244233
+    },
+    {
+      "n": 11,
+      "u": "131836323",
+      "v": "186444716",
+      "Q_odd": "34761632124320657",
+      "H_num_over_D_odd_illustrative": 0.24545027246122267
+    },
+    {
+      "n": 12,
+      "u": "768398401",
+      "v": "1086679440",
+      "Q_odd": "1180872205318713601",
+      "H_num_over_D_odd_illustrative": 0.2458357318512792
+    }
+  ],
+  "important_exclusions": [
+    "The finite enumeration does not prove the universal arithmetic inequality; the written proof does.",
+    "The residue and Gram checks do not prove the collar integration estimates; those are in the proof note.",
+    "The actual dyadic stable-model correction remains uncomputed.",
+    "No actual metrized Mumford identity or Faltings-delta lower bound is proved by this script."
+  ]
+}
