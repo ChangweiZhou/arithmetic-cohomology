@@ -18,6 +18,7 @@ and removed from the working set.
 | `IterationTwentyEight.petri_power_length`, `PicardCanonicalPetri.petriLine_length`, `PicardXLH` length | DVR identification now proved (`LooseEnds.weighted_petri_uniformizer_pow`, `LooseEnds.ord_eq_addVal`); docstrings updated. |
 | Theorem B Petri cokernel length | `LooseEnds.actual_petri_cokernel_addVal`: length `2 · v(s)`. |
 | Ramification complement | Exact identities: `LooseEnds.ConductorComplement`. |
+| Actual completed-node domain | `PicardNodeWeierstrass.completed_node_domain_complete_local_pid`: complete local PID, nonzero `s` in its maximal ideal, and `2 ≠ 0`. Actual coefficient-series completeness is constructed from base-ring completeness. Frozen audit: 52 declarations, 8 producers, standard three axioms. |
 
 Codex's own fill-ins in the same period (not ours): `PicardCompletedIntegralClosure.completed_cover_conductor`
 (`s⁴ · SeriesNode s` lies in the cover image, no injectivity/domain/grading/normality
@@ -29,9 +30,6 @@ the Codex versions are canonical.
 
 ## 2. Not yet closed inside the Lean development
 
-- **`IsDomain (SeriesNode s)`** is still a premise of `completedCover_domain` and
-  `completedFractionMap_surjective`. No module proves it. True for `s = ε π^n`,
-  but the proof needs a UFD/irreducibility argument not yet in Lean.
 - **Hensel cube root** `γ ∈ B₀ˣ`, `γ³ = (1 − q²)H(z)`: needed for Theorem A's cube unit; not constructed.
 - **Stable model, relative dualizing sheaf, global codimension-one extension** (Theorems A/B
   global geometry): local algebra is in Lean; the global Scheme is not.
