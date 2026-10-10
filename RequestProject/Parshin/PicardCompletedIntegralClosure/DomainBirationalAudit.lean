@@ -1,4 +1,5 @@
 import RequestProject.Parshin.PicardCompletedIntegralClosure.DomainBirational
+import RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
 
 /-! Focused, recursive proof-declaration and axiom audit of the new concrete
 completed cubic source-domain / denominator results. -/
@@ -9,13 +10,15 @@ run_cmd do
   let env ← getEnv
   if env.header.isModule then
     throwError "PICARD_DOMAIN_BIRATIONAL_REQUIRES_PRIVATE_IMPORT_MODE"
-  let modName : Name :=
-    `RequestProject.Parshin.PicardCompletedIntegralClosure.DomainBirational
+  let modules : Array Name := #[
+    `RequestProject.Parshin.PicardCompletedIntegralClosure.DomainBirational,
+    `RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
+  ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut selected : Array Name := #[]
   for (name, _) in env.constants do
     if let some idx := env.getModuleIdxFor? name then
-      if env.allImportedModuleNames[idx.toNat]! == modName then
+      if modules.contains env.allImportedModuleNames[idx.toNat]! then
         unless (env.checked.get.find? name).isSome do
           throwError m!"PICARD_DOMAIN_BIRATIONAL_UNCHECKED {name}"
         selected := selected.push name
