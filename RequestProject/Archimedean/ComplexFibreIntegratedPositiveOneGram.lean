@@ -67,6 +67,7 @@ theorem complexFibreIntegratedDbarBasis_inner (i j : I) :
     ⟪complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i,
       complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H j⟫_ℂ =
         (ev i) • (if i = j then (1 : ℂ) else 0) := by
+  classical
   obtain ⟨hiDom, hiAdj, hiEig⟩ :=
     (complexFibreIntegratedResolventHilbertBasis_laplacian
       C σ hSmooth L P A H i).2
