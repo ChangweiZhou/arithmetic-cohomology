@@ -1,5 +1,6 @@
 import RequestProject.Parshin.PicardNodeWeierstrass.SquarefreeFraction
 import Mathlib.RingTheory.PowerSeries.Ideal
+import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # Picard discriminant: fractions obeying the quadratic integral equation
@@ -33,6 +34,8 @@ theorem picard_discriminant_fraction_integral
           algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) z) :
     ∃ a : PowerSeries R,
       algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) a = b := by
+  letI : GCDMonoid (PowerSeries R) :=
+    UniqueFactorizationMonoid.toGCDMonoid (PowerSeries R)
   exact squarefree_fraction_denominator
     (nodeDiscriminant s) (nodeDiscriminant_squarefree s hs h2) b hb
 
