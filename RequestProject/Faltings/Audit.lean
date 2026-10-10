@@ -93,6 +93,10 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.greenDiagonalLog_tendsto_complexUnit
 #print axioms ArithCoh.Faltings.Calculus.greenResidueNormalizedProduct
 #print axioms ArithCoh.Faltings.Calculus.greenCotangentNorm_frame_change
+#print axioms ArithCoh.Faltings.Calculus.coordinateSlope_tendsto_of_hasDerivAt
+#print axioms ArithCoh.Faltings.Calculus.coordinateModulusSlope_tendsto
+#print axioms ArithCoh.Faltings.Calculus.greenDiagonalCoefficient_hasDerivAt_change
+#print axioms ArithCoh.Faltings.Calculus.m5GreenLeadingCoefficient_actualChartTransition
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
