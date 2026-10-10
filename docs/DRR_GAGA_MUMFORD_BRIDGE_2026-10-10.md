@@ -461,3 +461,48 @@ acceptance.
 **No canonical Mumford line identification, base-change naturality,
 Deligne metric, global Mumford normalization or Quillen isometry has
 been deduced by this S4 class comparison.**
+
+
+## 9. Iteration 4: canonical Serre inverse-transpose description of GAGA H¹
+
+Files:
+- `RequestProject/Archimedean/GagaSerreTranspose.lean`
+- `RequestProject/Archimedean/GagaSerreTransposeAudit.lean`
+- `.github/workflows/drr-gaga-serre-transpose.yml`
+
+The GAGA/Serre stream previously derived H¹ bijectivity from
+(a) H⁰ algebraization for the Serre dual coefficient and
+(b) two independent perfect Serre pairings with naturality.
+The new abstract `serreDualTransfer` constructs the **actual**
+inverse-transpose
+
+```text
+A1 --algSerre--> Dual(A0)
+   --(f0.symm.dualMap)--> Dual(B0)
+   --anSerre.symm--> B1,
+```
+
+for `f0 : A0 ≃ₗ[ℂ] B0`, instead of choosing an arbitrary
+equivalence of H¹ spaces.
+
+`serreDualTransfer_toLinearMap` proves that ANY existing degree-one
+map `f1 : A1 →ₗ[ℂ] B1` satisfying the literal Serre pairing
+naturality square equals this constructed map. The proof uses
+surjectivity of `f0` only through its inverse and the
+`LinearEquiv.dualMap` already available in Mathlib.
+
+`gagaH1_eq_serreDualTransfer` specializes this to the actual
+algebraic-to-holomorphic evaluation/Ext-derived degree-one map and
+the actual rank-derived degree-zero map for `Ldual`. Therefore it
+identifies the *map*, not just the H¹ dimensions, with the canonical
+inverse transpose under the two Serre pairings.
+
+**The perfect algebraic and analytic Serre pairing data and their
+cup/trace naturality remain genuine geometric hypotheses** in
+`SerreGagaPairingData`. They are not derived from this map-level
+linearity identity. Likewise the H⁰ rank equality remains to be
+proved independently without circular use of DRR.
+
+[Focused inverse-transpose CI](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094868830)
+was created with the exact new import closure and axiom audit.
+No successful kernel receipt has been confirmed at the time of this note.
