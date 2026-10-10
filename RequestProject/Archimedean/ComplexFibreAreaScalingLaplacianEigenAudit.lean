@@ -14,3 +14,5 @@ must still be constructed separately, using actual operator spectra.
 
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaleAlpha_mul_self
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
+
+/-! CI iteration: all original adjoint transport producers compiled; fix the sole local-unitary projection error in the eigenvalue endpoint. -/
