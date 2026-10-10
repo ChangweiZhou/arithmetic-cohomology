@@ -47,3 +47,7 @@ Trace norm and geometric Dirichlet-to-Neumann are NOT in scope.
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_coordinate
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_tsum_apply
 #print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_tsum_eq_transferCLM
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_tsum_eq_abs_tsum
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_tsum_le_normBound
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_total_norm_le_bound
