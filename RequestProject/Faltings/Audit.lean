@@ -16,6 +16,7 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.verticalIntersection_nonpos
 #print axioms ArithCoh.Faltings.verticalIntersection_eq_zero_iff
 #print axioms ArithCoh.Faltings.verticalIntersection_eq_zero_iff_constant
+#print axioms ArithCoh.Faltings.Degeneration.poisson_unique_of_mean_zero
 #print axioms ArithCoh.Faltings.rrQuadratic_add
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
