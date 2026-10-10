@@ -143,11 +143,17 @@ theorem greenInsertionFibreLog_frame_change
       simp [diagonalRegularizedGreenLog]
       ring
     · simp [diagonalRegularizedGreenLog, h]
+  have hsum :
+      (∑ q : P,
+        D q * diagonalRegularizedGreenLog G (fun k => rho k - logScale k) p q) =
+      ∑ q : P,
+        (D q * diagonalRegularizedGreenLog G rho p q -
+          (if p = q then D q * logScale p else 0)) := by
+    apply Finset.sum_congr rfl
+    intro q _
+    exact hterm q
   unfold greenInsertionFibreLog
-  conv_lhs =>
-    arg 2
-    rw [Finset.sum_congr rfl (fun q _ => hterm q)]
-  simp only [Finset.sum_sub_distrib]
+  rw [hsum, Finset.sum_sub_distrib]
   have hdiag :
       (∑ q : P, if p = q then D q * logScale p else 0) =
         D p * logScale p := by
@@ -164,7 +170,6 @@ theorem repeatedPointGreenNormScale_frame_change
         Real.exp (-∑ p : P, (D p * (D p + 1) / 2) * logScale p) := by
   unfold repeatedPointGreenNormScale
   rw [repeatedPointGreenLogMetric_frame_change, Real.exp_sub]
-  rw [Real.exp_neg]
-  ring
+  rw [Real.exp_neg, div_eq_mul_inv]
 
 end ArithCoh.Faltings.Calculus
