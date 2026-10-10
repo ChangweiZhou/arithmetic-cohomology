@@ -378,3 +378,86 @@ Two independent focused checks are available on the working branch:
 
 They each require successful compilation and printed kernel axioms
 before acceptance. The runner allocation itself is not a certificate.
+
+
+## 8. Iteration 3: actual S4 geometric determinant, no opaque Hodge class
+
+New source and focused audit:
+
+- `RequestProject/DRR/MumfordS4Determinant.lean`
+- `RequestProject/DRR/MumfordS4ModuliModel.lean`
+- `RequestProject/DRR/MumfordS4ModelAudit.lean`
+- `.github/workflows/drr-mumford-s4-model.yml`
+
+### 8.1 Genuine geometric-model determinant theorem
+
+`MumfordS4Determinant.commonCech_modelLambda_eq_curveLambda`
+takes the EXISTING projective-flat arithmetic curve `C`, a genuine locally
+rank-one sheaf `L`, and any accepted S4 finite projective model `M` of
+`SerreLambda.commonCechTruncation C L`.
+
+It uses four PREEXISTING ACTUAL comparison maps and no new geometric
+hypothesis:
+
+1. `M.H0_equiv` and `M.H1_equiv`, induced by the genuine S4 model
+   quasi-isomorphism with the ambient Čech truncation;
+2. `SerreLambda.commonCechTruncationH0 C L` and
+   `commonCechTruncationH1 C L hL`, induced by the original closed-immersion
+   pushforward and sheaf-cohomology comparisons.
+
+The two composites identify the **full** S4 kernel and cokernel with
+`HR (baseHom C.f) L 0/1`. Applying the accepted
+`DRR.modDet_congr`, `modelLambdaClass_eq_modelCohomology` and the
+existing definition of `DRR.Divisor.curveLambda` yields:
+
+```text
+DRR.modelLambdaClass K M = DRR.Divisor.curveLambda C L hL
+```
+
+This is a genuine theorem attempt with no `hModel`, GAGA, Mumford or
+Quillen hypothesis. The specialized theorem applies it to
+`SerreLambda.commonCechFiniteModel C L hL`, whose existence was already
+proved.
+
+### 8.2 Exactly where the moduli normalization still differs
+
+`MumfordS4ModuliModel.ofFiniteProjectiveModel` makes the **same** S4
+projective modules and differential into the *actual*
+`Moduli.TwoTermComplex`; `ofFiniteProjectiveModel_d` verifies literal
+differential identity, without replacing it by a mock model.
+
+`detComplexClass_ofFiniteProjectiveModel` identifies the resulting
+moduli determinant with `DRR.modelLambdaClass (FractionRing R) M`.
+`commonCech_moduli_det_eq_sheafDet` uses the same S4 kernel/cokernel
+maps to express that determinant in terms of actual geometric H⁰/H¹,
+including torsion.
+
+**Exact residual mismatch:** `Moduli.detComplexClass` is defined using
+`FractionRing (𝓞 K)`, whereas `DRR.Divisor.curveLambda` uses `K`.
+Mathlib's `FractionRing.algEquiv (𝓞 K) K` provides the canonical
+`𝓞 K`-algebra equivalence, but the present project does not yet prove
+that its `stClass/modDet` Picard representations are invariant under
+this change of fractional-field model. That is a **separate class
+transport theorem**, not definitional equality.
+
+The other independent gap is the actual chain map (with a quasi-isomorphism
+proof) from the arbitrarily supplied `Moduli.DetCohomologyInput.cech F`
+to the explicitly constructed S4 model. The existing
+`Moduli.DetCohomologyInput` structure has a `cech` term but no
+required witness that this term computes derived pushforward, so a
+proof from that structure *alone* would be invalid. A coherent geometric
+realization field or direct construction from the actual stable family
+is required; do not assert the comparison from authority.
+
+### 8.3 Verification boundary
+
+[Focused S4 Actions run](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094561843)
+builds `RequestProject.DRR.MumfordS4ModelAudit` and prints kernel axioms.
+A runner has begun compilation, but **no green result has been inspected**
+at the time of this report. The two earlier pending GAGA/Mumford runs
+remain separate. Source absence of `sorry` does not imply kernel
+acceptance.
+
+**No canonical Mumford line identification, base-change naturality,
+Deligne metric, global Mumford normalization or Quillen isometry has
+been deduced by this S4 class comparison.**
