@@ -11,7 +11,8 @@ this correction with the determinant-line metric is not proved here. -/
 
 @[expose] public noncomputable section
 
-open Filter
+open AlgebraicGeometry CategoryTheory NumberField Filter
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean.HeatZetaBridge
 open scoped Topology
 
 namespace ArithCoh.Archimedean
