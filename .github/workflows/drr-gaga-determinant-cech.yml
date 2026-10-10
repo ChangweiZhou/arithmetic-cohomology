@@ -1,0 +1,48 @@
+name: DRR actual GAGA determinant and Cech qiso bridges
+on:
+  push:
+    branches:
+      - claude/drr-gap-attack-20261010
+    paths:
+      - 'RequestProject/Archimedean/GagaDeterminantTransport.lean'
+      - 'RequestProject/DRR/MumfordCechQuasiIsoBridge.lean'
+      - 'RequestProject/DRR/GagaDeterminantCechAudit.lean'
+      - '.github/workflows/drr-gaga-determinant-cech.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-gaga-detline-cech-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile actual determinant and Cech qiso bridge and print kernel axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.DRR.GagaDeterminantCechAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Reject proof escapes in new bridge modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
+               RequestProject/Archimedean/GagaDeterminantTransport.lean \
+               RequestProject/DRR/MumfordCechQuasiIsoBridge.lean; then
+            echo "Found proof escape in bridge source"
+            exit 1
+          fi
