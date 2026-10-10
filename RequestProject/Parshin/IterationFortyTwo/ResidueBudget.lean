@@ -92,7 +92,7 @@ theorem finite_place_saving (R : OddPlaceRealization) :
 /-- Non-vacuity: the residue data of `OddPlaceRealization` are realized by a one-place
 example, so `finite_place_saving` is not a statement about an empty hypothesis class.
 That this example is an actual Picard family is external. -/
-def oddPlaceExample : OddPlaceRealization where
+noncomputable def oddPlaceExample : OddPlaceRealization where
   places := Unit
   finitePlaces := inferInstance
   decidablePlaces := inferInstance
