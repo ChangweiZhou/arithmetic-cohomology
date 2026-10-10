@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthHarmonicQDiagonal
+import RequestProject.Archimedean.WentworthHarmonicQProducer
 
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_zero
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_time_zero
@@ -14,3 +14,11 @@ import RequestProject.Archimedean.WentworthHarmonicQDiagonal
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_lt_one
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_apply
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_zero
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_initial
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicVelocity_initial_positive
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicVelocity_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_exp_normalized
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_eq_graphForward
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_zero_mode
