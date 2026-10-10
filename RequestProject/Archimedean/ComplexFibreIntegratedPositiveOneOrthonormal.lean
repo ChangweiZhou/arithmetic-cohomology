@@ -83,11 +83,14 @@ theorem complexFibreIntegratedDbarBasis_norm_sq (i : I) :
       ev i := by
   classical
   let v := complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i
+  have hBi : ⟪B i, B i⟫_ℂ = (1 : ℂ) := by
+    simpa only [if_pos rfl] using
+      (orthonormal_iff_ite.mp (B).orthonormal) i i
   change ‖v‖ ^ 2 = ev i
   calc
     ‖v‖ ^ 2 = (⟪v, v⟫_ℂ).re := norm_sq_eq_re_inner
     _ = ((ev i) • (1 : ℂ)).re := by
-      simpa only [if_pos rfl] using
+      simpa only [hBi] using
         congrArg Complex.re
           (complexFibreIntegratedDbarBasis_inner C σ hSmooth L P A H i i)
     _ = ev i := by
