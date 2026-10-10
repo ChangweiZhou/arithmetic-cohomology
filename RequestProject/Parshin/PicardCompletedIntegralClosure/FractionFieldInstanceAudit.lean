@@ -1,4 +1,5 @@
 import RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldInstance
+import RequestProject.Parshin.PicardCompletedIntegralClosure.NormalizationEndpoint
 import RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
 
 /-! Kernel declaration and recursive axiom audit for the concrete Picard
@@ -11,6 +12,7 @@ run_cmd do
     throwError "PICARD_NODE_CLOSURE_REQUIRES_PRIVATE_IMPORT_MODE"
   let modules : Array Name := #[
     `RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldInstance,
+    `RequestProject.Parshin.PicardCompletedIntegralClosure.NormalizationEndpoint,
     `RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
