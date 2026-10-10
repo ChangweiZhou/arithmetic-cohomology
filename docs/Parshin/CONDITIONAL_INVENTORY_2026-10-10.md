@@ -20,7 +20,8 @@ and removed from the working set.
 | Ramification complement | Exact identities: `LooseEnds.ConductorComplement`. |
 | Actual completed-node domain | `PicardNodeWeierstrass.completed_node_domain_complete_local_pid`: complete local PID, nonzero `s` in its maximal ideal, and `2 ≠ 0`. Actual coefficient-series completeness is constructed from base-ring completeness. Frozen audit: 52 declarations, 8 producers, standard three axioms. |
 
-Codex's own fill-ins in the same period (not ours): `PicardCompletedIntegralClosure.completed_cover_conductor`
+Codex's own fill-ins in the same period (not ours): `PicardNodeWeierstrass.completed_node_domain_of_complete`
+(`IsDomain (SeriesNode s)` for a complete local PID, `s ≠ 0`, `s` in the maximal ideal, `2 ≠ 0`); `PicardCompletedIntegralClosure.completed_cover_conductor`
 (`s⁴ · SeriesNode s` lies in the cover image, no injectivity/domain/grading/normality
 premise); `PicardInvariantNormalization2.completedBaseMap_injective`; `PicardCompletedCharacters.completed_cover_injective`.
 
@@ -33,7 +34,7 @@ the Codex versions are canonical.
 - **Hensel cube root** `γ ∈ B₀ˣ`, `γ³ = (1 − q²)H(z)`: needed for Theorem A's cube unit; not constructed.
 - **Stable model, relative dualizing sheaf, global codimension-one extension** (Theorems A/B
   global geometry): local algebra is in Lean; the global Scheme is not.
-- **Normality of `SeriesNode s`** (for the DVR node): not proved.
+- **Normality of `SeriesNode s`** (for the DVR node): not proved. (Domain: proved by Codex for complete local PIDs, see section 1.)
 
 ## 3. Filtered out: nothing I can do in this repository
 
@@ -73,7 +74,11 @@ Each entry is a conditional consumer whose missing input is external or geometri
 `diagnostic_unbounded`: the claims are unconditional or are genuine equivalences/separations;
 the word "conditional" or "unconditional" in their docstrings is accurate.
 
-## 5. Process notes
+## 5. Archive
+
+Documents from `iteration-7-sparkie-s5a-serre` and `iteration-8-aristotle-s5b-canonical` are in `archive/` (see `archive/README.md`). Their Lean sources and verification logs remain only on those two branches.
+
+## 6. Process notes
 
 - Build verification of the touched modules: `lake build` of `RequestProject.Parshin` plus
   the Codex audit modules and `LooseEnds.FillIns`, with the audits passing their kernel checks.
