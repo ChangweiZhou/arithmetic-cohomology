@@ -81,7 +81,7 @@ from the existing divergence and weighted-pairing identities that:
 4. `|P_s(x)_a| <= 2 sum_e |x_e|` for every edge coordinate and all
    strictly positive edge lengths, without a bounded-ratio hypothesis.
 
-The operator idempotence, cycle-image and uniform bound declarations are **verified** by [focused Actions run 38074312925](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074312925): combined Lean build, printed standard-only axiom receipts, and repository source scan all passed. Additional explicit linear-map/range statements are pending a subsequent check.
+The operator idempotence, cycle-image and uniform bound declarations are **verified** by [focused Actions run 38074312925](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074312925): combined Lean build, printed standard-only axiom receipts, and repository source scan all passed. The explicit additivity, scalar-linearity, actual `LinearMap`, and range-equals-cycle declarations are also kernel-checked by [Actions run 38074708112](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074708112), which passed the full focused build, selected axiom receipts, and source scan.
 They depend on an existing solved Poisson system but do not take any
 projection property as an assumption. Full graph-connectedness-to-Poisson
 existence and analytic Jacobian realization remain explicit obligations.
@@ -93,9 +93,9 @@ hide its existence as a theorem or identify these finite flows with
 the degeneration Jacobian. The remaining full Lemma 2 obligations are:
 - construct `UnitPoissonSystem` for every finite connected graph,
   from the Laplacian rather than assuming a solution;
-- assemble the basis projections into an actual s-orthogonal projection
-  `R^E -> ker(divergence)`, prove idempotence and uniqueness, and obtain
-  the uniform operator norm;
+- derive unconditional existence of the Poisson producer (rather than rely
+  on the existing `UnitPoissonSystem` as an explicit interface), and prove
+  its uniqueness independently of choices;
 - prove Faltings's perturbed linear-system Corollary 3 independently;
 - supply the analytic residue/period map realizing graph cycles for a
   semistable complex-curve degeneration.
@@ -112,3 +112,13 @@ The required acceptance gates are:
 `lake env lean RequestProject/Faltings/Audit.lean`, and
 `python3 scripts/check_source.py`.
 **First verification passed:** [Actions run 38073619307](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38073619307) built the connected matrix radical and basis-flow bound, printed their standard-only axiom receipts, and passed the project source scan. A subsequent operator-assembly verification run is pending.
+
+## Final iteration-2 acceptance (source checkpoint)
+
+The last focused CI [run 38074708112](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074708112) on executable source commit `da30ddeab10bf1ad2bb54e5528ff48a39f19d645` succeeded:
+- combined `lake build RequestProject.Faltings`;
+- `lake env lean RequestProject/Faltings/Audit.lean`, reporting only `propext`, `Classical.choice`, and `Quot.sound` on all selected endpoints, including linearity and cycle-range characterization;
+- source-policy scan: 2,651 Lean files, zero forbidden proof escapes.
+
+This is a focused checked result and is **not** a proof of the full
+Riemann-surface asymptotics, geometric Hodge index, or either complete paper.
