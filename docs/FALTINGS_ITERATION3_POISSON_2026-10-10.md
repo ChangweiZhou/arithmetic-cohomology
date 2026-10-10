@@ -3,7 +3,7 @@
 **Date:** 2026-10-10
 **Branch:** `codex/faltings-poisson-existence-20261010`
 **Base:** `main@c7eef98bec19e7a9483cd75fc5988800a4ae1cbf`
-**Verification status:** SOURCE DRAFT; this note is not a compiler receipt.
+**Verification status:** VERIFIED. [Focused GitHub Actions run 38077161658](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38077161658) passed on executable source commit `70f34da042f0e1e99777422560533f85aad1a119`: combined Faltings Lean build, 49 selected kernel-axiom receipts (only `propext`, `Classical.choice`, `Quot.sound`), and source scan of 2,801 files with zero forbidden escapes.
 
 ## Reconciliation with the new main
 
@@ -53,3 +53,29 @@ python3 scripts/check_source.py
 ```
 
 Passing proves the exact declared propositions and selected axiom dependencies. It does not by itself certify any of the full two Faltings papers, a geometric Riemann-surface comparison, Quillen isometry, or an external semantic comparator.
+
+## Accepted result and remaining frontier
+
+The explicitly pinned Laplacian was proved injective and inverted, constructing
+a genuine `UnitPoissonSystem` for every nonempty connected finite graph with
+arbitrary positive lengths. The constructed projection has exact cycle-space
+range, idempotence, and the existing coefficient estimate; the electrical
+current and projection were proved independent of the arbitrary pinned
+vertex. No new axioms or "already solved Poisson equation" structure is
+among the endpoint hypotheses.
+
+The corrected signed loop principal is cross-checked against the prior
+Lean one-loop model. This is a **source normalization fix**; the more
+ambitious `FaltingsDegenerationData` object on main still *takes* Theorem 7
+as data, and `delta_bounded_below` reads back its explicitly supplied
+`bounded_below` field. It is not an analytic proof and should not be
+advertised as one.
+
+**Next finite-graph target:** Faltings (2021), Corollary 3/remark p. 75,
+the uniformly bounded perturbed linear system, from the now proved
+weighted projection and a quantitative coercive form estimate. The
+graph-to-complex-analytic period/residue and asymptotic comparisons
+remain separate and substantially harder.
+
+The passing CI is a focused Faltings import build, not a new full-project
+acceptance run or an external semantic comparator.
