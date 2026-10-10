@@ -59,6 +59,11 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.greenSymmetry_necessary_for_insertionPrimitive
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenNormScale_pos
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenNormScale_insert
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_pos
+#print axioms ArithCoh.Faltings.Calculus.greenPointFibreProduct_pos
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_insert
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_unique
+#print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_pair
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
