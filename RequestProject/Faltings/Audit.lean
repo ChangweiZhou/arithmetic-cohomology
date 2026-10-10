@@ -30,6 +30,9 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_fix_cycle
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_idempotent
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_abs_le
+#print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_add
+#print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_smul
+#print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_range_iff_cycle
 #print axioms ArithCoh.Faltings.rrQuadratic_add
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
