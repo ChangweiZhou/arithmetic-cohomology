@@ -47,11 +47,11 @@ theorem oneLoopDeltaLinear_eq (genus length : ℝ) (hg : genus ≠ 0) :
 /-- The exact graph-model expression, retaining the period determinant
 as an independent datum rather than pretending it is an actual Jacobian. -/
 def oneLoopDeltaModel (genus length detY : ℝ) : ℝ :=
-  6 * Real.log detY + oneLoopDeltaLinear genus length
+  -6 * Real.log detY + oneLoopDeltaLinear genus length
 
 theorem oneLoopDeltaModel_eq (genus length detY : ℝ) (hg : genus ≠ 0) :
     oneLoopDeltaModel genus length detY =
-      6 * Real.log detY + (4 * genus - 1) / (3 * genus) * length := by
+      -6 * Real.log detY + (4 * genus - 1) / (3 * genus) * length := by
   rw [oneLoopDeltaModel, oneLoopDeltaLinear_eq genus length hg]
 
 end ArithCoh.Faltings.Degeneration
