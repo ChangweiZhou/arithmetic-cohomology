@@ -114,7 +114,7 @@ theorem complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
       _ = (((c : ℂ)⁻¹) * lam) • U x := by
         calc
           _ = (alpha * (alpha * lam)) • U x := by
-            rw [U.map_smul, smul_smul, smul_smul]
+            rw [(U).map_smul, smul_smul, smul_smul]
           _ = (((c : ℂ)⁻¹) * lam) • U x := by
             rw [← mul_assoc, complexFibreAreaScaleAlpha_mul_self c hc]
   exact (complexFibreIntegratedWeakLaplacianEigenspace_mem
