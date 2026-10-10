@@ -59,8 +59,7 @@ correct weighted graph domain, not a false global bound for E_t.
 - `RequestProject/Archimedean/WentworthFourierGreenUniformBoundAudit.lean`
 - `.github/workflows/wentworth-green-uniform-inverse.yml`
 
-New statements remain **proof candidates pending CI**, never
-to be called kernel-checked before that outcome.
+**Verified:** [GitHub Actions run #38090375817](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38090375817) completed **3,134 Lake jobs**, compiling the `WentworthFourierGreenUniformBound` proof module and dedicated audit on the pinned Lean/Mathlib toolchain at executable-source commit [`6b837152d824faad6e49a0c2205b0f5652d44d8b`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/6b837152d824faad6e49a0c2205b0f5652d44d8b). Exactly **four recursive `#print axioms` endpoints** report the union `propext`, `Classical.choice`, `Quot.sound` exclusively. No `sorryAx` or custom axiom; warnings, if any, do not affect the kernel check. Focused import-closure build only, not a fresh whole-repository post-merge build.
 
 ## Exact relation to Wentworth's Proposition 3.5
 
