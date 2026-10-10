@@ -43,7 +43,10 @@ theorem greenDiagonalRatio_tendsto_change
     (hUnit : Tendsto unitMod l (nhds a)) :
     Tendsto (fun q => G q / (zMod q * unitMod q)) l (nhds (c / a)) := by
   have h := hGreen.div hUnit ha
-  simpa only [div_div_eq_div_mul] using h
+  refine h.congr (fun q => ?_)
+  change (G q / zMod q) / unitMod q = G q / (zMod q * unitMod q)
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
 
 /-- In a local parameter, the Green norm c_z = exp(rho_z).
 Under w=z*u with |u(P)|=a>0, the NEW diagonal logarithmic
