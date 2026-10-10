@@ -33,8 +33,8 @@ abbrev H := lp (fun _ : ℕ => ℝ) 2
 
 /-- Literal equivalence of the two ℓ² coefficient predicates. -/
 theorem memℓp_two_iff_squareSummable (f : ℕ → ℝ) :
-    Memℓp f (2 : ℝ≥0∞) ↔ SquareSummable f := by
-  rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
+    Memℓp f (2 : ENNReal) ↔ SquareSummable f := by
+  rw [memℓp_gen_iff (by norm_num : 0 < (2 : ENNReal).toReal)]
   simp only [SquareSummable]
   convert Iff.rfl using 1
   simp
@@ -58,8 +58,8 @@ theorem hilbert_squareSummable (f : H) :
 /-- Squared norm is the actual Fourier coefficient energy. -/
 theorem norm_sq_eq_energy (f : H) :
     ‖f‖ ^ 2 = ∑' n : ℕ, (f n)^2 := by
-  have h := lp.norm_rpow_eq_tsum (p := (2 : ℝ≥0∞))
-    (by norm_num : 0 < (2 : ℝ≥0∞).toReal) f
+  have h := lp.norm_rpow_eq_tsum (p := (2 : ENNReal))
+    (by norm_num : 0 < (2 : ENNReal).toReal) f
   simpa [Real.rpow_natCast, Real.norm_eq_abs, sq_abs] using h
 
 /-- Realize the previously checked outward Fourier multiplier
