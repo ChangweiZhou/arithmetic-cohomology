@@ -1,10 +1,17 @@
 # DRR determinant API audit (S5-DRR-A, section I)
 
-**Status: source-reading audit. Nothing in this document was compiled.**
-The sandbox network policy denied `release.lean-lang.org`, so elan could not install the
-`leanprover/lean4:v4.28.0` toolchain in this session. Statements below are therefore of the form
-"this declaration is / is not in the source text at this `file:line`". Claims about instance
-resolution, universe behaviour or elaboration are **unverified** and are marked as such.
+**Status clarification (2026-10-10).** The initial API inventory at
+`eb1ca9d` was a *source-only historical audit*, and the quoted sandbox
+network limitation applied to its first authoring pass. Its later §0.1
+documents obtaining a Lean 4.28 compiler. More importantly, the
+current repository has separate, date-and-source-scoped focused
+compilation and axiom receipts for many S4/C7, determinant, Serre and
+horizontal-DRR layers. Those later receipts supersede any suggestion
+that the entire development remains uncompiled. They do NOT establish
+general geometric MUM-global, arbitrary-line pairing, GAGA, or the
+metrized Quillen/Deligne isometry. The original source-reading inventory
+and its exact old tree remain historical evidence, not a current
+full-proof acceptance certificate.
 
 | Item | Value |
 |---|---|
