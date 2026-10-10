@@ -5,6 +5,7 @@ on:
       - claude/drr-gap-attack-20261010
     paths:
       - 'RequestProject/DRR/MumfordS4Comparison.lean'
+      - 'RequestProject/DRR/MumfordS4Normalization.lean'
       - 'RequestProject/DRR/MumfordS4ComparisonAudit.lean'
       - '.github/workflows/drr-mumford-s4-comparison.yml'
       - 'lean-toolchain'
@@ -37,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
-               RequestProject/DRR/MumfordS4Comparison.lean; then
+               RequestProject/DRR/MumfordS4Comparison.lean \
+               RequestProject/DRR/MumfordS4Normalization.lean; then
             exit 1
           fi
