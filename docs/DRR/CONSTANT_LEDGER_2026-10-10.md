@@ -59,6 +59,17 @@ Notation: `L = log 2π`, `z = ζ'(−1)`, `c₁ = −8L`, `c₀ = −24z + 1 −
   `a(0)` from the Addendum) is consistent with (2). Any statement that also uses Remark 1.5's
   `a₀ = c₀ − c₁` should be treated as inconsistent until the source is checked.
 
+## Repository claims that depend on the disputed constants
+
+- `DeligneConstant_Lemma4.delta_P1` concludes `δ(P¹) = −4·log 2π`. Its hypothesis `h96` uses
+  `wentworthJorgensonA0`, the constant in question. Remark 1.5 of the CMP paper states
+  `δ(P¹) = 0` formally, which uses `a₀ = c₀ − c₁`. These two statements cannot both be taken from
+  the repository's constants, so the `−4·log 2π` value should be re-derived from the source before
+  it is relied on.
+- `DeligneConstant.faltings_delta_identity` (`δ + 8 log 2π = −6c + a(g)`) is proved from the
+  assumed `MetricRelations`. Its `a(g)` is the addendum's `wentworthDeligneAg`, which agrees with the
+  corrected Proposition 3.3. Its consistency with Remark 1.5 has not been checked.
+
 ## What is not done
 
 - No geometric input is supplied. The ledger only checks the published relations among constants.
