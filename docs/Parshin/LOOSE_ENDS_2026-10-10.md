@@ -62,3 +62,57 @@ adverse example in this family.
 | Picard line, coefficient u·s² | 2 v(s) | Lean (`petriLine_length_addVal`) |
 | double conic, det = s | v(s) | Petri_branch determinant + `ord_eq_addVal` |
 | hyperelliptic contact H | 4/3 coefficient | ledger only; the geometric comparison is open |
+
+---
+
+## Addendum (second pass, after Codex heads `df79226` and `3b78df3`)
+
+Merged `codex/parshin-ramification@df79226`. The focused audits for
+`PicardTheoremBFromStableModel`, `PicardNormalizationClosure`, `FixedSExcess`,
+`PicardInvariantNormalization`, `StablePacketBridge` and `LooseEnds` all pass:
+3437 jobs, standard axioms only.
+
+### New Lean
+
+- `PetriDVR.actual_petri_cokernel_addVal`: Theorem B's transported Petri
+  cokernel (`PicardTheoremBFromStableModel.actual_petri_cokernel_length`) has
+  length `2 · v_R(s)`. This is the "quotient length = normalized valuation" item on
+  Codex's Theorem B remaining-obligations list.
+- `ConductorComplement.lean` formalizes §§3–4 of
+  `PARSHIN_VERSION_RAMIFICATION_COMPLEMENT_2026-10-09.md` as exact identities:
+  - `complement`: `R_p + m·d_p = m·log p + m·S_wild`;
+  - `complement_tame`, `wildExcess_nonneg`;
+  - `reduced_eq_rad`: `R_red = log rad − d_bad + S_wild`;
+  - `parshin_defect`: (4.1);
+  - `parshin_defect_balanced`: (4.2);
+  - `parshin_balanced_iff`: (4.3) as an equivalence with explicit constants;
+  - `local_barrier`: `(3m − 3) log p` at `v_p(Δ) = 6m` with `e = 1`.
+
+  The memo's arithmetic checks out. All geometric inputs remain hypotheses.
+
+### Numerical test of (4.3) on y³ = x⁴ + x + t
+
+(4.3) says `log Δ_t ≤ 6 log rad Δ_t + O(1)`, i.e. `log rad / log Δ ≥ 1/6`.
+
+| sample | min `log rad Δ / log Δ` | max `½ log Δ − 3 log rad Δ` |
+|---|---|---|
+| all `1 ≤ t ≤ 10⁵`, `3 ∤ t` (66 667 fibres) | 0.661 (t = 70963, `83⁴ ∥ Δ`) | −13.6 |
+| 5-adic Hensel tower, `v₅(Δ) = 6, 12, 20, 25, 30` | 0.67–0.78 | −65 → −241, linear decrease |
+
+Mechanism: forcing `M | Δ_t` by congruences costs `t ≳ M^{1/3}`, so `Δ ≈ t³ ≳ M`.
+Congruence constructions therefore leave a cofactor of size about `t²` and
+keep the ratio near 2/3. A violation would need values `256t³ − 27` that are
+almost entirely powerful. None occurs in range.
+
+Status: true with a large numerical margin in range. Proving it for all `t`
+means proving `rad(256t³ − 27) ≫ t^{1/2}`, a power-saving lower bound for the
+radical of values of a fixed cubic. I know of no unconditional method giving
+any power saving here; the available effective radical bounds are of
+exponential/logarithmic type. P1 in the memo is the real frontier and is not a
+formalization task.
+
+Side remark (direct from (4.1)): taking `c₂ = c₁/4` cancels the bad-prime
+discriminant for every `c₁`. Since `δ_F(C_t)` is bounded (compact smooth limit
+`Y³ = X⁴ + 1`), the family statement is then equivalent to
+`log rad Δ / log Δ ≥ 1/(2c₁) − o(1)`. The census supports any `c₁ ≥ 0.76`.
+This is a statement about this one family only.

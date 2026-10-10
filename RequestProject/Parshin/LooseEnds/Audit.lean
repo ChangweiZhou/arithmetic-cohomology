@@ -1,3 +1,4 @@
+import RequestProject.Parshin.LooseEnds.ConductorComplement
 import RequestProject.Parshin.LooseEnds.PetriDVR
 import RequestProject.Parshin.LooseEnds.RingOrdDVR
 import RequestProject.Parshin.LooseEnds.PluckerCounting
@@ -21,3 +22,9 @@ open ArithCoh.Parshin.LooseEnds
 #print axioms petriLine_length_addVal
 #print axioms weighted_petri_length_addVal
 #print axioms weighted_petri_uniformizer_pow
+#print axioms actual_petri_cokernel_addVal
+#print axioms complement
+#print axioms complement_tame
+#print axioms reduced_eq_rad
+#print axioms parshin_defect
+#print axioms parshin_balanced_iff

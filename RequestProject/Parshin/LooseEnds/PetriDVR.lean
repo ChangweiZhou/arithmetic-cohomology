@@ -1,6 +1,7 @@
 import RequestProject.Parshin.LooseEnds.RingOrdDVR
 import RequestProject.Parshin.PicardCanonicalPetri.LocalCokernel
 import RequestProject.Parshin.IterationTwentyEight.PetriCokernel
+import RequestProject.Parshin.PicardTheoremBFromStableModel.PetriCokernel
 
 /-!
 # Petri cokernels over a DVR: valuations, not abstract lengths
@@ -39,5 +40,21 @@ theorem weighted_petri_uniformizer_pow {ϖ : R} (hϖ : Irreducible ϖ) (N : ℕ)
     Module.length R (IterationTwentyOne.weightedDegreeTwo (ϖ^N) ⧸
       LinearMap.range (IterationTwentyOne.weightedPetri (ϖ^N))) = N := by
   rw [IterationTwentyEight.petri_cokernel_length, ord_uniformizer_pow R hϖ]
+
+end ArithCoh.Parshin.LooseEnds
+
+namespace ArithCoh.Parshin.LooseEnds
+open IsDiscreteValuationRing
+variable {R S T : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  [AddCommGroup S] [Module R S] [AddCommGroup T] [Module R T]
+
+/-- Theorem B's transported Petri cokernel has length `2 v(s)` as a valuation. -/
+theorem actual_petri_cokernel_addVal {s : R} (hs : s ≠ 0) (μ : S →ₗ[R] T)
+    (a : S ≃ₗ[R] PicardXLH.PetriCoordinates R) (b : T ≃ₗ[R] PicardXLH.PetriCoordinates R)
+    (h : ∀ x, b (μ x) = PicardXLH.petriMul s (a x)) :
+    Module.length R (T ⧸ LinearMap.range μ) = 2 * addVal R s := by
+  rw [PicardTheoremBFromStableModel.actual_petri_cokernel_length s μ a b h]
+  change 2 * Ring.ord R s = _
+  rw [ord_eq_addVal R hs]
 
 end ArithCoh.Parshin.LooseEnds
