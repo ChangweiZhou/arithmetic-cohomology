@@ -1,10 +1,12 @@
-name: Double-conic Jacobian Bezout certificate
+name: Double-conic derivation frame
 on:
   push:
     branches:
-      - codex/double-conic-jacobian-bezout-20261010
+      - codex/double-conic-derivation-frame-20261010
     paths:
       - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificate.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianTransition.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianFrame.lean'
       - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificateAudit.lean'
       - '.github/workflows/double-conic-jacobian.yml'
       - 'lean-toolchain'
@@ -21,7 +23,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Compile certificate and print axioms
+      - name: Compile derivation frame and audit axioms
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
