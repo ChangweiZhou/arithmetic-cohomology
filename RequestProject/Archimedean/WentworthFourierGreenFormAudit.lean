@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthFourierGreenForm
+import RequestProject.Archimedean.WentworthFourierGreenGraph
 
 #print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.woodbury_ring_identity
 #print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.greenHilbertEquiv_operator_eq
@@ -19,3 +19,12 @@ import RequestProject.Archimedean.WentworthFourierGreenForm
 #print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreen_half_coercive
 #print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv
 #print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv_apply
+
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_target
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalizedInverse_two_sided
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_inverse_right
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_inverse_left
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicPosition_inverse
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicInverse_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicInverse_position
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicGraphEquiv
