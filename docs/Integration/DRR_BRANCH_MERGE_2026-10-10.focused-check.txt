@@ -1,4 +1,4 @@
-⚠ [2484/2775] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [2484/2679] Replayed RequestProject.ClosedImmersion.CoherenceDescent
 warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
   [HasBinaryProducts C]
   [HasPullbacks C]
@@ -13,18 +13,7 @@ consider restructuring your `variable` declarations so that the variables are no
   AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8059/8377] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
-warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8082/8377] Replayed RequestProject.Archimedean.AlgebraicFibres
-warning: RequestProject/Archimedean/AlgebraicFibres.lean:69:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec`:
-  [NumberField K]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField K] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8087/8377] Replayed RequestProject.Archimedean.PolynomialDerivative
+⚠ [8059/8193] Replayed RequestProject.Archimedean.PolynomialDerivative
 warning: RequestProject/Archimedean/PolynomialDerivative.lean:41:32: This simp argument is unused:
   pderiv_C
 
@@ -44,7 +33,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype σ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8088/8377] Replayed RequestProject.Archimedean.PolynomialJacobian
+⚠ [8060/8193] Replayed RequestProject.Archimedean.PolynomialJacobian
 warning: RequestProject/Archimedean/PolynomialJacobian.lean:39:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.coordinateInclusion_single`:
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -67,7 +56,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq ι] [DecidableEq σ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8089/8377] Replayed RequestProject.Archimedean.PresentationComplement
+⚠ [8061/8193] Replayed RequestProject.Archimedean.PresentationComplement
 warning: RequestProject/Archimedean/PresentationComplement.lean:41:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationIndexEquiv_inl`:
   [Fintype ι]
   [DecidableEq σ]
@@ -136,7 +125,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq σ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8090/8377] Replayed RequestProject.Archimedean.PolynomialComplementImplicit
+⚠ [8062/8193] Replayed RequestProject.Archimedean.PolynomialComplementImplicit
 warning: RequestProject/Archimedean/PolynomialComplementImplicit.lean:30:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationPolynomials_complex`:
   [Fintype ι]
   [Fintype σ]
@@ -166,19 +155,11 @@ Hint: Omit it from the simp argument list.
   simp [presentationComplementFamily,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8091/8377] Replayed RequestProject.Archimedean.ImplicitZeroSliceChart
+⚠ [8063/8193] Replayed RequestProject.Archimedean.ImplicitZeroSliceChart
 warning: RequestProject/Archimedean/ImplicitZeroSliceChart.lean:85:4: 'change (e (implicitZeroSliceInverse e z0 u).val).1 = u' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8112/8377] Replayed RequestProject.Archimedean.ProjectiveCoordinateGeneration
-warning: RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean:64:13: This simp argument is unused:
-  SubmonoidClass.coe_finset_prod
-
-Hint: Omit it from the simp argument list.
-  simp only [̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵f̵i̵n̵s̵e̵t̵_̵p̵r̵o̵d̵,̵ ̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵p̵o̵w̵,̵[̲S̲u̲b̲m̲o̲n̲o̲i̲d̲C̲l̲a̲s̲s̲.̲c̲o̲e̲_̲p̲o̲w̲,̲ pow_one, Finset.prod_pow_eq_pow_sum]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8126/8377] Replayed RequestProject.Archimedean.ChartForms
+⚠ [8075/8193] Replayed RequestProject.Archimedean.ChartForms
 warning: RequestProject/Archimedean/ChartForms.lean:73:16: This simp argument is unused:
   map_mul
 
@@ -186,14 +167,7 @@ Hint: Omit it from the simp argument list.
   simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8136/8377] Replayed RequestProject.Archimedean.ComplexFibreSmoothAreaDensity
-warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:165:20: unused variable `z`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:166:24: unused variable `z`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8172/8377] Replayed RequestProject.Archimedean.AntiComplexTwoFormVanishing
+⚠ [8095/8193] Replayed RequestProject.Archimedean.AntiComplexTwoFormVanishing
 warning: RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:16: This simp argument is unused:
   map_mul
 
@@ -204,7 +178,33 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8178/8377] Replayed RequestProject.Archimedean.Imported.EllipticPDE.CompactFiniteDimension
+⚠ [8113/8369] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8122/8369] Replayed RequestProject.Archimedean.AlgebraicFibres
+warning: RequestProject/Archimedean/AlgebraicFibres.lean:69:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8136/8369] Replayed RequestProject.Archimedean.ProjectiveCoordinateGeneration
+warning: RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean:64:13: This simp argument is unused:
+  SubmonoidClass.coe_finset_prod
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵f̵i̵n̵s̵e̵t̵_̵p̵r̵o̵d̵,̵ ̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵p̵o̵w̵,̵[̲S̲u̲b̲m̲o̲n̲o̲i̲d̲C̲l̲a̲s̲s̲.̲c̲o̲e̲_̲p̲o̲w̲,̲ pow_one, Finset.prod_pow_eq_pow_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8154/8369] Replayed RequestProject.Archimedean.ComplexFibreSmoothAreaDensity
+warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:165:20: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:166:24: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8172/8369] Replayed RequestProject.Archimedean.Imported.EllipticPDE.CompactFiniteDimension
 warning: RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean:47:0: automatically included section variable(s) unused in theorem `ContinuousLinearMap.finite_dimensional_eigenspace`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -218,7 +218,7 @@ Hint: Omit it from the simp argument list.
   simp [S, M̵o̵d̵u̵l̵e̵.̵E̵n̵d̵.̵m̵e̵m̵_̵e̵i̵g̵e̵n̵s̵p̵a̵c̵e̵_̵i̵f̵f̵,̵ ̵LinearMap.mem_ker, ContinuousLinearMap.one_def, sub_eq_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8186/8377] Replayed RequestProject.Archimedean.ChartCauchySquareBoundary
+⚠ [8180/8369] Replayed RequestProject.Archimedean.ChartCauchySquareBoundary
 warning: RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:15: This simp argument is unused:
   ← Complex.ofReal_pow
 
@@ -256,7 +256,7 @@ Hint: Omit it from the simp argument list.
         ← Complex.ofReal_mul, Complex.ofReal_re,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8190/8377] Replayed RequestProject.Archimedean.ChartCauchySquareLimit
+⚠ [8184/8369] Replayed RequestProject.Archimedean.ChartCauchySquareLimit
 warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:23:6: This simp argument is unused:
   zero_mul
 
@@ -275,11 +275,11 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8191/8377] Replayed RequestProject.Archimedean.ChartCauchyFundamentalIdentity
+⚠ [8185/8369] Replayed RequestProject.Archimedean.ChartCauchyFundamentalIdentity
 warning: RequestProject/Archimedean/ChartCauchyFundamentalIdentity.lean:42:56: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8196/8377] Replayed RequestProject.Archimedean.ChartDpartialEnergy
+⚠ [8190/8369] Replayed RequestProject.Archimedean.ChartDpartialEnergy
 warning: RequestProject/Archimedean/ChartDpartialEnergy.lean:30:8: This simp argument is unused:
   Complex.star_def
 
@@ -308,14 +308,7 @@ Hint: Omit it from the simp argument list.
   simp [Complex.star_def, map_mul, map_add, m̵a̵p̵_̵i̵n̵v̵₀̵,̵ ̵sub_eq_add_neg]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8198/8377] Replayed RequestProject.Archimedean.ChartWeightedAdjointEnergy
-warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:86:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:178:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8202/8377] Replayed RequestProject.Archimedean.ChartDbarWeakCommutation
+⚠ [8195/8369] Replayed RequestProject.Archimedean.ChartDbarWeakCommutation
 warning: RequestProject/Archimedean/ChartDbarWeakCommutation.lean:34:43: This simp argument is unused:
   star_star
 
@@ -329,11 +322,11 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: RequestProject/Archimedean/ChartDbarWeakCommutation.lean:65:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8209/8377] Replayed RequestProject.Archimedean.ComplexFibreGlobalChartTestLift
+⚠ [8202/8369] Replayed RequestProject.Archimedean.ComplexFibreGlobalChartTestLift
 warning: RequestProject/Archimedean/ComplexFibreGlobalChartTestLift.lean:38:5: unused variable `hz`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8217/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatKernel
+⚠ [8207/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatKernel
 warning: RequestProject/Archimedean/ChartSourceFrozenHeatKernel.lean:36:51: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -346,7 +339,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartSourceFrozenHeatKernel.lean:56:55: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8222/8377] Replayed RequestProject.Archimedean.HeatKernelMassSupProfile
+⚠ [8212/8369] Replayed RequestProject.Archimedean.HeatKernelMassSupProfile
 warning: RequestProject/Archimedean/HeatKernelMassSupProfile.lean:27:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.MeasureHeatKernelEnvelope.joint_at`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -365,18 +358,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8223/8377] Replayed RequestProject.Archimedean.ChartHeatGaussianKernelEnvelope
+⚠ [8213/8369] Replayed RequestProject.Archimedean.ChartHeatGaussianKernelEnvelope
 warning: RequestProject/Archimedean/ChartHeatGaussianKernelEnvelope.lean:29:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatGaussianKernelEnvelope.lean:29:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8224/8377] Replayed RequestProject.Archimedean.HeatKernelSchurBound
+⚠ [8214/8369] Replayed RequestProject.Archimedean.HeatKernelSchurBound
 warning: RequestProject/Archimedean/HeatKernelSchurBound.lean:76:28: unused variable `hC`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8226/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatSchur
+⚠ [8216/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatSchur
 warning: RequestProject/Archimedean/ChartSourceFrozenHeatSchur.lean:66:45: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -389,32 +382,32 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartSourceFrozenHeatSchur.lean:74:45: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8227/8377] Replayed RequestProject.Archimedean.ChartWeightedDbarAdjointTest
+⚠ [8217/8369] Replayed RequestProject.Archimedean.ChartWeightedDbarAdjointTest
 warning: RequestProject/Archimedean/ChartWeightedDbarAdjointTest.lean:88:30: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartWeightedDbarAdjointTest.lean:88:30: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8230/8377] Replayed RequestProject.Archimedean.ChartFrozenHeatGaussianDerivatives
+⚠ [8220/8369] Replayed RequestProject.Archimedean.ChartFrozenHeatGaussianDerivatives
 warning: RequestProject/Archimedean/ChartFrozenHeatGaussianDerivatives.lean:30:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ChartFrozenHeatGaussianDerivatives.lean:91:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8231/8377] Replayed RequestProject.Archimedean.ChartFrozenHeatGaussianEquation
+⚠ [8221/8369] Replayed RequestProject.Archimedean.ChartFrozenHeatGaussianEquation
 warning: RequestProject/Archimedean/ChartFrozenHeatGaussianEquation.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8232/8377] Replayed RequestProject.Archimedean.ChartWeightedDbarAdjointFormula
+⚠ [8222/8369] Replayed RequestProject.Archimedean.ChartWeightedDbarAdjointFormula
 warning: RequestProject/Archimedean/ChartWeightedDbarAdjointFormula.lean:61:28: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartWeightedDbarAdjointFormula.lean:61:28: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8235/8377] Replayed RequestProject.Archimedean.ChartFrozenResidualPolynomial
+⚠ [8225/8369] Replayed RequestProject.Archimedean.ChartFrozenResidualPolynomial
 warning: RequestProject/Archimedean/ChartFrozenResidualPolynomial.lean:37:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -430,7 +423,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ChartFrozenResidualPolynomial.lean:85:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8236/8377] Replayed RequestProject.Archimedean.ChartFrozenGaussianPolynomialBound
+⚠ [8226/8369] Replayed RequestProject.Archimedean.ChartFrozenGaussianPolynomialBound
 warning: RequestProject/Archimedean/ChartFrozenGaussianPolynomialBound.lean:41:55: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -443,7 +436,7 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartFrozenGaussianPolynomialBound.lean:47:55: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8241/8377] Replayed RequestProject.Archimedean.ChartCompactCutoffResidual
+⚠ [8231/8369] Replayed RequestProject.Archimedean.ChartCompactCutoffResidual
 warning: RequestProject/Archimedean/ChartCompactCutoffResidual.lean:52:19: unused variable `hA`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
@@ -456,14 +449,14 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ChartCompactCutoffResidual.lean:53:32: unused variable `hHpos`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8243/8377] Replayed RequestProject.Archimedean.ComplexFibreFrozenArrayKernel
+⚠ [8233/8369] Replayed RequestProject.Archimedean.ComplexFibreFrozenArrayKernel
 warning: RequestProject/Archimedean/ComplexFibreFrozenArrayKernel.lean:74:9: unused variable `z`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenArrayKernel.lean:80:9: unused variable `z`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8244/8377] Replayed RequestProject.Archimedean.ChartCompactResidualSchur
+⚠ [8234/8369] Replayed RequestProject.Archimedean.ChartCompactResidualSchur
 warning: RequestProject/Archimedean/ChartCompactResidualSchur.lean:60:45: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -476,29 +469,29 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartCompactResidualSchur.lean:69:45: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8247/8377] Replayed RequestProject.Archimedean.ChartCompactSchurColumns
+⚠ [8237/8369] Replayed RequestProject.Archimedean.ChartCompactSchurColumns
 warning: RequestProject/Archimedean/ChartCompactSchurColumns.lean:49:13: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ChartCompactSchurColumns.lean:125:13: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8249/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenResidualTest
+⚠ [8239/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenResidualTest
 warning: RequestProject/Archimedean/ChartSourceFrozenResidualTest.lean:61:24: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartSourceFrozenResidualTest.lean:61:24: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8256/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatInitial
+⚠ [8244/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenHeatInitial
 warning: RequestProject/Archimedean/ChartSourceFrozenHeatInitial.lean:20:18: unused variable `hM`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8270/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenSmoothTime
+⚠ [8258/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenSmoothTime
 warning: RequestProject/Archimedean/ChartSourceFrozenSmoothTime.lean:108:70: unused variable `hT`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8278/8377] Replayed RequestProject.Archimedean.ChartSourceFrozenDbarSchur
+⚠ [8265/8369] Replayed RequestProject.Archimedean.ChartSourceFrozenDbarSchur
 warning: RequestProject/Archimedean/ChartSourceFrozenDbarSchur.lean:58:45: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -511,18 +504,59 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartSourceFrozenDbarSchur.lean:64:45: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8280/8377] Replayed RequestProject.Archimedean.ChartCompactKernelStrongContinuity
+⚠ [8267/8369] Replayed RequestProject.Archimedean.ChartCompactKernelStrongContinuity
 warning: RequestProject/Archimedean/ChartCompactKernelStrongContinuity.lean:24:16: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8284/8377] Replayed RequestProject.Archimedean.ComplexFibreFrozenArrayKernelMeasurable
+⚠ [8314/8466] Replayed RequestProject.Archimedean.ChartWeightedAdjointEnergy
+warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:86:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:178:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8345/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenReceivedIntegratedEquation
+warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedIntegratedEquation.lean:48:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedIntegratedEquation.lean:62:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8354/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenHeatParametrixGraphOperator
+warning: RequestProject/Archimedean/ComplexFibreFrozenHeatParametrixGraphOperator.lean:115:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenHeatParametrixGraphOperator.lean:115:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8356/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalFormPairing
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalFormPairing.lean:67:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalFormPairing.lean:67:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8357/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalSmoothInputEquation
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:82:96: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:87:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:91:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:95:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8359/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenArrayKernelMeasurable
 warning: RequestProject/Archimedean/ComplexFibreFrozenArrayKernelMeasurable.lean:57:11: unused variable `x`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenArrayKernelMeasurable.lean:66:11: unused variable `x`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8286/8377] Replayed RequestProject.Archimedean.ComplexFibreChartKernelTransportEnvelope
+⚠ [8360/8466] Replayed RequestProject.Archimedean.ComplexFibreChartKernelTransportEnvelope
 warning: RequestProject/Archimedean/ComplexFibreChartKernelTransportEnvelope.lean:68:47: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -541,55 +575,14 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ComplexFibreChartKernelTransportEnvelope.lean:130:47: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8288/8377] Replayed RequestProject.Archimedean.ComplexFibreFrozenEntryEnvelope
+⚠ [8361/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenEntryEnvelope
 warning: RequestProject/Archimedean/ComplexFibreFrozenEntryEnvelope.lean:47:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.exists_complexFibreFrozenChartEntry_envelope`:
   H
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit H in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8295/8377] Replayed RequestProject.Archimedean.FiniteChartSchurMatrix
-warning: RequestProject/Archimedean/FiniteChartSchurMatrix.lean:58:8: automatically included section variable(s) unused in theorem `_private.RequestProject.Archimedean.FiniteChartSchurMatrix.0.ArithCoh.Archimedean.planeLp_coe_finset_sum`:
-  [Fintype I]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype I] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8353/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenReceivedIntegratedEquation
-warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedIntegratedEquation.lean:48:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedIntegratedEquation.lean:62:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8362/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenHeatParametrixGraphOperator
-warning: RequestProject/Archimedean/ComplexFibreFrozenHeatParametrixGraphOperator.lean:115:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenHeatParametrixGraphOperator.lean:115:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8364/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalFormPairing
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalFormPairing.lean:67:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalFormPairing.lean:67:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8365/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalSmoothInputEquation
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:82:96: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:87:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:91:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalSmoothInputEquation.lean:95:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8369/8729] Replayed RequestProject.Archimedean.HeatKernelResidualSupport
+⚠ [8366/8466] Replayed RequestProject.Archimedean.HeatKernelResidualSupport
 warning: RequestProject/Archimedean/HeatKernelResidualSupport.lean:17:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatLeftResidual_source_zero`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -602,7 +595,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8370/8729] Replayed RequestProject.Archimedean.HeatKernelRescaledSpatialContinuity
+⚠ [8367/8466] Replayed RequestProject.Archimedean.HeatKernelRescaledSpatialContinuity
 warning: RequestProject/Archimedean/HeatKernelRescaledSpatialContinuity.lean:46:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.continuousOn_heatRescaledSpatialCompose`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -612,21 +605,28 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: RequestProject/Archimedean/HeatKernelRescaledSpatialContinuity.lean:52:5: unused variable `hS`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8376/8729] Replayed RequestProject.Archimedean.HeatKernelResidualSeriesEquation
+⚠ [8372/8466] Replayed RequestProject.Archimedean.FiniteChartSchurMatrix
+warning: RequestProject/Archimedean/FiniteChartSchurMatrix.lean:58:8: automatically included section variable(s) unused in theorem `_private.RequestProject.Archimedean.FiniteChartSchurMatrix.0.ArithCoh.Archimedean.planeLp_coe_finset_sum`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8375/8466] Replayed RequestProject.Archimedean.HeatKernelResidualSeriesEquation
 warning: RequestProject/Archimedean/HeatKernelResidualSeriesEquation.lean:16:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatConvolution_signedResidual`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8377/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenResidualResolvent
+⚠ [8376/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenResidualResolvent
 warning: RequestProject/Archimedean/ComplexFibreFrozenResidualResolvent.lean:101:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenResidualResolvent.lean:126:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8378/8729] Replayed RequestProject.Archimedean.HeatKernelRescaledTimeContinuity
+⚠ [8377/8466] Replayed RequestProject.Archimedean.HeatKernelRescaledTimeContinuity
 warning: RequestProject/Archimedean/HeatKernelRescaledTimeContinuity.lean:25:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatConvolution_eq_rescaled`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -639,22 +639,22 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/HeatKernelRescaledTimeContinuity.lean:71:10: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8379/8729] Replayed RequestProject.Archimedean.ChartHeatTimeHalfPowerIntegral
+⚠ [8378/8466] Replayed RequestProject.Archimedean.ChartHeatTimeHalfPowerIntegral
 warning: RequestProject/Archimedean/ChartHeatTimeHalfPowerIntegral.lean:28:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8384/8729] Replayed RequestProject.Archimedean.ChartCompactSchurContinuity
+⚠ [8383/8466] Replayed RequestProject.Archimedean.ChartCompactSchurContinuity
 warning: RequestProject/Archimedean/ChartCompactSchurContinuity.lean:28:22: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8385/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenResidualResolventContinuity
+⚠ [8384/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenResidualResolventContinuity
 warning: RequestProject/Archimedean/ComplexFibreFrozenResidualResolventContinuity.lean:99:9: unused variable `t`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenResidualResolventContinuity.lean:108:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8387/8729] Replayed RequestProject.Archimedean.HeatPositiveStrongAction
+⚠ [8386/8466] Replayed RequestProject.Archimedean.HeatPositiveStrongAction
 warning: RequestProject/Archimedean/HeatPositiveStrongAction.lean:26:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.positiveStrongAction_uncurry`:
   [CompleteSpace Y]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -664,7 +664,7 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: RequestProject/Archimedean/HeatPositiveStrongAction.lean:65:18: unused variable `hM`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8388/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalConvolutionDomain
+⚠ [8387/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenOriginalConvolutionDomain
 warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalConvolutionDomain.lean:86:18: unused variable `htτ`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
@@ -674,25 +674,25 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenOriginalConvolutionDomain.lean:179:31: unused variable `htτ`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8389/8729] Replayed RequestProject.Archimedean.HeatKernelFiniteTargetSquareIntegrability
+⚠ [8388/8466] Replayed RequestProject.Archimedean.HeatKernelFiniteTargetSquareIntegrability
 warning: RequestProject/Archimedean/HeatKernelFiniteTargetSquareIntegrability.lean:22:28: unused variable `hC`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/HeatKernelFiniteTargetSquareIntegrability.lean:84:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8390/8729] Replayed RequestProject.Archimedean.HeatKernelSchurBasisSquareSum
+⚠ [8389/8466] Replayed RequestProject.Archimedean.HeatKernelSchurBasisSquareSum
 warning: RequestProject/Archimedean/HeatKernelSchurBasisSquareSum.lean:54:4: 'change ‖g y‖ ^ 2 = ‖k y‖ ^ 2' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8391/8729] Replayed RequestProject.Archimedean.FiniteChartPlaneL2Slices
+⚠ [8390/8466] Replayed RequestProject.Archimedean.FiniteChartPlaneL2Slices
 warning: RequestProject/Archimedean/FiniteChartPlaneL2Slices.lean:19:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.finiteChartPlane_memLp_slice`:
   [MeasurableSingletonClass I]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [MeasurableSingletonClass I] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8394/8729] Replayed RequestProject.Archimedean.HeatKernelParametrixRemainder
+⚠ [8393/8466] Replayed RequestProject.Archimedean.HeatKernelParametrixRemainder
 warning: RequestProject/Archimedean/HeatKernelParametrixRemainder.lean:47:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatParametrixTerm_zero`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -705,14 +705,14 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8398/8729] Replayed RequestProject.Archimedean.HeatKernelSchurConvolutionAbsolute
+⚠ [8397/8466] Replayed RequestProject.Archimedean.HeatKernelSchurConvolutionAbsolute
 warning: RequestProject/Archimedean/HeatKernelSchurConvolutionAbsolute.lean:22:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.L2SchurKernel.kernel_row_integrable`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8399/8729] Replayed RequestProject.Archimedean.HeatKernelSchurAlgebra
+⚠ [8398/8466] Replayed RequestProject.Archimedean.HeatKernelSchurAlgebra
 warning: RequestProject/Archimedean/HeatKernelSchurAlgebra.lean:30:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.L2SchurKernel.kernel_column_integrable`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -725,18 +725,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8403/8729] Replayed RequestProject.Archimedean.HeatKernelCorrectedSchurSquare
+⚠ [8402/8466] Replayed RequestProject.Archimedean.HeatKernelCorrectedSchurSquare
 warning: RequestProject/Archimedean/HeatKernelCorrectedSchurSquare.lean:20:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatCorrectedKernel_target_zero`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8405/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenVolterraCorrection
+⚠ [8404/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenVolterraCorrection
 warning: RequestProject/Archimedean/ComplexFibreFrozenVolterraCorrection.lean:87:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8411/8729] Replayed RequestProject.Archimedean.HeatTimeTriangle
+⚠ [8410/8466] Replayed RequestProject.Archimedean.HeatTimeTriangle
 warning: RequestProject/Archimedean/HeatTimeTriangle.lean:21:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.heatTimeTriangle_row_eq`:
   [CompleteSpace Z]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -755,18 +755,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [CompleteSpace Z] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8412/8729] Replayed RequestProject.Archimedean.HeatHalfPowerTriangle
+⚠ [8411/8466] Replayed RequestProject.Archimedean.HeatHalfPowerTriangle
 warning: RequestProject/Archimedean/HeatHalfPowerTriangle.lean:75:18: unused variable `hM`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8415/8729] Replayed RequestProject.Archimedean.HeatKernelResidualSeriesEnvelope
+⚠ [8414/8466] Replayed RequestProject.Archimedean.HeatKernelResidualSeriesEnvelope
 warning: RequestProject/Archimedean/HeatKernelResidualSeriesEnvelope.lean:21:8: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measureHeatResidualSumLocal_eq`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8416/8729] Replayed RequestProject.Archimedean.FiniteChartEnvelopeSlice
+⚠ [8415/8466] Replayed RequestProject.Archimedean.FiniteChartEnvelopeSlice
 warning: RequestProject/Archimedean/FiniteChartEnvelopeSlice.lean:17:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.heatKernelEnvelope_restrict_time`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -787,29 +787,29 @@ Hint: Omit it from the simp argument list.
   simp [Pi.single_apply, hkj,̵ ̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵k̵j̵]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8418/8729] Replayed RequestProject.Archimedean.HeatKernelConvolutionSchur
+⚠ [8417/8466] Replayed RequestProject.Archimedean.HeatKernelConvolutionSchur
 warning: RequestProject/Archimedean/HeatKernelConvolutionSchur.lean:48:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.heatConvolutionProfile_nonneg`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8419/8729] Replayed RequestProject.Archimedean.HeatStrongOperatorIntegral
+⚠ [8418/8466] Replayed RequestProject.Archimedean.HeatStrongOperatorIntegral
 warning: RequestProject/Archimedean/HeatStrongOperatorIntegral.lean:29:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.norm_strongOperatorIntegral_le`:
   [CompleteSpace Y]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace Y] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8424/8729] Replayed RequestProject.Archimedean.HeatKernelParametrixSeriesEquation
+⚠ [8423/8466] Replayed RequestProject.Archimedean.HeatKernelParametrixSeriesEquation
 warning: RequestProject/Archimedean/HeatKernelParametrixSeriesEquation.lean:19:5: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8425/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenVolterraCorrectionOperator
+⚠ [8424/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenVolterraCorrectionOperator
 warning: RequestProject/Archimedean/ComplexFibreFrozenVolterraCorrectionOperator.lean:182:2: 'change finiteChartSchurMatrix (S (t - s)) (finiteChartSchurMatrix (F s) u) = Q (t - s) (Φ s u)' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8429/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenCorrectedOriginalDomain
+⚠ [8428/8466] Replayed RequestProject.Archimedean.ComplexFibreFrozenCorrectedOriginalDomain
 warning: RequestProject/Archimedean/ComplexFibreFrozenCorrectedOriginalDomain.lean:94:18: unused variable `ht`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
@@ -819,7 +819,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenCorrectedOriginalDomain.lean:152:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8433/8729] Replayed RequestProject.Archimedean.HeatTestedVolterraCancellation
+⚠ [8432/8466] Replayed RequestProject.Archimedean.HeatTestedVolterraCancellation
 warning: RequestProject/Archimedean/HeatTestedVolterraCancellation.lean:22:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.heatTestedVolterraCancellation`:
   [CompleteSpace X]
   [CompleteSpace Y]
@@ -827,14 +827,14 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [CompleteSpace X] [CompleteSpace Y] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8446/8729] Replayed RequestProject.Archimedean.ScalarIntegratedHeatUniqueness
+⚠ [8445/8466] Replayed RequestProject.Archimedean.ScalarIntegratedHeatUniqueness
 warning: RequestProject/Archimedean/ScalarIntegratedHeatUniqueness.lean:34:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ScalarIntegratedHeatUniqueness.lean:34:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8459/8729] Replayed RequestProject.Archimedean.HilbertBasisCyclicProductDiagonal
+⚠ [8457/8466] Replayed RequestProject.Archimedean.HilbertBasisCyclicProductDiagonal
 warning: RequestProject/Archimedean/HilbertBasisCyclicProductDiagonal.lean:18:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.complexHilbertBasis_matrix_norm_sq_summable`:
   [CompleteSpace E]
   [CompleteSpace F]
@@ -849,7 +849,7 @@ Hint: Omit it from the simp argument list.
   simp only [norm_mul,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8460/8729] Replayed RequestProject.Archimedean.HeatKernelSchurAdjoint
+⚠ [8458/8466] Replayed RequestProject.Archimedean.HeatKernelSchurAdjoint
 warning: RequestProject/Archimedean/HeatKernelSchurAdjoint.lean:33:8: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.L2SchurKernel.adjointKernel_kernel`:
   [SFinite μ]
   [SFinite ν]
@@ -857,7 +857,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] [SFinite ν] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8462/8729] Replayed RequestProject.Archimedean.HeatKernelSchurKernelInnerProduct
+⚠ [8460/8466] Replayed RequestProject.Archimedean.HeatKernelSchurKernelInnerProduct
 warning: RequestProject/Archimedean/HeatKernelSchurKernelInnerProduct.lean:26:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.L2SchurKernel.integrable_kernel_inner`:
   [SFinite μ]
   [SFinite ν]
@@ -865,7 +865,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] [SFinite ν] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8463/8729] Replayed RequestProject.Archimedean.HeatKernelSchurProductDiagonal
+⚠ [8463/8711] Replayed RequestProject.Archimedean.HeatKernelSchurProductDiagonal
 warning: RequestProject/Archimedean/HeatKernelSchurProductDiagonal.lean:24:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.L2SchurKernel.adjointKernel_spatialAdjointProductKernel`:
   [SFinite μ]
   [SFinite ν]
@@ -873,7 +873,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SFinite μ] [SFinite ν] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8470/8729] Replayed RequestProject.Archimedean.ComplexFibreFrozenReceivedArrayConvolutionDomain
+⚠ [8469/8711] Replayed RequestProject.Archimedean.ComplexFibreFrozenReceivedArrayConvolutionDomain
 warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedArrayConvolutionDomain.lean:86:18: unused variable `htτ`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
@@ -883,67 +883,67 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreFrozenReceivedArrayConvolutionDomain.lean:181:31: unused variable `htτ`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8482/8729] Replayed RequestProject.Archimedean.ComplexFibreMinimalHeatZetaInterface
+⚠ [8481/8711] Replayed RequestProject.Archimedean.ComplexFibreMinimalHeatZetaInterface
 warning: RequestProject/Archimedean/ComplexFibreMinimalHeatZetaInterface.lean:64:5: unused variable `S`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8483/8729] Replayed RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
+⚠ [8482/8711] Replayed RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
 warning: RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpectralSums.lean:69:11: unused variable `i`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpectralSums.lean:70:12: unused variable `i`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8490/8729] Replayed RequestProject.Archimedean.HeatTwoTermZetaFormula
+⚠ [8489/8711] Replayed RequestProject.Archimedean.HeatTwoTermZetaFormula
 warning: RequestProject/Archimedean/HeatTwoTermZetaFormula.lean:106:25: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/HeatTwoTermZetaFormula.lean:106:25: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8491/8729] Replayed RequestProject.Archimedean.HeatTwoTermMellinIdentity
+⚠ [8490/8711] Replayed RequestProject.Archimedean.HeatTwoTermMellinIdentity
 warning: RequestProject/Archimedean/HeatTwoTermMellinIdentity.lean:25:4: Try `simp at hs` instead of `simpa using hs`
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: RequestProject/Archimedean/HeatTwoTermMellinIdentity.lean:116:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8494/8729] Replayed RequestProject.Archimedean.ComplexFibreCutoffColumnEquation
+⚠ [8493/8711] Replayed RequestProject.Archimedean.ComplexFibreCutoffColumnEquation
 warning: RequestProject/Archimedean/ComplexFibreCutoffColumnEquation.lean:77:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ComplexFibreCutoffColumnEquation.lean:96:2: 'change _ * (chartTestL2 u : ℂ → ℂ) y = _ * u y' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8495/8729] Replayed RequestProject.Archimedean.ComplexFibreCutoffIntegratedEquation
+⚠ [8494/8711] Replayed RequestProject.Archimedean.ComplexFibreCutoffIntegratedEquation
 warning: RequestProject/Archimedean/ComplexFibreCutoffIntegratedEquation.lean:145:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ComplexFibreCutoffIntegratedEquation.lean:145:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8500/8729] Replayed RequestProject.Archimedean.ChartHeatLocalizedUnitEnvelopes
+⚠ [8499/8711] Replayed RequestProject.Archimedean.ChartHeatLocalizedUnitEnvelopes
 warning: RequestProject/Archimedean/ChartHeatLocalizedUnitEnvelopes.lean:72:12: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatLocalizedUnitEnvelopes.lean:72:12: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8501/8729] Replayed RequestProject.Archimedean.ChartHeatLocalizedUnitGaussianBounds
+⚠ [8500/8711] Replayed RequestProject.Archimedean.ChartHeatLocalizedUnitGaussianBounds
 warning: RequestProject/Archimedean/ChartHeatLocalizedUnitGaussianBounds.lean:71:12: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatLocalizedUnitGaussianBounds.lean:71:12: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8506/8729] Replayed RequestProject.Archimedean.ChartHeatLocalResidualResolventContinuity
+⚠ [8505/8711] Replayed RequestProject.Archimedean.ChartHeatLocalResidualResolventContinuity
 warning: RequestProject/Archimedean/ChartHeatLocalResidualResolventContinuity.lean:116:9: unused variable `t`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ChartHeatLocalResidualResolventContinuity.lean:123:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8511/8729] Replayed RequestProject.Archimedean.HeatKernelResidualSeparatedBound
+⚠ [8510/8711] Replayed RequestProject.Archimedean.HeatKernelResidualSeparatedBound
 warning: RequestProject/Archimedean/HeatKernelResidualSeparatedBound.lean:35:46: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -956,7 +956,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/HeatKernelResidualSeparatedBound.lean:54:31: unused variable `hd`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8514/8729] Replayed RequestProject.Archimedean.HeatTestedDuhamelMultiplier
+⚠ [8513/8711] Replayed RequestProject.Archimedean.HeatTestedDuhamelMultiplier
 warning: RequestProject/Archimedean/HeatTestedDuhamelMultiplier.lean:79:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.heatTestedVolterraMultiplierDefect`:
   [CompleteSpace X]
   [CompleteSpace Y]
@@ -964,48 +964,48 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [CompleteSpace X] [CompleteSpace Y] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8521/8729] Replayed RequestProject.Archimedean.ComplexFibreIntegratedHeatForcingDomain
+⚠ [8520/8711] Replayed RequestProject.Archimedean.ComplexFibreIntegratedHeatForcingDomain
 warning: RequestProject/Archimedean/ComplexFibreIntegratedHeatForcingDomain.lean:66:27: unused variable `hN`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8533/8729] Replayed RequestProject.Archimedean.ChartHeatLocalDefectColumnContinuity
+⚠ [8532/8711] Replayed RequestProject.Archimedean.ChartHeatLocalDefectColumnContinuity
 warning: RequestProject/Archimedean/ChartHeatLocalDefectColumnContinuity.lean:21:21: unused variable `hB`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8548/8729] Replayed RequestProject.Archimedean.ComplexFibreReceivedLocalCorrectedRegularity
+⚠ [8547/8711] Replayed RequestProject.Archimedean.ComplexFibreReceivedLocalCorrectedRegularity
 warning: RequestProject/Archimedean/ComplexFibreReceivedLocalCorrectedRegularity.lean:87:9: unused variable `x`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: RequestProject/Archimedean/ComplexFibreReceivedLocalCorrectedRegularity.lean:88:11: unused variable `y`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8549/8729] Replayed RequestProject.Archimedean.HeatRectangularForcingContinuity
+⚠ [8548/8711] Replayed RequestProject.Archimedean.HeatRectangularForcingContinuity
 warning: RequestProject/Archimedean/HeatRectangularForcingContinuity.lean:28:5: unused variable `hS`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8551/8729] Replayed RequestProject.Archimedean.HeatFiniteSupportSchur
+⚠ [8550/8711] Replayed RequestProject.Archimedean.HeatFiniteSupportSchur
 warning: RequestProject/Archimedean/HeatFiniteSupportSchur.lean:19:33: unused variable `hM`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8564/8729] Replayed RequestProject.Archimedean.ChartHeatSecondGaussianEnergy
+⚠ [8563/8711] Replayed RequestProject.Archimedean.ChartHeatSecondGaussianEnergy
 warning: RequestProject/Archimedean/ChartHeatSecondGaussianEnergy.lean:54:18: unused variable `hE`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8565/8729] Replayed RequestProject.Archimedean.HeatKernelSecondSpatialProduct
+⚠ [8564/8711] Replayed RequestProject.Archimedean.HeatKernelSecondSpatialProduct
 warning: RequestProject/Archimedean/HeatKernelSecondSpatialProduct.lean:19:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measurable_measureHeatSecondSpatialProduct`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8566/8729] Replayed RequestProject.Archimedean.HeatKernelSecondTimeProduct
+⚠ [8565/8711] Replayed RequestProject.Archimedean.HeatKernelSecondTimeProduct
 warning: RequestProject/Archimedean/HeatKernelSecondTimeProduct.lean:92:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.measurable_measureHeatSecondProduct`:
   [SFinite μ]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [SFinite μ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8568/8729] Replayed RequestProject.Archimedean.ChartHeatGaussianKernelRescaling
+⚠ [8567/8711] Replayed RequestProject.Archimedean.ChartHeatGaussianKernelRescaling
 warning: RequestProject/Archimedean/ChartHeatGaussianKernelRescaling.lean:33:8: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -1030,29 +1030,29 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatGaussianKernelRescaling.lean:65:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8570/8729] Replayed RequestProject.Archimedean.ChartHeatFirstCutoffCommutatorRescaling
+⚠ [8569/8711] Replayed RequestProject.Archimedean.ChartHeatFirstCutoffCommutatorRescaling
 warning: RequestProject/Archimedean/ChartHeatFirstCutoffCommutatorRescaling.lean:26:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ChartHeatFirstCutoffCommutatorRescaling.lean:47:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8572/8729] Replayed RequestProject.Archimedean.ChartHeatGaussianCutoffPowerTail
+⚠ [8571/8711] Replayed RequestProject.Archimedean.ChartHeatGaussianCutoffPowerTail
 warning: RequestProject/Archimedean/ChartHeatGaussianCutoffPowerTail.lean:37:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8573/8729] Replayed RequestProject.Archimedean.ChartHeatFirstDiagonalDensity
+⚠ [8572/8711] Replayed RequestProject.Archimedean.ChartHeatFirstDiagonalDensity
 warning: RequestProject/Archimedean/ChartHeatFirstDiagonalDensity.lean:51:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8574/8729] Replayed RequestProject.Archimedean.ChartHeatNormalizedDiagonalJets
+⚠ [8573/8711] Replayed RequestProject.Archimedean.ChartHeatNormalizedDiagonalJets
 warning: RequestProject/Archimedean/ChartHeatNormalizedDiagonalJets.lean:70:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ChartHeatNormalizedDiagonalJets.lean:78:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8575/8729] Replayed RequestProject.Archimedean.ChartHeatDiagonalDensityNormalization
+⚠ [8574/8711] Replayed RequestProject.Archimedean.ChartHeatDiagonalDensityNormalization
 warning: RequestProject/Archimedean/ChartHeatDiagonalDensityNormalization.lean:63:8: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -1074,32 +1074,32 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartHeatDiagonalDensityNormalization.lean:48:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8577/8729] Replayed RequestProject.Archimedean.ChartHeatFirstCutoffCommutatorComparison
+⚠ [8576/8711] Replayed RequestProject.Archimedean.ChartHeatFirstCutoffCommutatorComparison
 warning: RequestProject/Archimedean/ChartHeatFirstCutoffCommutatorComparison.lean:31:72: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatFirstCutoffCommutatorComparison.lean:31:72: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8579/8729] Replayed RequestProject.Archimedean.ChartHeatSecondDiagonalDensity
+⚠ [8578/8711] Replayed RequestProject.Archimedean.ChartHeatSecondDiagonalDensity
 warning: RequestProject/Archimedean/ChartHeatSecondDiagonalDensity.lean:46:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatSecondDiagonalDensity.lean:46:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8584/8729] Replayed RequestProject.Archimedean.ChartHeatTwoPointMetricJet
+⚠ [8583/8711] Replayed RequestProject.Archimedean.ChartHeatTwoPointMetricJet
 warning: RequestProject/Archimedean/ChartHeatTwoPointMetricJet.lean:80:10: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatTwoPointMetricJet.lean:80:10: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8586/8729] Replayed RequestProject.Archimedean.ChartHeatScalarExponentialTaylor
+⚠ [8585/8711] Replayed RequestProject.Archimedean.ChartHeatScalarExponentialTaylor
 warning: RequestProject/Archimedean/ChartHeatScalarExponentialTaylor.lean:49:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8590/8729] Replayed RequestProject.Archimedean.ChartHeatSecondDensityRescaling
+⚠ [8589/8711] Replayed RequestProject.Archimedean.ChartHeatSecondDensityRescaling
 warning: RequestProject/Archimedean/ChartHeatSecondDensityRescaling.lean:31:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -1115,7 +1115,7 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartHeatSecondDensityRescaling.lean:61:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8591/8729] Replayed RequestProject.Archimedean.ChartHeatSecondIntegralRescaling
+⚠ [8590/8711] Replayed RequestProject.Archimedean.ChartHeatSecondIntegralRescaling
 info: RequestProject/Archimedean/ChartHeatSecondIntegralRescaling.lean:46:6: Try this:
   [apply] ring_nf
   
@@ -1125,21 +1125,21 @@ info: RequestProject/Archimedean/ChartHeatSecondIntegralRescaling.lean:46:6: Try
 warning: RequestProject/Archimedean/ChartHeatSecondIntegralRescaling.lean:45:6: 'congr 1' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8597/8729] Replayed RequestProject.Archimedean.ChartHeatOriginalFirstJointIntegrability
+⚠ [8596/8711] Replayed RequestProject.Archimedean.ChartHeatOriginalFirstJointIntegrability
 warning: RequestProject/Archimedean/ChartHeatOriginalFirstJointIntegrability.lean:32:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatOriginalFirstJointIntegrability.lean:32:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8598/8729] Replayed RequestProject.Archimedean.ChartHeatOriginalSecondJointIntegrability
+⚠ [8597/8711] Replayed RequestProject.Archimedean.ChartHeatOriginalSecondJointIntegrability
 warning: RequestProject/Archimedean/ChartHeatOriginalSecondJointIntegrability.lean:34:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatOriginalSecondJointIntegrability.lean:34:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8599/8729] Replayed RequestProject.Archimedean.ChartHeatSquaredCutoffDensities
+⚠ [8598/8711] Replayed RequestProject.Archimedean.ChartHeatSquaredCutoffDensities
 warning: RequestProject/Archimedean/ChartHeatSquaredCutoffDensities.lean:28:4: This simp argument is unused:
   Complex.ofReal_one
 
@@ -1171,7 +1171,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatSquaredCutoffDensities.lean:50:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8602/8729] Replayed RequestProject.Archimedean.ChartHeatDiagonalCoefficientIntegrability
+⚠ [8601/8711] Replayed RequestProject.Archimedean.ChartHeatDiagonalCoefficientIntegrability
 warning: RequestProject/Archimedean/ChartHeatDiagonalCoefficientIntegrability.lean:44:71: This simp argument is unused:
   abs_mul
 
@@ -1182,14 +1182,14 @@ Hint: Omit it from the simp argument list.
   ̵  ̵ ̵ ̵ ̵ ̵abs_of_pos (Real.exp_pos _)]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8603/8729] Replayed RequestProject.Archimedean.ChartHeatDiagonalLinearIntegrability
+⚠ [8602/8711] Replayed RequestProject.Archimedean.ChartHeatDiagonalLinearIntegrability
 warning: RequestProject/Archimedean/ChartHeatDiagonalLinearIntegrability.lean:98:12: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatDiagonalLinearIntegrability.lean:98:12: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8604/8729] Replayed RequestProject.Archimedean.ChartHeatDiagonalJetUniformBounds
+⚠ [8603/8711] Replayed RequestProject.Archimedean.ChartHeatDiagonalJetUniformBounds
 warning: RequestProject/Archimedean/ChartHeatDiagonalJetUniformBounds.lean:56:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -1205,7 +1205,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatDiagonalJetUniformBounds.lean:114:12: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8605/8729] Replayed RequestProject.Archimedean.ChartHeatActualJetCutoffDefect
+⚠ [8604/8711] Replayed RequestProject.Archimedean.ChartHeatActualJetCutoffDefect
 warning: RequestProject/Archimedean/ChartHeatActualJetCutoffDefect.lean:69:8: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -1215,14 +1215,14 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 warning: RequestProject/Archimedean/ChartHeatActualJetCutoffDefect.lean:65:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8611/8729] Replayed RequestProject.Archimedean.ChartHeatFirstCorrectionRemainder
+⚠ [8610/8711] Replayed RequestProject.Archimedean.ChartHeatFirstCorrectionRemainder
 warning: RequestProject/Archimedean/ChartHeatFirstCorrectionRemainder.lean:60:12: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatFirstCorrectionRemainder.lean:60:12: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8613/8729] Replayed RequestProject.Archimedean.ChartHeatFirstDiagonalSplit
+⚠ [8612/8711] Replayed RequestProject.Archimedean.ChartHeatFirstDiagonalSplit
 warning: RequestProject/Archimedean/ChartHeatFirstDiagonalSplit.lean:31:8: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -1235,14 +1235,14 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatFirstDiagonalSplit.lean:36:8: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8616/8729] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenJets
+⚠ [8615/8711] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenJets
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenJets.lean:56:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenJets.lean:56:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8617/8729] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenJetBounds
+⚠ [8616/8711] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenJetBounds
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenJetBounds.lean:52:12: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -1255,18 +1255,18 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenJetBounds.lean:106:14: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8620/8729] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenDensityIdentity
+⚠ [8619/8711] Replayed RequestProject.Archimedean.ChartHeatSecondFrozenDensityIdentity
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenDensityIdentity.lean:45:10: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatSecondFrozenDensityIdentity.lean:45:10: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8628/8729] Replayed RequestProject.Archimedean.ChartHeatGaussianRadialMoments
+⚠ [8627/8711] Replayed RequestProject.Archimedean.ChartHeatGaussianRadialMoments
 warning: RequestProject/Archimedean/ChartHeatGaussianRadialMoments.lean:37:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8629/8729] Replayed RequestProject.Archimedean.ChartHeatGaussianAngularMoments
+⚠ [8628/8711] Replayed RequestProject.Archimedean.ChartHeatGaussianAngularMoments
 warning: RequestProject/Archimedean/ChartHeatGaussianAngularMoments.lean:34:65: This simp argument is unused:
   norm_star
 
@@ -1276,56 +1276,56 @@ Hint: Omit it from the simp argument list.
   ̲  ̲ ̲ ̲neg_mul, integral_neg] at h
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8632/8729] Replayed RequestProject.Archimedean.ChartHeatSecondResidualProductMoments
+⚠ [8631/8711] Replayed RequestProject.Archimedean.ChartHeatSecondResidualProductMoments
 warning: RequestProject/Archimedean/ChartHeatSecondResidualProductMoments.lean:79:2: 'push_cast' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8637/8729] Replayed RequestProject.Archimedean.ChartHeatSecondInnerContraction
+⚠ [8636/8711] Replayed RequestProject.Archimedean.ChartHeatSecondInnerContraction
 warning: RequestProject/Archimedean/ChartHeatSecondInnerContraction.lean:68:6: 'change (∫ z : ℂ, T z) = _' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8638/8729] Replayed RequestProject.Archimedean.ChartHeatSecondGaussianConditioning
+⚠ [8637/8711] Replayed RequestProject.Archimedean.ChartHeatSecondGaussianConditioning
 warning: RequestProject/Archimedean/ChartHeatSecondGaussianConditioning.lean:24:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8639/8729] Replayed RequestProject.Archimedean.ChartHeatFirstCoefficientGaussianEvaluation
+⚠ [8638/8711] Replayed RequestProject.Archimedean.ChartHeatFirstCoefficientGaussianEvaluation
 warning: RequestProject/Archimedean/ChartHeatFirstCoefficientGaussianEvaluation.lean:94:2: 'push_cast' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8640/8729] Replayed RequestProject.Archimedean.ChartHeatFirstCoefficientTimeMoments
+⚠ [8639/8711] Replayed RequestProject.Archimedean.ChartHeatFirstCoefficientTimeMoments
 warning: RequestProject/Archimedean/ChartHeatFirstCoefficientTimeMoments.lean:61:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8642/8729] Replayed RequestProject.Archimedean.ChartHeatSecondSpatialCoefficientEvaluation
+⚠ [8641/8711] Replayed RequestProject.Archimedean.ChartHeatSecondSpatialCoefficientEvaluation
 warning: RequestProject/Archimedean/ChartHeatSecondSpatialCoefficientEvaluation.lean:106:10: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatSecondSpatialCoefficientEvaluation.lean:106:10: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8643/8729] Replayed RequestProject.Archimedean.ChartHeatSecondCoefficientTimeMoments
+⚠ [8642/8711] Replayed RequestProject.Archimedean.ChartHeatSecondCoefficientTimeMoments
 warning: RequestProject/Archimedean/ChartHeatSecondCoefficientTimeMoments.lean:56:2: 'push_cast' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8644/8729] Replayed RequestProject.Archimedean.ChartHeatSecondCoefficientEvaluation
+⚠ [8643/8711] Replayed RequestProject.Archimedean.ChartHeatSecondCoefficientEvaluation
 warning: RequestProject/Archimedean/ChartHeatSecondCoefficientEvaluation.lean:97:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8645/8729] Replayed RequestProject.Archimedean.ChartHeatCombinedDiagonalCoefficient
+⚠ [8644/8711] Replayed RequestProject.Archimedean.ChartHeatCombinedDiagonalCoefficient
 warning: RequestProject/Archimedean/ChartHeatCombinedDiagonalCoefficient.lean:40:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: RequestProject/Archimedean/ChartHeatCombinedDiagonalCoefficient.lean:58:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8648/8729] Replayed RequestProject.Archimedean.ChartHeatRetainedUnitDiagonalAsymptotic
+⚠ [8647/8711] Replayed RequestProject.Archimedean.ChartHeatRetainedUnitDiagonalAsymptotic
 warning: RequestProject/Archimedean/ChartHeatRetainedUnitDiagonalAsymptotic.lean:33:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: RequestProject/Archimedean/ChartHeatRetainedUnitDiagonalAsymptotic.lean:33:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [8649/8729] Replayed RequestProject.Archimedean.ChartHeatDiskUnitKernelIdentification
+⚠ [8648/8711] Replayed RequestProject.Archimedean.ChartHeatDiskUnitKernelIdentification
 warning: RequestProject/Archimedean/ChartHeatDiskUnitKernelIdentification.lean:37:21: This simp argument is unused:
   hz
 
@@ -1344,18 +1344,18 @@ Hint: Omit it from the simp argument list.
   ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲hz, mul_zero, zero_mul, Complex.ofReal_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8652/8729] Replayed RequestProject.Archimedean.ChartHeatWirtingerTrace
+⚠ [8651/8711] Replayed RequestProject.Archimedean.ChartHeatWirtingerTrace
 warning: RequestProject/Archimedean/ChartHeatWirtingerTrace.lean:29:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8656/8729] Replayed RequestProject.Archimedean.ChartHeatWeightedTraceCoefficients
+⚠ [8653/8711] Replayed RequestProject.Archimedean.ChartHeatWeightedTraceCoefficients
 warning: RequestProject/Archimedean/ChartHeatWeightedTraceCoefficients.lean:79:6: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: RequestProject/Archimedean/ChartHeatWeightedTraceCoefficients.lean:79:6: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ℹ [8666/8729] Replayed RequestProject.Archimedean.ComplexFibreIntegratedOneZeroEigenspaceAudit
+ℹ [8656/8711] Replayed RequestProject.Archimedean.ComplexFibreIntegratedOneZeroEigenspaceAudit
 info: RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspaceAudit.lean:11:0: @complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal : ∀ {K : Type} [inst : Field K]
   [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
@@ -1375,7 +1375,7 @@ info: RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspaceAudit.le
 info: RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspaceAudit.lean:15:0: 'ArithCoh.Archimedean.complexFibreIntegratedWeakOneLaplacianEigenspace_zero_finiteDimensional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [8669/8729] Replayed RequestProject.Archimedean.ComplexFibreAreaScalingSmoothUnitaryAudit
+ℹ [8659/8711] Replayed RequestProject.Archimedean.ComplexFibreAreaScalingSmoothUnitaryAudit
 info: RequestProject/Archimedean/ComplexFibreAreaScalingSmoothUnitaryAudit.lean:9:0: @ArithCoh.Archimedean.complexFibreLineEnergySectionAreaScaleEquiv_norm : ∀ {K : Type} [inst : Field K]
   [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
@@ -1431,7 +1431,7 @@ info: RequestProject/Archimedean/ComplexFibreAreaScalingSmoothUnitaryAudit.lean:
 info: RequestProject/Archimedean/ComplexFibreAreaScalingSmoothUnitaryAudit.lean:17:0: 'ArithCoh.Archimedean.complexFibreLineL2SmoothDbar_areaScaleUnitary' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [8671/8729] Replayed RequestProject.Archimedean.ComplexFibreAreaScalingCompletionUnitaryAudit
+ℹ [8661/8711] Replayed RequestProject.Archimedean.ComplexFibreAreaScalingCompletionUnitaryAudit
 info: RequestProject/Archimedean/ComplexFibreAreaScalingCompletionUnitaryAudit.lean:11:0: @ArithCoh.Archimedean.complexFibreAreaScaledEmbeddings_norm : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
   (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
@@ -1475,130 +1475,14 @@ info: RequestProject/Archimedean/ComplexFibreAreaScalingCompletionUnitaryAudit.l
 info: RequestProject/Archimedean/ComplexFibreAreaScalingCompletionUnitaryAudit.lean:17:0: 'ArithCoh.Archimedean.complexFibreLineL2AreaScaleUnitary_onSmooth' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [8685/8729] Replayed RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf
+⚠ [8675/8711] Replayed RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf
 warning: RequestProject/Archimedean/ComplexFibreHolomorphicLineSheaf.lean:426:6: 'change
   ComplexFibreLineZeroHolomorphic C σ hSmooth L
     ((complexFibreOpenLineZeroTopEquiv C σ hSmooth L)
       ((complexFibreOpenLineZeroTopEquiv C σ hSmooth L).symm f.val))' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8716/8729] Replayed RequestProject.Archimedean.HeatTwoTermZetaDerivative
-warning: RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:6: This simp argument is unused:
-  div_neg
-
-Hint: Omit it from the simp argument list.
-  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,
-  ̵  ̵ ̵ ̵ ̵ ̵div_n̵e̵g̵,̵ ̵d̵i̵v̵_̵one, div_eq_mul_inv]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:15: This simp argument is unused:
-  div_one
-
-Hint: Omit it from the simp argument list.
-  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,
-  ̵  ̵ ̵ ̵ ̵ ̵div_neg, div_o̵n̵e,̵ ̵d̵i̵v̵_̵e̵q_mul_inv]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8718/8729] Replayed RequestProject.Archimedean.ConstructedSpectralMetricCandidate
-warning: RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean:89:4: 'change
-  ‖c * z‖ * constructedSpectralMetricScale C σ hSmooth L P A H =
-    ‖c‖ * (‖z‖ * constructedSpectralMetricScale C σ hSmooth L P A H)' tactic does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ℹ [8719/8729] Replayed RequestProject.Archimedean.DRRQuillenConventionAudit
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:12:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm : {ι : Type u_1} →
-  {eigenvalue : ι → ℝ} →
-    {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue} →
-      {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue} →
-        ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E → ℝ → ℝ
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:13:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaDualScaledNorm : {ι : Type u_1} →
-  {eigenvalue : ι → ℝ} →
-    {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue} →
-      {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue} →
-        ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E → ℝ → ℝ
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:14:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaScaled_isometry_iff_log_ratio : ∀ {ι : Type u_1} {eigenvalue : ι → ℝ}
-  {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue}
-  {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue}
-  (Z : ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E) {sourceNorm targetNorm : ℝ},
-  0 < sourceNorm →
-    0 < targetNorm →
-      ∀ {mapMultiplier : ℂ},
-        mapMultiplier ≠ 0 →
-          (‖mapMultiplier‖ * targetNorm = ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm Z sourceNorm ↔
-            Real.log (‖mapMultiplier‖ * targetNorm / sourceNorm) =
-              -ArithCoh.Archimedean.HeatZetaBridge.zetaLogNormCorrection Z)
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:15:0: ArithCoh.Archimedean.DeligneConstantMetric.rrMetric_quillen_analytic : ∀
-  (A : ArithCoh.Archimedean.DeligneConstantMetric.QuillenAnalyticData) (w a : ℝ),
-  (ArithCoh.Archimedean.DeligneConstantMetric.rrMetric { logNorm := A.hQ } w a).logNorm =
-    A.hL2 - A.logDet / 2 + w * a / 6
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:16:0: ArithCoh.Archimedean.DeligneConstantMetric.quillen_inverse_torsion_scaling_cancel_h0 : ∀ (h0 A ell : ℝ),
-  h0 * ell / 2 - (h0 - A) * ell / 2 = A * ell / 2
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:17:0: ArithCoh.Archimedean.DeligneConstantMetric.quillen_dual_orientation_scaling_retains_h0 : ∀ (h0 A ell : ℝ),
-  h0 * ell / 2 + (h0 - A) * ell / 2 = (h0 - A / 2) * ell
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:18:0: @ArithCoh.Archimedean.constructedSpectralMetricCandidate_eq_inverseTorsionNorm : ∀ {K : Type} [inst : Field K]
-  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
-  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
-  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
-  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
-  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (z : ℂ),
-  (ArithCoh.Archimedean.constructedSpectralMetricCandidate C σ hSmooth L P A H).quillenNorm z =
-    ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm
-      (ArithCoh.Archimedean.complexFibreIntegratedHeatZetaContinuation C σ hSmooth L P A H) ‖z‖
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:20:0: 'ArithCoh.Archimedean.HeatZetaBridge.zetaScaled_isometry_iff_log_ratio' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:21:0: 'ArithCoh.Archimedean.DeligneConstantMetric.rrMetric_quillen_analytic' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:22:0: 'ArithCoh.Archimedean.DeligneConstantMetric.quillen_inverse_torsion_scaling_cancel_h0' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:23:0: 'ArithCoh.Archimedean.DeligneConstantMetric.quillen_dual_orientation_scaling_retains_h0' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:24:0: 'ArithCoh.Archimedean.constructedSpectralMetricCandidate_eq_inverseTorsionNorm' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-⚠ [8723/8729] Replayed RequestProject.DRR.ArithmeticDRRIsometry_Lemma1
-info: RequestProject/DRR/ArithmeticDRRIsometry_Lemma1.lean:63:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: RequestProject/DRR/ArithmeticDRRIsometry_Lemma1.lean:47:65: unused variable `hn`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [8727/8729] Replayed RequestProject.DRR.ArithmeticDRRNormalizationAudit
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:11:0: @ArithCoh.DRR.Isometry.DeligneUniversalComparison : {g : ℕ} → ArithCoh.DRR.Isometry.MetrizedDRRInput g → Prop
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:12:0: @ArithCoh.DRR.Isometry.arithmeticDRR_isometry : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
-  ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu =
-    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu + I.faltingsCorrection
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:13:0: @ArithCoh.DRR.Isometry.deligneComparison_cocycle : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
-  ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsArakelov I.mu =
-    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:14:0: @ArithCoh.DRR.Isometry.deligneUniversalComparison_iff : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
-  ArithCoh.DRR.Isometry.DeligneUniversalComparison I ↔
-    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu = I.NC.a_g
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:15:0: @ArithCoh.DRR.Isometry.totalDefect_constants : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
-  ArithCoh.DRR.Isometry.DeligneUniversalComparison I →
-    ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu = I.NC.a_g + (I.NC.c_g + I.NC.shift_2pi)
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:16:0: @ArithCoh.DRR.Isometry.totalDefect_ag_factor : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
-  ArithCoh.DRR.Isometry.DeligneUniversalComparison I →
-    ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu = (1 - ↑g) * I.NC.a0 + (I.NC.c_g + I.NC.shift_2pi)
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:17:0: @ArithCoh.DRR.Isometry.noether_shape_of_isometry : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g)
-  (B : ArithCoh.DRR.Isometry.IsometryDegreeBridge) (hF W Dthick : ℝ),
-  B.deg I.lamL2 = 12 * hF →
-    B.deg I.rhsArakelov = W + Dthick - 4 * ↑g * Real.log (2 * Real.pi) →
-      12 * hF = W + Dthick + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu - 4 * ↑g * Real.log (2 * Real.pi)
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:19:0: 'ArithCoh.DRR.Isometry.arithmeticDRR_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:20:0: 'ArithCoh.DRR.Isometry.deligneComparison_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:21:0: 'ArithCoh.DRR.Isometry.deligneUniversalComparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:22:0: 'ArithCoh.DRR.Isometry.totalDefect_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:23:0: 'ArithCoh.DRR.Isometry.totalDefect_ag_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:24:0: 'ArithCoh.DRR.Isometry.noether_shape_of_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [8728/8729] Built RequestProject.Archimedean.ComplexFibreIntegratedFullOneTraceLedger (19s)
-ℹ [8729/8729] Built RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneAudit (219s)
+ℹ [8701/8729] Replayed RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneAudit
 info: RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean:22:0: @complexFibreIntegratedNonfixedDbarBasis_span_closure : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
   (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
@@ -1815,4 +1699,119 @@ info: RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean:53:
 info: RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean:54:0: 'ArithCoh.Archimedean.complexFibreIntegratedFullOneBoundedFamily_ext' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+⚠ [8718/8729] Replayed RequestProject.Archimedean.HeatTwoTermZetaDerivative
+warning: RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:6: This simp argument is unused:
+  div_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,
+  ̵  ̵ ̵ ̵ ̵ ̵div_n̵e̵g̵,̵ ̵d̵i̵v̵_̵one, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:15: This simp argument is unused:
+  div_one
+
+Hint: Omit it from the simp argument list.
+  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,
+  ̵  ̵ ̵ ̵ ̵ ̵div_neg, div_o̵n̵e,̵ ̵d̵i̵v̵_̵e̵q_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8720/8729] Replayed RequestProject.Archimedean.ConstructedSpectralMetricCandidate
+warning: RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean:89:4: 'change
+  ‖c * z‖ * constructedSpectralMetricScale C σ hSmooth L P A H =
+    ‖c‖ * (‖z‖ * constructedSpectralMetricScale C σ hSmooth L P A H)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [8721/8729] Replayed RequestProject.Archimedean.DRRQuillenConventionAudit
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:12:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm : {ι : Type u_1} →
+  {eigenvalue : ι → ℝ} →
+    {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue} →
+      {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue} →
+        ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E → ℝ → ℝ
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:13:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaDualScaledNorm : {ι : Type u_1} →
+  {eigenvalue : ι → ℝ} →
+    {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue} →
+      {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue} →
+        ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E → ℝ → ℝ
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:14:0: @ArithCoh.Archimedean.HeatZetaBridge.zetaScaled_isometry_iff_log_ratio : ∀ {ι : Type u_1} {eigenvalue : ι → ℝ}
+  {S : ArithCoh.Archimedean.HeatZetaBridge.SpectralControl eigenvalue}
+  {E : ArithCoh.Archimedean.HeatZetaBridge.TwoTermExpansion eigenvalue}
+  (Z : ArithCoh.Archimedean.HeatZetaBridge.ZetaContinuation S E) {sourceNorm targetNorm : ℝ},
+  0 < sourceNorm →
+    0 < targetNorm →
+      ∀ {mapMultiplier : ℂ},
+        mapMultiplier ≠ 0 →
+          (‖mapMultiplier‖ * targetNorm = ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm Z sourceNorm ↔
+            Real.log (‖mapMultiplier‖ * targetNorm / sourceNorm) =
+              -ArithCoh.Archimedean.HeatZetaBridge.zetaLogNormCorrection Z)
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:15:0: ArithCoh.Archimedean.DeligneConstantMetric.rrMetric_quillen_analytic : ∀
+  (A : ArithCoh.Archimedean.DeligneConstantMetric.QuillenAnalyticData) (w a : ℝ),
+  (ArithCoh.Archimedean.DeligneConstantMetric.rrMetric { logNorm := A.hQ } w a).logNorm =
+    A.hL2 - A.logDet / 2 + w * a / 6
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:16:0: ArithCoh.Archimedean.DeligneConstantMetric.quillen_inverse_torsion_scaling_cancel_h0 : ∀ (h0 A ell : ℝ),
+  h0 * ell / 2 - (h0 - A) * ell / 2 = A * ell / 2
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:17:0: ArithCoh.Archimedean.DeligneConstantMetric.quillen_dual_orientation_scaling_retains_h0 : ∀ (h0 A ell : ℝ),
+  h0 * ell / 2 + (h0 - A) * ell / 2 = (h0 - A / 2) * ell
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:18:0: @ArithCoh.Archimedean.constructedSpectralMetricCandidate_eq_inverseTorsionNorm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (z : ℂ),
+  (ArithCoh.Archimedean.constructedSpectralMetricCandidate C σ hSmooth L P A H).quillenNorm z =
+    ArithCoh.Archimedean.HeatZetaBridge.zetaScaledNorm
+      (ArithCoh.Archimedean.complexFibreIntegratedHeatZetaContinuation C σ hSmooth L P A H) ‖z‖
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:20:0: 'ArithCoh.Archimedean.HeatZetaBridge.zetaScaled_isometry_iff_log_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:21:0: 'ArithCoh.Archimedean.DeligneConstantMetric.rrMetric_quillen_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:22:0: 'ArithCoh.Archimedean.DeligneConstantMetric.quillen_inverse_torsion_scaling_cancel_h0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:23:0: 'ArithCoh.Archimedean.DeligneConstantMetric.quillen_dual_orientation_scaling_retains_h0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Archimedean/DRRQuillenConventionAudit.lean:24:0: 'ArithCoh.Archimedean.constructedSpectralMetricCandidate_eq_inverseTorsionNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8725/8729] Replayed RequestProject.DRR.ArithmeticDRRIsometry_Lemma1
+info: RequestProject/DRR/ArithmeticDRRIsometry_Lemma1.lean:63:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: RequestProject/DRR/ArithmeticDRRIsometry_Lemma1.lean:47:65: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8729/8729] Replayed RequestProject.DRR.ArithmeticDRRNormalizationAudit
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:11:0: @ArithCoh.DRR.Isometry.DeligneUniversalComparison : {g : ℕ} → ArithCoh.DRR.Isometry.MetrizedDRRInput g → Prop
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:12:0: @ArithCoh.DRR.Isometry.arithmeticDRR_isometry : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
+  ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu =
+    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu + I.faltingsCorrection
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:13:0: @ArithCoh.DRR.Isometry.deligneComparison_cocycle : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
+  ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsArakelov I.mu =
+    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:14:0: @ArithCoh.DRR.Isometry.deligneUniversalComparison_iff : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
+  ArithCoh.DRR.Isometry.DeligneUniversalComparison I ↔
+    I.anomaly + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu = I.NC.a_g
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:15:0: @ArithCoh.DRR.Isometry.totalDefect_constants : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
+  ArithCoh.DRR.Isometry.DeligneUniversalComparison I →
+    ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu = I.NC.a_g + (I.NC.c_g + I.NC.shift_2pi)
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:16:0: @ArithCoh.DRR.Isometry.totalDefect_ag_factor : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g),
+  ArithCoh.DRR.Isometry.DeligneUniversalComparison I →
+    ArithCoh.Archimedean.m5NormDefect I.lamQuillen I.rhsFaltings I.mu = (1 - ↑g) * I.NC.a0 + (I.NC.c_g + I.NC.shift_2pi)
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:17:0: @ArithCoh.DRR.Isometry.noether_shape_of_isometry : ∀ {g : ℕ} (I : ArithCoh.DRR.Isometry.MetrizedDRRInput g)
+  (B : ArithCoh.DRR.Isometry.IsometryDegreeBridge) (hF W Dthick : ℝ),
+  B.deg I.lamL2 = 12 * hF →
+    B.deg I.rhsArakelov = W + Dthick - 4 * ↑g * Real.log (2 * Real.pi) →
+      12 * hF = W + Dthick + ArithCoh.Archimedean.m5DeltaF I.lamL2 I.rhsArakelov I.mu - 4 * ↑g * Real.log (2 * Real.pi)
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:19:0: 'ArithCoh.DRR.Isometry.arithmeticDRR_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:20:0: 'ArithCoh.DRR.Isometry.deligneComparison_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:21:0: 'ArithCoh.DRR.Isometry.deligneUniversalComparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:22:0: 'ArithCoh.DRR.Isometry.totalDefect_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:23:0: 'ArithCoh.DRR.Isometry.totalDefect_ag_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean:24:0: 'ArithCoh.DRR.Isometry.noether_shape_of_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (8729 jobs).
