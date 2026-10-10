@@ -127,3 +127,18 @@ no post-merge full repository build or geometric surface theorem
 is claimed. The actual Riemann-surface exterior Dirichlet-to-Neumann
 map still needs construction and an independent proof of a bounded
 Q representation with the requisite Sobolev/Fourier trace behavior.
+
+## Final accepted merge
+
+**PR [#27](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/27) merged** as
+[`f05861acd8e99aa45fe4a22316362fb873882b23`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/f05861acd8e99aa45fe4a22316362fb873882b23).
+The merge commit's parent is the checked Faltings-inclusive
+`main@dfdb0933f4924c3e1a502d1e18a337a6d8d9ec08`.
+The accepted executable source remains the successful focused
+checkpoint `7bdd2c565c43e1c3197a3dba16d6b9898c52b79a`,
+with only the documentation verification receipt added afterward.
+The exact accepted evidence is **3,123 Lake jobs** and **38 standard-only
+recursive `#print axioms` endpoints** in
+[Actions 38082015737](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38082015737).
+The concurrent DRR and Faltings modules were preserved, and
+no fresh full-repository post-merge build is claimed.
