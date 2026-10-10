@@ -58,9 +58,7 @@ theorem neg_left (a b : D) : I.pair (-a) b = -I.pair a b := by
 
 theorem sub_right (a b c : D) :
     I.pair a (b - c) = I.pair a b - I.pair a c := by
-  change I.pair a (b + -c) = _
-  rw [I.add_right, I.neg_right]
-  ring
+  simp only [sub_eq_add_neg, I.add_right, I.neg_right]
 
 theorem sub_left (a b c : D) :
     I.pair (a - b) c = I.pair a c - I.pair b c := by
@@ -68,7 +66,8 @@ theorem sub_left (a b c : D) :
 
 theorem neg_neg (a b : D) :
     I.pair (-a) (-b) = I.pair a b := by
-  rw [I.neg_left, I.neg_right, neg_neg]
+  rw [I.neg_left, I.neg_right]
+  ring
 
 end AdditiveIntersection
 
