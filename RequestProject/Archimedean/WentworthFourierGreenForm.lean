@@ -166,9 +166,9 @@ theorem sqrtCLM_self_adjoint (t : ℝ) (ht : 0 ≤ t) :
     (sqrtCLM t ht) (sqrtCLM t ht)).2
   intro f g
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
-  simp only [Real.inner_apply, sqrtCLM_apply]
   apply tsum_congr
   intro n
+  simp only [sqrtCLM_apply, RCLike.inner_apply, RCLike.conj_to_real]
   ring
 
 /-- The actual operator-theoretic square, not just a pointwise scalar,
