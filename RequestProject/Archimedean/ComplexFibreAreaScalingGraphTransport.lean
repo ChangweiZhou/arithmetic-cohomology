@@ -174,8 +174,11 @@ theorem complexFibreIntegratedDbarOperator_graph_areaScale_iff
     WithLp.toLp 2 (U x, alpha • y) ∈ B1
   have hh := complexFibreAreaScaleGraphEquiv_mem_iff
     C σ hSmooth L P A H c hc (WithLp.toLp 2 (x, y))
-  rw [← hh]
-  exact (complexFibreAreaScaleGraphEquiv_apply C σ hSmooth L P A H c hc x y).symm ▸
-    Iff.rfl
+  have hpoint :
+      complexFibreAreaScaleGraphEquiv C σ hSmooth L P A H c hc
+        (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (U x, alpha • y) := by
+    apply (WithLp.prodContinuousLinearEquiv 2 ℂ E1 F).injective
+    exact complexFibreAreaScaleGraphEquiv_apply C σ hSmooth L P A H c hc x y
+  simpa only [hpoint] using hh
 
 end ArithCoh.Archimedean
