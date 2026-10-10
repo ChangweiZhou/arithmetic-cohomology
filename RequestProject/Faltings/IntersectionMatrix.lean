@@ -85,7 +85,6 @@ theorem componentIntersection_eq_neg_difference
       _ = _ := by
         simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
           ← Finset.mul_sum]
-        ring
   rw [row_square_zero M u hRow, col_square_zero M u hSym hRow] at hExpand
   unfold componentIntersection
   linarith
