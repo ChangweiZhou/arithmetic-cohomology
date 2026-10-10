@@ -57,7 +57,13 @@ theorem quadratic_fraction_denominator_coordinates
   have hdn : algebraMap A Q d = v * star v :=
     QuadraticAlgebra.algebraMap_norm_eq_mul_star v
   have hv0 : v ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hv
-  have hvF : f v ≠ 0 := (IsFractionRing.injective Q (FractionRing Q)).ne hv0
+  have hvF : f v ≠ 0 := by
+    simpa only [map_zero] using
+      (IsFractionRing.injective Q (FractionRing Q)).ne hv0
+  have hcancel : f v * (f u / f v) = f u := by
+    calc
+      f v * (f u / f v) = (f v * f u) / f v := mul_div_assoc _ _ _
+      _ = f u := mul_div_cancel_left₀ _ hvF
   refine ⟨t.re, t.im, d, hd, ?_⟩
   change f (algebraMap A Q d) * z = f (⟨t.re, t.im⟩ : Q)
   rw [hdn, ht]
@@ -66,7 +72,9 @@ theorem quadratic_fraction_denominator_coordinates
       rw [← hz]
     _ = f (u * star v) := by
       rw [map_mul, map_mul]
-      field_simp [hvF]
-      ring
+      calc
+        (f v * f (star v)) * (f u / f v) =
+            (f v * (f u / f v)) * f (star v) := by ring
+        _ = f u * f (star v) := by rw [hcancel]
 
 end ArithCoh.Parshin.PicardNodeWeierstrass
