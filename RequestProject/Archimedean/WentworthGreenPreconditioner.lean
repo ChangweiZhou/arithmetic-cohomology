@@ -239,7 +239,6 @@ theorem frequency_mul_normalizedWeight_le_half
       (n : ℝ) * ((1 - Real.exp (-(2 * (n : ℝ) * t))) / (2 * (n : ℝ))) =
       (1 - Real.exp (-(2 * (n : ℝ) * t))) / 2 := by
     field_simp [hnR]
-    ring
   rw [heq]
   linarith
 
