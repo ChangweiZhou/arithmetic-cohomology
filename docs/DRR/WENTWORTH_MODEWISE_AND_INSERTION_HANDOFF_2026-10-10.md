@@ -27,11 +27,12 @@ File RequestProject/Archimedean/WentworthFourierJump.lean:
 
 File RequestProject/Archimedean/WentworthInsertionTelescope.lean:
 
-- insertion_telescope: F₀ = c^g (∏_{k<g} sample_k) F_g from the step recurrence.
-- twoPi_insertion_telescope and twoPi_insertion_pos: 2π normalization and positivity.
+- insertion_telescope: **F_g = c^g (∏_{k<g} sample_k) F₀**, following the source's forward recurrence F_(k+1) = c·sample_k·F_k (Addendum pp. 4–5).
+- twoPi_insertion_telescope and twoPi_insertion_pos: 2π normalization and positivity of the **final** determinant/Gram ratio from positive initial data.
+- Source audit correction: the previous reverse-oriented telescope was algebraically valid but incorrectly described the paper's recurrence. The forward replacement was checked against the rendered original p. 4 and p. 5. Do not silently reuse the reversed orientation.
 
 File RequestProject/Archimedean/WentworthFocusedAudit.lean:
-- eleven explicit Lean #print axioms endpoints. The GitHub workflow .github/workflows/wentworth-focused.yml is meant to compile and audit this closure using the repository's Lean 4.28.0/Mathlib lockfile. Until CI passes, statements are source drafts, not checked proofs; symbolic algebra verification is not kernel verification.
+- eleven explicit Lean #print axioms endpoints. The GitHub workflow .github/workflows/wentworth-focused.yml is meant to compile and audit this closure using the repository's Lean 4.28.0/Mathlib lockfile. The first focused CI confirmed the initial insertion source compiled but exposed three Fourier elaboration obligations. The first follow-up repairs the Fourier proof; the source-direction audit then replaced the original reverse-oriented insertion theorem. **The revised insertion theorem also requires a fresh build.** Symbolic algebra verification is not kernel verification.
 
 ## Actual missing geometric and analytic producers
 
