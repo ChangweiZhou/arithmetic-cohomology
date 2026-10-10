@@ -1,4 +1,5 @@
 import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCoordinates
+import RequestProject.Parshin.PicardNodeWeierstrass.QuadraticIntegralTraceNorm
 
 /-! Recursive kernel and axiom audit for the unconditional two-coordinate
 fraction representation of quadratic algebras. -/
@@ -9,13 +10,15 @@ run_cmd do
   let env ← getEnv
   if env.header.isModule then
     throwError "QUADRATIC_FRACTION_COORDINATES_REQUIRES_PRIVATE_IMPORT_MODE"
-  let moduleName : Name :=
-    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCoordinates
+  let modules : Array Name := #[
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionCoordinates,
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticIntegralTraceNorm
+  ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut selected : Array Name := #[]
   for (name, _) in env.constants do
     if let some idx := env.getModuleIdxFor? name then
-      if env.allImportedModuleNames[idx.toNat]! == moduleName then
+      if modules.contains env.allImportedModuleNames[idx.toNat]! then
         unless (env.checked.get.find? name).isSome do
           throwError m!"QUADRATIC_FRACTION_COORDINATES_UNCHECKED {name}"
         selected := selected.push name
