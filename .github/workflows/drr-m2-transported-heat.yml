@@ -1,0 +1,31 @@
+name: DRR transported original diagonal heat conjugacy
+on:
+  push:
+    branches:
+      - codex/drr-m2-transported-resolvent-basis-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingTransportedHeat.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingTransportedHeatAudit.lean'
+      - '.github/workflows/drr-m2-transported-heat.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify actual transported spectral heat conjugacy and axiom closure
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingTransportedHeatAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
