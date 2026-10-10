@@ -1,7 +1,16 @@
-import RequestProject.Archimedean.WentworthHarmonicQScalar
+import RequestProject.Archimedean.WentworthHarmonicQDiagonal
 
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_zero
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_time_zero
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_nonneg
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_le_half
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.exp_mul_normalizedWeight
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalRaw_sq_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalCLM_norm_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_lt_one
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_apply
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_zero
