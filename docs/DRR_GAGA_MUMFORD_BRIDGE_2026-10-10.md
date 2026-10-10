@@ -221,3 +221,43 @@ has actually allocated a runner and reached the Lean build step.
 
 **At the time of this note, no successful build or axiom receipt has
 yet been confirmed for iteration 2.** A running build is not a proof.
+
+
+### 6.4 Actual cohomological determinant-line transport
+
+The newly added `RequestProject/Archimedean/GagaDeterminantTransport.lean`
+imports the EXISTING `RequestProject/FiniteHermitian/DeterminantMap`
+instead of manufacturing a trivialization of each determinant line as
+`ℂ`.
+
+A single `GagaSerreDeterminantInput` packages the visible H⁰ rank
+comparisons, locally rank-one coefficients, finite frame/metric
+witnesses and `SerreGagaPairingData` (which **still requires**
+two geometric perfectness results and the naturality square).
+
+From those premises:
+- `h0Equiv` and `h1Equiv` recover the actual evaluation-derived
+  cohomology comparisons.
+- `h0DolbeaultEquiv` and `h1DolbeaultEquiv` compose them with the
+  ALREADY CONSTRUCTED complex-linear Dolbeault/sheaf isomorphisms.
+- `gagaHolomorphicDeterminantEquiv` uses actual exterior powers and
+  the inverse-dual degree-one factor
+  `DetLine n m V W = (⋀^n V) ⊗ (⋀^m W)∨`.
+- `gagaDolbeaultDeterminantEquiv` lands in the original Dolbeault
+  H⁰/H¹ determinant line used by the archimedean stream.
+- `gagaDolbeaultDeterminant_factorization` asserts the EXACT
+  determinant-map commutative square by reusing the prior
+  `FiniteHermitian.detLineMap_trans` theorem.
+
+No metric or integral lattice is constructed in this file. The
+strictly stronger, geometrically meaningful remaining targets are:
+(1) instantiate the Serre pairings and their naturality;
+(2) derive algebraic/analytic H⁰ dimension equality without using
+DRR as input; (3) identify the integral determinant and its
+Quillen metric with the actual algebraic-to-Dolbeault determinant
+map. In particular, the older
+`GagaComparison.AnalyticDetLine = ℂ` abstraction is **not** treated
+as proof of this cohomological line identification.
+
+**A successful Lean build for this additional file has not been
+recorded at the time of writing.**
