@@ -111,6 +111,19 @@ a geometric Green identity. The zero-mean invariance, both real
 ± Fourier branches/Parseval, analytic pseudodifferential trace estimates,
 BFK determinant gluing and full DRR remain outside this result.
 
-**Verification:** Source candidate until the branch's final focused
-Lean build and axiom audit complete. Do not merge uncompiled code
-and do not infer an accepted proof from earlier successful branches.
+**Verification: PASSED.** [GitHub Actions focused CI #38082015737](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38082015737)
+compiled the final executable Lean source at `7bdd2c565c43e1c3197a3dba16d6b9898c52b79a`.
+The pinned Lean 4.28.0/locked Mathlib build passed **3,123 Lake jobs**.
+All **38 listed recursive `#print axioms` endpoints** were reported,
+with the union of axioms exactly `propext`, `Classical.choice`,
+and `Quot.sound`. No `sorryAx`, custom axioms, `admit`, `sorry`,
+or unsafe proof declarations occur in the five new theorem modules.
+The new modules comprise `Scalar`, `Diagonal`, `Producer`, `Graph`,
+and `ShortTime`; one harmless unused-variable linter warning was
+reported in the scalar theorem and did not affect kernel checking.
+
+The scope is a **focused** complete import-closure build and kernel audit;
+no post-merge full repository build or geometric surface theorem
+is claimed. The actual Riemann-surface exterior Dirichlet-to-Neumann
+map still needs construction and an independent proof of a bounded
+Q representation with the requisite Sobolev/Fourier trace behavior.
