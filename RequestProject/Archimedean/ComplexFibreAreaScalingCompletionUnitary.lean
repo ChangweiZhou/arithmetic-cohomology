@@ -79,7 +79,7 @@ arbitrary equivalence is substituted for the actual completion. -/
 theorem complexFibreLineL2AreaScaleUnitary_onSmooth (f : E0) :
     complexFibreLineL2AreaScaleUnitary C σ hSmooth L P A H c hc
       (j0 f) = j1 (U0 f) := by
-  simp only [complexFibreLineL2AreaScaleUnitary,
-    LinearEquiv.extendOfIsometry_eq]
+  exact LinearEquiv.extendOfIsometry_eq (U0).toLinearEquiv
+    (j0).toLinearMap (j1).toLinearMap _ _ _ f
 
 end ArithCoh.Archimedean
