@@ -29,6 +29,7 @@ set_option autoImplicit false
 
 open AlgebraicGeometry NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
+open ArithCoh.DRR.Divisor
 open ArithCoh.Mumford.IntegralLinesOmegaSq
 open ArithCoh.Mumford.MumfordTwoTorsion
 open ArithCoh.DRR.HorizontalIteration
