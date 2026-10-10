@@ -1,0 +1,82 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/compact_plucker/NEXT_GATE.md": "5e75bb8415dc62aa6e9954d05f2fa38a12d52a39a6e8842ac351f370924d9606",
+    "docs/Parshin/sources/compact_plucker/PARSHIN_COMPACT_PLUCKER_ITERATION.md": "93fb8ff9f0330464eb11bc12968f0c8952118109466f9cf15744e9b77e352403",
+    "docs/Parshin/sources/compact_plucker/PARSHIN_COMPACT_PLUCKER_ITERATION.pdf": "77b8f9193c0f01b5f360893573fea6a9e828b1ca8afc1a8771a08efa37d97e35",
+    "docs/Parshin/sources/compact_plucker/PARSHIN_COMPACT_PLUCKER_ITERATION.tex": "c20e1f15c9d6994bff262156a164d40fac3fd86a32c54b667eee9c742952c0aa",
+    "docs/Parshin/sources/compact_plucker/README.md": "a9cf016ceacbadcd015e8a732108b4c8796edf38d35045c364414a56bce0bafb",
+    "docs/Parshin/sources/compact_plucker/SHA256SUMS.txt": "fe9e24cad15f2dbf3ab55f6c200387f7994fe4d11837cc7cc84cc07385e0e4de",
+    "docs/Parshin/sources/compact_plucker/verification.json": "a3ff9ff84057b288284ace394b3684ab90a0ac97aa2d6b85ece109bd77b1e83f",
+    "docs/Parshin/sources/compact_plucker/verify_compact_plucker.py": "aa86f6eb0c66e159aa9c91afdcf6273585d9e47e18c9d240c6d6d202f1822578"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.CompactPlucker.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-10T02:02:55.093041+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exact_verifier": {
+    "scope": "Exact algebra and numerical diagnostics only; no stable metric or global inequality",
+    "status": "PASS",
+    "stdout": "PASS: polynomial identities, discriminants, canonical/quadratic minors, normalized Plucker numerics, radical decompositions\na\tlog Pl1 FS\tlog Pl2 FS\tlog quotient FS\tlog quotient affine\tmin sv2\n   25\t1.636373\t-1.052073\t-7.597565\t-10.653540\t0.253047\n  125\t1.637184\t-1.047437\t-7.596175\t-12.275901\t0.253546\n  625\t1.637343\t-1.046547\t-7.595919\t-13.887987\t0.253648\n 3125\t1.637374\t-1.046371\t-7.595869\t-15.497957\t0.253668\n15625\t1.637381\t-1.046336\t-7.595859\t-17.107501\t0.253672\nradical ratios:\n{'N': 3, 'log_rad': 55.71929617975565, 'ratio': 11.540115081852036, 'squarefull_excess': 0.0, 'small_prime_cost': 20.79441541679836}\n{'N': 6, 'log_rad': 110.19884974086361, 'ratio': 11.411732515380665, 'squarefull_excess': 0.0, 'small_prime_cost': 29.06006558237869}\n{'N': 9, 'log_rad': 177.07351130173615, 'ratio': 12.224662061878325, 'squarefull_excess': 0.0, 'small_prime_cost': 24.95329850015803}\n{'N': 12, 'log_rad': 237.12111569264425, 'ratio': 12.277636075132605, 'squarefull_excess': 0.0, 'small_prime_cost': 27.673771221258797}\n{'N': 15, 'log_rad': 306.76855007025125, 'ratio': 12.707067798856437, 'squarefull_excess': 0.0, 'small_prime_cost': 20.79441541679836}\n{'N': 18, 'log_rad': 353.5285764676908, 'ratio': 12.203314162472523, 'squarefull_excess': 0.0, 'small_prime_cost': 36.80246760419447}\n{'N': 20, 'log_rad': 406.6998831512485, 'ratio': 12.634842264159138, 'squarefull_excess': 0.0, 'small_prime_cost': 25.476546643922575}"
+  },
+  "exit_code": 0,
+  "head_at_end": "a009fce554a8396e96c0844a7ba53aaa52c3fa13",
+  "head_at_start": "a009fce554a8396e96c0844a7ba53aaa52c3fa13",
+  "jobs": 3149,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[Quot.sound, propext, Classical.choice]",
+    "declarations": 60,
+    "module_counts": {
+      "RequestProject.Parshin.CompactPlucker.LimitingCubics": 13,
+      "RequestProject.Parshin.CompactPlucker.NonCollapse": 15,
+      "RequestProject.Parshin.CompactPlucker.RadicalExcess": 23,
+      "RequestProject.Parshin.CompactPlucker.SelectedMinors": 9
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/DRR/CauchyBinet.lean": "0f20a3b90116bd057f8f113f29745019a3464d46aaa847cee4875c7ba27c4ba5",
+    "RequestProject/Parshin/CompactPlucker.lean": "68420542fb9966df16b619d3dd17b0b927bd7ab9aa7bd7bfe8e93fc2d74b1201",
+    "RequestProject/Parshin/CompactPlucker/Audit.lean": "7140126ab5f5bd1c82da7b528561fcf0cf2ceb41142cf129b61a852014f38449",
+    "RequestProject/Parshin/CompactPlucker/LimitingCubics.lean": "c8b5fbbedc6d19909dfac0db5ffda2a1b5ee215fe2ed0af4e7e3e5d310ab6d9a",
+    "RequestProject/Parshin/CompactPlucker/NonCollapse.lean": "e9cecfeb9b359830d641968d368e003e7c4fa78de39f9e4645bf795b1c747ed6",
+    "RequestProject/Parshin/CompactPlucker/RadicalExcess.lean": "c16e2b659cc33269a8bd32562ce12dbfa048afbba55e4e52d43d37fbf7cc05ae",
+    "RequestProject/Parshin/CompactPlucker/SelectedMinors.lean": "3a5bfdbe67287f90fa732c294c8f4f47e674f788b875fe520e98ed580e1afc60",
+    "RequestProject/Parshin/Envelope/Archimedean.lean": "688a0ccdee73fd3c568270bba3b7034b351deb4e4a742b482e0491af129c146b",
+    "RequestProject/Parshin/Envelope/CauchyBinet.lean": "6083448fabe657200b4961f03abc26a0be61790eab9669201d960d141b2cbe6b",
+    "RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean": "78fdcfc61aaf4d13c481f9d7f99256b085d535a0ff98b962550b2b4d3404bb08",
+    "RequestProject/Parshin/IterationForty/IntegralDiscriminant.lean": "f6920dd0bb53e6319fbfdd40a50bf12b83211f7c4a3e86f5a61c93ac284c7b3c",
+    "RequestProject/Parshin/IterationForty/QuarticAlgebra.lean": "1f0cb8f7de98c0d542a2c95ee9de7d932e09dc42ff8659fe5a34c0fe27beecba",
+    "RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean": "c0829ca5025ed46701180822bed12c1d06fa6988b8420df62a7b1190c23cdb72",
+    "RequestProject/Parshin/UnitCentre/Algebra.lean": "1e577b6fe4de57ec686296a6fa31c52aa2b7c7f404d4c93654833b9c222b711e",
+    "RequestProject/Parshin/UnitCentre/Infinity.lean": "ef80481534c0d7a20214b9948f7198283737fa094c0c1d5b9167a172289694c3"
+  },
+  "log": "docs/Parshin/COMPACT_PLUCKER_2026-10-09.focused-check.txt",
+  "log_sha256": "aa4067dc59e10b57d21da27a25a5b1cb48c4bd3cecb51f41f8d54a8491c6a1aa",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Exact selected minors and cubic discriminants; full subset Plucker noncollapse from explicit minor/matrix convergence; actual weighted Nat.factorization radical/excess decomposition. Root continuation, stable Hodge metrics and arithmetic excess upper estimates remain open.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 15,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-10T01:59:43.948283+00:00"
+}
