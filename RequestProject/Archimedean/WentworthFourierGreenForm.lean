@@ -250,8 +250,7 @@ noncomputable def sqrtGreenHilbertEquiv (t : ℝ) (ht : 0 ≤ t)
     H ≃L[ℝ] H :=
   (hilbertForm_isCoercive
     (symmetricConjugate (sqrtCLM t ht) Q)
-    (sqrtGreen_half_coercive t ht Q hGreen)).
-      continuousLinearEquivOfBilin
+    (sqrtGreen_half_coercive t ht Q hGreen)).continuousLinearEquivOfBilin
 
 theorem sqrtGreenHilbertEquiv_apply (t : ℝ) (ht : 0 ≤ t)
     (Q : H →L[ℝ] H) (hGreen : GreenPositive Q) (f : H) :
