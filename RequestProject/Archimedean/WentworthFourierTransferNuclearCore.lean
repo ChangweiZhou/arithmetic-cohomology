@@ -36,6 +36,7 @@ the full two-sign complex boundary circle.
 namespace ArithCoh.Archimedean.WentworthFourierTransferOperator
 
 open ArithCoh.Archimedean.WentworthHilbert
+open ArithCoh.Archimedean.WentworthFourier
 
 /-- Actual Fourier rank-one projector on the complete real lp²,
 using Mathlib's pre-existing one-coordinate `lp.single` constructor. -/
@@ -44,11 +45,11 @@ def oneModeLinear (n : ℕ) : H →ₗ[ℝ] H where
   map_add' := by
     intro f g
     simpa only [lp.coeFn_add, Pi.add_apply] using
-      (lp.single_add (2 : ENNReal) n (f n) (g n))
+      (lp.single_add (E := fun _ : ℕ => ℝ) (2 : ENNReal) n (f n) (g n))
   map_smul' := by
     intro c f
     simpa only [lp.coeFn_smul, Pi.smul_apply] using
-      (lp.single_smul (2 : ENNReal) n c (f n))
+      (lp.single_smul (E := fun _ : ℕ => ℝ) (2 : ENNReal) n c (f n))
 
 /-- The coordinate projection's norm estimate comes directly from
 Mathlib's one-mode norm and `lp.norm_apply_le_norm`, not a new norm
@@ -58,7 +59,7 @@ theorem oneModeLinear_norm_le (n : ℕ) (f : H) :
   change ‖lp.single (2 : ENNReal) n (f n)‖ ≤ ‖f‖
   calc
     ‖lp.single (2 : ENNReal) n (f n)‖ = ‖f n‖ :=
-      lp.norm_single (by norm_num : (0 : ENNReal) < 2) n (f n)
+      lp.norm_single (E := fun _ : ℕ => ℝ) (by norm_num : (0 : ENNReal) < 2) n (f n)
     _ ≤ ‖f‖ :=
       lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) f n
 
