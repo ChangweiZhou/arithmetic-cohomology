@@ -38,11 +38,11 @@ variable {ι : Type*} [Fintype ι]
 /-- Finite-mode squared boundary trace, using standard Fourier coefficient
 normalization. -/
 def boundaryEnergy (u : ι → ℝ → ℝ) (t : ℝ) : ℝ :=
-  ∑ i : ι, (u i t) ^ 2
+  Finset.univ.sum (fun i : ι => (u i t) ^ 2)
 
 /-- Radial boundary flux (the continuum form is a Green boundary integral). -/
 def boundaryFlux (u v : ι → ℝ → ℝ) (t : ℝ) : ℝ :=
-  ∑ i : ι, u i t * v i t
+  Finset.univ.sum (fun i : ι => u i t * v i t)
 
 /-- Differentiation of the finite Fourier Green flux; no analytic PDE
 identity has been assumed, only the literal two first-order ODEs. -/
@@ -51,15 +51,15 @@ theorem boundaryFlux_hasDerivAt (u v : ι → ℝ → ℝ) (omega : ι → ℝ)
     (hv : ∀ i t, HasDerivAt (v i) ((omega i)^2 * u i t) t)
     (t : ℝ) :
     HasDerivAt (boundaryFlux u v)
-      (∑ i : ι, (v i t)^2 + (omega i)^2 * (u i t)^2) t := by
+      (Finset.univ.sum (fun i : ι => (v i t)^2 + (omega i)^2 * (u i t)^2)) t := by
   have h : HasDerivAt
-      (fun s => ∑ i ∈ (Finset.univ : Finset ι), u i s * v i s)
-      (∑ i ∈ (Finset.univ : Finset ι),
-          (v i t)^2 + (omega i)^2 * (u i t)^2) t := by
+      (fun s => Finset.univ.sum (fun i : ι => u i s * v i s))
+      (Finset.univ.sum (fun i : ι =>
+          (v i t)^2 + (omega i)^2 * (u i t)^2)) t := by
     apply HasDerivAt.fun_sum
     intro j hj
     convert (hu j t).mul (hv j t) using 1 <;> ring
-  simpa only [boundaryFlux, Finset.sum] using h
+  simpa only [boundaryFlux] using h
 
 /-- Because flux derivative is a sum of squares, the flux increases inward. -/
 theorem boundaryFlux_monotone (u v : ι → ℝ → ℝ) (omega : ι → ℝ)
@@ -78,13 +78,13 @@ theorem boundaryEnergy_hasDerivAt (u v : ι → ℝ → ℝ)
     (hu : ∀ i t, HasDerivAt (u i) (v i t) t) (t : ℝ) :
     HasDerivAt (boundaryEnergy u) (2 * boundaryFlux u v t) t := by
   have h : HasDerivAt
-      (fun s => ∑ i ∈ (Finset.univ : Finset ι), (u i s)^2)
-      (∑ i ∈ (Finset.univ : Finset ι), 2 * u i t * v i t) t := by
+      (fun s => Finset.univ.sum (fun i : ι => (u i s)^2))
+      (Finset.univ.sum (fun i : ι => 2 * u i t * v i t)) t := by
     apply HasDerivAt.fun_sum
     intro i hi
     convert (hu i t).pow 2 using 1 <;> ring
-  have heq : (∑ i : ι, 2 * u i t * v i t) =
-      2 * ∑ i : ι, u i t * v i t := by
+  have heq : Finset.univ.sum (fun i : ι => 2 * u i t * v i t) =
+      2 * Finset.univ.sum (fun i : ι => u i t * v i t) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
