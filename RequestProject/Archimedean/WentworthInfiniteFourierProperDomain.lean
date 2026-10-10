@@ -63,7 +63,8 @@ theorem outward_one_not_inward_domain (t : ℝ) :
     simpa only [InwardDomain, inward_outward] using h
   have hsum : Summable (fun _ : ℕ => (1 : ℝ)) := by
     simpa only [SquareSummable, one_pow] using hconst
-  have hbad : (1 : ℝ) = 0 := summable_const_iff.mp hsum
+  have hbad : (1 : ℝ) = 0 := by
+    simpa only [summable_const_iff] using hsum
   norm_num at hbad
 
 /-- A fully explicit proof that the domain of the infinite diagonal
