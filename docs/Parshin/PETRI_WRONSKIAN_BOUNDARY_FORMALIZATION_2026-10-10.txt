@@ -1,0 +1,50 @@
+PETRI WRONSKIAN BOUNDARY — exact Lean scope
+
+Source: user-requested GitHub note, archived unchanged under
+sources/petri_wronskian_boundary_20261010 with upstream commit and SHA256.
+This package formalizes the local algebraic mechanism, not the complete
+global geometric theorem asserted in the note.
+
+PrincipalParts constructs the actual R-linear map from R[[u]] to R^2,
+recording coefficients 0 and 1 of the numerator of a quadratic form with
+at most a double pole. It proves surjectivity and identifies its kernel
+exactly with numerators divisible by u^2. The quotient equivalence is
+constructed via the first isomorphism theorem. Multiplication by an
+actual formal series A acts by the triangular matrix [[a0,0],[a1,a0]].
+The two mixed products therefore have determinant a0^2 Wr(B1,B2).
+For a0 a unit, their actual principal-part columns generate precisely
+when the Wronskian is a unit; over a field precisely when it is nonzero.
+
+BoundaryPacket proves the actual opposite-branch product identity in
+SeriesNode(s)=R[[u,v]]/(uv-s). It constructs the six-direction matrix
+with four ordinary columns and two s-scaled mixed columns, arbitrary
+top corrections, and actual formal-series principal parts. Its
+computed determinant is s^2 det(O) a0^2 Wr. It proves divisibility by
+s^2, the residual unit criterion, and the scalar-reduction zero
+criterion. The family of formal packets with residual exactly p for
+arbitrary s illustrates independent residual and smoothing parameters;
+it is NOT an existence proof for a global arithmetic family.
+
+LocalWronskian defines the actual formal derivative Wronskian. In the
+ordinary chart (b,u*b), it equals b^2. In the branch chart
+(b,(a+u^2)*b), it equals 2u*b^2. Over a coefficient domain with 2 nonzero
+and b0 nonzero, the latter is divisible by u and not by u^2. This proves
+reduced branch vanishing, without inferring transverse smoothing order.
+
+Still unproved here:
+- actual global stable genus-three family and split-boundary Hodge lifts;
+- relative normalization/cohomology sequence and global identification of
+  the bicanonical principal-part quotient with the constructed local one;
+- extension of the divided local products to global bicanonical sections;
+- transport of this packet to the actual Petri multiplication map;
+- DVR cokernel-length comparison and realization of the Weierstrass
+  divisor on a global genus-two curve (including degree six);
+- versal Cartier effectivity, GRR/Deligne geometric class realization,
+  and all arithmetic metric or height estimates.
+
+No new Input structure assumes these desired conclusions. No special
+modular-form or genus-three Petri-index formula is imported. Existing
+conditional Petri modules are not relabeled as unconditional geometry.
+Validation: focused build, recursive kernel/axiom audit, static source
+scan and source/config/compiler hashes before/after. Default producer
+budgets. No full-repository build claimed.
