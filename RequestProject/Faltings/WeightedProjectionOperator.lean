@@ -99,7 +99,7 @@ theorem weightedCycleOperator_residual_orthogonal
       apply Finset.sum_congr rfl
       intro a _
       rw [weightedCycleOperator_residual]
-      rw [Finset.mul_sum]
+      rw [Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro e _
       ring
