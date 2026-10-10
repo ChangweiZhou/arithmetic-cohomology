@@ -261,3 +261,37 @@ as proof of this cohomological line identification.
 
 **A successful Lean build for this additional file has not been
 recorded at the time of writing.**
+
+
+### 6.5 Refinement: require an actual two-term quasi-isomorphism
+
+`RequestProject/DRR/MumfordCechQuasiIsoBridge.lean` now reuses
+`Moduli.detComplexClass_of_qiso`, already proved in the repository.
+
+For an actual model `M : Moduli.TwoTermComplex (𝓞 K)`, the input
+
+```text
+hqiso : (inp.cech F).qisoData M
+```
+
+is the bundled witness of genuine degree-zero and degree-one
+chain maps, a projective target term, and a quasi-isomorphism of the
+original two-term complexes. From this, we *derive*
+
+```text
+(hodgeSystem P inp).bundle F = detComplexClass M.
+```
+
+Only the genuinely different S4/S6 bridge
+`detComplexClass M = (unitLine C).lambda C` remains separately named.
+`curve_normalization_of_cech_quasi_iso` then feeds this class to
+the existing conditional global Mumford comparison, with Deligne and
+discriminant classes and their independent geometric inputs still
+explicit.
+
+Thus the source Čech comparison is now a **map-level quasi-isomorphism
+obligation**, not a naked determinant-class equality. There is no
+assertion that such a map has already been constructed for the stable
+family.
+
+At time of writing, this new module is **not yet CI-verified**.
