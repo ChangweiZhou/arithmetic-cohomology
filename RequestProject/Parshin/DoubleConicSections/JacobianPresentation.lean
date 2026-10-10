@@ -51,12 +51,14 @@ theorem jacobianPairMap_kernel (T J P Q : A) (h : P*T+Q*J=1) :
     apply Prod.ext
     · simp only [Prod.smul_fst, smul_eq_mul]
       change (Q*v.1-P*v.2)*J=v.1
+      rw [mul_comm (Q*v.1-P*v.2) J]
       calc
         J*(Q*v.1-P*v.2) =
             (P*T+Q*J)*v.1-P*(T*v.1+J*v.2) := by ring
         _ = v.1 := by rw [h,hv']; ring
     · simp only [Prod.smul_snd, smul_eq_mul]
       change (Q*v.1-P*v.2)*(-T)=v.2
+      rw [mul_comm (Q*v.1-P*v.2) (-T)]
       calc
         (-T)*(Q*v.1-P*v.2) =
             (P*T+Q*J)*v.2-Q*(T*v.1+J*v.2) := by ring
