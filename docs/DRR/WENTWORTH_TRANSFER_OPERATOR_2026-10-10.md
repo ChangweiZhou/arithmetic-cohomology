@@ -105,3 +105,73 @@ failure. This is an infrastructure verification blocker; no Lean
 compiler diagnostic is available for the new files. Do NOT treat this
 as a kernel-check receipt or merge these modules without a successful
 focused build and recursive `#print axioms` audit.
+
+
+## Exact nuclear-series bridge to formalize next (NOT yet kernel-checked)
+
+On the present real Hilbert coefficient space
+`H=ℝ e₀ ⊕ ℓ²(ℕ_{≥1})`, define the one-mode orthogonal
+projection for **n>=1** by
+
+    P_n f = f_n e_n.
+
+It satisfies `rank(P_n)≤1` and `‖P_n‖=1`.
+For 0<ε<1, set `w_n=transferWeight(ε,n)≥0`.
+The scalar result already checked on main and the explicit
+constant-mode alignment give
+
+    Σ_{n>=1} w_n
+      = (1/2) Σ_{k>=0} twoSidedTransferSymbolWeight(ε,k)
+      ≤ 2ε/(1-ε)^3.
+
+Therefore the proposed operator series satisfies
+
+    Σ_{n>=1} ‖w_n P_n‖ = Σ_{n>=1} w_n < ∞,
+
+so it converges **absolutely in the Banach algebra of bounded
+operators**. Evaluation on the Fourier coefficients proves its
+sum is precisely the newly constructed `transferCLM`:
+each coordinate receives exactly one nonzero rank-one summand.
+For a finite frequency cutoff F,
+
+    ‖transferCLM - Σ_{n∈F} w_n P_n‖
+        ≤ Σ_{n∉F} w_n,
+
+which tends to zero for increasing finite frequency exhaustions.
+
+For the existing all-time harmonic inverse continuous linear map
+`I_{t,Q}`, each `P_n ∘ I_{t,Q}` is rank at most one.
+Absolute convergence under bounded right composition yields
+
+    Σ_{n>=1} ‖w_n(P_n ∘ I_{t,Q})‖
+        ≤ (Σ_{n>=1} w_n) ‖I_{t,Q}‖
+        ≤ [2ε/(1-ε)^3] (1+2‖Q‖).
+
+Thus the one-sector coefficient remainder admits an explicit
+rank-one **nuclear presentation** with an absolutely summable
+coefficient norm, without invoking a trace-class theorem by name.
+Over real Hilbert spaces this is precisely the type of concrete
+presentation from which a Schatten-1 bound can be derived, but the
+project must first build the relevant operator-ideal/nuclear norm
+interface in Lean. This handoff is a mathematical argument, NOT a
+new formally checked declaration.
+
+The full Wentworth circle has **two ± frequency orientations**.
+After a genuine Parseval/realification equivalence and appropriate
+zero-mean handling, the rank-one series is duplicated and the
+two-sector bound becomes the paper's `4ε/(1-ε)^3`.
+One must construct and verify that equivalence rather than silently
+using the one-sector model as the full circle. The geometric
+Dirichlet-to-Neumann map, its Sobolev correction Q and determinant
+gluing remain further independent tasks.
+
+## CI incident detail
+
+The first workflow run failed at GitHub runner allocation (completed
+without a runner name or any steps); rerunning failed the same way.
+Subsequent pushed revisions have likewise yielded immediately
+failed, step-free jobs, also observed in concurrent non-Wentworth
+workflows. No tool-accessible compiler log exists for these runs.
+The files and all theorems added in THIS PR remain proof candidates.
+The **previous merged** Fourier Green and uniform-inverse modules,
+however, retain their earlier successful kernel-check receipts.
