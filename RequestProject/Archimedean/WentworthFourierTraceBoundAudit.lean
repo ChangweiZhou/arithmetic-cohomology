@@ -16,3 +16,6 @@ import RequestProject.Archimedean.WentworthFourierTransferTraceBound
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_le_correction
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_summable
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_tsum_bound
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.uMinus_inverse_reciprocal
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_eq_uMinus
