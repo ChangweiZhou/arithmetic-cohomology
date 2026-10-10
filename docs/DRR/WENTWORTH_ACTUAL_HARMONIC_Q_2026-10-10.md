@@ -65,12 +65,38 @@ with a quantitative bound
 This is not obtained by assuming an inverse or infinite Fourier
 surjectivity. It explicitly reconciles the constant Fourier mode.
 
+## Stronger short-collar theorem for arbitrary bounded Q
+
+The scalar producer also proves `k_t(n) ≤ t` (for t≥0), using the
+**original elementary exponential inequality**
+`1-e^{-x}≤x`; no boundary-operator norm claim is imported.
+The same real lp² sum argument now yields
+
+    ‖T_t‖≤t,       ‖K_t‖≤t‖Q‖.
+
+Thus a global condition `‖Q‖<2` is **not needed for a sufficiently
+short collar**. For every bounded Q, the explicit positive time
+
+    t_Q = 1/(1+‖Q‖) > 0
+
+satisfies `t_Q ‖Q‖<1`. For every t≥0 with t‖Q‖<1,
+the inverse of the **literal modewise harmonic solution** exists
+on its weighted domain and obeys
+
+    ‖harmonicInverse_{t,Q}(g)‖ ≤ ‖g‖/(1-t‖Q‖).
+
+This is a meaningful result even if the geometric Q (once constructed)
+has a large but finite operator norm. It does not establish a
+uniform inverse across an arbitrarily long annulus or establish
+the needed boundedness/normal map for a real punctured surface.
+
 ## New Lean modules (separate from DRR/Faltings and previous Wentworth proofs)
 
 - `RequestProject/Archimedean/WentworthHarmonicQScalar.lean`: scalar k_t, zero mode, uniform half bound, exp/sinh normalization.
 - `RequestProject/Archimedean/WentworthHarmonicQDiagonal.lean`: constructed continuous lp² diagonal multiplier, sharp half operator norm, derived K_t and bound.
 - `RequestProject/Archimedean/WentworthHarmonicQProducer.lean`: actual infinite modewise harmonic ODE and exact equality with normalized graph continuation.
 - `RequestProject/Archimedean/WentworthHarmonicQGraph.lean`: actual trace-domain equivalence, derived inverse, and Q-uniform bound.
+- `RequestProject/Archimedean/WentworthHarmonicQShortTime.lean`: sharper k_t≤t bound, explicit positive collar for every bounded Q, and local inverse without global Q smallness.
 - `RequestProject/Archimedean/WentworthHarmonicQAudit.lean` and `.github/workflows/wentworth-harmonic-q.yml`: pinned Lean build plus recursive axiom report.
 
 ## Honesty/geometry boundary
