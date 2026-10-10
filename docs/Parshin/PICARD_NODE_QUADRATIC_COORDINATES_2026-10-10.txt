@@ -1,0 +1,40 @@
+Formal node quadratic coordinates (2026-10-10)
+
+The actual change of formal coordinates T=U+V is now a Lean producer, over
+arbitrary CommRing R. Substitution by (U+V,V) has inverse (U-V,V) on ALL
+formal series, using actual HasSubst and composition theorems.
+
+PicardNodeQuadraticCoordinates.linearChange is the genuine R-algebra
+equivalence of BivariateSeries R. quadratic_equation computes its inverse
+on UV-s, obtaining -(V^2-TV+s).
+
+node_quadratic_equiv s identifies the ACTUAL SeriesNode s quotient with
+QuadraticFormalNode s, the formal-series quotient by V^2-TV+s. It maps
+U to T-V and V to V. The principal ideals are transported exactly;
+there is no supplied coordinate-equivalence hypothesis.
+
+Relation to the ongoing domain proof:
+PicardInvariantNormalization2.QuadraticDiscriminant and QuadraticModel
+prove nonsquare discriminant and a generic quadratic root-algebra domain.
+The new quotient equivalence does NOT yet identify our formal quadratic
+quotient with that polynomial root algebra. That comparison needs the
+iterated-series coefficient equivalence and completeness for the ideal
+(C pi,T) on R[[T]], followed by actual Weierstrass division. The pinned
+library has Polynomial.IsDistinguishedAt.algEquivQuotient, but those
+instantiation inputs have not yet been constructed.
+
+Normality/integral closedness of the actual completed node is still open,
+separately from domain. No generic quadratic-domain result or coordinate
+change is passed off as the actual completed-node normality theorem.
+The Serre R1/S2 route needs substantial missing foundations; a quadratic
+squarefree-discriminant integral-closure route is also under investigation.
+
+Together with the preceding completed-character checkpoint, actual base
+injection, actual cover injection, actual character grading/zero-part
+identification and actual s^4 conductor are now available. The full
+unconditional completed integral-closure theorem remains unfinished.
+
+Validation: frozen-source compiler and complete declaration axiom traversal
+in the accompanying verification JSON/log. Default producer budgets;
+only propext, Classical.choice, Quot.sound permitted. Source package archive
+hashes remain checked as provenance, not as a Lean certificate.
