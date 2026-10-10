@@ -9,6 +9,7 @@ public import RequestProject.Faltings.EdgeSubdivision
 public import RequestProject.Faltings.TwoVertexGreen
 public import RequestProject.Faltings.OneLoopDelta
 public import RequestProject.Faltings.RRVariation
+public import RequestProject.Faltings.IntersectionMatrix
 public import RequestProject.Faltings.GreenInsertion
 
 /-!
