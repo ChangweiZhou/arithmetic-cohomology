@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.WentworthFourierGreenGraph
+
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.woodbury_ring_identity
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.greenHilbertEquiv_operator_eq
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.greenHilbertEquiv_operator_inverse
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.nonsymmetricInverse_two_sided
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.nonsymmetricInverse_right
+#print axioms ArithCoh.Archimedean.WentworthGreenWoodbury.nonsymmetricInverse_left
+
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtWeight_sq
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.frequency_sqrtWeight_sq_le_half
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtDiagonalRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtCLM_self_adjoint
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtCLM_comp_self
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtCLM_formEnergy_term_le_half
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtCLM_mem_formDomain
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtCLM_formEnergy_le_half
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreen_half_coercive
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.sqrtGreenHilbertEquiv_apply
+
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_target
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalizedInverse_two_sided
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_inverse_right
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenNormalized_inverse_left
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicPosition_inverse
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicInverse_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicInverse_position
+#print axioms ArithCoh.Archimedean.WentworthFourierGreen.greenHarmonicGraphEquiv
