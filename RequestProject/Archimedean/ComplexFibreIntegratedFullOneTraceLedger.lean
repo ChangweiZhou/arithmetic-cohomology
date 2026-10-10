@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreIntegratedFullOneSpectrum
 public import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
-public import RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation
+public import RequestProject.Archimedean.ComplexFibreIntegratedHeatZeroModes
 
 /-!
 # Exact numerical spectral trace ledger for the original degree-one eigenbasis
@@ -100,5 +100,26 @@ theorem complexFibreIntegratedFullOneSpectralTrace_sub_zero
   have h := complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
     C σ hSmooth L P A H ht
   linarith
+
+/-- The exact weak-Hodge index correction to the spectral heat series.
+Both H⁰ and H¹ are the *actual* weak graph/cohomology constructions:
+the left correction equals dim(weak H¹) - dim(weak H⁰).
+
+This is a numerical eigenvalue-series equality, NOT the still-open
+identification of the degree-one heat-operator trace. -/
+theorem complexFibreIntegratedFullOneSpectralTrace_weakHodgeIndex
+    {t : ℝ} (ht : 0 < t) :
+    complexFibreIntegratedFullOneSpectralTrace C σ hSmooth L P A H t -
+      HeatZetaBridge.spectralTrace ev t =
+    (Module.finrank ℂ (ComplexFibreIntegratedWeakL2H1 C σ hSmooth L P A H) : ℝ) -
+      (Module.finrank ℂ (complexFibreIntegratedHarmonicKernel
+        C σ hSmooth L P A H) : ℝ) := by
+  rw [complexFibreIntegratedFullOneSpectralTrace_sub_zero
+        C σ hSmooth L P A H ht,
+      complexFibreIntegratedOneHarmonicMultiplicity,
+      ← (complexFibreIntegratedWeakL2H1EquivOrthogonal
+        C σ hSmooth L P A H).finrank_eq,
+      complexFibreIntegratedHeatZeroIndex_card_harmonicKernel C σ hSmooth L P A H]
+
 
 end ArithCoh.Archimedean
