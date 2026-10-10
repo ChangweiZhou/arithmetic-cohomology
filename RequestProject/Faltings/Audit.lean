@@ -78,6 +78,12 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenLogMetric_insert
 #print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenLogMetric_double
 #print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenNormScale_insert
+#print axioms ArithCoh.Faltings.Calculus.m5IndexedGreenFactor_pos
+#print axioms ArithCoh.Faltings.Calculus.m5IndexedGreenFactor_log
+#print axioms ArithCoh.Faltings.Calculus.m5RepeatedPointLogMetric_insert
+#print axioms ArithCoh.Faltings.Calculus.m5RepeatedPointLogMetric_double
+#print axioms ArithCoh.Faltings.Calculus.m5RepeatedPointNormScale_pos
+#print axioms ArithCoh.Faltings.Calculus.m5RepeatedPointNormScale_insert
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
