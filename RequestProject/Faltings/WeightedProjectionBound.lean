@@ -31,7 +31,7 @@ open ArithCoh.Parshin
 open ArithCoh.Parshin.Envelope
 open ArithCoh.Parshin.PrymCommonCover
 
-variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
 
 /-- A potential superlevel vertex cut, with equality assigned to the
 low-potential side. -/
@@ -93,7 +93,7 @@ theorem unit_poisson_cutFlux_le_one
     cutFlux src dst (current src dst length u) S ≤ 1 := by
   classical
   have hSum :
-      (∑ v ∈ S, vertexCharge p v - vertexCharge q v) =
+      (∑ v ∈ S, (vertexCharge p v - vertexCharge q v)) =
         (if p ∈ S then (1 : ℝ) else 0) -
           (if q ∈ S then (1 : ℝ) else 0) := by
     simp [vertexCharge, Finset.sum_sub_distrib]
@@ -165,7 +165,8 @@ theorem unit_poisson_current_abs_le_one
       change cutTerm src dst (current src dst length u) S e ≤
         cutFlux src dst (current src dst length u) S at hb
       rw [hterm] at hb
-      exact hb.trans (unit_poisson_cutFlux_le_one src dst length u p q hPoisson S)
+      have hbound := hb.trans (unit_poisson_cutFlux_le_one src dst length u p q hPoisson S)
+      linarith
     · have hdiff : 0 ≤ u (src e) - u (dst e) := by
         have hn := le_of_not_gt h
         linarith
