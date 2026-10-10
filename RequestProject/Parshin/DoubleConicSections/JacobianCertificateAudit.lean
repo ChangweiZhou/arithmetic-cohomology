@@ -1,5 +1,5 @@
 import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
-import RequestProject.Parshin.DoubleConicSections.KaehlerTangentRoots
+import RequestProject.Parshin.DoubleConicSections.KaehlerTangentLift
 import RequestProject.Parshin.DoubleConicSections.OverlapRelations
 import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 
@@ -26,3 +26,5 @@ import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.dual_u_relation
 #print axioms ArithCoh.Parshin.DoubleConicSections.dual_y_relation
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.tangentChartHom
