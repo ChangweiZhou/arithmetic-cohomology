@@ -1,0 +1,53 @@
+name: Faltings two-paper Lean proofs
+
+on:
+  push:
+    branches:
+      - codex/faltings-two-papers-20261010
+    paths:
+      - 'RequestProject/Faltings/**'
+      - 'RequestProject/Faltings.lean'
+      - 'docs/FALTINGS_TWO_PAPERS_2026-10-10.md'
+      - '.github/workflows/faltings-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: faltings-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  focused-lean-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain via elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib compiled cache
+        run: lake exe cache get
+      - name: Typecheck independent proofs and show all errors
+        shell: bash
+        run: |
+          set +e
+          failed=0
+          for source in RequestProject/Faltings/CycleProjection.lean RequestProject/Faltings/TentCorrection.lean RequestProject/Faltings/GreenInsertion.lean; do
+            echo "::group::$source"
+            lake env lean "$source"
+            rc=$?
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Build Faltings-only import root
+        run: lake build RequestProject.Faltings
+      - name: Print kernel axioms of Faltings declarations
+        run: lake env lean RequestProject/Faltings/Audit.lean
+      - name: Check proof escape policy
+        run: python3 scripts/check_source.py
