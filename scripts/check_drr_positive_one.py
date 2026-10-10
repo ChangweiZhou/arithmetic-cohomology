@@ -27,6 +27,9 @@ SOURCES = [
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneRangeBasis.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneEigenbasis.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpectralSums.lean",
+    "RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspace.lean",
+    "RequestProject/Archimedean/ComplexFibreIntegratedFullOneHilbertBasis.lean",
+    "RequestProject/Archimedean/ComplexFibreIntegratedFullOneSpectrum.lean",
     "RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean",
     "RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean",
 ]
