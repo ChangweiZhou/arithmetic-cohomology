@@ -1,0 +1,42 @@
+{
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "source_branch": "claude/drr-gap-attack-20261010",
+  "source_commit": "5fa5519942139b7406dd24c2a7f6a3c7b2273c09",
+  "merge_history_parent": "b110a2590b588af778bfdd52baa3774460513e4f",
+  "planned_first_parent": "32264335c753d45471788ff3cb40103fb627e4c3",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/ZetaScalingLaw.lean",
+      "source_sha256": "f934d81d4ac80ac5c5cfe133a0c9be57552fff02001e4a7303860802d17236ee",
+      "git_blob_sha1": "b710ab7aefc009a928e2d04efbb9f191cd8d8c95",
+      "modified_from_source_commit": false
+    }
+  ],
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.ZetaScalingLaw",
+      "source_sha256": "f934d81d4ac80ac5c5cfe133a0c9be57552fff02001e4a7303860802d17236ee",
+      "exit_code": 0,
+      "seconds": 1.769792556999164,
+      "finished_at_utc": "2026-10-10T15:11:38.131217+00:00",
+      "receipt_sha256": "93c3e43491ac30727f844f99ec10602ae0ab4e793e08e0acb19feba185848079",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_status": "empty",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "preserve_main": [
+    {
+      "path": "RequestProject/Archimedean/ZetaLogNormWiring.lean",
+      "sha256": "072a5277580928a781e5dd61622eccbfc98de4971212666aacb02bb649c16e5a",
+      "reason": "Later b110a259 header-only repair is subsumed by this stronger accepted main source."
+    }
+  ],
+  "exclude": [
+    "RequestProject/Archimedean/ZetaLogNormWiringAudit.lean"
+  ],
+  "scope": "Positive-real termwise complex-power scaling and unconditional tsum scalar multiplication. No claim of Dirichlet convergence, continued-zeta scaling near zero, derivative/determinant scaling, or actual geometric anomaly in this one-file checkpoint.",
+  "verification_boundary": "One fresh exact source check passed. No new axiom report is claimed. Existing proof bodies were reused without reruns; obsolete upstream wiring was not rechecked."
+}
