@@ -205,4 +205,57 @@ theorem weightedCycleOperator_abs_le
       rw [← Finset.sum_mul]
       ring
 
+/-- The projection is additive, because it is assembled from actual
+linear combinations of the edge basis flows. -/
+theorem weightedCycleOperator_add
+    (src dst : E → V) (length : E → ℝ)
+    (U : UnitPoissonSystem src dst length) (x y : E → ℝ) :
+    weightedCycleOperator src dst length U (x + y) =
+      weightedCycleOperator src dst length U x +
+        weightedCycleOperator src dst length U y := by
+  funext a
+  change (∑ e : E, (x e + y e) * projectionBasisFlow src dst length U e a) =
+      (∑ e : E, x e * projectionBasisFlow src dst length U e a) +
+        (∑ e : E, y e * projectionBasisFlow src dst length U e a)
+  simp only [add_mul, Finset.sum_add_distrib]
+
+/-- Real scalar linearity of the explicit graph projection. -/
+theorem weightedCycleOperator_smul
+    (src dst : E → V) (length : E → ℝ)
+    (U : UnitPoissonSystem src dst length) (c : ℝ) (x : E → ℝ) :
+    weightedCycleOperator src dst length U (c • x) =
+      c • weightedCycleOperator src dst length U x := by
+  funext a
+  change (∑ e : E, (c * x e) * projectionBasisFlow src dst length U e a) =
+      c * (∑ e : E, x e * projectionBasisFlow src dst length U e a)
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro e _
+  ring
+
+/-- An actual linear map, rather than only a pointwise projected-flow
+formula. Its range is the graph-cycle subspace. -/
+def weightedCycleLinear
+    (src dst : E → V) (length : E → ℝ)
+    (U : UnitPoissonSystem src dst length) :
+    (E → ℝ) →ₗ[ℝ] (E → ℝ) where
+  toFun := weightedCycleOperator src dst length U
+  map_add' := weightedCycleOperator_add src dst length U
+  map_smul' := weightedCycleOperator_smul src dst length U
+
+/-- The projection's range is exactly the divergence-zero cycle space.
+Both inclusions are proved, relying on the previous strict-energy
+identity-on-cycles theorem. -/
+theorem weightedCycleOperator_range_iff_cycle
+    (src dst : E → V) (length : E → ℝ)
+    (hLength : ∀ e, 0 < length e)
+    (U : UnitPoissonSystem src dst length) (y : E → ℝ) :
+    y ∈ Set.range (weightedCycleOperator src dst length U) ↔
+      ∀ v, divergence src dst y v = 0 := by
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact weightedCycleOperator_divergence_zero src dst length U x
+  · intro hy
+    exact ⟨y, weightedCycleOperator_fix_cycle src dst length hLength U y hy⟩
+
 end ArithCoh.Faltings.Degeneration
