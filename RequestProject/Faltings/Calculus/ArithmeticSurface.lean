@@ -6,36 +6,43 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 /-!
-# Faltings "Calculus on Arithmetic Surfaces" — arithmetic surface setup
+# Faltings (1984), §2: ABSTRACT INTERFACES ONLY
 
-§2 of the paper. `X` is a semi-stable curve over `B = Spec(R)` (`R = O_K`)
-with smooth geometrically irreducible generic fibre. An **Arakelov divisor**
-is `D = Df + D∞` where `Df` is a Weil divisor on `X` and
-`D∞ = Σ_{v ∈ S∞} r_v F_v` has real coefficients. The Arakelov intersection
-pairing `(D, E)` is a symmetric bilinear form on Arakelov divisors:
-`(D,E)_v = log(q_v)·(usual multiplicity)` for `v ∈ Sf`, and
-`(D,E)_v = −ε_v·log G(D,E)` for `v ∈ S∞`.
+WARNING: None of the structures in this file constructs an arithmetic surface,
+a scheme over `Spec(O_K)`, an Arakelov divisor, the Green-function metric,
+or the arithmetic intersection number from local data.
 
-We model the divisors as an abstract real vector space and the pairing as an
-abstract symmetric bilinear form with exactly the paper's formal properties.
-The analytic definitions (Green functions `G`, `q_v`) are not needed for the
-formal consequences.
+`ArithmeticSurface` is merely a name for two numerical invariants; it
+contains NO scheme, morphism, semistability proof, or geometric fibre.
+`IntersectionPairing` *assumes* symmetry and bilinearity as structure
+fields, so its elementary consequences are not proofs of Arakelov's
+geometric intersection theory. `ArakelovSetup` similarly *assumes* a
+degree function and a dualizing-class symbol.
+
+See `Calculus/FormalArakelovDivisor.lean` for the actual formal
+integral/real coefficient group of §2 and
+`Calculus/WeightedFibreHodge.lean` for a genuine deduction of the
+numerical Hodge-index equality case from original fibre multiplicities.
+
+The theorem requiring constructed determinant-of-cohomology metrics
+(Faltings 1984, Theorem 1) and the arithmetic RR/height/Noether
+comparisons are NOT proved in this interface.
 -/
 
 noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-/-- An arithmetic surface: semi-stable model of a smooth geometrically
-    irreducible curve of genus `g` over `Spec O_K`, `[K:ℚ] = fieldDegree`. -/
+/-- ONLY numerical metadata associated with a hypothetical arithmetic
+surface, NOT an actual semistable model over `Spec O_K`. -/
 public structure ArithmeticSurface where
   genus : ℕ
   fieldDegree : ℕ
   fieldDegree_pos : 0 < fieldDegree
 
-/-- The Arakelov intersection pairing: symmetric bilinear `Div × Div → ℝ`.
-    §2: finite part `log(q_v)` times usual intersection multiplicity;
-    infinite part `−ε_v log G(D,E)`. -/
+/-- An ABSTRACT symmetric bilinear pairing whose properties are FIELDS.
+Not the intersection pairing constructed from finite intersections and
+archimedean Green functions in Faltings 1984, §2. -/
 public structure IntersectionPairing (Div : Type) [AddCommGroup Div] [Module ℝ Div] where
   pair : Div → Div → ℝ
   symm : ∀ D E, pair D E = pair E D
@@ -81,9 +88,8 @@ public theorem IntersectionPairing.pair_add_add (D₁ D₂ E₁ E₂ : Div) :
       = ip.pair D₁ E₁ + ip.pair D₁ E₂ + ip.pair D₂ E₁ + ip.pair D₂ E₂ := by
   rw [ip.add_left, ip.add_right, ip.add_right]; ring
 
-/-- The full Arakelov package: intersection pairing, degree map, and the
-    relative dualizing sheaf `ω_X` as an Arakelov divisor. The degree is
-    defined in §2 via intersection against a fibre. -/
+/-- Abstract pairing/degree/dualizing-element interface. No actual
+metrized line bundle, arithmetic divisor or dualizing sheaf is constructed. -/
 public structure ArakelovSetup (X : ArithmeticSurface) (Div : Type)
     [AddCommGroup Div] [Module ℝ Div] extends IntersectionPairing Div where
   deg : Div → ℝ
@@ -100,8 +106,9 @@ public theorem ArakelovSetup.deg_zero : S.deg 0 = 0 := by
 public theorem ArakelovSetup.deg_neg (D : Div) : S.deg (-D) = -S.deg D := by
   have h := S.deg_add D (-D); rw [add_neg_cancel, S.deg_zero] at h; linarith
 
-/-- The arithmetic genus formula target: `χ(𝒪(D)) = deg D + 1 − g`
-    (used in Theorem 1, property ii). -/
+/-- A NUMERICAL EXPRESSION, **not** an Euler characteristic from
+cohomology, Haar volumes, or determinant lines. Its name is historical;
+do not cite this definition as the 1984 Riemann–Roch theorem. -/
 @[expose] public def ArakelovSetup.eulerCharRR (D : Div) : ℝ :=
   S.deg D + 1 - (X.genus : ℝ)
 
