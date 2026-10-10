@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "exact_checks": 22,
+  "entries": [
+    {
+      "check": "rho_inverse",
+      "pass": true
+    },
+    {
+      "check": "rho_inverse_square",
+      "pass": true
+    },
+    {
+      "check": "z_cubed_expansion_mod_relation",
+      "pass": true
+    },
+    {
+      "check": "matrix_det_one_fibre",
+      "pass": true
+    },
+    {
+      "check": "lower_block_det_unit",
+      "pass": true
+    },
+    {
+      "check": "unit_differences",
+      "pass": true
+    },
+    {
+      "check": "selected_e2_minor_minus_one",
+      "pass": true
+    },
+    {
+      "check": "disc_nonzero_at_five_0",
+      "pass": true
+    },
+    {
+      "check": "resultant_nonzero_at_five_0",
+      "pass": true
+    },
+    {
+      "check": "disc_nonzero_at_five_1",
+      "pass": true
+    },
+    {
+      "check": "resultant_nonzero_at_five_1",
+      "pass": true
+    },
+    {
+      "check": "disc_nonzero_at_five_2",
+      "pass": true
+    },
+    {
+      "check": "resultant_nonzero_at_five_2",
+      "pass": true
+    },
+    {
+      "check": "total_change_det_s6",
+      "pass": true
+    },
+    {
+      "check": "special_hyperelliptic_branch_squarefree_mod5",
+      "pass": true
+    },
+    {
+      "check": "petri_adapter_det_s_over_rho",
+      "pass": true
+    },
+    {
+      "check": "hyperelliptic_stable_canonical_full_rank",
+      "pass": true
+    },
+    {
+      "check": "hyperelliptic_stable_quadratic_full_rank",
+      "pass": true
+    },
+    {
+      "check": "numeric_exact_wedge_relation_s0.2",
+      "pass": true
+    },
+    {
+      "check": "numeric_exact_wedge_relation_s0.1",
+      "pass": true
+    },
+    {
+      "check": "numeric_exact_wedge_relation_s0.05",
+      "pass": true
+    },
+    {
+      "check": "numeric_exact_wedge_relation_s0.02",
+      "pass": true
+    }
+  ],
+  "local_hyperelliptic_fibres": [
+    {
+      "b": "0",
+      "disc_Q": "1",
+      "norm_disc": 1,
+      "resultant_QG": "1",
+      "norm_res": 1
+    },
+    {
+      "b": "1",
+      "disc_Q": "4*r + 1",
+      "norm_disc": 21,
+      "resultant_QG": "3*(9*r - 10)",
+      "norm_res": 819
+    },
+    {
+      "b": "1 - r",
+      "disc_Q": "5 - 4*r",
+      "norm_disc": 21,
+      "resultant_QG": "-3*(9*r + 1)",
+      "norm_res": 819
+    }
+  ],
+  "hyperelliptic_limit": {
+    "canonical_gram_det": 31.521998512150752,
+    "stable_quadratic_gram_det": 1.5533631452184973,
+    "C": 0.0012543219147825085
+  },
+  "numerical_regression": [
+    {
+      "s": 0.2,
+      "stable_G1_det": 31.972357160638683,
+      "stable_G2_det": 1.5259878198901364,
+      "plane_ratio_over_s": 0.0012084431436872106,
+      "plane_stable_e2_wedge_ratio": 0.20000000000000023,
+      "expected_abs_s": 0.2
+    },
+    {
+      "s": 0.1,
+      "stable_G1_det": 31.666800109042253,
+      "stable_G2_det": 1.5530525103085429,
+      "plane_ratio_over_s": 0.001242752680724116,
+      "plane_stable_e2_wedge_ratio": 0.10000000000000012,
+      "expected_abs_s": 0.1
+    },
+    {
+      "s": 0.05,
+      "stable_G1_det": 31.5602965933735,
+      "stable_G2_det": 1.5537305209653736,
+      "plane_ratio_over_s": 0.0012514275066958526,
+      "plane_stable_e2_wedge_ratio": 0.04999999999999962,
+      "expected_abs_s": 0.05
+    },
+    {
+      "s": 0.02,
+      "stable_G1_det": 31.52822111802604,
+      "stable_G2_det": 1.553442274606842,
+      "plane_ratio_over_s": 0.00125385877708319,
+      "plane_stable_e2_wedge_ratio": 0.01999999999999654,
+      "expected_abs_s": 0.02
+    }
+  ],
+  "scope": "Formal polynomial/matrix identities + exact residue characteristic 5 etaleness certificates + complex numerical wedge regression. Scheme-level model, canonical sheaf and Arakelov height are not formalized."
+}

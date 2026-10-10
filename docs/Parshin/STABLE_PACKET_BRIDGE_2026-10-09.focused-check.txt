@@ -1,0 +1,131 @@
+⚠ [3135/3152] Replayed RequestProject.Parshin.Envelope.CauchyBinet
+warning: RequestProject/Parshin/Envelope/CauchyBinet.lean:86:32: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵,̵b̵,̵P̵i̵.̵b̵a̵s̵i̵s̵F̵u̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵]̵[̲f̲,̲ ̲b̲,̲ ̲P̲i̲.̲b̲a̲s̲i̲s̲F̲u̲n̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3142/3152] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3143/3152] Replayed RequestProject.Parshin.PetriTraceDuality.QuarticAlgebra
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:14:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.monicQuartic_monic`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:27:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.root_relation`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:40:62: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [residue, ̲Module.Basis.coord_apply, ̲Finsupp.single_apply,̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3144/3152] Replayed RequestProject.Parshin.UnitCentre.Algebra
+warning: RequestProject/Parshin/UnitCentre/Algebra.lean:52:22: This simp argument is unused:
+  h5
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵]̵[̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3147/3152] Built RequestProject.Parshin.StablePacketBridge.Residue (38s)
+⚠ [3149/3152] Built RequestProject.Parshin.StablePacketBridge.Lattice (30s)
+warning: RequestProject/Parshin/StablePacketBridge/Lattice.lean:19:53: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mulVec, dotProduct, F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵ ̵Matrix.diagonal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3150/3152] Built RequestProject.Parshin.StablePacketBridge.Packet (36s)
+✔ [3151/3152] Built RequestProject.Parshin.StablePacketBridge (18s)
+ℹ [3152/3152] Built RequestProject.Parshin.StablePacketBridge.Audit (40s)
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Frames 11
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Coordinates 8
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Limits 1
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Lattice 3
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Packet 4
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_MODULE RequestProject.Parshin.StablePacketBridge.Residue 5
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_TOTAL_DECLARATIONS 32
+info: RequestProject/Parshin/StablePacketBridge/Audit.lean:8:0: STABLE_PACKET_BRIDGE_KERNEL_PASSED
+Build completed successfully (3152 jobs).
