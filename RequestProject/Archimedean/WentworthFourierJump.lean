@@ -98,7 +98,10 @@ theorem annulusUniversalMultiplier_ge (mode q : ℝ)
     (hmode : 0 ≤ mode) (hq0 : 0 ≤ q) (hq1 : q < 1) :
     mode ≤ annulusUniversalMultiplier mode q := by
   have h := annulusUniversalMultiplier_error mode q hq1
-  have hp : 0 ≤ 2 * mode * q / (1 - q) := by positivity
+  have hnum : 0 ≤ 2 * mode * q :=
+    mul_nonneg (mul_nonneg (by norm_num) hmode) hq0
+  have hden : 0 ≤ 1 - q := le_of_lt (sub_pos.mpr hq1)
+  have hp : 0 ≤ 2 * mode * q / (1 - q) := div_nonneg hnum hden
   linarith
 
 /-- Single-mode bound, not yet trace-class summability. -/
@@ -129,9 +132,11 @@ theorem universalCircleZeta_tsum (s : ℂ) :
           rw [tsum_mul_left]
     _ = (2 : ℂ) * ((2 : ℂ) ^ (-s) *
         (∑' n : ℕ, (((n.succ : ℝ) : ℂ) ^ (-s)))) := by
-      rw [ArithCoh.Archimedean.ZetaScaling.scaled_tsum
-        (f := fun n : ℕ => (n.succ : ℝ)) 2 (by norm_num)
-        (by intro n; exact_mod_cast Nat.succ_pos n) s]
+      simpa only [Nat.cast_ofNat] using
+        congrArg (fun z : ℂ => (2 : ℂ) * z)
+          (ArithCoh.Archimedean.ZetaScaling.scaled_tsum
+            (f := fun n : ℕ => (n.succ : ℝ)) 2 (by norm_num)
+            (by intro n; positivity) s)
 
 /-- From the two explicitly supplied classical zeta special values, compute
 the universal jump-operator determinant-to-circumference ratio of 1/2.
