@@ -81,7 +81,7 @@ from the existing divergence and weighted-pairing identities that:
 4. `|P_s(x)_a| <= 2 sum_e |x_e|` for every edge coordinate and all
    strictly positive edge lengths, without a bounded-ratio hypothesis.
 
-These declarations are **pending fresh Lean compilation and axiom audit**.
+The operator idempotence, cycle-image and uniform bound declarations are **verified** by [focused Actions run 38074312925](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074312925): combined Lean build, printed standard-only axiom receipts, and repository source scan all passed. Additional explicit linear-map/range statements are pending a subsequent check.
 They depend on an existing solved Poisson system but do not take any
 projection property as an assumption. Full graph-connectedness-to-Poisson
 existence and analytic Jacobian realization remain explicit obligations.
