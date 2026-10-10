@@ -53,8 +53,9 @@ local notation "alpha" => (Real.sqrt c : ℂ)⁻¹
 
 /-- The normalization scalar is nonzero because the actual density
 scaling is positive. -/
-theorem complexFibreAreaScaleAlpha_ne_zero : alpha ≠ 0 :=
-  inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hc).ne')
+theorem complexFibreAreaScaleAlpha_ne_zero (c0 : ℝ) (hc0 : 0 < c0) :
+    (Real.sqrt c0 : ℂ)⁻¹ ≠ 0 :=
+  inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hc0).ne')
 
 /-- Actual closed graph membership gives both directions of the original
 unbounded Dolbeault DOMAIN transport. No domain hypothesis is supplied. -/
@@ -68,15 +69,15 @@ theorem complexFibreIntegratedDbarOperator_domain_areaScale_iff (x : E0) :
       (complexFibreIntegratedDbarOperator_graph_areaScale_iff
         C σ hSmooth L P A H c hc x (T0 ⟨x, hx⟩)).mp h0
     obtain ⟨z, hz, _⟩ := (LinearPMap.mem_graph_iff T1).mp h1
-    rw [← hz]
-    exact z.property
+    change (z : E1) = U x at hz
+    exact hz ▸ z.property
   · intro hx
     let z : (T1).domain := ⟨U x, hx⟩
     let y : F := alpha⁻¹ • T1 z
     have hscale : alpha • y = T1 z := by
       dsimp [y]
       rw [smul_smul, mul_inv_cancel₀
-        (complexFibreAreaScaleAlpha_ne_zero C σ hSmooth L P A H c hc), one_smul]
+        (complexFibreAreaScaleAlpha_ne_zero c hc), one_smul]
     have h1 : (U x, alpha • y) ∈ (T1).graph := by
       rw [hscale]
       exact LinearPMap.mem_graph T1 z
@@ -84,8 +85,8 @@ theorem complexFibreIntegratedDbarOperator_domain_areaScale_iff (x : E0) :
       (complexFibreIntegratedDbarOperator_graph_areaScale_iff
         C σ hSmooth L P A H c hc x y).mpr h1
     obtain ⟨w, hw, _⟩ := (LinearPMap.mem_graph_iff T0).mp h0
-    rw [← hw]
-    exact w.property
+    change (w : E0) = x at hw
+    exact hw ▸ w.property
 
 /-- The original closed operator intertwines with the true completed
 unitary with factor c^(-1/2), on ALL domain elements (not just smooth). -/
