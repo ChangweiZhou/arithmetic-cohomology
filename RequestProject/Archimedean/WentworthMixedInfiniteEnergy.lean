@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.WentworthMixedInfiniteDomain
 
 set_option autoImplicit false
+set_option maxHeartbeats 1000000
 
 /-!
 # Contractivity of the ACTUAL mixed-mode infinite harmonic inverse
@@ -33,8 +34,7 @@ theorem mixedBackward_prefix_energy_le
       ∑ n ∈ Finset.range 3, (g n)^2 := by
   have hb := blockInverse_energy_le t ht (blockOf g)
   rw [Fin.sum_univ_two] at hb
-  have h := add_le_add_left hb ((g 0)^2)
-  simpa [Finset.sum_range_succ, mixedBackward, blockOf, add_assoc] using h
+  simpa [Finset.sum_range_succ, mixedBackward, blockOf, add_assoc] using hb
 
 /-- Pointwise domination holds on the INFINITE unaffected tail. -/
 theorem mixedBackward_tail_square_le (t : ℝ) (ht : 0 ≤ t)
