@@ -56,7 +56,8 @@ Mathlib's one-mode norm and `lp.norm_apply_le_norm`, not a new norm
 postulate about the Fourier projector. -/
 theorem oneModeLinear_norm_le (n : ℕ) (f : H) :
     ‖oneModeLinear n f‖ ≤ ‖f‖ := by
-  change ‖lp.single (2 : ENNReal) n (f n)‖ ≤ ‖f‖
+  have happly : oneModeLinear n f = lp.single (2 : ENNReal) n (f n) := rfl
+  rw [happly]
   calc
     ‖lp.single (2 : ENNReal) n (f n)‖ = ‖f n‖ :=
       lp.norm_single (E := fun _ : ℕ => ℝ) (by norm_num : (0 : ENNReal) < 2) n (f n)
