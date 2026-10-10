@@ -96,7 +96,7 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_forward
       (T1).adjoint ⟨y, hy1⟩ =
         alpha • U ((T0).adjoint ⟨y, hy⟩) := by
   let w : E0 := (T0).adjoint ⟨y, hy⟩
-  have hstar := complexFibreAreaScaleAlpha_star c hc
+  have hstar := complexFibreAreaScaleAlpha_star c
   have hinner :
       ∀ z : (T1).domain,
         ⟪alpha • U w, (z : E1)⟫_ℂ = ⟪y, T1 z⟫_ℂ := by
