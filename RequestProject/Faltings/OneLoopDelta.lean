@@ -22,9 +22,7 @@ namespace ArithCoh.Faltings.Degeneration
 /-- Single-loop cycle space: a flow has only one coordinate. -/
 theorem singleton_cycleMean (s x : ℝ) (hs : s ≠ 0) :
     cycleMean (fun _ : Fin 1 => s) (fun _ : Fin 1 => x) = x := by
-  unfold cycleMean
-  simp
-  exact mul_div_cancel_left₀ x hs
+  simp [cycleMean, hs]
 
 /-- The graph cycle weight is identically one on a one-loop graph,
 when the positive edge length is nonzero. -/
