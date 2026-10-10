@@ -51,7 +51,7 @@ variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
 
 local notation "F" => ComplexFibreFormL2 C σ hSmooth L P H
 local notation "D" => complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H
-local notation "Q" => LinearMap.range (D).toLinearMap
+local notation "Q" => LinearMap.range (ContinuousLinearMap.toLinearMap (D))
 local notation "ev" => complexFibreIntegratedResolventBasisLaplacianEigenvalue C σ hSmooth L P A H
 local notation "E1" => complexFibreIntegratedWeakOneLaplacianEigenspace C σ hSmooth L P A H
 
@@ -89,7 +89,7 @@ theorem complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
   | inl i =>
       change ((complexFibreIntegratedPositiveOneRangeHilbertBasis
           C σ hSmooth L P A H i :
-            LinearMap.range (D).toLinearMap) : F) ∈ E1 (ev i.val : ℂ)
+            LinearMap.range (ContinuousLinearMap.toLinearMap (D))) : F) ∈ E1 (ev i.val : ℂ)
       exact complexFibreIntegratedPositiveOneRangeHilbertBasis_mem_oneEigenspace
         C σ hSmooth L P A H i
   | inr j =>

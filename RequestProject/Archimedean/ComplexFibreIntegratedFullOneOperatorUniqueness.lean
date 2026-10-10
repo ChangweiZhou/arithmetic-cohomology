@@ -22,6 +22,7 @@ The new basis and this consumer are not yet Lean-kernel verified.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
