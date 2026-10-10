@@ -155,7 +155,7 @@ theorem zetaScaled_isometry_iff_log_ratio
   constructor
   · intro h
     have hquot : ‖mapMultiplier‖ * targetNorm / sourceNorm =
-        Real.exp (zetaLogNormCorrection Z) := by
+        Real.exp (-zetaLogNormCorrection Z) := by
       apply (div_eq_iff hs.ne').2
       simpa only [zetaScaledNorm,mul_comm] using h
     rw [hquot,Real.log_exp]
