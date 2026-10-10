@@ -3,6 +3,7 @@ module
 public import RequestProject.Parshin.StableArithmeticCurve
 public import RequestProject.Parshin.ExternalInputs
 public import RequestProject.Parshin.PetriChiArchimedean
+public import RequestProject.Parshin.ChiProductFormula
 public import RequestProject.Mumford.MumfordFiniteOrder
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
@@ -292,26 +293,41 @@ theorem chi_finite_discharge (X : StableArithmeticCurve) (P : PetriData K) :
 
 /-! ## (d) The χ-degree ledger: `18·hF = chiDiv − chiArch` -/
 
-/-- **Product formula (named hypothesis).** For the χ-section of `λ^18`, the
-Arakelov degree splits as finite divisor degree minus archimedean norm sum.
-This is the product formula for the section's divisor; cited as geometric
-input (not proved here). -/
+/-- **Product formula (named hypothesis, shrunk).** The repo's numerical χ-data
+realizes Arakelov degree data: `hF` is the Arakelov degree of the metrized
+Hodge bundle, and `chiDiv − archChiSum` is the Arakelov degree of the χ-section
+on `λ^18` (whose data is the 18th tensor power of Hodge data, up to the scalar
+`x` — i.e. χ is a section of `λ^18`). The product formula itself
+(well-definedness of the Arakelov degree, from `NumberField.prod_abs_eq_one`)
+and the factor `18` (tensor-power rule) are PROVED in
+`ArithCoh.Parshin.ChiProduct` (`arakDegree_chi_eq`); only the realization
+bridges below remain as input. -/
 structure ChiProductFormula (X : StableArithmeticCurve) (P : PetriData K)
     (A : ArchimedeanChiData X) where
-  /-- The Faltings height times 18 equals the Arakelov degree of χ. -/
+  /-- The Faltings height. -/
   hF : ℝ
-  /-- Product formula: `18·hF = chiDiv − archChiSum`. -/
-  product_formula : 18 * hF =
+  /-- Realization: the repo's numbers are Arakelov degrees of actual section
+  data. -/
+  realizes : ∃ (chiData hodgeData : ArithCoh.Parshin.ChiProduct.SectionDegreeData K)
+    (x : K) (hx : x ≠ 0),
+    chiData = ArithCoh.Parshin.ChiProduct.scaleData
+      (ArithCoh.Parshin.ChiProduct.powData 18 hodgeData) x hx ∧
     (chiSectionOfPetri X P).chiDiv - archChiSum X A
+      = ArithCoh.Parshin.ChiProduct.arakDegree chiData ∧
+    hF = ArithCoh.Parshin.ChiProduct.arakDegree hodgeData
 
-/-- **chi_degree discharge.** From the product formula (named hypothesis) and
-the helper's archimedean interface, we get `18·hF = chiDiv − chiArch`,
-discharging `ExternalInputs.chi_degree`. M1's `petri_modular_ledger` then
-applies. -/
+/-- **chi_degree discharge.** From the realization bridges and the proved
+`arakDegree_chi_eq` (product formula + tensor-power rule), we get
+`18·hF = chiDiv − chiArch`, discharging `ExternalInputs.chi_degree`. M1's
+`petri_modular_ledger` then applies. -/
 theorem chi_degree_discharge (X : StableArithmeticCurve) (P : PetriData K)
     (A : ArchimedeanChiData X) (PF : ChiProductFormula X P A) :
-    18 * PF.hF = (chiSectionOfPetri X P).chiDiv - archChiSum X A :=
-  PF.product_formula
+    18 * PF.hF = (chiSectionOfPetri X P).chiDiv - archChiSum X A := by
+  obtain ⟨chiData, hodgeData, x, hx, hratio, hchi, hhF⟩ := PF.realizes
+  have h18 := ArithCoh.Parshin.ChiProduct.arakDegree_chi_eq
+    chiData hodgeData hx hratio
+  rw [hchi, hhF]
+  exact h18.symm
 
 /-- **Full M4 assembly.** Given Petri data, the χ-section, archimedean data,
 and the product formula, we discharge all three χ-fields of
