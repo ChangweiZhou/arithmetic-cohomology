@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.HeatDerivedSpectralScaling
+
+#check @ArithCoh.Archimedean.HeatZetaBridge.spectralTrace_mul
+#check @ArithCoh.Archimedean.HeatZetaBridge.spectralControl_mul
+#check @ArithCoh.Archimedean.HeatZetaBridge.twoTermExpansion_mul
+#check @ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_mul_deriv_zero
+#check @ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_mul_ratio
+
+#print axioms ArithCoh.Archimedean.HeatZetaBridge.spectralTrace_mul
+#print axioms ArithCoh.Archimedean.HeatZetaBridge.spectralControl_mul
+#print axioms ArithCoh.Archimedean.HeatZetaBridge.twoTermExpansion_mul
+#print axioms ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_mul_deriv_zero
+#print axioms ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_mul_ratio
