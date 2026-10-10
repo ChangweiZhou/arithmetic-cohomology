@@ -1,0 +1,63 @@
+Parshin version first pass — Lean formalization, 9 October 2026
+Source package: PARSHIN_VERSION_FIRST_PASS_20261009.zip.
+Original note, verification script and supplied receipt are preserved under
+sources/parshin_first_pass_20261009. SOURCE_HASHES.json records checksums.
+The regression copy changes only the hardcoded output path; its exact-fraction
+regression passed eight decomposition examples, 144 contact exponents,
+coefficient tests and the genus2..20 threshold checks.
+
+Proved producers:
+Local: arbitrary finite natural-number decomposition data satisfy the exact
+normalized complement R_p+m*d_p=m*(1+wild_p), provided sum e*f=N and N!=0.
+Different exponents a>=e-1 and positive e prove nonnegative wild excess;
+a=e-1 proves tame wild excess zero. Multiplication by log p gives (3.1).
+The subtraction is performed in the reals, avoiding natural subtraction's
+truncation and preserving the sign of the wild correction.
+
+RingExtensions: the e/f degrees are actual Ideal.ramificationIdx and
+Ideal.inertiaDeg over the actual primesOverFinset in a finite Dedekind-ring
+extension. Ideal.sum_ramification_inertia derives the degree identity, so
+this adapter does not assume an arbitrary weighted degree sum. Different
+exponents a remain an explicit input; identification with the actual
+different ideal and its tame/lower-bound theorems is not supplied here.
+
+Global: the summed one-node complement, thickness gap (3.3), exact Parshin
+defect formula (4.1), and balanced cancellation are proved algebraically.
+The balanced formula includes the negative wild term, even without tameness.
+Given a bound on the same-metric geometric defect and the economical-field
+cost, the balanced defect differs from logDelta/2-3logRad by at most C+3B.
+For positive Delta and rad, the logarithmic estimate is equivalent to
+Delta <= exp(2C)*rad^6. This proves the conditional reduction; it does not
+prove the radical bound.
+
+Barrier: unbounded unramified one-node thickness defeats every fixed local
+reduced-node/discriminant coefficient budget. This is a cost-model theorem;
+realization of all such thicknesses by actual curves is not constructed.
+The tame-complement relation proves cost monotonicity under discriminant
+increase when the coefficient budget is nonnegative. The genus bound
+m<=3g-3 gives the sufficient c2>=3c1/2 threshold. The integer degree product
+24*2*3^6*3*8=839808 and quadratic Petri rank difference are verified.
+
+Remaining obligations:
+- Identify a with actual local different exponents, prove a>=e-1 and tame
+  equality, and identify local norm logarithms and discriminant contributions.
+- Construct the proposed number field and prove its actual degree bound,
+  ramification support, tameness, economical discriminant bound and stable
+  Picard model. The integer product alone does not construct this field.
+- Construct global stable curves, sheaf bases, Deligne pairing, metric and
+  ordinary/admissible comparisons giving the same-metric thick identity.
+- Prove the single-polynomial radical bound or the needed global estimate.
+  No unconditional Parshin inequality or abc consequence is asserted.
+- Larger-genus syzygy determinant complexes and unbounded-moduli analytic
+  control are not formalized by the numerical rank/threshold identities.
+
+No de Jong theorem, special genus3 divisor theorem, new axiom or proof escape
+is used. The arithmetic first pass is separate from FixedSExcess/MovingPrime;
+no identification of their polynomial packet with Delta_t is asserted.
+
+Verification: scripts/check_parshin_first_pass.py audits every declaration
+owned by four producers, rejects proof escapes in the local import closure,
+and records frozen source/config/compiler hashes. Only propext,
+Classical.choice and Quot.sound are permitted. See the adjacent JSON receipt
+and focused build log. Producer resource budgets stay at Lean defaults;
+only whole-environment audit traversal has an unlimited heartbeat counter.

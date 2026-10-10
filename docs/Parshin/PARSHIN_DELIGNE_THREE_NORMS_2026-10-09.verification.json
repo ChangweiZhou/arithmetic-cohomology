@@ -1,0 +1,66 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/deligne_three_norms_20261009/SOURCE_HASHES.json": "0a8134fab07313fb893e490743aa5388377fc8c96cf2ce563a478232fe63e8a0",
+    "docs/Parshin/sources/deligne_three_norms_20261009/USER_CHECKPOINT.txt": "00859b05a99a4665ef92eafc96dd15e63502c655515e5cd3ff504f1757551f63"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.DeligneThreeNorms.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-10T03:59:20.370345+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "93178da83cf2d0db883977fa37fada81dd8dee35",
+  "head_at_start": "93178da83cf2d0db883977fa37fada81dd8dee35",
+  "jobs": 3113,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 20,
+    "module_counts": {
+      "RequestProject.Parshin.DeligneThreeNorms.LineNorm": 13,
+      "RequestProject.Parshin.DeligneThreeNorms.MetricDegree": 3,
+      "RequestProject.Parshin.DeligneThreeNorms.ThreeNorms": 4
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/DeligneThreeNorms.lean": "d495fa02cf6b4767b8ab4311411d13dfb3a83ead2e8699f703d7ca954c48146d",
+    "RequestProject/Parshin/DeligneThreeNorms/Audit.lean": "f3f98dafd05cb405ee055ffeab0781813f3ac2244946bd8d0b038a6b1dffaa92",
+    "RequestProject/Parshin/DeligneThreeNorms/LineNorm.lean": "63d6a53d2ed5e4684dee3ef074e86c64e75f6d77c0a880f38c0535042fda85a4",
+    "RequestProject/Parshin/DeligneThreeNorms/MetricDegree.lean": "54ea27ed03ee7096ebf052d4f8ee1c4d81b80f99c8cf353170d0ae919908b2a3",
+    "RequestProject/Parshin/DeligneThreeNorms/ThreeNorms.lean": "bd1a3f1c7ba7c4c2c8c2af287e8e9cad2b3d68c6a38caf190e092fb3431e3a23",
+    "RequestProject/Parshin/PicardCanonicalPetri/Cancellation.lean": "7442ef89fd6eda639e49105504cdf34916ed05746483c00c3e3bc2ba979646b1",
+    "RequestProject/Parshin/PicardDelignePetri/Arithmetic.lean": "98a7a72012e010b1e32ffc3b8c986e8808053f54e9527261967b6c3351c5ac3e",
+    "RequestProject/Parshin/PicardDelignePetri/CompactFamily.lean": "68f95d26511f5f3ebc7a732a85489057713b0fae6af7b719adebc279b9068f9f",
+    "RequestProject/Parshin/PicardFittingBridge/SectionQuotient.lean": "4045d13c8cd622dbf7f6244a0e015d8f8eac3512d6811d128d7458271e223e9e",
+    "RequestProject/Parshin/PicardXLH/Cokernel.lean": "16094879a6b762383c0569947af13ad8b40982eb10999b65807702c9aae16de0",
+    "RequestProject/Parshin/PicardXLH/Presentation.lean": "a9177bc85355b2f8b84ba1c1fc7f3bc0b55f2993891c392fbb894e5290d2256f"
+  },
+  "log": "docs/Parshin/PARSHIN_DELIGNE_THREE_NORMS_2026-10-09.focused-check.txt",
+  "log_sha256": "824d14cda22f92436716c29f4952fbf9d636935ac126dabfbad7ba1b3d8a3475",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Actual complex line equivalence norm ratio: positive, independent of section/frame, equals one iff norm preserving; logarithmic metric-degree transport with explicit orientation; positive three-norm degree elimination and compactness bound reusing existing Deligne/Petri producers. Global determinant-of-cohomology, pairing, relative-duality/sheaf/base-change identifications and actual family metric/section realization remain unconstructed. No Fitting-to-isometry or Noether claim.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 11,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-10T03:57:30.294374+00:00"
+}
