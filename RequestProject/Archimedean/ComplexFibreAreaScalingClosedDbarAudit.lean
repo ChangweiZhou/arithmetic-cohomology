@@ -14,4 +14,4 @@ Hilbert graph, not from an assumed spectral eigenvalue law.
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_domain_areaScale_iff
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_areaScale_apply
 
-/-! Rerun with corrected original graph producer and explicit partial-operator field projections. -/
+/-! Recheck after successful true-graph CI run 38081497461 and fix explicit alpha\nparameter scope and graph-membership fst witness reductions. -/
