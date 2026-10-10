@@ -24,6 +24,9 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
+#print axioms ArithCoh.Faltings.Degeneration.subdivisionBump_poisson
+#print axioms ArithCoh.Faltings.Degeneration.subdivisionBump_energy
+#print axioms ArithCoh.Faltings.Degeneration.subdivisionCorrected_middle_poisson
 #print axioms ArithCoh.Faltings.Degeneration.integral_annularTent
 #print axioms ArithCoh.Faltings.Degeneration.integral_integral_annularTent
 #print axioms ArithCoh.Faltings.Degeneration.twoVertexGreen_poisson
