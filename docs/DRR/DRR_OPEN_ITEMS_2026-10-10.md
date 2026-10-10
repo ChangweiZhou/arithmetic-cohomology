@@ -1,23 +1,13 @@
 # DRR on `main`: open and problematic items
 
-Scan of `main` at `a3b00ad` (2026-10-10).
+**Scan point:** `main` at `58c2c69` (2026-10-10). First version: `a3b00ad`; the history of each item is in the "Since `a3b00ad`" column and in §6.
 
 **Scope.** This file lists only:
 
 - items that are not complete;
 - items whose statement, modelling or evidence has a problem.
 
-Completed components are left out, for example:
-
-- H⁰/H¹ finiteness;
-- the determinant calculus;
-- Serre symmetry at a fixed embedding;
-- the degree-0 heat expansion, zeta function and det′Δ⁰;
-- the positive degree-0/degree-1 eigenspace isometry;
-- finite harmonic H¹;
-- the local node-defect length.
-
-For a partly complete component, only the missing part is listed. Signatures were checked on `origin/main`.
+Completed components are left out. For a partly complete component, only the missing part is listed. Signatures were checked on `origin/main`.
 
 **Target** (`docs/DRR_STAGE1_CONSTITUTION.md`). For a regular projective flat arithmetic surface π : X → Spec 𝓞_K and an invertible L:
 
@@ -25,80 +15,126 @@ For a partly complete component, only the missing part is listed. Signatures wer
 
 together with the metrized version: an isometry up to a universal constant, which gives Noether's formula for L = O.
 
+**Count:** 8 integral items (I7 has 7 open steps), 9 metrized items, 7 modelling problems P1–P7 (P7 mostly closed; P8 from the first version is resolved).
+
 ---
 
 ## 1. Open: integral DRR
 
-| Id | Missing statement | What `main` has instead |
-|---|---|---|
-| I1 | CUBE (biadditivity of the cross-effect) for **every** L. This needs either a `HorizontalPresentation` for every L or insertion of vertical divisors. | `cube_of_horizontalPresentation (hL : HorizontalPresentation C L)` (`DRR/HorizontalCube/Word.lean`). The structure is `{ word : List (HorizontalStep C); iso : (wordLine C word).sheaf ≅ L.sheaf }`, and nothing constructs it for general L. |
-| I2 | VAR1 and VAR2 for every L, as **canonical isomorphisms** | Class level only, and only for horizontally presented L: `relativeRR_of_horizontalPresentation` and `absoluteRR_of_horizontalPresentation_of_mumford` (`DRR/HorizontalCube/RelativeRR.lean`); `absoluteRR_up/down_of_mumford` (`HorizontalIteration/AbsoluteReduction.lean`). |
-| I3 | Base twist: Det(M ⊗ N) = Det(M)·N^{⊗r}, and invariance of the torsion term | No endpoint. `modDet_tensor_mul` is norm multiplicativity, not this. |
-| I4 | ω_π and Serre symmetry **independent of the embedding**; Serre normalization beyond ℙ¹; regular ⇒ local complete intersection | `omegaAdj C` = det N ⊗ i*ω_{ℙᴺ}. Its docstring says embedding independence is not asserted. `SERRE_lambda` holds at the chosen embedding only. The normalization is checked only for ℙ¹ (`p1CanonicalSerreLambda_harmonic_normalization`). `LCIProjectiveFlatRelativeCurve` carries a supplied `RegularImmersionAtlas`. |
-| I5 | The Deligne pairing ⟨L,M⟩ for **arbitrary** L, M, identified with the cross-effect, with bilinearity and symmetry | `crossEffect_eq_normLine` covers finite flat horizontal divisors only. `PairingMaps/*` are abstract maps built from supplied `IntegralModel` exact rows. `DelignePairing.identification` assumes `hsym` (see P3). |
-| I6 | Globalizing MUM-loc: gluing the node charts into the surface's cotangent complex, and the identity Δ_π = localized c₂(T_π) with its multiplicities | Local algebra only (`Mumford/NodeCotangentDefect`, `SemistableBookkeeping`). Identifying a given semistable fibre with these models is not formalized. |
-| I7 | **MUM-glob:** λ(O)^{12} ≃ ⟨ω,ω⟩ ⊗ O(Δ_π), as a canonical trivialization of λ^{12} ⊗ ⟨ω,ω⟩^{-1} ⊗ O(−Δ_π) compatible with base change, including the canonical identification on the generic fibre (constitution, decision 4) | Every endpoint takes the conclusion's content as data. See the list below the table. |
-| I8 | Mumford's λ₂ ≃ λ^{13} ⊗ O(−Δ) for the actual curve | `mumford_m4_comparison` is near-definitional (see P4). |
+| Id | Missing statement | What `main` has instead | Since `a3b00ad` |
+|---|---|---|---|
+| I1 | CUBE (biadditivity of the cross-effect) for **every** L. This needs either insertion of a vertical divisor Γ ⊂ X_p (λ(M(Γ))/λ(M) = O(p)^{χ(Γ, M(Γ)\|_Γ)}) or a `HorizontalPresentation` for every L. | `cube_of_horizontalPresentation (hL : HorizontalPresentation C L)` (`DRR/HorizontalCube/Word.lean`). Nothing constructs `HorizontalPresentation` for general L. | none |
+| I2 | VAR1 and VAR2 for every L, as **canonical isomorphisms** | Class level only, for horizontally presented L: `relativeRR_of_horizontalPresentation`, `absoluteRR_of_horizontalPresentation_of_mumford`, `absoluteRR_up/down_of_mumford` | none |
+| I3 | Base twist: Det(M ⊗ N) = Det(M)·N^{⊗r}, and invariance of the torsion term | No endpoint. `modDet_tensor_mul` is norm multiplicativity, not this. | none |
+| I4 | ω_π and Serre symmetry **independent of the embedding**; Serre normalization beyond ℙ¹; regular ⇒ local complete intersection | `omegaAdj C` = det N ⊗ i*ω_{ℙᴺ}; its docstring disclaims embedding independence. `SERRE_lambda` holds at the chosen embedding. Normalization is checked only for ℙ¹. `RegularImmersionAtlas` is supplied data. | Local hypersurface adjunction added (`RelativeCanonical/LocalAdjunction`, `ArithmeticChartAdjunction`, `HypersurfaceConormal`, `HypersurfaceDeterminant`, `ZeroCodimension`). Independence from the embedding is still not claimed. |
+| I5 | The Deligne pairing ⟨L,M⟩ for **arbitrary** L, M, identified with the cross-effect, with bilinearity and symmetry | `crossEffect_eq_normLine` covers finite flat horizontal divisors only. `PairingMaps/*` are abstract maps built from supplied exact rows. `DelignePairing.identification` assumes `hsym` (P3). | none |
+| I6 | Gluing the node charts into the surface's cotangent complex; Δ_π = localized c₂(T_π) with its multiplicities | Local algebra only (`NodeCotangentDefect`, `SemistableBookkeeping`) | none |
+| **I7** | **MUM-glob:** λ(O)^{12} ≃ ⟨ω,ω⟩ ⊗ O(Δ_π) as a canonical, base-change-compatible trivialization, including the canonical identification on the generic fibre (constitution, decision 4) | **Route:** Mumford's construction through X ×_S X, the diagonal and the symmetric square (107 `Mumford/*` modules, reports `DRR_MUMFORD_FINITE_TENSOR`, `…GEOMETRIC_PRODUCT`, `…RESOLUTION`, `…COHOMOLOGY`, `…COMPARISON`, `…COHERENCE`, `…DESCENT`, `…EXTENSION`, `…ASSEMBLY`, all dated 2026-10-09). The proved steps and the seven open steps (a)–(g) are listed below the table. | **Route integrated into `main`** (previously only on the Parshin branch). The older conditional endpoints listed below remain conditional. |
+| I8 | Mumford's λ₂ ≃ λ^{13} ⊗ O(−Δ) for the actual curve (follows from I5 for L = ω together with I7) | `mumford_m4_comparison` is near-definitional (P4) | none |
 
-**Conditional endpoints for I7:**
+**I7: proved** (focused checks, 8054–8524 jobs, 79–257 declarations each):
 
-- `absoluteRR_*_of_mumford` take `hmum : (unitLine C).lambda ^ 12 = kappa * delta`, with κ, δ arbitrary.
-- `mumford_generic_section_descent` (`Mumford/GlobalMumford`) needs a supplied generic section μ.
-- `MumfordFiniteOrder` needs `MumfordPoweredData`.
-- `MUM_glob_conditional` (`Moduli/MumfordRigidity.lean:147`) needs `MumfordData`, a trivialization `τ_can`, and `hunits : ∀ u : Rˣ, u = 1 ∨ u = −1`.
-- `global_mumford_canonical` needs `MumfordDictionary`, `MumfordTwoPrimary` and `OddMumfordDatum`.
-- `Moduli/DetCohomology` needs `DetCohomologyInput`, with `CechResolutionExists` and `DetCohomologyBaseChange` as named Props.
-- `WeierstrassScheme.weierstrassStableFamily` takes H2–H6 as variables, and `StabilityPredicate.IsStable` is an arbitrary Prop.
+- product Čech complex computes sheaf cohomology in every degree;
+- finite three-term surface models for H⁰, H¹, H², with integral determinant lattices;
+- determinant transport invariant under homotopy (cone shears);
+- integral charts, transitions and cocycles for the symmetric square, without inverting 2;
+- the affine diagonal is a closed immersion, with Kähler kernel;
+- plane-curve adjunction from formal smoothness (`PlaneSmoothJacobian`, `PlaneUnimodularResidue`, `PlaneSmoothAdjunction`);
+- the factor-swap scheme morphism.
+
+**I7: open** (from the reports themselves):
+
+- (a) global gluing and descent of the symmetric-square determinant;
+- (b) common restriction models, and independence of the determinant model;
+- (c) normalization of graded identity and composition for the determinant;
+- (d) equivariance of the factor swap on the signed total complex;
+- (e) the diagonal is a Cartier divisor for an arbitrary smooth curve (from local to global);
+- (f) the isomorphism λ^{12} ≅ ⟨ω,ω⟩ ⊗ O(Δ) itself;
+- (g) integral and boundary extension across singular fibres (needed for Noether's formula).
+
+**Older conditional endpoints for I7** (each takes the conclusion's content as data):
+
+- `absoluteRR_*_of_mumford`, with `hmum` and κ, δ arbitrary;
+- `mumford_generic_section_descent`, which needs a supplied generic section μ;
+- `MumfordFiniteOrder`, which needs `MumfordPoweredData`;
+- `MUM_glob_conditional`, which needs `MumfordData`, `τ_can` and `hunits`;
+- `global_mumford_canonical`, which needs `MumfordDictionary`, `MumfordTwoPrimary` and `OddMumfordDatum`;
+- `Moduli/DetCohomology`, which needs `DetCohomologyInput`;
+- `weierstrassStableFamily`, which takes H2–H6 as variables.
 
 ---
 
 ## 2. Open: metrized DRR
 
-| Id | Missing statement | What `main` has instead |
-|---|---|---|
-| M1 | Spectral completeness in degree one, a degree-one heat trace and zeta function, and **det′Δ¹ = det′Δ⁰** | The eigenspace isometry `complexFibreIntegratedPositiveDegreeEigenspaceIsometry` and finite harmonic H¹. The full degree-one basis is a draft on `codex/drr-spectral-determinant-line-bridge-20261010`, not on `main`. |
-| M2 | Determinant scaling for the **actual** operator under area scaling | `constructedZetaDeterminant_ratio_scaling` assumes `hscale : ∀ i, scaledEigenvalue i = c * eigenvalue i` and a second `SpectralControl`/`TwoTermExpansion`. `ComplexFibreAreaScalingEnergy` proves only that pairings and energies scale. The spectrum for c·A is not related to the original. |
-| M3 | **The Quillen metric on an actual determinant line**, with a fixed sign convention | Not built. `zetaScaledNorm` rescales a real number. `QuillenMetricData` (`GagaComparison.lean`) is an arbitrary norm on `AnalyticDetLine : Type := ℂ`. `quillenMetrizedLine l2 logT` takes a free `logT`. `FiniteHermitian/DeterminantLine` is not imported by any archimedean file. See P1. |
-| M4 | GAGA: surjectivity on H⁰ and the isomorphism on H¹ | The maps and injectivity on H⁰ (`m5GagaComparisonMap_injective`) are proved. The rest is `GagaComparisonData { hL; surjH0; injH1; surjH1 }`, never instantiated. `M5GagaRR` is conditional on the fields of `CurveRRData`. |
-| M5 | Identification of the integral lattice (S6) with the analytic determinant line | Named input `IntegralDetData { latNorm; …; ident }`. No archimedean file imports SerreLambda, DRR or Lattice. |
-| M6 | The anomaly formula (Bott–Chern / Polyakov) | Named inputs `MetricVariation { bottChern; anomaly_eq }` and `AnalyticDetLineData.anomaly_relation`. `Lattice/QuillenNoGo.lean` uses the formula as a definition inside a model. |
-| M7 | The Arakelov Green function of the actual Laplacian, the Arakelov metric on ω, and the Deligne metric on ⟨L,M⟩ | Named input `ArakelovGreenSpectralDataExists` (`M5GreenConstruction`). In `ScalarGreenOperatorCore`, G is an arbitrary compact, symmetric, positive operator not tied to Δ_Ar. `M5MetrizedDelignePairing.genNorm` is arbitrary. The discharge `scalarGreenSpectralDataExists_of_core` claimed in commit `67391bd` (on `muse-branch`) does not exist on `main`. |
-| M8 | The normalized isometry with its universal constant, and Noether's formula 12h = W + Δ + δ_F − 4g·log 2π | `arithmeticDRR_isometry` and `totalDefect_constants` (`DRR/ArithmeticDRRIsometry_Lemma3`) take `MetrizedDRRInput` (see P2). ζ′(−1) is a free real number. The offset a_old(0) = −a_Add(0) + 4·log 2π between the 2008 paper and the Addendum is unresolved. Faltings 1984, p. 411 is unverified (`docs/DRR/CONSTANT_LEDGER_PRIMARY_SOURCES_2026-10-10.md`). |
-| M9 | Linking the degeneration analysis to actual fibres | `RequestProject/Faltings/**` proves graph and real-variable lemmas only, connected to no archimedean or DRR object. The Wentworth Galerkin energy (`44e405a`) and annulus ℓ¹ bounds are finite or model versions. Still missing: the geometric E_R(ε), positivity of the actual Dirichlet-to-Neumann operator, and the trace-ideal determinant. |
+| Id | Missing statement | What `main` has instead | Since `a3b00ad` |
+|---|---|---|---|
+| M1 | Identify the degree-one **geometric heat semigroup and its operator trace** | Proved:<ul><li>full degree-one Hilbert basis and eigenvalues (`…FullOneHilbertBasis`, `…FullOneSpectrum`);</li><li>degree-one zero eigenspace (`…OneZeroEigenspace`);</li><li>uniqueness of bounded operators;</li><li>the positive degree-one heat and Dirichlet series equal the degree-zero ones (`…PositiveOneHeatSeries_eq`, `…PositiveOneDirichletSeries_eq`), so det′Δ¹ = det′Δ⁰ at the level of positive spectral series;</li><li>a trace ledger with the weak-Hodge index (`…FullOneTraceLedger`).</li></ul> | **Mostly closed**; this item is now only the remainder |
+| M2 | Determinant scaling for the **actual** operator under area scaling | `constructedZetaDeterminant_ratio_scaling` assumes `hscale`. `ComplexFibreAreaScalingEnergy` proves only that pairings and energies scale. | none |
+| M3 | **Quillen metric on the actual line** det H⁰ ⊗ (det H¹)^∨ | `ConstructedSpectralMetricCandidate`: an explicit norm with factor (det′Δ)^{−1/2} on the modeled line `AnalyticDetLine = ℂ`. It is not identified with the actual determinant line. | Candidate added |
+| M4 | GAGA: surjectivity on H⁰ and the isomorphism on H¹ | Maps and injectivity on H⁰ are proved; the rest is `GagaComparisonData`, never instantiated. `M5GagaRR` is conditional on `CurveRRData`. | none |
+| M5 | Identification of the integral S6 lattice with the analytic determinant line | Named input `IntegralDetData`. No archimedean file imports SerreLambda, DRR or Lattice. | none |
+| M6 | Anomaly formula (Bott–Chern / Polyakov) | Named inputs `MetricVariation` and `AnalyticDetLineData.anomaly_relation` | none |
+| M7 | Arakelov Green function of the actual Laplacian; Arakelov metric on ω; Deligne metric on ⟨L,M⟩ | Named input `ArakelovGreenSpectralDataExists`. In `ScalarGreenOperatorCore`, G is not tied to Δ_Ar. `M5MetrizedDelignePairing.genNorm` is arbitrary. | Newer `M5ScalarLaplacian` integrated; still not tied to Δ_Ar |
+| M8 | Normalized isometry with its universal constant, and Noether's formula 12h = W + Δ + δ_F − 4g·log 2π | `arithmeticDRR_isometry` takes `MetrizedDRRInput` (P2). Three open points: ζ′(−1) is a free real number; the offset a_old(0) = −a_Add(0) + 4·log 2π is unresolved; Faltings 1984, p. 411 is unverified. | none |
+| M9 | Link the degeneration analysis (Faltings graph δ, Wentworth annulus and Fourier) to actual fibres | Graph and real-variable lemmas: general weighted projection bound, intersection-matrix radical, one-loop δ with −6·log det Y. Wentworth Galerkin Neumann identity, annulus ℓ¹ bounds, infinite Fourier graph domain (`58c2c69`). | More lemmas; still not linked |
 
 ---
 
 ## 3. Problematic: modelling and evidence
 
-| Id | Problem | Where | What to do |
+| Id | Problem | Where | Since `a3b00ad` |
 |---|---|---|---|
-| P1 | **Sign of the Quillen correction is not fixed.** `zetaScaledNorm Z n = n · exp(zetaLogNormCorrection Z)` with `zetaLogNormCorrection = −Re ζ′(0)/2`, so the factor is (det′Δ)^{+1/2}. `QuillenAnalyticData` has `hQ = hL2 − logDet`, with no factor ½. On λ = det H⁰ ⊗ (det H¹)^{−1}, only ‖·‖_{L²}·(det′Δ)^{−1/2} gives a scaling exponent independent of h⁰ (it is (1−g)/6 + deg L/4; third Parshin record, §2.7). | `Archimedean/ComplexFibreMinimalHeatZetaInterface.lean:119–124`; `DeligneConstantMetric_Lemma3` | Fix the line (λ or λ^∨) and the sign in one definition. Add the h⁰-independence check as a regression. |
-| P2 | **`MetrizedDRRInput` sets a fibre-dependent quantity equal to a constant.** The field `anomaly_ag : anomaly = NC.a_g`, where `anomaly` is the Quillen-to-L² defect (`anomaly_eq : m5NormDefect lamQuillen lamL2 1 = anomaly`). That defect depends on det′Δ of the fibre; a(g) is universal. Actual families cannot satisfy the structure. | `DRR/ArithmeticDRRIsometry_Lemma2.lean:37–47` | Move a(g) to the Deligne isometry (λ_Q^{12} versus the Deligne pairing with Arakelov metrics). Keep the Quillen/L² defect as the fibre function ½·log det′Δ. |
-| P3 | **`DelignePairing.identification` is proved by its hypothesis.** It takes `hsym : spanSingleton (L.sec * M.sec) = (pairingLattice4 …).ideal`; the docstring says the remaining geometry is "isolated in the named hypothesis `hsym`". | `Mumford/DelignePairingGeom.lean` | Count it as I5, not as a pairing construction. |
-| P4 | **`mumford_m4_comparison` is near-definitional.** Its proof rewrites by `comparison_omega_sq_exact` (assuming `SerreLatticeData I0 Iω`) and the definitions `mumfordDifference`, `pairingLattice`. Here ⟨ω,ω⟩ is *defined* as the cross-effect of I2, I0, Iω. | `Mumford/MumfordFiniteOrder.lean:138` | Count it as I8; it is not Mumford's isomorphism. |
-| P5 | **The Mumford normalization in VAR2 is a bare equation between arbitrary classes.** `hmum : λ(O)^12 = kappa * delta`, with κ, δ in Pic(𝓞_K) not identified with ⟨ω,ω⟩ or O(Δ); `cross` is not identified with the Deligne pairing. | `DRR/HorizontalCube/RelativeRR.lean:127`; `HorizontalIteration/AbsoluteReduction.lean` | Replace κ, δ by the geometric classes once I5–I7 exist. |
-| P6 | **`relative_drr` is abstract and never applied to the actual λ.** It takes the Props `hq` and `hS`; its only consumers are `quad_zsmul_degree` and `MumZero`. | `Lattice/DeligneRR.lean` | Either instantiate it with `curveLambda` or mark it as abstract. |
-| P7 | **Evidence gaps.** No focused-check or receipt in `docs/` for: `Moduli/*`, `MumfordFiniteOrder`, `IntegralLinesOmegaSq`, `DelignePairingGeom`, `WeierstrassDiscriminant` (commit messages only; `269d4ea` is "WIP"), and `MumfordGlue*`, `MumfordTwoTorsion*` (from the Muse selection). The Faltings modules passed CI on their branch, but no receipt is stored on `main` and `RequestProject/Faltings/Audit.lean` still says "not executed". Analytic receipts are focused, per-module checks; axiom reports cover generic endpoints, not the geometric dependency closure. | `docs/verification/*`, `docs/DRR/provenance/*` | Add focused checks with axiom traversal for these modules before they are cited. |
-| P8 | **Out-of-date documents on `main`.** `README.md` (1 Oct) says the proper-curve endpoint "still assumes finiteness of H⁰ and H¹". `docs/S4_C7_CHECKPOINT4.md` (2 Oct) records `arithmeticCurve_H0_finite`/`_H1_finite` with no such hypothesis. `docs/DRR_PROOF_ARCHITECTURE.md` and `docs/DRR_DETERMINANT_API_AUDIT.md` say "Nothing here is compiled" and predate the layer-A–D checks. | `README.md`, `docs/DRR_PROOF_ARCHITECTURE.md`, `docs/DRR_DETERMINANT_API_AUDIT.md` | Update the status lines. |
+| P1 | **Two Quillen sign conventions coexist.** `zetaScaledNorm Z n = n · exp(zetaLogNormCorrection Z)` with `zetaLogNormCorrection = −Re ζ′(0)/2`, which gives the factor (det′Δ)^{+1/2}. `ConstructedSpectralMetricCandidate` uses exp(−zetaLogNormCorrection), which gives (det′Δ)^{−1/2}. On λ = det H⁰ ⊗ (det H¹)^∨ only (det′Δ)^{−1/2} gives a scaling exponent independent of h⁰, namely (1−g)/6 + deg L/4 (third Parshin record, §2.7). | `Archimedean/ComplexFibreMinimalHeatZetaInterface.lean:119–124`; `ConstructedSpectralMetricCandidate.lean:49–50` | Now inconsistent between files. Fix: keep (det′Δ)^{−1/2} on λ, and make `zetaScaledNorm` either use it or declare the dual line. |
+| P2 | **`MetrizedDRRInput.anomaly_ag : anomaly = NC.a_g`** sets the Quillen-to-L² defect (fibre-dependent, `anomaly_eq : m5NormDefect lamQuillen lamL2 1 = anomaly`) equal to the universal a(g). Actual families cannot satisfy this. | `DRR/ArithmeticDRRIsometry_Lemma2.lean:37–47` | unchanged. Fix: a(g) belongs in the Deligne isometry; the Quillen/L² defect stays the fibre function ½·log det′Δ. |
+| P3 | **`DelignePairing.identification` is proved by its own hypothesis** `hsym : spanSingleton (L.sec * M.sec) = (pairingLattice4 …).ideal`. | `Mumford/DelignePairingGeom.lean` | unchanged; count it as I5 |
+| P4 | **`mumford_m4_comparison` is near-definitional.** Its proof rewrites by `comparison_omega_sq_exact` (under `SerreLatticeData`) and definitions in which ⟨ω,ω⟩ *is* the cross-effect of I2, I0, Iω. | `Mumford/MumfordFiniteOrder.lean:138` | unchanged; count it as I8 |
+| P5 | **The Mumford normalization in VAR2 is a bare equation:** `hmum : λ(O)^12 = kappa * delta`, with κ, δ ∈ Pic(𝓞_K) arbitrary, and `cross` not identified with the Deligne pairing. | `DRR/HorizontalCube/RelativeRR.lean:127`; `HorizontalIteration/AbsoluteReduction.lean` | unchanged |
+| P6 | **`relative_drr` is abstract** (Props `hq`, `hS`) and never applied to the actual λ. | `Lattice/DeligneRR.lean` | unchanged |
+| P7 | **Evidence.** The modules flagged earlier (`Moduli/*`, `MumfordFiniteOrder`, `IntegralLinesOmegaSq`, `DelignePairingGeom`, `WeierstrassDiscriminant`, `MumfordGlue*`, `MumfordTwoTorsion*`) now compile in the full default-target build (10824 jobs). Of these, only `Moduli.WeierstrassScheme` appears in the round-1 aggregate axiom log. | `verification/main-integration-20261010*/`, `verification/main-push-sync-20261010/` | **mostly closed**: what remains is axiom-audit coverage of the flagged modules |
 
 ---
 
-## 4. DRR outputs used by the Parshin records, and which items block them
+## 4. DRR outputs used by the Parshin records, and what blocks them
 
 | Output | Used in | Blocked by |
 |---|---|---|
-| Noether: 12h_F = W + Δ + δ_F − 12·log 2π (genus 3) | the W and h formulas; targets (T) and (B) | I6, I7, M1, M3–M8 (and P1, P2) |
-| Gate D: K = ⟨ω,ω⟩ ≅ λ₂ ⊗ λ^{-1} on the actual model | the Petri section j_ν, Ξ, the Picard direct section | I5 for L = ω (ω has no horizontal presentation on `main`); integral vanishing of H¹(ω²); I4 (ω depends on the embedding) |
-| Mumford λ₂ ≃ λ^{13} ⊗ O(−Δ) | Ξ = j_ν ⊗ 1_Δ ∈ λ^9 | I7, I8 (and P4) |
+| Noether: 12h_F = W + Δ + δ_F − 12·log 2π (genus 3) | the W and h formulas; targets (T) and (B) | I6, I7 (f)(g), M1–M8, P1, P2 |
+| Gate D: K = ⟨ω,ω⟩ ≅ λ₂ ⊗ λ^{-1} on the actual model | the Petri section j_ν, Ξ, the Picard direct section | I4, I5 for L = ω, integral H¹(ω²) = 0 |
+| Mumford's λ₂ ≃ λ^{13} ⊗ O(−Δ) | Ξ = j_ν ⊗ 1_Δ ∈ λ^9 | I7, I8, P4 |
 
 ---
 
-## 5. Dependency order for closing
+## 5. Order of work
 
-1. **I4** (ω_π and Serre independent of the embedding) and **I1** (presentation of every L, or vertical insertion). Together these give CUBE, and **I2** at class level.
-2. **I5** (the Deligne pairing for arbitrary L). This also gives gate D at the integral level, once H¹(ω²) = 0 is proved.
-3. **I6** (node gluing; Δ = localized c₂), then **I7/I8** (MUM-glob and the λ₂ comparison).
-4. **I2** and **I3** at the level of isomorphisms.
-5. **M1** (degree one), then **M3** (Quillen metric; fix **P1** first), **M4** (GAGA), **M5** (lattice link).
-6. **M7** (Arakelov Green function and metrics), then **M6** (anomaly).
-7. **M8** (normalized isometry; fix **P2** first). With M2, this yields Noether's formula with its constant.
+**Short items:**
+
+- P1 (one convention);
+- P2 (move a(g) into the Deligne isometry);
+- I3 (one algebraic lemma);
+- the remaining axiom-audit coverage in P7.
+
+**Three lines that can run in parallel:**
+
+- integral: I1 → I5 (with I4), then I2 at the level of isomorphisms;
+- Mumford: I6 and I7 (a)→(b)→(c)→(d)/(e)→(f)→(g), then I8;
+- metrized: M1 remainder → M3 → M4 → M5; M7 → M6; then M2 and M8.
+
+**The longest chain** is I7 (a)→(g). Noether's formula, the DRR output the Parshin records use most, is at its end and also needs M8.
+
+---
+
+## 6. Changes from the first version (`a3b00ad`)
+
+**Closed or reduced:**
+
+- P8 (out-of-date documents) is resolved: the README now points to the integration reports and marks the older "C7 assumed" text as historical. `docs/DRR/GAP_MAP_2026-10-10.md` is current.
+- M1 is reduced to the identification of the geometric heat trace.
+- P7 is reduced to axiom-audit coverage.
+
+**Re-scoped:** I7 now has a construction route on `main`, with seven open steps.
+
+**Changed for the worse:** P1, because two conventions now coexist.
+
+**Correction:** the first version did not mention the Mumford product/symmetric-square modules. On 2026-10-10 at `a3b00ad` they were on `codex/parshin-ramification` only, and the scan covered `main` only.
+
+**Removed:** the earlier flag on the sign of the one-loop δ model; `main` has −6·log det Y.
