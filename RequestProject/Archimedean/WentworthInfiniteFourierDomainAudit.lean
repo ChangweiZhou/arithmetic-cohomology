@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthInfiniteFourierDomain
+import RequestProject.Archimedean.WentworthInfiniteFourierDiskBridge
 
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.weight_mul_inverse
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_outward
@@ -13,3 +13,8 @@ import RequestProject.Archimedean.WentworthInfiniteFourierDomain
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_mem_domain
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv
 #print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv_inverse_energy_le
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.positive_fourier_diagonal_green
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_extension_eq_exp
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_neumann_eq_exp
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_inner_neumann_eq_diag
