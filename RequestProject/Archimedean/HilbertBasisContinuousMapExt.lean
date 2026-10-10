@@ -17,7 +17,7 @@ new density hypothesis is introduced.
 @[expose] public noncomputable section
 set_option autoImplicit false
 
-open scoped Topology InnerProductSpace
+open scoped Topology InnerProductSpace NNReal
 
 namespace ArithCoh.Archimedean
 
