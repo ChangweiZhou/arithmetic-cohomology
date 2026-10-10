@@ -84,6 +84,7 @@ theorem twoSidedAnnulusCorrection_summable (r : ℝ)
     funext n
     rw [twoSidedAnnulusCorrection_eq r hr0 hr1 n]
     ring
+  change Summable (fun n : ℕ => twoSidedAnnulusCorrection r n)
   rw [hEq]
   exact hs4
 
@@ -138,7 +139,6 @@ theorem twoSidedAnnulusCorrection_tsum_le (r : ℝ)
     _ = 4 * r / (1 - r) ^ 3 := by
       have hden : (1 - r) ≠ 0 := ne_of_gt (sub_pos.mpr hr1)
       field_simp [hden]
-      <;> ring
 
 theorem twoSidedAnnulusCorrection_tsum_nonneg (r : ℝ)
     (hr0 : 0 ≤ r) (hr1 : r < 1) :
