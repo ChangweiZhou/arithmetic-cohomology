@@ -42,7 +42,7 @@ theorem greenDiagonalRatio_tendsto_change
     (hGreen : Tendsto (fun q => G q / zMod q) l (nhds c))
     (hUnit : Tendsto unitMod l (nhds a)) :
     Tendsto (fun q => G q / (zMod q * unitMod q)) l (nhds (c / a)) := by
-  have h := hGreen.div₀ hUnit ha
+  have h := hGreen.div hUnit ha
   simpa only [div_div_eq_div_mul] using h
 
 /-- In a local parameter, the Green norm c_z = exp(rho_z).
@@ -89,7 +89,9 @@ Faltings's residue isometry (printed p. 392). -/
 theorem greenCotangentNorm_frame_change (rho a : ℝ) (ha : 0 < a) :
     Real.exp (-(rho - Real.log a)) =
       a * Real.exp (-rho) := by
-  rw [neg_sub, Real.exp_add, Real.exp_log ha]
-  ring
+  calc
+    Real.exp (-(rho - Real.log a)) =
+        Real.exp (Real.log a + (-rho)) := by congr 1; ring
+    _ = a * Real.exp (-rho) := by rw [Real.exp_add, Real.exp_log ha]
 
 end ArithCoh.Faltings.Calculus
