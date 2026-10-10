@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Tactic
 
+set_option autoImplicit false
+
 /-!
 # Wentworth 2008 Lemma 3.3: a finite Fourier Green-energy lemma
 
@@ -50,10 +52,14 @@ theorem boundaryFlux_hasDerivAt (u v : ι → ℝ → ℝ) (omega : ι → ℝ)
     (t : ℝ) :
     HasDerivAt (boundaryFlux u v)
       (∑ i : ι, (v i t)^2 + (omega i)^2 * (u i t)^2) t := by
-  unfold boundaryFlux
-  apply HasDerivAt.fun_sum
-  intro i hi
-  convert (hu i t).mul (hv i t) using 1 <;> ring
+  have h : HasDerivAt
+      (fun s => ∑ i ∈ (Finset.univ : Finset ι), u i s * v i s)
+      (∑ i ∈ (Finset.univ : Finset ι),
+          (v i t)^2 + (omega i)^2 * (u i t)^2) t := by
+    apply HasDerivAt.fun_sum
+    intro j hj
+    convert (hu j t).mul (hv j t) using 1 <;> ring
+  simpa only [boundaryFlux, Finset.sum] using h
 
 /-- Because flux derivative is a sum of squares, the flux increases inward. -/
 theorem boundaryFlux_monotone (u v : ι → ℝ → ℝ) (omega : ι → ℝ)
@@ -71,14 +77,19 @@ theorem boundaryFlux_monotone (u v : ι → ℝ → ℝ) (omega : ι → ℝ)
 theorem boundaryEnergy_hasDerivAt (u v : ι → ℝ → ℝ)
     (hu : ∀ i t, HasDerivAt (u i) (v i t) t) (t : ℝ) :
     HasDerivAt (boundaryEnergy u) (2 * boundaryFlux u v t) t := by
-  unfold boundaryEnergy boundaryFlux
-  convert (HasDerivAt.fun_sum
-    (u := Finset.univ) (fun i (_ : i ∈ Finset.univ) => (hu i t).pow 2)) using 1
-  · ring
-  · simp only [← Finset.mul_sum]
+  have h : HasDerivAt
+      (fun s => ∑ i ∈ (Finset.univ : Finset ι), (u i s)^2)
+      (∑ i ∈ (Finset.univ : Finset ι), 2 * u i t * v i t) t := by
+    apply HasDerivAt.fun_sum
+    intro i hi
+    convert (hu i t).pow 2 using 1 <;> ring
+  have heq : (∑ i : ι, 2 * u i t * v i t) =
+      2 * ∑ i : ι, u i t * v i t := by
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
     ring
+  simpa only [boundaryEnergy, boundaryFlux, heq] using h
 
 /-- The finite Fourier circle norm can only grow when extending harmonically
 inward from an exterior region with nonnegative outgoing Dirichlet energy.
