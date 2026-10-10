@@ -66,7 +66,7 @@ receipt = {
     'source_closure_count': len(seen), 'source_scan_findings': findings,
     'inputs_unchanged': stable, 'input_sha256': before, 'log_sha256': sha(log),
     'git_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-    'scope': 'Actual completedBaseMap injection over arbitrary commutative coefficient rings, via explicit diagonal-slice raw retraction and proof it annihilates defining-ideal multiples. No domain/normality/grading premise. Full quotient grading/invariant ring equivalence, normality and global stable geometry remain unproduced.'
+    'scope': 'Actual completedBaseMap injection over arbitrary commutative coefficient rings, via explicit diagonal-slice raw retraction and proof it annihilates defining-ideal multiples. No domain/normality/grading premise for base injection. Actual coordinate regularity from coefficient-parameter regularity and actual ambient hypersurface nonzerodivisor over domains with nonzero parameter. Full quotient grading/invariant ring equivalence, normality and global stable geometry remain unproduced.'
 }
 (ROOT / 'docs/Parshin/PICARD_INVARIANT_NORMALIZATION2_2026-10-10.verification.json').write_text(
     json.dumps(receipt, indent=2) + '\n')

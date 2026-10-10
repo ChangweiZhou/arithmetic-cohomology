@@ -1,1 +1,2 @@
 import RequestProject.Parshin.PicardInvariantNormalization2.BaseInjection
+import RequestProject.Parshin.PicardInvariantNormalization2.CoordinateRegularity

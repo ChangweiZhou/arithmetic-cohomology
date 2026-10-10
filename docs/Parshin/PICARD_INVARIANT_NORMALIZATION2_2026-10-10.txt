@@ -19,12 +19,32 @@ No new conclusion-containing Input structure or arithmetic hypothesis
 is introduced. No infinite convergence assertion is needed: each slice
 is an already defined formal series and rho is a finite sum.
 
+CoordinateRegularity follow-up proves saturation of the ACTUAL ideal
+(UV-s) by either formal coordinate when s is left-regular in R. Hence
+U and V are left-regular in the actual SeriesNode quotient. A nonzero
+parameter over a domain (in particular a DVR) supplies this coefficient
+regularity automatically. Formal variables are regular even over a
+nonreduced coefficient ring. The actual ambient equation UV-s is also
+proved left-regular over a domain with nonzero s.
+
+These are prerequisites, not a proof of target domain or normality.
+They permit the cubic-cover character argument to cancel U^2 and U^4
+without a supplied target IsDomain instance; actual character separation
+is a separate producer being implemented by Sparkie.
+
 Remaining: bundled descended linear retraction; actual signed grading
 and zero-part ring equivalence; target IsDomain/IsIntegrallyClosed;
 actual completed cubic-cover injection and unconditional integral closure;
 global blowup/stable Scheme and Hodge/metric realization. Theorems
 requiring target normality do not become unconditional from this injection.
 Sparkie's separate conductor checkpoint is neither duplicated nor modified.
+
+Library obstruction: the pinned mathlib audit found no ready Serre R1/S2
+criterion, Cohen--Macaulay hypersurface producer, regular-local normality
+criterion or DVR formal-node normality theorem. Existing univariate
+power-series noetherian/UFM and adic Weierstrass division results do not
+instantiate these missing facts for this actual bivariate quotient.
+Coordinate and equation regularity close concrete prerequisites only.
 
 Validation: companion focused-check.txt and verification.json.
 Focused build and recursive kernel audit; default producer budgets,

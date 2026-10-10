@@ -10,7 +10,8 @@ run_cmd do
   if env.header.isModule then
     throwError "PICARD_INVARIANT_NORMALIZATION2_REQUIRES_PRIVATE_IMPORT_MODE"
   let modules : Array Name := #[
-    `RequestProject.Parshin.PicardInvariantNormalization2.BaseInjection
+    `RequestProject.Parshin.PicardInvariantNormalization2.BaseInjection,
+    `RequestProject.Parshin.PicardInvariantNormalization2.CoordinateRegularity
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
