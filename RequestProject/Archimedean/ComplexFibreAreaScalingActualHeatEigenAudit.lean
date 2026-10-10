@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatEigen
+
+#check @ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_originalBasis
+#check @ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_transportedBasis
+#check @ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_scaled_transportBasis
+
+#print axioms ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_originalBasis
+#print axioms ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_transportedBasis
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_scaled_transportBasis
