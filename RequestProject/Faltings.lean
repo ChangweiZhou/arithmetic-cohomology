@@ -8,6 +8,8 @@ import RequestProject.Faltings.TwoVertexGreen
 import RequestProject.Faltings.OneLoopDelta
 import RequestProject.Faltings.RRVariation
 import RequestProject.Faltings.IntersectionMatrix
+import RequestProject.Faltings.IntersectionMatrixRadical
+import RequestProject.Faltings.WeightedProjectionBound
 import RequestProject.Faltings.GreenInsertion
 
 /-!
