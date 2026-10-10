@@ -124,7 +124,8 @@ theorem mixedBackward_norm_le (t : ℝ) (ht : 0 ≤ t)
       perturb_inverse_bound K hK _
     _ ≤ ‖g‖ / (1 - ‖K‖) := by
       gcongr
-      exact outwardHilbert_norm_le t ht g
+      · exact (sub_pos.mpr hK).le
+      · exact outwardHilbert_norm_le t ht g
 
 /-- A graph-domain bound on every inverse output, without assuming
 the desired estimate among the premises. -/
