@@ -97,6 +97,11 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.coordinateModulusSlope_tendsto
 #print axioms ArithCoh.Faltings.Calculus.greenDiagonalCoefficient_hasDerivAt_change
 #print axioms ArithCoh.Faltings.Calculus.m5GreenLeadingCoefficient_actualChartTransition
+#print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionModulus_pos
+#print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionModulus_cocycle
+#print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionModulus_inverse_product
+#print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionLogCocycle
+#print axioms ArithCoh.Faltings.Calculus.m5ActualGreenFrameTransport_cocycle
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
