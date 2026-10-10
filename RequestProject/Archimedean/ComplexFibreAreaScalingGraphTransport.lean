@@ -78,11 +78,11 @@ def complexFibreAreaScaleFormUnit : ℂˣ :=
 of the *same* actual degree-one L² Hilbert space. -/
 def complexFibreAreaScaleFormEquiv : F ≃L[ℂ] F :=
   ContinuousLinearEquiv.smulLeft
-    (complexFibreAreaScaleFormUnit C σ hSmooth L P A H c hc)
+    (complexFibreAreaScaleFormUnit c hc)
 
 @[simp] theorem complexFibreAreaScaleFormEquiv_apply (y : F) :
-    complexFibreAreaScaleFormEquiv C σ hSmooth L P A H c hc y = alpha • y := by
-  change (complexFibreAreaScaleFormUnit C σ hSmooth L P A H c hc) • y = _
+    complexFibreAreaScaleFormEquiv C σ hSmooth L P H c hc y = alpha • y := by
+  change (complexFibreAreaScaleFormUnit c hc) • y = _
   rfl
 
 /-- A continuous complex-linear equivalence of the true Hilbert graph
@@ -90,7 +90,7 @@ ambients, not merely a map of abstract eigenvalue arrays. -/
 def complexFibreAreaScaleGraphEquiv : G0 ≃L[ℂ] G1 :=
   ((WithLp.prodContinuousLinearEquiv 2 ℂ E0 F).trans
     ((U).toContinuousLinearEquiv.prodCongr
-      (complexFibreAreaScaleFormEquiv C σ hSmooth L P A H c hc))).trans
+      (complexFibreAreaScaleFormEquiv C σ hSmooth L P H c hc))).trans
         (WithLp.prodContinuousLinearEquiv 2 ℂ E1 F).symm
 
 /-- Explicit evaluation on the original L² graph ambient. -/
@@ -99,7 +99,7 @@ theorem complexFibreAreaScaleGraphEquiv_apply (x : E0) (y : F) :
       (complexFibreAreaScaleGraphEquiv C σ hSmooth L P A H c hc
         (WithLp.toLp 2 (x, y))) =
           (U x, alpha • y) := by
-  change (U x, complexFibreAreaScaleFormEquiv C σ hSmooth L P A H c hc y) =
+  change (U x, complexFibreAreaScaleFormEquiv C σ hSmooth L P H c hc y) =
     (U x, alpha • y)
   rw [complexFibreAreaScaleFormEquiv_apply]
 
@@ -111,7 +111,7 @@ theorem complexFibreAreaScaleGraphEquiv_ofSmooth
       g1 (U0 f) := by
   apply (WithLp.prodContinuousLinearEquiv 2 ℂ E1 F).injective
   change (U (j0 f),
-    complexFibreAreaScaleFormEquiv C σ hSmooth L P A H c hc (d0 f)) =
+    complexFibreAreaScaleFormEquiv C σ hSmooth L P H c hc (d0 f)) =
       (j1 (U0 f), d1 (U0 f))
   apply Prod.ext
   · exact complexFibreLineL2AreaScaleUnitary_onSmooth C σ hSmooth L P A H c hc f
@@ -128,7 +128,7 @@ theorem complexFibreAreaScaleGraphEquiv_smoothRange :
   ext z
   constructor
   · rintro ⟨_, ⟨f, rfl⟩, rfl⟩
-    exact ⟨U0 f, complexFibreAreaScaleGraphEquiv_ofSmooth C σ hSmooth L P A H c hc f⟩
+    exact ⟨U0 f, (complexFibreAreaScaleGraphEquiv_ofSmooth C σ hSmooth L P A H c hc f).symm⟩
   · rintro ⟨f, rfl⟩
     refine ⟨g0 ((U0).symm f), ⟨(U0).symm f, rfl⟩, ?_⟩
     rw [complexFibreAreaScaleGraphEquiv_ofSmooth,
@@ -155,11 +155,14 @@ theorem complexFibreAreaScaleGraphEquiv_mem_iff (v : G0) :
   have h := complexFibreAreaScaleGraphEquiv_closedGraph C σ hSmooth L P A H c hc
   constructor
   · intro hv
-    rw [← h]
-    exact ⟨v, hv, rfl⟩
+    have himage : W v ∈ (W '' (B0 : Set G0)) := ⟨v, hv, rfl⟩
+    rw [h] at himage
+    exact himage
   · intro hv
-    rw [← h] at hv
-    obtain ⟨w, hw, heq⟩ := hv
+    have himage : W v ∈ (W '' (B0 : Set G0)) := by
+      rw [h]
+      exact hv
+    obtain ⟨w, hw, heq⟩ := himage
     have he : w = v := W.injective heq
     rwa [he] at hw
 
@@ -167,7 +170,7 @@ theorem complexFibreAreaScaleGraphEquiv_mem_iff (v : G0) :
 closed densely defined Dolbeault operators on completed L² spaces. -/
 theorem complexFibreIntegratedDbarOperator_graph_areaScale_iff
     (x : E0) (y : F) :
-    (x, y) ∈ T0.graph ↔ (U x, alpha • y) ∈ T1.graph := by
+    (x, y) ∈ (T0).graph ↔ (U x, alpha • y) ∈ (T1).graph := by
   rw [complexFibreIntegratedDbarOperator_graph C σ hSmooth L P A H,
     complexFibreIntegratedDbarOperator_graph C σ hSmooth L P A1 H]
   change WithLp.toLp 2 (x, y) ∈ B0 ↔
