@@ -1,5 +1,6 @@
 import RequestProject.Parshin.DoubleConicSections.JacobianFrame
 import RequestProject.Parshin.DoubleConicSections.OverlapRelations
+import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_transition_multiplier_identity
@@ -10,3 +11,8 @@ import RequestProject.Parshin.DoubleConicSections.OverlapRelations
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_relations_from_inverse
 #print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_roundtrip_from_inverse
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.overlap_universal_coordinate_certificate
+#print axioms ArithCoh.Parshin.DoubleConicSections.five_not_dvd_discriminant
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_discriminant_unit
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_chart_jacobian_bezout
