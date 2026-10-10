@@ -66,10 +66,10 @@ theorem complexFibreAreaScale_closedDbar_on_invUnitary
     ∃ x : (T0).domain,
       U (x : E0) = (z : E1) ∧
       T1 z = alpha • T0 x := by
-  let x : E0 := U.symm (z : E1)
+  let x : E0 := (U).symm (z : E1)
   have hxScaled : U x ∈ (T1).domain := by
-    change U (U.symm (z : E1)) ∈ (T1).domain
-    rw [U.apply_symm_apply]
+    change U ((U).symm (z : E1)) ∈ (T1).domain
+    rw [(U).apply_symm_apply]
     exact z.property
   have hx : x ∈ (T0).domain :=
     (complexFibreIntegratedDbarOperator_domain_areaScale_iff
@@ -79,9 +79,9 @@ theorem complexFibreAreaScale_closedDbar_on_invUnitary
       z = (⟨U x, (complexFibreIntegratedDbarOperator_domain_areaScale_iff
         C σ hSmooth L P A H c hc x).mp hx⟩ : (T1).domain) := by
     apply Subtype.ext
-    exact (U.apply_symm_apply (z : E1)).symm
+    exact ((U).apply_symm_apply (z : E1)).symm
   refine ⟨x0, ?_, ?_⟩
-  · exact U.apply_symm_apply (z : E1)
+  · exact (U).apply_symm_apply (z : E1)
   · rw [hz]
     exact complexFibreIntegratedDbarOperator_areaScale_apply
       C σ hSmooth L P A H c hc x hx
@@ -110,10 +110,10 @@ theorem complexFibreIntegratedDbarAdjoint_areaScale_forward
         ⟨y, hy⟩ x
     calc
       ⟪alpha • U w, (z : E1)⟫_ℂ =
-          ⟪U (alpha • w), (z : E1)⟫_ℂ := by rw [U.map_smul]
-      _ = ⟪alpha • w, U.symm (z : E1)⟫_ℂ :=
-        U.inner_map_eq_flip (alpha • w) (z : E1)
-      _ = ⟪alpha • w, (x : E0)⟫_ℂ := by rw [← hx, U.symm_apply_apply]
+          ⟪U (alpha • w), (z : E1)⟫_ℂ := by rw [(U).map_smul]
+      _ = ⟪alpha • w, (U).symm (z : E1)⟫_ℂ :=
+        (U).inner_map_eq_flip (alpha • w) (z : E1)
+      _ = ⟪alpha • w, (x : E0)⟫_ℂ := by rw [← hx, (U).symm_apply_apply]
       _ = (star alpha : ℂ) * ⟪w, (x : E0)⟫_ℂ :=
         inner_smul_left _ _ _
       _ = alpha * ⟪y, T0 x⟫_ℂ := by
