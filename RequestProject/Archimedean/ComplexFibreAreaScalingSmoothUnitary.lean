@@ -66,7 +66,7 @@ def complexFibreLineEnergySectionAreaScaleUnitary : E0 ≃ₗᵢ[ℂ] E1 where
     (complexFibreLineEnergySectionAreaScaleEquiv
       C σ hSmooth L P A H c hc).trans
       (LinearEquiv.smulOfNeZero ℂ E1 (Real.sqrt c : ℂ)⁻¹
-        (inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 hc).ne'))
+        (inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 hc).ne')))
   norm_map' f := by
     change ‖(Real.sqrt c : ℂ)⁻¹ •
       complexFibreLineEnergySectionAreaScaleEquiv C σ hSmooth L P A H c hc f‖ = ‖f‖
