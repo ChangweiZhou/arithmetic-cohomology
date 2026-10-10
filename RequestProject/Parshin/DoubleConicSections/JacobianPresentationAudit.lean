@@ -1,0 +1,7 @@
+import RequestProject.Parshin.DoubleConicSections.JacobianPresentation
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.jacobianPairMap_kernel
+#print axioms ArithCoh.Parshin.DoubleConicSections.jacobianPairMap_surjective
+#print axioms ArithCoh.Parshin.DoubleConicSections.jacobianPresentedEquiv
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_jacobian_presented_free
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_jacobian_presented_free
