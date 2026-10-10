@@ -129,7 +129,6 @@ theorem finiteHarmonicInteriorNeumann_operator_identity
           (fun j => (hωpos j).ne') P hGreen t ht.le).symm g) i
   rw [hi]
   field_simp [hs]
-  ring
 
 /-- The literal sign convention of Wentworth Proposition 3.5:
 T⁻¹=-coth and (U⁻)⁻¹=-csch in the positive-frequency real basis. -/
@@ -162,6 +161,8 @@ theorem finiteWentworth_proposition35_operator
   apply LinearMap.ext
   intro g
   funext i
+  simp only [LinearMap.sub_apply, LinearMap.neg_apply, LinearMap.add_apply,
+    LinearMap.comp_apply, Pi.sub_apply, Pi.add_apply, Pi.neg_apply]
   change
     (omega i * Real.cosh (omega i * t) / Real.sinh (omega i * t)) * g i -
       (omega i / Real.sinh (omega i * t)) *
