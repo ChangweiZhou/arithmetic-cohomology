@@ -32,6 +32,8 @@ or Riemann surface analytic theorem is claimed.
 
 namespace ArithCoh.Archimedean.WentworthGreenHilbert
 
+open InnerProductSpace ContinuousLinearMap
+
 variable {H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
