@@ -4,15 +4,16 @@ on:
     branches:
       - codex/drr-spectral-determinant-line-bridge-20261010
     paths:
-      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOne*.lean'
-      - 'RequestProject/Archimedean/ComplexFibreIntegratedOneZeroEigenspace.lean'
-      - 'RequestProject/Archimedean/ComplexFibreIntegratedFullOne*.lean'
-      - 'RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean'
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneAudit.lean'
       - '.github/workflows/drr-positive-one.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
   workflow_dispatch:
+
+concurrency:
+  group: drr-positive-one-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
