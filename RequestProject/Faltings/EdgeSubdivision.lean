@@ -38,6 +38,7 @@ theorem subdivisionCharge_total (r : ℝ) :
     subdivisionCharge r 0 + subdivisionCharge r 1 +
       subdivisionCharge r 2 = 0 := by
   simp [subdivisionCharge]
+  ring
 
 theorem subdivisionBump_endpoints (s r : ℝ) :
     subdivisionBump s r 0 = 0 ∧ subdivisionBump s r 2 = 0 := by
