@@ -1,5 +1,42 @@
 # GAGA and Mumford absolute-DRR bridge — 2026-10-10
 
+## Reconciliation and exact-source verification (iteration 3)
+
+**Main reuse:** the working branch was merged with accepted `main@7a165ed5267`
+at `2ff50760517`, preserving all new source and audits, while taking the
+newer compiler-verified versions of
+`RequestProject/Archimedean/GagaFiniteRankBridge.lean` and
+`RequestProject/DRR/MumfordAbsoluteBridge.lean`. The *working branch*
+was updated; `main` was not changed by this iteration.
+
+**Verified subset:** `main@e8c6db2846b` contains the accepted GAGA/Mumford
+proof repairs, with exact-source certificate
+`docs/Integration/DRR_ZETA_WENTWORTH_GAGA_MERGE_2026-10-10.verification.json`:
+9,154 Lake jobs passed, 40 audited declarations, axioms only
+`propext`, `Classical.choice`, `Quot.sound`. Its GAGA theorem is the
+actual-map **finite-rank criterion conditional on rank equality**.
+Its Mumford theorem is the **Picard normalization conditional on the
+moduli-to-curve dictionary and global Mumford powered/odd inputs**.
+
+**New source not yet accepted:** `GagaSerreDualityBridge`,
+`GagaDeterminantTransport`, `MumfordCechBridge` and
+`MumfordCechQuasiIsoBridge`. These files are committed but require
+successful Lean CI and standard-axiom receipts. Their intended mathematical
+inputs are stated explicitly; they cannot be used as unconditional GAGA,
+integral Mumford or Quillen isometry theorems.
+
+**Targeted correction:** `MumfordCechBridge` now opens the accepted
+`DRR.Divisor` namespace, following the verified Mumford absolute bridge's
+repair. It is a source-level correction pending a compiler receipt.
+
+**Next genuine geometry:** prove the algebraic/analytic Serre perfect-pairing
+naturality square; construct the finite-model-to-geometric Hodge
+quasi-isomorphism and prove the Picard comparison; establish global Mumford
+powered and odd-exponent data. Those steps are not discharged by any of the
+conditional wrappers.
+
+---
+
 **Branch:** `claude/drr-gap-attack-20261010` (do not apply directly to `main`).
 **Status:** source committed; no successful Lean build receipt at the time of this
 note. GitHub Actions run 38091864040 failed on both its initial attempt and a
