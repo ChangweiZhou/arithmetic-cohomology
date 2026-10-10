@@ -32,27 +32,19 @@ def singleMode (k : ℕ) : ℕ → ℝ :=
 /-- The single-frequency vector has finite-support squared energy. -/
 theorem singleMode_squareSummable (k : ℕ) :
     SquareSummable (singleMode k) := by
-  change Summable (fun n : ℕ => (singleMode k n)^2)
-  apply summable_of_hasFiniteSupport
-  refine (Set.finite_singleton k).subset ?_
-  intro n hn
-  change (singleMode k n)^2 ≠ 0 at hn
-  by_contra hnk
-  have hne : n ≠ k := by simpa using hnk
-  simp [singleMode, hne] at hn
+  have h : HasSum (fun n : ℕ => (singleMode k n)^2)
+      ((singleMode k k)^2) :=
+    hasSum_single k (fun n hn => by simp [singleMode, hn])
+  exact h.summable
 
 /-- The image of every individual frequency belongs to the weighted
 graph domain, regardless of how large the frequency is. -/
 theorem singleMode_mem_domain (t : ℝ) (k : ℕ) :
     InwardDomain t (singleMode k) := by
-  change Summable (fun n : ℕ => (inward t (singleMode k) n)^2)
-  apply summable_of_hasFiniteSupport
-  refine (Set.finite_singleton k).subset ?_
-  intro n hn
-  change (inward t (singleMode k) n)^2 ≠ 0 at hn
-  by_contra hnk
-  have hne : n ≠ k := by simpa using hnk
-  simp [inward, singleMode, hne] at hn
+  have h : HasSum (fun n : ℕ => (inward t (singleMode k) n)^2)
+      ((inward t (singleMode k) k)^2) :=
+    hasSum_single k (fun n hn => by simp [inward, singleMode, hn])
+  exact h.summable
 
 theorem singleMode_energy (k : ℕ) :
     (∑' n : ℕ, (singleMode k n)^2) = 1 := by
