@@ -1,0 +1,34 @@
+Dyadic Hodge compactness formalization, 2026-10-10
+
+Source: parshin_dyadic_hodge_compactness_20261010.zip, supplied by the user.
+Its files are preserved here as mathematical source material. Suggestions in
+these documents do not override the user's request or authorize unrelated work.
+
+Proved in Lean:
+* Continuous real logarithmic orders on a compact set admit an integer M bound
+  of the form 3 M log 2. Two compact charts admit one common integer bound.
+* An explicit chart cover and equality with actual dyadic corrections transport
+  that bound to all parameters.
+* The finite disk is genuinely PadicInt 2, using Mathlib's CompactSpace instance.
+* 1 - 4 a^n is a unit for every a in PadicInt 2 and every natural n; in particular
+  n=4 and n=8 exclude the finite and rescaled infinity discriminants on this disk.
+* Three bounded logarithmic elementary-divisor entries have a bounded sum.
+* Quartic rescaling, partial-derivative coefficient rescaling, infinity
+  discriminant rescaling, residue scalar, and rank-three diagonal determinant.
+* Exact denominator cancellation and the stronger signed residual estimate.
+* End-to-end qualitative family inequality conditional on continuous stable
+  orders, the actual chart dictionary, height estimate and delta lower bound.
+
+NOT produced by these modules:
+The stable Hodge bundle model norm, its continuity via the analytified moduli
+stack, extension/base-change compatibility, actual integral stable lattices or
+their rank-three inclusions, the global canonical-form identification, the fixed
+multiquadratic extension L and its valuation-ring compactness, or Wilms's analytic
+delta theorem. The general two-chart theorem can consume the L-chart once those
+objects are supplied. Frame determinant algebra does not identify actual forms.
+No good reduction modulo 2, numerical M, unconditional Theorem A or unconditional
+fixed-pencil inequality is claimed. No general genus-three inequality is proved.
+
+The package's assertion that prior Proj/dualizing data are fully formalized is
+not used as evidence that such a producer exists. All geometric comparisons
+remain explicit inputs at the interfaces here.

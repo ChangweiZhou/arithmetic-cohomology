@@ -1,0 +1,17 @@
+import RequestProject.Parshin.DyadicHodgeCompactness
+
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.compact_log_order_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.two_chart_uniform_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.covered_dyadic_correction_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.rank_three_determinant_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.denominator_cancellation
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.fixed_pencil_residual
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.fixed_pencil_thickness_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.residue_scalar
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.dyadic_disk_discriminant_unit
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.z2_continuous_order_bound
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.rescaled_quartic_identity
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.rescaled_partial_identity
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.infinity_discriminant_identity
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.frame_transition_determinant
+#print axioms ArithCoh.Parshin.DyadicHodgeCompactness.compact_family_thickness_bound

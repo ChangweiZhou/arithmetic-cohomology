@@ -1,0 +1,215 @@
+# Dyadic stable Hodge lattices on the double-conic pencil: a uniform bound without a wild-fibre classification
+
+**10 October 2026 — mathematical note / formalization handoff.**  
+**Scope:** the rational double-conic pencil only; no assertion on all genus-three curves.  
+**Verification level:** algebraic transformations and valuation tests checked independently by an exact Python script. The stable-lattice compactness step invokes established moduli and nonarchimedean model-metric theory; it is **not** a Lean theorem or an explicit stable-model computation.
+
+## 0. Answer to the next concrete task
+
+Let
+\[
+C_a:\quad (XZ-Y^2)^2=a^2(X^4+Z^4),\qquad
+ a=\frac uv\in\mathbf Q^\times,\quad v>0,\quad (u,v)=1,
+\]
+be the smooth genus-three curve associated with the binary-quartic weighted model. Write
+\(e(a)=X\wedge Y\wedge Z\) for its rational Hodge-determinant frame, including the weighted residue identification. Let \(\mu_2(e)\) be the normalized logarithmic order of \(e\) relative to the **actual stable Hodge determinant lattice** after stable reduction. Thus, if \(K/\mathbf Q_2\) is any finite stable-reduction extension and \(e=c\,e_{\rm st}\) with \(e_{\rm st}\) an integral basis of the determinant of \(H^0(\mathcal C_K^{\rm st},\omega)\), then
+\[
+\mu_2(e)=v_2(c)\log 2=-\log\|e\|_{\rm st,2},
+\]
+where \(v_2(2)=1\), independent of the chosen stable-reduction extension. Retain the previous round's definition
+\[
+\kappa_2(a)=\mu_2(e(a))-v_2(v)\log2.
+\]
+
+**Theorem A (new).** There exists \(M\in\mathbf Z_{\ge0}\), depending only on the fixed pencil, such that \(\lvert\kappa_2(a)\rvert\le 3M\log 2\) for every nonzero rational \(a\). In fact the *rank-three* stable Hodge lattice admits the uniform comparison
+\[
+2^M\Lambda_{\rm ref}\ \subseteq\ \Lambda_{\rm st}\ \subseteq\ 2^{-M}\Lambda_{\rm ref}
+\tag{A1}
+\]
+after passing to any common stable-reduction extension, where \(\Lambda_{\rm ref}\) is the integral span of the three explicit forms in either of the two charts below. There is no claim that \(M\) has been calculated.
+
+**Corollary B (fixed-family thickness inequality; external input clearly identified).** Assume the preceding iteration's geometric odd-place comparisons and Hodge lower estimate, in its normalization
+\[
+h_F(C_a)\le\frac14D_{0,\mathrm{odd}}(a)+\kappa_2(a)+C_0,
+\tag{A2}
+\]
+with uniform \(C_0\). Then for all rational \(a\ne0\),
+\[
+3h_F(C_a)\le D(C_a)+\delta_F(C_a)+C_{\rm pencil},
+\tag{A3}
+\]
+where one permissible (non-effective) constant is
+\[
+C_{\rm pencil}=3C_0+9M\log2+6\log(2\pi^4).
+\tag{A4}
+\]
+Here the last term invokes **Wilms's published lower bound** \(\delta_F(X)>-2g\log(2\pi^4)\) for genus \(g\), specialized to \(g=3\). This is not an internally formalized analytic input. Equation (A3) is a fixed-pencil result, *not* the general genus-three arithmetic BMY/thickness conjecture.
+
+The stronger residual inequality is
+\[
+3h_F-D-\delta_F
+\le -\tfrac14D_{0,\mathrm{odd}}-D_2+C_{\rm pencil},
+\tag{A5}
+\]
+where \(D_2\ge0\) is the complete normalized stable dyadic thickness (both types of nodes).
+
+## 1. Two disks, neither containing a singular characteristic-zero fibre
+
+The key is to compactify the **parameter set**, not to pretend that the naive model is semistable modulo 2.
+
+### 1.1 Finite integral parameters
+
+For \(a\in\mathbf Z_2\), use the weighted complete intersection
+\[
+\mathcal C_a=\operatorname{Proj}\frac{\mathbf Q_2[X,Z,U,Y]}{(U^2-X^4-Z^4,\;Y^2-XZ+aU)},
+\quad \deg(X,Z,Y,U)=(1,1,1,2).
+\tag{1.1}
+\]
+The monic-tower calculation in the previous note gives
+\[
+H^0(\mathcal C_a,\omega)=\mathbf Q_2\langle X\eta,Y\eta,Z\eta\rangle,
+\quad\omega\simeq\mathcal O(1).
+\tag{1.2}
+\]
+At \(a=0\), eliminate \(z=y^2\) on \(X=1\): \(u^2=1+y^8\). Its derivatives \(2u\) and \(-8y^7\) cannot vanish simultaneously in characteristic zero, and the other chart checks infinity. Thus the hyperelliptic limit is smooth over \(\mathbf Q_2\) (***not*** over \(\mathbf F_2\)).
+
+For \(a\ne0\), the curve is the plane quartic \(F_a=(XZ-Y^2)^2-a^2(X^4+Z^4)\). On \(X=1\), write \(q=z-y^2\). If \(F_a=F_{a,y}=F_{a,z}=0\), then \(q\ne0\) and \(y=0\); the remaining equations yield \(4a^4=1\). The \(Z=1\) chart is symmetric. But when \(a\in\mathbf Z_2\),
+\[
+|4a^4|_2\le\frac14<1,
+\]
+so \(1-4a^4\) is a unit of \(\mathbf Q_2\langle a\rangle\). All geometric fibres of (1.1) over the closed \(2\)-adic unit disk are smooth **in characteristic zero**. They form a proper smooth analytic family with global Hodge frame \(X\eta,Y\eta,Z\eta\). This uses the actual Proj/dualizing identification proved in the previous round; no Petri-matrix argument is being repeated.
+
+### 1.2 Denominator parameters and a fixed field extension
+
+Every quadratic extension of \(\mathbf Q_2\) embeds in the *fixed* finite extension
+\[
+L=\mathbf Q_2(\sqrt{-1},\sqrt2,\sqrt5),
+\tag{1.3}
+\]
+because the square-class group \(\mathbf Q_2^\times/(\mathbf Q_2^\times)^2\) is generated by \(-1,2,5\). Indeed, an odd \(2\)-adic unit is a square precisely when congruent to \(1\pmod8\), and its four residue classes modulo squares may be represented by \(1,-1,5,-5\).
+
+If \(v_2(a)<0\), choose \(\nu\in L\) with \(\nu^2=1/a\). Set
+\[
+t=\frac\nu{\sqrt2}\in\mathcal O_L,
+\qquad Y=W/\nu.
+\]
+The resulting *plane-quartic infinity chart* is
+\[
+\mathcal C_t^\infty:\quad (2t^2XZ-W^2)^2=X^4+Z^4.
+\tag{1.4}
+\]
+The fibre at \(t=0\) is the smooth characteristic-zero Fermat quartic \(W^4=X^4+Z^4\). At \(t\ne0\), singularity would require \(\nu^8=4\), equivalently \(4t^8=1\), impossible for \(t\in\mathcal O_L\). Thus (1.4) forms a proper smooth family over the compact disk \(\mathcal O_L\), with the genuine canonical-form frame
+\[
+X\eta_\infty,\ W\eta_\infty,\ Z\eta_\infty.
+\tag{1.5}
+\]
+This disk has no omitted accumulation point: its centre \(t=0\) is an *actual smooth* genus-three curve.
+
+## 2. Exact comparison of Hodge frames and cancellation of the denominator
+
+This is an equality of differentials, rather than an estimate. On the \(X=1\) affine chart the original two equations are
+\[
+q=z-y^2-au=0,\qquad g=u^2-(1+z^4)=0.
+\]
+For \(a\ne0\), elimination yields
+\[
+F_a=(z-y^2)^2-a^2(1+z^4)=0.
+\]
+The complete-intersection residue \(\eta\) differs, up to sign, from the plane residue \(dy/(F_a)_z\) by the scalar \(a\). Substitute \(a=\nu^{-2}\), \(y=w/\nu\), and \(F_a=\nu^{-4}G_\nu\), where \(G_\nu=(\nu^2 z-w^2)^2-(1+z^4)\). Then
+\[
+\frac{dy}{(F_a)_z}=\nu^3\frac{dw}{(G_\nu)_z},
+\qquad a\cdot\nu^3=\nu.
+\]
+Therefore, up to an irrelevant sign,
+\[
+\eta=\nu\eta_\infty,
+\quad(X\eta,Y\eta,Z\eta)
+=(\nu X\eta_\infty,W\eta_\infty,\nu Z\eta_\infty),
+\quad \boxed{e(a)=\nu^2e_\infty(t)}.
+\tag{2.1}
+\]
+For \(a=u/v\) primitive with \(v_2(a)<0\), we have \(v_2(u)=0\), \(v_2(v)=-v_2(a)\), and \(v_2(\nu^2)=v_2(v)\). By the *normalized* stable-lattice metric, which is compatible with finite base extension,
+\[
+\begin{split}
+\mu_2(e(a))&=v_2(v)\log2+\mu_{2,L}(e_\infty(t)),\\
+\boxed{\kappa_2(a)}&=\boxed{\mu_{2,L}(e_\infty(t))}.
+\end{split}
+\tag{2.2}
+\]
+For \(v_2(a)\ge0\), the primitive denominator \(v\) is odd, so
+\[
+\boxed{\kappa_2(a)=\mu_2(e_0(a))}.
+\tag{2.3}
+\]
+Equations (2.2)–(2.3) are the precise two-chart description of the unknown \(2\)-adic correction. No term proportional to \(v_2(u)\) or \(v_2(v)\) survives.
+
+## 3. Uniform **rank-three** lattice bound
+
+The external geometric input is isolated as follows.
+
+**Model-metric lemma (standard).** Let \(K\) be a nonarchimedean local field and let \(S\) be a compact subset of the \(K\)-points of a characteristic-zero analytic base. Suppose a smooth proper family of genus-\(g\ge2\) curves is defined on a neighbourhood of \(S\), and its rank-\(g\) Hodge bundle has a nowhere-vanishing analytic frame \(\alpha_1,\dots,\alpha_g\) there. For each fibre, take the Hodge lattice \(H^0(\mathcal X^{\rm st},\omega)\) on its stable model after finite extension, and normalize valuations back to \(K\). There is an integer \(M\ge0\), independent of the point, such that after a common extension
+\[
+\varpi_K^{M'}\mathcal O_{K'}\langle\alpha_i\rangle
+\subseteq H^0(\mathcal X_{K'}^{\rm st},\omega)
+\subseteq \varpi_K^{-M'}\mathcal O_{K'}\langle\alpha_i\rangle
+\]
+for a fixed uniformizer exponent \(M'\) (equivalently \(2^{M}\) when \(K/\mathbf Q_2\) is finite). The comparison and its determinant bounds are uniform.
+
+**Why:** the proper Deligne--Mumford stack \(\overline{\mathcal M}_g/\mathbf Z\) carries the locally free Hodge bundle \(\mathbb E=f_*\omega\). Its integral structure induces a nonarchimedean *model norm* on each fibre over \(\mathcal M_g^{\rm an}\); after passing to an étale chart on the stack, it is locally the maximum norm in an integral frame, hence continuous. Its pullback to a characteristic-zero analytic family is therefore a continuous norm on an analytic vector bundle. The norms of the frame vectors and of their duals are bounded on the compact parameter set. These bounds give both lattice inclusions. Properness/stable reduction and the model norm are genuine inputs, not an inference from numerical samples. The extension invariance follows from uniqueness of stable reduction and dualizing cohomology/base change.
+
+References: Stacks Project, [Tag 0E9C](https://stacks.math.columbia.edu/tag/0E9C) (properness and smoothness of \(\overline{\mathcal M}_g\)), [Tag 0E73](https://stacks.math.columbia.edu/tag/0E73) (the stable-curve stack and Hodge bundle); Gubler--Hertel, [*Local Heights of Toric Varieties over Non-archimedean Fields*](https://pmb.centre-mersenne.org/article/PMB_2017____5_0.pdf), §1.2 (continuity of formal/model metrics). Applying the model-metric fact to a stack is local in an étale atlas.
+
+Apply this lemma to \(S_0=\mathbf Z_2\) and to \(S_\infty=\mathcal O_L\) with the actual three-form frames (1.2) and (1.5). Both parameter sets are compact, and both families are smooth across their full disks by §1. Hence constants \(M_0,M_\infty\) exist and the rank-three lattice inclusions (A1) hold with \(M=\max(M_0,M_\infty)\). On determinants,
+\[
+2^{3M}\det\Lambda_{\rm ref}
+\subseteq\det\Lambda_{\rm st}
+\subseteq2^{-3M}\det\Lambda_{\rm ref},
+\]
+so \(\lvert\mu_2(e_0)\rvert,\lvert\mu_{2,L}(e_\infty)\rvert\le3M\log2\). Equations (2.2)–(2.3) prove Theorem A.
+
+**Important distinction.** The naive integral weighted fibre modulo \(2\) is typically nonreduced. We have **not** asserted good reduction at \(2\). Compactness of the parameter space *inside the smooth characteristic-zero locus*, combined with the canonical stable-model metric, controls the Hodge lattice despite possible wild bad reduction. This method is non-effective: it neither lists the stable components nor computes \(M\).
+
+## 4. Completing the fixed-pencil arithmetic ledger
+
+Use exactly the earlier iteration's verified odd-place identities and analytic Hodge estimate, summarized in (A2):
+\[
+D_{0,\mathrm{odd}}=2\log\frac{|4u^4-v^4|}{2^{v_2(4u^4-v^4)}},
+\qquad D=D_{0,\mathrm{odd}}+D_2,
+\quad D_2\ge0.
+\]
+The same iteration proved
+\(h_F\le D_{0,\mathrm{odd}}/4+\kappa_2+C_0\).
+Insert Theorem A:
+\[
+3h_F-D-\delta_F
+\le -\tfrac14D_{0,\mathrm{odd}}-D_2-\delta_F+9M\log2+3C_0.
+\tag{4.1}
+\]
+Wilms's Corollary 1.2 gives for **every compact genus-three Riemann surface** in the standard Faltings normalization
+\[
+\delta_F>-6\log(2\pi^4).
+\tag{4.2}
+\]
+Reference: Robert Wilms, [*New explicit formulas for Faltings' delta-invariant*](https://arxiv.org/pdf/1605.00847), Corollary 1.2, published in *Inventiones mathematicae* **209** (2017), 481–539. If the arithmetic ledger uses a shifted convention for \(\delta_F\), the genus-dependent shift must be added to \(C_{\rm pencil}\).
+
+Combining (4.1) and (4.2) proves (A5), hence (A3). Note this uses a **published analytic inequality**. It is not a new Lean proof of that lower bound, nor a metrized-Mumford/Quillen calculation.
+
+## 5. Verification and remaining work
+
+| Statement | Status | What has *not* been proved |
+|---|---|---|
+| Finite-chart smoothness on \(\mathbf Z_2\) | Algebraic proof; exact symbolic checks | Good reduction modulo 2 (false as a naive-model claim) |
+| Infinity-chart smoothness on \(\mathcal O_L\) | Algebraic proof; valuation check | Explicit stable fibre in residue characteristic 2 |
+| Hodge determinant transition \(e=\nu^2e_\infty\) | Differential calculation; symbolic scalar check | Integral basis of the unknown stable lattice |
+| Uniform dyadic Hodge lattice sandwich | Mathematical proof from proper stable moduli/Hodge model metric plus compactness | Numerical exponent \(M\); independent Lean construction of the model metric |
+| Fixed-pencil target (A3) | Mathematical corollary of (A2), Theorem A and Wilms Corollary 1.2 | A proof for arbitrary genus-three curves; independent formalization of Wilms |
+
+**Formalization handoff, ordered to avoid duplicate work:**
+
+1. Reuse the already-formalized Proj/monic-tower/dualizing data for the \(a\)-chart. Add only the two disk-exclusion polynomial identities and the \(\nu\)-chart equality (2.1) if absent.
+2. Provide a genuine theorem transporting the Hodge-bundle **integral model norm** from stable reduction through the analytified moduli stack, including base-change compatibility. This is the only substantial new geometry dependency in Theorem A.
+3. Prove compactness of the two closed valued-field disks, the frame/dual-frame norm sandwich, and determinant bound; the algebra afterward is elementary.
+4. Treat the earlier Hodge height estimate (A2) and Wilms's genus-three delta lower bound as **separately tracked inputs** until formally implemented. Do not claim that compiling the ledger proves them.
+5. For a numerical value of \(M\), one would still need an explicit finite congruence-cover calculation or actual characteristic-2 stable models. That is an **effectivity project**, not a prerequisite for the fixed-family qualitative inequality.
+
+**References** (independent external results, not supplied by the prior note): Stacks Project Tags 0E9C/0E73; Gubler--Hertel on formal metrics; Wilms (2017), Corollary 1.2. The binary-quartic and Hodge-height inputs are from the two attached proof notes. This manuscript contains no claim of a new GitHub push, Lean build, or verified explicit dyadic stable-lattice basis.
