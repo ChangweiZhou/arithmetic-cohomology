@@ -1,0 +1,43 @@
+{
+  "baseline": "d89d5b2",
+  "repairs": [
+    "Close scalar multiplication associativity after unitary map_smul in forward Laplacian scaling",
+    "Supply Classical.decEq on complex rational points for finite-set insertion statements"
+  ],
+  "checks": [
+    {
+      "target": "laplacian",
+      "passed": true,
+      "jobs": 8209,
+      "printed_axiom_endpoints": 2,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "target": "faltings",
+      "passed": true,
+      "jobs": 8165,
+      "printed_axiom_endpoints": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "remaining": [
+    "Reverse eigenspace map and resolvent spectral reindexing",
+    "Green spectral-system existence and determinant-line insertion isometry"
+  ],
+  "source_sha256": {
+    "RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigen.lean": "e7935d252b0eed0fb4d95b28988799f4539c936d7df59ab375c1be84e593341c",
+    "RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenAudit.lean": "22401c317f9c649189378cb58af5108a9e69c0917660627ef86b9023467f8846",
+    "RequestProject/Faltings/Calculus/M5GreenFiniteMetricBridge.lean": "7a4a4e276dc7d9fc4b2465c0484b6a15c6d22c827f39b991cfdf63badf5a4be8",
+    "RequestProject/Faltings.lean": "ca12df7027bfb4ced937ee83e99e01d6668ec715110fc5b6838af2542af58f47",
+    "RequestProject/Faltings/Audit.lean": "a8e4259fd644e207e8d7fec107f12e63fbe8e321e8f1b961d20314d2149afb03",
+    ".github/workflows/drr-area-scale-laplacian-eigen.yml": "6252e6144878cd5c7469150db5bbd3fc3c3e5179f8e379b4458bfed86cbf12bf"
+  }
+}

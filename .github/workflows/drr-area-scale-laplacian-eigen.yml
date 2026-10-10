@@ -1,0 +1,36 @@
+name: DRR M2 original unbounded Laplacian eigenvalue scaling
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenAudit.lean'
+      - '.github/workflows/drr-area-scale-laplacian-eigen.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-m2-eigenscale-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original T-star-T geometric eigenvalue scaling with literal domains
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
