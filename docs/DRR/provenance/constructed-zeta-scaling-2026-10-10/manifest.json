@@ -1,0 +1,86 @@
+{
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "source_count": 2,
+  "change_kind": "two additive Lean modules; no replacements",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/HeatConstructedZetaScaling.lean",
+      "source_sha256": "45e880ce3eae7b77d0a010d516fc1369368d6b8ba9a243ebd1ae8f596984fca5",
+      "git_blob_sha1": "7d6851a52817c72b23ea6e09d49d527362872643",
+      "direct_imports": [
+        "RequestProject.Archimedean.ZetaScalingLaw",
+        "RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/HeatConstructedZetaDeterminantScaling.lean",
+      "source_sha256": "c3f78e4007cc365c401f6beb430eafcb5cde0116fc14cb39e6726d9d492ae3f2",
+      "git_blob_sha1": "cda1d159b50aa6fd402567f67d07aeb294390520",
+      "direct_imports": [
+        "RequestProject.Archimedean.HeatConstructedZetaScaling"
+      ]
+    }
+  ],
+  "successful_checks": [
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaScaling",
+      "source_sha256": "45e880ce3eae7b77d0a010d516fc1369368d6b8ba9a243ebd1ae8f596984fca5",
+      "tag": "actual-constructed-zeta-scaling-repair02",
+      "captured_session": "49186",
+      "exit_code": 0,
+      "seconds": 5.281147566998698,
+      "finished_at_utc": "2026-10-10T15:24:41.713394+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "receipt": "receipts/RequestProject.Archimedean.HeatConstructedZetaScaling.json",
+      "receipt_sha256": "851874d19cc79761ed2fe25b4febdf4646e117b42dbcdbebad5eae46ed1a057a",
+      "log": "logs/HeatConstructedZetaScaling-actual-constructed-zeta-scaling-repair02.log",
+      "log_sha256": "8aeee571dbc535ecb548e190313d1ba2fe7f0d93cef33d01f34fddfbd2a040e8",
+      "original_receipt_sha256": "32c65d0e82f40136ac0ffb4dbc22727cec7a9f15699e23beaaa71a726615fa8a",
+      "original_log_sha256": "2aea2f02edbf4ee4a55bf9795727ee7df7441b9a9fcae51232df5941183235c4",
+      "log_status": "one unnecessarySimpa style warning; no proof-hole warning"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaDeterminantScaling",
+      "source_sha256": "c3f78e4007cc365c401f6beb430eafcb5cde0116fc14cb39e6726d9d492ae3f2",
+      "tag": "actual-constructed-zeta-determinant-scaling-first01",
+      "captured_session": "49186",
+      "exit_code": 0,
+      "seconds": 4.632367547001195,
+      "finished_at_utc": "2026-10-10T15:24:46.384986+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "receipt": "receipts/RequestProject.Archimedean.HeatConstructedZetaDeterminantScaling.json",
+      "receipt_sha256": "c31c4d23da1fcf85f1c6d2347b50a9499ec931a0be1a4606bdda7b5cbad6e684",
+      "log": "logs/HeatConstructedZetaDeterminantScaling-actual-constructed-zeta-determinant-scaling-first01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_receipt_sha256": "ca3f10064caf03053d00c061c09095a5a35c31d34196f441245cf289bdef6a79",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_status": "empty"
+    }
+  ],
+  "scope": {
+    "hypotheses": [
+      "A positive real scaling factor c.",
+      "Pointwise scaledEigenvalue i = c * eigenvalue i on the same index type.",
+      "SpectralControl for each spectrum.",
+      "TwoTermExpansion for each spectrum."
+    ],
+    "conclusions": [
+      "Constructed positive-spectrum zeta scaling on Re(s) > -min(E.exponent, F.exponent), excluding s = 1.",
+      "Eventual equality near zero and the derivative shift zeta_scaled'(0) = zeta_original'(0) - log(c) * zeta_original(0).",
+      "The positive spectral determinant ratio is c^(E.constantTerm - number of zero modes)."
+    ],
+    "boundary": "This is a spectral scaling theorem. It supplies no geometric metric-rescaling realization, anomaly formula, Quillen normalization, GAGA comparison, or new axiom report."
+  },
+  "accepted_external_project_dependencies": [
+    "RequestProject.Archimedean.ZetaScalingLaw",
+    "RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence"
+  ],
+  "sanitization": "Receipt and log workspace path prefixes are replaced with relative paths. All diagnostic text, source hashes, exit codes, durations, timestamps and checker limits are preserved. SHA256 hashes of original evidence are retained; no raw workspace paths are included in public evidence.",
+  "planned_base_commit": "339c17bd41133d1b378ce85c0914bbc3e0ee04d7",
+  "planned_base_tree": "2c22ef658d9a4cb0eda784bbdf4fe33978fa1d19",
+  "base_provenance": "Parent supplied exact remotely verified main commit and tree on 2026-10-10 at 15:26 UTC."
+}
