@@ -93,7 +93,11 @@ theorem reducedGreenLogMetric_insert
         ∑ q ∈ S, g p q := by
     apply Finset.sum_congr rfl
     intro q hq
-    simp [offDiagonalLogKernel, ne_of_mem_of_not_mem hq hp]
+    have hne : p ≠ q := by
+      intro hpq
+      subst q
+      exact hp hq
+    simp [offDiagonalLogKernel, hne]
   unfold reducedGreenLogMetric
   rw [hSum, offDiagonalLogKernel_self, hSwap, hOff]
   ring
@@ -121,8 +125,7 @@ theorem reducedGreenInsertionPrimitive_unique
     F S = c + reducedGreenLogMetric g S := by
   induction S using Finset.induction with
   | empty =>
-      simpa [hEmpty] using (show F (∅ : Finset P) = c + 0 by
-        simpa using hEmpty)
+      simpa [reducedGreenLogMetric] using hEmpty
   | @insert p S hp ih =>
       rw [hInsert S p hp, ih, reducedGreenLogMetric_insert g hSym S p hp]
       ring
@@ -150,8 +153,8 @@ theorem greenSymmetry_necessary_for_insertionPrimitive
   have h2 := hInsert ({p} : Finset P) q hqp'
   have h3 := hInsert (∅ : Finset P) p hp
   have h4 := hInsert (∅ : Finset P) q hq
-  simp only [Finset.sum_singleton, Finset.sum_empty, add_zero,
-    Finset.insert_emptyc_eq] at *
+  simp only [Finset.sum_singleton] at h1 h2
+  simp only [Finset.sum_empty, add_zero, Finset.insert_empty] at h3 h4
   rw [heq] at h1
   linarith
 
