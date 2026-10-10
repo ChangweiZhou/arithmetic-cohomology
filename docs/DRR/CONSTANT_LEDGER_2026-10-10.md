@@ -38,6 +38,14 @@ Notation: `L = log 2π`, `z = ζ'(−1)`, `c₁ = −8L`, `c₀ = −24z + 1 −
 4. **Equation (15) is algebraically consistent** with (10) (`delta_formula`):
    `δ_g = (2π)² e^{c_g/6} / ε_{g,2g−2} = (2π)^{g+1} e^{c_g/6}`, with `ε_{g,d} = (2π)^{g−1−d}`.
 
+5. **Addendum (9) has the wrong sign on the λ exponent** (`printed9_forces_lambda_one`).
+   Equations (6) `κ = 4π² c₀² λ` and (7) `κ = ε δ_g³` give `4π² c₀² λ = ε δ_g³`. The printed (9),
+   `c₀ = (2π)⁻¹ (ε δ_g³)^{1/2} λ^{1/2}`, then forces `λ(M)² = 1`, so `λ(M) = 1` for every `M`. The
+   relations (5) and (8) instead give `c₀ = δ_g e^{c_g/12} λ^{−1/2}`, i.e. `λ^{−1/2}`. The corrected
+   form `c₀ = (2π)⁻¹ (ε δ_g³)^{1/2} λ^{−1/2}` is consistent with (6)–(7) (`corrected9_consistent`).
+   The identity `ε_{g,2g−2} δ_g = (2π)² e^{c_g/6}` (from (10) and (15), `eps_mul_delta`) is what makes
+   (5), (6), (7), (8) agree.
+
 ## Consequences for the repository
 
 - `DeligneConstant_Lemma1.lean` (`wentworthDeligneA0`, `wentworthDeligneAg`, `jorgensonAg`) is

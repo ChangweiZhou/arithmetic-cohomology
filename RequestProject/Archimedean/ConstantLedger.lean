@@ -111,4 +111,58 @@ theorem delta_formula (g : ℤ) (c : ℝ) :
     rw [div_eq_mul_inv, ← zpow_neg, ← zpow_add₀ hpos]; congr 1; ring
   rw [he, mul_div_right_comm, key]
 
+
+/-- Addendum (10) and (15) together: `ε_{g,2g−2} · δ_g = (2π)² e^{c_g/6}`. -/
+theorem eps_mul_delta (g : ℤ) (c : ℝ) :
+    eps g (2 * g - 2) * ((2 * Real.pi) ^ (g + 1) * Real.exp (c / 6)) =
+      (2 * Real.pi) ^ (2 : ℤ) * Real.exp (c / 6) := by
+  have hpos : (2 * Real.pi) ≠ 0 := by positivity
+  unfold eps
+  have key : (2 * Real.pi) ^ (g - 1 - (2 * g - 2)) * (2 * Real.pi) ^ (g + 1) =
+      (2 * Real.pi) ^ (2 : ℤ) := by
+    rw [← zpow_add₀ hpos]; congr 1; ring
+  calc (2 * Real.pi) ^ (g - 1 - (2 * g - 2)) * ((2 * Real.pi) ^ (g + 1) * Real.exp (c / 6))
+      = ((2 * Real.pi) ^ (g - 1 - (2 * g - 2)) * (2 * Real.pi) ^ (g + 1)) * Real.exp (c / 6) := by ring
+    _ = (2 * Real.pi) ^ (2 : ℤ) * Real.exp (c / 6) := by rw [key]
+
+/-- Addendum (5)–(8) with (6)–(7): `4π² c₀(M)² λ(M) = ε δ_g³`, where `κ = ε δ_g³` is (7) at
+`n = 2` and `κ = 4π² c₀² λ` is (6). -/
+theorem c0_sq_from_6_7 (c0 lam kap eps' δ : ℝ) (h6 : kap = 4 * Real.pi ^ 2 * c0 ^ 2 * lam)
+    (h7 : kap = eps' * δ ^ 3) : 4 * Real.pi ^ 2 * c0 ^ 2 * lam = eps' * δ ^ 3 := by
+  rw [← h6, h7]
+
+/-- The printed equation (9), `c₀(M) = (2π)⁻¹ (ε δ_g³)^{1/2} λ(M)^{1/2}`, contradicts (6)–(7) unless
+`λ(M) = 1`. Equations (5) and (8) give `λ^{−1/2}`, so the printed exponent is probably a sign typo. -/
+theorem printed9_forces_lambda_one (c0 lam eps' δ : ℝ) (hl : 0 < lam) (he : 0 < eps') (hd : 0 < δ)
+    (h67 : 4 * Real.pi ^ 2 * c0 ^ 2 * lam = eps' * δ ^ 3)
+    (h9 : c0 = (1 / (2 * Real.pi)) * Real.sqrt (eps' * δ ^ 3) * Real.sqrt lam) : lam = 1 := by
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hsq : c0 ^ 2 = (1 / (2 * Real.pi)) ^ 2 * (eps' * δ ^ 3) * lam := by
+    rw [h9, mul_pow, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt hl.le]
+  have hpi2 : 4 * Real.pi ^ 2 ≠ 0 := by positivity
+  have hpos : 0 < eps' * δ ^ 3 := by positivity
+  have hsq2 : lam ^ 2 = 1 := by
+    have h := h67
+    rw [hsq] at h
+    have h' : 4 * Real.pi ^ 2 * ((1 / (2 * Real.pi)) ^ 2 * (eps' * δ ^ 3) * lam) * lam
+        = eps' * δ ^ 3 := h
+    field_simp at h'
+    have h'' : (eps' * δ ^ 3) * (lam ^ 2 - 1) = 0 := by nlinarith [h']
+    rcases mul_eq_zero.mp h'' with h0 | h0
+    · exact absurd h0 hpos.ne'
+    · linarith
+  nlinarith [hsq2, hl]
+
+/-- Consistency of the corrected relation: with `λ^{−1/2}`, (9) agrees with (6)–(7) for every `λ`. -/
+theorem corrected9_consistent (c0 lam eps' δ : ℝ) (hl : 0 < lam) (hd : 0 < δ) (he : 0 < eps')
+    (h9 : c0 = (1 / (2 * Real.pi)) * Real.sqrt (eps' * δ ^ 3) * (1 / Real.sqrt lam)) :
+    4 * Real.pi ^ 2 * c0 ^ 2 * lam = eps' * δ ^ 3 := by
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hs : Real.sqrt lam ^ 2 = lam := Real.sq_sqrt hl.le
+  have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hl
+  rw [h9]
+  field_simp
+  rw [Real.sq_sqrt (by positivity), hs]
+  ring
+
 end ArithCoh.Archimedean.ConstantLedger

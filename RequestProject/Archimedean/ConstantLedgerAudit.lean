@@ -5,3 +5,6 @@ import RequestProject.Archimedean.ConstantLedger
 #print axioms ArithCoh.Archimedean.ConstantLedger.corrected_a0_value
 #print axioms ArithCoh.Archimedean.ConstantLedger.remark15_forces_zeta_value
 #print axioms ArithCoh.Archimedean.ConstantLedger.delta_formula
+#print axioms ArithCoh.Archimedean.ConstantLedger.eps_mul_delta
+#print axioms ArithCoh.Archimedean.ConstantLedger.printed9_forces_lambda_one
+#print axioms ArithCoh.Archimedean.ConstantLedger.corrected9_consistent
