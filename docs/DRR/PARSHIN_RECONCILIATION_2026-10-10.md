@@ -124,3 +124,47 @@ instantiated from this work *after* Gates Q/G/MUM/I, not beforehand.
 There are legitimate dependencies among gates, but none may be closed by
 renaming an explicitly supplied structure field or by matching only finite
 rank, Picard class, scalar logarithm, or spectral series.
+
+## Recovered geometric Mumford / Noether audits from the Parshin history
+
+The earlier audit already settled several conditional algebraic subproblems
+that should **not** be revisited as if unsolved.
+
+- `docs/DRR_MUMFORD_NOETHER_BRIDGE_2026-10-08.txt`: the actual
+  `Mumford/CoprimeComparison` and `DRR/Noether/PoweredComparison`
+  theorems prove *powered fractional-lattice descent* and the numerical
+  degree formula with its explicit infinite-place correction.
+  One nonzero geometric powered comparison suffices for numerical Noether
+  after its metric defect is computed; two coprime powered comparisons
+  give a literal integral comparison map by Bézout. The existence of
+  those **geometric powered comparisons** and their metric normalization
+  is NOT produced by the algebra. This audit reports a successful
+  8,057-job focused Lean gate and 40 checked declarations.
+- `docs/DRR_MUMFORD_GEOMETRIC_PRODUCT_2026-10-09.txt`: genuine
+  signed product rectangle, external tensor chart isomorphisms and
+  all-degree Cech/double-complex identifications are constructed, and
+  the real diagonal conormal transposition has sign minus.
+  These are not a global geometric Mumford isomorphism, nor a claim
+  that the nodal self-product diagonal is Cartier.
+- `docs/DRR_MUMFORD_GEOMETRIC_RESOLUTION_2026-10-09.txt`
+  and `docs/DRR_MUMFORD_GEOMETRIC_COHOMOLOGY_2026-10-09.txt`:
+  the actual signed tensor and free-Yoneda resolution, original
+  Ext/cohomology comparison, three-term surface finite projective
+  determinant lattices retaining H2 and torsion, and homotopy
+  invariance have already been constructed. The latter cohomology
+  checkpoint supersedes the former document's earlier open
+  augmented resolution item. Do not duplicate that work.
+  No global stable-surface determinant descent or integral boundary
+  extension is furnished by these local/geometric rectangles.
+- The prime-specific and symmetric-square obstructions are real:
+  characteristic two is not inverted in the integral quadratic
+  chart, and the involution-sensitive B-line cannot be conflated
+  with the full A-principal diagonal ideal. A node thickness,
+  local conductor/discriminant and square-gluing identification
+  must be proved, not treated as a generic smooth self-product.
+
+These audits sharpen the MUM gate above: use the existing 2-power,
+3-power, signed product and all-degree determinant infrastructure,
+but build an ACTUAL comparison on the chosen geometric determinant
+lattices and compute its Quillen/infinite-place defect. Repeating the
+Bézout algebra or the double-complex cohomology is not a solution.
