@@ -31,6 +31,7 @@ open ArithCoh.Archimedean
 #check @complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
 #check @complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
 #check @complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#check @complexFibreIntegratedFullOneSpectralTrace_weakHodgeIndex
 #check @complexFibreIntegratedFullOneBoundedOperator_ext
 #check @complexFibreIntegratedFullOneBoundedFamily_ext
 
@@ -46,5 +47,6 @@ open ArithCoh.Archimedean
 #print axioms complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
 #print axioms complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
 #print axioms complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#print axioms complexFibreIntegratedFullOneSpectralTrace_weakHodgeIndex
 #print axioms complexFibreIntegratedFullOneBoundedOperator_ext
 #print axioms complexFibreIntegratedFullOneBoundedFamily_ext
