@@ -32,6 +32,22 @@ They permit the cubic-cover character argument to cancel U^2 and U^4
 without a supplied target IsDomain instance; actual character separation
 is a separate producer being implemented by Sparkie.
 
+Quadratic domain route: nodeDiscriminant_not_square proves that the
+actual formal series T^2-4s is nonsquare over a local domain R when
+s is a nonzero maximal-ideal element and 2 is nonzero. The proof uses
+coefficients 0,1,2 and the actual maximal ideal, for arbitrary formal g.
+With R principal, power-series UFM/integral closedness yields the actual
+fraction-field nonsquare theorem. QuadraticModel then proves no roots,
+irreducibility and IsDomain for AdjoinRoot(x^2-Tx+s) over Frac(R[[T]]).
+These conclusions are produced, not given as inputs.
+
+The bridge to SeriesNode is still unconstructed: formal coordinate change
+T=U+V, identification of the bivariate quotient with the distinguished
+monic quadratic over R[[T]], and actual rank-two/free generic embedding.
+No assertion substitutes Frac(R)[[U,V]] for a localized formal ring.
+The generic quadratic domain theorem alone is not a proof that SeriesNode
+is a domain, and it is not an integral-closedness theorem for SeriesNode.
+
 Remaining: bundled descended linear retraction; actual signed grading
 and zero-part ring equivalence; target IsDomain/IsIntegrallyClosed;
 actual completed cubic-cover injection and unconditional integral closure;
