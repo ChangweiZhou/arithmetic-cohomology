@@ -101,7 +101,7 @@ local instance m5GreenChartPointTopology :
 /-- The ACTUAL analytic transition between frame-subordinate charts.
 We introduce no alternative coordinate map. -/
 abbrev m5ActualCurveTransition
-    (i j : ComplexFibreLineFrameChartIndex C sigma L) : ℂ → ℂ :=
+    (i j : ComplexFibreLineFrameChartIndex C sigma L) :=
   (complexFibreLineFrameChart C sigma hSmooth L i).symm.trans
     (complexFibreLineFrameChart C sigma hSmooth L j)
 
