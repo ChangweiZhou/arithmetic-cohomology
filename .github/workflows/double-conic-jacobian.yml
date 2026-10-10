@@ -1,0 +1,33 @@
+name: Double-conic Jacobian Bezout certificate
+on:
+  push:
+    branches:
+      - codex/double-conic-jacobian-bezout-20261010
+    paths:
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificate.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianCertificateAudit.lean'
+      - '.github/workflows/double-conic-jacobian.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile certificate and print axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Parshin.DoubleConicSections.JacobianCertificateAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
