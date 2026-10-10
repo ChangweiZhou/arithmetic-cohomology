@@ -29,6 +29,42 @@ open scoped Topology InnerProductSpace NNReal
 
 namespace ArithCoh.Archimedean
 
+/-!
+The conjugacy is first proved on completely generic Hilbert spaces. Keeping
+the projective-curve geometry opaque at the proof-producing theorem avoids
+kernel reduction through the large nested geometric L²/completion terms.
+-/
+
+/-- A genuine linear-isometric transport of a Hilbert basis conjugates its
+bounded diagonal heat multiplier, with the SAME indexed nonnegative weights.
+This is an abstract linear-analytic identity, not an eigenvalue-scaling axiom. -/
+theorem hilbertBasisDiagonalHeat_conjugacy_of_unitary
+    {ι E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    (b : HilbertBasis ι ℂ E) (U : E ≃ₗᵢ[ℂ] F)
+    (ev : ι → ℝ) (hev : ∀ i, 0 ≤ ev i) (t : ℝ≥0) (f : F) :
+    hilbertBasisDiagonalHeat
+      (HilbertBasis.ofRepr (U.symm.trans b.repr)) ev hev t f =
+      U (hilbertBasisDiagonalHeat b ev hev t (U.symm f)) := by
+  let bt : HilbertBasis ι ℂ F := HilbertBasis.ofRepr (U.symm.trans b.repr)
+  change hilbertBasisDiagonalHeat bt ev hev t f =
+    U (hilbertBasisDiagonalHeat b ev hev t (U.symm f))
+  apply bt.repr.injective
+  apply lp.ext
+  funext i
+  calc
+    bt.repr (hilbertBasisDiagonalHeat bt ev hev t f) i =
+        (Real.exp (-(t : ℝ) * ev i) : ℂ) * bt.repr f i :=
+      hilbertBasisDiagonalHeat_repr bt ev hev t f i
+    _ = (Real.exp (-(t : ℝ) * ev i) : ℂ) * b.repr (U.symm f) i := rfl
+    _ = b.repr (hilbertBasisDiagonalHeat b ev hev t (U.symm f)) i :=
+      (hilbertBasisDiagonalHeat_repr b ev hev t (U.symm f) i).symm
+    _ = bt.repr (U (hilbertBasisDiagonalHeat b ev hev t (U.symm f))) i := by
+      change b.repr (hilbertBasisDiagonalHeat b ev hev t (U.symm f)) i =
+        b.repr (U.symm (U (hilbertBasisDiagonalHeat b ev hev t (U.symm f)))) i
+      rw [U.symm_apply_apply]
+
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
@@ -68,29 +104,15 @@ theorem complexFibreAreaScaleTransportedDiagonalHeat_repr
   exact hilbertBasisDiagonalHeat_repr BT ev hev t f i
 
 /-- Literal heat conjugacy on the original completed Hilbert spaces.
-No assumption about the scaled geometric Laplacian eigenvalues is used. -/
+The substantial proof lives at generic Hilbert-space level, so the
+kernel need not unfold the concrete arithmetic-curve L² encodings.
+No assumption about scaled geometric Laplacian eigenvalues is used. -/
 theorem complexFibreAreaScaleTransportedDiagonalHeat_conjugacy_apply
     (ev : I → ℝ) (hev : ∀ i, 0 ≤ ev i) (t : ℝ≥0) (f : E1) :
     complexFibreAreaScaleTransportedDiagonalHeat
       C σ hSmooth L P A H c hc ev hev t f =
-      U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) := by
-  apply (BT).repr.injective
-  apply lp.ext
-  funext i
-  calc
-    (BT).repr (complexFibreAreaScaleTransportedDiagonalHeat
-      C σ hSmooth L P A H c hc ev hev t f) i =
-      (Real.exp (-(t : ℝ) * ev i) : ℂ) * (B).repr ((U).symm f) i :=
-      complexFibreAreaScaleTransportedDiagonalHeat_repr
-        C σ hSmooth L P A H c hc ev hev t f i
-    _ = (B).repr (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) i :=
-      (hilbertBasisDiagonalHeat_repr B ev hev t ((U).symm f) i).symm
-    _ = (BT).repr
-        (U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f))) i := by
-      change (B).repr (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) i =
-        (B).repr ((U).symm
-          (U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)))) i
-      rw [(U).symm_apply_apply]
+      U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) :=
+  hilbertBasisDiagonalHeat_conjugacy_of_unitary B U ev hev t f
 
 /-- In the original positive-spectrum indexing, this applies to the
 already constructed *genuine* degree-zero resolvent eigenvalues. It is
