@@ -30,6 +30,46 @@ def twoSidedTransferSymbolWeight (eps : ℝ) (n : ℕ) : ℝ :=
   4 * (n.succ : ℝ) * eps ^ n.succ /
     (1 - (eps ^ n.succ) ^ 2)
 
+
+/-- Literal scalar inverse of Wentworth's U^- Fourier multiplier.
+This connects the positive annulus weight to the named Fourier data in §3. -/
+theorem uMinus_inverse_reciprocal (q : ℝ) (hq : 0 < q) (hq1 : q < 1) :
+    (uMinus q q⁻¹)⁻¹ = -(2 * q) / (1 - q ^ 2) := by
+  have hqne : q ≠ 0 := ne_of_gt hq
+  have hq2 : q ^ 2 < 1 := by
+    have hp := mul_pos hq (sub_pos.mpr hq1)
+    nlinarith
+  have hden : 1 - q ^ 2 ≠ 0 := ne_of_gt (sub_pos.mpr hq2)
+  have hu : uMinus q q⁻¹ = -(1 - q ^ 2) / (2 * q) := by
+    unfold uMinus
+    field_simp [hqne]
+    <;> ring
+  rw [hu]
+  field_simp [hqne, hden]
+  <;> ring
+
+/-- The two-sided transfer weight is exactly twice the absolute n-th
+Fourier multiplier of V(U^-_eps)^(-1), for eps>0. -/
+theorem twoSidedTransferSymbolWeight_eq_uMinus (eps : ℝ)
+    (heps : 0 < eps) (heps1 : eps < 1) (n : ℕ) :
+    twoSidedTransferSymbolWeight eps n =
+      2 * |(n.succ : ℝ) / uMinus (eps ^ n.succ) (eps ^ n.succ)⁻¹| := by
+  have hq : 0 < eps ^ n.succ := pow_pos heps _
+  have hq1 := radial_pow_succ_lt_one eps heps.le heps1 n
+  have hq2 := radial_pow_succ_sq_le eps heps.le heps1 n
+  have hden : 0 < 1 - (eps ^ n.succ) ^ 2 := by linarith
+  rw [div_eq_mul_inv, uMinus_inverse_reciprocal (eps ^ n.succ) hq hq1]
+  have hnn : 0 ≤ (n.succ : ℝ) * (2 * eps ^ n.succ) /
+      (1 - (eps ^ n.succ) ^ 2) := by positivity
+  have hident :
+      (n.succ : ℝ) * (-(2 * eps ^ n.succ) /
+        (1 - (eps ^ n.succ) ^ 2)) =
+      -((n.succ : ℝ) * (2 * eps ^ n.succ) /
+        (1 - (eps ^ n.succ) ^ 2)) := by ring
+  rw [hident, abs_neg, abs_of_nonneg hnn]
+  unfold twoSidedTransferSymbolWeight
+  ring
+
 /-- The annular contraction q satisfies q²≤q for 0≤eps<1. -/
 theorem radial_pow_succ_sq_le (eps : ℝ)
     (heps0 : 0 ≤ eps) (heps1 : eps < 1) (n : ℕ) :
