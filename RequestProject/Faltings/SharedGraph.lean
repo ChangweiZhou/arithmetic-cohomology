@@ -147,7 +147,7 @@ theorem laplacian_pairing_eq_neg_verticalIntersection
     (hlength : ∀ e, 0 < length e) (u : V → ℝ) :
     (∑ v : V, u v * laplacian src dst length u v) =
       -verticalIntersection src dst length u u := by
-  rw [verticalIntersection_self]
+  simp only [verticalIntersection_self, neg_neg]
   exact (laplacian_energy src dst length
     (fun e => ne_of_gt (hlength e)) u).symm
 
