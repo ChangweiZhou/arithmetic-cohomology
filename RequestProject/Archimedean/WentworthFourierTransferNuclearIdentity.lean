@@ -71,7 +71,7 @@ def operatorEvaluationCLM (f : H) :
     (H →L[ℝ] H) →L[ℝ] H :=
   (operatorEvaluationLinear f).mkContinuous ‖f‖ (by
     intro T
-    simpa using T.le_opNorm f)
+    simpa only [mul_comm] using T.le_opNorm f)
 
 @[simp] theorem operatorEvaluationCLM_apply
     (f : H) (T : H →L[ℝ] H) :
