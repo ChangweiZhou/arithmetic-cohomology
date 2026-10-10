@@ -19,6 +19,12 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Degeneration.graphGreen_symmetric
 #print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_eq_neg_difference
 #print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_nonpos
+#print axioms ArithCoh.Faltings.Arithmetic.intersection_square_zero_implies_edge_constant
+#print axioms ArithCoh.Faltings.Arithmetic.componentIntersection_zero_iff_fibre
+#print axioms ArithCoh.Faltings.Degeneration.unit_poisson_current_abs_le_one
+#print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_divergence_zero
+#print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_orthogonal
+#print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_abs_le_two
 #print axioms ArithCoh.Faltings.rrQuadratic_add
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
