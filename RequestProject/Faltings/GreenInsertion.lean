@@ -34,8 +34,7 @@ theorem greenInsertion_insertPoint (G : P → P → ℝ) (D : P → ℤ) (p q : 
     greenInsertion G (insertPoint D q) p =
       greenInsertion G D p + G p q := by
   unfold greenInsertion insertPoint
-  simp only [Int.cast_add, Int.cast_ite, Int.cast_one, Int.cast_zero,
-    add_mul, Finset.sum_add_distrib]
+  simp only [Int.cast_add, add_mul, Finset.sum_add_distrib]
   congr 1
   simp
 
