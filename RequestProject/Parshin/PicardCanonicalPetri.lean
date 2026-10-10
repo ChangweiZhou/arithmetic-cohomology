@@ -1,0 +1,1 @@
+import RequestProject.Parshin.PicardCanonicalPetri.Properties
