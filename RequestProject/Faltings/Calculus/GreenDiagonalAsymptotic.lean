@@ -1,7 +1,7 @@
 import RequestProject.Faltings.Calculus.M5GreenFiniteMetricBridge
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Faltings (1984), pp. 390, 392-393: diagonal Green coefficient
