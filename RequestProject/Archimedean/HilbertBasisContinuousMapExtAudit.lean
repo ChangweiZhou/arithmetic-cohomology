@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.HilbertBasisContinuousMapExt
+
+#check @ArithCoh.Archimedean.continuousLinearMap_eq_of_hilbertBasis
+#print axioms ArithCoh.Archimedean.continuousLinearMap_eq_of_hilbertBasis
