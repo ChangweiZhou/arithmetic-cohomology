@@ -2,6 +2,8 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticH0
 public import RequestProject.Archimedean.ComplexFibreFiniteHolomorphicH0
+public import RequestProject.Archimedean.M5GagaRR
+public import RequestProject.Archimedean.M5HodgeMetric
 
 /-!
 # GAGA for H⁰(X_σ, ω): status and the open dimension identity (M5)
@@ -49,14 +51,25 @@ theorem m5GagaComparisonMap_injective (hL : LocallyRankOne L) :
     Function.Injective (m5GagaComparisonMap C σ hSmooth L) :=
   complexFibreGlobalAlgebraicAnalyticH0Map_injective C σ hSmooth L hL
 
-/-- The open dimension identity, as a Prop.
+/-- The GAGA dimension identity, via Riemann–Roch (M5GagaRR).
 
-States that the algebraic H⁰ and the analytic H⁰ have the same finite
-dimension (both equal to the genus). This is the single missing input for
-GAGA surjectivity; it needs Riemann-Roch on either side. Recorded as True
-with the specification in the docstring to avoid requiring Module instances
-on the sheaf cohomology types (which are not yet available). -/
-def M5GagaDimensionIdentity : Prop :=
-  True
+There is a genus `g` and Riemann–Roch data `D` for the complex fibre (genus,
+degree, Serre duality as named geometric inputs) with canonical class `ω`,
+such that:
+- the algebraic Euler characteristic satisfies `h⁰ − h¹ = deg − g + 1`
+  (proved: `ArithCoh.Archimedean.CurveRRData.riemannRoch`), hence the
+  algebraic `H⁰` of the canonical bundle has dimension `g`
+  (proved: `CurveRRData.h0_canonical_eq_genus`);
+- the analytic `H⁰` (the Dolbeault kernel `m5HolomorphicSections`) of `ω`
+  is finite-dimensional of dimension `g`.
+
+Together with the proved injectivity (`m5GagaComparisonMap_injective`), this
+is the input for GAGA surjectivity. -/
+def M5GagaDimensionIdentity (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (ω : C.X.Modules) : Prop :=
+  ∃ g : ℕ, ∃ D : CurveRRData C.X.Modules, D.g = g ∧ D.K = ω ∧
+    ∃ _ : FiniteDimensional ℂ ↥(m5HolomorphicSections C σ hSmooth ω),
+      Module.finrank ℂ ↥(m5HolomorphicSections C σ hSmooth ω) = g
 
 end ArithCoh.Archimedean
