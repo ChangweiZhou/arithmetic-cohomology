@@ -1,0 +1,190 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/fixed_s_excess/NEXT_GATE.md": "172b2707264fac7f64f185a5ef806bed6adb7569cd728e1e9e31ddb062268511",
+    "docs/Parshin/sources/fixed_s_excess/PARSHIN_FIXED_S_EXCESS_ITERATION.md": "f75d0e4c6c572bd229ee625044b013e22fe51d3866cdd0d8d42d361fe1e11e70",
+    "docs/Parshin/sources/fixed_s_excess/PARSHIN_FIXED_S_EXCESS_ITERATION.pdf": "b4457c89b7a3641407d0746c7ba872b2a6a743655cac3d96783a8b24e0b16153",
+    "docs/Parshin/sources/fixed_s_excess/PARSHIN_FIXED_S_EXCESS_ITERATION.tex": "3a8384c7e70f03218398943c18f0d1f2a2802c4268d4092e05a7ba4c39dfbc6b",
+    "docs/Parshin/sources/fixed_s_excess/README.md": "76cc4caac16e1e614839da893152c17e7c8a0291edb7b14604b73e333a84be65",
+    "docs/Parshin/sources/fixed_s_excess/SHA256SUMS.txt": "0d0a48676913480152a52648b80c9e0a8dcdebf62e03d9b8a33935380db49a77",
+    "docs/Parshin/sources/fixed_s_excess/verification.json": "e782f73aee7c0237f01bbfcd6d8d7856b34f9f1cf10c458dced97fecc942be2c",
+    "docs/Parshin/sources/fixed_s_excess/verify_radical_excess.py": "3275c83c153a9c0124526a69e84f4da1b466572cebb4f66d77a11bc8d2abeaea"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.FixedSExcess.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-10T03:14:40.716622+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exact_verifier": {
+    "adapted_verifier_sha256": "c84efcb109a8553bb1729f9e1e2dceda97d67ca2db2c13affb49ba8af664425a",
+    "only_verifier_adaptation": "Redirect hardcoded /mnt/data output to temporary verification.json",
+    "original_verifier_sha256": "3275c83c153a9c0124526a69e84f4da1b466572cebb4f66d77a11bc8d2abeaea",
+    "receipt": {
+      "exact_checks": "PASS",
+      "external_padic_input": "Yu 1999 Theorem 1 not machine-proved",
+      "resultants": [
+        4,
+        3,
+        8,
+        1,
+        4,
+        1
+      ],
+      "rows": [
+        {
+          "N": 3,
+          "S_cost": 20.794415,
+          "constant_offset": 13.745633,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 55.719296
+        },
+        {
+          "N": 6,
+          "S_cost": 29.060066,
+          "constant_offset": 13.722758,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 110.19885
+        },
+        {
+          "N": 7,
+          "S_cost": 20.794415,
+          "constant_offset": 13.72261,
+          "non_S_repeated_excess": 7.783641,
+          "outside_S_square_factors": [
+            [
+              4,
+              7,
+              2
+            ]
+          ],
+          "weighted_radical": 131.603404
+        },
+        {
+          "N": 9,
+          "S_cost": 24.953299,
+          "constant_offset": 13.722574,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 177.073511
+        },
+        {
+          "N": 12,
+          "S_cost": 27.673771,
+          "constant_offset": 13.722573,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 237.121116
+        },
+        {
+          "N": 14,
+          "S_cost": 26.862841,
+          "constant_offset": 13.722573,
+          "non_S_repeated_excess": 2.944439,
+          "outside_S_square_factors": [
+            [
+              3,
+              19,
+              2
+            ]
+          ],
+          "weighted_radical": 276.832993
+        },
+        {
+          "N": 15,
+          "S_cost": 20.794415,
+          "constant_offset": 13.722573,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 306.76855
+        },
+        {
+          "N": 18,
+          "S_cost": 36.802468,
+          "constant_offset": 13.722573,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 353.528576
+        },
+        {
+          "N": 20,
+          "S_cost": 25.476547,
+          "constant_offset": 13.722573,
+          "non_S_repeated_excess": 0.0,
+          "outside_S_square_factors": [],
+          "weighted_radical": 406.699883
+        }
+      ],
+      "weights": [
+        2,
+        6,
+        1,
+        4
+      ]
+    },
+    "scope": "Exact factorization regression; logarithmic samples use floating point. Yu is an external input, not machine-proved.",
+    "status": "PASS",
+    "stdout": "[\n  {\n    \"N\": 3,\n    \"weighted_radical\": 55.719296,\n    \"S_cost\": 20.794415,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.745633\n  },\n  {\n    \"N\": 6,\n    \"weighted_radical\": 110.19885,\n    \"S_cost\": 29.060066,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722758\n  },\n  {\n    \"N\": 7,\n    \"weighted_radical\": 131.603404,\n    \"S_cost\": 20.794415,\n    \"non_S_repeated_excess\": 7.783641,\n    \"outside_S_square_factors\": [\n      [\n        4,\n        7,\n        2\n      ]\n    ],\n    \"constant_offset\": 13.72261\n  },\n  {\n    \"N\": 9,\n    \"weighted_radical\": 177.073511,\n    \"S_cost\": 24.953299,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722574\n  },\n  {\n    \"N\": 12,\n    \"weighted_radical\": 237.121116,\n    \"S_cost\": 27.673771,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722573\n  },\n  {\n    \"N\": 14,\n    \"weighted_radical\": 276.832993,\n    \"S_cost\": 26.862841,\n    \"non_S_repeated_excess\": 2.944439,\n    \"outside_S_square_factors\": [\n      [\n        3,\n        19,\n        2\n      ]\n    ],\n    \"constant_offset\": 13.722573\n  },\n  {\n    \"N\": 15,\n    \"weighted_radical\": 306.76855,\n    \"S_cost\": 20.794415,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722573\n  },\n  {\n    \"N\": 18,\n    \"weighted_radical\": 353.528576,\n    \"S_cost\": 36.802468,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722573\n  },\n  {\n    \"N\": 20,\n    \"weighted_radical\": 406.699883,\n    \"S_cost\": 25.476547,\n    \"non_S_repeated_excess\": 0.0,\n    \"outside_S_square_factors\": [],\n    \"constant_offset\": 13.722573\n  }\n]"
+  },
+  "exit_code": 0,
+  "head_at_end": "ea9f61ac04c5bb855170b1c620bd304634964d46",
+  "head_at_start": "49e9bc1cb03c51d08fe5244faa15bda02240d6ca",
+  "jobs": 3114,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Classical.choice, Quot.sound]",
+    "declarations": 70,
+    "module_counts": {
+      "RequestProject.Parshin.FixedSExcess.Exceptional": 10,
+      "RequestProject.Parshin.FixedSExcess.LTE": 11,
+      "RequestProject.Parshin.FixedSExcess.Reduction": 3,
+      "RequestProject.Parshin.FixedSExcess.Separation": 16,
+      "RequestProject.Parshin.FixedSExcess.Size": 15,
+      "RequestProject.Parshin.FixedSExcess.Support": 8,
+      "RequestProject.Parshin.FixedSExcess.YuInput": 7
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/CompactPlucker/RadicalExcess.lean": "c16e2b659cc33269a8bd32562ce12dbfa048afbba55e4e52d43d37fbf7cc05ae",
+    "RequestProject/Parshin/FixedSExcess.lean": "9c013fb027945aa99fc4a9082c9c31aed252290ac84bc0d49c3509f44c2e14fb",
+    "RequestProject/Parshin/FixedSExcess/Audit.lean": "3fd99459cef0ed85eaf01ba9bdbc8930ed555ba97276e9aba6a2e81b46aca242",
+    "RequestProject/Parshin/FixedSExcess/Exceptional.lean": "14ded99423cf62e68c5dbad34466b5cdfc49437c4c0f131e690baa34f9d7a3b0",
+    "RequestProject/Parshin/FixedSExcess/LTE.lean": "5185c018468e9529f513a6b5a82191a6a8c406db32194f731574b0f25f97c664",
+    "RequestProject/Parshin/FixedSExcess/Reduction.lean": "53f7ec7b6d0db6694006ab9826b10fb1fccfb864918e4432ff71bc9a7c3f552c",
+    "RequestProject/Parshin/FixedSExcess/Separation.lean": "e7bbde8d4946b3f24f779b8754df0cae94817dfc94c1b7e894e48e67e9cb14ec",
+    "RequestProject/Parshin/FixedSExcess/Size.lean": "c24d6b79a96423100d9d068026ee49564bc9cf79f5b5af8e14e0125f68f6f15e",
+    "RequestProject/Parshin/FixedSExcess/Support.lean": "9fec17569da1b8e185f7240ffb24f9ae454d3ed651ca1262e73dc487022b5cc2",
+    "RequestProject/Parshin/FixedSExcess/YuInput.lean": "985324954c6472bf57dee5fc42335e138f397577c417c0a0a745129f373243a5",
+    "RequestProject/Parshin/IterationForty/IntegralDiscriminant.lean": "f6920dd0bb53e6319fbfdd40a50bf12b83211f7c4a3e86f5a61c93ac284c7b3c",
+    "RequestProject/Parshin/IterationForty/QuarticAlgebra.lean": "1f0cb8f7de98c0d542a2c95ee9de7d932e09dc42ff8659fe5a34c0fe27beecba"
+  },
+  "log": "docs/Parshin/FIXED_S_EXCESS_2026-10-09.focused-check.txt",
+  "log_sha256": "fe59e750342e097b66ef948bffd306031f22aff81f37aa99e6a0956a8bc0a4d5",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Uniform resultant and support separation, internal two/three-adic LTE, exact fixed exceptional-prime cost and elementary log-size error. Fixed-prime O(log N) and balanced radical/excess estimate are conditional on named Yu rational-unit input; moving-prime saving and global height inequality remain unproved.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 12,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-10T03:12:11.510893+00:00"
+}
