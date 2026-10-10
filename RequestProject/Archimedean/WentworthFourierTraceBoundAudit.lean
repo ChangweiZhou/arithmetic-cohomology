@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthFourierTraceBound
+import RequestProject.Archimedean.WentworthFourierTransferTraceBound
 
 /-! Focused kernel axiom audit for the two-sided Fourier annulus trace bound. -/
 
@@ -10,3 +10,9 @@ import RequestProject.Archimedean.WentworthFourierTraceBound
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_le_geometric
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_tsum_le
 #print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_tsum_nonneg
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.radial_pow_succ_sq_le
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_le_correction
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_summable
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_tsum_bound
