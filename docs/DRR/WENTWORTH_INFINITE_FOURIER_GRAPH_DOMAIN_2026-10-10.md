@@ -97,3 +97,7 @@ These results describe a *diagonal exterior disk benchmark*, not Wentworth's gen
 6. The global theta/Green bosonization geometry, Quillen metric, GAGA and full DRR remain outside this analytic branch.
 
 **No theorem is claimed for a general surface without these geometric producers.**
+
+## Final accepted integration
+
+**Merged and verified** in [PR #21](https://github.com/ChangweiZhou/arithmetic-cohomology/pull/21), squash commit [`e27dc0ef`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e27dc0efb324e89be6301ce6421670f02251a2e1). Parent is `main@c7eef98bec19e7a9483cd75fc5988800a4ae1cbf`, preserving the intervening checked Faltings results and combined-repository verification receipts. The accepted proof-source build is [Actions #38076101404](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38076101404): 3,116 jobs, 26 recursive axiom endpoints with exactly `propext`, `Classical.choice`, `Quot.sound` in their union. The accepted source does **not** include a geometric Riemann-surface Dirichlet-to-Neumann construction or general L² Fourier isometry.
