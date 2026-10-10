@@ -23,3 +23,5 @@ Printed axioms must remain within Lean's standard logical axioms.
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaleGraphEquiv_closedGraph
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaleGraphEquiv_mem_iff
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_graph_areaScale_iff
+
+/-! Rerun after CI repair of parameters, set membership and graph field notation. -/
