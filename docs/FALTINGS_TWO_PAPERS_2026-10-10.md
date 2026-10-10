@@ -53,7 +53,7 @@ required.
 | Lemma 4, pp. 75–76 | `Faltings/TentCorrection.lean` | Literal tent kernel `min(r(1-q),(1-r)q)`, piecewise formula, symmetry and positivity. | Continuum degeneration/blowup identification remains open. |
 | Proposition 5, p. 78 | `Faltings/TentCorrection.lean` | Actual interval integrals of the literal tent: `r(1-r)/2` and `1/12`; one- and two-argument correction algebra. | Actual annular Arakelov measure and uniformly bounded metric remainder not built. |
 | Theorem 7, pp. 82–83 | `Faltings/TwoVertexGreen.lean` | Separating one-node two-vertex Green kernel from Poisson equation + zero average; canonical energy `-s(a-b)^2/(a+b)^2`; linear delta coefficient `4sab/(a+b)`. | Graph model only. Does not prove the asymptotic comparison of the analytic delta invariant to the graph expression. |
-| Theorem 7, p. 83 | `Faltings/OneLoopDelta.lean` | Nonseparating one-loop coefficient `(4g-1)/(3g)`, separated from `6 log(det Y)`. | Still needs proof `det Y ∼ c s` (bounded log error) from actual periods, and the analytic-to-graph comparison. |
+| Theorem 7, p. 83 | `Faltings/OneLoopDelta.lean` | Nonseparating one-loop coefficient `(4g-1)/(3g)`, separated from `-6 log(det Y)`. | Still needs proof `det Y ∼ c s` (bounded log error) from actual periods, and the analytic-to-graph comparison. |
 | Sections 2–4 | Existing graph and Archimedean modules | Some network and Dolbeault infrastructure already in repo. | Semiabelian period theory, theta norm estimates, Hodge residues on annuli not formalized here. |
 
 ## Printed-sign audit (2021, p. 83)
@@ -109,3 +109,12 @@ stated algebraic/finite-graph theorems, not the open geometric bridges.
    of 1984 or Theorem 7 of 2021.
 
 **No proof completion is claimed for either paper.**
+
+## Source-image sign verification (p. 83)
+
+The rendered (not merely OCR-extracted) page 83 prints **`-6 log(det Y)`**
+in Theorem 7, and **`-6 log(s_e)`** for the one-loop example. The
+original extracted PDF text has dropped the minus signs. The Lean model
+`OneLoopDelta.lean` explicitly retains the negative coefficient, and it
+must never be flipped to positive to match OCR. The separating-node
+Green off-diagonal print inconsistency discussed above is a separate issue.
