@@ -15,3 +15,5 @@ Hilbert graph, not from an assumed spectral eigenvalue law.
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_areaScale_apply
 
 /-! Recheck after successful true-graph CI run 38081497461 and fix explicit alpha\nparameter scope and graph-membership fst witness reductions. -/
+
+/-! Focused rebuild after confirmed graph kernel pass and proof irrelevance normalization in the domain equivalence. -/
