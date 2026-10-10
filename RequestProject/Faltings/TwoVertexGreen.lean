@@ -80,6 +80,13 @@ theorem printed_negative_offdiag_incompatible (s a b : ℝ)
     div_pos (mul_pos (mul_pos hs ha) hb)
       (sq_pos_of_pos (add_pos ha hb))
   intro h
+  have hpositive : 0 < s * a * b / (a + b) ^ 2 := hn
+  simp only [twoVertexGreen, if_true, if_false] at h
+  have hneg : -(s * a * b) / (a + b) ^ 2 =
+      -(s * a * b / (a + b) ^ 2) := by ring
+  have heq : s * a * b / (a + b) ^ 2 =
+      -(s * a * b / (a + b) ^ 2) := by
+    convert h using 1 <;> ring
   linarith
 
 /-- The admissible canonical vertex coefficients (one incident node).
@@ -95,8 +102,7 @@ theorem twoVertexCanonicalEnergy_eq (s a b : ℝ)
     (hg : a + b ≠ 0) :
     twoVertexCanonicalEnergy s a b =
       -s * (a - b) ^ 2 / (a + b) ^ 2 := by
-  unfold twoVertexCanonicalEnergy twoVertexGreen
-  simp only [if_true, if_false]
+  dsimp [twoVertexCanonicalEnergy, twoVertexGreen]
   field_simp [hg]
   ring
 
