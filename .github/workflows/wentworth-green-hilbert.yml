@@ -1,0 +1,29 @@
+name: Wentworth Hilbert Green Lax-Milgram
+on:
+  push:
+    branches: [codex/wentworth-green-hilbert-lax-milgram-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthGreenHilbertLaxMilgram*.lean'
+      - '.github/workflows/wentworth-green-hilbert.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel-check nonperturbative Hilbert Lax-Milgram Wentworth bridge
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthGreenHilbertLaxMilgramAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
