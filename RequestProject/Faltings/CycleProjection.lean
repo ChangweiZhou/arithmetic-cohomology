@@ -136,6 +136,8 @@ theorem cycleMean_idempotent (s y : E → ℝ)
     cycleMean s (cycleProjection s y) = cycleMean s y := by
   unfold cycleMean cycleProjection
   rw [← Finset.sum_mul]
-  field_simp [hTotal, cycleMean] <;> ring
+  field_simp [hTotal]
+  unfold cycleMean
+  field_simp [hTotal]
 
 end ArithCoh.Faltings.Degeneration
