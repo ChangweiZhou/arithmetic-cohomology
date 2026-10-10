@@ -43,8 +43,9 @@ structure MetrizedDRRInput (g : ℕ) where
   /-- The Quillen anomaly (HEAT-ZETA): defect of id : Quillen → L². -/
   anomaly : ℝ
   anomaly_eq : m5NormDefect lamQuillen lamL2 1 = anomaly
-  /-- The anomaly is Deligne's a(g) (Jorgenson 2019; DELIGNE-CONSTANT). -/
-  anomaly_ag : anomaly = NC.a_g
+  /-- The Quillen/L² defect is fibre-dependent: it is NOT the universal
+      Deligne constant a(g). The missing geometric comparison is separately
+      named in `DeligneUniversalComparison`, rather than assumed here. -/
   /-- The right-hand side with the Arakelov metric. -/
   rhsArakelov : M5MetrizedLine
   /-- The right-hand side with the Faltings metric. -/
@@ -58,5 +59,13 @@ structure MetrizedDRRInput (g : ℕ) where
       (the Pic-level isomorphism from §5, realized on generators). -/
   mu : ℂ
   mu_ne : mu ≠ 0
+
+/-- The genuinely missing *Deligne isometry up to the universal constant*,
+where a(g) concerns the composite Quillen-to-Arakelov metric comparison.
+Unlike the former `anomaly_ag` field, this condition does not equate
+the fibre-dependent analytic torsion with a genus-only number. This Prop
+is a proof OBLIGATION, not an input packaged in `MetrizedDRRInput`. -/
+def DeligneUniversalComparison {g : ℕ} (I : MetrizedDRRInput g) : Prop :=
+  m5NormDefect I.lamQuillen I.rhsArakelov I.mu = I.NC.a_g
 
 end ArithCoh.DRR.Isometry
