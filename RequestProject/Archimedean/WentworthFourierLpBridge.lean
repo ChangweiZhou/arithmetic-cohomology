@@ -4,6 +4,8 @@ public import RequestProject.Archimedean.WentworthInfiniteFourierDomain
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 
+open scoped NNReal ENNReal
+
 set_option autoImplicit false
 
 /-!
@@ -75,7 +77,9 @@ def outwardHilbert (t : ℝ) (ht : 0 ≤ t) (g : H) : H :=
 theorem outwardHilbert_norm_le (t : ℝ) (ht : 0 ≤ t)
     (g : H) : ‖outwardHilbert t ht g‖ ≤ ‖g‖ := by
   have h := outward_energy_le t ht (fun n => g n) (hilbert_squareSummable g)
-  rw [← norm_sq_eq_energy, ← norm_sq_eq_energy] at h
+  have hs : ‖outwardHilbert t ht g‖^2 ≤ ‖g‖^2 := by
+    rw [norm_sq_eq_energy (outwardHilbert t ht g), norm_sq_eq_energy g]
+    simpa only [outwardHilbert_apply] using h
   nlinarith [norm_nonneg (outwardHilbert t ht g), norm_nonneg g]
 
 end ArithCoh.Archimedean.WentworthHilbert
