@@ -69,17 +69,20 @@ theorem greenNormalizedInverse_two_sided (t : ℝ) (ht : 0 ≤ t)
   let Y : H →L[ℝ] H := S.adjoint.comp Q
   let Z : H →L[ℝ] H := E.symm.toContinuousLinearMap
   have hU : 1 + Y * S = E.toContinuousLinearMap := by
-    ext x
+    apply ContinuousLinearMap.ext
+    intro x
     change x + S.adjoint (Q (S x)) = E x
     exact (sqrtGreenHilbertEquiv_apply t ht Q hGreen x).symm
   have hL : (1 + Y * S) * Z = 1 := by
     rw [hU]
-    ext x
+    apply ContinuousLinearMap.ext
+    intro x
     change E (E.symm x) = x
     exact E.apply_symm_apply x
   have hR : Z * (1 + Y * S) = 1 := by
     rw [hU]
-    ext x
+    apply ContinuousLinearMap.ext
+    intro x
     change E.symm (E x) = x
     exact E.symm_apply_apply x
   have h := woodbury_ring_identity S Y Z hL hR
