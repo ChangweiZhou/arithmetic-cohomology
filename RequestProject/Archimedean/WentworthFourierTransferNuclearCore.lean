@@ -4,6 +4,7 @@ public import RequestProject.Archimedean.WentworthFourierTransferOperator
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 set_option autoImplicit false
+set_option maxHeartbeats 2000000
 
 /-!
 # Wentworth §3: a constructive rank-one nuclear presentation on Fourier ℓ²
@@ -54,12 +55,13 @@ def oneModeLinear (n : ℕ) : H →ₗ[ℝ] H where
 /-- The coordinate projection's norm estimate comes directly from
 Mathlib's one-mode norm and `lp.norm_apply_le_norm`, not a new norm
 postulate about the Fourier projector. -/
-set_option maxHeartbeats 1000000 in
 theorem oneModeLinear_norm_le (n : ℕ) (f : H) :
     ‖oneModeLinear n f‖ ≤ ‖f‖ := by
   have happly : oneModeLinear n f = lp.single (2 : ENNReal) n (f n) := rfl
-  rw [happly]
-  rw [lp.norm_single (by norm_num : (0 : ENNReal) < 2) n (f n)]
+  have hnorm : ‖lp.single (2 : ENNReal) n (f n)‖ = ‖f n‖ :=
+    lp.norm_single (E := fun _ : ℕ => ℝ)
+      (by norm_num : (0 : ENNReal) < 2) n (f n)
+  rw [happly, hnorm]
   exact lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) f n
 
 /-- Actual continuous real-linear projection onto the n-th coordinate. -/
