@@ -99,8 +99,7 @@ noncomputable def greenHilbertEquiv (N S Q : H →L[ℝ] H)
       ⟪N (S x), S x⟫_ℝ ≤ (1 / 2 : ℝ) * ‖x‖^2) :
     H ≃L[ℝ] H :=
   (hilbertForm_isCoercive (symmetricConjugate S Q)
-    (symmetricConjugate_half_coercive N S Q hGreen hFrequency)).
-      continuousLinearEquivOfBilin
+    (symmetricConjugate_half_coercive N S Q hGreen hFrequency)).continuousLinearEquivOfBilin
 
 /-- Lax-Milgram's equivalence is **the literal operator I+S† Q S**:
 not merely an abstract isomorphism of the underlying Hilbert spaces. -/
