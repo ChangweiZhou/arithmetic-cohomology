@@ -1,4 +1,6 @@
-import RequestProject.Parshin.DoubleConicSections.JacobianCertificate
+import RequestProject.Parshin.DoubleConicSections.JacobianTransition
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
 #print axioms ArithCoh.Parshin.DoubleConicSections.chart_special_jacobian_bezout
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_transition_multiplier_identity
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_transition_cross
