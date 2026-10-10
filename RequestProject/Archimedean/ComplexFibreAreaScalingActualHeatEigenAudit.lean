@@ -7,3 +7,5 @@ import RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatEigen
 #print axioms ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_originalBasis
 #print axioms ArithCoh.Archimedean.complexFibreScaledResolvent_eigenvector_transportedBasis
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_scaled_transportBasis
+
+/-! Isolated post-integration gate: check actual cA heat eigenaction against verified main self-adjoint basis lemmas. -/
