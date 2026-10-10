@@ -1,5 +1,7 @@
 # Scan record, 2026-10-10 (third pass): new commits, three-step exercise
 
+> **Target correction (see `DISCUSSION_RECORD_2026-10-10_FOURTH_SCAN.md`, §2.1).** Where this file says "BMY(3)", it means target (B): W ≤ 3Δ + C, equivalently H ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + C. The repo's Picard theorem, `PicardGeneralMechanism.signed_defect` and `DoubleConicCompensation.target_iff` use target (T): W ≤ 3(Δ + δ_F) + C, equivalently H ≤ 2Δ₀ + 2δ_F + log‖j_ν‖ + C. (B) implies (T) when δ_F is bounded below.
+
 This record follows `DISCUSSION_RECORD_2026-10-10_NEW_COMMITS.md` (`bbc2402`) and `SCAN_SUMMARY_2026-10-10.md` (`8f7dde2`). It covers the commits after those, in three steps:
 
 1. mechanisms;
@@ -7,6 +9,8 @@ This record follows `DISCUSSION_RECORD_2026-10-10_NEW_COMMITS.md` (`bbc2402`) an
 3. extension to all of M₃.
 
 No Lean code is added.
+
+**Corrected after review** (see §7): the Picard route has four closure gates, A, B, D and Metric; this record first omitted gate D. Node normality has two paper proofs, and the ℤ/n grading proof of 9 Oct is the earlier one.
 
 **Status tags:**
 
@@ -34,7 +38,7 @@ No Lean code is added.
 | same | `a3f0731` | `ArithmeticWeierstrassContact`: F_r = x(x−1)(x−2)(x−3)(x−4) + r² over ℤ₅ | [repo] 75 declarations, 3176 jobs |
 | same | `52e3ae7`, `d3b0ea4` | refresh of a check log; merge | — |
 | `codex/petri-arithmetic-jet-20261010` | `3168ea3` | Note: genus-2 jet line, truncated contact, the curves M_m over ℚ | [note]; not on the trunk |
-| `research/picard-serre-node-and-direct-degree-20261010` | `644e948`, `51d8675` | Note: Serre normality of the node, completed integral closure, Picard rescaling | [note]; not on the trunk |
+| `research/picard-serre-node-and-direct-degree-20261010` | `644e948`, `51d8675` | Note: Serre normality of the node (a second proof; the grading proof is from 9 Oct), completed integral closure, re-derivation of the 9 Oct Picard rescaling | [note]; not on the trunk |
 | `main` | `e2e834b`, `3d33ba1`, `4ef448b`, `e19c784` | Heat counting, spectral gap, two-term heat expansion, spectral zeta continuation | receipts in `docs/verification/`; standard axioms |
 | `muse-branch` | `accf731`…`984b165` (8) | Wentworth constants, Mumford 2-torsion, DRR isometry assembly, `ArithmeticSurface`, `MetricDefectBridge` | no receipts; tip not on `main` |
 | `claude/drr-gap-attack-20261010` | `c91d1be`…`5fa5519` | Constant ledger, gap map, zeta wiring, zeta scaling law | [unaudited]; the commit message of `928461a` says its build had not finished |
@@ -93,16 +97,20 @@ So v(h) = v(w) when v(w) < n. When v(w) ≥ n, only v(h) ≥ n follows.
 
 ### N11. Normal node, completed closure, thickness base change [note]
 
-- **Prop. 1.** For any DVR R and s = unit·πⁿ, the ring R[[U,V]]/(UV − s) is:
-  - a normal local domain, by Serre's criterion R₁ + S₂;
-  - flat over R;
-  - regular exactly when n = 1.
+- **Normality of the thick node: two paper proofs.**
+  - **Grading proof (9 Oct, already on the trunk).** `PICARD_AB_CYCLIC_INVARIANT_NORMALIZATION_2026-10-09.md`, step A2. R[[U,V]]/(UV − πⁿ) is the degree-0 part of the regular ring R[[a,b]]/(ab − π) under the ℤ/n grading deg a = 1, deg b = −1, with U = aⁿ and V = bⁿ. No roots of unity are needed, and p may divide n.
+  - **Serre proof (Prop. 1 of the 10 Oct note).** For any DVR R and s = unit·πⁿ, the ring R[[U,V]]/(UV − s) is:
+    - a normal local domain, by Serre's criterion R₁ + S₂;
+    - flat over R;
+    - regular exactly when n = 1.
 
-  Normality is still open in Lean. The domain property is already [repo] (`completed_node_domain_complete_local_pid`).
+  `IsIntegrallyClosed (SeriesNode s)` is still open in Lean. The domain property is [repo] (`completed_node_domain_complete_local_pid`). For the grading route, the checked lemma `PicardInvariantNormalization.GradedNormality.zeroSubring_normal` applies once the thickness-n grading and the identification of its degree-0 part are constructed.
 - **Prop. 2.** At a tame Picard collision with p ≥ 5, the node ring above is the integral closure of R[[z,q]]/(zq − s³)[y]/(y³ − z²C).
 - **Base change.** (1/[L:ℚ])·Σ_{P|p} n_P·log N(P) = (k_p/6)·log p, where k_p = v_p(Δ_t). This is independent of L.
 
-### N12. Picard pencil rescaling [note]
+### N12. Picard direct section and rescaling ([note] of 9 Oct; Lean pieces [repo] in `e48a1cb`)
+
+This is the route of `PICARD_DIRECT_DELIGNE_SECTION_2026-10-09.md`, with Lean in `e48a1cb` (`PicardDirectDeligneSection`: `TensorCube`, `Naturality`, `LocalOrder`, `LocalRealization`, `CompactMetric`). It is not new in this scan; the 10 Oct note re-derives the rescaling identity.
 
 The pencil is C_t: y³ = x⁴ + x + t, with Disc = Δ_t = 256t³ − 27; t ≥ 1 and 3 ∤ t.
 
@@ -113,7 +121,22 @@ The pencil is C_t: y³ = x⁴ + x + t, with Disc = Δ_t = 256t³ − 27; t ≥ 1
 - **Sections.** Σ_t = 3⁻¹⁸Δ_t²Ω_t⁹ ∈ λ⁹ and Ψ_t = j_ν^{⊗3}(Σ_t) ∈ K³.
   - At a node of thickness n: ord Σ = 3n and ord Ψ = 9n.
   - At other places both orders are 0.
-- **Result** (conditional on the global model and the metric identifications): 3W = 9D_th − log‖Ψ_t‖ + c, and W − 3(D_th + δ_F) is bounded for t ≥ 1.
+- **Four closure gates** (as listed in the 9 Oct note and in the report for `e48a1cb`):
+
+  | Gate | Content | Status |
+  |---|---|---|
+  | A | Stable model: proper flat normalization; completed node R[[U,V]]/(UV − s); genus 2 + genus 1 with one separating node | paper proof done (grading proof, N11); Lean scheme layer open |
+  | B | Relative dualizing sheaf; Hodge and bicanonical bases; geometric Petri matrix diag(1,1,1,1,s,s) | paper; Lean open |
+  | D | Deligne pairing on the actual model: K = ⟨ω,ω⟩ ≅ λ₂ ⊗ λ⁻¹, giving j_ν : λ³ → K | external theorem (Dolce 2022); not instantiated in the repo |
+  | Metric | Adelic metric on K; the rescaled Ψ has no extra power of t; continuity on ε ∈ [0,1] | compactness step [repo] (`CompactMetric`), given a continuous positive norm |
+
+- **Result** (conditional on gates A, B, D and Metric): 3W = 9D_th − log‖Ψ_t‖ + c, and W − 3(D_th + δ_F) is bounded for t ≥ 1.
+- **What `e48a1cb` proves in Lean.**
+  - Ψ = (j ⊗ j ⊗ j)(Σ) is an element of the tensor cube. Its local coefficient is v³·u·s⁹, for every element of the tensor product.
+  - Its order is 9·Ring.ord(s); after normalizing over places, the finite degree is 9D.
+  - Given a positive continuous norm on the compact family, the defect has a uniform bound and a finite limit.
+  - The composite norm (P·e^{−B})³·S reproduces the same defect profile. This checks the sign of B. It does not identify the composite with the intrinsic norm.
+  - Ring.ord = DVR valuation, which this commit left open, is now `LooseEnds.ord_eq_addVal` (on the trunk; no check log).
 
 ### N13. Spectral zeta of the constructed Laplacian (`main` [repo]; `ZetaScalingLaw` [unaudited])
 
@@ -157,9 +180,11 @@ Here H_fin = Σ_p e_p·log N p is the finite contact with H_Petri. Δ₁ has coe
 
 **Definition.**
 
-- K ≅ λ₂ ⊗ λ⁻¹ (N11 note, A3, integral) and the Mumford isomorphism λ₂ ≅ λ¹³ ⊗ O(−Δ) give K ≅ λ¹² ⊗ O(−Δ).
+- K ≅ λ₂ ⊗ λ⁻¹ is gate D of N12 (the Deligne pairing via determinants of cohomology, plus relative duality). It is an external theorem and is not instantiated in the repo. Together with the Mumford isomorphism λ₂ ≅ λ¹³ ⊗ O(−Δ) it gives K ≅ λ¹² ⊗ O(−Δ).
 - Hence P ≅ λ⁹ ⊗ O(−Δ).
 - Set **Ξ := j_ν ⊗ 1_Δ ∈ H⁰(M̄₃, λ⁹)**.
+
+**Inputs.** Ξ, its divisor and the two formulas below need gate D and the Mumford isomorphism. Neither is in the repo. The N7 formula also uses gate D, through its premise P = W − 3h.
 
 **Divisor.** div Ξ = I + Δ = H + Δ₀ + 3Δ₁. This is the line-level form of `residual_class_from_grr` / `grr_class_relation`: those prove only the class 9λ = I + D. Ξ is a section that realizes it.
 
@@ -183,14 +208,14 @@ The δ_F term comes from the norm of 1_Δ in K ≅ λ¹²(−Δ).
 - The 6 branch points form a σ̄-stable set. Removing 1 or 2 fixed points would leave 5 or 4 points, which are not unions of 3-orbits. So 6 = 3 + 3, and no branch point is fixed.
 - Hence P is never a Weierstrass point. So w_p = 0, e_p = 0, and the node contributes 0 to H. This is the reason for the Smith form diag(1,1,1,1,s,s), i.e. I = 2D, on the Picard locus.
 
-**Consequences on the pencil** (H = Δ₀ = 0, δ_F bounded, ‖Σ_t‖ bounded above and below):
+**Consequences on the pencil** (conditional on gates A, B, D and Metric of N12; H = Δ₀ = 0, δ_F bounded, ‖Σ_t‖ bounded above and below):
 
 - **Height:** h_F(C_t) = (1/3)·D_th − (1/9)·log‖Σ_t‖ = **(1/18)·log(256t³ − 27) + O(1)**.
 - **Self-intersection:** W(C_t) = 3·D_th + O(1) = **½·log(256t³ − 27) + O(1)**.
 - **Noether check:** 12·(D/3) = 3D + D. Both sides agree.
 - **The N12 formula and the N7 formula agree on the pencil.** Substituting log‖Σ‖ = 3D_th − 9h into (1/3)log‖Ψ‖ = log‖j_ν‖ + (1/3)log‖Σ‖ turns 3W = 9D_th − log‖Ψ‖ + c into W = 3D_th + δ/3 − (4/3)log‖j_ν‖ + c (Noether used to eliminate h). This is the N7 formula with H = Δ₀ = 0.
 
-**Σ_t is a constant multiple of Ξ_t over ℂ** [derived].
+**Σ_t is a constant multiple of Ξ_t over ℂ** [derived; Ξ needs gate D and the Mumford isomorphism].
 
 - Over the compactified pencil base, after the base change that makes t = ∞ smooth, both are sections of λ⁹ with divisor 3n at each collision and nothing else:
   - Σ has no zero at ∞ by the rescaling identity;
@@ -240,7 +265,7 @@ The signs of the bad-place terms are not determined here.
 
 ### 2.6 N11 in pairing terms [derived reading]
 
-- **No resolution needed for K.** The stable model is normal at every node (Prop. 1). So K = ⟨ω,ω⟩ ≅ λ₂λ⁻¹ can be formed on the stable model itself.
+- **No resolution needed for K.** The stable model is normal at every node (N11, either proof). So K = ⟨ω,ω⟩ can be formed on the stable model itself, and gate D (K ≅ λ₂λ⁻¹) can be instantiated there.
 - **W is the ordinary self-intersection.** The minimal resolution of an A_{n−1} point is crepant (ω_reg = π*ω), so W on the regular model equals ⟨ω,ω⟩ on the stable model, not Zhang's admissible version.
 - **Base change.** The N11 formula is the boundary part of the base-change invariance of the normalized degree of a Deligne pairing.
 
@@ -283,18 +308,19 @@ At g = 3 the ledger's closed form gives κ_{3,2} = (2π)⁻²·e^{−c₀}, usin
 | N7 class restriction to Δ₁ | any linear pullback; the inputs hold on M̄_{2,1} × M̄_{1,1} | all of Δ₁ (class level) |
 | N7 packet order 2·ord s + ord Wr | separating nodes with invertible ordinary block | all of Δ₁, after the geometric transfer |
 | N7 W formula; §2.1 BMY H-form; §2.2 formula for 9h | every x not inside H₃ | yes, as identities; on H₃ use the hyperelliptic discriminant |
-| Ξ = j_ν ⊗ 1_Δ, div Ξ = H + Δ₀ + 3Δ₁ | M̄₃ | yes |
+| Gate D: K ≅ λ₂ ⊗ λ⁻¹ on an actual stable model | every stable family | yes; it is the input shared by the Picard route and §2.2 (not instantiated) |
+| Ξ = j_ν ⊗ 1_Δ, div Ξ = H + Δ₀ + 3Δ₁ | M̄₃, given gate D and the Mumford isomorphism | yes, once those two are available |
 | N8 Schur factorization | any 4+2 block with O invertible | every point of Δ₁ |
 | N8 preparation; §2.4 transversality | Weierstrass attachments with M, E smooth, odd residue characteristic | the open part of Δ₁ ∩ H; not the deeper strata (M singular); not characteristic 2 |
 | N8 contact arcs | formal arcs at Weierstrass attachments | local statement only |
 | N10 truncated contact | arcs through the open part of Δ₁ | the open part of Δ₁ |
 | N9 jet line, class 3ψ − λ, Wr = (dx)³/y² | all of M_{2,1} in odd residue characteristic | covers the genus-2 side of every point of the open part of Δ₁ |
 | N9 curves M_m | one family over ℚ | no; it enters M̄₃ only through a smoothing of M_m ∪_{P_m} E, which is not constructed |
-| N11 Prop. 1 (normal node) | every node R[[U,V]]/(UV − πⁿ) | yes: every node of every stable model |
+| N11 normality of the node (grading or Serre proof) | every node R[[U,V]]/(UV − πⁿ) | yes: every node of every stable model |
 | N11 crepancy, base-change invariance | every stable model | yes |
 | N11 Prop. 2 | cyclic triple covers at tame collisions | no: Picard locus only |
 | §2.3 "attachment not Weierstrass" | separating nodes whose genus-2 side has an order-3 automorphism fixing P | no: μ₃-equivariant locus |
-| N12 rescaling, height formula, Σ ∝ Ξ | Picard pencil | no; its M₃ form is §2.2 |
+| N12 direct section, rescaling, height formula, Σ ∝ Ξ | Picard pencil, given gates A, B, D and Metric | no; its M₃ form is §2.2 |
 | N13 ζ, scaling, DRR check | every compact Riemann surface and line bundle | yes (archimedean, every fibre) |
 | N14 constants | universal in g | yes |
 
@@ -345,6 +371,7 @@ The open inequality is unchanged: H_fin ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + 
 
 ## 5. To verify before use
 
+- **Gate D.** K ≅ λ₂ ⊗ λ⁻¹ on an actual stable model. §2.2, §2.3, the N7 premise P = W − 3h and the Picard result (N12) all depend on it.
 - **h ≡ a·Wr (mod s) at the geometric level.** §2.4 depends on it; it is still [note].
 - **The divisor of Ξ.** That div Ξ = H + Δ₀ + 3Δ₁ holds with multiplicity one along H₃. This needs the Petri determinant to vanish to order 1 on H₃.
 - **Σ ∝ Ξ on the Picard pencil.**
@@ -366,3 +393,13 @@ The open inequality is unchanged: H_fin ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + 
 4. **Lean: restriction to Δ₀.** Apply `separating_boundary_restriction` with the ξ₀ inputs of §3.2. Then derive the local Petri factorization at a nonseparating node: det ν = h with h ≡ unit·ev_{p,q} (mod s). This is the Δ₀ analog of `PetriWronskianBoundary`.
 5. **`main`: Gauss–Bonnet and Chern–Weil** for the chart data, to turn ζ(0) into (1−g)/3 + deg L/2 − h⁰. Then the scaling exponent (1−g)/6 + deg L/4, using `ZetaScalingLaw`.
 6. **Numerical test of the second record's relation.** Compute ‖Σ_t‖² / ‖χ₁₈(C_t)‖ from period matrices for several t. It should be constant if Ξ² ∝ χ₁₈.
+7. **Gate D.** Instantiate ⟨ω,ω⟩ ≅ λ₂ ⊗ λ⁻¹ from the DRR pairing and determinant modules on an actual stable model. It is the one input shared by the Picard route (N12) and §2.2.
+
+---
+
+## 7. Corrections (after review, 2026-10-10)
+
+1. **Gate D was omitted.** N12 first stated the Picard result as conditional on "the global model and the metric identifications"; the scan reply listed three conditions (global model, Smith form, metrics). The repo's route has four gates: A, B, D and Metric. Fixed in N12, §2.2, §2.3, §3.1, §5 and §6.
+2. **K ≅ λ₂ ⊗ λ⁻¹ was treated as available.** §2.2 cited it as "N11 note, A3, integral". It is gate D: an external theorem, not instantiated in the repo.
+3. **Node normality.** N11 credited only the 10 Oct Serre proof. The ℤ/n grading proof (step A2 of `PICARD_AB_CYCLIC_INVARIANT_NORMALIZATION_2026-10-09.md`) is earlier and already on the trunk.
+4. **Picard rescaling.** N12 presented it as new in this scan. It is from the 9 Oct direct-section note, with Lean in `e48a1cb`.
