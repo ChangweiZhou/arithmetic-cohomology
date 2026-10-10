@@ -1,5 +1,6 @@
 import RequestProject.Parshin.PicardNodeWeierstrass.IntegralTraceNormProducer
 import RequestProject.Parshin.PicardNodeWeierstrass.IntegralCoordinatesProducer
+import RequestProject.Parshin.PicardNodeWeierstrass.PicardQuadraticField
 
 open Lean Elab Command
 set_option maxHeartbeats 0
@@ -12,7 +13,9 @@ run_cmd do
     throwError "PICARD_QUADRATIC_PRODUCER_REQUIRES_PRIVATE_IMPORT_MODE"
   let modules : Array Name := #[
     `RequestProject.Parshin.PicardNodeWeierstrass.IntegralTraceNormProducer,
-    `RequestProject.Parshin.PicardNodeWeierstrass.IntegralCoordinatesProducer
+    `RequestProject.Parshin.PicardNodeWeierstrass.IntegralCoordinatesProducer,
+    `RequestProject.Parshin.PicardNodeWeierstrass.QuadraticFractionEmbedding,
+    `RequestProject.Parshin.PicardNodeWeierstrass.PicardQuadraticField
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
