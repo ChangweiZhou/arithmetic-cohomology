@@ -163,16 +163,8 @@ theorem finiteWentworth_proposition35_operator
   funext i
   simp only [LinearMap.sub_apply, LinearMap.neg_apply, LinearMap.add_apply,
     LinearMap.comp_apply, Pi.sub_apply, Pi.add_apply, Pi.neg_apply]
-  change
-    (omega i * Real.cosh (omega i * t) / Real.sinh (omega i * t)) * g i -
-      (omega i / Real.sinh (omega i * t)) *
-        ((finiteHarmonicExtensionEquiv omega
-          (fun j => (hωpos j).ne') P hGreen t ht.le).symm g) i =
-    -(omega i * (-(Real.cosh (omega i * t) /
-        Real.sinh (omega i * t))) * g i) +
-      omega i * (-(1 / Real.sinh (omega i * t))) *
-        ((finiteHarmonicExtensionEquiv omega
-          (fun j => (hωpos j).ne') P hGreen t ht.le).symm g) i
+  dsimp [finiteWentworthUniversal, finiteWentworthTransfer,
+    finiteWentworthTInverse, finiteWentworthUMinusInverse, finiteFourierDiagonal]
   ring
 
 end ArithCoh.Archimedean.WentworthHarmonic
