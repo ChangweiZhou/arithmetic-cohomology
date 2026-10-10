@@ -55,6 +55,11 @@ only on already merged code:
   and backward sequence maps, explicit composition identities on all
   sequences, the inverse's \(\ell^2\) summability, and a genuine
   weighted-graph domain equivalence onto \(\ell^2\).
+- `WentworthMixedInfiniteCoupling.lean`: a literal non-diagonality
+  witness. Propagate the pure frequency-1 unit coefficient. The
+  new frequency-2 output is exactly
+  \(\sinh(2t)/2>0\) for \(t>0\), whereas the earlier
+  diagonal disk operator keeps that coordinate zero.
 - `WentworthMixedInfiniteEnergy.lean`: contractivity on the first
   three modes from finite Galerkin energy, pointwise and summed
   contractivity on the infinite diagonal tail, and the total inverse
