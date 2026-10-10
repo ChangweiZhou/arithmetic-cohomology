@@ -62,7 +62,7 @@ theorem quadratic_fraction_denominator_coordinates
       (IsFractionRing.injective Q (FractionRing Q)).ne hv0
   have hcancel : f v * (f u / f v) = f u := by
     calc
-      f v * (f u / f v) = (f v * f u) / f v := mul_div_assoc _ _ _
+      f v * (f u / f v) = (f v * f u) / f v := (mul_div_assoc _ _ _).symm
       _ = f u := mul_div_cancel_left₀ _ hvF
   refine ⟨t.re, t.im, d, hd, ?_⟩
   change f (algebraMap A Q d) * z = f (⟨t.re, t.im⟩ : Q)
