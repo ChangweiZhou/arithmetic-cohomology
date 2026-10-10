@@ -26,7 +26,8 @@ theorem completed_node_parameter_regular (s : R) (hs : s ≠ 0) :
 
 /-- The smoothing parameter remains nonzero in the completed node without
 assuming that the completed node is a domain. -/
-theorem completed_node_parameter_ne_zero (s : R) (hs : s ≠ 0) :
+theorem completed_node_parameter_ne_zero (s : R) (hs : s ≠ 0)
+    [Nontrivial (SeriesNode s)] :
     algebraMap R (SeriesNode s) s ≠ 0 := by
   have hr := completed_node_parameter_regular s hs
   intro h
@@ -48,14 +49,29 @@ theorem completed_node_divisor_regular (s : R) (hs : s ≠ 0)
     IsLeftRegular (algebraMap R (SeriesNode s) r) := by
   obtain ⟨u, hu⟩ := hr
   have hreg := completed_node_parameter_regular s hs
+  have hmap : (algebraMap R (SeriesNode s)) s =
+      (algebraMap R (SeriesNode s)) r *
+        (algebraMap R (SeriesNode s)) u := by
+    calc
+      (algebraMap R (SeriesNode s)) s =
+          (algebraMap R (SeriesNode s)) (r*u) :=
+        congrArg (algebraMap R (SeriesNode s)) hu
+      _ = _ := map_mul (algebraMap R (SeriesNode s)) r u
   intro x y h
+  change (algebraMap R (SeriesNode s)) r * x =
+    (algebraMap R (SeriesNode s)) r * y at h
   apply hreg
+  rw [hmap]
   calc
-    algebraMap R (SeriesNode s) s * x =
-        algebraMap R (SeriesNode s) u *
-          (algebraMap R (SeriesNode s) r * x) := by rw [hu, map_mul]; ring
-    _ = algebraMap R (SeriesNode s) u *
-          (algebraMap R (SeriesNode s) r * y) := by rw [h]
-    _ = algebraMap R (SeriesNode s) s * y := by rw [hu, map_mul]; ring
+    ((algebraMap R (SeriesNode s)) r *
+      (algebraMap R (SeriesNode s)) u) * x =
+        (algebraMap R (SeriesNode s)) u *
+          ((algebraMap R (SeriesNode s)) r * x) := by ring
+    _ = (algebraMap R (SeriesNode s)) u *
+          ((algebraMap R (SeriesNode s)) r * y) :=
+      congrArg (fun z : SeriesNode s =>
+        (algebraMap R (SeriesNode s)) u * z) h
+    _ = ((algebraMap R (SeriesNode s)) r *
+      (algebraMap R (SeriesNode s)) u) * y := by ring
 
 end ArithCoh.Parshin.PicardCompletedIntegralClosure
