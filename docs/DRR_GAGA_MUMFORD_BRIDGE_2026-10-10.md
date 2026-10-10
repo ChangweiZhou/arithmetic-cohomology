@@ -506,3 +506,101 @@ proved independently without circular use of DRR.
 [Focused inverse-transpose CI](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094868830)
 was created with the exact new import closure and axiom audit.
 No successful kernel receipt has been confirmed at the time of this note.
+
+
+## 10. Iteration 5: construct the S4 comparison and structure-sheaf normalization
+
+New proof modules:
+
+- `RequestProject/DRR/MumfordS4Comparison.lean`
+- `RequestProject/DRR/MumfordS4Normalization.lean`
+- `RequestProject/DRR/MumfordS4ComparisonAudit.lean`
+
+### 10.1 Actual comparison quasi-isomorphism for independently chosen S4 models
+
+The previously accepted S4 infrastructure supplies:
+
+```lean
+ArithCoh.projectiveModel_comparison M N :
+  TwoTermHom M.d N.d
+ArithCoh.projectiveModel_comparison_isQuasiIso M N :
+  IsQuasiIso (projectiveModel_comparison M N)
+```
+
+The new theorem `actual_moduli_qiso_of_S4_models` transports these
+**actual chain maps and proofs** with
+`DRR.projectIsQuasiIso_to_DRR` to satisfy
+`(ofFiniteProjectiveModel M).qisoData (ofFiniteProjectiveModel N)`.
+No additional injectivity, surjectivity, or Picard class equality
+is postulated. The existing
+`Moduli.detComplexClass_of_qiso` then proves exact class
+independence in the original `FractionRing R` convention.
+
+This construction is deliberately scoped to **two projective models
+of the same original S4 Čech complex**. It does not pretend that an
+unrelated `Moduli.DetCohomologyInput.cech F` is already quasi-isomorphic
+to that complex.
+
+### 10.2 Structure-sheaf normalization with a concrete model
+
+`MumfordS4Normalization.unitS4Model C` is precisely
+
+```lean
+SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve
+  (HorizontalIteration.unitLine C.toProjectiveFlatRelativeCurve).sheaf
+  (HorizontalIteration.unitLine C.toProjectiveFlatRelativeCurve).rankOne
+```
+
+and carries the original S4 finite projective resolution's
+quasi-isomorphism to arithmetic curve cohomology.
+
+`unitS4Model_class_eq_curveLambda` is a no-new-hypothesis consequence
+of the actual S4 kernel/cokernel comparison established in iteration 4.
+
+`unit_hodge_eq_curveLambda_of_S4` proves that the moduli Hodge
+class equals the curve's actual `lambda(O)` **from** precisely:
+
+1. `hqiso : (inp.cech F).qisoData
+      (ofFiniteProjectiveModel (unitS4Model C))`,
+   a genuine, checkable chain-level identification between the
+   stable-family Čech model and the independent curve S4 model;
+2. `hFraction : detComplexClass
+       (ofFiniteProjectiveModel (unitS4Model C)) =
+     DRR.modelLambdaClass K (unitS4Model C)`,
+   the *specific* fraction-field convention transport.
+
+`unit_absolute_mumford_normalization_of_S4` then feeds that derived
+Hodge comparison into the pre-existing moduli global Mumford
+comparison, retaining the independently named dictionary, two-primary
+data, odd-exponent datum, Deligne pairing and discriminant classes.
+
+In particular there is **no free `hHodge` input**, and the
+Picard-class twelfth-power relation is not smuggled in via
+`hFraction`: that hypothesis compares two constructions of the
+SAME S4 finite-model determinant, independently of Deligne,
+discriminant and Mumford data.
+
+### 10.3 Verification and remaining geometry
+
+The [focused S4 comparison and normalization workflow](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38095335464)
+compiles `RequestProject.DRR.MumfordS4ComparisonAudit` including
+all four additional concrete normalization declarations. The old
+comparison-only run is superseded by this one.
+No completed kernel receipt has yet been confirmed.
+
+The genuinely open work remains:
+- Construct the moduli family's actual Čech-to-S4 map and prove it
+  quasi-isomorphic, *after* identifying the family with the actual
+  arithmetic curve.
+- Prove fraction-field invariance of `DRR.stClass` and
+  `DRR.modDet` (canonically compare the `FractionRing (𝓞 K)`
+  and `K` conventions).
+- Prove or instantiate the global Mumford powered/odd data and the
+  Deligne/discriminant geometric dictionary.
+- Prove both Serre pairing perfectness and the cup/trace naturality
+  square needed for the H¹ GAGA inverse-transpose formula.
+- Only after these, address canonical integral/archimedean line maps,
+  Quillen metric compatibility and the full arithmetic DRR.
+
+No theorem in this iteration eliminates these unproved geometric
+obligations or claims a completed DRR/isometry.
