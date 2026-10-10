@@ -86,6 +86,34 @@ theorem transferWeight_summable (eps : ℝ)
   simpa only [Nat.succ_eq_add_one, transferWeight_succ] using
     transferAbsWeight_summable eps heps0 heps1
 
+/-- The constant-mode correction is zero, so the physical-frequency
+one-sector total sum equals the shifted positive-mode scalar sum. -/
+theorem transferWeight_tsum_eq_abs_tsum (eps : ℝ)
+    (heps0 : 0 ≤ eps) (heps1 : eps < 1) :
+    (∑' n : ℕ, transferWeight eps n) =
+      ∑' n : ℕ, transferAbsWeight eps n := by
+  have h := (transferWeight_summable eps heps0 heps1).tsum_eq_zero_add
+  simpa only [transferWeight_zero, zero_add,
+    Nat.succ_eq_add_one, transferWeight_succ] using h
+
+/-- Explicit one-sector ℓ¹ mass bound, with zero constant mode. -/
+theorem transferWeight_tsum_le_normBound (eps : ℝ)
+    (heps0 : 0 ≤ eps) (heps1 : eps < 1) :
+    (∑' n : ℕ, transferWeight eps n) ≤ transferNormBound eps := by
+  rw [transferWeight_tsum_eq_abs_tsum eps heps0 heps1]
+  have htotal := (twoSidedTransferSymbolWeight_tsum_bound eps heps0 heps1).2
+  calc
+    (∑' n : ℕ, transferAbsWeight eps n) =
+        (1 / 2 : ℝ) * (∑' n : ℕ,
+          twoSidedTransferSymbolWeight eps n) := by
+      simp only [transferAbsWeight]
+      rw [tsum_mul_left]
+    _ ≤ (1 / 2 : ℝ) * (4 * eps / (1 - eps)^3) :=
+      mul_le_mul_of_nonneg_left htotal (by norm_num)
+    _ = transferNormBound eps := by
+      unfold transferNormBound
+      ring
+
 /-- Construct one rank-one weighted Fourier term at every physical mode. -/
 def transferOneMode (eps : ℝ) (n : ℕ) : H →L[ℝ] H :=
   transferWeight eps n • oneModeCLM n
@@ -133,6 +161,15 @@ theorem transferOneMode_total_norm_le (eps : ℝ)
   (transferOneMode_norm_summable eps heps0 heps1).tsum_le_tsum
     (transferOneMode_norm_le eps heps0 heps1)
     (transferWeight_summable eps heps0 heps1)
+
+
+/-- The sum of the norms of the literal one-mode bounded operators is
+O(ε), independently of any harmonic exterior Q or collar time. -/
+theorem transferOneMode_total_norm_le_bound (eps : ℝ)
+    (heps0 : 0 ≤ eps) (heps1 : eps < 1) :
+    (∑' n : ℕ, ‖transferOneMode eps n‖) ≤ transferNormBound eps := by
+  exact (transferOneMode_total_norm_le eps heps0 heps1).trans
+    (transferWeight_tsum_le_normBound eps heps0 heps1)
 
 end ArithCoh.Archimedean.WentworthFourierTransferOperator
 
