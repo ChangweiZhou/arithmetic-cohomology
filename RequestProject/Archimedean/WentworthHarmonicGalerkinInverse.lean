@@ -73,7 +73,10 @@ theorem finiteHarmonicExtensionLinear_injective
     exact le_antisymm hh (Finset.sum_nonneg (by intro i hi; positivity))
   have hz : f = 0 := by
     funext i
-    exact (Finset.sum_sq_eq_zero_iff.mp hsum) i (Finset.mem_univ i)
+    have hsq : (f i)^2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg (fun j (_ : j ∈ Finset.univ) =>
+        sq_nonneg (f j))).mp hsum i (Finset.mem_univ i)
+    exact sq_eq_zero_iff.mp hsq
   exact hz
 
 /-- The real finite Fourier continuation has an actual algebraic inverse. -/
