@@ -52,6 +52,7 @@ theorem hilbertBasisDiagonalHeat_apply_basis
     (hev : ∀ i, 0 ≤ ev i) (t : ℝ≥0) (i : ι) :
     hilbertBasisDiagonalHeat b ev hev t (b i) =
       (Real.exp (-(t : ℝ) * ev i) : ℂ) • b i := by
+  classical
   apply b.repr.injective
   apply lp.ext
   funext j
@@ -72,7 +73,7 @@ theorem hilbertBasisDiagonalHeat_scale_eigenvalues
     (hev : ∀ i, 0 ≤ ev i) (r : ℝ) (hr : 0 ≤ r) (t : ℝ≥0) :
     hilbertBasisDiagonalHeat b (fun i => r * ev i)
       (fun i => mul_nonneg hr (hev i)) t =
-    hilbertBasisDiagonalHeat b ev hev (t * ⟨r, hr⟩) := by
+    hilbertBasisDiagonalHeat b ev hev (t * Real.toNNReal r) := by
   apply ContinuousLinearMap.ext
   intro x
   apply b.repr.injective
@@ -81,8 +82,8 @@ theorem hilbertBasisDiagonalHeat_scale_eigenvalues
   rw [hilbertBasisDiagonalHeat_repr, hilbertBasisDiagonalHeat_repr]
   have he :
       -(t : ℝ) * (r * ev i) =
-        -((t * (⟨r, hr⟩ : ℝ≥0) : ℝ≥0) : ℝ) * ev i := by
-    simp only [NNReal.coe_mul, NNReal.coe_mk]
+        -((t * Real.toNNReal r : ℝ≥0) : ℝ) * ev i := by
+    rw [NNReal.coe_mul, Real.coe_toNNReal r hr]
     ring
   rw [he]
 
