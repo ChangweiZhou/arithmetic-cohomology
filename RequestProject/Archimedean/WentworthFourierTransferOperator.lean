@@ -34,6 +34,7 @@ namespace ArithCoh.Archimedean.WentworthFourierTransferOperator
 
 open ArithCoh.Archimedean.WentworthFourier
 open ArithCoh.Archimedean.WentworthHilbert
+open ArithCoh.Archimedean.WentworthFourierDomain
 
 /-- Positive singular-value multiplier of one Fourier orientation on
 scalar summation indices: index n represents physical frequency n+1.
