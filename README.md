@@ -1,5 +1,14 @@
 # Arithmetic cohomology
 
+## Main integration, 2026-10-10
+
+The current source integration and build evidence are recorded in
+[the main integration report](docs/MAIN_INTEGRATION_2026-10-10.txt) and
+[its verification summary](verification/main-integration-20261010/summary.json).
+This includes the later Serre, Mumford, Faltings, DRR and spectral developments.
+The earlier checkpoint descriptions below are preserved as historical context;
+current DRR proof boundaries are documented under `docs/DRR/`.
+
 Lean formalization of the arithmetic-cohomology manuscript, starting from
 Aristotle's Round 4D delivery. The preserved upstream reports document the scope
 and assumptions of each previous round.
