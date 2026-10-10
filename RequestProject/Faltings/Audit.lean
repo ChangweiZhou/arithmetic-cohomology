@@ -64,6 +64,12 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_insert
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_unique
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_pair
+#print axioms ArithCoh.Faltings.Calculus.pairOccurrencePotential_insert
+#print axioms ArithCoh.Faltings.Calculus.pairOccurrencePotential_double
+#print axioms ArithCoh.Faltings.Calculus.diagonalRegularizedGreenLog_symm
+#print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenLogMetric_insert
+#print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenLogMetric_double
+#print axioms ArithCoh.Faltings.Calculus.repeatedPointGreenNormScale_insert
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
