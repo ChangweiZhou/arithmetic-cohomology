@@ -1,0 +1,57 @@
+PETRI BOUNDARY GENERALIZATION — 2026-10-10
+
+Source
+DISCUSSION_RECORD_2026-10-10_NEW_COMMITS.md, committed as bbc2402.
+Exact source archived under sources/petri_boundary_generalization_20261010
+with its SHA256. The note is source material, not execution instructions.
+Entry module: RequestProject.Parshin.PetriBoundaryGeneralization.
+
+What is proved
+Classes.separating_boundary_restriction computes the pullback of
+9λ−δ₀−3δ₁ as 3ψP−λM−δ₁M in any rational class modules, using an actual
+linear pullback map. Its explicit inputs are the three clutching pullback
+identities, the genus-two relation 10λM=δ₀M+2δ₁M, the elliptic relation
+12λE=δ₀E, and ψQ=λE. The computation does not produce those geometric
+identities or identify its conclusion with an actual Weierstrass divisor.
+Classes.residual_class_from_grr derives the residual class I−2δ₁ from the
+supplied GRR relations, reusing PicardGeneralMechanism.grr_class_relation.
+
+LocalOrder.boundary_packet_order proves the extended length order of the
+actual constructed six-direction packet determinant is
+2·ord(s)+ord(Wr(b,c)), when the ordinary determinant and elliptic constant
+coefficient are units and s and Wr are nonzerodivisors. This uses the actual
+packet determinant theorem and unit-invariance of the quotient length.
+The transfer petri_line_order_of_packet names equality of a geometric
+line coefficient with that packet determinant as a separate input.
+Neither statement constructs a global relative Petri sheaf map.
+
+Arithmetic.petri_self_intersection eliminates the Hodge degree from supplied
+Noether and two Petri-line degree identities, preserving the constant:
+W = 4H/3 + D₀/3 + 3D₁ + δ/3 − 4logj/3 − c/3.
+Arithmetic.norm_comparison_of_degree_formulas proves that two supplied
+self-intersection formulas force
+logj = logchi/2 + δ + 3(cP−cChi)/4.
+This is a conditional consistency theorem, not an actual metric comparison.
+Arithmetic.finite_excess_consistency proves I−2D=H−2D₀ from I=H+2D₁
+and D=D₀+D₁. Arithmetic.direct_degree_iff proves the equivalence of the
+direct-section and signed Petri-excess degree ledgers, retaining an
+arbitrary convention constant.
+
+Remaining requirements
+Actual clutching maps and moduli-space divisor identities; identification
+of the pointed jet determinant with the geometric Weierstrass divisor;
+geometric Petri coefficient realization; integral refinements at 2 and 3;
+actual norm comparison and global arithmetic upper bounds. The separate
+contact-normal-form note was not used to assert geometric family existence.
+No de Jong genus-three theorem is used. No scalar identity is presented as
+an integral section, sheaf realization, or Hermitian isometry.
+
+Verification
+Frozen audit PASS: 8 declarations in 3 producers; 3198 build jobs;
+only propext, Classical.choice and Quot.sound; zero proof escapes;
+source/config/compiler/archive hashes unchanged throughout the audit.
+scripts/check_petri_boundary_generalization.py audits every originating
+declaration from the three producers, scans their local import closure,
+and freezes source/config/compiler/archive hashes. Producer budgets and
+the existing compiler process/thread limits are unchanged. The adjacent
+JSON and focused-check log record the actual result and declaration counts.
