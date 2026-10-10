@@ -29,7 +29,7 @@ This file proves the operator algebra, not that analytic identification.
 namespace ArithCoh.Archimedean.WentworthGreenWoodbury
 
 open ArithCoh.Archimedean.WentworthGreenHilbert
-open ContinuousLinearMap
+open InnerProductSpace ContinuousLinearMap
 
 /-- Ring-theoretic factor swap: from a two-sided inverse of 1+YX,
 explicitly construct a two-sided inverse of 1+XY. No commutativity
