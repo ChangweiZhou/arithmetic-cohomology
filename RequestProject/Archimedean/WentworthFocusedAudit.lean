@@ -1,7 +1,5 @@
-module
-
-public import RequestProject.Archimedean.WentworthFourierJump
-public import RequestProject.Archimedean.WentworthInsertionTelescope
+import RequestProject.Archimedean.WentworthFourierJump
+import RequestProject.Archimedean.WentworthInsertionTelescope
 
 /-! Lean's own kernel-axiom printouts for all new formal endpoints. -/
 
