@@ -48,7 +48,6 @@ private theorem intersection_add_kernel
       componentIntersection A D D + componentIntersection B D D := by
   unfold componentIntersection
   simp only [mul_add, add_mul, Finset.sum_add_distrib]
-  ring
 
 private theorem diagonalFrameKernel_intersection
     (rho D : P → ℝ) :
@@ -99,6 +98,7 @@ theorem repeatedPointGreenLogMetric_normal_form
     ring
   unfold repeatedPointGreenLogMetric pairOccurrencePotential tangentFibreLogContribution
   rw [regularizedKernel_intersection G rho D]
+  simp only [diagonalRegularizedGreenLog, if_pos rfl]
   calc
     (1 / 2 : ℝ) *
         ((componentIntersection
