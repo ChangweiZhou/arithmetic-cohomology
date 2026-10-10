@@ -35,10 +35,12 @@ theorem field_fractions_of_common_denominator
     rw [hb]
     exact mul_ne_zero hd hyne
   refine ⟨a, b, hbne, ?_⟩
-  have hdF : algebraMap S (FractionRing S) (f d) ≠ 0 :=
-    (IsFractionRing.injective S (FractionRing S)).ne hd
-  have hyF : algebraMap S (FractionRing S) y ≠ 0 :=
-    (IsFractionRing.injective S (FractionRing S)).ne hyne
+  have hdF : algebraMap S (FractionRing S) (f d) ≠ 0 := by
+    simpa only [map_zero] using
+      (IsFractionRing.injective S (FractionRing S)).ne hd
+  have hyF : algebraMap S (FractionRing S) y ≠ 0 := by
+    simpa only [map_zero] using
+      (IsFractionRing.injective S (FractionRing S)).ne hyne
   calc
     z = algebraMap S (FractionRing S) x /
           algebraMap S (FractionRing S) y := hz.symm
@@ -65,6 +67,8 @@ theorem completed_cover_fraction_surjective
     (c : SeriesNode (s^3)) (gamma : (SeriesNode (s^3))ˣ)
     (hg : ((gamma.map (completedBaseMap s).toMonoidHom : (SeriesNode s)ˣ) :
       SeriesNode s)^3 = completedBaseMap s c) :
+    letI : IsDomain (SeriesNode s) :=
+      PicardNodeWeierstrass.completed_node_domain_complete_local_pid s hs hm hchar
     ∀ z : FractionRing (SeriesNode s),
       ∃ a b : CompletedCover s c,
         completedCoverMap s c (gamma.map (completedBaseMap s).toMonoidHom) hg b ≠ 0 ∧
