@@ -4,6 +4,10 @@ import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneGram
 # Minimal prefix audit: original dbar span and exact Gram matrix
 
 Compile the first two new producer modules without importing the much
+larger continuation. CI rerun follows the three concrete elaboration repairs in
+PositiveOneSpan (partial-map congruence and range-beta reductions).
+
+Compile without importing the much
 larger degree-one heat/Zeta/GAGA closure. A successful focused build
 establishes only these endpoints, not the full positive/full degree-one
 Hilbert basis or arithmetic DRR.

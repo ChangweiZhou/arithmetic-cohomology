@@ -1,0 +1,38 @@
+name: DRR checked positive degree-one span and Gram
+on:
+  push:
+    branches:
+      - codex/drr-positive-one-prefix-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpan.lean'
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneGram.lean'
+      - 'RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneCoreAudit.lean'
+      - '.github/workflows/drr-positive-one-prefix-isolated.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-positive-one-prefix-isolated-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  prefix-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original dbar image span, exact Gram and axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneCoreAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

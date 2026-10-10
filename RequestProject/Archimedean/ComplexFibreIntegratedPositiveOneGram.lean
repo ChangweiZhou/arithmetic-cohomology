@@ -30,7 +30,6 @@ DRAFT: Requires fresh Lean compilation and #print axioms audit.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
-attribute [local instance] Classical.propDecidable
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
