@@ -83,6 +83,7 @@ theorem complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
     (i : ComplexFibreIntegratedFullOneIndex C σ hSmooth L P A H) :
     complexFibreIntegratedFullOneHilbertBasis C σ hSmooth L P A H i ∈
       E1 ((complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H i : ℝ) : ℂ) := by
+  rw [complexFibreIntegratedFullOneHilbertBasis_apply C σ hSmooth L P A H i]
   cases i with
   | inl i =>
       change ((complexFibreIntegratedPositiveOneRangeHilbertBasis
