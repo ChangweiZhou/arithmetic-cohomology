@@ -40,3 +40,6 @@ import RequestProject.Archimedean.WentworthHarmonicQShortTime
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicPosition_inverse
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicInverse_norm_le
 #print axioms ArithCoh.Archimedean.WentworthHarmonicQ.exists_short_positive_time
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicInverse_position
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicGraphEquiv
