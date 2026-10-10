@@ -1,0 +1,30 @@
+name: Wentworth genuine Fourier transfer operator
+on:
+  push:
+    branches: [codex/wentworth-transfer-operator-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthFourierTransferOperator*.lean'
+      - 'RequestProject/Archimedean/WentworthFourierTransferRemainder.lean'
+      - '.github/workflows/wentworth-transfer-operator.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel-check actual Fourier transfer CLM and Green remainder
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthFourierTransferOperatorAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
