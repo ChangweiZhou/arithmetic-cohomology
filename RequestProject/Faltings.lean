@@ -1,0 +1,17 @@
+import RequestProject.Faltings.SharedGraph
+import RequestProject.Faltings.GraphPoisson
+import RequestProject.Faltings.GreenSymmetry
+import RequestProject.Faltings.CycleProjection
+import RequestProject.Faltings.TentCorrection
+import RequestProject.Faltings.EdgeSubdivision
+import RequestProject.Faltings.TwoVertexGreen
+import RequestProject.Faltings.OneLoopDelta
+import RequestProject.Faltings.RRVariation
+import RequestProject.Faltings.IntersectionMatrix
+import RequestProject.Faltings.GreenInsertion
+
+/-!
+Two-paper Faltings formalization workbench, isolated from the existing
+DRR and Parshin top-level builds. Import this module only when checking
+the new proof slice; it does not claim the whole papers are formalized.
+-/
