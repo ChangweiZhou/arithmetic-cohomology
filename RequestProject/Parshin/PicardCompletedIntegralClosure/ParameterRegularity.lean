@@ -40,4 +40,22 @@ theorem completed_node_parameter_power_regular (s : R) (hs : s ≠ 0)
     IsLeftRegular ((algebraMap R (SeriesNode s) s)^n) :=
   (completed_node_parameter_regular s hs).pow n
 
+/-- Every coefficient-ring divisor of the smoothing parameter acts regularly
+on the actual completed node.  Over a DVR, applying this to a uniformizer
+supplies the torsion-free step needed for relative flatness. -/
+theorem completed_node_divisor_regular (s : R) (hs : s ≠ 0)
+    (r : R) (hr : r ∣ s) :
+    IsLeftRegular (algebraMap R (SeriesNode s) r) := by
+  obtain ⟨u, hu⟩ := hr
+  have hreg := completed_node_parameter_regular s hs
+  intro x y h
+  apply hreg
+  calc
+    algebraMap R (SeriesNode s) s * x =
+        algebraMap R (SeriesNode s) u *
+          (algebraMap R (SeriesNode s) r * x) := by rw [hu, map_mul]; ring
+    _ = algebraMap R (SeriesNode s) u *
+          (algebraMap R (SeriesNode s) r * y) := by rw [h]
+    _ = algebraMap R (SeriesNode s) s * y := by rw [hu, map_mul]; ring
+
 end ArithCoh.Parshin.PicardCompletedIntegralClosure
