@@ -72,12 +72,12 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
     have hformal :=
       LinearPMap.adjoint_isFormalAdjoint
         (complexFibreIntegratedDbarOperator_denseDomain C σ hSmooth L P A H)
-        ⟨y, hyDom⟩ ⟨T.adjoint ⟨y, hyDom⟩, hTdom⟩
-    have hstarZero : T.adjoint ⟨y, hyDom⟩ = 0 := by
+        ⟨y, hyDom⟩ ⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩
+    have hstarZero : (T).adjoint ⟨y, hyDom⟩ = 0 := by
       apply (inner_self_eq_zero).mp
       calc
-        ⟪T.adjoint ⟨y, hyDom⟩, T.adjoint ⟨y, hyDom⟩⟫_ℂ =
-            ⟪y, T ⟨T.adjoint ⟨y, hyDom⟩, hTdom⟩⟫_ℂ := hformal
+        ⟪(T).adjoint ⟨y, hyDom⟩, (T).adjoint ⟨y, hyDom⟩⟫_ℂ =
+            ⟪y, T ⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩⟫_ℂ := hformal
         _ = 0 := by rw [hEig]; simp
     apply (Q.mem_orthogonal y).mpr
     intro z hz
@@ -102,9 +102,9 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
       rw [← hval]
       exact complexFibreIntegratedAdjointGraphInput_mem_domain
         C σ hSmooth L P A H g.val
-    have hstarZero : T.adjoint ⟨y, hyDom⟩ = 0 := by
+    have hstarZero : (T).adjoint ⟨y, hyDom⟩ = 0 := by
       calc
-        _ = T.adjoint ⟨Jstar g.val,
+        _ = (T).adjoint ⟨Jstar g.val,
           complexFibreIntegratedAdjointGraphInput_mem_domain
             C σ hSmooth L P A H g.val⟩ := by
               congr 1
@@ -113,14 +113,14 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
           complexFibreIntegratedAdjointGraphDerivative_eq
             C σ hSmooth L P A H g.val
         _ = 0 := g.property
-    have hTdom : T.adjoint ⟨y, hyDom⟩ ∈ T.domain := by
+    have hTdom : (T).adjoint ⟨y, hyDom⟩ ∈ (T).domain := by
       rw [hstarZero]
       exact Submodule.zero_mem _
     apply (complexFibreIntegratedWeakOneLaplacianEigenspace_mem
       C σ hSmooth L P A H 0 y).mpr
     refine ⟨hyDom, hTdom, ?_⟩
     have heq :
-        (⟨T.adjoint ⟨y, hyDom⟩, hTdom⟩ : T.domain) = 0 :=
+        (⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩ : (T).domain) = 0 :=
       Subtype.ext hstarZero
     rw [heq, map_zero]
     simp
