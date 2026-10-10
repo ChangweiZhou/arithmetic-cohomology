@@ -1,6 +1,4 @@
-module
-
-public import RequestProject.Faltings
+import RequestProject.Faltings
 
 /-!
 # Lean kernel receipts for the independent two-paper Faltings slice
