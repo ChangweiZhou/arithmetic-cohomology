@@ -86,7 +86,11 @@ theorem complexFibreAreaScaleTransportedDiagonalHeat_conjugacy_apply
     _ = (B).repr (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) i :=
       (hilbertBasisDiagonalHeat_repr B ev hev t ((U).symm f) i).symm
     _ = (BT).repr
-        (U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f))) i := rfl
+        (U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f))) i := by
+      change (B).repr (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)) i =
+        (B).repr ((U).symm
+          (U (hilbertBasisDiagonalHeat B ev hev t ((U).symm f)))) i
+      rw [(U).symm_apply_apply]
 
 /-- In the original positive-spectrum indexing, this applies to the
 already constructed *genuine* degree-zero resolvent eigenvalues. It is
