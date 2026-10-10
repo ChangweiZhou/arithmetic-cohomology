@@ -1,0 +1,57 @@
+⚠ [3126/3174] Replayed RequestProject.Parshin.PicardInvariantNormalization2.QuadraticDiscriminant
+warning: RequestProject/Parshin/PicardInvariantNormalization2/QuadraticDiscriminant.lean:41:22: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵a̵d̵d̵]̵[̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲]̲ at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardInvariantNormalization2/QuadraticDiscriminant.lean:41:31: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵a̵d̵d̵]̵[̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲]̲ at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3128/3174] Replayed RequestProject.Parshin.PicardInvariantNormalization2.QuadraticModel
+warning: RequestProject/Parshin/PicardInvariantNormalization2/QuadraticModel.lean:15:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PicardInvariantNormalization2.quadraticNodePolynomial_degree`:
+  [IsDomain R]
+  [IsPrincipalIdealRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsPrincipalIdealRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3129/3174] Replayed RequestProject.Parshin.PicardNodeWeierstrass.IntegralPolynomial
+warning: RequestProject/Parshin/PicardNodeWeierstrass/IntegralPolynomial.lean:14:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardNodeWeierstrass/IntegralPolynomial.lean:14:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3133/3174] Replayed RequestProject.Parshin.PicardNodeWeierstrass.Distinguished
+warning: RequestProject/Parshin/PicardNodeWeierstrass/Distinguished.lean:10:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PicardNodeWeierstrass.integralNodePolynomial_degree`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3173/3174] Built RequestProject.Parshin.PicardNodeWeierstrass.Completeness (13s)
+warning: RequestProject/Parshin/PicardNodeWeierstrass/Completeness.lean:46:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardNodeWeierstrass/Completeness.lean:46:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3174/3174] Built RequestProject.Parshin.PicardNodeWeierstrass.Audit (47s)
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.IntegralPolynomial 6
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.Distinguished 9
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.Transport 16
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.AdicIdeal 6
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.Separated 2
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.JetBounds 1
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.JetConvergence 1
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_MODULE RequestProject.Parshin.PicardNodeWeierstrass.Completeness 11
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_AXIOMS [Quot.sound, propext, Classical.choice]
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_TOTAL_DECLARATIONS 52
+info: RequestProject/Parshin/PicardNodeWeierstrass/Audit.lean:8:0: PICARD_NODE_WEIERSTRASS_KERNEL_PASSED
+Build completed successfully (3174 jobs).
