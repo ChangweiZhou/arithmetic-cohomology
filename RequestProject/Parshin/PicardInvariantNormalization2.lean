@@ -2,3 +2,4 @@ import RequestProject.Parshin.PicardInvariantNormalization2.BaseInjection
 import RequestProject.Parshin.PicardInvariantNormalization2.CoordinateRegularity
 import RequestProject.Parshin.PicardInvariantNormalization2.QuadraticDiscriminant
 import RequestProject.Parshin.PicardInvariantNormalization2.QuadraticModel
+import RequestProject.Parshin.PicardInvariantNormalization2.IteratedSeries

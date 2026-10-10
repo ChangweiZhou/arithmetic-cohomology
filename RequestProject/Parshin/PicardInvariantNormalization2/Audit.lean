@@ -13,7 +13,8 @@ run_cmd do
     `RequestProject.Parshin.PicardInvariantNormalization2.BaseInjection,
     `RequestProject.Parshin.PicardInvariantNormalization2.CoordinateRegularity,
     `RequestProject.Parshin.PicardInvariantNormalization2.QuadraticDiscriminant,
-    `RequestProject.Parshin.PicardInvariantNormalization2.QuadraticModel
+    `RequestProject.Parshin.PicardInvariantNormalization2.QuadraticModel,
+    `RequestProject.Parshin.PicardInvariantNormalization2.IteratedSeries
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0

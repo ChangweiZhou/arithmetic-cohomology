@@ -48,19 +48,25 @@ No assertion substitutes Frac(R)[[U,V]] for a localized formal ring.
 The generic quadratic domain theorem alone is not a proof that SeriesNode
 is a domain, and it is not an integral-closedness theorem for SeriesNode.
 
-Remaining: bundled descended linear retraction; actual signed grading
-and zero-part ring equivalence; target IsDomain/IsIntegrallyClosed;
-actual completed cubic-cover injection and unconditional integral closure;
-global blowup/stable Scheme and Hodge/metric realization. Theorems
-requiring target normality do not become unconditional from this injection.
-Sparkie's separate conductor checkpoint is neither duplicated nor modified.
+IteratedSeries now constructs the actual ring equivalence
+  R[[T,V]] ≃+* (R[[T]])[[V]]
+without coefficient-domain or completeness assumptions. It constructs
+inverse coefficient maps and proves multiplication using an explicit
+bijection between the bivariate antidiagonal and the product of the two
+univariate antidiagonals. All formal series are included.
 
-Library obstruction: the pinned mathlib audit found no ready Serre R1/S2
-criterion, Cohen--Macaulay hypersurface producer, regular-local normality
-criterion or DVR formal-node normality theorem. Existing univariate
-power-series noetherian/UFM and adic Weierstrass division results do not
-instantiate these missing facts for this actual bivariate quotient.
-Coordinate and equation regularity close concrete prerequisites only.
+Sparkie's separate PicardNodeQuadraticCoordinates supplies the actual
+linear substitution T=U+V and quotient equivalence. Its
+PicardCompletedCharacters supplies actual grading, zero-part/base-range
+equivalence and cover injection; those are no longer open prerequisites.
+
+Remaining for this domain route: construct the adic completeness of
+R[[T]] at the ideal (C(parameter),T), instantiate existing Weierstrass
+quotient equivalence for V²-TV+s, and inject the finite quadratic algebra
+into the already proved generic domain. The present ring equivalence
+does not itself prove IsDomain or IsIntegrallyClosed of SeriesNode.
+Actual node normality and global stable/Hodge/metric realization remain
+separate gaps. No target normality is supplied as a producer assumption.
 
 Validation: companion focused-check.txt and verification.json.
 Focused build and recursive kernel audit; default producer budgets,
