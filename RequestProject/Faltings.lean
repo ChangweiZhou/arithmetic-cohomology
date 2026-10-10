@@ -17,6 +17,8 @@ import RequestProject.Faltings.FinitePoissonExistence
 import RequestProject.Faltings.FinitePoissonNormalization
 import RequestProject.Faltings.Degenerating.PrintedSignRegression
 import RequestProject.Faltings.GreenInsertion
+import RequestProject.Faltings.Calculus.ReducedGreenMetricPrimitive
+import RequestProject.Faltings.Calculus.ReducedGreenMetricProduct
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing
