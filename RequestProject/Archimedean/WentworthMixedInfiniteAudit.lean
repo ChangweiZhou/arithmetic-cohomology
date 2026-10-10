@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthMixedInfiniteDomain
+import RequestProject.Archimedean.WentworthMixedInfiniteEnergy
 
 #print axioms ArithCoh.Archimedean.WentworthMixed.blockOmega_pos
 #print axioms ArithCoh.Archimedean.WentworthMixed.coupledP_cross_frequency
@@ -16,3 +16,10 @@ import RequestProject.Archimedean.WentworthMixedInfiniteDomain
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_squareSummable
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_mem_domain
 #print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomainEquiv
+
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_prefix_energy_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_tail_square_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_tail_energy_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedBackward_energy_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomainEquiv_inverse_energy_le
+#print axioms ArithCoh.Archimedean.WentworthMixed.mixedDomain_squareSummable
