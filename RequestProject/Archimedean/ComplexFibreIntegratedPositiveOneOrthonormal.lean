@@ -81,6 +81,7 @@ dbar image, with no assumption on a degree-one spectral basis. -/
 theorem complexFibreIntegratedDbarBasis_norm_sq (i : I) :
     ‖complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i‖ ^ 2 =
       ev i := by
+  classical
   let v := complexFibreIntegratedDbarBasisVector C σ hSmooth L P A H i
   change ‖v‖ ^ 2 = ev i
   calc
