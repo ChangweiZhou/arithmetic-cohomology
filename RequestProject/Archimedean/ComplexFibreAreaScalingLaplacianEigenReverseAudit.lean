@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenReverse
+
+#check @ArithCoh.Archimedean.complexFibreAreaScaleAlpha_inv_mul_self
+#check @ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
+
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleAlpha_inv_mul_self
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_reverse
