@@ -1,0 +1,301 @@
+{
+  "title": "Actual zeta holomorphy, determinant, and harmonic zero modes",
+  "base_commit": "e19c784f6d8d44cf4e29803ad35551f0227fe2b1",
+  "source_count": 9,
+  "scope": [
+    "Holomorphy of the original spectral zeta on Re(s)>-1/2 away from s=1.",
+    "Independence from the Mellin cutoff and from the choice of admissible two-term expansion; equality of derivatives at zero.",
+    "A real finite-part formula for zeta derivative at zero, the positive zero-mode-removed determinant, and its exact logarithm and cutoff independence.",
+    "The genuine harmonic graph kernel is linearly isometric to resolvent eigenspace one; the full zero-mode index cardinal equals its dimension, giving the corresponding zeta-zero formula."
+  ],
+  "prior_results_reused": [
+    "Basic finite-dimensionality of the actual differential kernel already existed; the new harmonic contribution is the resolvent-one and spectral zero-mode correspondence."
+  ],
+  "excluded": [
+    "Later H0/H1 metric attachments, including the separately accepted H1 quotient isometry",
+    "Already-published restored prerequisites",
+    "A geometric Quillen normalization or anomaly formula",
+    "GAGA or normalized Deligne-Riemann-Roch isometry"
+  ],
+  "runtime": {
+    "lean": "4.28.0",
+    "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "memory_mb": 6500,
+    "threads": 1,
+    "timeout_seconds": 180
+  },
+  "accepted_sources_dependency_order": [
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaHolomorphy",
+      "path": "RequestProject/Archimedean/HeatConstructedZetaHolomorphy.lean",
+      "source_sha256": "f92f81317dcdd01729c6a1b53a54f830c1525cd9477174261fb5c2d689a5c7d5",
+      "git_blob_sha1": "9fa01289894c6d4aab6cd7d8083a05f56fee3624",
+      "imports": [
+        "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatConstructedZetaHolomorphy",
+        "source_sha256": "f92f81317dcdd01729c6a1b53a54f830c1525cd9477174261fb5c2d689a5c7d5",
+        "exit_code": 0,
+        "seconds": 4.728882338000403,
+        "finished_at_utc": "2026-10-10T14:30:27.207688+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "906686298064c0add0d22ddd0a283b6690b95a5f43e5cf87cb8bbc9be03f57fb",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatTwoTermZetaCutoffIndependence",
+      "path": "RequestProject/Archimedean/HeatTwoTermZetaCutoffIndependence.lean",
+      "source_sha256": "400b6c6f266c056c2ed61ae67eb09c49d91642f9e5109efcb7e2c42f1f72613b",
+      "git_blob_sha1": "dee7aa8d5ce40550ac88dbf0b787dfa9a8b799f0",
+      "imports": [
+        "RequestProject.Archimedean.HeatConstructedZetaHolomorphy",
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "Mathlib.Analysis.Complex.Convex"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatTwoTermZetaCutoffIndependence",
+        "source_sha256": "400b6c6f266c056c2ed61ae67eb09c49d91642f9e5109efcb7e2c42f1f72613b",
+        "exit_code": 0,
+        "seconds": 5.934033767000074,
+        "finished_at_utc": "2026-10-10T14:30:33.184907+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "ce0effa07720a3aa2893e3e0b2778ec79752716d6c65ab59a22dc6aed8ce4d8b",
+      "original_log_sha256": "42c27f3e31a989c1895b27858baa436f8a6a2ee8c8841d66a09d050b632d6cf4",
+      "public_log_text": "RequestProject/Archimedean/HeatTwoTermZetaCutoffIndependence.lean:36:23: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nRequestProject/Archimedean/HeatTwoTermZetaCutoffIndependence.lean:36:23: warning: 'ring' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nRequestProject/Archimedean/HeatTwoTermZetaCutoffIndependence.lean:90:6: warning: Try `simp at hs` instead of `simpa using hs`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n",
+      "public_log_sha256": "7aff5653cf233fda039a1f9a0016072040363e2aa8557dba57b29c366503d742"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence",
+      "path": "RequestProject/Archimedean/HeatConstructedZetaExpansionIndependence.lean",
+      "source_sha256": "dc5a4943151ad64b74667b95b9fec78dd8b027d3b526dac7232db347f3b96cc7",
+      "git_blob_sha1": "f67b0cae3920b1264bf2756c4c034aab76771319",
+      "imports": [
+        "RequestProject.Archimedean.HeatTwoTermZetaCutoffIndependence"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence",
+        "source_sha256": "dc5a4943151ad64b74667b95b9fec78dd8b027d3b526dac7232db347f3b96cc7",
+        "exit_code": 0,
+        "seconds": 4.678618234000169,
+        "finished_at_utc": "2026-10-10T14:38:38.340159+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "54030a50bdbe35a262763adb1eff4402613b8d5830bbb44ad8f5f41da4a16428",
+      "original_log_sha256": "683083ae16f9b99582b8efb0bf4badb32ad3d50850c6e53f366342122014e8b9",
+      "public_log_text": "RequestProject/Archimedean/HeatConstructedZetaExpansionIndependence.lean:54:6: warning: Try `simp at hs` instead of `simpa using hs`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n",
+      "public_log_sha256": "26b0cf172669ff3438fe90a35db389db3bba55811ed767c7fde7f544a99e72b4"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaHolomorphy",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHeatZetaHolomorphy.lean",
+      "source_sha256": "26bc4c006e0a98f713a44d24050067085334894b9cb6387e73fdd25583deac2f",
+      "git_blob_sha1": "3af1ce338d0b4219eab45229d1fbcbe2519da09a",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation",
+        "RequestProject.Archimedean.HeatConstructedZetaHolomorphy"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaHolomorphy",
+        "source_sha256": "26bc4c006e0a98f713a44d24050067085334894b9cb6387e73fdd25583deac2f",
+        "exit_code": 0,
+        "seconds": 5.433749432999321,
+        "finished_at_utc": "2026-10-10T14:30:38.658254+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "0d0126200282610d172a173b33b1659a1946ed151c35f59cbd371cd03c131e35",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatTwoTermZetaDerivative",
+      "path": "RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean",
+      "source_sha256": "dfd781e1df21ee301026a2fce066852e1e0bfa03fc48a30d8bafff11654c80b1",
+      "git_blob_sha1": "928edeb34ae19b0353efb0626bb424e9d807b550",
+      "imports": [
+        "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+        "Mathlib.NumberTheory.Harmonic.GammaDeriv",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatTwoTermZetaDerivative",
+        "source_sha256": "dfd781e1df21ee301026a2fce066852e1e0bfa03fc48a30d8bafff11654c80b1",
+        "exit_code": 0,
+        "seconds": 5.885853579002287,
+        "finished_at_utc": "2026-10-10T14:34:18.890494+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "76a65c7c288d7c71fe0457f7dc8ce6c0a733532f06a0fcf0ced46f02556e6e1f",
+      "original_log_sha256": "b27a83dc396c5f9a247cb66f989cdcc7bf69e6084cd82464c49bcacda4360971",
+      "public_log_text": "RequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:6: warning: This simp argument is unused:\n  div_neg\n\nHint: Omit it from the simp argument list.\n  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,\n  ̵  ̵ ̵ ̵ ̵ ̵div_n̵e̵g̵,̵ ̵d̵i̵v̵_̵one, div_eq_mul_inv]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nRequestProject/Archimedean/HeatTwoTermZetaDerivative.lean:108:15: warning: This simp argument is unused:\n  div_one\n\nHint: Omit it from the simp argument list.\n  simp only [one_mul, zero_mul, add_zero, zero_sub, Complex.cpow_neg_one,\n  ̵  ̵ ̵ ̵ ̵ ̵div_neg, div_o̵n̵e,̵ ̵d̵i̵v̵_̵e̵q_mul_inv]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "public_log_sha256": "d97ac6c31acf63bbd15a92e7e21065323852a555c36dc6cfa6b3565633d7b242"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedZetaDeterminant",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedZetaDeterminant.lean",
+      "source_sha256": "c397ee33970fbd27977113c730a09c4a831631db34ef1db1132960ba789a883a",
+      "git_blob_sha1": "ddc9aace9c6226bc61654725b13bfe2fb0f6b02e",
+      "imports": [
+        "RequestProject.Archimedean.HeatTwoTermZetaDerivative",
+        "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedZetaDeterminant",
+        "source_sha256": "c397ee33970fbd27977113c730a09c4a831631db34ef1db1132960ba789a883a",
+        "exit_code": 0,
+        "seconds": 5.7319508340006,
+        "finished_at_utc": "2026-10-10T14:36:44.831918+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "af40e7330661d80080783477783d5a2d438c8e00c55216600954e43053dfe9d9",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatZetaDeterminantCutoff",
+      "path": "RequestProject/Archimedean/HeatZetaDeterminantCutoff.lean",
+      "source_sha256": "4d08ac121348e1a64ce6a81f6e1a986aa8b503dcc54210df37e533f1837eccac",
+      "git_blob_sha1": "e71a9c51b00509e654207a65c09e4ed027bc21f3",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedZetaDeterminant",
+        "RequestProject.Archimedean.HeatTwoTermZetaCutoffIndependence"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatZetaDeterminantCutoff",
+        "source_sha256": "4d08ac121348e1a64ce6a81f6e1a986aa8b503dcc54210df37e533f1837eccac",
+        "exit_code": 0,
+        "seconds": 4.879446342998563,
+        "finished_at_utc": "2026-10-10T14:38:33.624098+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "4726f369a26bb05011b372177cf3c4cf4275c4e3cdd53dfc77064472dd533c7e",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicKernel.lean",
+      "source_sha256": "b84b720a0054d7080213217f47e741712c04c761631af6eabe6128c352b55476",
+      "git_blob_sha1": "841987f2b9ed8086af32ff779b6669b77710a6f7",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedResolventSpectrum"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel",
+        "source_sha256": "b84b720a0054d7080213217f47e741712c04c761631af6eabe6128c352b55476",
+        "exit_code": 0,
+        "seconds": 17.221555744003126,
+        "finished_at_utc": "2026-10-10T14:34:41.422744+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "538fb335a9567db8cf0931dbe0f8caea54fe9849a305f066430c81e7762f6008",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZeroModes",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHeatZeroModes.lean",
+      "source_sha256": "e274e0a58ebe2cc71fd34a6f79aa28b3f6ed2057213a8c7addab6565ecf5663a",
+      "git_blob_sha1": "60ce42afff4bfae975aa542c2ea4934e79dfb80f",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel",
+        "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZeroModes",
+        "source_sha256": "e274e0a58ebe2cc71fd34a6f79aa28b3f6ed2057213a8c7addab6565ecf5663a",
+        "exit_code": 0,
+        "seconds": 5.48228845000267,
+        "finished_at_utc": "2026-10-10T14:34:46.946979+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "8a4326a53be604b36a10c71158e5e647accec13060a652e964af058d43024856",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "direct_existing_main_boundary": [
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+      "path": "RequestProject/Archimedean/HeatConstructedZetaContinuation.lean",
+      "source_sha256": "667f07f40755afc3d2f1594ae9cd375041cb1376e5e5ed3e0753d1464f2cf6e0",
+      "git_blob_sha1": "14ccec39365447c1bff50d84ed9b347234d2ef0e"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHeatZetaContinuation.lean",
+      "source_sha256": "77391c8375cce37015984847d9fe61ca25733d7e9550006b9052a505309bbb3f",
+      "git_blob_sha1": "19ed7dced84ef55ce4cde0fc8cef084abaa6fc79"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedResolventSpectrum",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedResolventSpectrum.lean",
+      "source_sha256": "a701e52ec81b6b8d45f58dbc68e8eb54e76a24cc0d26b76efcfd064758061525",
+      "git_blob_sha1": "4541e2de8e5d95b9f1ebf4aef1c89b864f38ba17"
+    }
+  ],
+  "provenance_note": "Exact source hashes, successful statuses, durations, timestamps, and resource bounds are retained. Private staging paths are omitted. Warning source paths are rendered as repository-relative paths; original receipt and log hashes are recorded separately. No compiler or source edits were performed for this package.",
+  "focused_generic_axiom_reports": [
+    {
+      "module": "RequestProject.Verification.ZetaFinitePartDerivativeAxioms",
+      "source_text": "import RequestProject.Archimedean.HeatTwoTermZetaDerivative\n\n#print axioms ArithCoh.Archimedean.HeatZetaBridge.SpectralControl.twoTermMellinZeta_hasDerivAt_zero\n",
+      "accepted_receipt": {
+        "module": "RequestProject.Verification.ZetaFinitePartDerivativeAxioms",
+        "source_sha256": "5dbd0409bd74ac72236267e83c7c62fd92de4fdcc1aeab3dfa598b4ed00d3e6d",
+        "exit_code": 0,
+        "seconds": 7.590137889001198,
+        "finished_at_utc": "2026-10-10T14:56:20.134346+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_text": "'ArithCoh.Archimedean.HeatZetaBridge.SpectralControl.twoTermMellinZeta_hasDerivAt_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "c305a66c8736192bea9a646e8c7d98ecf6662c55c7d492b0fc1458fb4ae87e76"
+    },
+    {
+      "module": "RequestProject.Verification.ZetaExpansionIndependenceAxioms",
+      "source_text": "import RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence\n\n#print axioms ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_eq_of_expansion\n",
+      "accepted_receipt": {
+        "module": "RequestProject.Verification.ZetaExpansionIndependenceAxioms",
+        "source_sha256": "ec9778d7e1fd625f5ab03b74e86c4b51d9de13a1019f04b7b274d5d6ec3ce400",
+        "exit_code": 0,
+        "seconds": 6.3333575200013,
+        "finished_at_utc": "2026-10-10T14:56:26.503741+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_text": "'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_eq_of_expansion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "4a6b9803b96247ea173331fc2f257bf0aed8a94d8e9b169e4add2e03adc9bee6"
+    }
+  ],
+  "verification_scope": "Exact mathematical sources passed independently; two generic endpoint reports list only propext, Classical.choice and Quot.sound. No full rebuild or aggregate CI run claimed."
+}
