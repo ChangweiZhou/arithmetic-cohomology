@@ -66,9 +66,12 @@ A = R[z,u,y] / (u^2 - 1 - z^4, y^2 - z + a*u).
   https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38073784470
   — 3563 successful jobs; the audit prints axioms for every originating
   named theorem (propext, Classical.choice, Quot.sound only).
-- The final composite `z5_chart_derivation_one_coefficient` is in a
-  subsequent commit; check the associated GitHub Actions run before
-  claiming kernel acceptance for that final declaration.
+- Final p-adic derivation theorem CI:
+  https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38074096575
+  — **SUCCESS, 3563 Lake jobs**. The composite theorem
+  `z5_chart_derivation_one_coefficient` is kernel-checked and its
+  `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`.
+  This is a focused build, not a full-repository build.
 
 The initial frame CI did fail on four Lean rewrite/tactic mistakes.
 These were corrected, and the later passing logs are preserved; the
