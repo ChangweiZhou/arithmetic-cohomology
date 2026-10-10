@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Faltings.SharedGraph
 public import RequestProject.Faltings.GraphPoisson
+public import RequestProject.Faltings.GreenSymmetry
 public import RequestProject.Faltings.CycleProjection
 public import RequestProject.Faltings.TentCorrection
 public import RequestProject.Faltings.EdgeSubdivision
