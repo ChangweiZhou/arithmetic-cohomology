@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.WentworthFourierLpBridge
+import RequestProject.Archimedean.WentworthPerturbedGraph
 
 #print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturbUnit_val
 #print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_left
@@ -13,3 +13,10 @@ import RequestProject.Archimedean.WentworthFourierLpBridge
 #print axioms ArithCoh.Archimedean.WentworthHilbert.hilbert_squareSummable
 #print axioms ArithCoh.Archimedean.WentworthHilbert.norm_sq_eq_energy
 #print axioms ArithCoh.Archimedean.WentworthHilbert.outwardHilbert_norm_le
+
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedForward_backward
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_forward
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_norm_le
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv_symm_norm_le
