@@ -74,7 +74,7 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
         (complexFibreIntegratedDbarOperator_denseDomain C σ hSmooth L P A H)
         ⟨y, hyDom⟩ ⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩
     have hstarZero : (T).adjoint ⟨y, hyDom⟩ = 0 := by
-      apply (inner_self_eq_zero).mp
+      apply (inner_self_eq_zero (𝕜 := ℂ)).mp
       calc
         ⟪(T).adjoint ⟨y, hyDom⟩, (T).adjoint ⟨y, hyDom⟩⟫_ℂ =
             ⟪y, T ⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩⟫_ℂ := hformal
@@ -107,8 +107,14 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
         _ = (T).adjoint ⟨Jstar g.val,
           complexFibreIntegratedAdjointGraphInput_mem_domain
             C σ hSmooth L P A H g.val⟩ := by
-              congr 1
-              exact Subtype.ext hval.symm
+              have he :
+                  (⟨y, hyDom⟩ : (T).adjoint.domain) =
+                    ⟨Jstar g.val,
+                      complexFibreIntegratedAdjointGraphInput_mem_domain
+                        C σ hSmooth L P A H g.val⟩ :=
+                Subtype.ext hval.symm
+              exact congrArg
+                (fun v : (T).adjoint.domain => (T).adjoint v) he
         _ = Dstar g.val :=
           complexFibreIntegratedAdjointGraphDerivative_eq
             C σ hSmooth L P A H g.val
