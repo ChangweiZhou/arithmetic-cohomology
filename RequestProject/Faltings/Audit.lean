@@ -1,0 +1,32 @@
+module
+
+public import RequestProject.Faltings
+
+/-!
+# Lean kernel receipts for the independent two-paper Faltings slice
+
+Execute with:
+  lake build RequestProject.Faltings
+  lake env lean RequestProject/Faltings/Audit.lean
+
+This file has not been executed in the source-writing environment.
+Print the accepted axioms, do not assume that any output already exists.
+-/
+
+#print axioms ArithCoh.Faltings.verticalIntersection_nonpos
+#print axioms ArithCoh.Faltings.verticalIntersection_eq_zero_iff
+#print axioms ArithCoh.Faltings.verticalIntersection_eq_zero_iff_constant
+#print axioms ArithCoh.Faltings.rrQuadratic_add
+#print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
+#print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
+#print axioms ArithCoh.Faltings.Arithmetic.insertion_order_independent
+#print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
+#print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
+#print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
+#print axioms ArithCoh.Faltings.Degeneration.integral_annularTent
+#print axioms ArithCoh.Faltings.Degeneration.integral_integral_annularTent
+#print axioms ArithCoh.Faltings.Degeneration.twoVertexGreen_poisson
+#print axioms ArithCoh.Faltings.Degeneration.twoVertexGreen_mean_zero
+#print axioms ArithCoh.Faltings.Degeneration.printed_negative_offdiag_incompatible
+#print axioms ArithCoh.Faltings.Degeneration.twoVertexDeltaExpression_eq
+#print axioms ArithCoh.Faltings.Degeneration.oneLoopDeltaLinear_eq
