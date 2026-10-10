@@ -1,5 +1,6 @@
 import RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldInstance
 import RequestProject.Parshin.PicardCompletedIntegralClosure.NormalizationEndpoint
+import RequestProject.Parshin.PicardCompletedIntegralClosure.CubeUnitHensel
 import RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
 
 /-! Kernel declaration and recursive axiom audit for the concrete Picard
@@ -13,6 +14,7 @@ run_cmd do
   let modules : Array Name := #[
     `RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldInstance,
     `RequestProject.Parshin.PicardCompletedIntegralClosure.NormalizationEndpoint,
+    `RequestProject.Parshin.PicardCompletedIntegralClosure.CubeUnitHensel,
     `RequestProject.Parshin.PicardCompletedIntegralClosure.ParameterRegularity
   ]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
