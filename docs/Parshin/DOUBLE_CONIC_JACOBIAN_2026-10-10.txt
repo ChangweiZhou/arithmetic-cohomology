@@ -1,0 +1,35 @@
+Double-conic Jacobian bridge — 2026-10-10
+
+This package complements the independently developed DoubleConicSections
+coordinate-ring and Kaehler differential constructions. The exact user
+source is archived in sources/double_conic_jacobian_20261010/SOURCE.txt.
+
+For the actual eliminated chart polynomial
+  g(a,y,u) = u^2 - 1 - (y^2+a*u)^4,
+actual_dy and actual_du prove the asserted expressions are evaluations
+of genuine polynomial derivatives. No derivative identity is assumed.
+
+Over every field with 2 nonzero, singular_iff proves
+  g = g_y = g_u = 0 iff y = 0, u^2 = 2, 4*a^4 = 1.
+Unlike the plane-quartic classification this includes a = 0. Thus the
+special fibre a = 0 has no simultaneous Jacobian zero in odd
+characteristic. The parameter discriminant excludes singular field
+points without any algebraic-closure hypothesis.
+
+The local-ring discriminant_unit theorem derives that 1-4*a^4 is a
+unit when a is a nonunit. It needs no DVR or characteristic assumption.
+
+The entire pasted note is NOT yet formalized. The following remain:
+actual weighted Proj and its two-chart cover; twist-section/Laurent
+intersection comparison; identification of the Cech complex with
+sheaf cohomology; differential localization and overlap frame gluing;
+actual omega ~= O(1); transport of global multiplication to the
+weightedPetri map. In particular this package does not declare scheme
+smoothness, genus, geometric Petri cokernel or its Z5 length established.
+The already verified algebraic cokernel cannot fill these gaps.
+
+This package is committed at the user's request; other chats' unfinished files are preserved.
+
+field_image_nonsingular extends the obstruction to every ring map into a field, including residue fields, when 2 and the discriminant are units.
+
+Verification: PASS; all 22 declarations kernel-checked; 3103 build jobs; two local source files scanned with zero forbidden proof escapes; recursive axiom dependencies only propext, Classical.choice and Quot.sound; all source/configuration/compiler/archive hashes remained unchanged. Receipt: DOUBLE_CONIC_JACOBIAN_2026-10-10.verification.json.
