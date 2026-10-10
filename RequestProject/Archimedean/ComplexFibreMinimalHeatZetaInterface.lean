@@ -114,12 +114,26 @@ structure ZetaContinuation {eigenvalue : ι → ℝ} (S : SpectralControl eigenv
   zero_value : zeta 0 = ((E.constantTerm - (Nat.card (ZeroIndex eigenvalue) : ℝ)) : ℂ)
   pole_one : Tendsto (fun s : ℂ => (s-1) * zeta s) (𝓝[≠] 1) (𝓝 (E.leading : ℂ))
 
-/-- A single determinant contribution; this does not assert a Quillen or
-Deligne normalization for an actual determinant line. -/
+/-- The logarithm of the *positive* determinant factor:
+`-(Re ζ'(0))/2 = (log det' Δ)/2`.
+This is not, by itself, the correction to the Quillen norm of
+`λ = det H⁰ ⊗ (det H¹)⁻¹`; that correction has the opposite sign.
+No geometric determinant line is constructed by this scalar interface. -/
 def zetaLogNormCorrection {eigenvalue : ι → ℝ} {S : SpectralControl eigenvalue}
     {E : TwoTermExpansion eigenvalue} (Z : ZetaContinuation S E) : ℝ := -(deriv Z.zeta 0).re / 2
 
+/-- Quillen orientation of the *cohomological determinant* line λ:
+`‖·‖_λ = ‖·‖_{L²} (det' Δ)⁻¹ᐟ²`.
+The negative sign is essential; multiplying by the positive factor
+instead describes the opposite spectral convention. A geometric
+Quillen identification and scaling law remain independent obligations. -/
 def zetaScaledNorm {eigenvalue : ι → ℝ} {S : SpectralControl eigenvalue}
+    {E : TwoTermExpansion eigenvalue} (Z : ZetaContinuation S E) (sourceNorm : ℝ) : ℝ :=
+  sourceNorm * Real.exp (-(zetaLogNormCorrection Z))
+
+/-- The opposite (dual-orientation) scalar correction is retained under
+an unambiguous separate name for comparisons with older ledgers. -/
+def zetaDualScaledNorm {eigenvalue : ι → ℝ} {S : SpectralControl eigenvalue}
     {E : TwoTermExpansion eigenvalue} (Z : ZetaContinuation S E) (sourceNorm : ℝ) : ℝ :=
   sourceNorm * Real.exp (zetaLogNormCorrection Z)
 
@@ -128,16 +142,16 @@ theorem zetaScaledNorm_pos {eigenvalue : ι → ℝ} {S : SpectralControl eigenv
     0 < zetaScaledNorm Z sourceNorm :=
   mul_pos hs (Real.exp_pos _)
 
-/-- The analytic derivative occurs in both the scaled metric and its exact
-map-norm obligation. Proving an actual isometry requires proving the right
-side for that actual map and its geometric norms. -/
+/-- The inverse-determinant sign is exposed in the precise logarithmic map
+norm obligation. This is a scalar equivalence, not an actual geometric
+determinant-line isometry. -/
 theorem zetaScaled_isometry_iff_log_ratio
     {eigenvalue : ι → ℝ} {S : SpectralControl eigenvalue}
     {E : TwoTermExpansion eigenvalue} (Z : ZetaContinuation S E) {sourceNorm targetNorm : ℝ}
     (hs : 0 < sourceNorm) (ht : 0 < targetNorm) {mapMultiplier : ℂ}
     (hm : mapMultiplier ≠ 0) :
     ‖mapMultiplier‖ * targetNorm = zetaScaledNorm Z sourceNorm ↔
-      Real.log (‖mapMultiplier‖ * targetNorm / sourceNorm) = zetaLogNormCorrection Z := by
+      Real.log (‖mapMultiplier‖ * targetNorm / sourceNorm) = -zetaLogNormCorrection Z := by
   constructor
   · intro h
     have hquot : ‖mapMultiplier‖ * targetNorm / sourceNorm =
