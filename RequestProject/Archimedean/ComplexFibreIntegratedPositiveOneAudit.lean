@@ -1,6 +1,5 @@
 import RequestProject.Archimedean.ComplexFibreIntegratedFullOneSpectrum
 import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
-import RequestProject.Archimedean.ConstructedSpectralMetricCandidate
 
 /-!
 # Focused DRR positive-one verification gate
@@ -11,6 +10,8 @@ syntax, because the checked endpoint dependency reports use
 closure must compile before any line below can be executed.
 
 No complete arithmetic DRR or Quillen theorem is claimed by these checks.
+The separate scalar-only ConstructedSpectralMetricCandidate deliberately stays
+outside this operator-spectrum audit; it is not kernel-audited by this target.
 -/
 
 open ArithCoh.Archimedean
@@ -27,7 +28,6 @@ open ArithCoh.Archimedean
 #check @complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal
 #check @complexFibreIntegratedFullOneHilbertBasis
 #check @complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
-#check @constructedSpectralMetricScale_logDet
 
 #print axioms complexFibreIntegratedNonfixedDbarBasis_span_closure
 #print axioms complexFibreIntegratedDbarBasis_inner
@@ -39,4 +39,3 @@ open ArithCoh.Archimedean
 #print axioms complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal
 #print axioms complexFibreIntegratedFullOneHilbertBasis
 #print axioms complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
-#print axioms constructedSpectralMetricScale_logDet
