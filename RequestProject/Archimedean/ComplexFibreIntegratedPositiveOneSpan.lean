@@ -84,7 +84,8 @@ theorem complexFibreIntegratedNonfixedBasis_derivative_eq_smul_dbar
     D (S (B i.val)) =
         T ⟨R (B i.val), hRdom⟩ :=
       (complexFibreIntegratedWeakResolvent_dbar C σ hSmooth L P A H (B i.val)).symm
-    _ = T (i.val.1 • (⟨B i.val, hdom⟩ : (T).domain)) := congrArg T hSmul
+    _ = T (i.val.1 • (⟨B i.val, hdom⟩ : (T).domain)) :=
+          congrArg (fun v : (T).domain => T v) hSmul
     _ = i.val.1 • T ⟨B i.val, hdom⟩ := map_smul T _ _
     _ = i.val.1 • complexFibreIntegratedNonfixedDbarBasisVector
         C σ hSmooth L P A H i := rfl
@@ -113,10 +114,13 @@ theorem complexFibreIntegratedNonfixedDbarBasis_span_closure :
     apply le_antisymm
     · apply Submodule.span_le.mpr
       rintro _ ⟨i, rfl⟩
+      change D (S (B i.val)) ∈ _
       rw [complexFibreIntegratedNonfixedBasis_derivative_eq_smul_dbar]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
     · apply Submodule.span_le.mpr
       rintro _ ⟨i, rfl⟩
+      change complexFibreIntegratedNonfixedDbarBasisVector
+        C σ hSmooth L P A H i ∈ _
       have hi := complexFibreIntegratedNonfixedResolventEigenvalue_ne_zero
         C σ hSmooth L P A H i
       have he := complexFibreIntegratedNonfixedBasis_derivative_eq_smul_dbar
