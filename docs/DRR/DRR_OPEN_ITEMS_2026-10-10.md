@@ -1,6 +1,6 @@
 # DRR on `main`: open and problematic items
 
-**Scan point:** `main` at `58c2c69` (2026-10-10). First version: `a3b00ad`; the history of each item is in the "Since `a3b00ad`" column and in §6.
+**Scan point:** `main` at `e40dd3c` (2026-10-10). Earlier versions: `a3b00ad`, then `58c2c69`. The history of each item is in the "Since `a3b00ad`" column and in §6. The changes merged between `58c2c69` and `e40dd3c` were verified by focused audits (8729 jobs, 35 axiom endpoints, standard axioms only); the last full-repository build is at `c7eef98`.
 
 **Scope.** This file lists only:
 
@@ -15,7 +15,7 @@ Completed components are left out. For a partly complete component, only the mis
 
 together with the metrized version: an isometry up to a universal constant, which gives Noether's formula for L = O.
 
-**Count:** 8 integral items (I7 has 7 open steps), 9 metrized items, 7 modelling problems P1–P7 (P7 mostly closed; P8 from the first version is resolved).
+**Count:** 8 integral items (I7 has 7 open steps), 9 metrized items (M1 and M2 reduced), 4 open modelling problems: P3, P4, P5, P6. P1, P2, P7 and P8 are closed (§6).
 
 ---
 
@@ -68,15 +68,15 @@ together with the metrized version: an isometry up to a universal constant, whic
 
 | Id | Missing statement | What `main` has instead | Since `a3b00ad` |
 |---|---|---|---|
-| M1 | Identify the degree-one **geometric heat semigroup and its operator trace** | Proved:<ul><li>full degree-one Hilbert basis and eigenvalues (`…FullOneHilbertBasis`, `…FullOneSpectrum`);</li><li>degree-one zero eigenspace (`…OneZeroEigenspace`);</li><li>uniqueness of bounded operators;</li><li>the positive degree-one heat and Dirichlet series equal the degree-zero ones (`…PositiveOneHeatSeries_eq`, `…PositiveOneDirichletSeries_eq`), so det′Δ¹ = det′Δ⁰ at the level of positive spectral series;</li><li>a trace ledger with the weak-Hodge index (`…FullOneTraceLedger`).</li></ul> | **Mostly closed**; this item is now only the remainder |
-| M2 | Determinant scaling for the **actual** operator under area scaling | `constructedZetaDeterminant_ratio_scaling` assumes `hscale`. `ComplexFibreAreaScalingEnergy` proves only that pairings and energies scale. | none |
-| M3 | **Quillen metric on the actual line** det H⁰ ⊗ (det H¹)^∨ | `ConstructedSpectralMetricCandidate`: an explicit norm with factor (det′Δ)^{−1/2} on the modeled line `AnalyticDetLine = ℂ`. It is not identified with the actual determinant line. | Candidate added |
+| M1 | Identify the degree-one **geometric heat semigroup and its operator trace** | Proved:<ul><li>full degree-one Hilbert basis and eigenvalues (`…FullOneHilbertBasis`, `…FullOneSpectrum`);</li><li>degree-one zero eigenspace (`…OneZeroEigenspace`);</li><li>uniqueness of bounded operators;</li><li>the positive degree-one heat and Dirichlet series equal the degree-zero ones (`…PositiveOneHeatSeries_eq`, `…PositiveOneDirichletSeries_eq`), so det′Δ¹ = det′Δ⁰ at the level of positive spectral series;</li><li>a trace ledger with the weak-Hodge index (`…FullOneTraceLedger`).</li></ul>Merged into `main` at `e40dd3c`: the degree-one zero eigenspace equals the weak harmonic H¹ (`cd20602`); the positive prefix (`7f28946`); spectral continuation (`c4e3bae`). | **Mostly closed**; only the operator-semigroup trace remains |
+| M2 | The eigenvalue law λ_{cA} = λ_A / c for the **actual** operator under area scaling. This discharges `hscale` in `constructedZetaDeterminant_ratio_scaling`. | Proved:<ul><li>`complexFibreLineEnergySectionAreaScaleUnitary`: a unitary between the smooth sections for A and c·A;</li><li>`complexFibreLineL2AreaScaleUnitary`: its extension to the completed L² spaces;</li><li>`complexFibreLineL2SmoothDbar_areaScaleUnitary`: ∂̄ commutes with the normalized unitary.</li></ul>The docstrings state that the eigenvalue law is not proved. | **Reduced** to the eigenvalue law |
+| M3 | **Quillen metric on the actual line** det H⁰ ⊗ (det H¹)^∨ | `ConstructedSpectralMetricCandidate`: an explicit norm with factor (det′Δ)^{−1/2} on the modeled line `AnalyticDetLine = ℂ`. `constructedSpectralMetricCandidate_eq_inverseTorsionNorm` ties it to the λ convention. It is not identified with the actual determinant line. | Candidate added; convention fixed (P1 closed) |
 | M4 | GAGA: surjectivity on H⁰ and the isomorphism on H¹ | Maps and injectivity on H⁰ are proved; the rest is `GagaComparisonData`, never instantiated. `M5GagaRR` is conditional on `CurveRRData`. | none |
 | M5 | Identification of the integral S6 lattice with the analytic determinant line | Named input `IntegralDetData`. No archimedean file imports SerreLambda, DRR or Lattice. | none |
 | M6 | Anomaly formula (Bott–Chern / Polyakov) | Named inputs `MetricVariation` and `AnalyticDetLineData.anomaly_relation` | none |
 | M7 | Arakelov Green function of the actual Laplacian; Arakelov metric on ω; Deligne metric on ⟨L,M⟩ | Named input `ArakelovGreenSpectralDataExists`. In `ScalarGreenOperatorCore`, G is not tied to Δ_Ar. `M5MetrizedDelignePairing.genNorm` is arbitrary. | Newer `M5ScalarLaplacian` integrated; still not tied to Δ_Ar |
-| M8 | Normalized isometry with its universal constant, and Noether's formula 12h = W + Δ + δ_F − 4g·log 2π | `arithmeticDRR_isometry` takes `MetrizedDRRInput` (P2). Three open points: ζ′(−1) is a free real number; the offset a_old(0) = −a_Add(0) + 4·log 2π is unresolved; Faltings 1984, p. 411 is unverified. | none |
-| M9 | Link the degeneration analysis (Faltings graph δ, Wentworth annulus and Fourier) to actual fibres | Graph and real-variable lemmas: general weighted projection bound, intersection-matrix radical, one-loop δ with −6·log det Y. Wentworth Galerkin Neumann identity, annulus ℓ¹ bounds, infinite Fourier graph domain (`58c2c69`). | More lemmas; still not linked |
+| M8 | Normalized isometry with its universal constant, and Noether's formula 12h = W + Δ + δ_F − 4g·log 2π | `arithmeticDRR_isometry` takes `MetrizedDRRInput`. The universal comparison is now the named obligation `DeligneUniversalComparison I : Prop := m5NormDefect I.lamQuillen I.rhsArakelov I.mu = I.NC.a_g` (`DRR/ArithmeticDRRIsometry_Lemma2.lean`); it is not proved. Three further open points: ζ′(−1) is a free real number; the offset a_old(0) = −a_Add(0) + 4·log 2π is unresolved; Faltings 1984, p. 411 is unverified. | a(g) moved into `DeligneUniversalComparison` (P2 closed); the comparison itself is open |
+| M9 | Link the degeneration analysis (Faltings graph δ, Wentworth annulus and Fourier) to actual fibres | Graph and real-variable lemmas: general weighted projection bound, intersection-matrix radical, one-loop δ with −6·log det Y. Wentworth Galerkin Neumann identity, annulus ℓ¹ bounds, infinite Fourier graph domain (`58c2c69`). Faltings 1984 Theorem 4(a) with arbitrary fibre multiplicities (`WeightedFibreHodge`: `fibreIntersection_nonpos`, `fibreIntersection_zero_iff_multiple_of_full_fibre`), formal Arakelov divisors (`FormalArakelovDivisor`), finite-graph Poisson existence, Wentworth mixed infinite block. The fibre intersection matrix is still not constructed from geometry; `docs/FALTINGS_1984_SOURCE_AUDIT_PIVOT_2026-10-10.md` maps Faltings 1984 Theorems 1–9 to what `main` has. | More lemmas; still not linked |
 
 ---
 
@@ -84,13 +84,10 @@ together with the metrized version: an isometry up to a universal constant, whic
 
 | Id | Problem | Where | Since `a3b00ad` |
 |---|---|---|---|
-| P1 | **Two Quillen sign conventions coexist.** `zetaScaledNorm Z n = n · exp(zetaLogNormCorrection Z)` with `zetaLogNormCorrection = −Re ζ′(0)/2`, which gives the factor (det′Δ)^{+1/2}. `ConstructedSpectralMetricCandidate` uses exp(−zetaLogNormCorrection), which gives (det′Δ)^{−1/2}. On λ = det H⁰ ⊗ (det H¹)^∨ only (det′Δ)^{−1/2} gives a scaling exponent independent of h⁰, namely (1−g)/6 + deg L/4 (third Parshin record, §2.7). | `Archimedean/ComplexFibreMinimalHeatZetaInterface.lean:119–124`; `ConstructedSpectralMetricCandidate.lean:49–50` | Now inconsistent between files. Fix: keep (det′Δ)^{−1/2} on λ, and make `zetaScaledNorm` either use it or declare the dual line. |
-| P2 | **`MetrizedDRRInput.anomaly_ag : anomaly = NC.a_g`** sets the Quillen-to-L² defect (fibre-dependent, `anomaly_eq : m5NormDefect lamQuillen lamL2 1 = anomaly`) equal to the universal a(g). Actual families cannot satisfy this. | `DRR/ArithmeticDRRIsometry_Lemma2.lean:37–47` | unchanged. Fix: a(g) belongs in the Deligne isometry; the Quillen/L² defect stays the fibre function ½·log det′Δ. |
 | P3 | **`DelignePairing.identification` is proved by its own hypothesis** `hsym : spanSingleton (L.sec * M.sec) = (pairingLattice4 …).ideal`. | `Mumford/DelignePairingGeom.lean` | unchanged; count it as I5 |
 | P4 | **`mumford_m4_comparison` is near-definitional.** Its proof rewrites by `comparison_omega_sq_exact` (under `SerreLatticeData`) and definitions in which ⟨ω,ω⟩ *is* the cross-effect of I2, I0, Iω. | `Mumford/MumfordFiniteOrder.lean:138` | unchanged; count it as I8 |
 | P5 | **The Mumford normalization in VAR2 is a bare equation:** `hmum : λ(O)^12 = kappa * delta`, with κ, δ ∈ Pic(𝓞_K) arbitrary, and `cross` not identified with the Deligne pairing. | `DRR/HorizontalCube/RelativeRR.lean:127`; `HorizontalIteration/AbsoluteReduction.lean` | unchanged |
-| P6 | **`relative_drr` is abstract** (Props `hq`, `hS`) and never applied to the actual λ. | `Lattice/DeligneRR.lean` | unchanged |
-| P7 | **Evidence.** The modules flagged earlier (`Moduli/*`, `MumfordFiniteOrder`, `IntegralLinesOmegaSq`, `DelignePairingGeom`, `WeierstrassDiscriminant`, `MumfordGlue*`, `MumfordTwoTorsion*`) now compile in the full default-target build (10824 jobs). Of these, only `Moduli.WeierstrassScheme` appears in the round-1 aggregate axiom log. | `verification/main-integration-20261010*/`, `verification/main-push-sync-20261010/` | **mostly closed**: what remains is axiom-audit coverage of the flagged modules |
+| P6 | **`ArithCoh.relative_drr` is abstract.** It takes the Props `hq : ∀ L M, q (L+M) = q L + q M + b L M` and `hS : ∀ L, q (ω − L) = q L` and is never applied to the actual λ (`curveLambda`); its only consumers are `quad_zsmul_degree` and `MumZero`. Note: commit `9ec21e8` ("Fix P6") addresses a different point, the isometry assembly ledger (`drrIsometryLedger_noGeometricQuillen`, `_noGeometricGaga`, `_noGlobalMumford`); `Lattice/DeligneRR.lean` is unchanged. | `Lattice/DeligneRR.lean` | unchanged. Fix: instantiate with `curveLambda`, or mark it as an abstract template. |
 
 ---
 
@@ -98,7 +95,7 @@ together with the metrized version: an isometry up to a universal constant, whic
 
 | Output | Used in | Blocked by |
 |---|---|---|
-| Noether: 12h_F = W + Δ + δ_F − 12·log 2π (genus 3) | the W and h formulas; targets (T) and (B) | I6, I7 (f)(g), M1–M8, P1, P2 |
+| Noether: 12h_F = W + Δ + δ_F − 12·log 2π (genus 3) | the W and h formulas; targets (T) and (B) | I6, I7 (f)(g), M1–M8 (including `DeligneUniversalComparison`) |
 | Gate D: K = ⟨ω,ω⟩ ≅ λ₂ ⊗ λ^{-1} on the actual model | the Petri section j_ν, Ξ, the Picard direct section | I4, I5 for L = ω, integral H¹(ω²) = 0 |
 | Mumford's λ₂ ≃ λ^{13} ⊗ O(−Δ) | Ξ = j_ν ⊗ 1_Δ ∈ λ^9 | I7, I8, P4 |
 
@@ -108,10 +105,9 @@ together with the metrized version: an isometry up to a universal constant, whic
 
 **Short items:**
 
-- P1 (one convention);
-- P2 (move a(g) into the Deligne isometry);
+- P3–P6 (restate the hypotheses that the conclusions depend on, or relabel these results as conditional);
 - I3 (one algebraic lemma);
-- the remaining axiom-audit coverage in P7.
+- the eigenvalue law in M2.
 
 **Three lines that can run in parallel:**
 
@@ -123,7 +119,25 @@ together with the metrized version: an isometry up to a universal constant, whic
 
 ---
 
-## 6. Changes from the first version (`a3b00ad`)
+## 6. Changes
+
+### At `e40dd3c` (from `58c2c69`)
+
+**Closed:**
+
+- **P1.** `zetaScaledNorm` now uses (det′Δ)^{−1/2} on λ = det H⁰ ⊗ (det H¹)^∨, and the opposite convention is kept as `zetaDualScaledNorm`. `QuillenAnalyticData.quillen_def` is `hQ = hL2 − logDet/2`. Regressions in `Archimedean/DRRQuillenConventionAudit.lean`: `quillen_inverse_torsion_scaling_cancel_h0` and `quillen_dual_orientation_scaling_retains_h0`.
+- **P2.** `anomaly_ag` is removed from `MetrizedDRRInput`. a(g) now appears only in the obligation `DeligneUniversalComparison` (see M8).
+- **P7.** `DRR/ClaudeGeometricEvidenceAudit.lean` audits the nine flagged Mumford and Moduli modules: 355 declarations, standard axioms only (`5d2ea76`).
+- **P8.** `docs/DRR_PROOF_ARCHITECTURE.md` and `docs/DRR_DETERMINANT_API_AUDIT.md` status lines are corrected.
+
+**Reduced:**
+
+- M1: the zero-eigenspace, positive-prefix and continuation merges.
+- M2: to the eigenvalue law, now that the area-scaling unitaries are proved.
+
+**Clarified:** P6 refers to `relative_drr` in `Lattice/DeligneRR.lean`, not the assembly ledger fixed in `9ec21e8`.
+
+### At `58c2c69` (from the first version, `a3b00ad`)
 
 **Closed or reduced:**
 
