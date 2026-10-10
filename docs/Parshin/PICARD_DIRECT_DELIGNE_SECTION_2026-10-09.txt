@@ -1,0 +1,65 @@
+Direct Picard Deligne section: kernel formalization and open geometry
+Source note: codex/picard-direct-deligne-section-20261009,
+docs/Parshin/PICARD_DIRECT_DELIGNE_SECTION_2026-10-09.md.
+Exact fetched commit and byte-preserved source checksum are archived.
+
+TensorCube constructs Cube(M)=M tensor (M tensor M), the actual linear map
+j tensor (j tensor j), and a tensor frame on any supplied trivialized line.
+The coefficient formula is proved for every element of the entire tensor
+carrier by induction, not just for one decomposable test element.
+The direct section is the actual image of Sigma under that linear map.
+For Sigma's local coefficient u*s^3 and j's coefficient v*s^2, its coefficient
+is v^3*u*s^9. The independently verified PicardCanonicalPetri cancellation
+map is instantiated directly, using its proved local s^2 coefficient.
+This is an integral module element, not a declared abstract geometric section.
+
+Naturality proves tensor-cube composition and transport of the actual section
+under a genuinely commuting square of line maps. A geometric rescaling map,
+commuting Petri/Deligne square and transported Sigma must still instantiate
+those module maps. The earlier PicardDelignePetri/Rescaling producer proves
+field-coordinate cancellation in Delta^2 Omega^9; the geometric identification
+of those Hodge frames and actual Deligne norms is a remaining requirement.
+
+LocalOrder proves Ring.ord(s^n)=n*Ring.ord(s) for a nonzero divisor, including
+infinite extended length. Unit multiplication does not change the principal
+ideal. Hence the constructed coefficient has order nine times Ring.ord(s).
+Finite-place normalization from 6*n_v=e_v*k and sum e_v*f_v=[L:Q] gives
+finite direct degree 9D. Ring.ord has not silently been identified with a DVR
+valuation; such an identification is required for geometric node thickness.
+The one-section arithmetic identity 3W=9D-logNorm+c implies the stated direct
+defect, retaining the explicit fixed convention constant c.
+
+LocalRealization connects that extended order to the actual tensor section's
+frame coordinate. At a unit smoothing parameter its coordinate is a unit;
+in a domain with nonzero smoothing parameter the section is nonzero.
+
+CompactMetric derives a positive minimum and finite maximum for a supplied
+positive continuous same-family norm on [0,1]. From the actual one-section
+degree identity as an explicit premise, it derives the uniform full
+thickness-weighted defect bound and finite limit as epsilon tends to zero.
+It also checks the earlier three-degree route: if P is the Petri determinant
+norm, S the Sigma norm and B the Deligne-to-L2 metric ratio, the candidate
+composite norm (P*exp(-B))^3*S gives exactly the same defect profile. This
+checks the sign of the nonzero anomaly B; it does not identify the candidate
+scalar with the actual intrinsic norm by definition.
+
+Remaining source acceptance gates
+A: actual global proper flat stable normalization, completed chart injectivity,
+normality, generic birationality and descent, including wild-prime geometry.
+B: actual relative dualizing sheaf, Hodge/bicanonical pushforwards and bases,
+and the geometric Petri determinant with the proved local coefficient.
+D pairing: instantiate the determinant-of-cohomology Deligne equivalence on
+that model and glue the actual local cancelled Petri maps.
+Metric: actual adelic Deligne line, rational-section degree formula, compatible
+intrinsic norm and rescaled section with no extra t-dependent factor, and
+continuity/positivity on the compact smooth family.
+No arithmetic Noether/Mumford twelfth-root/special modular-form theorem is an
+input to this producer. The global direct criterion and DRR remain unproved.
+The contracted/reduced-node statement is excluded; all consumers retain thickness.
+
+Verification: scripts/check_picard_direct_deligne_section.py freezes local
+imports, source archive, configuration and compiler chain. The kernel audit
+checks every declaration originating in all five producer modules and every
+recursive axiom dependency, allowing only propext/Classical.choice/Quot.sound.
+No producer resource limit is raised. Only audit traversal is unbounded.
+See the JSON receipt and focused build log for the actual completed result.
