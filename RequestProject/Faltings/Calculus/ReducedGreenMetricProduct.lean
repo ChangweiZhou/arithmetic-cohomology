@@ -129,9 +129,13 @@ theorem reducedGreenProductScale_pair
     (p q : P) (hpq : p ≠ q) :
     reducedGreenProductScale G (insert p {q}) = G p q := by
   have hp : p ∉ ({q} : Finset P) := by simp [hpq]
+  have hq0 : q ∉ (∅ : Finset P) := by simp
+  have hq : reducedGreenProductScale G ({q} : Finset P) = 1 := by
+    have hz := reducedGreenProductScale_insert G hSym hPos
+      (∅ : Finset P) q hq0
+    simpa [greenPointFibreProduct] using hz
   have hi := reducedGreenProductScale_insert G hSym hPos
     ({q} : Finset P) p hp
-  simpa [greenPointFibreProduct, reducedGreenProductScale_empty,
-    reducedGreenProductScale_insert, hp] using hi
+  simpa [greenPointFibreProduct, hq] using hi
 
 end ArithCoh.Faltings.Calculus
