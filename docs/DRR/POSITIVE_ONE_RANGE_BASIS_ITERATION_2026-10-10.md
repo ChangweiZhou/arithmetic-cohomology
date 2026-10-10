@@ -8,6 +8,16 @@ Based on: `main` at `3bb71859cf82a801c7d6595b9e25213f6393621e`
 source-level proof are not evidence of Lean kernel verification. No generated
 proof code in this iteration has a compiler or `#print axioms` receipt.
 
+> **Correction (third iteration, 2026-10-10):** This file's section C correctly
+> shows that degree-zero compact resolvent alone does not imply finite
+> harmonic H¹. However the project had *already* proved compactness of the
+> genuine adjoint graph and finite-dimensional weak H¹, with focused Lean
+> checks recorded in `docs/DRR_ACTUAL_ADJOINT_FINITE_H1_2026-10-09.md`.
+> Those endpoints were mistakenly overlooked when this note was written.
+> Do **not** treat weak harmonic finite-dimensionality as an open theorem.
+> The new remaining spectral goal is the full degree-one basis and heat
+> semigroup; see `docs/DRR/THIRD_ITERATION_FULL_DEGREE_ONE_2026-10-10.md`.
+>
 ## A. Exact new mathematical conclusion
 
 Let `T = dbar` be the closed original integrated operator
