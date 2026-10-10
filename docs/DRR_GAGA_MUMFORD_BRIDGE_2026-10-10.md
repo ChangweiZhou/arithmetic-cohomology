@@ -1,0 +1,129 @@
+# GAGA and Mumford absolute-DRR bridge — 2026-10-10
+
+**Branch:** `claude/drr-gap-attack-20261010` (do not apply directly to `main`).
+**Status:** source committed; no successful Lean build receipt at the time of this
+note. GitHub Actions run 38091864040 failed on both its initial attempt and a
+retry. The latest job reports `runner_id=0`, an empty `runner_name`,
+no job steps, and unavailable logs (`BlobNotFound`). This is a failure
+**before a usable Lean check**, not a Lean typechecking receipt.
+
+## 1. External source audit before implementation
+
+We searched published Lean/mathlib implementations of Serre GAGA,
+comparison of coherent sheaf cohomology, Knudsen–Mumford determinant
+functors, and the moduli Mumford isomorphism.
+
+* Mathlib already supplies the essential finite-dimensional upgrade:
+  `LinearEquiv.ofInjectiveOfFinrankEq` and
+  `LinearEquiv.coe_ofInjectiveOfFinrankEq`. Documentation:
+  https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FiniteDimensional/Basic.html
+* The `CBirkbeck/EGAI` project is still scaffolding, not a drop-in
+  proof of Serre GAGA:
+  https://github.com/CBirkbeck/EGAI
+* No existing, compatible complete GAGA/Mumford isomorphism
+  implementation was identified by this search. An absence of search
+  results does not prove an implementation does not exist.
+
+Prefer the repository's **actual** analytic construction rather than a
+separate model of GAGA:
+`ComplexFibreAlgebraicAnalyticCohomologyScalars` provides the complex
+linear evaluation map; `ComplexFibreAlgebraicAnalyticH0` proves
+H0 injectivity; `ComplexFibreFiniteHolomorphicH0` and
+`ComplexFibreDolbeaultFiniteH1` prove analytic finiteness.
+
+## 2. New formalized interface: the actual GAGA map
+
+File: `RequestProject/Archimedean/GagaFiniteRankBridge.lean`
+
+* `gagaH0LinearEquivOfFinrank`: given `LocallyRankOne L` and the
+  actual finite chart/metric witnesses, the pre-existing evaluation
+  map becomes a linear equivalence if the intrinsic algebraic and
+  holomorphic **H0 finranks agree**. Injectivity and target finiteness
+  are *proved inputs* in imported modules. The map is not chosen by a basis.
+* `gagaH0LinearEquivOfFinrank_apply`: equality with the original
+  `m5GagaComparisonMap`.
+* `gagaH0_surjective_of_finrank`: the same as an explicit surjectivity
+  theorem for the original map.
+* `gagaH1LinearEquivOfFinrank`: given **both** an independent H1
+  injectivity theorem and equal H1 finranks, the actual H1 map is an
+  equivalence. H1 analytic finiteness is already proved elsewhere.
+* `gagaH1LinearEquivOfFinrank_apply`: preserves the original map.
+* `gagaComparisonDataOfFinranks`: constructs the existing
+  `GagaComparisonData` from H0/H1 dimension identities and actual
+  H1 injectivity. H0 and H1 surjectivity are derived, not assumed.
+
+**Still open:** prove the H0/H1 dimension equalities for actual
+coherent sheaf cohomology from geometric Riemann–Roch/Serre duality
+without circular use of DRR; independently prove H1 injectivity.
+GAGA equivs are not available unconditionally. Nothing here asserts
+archimedean norm or determinant comparisons.
+
+## 3. New formalized interface: Mumford normalization to absolute DRR
+
+File: `RequestProject/DRR/MumfordAbsoluteBridge.lean`
+
+* `picard_normalization_of_system_triviality`: in the actual
+  `CommRing.Pic R` group, a trivial
+  `hodge^12 * deligne⁻¹ * discriminant⁻¹` system implies
+  `hodge^12 = deligne * discriminant` exactly (no rationalization).
+* `curve_normalization_of_system_triviality`: transfers this to
+  `(unitLine C).lambda C ^12 = kappa * delta`, using three
+  explicit family-to-curve **identification equations**.
+* `curve_normalization_of_global_mumford`: uses the original
+  `Moduli.MumfordGlue.global_mumford_comparison` and its actual
+  `MumfordDictionary`, `MumfordTwoPrimary` and
+  `OddMumfordDatum` premises. It no longer re-asks for the desired
+  arithmetic Picard relation.
+* `absoluteRR_up_of_global_mumford` and
+  `absoluteRR_down_of_global_mumford`: compose that relation
+  with the existing, geometrically proved horizontal-twist
+  `HorizontalIteration.absoluteRR_up_of_mumford` and
+  `absoluteRR_down_of_mumford` respectively.
+
+**Still open:** the actual geometric `MumfordDictionary` from
+Mumford moduli bundles to arithmetic curve classes, plus
+`MumfordTwoPrimary`, `OddMumfordDatum`, and a canonical
+global Mumford section. In particular, the system-level
+`Trivialization` is pointwise by definition and does not yet carry
+base-change naturality. This file does not fill that gap.
+
+No metric isometry, Quillen torsion formula, or integral
+canonical line isomorphism is derived by Picard-class algebra.
+The DRR exponent of the horizontal term is **+6**; the discriminant
+has sign **+1**.
+
+## 4. Verification and regression gates
+
+* Axiom-print module: `RequestProject/DRR/GagaMumfordBridgeAudit.lean`.
+* Workflow: `.github/workflows/drr-gaga-mumford-bridge.yml`
+  compiles that exact module via
+  `lake build --no-cache RequestProject.DRR.GagaMumfordBridgeAudit`
+  and rejects `sorry` and `admit` in the new proof files.
+* To verify in a clean local checkout on the working branch:
+  ```bash
+  lake exe cache get
+  lake build --no-cache RequestProject.DRR.GagaMumfordBridgeAudit
+  lake env lean RequestProject/DRR/GagaMumfordBridgeAudit.lean
+  ```
+* **No success has been recorded yet.** Both the initial Actions attempt and a retry failed without allocating
+  a runner (`runner_id=0`, `steps=[]`); the job log was missing
+  (`BlobNotFound`). This does not diagnose the Lean source.
+  A successful typecheck is required before any theorem is labeled
+  "machine-verified" in a final status report.
+
+## 5. Dependency-safe next obligations
+
+1. Prove actual H0 equality-of-finranks from a *noncircular* curve
+   Riemann–Roch/duality chain.
+2. Construct H1 injectivity separately, then prove its finrank equality
+   to instantiate `gagaComparisonDataOfFinranks`.
+3. For an actual stable arithmetic family, construct the three
+   moduli-to-Picard identifications and the powered Mumford data,
+   including the odd-exponent generator with integral units.
+4. Only after the canonical line identification is constructed should
+   the Quillen/Faltings metric comparison be connected to the arithmetic
+   isometry stream.
+
+**Audit principle:** no `axiom`, `sorry`, or invented basis is used
+to claim either deep theorem; any unproved condition is visible in
+a theorem parameter and remains on the dependency ledger.
