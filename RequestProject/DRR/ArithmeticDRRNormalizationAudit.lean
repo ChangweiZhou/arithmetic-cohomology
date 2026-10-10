@@ -16,6 +16,9 @@ The numerical Noether theorem still states its hypotheses.
 #check @ArithCoh.DRR.Isometry.noether_shape_of_isometry
 #check @ArithCoh.DRR.Isometry.quillen_anomaly_eq
 #check @ArithCoh.DRR.Isometry.arithmeticDRR_isometry_quillen
+#check @ArithCoh.DRR.Isometry.drrIsometryLedger_noGeometricQuillen
+#check @ArithCoh.DRR.Isometry.drrIsometryLedger_noGeometricGaga
+#check @ArithCoh.DRR.Isometry.drrIsometryLedger_noGlobalMumford
 
 #print axioms ArithCoh.DRR.Isometry.arithmeticDRR_isometry
 #print axioms ArithCoh.DRR.Isometry.deligneComparison_cocycle
@@ -25,3 +28,6 @@ The numerical Noether theorem still states its hypotheses.
 #print axioms ArithCoh.DRR.Isometry.noether_shape_of_isometry
 #print axioms ArithCoh.DRR.Isometry.quillen_anomaly_eq
 #print axioms ArithCoh.DRR.Isometry.arithmeticDRR_isometry_quillen
+#print axioms ArithCoh.DRR.Isometry.drrIsometryLedger_noGeometricQuillen
+#print axioms ArithCoh.DRR.Isometry.drrIsometryLedger_noGeometricGaga
+#print axioms ArithCoh.DRR.Isometry.drrIsometryLedger_noGlobalMumford
