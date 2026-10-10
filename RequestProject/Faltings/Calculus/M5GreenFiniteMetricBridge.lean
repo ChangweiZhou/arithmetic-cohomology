@@ -14,9 +14,14 @@ Archimedean/M5GreenConstruction.lean constructs that data
 from a specified spectral system; **existence of that spectral
 system remains a named analytic hypothesis**.
 
-Faltings (1984), printed pp.393–396, has
-    g(P,Q) = -log G(P,Q)     (P≠Q),
-so G(P,Q) = exp(-g(P,Q)) > 0 off the diagonal.
+SIGN / SOURCE CROSSWALK (printed p. 393):
+Faltings writes g_F(P,Q) = log G_F(P,Q) off the diagonal, and
+states that -g_F is the inverse of the positive elliptic Laplacian.
+The field `G.green` in the existing M5 spectral construction denotes
+the *positive inverse* kernel, i.e. the sign corresponding to -g_F.
+Thus exp(-G.green) is the correct multiplicative Green factor.
+This does NOT prove the analytic identification of the spectral M5
+kernel with the normalized geometric Green kernel.
 
 Here we instantiate the previously PROVED finite reduced-divisor
 Green product metric with this existing source. Symmetry,
