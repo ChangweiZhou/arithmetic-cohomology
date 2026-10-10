@@ -35,7 +35,11 @@ def quadraticFracRingHom (a b : A) :
   map_zero' := by
     apply QuadraticAlgebra.ext <;> simp
   map_one' := by
-    apply QuadraticAlgebra.ext <;> simp
+    apply QuadraticAlgebra.ext
+    · change algebraMap A (FractionRing A) (1:A) = 1
+      simp
+    · change algebraMap A (FractionRing A) (0:A) = 0
+      simp
   map_add' x y := by
     apply QuadraticAlgebra.ext <;> simp
   map_mul' x y := by
