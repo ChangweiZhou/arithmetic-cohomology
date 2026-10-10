@@ -1,5 +1,7 @@
 # Scan summary, 2026-10-10 (third pass): results
 
+> **Target correction (see `DISCUSSION_RECORD_2026-10-10_FOURTH_SCAN.md`, §2.1).** Where this file says "BMY(3)", it means target (B): W ≤ 3Δ + C, equivalently H ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + C. The repo's Picard theorem, `PicardGeneralMechanism.signed_defect` and `DoubleConicCompensation.target_iff` use target (T): W ≤ 3(Δ + δ_F) + C, equivalently H ≤ 2Δ₀ + 2δ_F + log‖j_ν‖ + C. (B) implies (T) when δ_F is bounded below.
+
 This is the short summary of `DISCUSSION_RECORD_2026-10-10_THIRD_SCAN.md` (commit `9be989f`). That record has the derivations, status tags, items to verify and next steps.
 
 **Corrected after review** (see §6): the Picard route has four closure gates, A, B, D and Metric; this summary first omitted gate D.

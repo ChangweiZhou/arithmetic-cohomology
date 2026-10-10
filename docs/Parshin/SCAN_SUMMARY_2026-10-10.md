@@ -1,5 +1,7 @@
 # Scan summary, 2026-10-10 (second pass)
 
+> **Target correction (see `DISCUSSION_RECORD_2026-10-10_FOURTH_SCAN.md`, §2.1).** Where this file says "BMY(3)", it means target (B): W ≤ 3Δ + C, equivalently H ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + C. The repo's Picard theorem, `PicardGeneralMechanism.signed_defect` and `DoubleConicCompensation.target_iff` use target (T): W ≤ 3(Δ + δ_F) + C, equivalently H ≤ 2Δ₀ + 2δ_F + log‖j_ν‖ + C. (B) implies (T) when δ_F is bounded below.
+
 This is the short summary of `DISCUSSION_RECORD_2026-10-10_NEW_COMMITS.md` (commit `bbc2402`). That record has the full tables, derivations and status tags. Section 5 below lists what changed on this branch after `bbc2402`.
 
 **Status tags:**

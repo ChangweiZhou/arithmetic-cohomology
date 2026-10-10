@@ -1,5 +1,7 @@
 # Scan record, 2026-10-10 (third pass): new commits, three-step exercise
 
+> **Target correction (see `DISCUSSION_RECORD_2026-10-10_FOURTH_SCAN.md`, §2.1).** Where this file says "BMY(3)", it means target (B): W ≤ 3Δ + C, equivalently H ≤ 2Δ₀ + log‖j_ν‖ − ¼δ_F + C. The repo's Picard theorem, `PicardGeneralMechanism.signed_defect` and `DoubleConicCompensation.target_iff` use target (T): W ≤ 3(Δ + δ_F) + C, equivalently H ≤ 2Δ₀ + 2δ_F + log‖j_ν‖ + C. (B) implies (T) when δ_F is bounded below.
+
 This record follows `DISCUSSION_RECORD_2026-10-10_NEW_COMMITS.md` (`bbc2402`) and `SCAN_SUMMARY_2026-10-10.md` (`8f7dde2`). It covers the commits after those, in three steps:
 
 1. mechanisms;
