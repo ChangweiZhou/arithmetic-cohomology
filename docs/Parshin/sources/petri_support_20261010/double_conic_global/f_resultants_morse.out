@@ -1,0 +1,20 @@
+4a^3*a - (4a^4-1) = 1
+Res_a(a, 4a^4-1) = -1
+Res(u, 4u^4 - v^4) [binary forms] = -1
+Res(v, 4u^4 - v^4) [binary forms] = 4
+Res(u, v) = 1
+disc(4a^4 - 1) = -16384 = {2: 14}
+Res(2a^2-1, 2a^2+1) = 16
+homogeneous Bezout: v^4 = 4u^3*u - (4u^4 - v^4): True
+
+Morse identity f(1,y,z0+v) - f(1,0,z0) == -2v^2(1+2a^2 z0 v + a^2 v^2/2) - 2y^2(z0 + v - y^2/2) mod (2a^2z0^2-1): True
+critical value c0 = f(1,0,z0) mod (2a^2 z0^2 - 1): (z0**4 - 1)/(2*z0**2) ; times 4a^2: -(2*a**2 - 1)*(2*a**2 + 1)
+=> local ring W[[s,t]]/(st - c0/2), c0/2 = (1-4a^4)/(8a^2); thickness k = v_p(4a^4-1) for p odd, p not| a
+
+char 2: F - (XZ + Y^2 + aX^2 + aZ^2)^2 has all coefficients even: True
+char 2: U^2 - X^4 - Z^4 - (U + X^2 + Z^2)^2 coefficients even: True
+
+On B: 9 lambda.B = 9  = H.B + Delta0.B + 3 Delta1.B = 9
+H.B / (2 Delta0.B) = 1/16 ; 3 lambda.B / delta.B = 3/8
+12 lambda = kappa + delta -> kappa.B = 4
+double cover B' (a = t^2): H.B'=2 (det = a = t^2), delta.B' = 2 nodes x 8 roots of 4t^8-1 = 16, 9 lambda.B' = 18 -> lambda.B' = 2 = 2 lambda.B; disc(4t^8-1) nonzero: True
