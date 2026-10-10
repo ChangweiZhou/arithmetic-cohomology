@@ -1,4 +1,4 @@
-name: DRR M2 checked genuine two-way eigenspace equivalence
+name: DRR M2 original Laplacian and resolvent multiplicities
 on:
   push:
     branches:
@@ -8,6 +8,8 @@ on:
       - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenReverseAudit.lean'
       - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenEquiv.lean'
       - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenEquivAudit.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingResolventMultiplicities.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingResolventMultiplicitiesAudit.lean'
       - '.github/workflows/drr-m2-accepted-two-way.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -21,12 +23,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Compile true reverse operator transport and isometric eigenspace equivalence
+      - name: Check genuine unbounded two-way spectral transport and true resolvent multiplicities
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: true
-          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenReverseAudit RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenEquivAudit'
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingResolventMultiplicitiesAudit'
           use-mathlib-cache: true
           test: false
           lint: false
