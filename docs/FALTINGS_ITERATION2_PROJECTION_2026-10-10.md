@@ -68,6 +68,24 @@ edge lengths:
 5. Its ordinary coordinate bound `|P_s(delta_e)_a|<=2` holds uniformly
    in the positive edge lengths for **every** finite oriented graph.
 
+### Finite weighted projection operator (further iteration)
+
+`RequestProject/Faltings/WeightedProjectionOperator.lean` assembles the
+basis cycles into a single finite linear operator
+`P_s(x)=sum_e x_e (delta_e-current_e)`. The source attempts to prove
+from the existing divergence and weighted-pairing identities that:
+
+1. `div(P_s x)=0` for every input edge vector;
+2. `<x-P_s x,z>_s=0` for every divergence-zero cycle `z`;
+3. `P_s x=x` for a cycle `x`, hence `P_s^2=P_s`;
+4. `|P_s(x)_a| <= 2 sum_e |x_e|` for every edge coordinate and all
+   strictly positive edge lengths, without a bounded-ratio hypothesis.
+
+These declarations are **pending fresh Lean compilation and axiom audit**.
+They depend on an existing solved Poisson system but do not take any
+projection property as an assumption. Full graph-connectedness-to-Poisson
+existence and analytic Jacobian realization remain explicit obligations.
+
 **Logical boundary:** `UnitPoissonSystem` is an existing explicit
 structure with solved Poisson equations, not a theorem constructing a
 solution for an arbitrary connected graph. This iteration does not
@@ -93,4 +111,4 @@ The required acceptance gates are:
 `lake build RequestProject.Faltings`,
 `lake env lean RequestProject/Faltings/Audit.lean`, and
 `python3 scripts/check_source.py`.
-**Pending a successful workflow run for this branch.**
+**First verification passed:** [Actions run 38073619307](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38073619307) built the connected matrix radical and basis-flow bound, printed their standard-only axiom receipts, and passed the project source scan. A subsequent operator-assembly verification run is pending.
