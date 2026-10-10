@@ -74,11 +74,11 @@ Focused checks to run on pinned Lean 4.28.0 / Mathlib
 `8f9d9cff6bd728b17a24e163c9402775d9e6a365`:
 
 ```sh
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneSpan.lean
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneGram.lean
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneOrthonormal.lean
-lake env lean RequestProject/Archimedean/ComplexFibreIntegratedPositiveOneRangeBasis.lean
-lake env lean RequestProject/Archimedean/ConstructedSpectralMetricCandidate.lean
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpan
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneGram
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneOrthonormal
+lake build RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneRangeBasis
+lake build RequestProject.Archimedean.ConstructedSpectralMetricCandidate
 ```
 
 Possible elaboration-level fixes: `Subtype.ext` for different proofs of
