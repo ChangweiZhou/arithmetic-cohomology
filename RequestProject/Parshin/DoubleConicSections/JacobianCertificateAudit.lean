@@ -1,4 +1,5 @@
 import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
+import RequestProject.Parshin.DoubleConicSections.KaehlerTangentRoots
 import RequestProject.Parshin.DoubleConicSections.OverlapRelations
 import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 
@@ -22,3 +23,6 @@ import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
 #print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_frame_unique_of_scalar_inverses
 #print axioms ArithCoh.Parshin.DoubleConicSections.z5_kaehler_frame_unique
 #print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_candidate_satisfies
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_u_relation
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_y_relation
