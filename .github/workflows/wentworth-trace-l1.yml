@@ -1,0 +1,33 @@
+name: Wentworth annulus Fourier trace bound (focused)
+on:
+  push:
+    branches:
+      - codex/wentworth-trace-l1-20261010
+    paths:
+      - 'RequestProject/Archimedean/WentworthFourierTraceBound.lean'
+      - 'RequestProject/Archimedean/WentworthFourierTraceBoundAudit.lean'
+      - '.github/workflows/wentworth-trace-l1.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and kernel-audit two-sided Fourier trace bound
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthFourierTraceBoundAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
