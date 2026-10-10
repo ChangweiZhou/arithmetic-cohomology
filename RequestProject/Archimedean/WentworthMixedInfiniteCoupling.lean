@@ -45,7 +45,7 @@ theorem mixedForward_pureModeOne_two (t : ℝ) :
         (((coupledP (blockOf (singleMode 1))) 1) / 2) =
     Real.sinh (2 * t) / 2
   rw [hP]
-  simp [singleMode]
+  simp [singleMode, div_eq_mul_inv]
 
 theorem mixedForward_pureModeOne_two_pos (t : ℝ) (ht : 0 < t) :
     0 < mixedForward t (singleMode 1) 2 := by
