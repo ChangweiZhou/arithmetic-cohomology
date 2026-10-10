@@ -33,6 +33,13 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_add
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_smul
 #print axioms ArithCoh.Faltings.Degeneration.weightedCycleOperator_range_iff_cycle
+#print axioms ArithCoh.Faltings.Degeneration.finiteLaplacian_total_zero
+#print axioms ArithCoh.Faltings.Degeneration.pinnedLaplacianLinear_injective
+#print axioms ArithCoh.Faltings.Degeneration.finiteUnitPoissonPotential_poisson
+#print axioms ArithCoh.Faltings.Degeneration.connectedWeightedCycleLinear_range_iff
+#print axioms ArithCoh.Faltings.Degeneration.connectedWeightedCycleLinear_idempotent
+#print axioms ArithCoh.Faltings.Degeneration.connectedWeightedCycleLinear_abs_le
+#print axioms ArithCoh.Faltings.Degenerating.Bridge.loopNodePrincipal_agrees_oneLoopDeltaModel
 #print axioms ArithCoh.Faltings.rrQuadratic_add
 #print axioms ArithCoh.Faltings.rrQuadratic_vertical_step
 #print axioms ArithCoh.Faltings.rrQuadratic_serre_symmetry
