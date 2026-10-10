@@ -52,6 +52,23 @@ This is a bridge to accepted finite operator definitions, not a separate artific
 
 On a unit single-mode vector \(e_k\), \(\|e_k\|_{\ell^2}^2=1\), whereas \(\|E_te_k\|_{\ell^2}^2=e^{2kt}\). For **every fixed \(t>0\)** these ratios are unbounded with \(k\). Prove the formal negation of a global squared-energy bound even on the finitely supported core, notwithstanding the bounded total inverse. The zero mode remains included in the model.
 
+### `WentworthInfiniteFourierProperDomain.lean`
+
+Strengthen the unboundedness diagnosis to a **literal strict-domain example**.
+For (t>0), choose the input (f_n=e^{-nt}). Its squared coefficients form
+the convergent geometric series with ratio (e^{-2t}<1), so (finell^2).
+Nevertheless, the inward continuation is (E_tfequiv 1), which is not
+square-summable. The new `inward_domain_proper` theorem exhibits
+[
+  exists finell^2_{mathrm{Fourier}}quad f
+otin D(E_t).
+]
+This removes the ambiguity inherent in the source's phrase “unbounded operator
+(L^2	o L^2)”: our model explicitly proves that the natural domain is a
+proper subset of the input coefficient space. It does **not** assert that this
+specific (f) is a boundary trace of a globally smooth function on an
+arbitrary compact surface.
+
 ## Verification
 
 The branch-scoped focused Lean 4.28.0 workflow builds the audit module and prints recursive axioms of all new endpoints. Until the run passes, the proof targets here are **source candidates**, not accepted theorems. After a successful build, record the exact Actions run, proof-source SHA, standard-only axiom set, and integrate atop a refreshed `main`.
