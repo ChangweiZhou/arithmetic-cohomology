@@ -43,7 +43,6 @@ theorem transfer_elimination
     calc
       um * outerNeumann = mode * ((um / mode) * outerNeumann) := by
         field_simp [hmode]
-        <;> ring
       _ = mode * (up - transfer) := by rw [hh]
   have hmult :
       eps * innerNeumann * um * transfer = -mode * up * transfer + mode := by
@@ -64,7 +63,6 @@ theorem transfer_elimination
         _ = -mode * up * transfer + mode := hmult
     _ = -(mode * up / um) + mode / (um * transfer) := by
       field_simp [hum, htransfer]
-      <;> ring
 
 /-- Substitute the reciprocal radial powers in the preceding calculation. -/
 theorem fourier_transfer_elimination
@@ -91,8 +89,7 @@ theorem annulusUniversalMultiplier_error (mode q : ℝ) (hq : q < 1) :
     annulusUniversalMultiplier mode q - mode = 2 * mode * q / (1 - q) := by
   have hden : 1 - q ≠ 0 := ne_of_gt (sub_pos.mpr hq)
   unfold annulusUniversalMultiplier
-  field_simp [hden]
-  <;> ring
+  field_simp [hden]; ring
 
 theorem annulusUniversalMultiplier_ge (mode q : ℝ)
     (hmode : 0 ≤ mode) (hq0 : 0 ≤ q) (hq1 : q < 1) :
@@ -158,7 +155,6 @@ theorem universalCircleDeterminant_ratio_half (zetaZero zetaDerivZero : ℝ)
     ring
   rw [hexponent, Real.exp_log Real.pi_pos]
   field_simp [ne_of_gt Real.pi_pos]
-  <;> ring
 
 end ArithCoh.Archimedean.WentworthFourier
 
