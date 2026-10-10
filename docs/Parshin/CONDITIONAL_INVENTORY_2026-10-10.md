@@ -1,98 +1,82 @@
-# Parshin conditional-results inventory (10 October 2026)
+# Parshin conditional results: filtered inventory (10 October 2026)
 
-Scope: `RequestProject/Parshin/**` on `codex/parshin-ramification` after merging
-the Picard/Parshin memo branches and `claude/dazzling-hypatia-rr4nof`
-(LooseEnds). Scan: docstrings containing conditional-style vocabulary were
-extracted from all Parshin Lean files (625 hits on the broad vocabulary), and
-the 45 declarations that describe themselves as conditional were classified.
+Scope: `RequestProject/Parshin/**` on `codex/parshin-ramification`, after merging the
+Picard/Parshin memo branches, `claude/dazzling-hypatia-rr4nof` (LooseEnds), and
+Codex's commits through `32c3fd0`. The 45 declarations that describe themselves as
+conditional were classified; items with nothing to act on are listed under section 3
+and removed from the working set.
 
-The broad vocabulary is noisy: "hypothesis" appears in many unconditional
-proofs. The explicit-conditional list below is the reliable subset.
+## 1. Filled in (verified by `lake build`, axioms: propext, Classical.choice, Quot.sound)
 
-## 1. Fixed in this pass
+| Declaration | What was done |
+|---|---|
+| `PrymM3.packet_finrank_189` | Index cardinality discharged: `NonzeroTwoTorsion` (nonzero points of `(ℤ/2)⁶`), `card_nonzeroTwoTorsion : … = 63`, `packet_finrank_189_of_two_torsion`. Remaining input: the rank-3 Hodge blocks. |
+| `IterationFortyTwo.finite_place_saving` | Non-vacuity: `oddPlaceExample` realizes the residue data; `finite_place_saving_example`. Identification with an actual Picard family remains external. |
+| `CorrelatedWedge.ordered_constant_of_mass_conversion` | Docstring corrected: the all-function/subset conversion is proved (`LooseEnds.PluckerCounting`); only `hq` (ratio `1/1728`) remains. |
+| `Petri_branch_2`, `PetriTraceDuality` `composite_full_content` | Docstring corrected: the only hypothesis is `IsUnit (12 : R)`. |
+| `PicardInvariantNormalization.completedCoverMap_injective` | Docstring points to Codex's source-unit theorem `PicardCompletedCharacters.completed_cover_injective` (assumes only `s` left-regular). |
+| `IterationTwentyEight.petri_power_length`, `PicardCanonicalPetri.petriLine_length`, `PicardXLH` length | DVR identification now proved (`LooseEnds.weighted_petri_uniformizer_pow`, `LooseEnds.ord_eq_addVal`); docstrings updated. |
+| Theorem B Petri cokernel length | `LooseEnds.actual_petri_cokernel_addVal`: length `2 · v(s)`. |
+| Ramification complement | Exact identities: `LooseEnds.ConductorComplement`. |
 
-| Declaration | Before | After |
-|---|---|---|
-| `PicardInvariantNormalization.completedCoverMap_injective` | unchanged: needs `IsDomain (SeriesNode s)`, a graded target, injective base map, homogeneous unit, and a target-side unit | new source-unit theorem `LooseEnds.completedCoverMap_injective_of_nzd` (needs only `s ∈ nonZeroDivisors R`, unit from the source `B₀`); the Theorem-A cube root is a source unit, so this is the case that matters |
-| `LooseEnds.completedBaseMap_injective` | (new) | unconditional for every commutative ring |
-| `PicardCompletedIntegralClosure.completed_cover_conductor` (Codex, `a90fde7`) | new | `s⁴ · SeriesNode s` lies in the completed cover image, with no injectivity, domain, grading or normality premise (merged in the next step) |
-| `CorrelatedWedge.ordered_constant_of_mass_conversion` | docstring said conditional on the all-function/subset conversion | conversion proved (`LooseEnds.fullMinorMass_eq_factorial_mul_packetMass`); packet-level constant `LooseEnds.ordered_constant` has no conversion premise. Remaining input: the ratio `1/1728` |
-| `IterationTwentyEight.petri_power_length` | premise `IsSimpleModule (R ⧸ (s))` | premise discharged for DVR uniformizers by `LooseEnds.weighted_petri_uniformizer_pow` |
-| `PicardCanonicalPetri.petriLine_length`, `PicardXLH` length docs | "DVR identification is a separate statement" | identification proved: `LooseEnds.ord_eq_addVal` |
-| Theorem B Petri cokernel | length stated as `2 · Ring.ord` | `LooseEnds.actual_petri_cokernel_addVal`: length `2 · v(s)` |
-| ramification complement (§§3–4 of the Parshin memo) | memo only | exact identities in `LooseEnds.ConductorComplement` |
+Codex's own fill-ins in the same period (not ours): `PicardCompletedIntegralClosure.completed_cover_conductor`
+(`s⁴ · SeriesNode s` lies in the cover image, no injectivity/domain/grading/normality
+premise); `PicardInvariantNormalization2.completedBaseMap_injective`; `PicardCompletedCharacters.completed_cover_injective`.
 
-Stale labels, now corrected or documented as unconditional:
-`composite_full_content` (Petri_branch_2 and PetriTraceDuality) is unconditional
-given `IsUnit (12 : R)`, which is a genuine characteristic hypothesis.
-`explicit_radical_bound`, `arbitrarily_deep_contact`, `AffineFermat` say
-"unconditional" and are unconditional.
+Duplicates: `LooseEnds.completedBaseMap_injective` and `LooseEnds.completedCoverMap_injective_of_nzd`
+independently prove the same statements as Codex's two theorems above. Both are kept as cross-checks;
+the Codex versions are canonical.
 
-## 2. Explicitly conditional declarations: classification
+## 2. Not yet closed inside the Lean development
 
-Classes:
-- **E** external theorem or conjecture not in Mathlib;
-- **N** Noether / height / Hodge comparison (arithmetic BMY gate);
-- **G** geometric producer (stable model, sections, metrics, analytic limits);
-- **L** stale label or unconditional, see section 1.
+- **`IsDomain (SeriesNode s)`** is still a premise of `completedCover_domain` and
+  `completedFractionMap_surjective`. No module proves it. True for `s = ε π^n`,
+  but the proof needs a UFD/irreducibility argument not yet in Lean.
+- **Hensel cube root** `γ ∈ B₀ˣ`, `γ³ = (1 − q²)H(z)`: needed for Theorem A's cube unit; not constructed.
+- **Stable model, relative dualizing sheaf, global codimension-one extension** (Theorems A/B
+  global geometry): local algebra is in Lean; the global Scheme is not.
+- **Normality of `SeriesNode s`** (for the DVR node): not proved.
 
-| Declaration | File | Class | Remaining input |
-|---|---|---|---|
-| `fixed_exceptional_bound` | FixedSExcess/Reduction | E | Yu, p-adic logarithmic forms |
-| `actual_boundary_roth_proximity`, `actual_sharp_endpoints_from_roth`, `pencil_defect_upper`, `ratio_liminf_limsup` | PrymRothSlope | E | Roth's theorem |
-| `standard_contact_field_vojta_descent` | FermatVojta/Results | E | field Vojta conjecture |
-| `scalar_mean` | IterationTwenty/EnergySlack | E | Gauss–Bonnet for the Arakelov metric |
-| `genus_three_class_ledger` | PrymKernelComparison/Ledger | E | GRR (not proved) |
-| `genus_two_seven_fifths` | LooseEnds/LedgerRelations | E+N | Bost-type δ formula; norm bounds |
-| `saving_to_radical` | OrderStrataWieferich/Ledger | E | independent Wieferich saving |
-| `picard_defect_bound` | IterationForty/DefectBudget | N | same-model height, boundary, δ, Noether |
-| `exact_defect_budget` | PicardXLH/Budget | N | Hodge-degree and Noether identities |
-| `complementary_measure_delta_gate`, `delta_only_bound` | IterationNineteen | N | Noether; stable boundary |
-| `noether_defect_identity` | PicardXLF/Defect | N | height, boundary, Noether identifications |
-| `picard_canonical_bound` | short_cut_round/Growth | N | Noether (`hNoether`) and height (`hS`) identities |
-| `conditional_pell_ratio_limit` | PrymDoubleConicPell/Noether | N | finite, Hodge, δ inputs |
-| `c3_bmy_of_single_patch`, `strict_bmy_above_height` | HodgePatch, HodgeUniform | N | arithmetic and metric identifications; Gram bound |
-| `fixed_conditional_margin`, `pencil_conditional_gap` | IterationSixteen, IterationFifteen | N | named arithmetic/analytic identities |
-| `four_packet_boundary_class_one_node`, `degree_upper_from_common_section` | PrymAdelicPacket | G | boundary class; section gluing |
-| `zero_mode_insertion_limit` | PrymOneNodeBosonization | G | simultaneous quadratic limits |
-| `packet_finrank_189` | PrymM3/PacketImage | G | 63-element index set, 3-dimensional blocks |
-| `finite_place_saving` | IterationFortyTwo | G | geometric transfer |
-| `separating_rr_pipeline` | PrymSeparatingRR | G | trace and extending RR comparisons |
-| `metric_profile` | PrymOneNodeRealization/MetricProducer | G | `OneNodePlumbingData` structure (label stale, see text) |
-| `mixed_order_budget` | IterationThirtyOne | G | graph λ formula; primitive-section order |
-| `divisor_sensitive_bound` | OrderStrataWieferich/Primitive | G | prescribed-order producer |
-| `rank_normalized_mixed_metric_correction` | PrymCorrelatedPacket | G | geometric metric comparison |
-| `full_delta0_metric_asymptotics`, `ordinary_delta0_metric_asymptotics`, `delta1_metric_asymptotics` | PrymBoundaryAnalytic/WeightedProfiles | G | explicit matrix limits |
-| `primitive_discriminant_of_ciani` | IterationTwentyOne/CianiAlgebra | G | Ciani discriminant / GL3 comparison |
-| `normalized_degree64_product` | PrymCommonCover/Characters | G | standard pullback multiplication comparison |
-| `ordered_constant_of_mass_conversion` | CorrelatedWedge/Normalization | L (fixed) | only `1/1728` |
-| `composite_full_content` | Petri_branch_2, PetriTraceDuality | L | `IsUnit 12` |
-| `uniform_upper_bound_iff` | SzpiroShadow/Defect | genuine equivalence | bounded-error input |
-| `diagnostic_unbounded` | PicardReducedBoundary/Growth | keeps comparison separate | none for the stated claim |
-| `explicit_radical_bound`, `arbitrarily_deep_contact`, `AffineFermat` | OrderStrataWieferich, PicardReducedBoundary, FermatVojta | L | unconditional (label stale) |
-| `ordered_constant` | LooseEnds/PluckerCounting | L | unconditional |
+## 3. Filtered out: nothing I can do in this repository
 
-## 3. Blockers that remain open (no fix in this pass)
+Each entry is a conditional consumer whose missing input is external or geometric.
 
-1. **Arithmetic Noether / BMY gate (class N).** The Noether identity, stable height
-   comparison and δ comparison are inputs everywhere they appear. A
-   geometric construction of the stable model with its metrics is needed to
-   discharge them.
-2. **Theorem A / B global geometry (class G).** Stable model over the DVR,
-   relative dualizing sheaf and codimension-one extension. Lean has the local
-   algebra; the global Scheme is not constructed.
-3. **Node-ring domain and normality.** `IsDomain (SeriesNode s)` is used by
-   `completedCover_domain` and `completedFractionMap_surjective`. The
-   cover-injectivity premise is already removed (section 1). The domain
-   statement is true for `s = ε π^n` but is not yet proved in Lean.
-4. **Hensel cube-root producer.** Theorem A needs `γ ∈ B₀ˣ` with `γ³ = (1−q²)H(z)`.
-   Requires a henselian/complete-local argument on `B₀`, not yet written.
-5. **Prop. 9.6 index/contact comparison** (`ThicknessErratum.reduced_hyperelliptic_ledger`).
-   Only sketched in de Jong's paper; kept as an explicit input.
-6. **External theorems (class E).** Yu, Roth, field Vojta, Gauss–Bonnet, GRR,
-   Bost's δ formula, Wieferich saving. None is in Mathlib. They stay as named
-   inputs, not as hidden axioms.
+- **External theorems or conjectures, not in Mathlib:** Yu's p-adic logarithmic forms
+  (`FixedSExcess.fixed_exceptional_bound`); Roth's theorem (`PrymRothSlope`:
+  `actual_boundary_roth_proximity`, `actual_sharp_endpoints_from_roth`,
+  `pencil_defect_upper`, `ratio_liminf_limsup`); field Vojta
+  (`FermatVojta.standard_contact_field_vojta_descent`); Gauss–Bonnet for Arakelov metrics
+  (`IterationTwenty.scalar_mean`); GRR (`PrymKernelComparison.genus_three_class_ledger`);
+  Bost's genus-2 δ formula (`LooseEnds.genus_two_seven_fifths`); a Wieferich-type saving
+  (`OrderStrataWieferich.saving_to_radical`); Zsigmondy's theorem for base 5
+  (`OrderStrataWieferich.divisor_sensitive_bound` via `PrimitiveOrderInput`; not in the
+  pinned Mathlib, and proving it is a separate cyclotomic project).
+- **Arithmetic Noether / height / Hodge / BMY comparisons:** `IterationForty.picard_defect_bound`,
+  `PicardXLH.exact_defect_budget`, `IterationNineteen.complementary_measure_delta_gate`,
+  `IterationNineteen.delta_only_bound`, `PicardXLF.noether_defect_identity`,
+  `short_cut_round.picard_canonical_bound`, `PrymDoubleConicPell.conditional_pell_ratio_limit`,
+  `HodgePatch.c3_bmy_of_single_patch`, `HodgeUniform.strict_bmy_above_height`,
+  `IterationSixteen.fixed_conditional_margin`, `IterationFifteen.pencil_conditional_gap`.
+- **Geometric producers (sections, plumbing data, analytic limits, metric identifications):**
+  `PrymAdelicPacket.degree_upper_from_common_section`, `PrymAdelicPacket.four_packet_boundary_class_one_node`,
+  `PrymOneNodeBosonization.zero_mode_insertion_limit`, `PrymSeparatingRR.separating_rr_pipeline`,
+  `PrymOneNodeRealization.metric_profile`, `PrymBoundaryAnalytic` (three asymptotics),
+  `PrymCorrelatedPacket.rank_normalized_mixed_metric_correction`,
+  `IterationThirtyOne.mixed_order_budget` (graph λ formula and order bound are inputs),
+  `IterationFortyTwo.*` geometric transfer, `IterationTwentyOne.primitive_discriminant_of_ciani`
+  (Ciani/GL₃ comparison), `PrymCommonCover.normalized_degree64_product` (pullback comparison),
+  `OrderStrataWieferich.divisor_sensitive_bound` (see above).
+- **Inputs of the form `hq` and `hproduct`:** `CorrelatedWedge` normalization (`1/1728`, the Picard
+  normalization constant) and `PrymCommonCover` (pullback multiplication) are geometric inputs.
 
-The conditional theorems in class G and N are correct conditional consumers;
-their conclusions are valid given the named inputs. They are not "fixed" by
-this pass, and the inventory should be read that way.
+## 4. Labels checked and correct as they stand
+
+`explicit_radical_bound`, `arbitrarily_deep_contact`, `AffineFermat`, `uniform_upper_bound_iff`,
+`diagnostic_unbounded`: the claims are unconditional or are genuine equivalences/separations;
+the word "conditional" or "unconditional" in their docstrings is accurate.
+
+## 5. Process notes
+
+- Build verification of the touched modules: `lake build` of `RequestProject.Parshin` plus
+  the Codex audit modules and `LooseEnds.FillIns`, with the audits passing their kernel checks.
+- The rest of Section 3 cannot be closed without the external inputs named above.
