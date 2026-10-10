@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthHarmonicFiniteEnergy
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryFlux_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryFlux_monotone
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryEnergy_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.boundaryEnergy_ge_initial
