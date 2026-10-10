@@ -76,13 +76,24 @@ infinitely frequency-mixing operator.
 
 ## Verification acceptance
 
-All the above files are initially **unverified Lean candidates**. The
-dedicated branch CI must compile its single audit import root on pinned
-Lean 4.28 / Mathlib and report only propext, Classical.choice and Quot.sound
-across the recursive `#print axioms` endpoints. A green check on a *prior*
-source SHA does not validate later changed executable Lean sources.
-Record exact final source SHA, focused CI run, job count, audit receipt
-count and standard axiom union before marking a PR ready or merging.
+**Verified.** [Focused GitHub Actions run #38080271572](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38080271572)
+passed on the final executable proof-source checkpoint
+`d72a946e7d47a17d56eb7e4c88dd8aa29984cdec` under pinned Lean 4.28.0
+and locked Mathlib. The workflow compiled **3,119 Lake jobs** including all
+four new mathematical producer files and the dedicated audit driver.
+Exactly **27 `#print axioms` declarations** were checked. The union of
+recursive axiom dependencies is exactly `propext`, `Classical.choice`,
+and `Quot.sound`—no `sorryAx` or additional axioms.
+The final proof-source SHA was checked after repairs to the unit inverse
+coercion, lp² notation/squared-norm transport, graph denominator positivity,
+and the shift's zero-frequency square nonnegativity. There were no remaining
+compiler errors. A harmless unused simplification argument is the only
+new module warning. This is a **focused** Lean source/import-closure check,
+not a fresh full-repository build and not a geometric Wentworth theorem.
+
+Reconciliation against moving `main@e40dd3ce47be5f304d0c0cf06f3b38767dde3ad7`
+found the branch 16 commits ahead, zero behind, no overlapping file edits.
+The concurrent accepted DRR/Faltings work remains untouched.
 
 ## What this does not prove
 
