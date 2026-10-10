@@ -155,13 +155,36 @@ theorem diagonalRegularizedGreenLog_symm
     rfl
   · simp [diagonalRegularizedGreenLog, h, Ne.symm h, hSym p q]
 
-/-- Formula for an arbitrary (possibly nonreduced) finite divisor's
-logarithmic Green factor. The represented coefficients may be integers
-or naturals; the real coefficients make the quadratic calculation
-independent of casting. -/
+/-- This linear term is independent of the pair energy. It is the
+basic tangent/residue contribution already present in the fibre
+O(p)[p] for the FIRST insertion. -/
+def tangentFibreLogContribution (rho : P → ℝ) (D : P → ℝ) : ℝ :=
+  ∑ p : P, D p * rho p
+
+theorem tangentFibreLogContribution_insert
+    (rho : P → ℝ) (D : P → ℝ) (p : P) :
+    tangentFibreLogContribution rho (insertPointWeight D p) =
+      tangentFibreLogContribution rho D + rho p := by
+  simp only [tangentFibreLogContribution, insertPointWeight,
+    Pi.add_apply, add_mul, Finset.sum_add_distrib]
+  simp [pointMass, Finset.sum_ite_eq', Finset.mem_univ]
+
+/-- The full finite-support INSERTION FACTOR includes both:
+(1) the pair energy, with diagonal terms regularized by rho;
+(2) the tangent-fibre contribution for EACH occurrence.
+For n copies of p alone this is n(n+1)/2 * rho(p), since
+O(nP)|_P is the n-th power of the tangent line at P. -/
 def repeatedPointGreenLogMetric
     (G : P → P → ℝ) (rho : P → ℝ) (D : P → ℝ) : ℝ :=
-  pairOccurrencePotential (diagonalRegularizedGreenLog G rho) D
+  pairOccurrencePotential (diagonalRegularizedGreenLog G rho) D +
+    tangentFibreLogContribution rho D
+
+/-- The resulting logarithmic norm on O(D+P)|_P:
+(n_p+1)*rho(p) plus sum over distinct q of n_q*log G(p,q).
+The self-pair term from the previous n_p occurrences is finite. -/
+def greenInsertionFibreLog
+    (G : P → P → ℝ) (rho : P → ℝ) (D : P → ℝ) (p : P) : ℝ :=
+  rho p + ∑ q : P, D q * diagonalRegularizedGreenLog G rho p q
 
 theorem repeatedPointGreenLogMetric_insert
     (G : P → P → ℝ) (rho : P → ℝ)
@@ -169,24 +192,42 @@ theorem repeatedPointGreenLogMetric_insert
     (D : P → ℝ) (p : P) :
     repeatedPointGreenLogMetric G rho (insertPointWeight D p) =
       repeatedPointGreenLogMetric G rho D +
-        ∑ q : P, D q * diagonalRegularizedGreenLog G rho p q := by
-  exact pairOccurrencePotential_insert
-    (diagonalRegularizedGreenLog G rho)
-    (diagonalRegularizedGreenLog_symm G rho hSym) D p
+        greenInsertionFibreLog G rho D p := by
+  unfold repeatedPointGreenLogMetric greenInsertionFibreLog
+  rw [pairOccurrencePotential_insert
+        (diagonalRegularizedGreenLog G rho)
+        (diagonalRegularizedGreenLog_symm G rho hSym) D p,
+      tangentFibreLogContribution_insert]
+  ring
 
+/-- Insertion of a FIRST copy of p already carries the canonical
+tangent/residue norm. It cannot be omitted when claiming a fibre metric. -/
+theorem repeatedPointGreenLogMetric_single
+    (G : P → P → ℝ) (rho : P → ℝ) (p : P) :
+    repeatedPointGreenLogMetric G rho (pointMass p) = rho p := by
+  have hLin :
+      tangentFibreLogContribution rho (pointMass p) = rho p := by
+    simp [tangentFibreLogContribution, pointMass, Finset.sum_ite_eq', Finset.mem_univ]
+  simp [repeatedPointGreenLogMetric, pairOccurrencePotential_single, hLin]
+
+/-- Two successive insertions of the SAME point use one first-copy
+tangent factor and two second-copy tangent factors. The result is
+three copies of rho(p), never log G(p,p). -/
 theorem repeatedPointGreenLogMetric_double
     (G : P → P → ℝ) (rho : P → ℝ)
     (hSym : ∀ p q, G p q = G q p) (p : P) :
     repeatedPointGreenLogMetric G rho
-      (insertPointWeight (pointMass p) p) = rho p := by
-  exact (pairOccurrencePotential_double
-    (diagonalRegularizedGreenLog G rho)
-    (diagonalRegularizedGreenLog_symm G rho hSym) p).trans
-    (by simp [diagonalRegularizedGreenLog])
+      (insertPointWeight (pointMass p) p) = 3 * rho p := by
+  rw [repeatedPointGreenLogMetric_insert G rho hSym (pointMass p) p,
+    repeatedPointGreenLogMetric_single]
+  simp [greenInsertionFibreLog, pointMass, diagonalRegularizedGreenLog,
+    Finset.sum_ite_eq', Finset.mem_univ]
+  ring
 
-/-- Positive exponential of the explicit pair-occurrence potential.
-This is a numerical factor, not a constructed metric on the geometric
-determinant-of-cohomology line. -/
+/-- Positive exponential of the EXPLICIT fibre/pair potential.
+A genuine norm on geometric determinant cohomology is NOT constructed:
+the residue metric input rho and the actual theta/Jacobian comparison
+have separate analytic obligations. -/
 def repeatedPointGreenNormScale
     (G : P → P → ℝ) (rho : P → ℝ) (D : P → ℝ) : ℝ :=
   Real.exp (repeatedPointGreenLogMetric G rho D)
@@ -202,8 +243,7 @@ theorem repeatedPointGreenNormScale_insert
     (D : P → ℝ) (p : P) :
     repeatedPointGreenNormScale G rho (insertPointWeight D p) =
       repeatedPointGreenNormScale G rho D *
-        Real.exp (∑ q : P, D q *
-          diagonalRegularizedGreenLog G rho p q) := by
+        Real.exp (greenInsertionFibreLog G rho D p) := by
   unfold repeatedPointGreenNormScale
   rw [repeatedPointGreenLogMetric_insert G rho hSym, Real.exp_add]
 
