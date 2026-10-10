@@ -19,9 +19,18 @@ TWO-SIDED absolute mass is
     m_two(ε,n) = 4(n+1)ε^(n+1)/(1-ε^(2n+2))
 
 and satisfies `Σ_n m_two(ε,n) ≤ 4ε/(1-ε)^3`.
-For ONE real positive Fourier orientation, the multiplier's
-singular value is `w(ε,n)=m_two(ε,n)/2`; this is exactly
-`|(n+1)/uMinus(ε^(n+1),ε^-(n+1))|` for 0<ε<1.
+On the existing scalar summation index k (physical frequency k+1),
+the one-orientation singular value is `m_two(ε,k)/2` and equals
+`|(k+1)/uMinus(ε^(k+1),ε^-(k+1))|` for 0<ε<1.
+
+**Constant-mode alignment:** The harmonic Hilbert space is indexed by
+n=0 for the constant Fourier coefficient and n≥1 for the physical
+frequency n. The ACTUAL CLM is therefore defined by
+`(D_ε f)_0=0` and `(D_ε f)_n=w(ε,n) f_n` for n≥1, where
+`w(ε,n)=2n ε^n/(1-ε^(2n))`. This zero-mode handling is proved
+with `transferCLM_constant_zero` and the positive-mode scalar
+identity `transferWeight_eq_abs_uMinus`. No artificial frequency-one
+action on the constant coefficient is allowed.
 
 The new source is intended to construct that Fourier multiplier as
 an actual continuous linear operator on `H=lp(fun n:ℕ => ℝ) 2`,
@@ -34,7 +43,8 @@ weights and a quantitative ℓ² squared-sum comparison.
 On 0≤ε<1:
 
     D_ε : H →L[ℝ] H,
-    (D_ε f)_n = w(ε,n) f_n,
+    (D_ε f)_0 = 0,
+    (D_ε f)_n = w(ε,n) f_n, n≥1,
     ‖D_ε‖ ≤ 2ε/(1-ε)^3.
 
 Construct the previously checked literal harmonic Green inverse as
@@ -87,6 +97,11 @@ Sources:
 `RequestProject/Archimedean/WentworthFourierTransferRemainder.lean`,
 and `RequestProject/Archimedean/WentworthFourierTransferOperatorAudit.lean`.
 
-**Proof candidate pending focused CI.** Do not call these declarations
-kernel-checked until a successful build and recursive `#print axioms`
-receipt is recorded.
+**Proof candidate, not kernel-checked.** GitHub Actions run
+[#38091588206](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38091588206)
+failed before any runner steps, and its rerun failed likewise. Several
+unrelated repository workflows concurrently showed the same no-runner
+failure. This is an infrastructure verification blocker; no Lean
+compiler diagnostic is available for the new files. Do NOT treat this
+as a kernel-check receipt or merge these modules without a successful
+focused build and recursive `#print axioms` audit.
