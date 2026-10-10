@@ -1,0 +1,31 @@
+name: Wentworth infinite Fourier graph domain
+on:
+  push:
+    branches: [codex/wentworth-infinite-fourier-domain-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthInfiniteFourier*.lean'
+      - '.github/workflows/wentworth-infinite-fourier.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check infinite weighted Fourier graph inverse
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthInfiniteFourierDomainAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
