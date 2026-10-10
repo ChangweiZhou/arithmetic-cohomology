@@ -1,0 +1,190 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreReceivedLocalDefectHeatFubini
+public import RequestProject.Archimedean.ComplexFibreReceivedLocalDefectHeatColumns
+public import RequestProject.Archimedean.ComplexFibreReceivedLocalDefectConvolutionIntegrability
+public import RequestProject.Archimedean.HeatFiniteSupportL2ColumnIntegral
+
+/-! The actual original heat integral of a received defect column has the
+literal counted time/spatial convolution as its L2 representative. Every
+scalar test-product integral follows from the constructed half-power bound
+and the actual finite counted target support. -/
+
+@[expose] public noncomputable section
+
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set MeasureTheory Filter Metric
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+open scoped ContDiff Distributions Topology
+
+namespace ArithCoh.Archimedean
+
+private theorem receivedDefect_smul_slice_measurable
+    {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℂ E₀]
+    (f : ℝ × ℂ → E₀) (hf : StronglyMeasurable f) (c : ℂ) (y : ℂ) :
+    StronglyMeasurable (fun s : ℝ => c • f (s,y)) :=
+  stronglyMeasurable_const.smul
+    (hf.comp_measurable (show Measurable (fun s : ℝ => (s,y)) from measurable_id.prodMk measurable_const))
+
+private theorem receivedDefect_map_integral_ae
+    {W Y E₀ : Type*} [MeasurableSpace W] [MeasurableSpace Y]
+    [NormedAddCommGroup E₀] [NormedSpace ℂ E₀] [CompleteSpace E₀]
+    [NormedSpace ℝ E₀] [IsScalarTower ℝ ℂ E₀]
+    (ν : Measure Y) (μ : Measure W) [SFinite ν] [SFinite μ]
+    (J₀ : E₀ →L[ℂ] Lp ℂ 2 μ) (F₀ : Y → E₀) (k₀ : Y → W → ℂ)
+    (D : Set W) (hD : MeasurableSet D) (hDfinite : μ D ≠ ⊤)
+    (hF : Integrable F₀ ν)
+    (hcol : ∀ᵐ y ∂ν, (J₀ (F₀ y) : W → ℂ) =ᵐ[μ] k₀ y)
+    (hkm : StronglyMeasurable (Function.uncurry k₀))
+    (b : Y → ℝ) (hb : Integrable b ν) (hb0 : ∀ᵐ y ∂ν, 0 ≤ b y)
+    (hkb : ∀ᵐ y ∂ν, ∀ x, ‖k₀ y x‖ ≤ b y)
+    (hkzero : ∀ᵐ y ∂ν, ∀ x, x ∉ D → k₀ y x = 0) :
+    (fun x : W => (J₀ (∫ y, F₀ y ∂ν)) x) =ᵐ[μ] fun x => ∫ y, k₀ y x ∂ν := by
+  have he := finiteSupportL2_integral_columns_ae ν μ (fun y => J₀ (F₀ y)) k₀ D hD hDfinite
+    (J₀.integrable_comp hF) hcol hkm b hb hb0 hkb hkzero
+  rw [J₀.integral_comp_comm hF] at he
+  exact he
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+
+local instance receivedLocalDefectHeatIntegralPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (j : P.frames)
+  (ψ : 𝓓(complexFibreLineFrameTarget C σ hSmooth L j.val, ℝ))
+  (hψ : ∀ z, ‖ψ z‖ ≤ 1)
+  (β : 𝓓(complexFibreLineFrameTarget C σ hSmooth L j.val, ℝ))
+
+local instance receivedLocalDefectHeatIntegralIndexMeasurable : MeasurableSpace P.frames := ⊤
+local notation "X" => ComplexFibreLineL2 C σ hSmooth L P A H
+local notation "Z" => P.frames × ℂ
+local notation "μ₀" => finiteChartPlaneMeasure P.frames
+local notation "UC" => (ContinuousLinearMap.comp (finiteChartPlaneL2FromArray P.frames)
+  (complexFibreLineL2FiniteCoordinates C σ hSmooth L P A H) : X →L[ℂ] Lp ℂ 2 μ₀)
+local notation "R" => complexFibreFrozenResidualReceivingMap C σ hSmooth L P A H j
+local notation "Heat" => complexFibreIntegratedHeatReal C σ hSmooth L P A H
+local notation "Hk" => complexFibreFrozenCorrectedCountedKernel C σ hSmooth L P A H
+local notation "τg" => complexFibreFrozenResidualResolventTime C σ hSmooth L P A H
+local notation "τl" => chartHeatLocalResidualResolventTime (A.weight j.val) (H.weight j.val)
+  (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ
+local notation "Fcol" => chartHeatLocalDefectColumnTotal (A.weight j.val) (H.weight j.val)
+  (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ
+local notation "Fk" => complexFibreReceivedLocalDefectKernel C σ hSmooth L P A H j ψ
+local notation "Fc" => complexFibreReceivedLocalDefectClippedKernel C σ hSmooth L P A H j ψ hψ β
+local notation "Mass" => complexFibreFrozenCorrectedKernelMassConstant C σ hSmooth L P A H
+local notation "D₀" => complexFibreFrozenCountedTargetSupport C σ hSmooth L P
+
+local instance receivedLocalDefectHeatIntegralReal : NormedSpace ℝ X := NormedSpace.restrictScalars ℝ ℂ X
+
+theorem exists_complexFibreReceivedLocalDefectHeatIntegral_ae
+    (hβ : ∀ y, ‖β y‖ ≤ 1) {d : ℝ} (hd : 0 < d)
+    (hflat : ∀ y ∈ tsupport β, ∀ z ∈ ball y d, ψ z = 1) :
+    ∃ T > 0, T ≤ τl ∧ ∀ t > 0, t ≤ T → t ≤ τg → ∀ y : ℂ,
+      ((UC (∫ s in Ioo 0 t, (β y : ℂ) • Heat (t-s) (R (Fcol s y)))) : Z → ℂ) =ᵐ[μ₀]
+        fun x => ∫ s in Ioo 0 t, ∫ z, Hk (t-s) x z * (Fk s z y * (β y : ℂ)) ∂μ₀ := by
+  classical
+  obtain ⟨Tc,hTc,hTcl,Nc,hNc,hcb⟩ :=
+    exists_chartHeatLocalDefectColumn_halfPower_bound (A.weight j.val) (H.weight j.val)
+      (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ hd
+  obtain ⟨Ts,hTs,hTs1,Ns,hNs,hsb⟩ :=
+    exists_complexFibreReceivedLocalDefect_convolution_integrable C σ hSmooth L P A H
+      j ψ hψ β hβ hd hflat
+  refine ⟨min Tc Ts,lt_min hTc hTs,(min_le_left _ _).trans hTcl,?_⟩
+  intro t ht htT htg y
+  have htl : t ≤ τl := htT.trans ((min_le_left _ _).trans hTcl)
+  have htTc : t ≤ Tc := htT.trans (min_le_left _ _)
+  have htTs : t ≤ Ts := htT.trans (min_le_right _ _)
+  let ν := (volume : Measure ℝ).restrict (Ioo 0 t)
+  let F₀ : ℝ → X := fun s => (β y : ℂ) • Heat (t-s) (R (Fcol s y))
+  have hF₀m : StronglyMeasurable F₀ :=
+    receivedDefect_smul_slice_measurable
+      (fun p : ℝ × ℂ => Heat (t-p.1) (R (Fcol p.1 p.2)))
+      (stronglyMeasurable_complexFibreReceivedLocalDefectHeatColumn C σ hSmooth L P A H j ψ hψ t)
+      (β y : ℂ) y
+  have hF₀ : Integrable F₀ ν := by
+    by_cases hy : y ∈ tsupport β
+    · apply ((integrableOn_chartHeatTime_inv_sqrt ht).const_mul (‖R‖*Nc)).mono' hF₀m.aestronglyMeasurable
+      apply ae_restrict_of_forall_mem measurableSet_Ioo
+      intro s hs
+      have hβc : ‖(β y : ℂ)‖ ≤ 1 := by simpa only [Complex.norm_real] using hβ y
+      have hb := hcb y (hflat y hy) s hs.1 (hs.2.le.trans htTc)
+      calc
+        ‖F₀ s‖ = ‖(β y : ℂ)‖ * ‖Heat (t-s) (R (Fcol s y))‖ := norm_smul _ _
+        _ ≤ ‖Heat (t-s) (R (Fcol s y))‖ := mul_le_of_le_one_left (norm_nonneg _) hβc
+        _ ≤ ‖R (Fcol s y)‖ := complexFibreIntegratedHeatReal_norm_apply_le C σ hSmooth L P A H _ _
+        _ ≤ ‖R‖ * ‖Fcol s y‖ := (R).le_opNorm _
+        _ ≤ ‖R‖ * (Nc/Real.sqrt s) := mul_le_mul_of_nonneg_left hb (R).opNorm_nonneg
+        _ = _ := by rw [div_eq_mul_inv]; ring
+    · have hz : F₀ = 0 := by
+        funext s
+        simp only [F₀,image_eq_zero_of_notMem_tsupport hy,Complex.ofReal_zero,zero_smul,Pi.zero_apply]
+      rw [hz]
+      exact integrable_zero _ _ _
+  let k : ℝ → Z → ℂ := fun s x => ∫ z,
+    (if t-s ∈ Ioc 0 τg then Hk (t-s) x z else 0) * Fc s z y ∂μ₀
+  have hkm : StronglyMeasurable (Function.uncurry k) := by
+    have hm : Measurable (fun p : (ℝ × Z) × Z =>
+        (if t-p.1.1 ∈ Ioc 0 τg then Hk (t-p.1.1) p.1.2 p.2 else 0) * Fc p.1.1 p.2 y) :=
+      ((measurable_complexFibreCorrectedCountedKernel_positiveWindow C σ hSmooth L P A H).comp
+        (show Measurable (fun p : (ℝ × Z) × Z => (t-p.1.1,p.1.2,p.2)) from by fun_prop)).mul
+      ((measurable_complexFibreReceivedLocalDefectClippedKernel C σ hSmooth L P A H j ψ hψ β).comp
+        (show Measurable (fun p : (ℝ × Z) × Z => (p.1.1,p.2,y)) from by fun_prop))
+    exact hm.stronglyMeasurable.integral_prod_right'
+  have hks (s : ℝ) (hs : s ∈ Ioo 0 t) (x : Z) :
+      k s x = ∫ z, Hk (t-s) x z * (Fk s z y * (β y : ℂ)) ∂μ₀ := by
+    have hts : t-s ∈ Ioc 0 τg := ⟨sub_pos.mpr hs.2,(sub_le_self t hs.1.le).trans htg⟩
+    apply integral_congr_ae
+    exact Eventually.of_forall fun z => by
+      simp only [if_pos hts,complexFibreReceivedLocalDefectClippedKernel_eq
+        C σ hSmooth L P A H j ψ hψ β ⟨hs.1,hs.2.le.trans htl⟩ z y]
+  have hcolumn : ∀ᵐ s ∂ν, ((UC (F₀ s)) : Z → ℂ) =ᵐ[μ₀] k s := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    have hts := sub_pos.mpr hs.2
+    have htsg := (sub_le_self t hs.1.le).trans htg
+    have hsl := hs.2.le.trans htl
+    have hc := complexFibreReceivedLocalDefectHeatColumn_ae_eq_integral C σ hSmooth L P A H j ψ hψ
+      hts htsg hs.1 hsl y
+    have hFp : UC (F₀ s) = (β y : ℂ) • UC (Heat (t-s)
+        (R (chartHeatLocalDefectColumn (A.weight j.val) (H.weight j.val)
+          (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ s hs.1 hsl y))) := by
+      dsimp only [F₀]
+      rw [map_smul,chartHeatLocalDefectColumnTotal_pos (A.weight j.val) (H.weight j.val)
+        (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ hs.1 hsl y]
+    rw [hFp]
+    filter_upwards [hc,Lp.coeFn_smul (β y : ℂ) (UC (Heat (t-s)
+      (R (chartHeatLocalDefectColumn (A.weight j.val) (H.weight j.val)
+        (A.smooth j.val) (H.smooth j.val) (A.positive j.val) (H.positive j.val) ψ hψ s hs.1 hsl y))))]
+      with x hx hsm
+    rw [hsm,Pi.smul_apply,smul_eq_mul]
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [hx,hks s hs x,← integral_const_mul]
+    apply integral_congr_ae
+    exact Eventually.of_forall fun z => by ring
+  have hb : Integrable (fun s : ℝ => Mass*Ns/Real.sqrt s) ν := by
+    simpa only [div_eq_mul_inv] using (integrableOn_chartHeatTime_inv_sqrt ht).const_mul (Mass*Ns)
+  have hb0 : ∀ᵐ s ∂ν, 0 ≤ Mass*Ns/Real.sqrt s := Eventually.of_forall fun s =>
+    div_nonneg (mul_nonneg (complexFibreFrozenCorrectedKernelMassConstant_nonneg C σ hSmooth L P A H) hNs)
+      (Real.sqrt_nonneg _)
+  have hkb : ∀ᵐ s ∂ν, ∀ x, ‖k s x‖ ≤ Mass*Ns/Real.sqrt s := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    intro x
+    rw [hks s hs x]
+    exact (hsb t ht htTs htl htg x y).2 s hs
+  have hkzero : ∀ᵐ s ∂ν, ∀ x, x ∉ D₀ → k s x = 0 := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    intro x hx
+    rw [hks s hs x]
+    simp only [complexFibreFrozenCorrectedCountedKernel_target_zero C σ hSmooth L P A H (t-s) hx,
+      zero_mul,integral_zero]
+  have he := receivedDefect_map_integral_ae ν μ₀ UC F₀ k D₀
+    (complexFibreFrozenCountedTargetSupport_measurable C σ hSmooth L P)
+    (complexFibreFrozenCountedTargetSupport_measure_ne_top C σ hSmooth L P)
+    hF₀ hcolumn hkm (fun s => Mass*Ns/Real.sqrt s) hb hb0 hkb hkzero
+  refine he.trans (Eventually.of_forall fun x => ?_)
+  exact setIntegral_congr_fun measurableSet_Ioo (fun s hs => hks s hs x)
+
+end ArithCoh.Archimedean
