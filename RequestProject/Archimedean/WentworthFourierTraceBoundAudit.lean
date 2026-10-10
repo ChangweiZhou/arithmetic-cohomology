@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.WentworthFourierTransferTraceBound
+
+/-! Focused kernel axiom audit for the two-sided Fourier annulus trace bound. -/
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.radial_pow_succ_le
+#print axioms ArithCoh.Archimedean.WentworthFourier.radial_pow_succ_lt_one
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_eq
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_summable
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_le_geometric
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_tsum_le
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedAnnulusCorrection_tsum_nonneg
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.radial_pow_succ_sq_le
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_le_correction
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_summable
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_tsum_bound
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.uMinus_inverse_reciprocal
+#print axioms ArithCoh.Archimedean.WentworthFourier.twoSidedTransferSymbolWeight_eq_uMinus
