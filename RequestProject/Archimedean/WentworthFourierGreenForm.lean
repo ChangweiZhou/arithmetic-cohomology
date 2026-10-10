@@ -37,6 +37,7 @@ explicit input on this *genuine* Fourier form domain.
 namespace ArithCoh.Archimedean.WentworthFourierGreen
 
 open ArithCoh.Archimedean.WentworthHilbert
+open ArithCoh.Archimedean.WentworthFourierDomain
 open ArithCoh.Archimedean.WentworthHarmonicQ
 open ArithCoh.Archimedean.WentworthGreenPreconditioner
 open ArithCoh.Archimedean.WentworthGreenHilbert
@@ -165,10 +166,9 @@ theorem sqrtCLM_self_adjoint (t : ℝ) (ht : 0 ≤ t) :
     (sqrtCLM t ht) (sqrtCLM t ht)).2
   intro f g
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+  simp only [Real.inner_apply, sqrtCLM_apply]
   apply tsum_congr
   intro n
-  change (sqrtWeight t n * f n) * g n =
-    f n * (sqrtWeight t n * g n)
   ring
 
 /-- The actual operator-theoretic square, not just a pointwise scalar,
@@ -176,7 +176,8 @@ is the accepted normalized harmonic diagonal T_t. -/
 theorem sqrtCLM_comp_self (t : ℝ) (ht : 0 ≤ t) :
     (sqrtCLM t ht).comp (sqrtCLM t ht) =
       radialDiagonalCLM t ht := by
-  ext f
+  apply ContinuousLinearMap.ext
+  intro f
   apply lp.ext
   funext n
   change sqrtWeight t n * (sqrtWeight t n * f n) =
