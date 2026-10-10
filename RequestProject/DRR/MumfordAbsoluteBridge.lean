@@ -33,6 +33,7 @@ set_option autoImplicit false
 
 open AlgebraicGeometry NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
+open ArithCoh.DRR.Divisor
 open ArithCoh.DRR.HorizontalIteration
 open ArithCoh.Mumford.IntegralLinesOmegaSq
 open ArithCoh.Mumford.MumfordTwoTorsion
@@ -58,7 +59,8 @@ theorem picard_normalization_of_system_triviality
     (M.hodge.bundle F)^12 =
         ((M.hodge.bundle F)^12 * (M.deligne.bundle F)⁻¹ *
           (M.discriminant.bundle F)⁻¹) *
-          (M.deligne.bundle F * M.discriminant.bundle F) := by group
+          (M.deligne.bundle F * M.discriminant.bundle F) := by
+      simp [mul_assoc, mul_left_comm, mul_comm]
     _ = M.deligne.bundle F * M.discriminant.bundle F := by
       rw [htriv, one_mul]
 

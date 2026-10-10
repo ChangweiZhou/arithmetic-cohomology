@@ -46,7 +46,7 @@ local notation "S" => complexFibreIntegratedHeatSpectralControl C σ hSmooth L P
 local notation "E" => complexFibreIntegratedHeatTwoTermExpansion C σ hSmooth L P A H
 
 /-- Positivity comes only from the true positive geometric density scale. -/
-theorem complexFibreAreaScaleInv_pos : 0 < c⁻¹ := inv_pos.mpr hc
+theorem complexFibreAreaScaleInv_pos (hc : 0 < c) : 0 < c⁻¹ := inv_pos.mpr hc
 
 /-- True rescaled spectral control on the original actual eigenbasis index.
 The complete heat bound, growth cutoff, and summability follow from S. -/
@@ -87,7 +87,7 @@ theorem complexFibreAreaScaleDerivedSpectralDeterminant_ratio :
       (complexFibreAreaScaleDerivedSpectralControl C σ hSmooth L P A H c hc)
       (complexFibreAreaScaleDerivedTwoTermExpansion C σ hSmooth L P A H c hc) /
     HeatZetaBridge.constructedZetaDeterminant S E =
-      (c⁻¹) ^ (E.constantTerm -
+      (c⁻¹) ^ ((E).constantTerm -
         (Nat.card (HeatZetaBridge.ZeroIndex ev) : ℝ)) := by
   exact HeatZetaBridge.constructedZetaDeterminant_mul_ratio
     S E c⁻¹ (complexFibreAreaScaleInv_pos c hc)

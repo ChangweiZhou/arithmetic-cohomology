@@ -73,7 +73,7 @@ def spectralControl_mul (S : SpectralControl ev) (r : ℝ) (hr : 0 < r) :
       _ ≤ S.growth / (t * r) :=
         S.trace_le (t * r) (mul_pos ht hr) htorig
       _ = (S.growth / r) / t := by
-        rw [div_div_eq_div_mul, mul_comm r t]
+        simp only [div_div, mul_comm r t]
 
 /-- The actual two-term heat expansion under λ ↦ rλ follows by the
 exact time replacement t ↦ rt. This construction is independent of
@@ -94,7 +94,7 @@ def twoTermExpansion_mul (E : TwoTermExpansion ev) (r : ℝ) (hr : 0 < r) :
     have htorig : t * r ≤ E.time := (le_div_iff₀ hr).mp htBound
     have hrem := E.remainder (t * r) (mul_pos ht hr) htorig
     have hlead : (E.leading / r) / t = E.leading / (t * r) := by
-      rw [div_div_eq_div_mul, mul_comm r t]
+      simp only [div_div, mul_comm r t]
     have herr :
         E.errorConstant * (t * r) ^ E.exponent =
           (E.errorConstant * r ^ E.exponent) * t ^ E.exponent := by

@@ -34,6 +34,7 @@ namespace ArithCoh.Archimedean.WentworthFourierTransferOperator
 
 open ArithCoh.Archimedean.WentworthFourier
 open ArithCoh.Archimedean.WentworthHilbert
+open ArithCoh.Archimedean.WentworthFourierDomain
 
 /-- Positive singular-value multiplier of one Fourier orientation on
 scalar summation indices: index n represents physical frequency n+1.
@@ -85,8 +86,7 @@ theorem transferAbsWeight_le_normBound (eps : ℝ)
     transferAbsWeight eps n ≤ transferNormBound eps := by
   have hsingle : twoSidedTransferSymbolWeight eps n ≤
       ∑' k : ℕ, twoSidedTransferSymbolWeight eps k := by
-    have hsum := (twoSidedTransferSymbolWeight_summable eps heps0 heps1).
-      sum_le_tsum {n}
+    have hsum := (twoSidedTransferSymbolWeight_summable eps heps0 heps1).sum_le_tsum {n}
       (by intro k hk; exact twoSidedTransferSymbolWeight_nonneg eps heps0 heps1 k)
     simpa using hsum
   have htotal := (twoSidedTransferSymbolWeight_tsum_bound eps heps0 heps1).2
