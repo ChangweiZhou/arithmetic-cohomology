@@ -64,6 +64,14 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_insert
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_unique
 #print axioms ArithCoh.Faltings.Calculus.reducedGreenProductScale_pair
+#print axioms ArithCoh.Faltings.Calculus.m5OffDiagonalGreenFactor_self
+#print axioms ArithCoh.Faltings.Calculus.m5OffDiagonalGreenFactor_pos
+#print axioms ArithCoh.Faltings.Calculus.m5OffDiagonalGreenFactor_symm
+#print axioms ArithCoh.Faltings.Calculus.m5OffDiagonalGreenFactor_log
+#print axioms ArithCoh.Faltings.Calculus.m5FiniteGreenMetricFactor_pos
+#print axioms ArithCoh.Faltings.Calculus.m5FiniteGreenMetricFactor_insert
+#print axioms ArithCoh.Faltings.Calculus.m5FiniteGreenMetricFactor_insert_greenExtend
+#print axioms ArithCoh.Faltings.Calculus.m5FiniteGreenMetricFactor_pair
 #print axioms ArithCoh.Faltings.Calculus.pairOccurrencePotential_insert
 #print axioms ArithCoh.Faltings.Calculus.pairOccurrencePotential_double
 #print axioms ArithCoh.Faltings.Calculus.diagonalRegularizedGreenLog_symm
