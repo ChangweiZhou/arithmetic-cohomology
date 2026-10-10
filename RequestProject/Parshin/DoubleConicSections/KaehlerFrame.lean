@@ -22,6 +22,7 @@ required to establish that eta is a basis.
 set_option autoImplicit false
 noncomputable section
 namespace ArithCoh.Parshin.DoubleConicSections
+open ArithCoh.Parshin.ArithmeticWeierstrassContact
 
 variable {R : Type*} [CommRing R]
 
