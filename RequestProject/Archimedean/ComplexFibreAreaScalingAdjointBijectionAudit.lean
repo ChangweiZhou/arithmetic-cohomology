@@ -14,3 +14,5 @@ no eigenvalue-scaling premise, Quillen axiom or geometric shortcut.
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarAdjoint_areaScale_reverse
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarAdjoint_areaScale_domain_iff
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarAdjoint_areaScale_apply
+
+/-! Rerun after original adjoint local-unitary projection repairs and domain-transport fixes. -/
