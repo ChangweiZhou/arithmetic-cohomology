@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.HilbertBasisSpectralHeatEigen
+
+#check @ArithCoh.Archimedean.hilbertBasis_selfAdjoint_realEigen_repr
+#check @ArithCoh.Archimedean.hilbertBasisDiagonalHeat_apply_realResolventEigenvector
+
+#print axioms ArithCoh.Archimedean.hilbertBasis_selfAdjoint_realEigen_repr
+#print axioms ArithCoh.Archimedean.hilbertBasisDiagonalHeat_apply_realResolventEigenvector
