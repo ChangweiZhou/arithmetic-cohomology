@@ -27,6 +27,7 @@ must pass focused Lean compilation and logical-dependency audit.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -103,12 +104,12 @@ theorem complexFibreIntegratedFullOneVector_orthonormal :
             exact p.orthonormal.inner_eq_zero hij
         | inr j =>
             change ⟪((p i : Q) : F), ((h j : V) : F)⟫_ℂ = 0
-            exact Q.inner_right_of_mem_orthogonal (p i).property (h j).property
+            exact (Q).inner_right_of_mem_orthogonal (p i).property (h j).property
     | inr i =>
         cases l with
         | inl j =>
             change ⟪((h i : V) : F), ((p j : Q) : F)⟫_ℂ = 0
-            exact Q.inner_left_of_mem_orthogonal (p j).property (h i).property
+            exact (Q).inner_left_of_mem_orthogonal (p j).property (h i).property
         | inr j =>
             have hij : i ≠ j := by
               intro he
@@ -125,15 +126,15 @@ theorem complexFibreIntegratedFullOneVector_range_le_span_closure :
   let W : Submodule ℂ F :=
     Submodule.span ℂ (Set.range (complexFibreIntegratedFullOneVector C σ hSmooth L P A H))
   let S : Submodule ℂ Q := Submodule.span ℂ (Set.range bPos)
-  have hm : S.map Q.subtype ≤ W := by
+  have hm : S.map (Q).subtype ≤ W := by
     rw [Submodule.map_span]
     apply Submodule.span_le.mpr
     rintro _ ⟨v, ⟨i, rfl⟩, rfl⟩
     exact Submodule.subset_span ⟨Sum.inl i, rfl⟩
-  have hd : S.topologicalClosure = ⊤ := bPos.dense_span
-  have hc := Submodule.topologicalClosure_map Q.subtypeL S
+  have hd : S.topologicalClosure = ⊤ := (bPos).dense_span
+  have hc := Submodule.topologicalClosure_map (Q).subtypeL S
   intro x hx
-  have ht : x ∈ S.topologicalClosure.map Q.subtype := by
+  have ht : x ∈ S.topologicalClosure.map (Q).subtype := by
     rw [hd]
     exact ⟨⟨x, hx⟩, Submodule.mem_top, rfl⟩
   exact (Submodule.topologicalClosure_mono hm) (hc ht)
@@ -147,15 +148,15 @@ theorem complexFibreIntegratedFullOneVector_harmonic_le_span :
   let W : Submodule ℂ F :=
     Submodule.span ℂ (Set.range (complexFibreIntegratedFullOneVector C σ hSmooth L P A H))
   let S : Submodule ℂ V := Submodule.span ℂ (Set.range bHarm)
-  have hm : S.map V.subtype ≤ W := by
+  have hm : S.map (V).subtype ≤ W := by
     rw [Submodule.map_span]
     apply Submodule.span_le.mpr
     rintro _ ⟨v, ⟨i, rfl⟩, rfl⟩
     exact Submodule.subset_span ⟨Sum.inr i, rfl⟩
-  have hd : S = ⊤ := bHarm.toBasis.span_eq
+  have hd : S = ⊤ := (bHarm).toBasis.span_eq
   intro x hx
   apply hm
-  have hxmap : x ∈ S.map V.subtype := by
+  have hxmap : x ∈ S.map (V).subtype := by
     rw [hd]
     exact ⟨⟨x, hx⟩, Submodule.mem_top, rfl⟩
   exact hxmap
@@ -194,6 +195,6 @@ def complexFibreIntegratedFullOneHilbertBasis :
     (i : ComplexFibreIntegratedFullOneIndex C σ hSmooth L P A H) :
     complexFibreIntegratedFullOneHilbertBasis C σ hSmooth L P A H i =
       complexFibreIntegratedFullOneVector C σ hSmooth L P A H i :=
-  HilbertBasis.coe_mk _ _
+  congrFun (HilbertBasis.coe_mk _ _) i
 
 end ArithCoh.Archimedean

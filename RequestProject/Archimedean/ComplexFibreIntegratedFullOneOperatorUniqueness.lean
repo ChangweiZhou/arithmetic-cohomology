@@ -52,7 +52,7 @@ theorem complexFibreIntegratedFullOneBoundedOperator_ext
       U (b i) = V (b i)) : U = V := by
   have hdense :
       Dense (Submodule.span ℂ (Set.range b) : Set F) :=
-    Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr (b).dense_span
   apply ContinuousLinearMap.ext_on hdense
   rintro x ⟨i, rfl⟩
   exact h i

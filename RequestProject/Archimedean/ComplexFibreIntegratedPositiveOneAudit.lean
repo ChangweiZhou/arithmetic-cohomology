@@ -11,8 +11,6 @@ syntax, because the checked endpoint dependency reports use
 closure must compile before any line below can be executed.
 
 No complete arithmetic DRR or Quillen theorem is claimed by these checks.
-Updated acceptance gate after merging main through a3b00ad and repairing the
-original span and degree-one harmonic zero-eigenspace elaboration failures.
 The separate scalar-only ConstructedSpectralMetricCandidate deliberately stays
 outside this operator-spectrum audit; it is not kernel-audited by this target.
 -/

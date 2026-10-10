@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneOrthonormal
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOne
 
 /-!
 # A Hilbert basis of the genuine closed degree-one Dolbeault range
@@ -26,6 +27,7 @@ DRAFT: Requires focused compilation and #print axioms; not kernel-checked.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -74,7 +76,7 @@ theorem complexFibreIntegratedNonfixedDbarBasis_mem_closedRange
 theorem complexFibreIntegratedNormalizedOneVector_mem_closedRange
     (i : {i : I // i.1 ≠ 1}) : unitOne i ∈ Q := by
   unfold complexFibreIntegratedNormalizedOneVector
-  exact Q.smul_mem _ (complexFibreIntegratedNonfixedDbarBasis_mem_closedRange
+  exact (Q).smul_mem _ (complexFibreIntegratedNonfixedDbarBasis_mem_closedRange
     C σ hSmooth L P A H i)
 
 /-- The same normalized vectors, now regarded as vectors of the genuine
@@ -99,7 +101,7 @@ theorem complexFibreIntegratedPositiveOneRangeVector_orthonormal :
 span of the same vectors in F. -/
 theorem complexFibreIntegratedPositiveOneRangeVector_map_span :
     (Submodule.span ℂ (Set.range
-      (complexFibreIntegratedPositiveOneRangeVector C σ hSmooth L P A H))).map Q.subtype =
+      (complexFibreIntegratedPositiveOneRangeVector C σ hSmooth L P A H))).map (Q).subtype =
         Submodule.span ℂ (Set.range unitOne) := by
   rw [Submodule.map_span]
   congr 1
@@ -121,12 +123,12 @@ theorem complexFibreIntegratedPositiveOneRangeVector_span_closure :
   let S : Submodule ℂ Q :=
     Submodule.span ℂ (Set.range
       (complexFibreIntegratedPositiveOneRangeVector C σ hSmooth L P A H))
-  have hm : S.map Q.subtype = Submodule.span ℂ (Set.range unitOne) :=
+  have hm : S.map (Q).subtype = Submodule.span ℂ (Set.range unitOne) :=
     complexFibreIntegratedPositiveOneRangeVector_map_span C σ hSmooth L P A H
   have himage :
       ((Subtype.val : Q → F) '' (S : Set Q)) =
         (Submodule.span ℂ (Set.range unitOne) : Set F) := by
-    change (S.map Q.subtype : Set F) = _
+    change (S.map (Q).subtype : Set F) = _
     exact congrArg (fun M : Submodule ℂ F => (M : Set F)) hm
   have hdense : Dense (S : Set Q) := by
     apply (Subtype.dense_iff).mpr
@@ -152,6 +154,6 @@ def complexFibreIntegratedPositiveOneRangeHilbertBasis :
     (i : {i : I // i.1 ≠ 1}) :
     complexFibreIntegratedPositiveOneRangeHilbertBasis C σ hSmooth L P A H i =
       complexFibreIntegratedPositiveOneRangeVector C σ hSmooth L P A H i :=
-  HilbertBasis.coe_mk _ _
+  congrFun (HilbertBasis.coe_mk _ _) i
 
 end ArithCoh.Archimedean

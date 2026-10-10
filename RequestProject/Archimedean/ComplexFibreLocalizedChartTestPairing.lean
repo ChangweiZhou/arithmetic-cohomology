@@ -91,7 +91,7 @@ theorem complexFibreIntegratedLinePairing_globalChartTest_localized
       (complexFibreGlobalChartTestSection C σ hSmooth L j u) =
       ∫ z : ℂ, (A.weight j z * H.weight j z : ℝ) *
         star (complexFibreLocalizedChartTest C σ hSmooth L f j ζ z) * u z := by
-  rw [complexFibreIntegratedLinePairing_globalChartTest]
+  rw [complexFibreIntegratedLinePairing_supportedChartTest]
   apply integral_congr_ae
   exact Eventually.of_forall fun z => by
     dsimp only

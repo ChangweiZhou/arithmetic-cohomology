@@ -58,51 +58,52 @@ fibers are nodal/cuspidal (Weierstrass form).
 
 noncomputable section
 
-open AlgebraicGeometry
-
-universe u
+open AlgebraicGeometry CategoryTheory
 
 namespace ArithCoh.Moduli
 
 section Hypotheses
 
-/-- The curve (as a scheme). In the full construction this is
+/- The curve (as a scheme). In the full construction this is
     `Proj qgrade` for the H1 grading; here it is a hypothesis to avoid
     re-elaborating the heavy `Proj` machinery. -/
-variable (X : Scheme.{u})
+variable (X : Scheme.{0})
 
-/-- The structure map. In the full construction this is `toSpecZero` composed
+/- The structure map. In the full construction this is `toSpecZero` composed
     with the H2 degree-0 identification. -/
 variable (π : X ⟶ Spec (CommRingCat.of RUniv))
 
-/-- H2: properness. Justified by Mathlib's `IsProper (Proj.toSpecZero)`
+/- H2: properness. Justified by Mathlib's `IsProper (Proj.toSpecZero)`
     instance (see module docstring). -/
 variable (hProper : IsProper π)
 
-/-- H3: flatness. Strategy in module docstring; algebraic input
+/- H3: flatness. Strategy in module docstring; algebraic input
     (`chartZ_flat`, `chartY_flat`) is proved. -/
 variable (hFlat : Flat π)
 
-/-- H4: fibers are 1-dimensional. -/
+/- H4: fibers are 1-dimensional. -/
 variable (hDim : ∀ s : ↥(Spec (CommRingCat.of RUniv)),
   topologicalKrullDim (π.fiber s) = 1)
 
-/-- H5: the section at infinity. -/
+/- H5: the section at infinity. -/
 variable (hSec : ∃ pt : Spec (CommRingCat.of RUniv) ⟶ X, pt ≫ π = 𝟙 _)
 
-/-- H6: stability. -/
-variable (hStable : ∀ (σ : ModuliProblem.StabilityPredicate.{u}),
+/- H6: stability. -/
+variable (hStable : ∀ (σ : StabilityPredicate.{0}),
   σ.n = 1 → σ.IsStable π)
+
+include hProper hFlat hDim hSec hStable
 
 /-- The universal Weierstrass family, conditional on H1–H6.
     Proved: the graded ring, the homogeneous ideal, both chart rings flat.
     Hypotheses: the scheme assembly (H1), properness via the `Proj` instance
     (H2), flatness locality (H3), fiber dimension (H4), the section (H5),
     stability (H6). -/
-theorem weierstrassStableFamily (σ : ModuliProblem.StabilityPredicate.{u})
+def weierstrassStableFamily (σ : StabilityPredicate.{0})
     (hn : σ.n = 1) :
-    ModuliProblem.StableFamily σ RUniv := by
-  obtain ⟨ptInfty, hptInfty⟩ := hSec
+    StableFamily σ RUniv := by
+  let ptInfty := Classical.choose hSec
+  have hptInfty : ptInfty ≫ π = 𝟙 _ := Classical.choose_spec hSec
   exact {
     X := X
     π := π

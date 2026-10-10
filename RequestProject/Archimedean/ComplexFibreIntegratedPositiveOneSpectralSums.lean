@@ -26,6 +26,7 @@ DRAFT: requires the preceding uncompiled Lean proofs and focused checking.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical

@@ -30,6 +30,7 @@ Lean kernel and logical-dependency audit.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -86,7 +87,7 @@ theorem complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
     HeatZetaBridge.spectralTrace ev t +
       (complexFibreIntegratedOneHarmonicMultiplicity C σ hSmooth L P A H : ℝ) := by
   rw [complexFibreIntegratedFullOneSpectralTrace_positivePart C σ hSmooth L P A H t,
-    S.trace_eq_zeroModes_add_positive ht]
+    (S).trace_eq_zeroModes_add_positive ht]
   ring
 
 /-- Equivalently, the difference of the two numerical heat-eigenvalue

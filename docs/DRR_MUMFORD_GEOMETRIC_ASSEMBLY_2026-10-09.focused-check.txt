@@ -1,0 +1,225 @@
+⚠ [8035/8165] Replayed RequestProject.RelativeCanonical.DeterminantLocalFrame
+warning: RequestProject/RelativeCanonical/DeterminantLocalFrame.lean:21:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8045/8165] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8136/8165] Replayed RequestProject.SerreLambda.IntegralDeterminantLineMaps
+warning: RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean:144:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.determinantScalar_mul_mem`:
+  [IsScalarTower R K V]
+  [IsScalarTower R K W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] [IsScalarTower R K W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8138/8165] Replayed RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:155:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:356:0: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.detIdeal_reindex`:
+  [IsScalarTower R K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:746:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:747:17: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:757:35: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:794:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneProjectionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean:805:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [determinantScalar, Module.Basis.det_apply, M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵Module.Basis.toMatrix_apply, rankOneRightBasis,
+  ̲  ̲ ̲ ̲rankOneLeftBasis, orderedIntegralConeSplit, integralConeSplit_apply, coneIn,
+  ̲  ̲ ̲ ̲rankOneContractibleEquiv, rankOneInclusionSection, LinearEquiv.uniqueProd,
+  ̲  ̲ ̲ ̲LinearEquiv.prodUnique]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8146/8165] Replayed RequestProject.Mumford.TensorUnipotence
+warning: RequestProject/Mumford/TensorUnipotence.lean:56:6: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, tensorSquareIncrement_tmul, hN, TensorProduct.zero_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲TensorProduct.tmul_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵add_zero, LinearMap.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorUnipotence.lean:56:26: This simp argument is unused:
+  LinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, tensorSquareIncrement_tmul, hN, TensorProduct.zero_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲TensorProduct.tmul_zero, zero_add, a̵d̵d̵_̵z̵e̵r̵o̵,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵]̵a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8163/8165] Replayed RequestProject.Mumford.TensorEigenspaceBasis
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:158:12: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hq, Ne.symm hq, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:158:33: This simp argument is unused:
+  Ne.symm hq
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.single_apply, hq, N̵e̵.̵s̵y̵m̵m̵ ̵h̵q̵,̵ ̵ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:187:12: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hq, Ne.symm hq, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:187:33: This simp argument is unused:
+  Ne.symm hq
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.single_apply, hq, N̵e̵.̵s̵y̵m̵m̵ ̵h̵q̵,̵ ̵ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:195:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorEigenspaceBasis.tensorCoordinates_minus_diagonal`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:299:12: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hq, Ne.symm hq, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Mumford/TensorEigenspaceBasis.lean:299:33: This simp argument is unused:
+  Ne.symm hq
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.single_apply, hq, N̵e̵.̵s̵y̵m̵m̵ ̵h̵q̵,̵ ̵ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8164/8165] Replayed RequestProject.Mumford.TensorDeterminantCharacter
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:105:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.tensorPlusEnd_increment_nilpotent`:
+  [FiniteDimensional K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:120:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.tensorMinusEnd_increment_nilpotent`:
+  [FiniteDimensional K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:241:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.transvection_increment_square_zero`:
+  [Invertible 2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Invertible 2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:397:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.plusFinBasis_map`:
+  [Invertible 2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Invertible 2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:414:0: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.determinant_basis_transition`:
+  [Invertible 2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Invertible 2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Mumford/TensorDeterminantCharacter.lean:448:8: automatically included section variable(s) unused in theorem `ArithCoh.Mumford.TensorDeterminantCharacter.determinantSquareFrame_tmul`:
+  [Invertible 2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Invertible 2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [8165/8165] Built RequestProject.Mumford.GeometricAssemblyAudit (744s)
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:14:0: ArithCoh.Mumford.affineDiagonalSectionMap_kernel : ∀ (R S : Type u_1) [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S],
+  RingHom.ker (CommRingCat.Hom.hom (ArithCoh.Mumford.affineDiagonalSectionMap R S)) = KaehlerDifferential.ideal R S
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:15:0: ArithCoh.Mumford.affineProductSwapCoordinates_eq_symmetry : ∀ (R S : Type u_1) [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S],
+  ArithCoh.Mumford.affineProductSwapCoordinates R S =
+    CategoryTheory.Limits.pullbackSymmetry (ArithCoh.Mumford.affineStructureMap R S)
+      (ArithCoh.Mumford.affineStructureMap R S)
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:16:0: ArithCoh.Mumford.AffineLineProductCoordinates.diagonalIdeal_principal : ∀ (R : Type u_1) [inst : CommRing R],
+  KaehlerDifferential.ideal R (ArithCoh.Mumford.AffineLineDiagonal.LineRing R) =
+    Ideal.span {ArithCoh.Mumford.AffineLineProductCoordinates.diagonalEquation R}
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:17:0: ArithCoh.Mumford.AffineLineProductCoordinates.diagonalEquation_regular : ∀ (R : Type u_1) [inst : CommRing R],
+  ArithCoh.Mumford.AffineLineProductCoordinates.diagonalEquation R ∈
+    nonZeroDivisors
+      (TensorProduct R (ArithCoh.Mumford.AffineLineDiagonal.LineRing R)
+        (ArithCoh.Mumford.AffineLineDiagonal.LineRing R))
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:18:0: @ArithCoh.Mumford.PrincipalConormalFrame.conormalFrame : {A : Type u_1} →
+  [inst : CommRing A] →
+    (f : A) →
+      f ∈ nonZeroDivisors A →
+        ArithCoh.Mumford.PrincipalConormalFrame.DivisorRing f ≃ₗ[ArithCoh.Mumford.PrincipalConormalFrame.DivisorRing f]
+          (ArithCoh.Mumford.PrincipalConormalFrame.EquationIdeal f).Cotangent
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:19:0: ArithCoh.Mumford.PlaneAdjunctionIsomorphism.equationAdjunction_bijective : ∀ (R : Type u_1) [inst : CommRing R],
+  ∀ F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R),
+    ∀ (hunit : IsUnit (ArithCoh.Mumford.PlaneSmoothResidue.partialCoordinate R F 1)),
+      Function.Bijective ⇑(ArithCoh.Mumford.PlaneResidueNaturality.equationAdjunction R F hunit)
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:20:0: ArithCoh.Mumford.PlaneChartAdjunction.adjunctionEquiv : (R : Type u_1) →
+  [inst : CommRing R] →
+    (F : ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+      F ∈ nonZeroDivisors (ArithCoh.Mumford.PlaneSmoothResidue.Ambient R) →
+        TensorProduct (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+            (↥(ArithCoh.Mumford.PlaneChartAdjunction.ChartAmbientDeterminant R F))
+            (Module.Dual (ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F)
+              (ArithCoh.Mumford.PlaneChartAdjunction.ChartConormal R
+                F)) ≃ₗ[ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F]
+          Ω[ArithCoh.Mumford.PlaneSmoothResidue.DerivativeChart R F⁄R]
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:21:0: ArithCoh.Mumford.SurfaceCartierRestriction.cartierRestrictionRow_shortExact_of_regular : ∀ (R : Type)
+  [inst : CommRing R] (N : ℕ) {d : ℤ} (s : ↑((ArithCoh.Projective.PNTwist R N d).presheaf.obj (Opposite.op ⊤))),
+  ArithCoh.Mumford.SurfaceCartierRestriction.RegularChartSection R N s →
+    (ArithCoh.Mumford.SurfaceCartierRestriction.cartierRestrictionRow R N s).ShortExact
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:22:0: ArithCoh.Mumford.SymmetricSquareChart.chartEquiv : (R : Type u_1) →
+  [inst : CommRing R] →
+    ArithCoh.Mumford.SymmetricSquareChart.CoverRing R ≃ₐ[R] ArithCoh.Mumford.SymmetricSquareChart.OrderedRing R
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:23:0: @ArithCoh.Mumford.TensorDeterminantCharacter.tensor_determinant_character : ∀ {K : Type u_1} {V : Type u_2}
+  [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module K V] {ι : Type u_3} [LinearOrder ι] [Fintype ι]
+  [Invertible 2] (b : Module.Basis ι K V) (f : Module.End K V),
+  LinearMap.det (ArithCoh.Mumford.TensorDeterminantCharacter.tensorPlusEnd f) =
+    LinearMap.det (ArithCoh.Mumford.TensorDeterminantCharacter.tensorMinusEnd f) * LinearMap.det f ^ 2
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:24:0: @ArithCoh.Mumford.TensorDeterminantCharacter.tensorDeterminantRatioEquiv_basis_independent : ∀ {K : Type u_1}
+  {V : Type u_2} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module K V] [inst_3 : Invertible 2] {n : ℕ}
+  (b c : Module.Basis (Fin n) K V),
+  ArithCoh.Mumford.TensorDeterminantCharacter.tensorDeterminantRatioEquiv b =
+    ArithCoh.Mumford.TensorDeterminantCharacter.tensorDeterminantRatioEquiv c
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.AffineDiagonalGeometry 19
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.AffineLineDiagonal 14
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.AffineLineProductCoordinates 14
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.PrincipalConormalFrame 22
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.PlaneAdjunctionIsomorphism 17
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.PlaneChartAdjunction 29
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.SurfaceCartierRestriction 10
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.SymmetricSquareChart 65
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_MODULE RequestProject.Mumford.TensorDeterminantCharacter 63
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_TOTAL_DECLARATIONS 253
+info: RequestProject/Mumford/GeometricAssemblyAudit.lean:26:0: DRR_MUMFORD_ASSEMBLY_KERNEL_PASSED
+Build completed successfully (8165 jobs).

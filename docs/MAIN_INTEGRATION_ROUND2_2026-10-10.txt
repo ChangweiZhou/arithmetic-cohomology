@@ -1,0 +1,42 @@
+ARITHMETIC COHOMOLOGY — SECOND MAIN INTEGRATION, 2026-10-10
+
+Integrated the newly shipped non-Parshin work on top of local main 3996270.
+Merged remote main 44e405afa5aaa939ffa5c1665bed42f44e941a04 (Wentworth Fourier jump,
+insertion telescope, annulus/transfer trace bounds, finite harmonic energy,
+Galerkin continuation and inverse). Extracted the new Faltings graph/Green
+modules and latest spectral degree-one continuation with their check workflows
+and handoff records. Exact branch commits and source hashes are in selection.json.
+
+35 branch Lean files: 32 new and three updated Faltings producers.
+No new Parshin or Integration paths; no Parshin branch work merged. The previous
+integration, its evidence and the shared Parshin working checkout are preserved.
+
+Repaired the unverified spectral drafts: classical decidability for Gram
+formulas; local-notation expansion/field access; explicit complex inner-product
+parameters; partial-map zero lemmas; missing range-equality import; pointwise
+HilbertBasis constructor equality. Proof statements and geometric hypotheses
+were retained. Renamed the two pre-existing duplicate chart-test coefficient and pairing
+identities, updating their graph-lift and localized-pairing consumers,
+so the heat and full-degree-one chains coexist in one import environment.
+
+Verification
+Full default-target Lake build: PASS (10818 jobs, Lean 4.28.0, valid cache reuse).
+Source/configuration snapshot remained unchanged during the build.
+Source scan: PASS (2792 Lean modules, no forbidden proof escapes).
+Repository Python tests: PASS (13 tests).
+Aggregate audit: PASS (33 producer/assembly modules,
+657 originating declarations kernel-checked).
+Axioms: [propext, Quot.sound, Classical.choice]. Dedicated branch audits also compiled in the full build.
+Receipts/logs: verification/main-integration-20261010-round2/.
+
+Mathematical boundary
+The actual full degree-one Hilbert basis, its literal unbounded-Laplacian
+eigenvectors, zero eigenspace, positive-series matching, weak-Hodge numerical
+trace ledger and bounded-operator uniqueness now compile and are audited.
+This still does not construct/identify the geometric heat semigroup or its
+operator trace, or finish the Quillen/GAGA/Bott-Chern comparisons. Faltings and
+Wentworth results retain the finite-graph/mode/energy scope and explicit inputs
+recorded in their handoffs. An external semantic comparator was not run.
+
+Built main checkout:
+/Users/pencilbard/.codex/worktrees/arithmetic-main-integration/arithmetic_cohomology

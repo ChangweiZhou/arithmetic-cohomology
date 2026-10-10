@@ -1,0 +1,31 @@
+import RequestProject.Archimedean.WentworthInfiniteFourierProperDomain
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.weight_mul_inverse
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_outward
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_inward
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_constant_mode
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_constant_mode
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outwardWeight_le_one
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_square_le
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_energy_le
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.domain_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardDomainEquiv_inverse_energy_le
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.positive_fourier_diagonal_green
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_extension_eq_exp
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_neumann_eq_exp
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.finite_exterior_disk_inner_neumann_eq_diag
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.singleMode_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.singleMode_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.singleMode_energy
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_singleMode_energy
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inwardWeight_unbounded
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.no_global_forward_energy_bound
+
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_one_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.outward_one_not_inward_domain
+#print axioms ArithCoh.Archimedean.WentworthFourierDomain.inward_domain_proper

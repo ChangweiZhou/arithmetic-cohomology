@@ -29,6 +29,7 @@ DRAFT: requires fresh focused Lean compilation and dependency inspection.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -51,8 +52,8 @@ variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
 local notation "E" => ComplexFibreLineL2 C σ hSmooth L P A H
 local notation "F" => ComplexFibreFormL2 C σ hSmooth L P H
 local notation "T" => complexFibreIntegratedDbarOperator C σ hSmooth L P A H
-local notation "Q" => LinearMap.range (ContinuousLinearMap.toLinearMap
-  (complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H))
+local notation "D" => complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H
+local notation "Q" => LinearMap.range (D).toLinearMap
 local notation "Gstar" => complexFibreIntegratedAdjointGraph C σ hSmooth L P A H
 local notation "Jstar" => complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H
 local notation "Dstar" => complexFibreIntegratedAdjointGraphDerivative C σ hSmooth L P A H
@@ -79,7 +80,7 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
         ⟪(T).adjoint ⟨y, hyDom⟩, (T).adjoint ⟨y, hyDom⟩⟫_ℂ =
             ⟪y, T ⟨(T).adjoint ⟨y, hyDom⟩, hTdom⟩⟫_ℂ := hformal
         _ = 0 := by rw [hEig]; simp
-    apply (Submodule.mem_orthogonal Q y).mpr
+    apply ((Q).mem_orthogonal y).mpr
     intro z hz
     rw [← complexFibreIntegratedDbarOperator_linear_range_eq
       C σ hSmooth L P A H] at hz
@@ -107,14 +108,7 @@ theorem complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal :
         _ = (T).adjoint ⟨Jstar g.val,
           complexFibreIntegratedAdjointGraphInput_mem_domain
             C σ hSmooth L P A H g.val⟩ := by
-              have he :
-                  (⟨y, hyDom⟩ : (T).adjoint.domain) =
-                    ⟨Jstar g.val,
-                      complexFibreIntegratedAdjointGraphInput_mem_domain
-                        C σ hSmooth L P A H g.val⟩ :=
-                Subtype.ext hval.symm
-              exact congrArg
-                (fun v : (T).adjoint.domain => (T).adjoint v) he
+              congr 1
         _ = Dstar g.val :=
           complexFibreIntegratedAdjointGraphDerivative_eq
             C σ hSmooth L P A H g.val

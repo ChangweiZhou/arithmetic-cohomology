@@ -1,0 +1,56 @@
+ARITHMETIC COHOMOLOGY — MAIN INTEGRATION, 2026-10-10
+
+Result
+Integrated 136 Lean modules from the remaining arithmetic-cohomology branches:
+135 added modules and the newer M5ScalarLaplacian implementation. Local main
+starts from fetched origin/main at 3bb71859cf82a801c7d6595b9e25213f6393621e.
+
+Selected work
+107 Mumford geometry/tensor/Cech/determinant modules were extracted from the
+mixed codex/parshin-ramification branch, with their supporting DRR records and
+check scripts. Also integrated 13 Muse modules, three Faltings modules, two
+spectral determinant/range modules, four S5A modules and seven S5B modules.
+Exact branch commits, original hashes and final hashes are in selection.json;
+the frozen branch inventory is refs.json. Already-integrated branch work was
+retained from origin/main. No new Parshin or Integration source paths were
+selected, and the existing main Parshin development was preserved.
+
+Build repairs
+Fixed Faltings tactic sequencing, interval-integral elaboration, parentheses
+and double-negation normalization. Fixed the spectral range draft's partial
+linear-map lemma and explicit span-membership goals. Fixed the pre-existing
+Weierstrass conditional assembly's comments, namespaces and fixed-base
+universe; its data-returning constructor is a definition using Classical.choose.
+Its geometric premises remain explicit. Lake now schedules two workers while
+all actual Lean compilers retain -j1 and the shared two-compiler limit.
+
+Resolved the case-insensitive checkout collision between PROVENANCE.json and
+provenance.json in the EllipticPDE upstream archive. The former is now
+CompactOperatorProvenance.json; both original documents are preserved byte for
+byte. No source archive or license contents were changed.
+
+Verification
+PASS: ordinary full default-target Lake build, 10786 jobs, official Lean 4.28.0,
+valid cache reuse, and an unchanged frozen source/configuration snapshot.
+PASS: source scan of 2760 project Lean modules; zero forbidden escapes.
+PASS: 13 repository Python tests.
+PASS: aggregate kernel and axiom audit over 128 producer/assembly
+modules and 3829 originating declarations. Only propext,
+Classical.choice and Quot.sound are allowed. Dedicated imported audit modules
+also passed the default Lake target. The audit source/configuration hashes
+remained unchanged. Evidence is in verification/main-integration-20261010/:
+build.json, build.log, source-scan.json, axiom-audit.json, axiom-audit.log,
+MainIntegrationAudit.lean and summary.json.
+
+Mathematical scope
+This is a build and source-integration result. The new positive degree-one
+images span densely the actual closed Dolbeault range; it does not construct
+the complete degree-one spectral basis. The spectral metric candidate is an
+explicit norm on the modeled complex line, without a proved identification
+with the geometric determinant-of-cohomology Quillen norm. GAGA, Bott-Chern,
+Mumford normalization and other named geometric/metric inputs remain explicit
+where the sources require them. An external semantic comparator was not run.
+
+Working checkout
+/Users/pencilbard/.codex/worktrees/arithmetic-main-integration/arithmetic_cohomology
+The shared Parshin checkout and its ongoing uncommitted work were left in place.
