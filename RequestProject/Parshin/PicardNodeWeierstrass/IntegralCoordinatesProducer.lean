@@ -28,13 +28,6 @@ The theorem is a genuine producer for a quadratic order's normalization. -/
 theorem squarefree_quadratic_integral_coordinates
     (w s : A) (h2 : IsUnit (2 : A))
     (hD : Squarefree (w^2-4*s))
-    [Algebra A (QuadraticAlgebra (FractionRing A)
-      (-(algebraMap A (FractionRing A) s))
-      (algebraMap A (FractionRing A) w))]
-    [IsScalarTower A (FractionRing A)
-      (QuadraticAlgebra (FractionRing A)
-        (-(algebraMap A (FractionRing A) s))
-        (algebraMap A (FractionRing A) w))]
     (z : QuadraticAlgebra (FractionRing A)
       (-(algebraMap A (FractionRing A) s))
       (algebraMap A (FractionRing A) w))
