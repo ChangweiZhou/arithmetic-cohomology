@@ -95,18 +95,18 @@ theorem chart_derivation_one_coefficient
     calc
       t • eta = (P*t) • D y + Q • (t • D u) := by
         dsimp [eta]
-        rw [smul_add, smul_smul, smul_smul, mul_comm t P, mul_comm t Q]
+        module
       _ = (P*t) • D y + Q • (j • D y) := by rw [hdu]
       _ = (P*t+Q*j) • D y := by rw [smul_smul, add_smul]
-      _ = D y := by rw [hunit]; exact one_smul _ 
+      _ = D y := by rw [hunit]; simp 
   have hduu : j • eta = D u := by
     calc
       j • eta = P • (j • D y) + (Q*j) • D u := by
         dsimp [eta]
-        rw [smul_add, smul_smul, smul_smul, mul_comm j P, mul_comm j Q]
+        module
       _ = P • (t • D u) + (Q*j) • D u := by rw [hdu]
       _ = (P*t+Q*j) • D u := by rw [smul_smul, add_smul]
-      _ = D u := by rw [hunit]; exact one_smul _
+      _ = D u := by rw [hunit]; simp
   have hz : D z = (2*y) • D y + b • D u := by
     dsimp [z, y, b, u]
     exact (eq_sub_iff_add_eq.mp (derivation_y_relation a D)).symm
