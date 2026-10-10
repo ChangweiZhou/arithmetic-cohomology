@@ -143,4 +143,29 @@ theorem packet_finrank_189 (hcard : Fintype.card I = 63)
 
 end Dimension
 
+section TwoTorsionIndex
+
+/-- The 63 nonzero points of a six-dimensional `𝔽₂`-space: the index set of the
+genus-three packet, read as the nonzero 2-torsion. Only the cardinality is fixed
+here; identifying the index with actual 2-torsion is external. -/
+def NonzeroTwoTorsion : Type := {v : Fin 6 → ZMod 2 // v ≠ 0}
+
+instance : Fintype NonzeroTwoTorsion := by unfold NonzeroTwoTorsion; infer_instance
+
+theorem card_nonzeroTwoTorsion : Fintype.card NonzeroTwoTorsion = 63 := by
+  unfold NonzeroTwoTorsion
+  rw [Fintype.card_subtype_compl, Fintype.card_fun, ZMod.card, Fintype.card_fin,
+    Fintype.card_unique]
+  norm_num
+
+/-- The packet dimension with the index cardinality discharged. Only the rank-three
+Hodge blocks remain as geometric input. -/
+theorem packet_finrank_189_of_two_torsion {K : Type*} [Field K]
+    {V : NonzeroTwoTorsion → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)]
+    [∀ i, Module.Finite K (V i)] (hblocks : ∀ i, Module.finrank K (V i) = 3) :
+    Module.finrank K (∀ i, V i) = 189 :=
+  packet_finrank_189 card_nonzeroTwoTorsion hblocks
+
+end TwoTorsionIndex
+
 end ArithCoh.Parshin.PrymM3

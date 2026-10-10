@@ -61,7 +61,8 @@ theorem principal_power_length {s : R} (hs : s ∈ nonZeroDivisors R) (N : ℕ) 
     rw [pow_succ,Ring.ord_mul R hs,ih,succ_nsmul]
 
 /-- A regular parameter with simple residue module gives exactly N.
-This applies to a DVR uniformizer once its residue field is instantiated. -/
+For a DVR uniformizer the simple-residue premise holds automatically:
+see `LooseEnds.weighted_petri_uniformizer_pow`. -/
 theorem petri_power_length {s : R} (hs : s ∈ nonZeroDivisors R)
     [IsSimpleModule R (R ⧸ Ideal.span {s})] (N : ℕ) :
     Module.length R (weightedDegreeTwo (s^N) ⧸ LinearMap.range (weightedPetri (s^N)))=N := by

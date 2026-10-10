@@ -41,7 +41,7 @@ def petriLineCokernelEquiv (e : A ≃ₗ[R] R) (f : K ≃ₗ[R] R)
         (Ideal.span_singleton_mul_left_unit u.isUnit (s^2))).toLinearEquiv)
 
 /-- Length is deduced from the actual quotient, including infinite length.
-Identification of Ring.ord with a DVR valuation is a separate statement. -/
+The identification of Ring.ord with the DVR valuation is `LooseEnds.ord_eq_addVal`. -/
 theorem petriLine_length (e : A ≃ₗ[R] R) (f : K ≃ₗ[R] R)
     (j : A →ₗ[R] K) (u : Rˣ) (s : R) (hs : s ∈ nonZeroDivisors R)
     (h : ∀ x, f (j x) = (u : R) * s^2 * e x) :

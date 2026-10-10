@@ -12,7 +12,10 @@ lemma completedCoverMap_root (s : R) (c : SeriesNode (s^3)) (g : (SeriesNode s)Ë
       (g:SeriesNode s)*seriesU s^2 := AdjoinRoot.lift_root _
 
 /-- The existing actual completed-cover map is injective once its target
-internal grading, domain, and base embedding have been produced. -/
+internal grading, domain, and base embedding have been produced. For a cube unit
+lying in the source completed base these premises are not needed: see
+`PicardCompletedCharacters.completed_cover_injective`, which assumes only that `s`
+is left-regular. -/
 theorem completedCoverMap_injective (s : R) [IsDomain (SeriesNode s)]
     (G : ZMod 3 â†’ AddSubgroup (SeriesNode s)) [GradedRing G]
     (hf : Function.Injective (completedBaseMap s))

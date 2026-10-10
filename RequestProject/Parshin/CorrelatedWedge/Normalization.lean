@@ -29,8 +29,9 @@ lemma factorial_ratio (a b : ℝ) :
   rw [mul_pow]
   exact mul_div_mul_comm _ _ _ _
 
-/-- Conditional normalization bridge: the numerical constant is produced only
-when the all-function/subset mass conversion has actually been supplied. -/
+/-- Normalization bridge. The all-function/subset mass conversion is proved in
+`LooseEnds.PluckerCounting` (`fullMinorMass_eq_factorial_mul_packetMass`), so the only
+remaining input is the ratio `hq`. Packet-level form: `LooseEnds.ordered_constant`. -/
 theorem ordered_constant_of_mass_conversion (a b oa ob : ℝ)
     (ha : oa=factorialNormalized 3 a) (hb : ob=factorialNormalized 6 b)
     (hq : b/a^4=1/1728) : oa≠0 → ob/oa^4=Real.sqrt 5/5184 := by

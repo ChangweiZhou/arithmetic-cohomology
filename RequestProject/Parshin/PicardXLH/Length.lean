@@ -8,7 +8,8 @@ namespace ArithCoh.Parshin.PicardXLH
 variable {R : Type*} [CommRing R]
 
 /-- The actual quotient equivalence proves additivity of the two torsion
-lengths, including infinite length. DVR valuation identification is separate. -/
+lengths, including infinite length. The DVR valuation identification is
+`LooseEnds.ord_eq_addVal`. -/
 theorem petri_cokernel_length (s : R) :
     Module.length R (PetriCoordinates R ⧸ LinearMap.range (petriMul s))=
       2*Module.length R (R ⧸ Ideal.span {s}) := by

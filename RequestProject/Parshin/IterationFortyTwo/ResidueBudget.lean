@@ -89,4 +89,31 @@ theorem finite_place_saving (R : OddPlaceRealization) :
   have hd := field_discriminant_increment
   linarith
 
+/-- Non-vacuity: the residue data of `OddPlaceRealization` are realized by a one-place
+example, so `finite_place_saving` is not a statement about an empty hypothesis class.
+That this example is an actual Picard family is external. -/
+def oddPlaceExample : OddPlaceRealization where
+  places := Unit
+  finitePlaces := inferInstance
+  decidablePlaces := inferInstance
+  prime := fun _ => 13
+  nodes := fun _ => 6
+  degree0 := 2
+  degree1 := 4
+  distinguished := ()
+  local0 := fun _ => localNodeBudget 2 6 13 (fun _ : Fin 1 => 2)
+  local1 := fun _ => localNodeBudget 4 6 13 (fun _ : Fin 1 => 2)
+  degree0_eq := rfl
+  degree1_eq := rfl
+  at13 := rfl
+  six_nodes := rfl
+  residue0 := rfl
+  residue1 := rfl
+  other_unramified := fun i hi => absurd (Subsingleton.elim i ()) hi
+
+theorem finite_place_saving_example :
+    (3*oddBudget0 oddPlaceExample+4*(Real.log 5/2)) -
+    (3*oddBudget1 oddPlaceExample+4*(Real.log 4225/4)) = 7*Real.log 13 :=
+  finite_place_saving oddPlaceExample
+
 end ArithCoh.Parshin.IterationFortyTwo

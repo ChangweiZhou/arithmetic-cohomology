@@ -42,7 +42,8 @@ theorem quadratic_full_content (a : R) (l : Rˣ) (h : IsUnit (12:R)) :
   apply Petri_branch.row_minor_ideal_top _ quadraticRows
   simpa only [Petri_branch.rowMinor,quadratic_submatrix,quadratic_selected_det] using h
 
-/-- Conditional Petri composition retains every maximal minor of evaluation. -/
+/-- Petri composition retains every maximal minor of evaluation, under the
+characteristic hypothesis `IsUnit (12 : R)`. -/
 theorem composite_full_content (a : R) (l : Rˣ) (M : Matrix (Fin 6) (Fin 6) R)
     (h : IsUnit (12:R)) :
     Petri_branch.rowMinorIdeal (quadraticEvaluation a l*M)=Ideal.span {M.det} := by
