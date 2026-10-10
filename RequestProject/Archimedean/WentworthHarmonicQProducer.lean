@@ -80,7 +80,13 @@ theorem harmonicPosition_hasDerivAt (Q : H →L[ℝ] H)
     simpa [harmonicPosition, harmonicVelocity] using
       (hasDerivAt_const t (f 0))
   · have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast hn
-    simpa [harmonicPosition, harmonicVelocity, hn] using
+    have hfun : harmonicPosition Q f n =
+        harmonicModePosition (n : ℝ) (f n)
+          ((n : ℝ) * f n + (Q f) n) := by
+      funext s
+      simp [harmonicPosition, hn]
+    rw [hfun]
+    simpa [harmonicVelocity, hn] using
       harmonicModePosition_hasDerivAt
         (n : ℝ) (f n) ((n : ℝ) * f n + (Q f) n) t hnr
 
@@ -94,7 +100,13 @@ theorem harmonicVelocity_hasDerivAt (Q : H →L[ℝ] H)
     simpa [harmonicPosition, harmonicVelocity] using
       (hasDerivAt_const t (0 : ℝ))
   · have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast hn
-    simpa [harmonicPosition, harmonicVelocity, hn] using
+    have hfun : harmonicVelocity Q f n =
+        harmonicModeVelocity (n : ℝ) (f n)
+          ((n : ℝ) * f n + (Q f) n) := by
+      funext s
+      simp [harmonicVelocity, hn]
+    rw [hfun]
+    simpa [harmonicPosition, hn] using
       harmonicModeVelocity_hasDerivAt
         (n : ℝ) (f n) ((n : ℝ) * f n + (Q f) n) t hnr
 
@@ -113,7 +125,6 @@ theorem harmonicPosition_exp_normalized (Q : H →L[ℝ] H)
         ((n : ℝ) * f n + (Q f) n) / (n : ℝ) =
           f n + ((Q f) n) / (n : ℝ) := by
       field_simp [hnR]
-      ring
     rw [harmonicPosition, if_neg hn]
     unfold harmonicModePosition
     rw [hquot]
