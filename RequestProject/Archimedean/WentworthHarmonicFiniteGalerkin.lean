@@ -65,10 +65,9 @@ theorem harmonicModePosition_hasDerivAt
     ((harmonic_cosh_hasDerivAt omega t).mul_const a).add
       ((harmonic_sinh_hasDerivAt omega t).mul_const (b / omega))
   convert h using 1
-  · rfl
   · unfold harmonicModeVelocity
     field_simp [hω]
-    <;> ring
+    ring
 
 /-- The displayed velocity differentiates to omega² times the position. -/
 theorem harmonicModeVelocity_hasDerivAt
@@ -79,10 +78,9 @@ theorem harmonicModeVelocity_hasDerivAt
     (((harmonic_sinh_hasDerivAt omega t).const_mul omega).mul_const a).add
       ((harmonic_cosh_hasDerivAt omega t).mul_const b)
   convert h using 1
-  · rfl
   · unfold harmonicModePosition
     field_simp [hω]
-    <;> ring
+    ring
 
 variable {ι : Type*} [Fintype ι]
 
