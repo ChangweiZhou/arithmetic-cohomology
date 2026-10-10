@@ -41,7 +41,8 @@ def finiteHarmonicExtensionLinear (omega : ι → ℝ)
     intro c f
     ext i
     simp only [finiteHarmonicExtension, finiteHarmonicPosition,
-      harmonicModePosition, Pi.smul_apply, smul_eq_mul, map_smul]
+      harmonicModePosition, Pi.smul_apply, smul_eq_mul, map_smul,
+      RingHom.id_apply]
     ring
 
 /-- Kernel triviality follows from the proved boundary energy inequality. -/
@@ -51,8 +52,8 @@ theorem finiteHarmonicExtensionLinear_injective
     (hGreen : GreenPositive (fun f => P f))
     (t : ℝ) (ht : 0 ≤ t) :
     Function.Injective (finiteHarmonicExtensionLinear omega P t) := by
-  apply (finiteHarmonicExtensionLinear omega P t).ker_eq_bot.mp
-  apply Submodule.eq_bot_iff.mpr
+  apply LinearMap.ker_eq_bot.mp
+  rw [Submodule.eq_bot_iff]
   intro f hf
   have hf0 : (finiteHarmonicExtensionLinear omega P t) f = 0 :=
     LinearMap.mem_ker.mp hf
