@@ -83,6 +83,22 @@ theorem normalizedWeight_le_half (t : ℝ) (ht : 0 ≤ t) (n : ℕ) :
     apply (div_le_iff₀ hden).2
     nlinarith
 
+/-- A stronger collar estimate: k_t(n) ≤ t.  In particular K_t tends
+uniformly to zero in operator norm as t↓0, for every fixed bounded Q.
+This removes the need for a globally small ‖Q‖ near t=0. -/
+theorem normalizedWeight_le_time (t : ℝ) (ht : 0 ≤ t) (n : ℕ) :
+    normalizedWeight t n ≤ t := by
+  by_cases hn : n = 0
+  · simpa [normalizedWeight, hn] using ht
+  · have hnpos : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
+    have hden : 0 < 2 * (n : ℝ) := by positivity
+    have he := Real.one_sub_le_exp_neg (2 * (n : ℝ) * t)
+    have he' : 1 - Real.exp (-(2 * (n : ℝ) * t)) ≤
+        2 * (n : ℝ) * t := by linarith
+    rw [normalizedWeight, if_neg hn]
+    apply (div_le_iff₀ hden).2
+    nlinarith
+
 /-- Exact identity needed to factor the ACTUAL harmonic cosh/sinh solution.
 No desired boundary operator equation is inserted as a hypothesis. -/
 theorem exp_mul_normalizedWeight (t : ℝ) (n : ℕ) (hn : n ≠ 0) :
