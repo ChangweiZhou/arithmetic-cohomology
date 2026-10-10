@@ -1,0 +1,244 @@
+{
+  "title": "Construct the original spectral zeta from the proved heat trace",
+  "base_commit": "4ef448bd56039d4e62553f3387412127af03e78e",
+  "source_count": 8,
+  "scope": [
+    "Derive positive-spectrum inverse-power summability and the Mellin/Dirichlet identity for Re(s)>1.",
+    "Construct the normalized two-term Mellin zeta and instantiate it for the original constructed Laplacian using the actual global heat expansion.",
+    "Prove agreement with the positive-spectrum Dirichlet series, differentiability at zero, zero value equal to the constant heat coefficient minus all zero modes, and residue limit at one equal to the leading heat coefficient."
+  ],
+  "not_claimed": [
+    "Determinant-line norm comparison or anomaly formula",
+    "GAGA or normalized Deligne-Riemann-Roch isometry"
+  ],
+  "runtime": {
+    "lean": "4.28.0",
+    "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "memory_mb": 6500,
+    "threads": 1,
+    "timeout_seconds": 180
+  },
+  "accepted_sources_dependency_order": [
+    {
+      "module": "RequestProject.Archimedean.HeatTwoTermMellinRemainder",
+      "path": "RequestProject/Archimedean/HeatTwoTermMellinRemainder.lean",
+      "source_sha256": "10fb0c956c785d7b8ba405751ac8bd23de136ba88192a3c7c6e77a00d7600851",
+      "git_blob_sha1": "bbff4aaef918903d9e16fd15b24d8523050154eb",
+      "imports": [
+        "RequestProject.Archimedean.HeatSpectralGap",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatTwoTermMellinRemainder",
+        "source_sha256": "10fb0c956c785d7b8ba405751ac8bd23de136ba88192a3c7c6e77a00d7600851",
+        "exit_code": 0,
+        "seconds": 4.727227404000587,
+        "finished_at_utc": "2026-10-10T13:56:14.497931+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "a66c01e458244181b819701add7b4a047a12419e41f081ab79d56095f78d54d7",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatPositiveMellinConvergence",
+      "path": "RequestProject/Archimedean/HeatPositiveMellinConvergence.lean",
+      "source_sha256": "b45b080d2c6cee7ddffb3534f7a26e7a0a273c836fe74cccf13b888d40f8c2f7",
+      "git_blob_sha1": "748619e87460a8a4e36e0e66b266dc73fabe43d9",
+      "imports": [
+        "RequestProject.Archimedean.HeatTwoTermMellinRemainder"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatPositiveMellinConvergence",
+        "source_sha256": "b45b080d2c6cee7ddffb3534f7a26e7a0a273c836fe74cccf13b888d40f8c2f7",
+        "exit_code": 0,
+        "seconds": 4.82936202899873,
+        "finished_at_utc": "2026-10-10T13:56:19.364558+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "7455403aa91b60584889a9ff053a491359831cf3c44c7ecb5f912a839c20f67f",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatTwoTermZetaFormula",
+      "path": "RequestProject/Archimedean/HeatTwoTermZetaFormula.lean",
+      "source_sha256": "bbbf638d8980dd321228b458535210fef2cd42c590fc9e164472625898846390",
+      "git_blob_sha1": "75c8f0ed1d0329e8d1c5df7b1950ad36ed111cc4",
+      "imports": [
+        "RequestProject.Archimedean.HeatTwoTermMellinRemainder",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatTwoTermZetaFormula",
+        "source_sha256": "bbbf638d8980dd321228b458535210fef2cd42c590fc9e164472625898846390",
+        "exit_code": 0,
+        "seconds": 5.229268897997827,
+        "finished_at_utc": "2026-10-10T13:59:04.445099+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "61baa95ccd14265b3ca17ef8a90821ed26c811a0c4402ed26748276ab0b5ebd3",
+      "original_log_sha256": "9133000cc49fde73098751de0db2bb3070c89830ccdd2c17eb18e20ba15f660e",
+      "public_log_text": "RequestProject/Archimedean/HeatTwoTermZetaFormula.lean:106:25: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nRequestProject/Archimedean/HeatTwoTermZetaFormula.lean:106:25: warning: 'ring' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n",
+      "public_log_sha256": "5484dfac4fec5408618be937c85216265bf6326f65df9b13f7e21d62ee3ec923"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatTwoTermMellinIdentity",
+      "path": "RequestProject/Archimedean/HeatTwoTermMellinIdentity.lean",
+      "source_sha256": "5f879e723a9a29e0b9899f2cb989b46b46f00c1dcb1775c25e97550342bd091c",
+      "git_blob_sha1": "fc94ae2c004afed494f1c43f8d4a1f65451efe15",
+      "imports": [
+        "RequestProject.Archimedean.HeatTwoTermZetaFormula"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatTwoTermMellinIdentity",
+        "source_sha256": "5f879e723a9a29e0b9899f2cb989b46b46f00c1dcb1775c25e97550342bd091c",
+        "exit_code": 0,
+        "seconds": 5.586878844998864,
+        "finished_at_utc": "2026-10-10T14:02:50.047221+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "ba0815ca7d9bdeeeb6debc216714411f6f05759a5e20330fa8beba9a52baa261",
+      "original_log_sha256": "20ef4a42be90955e6e4b59e8a2df5590cb46402ac2306ffad0869cc1aa960295",
+      "public_log_text": "RequestProject/Archimedean/HeatTwoTermMellinIdentity.lean:25:4: warning: Try `simp at hs` instead of `simpa using hs`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nRequestProject/Archimedean/HeatTwoTermMellinIdentity.lean:116:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n",
+      "public_log_sha256": "bd1c9c5d5491dc39cc1280d628ad8a7e096075129d9ba09761bca1c8c7e3baed"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatPositiveDirichletSummability",
+      "path": "RequestProject/Archimedean/HeatPositiveDirichletSummability.lean",
+      "source_sha256": "5916defbc012a6928c56e3e745d6986fcfcfffc94a9deae69f879fd69c473a91",
+      "git_blob_sha1": "3f0ad1e79c931cbb260694791d56a41c4c8c76a9",
+      "imports": [
+        "RequestProject.Archimedean.HeatPositiveMellinConvergence",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatPositiveDirichletSummability",
+        "source_sha256": "5916defbc012a6928c56e3e745d6986fcfcfffc94a9deae69f879fd69c473a91",
+        "exit_code": 0,
+        "seconds": 5.482805542000278,
+        "finished_at_utc": "2026-10-10T14:02:40.054677+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "19d332b2c6f60a81a834e1f97a718ed203a01f6c5791d0be3b0343df9f32dfd2",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatPositiveMellinDirichlet",
+      "path": "RequestProject/Archimedean/HeatPositiveMellinDirichlet.lean",
+      "source_sha256": "9f21efab52e932e6098ac91288245fd2de99858656b830ff6bd7cccc2f40ef74",
+      "git_blob_sha1": "c89aff3f7c724e6e86c70c617e575bf0a438a08b",
+      "imports": [
+        "RequestProject.Archimedean.HeatPositiveDirichletSummability",
+        "Mathlib.NumberTheory.LSeries.MellinEqDirichlet"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatPositiveMellinDirichlet",
+        "source_sha256": "9f21efab52e932e6098ac91288245fd2de99858656b830ff6bd7cccc2f40ef74",
+        "exit_code": 0,
+        "seconds": 5.082203547000972,
+        "finished_at_utc": "2026-10-10T14:05:00.045920+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "680216c25742bcbd6d27dd993ac74ebf9f76ad2a3d7baf10a3f22df583f65706",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+      "path": "RequestProject/Archimedean/HeatConstructedZetaContinuation.lean",
+      "source_sha256": "667f07f40755afc3d2f1594ae9cd375041cb1376e5e5ed3e0753d1464f2cf6e0",
+      "git_blob_sha1": "14ccec39365447c1bff50d84ed9b347234d2ef0e",
+      "imports": [
+        "RequestProject.Archimedean.HeatPositiveMellinDirichlet",
+        "RequestProject.Archimedean.HeatTwoTermMellinIdentity"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+        "source_sha256": "667f07f40755afc3d2f1594ae9cd375041cb1376e5e5ed3e0753d1464f2cf6e0",
+        "exit_code": 0,
+        "seconds": 4.430507064000267,
+        "finished_at_utc": "2026-10-10T14:05:04.516912+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "c706b4d6ffee30a601e8f07f5a8f4dd1a83e59c3b60691af8c43241450d41cb9",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHeatZetaContinuation.lean",
+      "source_sha256": "77391c8375cce37015984847d9fe61ca25733d7e9550006b9052a505309bbb3f",
+      "git_blob_sha1": "19ed7dced84ef55ce4cde0fc8cef084abaa6fc79",
+      "imports": [
+        "RequestProject.Archimedean.HeatConstructedZetaContinuation",
+        "RequestProject.Archimedean.ComplexFibreIntegratedHeatTwoTermExpansion"
+      ],
+      "accepted_receipt": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatZetaContinuation",
+        "source_sha256": "77391c8375cce37015984847d9fe61ca25733d7e9550006b9052a505309bbb3f",
+        "exit_code": 0,
+        "seconds": 5.031422047999513,
+        "finished_at_utc": "2026-10-10T14:07:14.169054+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "original_receipt_sha256": "cf608388562efe08e979f34d4aa5ef78613c491f57f324427ff0bc6aad752e99",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_log_text": "",
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "direct_project_boundary": [
+    {
+      "module": "RequestProject.Archimedean.HeatSpectralGap",
+      "path": "RequestProject/Archimedean/HeatSpectralGap.lean",
+      "source_sha256": "4c71affe9d5f4882166fe85049e72a2d88c521e1a1e6c30679c9afc931936304",
+      "git_blob_sha1": "b167ad801d84bafefffe79accdcba955d0a8d559"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHeatTwoTermExpansion",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHeatTwoTermExpansion.lean",
+      "source_sha256": "c68b17b0f69531c52396fcb5b653db1bffc50031f01464f79daafb0509c8b410",
+      "git_blob_sha1": "5cd53b4675c1ea15824cbc65a80564bc899de548"
+    }
+  ],
+  "generic_axiom_check": {
+    "declaration": "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "check_source_sha256": "0e1392d61afaf359e38aa8841992c4e63690b3a7b25038e5faad52178089d8f7",
+    "check_source": "import RequestProject.Archimedean.HeatConstructedZetaContinuation\n#print axioms ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation\n",
+    "log_path": "docs/verification/constructed-heat-zeta-axioms-20261010.log",
+    "log_sha256": "42ec606a2a2d529b95e3f7f7ebbd84f11cb555296ff2e2d7c71e0470f15027d1",
+    "log_text": "'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "scope": "Generic constructed continuation. This log does not claim an axiom check of the entire actual geometric source closure."
+  },
+  "provenance_note": "Receipts retain all source hashes, statuses, durations, timestamps and resource bounds. Private log paths are omitted; compiler source paths in warning text are rendered as repository-relative paths. Hashes of the original receipt and log bytes are retained separately. No source body was edited or recompiled for this package."
+}
