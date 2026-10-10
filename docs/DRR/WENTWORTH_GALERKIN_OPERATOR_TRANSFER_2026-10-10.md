@@ -40,6 +40,20 @@ The signed Wentworth form is recovered by
 and \(V_i=w_i\), in this paired real basis. In particular, no
 assumption \([P,V]=0\) or modewise scalar P eigenvalues occurs.
 
+## Moving-main reconciliation (verified)
+
+While the operator proof was being checked, `main` advanced to
+[`a3b00ad`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/a3b00ad655928705884d244f8e3803e9c52c8a02),
+merging the independent Faltings arithmetic/degeneration graph formalization.
+That commit adds the `RequestProject/Faltings/**` hierarchy, its audit,
+a Faltings workflow and handoff; its GitHub diff does not modify the
+`RequestProject/Archimedean/Wentworth*` modules. Consequently the new
+operator proof does not port, restate, or duplicate the checked 25 Faltings
+theorems. When PR #17 is integrated, both developments must be retained.
+The current branch was created from `44e405a`; its focused CI is a check
+of that precise source closure, not an assertion of a fresh all-repository
+build on the moving merged tree.
+
 ## Reuse map and non-duplication
 
 - `WentworthFourierJump.lean`: the prior scalar Fourier elimination and \(U^\pm\) Wronskian (not recopied).
