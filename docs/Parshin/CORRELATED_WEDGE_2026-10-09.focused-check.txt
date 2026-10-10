@@ -1,0 +1,315 @@
+⚠ [3135/3151] Replayed RequestProject.Parshin.Envelope.CauchyBinet
+warning: RequestProject/Parshin/Envelope/CauchyBinet.lean:86:32: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵,̵b̵,̵P̵i̵.̵b̵a̵s̵i̵s̵F̵u̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵]̵[̲f̲,̲ ̲b̲,̲ ̲P̲i̲.̲b̲a̲s̲i̲s̲F̲u̲n̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3142/3151] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3143/3151] Replayed RequestProject.Parshin.PetriTraceDuality.QuarticAlgebra
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:14:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.monicQuartic_monic`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:27:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PetriTraceDuality.root_relation`:
+  [Nontrivial R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PetriTraceDuality/QuarticAlgebra.lean:40:62: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [residue, ̲Module.Basis.coord_apply, ̲Finsupp.single_apply,̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3144/3151] Replayed RequestProject.Parshin.UnitCentre.Algebra
+warning: RequestProject/Parshin/UnitCentre/Algebra.lean:52:22: This simp argument is unused:
+  h5
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵2̵,̵h̵3̵,̵h̵4̵,̵h̵5̵]̵[̲h̲2̲,̲ ̲h̲3̲,̲ ̲h̲4̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3145/3151] Replayed RequestProject.Parshin.CorrelatedWedge.GridGram
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:24: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ,h̵c̵,̵ ̲star_add, ̲star_mul, ̲star_neg, ̲star_pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:27: This simp argument is unused:
+  star_add
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_a̵d̵d̵,̵s̵t̵a̵r̵_̵mul, ̲star_neg, ̲star_pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:36: This simp argument is unused:
+  star_mul
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_a̵d̵d̵a̲d̲d̲, ̲star_m̵u̵l̵,̵s̵t̵a̵r̵_̵neg, ̲star_pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:45: This simp argument is unused:
+  star_neg
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_add, ̲star_mul, ̲star_n̵e̵g̵,̵s̵t̵a̵r̵_̵pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:54: This simp argument is unused:
+  star_pow
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_add, ̲star_mul, ̲star_neg,s̵t̵a̵r̵_̵p̵o̵w̵,̵ ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:31:63: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [grid1, ̲gridX, ̲gridB, ̲gram1, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_add, ̲star_mul, ̲star_neg, ̲star_pow,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:33:20: This simp argument is unused:
+  Complex.I_sq
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵I̵_̵s̵q̵,̵h̵p̵.̵1̵,̵h̵p̵.̵2̵.̵1̵,̵h̵p̵.̵2̵.̵2̵.̵1̵]̵[̲h̲p̲.̲1̲,̲ ̲h̲p̲.̲2̲.̲1̲,̲ ̲h̲p̲.̲2̲.̲2̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:33:38: This simp argument is unused:
+  hp.2.1
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵I̵_̵s̵q̵,̵h̵p̵.̵1̵,̵h̵p̵.̵2̵.̵1̵,̵h̵p̵.̵2̵.̵2̵.̵1̵]̵[̲C̲o̲m̲p̲l̲e̲x̲.̲I̲_̲s̲q̲,̲ ̲h̲p̲.̲1̲,̲ ̲h̲p̲.̲2̲.̲2̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:33:45: This simp argument is unused:
+  hp.2.2.1
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵I̵_̵s̵q̵,̵h̵p̵.̵1̵,̵h̵p̵.̵2̵.̵1̵,̵h̵p̵.̵2̵.̵2̵.̵1̵]̵[̲C̲o̲m̲p̲l̲e̲x̲.̲I̲_̲s̲q̲,̲ ̲h̲p̲.̲1̲,̲ ̲h̲p̲.̲2̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:32:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:33:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:41:24: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  simp [grid2, ̲gridX, ̲gridB, ̲gram2, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ,h̵c̵,̵ ̲star_add, ̲star_mul, ̲star_neg, ̲star_pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:41:27: This simp argument is unused:
+  star_add
+
+Hint: Omit it from the simp argument list.
+  simp [grid2, ̲gridX, ̲gridB, ̲gram2, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_a̵d̵d̵,̵s̵t̵a̵r̵_̵mul, ̲star_neg, ̲star_pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:41:45: This simp argument is unused:
+  star_neg
+
+Hint: Omit it from the simp argument list.
+  simp [grid2, ̲gridX, ̲gridB, ̲gram2, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_add, ̲star_mul, ̲star_n̵e̵g̵,̵s̵t̵a̵r̵_̵pow, ̲Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:41:63: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [grid2, ̲gridX, ̲gridB, ̲gram2, ̲Matrix.mul_apply, ̲Matrix.conjTranspose_apply,
+        Fin.sum_univ_succ, ̲hc, ̲star_add, ̲star_mul, ̲star_neg, ̲star_pow,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:82:28: This simp argument is unused:
+  Fin.prod_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵F̵i̵n̵.̵p̵r̵o̵d̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵n̵o̵r̵m̵_̵m̵u̵l̵,̵n̵o̵r̵m̵_̵i̵n̵v̵,̵n̵o̵r̵m̵_̵p̵o̵w̵]̵[̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲d̲i̲a̲g̲o̲n̲a̲l̲,̲ ̲n̲o̲r̲m̲_̲m̲u̲l̲,̲ ̲n̲o̲r̲m̲_̲i̲n̲v̲,̲ ̲n̲o̲r̲m̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/GridGram.lean:82:47: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.det_diagonal, ̲Fin.prod_univ_succ, ̲norm_m̵u̵l̵,̵n̵o̵r̵m̵_̵inv, ̲norm_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3148/3151] Replayed RequestProject.Parshin.CorrelatedWedge.FSRows
+warning: RequestProject/Parshin/CorrelatedWedge/FSRows.lean:52:52: This simp argument is unused:
+  Matrix.mul_diagonal
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵s̵1̵,̵h̵n̵,̵l̵i̵m̵i̵t̵1̵,̵g̵r̵i̵d̵1̵,̵r̵o̵t̵a̵t̵e̵1̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲f̲s̲1̲,̲ ̲h̲n̲,̲ ̲l̲i̲m̲i̲t̲1̲,̲ ̲g̲r̲i̲d̲1̲,̲ ̲r̲o̲t̲a̲t̲e̲1̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲i̲a̲g̲o̲n̲a̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/FSRows.lean:53:43: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵s̵1̵,̵h̵n̵,̵l̵i̵m̵i̵t̵1̵,̵g̵r̵i̵d̵1̵,̵r̵o̵t̵a̵t̵e̵1̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲f̲s̲1̲,̲ ̲h̲n̲,̲ ̲l̲i̲m̲i̲t̲1̲,̲ ̲g̲r̲i̲d̲1̲,̲ ̲r̲o̲t̲a̲t̲e̲1̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲d̲i̲a̲g̲o̲n̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲i̲a̲g̲o̲n̲a̲l̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/FSRows.lean:59:52: This simp argument is unused:
+  Matrix.mul_diagonal
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵s̵2̵,̵h̵n̵,̵l̵i̵m̵i̵t̵2̵,̵g̵r̵i̵d̵2̵,̵r̵o̵t̵a̵t̵e̵2̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲f̲s̲2̲,̲ ̲h̲n̲,̲ ̲l̲i̲m̲i̲t̲2̲,̲ ̲g̲r̲i̲d̲2̲,̲ ̲r̲o̲t̲a̲t̲e̲2̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲i̲a̲g̲o̲n̲a̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/FSRows.lean:60:43: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵s̵2̵,̵h̵n̵,̵l̵i̵m̵i̵t̵2̵,̵g̵r̵i̵d̵2̵,̵r̵o̵t̵a̵t̵e̵2̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲f̲s̲2̲,̲ ̲h̲n̲,̲ ̲l̲i̲m̲i̲t̲2̲,̲ ̲g̲r̲i̲d̲2̲,̲ ̲r̲o̲t̲a̲t̲e̲2̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲d̲i̲a̲g̲o̲n̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲i̲a̲g̲o̲n̲a̲l̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3149/3151] Built RequestProject.Parshin.CorrelatedWedge.Coordinates (22s)
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:13:42: This simp argument is unused:
+  Complex.div_re
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵h̵o̵,̵p̵o̵w̵_̵t̵w̵o̵,̵C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵r̵e̵,̵C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵i̵m̵]̵[̲r̲h̲o̲,̲ ̲p̲o̲w̲_̲t̲w̲o̲,̲ ̲C̲o̲m̲p̲l̲e̲x̲.̲d̲i̲v̲_̲i̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:13:57: This simp argument is unused:
+  Complex.div_im
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵h̵o̵,̵p̵o̵w̵_̵t̵w̵o̵,̵C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵r̵e̵,̵C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵i̵m̵]̵[̲r̲h̲o̲,̲ ̲p̲o̲w̲_̲t̲w̲o̲,̲ ̲C̲o̲m̲p̲l̲e̲x̲.̲d̲i̲v̲_̲r̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:17:12: This simp argument is unused:
+  star_div
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵h̵o̵,̵s̵t̵a̵r̵_̵d̵i̵v̵,̵s̵t̵a̵r̵_̵a̵d̵d̵,̵s̵t̵a̵r̵_̵m̵u̵l̵,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]̵[̲r̲h̲o̲,̲ ̲s̲t̲a̲r̲_̲a̲d̲d̲,̲ ̲s̲t̲a̲r̲_̲m̲u̲l̲,̲ ̲C̲o̲m̲p̲l̲e̲x̲.̲s̲t̲a̲r̲_̲d̲e̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:17:39: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵h̵o̵,̵s̵t̵a̵r̵_̵d̵i̵v̵,̵s̵t̵a̵r̵_̵a̵d̵d̵,̵s̵t̵a̵r̵_̵m̵u̵l̵,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]̵[̲r̲h̲o̲,̲ ̲s̲t̲a̲r̲_̲d̲i̲v̲,̲ ̲s̲t̲a̲r̲_̲a̲d̲d̲,̲ ̲s̲t̲a̲r̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:33:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/CorrelatedWedge/Coordinates.lean:33:28: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3150/3151] Built RequestProject.Parshin.CorrelatedWedge (34s)
+ℹ [3151/3151] Built RequestProject.Parshin.CorrelatedWedge.Audit (113s)
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.Scaling 12
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.GridGram 34
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.Limits 10
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.Normalization 5
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.FSRows 16
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_MODULE RequestProject.Parshin.CorrelatedWedge.Coordinates 11
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_TOTAL_DECLARATIONS 88
+info: RequestProject/Parshin/CorrelatedWedge/Audit.lean:8:0: CORRELATED_WEDGE_KERNEL_PASSED
+Build completed successfully (3151 jobs).
