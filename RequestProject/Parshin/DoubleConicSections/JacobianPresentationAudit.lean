@@ -1,4 +1,5 @@
 import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
+import RequestProject.Parshin.DoubleConicSections.KaehlerPresentationMap
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.jacobianPairMap_kernel
 #print axioms ArithCoh.Parshin.DoubleConicSections.jacobianPairMap_surjective
@@ -8,3 +9,7 @@ import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
 
 #print axioms ArithCoh.Parshin.DoubleConicSections.chartKaehlerFrame_coordinates
 #print axioms ArithCoh.Parshin.DoubleConicSections.presentedToChartKaehler
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.chartUniversalPairMap_relation
+#print axioms ArithCoh.Parshin.DoubleConicSections.chartUniversalPairMap_relation_span_le_kernel
+#print axioms ArithCoh.Parshin.DoubleConicSections.chartPresentedToKaehlerCanonical
