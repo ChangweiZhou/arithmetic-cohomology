@@ -44,11 +44,12 @@ local notation "L0" => complexFibreIntegratedWeakLaplacianEigenspace C σ hSmoot
 local notation "L1" => complexFibreIntegratedWeakLaplacianEigenspace C σ hSmooth L P A1 H
 
 /-- Positive geometric scaling is nonzero in the actual complex coefficient field. -/
-theorem complexFibreAreaScaleCoeff_ne_zero : (c : ℂ) ≠ 0 :=
-  Complex.ofReal_ne_zero.mpr hc.ne'
+theorem complexFibreAreaScaleCoeff_ne_zero (c : ℝ) (hc : 0 < c) :
+    (c : ℂ) ≠ 0 :=
+  Complex.ofReal_ne_zero.mpr (ne_of_gt hc)
 
 /-- This is purely scalar arithmetic, not an assumed spectral scaling law. -/
-theorem complexFibreAreaScaleEigScalar_cancel (lam : ℂ) :
+theorem complexFibreAreaScaleEigScalar_cancel (c : ℝ) (hc : 0 < c) (lam : ℂ) :
     (c : ℂ) * (((c : ℂ)⁻¹) * lam) = lam := by
   calc
     (c : ℂ) * (((c : ℂ)⁻¹) * lam) =
@@ -97,8 +98,13 @@ theorem complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv_apply
 theorem complexFibreIntegratedWeakLaplacianEigenspace_areaScale_norm
     (lam : ℂ) (x : L0 lam) :
     ‖complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv
-       C σ hSmooth L P A H c hc lam x‖ = ‖x‖ :=
-  (U).norm_map (x : E0)
+       C σ hSmooth L P A H c hc lam x‖ = ‖x‖ := by
+  change
+    ‖((complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv
+      C σ hSmooth L P A H c hc lam x :
+      L1 (((c : ℂ)⁻¹) * lam)) : E1)‖ = ‖(x : E0)‖
+  rw [complexFibreIntegratedWeakLaplacianEigenspace_areaScale_equiv_apply]
+  exact (U).norm_map (x : E0)
 
 /-- Exact equality of multiplicities for the two genuine operator
 eigenspaces, obtained by the constructed geometric equivalence. -/
