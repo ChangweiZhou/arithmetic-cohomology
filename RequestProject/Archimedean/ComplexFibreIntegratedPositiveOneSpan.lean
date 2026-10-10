@@ -86,7 +86,7 @@ theorem complexFibreIntegratedNonfixedBasis_derivative_eq_smul_dbar
       (complexFibreIntegratedWeakResolvent_dbar C σ hSmooth L P A H (B i.val)).symm
     _ = T (i.val.1 • (⟨B i.val, hdom⟩ : (T).domain)) :=
           congrArg (fun v : (T).domain => T v) hSmul
-    _ = i.val.1 • T ⟨B i.val, hdom⟩ := map_smul T _ _
+    _ = i.val.1 • T ⟨B i.val, hdom⟩ := LinearPMap.map_smul T _ _
     _ = i.val.1 • complexFibreIntegratedNonfixedDbarBasisVector
         C σ hSmooth L P A H i := rfl
 
