@@ -18,7 +18,7 @@ space; their closure of span is the closed range of the original dbar.
 No finite-dimensional harmonic kernel, degree-one heat trace, GAGA,
 or Quillen metric is assumed or proved.
 
-DRAFT: source-level proof only; fresh Lean compilation and axiom audits are
+DRAFT: source-level proof only; fresh Lean compilation and logical-dependency audits are
 required before this theorem may be cited as kernel-checked.
 -/
 
