@@ -30,6 +30,7 @@ for module in modules:
 config = [ROOT / name for name in ['lakefile.toml', 'lake-manifest.json', 'lean-toolchain',
                                         'scripts/check_petri_support_certificate.py', 'scripts/check_source.py']]
 config.append(ROOT / 'docs/Parshin/sources/petri_support_certificate_20261010/SOURCE.txt')
+config.append(ROOT / 'docs/Parshin/PETRI_SUPPORT_CERTIFICATE_2026-10-10.md')
 compiler = Path('/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin')
 sysroot = ROOT / '.verification/fixed-model-build/toolchain'
 compilers = [compiler / 'lean', sysroot / 'bin/lean',

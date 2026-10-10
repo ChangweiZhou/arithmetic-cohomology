@@ -43,8 +43,8 @@ Claims in the user's three-stratum table NOT proved by this package:
   Delta1 example; the residual N requires justified stable normalization.
 * The stated Delta0 transversality expansion and stable Cartier transport.
 * A global replacement certificate, function-field height theorem, or
-  arithmetic BMY inequality. No candidate global relation was supplied
-  in the source, and none is postulated here.
+  arithmetic BMY inequality. The subsequently fetched computation record supplies a rational-function
+  candidate; its global divisor/metric identification is not postulated here.
 
 The support obstruction alone does not disprove a global height estimate.
 Other places, comparison lattices and coefficient norms can carry costs.
@@ -53,7 +53,14 @@ possible extensions; no theorem about them is claimed in this package.
 
 No existing peer WIP is imported or modified. Only focused builds are used.
 
-Verification: PASS; 15 kernel-checked declarations across 2 producers,
+Verification: PASS; 18 kernel-checked declarations across 2 producers,
 3108 focused Lake jobs, frozen inputs unchanged, zero proof escapes.
 Recursive axioms: propext, Classical.choice, Quot.sound only.
 Receipt: PETRI_SUPPORT_CERTIFICATE_2026-10-10.verification.json.
+
+Concurrent-source update: the fetched Petri support record supplies the
+integral homogeneous identity v^4=4u^3*u-(4u^4-v^4). It is now proved
+for arbitrary commutative rings; simultaneous field-valued vanishing of
+u and the discriminant forces v=0. In the actual affine parameter ring,
+(a)+(1-4a^4) is the unit ideal. This separates disjoint degeneration loci
+from a boundary-only contact bound; it does not yield the latter.
