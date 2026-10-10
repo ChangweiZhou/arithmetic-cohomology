@@ -20,3 +20,5 @@ It does not identify two arbitrarily indexed Hilbert bases.
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_norm
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigenspace_areaScale_finrank
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedResolventEigenspace_areaScale_finrank
+
+/-! CI rerun: explicit c/hc binding and literal subtype norm transport repaired in eigenspace equivalence. -/
