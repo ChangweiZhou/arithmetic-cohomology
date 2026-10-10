@@ -44,7 +44,7 @@ public structure DualGraph where
 
 For a versal deformation of a punctured semistable curve, the Faltings
 invariant `δ(s)` is asymptotic, uniformly in `s`, to an explicit formula
-in the dual graph (the `principal` part: `6·log|det Y|` plus the graph
+in the dual graph (the `principal` part: `−6·log|det Y|` plus the graph
 terms in `g_Γ`, `c(Γ)`, the `s_e`), up to a uniformly bounded remainder.
 The paper's conclusion: `δ` is bounded below. -/
 public structure FaltingsDegenerationData (Γ : DualGraph) (g : ℕ) where
@@ -90,7 +90,7 @@ public def separatingNodePrincipal {g g₁ g₂ : ℕ} (N : SeparatingNodeData g
 
 /-- Faltings §7, second worked example: an irreducible nodal degeneration.
 The dual graph has one vertex and one loop edge; `log|det Y|` is asymptotic
-to `log(s_e)`, and `δ` has asymptotic `6·log(s_e) + (4g−1)/(3g)·s_e`
+to `log(s_e)`, and `δ` has asymptotic `−6·log(s_e) + (4g−1)/(3g)·s_e`
 (cf. [6, Thm 4.8], [7, Main Theorem]). -/
 public structure LoopNodeData (g : ℕ) where
   hg : 1 < g
@@ -100,6 +100,6 @@ public structure LoopNodeData (g : ℕ) where
 
 /-- The explicit principal part for a loop node. -/
 public def loopNodePrincipal {g : ℕ} (N : LoopNodeData g) : ℝ :=
-  6 * Real.log N.se + (4 * g - 1) / (3 * g) * N.se
+  -6 * Real.log N.se + (4 * g - 1) / (3 * g) * N.se
 
 end ArithCoh.Faltings.Degenerating.Bridge

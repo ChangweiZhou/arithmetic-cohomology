@@ -81,7 +81,7 @@ public def separatingNodeData_of {g g₁ g₂ : ℕ} (N : SeparatingNodeData g g
   bounded_below := hbb
 
 /-- §7, loop node: the degeneration datum with the paper's explicit
-principal part `6·log(s_e) + (4g−1)/(3g)·s_e`. -/
+principal part `−6·log(s_e) + (4g−1)/(3g)·s_e`. -/
 public def loopNodeData_of {g : ℕ} (N : LoopNodeData g)
     (δfun : ℝ → ℝ) (rem : ℝ → ℝ) (hrem : ∃ C, ∀ s, |rem s| ≤ C)
     (hδ : ∀ s, δfun s = loopNodePrincipal N + rem s)
