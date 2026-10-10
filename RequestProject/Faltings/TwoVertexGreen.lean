@@ -48,8 +48,7 @@ theorem twoVertexGreen_poisson (s a b : ℝ)
     twoVertexLaplacian s (twoVertexGreen s a b p) q =
       twoVertexMass a b q - (if q = p then 1 else 0) := by
   cases p <;> cases q <;>
-    simp only [twoVertexLaplacian, twoVertexGreen, twoVertexMass,
-      Bool.false_eq_true, Bool.true_eq_false, if_true, if_false] <;>
+    simp [twoVertexLaplacian, twoVertexGreen, twoVertexMass] <;>
     field_simp [hs, hg] <;> ring
 
 /-- The genus-weighted mean is zero, fixing the Green constant uniquely. -/
@@ -58,7 +57,7 @@ theorem twoVertexGreen_mean_zero (s a b : ℝ)
     twoVertexMass a b false * twoVertexGreen s a b p false +
       twoVertexMass a b true * twoVertexGreen s a b p true = 0 := by
   cases p <;>
-    simp only [twoVertexMass, twoVertexGreen, if_true, if_false] <;>
+    simp [twoVertexMass, twoVertexGreen] <;>
     field_simp [hg] <;> ring
 
 /-- For positive edge length and genera the off-diagonal Green entry
