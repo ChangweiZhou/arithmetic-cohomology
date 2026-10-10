@@ -45,6 +45,8 @@ with `C` a `2×2` matrix. The matrix `C` reduces to zero on the **entire separat
 
 The assertion that `C` vanishes on all of `s=0`, rather than merely at the central point, is essential. It follows from the generic rank-four and component splitting over this boundary, not from rank four at a single closed point.
 
+**A global divisibility improvement (no Hartogs argument is needed).** On an étale-locally split separating boundary, choose relative Hodge lifts `θ_e, θ_1, θ_2` whose restrictions belong to the elliptic and genus-two summands. For `j=1,2`, the actual product `θ_e θ_j` restricts to **zero as a global section of `ω²` on every fibre over `(s)`**, because one factor vanishes on each normalized component. Properness, relative duality and cohomology-and-base-change yield the exact reduction `F/sF ≅ f_{0*}(ω_{C_0}²)` (locally on the boundary). Hence `θ_e θ_j∈sF`. Because `F` is locally free and `s` is regular, division produces unique **global relative bicanonical sections** `T_j` satisfying `s T_j=θ_e θ_j`, even when `P` is Weierstrass. At a Weierstrass point these divided sections need not be a *basis* of the two missing directions—that failure is precisely detected by their Wronskian. This avoids the formerly problematic attempt to extend a rational section by normal-surface Hartogs from one nodal chart.
+
 ## 3. First-order principal parts and the Wronskian
 
 At a separating node `uv=s`, choose the nodal dualizing frame `η=du/u=−dv/v` and locally write an elliptic and two genus-two Hodge forms as
