@@ -26,16 +26,16 @@ The algebraic theorem works for signed real coefficient vectors; its geometric d
 
 ## Concurrent main and nonduplication
 
-Concurrent main commit `6cf225e` adds `M5GreenFiniteMetricBridge`, identifying the **existing** reduced Green factors with off-diagonal Green data at actual complex points. This new module is different: it handles repetitions and the diagonal contribution, but has NOT yet instantiated its finite-index formula on M5 complex points. Merge both streams, never copy a second kernel.
+Concurrent main commit `6cf225e` adds `M5GreenFiniteMetricBridge`, identifying the **existing** reduced Green factors with off-diagonal Green data at actual complex points. This new module is different: it handles repetitions and the diagonal contribution, and the current branch now adds `M5RepeatedPointMetricBridge`, instantiating the nonreduced formula on finite injective indexings of these same complex points. The off-diagonal sign, symmetry, and positivity come from existing M5 theorems. Merge both streams; never copy a second kernel.
 
 ## Still-unproved genuine geometric steps
 
 1. Build and normalize the Arakelov Green kernel and the residue/tangent norm `rho` at actual complex points, including frame-change coherence. M5 currently needs a named spectral analytic premise.
-2. Instantiate the nonreduced recurrence on labelled finite subsets of the original M5 complex points, respecting positivity and the source's `g=-log G` sign.
+2. Extend the currently checked finite-index numerical bridge to actual invertible tangent/residue fibres, proving frame-change and the geometric quotient line's norm at every insertion.
 3. Construct the actual metrized determinant of cohomology and prove the **existing** geometric insertion map is an isometry for this independently constructed norm. It is circular to define the norm solely by transporting it through a map being asserted isometric.
 4. Theta/Jacobian descent and the common normalization (Theorem 1(i,ii)); then genuine Haar/torsion arithmetic Euler characteristic from H0/H1, needed by Theorem 3.
 5. Hodge height comparison (Theorem 4(c)), Noether metric/boundary normalization (Theorem 6) and other theorems remain independent.
 
 This change **does not** close [Issue #24](https://github.com/ChangweiZhou/arithmetic-cohomology/issues/24), assert Faltings 1984 Riemann–Roch, or formalize the 2021 degeneration paper.
 
-Focused CI for the executable theorem: https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38087024647 . Verify pinned `lake build RequestProject.Faltings`, `lake env lean RequestProject/Faltings/Audit.lean`, and `scripts/check_source.py` before acceptance. A green focused CI is not a full repository build.
+Initial executable proof passed focused CI: https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38087024647 . Merged-main M5 specialization verification: https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38087441593 . Verify pinned `lake build RequestProject.Faltings`, `lake env lean RequestProject/Faltings/Audit.lean`, and `scripts/check_source.py` before acceptance. A green focused CI is not a full repository build.
