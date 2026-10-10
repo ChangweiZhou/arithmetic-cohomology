@@ -295,3 +295,49 @@ assertion that such a map has already been constructed for the stable
 family.
 
 At time of writing, this new module is **not yet CI-verified**.
+
+
+## 7. Exact source-level handoff after iteration 2
+
+The next **nonduplicative** Hodge-model task should combine the
+already present declarations:
+
+```text
+Moduli.detComplexClass_of_qiso
+    [moduli Cech two-term model ↔ an actual S4/S6 finite two-term model]
+DRR.Divisor.modelLambdaClass_eq_sheafLambdaClass
+    [S4 finite model ↔ actual sheaf-cohomology determinant]
+DRR.HorizontalIteration.CurveLine.lambda
+    [actual curveLambda of the structure sheaf]
+```
+
+The square-bracketed map-producing steps above are **not supplied** by
+this bridge: the `Moduli.TwoTermComplex` model and S4
+`FiniteProjectiveModel` are distinct object types, and the adapters,
+term maps, quasi-isomorphism proofs, and chosen-frame independence
+must be built explicitly. In particular one cannot simply use
+`change` to identify the moduli determinant with `curveLambda`.
+After that model comparison, instantiate the exact
+`curve_normalization_of_cech_quasi_iso` theorem.
+
+For GAGA, the corresponding concrete source diagram is:
+
+```text
+H¹_alg(L) → H¹_an(L)                [actual evaluation/Ext map]
+   ↓ algebraic Serre pairing           ↓ analytic Serre pairing
+Hom(H⁰_alg(Ldual), ℂ) ← Hom(H⁰_an(Ldual), ℂ)
+                       [dual of actual H⁰ comparison]
+```
+
+Proving the pairings perfect and the square commutative is distinct
+from proving H⁰ GAGA for `Ldual`; the new `gagaH1_bijective_of_serre`
+then supplies H¹ bijectivity with no free H¹ assumption.
+
+### CI split
+
+Two independent focused checks are available on the working branch:
+* [original GAGA/Mumford absolute bridge](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38092474564)
+* [actual GAGA determinant and Mumford Čech quasi-isomorphism](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38093149484)
+
+They each require successful compilation and printed kernel axioms
+before acceptance. The runner allocation itself is not a certificate.
