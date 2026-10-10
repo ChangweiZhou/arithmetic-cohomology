@@ -1,0 +1,36 @@
+name: DRR M2 actual completed area-scale unitary
+on:
+  push:
+    branches:
+      - codex/drr-spectral-determinant-line-bridge-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingCompletionUnitaryAudit.lean'
+      - '.github/workflows/drr-area-scale-completion-unitary.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: drr-area-completion-unitary-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile actual dense-extension of smooth unitary to completed Hilbert L2
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingCompletionUnitaryAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

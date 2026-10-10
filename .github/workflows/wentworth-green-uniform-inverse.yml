@@ -1,0 +1,29 @@
+name: Wentworth uniform Green inverse norm
+on:
+  push:
+    branches: [codex/wentworth-green-uniform-inverse-bound-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthFourierGreenUniform*.lean'
+      - '.github/workflows/wentworth-green-uniform-inverse.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check uniform Green inverse norm and recursive kernel axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthFourierGreenUniformBoundAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

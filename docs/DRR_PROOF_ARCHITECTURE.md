@@ -1,7 +1,20 @@
 # DRR on an arithmetic surface: a project-native proof architecture
 
-**Status: design document with hand-checked mathematics. Nothing here is compiled** (no Lean
-toolchain in this session). Evidence tags as in `docs/DRR_DETERMINANT_API_AUDIT.md`:
+**Status update (2026-10-10):** This is a *historical proof-architecture
+document*, originally written without running a Lean compiler in its
+authoring session. The original `Nothing here is compiled` statement is
+not a current claim about the repository: multiple actual determinant,
+horizontal-relative DRR, Serre, finite weak H¹, and spectral-zeta
+producers have since passed focused Lean checks (see the dated
+`docs/DRR_*.verification.json` files). These checks do **not** prove the
+complete canonical, integral, metrized DRR isomorphism. In particular,
+MUM-global, arbitrary-line pairing/VAR coherence, genuine GAGA,
+Quillen metric transport, and geometric constant normalization remain
+open, as identified in the Parshin Claude audit on
+`codex/parshin-ramification`,
+`docs/DRR/DRR_OPEN_ITEMS_2026-10-10.md`.
+
+Evidence tags as in `docs/DRR_DETERMINANT_API_AUDIT.md`:
 **[S]** source, **[P]** supplied preprint, **[T]** project TeX, **[D]** derived here, **[M]** recalled.
 
 Decision history. (1) Initially the owner asked for a proof built from the existing machinery rather than a

@@ -1,0 +1,45 @@
+import RequestProject.Archimedean.WentworthHarmonicQShortTime
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_zero
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_time_zero
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.exp_mul_normalizedWeight
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalRaw_sq_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalCLM_norm_le_half
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_lt_one
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_apply
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_zero
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_initial
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicVelocity_initial_positive
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicVelocity_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_exp_normalized
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_eq_graphForward
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_zero_mode
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicDomain_iff_graph
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicPosition_inverse
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicInverse_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicInverse_position
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicGraphEquiv
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicInverse_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicInverse_norm_le_of_Q
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.normalizedWeight_le_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalRaw_sq_le_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalHilbert_norm_le_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.radialDiagonalCLM_norm_le_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_le_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.harmonicK_norm_lt_one_of_short_time
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicPosition_inverse
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicInverse_norm_le
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.exists_short_positive_time
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicInverse_position
+#print axioms ArithCoh.Archimedean.WentworthHarmonicQ.shortTimeHarmonicGraphEquiv

@@ -1,0 +1,35 @@
+name: DRR M2 original Laplacian and resolvent multiplicities
+on:
+  push:
+    branches:
+      - codex/drr-m2-checked-eigenspace-equiv-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenReverse.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenReverseAudit.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenEquiv.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenEquivAudit.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingResolventMultiplicities.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingResolventMultiplicitiesAudit.lean'
+      - '.github/workflows/drr-m2-accepted-two-way.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check genuine unbounded two-way spectral transport and true resolvent multiplicities
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingResolventMultiplicitiesAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

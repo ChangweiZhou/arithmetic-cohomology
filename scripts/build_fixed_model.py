@@ -73,6 +73,7 @@ def main() -> int:
         'scope': 'Ordinary full default-target Lake build, with valid cache reuse',
         'maximum_compiler_processes': capacity,
         'compiler_threads': 1,
+        'lake_scheduler_threads': capacity,
         'official_compiler': str(OFFICIAL / 'bin/lean'),
         'resource_delegate': delegate,
         'compiler_sha256': digest(OFFICIAL / 'bin/lean'),
@@ -82,7 +83,7 @@ def main() -> int:
     command = [str(OFFICIAL / 'bin/lake'), '--no-cache', 'build', *sys.argv[1:]]
     report['command'] = command
     environment = {**os.environ, 'LEAN_SYSROOT': str(toolchain),
-                   'LAKE_OVERRIDE_LEAN': 'true', 'LEAN_NUM_THREADS': '1',
+                   'LAKE_OVERRIDE_LEAN': 'true', 'LEAN_NUM_THREADS': str(capacity),
                    'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
     log = STATE / 'lake-build.log'
     with log.open('w') as stream:

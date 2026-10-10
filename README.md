@@ -1,5 +1,20 @@
 # Arithmetic cohomology
 
+## Second main integration, 2026-10-10
+
+New Wentworth, Faltings and full degree-one spectral work is integrated and
+verified. See [the second integration report](docs/MAIN_INTEGRATION_ROUND2_2026-10-10.txt)
+and [its build and audit summary](verification/main-integration-20261010-round2/summary.json).
+
+## Main integration, 2026-10-10
+
+The current source integration and build evidence are recorded in
+[the main integration report](docs/MAIN_INTEGRATION_2026-10-10.txt) and
+[its verification summary](verification/main-integration-20261010/summary.json).
+This includes the later Serre, Mumford, Faltings, DRR and spectral developments.
+The earlier checkpoint descriptions below are preserved as historical context;
+current DRR proof boundaries are documented under `docs/DRR/`.
+
 Lean formalization of the arithmetic-cohomology manuscript, starting from
 Aristotle's Round 4D delivery. The preserved upstream reports document the scope
 and assumptions of each previous round.
@@ -8,9 +23,22 @@ and assumptions of each previous round.
 
 The delivered development constructs base-ring-linear finite projective models,
 model-independent compact-cone duality and detailed projective-line calculations.
-The general proper-curve endpoint **still assumes finiteness of H⁰ and H¹**.
-General geometric duality, the determinant/metric inputs for end-to-end DRR, and
-the genuine filtered Hodge-localization construction remain separate obligations.
+**Status correction (2026-10-10).** The S4/C7 arithmetic-curve development
+has since proved `arithmeticCurve_H0_finite` and `arithmeticCurve_H1_finite`
+under its specified projective arithmetic-curve geometry, without separately
+postulating these cohomology finiteness statements
+(`docs/S4_C7_CHECKPOINT4.md`). The original sentence that the current
+arithmetic-curve endpoint still assumes H⁰/H¹ finiteness was obsolete.
+This is not a theorem for every arbitrary proper curve. The genuine
+complex-fibre weak L² H¹ cokernel is also finite by the checked adjoint
+graph-compactness construction
+(`docs/DRR_ACTUAL_ADJOINT_FINITE_H1_2026-10-09.md`).
+
+Full geometric DRR remains open: arbitrary-line Deligne pairings and
+CUBE/VAR canonical isomorphisms; embedding-independent dualizing line;
+integral Mumford/discriminant gluing; determinant-lattice/GAGA transport;
+and actual Quillen/Arakelov/Bott–Chern metric normalization are
+separate from these accepted finiteness endpoints.
 
 The plan and exact exit gates are in [docs/ITERATIONS.md](docs/ITERATIONS.md).
 The external checker is the official Lean comparator; see

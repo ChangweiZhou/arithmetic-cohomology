@@ -26,7 +26,7 @@ local instance globalChartTestLinePairingPointTopology :
 
 /-- Literal single-chart formula for the actual integrated pairing against
 a supported receiving section. This is not an orthogonal-projection claim. -/
-theorem complexFibreIntegratedLinePairing_globalChartTest
+theorem complexFibreIntegratedLinePairing_supportedChartTest
     (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
     (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
     (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
@@ -76,6 +76,6 @@ theorem complexFibreIntegratedLinePairing_globalChartTest
       apply integral_congr_ae
       exact Eventually.of_forall fun z => by
         dsimp only [ρ, complexFibreLineScalarPairingDensity, g]
-        rw [complexFibreOriginalLineCoefficient_globalChartTest_self]
+        rw [complexFibreOriginalLineCoefficient_supportedChartTest_self]
 
 end ArithCoh.Archimedean

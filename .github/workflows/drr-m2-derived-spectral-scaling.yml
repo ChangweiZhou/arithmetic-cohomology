@@ -1,0 +1,31 @@
+name: DRR M2 derived scaled spectral control and zeta
+on:
+  push:
+    branches:
+      - codex/drr-m2-derived-zeta-scaling-20261010
+    paths:
+      - 'RequestProject/Archimedean/HeatDerivedSpectralScaling.lean'
+      - 'RequestProject/Archimedean/HeatDerivedSpectralScalingAudit.lean'
+      - '.github/workflows/drr-m2-derived-spectral-scaling.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check derived spectral control expansion and exact zeta scaling
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.HeatDerivedSpectralScalingAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

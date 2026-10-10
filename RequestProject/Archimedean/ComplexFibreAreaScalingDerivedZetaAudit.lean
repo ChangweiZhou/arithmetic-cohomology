@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingDerivedZeta
+
+#check @ArithCoh.Archimedean.complexFibreAreaScaleDerivedSpectralControl
+#check @ArithCoh.Archimedean.complexFibreAreaScaleDerivedTwoTermExpansion
+#check @ArithCoh.Archimedean.complexFibreAreaScaleDerivedZetaContinuation
+#check @ArithCoh.Archimedean.complexFibreAreaScaleDerivedZeta_deriv_zero
+#check @ArithCoh.Archimedean.complexFibreAreaScaleDerivedSpectralDeterminant_ratio
+
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleInv_pos
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleDerivedZeta_deriv_zero
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleDerivedSpectralDeterminant_ratio

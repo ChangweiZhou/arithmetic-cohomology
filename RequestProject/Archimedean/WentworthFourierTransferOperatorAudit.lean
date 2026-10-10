@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.WentworthFourierTransferRemainder
+
+/-!
+Wentworth Fourier transfer operator: focused recursive kernel audit.
+The only analytic input to the final Green-inverse composition is the
+explicit weighted Green positivity predicate, not a constructed surface.
+Trace norm and geometric Dirichlet-to-Neumann are NOT in scope.
+-/
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_zero
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_succ
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferAbsWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferNormBound_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferAbsWeight_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferAbsWeight_le_normBound
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_le_normBound
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRaw_sq_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferCLM_opNorm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferAbsWeight_eq_abs_uMinus
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferCLM_constant_zero
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_eq_abs_uMinus
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.outwardCLM_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.outwardCLM_opNorm_le_one
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.harmonicInverseCLM_eq_actual
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.harmonicInverseCLM_opNorm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRemainder_opNorm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferRemainder_norm_le

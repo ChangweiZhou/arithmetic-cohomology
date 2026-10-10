@@ -1,0 +1,32 @@
+import RequestProject.Archimedean.WentworthInfiniteShiftPerturbation
+
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturbUnit_val
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_left
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_right
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_solve
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_solve_unique
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_inverse_bound
+#print axioms ArithCoh.Archimedean.WentworthSmallPerturbation.perturb_inverse_opNorm_le
+
+#print axioms ArithCoh.Archimedean.WentworthHilbert.memℓp_two_iff_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthHilbert.rawToHilbert
+#print axioms ArithCoh.Archimedean.WentworthHilbert.hilbert_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthHilbert.norm_sq_eq_energy
+#print axioms ArithCoh.Archimedean.WentworthHilbert.outwardHilbert_norm_le
+
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedForward_backward
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_forward
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedBackward_norm_le
+#print axioms ArithCoh.Archimedean.WentworthPerturbedGraph.mixedGraphEquiv_symm_norm_le
+
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedRaw_squareSummable
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedHilbert_norm_le
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedCLM_norm_le
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_norm_le_half
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_norm_lt_one
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_zero
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.smallShift_cross
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedGraphEquiv
+#print axioms ArithCoh.Archimedean.WentworthShiftMixing.shiftedGraph_inverse_norm_le

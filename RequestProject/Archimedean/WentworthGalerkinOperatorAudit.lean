@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.WentworthGalerkinTransferIdentity
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.harmonicMode_wronskian
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonic_neumann_transfer
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonic_neumann_green_pairing
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicInteriorNeumann_green_positive
+
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.harmonic_sinh_pos
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicInteriorNeumann_ratio
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteHarmonicInteriorNeumann_operator_identity
+#print axioms ArithCoh.Archimedean.WentworthHarmonic.finiteWentworth_proposition35_operator

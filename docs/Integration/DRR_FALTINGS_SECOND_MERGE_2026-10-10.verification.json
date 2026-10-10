@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "base": "ab7e765",
+  "proof_commit": "007ec9444e25767f764dd57b247588210edb6db6",
+  "jobs": 9152,
+  "audited_endpoints": 81,
+  "targets": [
+    "RequestProject.Faltings.Audit",
+    "RequestProject.DRR.ArithmeticDRRNormalizationAudit",
+    "RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneAudit"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": {
+    "RequestProject/DRR/ArithmeticDRRIsometry.lean": "8626e15f5c58ed39835b756584bec151e7d9b5113e7486dda721036afd86794b",
+    "RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean": "349c057c892fbc512ac4d663cf0d0ba977517e7fa0c847a8370237f98188cf7b",
+    "RequestProject/DRR/ArithmeticDRRNormalizationAudit.lean": "0127ee49a01dc9a32fcdabea9fa2258636d0a1e4ad54009ed5d763a1f31d0fe7",
+    "RequestProject/Faltings.lean": "bb86cfd08fe7404ef6b5f5f6b5b9f31e9791094a1b8b0ddb36d5c144cb0e4a63",
+    "RequestProject/Faltings/Audit.lean": "ba0fc72d057b5d87f6dc649566b43a00dfb808c8447c422e88633699168c4f2f",
+    "RequestProject/Faltings/Calculus/ArithmeticSurface.lean": "768f7d2da26e94a9dc42ae4617e7901f7896eff909412a2cced4b93ed07447da",
+    "RequestProject/Faltings/Calculus/FormalArakelovDivisor.lean": "58ca6346f25042e11390bd604f7b857945d4f91967d5731e7ca4e4635aa707dd",
+    "RequestProject/Faltings/Calculus/WeightedFibreHodge.lean": "5bcbbcbd6572025a7c17a7a6de469254f24b8fabbd7b9a887def35a4709ad6bd"
+  },
+  "log_sha256": "96f8ebd53e949e70b3997f267e191b7e67902b16f79867b7bdc99da236618b1f",
+  "integration": "Weighted-fibre branch merged; spectral branch contributes only three reviewed DRR compatibility/ledger/audit files, preserving newer main spectral repairs. No Parshin branch merge.",
+  "repair": "Removed redundant ring tactic after field_simp solved weighted quadratic identity.",
+  "limits": "Focused dependency build, not full repository build; actual arithmetic-surface realization and geometric DRR comparisons remain independent obligations."
+}

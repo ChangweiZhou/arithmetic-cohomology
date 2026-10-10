@@ -45,7 +45,7 @@ theorem complexFibreOriginalLineCoefficient_globalChartTest
       (fun h => hz h.1), zero_mul]
 
 /-- The receiving chart recovers the literal compact test, everywhere. -/
-theorem complexFibreOriginalLineCoefficient_globalChartTest_self
+theorem complexFibreOriginalLineCoefficient_supportedChartTest_self
     (j : ComplexFibreLineFrameChartIndex C σ L)
     (u : 𝓓(complexFibreLineFrameTarget C σ hSmooth L j, ℂ)) (z : ℂ) :
     complexFibreOriginalLineCoefficient C σ hSmooth L
@@ -74,7 +74,7 @@ theorem complexFibreOriginalLineDbarCoefficient_globalChartTest_self
   · have hrep : ∀ w : {w : ℂ // w ∈ (complexFibreOpenLineFrameChart C σ hSmooth L ⊤ j).target},
         u w.val = (complexFibreGlobalChartTestSection C σ hSmooth L j u).val j w := by
       intro w
-      have h := complexFibreOriginalLineCoefficient_globalChartTest_self C σ hSmooth L j u w.val
+      have h := complexFibreOriginalLineCoefficient_supportedChartTest_self C σ hSmooth L j u w.val
       rw [complexFibreOriginalLineCoefficient, dif_pos w.property.1] at h
       exact h.symm
     rw [complexFibreOriginalLineDbarCoefficient, dif_pos hz,

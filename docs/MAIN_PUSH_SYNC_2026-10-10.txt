@@ -1,0 +1,18 @@
+MAIN PUSH SYNCHRONIZATION, 2026-10-10
+
+Remote main advanced before the requested push. Merged bde95356094340ea02694cdf593e5f2510d230cd
+into local main 9c0a33f, preserving all previous integration work. The three
+add/add conflicts in the Faltings import, audit and workflow files were resolved
+with the remote versions, which strictly extend the local copies.
+
+Added the remote finite graph projection/radical and Wentworth noncommuting
+Galerkin operator identities. No new Parshin or Integration source paths.
+
+The combined full default-target Lake build passed 10824 jobs on Lean 4.28.0,
+with an unchanged frozen source/configuration snapshot. The source scan passed
+2798 Lean files. Dedicated Faltings and Wentworth audits compiled;
+all 7654 printed axiom dependency lists contain only propext,
+Classical.choice and Quot.sound. Earlier integration audits and test receipts
+remain historical evidence for their frozen sources.
+
+Current synchronization build receipts: verification/main-push-sync-20261010/.

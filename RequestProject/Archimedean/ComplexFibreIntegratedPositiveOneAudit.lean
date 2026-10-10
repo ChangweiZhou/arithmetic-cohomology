@@ -1,0 +1,54 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedFullOneTraceLedger
+import RequestProject.Archimedean.ComplexFibreIntegratedFullOneOperatorUniqueness
+import RequestProject.Archimedean.ComplexFibreIntegratedPositiveOneSpectralSums
+
+/-!
+# Focused DRR positive-one verification gate
+
+This file intentionally uses ordinary `import`, not the Lean `module`
+syntax, because the checked endpoint dependency reports use
+`#print axioms`. All imported producers and the pinned Mathlib
+closure must compile before any line below can be executed.
+
+No complete arithmetic DRR or Quillen theorem is claimed by these checks.
+Updated acceptance gate after merging main through a3b00ad and repairing the
+original span and degree-one harmonic zero-eigenspace elaboration failures.
+The separate scalar-only ConstructedSpectralMetricCandidate deliberately stays
+outside this operator-spectrum audit; it is not kernel-audited by this target.
+-/
+
+open ArithCoh.Archimedean
+
+#check @complexFibreIntegratedNonfixedDbarBasis_span_closure
+#check @complexFibreIntegratedDbarBasis_inner
+#check @complexFibreIntegratedNormalizedOneVector_orthonormal
+#check @complexFibreIntegratedNormalizedOneVector_span_closure
+#check @complexFibreIntegratedPositiveOneRangeHilbertBasis
+#check @complexFibreIntegratedPositiveOneRangeHilbertBasis_actualEigenEquation
+#check @complexFibreIntegratedPositiveOneIndexEquiv
+#check @complexFibreIntegratedPositiveOneHeatSeries_eq
+#check @complexFibreIntegratedPositiveOneDirichletSeries_eq
+#check @complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal
+#check @complexFibreIntegratedFullOneHilbertBasis
+#check @complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
+#check @complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
+#check @complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#check @complexFibreIntegratedFullOneSpectralTrace_weakHodgeIndex
+#check @complexFibreIntegratedFullOneBoundedOperator_ext
+#check @complexFibreIntegratedFullOneBoundedFamily_ext
+
+#print axioms complexFibreIntegratedNonfixedDbarBasis_span_closure
+#print axioms complexFibreIntegratedDbarBasis_inner
+#print axioms complexFibreIntegratedNormalizedOneVector_span_closure
+#print axioms complexFibreIntegratedPositiveOneRangeHilbertBasis
+#print axioms complexFibreIntegratedPositiveOneRangeHilbertBasis_actualEigenEquation
+#print axioms complexFibreIntegratedPositiveOneHeatSeries_eq
+#print axioms complexFibreIntegratedPositiveOneDirichletSeries_eq
+#print axioms complexFibreIntegratedWeakOneLaplacianEigenspace_zero_eq_orthogonal
+#print axioms complexFibreIntegratedFullOneHilbertBasis
+#print axioms complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace
+#print axioms complexFibreIntegratedFullOneSpectralTrace_zeroModeLedger
+#print axioms complexFibreIntegratedFullOneSpectralTrace_sub_zero
+#print axioms complexFibreIntegratedFullOneSpectralTrace_weakHodgeIndex
+#print axioms complexFibreIntegratedFullOneBoundedOperator_ext
+#print axioms complexFibreIntegratedFullOneBoundedFamily_ext
