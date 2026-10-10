@@ -24,6 +24,9 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.fibreIntersection_weighted_difference_formula
 #print axioms ArithCoh.Faltings.Calculus.fibreIntersection_nonpos
 #print axioms ArithCoh.Faltings.Calculus.fibreIntersection_zero_iff_multiple_of_full_fibre
+#print axioms ArithCoh.Faltings.Calculus.formalArakelov_decompose
+#print axioms ArithCoh.Faltings.Calculus.formalArakelov_finite_eq_infinite_iff
+#print axioms ArithCoh.Faltings.Calculus.infiniteFibre_at_self
 #print axioms ArithCoh.Faltings.Degeneration.unit_poisson_current_abs_le_one
 #print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_divergence_zero
 #print axioms ArithCoh.Faltings.Degeneration.projectionBasisFlow_orthogonal
