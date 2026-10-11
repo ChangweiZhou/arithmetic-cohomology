@@ -113,3 +113,41 @@ Neither smooth input density in the graph norm nor analytic continuation
 for arbitrary smooth data is silently assumed. This observation is a
 precision warning, not a demonstration that the corrected geometric
 Wentworth Lemma 3.3 is false.
+
+
+## Kernel-checked results of this iteration
+
+The mathematical work was divided into independently compiled small-import
+producers. Their CI receipts are reproducible and separate:
+
+| Endpoint / file | CI run | Build jobs | Recursive axiom endpoints |
+| --- | --- | ---: | ---: |
+| Zero-mode positive countermodel | [38100947821](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38100947821) | 3103 | 3 |
+| Arbitrary-sign finite flux tangent | [38101210138](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101210138) | 3108 | 2 |
+| Infinite lp² Green flux and pairing | [38101212633](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101212633) | 3131 | 5 |
+| Weighted form-domain regularity of maximal graph | [38101380356](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101380356) | 3134 | 8 |
+| Sharp form-domain squared-energy estimate | [38101313238](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101313238) | 3135 | 2 |
+| Full sharp inverse on mean-zero / zero-output-Q sectors | [38101860766](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101860766) | 3138 | 6 |
+
+Each listed focused build passed. The union of recursively reported axioms
+in every respective audit was only `propext`, `Classical.choice`,
+`Quot.sound`; no `sorryAx` or new custom axiom occurred.
+The complete inverse audit passed at source checkpoint
+[`f82fa93ff47ce8d06079d637ab8d5797eb81eccd`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/f82fa93ff47ce8d06079d637ab8d5797eb81eccd).
+
+The exact final theorem is
+
+    ‖greenHarmonicInverse(t,Q,g)‖ ≤ ‖g‖
+
+for all t>0 when g_0=0, with arbitrary bounded Q satisfying the original
+weighted Green form positivity. For general g the same theorem holds if
+`∀f,(Q f)_0=0`. No norm-Q smallness and no Fourier diagonality.
+These are proofs about the literal mixed-mode Fourier harmonic ODE
+graph, NOT about a constructed punctured-surface DtN map.
+
+The additional `WentworthLemma33SharpGraph.lean` module states the source's
+forward inequality directly on the maximal domain:
+`‖f‖ ≤ ‖harmonicTraceHilbert t Q f hf‖`.
+Its independent focused build is run
+[38102098173](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38102098173)
+and must succeed before this endpoint is marked kernel-verified.
