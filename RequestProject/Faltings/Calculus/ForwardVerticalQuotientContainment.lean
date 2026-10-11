@@ -75,8 +75,6 @@ theorem numberFieldVertical_quotient_length_ne_top_of_containsBasePrime
   letI : IsNoetherian B (B ⧸ J) := inferInstance
   exact Module.length_ne_top
 
-variable {K : Type} [Field K] [NumberField K]
-
 /-- Source-specific version on the TRUE affine DRR horizontal Cartier
 divisor. The input J need only CONTAIN the original pulled-back
 vertical ideal sheaf at the global affine chart. Because this genuine
