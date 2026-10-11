@@ -1,0 +1,31 @@
+import RequestProject.Parshin.DyadicEllipticTrace
+
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.minus_quotient_equation
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.plus_quotient_equation
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.minus_pullback_numerator
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.plus_pullback_numerator
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.pullback_matrix_det
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.klein_trace_sum
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.adjointTrace_pairing
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.trace_range_sandwich
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.trace_cokernel_length_le
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.even_quartic_c4
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.even_quartic_discriminant
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.quotient_discriminant
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.quotient_c4
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.constant_quotient_discriminant
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.deuring_c4
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.deuring_discriminant
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.deuring_root_polynomial
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.quartic_to_cubic
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.determinant_order
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.integral_parameter_correction
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.denominator_parameter_correction
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.dyadic_interval
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.improved_height
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.improved_residual
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.differential_order_sign
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.normalized_index_bound
+
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.minus_quotient_coordinates
+#print axioms ArithCoh.Parshin.DyadicEllipticTrace.plus_quotient_coordinates

@@ -1,0 +1,38 @@
+Dyadic elliptic trace formalization, 2026-10-10
+
+Source: user-supplied parshin_dyadic_elliptic_trace_2026-10-10.zip.
+The original files are preserved here as mathematical source material.
+
+Lean proves the quotient polynomial equations from the original tower relations,
+the differential numerator certificates, the pullback matrix determinant 4,
+and the Klein-four character trace identity. It proves the generic field
+coordinate equations on the open y != 0; it does not construct global scheme maps.
+Mathlib's actual WeierstrassCurve invariants are used for the even-quartic cubic,
+the elliptic quotient equations, and the Deuring family. The quartic-to-cubic
+relation is denominator-cleared, and the root polynomial is expanded exactly.
+
+The adjointTrace definition constructs an integral linear map from specified
+perfect integral pairings and an integral cohomology pullback. Its adjointness
+is proved. Given a sum-of-compositions identity for module maps, Lean proves
+mH lies in the sum of pullback ranges and bounds the cokernel's actual Module.length
+by that of H/mH. This is not a record assuming the desired dyadic interval.
+
+The determinant-order ledger, negative differential-order sign, ramification
+normalization, two correction formulas, interval, improved height estimate and
+signed residual are proved with their geometric valuation/index inputs explicit.
+
+Remaining substantive producers: extension of generic quotient maps to actual
+stable and good models; proper-flat Gorenstein integral duality and compatibility
+with generic residue trace; actual generic differential pullbacks; identification
+of the matrix character action with those traces; good elliptic models over finite
+extensions and differential/discriminant valuation transport; DVR rank-three
+length(H/2H)=3e; actual determinant index formula; normalized rational-parameter
+valuation cases. The Deuring polynomial identities do not construct an algebraic
+root with valuation 1/2 or establish an isomorphism of good models.
+
+Thus the actual stable Hodge lattice sandwich and the unconditional numerical
+interval for kappa are NOT established here. The interval theorem consumes the
+index formula and 0 <= theta <= 3. The earlier Hodge height comparison and any
+actual delta lower bound remain separate geometric/analytic inputs. No Noether,
+metrized Mumford, stable discriminant D2 identity, or global thickness result is
+claimed. A Weierstrass equation discriminant is not the genus-three node thickness.
