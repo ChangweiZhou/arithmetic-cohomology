@@ -90,9 +90,8 @@ theorem originalUnitInvariantGreen_fullSectionSeries_diverges
   have hFree : Function.Injective
       (fun u : (𝓞 K)ˣ => u • f) := by
     intro u v h
-    apply torsionFree_unit_orbit_injective f.val f.property
-      hTorsionFreeAt
-    exact congrArg Subtype.val h
+    exact (torsionFree_unit_orbit_injective f.val f.property
+      hTorsionFreeAt) (congrArg Subtype.val h)
   have hWeight (u : (𝓞 K)ˣ) :
       w (u • f) = w f := by
     dsimp [w]
@@ -100,8 +99,7 @@ theorem originalUnitInvariantGreen_fullSectionSeries_diverges
       localGreen hLocalScale u f]
   have hWeightPos : w f ≠ 0 := by
     dsimp [w]
-    exact (ENNReal.ofReal_ne_zero).mpr
-      (Real.exp_pos _)
+    exact ENNReal.ofReal_ne_zero_iff.mpr (Real.exp_pos _)
   exact full_lattice_unit_invariant_weight_diverges
     w f hFree hWeight hWeightPos
 
