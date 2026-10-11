@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.KaehlerAffineTildeComparison
+
+#print axioms ArithCoh.Archimedean.kaehlerAffineSectionClearing
+#print axioms ArithCoh.Archimedean.kaehlerRestricted_isIso_fromTildeΓ
+#print axioms ArithCoh.Archimedean.kaehlerRestrictedTildeIso
