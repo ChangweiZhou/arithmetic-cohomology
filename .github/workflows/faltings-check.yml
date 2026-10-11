@@ -19,7 +19,7 @@ concurrency:
 jobs:
   focused-lean-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       # Geometric builds are strictly opt-in on the G0a branch; this repository
