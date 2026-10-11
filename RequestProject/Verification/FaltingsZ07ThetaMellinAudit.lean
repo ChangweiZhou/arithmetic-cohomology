@@ -5,6 +5,8 @@ import RequestProject.Faltings.Calculus.DivisorZetaMellinRescaledPole
 import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
 import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
 import RequestProject.Faltings.Calculus.DivisorZetaNumberFieldUnitDivergence
+import RequestProject.Faltings.Calculus.DivisorZetaFiniteUnitOrbitFactor
+import RequestProject.Faltings.Calculus.DivisorZetaMellinToGreenReverse
 
 /-!
 Faltings 1984 p.421 reverse sweep Z07: focused source-only audit.
@@ -54,3 +56,12 @@ drafts into RequestProject.Faltings.lean and do not merge main.
 #print axioms ArithCoh.Faltings.Calculus.torsionFree_unit_orbit_injective
 #print axioms ArithCoh.Faltings.Calculus.numberField_units_infinite_of_positive_rank
 #print axioms ArithCoh.Faltings.Calculus.originalUnitInvariantGreen_fullSectionSeries_diverges
+
+#print axioms ArithCoh.Faltings.Calculus.freeUnitAction_orbitTimesGroupEquiv
+#print axioms ArithCoh.Faltings.Calculus.finiteUnitAction_full_tsum_eq_card_mul_orbits
+#print axioms ArithCoh.Faltings.Calculus.numberField_finiteUnits_fullSectionSum_factor
+
+-- Shared-branch composition synchronized with the actual
+-- hFactor-free Mellin coefficient theorem.
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_green_positive_residue_from_theta_Mellin
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_green_positive_residue_at_source_abscissa
