@@ -25,6 +25,12 @@ The diagonal scalar is thus DEFINED from the original analytic
 regular-part function at the actual point, in its original chosen
 canonical point chart, not independently supplied.
 
+IMPORTANT: the area witness A is a source-level positive smooth area.
+The independent identification with Faltings's CANONICAL genus-g
+orthonormal-holomorphic-differential measure remains open. Likewise
+the chosen local coordinate coefficient must be identified with the
+intrinsic residue/tangent fibre line norm before Theorem 1(iii).
+
 Conclusions:
   (1) original indexed kernel symmetric and positive off diagonal;
   (2) exact repeated-point recurrence with that original rho;
