@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Complex.Norm
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Faltings 1984, §§3 and Theorem 1: genuine canonical H0 evaluation norm
@@ -147,5 +148,136 @@ theorem complexFibreOmegaH0DiagonalDensity_pos_of_eval_ne_zero
     norm_pos_iff.mpr hEval
   have hG : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
   exact div_pos (sq_pos_of_pos hNorm) hG
+
+/-!
+## Minimal-norm point interpolation from the ORIGINAL cohomology metric
+
+A point-evaluation exact sequence is not merely an abstract short exact
+sequence: its quotient carries a norm determined by the original L2
+geometry. For any nonzero Riesz vector u, the Cauchy-Schwarz equality
+case constructs the least-norm preimage of an assigned point value.
+Specializing u to the actual omega H0 evaluation above computes its
+quotient norm from the genuine integrated H0 metric.
+
+This is the first analytic evaluation input toward a Bergman/Green
+insertion anomaly; it does NOT assume or prove a determinant
+isometry, nor identify the quotient metric with Faltings's Green
+residue metric. In general those norms are DIFFERENT without
+the appropriate torsion/Faltings correction.
+-/
+
+section EvaluationInterpolation
+
+variable {V : Type*} [NormedAddCommGroup V]
+  [InnerProductSpace ℂ V]
+
+/-- The explicit Riesz-minimal preimage of t under x |-> <u,x>. -/
+noncomputable def rieszLeastNormLift (u : V) (t : ℂ) : V :=
+  (t / ((‖u‖ : ℂ) ^ 2)) • u
+
+theorem rieszLeastNormLift_evaluation
+    (u : V) (hu : u ≠ 0) (t : ℂ) :
+    ⟪u, rieszLeastNormLift u t⟫_ℂ = t := by
+  have h : (‖u‖ : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)
+  unfold rieszLeastNormLift
+  rw [inner_smul_right, inner_self_eq_norm_sq_to_K]
+  exact div_mul_cancel₀ t (pow_ne_zero 2 h)
+
+/-- The norm of the minimal lift is the reciprocal norm of evaluation.
+This is a genuine Hilbert-space calculation, not a supplied quotient
+norm or an assumed exact-sequence isometry. -/
+theorem rieszLeastNormLift_norm
+    (u : V) (hu : u ≠ 0) (t : ℂ) :
+    ‖rieszLeastNormLift u t‖ = ‖t‖ / ‖u‖ := by
+  have h : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
+  have hnorm : ‖((‖u‖ : ℂ) ^ 2)‖ = ‖u‖ ^ 2 := by
+    rw [norm_pow, Complex.norm_of_nonneg (norm_nonneg u)]
+  unfold rieszLeastNormLift
+  calc
+    ‖(t / ((‖u‖ : ℂ) ^ 2)) • u‖ =
+        (‖t‖ / ‖((‖u‖ : ℂ) ^ 2)‖) * ‖u‖ := by
+          rw [norm_smul, norm_div]
+    _ = ‖t‖ / ‖u‖ := by
+      rw [hnorm]
+      field_simp [h]
+
+/-- Among ALL vectors with prescribed point evaluation t, the explicit
+lift has the least original L2 norm. Equality comes from the actual
+Cauchy-Schwarz bound, not from a chosen determinant metric. -/
+theorem rieszLeastNormLift_minimal
+    (u : V) (hu : u ≠ 0) (t : ℂ)
+    (v : V) (hv : ⟪u, v⟫_ℂ = t) :
+    ‖rieszLeastNormLift u t‖ ≤ ‖v‖ := by
+  have hp : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  have hcs : ‖t‖ ≤ ‖u‖ * ‖v‖ := by
+    simpa only [hv] using norm_inner_le_norm u v
+  rw [rieszLeastNormLift_norm u hu t]
+  exact (div_le_iff₀ hp).mpr hcs
+
+end EvaluationInterpolation
+
+/-- A point interpolation vector constructed from the original
+Riesz representation of the actual canonical H0 evaluation. -/
+noncomputable def complexFibreOmegaH0LeastNormLift
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ) : H0 :=
+  rieszLeastNormLift
+    (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z) t
+
+/-- Exact original cohomology evaluation and minimality. The sole
+geometric input is NONZERO evaluation at the requested point; no
+global basepoint-freeness or theta metric is assumed. -/
+theorem complexFibreOmegaH0LeastNormLift_minimal
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ)
+    (hEval : complexFibreOmegaH0EvalContinuous
+      C σ hSmooth P A H i z ≠ 0) :
+    complexFibreOmegaH0Eval C σ hSmooth P A H i z
+      (complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t) = t
+    ∧
+    (∀ v : H0,
+      complexFibreOmegaH0Eval C σ hSmooth P A H i z v = t →
+      ‖complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t‖ ≤ ‖v‖) := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let ℓ := complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z
+  have hNorm : ‖u‖ = ‖ℓ‖ :=
+    (InnerProductSpace.toDual ℂ H0).symm.norm_map ℓ
+  have hu : u ≠ 0 := by
+    apply norm_pos_iff.mp
+    rw [hNorm]
+    exact norm_pos_iff.mpr hEval
+  have hRiesz (v : H0) : ℓ v = ⟪u, v⟫_ℂ :=
+    (complexFibreOmegaH0EvalRiesz_inner
+      C σ hSmooth P A H i z v).symm
+  constructor
+  · change ℓ (rieszLeastNormLift u t) = t
+    rw [hRiesz]
+    exact rieszLeastNormLift_evaluation u hu t
+  · intro v hv
+    change ‖rieszLeastNormLift u t‖ ≤ ‖v‖
+    exact rieszLeastNormLift_minimal u hu t v (by
+      rw [← hRiesz]
+      exact hv)
+
+/-- The actual pointwise quotient norm is explicitly the reciprocal
+of the evaluation operator norm. This is the rigorous Hilbert
+source of the Bergman insertion factor, NOT a postulated metric. -/
+theorem complexFibreOmegaH0LeastNormLift_norm
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ)
+    (hEval : complexFibreOmegaH0EvalContinuous
+      C σ hSmooth P A H i z ≠ 0) :
+    ‖complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t‖ =
+      ‖t‖ /
+        ‖complexFibreOmegaH0EvalContinuous
+          C σ hSmooth P A H i z‖ := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let ℓ := complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z
+  have hNorm : ‖u‖ = ‖ℓ‖ :=
+    (InnerProductSpace.toDual ℂ H0).symm.norm_map ℓ
+  have hu : u ≠ 0 := by
+    apply norm_pos_iff.mp
+    rw [hNorm]
+    exact norm_pos_iff.mpr hEval
+  change ‖rieszLeastNormLift u t‖ = ‖t‖ / ‖ℓ‖
+  rw [rieszLeastNormLift_norm u hu t, hNorm]
 
 end ArithCoh.Archimedean
