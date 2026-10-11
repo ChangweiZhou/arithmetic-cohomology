@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreCompletedRadialDerivativeEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTraceDifference_derivative_sq_le
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTrace_sub_derivative_sq_le
