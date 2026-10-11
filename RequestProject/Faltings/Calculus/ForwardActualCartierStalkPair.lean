@@ -133,7 +133,18 @@ theorem originalCartierMeeting_actualTwoPrimeKernel_symm
         selfFinite green p q =
       originalCartierMeeting_actualTwoPrimeKernel C E F hGeneric
         selfFinite green q p := by
-  unfold originalCartierMeeting_actualTwoPrimeKernel
+  letI : Finite (originalCartierIntersectionScheme C E F) :=
+    originalCartierMeeting_finite_of_genericDisjoint C E F hGeneric
+  letI : Fintype (originalCartierIntersectionScheme C E F) :=
+    Fintype.ofFinite _
+  change schemeCartierIdealResidueTotalKernel C.X
+      (originalCartierIntersectionImmersion C E F)
+      (originalCartierMeeting_twoStalkIdeals C E F)
+      selfFinite green p q =
+    schemeCartierIdealResidueTotalKernel C.X
+      (originalCartierIntersectionImmersion C E F)
+      (originalCartierMeeting_twoStalkIdeals C E F)
+      selfFinite green q p
   exact schemeCartierIdealResidueTotalKernel_symm C.X
     (originalCartierIntersectionImmersion C E F)
     (originalCartierMeeting_twoStalkIdeals C E F)
