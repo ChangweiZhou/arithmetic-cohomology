@@ -15,9 +15,11 @@ This is not valid if g is a zero divisor on A/(d), so the exact source
 regularity hypothesis is kept explicit. The finite-length hypotheses
 are also essential when converting ENat.length to ℕ via toNat.
 
-Summing these actual coefficients with the original arithmetic
-log #k(v) weights proves ADDITIVITY of the finite arithmetic
-intersection contribution. This is a genuine local geometric
+Summing the actual coefficients with the base-place log #k(v) weights
+proves ADDITIVITY of that preliminary weighted sum. For a closed point
+with nontrivial residue degree, the original arithmetic contribution
+must instead use log #k(x); the source-correct additivity is proved in
+ForwardResidueCorrectedCartier.lean. This is a genuine local geometric
 producer needed by the forward §2 pairing, not a synthetic
 bilinear intersection structure or a conditional RR conclusion.
 
