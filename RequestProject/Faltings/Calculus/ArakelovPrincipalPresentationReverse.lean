@@ -66,10 +66,10 @@ theorem arakelovPairingReverse_base_principal_presentation
       finiteGenericDegree degree (principal x).1 = 0)
     (hFiniteTrace : ∀ x ∈ scalars,
       finiteKernelPair kernel (principal x).1 E.1 =
-        finiteGenericDegree degree E.1 * Real.log (principalFiniteMass x))
+        -(finiteGenericDegree degree E.1 * Real.log (principalFiniteMass x)))
     (hInfiniteTrace : ∀ x ∈ scalars,
       infiniteFibreMass (principal x).2 =
-        Real.log (principalArchimedeanMass x)) :
+        -Real.log (principalArchimedeanMass x)) :
     arakelovPairingReverse kernel degree
         (D + (scalars.map principal).sum) E =
       arakelovPairingReverse kernel degree D E := by
