@@ -35,6 +35,7 @@ noncomputable section
 
 open AlgebraicGeometry NumberField
 open ArithCoh.Curves ArithCoh.SerreLambda ArithCoh.SheafCoh
+  ArithCoh.RelativeCanonical ArithCoh.ProjectiveFiniteness ArithCoh.ClosedImmersion
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
