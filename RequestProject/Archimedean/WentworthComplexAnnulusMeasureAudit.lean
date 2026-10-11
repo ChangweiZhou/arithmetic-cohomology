@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.WentworthComplexAnnulusMeasure
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.closedComplexAnnulus_isClosed
+#print axioms ArithCoh.Archimedean.WentworthCollar.closedComplexAnnulus_isCompact
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_eq_complex_preimage
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_complex_closedAnnulus
+#print axioms ArithCoh.Archimedean.WentworthCollar.closedComplexAnnulus_subset_openAnnulus
