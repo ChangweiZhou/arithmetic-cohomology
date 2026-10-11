@@ -136,11 +136,12 @@ theorem class_dyadic_shell_bound_of_count_and_norm
             (N+rk*t)*(alpha*size^2-beta+(n : ℝ)*Real.log 2)) := by
               rw [Real.exp_add]
               ring
-      _ = (A*B) * Real.exp (-(N+rk*t)*(alpha*size^2-beta)) *
-            Real.exp (-(n : ℝ)*rk*t*Real.log 2) := by
+      _ = (A*B) * (Real.exp (-(N+rk*t)*(alpha*size^2-beta)) *
+            Real.exp (-(n : ℝ)*rk*t*Real.log 2)) := by
               rw [← Real.exp_add]
               congr 1
               ring
+      _ = _ := by ring
   exact hsum.trans (hcount'.trans (le_of_eq hIdentity))
 
 /-- The analytic core of the desired UNIFORM envelope: no class-zeta
@@ -237,6 +238,11 @@ theorem class_series_uniform_gaussian_of_shell_bounds
           (A*B) * Real.exp ((N+rk*delta)*beta-N*alpha*size^2) :=
         mul_le_mul_of_nonneg_left hexp (mul_nonneg hA hB)
       _ = _ := by
+        rw [show (A*B) * Real.exp ((N+rk*delta)*beta) *
+              Real.exp (-N*alpha*size^2) =
+            (A*B) *
+              (Real.exp ((N+rk*delta)*beta) *
+                Real.exp (-N*alpha*size^2)) by ring]
         rw [← Real.exp_add]
         congr 1
         ring
