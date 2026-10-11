@@ -84,7 +84,7 @@ private theorem lineSpan_one_eq_fractional (J : FractionalIdeal (𝓞 K)⁰ K) :
 
 /-- The presentation determinant's canonical rational section has the
 actual finite divisor of I, which a Picard-class equality cannot see. -/
-theorem torsionQuotientDetSectionOrd (I : Ideal (𝓞 K))
+theorem torsionQuotientDetSectionOrd (I : Ideal (𝓞 K)) (hI : I ≠ ⊥)
     (v : HeightOneSpectrum (𝓞 K)) :
     sectionOrd K v (torsionQuotientDetLattice (K := K) I) (1 : K) =
       FractionalIdeal.count K v (I : FractionalIdeal (𝓞 K)⁰ K) := by
@@ -136,6 +136,17 @@ theorem nodeCokernelDetSectionOrd (π : 𝓞 K)
       (torsionQuotientDetLattice (K := K) (Ideal.span {π})) (1 : K) =
     FractionalIdeal.count K v
       (Ideal.span {π} : FractionalIdeal (𝓞 K)⁰ K) := by
-  exact torsionQuotientDetSectionOrd (K := K) (Ideal.span {π}) v
+  have hπne : π ≠ 0 := by
+    intro hp
+    have hh : (1 : 𝓞 K) = 0 := hπ 1 (by simp [hp])
+    exact one_ne_zero hh
+  have hideal : Ideal.span {π} ≠ ⊥ := by
+    intro h
+    apply hπne
+    have hmem : π ∈ (⊥ : Ideal (𝓞 K)) := by
+      rw [← h]
+      exact Ideal.subset_span (Set.mem_singleton π)
+    simpa using hmem
+  exact torsionQuotientDetSectionOrd (K := K) (Ideal.span {π}) hideal v
 
 end ArithCoh.DRR.Noether
