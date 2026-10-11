@@ -208,3 +208,45 @@ not <=. Therefore the packing estimate **does not yet prove** Faltings's global 
 The real next geometric step is a UNIFORM reverse logarithmic-to-L2 norm comparison, after choosing one balanced representative of each K-unit orbit. A possible proof must (i) show a bounded log-integral versus local L2-norm defect for normalized holomorphic sections varying in the fixed-degree compact Picard family; (ii) use the Dirichlet-unit logarithmic lattice to balance the norms at all archimedean places, with constants independent of E; and (iii) embed the chosen representatives injectively into the original integral-section Euclidean lattices. None of (i)--(iii) is currently proved or to be treated as a black-box equality. The class-lattice packing argument can be attached only AFTER these steps.
 
 The rank bound and explicit fixed-class series comparison require their own geometric instantiations on the regular semistable arithmetic surface. This remains a reverse conditional proof, not a completed source theorem. All new source files are committed but lack Lean compilation and kernel-axiom receipts. No workflows were run or broad imports introduced.
+
+
+## 2026-10-11 iteration — source-specific GREEN-to-Epstein bridge (p.393, pp.420–421)
+
+**Change in strategy at the exact earlier §8 bottleneck:** the earlier draft proposed compactness of a relative Picard/projective bundle to reverse Jensen. This is unnecessary if we reuse Faltings's original Green divisor metric, and it would have been dangerous to treat its missing global geometry as an automatic compactness claim.
+
+For a nonzero holomorphic section f of a degree-d admissible Hermitian line on a complex fibre, with its zeros Q_1,...,Q_d counted with multiplicity, the original Green divisor metric should produce the almost-everywhere identity
+
+    log ||f(P)|| = c_f + sum_(i=1)^d log G(P,Q_i).
+
+Faltings p.393 fixes integral log G(P,Q) dμ(P) = 0, so c_f = integral log ||f(P)|| dμ(P). If log G(P,Q) <= B on the ORIGINAL compact fibre, uniformly in P and Q, then
+
+    ||f||_L2^2 <= exp(2*c_f + 2*d*B).
+
+This is a strict, source-derived **UPPER** comparison, not a reversal of Jensen without extra geometric input. Its pointwise finite-zero and probability-integral implications are coded in DivisorZetaGreenL2Upper.lean (commit 9401054). The genuine divisor factorization and UNIFORM two-point Green upper bound must still be constructed/attached to the ORIGINAL geometrical line metric; current ComplexFibreMultiplicativeGreen and CartierGreenWeightExistence only give a fixed-pole function/local coefficient, not this all-divisor theorem.
+
+At infinite places v let eps_v=1 (real) or 2 (complex), k=sum eps_v=[K:Q], a_v=log ||f||_(L2,v), and c_v=integral log||f||_v dμ_v. The above estimate yields a_v<=c_v+dB for a common B depending only on the fixed complex fibres and fixed d. The actual Dirichlet unit log lattice permits a unit u with
+
+    a_v+log|u|_v <= (sum_w eps_w*a_w)/k+R_K,
+
+where R_K depends only on the number field. Combining both gives the correctly normalized real squared norm S(u f):
+
+    S(u f)=sum_v eps_v exp(2(a_v+log|u|_v))
+          <= k * exp(2*(lambda(f)/k+dB+R_K)),
+    lambda(f)=sum_v eps_v*c_v.
+
+DivisorZetaUnitBalancedL2.lean (commits 521f714 and f1c30a1) proves this finite weighted algebra from the two independent inputs. The previous geometric unit-balancing field is reduced in DivisorZetaDirichletUnitRadius.lean (commits 6c65cee and 4d1c876): Mathlib's **actual** NumberField.Units.unitLattice and basisUnitLattice, together with ZSpan.floor/norm_fract_le, produce a bounded log-space lattice correction and a genuine unit witness. The one omitted infinite-place coordinate and its multiplicity still require the number-field product formula. That last extension is **not** claimed proved.
+
+The normalized right-direction per-term inequality is, for real s>=0 and r>0,
+
+    exp(-s*r*lambda(f))
+      <= exp(s*r*k*(dB+R_K)) * (S(u f)/k)^(-s*r*k/2).
+
+This follows by monotonicity of log/exp and real powers and is coded in DivisorZetaGreenEpsteinComparison.lean (commit 83fbf18). The comparison constant depends on K, d and the fixed archimedean curves but **not** on the varying divisor class E. Thus, once actual section-orbits are injected into the integral-section lattice and the geometric factorization and weighted unit balancing are glued, the already isolated uniform packing/Gaussian class-majorant proof can provide Theorem 8's required hUniform. No extra variable Picard covolume estimate is needed.
+
+**Status discipline:** all four modules above are UNVERIFIED Lean sources (no Lean executable, no current commit CI check or #print-axioms result). Source and namespace identities were checked against Mathlib pin 8f9d9cff6bd728b17a24e163c9402775d9e6a365; that is not Lean compilation. They are isolated and not added to RequestProject/Faltings.lean. Remaining §8 glue: (1) uniform two-point Green upper bound and actual line-factorization/normalized μ; (2) extend Mathlib logSpace unit radius to all weighted places; (3) geometric section lattice / units orbit injection and original Dirichlet series identification; (4) fixed-class meromorphic pole (not merely convergence), proper bad-image locus, and §5 Hodge form on real divisor classes.
+
+**Focused compile order, no full project build:**
+    timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaGreenL2Upper.lean
+    timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaUnitBalancedL2.lean
+    timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaDirichletUnitRadius.lean
+    timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaGreenEpsteinComparison.lean
