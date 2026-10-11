@@ -1,5 +1,7 @@
 # Genus-three BMY: stronger stress-test construction protocol
 
+**Construction priorities superseded:** the [exact global power protocol](STRESS_TEST_CONSTRUCTION_2026-10-11.md) replaces the main three-conic and inverse-cusp constructors below. Its capacity audit finds their generic payment too large. The score conventions and complex cancellation streams here remain supporting material; this document does not certify adequate stress.
+
 **11 October 2026. Design revision; no new stress test executed.** This supersedes the priorities and admission rules of [the previous design](STRESS_TEST_DESIGN_2026-10-11.md). The primary target is **full stable thickness with the field term retained**. The revision changes the objective, the constructors, and what counts as stress. More local contact or more certified algebra is not an adequate outcome by itself.
 
 ## Why the completed iteration did not produce enough stress

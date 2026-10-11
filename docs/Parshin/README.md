@@ -1,10 +1,10 @@
 # Parshin and Frey proof formalization
 
-The [refined genus-three stress-test protocol](STRESS_TEST_REFINEMENT_2026-10-11.md)
-targets full stable thickness with the field term retained. It replaces the
-zero-yield least-lift emphasis with contact at three prime sets, smooth-pole
-charts, inverse weighted-cusp construction, and near-critical admission bands.
-This is a design for future execution; existing cusp results are linked separately.
+The [genus-three construction protocol](STRESS_TEST_CONSTRUCTION_2026-10-11.md)
+uses simultaneous sixth-power norm identities and four moving prime chunks.
+It prices the nonseparating denominator nodes before setting the required
+contact-height scale. The manifest and generator support future execution;
+no new stress campaign or admitted near-critical sequence is claimed.
 
 The supplied iterations XXXVI and XXXVII are formalized in
 `RequestProject.Parshin.IterationThirtySix` and `IterationThirtySeven`.
