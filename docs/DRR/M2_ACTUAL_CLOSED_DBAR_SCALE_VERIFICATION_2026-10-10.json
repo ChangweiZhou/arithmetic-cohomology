@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-10",
+  "scope": "Original closed densely-defined Dolbeault operator under constant positive area density scaling, not an abstract spectrum",
+  "toolchain": "leanprover/lean4 v4.28.0 pinned lake-manifest",
+  "results": [
+    {
+      "theorem": "complexFibreAreaScaleGraphEquiv_closedGraph",
+      "source": "RequestProject/Archimedean/ComplexFibreAreaScalingGraphTransport.lean",
+      "source_git_blob": "5befe663242fe251c9495737894c0c5ed7330120",
+      "run_id": 38081497461,
+      "job_id": 114299166695,
+      "build_jobs": 8193,
+      "conclusion": "success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "other_endpoints": [
+        "complexFibreAreaScaleGraphEquiv_ofSmooth",
+        "complexFibreAreaScaleGraphEquiv_smoothRange",
+        "complexFibreAreaScaleGraphEquiv_mem_iff",
+        "complexFibreIntegratedDbarOperator_graph_areaScale_iff"
+      ]
+    },
+    {
+      "theorem": "complexFibreIntegratedDbarOperator_domain_areaScale_iff",
+      "source": "RequestProject/Archimedean/ComplexFibreAreaScalingClosedDbar.lean",
+      "source_git_blob": "5dd6ed12f1e49f22e60c25346d7dce1489565ec9",
+      "run_id": 38081884266,
+      "job_id": 114300339370,
+      "build_jobs": 8194,
+      "conclusion": "success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "other_endpoints": [
+        "complexFibreAreaScaleAlpha_ne_zero",
+        "complexFibreIntegratedDbarOperator_areaScale_apply"
+      ]
+    }
+  ],
+  "exact_operator_statement": "graph(T_A) iff graph(T_(cA)) under (x,y)->(U_c x,c^(-1/2)y); dom T_A iff dom T_(cA) on U_c x; T_(cA) U_c x=c^(-1/2) T_A x",
+  "open_proof_tasks": [
+    "Two-way original Riesz adjoint domain/action",
+    "Actual T* T eigenvector scaling lambda/c",
+    "Canonical positive-spectrum comparison and determinant scaling",
+    "Original degree-one heat semigroup trace"
+  ],
+  "nonclaims": [
+    "The area-scaled Laplacian eigenvalue law is not yet kernel verified",
+    "This does not construct the geometric Quillen metric, Bott-Chern, or complete DRR",
+    "This is focused proof CI, not an external semantic comparator"
+  ]
+}
