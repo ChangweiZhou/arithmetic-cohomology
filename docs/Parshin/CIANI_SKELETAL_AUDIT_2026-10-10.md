@@ -196,6 +196,20 @@ For **every smooth rational** \((s,a)\) in the Ciani family, even off band, the 
 
 This retains the actual elliptic modular norms rather than silently replacing them with \(O(1)\). The error is bounded only when the quotient moduli remain in a compact set. It is a useful **entire-parameter theorem with explicit analytic remainder**, not yet a uniform coefficient-one theorem on all rational parameters.
 
+An additional **explicit rational-function version** removes the implicit modular norm. There is a universal real constant \(C_{\rm mod}\) such that every elliptic curve over \(\mathbf Q\) satisfies
+
+\[
+A_\infty(E)\le\log(1+|j(E)|)+C_{\rm mod}.
+\]
+
+To see this, choose a period \(\tau\) in the standard modular fundamental domain, \(y=\Im\tau\ge\sqrt3/2\), and put \(q=e^{2\pi i\tau}\). The product formula for the modular discriminant gives \(|\Delta(\tau)|\ge c|q|\) uniformly on the fundamental domain because \(|q|\le e^{-\pi\sqrt3}\) and the infinite product is bounded away from zero. Thus \(A_\infty\le-\log|q|-6\log y+C\). On \(y\le2\), this is uniformly bounded. On \(y>2\), the Fourier expansion \(j(\tau)=q^{-1}+744+O(q)\) gives \(-\log|q|\le\log(1+|j|)+C'\). Absorbing \(-6\log y\) by a fixed upper bound proves the claim. This gives, **for every smooth rational pair \((s,a)\)**, the computable result
+
+\[
+\boxed{W(C_{s,a})\le D_0-D_1+\log(1+|j_0(s,a)|)+2\log(1+|j_1(s,a)|)+C_{\rm abs}.}\tag{M'}
+\]
+
+This bound is not a uniform coefficient-one BMY statement: the \(j\)-terms can grow without bound. It is a genuinely **all-parameter inequality** with no undefined geometric error term, and reduces to (B) whenever the elliptic moduli are uniformly compact.
+
 There is a demonstrable obstruction to the particular compact-moduli argument: for \(a=0\), take primitive Pell solutions \(U_k^2-2W_k^2=1\) and \(s_k=W_k/U_k\). Then \(s_k\to1/\sqrt2\),
 
 \[
