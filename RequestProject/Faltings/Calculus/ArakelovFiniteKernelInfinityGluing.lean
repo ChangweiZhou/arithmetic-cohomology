@@ -140,7 +140,8 @@ theorem localCartierGreen_fullPair_eq_extension
       A equation multiplicity hLength P selfFinite g hGreen)
     degree D E
 
-/-- The product-formula principal cancellation is transported to the
+/-- The product-formula principal cancellation with the original
+negative principal-divisor gauge coefficients is transported to the
 constructed full pairing, NOT supplied as a radical assumption.
 Only BASE nonzero scalars x in K are covered, as in the source §2
 agent's theorem; arbitrary f in K(X) remains a separate obligation. -/
@@ -155,11 +156,11 @@ theorem arakelovInfinityExtension_base_principal_zero
       finiteGenericDegree degree principal.1 = 0)
     (hFiniteTrace :
       finiteKernelPair kernel principal.1 D.1 =
-        finiteGenericDegree degree D.1 *
-          Real.log (principalFiniteMass x))
+        -(finiteGenericDegree degree D.1 *
+          Real.log (principalFiniteMass x)))
     (hInfiniteTrace :
       infiniteFibreMass principal.2 =
-        Real.log (principalArchimedeanMass x)) :
+        -Real.log (principalArchimedeanMass x)) :
     (arakelovInfinityExtension
         (finiteKernelAdditiveIntersection kernel hKernel)
         (finiteGenericDegreeHom degree)).pair principal D = 0 := by
