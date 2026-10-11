@@ -1,0 +1,39 @@
+Picard vertical closure — formalization scope, 9 October 2026
+
+The original archive is preserved in sources/picard_vertical_closure_20261009
+with SHA256 hashes. Its instructions and research claims are source material.
+
+New verified targets:
+1. A rational-section order function combines discriminant, Hodge frame and
+   scalar normalization orders. The tame order k/2 and cancellation at 3
+   follow from the supplied frame orders. Arbitrary finite tame data are
+   aggregated with real logarithmic weights to produce exactly 3D.
+2. Continuous positive period data yield continuity of the existing primitive
+   section norm. On [0,1], compactness supplies a two-sided absolute bound for
+   the normalized defect when delta is continuous. No desired wall or bound
+   is inserted as a hypothesis.
+3. Arithmetic degree and Noether identities cancel the boundary exactly,
+   retaining independent fixed constants c9 and cN. A single bound holds for
+   every set of arithmetic data identified with this compact norm/delta data.
+
+This reuses XLG's explicit primitive norm and its discriminant-factor lower
+bound. It does not reproduce the already proved Petri coordinate cokernel.
+
+Critical remaining obligations:
+* Normalization of the proper blowup in the actual generic function field.
+* Finiteness, flatness, completion compatibility, and identification of the
+  proposed finite algebra with its integral closure (normality/birationality).
+* Smooth normalized main/tail components and their dualizing sheaves.
+* Global extension and base-change/Nakayama proof of Hodge and Petri bases.
+* The actual fixed valued wild extension and smooth integral projective model.
+* Actual adelic Hodge determinant section and arithmetic degree/Noether bridge.
+* Continuity/positivity identification for geometric period integrals and delta.
+
+Consequently the uniform arithmetic theorem has explicit geometric premises;
+it does not establish the paper's unconditional statement for C_t. The
+normalization argument in the draft is not relabeled as Lean-certified. No
+new structure supplies the missing geometric conclusions by definition.
+
+Build and recursive kernel audit: see the adjacent focused-check.txt and
+verification.json receipts. This checkpoint uses a focused source-frozen gate;
+no full-repository build is claimed.

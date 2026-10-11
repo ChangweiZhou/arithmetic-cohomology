@@ -1,0 +1,50 @@
+PICARD COMPLETED-NODE WEIERSTRASS BRIDGE — 2026-10-10
+
+Scope
+The completed node S=R[[U,V]]/(UV-s) is a domain over a complete local
+principal ideal domain R, when s is nonzero in the maximal ideal and 2≠0.
+The completeness input is only IsAdicComplete(maximalIdeal R) R. No domain
+or normality of S, and no completeness of R[[T]], is an assumed input in
+the final theorem completed_node_domain_complete_local_pid. Its maximal-ideal
+generator is chosen internally.
+
+Proof
+1. The actual polynomial over A=R[[T]], V²-TV+s, is monic and irreducible
+   by the previously checked discriminant obstruction and primitive Gauss
+   descent from Frac(A). Its integral AdjoinRoot algebra is a domain.
+2. The polynomial is distinguished at maximalIdeal A.
+3. The actual formal change T=U+V identifies the node with the bivariate
+   quadratic quotient. Actual coefficient reindexing identifies that
+   quotient with A[[V]]/(V²-TV+s).
+4. maximalIdeal A = (Cπ,T) when maximalIdeal R=(π).
+   For f in this ideal to power n+m, all coefficients of degree k<m are
+   divisible by π^n. Conversely, divisibility by π^n of coefficients k<n
+   implies membership in the n-th mixed-adic power, using truncation and
+   its unrestricted formal tail.
+5. For a mixed-adic Cauchy sequence f, construct coefficient k of its limit
+   using the base-ring Cauchy sequence coeff k (f(n+k+1)). Compare f(2n)
+   with these limits in the first n coefficients, then use the reverse
+   jet bound. The original f(n) has the same limit modulo the n-th power.
+6. Hausdorff separation follows from the existing local Noetherian theorem.
+   This supplies actual adic completeness of A from completeness of R.
+7. The existing Weierstrass quotient equivalence transports the polynomial
+   root algebra's domain property to the actual completed node S.
+
+Remaining issues
+Actual normality / IsIntegrallyClosed S has not been produced. Thus this
+checkpoint closes the completed-node domain and Weierstrass-completeness
+gap, but does not assert the full integral-closure theorem without a genuine
+normality proof. Completion descent, global normalization gluing, and
+archimedean metric comparison remain separate geometric inputs.
+No de Jong genus-three result is used.
+
+Verification
+Frozen audit PASS: 52 declarations in 8 producer modules; 3174 build jobs;
+16 local source/import files; only propext, Classical.choice and Quot.sound.
+No proof escapes or raised producer budgets. Source/config/compiler hashes
+remain unchanged after integrating the latest merged branch.
+Run scripts/check_node_weierstrass.py. The adjacent verification JSON and
+focused-check log record frozen source/import/config/compiler hashes and
+kernel checking of every declaration from all eight producer modules.
+The supplied normalization archive is checksum-verified; its Python receipt
+is not represented as a new Lean proof or as a rerun of its SymPy checker.

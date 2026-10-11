@@ -1,0 +1,509 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{microtype}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.16}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A Global Unit-Centre Projection for the Double-Conic Genus-Three Pencil},
+  pdfauthor={Arithmetic cohomology / Parshin research iteration},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A Global Unit-Centre Projection for the Double-Conic Genus-Three
+Pencil}
+\author{Arithmetic cohomology / Parshin research iteration}
+\date{9 October 2026}
+
+\begin{document}
+\maketitle
+
+\section{Parshin--Petri iteration: a unit-centre projection over the
+entire arithmetic
+base}\label{parshinpetri-iteration-a-unit-centre-projection-over-the-entire-arithmetic-base}
+
+\textbf{Date:} 9 October 2026. \textbf{Repository baseline:}
+\texttt{ChangweiZhou/arithmetic-cohomology}, branch
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-ramification}{\texttt{codex/parshin-ramification}},
+checked at
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/commit/41507b0c388457}{\texttt{41507b0c388457}}.
+\textbf{Status:} a new, unconditional geometric/algebraic packet for the
+\textbf{plane model} and an exact archimedean degeneration calculation.
+The identities were independently verified with SymPy. \textbf{Not yet
+an addition to GitHub or a Lean-kernel proof. Not a conductor
+inequality.}
+
+\subsection{0. Research decision}\label{research-decision}
+
+The earlier \texttt{Petri\_branch}, \texttt{Petri\_branch\_2}, and
+\texttt{PetriTraceDuality} packages proved maximal-minor identities,
+primitive evaluations for special projections, and perfect monogenic
+residue pairing. \texttt{ThicknessErratum} correctly separated the full
+node-thickness budget \texttt{D} from the reduced/contracted-node budget
+\texttt{R}; the difference \texttt{3(D-R)} remains in Parshin's original
+reduced target. These are valuable algebraic checkpoints, \textbf{not}
+the missing global signed height estimate.
+
+The projection-selection problem can now be \textbf{closed for this
+plane family}: there is one degree-four map and one \emph{globally
+primitive} degree-twelve evaluation packet over the fixed quadratic ring
+\texttt{Z{[}ζ6{]}}, with no localization at \texttt{a}, \texttt{2a+1},
+or even 2 and 3. The price is visible at infinity: the centre belongs to
+the limiting quartic (at a smooth point), and the auxiliary fibre
+discriminants have degree six in \texttt{a}. The next task is therefore
+the \textbf{stable Hodge/Petri lattice and Hermitian comparison}, not
+more candidate evaluation points.
+
+\subsection{1. The universal integral
+family}\label{the-universal-integral-family}
+
+Let \texttt{ρ} be a primitive sixth root of unity:
+
+\[
+\rho^2-\rho+1=0,\quad \rho^3=-1,\quad
+\rho-1=\rho^2\in\mathbb Z[\rho]^\times.
+\]
+
+Let \texttt{R=Z{[}ρ,A{]}} and set
+
+\[
+Q=XZ-Y^2,\qquad G=X^4+Y^4+Z^4,\qquad
+\mathcal C_A: F_A=Q^2+A(Q^2+G)=0\subset\mathbb P^2_R.
+\]
+
+For each integer specialization \texttt{A=a=5\^{}\{2m\}}, this is the
+original double-conic family \texttt{(a+1)Q²+aG=0}. Consider
+
+\[
+P=[\rho:0:1],\qquad
+T=X-\rho Z,\quad U=Y,\quad V=Z,
+\qquad\pi=[U:T].
+\]
+
+\subsubsection{Theorem 1 (one finite-flat map without exceptional
+projection
+primes)}\label{theorem-1-one-finite-flat-map-without-exceptional-projection-primes}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The fixed centre is disjoint from the family \textbf{over every fibre
+  of} \texttt{Spec\ R}: \[
+    \boxed{F_A(P)=\rho^2\in R^\times.}
+  \]
+\item
+  The map \texttt{π:C\_A\ →\ P¹\_R} is \textbf{finite locally free of
+  degree four}.
+\item
+  The three base sections \texttt{b=U/T=0,1,ρ} are pairwise disjoint
+  over \emph{all} of \texttt{R}. Their inverse images define an
+  effective Cartier divisor \[
+  D=\pi^{-1}([0]+[1]+[\rho])
+  \] whose structure sheaf is a free \texttt{R}-module of rank 12. It is
+  a divisor on the possibly singular/nonreduced \textbf{plane family},
+  not automatically on its stable replacement.
+\end{enumerate}
+
+\textbf{Proof.} At \texttt{P}, \texttt{Q(P)=ρ}, \texttt{G(P)=ρ⁴+1=-ρ²}.
+Hence
+
+\[
+F_A(P)=(A+1)\rho^2+A(-\rho^2)=\rho^2.
+\]
+
+On \texttt{T=1}, write \texttt{(X,Y,Z)=(1+ρz,b,z)}. Define
+
+\[
+g_{A,b}(z)=\rho^{-2}F_A(1+\rho z,b,z).
+\]
+
+The coefficient of \texttt{z⁴} is \texttt{ρ⁻²F\_A(ρ,0,1)=1},
+independently of \texttt{A,b}. Thus each fibre is the finite free
+algebra \texttt{R{[}z{]}/(g\_\{A,b\})} with basis \texttt{(1,z,z²,z³)}.
+On the complementary chart \texttt{U=1}, use
+\texttt{(X,Y,Z)=(c+ρz,1,z)}; its defining quartic is also monic after
+dividing by \texttt{ρ²}. These two charts cover \texttt{P¹\_R},
+establishing finite local freeness of rank four. The three differences
+\texttt{1}, \texttt{ρ}, and \texttt{ρ-1=ρ²} are units. Therefore the
+base sections and their pullbacks are disjoint, and the resulting
+product of three monic quotient algebras is free of rank twelve. Flat
+pullback of the three Cartier sections gives the Cartier statement.
+\textbf{QED.}
+
+\subsubsection{Theorem 2 (globally primitive canonical and quadratic
+evaluations)}\label{theorem-2-globally-primitive-canonical-and-quadratic-evaluations}
+
+By projective quartic adjunction,
+\texttt{ω\_\{C\_A/R\}\ ≅\ O\_\{C\_A\}(1)} as the dualizing line of the
+\textbf{plane model}. For \texttt{n=1,2}, the hypersurface sequence and
+\texttt{H¹(P²\_R,O(k))=0} identify
+
+\[
+H^0(\mathcal C_A,O(1))=R\langle T,U,V\rangle,
+\quad H^0(\mathcal C_A,O(2))=
+R\langle T^2,TU,U^2,TV,UV,V^2\rangle.
+\]
+
+Trivialize \texttt{O(n)} on \texttt{D} by \texttt{T\^{}n}. For the fibre
+\texttt{b}, its evaluations in the power basis of
+\texttt{R{[}z{]}/(g\_\{A,b\})} are
+
+\[
+E_1(b)=\begin{pmatrix}1&b&0\\0&0&1\\0&0&0\\0&0&0\end{pmatrix},\qquad
+E_2(b)=\begin{pmatrix}
+1&b&b^2&0&0&0\\0&0&0&1&b&0\\0&0&0&0&0&1\\0&0&0&0&0&0
+\end{pmatrix}.
+\]
+
+Stack the three blocks for \texttt{b=0,1,ρ}. For \texttt{E₁} select the
+constant rows from \texttt{0,1} and the \texttt{z} row from \texttt{0}.
+For \texttt{E₂} select the constant rows from \texttt{0,1,ρ}, the
+\texttt{z} rows from \texttt{0,1}, and the \texttt{z²} row from
+\texttt{0}. Their determinants are exactly
+
+\[
+\boxed{\det E_1^{\mathrm{sel}}=1,\qquad
+\det E_2^{\mathrm{sel}}=\rho(\rho-1)=\rho^3=-1.}
+\]
+
+In particular both maps are \textbf{split injections} of free
+\texttt{R}-modules and their full maximal-minor/Fitting-content ideals
+equal \texttt{R} at \emph{every prime}, including 2, 3, 5 and any
+auxiliary fibre-ramification prime. No assumption that the finite fibres
+are étale is needed. This is a conclusion about the evaluation of the
+\textbf{plane-model} line bundles; it does not identify the actual
+stable integral Hodge/bicanonical lattices at 5.
+
+\subsection{2. The archimedean price is forced, not
+optional}\label{the-archimedean-price-is-forced-not-optional}
+
+Set \texttt{F\_∞=Q²+G}. The fixed centre lies on the limiting quartic:
+
+\[
+F_\infty(P)=0,
+\qquad \partial_X F_\infty(P)=2(\rho-2)\ne0.
+\]
+
+The following observation explains why a globally unit-valued projection
+is not automatically a cheap global arithmetic witness.
+
+\subsubsection{Proposition 3 (unit-centre/limiting-fibre
+obstruction)}\label{proposition-3-unit-centrelimiting-fibre-obstruction}
+
+Fix a point \(P'\) with integral homogeneous coordinates in the
+imaginary quadratic ring \(\mathcal O=\mathbb Z[\rho]\). Suppose
+\(F_{5^{2m}}(P')\) is a unit of \(\mathcal O\) for infinitely many
+positive integers \(m\). Then \(F_\infty(P')=0\).
+
+\textbf{Proof.} Write \(F_a(P')=Q(P')^2+aF_\infty(P')\). Every unit of
+\(\mathbb Z[\rho]\) has complex absolute value one. If
+\(F_\infty(P')\ne0\), the absolute value of this expression tends to
+infinity along \(a=5^{2m}\), a contradiction. \textbf{QED.}
+
+Thus \emph{every fixed integral centre whose defining value stays a
+unit} must lie on the limiting quartic. Our selected centre is smooth on
+that quartic, so the limiting projection has a base point. In any fixed
+finite fibre of the family, one point approaches that centre as
+\texttt{a→∞}.
+
+More precisely, for \texttt{b=0,1,ρ}, write
+\texttt{H\_b(z)=F\_∞(1+ρz,b,z)}. \texttt{H\_b} is cubic with leading
+coefficient
+
+\[
+h=2(\rho-2)\ne0.
+\]
+
+The quartic \texttt{g\_\{a,b\}(z)} has coefficients
+
+\[
+[z^4]g_{a,b}=1,\qquad
+[z^3](\rho^2g_{a,b})=2(\rho-2)a+2\rho.
+\]
+
+The scaled equation \texttt{a\^{}\{-4\}\ F\_a(1+ρ\ a\ w,b,a\ w)=0} tends
+to
+
+\[
+w^3\bigl(\rho^2w+2(\rho-2)\bigr)=0.
+\]
+
+The nonzero limiting root is simple. Hence one root has the rigorous
+asymptotic
+
+\[
+\boxed{z_{\mathrm{esc}}(a)=-\frac{2(\rho-2)}{\rho^2}\,a+O(1).}
+\]
+
+The remaining three roots stay bounded because the limiting cubic has
+degree three. In fact, the three cubic discriminants are nonzero:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Base fibre \texttt{b}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{Disc\_z(H\_b)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+coefficient of \texttt{a⁶} in \texttt{Disc\_z(g\_\{a,b\})}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{0} & \texttt{12ρ} & \texttt{144} \\
+\texttt{1} & \texttt{36(71ρ−29)} & \texttt{432(42+29ρ)} \\
+\texttt{ρ} & \texttt{−720ρ} & \texttt{−8640} \\
+\end{longtable}
+
+These are exact polynomial identities over \texttt{Z{[}ρ{]}}; the
+verifier checks the \emph{actual quartic discriminants}. Therefore
+
+\[
+\boxed{\log|\operatorname{Disc}(g_{a,b})|=6\log a+O(1)}
+\quad (a\to+\infty),
+\]
+
+for each of the three chosen fibres. The product of the three fibre
+discriminants has archimedean log size \texttt{18\ log\ a+O(1)}.
+Equivalently the Vandermonde volume factor grows on the scale
+\texttt{9\ log\ a}. These are \textbf{auxiliary fibre discriminants},
+not stable boundary or conductor invariants.
+
+\textbf{Interpretation.} The global integral packet is primitive, but
+its geometric complex evaluation metric is not constant. The fixed basis
+\texttt{(1,z,z²,z³)} becomes increasingly ill-conditioned in the
+splitting-point metric as a root escapes to infinity. The
+coefficient/residue pairing stays unimodular precisely by transferring
+the price into the trace/different and metric comparison. One must
+retain this archimedean/codifferent transition in the global height
+calculation.
+
+\subsection{3. What the new packet does NOT
+establish}\label{what-the-new-packet-does-not-establish}
+
+The plane model is not stable at \texttt{a=0}. After taking
+\texttt{s²=-a/(a+1)} near the prime 5, the expected smooth weighted
+model has equations \texttt{Q=sW}, \texttt{W²=G}. At its hyperelliptic
+special fibre the bicanonical lattice contains the extra generator
+\texttt{W}; the plane quadratic span has relation \texttt{Q=sW},
+producing a Petri cokernel of length \texttt{v\_5(s)} once the
+stable/cohomological identification is made. This is compatible with our
+globally unimodular \textbf{plane} evaluation matrices. In fact it
+proves that further plane-model minors alone cannot see the intrinsic
+stable Petri index.
+
+For the original reduced-node Parshin target, retain the notations
+\texttt{D} (thickness), \texttt{R} (contracted node count), \texttt{I}
+(Horikawa index) and the metric correction \texttt{Ψ}. The repo's
+\texttt{ThicknessErratum} correctly gives the conditional arithmetic
+ledger
+
+\[
+W-3(R+\delta_\infty)=\frac43 I-\frac83D+3(D-R)-4\Psi.
+\]
+
+The direct multipoint witness \(h_F\le\mathcal E-\frac32\log\pi\) and
+arithmetic Noether would yield the desired coefficient-three reduced
+inequality \textbf{if one could prove}, with consistent normalizations
+and field charges,
+
+\[
+\boxed{12\mathcal E\le D+3R+4\delta_\infty
++\text{field-discriminant and fixed terms}.}
+\]
+
+The new unit-centre projection supplies a genuine fixed algebraic packet
+for constructing \texttt{\textbackslash{}mathcal\ E}. Its unit minors
+\textbf{do not imply} this signed inequality. The other geometric model
+corrections, the dualizing adjunction under stable replacement, the
+5-adic Hodge/Petri transition, and the complex Hermitian norms still
+need a common comparison map.
+
+\subsection{4. The next single acceptance
+gate}\label{the-next-single-acceptance-gate}
+
+\textbf{Do not add evaluation fibres or switch projection centres.} Use
+\texttt{π={[}Y:X−ρ\ Z{]}} and the same global 12-point \texttt{D}
+everywhere. The next theorem must produce a single isomorphism of
+metrized determinant lines comparing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the canonical/bicanonical \textbf{plane} evaluation determinants (now
+  proved primitive),
+\item
+  the \textbf{stable} dualizing determinant and the 5-adic
+  weighted-double-conic transition,
+\item
+  the geometric finite-fibre residue/codifferent determinant,
+\item
+  the archimedean evaluation quotient norm, retaining the escaping-root
+  contribution.
+\end{enumerate}
+
+Then compute the \emph{signed} total witness cost and compare it with
+\texttt{D+3R+4δ∞}. If the remaining coefficient of a high node thickness
+is positive after all transports, document that obstruction instead of
+naming a conditional consumer a proof of reduced BMY.
+
+\subsubsection{Explicit Lean follow-up
+targets}\label{explicit-lean-follow-up-targets}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{unitCentre\_value}: \texttt{F\_A(ρ,0,1)=ρ²}, and prove
+  \texttt{IsUnit} in the Eisenstein integers.
+\item
+  \texttt{unitCentre\_finiteFlat}: both local quartic fibre rings are
+  monic of degree four and glue to a finite flat projection.
+\item
+  \texttt{unitCentre\_packet}: actual line-bundle evaluations of
+  \texttt{O(1)}/\texttt{O(2)} on the finite Cartier pullback divisor;
+  the two selected minors equal \texttt{1} and \texttt{−1}.
+\item
+  \texttt{unitCentre\_stableAdapter}: identify the plane and weighted
+  stable Hodge/bicanonical lattices at \texttt{a=5\^{}\{2m\}} and
+  compute the Petri index without assuming the desired height
+  inequality.
+\item
+  \texttt{unitCentre\_archMetric}: compare the coefficient residue
+  metric with the geometric fibre norm and prove the escaping-root
+  asymptotic in one coherent determinant degree.
+\end{itemize}
+
+\subsection{Verification and
+provenance}\label{verification-and-provenance}
+
+The adjacent \texttt{verify\_unit\_centre.py} executes exact reduction
+in \texttt{Z{[}ρ{]}}, checks both projection charts, all row-minor
+identities, the smoothness at the centre of the limiting quartic, the
+scaled escaping-root polynomial and all three degree-six discriminant
+leading coefficients. Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ verify\_unit\_centre.py}
+\end{Highlighting}
+\end{Shaded}
+
+The accompanying JSON receipt reports \texttt{PASS}. \textbf{No Lean
+build or GitHub write was performed in this iteration.} The existing
+repository audits remain valid within their stated scopes; no global
+reduced-conductor theorem is claimed.
+
+\end{document}

@@ -1,0 +1,406 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Liberation Serif}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.84in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Moving-prime radical growth: Stewart-\/-Yu and the order ladder},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Moving-prime radical growth: Stewart-\/-Yu and the order ladder}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Moving-prime radical bound from Stewart--Yu: research
+iteration}\label{moving-prime-radical-bound-from-stewartyu-research-iteration}
+
+\textbf{Date:} 9 October 2026 (America/New\_York). \textbf{Repository:}
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology}{arithmetic-cohomology},
+branch \texttt{codex/parshin-ramification} at \texttt{28fedc6};
+\texttt{main} at \texttt{f1df985}.
+
+\textbf{Target:} the original four-sequence reduced-node/radical
+problem, \emph{not} the easier thickness-weighted BMY diagnostic.
+\textbf{Status:} unconditional paper-level number-theoretic theorems
+deduced from a published result; no claim of an end-to-end Lean proof, a
+linear-in-\texttt{N} bound, or a general genus-three height inequality.
+
+\subsection{1. Updated GitHub proof
+boundary}\label{updated-github-proof-boundary}
+
+Commit \texttt{28fedc6} formalizes the local \texttt{StablePacketBridge}
+produced in the preceding round. The checked identities include the
+degree-twelve packet's determinant \texttt{s\^{}6}, a corresponding
+bilinear Gram determinant \texttt{s\^{}12}, plane quadratic content
+\texttt{(s)} when stable evaluation is primitive, and a
+characteristic-five separability certificate. Its validation report
+lists \textbf{3,152 focused Lake jobs, 32 kernel-checked declarations,
+no forbidden escapes}, and standard axioms only. It explicitly does
+\textbf{not} construct the actual stable quotient algebra, stable Hodge
+sheaf, Arakelov metrics, or a global conductor bound. The \texttt{main}
+branch remains unmerged. This is a valid, useful local certificate but
+not the requested global estimate.
+
+\textbf{Late GitHub refresh:} the branch advanced during this iteration
+to \texttt{65f77701d70643a}, \emph{Prove graded normality descent and
+completed Picard cover birationality}. Its report constructs useful
+ring-theoretic normality/injectivity and formal-series generation
+lemmas, but explicitly leaves the actual target-node grading, stable
+model and adelic metric realization open. It does not alter the
+number-theoretic conclusions below.
+
+The previously committed \texttt{CompactPlucker.RadicalExcess} proves
+the exact decomposition of the four weighted radicals into logarithmic
+size minus prime-power excess. The question is whether one can now prove
+\emph{any} positive uniform saving on this excess, rather than merely
+re-express it. The answer is yes on a super-logarithmic scale, by an
+external arithmetic theorem.
+
+\subsection{2. Original integer family and
+ledger}\label{original-integer-family-and-ledger}
+
+Let
+
+\[
+\begin{aligned}
+&L_1(N)=5^N-1,\qquad L_2(N)=3\cdot5^N+1,\\
+&L_3(N)=2\cdot5^N+1,\qquad L_4(N)=5^{N+1}+3,\\
+&(w_1,w_2,w_3,w_4)=(2,6,1,4),\qquad S=\{2,3,5\}.
+\end{aligned}
+\]
+
+Set \texttt{rad\_S(m)=prod\_\{p\textbar{}m,\ p\ notin\ S\}\ p}, and
+write
+
+\[
+R_N=\sum_{i=1}^4w_i\log\operatorname{rad}_S(L_i(N)).
+\]
+
+Define the \emph{moving-prime repeated-power excess}
+
+\[
+E_N=\sum_{i=1}^4 w_i\sum_{\substack{p\notin S\\p\mid L_i(N)}}(v_p(L_i(N))-1)\log p
+\]
+
+and the \emph{exceptional-prime mass}
+\texttt{S\_N=sum\_i\ w\_i\ sum\_\{p\ in\ S\}\ v\_p(L\_i(N))\ log\ p}.
+Then, by unique factorization,
+
+\[
+\boxed{R_N+E_N+S_N=\sum_i w_i\log L_i(N)
+       =13N\log5+6\log3+\log2+4\log5+O(5^{-N}).}\tag{1}
+\]
+
+The linear-form resultants are, in pair order
+\texttt{(12,13,14,23,24,34)}, \texttt{4,3,8,1,4,1}. Thus \textbf{no
+prime outside \texttt{S} divides two of the four factors}. No height
+conjecture is used here.
+
+\subsection{3. The published input: Stewart--Yu, Theorems 1 and
+2}\label{the-published-input-stewartyu-theorems-1-and-2}
+
+Let \texttt{X+Y=Z} be coprime positive integers, and set
+\texttt{G=rad(XYZ)}. The \textbf{actual 2001 paper}, C. L. Stewart and
+Kunrui Yu, \emph{On the abc conjecture, II}, Duke Math. J. 108 (2001),
+169--181,
+\href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf}{original
+PDF (University of Waterloo)}, contains:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Theorem 1}, p.~170:
+  \texttt{log\ Z\ \textless{}=\ C\_1\ G\^{}(1/3)\ (log\ G)\^{}3}, with
+  an absolute effective constant.
+\item
+  \textbf{Theorem 2}, pp.~170--171: if \texttt{p\textquotesingle{}} is
+  the minimum of the greatest prime factors of \texttt{X,Y,Z} (with
+  largest prime factor of 1 defined to be 1), then, for
+  \texttt{Z\textgreater{}2},
+\end{enumerate}
+
+\[
+\boxed{\log Z < p'\,G^{\,C_2\log_3G^*/\log_2G},\qquad
+G^*=\max(G,16).}\tag{2}
+\]
+
+Here \texttt{log\_2\ u=log\ log\ u},
+\texttt{log\_3\ u=log\ log\ log\ u}. The constants are absolute and
+effectively computable but not numerically extracted in this note.
+\textbf{Theorem 2 is the stronger mechanism} for our problem: all four
+additive triples have \texttt{p\textquotesingle{}\ \textless{}=\ 3},
+because one summand is either 1 or 3.
+
+The four coprime positive triples, respectively, are
+
+\[
+\begin{array}{c|c}
+ i&(X,Y,Z)\\\hline
+1&(5^N-1,\,1,\,5^N)\\
+2&(3\cdot5^N,\,1,\,3\cdot5^N+1)\\
+3&(2\cdot5^N,\,1,\,2\cdot5^N+1)\\
+4&(5^{N+1},\,3,\,5^{N+1}+3)
+\end{array}
+\]
+
+Every \texttt{G\_i} is \texttt{rad\_S(L\_i(N))} times a product of
+primes from \texttt{\{2,3,5\}}, so
+
+\[
+\boxed{\log G_i=\log\operatorname{rad}_S(L_i(N))+O(1),\qquad p_i'\le3,}\tag{3}
+\]
+
+with the same absolute bound for all four indices.
+
+\subsection{4. Unconditional theorems for the four
+sequences}\label{unconditional-theorems-for-the-four-sequences}
+
+\textbf{Theorem A (elementary inversion of Stewart--Yu).} There is an
+effectively computable absolute constant \texttt{c\textgreater{}0} such
+that, for all sufficiently large integers \texttt{N}, \emph{each of the
+four factors} satisfies
+
+\[
+\boxed{\log\operatorname{rad}_S(L_i(N))\ge
+c\,\frac{\log N\,\log\log N}{\log\log\log N}.}\tag{4}
+\]
+
+As a consequence, with potentially a smaller absolute constant,
+
+\[
+\boxed{R_N\gg\frac{\log N\,\log\log N}{\log\log\log N}.}\tag{5}
+\]
+
+More precisely, if \texttt{C\_2} denotes \emph{a valid absolute
+constant} in (2), then
+
+\[
+\liminf_{N\to\infty}\frac{R_N\log\log\log N}{\log N\,\log\log N}\ge\frac{13}{C_2}.
+\]
+
+\textbf{Proof.} Put \texttt{y\_i=log\ G\_i}. Since
+\texttt{Z\_i\textgreater{}=5\^{}N} and
+\texttt{p\_i\textquotesingle{}\textless{}=3}, take natural logarithms of
+(2) to get
+
+\[
+\log N+O(1)\le C_2\,y_i\frac{\log\log y_i}{\log y_i}.\tag{6}
+\]
+
+For large \texttt{y}, \texttt{f(y)=y\ log\ log\ y/log\ y} is increasing.
+Set
+\texttt{T\_N=(1-\textbackslash{}epsilon)C\_2\^{}\{-1\}\ (log\ N)(log\ log\ N)/(log\ log\ log\ N)}.
+Direct substitution yields
+\texttt{C\_2\ f(T\_N)=(1-\textbackslash{}epsilon+o(1))\ log\ N}. Thus
+(6) rules out \texttt{y\_i\textless{}=T\_N} for sufficiently large
+\texttt{N}. Because (3) gives \texttt{log\ rad\_S(L\_i)=y\_i+O(1)}, the
+claimed asymptotic lower bound follows, uniformly over the four indices.
+Weight by \texttt{2+6+1+4=13}. This uses no \texttt{abc} conjecture, no
+assumptions on the factorization, and no semistable-model geometry.
+\textbf{QED.}
+
+For comparison, applying only Stewart--Yu \textbf{Theorem 1} gives the
+weaker but explicitly shaped estimate
+
+\[
+\boxed{R_N\ge39\log N-117\log\log N-O(1).}\tag{7}
+\]
+
+Indeed if \texttt{u\_i=log\ rad\_S(L\_i)\textless{}3\ log\ N}, Theorem 1
+bounds \texttt{N\ log5} by an absolute constant times
+\texttt{e\^{}(u\_i/3)(4log\ N)\^{}3}, yielding
+\texttt{u\_i\textgreater{}=3log\ N-9loglog\ N-O(1)}; otherwise that
+bound is automatic. Theorem 2 improves it by an unbounded factor
+\texttt{loglog\ N/logloglog\ N}.
+
+\textbf{Corollary B (the first proven moving-prime saving).} By (1) and
+the fact \texttt{S\_N\textgreater{}=0}, there exists
+\texttt{c\textquotesingle{}\textgreater{}0} such that
+
+\[
+\boxed{E_N\le13N\log5-c'\frac{\log N\,\log\log N}{\log\log\log N}}
+\]
+
+for all sufficiently large \texttt{N}. This is a genuine uniform
+\textbf{one-sided upper bound} on the moving-prime repeated-exponent
+mass, but the saving is sublinear, not \texttt{eta\ N}. It therefore
+\textbf{does not answer} the requested
+\texttt{R\_N\ \textgreater{}=\ c\ N} question.
+
+\subsection{5. An elementary stronger lower bound on an infinite
+subsequence}\label{an-elementary-stronger-lower-bound-on-an-infinite-subsequence}
+
+\textbf{Theorem C (cyclotomic order ladder).} For every integer
+\texttt{k\textgreater{}=2}, setting \texttt{N=2\^{}k},
+
+\[
+\boxed{R_{2^k}\ge [k(k+1)-2]\log2
+=\frac{(\log N)^2}{\log2}+\log N-2\log2.}\tag{8}
+\]
+
+\textbf{Proof.} For \texttt{j=2,...,k}, let
+\texttt{F\_j=5\^{}(2\^{}(j-1))+1}. As the exponent \texttt{2\^{}(j-1)}
+is even, \texttt{F\_j\ =\ 2\ (mod\ 8)}; hence
+\texttt{F\_j/2\textgreater{}1} is odd and has an odd prime factor
+\texttt{q\_j}. Such a prime obeys
+
+\[
+5^{2^{j-1}}\equiv-1\pmod {q_j},\qquad
+\operatorname{ord}_{q_j}(5)=2^j.
+\]
+
+Therefore \texttt{2\^{}j\ \textbar{}\ q\_j-1}, so
+\texttt{q\_j\textgreater{}=2\^{}j+1}. Distinct \texttt{j} give distinct
+\texttt{q\_j}; for \texttt{j\textgreater{}=2} none lies in
+\texttt{\{2,3,5\}}. Finally \texttt{F\_j\ \textbar{}\ 5\^{}(2\^{}k)-1},
+so the \texttt{q\_j} all divide the \textbf{first} factor
+\texttt{L\_1(2\^{}k)}. Its weight is 2, whence
+
+\[
+R_{2^k}\ge 2\sum_{j=2}^k\log q_j
+\ge2\sum_{j=2}^k j\log2=[k(k+1)-2]\log2.
+\]
+
+This proof is elementary: it does not even require the Bang--Zsigmondy
+theorem. \textbf{QED.}
+
+For arbitrary \texttt{N} with \texttt{2\^{}k\textbar{}N}, the same bound
+holds because \texttt{5\^{}(2\^{}k)-1\ \textbar{}\ 5\^{}N-1}.
+
+\subsection{6. What these mechanisms do (and do not)
+accomplish}\label{what-these-mechanisms-do-and-do-not-accomplish}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Stewart--Yu Theorem 2:} a genuine one-sided arithmetic
+  constraint, originating in p-adic logarithmic forms and the small
+  fixed summands \texttt{1} and \texttt{3}. Unlike our earlier
+  determinant equalities, this proves every \texttt{rad\_S(L\_i(N))}
+  grows faster than \texttt{N\^{}A} for any fixed
+  \texttt{A\textgreater{}0}.
+\item
+  \textbf{Cyclotomic order ladder:} a second, entirely elementary
+  mechanism: distinct divisibility levels force \textbf{different prime
+  divisors of prescribed multiplicative orders}. It beats the general
+  bound on \texttt{N=2\^{}k} but does not yield a \texttt{cN} lower
+  bound.
+\item
+  \textbf{Stable packet / Petri--Pluecker:} precise algebraic local
+  comparison of the curve's hyperelliptic contact and evaluations.
+  Nothing in the new number-theoretic proofs turns that comparison into
+  a universal metrized height inequality.
+\end{itemize}
+
+These results still fall far short of the user's desired
+\texttt{R\_N\ \textgreater{}=\ cN}. On the present test family, the
+sharp \textbf{conditional} benchmark is easy: the ordinary \texttt{abc}
+conjecture applied to the four primitive triples individually would
+give, for every \texttt{epsilon\textgreater{}0},
+
+\[
+R_N\ge \frac{13}{1+\epsilon}N\log5-O_\epsilon(1),
+\]
+
+whereas (1) shows \texttt{R\_N\textless{}=13Nlog5+O(1)}. Thus
+\texttt{abc} would imply \texttt{R\_N/N\ -\textgreater{}13log5}. We have
+\textbf{not} proved this asymptotic or a positive fraction of its slope.
+
+\subsection{7. Single next gate}\label{single-next-gate}
+
+A worthwhile new arithmetic gate must produce an
+\textbf{exponential-in-\texttt{N} lower bound on the radical} of even
+one of the four factors, or establish a total excess saving
+\texttt{E\_N\ \textless{}=\ (13log5-eta)\ N}. Further refinements of
+\texttt{log\ N} and polylogarithmic estimates cannot by themselves reach
+the stated goal.
+
+For genus three, retain \texttt{D\_thick} and \texttt{R\_reduced} as
+distinct invariants, and identify any analytic Pluecker metric with the
+actual stable Hodge lattice before using it for a conductor inequality.
+The recent \texttt{StablePacketBridge} is \textbf{not} such a metrized
+comparison.
+
+\textbf{Lean handoff:} the algebraic applications of Theorem 1/2 can be
+put behind explicit theorem parameters (external published arithmetic
+inputs). In contrast, the three finite coprime additive triples, fixed-S
+radical conversion, resultant coprimality, the cyclotomic factorization
+and the order ladder have elementary mathematical proofs suitable for
+direct Mathlib implementation without importing Stewart--Yu as an axiom.
+
+\subsection{Sources}\label{sources}
+
+\begin{itemize}
+\tightlist
+\item
+  C. L. Stewart and K. Yu, \emph{On the abc conjecture, II}, Duke Math.
+  J. \textbf{108} (2001), 169--181. Theorem 1, p.~170; Theorem 2,
+  pp.~170--171.
+  \href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf}{University
+  of Waterloo full PDF}; DOI \texttt{10.1215/S0012-7094-01-10815-6}.
+\item
+  GitHub
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/commit/28fedc63b3960c}{\texttt{codex/parshin-ramification}
+  at \texttt{28fedc6}},
+  \texttt{docs/Parshin/STABLE\_PACKET\_BRIDGE\_2026-10-09.md}, reported
+  source-frozen Lean audit. No GitHub changes have been made by this
+  iteration.
+\end{itemize}
+
+\end{document}

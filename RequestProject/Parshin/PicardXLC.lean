@@ -1,0 +1,7 @@
+import RequestProject.Parshin.PicardXLC.Tangent
+import RequestProject.Parshin.PicardXLC.PolynomialDerivation
+import RequestProject.Parshin.PicardXLC.IdealDescent
+import RequestProject.Parshin.PicardXLC.QuotientCoordinates
+import RequestProject.Parshin.PicardXLC.DifferentialCoefficients
+import RequestProject.Parshin.PicardXLC.DeterminantFrame
+import RequestProject.Parshin.PicardXLC.IndexValuation

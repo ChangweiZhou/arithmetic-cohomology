@@ -1,0 +1,87 @@
+Petri_branch_2 — thick-node and unsplit evaluation checkpoint
+Source: PARSHIN_PETRI_THICK_NODE_BUNDLE.zip, received 2026-10-09.
+Branch: codex/parshin-ramification.
+
+Original source files are preserved byte-for-byte in
+  docs/Parshin/sources/petri_branch_2_20261009/
+SOURCE_HASHES.json records the archive and extracted-file SHA256 values.
+The source verifier and receipt are external evidence, not Lean proof certificates.
+
+Lean producers:
+1. ThickFibre: integral K4 four-line factorization under 3a+1=0 and i²=-1;
+   affine equation, special polynomial, projection-centre unit certificate,
+   parameter-direction identity and six node Q² values.
+2. FibreAlgebras: actual AdjoinRoot of the normalized generic monic quartic,
+   with a unit l explicitly required to equal the leading coefficient 2a+1;
+   actual power basis, finite module and rank four; quotient root satisfies
+   the original unnormalized affine curve equation. Product of fibres at
+   0,2,3 has an actual rank-twelve basis, without splitting points.
+3. Evaluation: evaluations of actual monomials 1,x,y and 1,x,x²,y,xy,y²
+   in these quotient algebras; their power-basis coordinates are exactly
+   the source blocks. General selected determinants are c-b and
+   (c-b)²(d-b)(d-c); fixed values 0,2,3 give 2 and 12.
+4. Discriminant: actual mathlib Polynomial.discr of the normalized generic
+   fibre; scaled generic factorization l^6 discr=256 a² l C_b M_b² over
+   fields, conditional on l=2a+1. Actual special-fibre discriminant
+   -256(b²-1)²(b²+1)^4 and fixed values. Explicit C_b,M_b factors at 2,3
+   and the a=25,q=23 parasitic-prime arithmetic certificate.
+   The raw nonmonic polynomial's discriminant is not asserted by definition.
+5. RedundantPacket: actual product of fifteen fixed quartic algebras with
+   rank-sixty basis and finite module; at least three available indices
+   when the bad-index set has cardinality at most twelve. The cardinality
+   bound is an input; Riemann--Hurwitz and distinct residue values are not
+   claimed proved.
+6. PluckerPacket: actual twelve-row quotient evaluation matrices; selected
+   submatrices, unit maximal minors and entire row-minor ideals equal top;
+   composition with any supplied Petri matrix has full content (det M).
+7. NodePolynomial: actual formal first and second derivatives of the scaled
+   special equation; all six listed critical points and their Hessian
+   determinant values ±64 and ±128i. Dividing by nine gives the source's
+   Hessians for the original special equation when three is invertible.
+8. GoodPrimeContent: actual special discriminants are units whenever
+   2,3,5 are units; both evaluation row-minor ideals are top whenever
+   2,3 are units, independently of the family parameter and fibre branching.
+
+Unresolved geometric and arithmetic steps:
+- Scheme-theoretic stable special fibre, general-position line arrangement,
+  distinct nodes, connected dual graph and six nonseparating edges.
+- Relative formal Morse/Hensel theorem identifying uv=T times a unit,
+  thickness k=v(3a+1), and geometric boundary ledger D0=6k log Nv.
+- Finite flat Cartier divisor on an actual stable integral curve, geometric
+  adjunction/dualizing sheaf, cohomology/base-change Hodge bases and their
+  identification with these explicit quotient evaluation maps.
+- Scheme etaleness and actual generic curve smoothness at the parasitic
+  prime; the numerical arithmetic certificate alone proves neither.
+- Riemann--Hurwitz branch bound, distinct reductions of fifteen values,
+  adaptation at other strata and small residue primes.
+- One correlated finite/archimedean arithmetic norm estimate; metric and
+  trace/Vandermonde cancellation, global height bounds and reduced BMY.
+- Mumford isomorphism, Noether formula and DRR remain open.
+
+Verification:
+  python3 scripts/check_petri_branch_2.py
+The focused receipt and full log accompany this report. The private-import
+kernel audit traverses every declaration owned by all eight producers,
+including generated/private declarations; only propext, Classical.choice,
+Quot.sound are allowed. Producer proofs use default resource limits. Audit
+traversal alone is unbounded, as in prior repository checkpoints.
+
+Verified result: PASS; eight modules, 111 declarations, 3,118 Lake jobs;
+15-file local import closure; zero forbidden proof escapes; only propext,
+Classical.choice, Quot.sound; source/config/compiler hashes unchanged.
+
+2026-10-09 thickness/reduced-target clarification
+The local packet-content results above remain valid. Their weighted boundary
+D_thick must be distinguished from Parshin (10)'s contracted/reduced cost
+R_contracted. Under the same modular-height and Noether conventions, the
+reduced defect differs from the thick defect by +3(D_thick-R_contracted).
+For the conditional six-node K4 realization with thickness k and Petri index
+zero, the exact finite reduced term is (2k-18) log Nv, whereas the finite
+thick term is -16k log Nv. An auxiliary witness estimate is not that exact
+Noether/modular term. Neither its local positivity nor local primitive minors
+settle the complete global reduced inequality. The globally correlated
+section, differential/codifferent, integral-lattice and metric costs remain.
+See docs/Parshin/THICKNESS_ERRATUM_2026-10-09.md and the separately verified
+RequestProject/Parshin/ThicknessErratum modules. Archived research sources,
+including NEXT_GATE.md, are preserved unchanged; this clarification governs
+the interpretation of those historical claims.

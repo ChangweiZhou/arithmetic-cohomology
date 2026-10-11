@@ -1,0 +1,11 @@
+import RequestProject.Parshin.PetriTraceDuality.QuarticAlgebra
+import RequestProject.Parshin.PetriTraceDuality.ResidueDuality
+import RequestProject.Parshin.PetriTraceDuality.IntrinsicTrace
+import RequestProject.Parshin.PetriTraceDuality.Projection
+import RequestProject.Parshin.PetriTraceDuality.Evaluation
+import RequestProject.Parshin.PetriTraceDuality.PluckerPacket
+import RequestProject.Parshin.PetriTraceDuality.IntegralBase
+import RequestProject.Parshin.PetriTraceDuality.Discriminant
+import RequestProject.Parshin.PetriTraceDuality.ParasiticPrime
+import RequestProject.Parshin.PetriTraceDuality.SmoothRegression
+import RequestProject.Parshin.PetriTraceDuality.PacketDuality

@@ -1,0 +1,60 @@
+Picard Theorem B from a stable model — Lean formalization
+Source: ChangweiZhou/arithmetic-cohomology, branch
+codex/picard-theorem-b-from-stable-model-20261009, commit
+50b03df7eb891b43afa6f76692d0e5d7fe6c307b.
+The original note and SHA256 are archived under sources/picard_theorem_b_20261009.
+
+Proved mathematical producers (nine modules):
+1. Orders: actual power series with distinct orders and nonzero leading
+   coefficients are independent. A triangular jet determinant proves this
+   without replacing nonconstant units by constants. Includes rank2/rank5 cases.
+2. CompletionDescent: faithfully flat algebra reflects denominator divisibility;
+   a rational coefficient integral after this base change is integral already.
+3. SeparatingGluing: the actual kernel of the difference of main/tail double-pole
+   coefficients has a six-element basis, in B0,...,B5 order. Its dimension is
+   derived from the kernel. Actual restriction maps and dimension5 produce a
+   main-component basis from the order calculation.
+4. BasisLift: finite flat modules over a local ring acquire an actual integral
+   basis from a supplied reduction basis, by flat independence and Nakayama.
+5. SymmetricProducts: the six literal products of a rank3 basis are independent
+   in the actual symmetric algebra and form a basis of their degree2 span.
+   This module is defined as the span of those products; no claim identifying
+   it with a geometric Sym^2 pushforward is made without that identification.
+6. PetriMatrix: product identities in an actual target basis give diagonal
+   (1,1,1,1,s,s), and determinant s^2.
+7. PetriCokernel: commuting coordinate equivalences transport the actual map's
+   cokernel to (R/(s))^2, with twice the principal quotient's module length.
+8. HodgeWedge: for any actual alternating trilinear map,
+   f(s*a,b-r*a,c)=s*f(a,b,c), hence the claimed frame identity when its inputs
+   are identified with the geometric forms.
+9. PetriFrames: coordinate equivalences are constructed from the actual source
+   and target bases; the product identities prove the commuting diagram.
+   productPetriCokernelEquiv therefore needs no separately postulated diagram.
+
+Remaining geometric obligations:
+- Construct and identify the actual proper flat normal Gorenstein stable model
+  and the completed chart. InvariantNormalization supplies related algebraic
+  producers, not this global construction.
+- Instantiate completion's faithful flatness, actual invertible dualizing
+  stalks, and rational coefficients. Normal-surface height-one/reflexive sheaf
+  extension is not proved by the denominator descent result alone.
+- Construct normalization exact sequences, the residue/pole coefficient maps,
+  genus2/genus1 Riemann-Roch dimensions and the restrictions of the five forms.
+- Prove cohomology/base change and finite flatness of the actual pushforwards;
+  identify their reductions with the constructed special-fibre bases.
+- Construct the actual multiplication map and prove its six product identities.
+- Identify the symmetric-product span with the geometric symmetric square,
+  the alternating frame with the determinant line, and quotient length with
+  the normalized DVR valuation if using the notation v_R(s).
+
+No global Theorem B, Mumford isomorphism, Noether formula or DRR completion is
+claimed. No de Jong theorem is imported. These producers replace the linear
+and faithfully-flat algebraic steps, with geometric hypotheses explicit.
+
+Verification: scripts/check_picard_theorem_b.py performs a frozen-source
+kernel audit of every declaration owned by the nine producer modules, rejects
+proof escapes, records the local import closure/config/compiler hashes, and
+permits only propext, Classical.choice and Quot.sound. See the adjacent
+.verification.json receipt and .focused-check.txt build log for the result.
+Producer resource budgets remain the Lean defaults. Only the audit's
+whole-environment traversal uses an unlimited heartbeat counter.

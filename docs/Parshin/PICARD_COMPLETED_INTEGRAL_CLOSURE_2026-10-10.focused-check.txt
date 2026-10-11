@@ -1,0 +1,104 @@
+⚠ [3134/3149] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3140/3149] Replayed RequestProject.Parshin.PicardXLB.NodeAlgebra
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:69:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:85:33: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PicardXLB/NodeAlgebra.lean:85:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3145/3149] Replayed RequestProject.Parshin.PicardCompletedIntegralClosure.Conductor
+warning: RequestProject/Parshin/PicardCompletedIntegralClosure/Conductor.lean:37:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3146/3149] Replayed RequestProject.Parshin.PicardCompletedIntegralClosure.NodeConductor
+warning: RequestProject/Parshin/PicardCompletedIntegralClosure/NodeConductor.lean:22:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardCompletedIntegralClosure/NodeConductor.lean:41:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3148/3149] Built RequestProject.Parshin.PicardCompletedIntegralClosure.Quotient (14s)
+ℹ [3149/3149] Built RequestProject.Parshin.PicardCompletedIntegralClosure.Audit (42s)
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_MODULE RequestProject.Parshin.PicardCompletedIntegralClosure.Conductor 4
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_MODULE RequestProject.Parshin.PicardCompletedIntegralClosure.NodeConductor 2
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_MODULE RequestProject.Parshin.PicardCompletedIntegralClosure.CoverImage 5
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_MODULE RequestProject.Parshin.PicardCompletedIntegralClosure.Quotient 2
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_TOTAL_DECLARATIONS 13
+info: RequestProject/Parshin/PicardCompletedIntegralClosure/Audit.lean:8:0: PICARD_COMPLETED_INTEGRAL_CLOSURE_KERNEL_PASSED
+Build completed successfully (3149 jobs).

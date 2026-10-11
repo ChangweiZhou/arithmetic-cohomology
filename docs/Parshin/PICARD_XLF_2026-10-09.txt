@@ -1,0 +1,75 @@
+Picard XLF — symmetry, local Taylor and defect variation
+2026-10-09
+
+Source and scope
+Existing codex/parshin-ramification checkout. Bundle archived unchanged in
+sources/picard_xlf_20261009 with SHA256.json. Numerical Gamma/quadrature values
+and the source's historical verification JSON are not Lean proof certificates.
+No numerical value of the limiting Faltings delta or spectral determinant is
+asserted. The phase actions and local estimate are prioritized over coefficient
+arithmetic or machine decimal constants.
+
+Established proofs
+Symmetry.lean defines the actual homogeneous polynomial
+  Y^3 Z - X^4 - Z^4 - epsilon X Z^3.
+It proves sign and i-rotation transformations, the determinant-one phase matrix,
+and the actual MvPolynomial partials and projective Jacobian nonvanishing of
+Y^3 Z-X^4-Z^4, including infinity, in characteristics where 3 and 4 are nonzero.
+It does not construct a proper holomorphic family or its differential sheaf.
+
+Gram.lean proves joint-character orthogonality for two unitary diagonal actions.
+For the actual displayed Picard character vectors (i,-1,i) and (z,z,z^2), a
+unit phase z different from z^2 separates all three entries. A matrix invariant
+under these actions is diagonal. Invariance of a concrete Hodge integral
+pairing is an explicit premise; it is not inserted as a conclusion of a new
+geometric structure. This does not yet compute the diagonal integral entries.
+
+EvenTaylor.lean proves the derivative at zero of an even real function vanishes.
+It applies Taylor's theorem to derive a quadratic local bound from C2 regularity
+and ordinary endpoint differentiability. There is a version on any positive
+local interval. Real-power algebra proves epsilon(t)^2=t^(-3/2), and convergence
+of t^(-3/4) to zero produces the eventual quantitative rate on that local
+interval. The target rate is a conclusion, not an estimate supplied as a premise.
+
+Defect.lean proves the exact log-ratio variation identity, with cancellation of
+the common normalization constant, and the spectral delta difference under the
+explicit Wentworth identity. The Noether consumer lists the height, boundary
+and Noether equalities as premises; it does not construct their curve-specific
+geometric producers or pretend to remove them.
+
+DefectRate.lean derives parity and C2 regularity of the normalized defect from
+separate period/delta parity, smoothness and nonvanishing. Those inputs feed the
+local Taylor theorem and produce an eventual t^(-3/2) defect bound. This is a
+true analytic estimate, conditional on identifiable geometric regularity inputs;
+it is not an unconditional arithmetic theorem for the Picard family.
+
+Open parts of the paper
+- The complex two-dimensional beta integral, including Laplace representations,
+  Gaussian integration, Tonelli, changes of variables and integrability.
+- The branched-cover integral transformation for the actual holomorphic forms,
+  their Hodge sheaf identification, invariant pairing, and exact Gamma entries.
+  Consequently det G_0=16937.342... and the closed Gamma formula have not been
+  certified as actual periods in Lean.
+- A proper smooth holomorphic family, actual Hodge/delta smooth variation,
+  isomorphism-induced metric invariance and spectral/Quillen comparison.
+- Actual tame and wild stable models and integral Hodge lattices; arithmetic
+  Noether comparison in the chosen convention. XLE's geometric gaps persist.
+- Actual calculation or rigorously controlled approximation of Z_Ar(C_0).
+- The canonical probability measure and distinction from the Arakelov surface
+  metric; neither is introduced as an already constructed analytic object here.
+The coordinate polynomial called discriminantFactor is an explicit expression,
+not a newly proved geometric ternary discriminant or resultant identification.
+No unconditional arithmetic saturation, exact limiting defect value or Parshin
+inequality is claimed.
+
+Verification
+The companion focused log and JSON record an exhaustive declaration/recursive
+axiom audit, frozen local source closure and compiler/configuration/archive
+hashes. The source guard rejects proof bypasses, and every frozen input must
+remain unchanged. Only standard Lean logical axioms are permitted. No redundant
+full-repository build is run for this checkpoint.
+
+Acceptance receipt: 43 declarations across five modules; 3,114 focused Lake
+jobs completed successfully. Recursive axiom dependencies were exactly
+propext, Classical.choice and Quot.sound. All seven source-closure files and
+frozen inputs were unchanged, with no forbidden proof-bypass tokens found.

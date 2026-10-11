@@ -1,0 +1,297 @@
+The Picard pencil: a toric completion of the stable-model and
+Hodge–Petri bridge
+Research iteration — 9 October 2026.
+Target: the thickness-weighted Picard-family inequality, not Parshin’s contracted-node statement.
+Source baseline: arithmetic-cohomology, Picard branch, commit feb12721.
+Methodological rule: no genus-three modular-form divisor theorem, no de Jong boundary formula, and
+no predeclared geometric conclusion as a Lean hypothesis masquerading as a producer. General commu-
+tative algebra, Grothendieck duality and arithmetic Riemann–Roch may be used, with their hypotheses
+and metric comparison kept visible.
+
+
+1. Statement and exact scope
+Let 𝑅 be a complete DVR of residue characteristic 𝑝 ≥ 5, with fraction field 𝐾 and uniformizer 𝜋 . Let
+𝑠 ∈ 𝑅 ∖ {0} have positive valuation 𝑛 = 𝑣𝑅 (𝑠). Suppose the quartic has one double-root cluster and
+factors
+
+
+                    𝑓(𝑥) = ((𝑥 − 𝑟)2 − 𝑠6 )𝐻(𝑥 − 𝑟),          𝐻(𝑧) = 𝑧 2 + 𝛼𝑧 + 𝛽,
+
+where 𝛽 , Disc(𝐻), and the resultants between the quadratic factors are units. Allow a finite unramified
+extension of 𝑅 as needed. Define 𝑧 = 𝑥 − 𝑟.
+Geometric theorem (paper proof, not yet a kernel-checked Scheme theorem). Let 𝐵 → ℙ1𝑅 be the
+blowup of the ideal sheaf (𝑧, 𝑠3 ), extended by the unit ideal away from the cluster. Let 𝒞 → 𝐵 be its
+normalization in 𝐾(𝐶), where 𝐶/𝐾 is the smooth projective curve 𝑦 3 = (𝑧 2 − 𝑠6 )𝐻(𝑧). Then 𝒞/𝑅
+is a proper flat stable family; its geometric special fibre has precisely two smooth components of genera
+2 and 1, meeting in one separating node, and at that node
+
+                                    ̂𝒞,𝑃 ≃ 𝑅[[𝑈 , 𝑉 ]]/(𝑈 𝑉 − 𝑠).
+                                    𝒪                                                                 (1)
+
+The local model is allowed to be a singular normal total space when 𝑛 > 1; stability does not require
+the total surface to be regular. The smoothing thickness is 𝑛. In the Picard pencil 𝑦 3 = 𝑥4 + 𝑥 + 𝑡 at a
+tame prime, the normalized thickness is 𝑣𝑝 (256𝑡3 − 27)/6.
+This document supplies the algebraic proof and an exhaustive cover checklist. It also derives local Hodge
+and Petri coefficients directly from (1), thereby reducing the eventual Lean tasks to genuine Scheme and
+Sheaf comparison theorems rather than further polynomial certificates.
+
+
+2. A simpler completed normalization: Kummer-unit toricization
+The nontrivial point of the blowup has completed base chart
+
+
+                                     𝐵node = 𝑅[[𝑧, 𝑞]]/(𝑧𝑞 − 𝑠3 ).
+The degree-three cover before normalization has completed ring
+
+
+      𝑇 = 𝑅[[𝑧, 𝑞, 𝑦]]/(𝑧𝑞 − 𝑠3 , 𝑦3 − 𝑧 2 𝐶(𝑧, 𝑞)), 𝐶(𝑧, 𝑞) = (1 − 𝑞 2 )𝐻(𝑧), 𝐶(0, 0) = 𝛽.           (2)
+
+Unit extraction. After an unramified extension arranging a cube root 𝛾03 = 𝛽 in 𝑅, the polynomial
+𝑋 3 − 𝐶 has a simple root modulo the maximal ideal: 3𝛾0̄ 2 ≠ 0. Hensel’s lemma in the complete local
+ring 𝑅[[𝑧, 𝑞]] yields a unit 𝛾(𝑧, 𝑞) with
+
+
+
+                                                   1
+                                        𝛾 3 = 𝐶,       𝛾(0, 0) = 𝛾0 .                                     (3)
+
+Explicit finite map. Define
+
+
+            𝑆 = 𝑅[[𝑈 , 𝑉 ]]/(𝑈 𝑉 − 𝑠),         𝑧 ⟼ 𝑈 3 , 𝑞 ⟼ 𝑉 3 , 𝑦 ⟼ 𝛾(𝑈 3 , 𝑉 3 )𝑈 2 .                 (4)
+
+Both defining equations of 𝑇 hold in 𝑆 . The map is finite: 𝑈 , 𝑉 satisfy the monic equations 𝑈 3 =
+𝑧, 𝑉 3 = 𝑞 , and every formal series in 𝑈 , 𝑉 is a sum of the nine classes 𝑈 𝑎 𝑉 𝑏 (0 ≤ 𝑎, 𝑏 < 3) with
+coefficients in 𝑅[[𝑈 3 , 𝑉 3 ]]. Thus 𝑆 is a finite 𝑇 -module.
+
+Birationality is proved, not assumed. After inverting 𝑠, the equation 𝑧𝑞 = 𝑠3 makes 𝑧, 𝑞 units, while
+𝑦3 = 𝑧 2 𝐶 makes 𝑦 a unit. The inverse formulas are
+
+                                        𝑈 = 𝑧𝛾/𝑦,           𝑉 = 𝑠/𝑈 .                                     (5)
+
+Hence 𝑇 [1/𝑠] ≃ 𝑆[1/𝑠]. To descend injectivity of 𝑇 → 𝑆 , first observe that 𝑅[[𝑧, 𝑞]]/(𝑧𝑞 − 𝑠3 ) is
+𝜋-torsion-free: if 𝜋𝑓 = (𝑧𝑞 − 𝑠3 )𝑔, reduction mod 𝜋 gives 𝑧𝑞 𝑔 ̄ = 0 in the domain 𝑘[[𝑧, 𝑞]], so 𝑔 = 𝜋𝑔1
+and 𝑓 = (𝑧𝑞 − 𝑠3 )𝑔1 . Since 𝑇 is monic of degree three in 𝑦 , it is free over that base ring and is also
+𝑠-torsion-free. Injection therefore follows from the generic isomorphism.
+Normality. Write 𝑠 = 𝜀𝜋 𝑛 , with 𝜀 a unit, and absorb 𝜀 into one coordinate. The standard 𝐴𝑛−1 hyper-
+surface 𝑅[[𝑈 , 𝑉 ]]/(𝑈 𝑉 − 𝜋 𝑛 ) is a domain and Cohen–Macaulay, hence 𝑆2 . Its height-one localizations
+are regular: away from the closed point at least one of 𝑈 , 𝑉 is invertible, and then the relation eliminates
+the other coordinate. Thus it has 𝑅1 and is normal by Serre’s criterion. For 𝑛 = 1, it is regular.
+Since 𝑆 is finite over 𝑇 , is birational to 𝑇 , and is normal, it is the actual integral closure of 𝑇 in its
+fraction field. This is the completed-local-ring identification, not a postulated analogy between two node
+equations.
+The earlier XL-B2 chart is recovered from (4) by setting
+
+
+                                      𝑢old = 𝛾 2 𝑈 ,       𝑣old = 𝛾 −2 𝑉 .
+
+The relations 𝑧𝐶 2 = 𝑢3old , 𝑞 = 𝐶 2 𝑣old
+                                      3
+                                          , 𝑦𝐶 = 𝑢2old , 𝑢old 𝑣old = 𝑠 follow immediately. The toric proof is
+therefore a simplification of the existing certified algebra, not a competing family.
+
+Precise completion/descent requirement
+
+Formula (4) is proved after a finite unramified extension and completion at the node. To identify it with
+the completion of the relative normalization of the global blowup, one uses finiteness of normalization
+over an excellent ring and compatibility of normalization with excellent completion. This step must be
+attached to the actual local ring of the global blowup; a ring presentation in isolation is not sufficient.
+The algebra above verifies the local normal finite birational side of this theorem.
+
+
+3. Global coverage: no omitted branch points or vertical components
+The blowup of the ideal sheaf (𝑧, 𝑠3 ) is proper over 𝑅. Its two relevant affine charts are
+
+
+                                  𝐵tail ∶ 𝑧 = 𝑠3 𝑋,        𝐵main ∶ 𝑧𝑞 = 𝑠3 ,
+
+with transition 𝑞 = 𝑋 −1 where both are defined. The normalization in the fixed generic function field is
+finite because the base is Nagata/excellent. Therefore 𝒞 is proper over 𝑅. It is integral, hence torsion-free
+over the DVR and therefore flat. The generic fibre is the original smooth projective curve.
+
+
+                                                       2
+All points of the special fibre are covered by the following exhaustive checks, not merely by the com-
+pleted node ring:
+  1. Tail, finite 𝑋 : the integral equation is 𝑌 3 = (𝑋 2 − 1)𝐻(𝑠3 𝑋) with 𝑦 = 𝑠2 𝑌 . Its special fibre is
+     𝑌 3 = 𝛽(𝑋 2 −1). The partials 3𝑌 2 and −2𝛽𝑋 have no common zero on that curve in characteristic
+     𝑝 ≥ 5. Thus this affine normalization chart is smooth; it includes both simple branch points 𝑋 =
+     ±1.
+  2. Main, finite 𝑧 ≠ 0: at 𝑞 = 0, the equation is 𝑦 3 = 𝑧 2 𝐻(𝑧). Away from zeros of 𝐻 , the Kummer
+     cover is étale. At a simple root 𝑎 of 𝐻 , 𝑧 = 𝑎 ≠ 0 and the derivative in 𝑧 equals −𝑎2 𝐻 ′ (𝑎), a unit;
+     hence the relative cover is smooth there. These checks include both remaining finite branch points.
+  3. The node 𝑧 = 𝑞 = 0: identified with the normal toric completion (1), with special fibre 𝑈 𝑉 = 0
+     and one transverse intersection. It also covers tail infinity/main 𝑧 = 0.
+  4. Main infinity: the original plane quartic has one point [0 ∶ 1 ∶ 0] above infinity. The 𝑍 -partial
+     derivative of 𝑌 3 𝑍 − 𝑋 4 − 𝑋𝑍 3 − 𝑡𝑍 4 is 1 there, proving smoothness of this chart even after
+     reduction.
+These sets cover the entire special base fibre. On the tail the cubic function (𝑋 2 − 1) has three totally
+ramified points (including infinity), so Riemann–Hurwitz gives genus 1. On the main, the cubic func-
+tion 𝑧 2 𝐻(𝑧) has four totally ramified points (0, the two roots of 𝐻 , and infinity), giving genus 2. Both
+function-field extensions are geometrically irreducible, since the corresponding divisor of the Kummer
+function has orders not divisible by three. Consequently there is one geometric component over each
+base component, and no third vertical component.
+The two components meet in one point by the toric ring. Each has positive degree under the relative
+dualizing sheaf: 2𝑔𝑖 − 2 + 1 equals 3 and 1, respectively. Thus the proper flat family is stable. The node
+thickness is 𝑣𝑅 (𝑠) = 𝑛, which over the original local field is 𝑘𝑝 /6 when 𝑘𝑝 = 𝑣𝑝 (Δ𝑡 ). The factorization
+identity
+
+                                                                                 2
+                         Disc((𝑧 2 − 𝑑)𝐻) = 4𝑑 (𝛼2 − 4𝛽)((𝛽 + 𝑑)2 − 𝛼2 𝑑)
+
+shows 𝑣𝑝 (𝑑) = 𝑣𝑝 (Δ𝑡 ) under the stated unit hypotheses.
+
+
+4. The same toric chart yields the Hodge and Petri basis
+Write 𝜂 = 𝑑𝑈 /𝑈 = −𝑑𝑉 /𝑉 for the relative dualizing generator. In the Kummer-unit chart 𝑧 = 𝑈 3 ,
+𝑦 = 𝛾𝑈 2 , 𝑠 = 𝑈 𝑉 , set
+
+                                      𝑑𝑧              𝑑𝑧               𝑑𝑧
+                                𝜃1 = 𝑠 2 ,      𝜃2 = 𝑧 2 ,      𝜃3 =      .
+                                      𝑦               𝑦                𝑦
+
+Because 𝑑𝑧 = 3𝑈 3 𝜂 , we get without auxiliary denominators
+
+
+                          𝜃1 = 3𝛾 −2 𝑉 𝜂, 𝜃2 = 3𝛾 −2 𝑈 2 𝜂, 𝜃3 = 3𝛾 −1 𝑈 𝜂.                              (6)
+
+On the main component 𝑉 = 0 the generator is 𝑑𝑈 /𝑈 , giving
+
+                                 𝜃2 = 3𝛾 −2 𝑈 𝑑𝑈 ,       𝜃3 = 3𝛾 −1 𝑑𝑈 ;
+
+these have orders 1 and 0 at the attaching point. On the tail 𝑈 = 0, 𝜂 = −𝑑𝑉 /𝑉 , giving 𝜃1 = −3𝛾 −2 𝑑𝑉 ,
+nonzero at the attachment. All three forms are already holomorphic on the generic curve, and their ver-
+tical generic-point valuations are nonnegative on the main/tail charts. Since the total space is normal
+and 𝜔𝒞/𝑅 is an invertible line bundle for a nodal Gorenstein family, extension across the remaining
+
+
+                                                     3
+codimension-two points follows from the height-one intersection criterion. The special-fibre normaliza-
+tion sequence and cohomology/base change then give an integral basis of 𝑓∗ 𝜔. Its determinant is
+
+
+                      𝜃1 ∧ 𝜃2 ∧ 𝜃3 = 𝑠Ω , Ω = (𝑑𝑧/𝑦2 ) ∧ (𝑥 𝑑𝑧/𝑦2 ) ∧ (𝑑𝑧/𝑦).                          (7)
+
+For 𝜔2 , use the four ordinary products 𝜃12 , 𝜃22 , 𝜃2 𝜃3 , 𝜃32 and the two divided mixed products
+
+                                      𝜃1 𝜃2    (𝑑𝑧)2    𝜃 𝜃    (𝑑𝑧)2
+                             𝐵4 =           = 𝑧 4 , 𝐵5 = 1 3 =       .
+                                        𝑠       𝑦         𝑠     𝑦3
+Their node coefficients are exactly
+
+
+                                   𝐵4 = 9𝛾 −4 𝑈 𝜂2 ,       𝐵5 = 9𝛾 −3 𝜂2 .                             (8)
+
+This proves node regularity and exhibits the matching double-pole coefficient 9𝛾0−3 = 9/𝛽 on both
+branches. Along the generic points of the components, divisibility by 𝑠 follows from the main/tail formu-
+las; along the horizontal divisors, 𝑠 is invertible and the products are holomorphic on the smooth generic
+curve. Normality extends them to global 𝜔2 -sections.
+On the main genus-two component, the five sections 𝜃22 , 𝜃2 𝜃3 , 𝜃32 , 𝐵4 , 𝐵5 have orders 2, 1, 0, −1, −2
+in the local (𝑑𝑈 )2 -trivialization. Hence they are linearly independent in the five-dimensional space
+𝐻 0 (𝑀 , 𝜔𝑀2
+             (2𝑃 )). On the tail, 𝜃12 is regular and nonzero, and 𝐵5 has an allowed double pole at 𝑃 .
+The one matching condition on the leading double-pole coefficients yields 5 + 2 − 1 = 6 sections in
+𝐻 0 (𝐶0 , 𝜔𝐶
+           2
+            0
+              ), all six independent. Cohomology and base change plus Nakayama produce a basis of 𝑓∗ 𝜔2 .
+In these bases the geometric Petri multiplication is
+
+                                                           2
+                   diag(1, 1, 1, 1, 𝑠, 𝑠),    coker(Sym        𝑓∗ 𝜔 → 𝑓∗ 𝜔2 ) ≃ (𝑅/(𝑠))2 .             (9)
+
+This proves the intrinsic 2𝑛 Petri index using the actual family, not by declaring a six-dimensional model
+with the desired matrix.
+
+
+5. A second derivation of the coefficient three, independent of modular forms
+The discriminant collision has order 6𝑛, and the integral Hodge frame has determinant 𝑠. Hence for the
+explicit rational ninth-power Hodge section Δ2 Ω9 , the local order is 2(6𝑛) − 9𝑛 = 3𝑛.
+Independently, relative Riemann–Roch for the determinant lines 𝜆𝑚 = det 𝑅𝑓∗ 𝜔𝑚 gives the Chern-class
+relations
+
+
+                12𝑐1 (𝜆1 ) = 𝜅 + 𝛿, 12𝑐1 (𝜆2 ) = 13𝜅 + 𝛿, 𝑐1 (𝜆2 ) = 13𝑐1 (𝜆1 ) − 𝛿.
+                                    2
+For rank-three 𝐸 = 𝑓∗ 𝜔, det Sym 𝐸 = (det 𝐸)4 . Thus the geometric Petri determinant is a section of
+𝜆2 ⊗ 𝜆−4
+       1 , with order 2𝑛, and the boundary contributes 𝑛 when transported to the ninth Hodge power.
+These two mechanisms give the same 3𝑛 = 2𝑛+𝑛. An equality of Chern classes is not yet an integral
+Mumford isomorphism: proving the integral line identity and the Hermitian metric comparison is the
+remaining Theorem C obligation.
+The existing Lean modules Mumford.NodeCotangentDefect and SemistableBookkeeping already build the
+local length 𝑛, and DRR.Noether.Comparison proves the number-field finite/infinite degree ledger. Neither
+module constructs the Picard relative scheme and metric isometry from scratch. The present argument
+supplies a much shorter geometric input interface.
+
+
+                                                       4
+6. What remains before the actual thickness-weighted inequality
+The arithmetic calculation is concise once the global stable model and integral Hodge basis have been
+connected to a metrized number-field line. Let
+
+
+                                          Σ𝑡 = 3−18 Δ2𝑡 Ω⊗9 .
+
+The tame local calculation gives normalized order 𝑘𝑝 /2, so the finite degree of Σ𝑡 is 3𝐷thick ; at 3, the
+separately constructed wild potential-good model and frame determinant 9 give order zero. Then the
+arithmetic Hodge degree is
+
+
+                              9ℎ𝐹 (𝐶𝑡 ) = 3𝐷thick (𝐶𝑡 ) − log ‖Σ𝑡 ‖∞ + 𝑐9 .
+No modular-form theorem enters this equality; it is the elementary arithmetic-degree identity for
+an explicitly constructed rational section, after its actual adelic Hodge norms have been identified. The
+independent arithmetic Noether/Quillen comparison has the form
+
+
+                                  12ℎ𝐹 = 𝑊Ar + 𝐷thick + 𝛿𝐹 + 𝑐𝑁 .
+Subtracting gives
+
+
+                     𝑊Ar − 3(𝐷thick + 𝛿𝐹 ) = − 34 log ‖Σ𝑡 ‖∞ − 4𝛿𝐹 + 43 𝑐9 − 𝑐𝑁 .
+
+The rescaled complex family 𝑌 3 = 𝑋 4 + 1 + 𝜖𝑋 , 𝜖 = 𝑡−3/4 , stays smooth on [0, 1]. Thus the right-
+hand side is bounded (indeed convergent) once the actual Hodge metric, analytic 𝛿𝐹 and number-field
+RR comparison are instantiated.
+Unclosed end-to-end gates: (i) an actual Lean Scheme blowup and finite normalization, (ii) its completed-
+local normality and all-chart coverage, (iii) sheaf-level relative dualizing and pushforward bases, (iv)
+integral wild-prime-3 model and Hodge lattice, (v) full arithmetic Riemann–Roch/Noether with matching
+metrics. The paper-level arguments for (i)–(iii) are supplied here; none is yet a kernel-checked global
+geometric producer. The analytic torsion work is not redone.
+
+
+7. Certification and immediate next milestone
+Acceptance theorem A: Construct the global blowup B, its finite relative normalization C, prove
+proper/flat/stable, identify the completed node ring by the Kummer-unit toric chart and cover all
+remaining local points. It must not be discharged merely by an abstract isIntegralClosure theorem with
+[IsIntegrallyClosed A] and [IsFractionRing A K] uninstantiated.
+Acceptance theorem B: Define actual relative omega, f_*omega and f_*omega²; prove the six specified
+sections are genuine global sections, and identify the Petri multiplication and cokernel. It must not be
+discharged merely by the previously defined six-coordinate algebra.
+Acceptance theorem C: Instantiate the arithmetic fractional-line objects, integral Noether comparison
+and analytic isometry on these same geometric objects; do not insert either target inequality as an as-
+sumption. Preserve D_thick, R_red and field discriminant as separate quantities.
+The mathematical innovation of the present iteration is the Kummer-unit toric chart (4): it eliminates the
+need to work through the complicated C,E-coefficient derivation during geometric normalization, and
+it yields both the Hodge and Petri valuations from a single normal completed ring. It is a concrete step
+toward the integrated project rather than another stand-alone local discriminant experiment.
+
+
+
+
+                                                    5
+References (general tools only; none of the prohibited genus-three results)
+   • Stacks Project, Normalization and Serre’s normality criterion.
+   • Stacks Project, Normal domains as height-one intersections and Relative dualizing sheaf.
+   • Repository infrastructure: RequestProject/Mumford/NodeCotangentDefect.lean, SemistableBookkeeping.lean,
+     and RequestProject/DRR/Noether/Comparison.lean.
+Verification boundary: accompanying exact symbolic checks verify the algebra and differential coef-
+ficients only. Properness, normalization, flatness, sheaf cohomology and arithmetic metric comparison
+use standard mathematical arguments but are not machine-certified by those checks. This draft has not
+undergone independent mathematical peer review.
+
+
+
+
+                                                 6
+

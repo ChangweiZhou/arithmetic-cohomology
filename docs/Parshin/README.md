@@ -1,5 +1,14 @@
 # Parshin and Frey proof formalization
 
+The supplied iterations XXXVI and XXXVII are formalized in
+`RequestProject.Parshin.IterationThirtySix` and `IterationThirtySeven`.
+The [source-to-theorem report](ITERATIONS_36_37_2026-10-09.txt) distinguishes
+actual local-ring, polynomial and prime-valuation proofs from numerical
+deductions with explicit geometric inputs. All 115 declarations in nine
+producer modules passed the exhaustive private-import kernel audit.
+Stable-model, Prym, dyadic and arithmetic-discriminant realization remains
+open; no global Mumford, Noether or Parshin theorem is claimed.
+
 This directory accompanies `RequestProject.Parshin` on `codex/parshin-bmy`, based on the published Sparkie checkpoint `b2bf2ef0cf9713f88bcd861da59aa004baee89a3`.
 
 The scope follows the user's revised instruction of 2026-10-04: assume standard inputs and formalize the proofs first; defer end-to-end formalization. All numerical conclusions below are conditional Lean theorems. The numerical variables are not yet defined as invariants of a Lean arithmetic-surface object. External inputs are theorem arguments or data fields, never new Lean axioms. The files add no `sorry`, `admit`, or postulated theorem. `autoImplicit` is disabled throughout this development.

@@ -1,0 +1,225 @@
+## 本轮聚焦：直接构造真实曲线上的 Petri 乘法
+
+这次不再扩展机制清单，也不引入任何外部定理作为黑箱。我只推进上轮留下的一个缺口：
+
+> 仓库已经证明一个六维代数模块的 Petri 余核为 \\(R/(a)\\)。现在能否证明，这个模块确实是某条 genus-3 曲线上的全局二次截面空间，而不只是人为设计的矩阵？
+
+可以推进一大步：通过显式的两个仿射图表和 Čech 计算，直接构造全局线丛及其截面。 而且不需要预先假设 Serre duality、Riemann–Roch 或 Mumford 公式。
+
+固定
+
+\\[ A= R[X,Y,Z,U]/ \left(XZ-Y^2-aU,\ U^2-X^4-Z^4\right), \\]
+
+其中
+
+\\[ \deg X=\deg Y=\deg Z=1,\qquad \deg U=2. \\]
+
+这里 \\(R\\) 取包含参数 \\(a\\) 的交换环；最终可专门取 \\(R=\mathbb Z_5\\)、\\(a=5^m\\)。
+
+### 第一步：证明坐标环确实具有自由模结构
+
+令 \\(B=R[X,Z]\\)。先利用关于 \\(U\\) 的首一方程
+
+\\[ U^2=X^4+Z^4, \\]
+
+得到以 \\(1,U\\) 为基的自由 \\(B\\)-模。再利用关于 \\(Y\\) 的首一方程
+
+\\[ Y^2=XZ-aU, \\]
+
+得到
+
+\\[ \boxed{ A=B\oplus BY\oplus BU\oplus BYU. } \tag{1} \\]
+
+这不仅是生成元描述，而是唯一表示：两个首一多项式依次作多项式带余除法即可证明存在性与唯一性。
+
+因此，\\(A\\) 是 \\(B\\) 上秩为 4 的自由模。这个结论对任意 \\(a\\) 成立，甚至不需要 \\(R\\) 是整环。
+
+按分次取次数 1 和次数 2：
+
+\\[ A_1=RX\oplus RY\oplus RZ, \\]
+
+\\[ A_2=RX^2\oplus RXZ\oplus RZ^2 \oplus RXY\oplus RYZ\oplus RU. \\]
+
+换句话说，
+
+\\[ \boxed{\operatorname{rank}\_R A_1=3,\qquad \operatorname{rank}\_R A_2=6.} \tag{2} \\]
+
+这两个秩不是输入假设。
+
+### 第二步：证明它们是真正的全局截面
+
+设 \\(C=\operatorname{Proj}A\\)。两个图表 \\(D\_+(X)\\)、\\(D\_+(Z)\\) 覆盖 \\(C\\)。
+
+原因是当 \\(X=Z=0\\) 时，
+
+\\[ U^2=0,\qquad Y^2=-aU,\qquad Y^4=a^2U^2=0. \\]
+
+所以该闭子集只包含 irrelevant ideal 所对应的点，不在 \\(\operatorname{Proj}A\\) 内。
+
+由于 \\(X,Z\\) 都是次数 1 的齐次元，\\(\mathcal O_C(d)\\) 在两个图表上都可以显式平凡化。因此
+
+\\[ H^0(C,\mathcal O_C(d)) = (A[X^{-1}])\_d\cap(A[Z^{-1}])\_d \\]
+
+在公共局部化中的交集。
+
+而式 (1) 把这项交集计算分解为四个多项式环上的交集。对
+
+\\[ B=R[X,Z] \\]
+
+直接比较 Laurent 单项式，得到
+
+\\[ B[X^{-1}]\cap B[Z^{-1}]=B. \\]
+
+故
+
+\\[ \boxed{ H^0(C,\mathcal O_C(d))=A_d. } \tag{3} \\]
+
+特别地，
+
+\\[ H^0(C,\mathcal O_C(1))=RX\oplus RY\oplus RZ, \\]
+
+而 \\(H^0(C,\mathcal O_C(2))\\) 是上面显式构造的六维自由模。
+
+这是实际射影曲线上的全局截面计算，不是抽象 `Input` 结构。
+
+### 第三步：用同一套计算直接得到 genus 3
+
+上述两图表覆盖也给出一个 Čech 复形：
+
+\\[ A[X^{-1}]\_d\oplus A[Z^{-1}]\_d \longrightarrow A[(XZ)^{-1}]\_d. \\]
+
+计算其余核即可得到 \\(H^1(C,\mathcal O_C(d))\\)。
+
+根据式 (1)，公共局部化中的单项式具有四种形式：
+
+\\[ X^iZ^j,\quad X^iZ^jY,\quad X^iZ^jU,\quad X^iZ^jYU. \\]
+
+只有 \\(i<0\\) 且 \\(j<0\\) 的单项式能在 Čech 余核中存活。
+
+对于 \\(d=0\\)，恰好有三个：
+
+\\[ \boxed{ \frac{U}{XZ},\qquad \frac{YU}{X^2Z},\qquad \frac{YU}{XZ^2}. } \\]
+
+因此
+
+\\[ \boxed{ H^0(C,\mathcal O_C)=R,\qquad H^1(C,\mathcal O_C)\simeq R^3. } \tag{4} \\]
+
+对 \\(d=1\\)，只有 \\(YU/(XZ)\\) 存活；对 \\(d=2\\)，没有单项式存活。故
+
+\\[ \boxed{ \begin{array}{c|cc}  & H^0 & H^1\\\ \hline \mathcal O_C & R & R^3\\\ \mathcal O_C(1) & R^3 & R\\\ \mathcal O_C(2) & R^6 & 0 \end{array} } \tag{5} \\]
+
+这里每个结果都来自同一套显式 Laurent 单项式计算，并不是调用 Riemann–Roch 后填写维数。
+
+因此，这个家族的每个几何纤维都有算术亏格 3；结合曲线连通性与后续光滑性检查，就得到真正的光滑 genus-3 泛纤维。
+
+### 第四步：全局二次乘法已经不是抽象矩阵
+
+从式 (2)–(3) 出发，实际线丛乘法
+
+\\[ \operatorname{Sym}^2 H^0(C,\mathcal O_C(1)) \longrightarrow H^0(C,\mathcal O_C(2)) \\]
+
+由多项式乘法定义。
+
+在源端按 \\(X^2,XY,XZ,Y^2,YZ,Z^2\\) 排列，在目标端使用消元后的六元基。唯一非平凡关系为
+
+\\[ Y^2=XZ-aU. \\]
+
+因此经过可逆的基变换，乘法映射等价于
+
+\\[ \operatorname{diag}(1,1,1,1,1,a) \\]
+
+（符号可由基的顺序吸收），从而
+
+\\[ \boxed{ \operatorname{coker}\bigl( \operatorname{Sym}^2 H^0(\mathcal O_C(1)) \to H^0(\mathcal O_C(2)) \bigr) \simeq R/(a). } \tag{6} \\]
+
+这比仓库原有的 `weightedPetri` 抽象呈现前进了一步：我们已经从一个具体的射影曲线及其真正的全局线丛截面构造出同一个余核。
+
+不过还差最后一个重要识别：\\(\mathcal O_C(1)\\) 是否就是实际的相对 dualizing sheaf \\(\omega\_{C/R}\\)。下一步必须从这条曲线的实际几何出发验证，不能直接把二者写成相等。
+
+### 第五步：在 \\(\mathbb Z_5\\) 上，直接完成相对 canonical sheaf 的识别
+
+现在专门取
+
+\\[ R=\mathbb Z_5,\qquad a=5^m,\quad m\ge1. \\]
+
+在 \\(X\ne0\\) 的图表上，令
+
+\\[ y=Y/X,\quad z=Z/X,\quad u=U/X^2. \\]
+
+曲线方程为
+
+\\[ z=y^2+au,\qquad u^2=1+z^4. \\]
+
+消去 \\(z\\)，得到
+
+\\[ g(y,u)=u^2-1-(y^2+au)^4=0. \\]
+
+其两个偏导数是
+
+\\[ g_u=2u-4az^3,\qquad g_y=-8yz^3. \\]
+
+模 5 后，方程成为
+
+\\[ u^2=1+y^8, \\]
+
+偏导数为 \\(2u\\) 和 \\(-8y^7\\)。它们不可能同时为零：否则 \\(u=y=0\\)，但原方程不成立。另一个图表由交换 \\(X,Z\\) 得到相同结论。
+
+在特征零的泛纤维上，直接解 Jacobian 方程也表明，奇点只能出现在 \\(4a^4=1\\) 的情形；而这里 \\(4a^4-1\\) 是 5-adic 单位。
+
+因此这个具体的 \\(C/\mathbb Z_5\\) 是光滑的相对曲线。此时不需要假设一条抽象的 dualizing-sheaf identification：
+
+\\[ \omega\_{C/R}=\Omega^1\_{C/R}. \\]
+
+在 \\(X\ne0\\) 图表上，可以用以下两种局部表达给出同一个正则微分：
+
+\\[ \eta_X=\frac{dy}{2u-4az^3}        =-\frac{du}{-8yz^3}. \\]
+
+它们分别用于分母可逆的开集，且由 \\(dg=0\\) 保证在重叠处一致。因为曲线光滑，这些开集覆盖整个图表，所以 \\(\eta_X\\) 是处处非零的微分局部标架。
+
+在 \\(Z\ne0\\) 图表上，令
+
+\\[ x=X/Z,\qquad v=Y/Z,\qquad w=U/Z^2, \\]
+
+并选取
+
+\\[ \eta_Z=-\frac{dv}{2w-4ax^3}. \\]
+
+在两个图表的重叠区域，\\(x=z^{-1},\\,v=y/z,\\,w=u/z^2\\)。直接微分两个定义方程，可以得到
+
+\\[ (2u-4az^3)\\,dv =-z(2w-4ax^3)\\,dy. \\]
+
+于是
+
+\\[ \boxed{\eta_Z=z\\,\eta_X.} \tag{7} \\]
+
+这恰好是 \\(\mathcal O_C(1)\\) 的过渡函数。因此，对这个实际的光滑 \\(\mathbb Z_5\\) 家族，我们得到显式同构
+
+\\[ \boxed{\omega\_{C/R}\simeq\mathcal O_C(1).} \tag{8} \\]
+
+这一步没有引用 weighted adjunction 定理；同构由两个具体的微分标架及其过渡关系构造。
+
+### 第六步：真正的 Petri cokernel
+
+结合式 (3)、(6)、(8)，原来的抽象矩阵现在可以解释成实际的相对 Petri 映射：
+
+\\[ \nu: \operatorname{Sym}^2 H^0(C,\omega\_{C/R}) \longrightarrow H^0(C,\omega\_{C/R}^{\otimes2}). \\]
+
+因此得到这个具体家族上的数学结论：
+
+\\[ \boxed{ \operatorname{coker}\nu\simeq\mathbb Z_5/(5^m), \qquad \operatorname{length}\_{\mathbb Z_5}(\operatorname{coker}\nu)=m. } \tag{9} \\]
+
+这里必须严格区分两个认证层次：
+
+数学层面： 上述推导已经给出了从真实曲线、光滑性、正则微分、全局截面直到 Petri cokernel 的一条显式证明链。
+
+Lean 层面： 仓库已经形式化了末端的模块消元和余核长度，但本轮新推导的 `Proj` 图表覆盖、Čech 全局截面比较及微分过渡同构，还没有进入 Lean kernel。我没有运行新的 Lean 构建，因此不把 (8)–(9) 宣称为新近核验的 Lean 定理。
+
+## 本轮结论
+
+这次实际缩小了一个缺口：此前我们不知道 `weightedPetri` 是否对应真正曲线的 Petri multiplication；现在已经找到一条不依赖外部定理的显式构造路线，并在数学层面完成了 \\(\mathbb Z_5\\) 光滑家族的对应。
+
+这并没有证明整个 genus-3 厚度不等式。它也没有控制该家族所有有限素数处的稳定模型或无穷处的 Hermitian metric。
+
+下一轮只需要把式 (1)、(3)、(7)、(8) 做成 Lean 定理，并将所得乘法映射与现有 `weightedPetri` 连接。 不需要增加新的猜想，不需要创建接受目标结论的 `Input` 结构，也不需要借助外部文献。
+
+一旦这一步通过 kernel 检查，iteration 28 将成为一个真正的几何回归测试：它能严格验证“好约化处 Petri 接触可以任意大”，再据此研究厚度版本中有限素数补偿的实际来源。

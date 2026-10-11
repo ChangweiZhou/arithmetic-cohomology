@@ -1,0 +1,76 @@
+Deligne pairing / Petri / three-norm checkpoint — 9 October 2026
+
+Existing formal results reused:
+PicardDelignePetri.Arithmetic already proves four-term Deligne degree
+cancellation, Petri degree combination, exact defect elimination, finite
+place normalization and the anomaly-consistency condition.
+PicardDelignePetri.CompactFamily already proves compact uniform bounds and
+limits from the same-metric degree identities and continuous positive norms.
+PicardCanonicalPetri.cancelMap constructs the actual tensor cancellation
+map, independent of local frame; its geometric identifications are inputs.
+PicardDirectDeligneSection constructs the tensor-cube map and section,
+local coefficient/order and compatible direct-section metric profile.
+No replacement of these proofs by duplicate scalar identities is needed.
+
+New producers:
+LineNorm defines Q=||phi(e^-1(1))||/||e^-1(1)|| for an ACTUAL complex line
+equivalence phi and actual line coordinate e. It proves positivity, equality
+with the ratio computed from any nonzero section, frame independence, and
+Q=1 iff phi preserves all vector norms. Thus an algebraic equivalence is
+not silently regarded as an isometry.
+MetricDegree proves log Q=log||phi(x)||-log||x|| and the degree-transport
+sign when the two line degrees share their finite section contribution.
+ThreeNorms gives the exact three-positive-norm defect and derives a uniform
+bound from compactness, reusing the proved Deligne/Petri arithmetic.
+
+Precise global objects still required:
+Let lambda_i=det R f_*(omega^i), with lambda_0=det R f_*O_X.
+The four-term determinant identity is
+  <omega,omega> ~= lambda_2 tensor lambda_1^(-2) tensor lambda_0.
+Relative duality supplies lambda_0 ~= lambda_1, hence the algebraic relation
+  <omega,omega> ~= lambda_2 tensor lambda_1^(-1).
+This is a consequence of the general determinant-of-cohomology pairing
+identity plus duality, not a twelfth-root Mumford construction. A primary
+reference for the general identity is Deligne pairing and determinant bundle:
+https://arxiv.org/abs/1106.0255 . The specialization here uses additional
+relative-duality hypotheses, not an unconditional statement for every map.
+
+For a proper flat Gorenstein stable family, identify lambda_1 with det E,
+lambda_2 with det F using the actual cohomology/base-change/trivialization
+data. For genus3 the quadratic product source has determinant (det E)^4.
+The actual Petri determinant and cancellation then give the line map
+  j_nu:(det E)^3 -> <omega,omega>.
+Its finite divisor/order2D follows after the geometric product bases and
+actual global divisor comparison have been constructed. An annihilator
+identity in a local quotient alone is not a global Fitting identity.
+
+Metric orientation:
+Choose phi:<omega,omega> -> lambda_2 tensor lambda_1^(-1).
+Define Q as its target/source norm ratio, P as the Petri determinant norm,
+and S as the explicit Hodge section norm, in consistent metrics and place
+normalizations. Then
+  W=h2-h+log Q,
+  h2-4h=2D-log P,
+  9h=3D-log S,
+so
+  W-3(D+delta)=log Q-log P-(log S)/3-3delta.
+Reversing phi changes log Q's sign. A finite Fitting divisor cannot set Q=1.
+The ThreeNorms theorem requires the ACTUAL Q,P,S on the same compact family
+and their positivity/continuity, plus continuity of delta. It does not
+manufacture geometric norms or prove analytic torsion compatibility.
+
+Remaining genuinely geometric/analytic producers:
+Global determinant-of-cohomology/Deligne pairing and relative-duality maps;
+actual stable Scheme, pushforward bases and Petri/global-divisor comparison;
+actual integral Hodge section and common finite/arithmetic normalization;
+realization and continuity of all three norms and the delta invariant;
+compatibility with the intended ordinary/admissible Arakelov intersection.
+These are still gates. The new package proves the intrinsic line-ratio and
+conditional compactness mechanism, not a completed Noether/DRR theorem.
+No arithmetic Noether premise or de Jong genus3 result is used.
+
+Verification: scripts/check_deligne_three_norms.py checks every declaration
+owned by the three new modules under frozen local source/config/compiler
+hashes; only propext,Classical.choice,Quot.sound are allowed. Adjacent JSON
+and focused build log record the result. Default producer budgets remain;
+only whole-environment audit traversal has unlimited heartbeats.

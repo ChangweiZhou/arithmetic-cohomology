@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.PicardXLC.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-09T21:55:15.695650+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "c83beb8da1c6f4a41a83b8e73be83a8e0ab4a6d1",
+  "head_at_start": "c83beb8da1c6f4a41a83b8e73be83a8e0ab4a6d1",
+  "jobs": 3114,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 92,
+    "module_counts": {
+      "RequestProject.Parshin.PicardXLC.DeterminantFrame": 5,
+      "RequestProject.Parshin.PicardXLC.DifferentialCoefficients": 6,
+      "RequestProject.Parshin.PicardXLC.IdealDescent": 25,
+      "RequestProject.Parshin.PicardXLC.IndexValuation": 3,
+      "RequestProject.Parshin.PicardXLC.PolynomialDerivation": 27,
+      "RequestProject.Parshin.PicardXLC.QuotientCoordinates": 18,
+      "RequestProject.Parshin.PicardXLC.Tangent": 8
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/PicardXLB2/Syzygies.lean": "114a83f40d92b01cdc9d2c20ce234afa57ba1b256f7fd21da5b5a2693fb43778",
+    "RequestProject/Parshin/PicardXLC.lean": "b4f5fb89438f869f565e4f7a192628ee1dafc70755b49234fc379c5cacae1c8e",
+    "RequestProject/Parshin/PicardXLC/Audit.lean": "e735c5a190ff82698c6ad5203caf327584187d8b196d19b7c8adafe59e96d285",
+    "RequestProject/Parshin/PicardXLC/DeterminantFrame.lean": "55c1cc0ef8cd7d170c6bc2c767c4b293524f9b4347c412a0dd6e1fd488fd6895",
+    "RequestProject/Parshin/PicardXLC/DifferentialCoefficients.lean": "b9b0df545ae180f525f2760f24cf794e8abe86dea616664f491b51e5e3b76292",
+    "RequestProject/Parshin/PicardXLC/IdealDescent.lean": "8a277240f34eb55c135430f06a210b48813ac414eb443528ab2b4a2ffeb7af98",
+    "RequestProject/Parshin/PicardXLC/IndexValuation.lean": "d7706aaf02191697e6001f49eea2cfd595fedc1c99df7b0cc77c4006bdd3c9bd",
+    "RequestProject/Parshin/PicardXLC/PolynomialDerivation.lean": "70697de01da9c4990c5bf5ad4e5885aff491989dc45ea6a8163cfb9e8de52b70",
+    "RequestProject/Parshin/PicardXLC/QuotientCoordinates.lean": "6ee64d39f0e3ad0fdc69caa979230eadf0de8478078ef7f0f17ae866d104d511",
+    "RequestProject/Parshin/PicardXLC/Tangent.lean": "750fbc435e1988d9e17aa8451fb99eb370cd4409cdc5333d325a4aab34d49720"
+  },
+  "log": "docs/Parshin/PICARD_XLC_2026-10-09.focused-check.txt",
+  "log_sha256": "1cb3d20c9f6050de703307257bf3bbff40b4ebf4b60787e6a8e5acde8295a26a",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "XLC: corrected universal tangent syzygies; actual polynomial coefficient partials, M and E and origin value; actual polynomial Derivation preserving all generators and the entire inverted-E/C node ideal; actual descended relative quotient Derivation with Euler actions u,-v and constants zero; regular coefficient identities instantiated in that actual quotient with actual units and without inverse u,v,s; actual frame matrix determinant and image divisibility; genuine rational padic scalar order delta\u00b2/s9 from delta=s6 times a unit. No localization equivalence with the separate XLB2 presentation, completed nodal-ring identification, dualizing sheaf/generator, proper stable model/global regular Hodge sections, cohomology/base change/Nakayama basis, geometric Hodge index, normalized chi9 form/metric or wild 3 correction is claimed. Mumford/Noether/DRR remain open.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 10,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-09T21:53:47.181509+00:00"
+}

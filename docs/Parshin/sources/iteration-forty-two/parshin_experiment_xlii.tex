@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=2em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Parshin experiment XLII --- verified finite arithmetic}\fancyhead[R]{\small 9 October 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\title{\textbf{Experiment XLII: Exact Finite-Place Stress Tests for Parshin's Arithmetic BMY Conjecture}\\[5pt]
+\large Two quartic pencils, certified bad fibres, and a ramified-field adversary}
+\author{Independent arithmetic and algebraic computation --- finite-place certificate}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We execute an adversarial experiment with actual smooth genus-three plane quartics, exact ternary gradient resultants, local singularity certificates, and two explicitly defined number fields. The principal example has six split nodes in characteristic 13, four further odd bad primes, and a global field comparison with an exact saving of $7\log 13$ in the diagnostic cost $3N_{\mathrm{odd}}+4d(K)$. More importantly, the experiments distinguish a single node of thickness two from two separate nodes with a squared discriminant factor, and detect two $A_2$ cusps at a characteristic-17 exceptional specialization. Fifty prime parameters and six independently sourced random quartics were also screened. All displayed integer factorizations and large-prime assertions have a self-contained recursive Pocklington certificate. This is an executed, reproducible \emph{finite-place} experiment. The dyadic stable model, Arakelov self-intersection, Faltings delta and the full original Parshin deficit are \emph{not} certified; no counterexample is claimed.
+\end{abstract}
+
+\section{The object actually tested}
+For a genus-three curve $C/K$ with an appropriate stable model, write
+\[
+ N_{\mathrm{odd}}(C/K)=\frac1{[K:\Q]}\sum_{\substack{v\nmid\infty\\v\nmid2}}n_v\log\#k(v),
+ \qquad d(K)=\frac{\log|D_K|}{[K:\Q]},
+\]
+where $n_v$ is the number of \emph{distinct geometric nodes} that are rational over $k(v)$; the fields in our principal experiment are chosen to make this residue-rationality condition hold at the relevant odd primes. Our deliberately incomplete diagnostic budget is
+\begin{equation}\label{eq:budget}
+ B_{\mathrm{odd}}(C/K)=3N_{\mathrm{odd}}(C/K)+4d(K).
+\end{equation}
+The coefficients $3$ and $4=2g-2$ correspond to the often-used illustrative specialization $c_1=3,c_2=1$ of Parshin's coefficient family; they are \emph{not} declared optimal, and $B_{\mathrm{odd}}$ is not the complete right-hand side of formula (10) in \cite{Parshin}. There is no legitimate global BMY conclusion without including the prime $2$, the real/complex term, and $\widehat\omega_{\mathrm{Ar}}^2$. In particular, reduced node count must not be replaced by total smoothing thickness.
+
+We use the line arrangement
+\[
+ P=XYZ(X+Y+Z)
+\]
+and two genuinely different diagonal perturbations
+\begin{equation}\label{eq:families}
+ F_t^{\mathrm{s}}=P+t(X^4+Y^4+2Z^4),\qquad
+ F_t^{\mathrm{a}}=P+t(X^4+2Y^4+3Z^4).
+\end{equation}
+For $t=p$ prime $\ge7$, the special fibre modulo $p$ consists of four general-position rational lines with six $\F_p$-rational ordinary nodes. The perturbation values at the six intersections are respectively $(1,1,2,3,3,2)$ and $(1,2,3,5,4,3)$, so each smoothing is transverse. The rational generic fibres are smooth: their gradient resultants are nonzero at all integers $t\ge1$, as is seen from the explicit polynomials below. Thus both constructions are genuine smooth nonhyperelliptic genus-three curves over $\Q$.
+
+\section{Exact global ternary discriminants}
+\begin{theorem}[Exact gradient-resultant factorization]\label{thm:disc}
+For the normalization $\operatorname{Res}(\partial_XF,\partial_YF,\partial_ZF)$ of the ternary cubic resultant, one has
+\begin{align}\label{eq:factor}
+ \operatorname{Res}(\nabla F_t^{\mathrm{s}})
+ &=2^{16}t^6H_5(t)H_8(t)^2,\\
+ \operatorname{Res}(\nabla F_t^{\mathrm{a}})
+ &=2^{17}\cdot3\,t^6H_{21}(t),\nonumber
+\end{align}
+where
+\begin{align*}
+H_5(t)&=512t^5-64t^3+144t^2-52t-1,\\
+H_8(t)&=524288t^8+32768t^6+65536t^5+9216t^4\\
+&\quad-4608t^3-1408t^2-128t-3.
+\end{align*}
+The exact degree-21 polynomial $H_{21}$ is included verbatim in the machine-readable receipt and the verifier. It has leading coefficient $461689330549653504$ and constant term $-15$.
+\end{theorem}
+\begin{proof}[Exact-algebra verification]
+For each pencil the three partial derivatives are ternary cubics. We construct the corresponding $36\times36$ Macaulay numerator and $9\times9$ denominator over $\Z[t]$. The resultant is homogeneous of degree at most $9+9+9=27$ in the pencil parameter. The verifier evaluates the matrix quotient at 28 distinct positive integer values and proves equality there with the right-hand side of \eqref{eq:factor}; uniqueness of a degree-$\le27$ polynomial gives the identity. Three independent holdout values are also checked. All operations use exact integer arithmetic. The absolute leading coefficient of $H_{21}$ exceeds the sum of absolute values of all its negative coefficients; likewise for $H_5,H_8$. These polynomials are consequently positive for $t\ge1$, and no positive integer specialization is singular over characteristic zero.
+\end{proof}
+
+The symmetric factorization immediately raises the central interpretive question: is $H_8^2$ a single node of double thickness or two distinct nodes? We answer this \emph{geometrically}, before using it in any conductor budget.
+
+\section{A complete local analysis of the squared factor}
+Put $U=X+Y$, $V=X-Y$ and $W=V^2$, with $Z=1$. Multiplying the equation $F_t^{\mathrm{s}}=0$ by eight gives
+\begin{equation}\label{eq:H}
+ \mathscr H(U,W)=2(U^2-W)(U+1)+t(U^4+6U^2W+W^2+16)=0.
+\end{equation}
+It is invariant under the involution $V\mapsto-V$. At the fixed locus $V=0$ the singularity equations are
+\[
+ S_t(U)=2U^2(U+1)+t(U^4+16)=S_t'(U)=0,
+\quad \Disc_U S_t=2048tH_5(t).
+\]
+On the moving locus $V\ne0$, $\mathscr H_W=0$ forces
+\[
+ W_*(U)=\frac{U+1}{t}-3U^2.
+\]
+Completing the square gives the \emph{exact polynomial identity}
+\begin{equation}\label{eq:complete}
+ t\mathscr H(U,W)=t^2(W-W_*(U))^2+R_t(U),
+\end{equation}
+where
+\begin{align*}
+R_t(U)={}&-8t^2U^4+8tU^3+(8t-1)U^2-2U-1+16t^2,\\
+&\Disc_U R_t=-1024t^4H_8(t).
+\end{align*}
+\begin{proposition}[Interpretation of the square]\label{prop:two}
+Suppose $q\ge7$, $q\nmid t$, $H_8(t)\equiv0\pmod q$, and $R_t$ has precisely one double root $U_0$ with $R_t''(U_0)\ne0$ and $W_*(U_0)\ne0$. Then $F_t^{\mathrm{s}}$ has \emph{two} ordinary geometric nodes over $\overline{\F}_q$, exchanged by $V\mapsto -V$. Each is a separate reduced node; the exponent two in \eqref{eq:factor} counts the two singular points, rather than double smoothing thickness of a single node.
+\end{proposition}
+\begin{proof}
+Because $V\ne0$, $V\mapsto W=V^2$ is etale at both points in characteristic $q\ne2$. Equation \eqref{eq:complete} and $R_t''(U_0)\ne0$ give a nondegenerate quadratic term in $(U-U_0,W-W_*(U_0))$. The two square roots of nonzero $W_*(U_0)$ yield separate nodes, exchanged by the involution. Their residue-rationality depends on the quadratic character of $W_*(U_0)$, not on the multiplicity of $H_8$ in the global discriminant.
+\end{proof}
+
+The higher discriminants are also explicit:
+\begin{align}\label{eq:exception}
+ \Disc(H_5)&=-2^{36}\cdot7^3\cdot17\cdot37^3,\\
+ \Disc(H_8)&=-2^{147}\cdot17^3\cdot97^3,\nonumber\\
+ \operatorname{Res}(H_5,H_8)&=-2^{72}\cdot487\cdot2789\cdot16433^2.\nonumber
+\end{align}
+Therefore the prime characteristics in which these singular-parameter divisors can self-collide or intersect (away from 2) lie in the finite set
+\[
+ \boxed{\{7,17,37,97,487,2789,16433\}}.
+\]
+Equation \eqref{eq:exception} is an exact certificate, not an assertion that every one of these primes produces a singular fibre for every parameter.
+
+\section{A fully certified odd-prime example: $t=13$}
+For $F_{13}^{\mathrm{s}}$ the complete factorizations are
+\begin{align}\label{eq:factors13}
+ H_5(13)&=3011\cdot63097,\\
+ H_8(13)&=433\cdot988130667533.\nonumber
+\end{align}
+Each displayed factor is prime; the independent checker verifies recursive Pocklington witnesses for these and 46 auxiliary primes without using a probable-prime oracle. The local analysis gives the following exhaustive odd-prime table (all other odd fibres are smooth):
+\begin{center}
+\small
+\begin{tabular}{rllcl}
+\toprule
+$\boldsymbol{q}$ & Source & Singularities over $\overline{\F}_q$ & Thickness & Splitting in $\F_q$\\\midrule
+$13$ & $t^6$ & 6 ordinary nodes & $1$ each & all rational\\
+$3011$ & $H_5$ & 1 ordinary node & $1$ & rational\\
+$63097$ & $H_5$ & 1 ordinary node & $1$ & rational\\
+$433$ & $H_8^2$ & 2 ordinary nodes & $1$ each & conjugate\\
+$988130667533$ & $H_8^2$ & 2 ordinary nodes & $1$ each & conjugate\\\bottomrule
+\end{tabular}
+\end{center}
+For example, at $q=433$ the moving-node quotient has a double root $U_0=400$, with $R_{13}''(400)=161\ne0$ and $W_*(400)=28$ a nonsquare. At $q=988130667533$, the corresponding data are
+\[
+ U_0=921335155446,\quad R_{13}''(U_0)=844625878304,\quad
+ W_*(U_0)=562203068857,
+\]
+and $W_*(U_0)$ is again a nonsquare. The fixed-node Hessian determinants at the primes $3011,63097$ are $1554,12481$ respectively, both nonzero. The q-adic parameter derivatives of $H_5,H_8$ are units in all four cases. Thus all four critical fibres are actually nodal and transversely specialized. At $3$ and $5$, the resultant is a unit, so the plane model has good reduction. At $2$, the resultant vanishes and a wild stable-model comparison remains open.
+
+\subsection{Actual number fields, not formal ramification symbols}
+Set
+\[
+ K_0=\Q(\sqrt5),\qquad K_1=\Q(\sqrt5,\sqrt{13}).
+\]
+Their exact absolute discriminants follow from the fundamental quadratic subfield discriminants:
+\begin{equation}\label{eq:fielddisc}
+ |D_{K_0}|=5,\qquad |D_{K_1}|=5\cdot13\cdot65=4225.
+\end{equation}
+For both moving-node primes in \eqref{eq:factors13}, $(5/q)=-1$, so they are inert in $K_0$ and the pairs of nodes become rational over the residue extensions $\F_{q^2}$. The other odd nodes are already rational. Moreover, $K_1/K_0$ is ramified of index two at $13$ but unramified at the other bad odd primes. Normalizing by the absolute field degree gives the \emph{exact} odd-place ledger
+\begin{align*}
+ N_{\mathrm{other}}&=\log3011+\log63097+2\log433+2\log988130667533,\\
+ N_{\mathrm{odd}}(C_{13}/K_0)&=6\log13+N_{\mathrm{other}},\\
+ N_{\mathrm{odd}}(C_{13}/K_1)&=3\log13+N_{\mathrm{other}},\\
+ d(K_0)&=\tfrac12\log5,\qquad d(K_1)=\tfrac12\log65.
+\end{align*}
+\begin{theorem}[Exact finite-place adversarial saving]\label{thm:saving}
+For the two \emph{actual} number fields in \eqref{eq:fielddisc},
+\begin{equation}\label{eq:saving}
+ \boxed{\bigl(3N_{\mathrm{odd}}+4d\bigr)(C_{13}/K_0)
+ -\bigl(3N_{\mathrm{odd}}+4d\bigr)(C_{13}/K_1)=7\log13.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The node term drops by $3\log13$, and the degree-normalized field discriminant rises by $\frac12\log13$. Thus the difference is $3(3\log13)-4(\frac12\log13)=7\log13$. All the other odd bad places remain unramified and hence have unchanged normalized costs. The residue-rationality requirement is verified using the explicit inertness calculation above.
+\end{proof}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & $K_0$ & $K_1$\\\midrule
+$N_{\mathrm{odd}}$ & $101.831789$ & $94.136941$\\
+$d(K)$ & $0.804719$ & $2.087194$\\
+$3N_{\mathrm{odd}}+4d(K)$ & $308.714243$ & $290.759598$\\\bottomrule
+\end{tabular}
+\end{center}
+The entire odd-prime budget, rather than just the distinguished prime $13$, has now been computed. Yet the savings are modest relative to the $N_{\mathrm{other}}=86.442093\ldots$ imposed by other bad primes. This is direct experimental evidence of an arithmetic compensation in this example; it is \emph{not} a proof of a universal compensation theorem or the full Parshin inequality.
+
+\section{A deliberately adversarial failure: thickness, twin nodes, and cusps}
+Two nearby tests demonstrate why a repeated factor of a ternary discriminant can mean different things.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Single node, thickness two.} For the asymmetric curve $F_{11}^{\mathrm{a}}$, $7^2\mid H_{21}(11)$ but $7^3\nmid H_{21}(11)$; moreover $H_{21}'(11)$ is a $7$-adic unit. In $\F_7$ there is the explicit singular point $[6:2:1]$ and its affine Hessian determinant is $3\not\equiv0\pmod7$. It is one ordinary node with thickness $2$, hence it contributes $\log7$ to the reduced node budget but $2\log7$ to the thickness discriminant.
+\item \textbf{Two distinct nodes.} At $q=433$ for $F_{13}^{\mathrm{s}}$, the exponent $2$ of $q$ in the global gradient resultant arises from the \emph{two} exchanged ordinary nodes of Proposition~\ref{prop:two}. Reduced node and thickness costs both contribute $2\log433$; there is no arithmetic discount merely because the polynomial factor is a square.
+\item \textbf{Two cusps: an important failure certificate.} For the symmetric curve $F_{7}^{\mathrm{s}}$ at $q=17$, one has
+\[
+ R_7(U)\equiv-(U-3)(U+5)^3\pmod{17},\qquad W_*(-5)=7\pmod{17}.
+\]
+The element $7$ is nonsquare modulo $17$. Equation \eqref{eq:complete} therefore exhibits \emph{two conjugate $A_2$ cusps}, each etale-locally equivalent to $Y^2=\mathrm{unit}\cdot X^3$, \emph{not} four ordinary nodes. The raw discriminant has $v_{17}=4$ because $17^2\mid H_8(7)$, but this cannot be converted to Parshin's node term before actual stable reduction. The experiment correctly records this sample as \textsf{UNRESOLVED at 17}, rather than inventing a node count.
+\end{enumerate}
+The three cases establish a concrete diagnostic: \emph{factor exponents alone cannot recover the arithmetic conductor-type invariant}. Local Jacobian/Hessian and stable-model certificates must precede cost accounting.
+
+\section{Two deliberately heterogeneous screens}
+\paragraph{Prime-parameter collision screen.}
+For the symmetric pencil we screened all 50 primes $7\le p<250$ using exact integers
+\[
+ \gcd(H_5(p),H_5'(p)),\quad
+ \gcd(H_8(p),H_8'(p)),\quad
+ \gcd(H_5(p),H_8(p)).
+\]
+Thirteen parameters had a nontrivial collision flag; the exact parameters were
+\[
+ \boxed{7,29,41,43,71,109,113,127,137,179,197,211,239.}
+\]
+The resulting prime-support certificate is in \texttt{exception\_contacts.csv}. These flags are \emph{not} asserted to be thirteen stable-reduction counterexamples; they indicate precisely where a generic-node shortcut is invalid and a local model is required.
+
+\paragraph{Independent random quartics.}
+We took six explicit quartics from the publicly available random reduction dataset \cite{ReductionData}, with coefficients bounded by ten, rather than recycling either of our line-arrangement pencils. Each was subjected to an independent exact $36\times36$ gradient-resultant computation, after a $\det=\pm1$ integral coordinate change when required. The valuations are:
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Curve ID & Decimal digits of resultant & $v_2$ & $v_3$ & $v_5$\\\midrule
+1 & 34 & 27 & 10 & 0\\
+2 & 29 & 31 & 6 & 0\\
+3 & 30 & 32 & 2 & 0\\
+4 & 33 & 34 & 20 & 0\\
+5 & 33 & 22 & 3 & 5\\
+6 & 38 & 29 & 9 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+All six have nonzero characteristic-zero gradient resultant. Five have unit resultant modulo $5$, so good reduction at $5$ for the displayed plane model is immediately certified. Since the partial-derivative resultant in characteristic $2$ does not by itself distinguish smoothness (degree four is divisible by two), we emphatically do \emph{not} infer six wild stable-reduction types from the $v_2$ column. The source repository's experimental reduction labels are not accepted as proofs of our arithmetic conclusions.
+
+\section{What the experiments establish and what remains}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Completed and independently checkable} & \textbf{Still required for a full Parshin test}\\\midrule
+Two exact ternary resultant factorizations, by degree-27 interpolation and determinant evaluation & Dyadic stable models and correct prime-2 node counts\\
+Full primality certificates for factors of $H_5(13),H_8(13),H_{21}(13),H_5(7),H_8(7)$ & True Arakelov $\widehat\omega^2$ for the same curve and stable number field\\
+Explicit ordinary node Hessians, splitting characters, and two $A_2$ cusps & Certified Faltings delta and periods in one normalization\\
+Actual number-field discriminants $5$ and $4225$; exact identity \eqref{eq:saving} & Full signed Parshin formula (10), not just $3N_{\mathrm{odd}}+4d(K)$\\
+Fifty prime-parameter collision flags; six independent quartic resultant screens & Infinite-family upper/lower bounds or a genuine full-defect counterexample\\\bottomrule
+\end{tabularx}
+\end{center}
+The strongest next experiment is to retain the \emph{same certified} $C_{13}$ over both fields, finish its $2$-adic stable comparison and its archimedean Arakelov interval, and evaluate the complete Parshin deficits. A second independent task is the $q=17$ stable reduction of $C_7$, where a genuine cusp mechanism was discovered and a false ordinary-node score is ruled out. Merely factoring further polynomial discriminants will not resolve either task.
+
+\section*{Reproducibility and evidence boundaries}
+Run \texttt{python verify\_experiment.py} to regenerate the complete JSON receipt and the exact algebraic census; then run \texttt{python check\_receipt.py} for an independently implemented checker. Both scripts terminate with a failure if any factor product, Pocklington witness, singular-point equation, nonzero Hessian, splitting character, or global field-budget equality is false. The prime proofs are recursively checked using only integer products, modular exponentiation and gcds; \texttt{sympy.isprime} is \emph{not} trusted. The Macaulay theorem, tame nodal deformation theory, and standard biquadratic discriminant formula are mathematical ingredients rather than Lean-kernel formalizations.
+
+This work contains actual executed experiments and finite arithmetic certifications, not an end-to-end Lean proof of Parshin's conjecture or a certified full Arakelov deficit. The line between these results is essential.
+\begin{thebibliography}{9}\small
+\bibitem{Parshin} A.~N.~Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), 249--264, especially (9)--(10).
+\bibitem{Macaulay} F.~S.~Macaulay, \emph{The Algebraic Theory of Modular Systems}, Cambridge Tracts in Mathematics and Mathematical Physics, 1916; see the homogeneous resultant construction.
+\bibitem{ReductionData} S.~Wewers et al., \emph{quartic\_reduction\_data}, experiment samples at small residue primes. \url{https://github.com/swewers/quartic_reduction_data}. The dataset's reported reduction types are computational discovery records, not independently imported certifications.
+\bibitem{Genus3DB} A.~V.~Sutherland et al., \emph{Genus 3 curves over $\Q$}, \url{https://math.mit.edu/~drew/genus3curves.html}. The full 82,240-curve dataset was not downloaded or scanned in this experiment.
+\bibitem{Code} Arithmetic cohomology project, \url{https://github.com/ChangweiZhou/arithmetic-cohomology}. The present source package is independent of the repo's Lean proof gate.
+\end{thebibliography}
+\end{document}

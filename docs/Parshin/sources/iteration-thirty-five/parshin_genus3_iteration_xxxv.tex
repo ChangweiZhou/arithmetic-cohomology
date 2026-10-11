@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Independent mathematical research note},
+ pdftitle={Parshin genus-three iteration XXXV: inverse design, Ciani square rigidity, and arithmetic screening}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.47em}
+\setlist{topsep=3pt,itemsep=2pt,leftmargin=2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\bM}{\overline{\mathcal M}_3}
+\newcommand{\cH}{\overline{\mathcal H}_3}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Oh}{\mathcal O}
+\definecolor{deepblue}{RGB}{22,53,85}
+\begin{document}
+\begin{center}
+{\Large\bfseries Parshin's genus-three problem: inverse-design iteration XXXV}\\[4pt]
+{\large A sharp rigidity theorem for simultaneous Ciani squares, geometric slope constraints, and archimedean failure certificates}\\[4pt]
+{\small Independent mathematical research -- 9 October 2026}
+\end{center}
+\begin{abstract}
+The previous stress tests intentionally amplified local Horikawa defects or reduced the multiplicity-free part of a plane-quartic discriminant, but rarely optimized the \emph{entire} arithmetic VBMY discrepancy. We reverse the procedure. First we derive structural feasibility gates from the genus-three hyperelliptic divisor, surface Chern inequalities, and the full archimedean term in Parshin's formulation. Second we prove a new elementary obstruction for the two-square Ciani ansatz: if polynomial parameters $n(t),b(t)$ have degrees $d,e>0$ and the two four-node discriminant factors are perfect squares, while the generic plane quartic stays smooth, then $d\ge3e$. Equality is completely classified: all optimal polynomial solutions are pullbacks of the previously found cubic--linear family $n=u^3-u+1$, $b=u-1$. Consequently the naive two-square degree-saving ratio cannot improve on $31/47$ without adding genuinely different phenomena. As a separate, explicitly \emph{conditional} diagnostic, the prior XXXIV Ciani asymptotics yield an archimedean barrier $157/14$: that one family cannot disprove existence of an arbitrarily large common Parshin coefficient, regardless of the distribution of finite bad primes. These are feasibility and stopping theorems, \emph{not} an arithmetic BMY proof or a bound on the number-field conductor of arbitrary curves.
+\end{abstract}
+
+\section{Problem and status conventions}
+Parshin's original arithmetic VBMY proposal \cite{Parshin} concerns the Arakelov self-intersection $W(C/K)=\widehat\deg\,\overline\omega^2/[K:\QQ]$ of stable genus-$g>1$ curves over number fields. The right side contains a finite-place \emph{reduced node/singularity} cost, archimedean Faltings-delta terms, the discriminant of the ground field, and an additive constant. The numerical constants and metric conventions must be fixed before conducting a counterexample test. The naive universal assertion $W\le3D_{\rm thick}$ is \emph{not} the final conjecture. In particular, a node of local type $xy=\pi^m$ contributes $m$ to the stable discriminant, but only one node to the reduced support.
+
+To express the optimization problem without claiming equivalence to Parshin's exact formula, choose an explicitly normalized nonnegative archimedean cost $\mathcal A(C/K)$, for example the absolute-value envelope of the normalized Faltings delta, and define the \emph{diagnostic}
+\begin{equation}
+ \mathscr P_{a,b}(C/K)=W(C/K)-aR_{\rm node}(C/K)-b\mathcal A(C/K)
+ -c\frac{\log|D_K|}{[K:\QQ]}.
+ \label{eq:defect}
+\end{equation}
+Here $a,b,c\ge0$ are independently variable. The commonly requested coefficient-three screen uses $a=b=3$. This replaces neither Parshin's signed archimedean normalization nor his specific quantifiers. The two screening variables are $\mathscr P_{a,b}$ and $W/(R_{\rm node}+\mathcal A+1)$; the latter is meaningful only as a nonnegative-complexity proxy.
+
+\textbf{Evidence levels.} \emph{Unconditional algebra} means an argument proved in this note from polynomial identities, Riemann--Hurwitz, or stated classical geometry. \emph{Conditional analytic screen} means a valid implication from the still-unclosed XXXIV asymptotics for the actual arithmetic family. \emph{Unresolved} means an arithmetic comparison of stable models, Hodge lattices, conductor support, or normalized metrics not supplied in the GitHub reports \cite{RepoXXXIII,RepoXXXIV}.
+
+\section{The intrinsic genus-three feasibility gate}
+Let $\beta:B\to\bM$ be a generically smooth genus-three family, with $B$ a smooth complete complex curve. Use $\lambda,\delta_0,\delta_1$ for the Hodge, nonseparating and separating boundary classes; let $h=[\cH]\cdot\beta$ and $\delta=(\delta_0+\delta_1)\cdot\beta$. We assume the generic curve is nonhyperelliptic, so the hyperelliptic divisor is not a component of $\beta(B)$.
+
+The standard genus-three divisor identities \cite{Esteves,CH} are
+\begin{equation}
+ \kappa_1=12\lambda-\delta_0-\delta_1,
+ \qquad [\cH]=9\lambda-\delta_0-3\delta_1.
+\end{equation}
+\begin{proposition}[Exact inverse-design condition]\label{prop:class}
+For any such class $\beta$,
+\begin{equation}
+ \boxed{\kappa_1\cdot\beta-3\delta=4(3\lambda\cdot\beta-\delta)
+ =\frac43(h-2\delta_0\cdot\beta).}
+ \label{eq:classgate}
+\end{equation}
+Consequently a \emph{geometrically} positive coefficient-three defect requires $h>2\delta_0\cdot\beta$, equivalently $\delta<3\lambda\cdot\beta$.
+\end{proposition}
+\begin{proof} Substitute the two divisor identities and simplify. In particular, the separating boundary coefficient cancels in the $h-2\delta_0$ expression.\end{proof}
+\begin{remark}[The gate is not an arithmetic conductor inequality]
+The symbol $\delta$ in \eqref{eq:classgate} is an intersection degree with the stable boundary, hence thickness-weighted. Parshin's reduced finite-place cost counts distinct singularities and also requires residue-field and extension normalization. Moreover, a map $B\to\bM$ does not identify its intersection degrees with Arakelov heights of individual number-field points. It is a \emph{feasibility screen}, not a proof of a number-field statement.
+\end{remark}
+
+\subsection{An additional obstruction on rational bases}
+The geometric version of BMY appearing already in Parshin's paper gives a stronger no-go result for genuinely semistable families over $\PP^1$. The ruled-surface exception must be treated explicitly.
+\begin{theorem}[No positive geometrical coefficient-three defect over a semistable rational base]\label{thm:rational}
+Let $f:S\to\PP^1_{\mathbb C}$ be a relatively minimal semistable genus-three fibration, with $S$ a smooth projective surface and connected smooth generic fibre. Put $\kappa=\omega_{S/\PP^1}^2$ and let $\delta$ be the total number of nodes of all fibres of the \emph{regular semistable surface} (so resolved chains contribute all their nodes). Then
+\begin{equation}
+ \boxed{\kappa\le3\delta.}
+\end{equation}
+If $S$ is not birationally ruled, the stronger inequality $\kappa-3\delta\le-8$ holds.
+\end{theorem}
+\begin{proof}
+The relative/absolute Chern-number equalities for a semistable genus-three family over $\PP^1$ are
+\[
+ K_S^2=\kappa-16,\qquad c_2(S)=\delta-8,
+\quad\text{hence}\quad
+ \kappa-3\delta=K_S^2-3c_2(S)-8.
+\]
+For nonruled $S$, the classical surface BMY inequality in its classification-theoretic form gives $K_S^2\le3c_2(S)$ \cite[\S1]{Parshin}. The same estimate holds for ruled surfaces over curves of genus $0$ or $1$ by their explicit Chern numbers.
+
+For a ruled surface over a curve $T$ of genus $h\ge2$, let $q\ge0$ count blowups from a relatively minimal ruled model. Then
+\[
+ K_S^2=8(1-h)-q,\qquad c_2(S)=4(1-h)+q,
+\]
+so $\kappa-3\delta=4(h-3)-4q$. The restriction of the ruling $S\to T$ to the generic genus-three $f$-fibre is nonconstant: otherwise the ruling would factor through a map $\PP^1\to T$, which is impossible for $h\ge2$. Riemann--Hurwitz therefore gives $h\le3$. Hence $4(h-3)-4q\le0$.\end{proof}
+
+\begin{remark}
+The theorem is not directly applicable to the naive plane models of XXXIII--XXXIV: their fibre at infinity requires a ramified semistable base change. A stacky moduli-map degree cannot be replaced by the Chern numbers of a smooth semistable surface over the original $\PP^1$ without accounting for that change. This is precisely why base ramification must enter the inverse design.
+\end{remark}
+
+\begin{corollary}[Explicit semistable base-change cost]\label{cor:branch}
+Suppose a degree-$m$ cover $\pi:B'\to\PP^1$ gives a semistable family with a smooth \emph{nonruled} total surface. Let $R_\pi=\sum_{x\in B'}(e_x-1)$ be the total ramification. For the normalized moduli intersection degrees $\kappa_\beta=\kappa'/m$ and $\delta_\beta=\delta'/m$,
+\begin{equation}
+ \boxed{\kappa_\beta-3\delta_\beta\le-8+\frac{4R_\pi}{m}.}
+ \label{eq:branch}
+\end{equation}
+In this nonruled setting, a positive normalized geometric defect requires $R_\pi>2m$, equivalently $g(B')\ge2$.
+\end{corollary}
+\begin{proof}
+The nonruled geometric BMY inequality over $B'$ gives $\kappa'-3\delta'\le4(2g(B')-2)$. Divide by $m$ and apply $2g(B')-2=-2m+R_\pi$.\end{proof}
+
+\subsection{Why divisor-cone numerics alone are insufficient}
+The formal tuple $(\lambda,\delta_0,\delta_1,h)=(3,6,0,21)$ satisfies $h=9\lambda-\delta_0-3\delta_1$ and the usual Cornalba--Harris upper slope $\delta\le(28/3)\lambda$ \cite{CH}. It even passes the weak Hodge bound for six bad fibres on a rational base. But $\kappa=12(3)-6=30>18=3\delta$. Theorem~\ref{thm:rational} shows that no smooth-total-space semistable family over $\PP^1$ realizes these numerical data. \emph{Effective-cone and linear-programming feasibility cannot be substituted for actual geometric realizability.}
+
+\section{A rigidity theorem for the two-square Ciani ansatz}
+We now give the genuinely new elementary result of this iteration. It does not depend on the geometric BMY theorem or any arithmetic metric.
+
+Work over $\QQ[t]$ and consider the two-parameter quartic
+\begin{equation}
+ F_{n,b}=n(XZ-Y^2)^2-(X^4+Y^4+Z^4+bX^2Z^2).
+\end{equation}
+The two four-node discriminant components in the classical Ciani factorization \cite{LRZ,RepoXXXIII} can be written, with $H=n-1$, as
+\begin{equation}
+ \boxed{P=1+(b-1)H,\qquad M=1+(b+3)H,\qquad M-P=4H.}
+ \label{eq:square}
+\end{equation}
+These are exact identities over $\QQ[t]$, independently checked in the accompanying script.
+
+\begin{theorem}[Polynomial two-square degree rigidity]\label{thm:rigidity}
+Let $n,b\in\QQ[t]$ have positive degrees $d,e$. Assume there exist $U,V\in\QQ[t]$ with $P=U^2$ and $M=V^2$, and suppose $A=n-b-2$ is not the zero polynomial (in particular, the family is not identically singular along $A=0$). Then
+\begin{equation}
+ \boxed{d\ge3e.}
+ \label{eq:degeq}
+\end{equation}
+Moreover, equality $d=3e$ occurs \emph{only} when, for a polynomial $c\in\QQ[t]$ of degree $e$,
+\begin{equation}
+ \boxed{n=1+\frac{c(c^2-4)}8,\qquad b=\frac c2-1.}
+ \label{eq:normal}
+\end{equation}
+Conversely, every nonconstant $c$ in \eqref{eq:normal} gives simultaneous squares $P=U^2,M=V^2$ and a generically smooth Ciani quartic.
+\end{theorem}
+\begin{proof}
+Since $e>0$, the leading term of $P,M$ is that of $bn$, so $\deg P=\deg M=d+e$. Thus $\deg U=\deg V=m=(d+e)/2$; in particular $d+e$ must be even. Since $V^2-U^2=4(n-1)$ has degree $d$, choose the signs of $U,V$ so that
+\[
+ C:=V-U,\quad D:=V+U,
+ \qquad \deg D=m,\quad\deg C=r=d-m=(d-e)/2.
+\]
+This choice is possible because cancellation of the leading coefficients must occur in one of the two factors. If $r<0$, the degrees are impossible. Since $H=n-1=CD/4$ and $U^2-1=(b-1)H$, polynomial divisibility gives
+\[
+ D\mid U^2-1.
+\]
+But $U=(D-C)/2$, so reduction modulo $D$ gives $U^2-1\equiv(C^2-4)/4$. Hence
+\begin{equation}
+ D\mid C^2-4.\label{eq:divisibility}
+\end{equation}
+If $r=0$, $C=c_0\in\QQ^\times$ and the nonconstant $D$ forces $c_0^2=4$. Substituting $H=c_0D/4$ and $U=(D-c_0)/2$ in $b=1+(U^2-1)/H$ then yields $b=n-2$, contradicting $A\ne0$. Thus $r\ge1$ and $C^2-4\ne0$. Taking degrees in \eqref{eq:divisibility} gives $m\le2r$, i.e.
+\[
+ \frac{d+e}{2}\le d-e\quad\Longleftrightarrow\quad d\ge3e.
+\]
+For equality, $m=2r$ and \eqref{eq:divisibility} implies $D=k(C^2-4)$ for a constant $k\ne0$. From $C\mid U^2-1$ and $U=(D-C)/2$ we obtain $C\mid(4k^2-1)$. As $C$ is nonconstant, $k=\pm1/2$. Changing the signs of both square roots if necessary gives $D=(C^2-4)/2$. A direct calculation produces \eqref{eq:normal}, with $c=C$, and
+\begin{equation}
+ U=\frac{c^2-2c-4}{4},\qquad
+ V=\frac{c^2+2c-4}{4}.
+\end{equation}
+Conversely these identities imply $P=U^2$, $M=V^2$. The remaining Ciani factors are
+\[
+ A=\frac{c(c^2-8)}8,\quad
+ n-b+2=\frac{(c+4)(c^2-4c+8)}8,\quad H=\frac{c(c^2-4)}8,
+\]
+all nonzero as polynomials when $c$ is nonconstant. Therefore the generic quartic lies off the discriminant and is smooth.\end{proof}
+
+\begin{corollary}[The apparent optimal family is universal]\label{cor:optimal}
+Write $c=2u(t)$. All solutions attaining $d=3e$ have exactly
+\begin{equation}
+ \boxed{n=u^3-u+1,\qquad b=u-1,\quad u\in\QQ[t]\ \text{nonconstant}.}
+\end{equation}
+They are polynomial base changes of the initial cubic--linear Ciani family of iteration XXXIII. Increasing the degree while remaining optimal introduces no genuinely new moduli direction.
+\end{corollary}
+
+\subsection{What the degree bound does and does not say}
+For $d\ge3e>0$, the factor $n$ dominates $b$ in the three other components $A=n-b-2$, $C_0=n-b+2$, $H=n-1$. In the exact factorization
+\[
+ \disc(F_{n,b})=2^{28}A^2C_0^2HP^4M^4,
+\]
+its polynomial \emph{thickness-weighted} degree is $13d+8e$. Erasing only the two \emph{forced} square multiplicities in $P=U^2,M=V^2$ produces the formal reduced-degree \emph{proxy}
+\[
+ R_{\mathrm{proxy}}=2\deg A+2\deg C_0+\deg H+4\deg U+4\deg V=9d+4e.
+\]
+For $x=e/d\in(0,1/3]$,
+\begin{equation}
+ \frac{R_{\mathrm{proxy}}}{13d+8e}
+ =\frac{9+4x}{13+8x}\ge\boxed{\frac{31}{47}},
+ \label{eq:ratio}
+\end{equation}
+with equality precisely at $d=3e$. The derivative is $-20/(13+8x)^2$. The previous degree-$(3,1)$ family attains this ratio. Its Chebyshev pullbacks with $(d,e)=(2j+1,1)$ have \emph{worse} asymptotic ratios approaching $9/13$.
+
+\emph{Crucial limitation:} $R_{\mathrm{proxy}}$ is neither the actual squarefree degree after \emph{all} factor collisions nor the number-field conductor. It is an \emph{upper estimate} for the simple degree accounting that ignores further common factors, inseparable local phenomena and exceptional singularity types. Inequality \eqref{eq:ratio} is a sharp no-improvement statement \emph{within this restricted two-square design}, not a lower bound on the arithmetic radical. Other geometry or exceptional Diophantine specializations remain possible.
+
+\section{A separate quantitative archimedean failure certificate}
+Iteration XXXIV \cite{RepoXXXIV} reported a conditional complex degeneration calculation for the first Ciani family, based on two elliptic components with a two-edge graph at $t=\infty$. In the metric conventions fixed there, its predictions are
+\begin{equation}
+ W(C_t)=\frac{157}{9}\log t+O(1),\quad
+ \delta_F(C_t)=\frac{14}{9}\log t-6\log\log t+O(1),
+ \label{eq:previous}
+\end{equation}
+for arithmetic specializations with all outstanding stable-model and metric comparisons discharged. We \emph{do not} promote \eqref{eq:previous} to an unconditional theorem in this iteration.
+
+For sufficiently large $t$, $\delta_F(C_t)>0$, so the absolute-value archimedean cost $\mathcal A=|\delta_F|$ equals $\delta_F$. Let $R_t\ge0$ be the true reduced finite-place cost over one fixed number field (with all rationality and extension corrections included). Define $\mathscr P_c=W-c(R_t+\mathcal A)$, suppressing fixed-field additive constants. Equation \eqref{eq:previous} implies
+\begin{equation}
+ \boxed{\mathscr P_c(C_t)=\frac{157-14c}{9}\log t
+ -cR_t+6c\log\log t+O_c(1).}
+ \label{eq:fullscore}
+\end{equation}
+\begin{proposition}[Archimedean floor: a family-level no-go]\label{prop:arch}
+Under \eqref{eq:previous}, for every $c>157/14$ one has
+\[
+ \mathscr P_c(C_t)\longrightarrow-\infty\qquad (t\to\infty)
+\]
+\emph{regardless} of how small the finite radical $R_t\ge0$ becomes. In addition,
+\begin{equation}
+ \limsup_{t\to\infty}\frac{W(C_t)}{R_t+\mathcal A(C_t)+1}
+ \le\boxed{\frac{157}{14}}.
+ \label{eq:archfloor}
+\end{equation}
+\end{proposition}
+\begin{proof} The coefficient $(157-14c)/9$ in \eqref{eq:fullscore} is strictly negative, while $\log\log t=o(\log t)$. Also $R_t+\mathcal A+1\ge\mathcal A\sim(14/9)\log t$ and $W\sim(157/9)\log t$.\end{proof}
+
+\begin{remark}
+Thus this family can test \emph{specific small coefficients}, such as $c=3$, but cannot disprove \emph{existence of some sufficiently large common coefficient}, if the reported asymptotics hold. For $c=3$ a necessary leading-order target for sustained positive defect is
+\begin{equation}
+ \limsup\frac{R_t}{\log t}<\frac{115}{27}\approx4.25926.
+ \label{eq:threshold}
+\end{equation}
+In fact a strict inequality here is \emph{sufficient} for the asymptotic leading term to be positive; a lower bound greater than this threshold rules out positive divergence. At equality lower-order terms matter. The prior $31\log t$ estimate is only an \emph{upper} bound for a polynomial proxy and cannot be substituted as a conductor lower bound.
+\end{remark}
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Common coefficient $c$ & Required $R_t/\log t$ below & Interpretive status\\
+\midrule
+$1$ & $143/9\approx15.889$ & arithmetic radical still unknown\\
+$2$ & $129/18\approx7.167$ & arithmetic radical still unknown\\
+$3$ & $115/27\approx4.259$ & earlier test threshold\\
+$5$ & $87/45\approx1.933$ & much harder \\
+$10$ & $17/90\approx0.189$ & extreme arithmetic constraint\\
+$>157/14$ & impossible & ruled out by arch term alone\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A comparison of known geometry, not arithmetic conductors}
+The older double-conic pencil had the proposed geometric class $(\lambda,\delta,\kappa)=(3,26,10)$, while the XXXIV Ciani family had proposed $(11/2,48,18)$. Their corresponding \emph{geometric} slopes are
+\[
+ \frac{10}{26}=\frac5{13}\approx0.3846,
+ \qquad \frac{18}{48}=\frac38=0.375.
+\]
+Thus the two-square example marginally \emph{worsened} the geometric slope even though it reduced the forced finite polynomial squarefree proxy from $47$ to $31$. These class values rely on the stable-geometry identification reported in XXXIV; the corresponding GitHub producer is not yet complete. The comparison is a reason to rethink screening, not a claim that an arithmetic counterexample has been excluded.
+
+\section{Second phase: a redesigned stress-test protocol}
+The algebraic iteration above is complete. This section is a separate design discussion; no new candidate is declared successful by inspection alone.
+
+\subsection{Stage 0: exact target before any family}
+Fix $(K,g)=(K,3)$, a definition of $W$, a reduced nodal/field-conductor cost $R_K$, the chosen signed original or nonnegative-envelope archimedean term $\mathcal A$, and the number-field discriminant term. Record the exact common or independent constants. Distinguish two objectives:
+\begin{itemize}
+ \item \textbf{Small coefficient failure}: for fixed $a,b$, force $\mathscr P_{a,b}(C_t)\to+\infty$.
+ \item \textbf{No uniform coefficient}: force $W(C_t)/(R_K(C_t)+\mathcal A(C_t)+1)\to\infty$ with fixed $K$ and a genuinely nonnegative complexity term.
+\end{itemize}
+The two objectives have fundamentally different archimedean thresholds.
+
+\subsection{Stage 1: reverse-design feasibility screen}
+For a proposed family obtain the \emph{simultaneous} asymptotic data
+\[
+ W=wL+o(L),\quad\mathcal A=\alpha L+o(L),
+ \quad R_K=\rho L+o(L),\quad L\longrightarrow\infty.
+\]
+The first gate is $w-a\rho-b\alpha>0$. If $\alpha>0$ and $b\ge w/\alpha$, the family is a poor candidate for disproving that coefficient, \emph{before} any radical factoring. If testing all possible common coefficients, a positive fixed ratio $\alpha/w$ is an intrinsic obstruction to an unbounded ratio within that family.
+
+\subsection{Stage 2: moduli and surface feasibility}
+Compute $\lambda\cdot\beta$, $\delta_0\cdot\beta$, $\delta_1\cdot\beta$, and $h=\cH\cdot\beta$, together with the genera and ramification of any semistable base change. Apply Proposition~\ref{prop:class}, Theorem~\ref{thm:rational}, and Corollary~\ref{cor:branch}. Only then spend effort on explicit semistable chart resolutions. If a proposed vector passes divisor effectivity but violates the geometric surface bound, reject it.
+
+\subsection{Stage 3: polynomial ansatz rigidity}
+For a two-parameter Ciani specialization first ask whether the mechanism is 
+(i) two designated factors perfect squares, (ii) an additional independent square, or (iii) genuinely new horizontal moduli data. In case (i) Theorem~\ref{thm:rigidity} gives $d\ge3e$, and equality yields only pullbacks of the original cubic--linear family. Do not commission more degree scans or Lean producer modules for this saturated ansatz.
+
+\subsection{Stage 4: arithmetic adversarial points}
+After a family passes the geometric and archimedean gates, seek actual integral or rational points for which the complete reduced node cost is small. Track prime factorization, geometric splitting of nodes, extension degree, local monodromy, and normalized model metrics. Treat polynomial radical \emph{upper} bounds as construction tools, never as lower bounds certifying safety. Large $p$-adic Horikawa contact must be correlated with the same global modular section at all other places. A product formula for a single \emph{specified} section is legitimate; independently chosen local best sections are not.
+
+\subsection{Stage 5: explicit falsification or compensating theorem}
+A successful iteration should produce at least one of: (a) an actual sequence with positive full discrepancy diverging; (b) a sharp, non-tautological inequality bounding a global Horikawa/modular height by conductor and archimedean complexity; (c) a mathematically proved impossibility theorem that removes an entire ansatz, like Theorem~\ref{thm:rigidity}; or (d) an exact missing geometric realization gate, without relabelling it a proved arithmetic bound.
+
+\section{Conclusions and open mathematical work}
+We found two independent stopping mechanisms:
+\begin{enumerate}
+ \item On rational function-field bases, the classical surface inequality already rules out a positive \emph{thickness-weighted} coefficient-three defect for a genuinely semistable genus-three fibration. Escaping through orbifold/ramified stable reduction incurs an explicit base-ramification cost. Neither assertion controls a reduced number-field conductor automatically.
+ \item In the Ciani two-square polynomial ansatz, $d\ge3e$ is unavoidable. Equality admits a complete classification and is merely a polynomial base change of the initial cubic--linear family. Even its best forced squarefree degree ratio $31/47$ has no claim to being an actual conductor lower bound.
+\end{enumerate}
+Independently, the previous XXXIV archimedean asymptotics (if geometrically instantiated) imply that the first Ciani family cannot test arbitrarily large common coefficients. The next genuine research challenge is to design a family with a \emph{smaller archimedean cost relative to Arakelov height}, while controlling reduced bad primes and obtaining a nontrivial global modular norm inequality. This note contains no full Parshin counterexample and makes no claim to have proved his arithmetic VBMY conjecture.
+
+\begin{thebibliography}{99}\small
+\bibitem{Parshin} A. N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), 249--264. \url{https://www.mathnet.ru/php/getFT.phtml?jrnid=sm&option_lang=rus&paperid=1608&what=fullteng}.
+\bibitem{Esteves} E. Esteves, \emph{The stable hyperelliptic locus in genus 3}, \url{https://arxiv.org/abs/1310.5561}; genus-three hyperelliptic divisor relation.
+\bibitem{CH} Cornalba--Harris and Xiao slope theorem, reviewed in \emph{Positivity of Divisor Classes on the Strata of Differentials}, Q. J. Math. \textbf{71} (2020), 247--274. \url{https://academic.oup.com/qjmath/article/71/1/247/5709654}.
+\bibitem{LRZ} G. Lachaud, C. Ritzenthaler and A. Zykin, \emph{Jacobians among abelian threefolds: a formula of Klein and a question of Serre}, \url{https://arxiv.org/abs/0802.4017}.
+\bibitem{RepoXXXIII} \emph{Arithmetic-cohomology project, iteration XXXIII verification report}, \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/GENUS3_ITERATION33_2026-10-09.md} (accessed 9 October 2026). The checked polynomial/Lean content does not construct full stable families.
+\bibitem{RepoXXXIV} \emph{Genus-three research iteration XXXIV}, local mathematical manuscript \texttt{parshin\_genus3\_iteration\_xxxiv.tex} (9 October 2026). Its archimedean and height outputs are not represented as already certified global arithmetic theorems.
+\bibitem{Shaf} Faltings--Shafarevich finiteness and its arithmetic hyperbolicity interpretation, see A. Javanpeykar, \emph{Arithmetic hyperbolicity and a stacky Chevalley--Weil theorem}, J. London Math. Soc. (2021), \url{https://doi.org/10.1112/jlms.12394}.
+\end{thebibliography}
+\end{document}

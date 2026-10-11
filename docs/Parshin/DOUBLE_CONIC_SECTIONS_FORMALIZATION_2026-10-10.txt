@@ -1,0 +1,51 @@
+Double-conic actual coordinate rings and differential relations
+2026-10-10
+
+Source: user's actual-curve Petri note, archived verbatim in
+sources/double_conic_sections_20261010/SOURCE.txt.
+Namespace: ArithCoh.Parshin.DoubleConicSections.
+
+Implemented proofs:
+Tower constructs two actual AdjoinRoot quotients: first U²=x⁴+z⁴,
+then Y²=xz-aU. The four-dimensional basis is derived from their
+monic polynomial power bases and scalar-tower composition. No free
+basis, splitting or flatness hypothesis is supplied. The resulting
+ring satisfies both equations and has the universal map to any
+commutative B-algebra with roots satisfying them. Algebra maps are
+uniquely determined by their values on U and Y.
+
+Charts specializes B=R[z], x=1. It constructs the actual affine
+scheme projection Spec A -> Spec R and proves it flat by module
+flatness. The eliminated equation U²-1-(Y²+aU)^4=0 is proved in
+this coordinate ring. The symmetric Z=1 chart has the same ring
+presentation with the other free coordinate; no gluing is claimed.
+
+Differentials proves, for every R-derivation of this actual chart:
+  2Y dY = dz - a dU,
+  2U dU = 4z³ dz,
+  (2U-4az³)dU = 8Yz³ dY.
+In particular these hold for its universal Kaehler derivation.
+They are equations in the actual differential module, rather than
+assumptions on a proposed Jacobian matrix.
+
+Remaining proof obligations (not formalized here):
+1. Homogeneous weighted quotient identification and actual Proj;
+   construction of both distinguished opens and their overlap maps.
+2. Identification of actual twist sections with homogeneous ring
+   pieces, and of the two-chart complex with sheaf cohomology.
+3. Smoothness of the scheme and localization of differentials on
+   the Jacobian opens; overlap compatibility of canonical frames.
+4. Global omega ~= O(1), and transport of actual global section
+   multiplication to IterationTwentyOne.weightedPetri.
+5. Consequently the geometric Petri cokernel over Z5 and its length
+   are not established by this module. The existing weighted algebra
+   cokernel theorem cannot substitute for steps 1-4.
+
+This is a verified partial implementation of the note. It does not
+claim a stable genus-three family, geometric Petri realization, or a
+new arithmetic BMY theorem. Only focused builds are run.
+
+Verification: PASS, 57 kernel-checked declarations across 3 producers;
+3520 focused Lake jobs, frozen inputs unchanged, no proof escapes.
+Recursive axioms: propext, Classical.choice, Quot.sound only.
+Receipt: DOUBLE_CONIC_SECTIONS_2026-10-10.verification.json.

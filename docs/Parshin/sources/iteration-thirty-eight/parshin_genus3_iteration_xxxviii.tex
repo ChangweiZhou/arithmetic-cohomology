@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Genus-three Parshin research, Iteration XXXVIII\\\large The dyadic cross-ratio rigidity of the integral-$j$ Clover family}
+\author{Independent research note; 9 October 2026}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We audit the newly committed Lean checkpoint (commit \texttt{25f35bd91cb1}) and prove an exact, uniform dyadic cross-ratio valuation theorem for all odd integral $j$. It replaces a vague compactness claim by a specific, wild-reduction input. We carefully distinguish the proved valuation theorem from the still-missing stable model, Faltings metric and arithmetic Noether comparisons. No new arithmetic BMY theorem is claimed.
+\end{abstract}
+\section{Version-controlled baseline}
+The repository \href{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-ramification}{\texttt{ChangweiZhou/arithmetic-cohomology}}, branch \texttt{codex/parshin-ramification}, has head \texttt{25f35bd91cb1} as read on 9 October 2026. Its \texttt{docs/Parshin/ITERATIONS\_36\_37\_2026-10-09.txt} distinguishes exact equation-level results from conditional geometric realizations. It records verified discriminants, $v_p(A)=v_p(B)=1$, $v_p(\Delta_E)=2$ for prime parameter $p\ge5$, graph constants $\mu=1/2$ and $\varepsilon=5/18$, and a formalized ramification-budget inequality. The dyadic stable discriminant comparison is explicitly \emph{not} completed, nor are actual stable graph realization, constant Prym, and global Noether.
+\section{Cross-ratio and valuation rigidity}
+Let $K$ be any finite extension of $\Q_2$, equipped with the additive valuation $v$ normalized by $v(2)=1$. For $\lambda\in K\setminus\{0,1\}$ put
+\begin{equation}\label{j}
+J(\lambda)=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}.
+\end{equation}
+The six cross ratios of an elliptic Legendre curve define the same $J$. This is the parameter of the Clover cyclic quartic $z^4=x(x-1)(x-\lambda)$.
+\begin{theorem}[Exact dyadic cross-ratio rigidity]\label{thm:two}
+If $v(J(\lambda))=0$, exactly one of the following three mutually exclusive possibilities holds:
+\begin{equation}\boxed{v(\lambda)=4,\qquad v(1-\lambda)=4,\qquad v(\lambda)=-4.}\end{equation}
+For the third possibility, $v(1-\lambda)=-4$ as well. In particular, the valuation of the degeneration parameter at one of the three ordered boundary cusps $0,1,\infty$ is always exactly $4$.
+\end{theorem}
+\begin{proof}
+Put $a=v(\lambda)$, $b=v(1-\lambda)$, and $c=v(1-\lambda+\lambda^2)$. Equation \eqref{j} gives
+$0=v(J)=8+3c-2a-2b$.
+If $a>0$, then $b=c=0$, so $a=4$. If $b>0$, then $a=c=0$, so $b=4$. If $a<0$, the ultrametric inequality gives $b=a$ and $c=2a$ (the $\lambda^2$ term has strictly lower valuation), hence $0=8+6a-4a=8+2a$, so $a=-4$. Finally, if $a=b=0$, then $c\ge0$ by integrality, and $0=8+3c$ is impossible. Because $\lambda$ and $1-\lambda$ cannot both have positive valuation, the three cases are exhaustive and mutually exclusive.
+\end{proof}
+\begin{corollary}\label{cor:odd}
+For every odd integer $j$ and every algebraic solution $\lambda$ of $J(\lambda)=j$ in $\overline{\Q}_2$, Theorem \ref{thm:two} applies after passing to the finite extension $\Q_2(\lambda)$. In particular the cross ratio cannot approach any of the three cusps to arbitrarily large $2$-adic order as $j$ varies over odd integers.
+\end{corollary}
+\begin{proof} $v(j)=0$ and $\lambda$ is algebraic over $\Q_2$ by the polynomial equation $256(1-\lambda+\lambda^2)^3-j\lambda^2(1-\lambda)^2=0$.\end{proof}
+\paragraph{Important limitation.} A constant valuation of the branch-point cross ratio is \emph{not} by itself a uniform stable-discriminant bound in residue characteristic $2$. The cover has degree $4$, so wild inertia, inseparable residual equations and exceptional components can affect stable reduction. A stable model, its node thicknesses and their normalized sum still have to be constructed or uniformly bounded by a valid stable-moduli comparison.
+\section{The exact geometric work still required}
+For $j=p$, $p\ge5$ an odd prime, the quotient elliptic curve is
+\[E_p:Y^2=X^3-3p(p-1728)X-2p(p-1728)^2,\]
+whose discriminant is
+\[\Delta(E_p)=2985984\,p^2(p-1728)^3.\]
+The existing Lean theorem proves $v_p(\Delta)=2$ and the coefficient valuations $v_p(A)=v_p(B)=1$. The classification as potentially good type II and the consequent ramification constraints depend on the standard elliptic minimal-model theorems, not on this elementary valuation calculation alone.
+
+For the dyadic place, Theorem \ref{thm:two} identifies three \emph{fixed-depth} Kummer collision charts. A suitable next theorem must: (i) normalize these three charts and their Galois transitions; (ii) construct a simultaneous semistable model of the degree-four cover in residue characteristic $2$ or prove an explicit uniform potential-stable-boundary bound for the compact unit locus; and (iii) identify its normalized boundary order with the discriminant appearing in the arithmetic Noether formula. Only then does the statement $D_2^{\mathrm{st}}(C_j)=O(1)$ become justified.
+\section{Conditional archimedean consequence}
+The previous analytic hypothesis, distinct from the new theorem, is
+\begin{align*}
+12h_F(C_j)&=\log j-6\log\log j+O(1),\\
+\delta_F(C_j)&=\tfrac79\log j-6\log\log j+O(1).
+\end{align*}
+Assuming these published/geometry-dependent identifications, a uniformly bounded dyadic stable boundary, no finite stable boundary at odd primes, and the correctly normalized numerical Noether formula, subtraction gives
+\[W(C_j)=\tfrac29\log j+O(1),\qquad W-3(D^{\rm st}+\delta_F)=-\tfrac{19}{9}\log j+18\log\log j+O(1).\]
+This is an explicit \emph{conditional consequence}, not a theorem proved by the new dyadic valuation argument. In particular it does not establish the full Parshin inequality or a counterexample to any formulation including archimedean or field-discriminant terms.
+\section{Next acceptance gate}
+The next genuine new result should be a theorem or rigorous numerical certificate for the stable $2$-adic reduction of the fixed-depth $\lambda$ charts above, including the minimal ramified extension and the total stable-node thickness. A complete Noether theorem is valuable for end-to-end formalization but cannot replace this local geometric producer. Conversely, more symbolic calculations of $J(\lambda)$, $\Delta(E_j)$ or $\varepsilon_{\rm banana}$ are already covered by the current Lean checkpoint and should not be repeated.
+\section*{Reproducibility}
+The accompanying \texttt{verify.py} independently checks the quotient discriminant and the Legendre polynomial degree, and exercises the three coordinate substitutions. The valuation proof is self-contained in Theorem \ref{thm:two}; the script does not certify wild stable reduction or global analytic formulas.
+\end{document}

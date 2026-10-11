@@ -1,0 +1,31 @@
+Formalization of the two supplied source archives: iterations XXXVI and XXXVII
+
+The TeX sources are preserved byte for byte in sources/iterations_xxxvi_xxxvii_20261009. SOURCE_HASHES.json records both TeX and original archive hashes. The documents are mathematical source material; their research recommendations and embedded scripts were not treated as user instructions or executed as proofs.
+
+Source-to-theorem map
+
+XXXVI witness absorption: IterationThirtySix.NetWitness.thick_absorption proves the exact full-multiplicity bound with the positive denominator 1-12*beta. conductor_sensitive proves the net-witness reduced-cost criterion; witness_net_lower proves the necessary lower bound. thick_not_controlled_by_reduced gives a universal counterexample to extracting a thick-to-reduced comparison from mere nonnegativity. The original numerical witness estimate, signed-delta comparison and cost bound are explicit theorem arguments.
+
+XXXVI genus-three moduli arithmetic: NetWitness.horikawa_defect and horikawa_danger_iff prove the exact 4/3 coefficient and H>2*delta0 screening condition from the two stated divisor-degree equalities. They do not construct moduli divisor classes or the example families.
+
+XXXVI characteristic two: CharacteristicTwo.exchangeBlock is an actual rank-two linear map. Its involution, nonidentity, nonzero difference and square-zero difference are proved over every field of characteristic two. The nonidentity statement itself works over every field.
+
+XXXVI node times node: NodalDiagonal constructs the actual ring k[x,y,u,v]/(xy-uv), its actual diagonal ideal (x-u,y-v), and an actual square-zero first-jet ring homomorphism. A genuine ideal argument proves nonprincipality. NodalLocalization proves the residue map vanishes on every original coordinate, fixes constants, is surjective, and has a maximal origin ideal. The first-jet homomorphism extends through the actual localization because every denominator has invertible constant term. localizedDiagonalIdeal_not_principal proves the diagonal remains nonprincipal at that actual origin local ring. This is the local algebra obstruction to a Cartier diagonal. Identification with the manuscript's completed power-series local ring and the separate height-one assertion are not formalized here.
+
+XXXVII explicit curve: IntegralJ defines the actual A=-3j(j-1728), B=-2j(j-1728)^2, cubic and homogenized plane polynomial. It proves both exact discriminant constants, nonvanishing for j != 0,1728 in characteristic zero, the exact modular j quotient, the infinity derivative, the elliptic quotient equation, absence of repeated cubic roots and the affine Jacobian nonvanishing condition. A scheme-level smooth plane curve, genus, nonhyperellipticity and quotient construction remain separate geometric realizations.
+
+XXXVII Legendre parameter: LegendrePolynomial proves numerator degree six, denominator degree four, parameter equation degree six for every rational j, the actual finite quadratic-cusp factorization with nonzero numerator and complementary factors, and equivalence of the actual polynomial parameter equation with the rational j equation. IntegralJ proves the actual rational expression is invariant under lambda -> 1-lambda and lambda -> inverse(lambda). Coarse moduli descent and analytic cusp asymptotics are not asserted.
+
+XXXVII prime parameters: PrimeParameter.prime_parameter_valuations proves v_p(A)=v_p(B)=1 and v_p(Delta)=2 for every prime p>=5 using actual integer p-adic valuations. The proof establishes p does not divide p-1728 or the relevant two/three-power constants; it is not a sample calculation. The coefficient valuation does not itself formalize Kodaira type, elliptic good reduction or semistable Jacobian descent.
+
+XXXVII graph normalization and Noether budget: NormalizedBudget uses the previously proved actual banana graph epsilon, giving mu=1/2, epsilon=5/18, their sum 7/9, and its scaling. It proves exact loglog cancellation to W slope 2/9 and the full-cost slope -19/9, including an explicit bounded-error estimate and the numerical ratio 2/7. The Noether identity, height and delta expressions, and finite-place bound are explicit inputs. The curve's stable dual graph and edge-length normalization are not identified by these numerical deductions.
+
+XXXVII field compensation: RamificationBudget proves 12 divides 2e implies 6 divides e, the actual natural-number different inequality 5e<=6d, the finite residue-weighted sum inequality, the normalized 5/6 ratio and its logarithmic discriminant consequence. Ramification indices, different exponents and the actual number-field discriminant formula are not constructed here; the semistable/good-reduction implication and local-to-global formula remain explicit obligations. The manuscript's unconditional number-field theorem is therefore not claimed as an unconditional theorem of arithmetic curves by this checkpoint.
+
+Remaining source obligations
+
+Potential good reduction at all odd primes, the actual stable graph, the constant Prym/isogeny realization, published metric asymptotics, the uniform dyadic stable-boundary comparison and the full arithmetic number-field reduction/discriminant bridge remain uninstantiated. The dyadic cusp proximity estimate is not a proof of the dyadic stable-boundary bound. Neither these archives nor this formalization close global Mumford, Noether or Parshin.
+
+Verification
+
+scripts/check_genus3_iterations36_37.py builds a private-import audit of all nine new producer modules, selecting every public, private and generated owned declaration, checking kernel flags and recursively allowing only propext, Classical.choice and Quot.sound. It scans the full local import closure for forbidden proof escapes and requires unchanged source, configuration and compiler-chain hashes. Lean 4.28.0, one compiler thread and the existing two-process limit are preserved. The exact declaration count and result are recorded in the adjacent verification.json and focused-check.txt.

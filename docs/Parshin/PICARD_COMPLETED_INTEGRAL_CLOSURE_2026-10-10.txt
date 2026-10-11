@@ -1,0 +1,55 @@
+Completed Picard normalization: conductor checkpoint (2026-10-10)
+
+Source: human's pasted “Iteration: Closing the completed normalization gap”.
+Additional source: PICARD_MU3_NORMALIZATION_CLOSURE_20261009.zip; its
+three supplied SHA256 checksums match the archived originals. Its finite
+Python regression receipt is supplied evidence, not a new Lean certificate.
+This checkpoint checks that claim against actual repository declarations.
+No de Jong genus-three theorem is used.
+
+Previously formalized:
+- PicardNormalizationClosure.five_generators_span proves all formal node
+  elements span over completedBaseMap by 1,U,U^2,V,V^2.
+- PicardInvariantNormalization.completedCoverMap_injective requires actual
+  internal grading, domain, base injection, homogeneous cube root, U nonzero.
+- completedFractionMap_surjective recovers the entire fraction field after
+  those inputs, with gamma a unit of the completed base T.
+- PicardTerminalGeometry.finite_normal_isIntegralClosure and
+  finite_normal_closure_equiv identify finite normal birational candidates
+  with the actual integral closure; normality remains an input.
+
+New producers in PicardCompletedIntegralClosure:
+Conductor: denominator-clearing ring identities, extension of generator
+containment to every formal series, and quotient-module annihilation.
+NodeConductor: any actual completed-base subalgebra containing U^2,V^3
+contains s^4 times every element of the actual completed node.
+CoverImage: realizes that subalgebra as the range of the actual completed
+Picard cover map. completed_cover_conductor gives, for every x in S,
+an actual b in CompletedCover with phi(b)=s^4*x. This needs no domain,
+injection, normality, or grading assumption. Gamma is a unit of T, as needed
+for gamma inverse to belong to the source image.
+
+Quotient: proves s^4 annihilation of the actual completed-cover image
+quotient as a module over T (the image need not be an S-submodule).
+
+Remaining gap, NOT claimed closed:
+The actual internal mu3 grading / invariant-subring identification for the
+completed quotient has not been constructed. Nor has normality of actual
+SeriesNode(pi^n) over a complete DVR been proved. The pasted argument gives
+mathematical routes via averaging and Serre R1/S2; these are not yet Lean
+producers. The existing finite-normal criterion is conditional and cannot
+turn this checkpoint into an unconditional integral-closure theorem.
+Hensel construction of gamma and the required unramified base extension
+also remain geometric inputs. No arithmetic Noether or DRR conclusion follows
+from conductor containment alone.
+
+Package assessment:
+The supplied package helps specify A1/A2, but supplies no Lean source for
+these gates. Its ambient derivation argument clarifies regularity at
+height-one primes. The pinned library has no ready Serre R1/S2 producer.
+The normalization collaborator independently confirmed that a completed
+node normal-form uniqueness theorem is a useful next prerequisite.
+The package also correctly distinguishes reduction modulo pi from modulo
+s when n>1, and retains actual blowup atlas/completion descent as a
+separate global gap. The supplied finite regression is not rerun here;
+its raw receipt and exact sources are preserved separately from our audit.

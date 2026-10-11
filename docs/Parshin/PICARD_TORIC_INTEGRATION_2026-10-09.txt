@@ -1,0 +1,77 @@
+Picard toric integration: source-mapped kernel formalization
+Source: PICARD_TORIC_INTEGRATION.pdf, six pages, dated 9 October 2026.
+The PDF is preserved byte-for-byte with SHA256 hashes alongside its extracted text.
+
+Constructed local objects and proofs
+
+KummerUnit: actual AdjoinRoot(X^3-c) for a coefficient-ring unit c. The cube
+root is proved a unit; the extension has a finite free rank-three basis.
+When three is a unit, an explicit derivative Bezout certificate constructs
+a standard etale pair and proves actual Algebra.Etale of this extension.
+This is an algebraic etale extension, not a claimed unramified DVR extension
+or a Hensel root already in the completed base node.
+
+ToricPresentation, OldChartEquiv: the actual quotient with U^3=z, V^3=q,
+gamma U^2=y, UV=s is integral and finite over its coefficient ring.
+Both ring homomorphisms giving the XL-B2 coordinate change are defined,
+and both composites are proved identities. This is an equivalence of
+actual quotient rings, not an isomorphism premise.
+
+SeriesDecomposition: every bivariate formal power series is a sum of the
+nine residue monomials times cube substitutions of explicit coefficient
+slices. The entire formal-series cube-substitution ring homomorphism is
+proved finite as a module map; this is not a polynomial-only certificate.
+
+CompletedChart: actual quotients R[[z,q]]/(zq-s^3) and R[[U,V]]/(UV-s),
+the cube-substitution homomorphism and a proof of its finiteness. An actual
+AdjoinRoot cubic cover over the source node maps finitely into the toric
+node after a cube unit satisfying the displayed coefficient equation is
+supplied. Finiteness of the entire target ring is derived, not assumed.
+Injectivity, generic birationality of this completed map, normality and
+actual completed integral-closure identification remain open.
+
+NodeDualizing: uses the actual Mumford hypersurface adjunction module,
+its canonical cotangent map and its proved frame. The canonical image of
+d(U^3) is 3U^3. Three explicit adjunction-module sections satisfy the
+cleared rational Hodge-form identities. In the actual tensor square of
+that module the two mixed products are divisible by s, with coefficients
+9 gamma^-4 U and 9 gamma^-3. The latter coefficient is a unit when 3 is.
+This does not identify the adjunction module with a global relative sheaf,
+or assert these sections form global pushforward bases.
+
+AffineChart: actual finite Spec morphism of the polynomial toric quotient,
+and actual generic ring equivalence when the smoothing parameter is a unit.
+It does not identify those affine schemes with a global blowup atlas.
+
+LocalCharts: the actual tail equation's Jacobian ideal is the unit ideal
+when 2,3,beta are units; main quadratic roots are nonzero and have nonzero
+derivative under the stated beta/discriminant hypotheses; actual infinity
+partial evaluates to one. Global coverage, smoothness of the relative
+Scheme, component irreducibility and Riemann-Hurwitz genera are separate.
+
+SectionBudget: actual rational ninth-power scalar valuation from a unit
+factorization of the discriminant, degree normalization over a finite
+set of places, and an explicit conditional ninth-section/Noether identity.
+Positive continuous norm and continuous delta on [0,1] produce a uniform
+full thickness-weighted defect bound by compactness. The rational section
+and arithmetic identities must still be instantiated on the actual
+metrized Hodge line. No modular-form divisor theorem is imported as an input.
+
+Unclosed end-to-end acceptance gates from the source
+A: global Scheme blowup/relative normalization, properness/flatness/stability,
+normality and excellent-completion descent, exhaustive chart identification.
+B: actual relative dualizing sheaves, cohomology/base-change and Nakayama,
+global integral Hodge/bicanonical bases and intrinsic Petri cokernel.
+C: wild-prime-3 stable model/lattice, integral Mumford isomorphism and
+same-object Hermitian arithmetic RR/Noether comparison.
+The full thickness-weighted inequality, contracted-node statement, and DRR
+are not claimed proved. Thickness, reduced node count, and field discriminant
+are not identified with one another.
+
+Verification: scripts/check_picard_toric_integration.py freezes all local
+imports, source archive, configurations and compiler execution chain; it
+checks every declaration owned by all nine new producer modules, recursively
+allowing only propext, Classical.choice and Quot.sound. New proofs use default
+resource limits. Audit traversal alone has maxHeartbeats zero. The existing
+Mumford infrastructure is reused unchanged. See the JSON receipt and log
+for the actual kernel audit result.

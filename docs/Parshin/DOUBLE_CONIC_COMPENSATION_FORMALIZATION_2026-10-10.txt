@@ -1,0 +1,58 @@
+Double-conic finite compensation — scope and proof obligations
+2026-10-10
+
+Source: user's pasted proof-obligation note, archived verbatim in
+sources/double_conic_compensation_20261010/SOURCE.txt.
+Namespace: ArithCoh.Parshin.DoubleConicCompensation.
+
+Existing results reused:
+IterationTwentyOne.WeightedPetri and IterationTwentyEight.PetriCokernel
+construct the weighted-degree-two multiplication map and its actual
+quotient R/(a). ArithmeticWeierstrassContact supplies the actual Z5
+uniformizer quotient length. Sparkie's uncommitted ThicknessCompensation
+package is not imported, edited, committed or assumed here.
+
+New concrete proofs:
+* The actual X=1 polynomial chart f=(z-y²)²-a²(1+z⁴) has singular points
+  precisely when y=0, 2a²z²=1 and 4a⁴=1 (a nonzero, characteristic odd).
+  Over an algebraically closed field, for 4a⁴=1 the singular locus in
+  this chart consists of precisely (0,z) and (0,-z), with z != -z.
+* Its displayed diagonal quadratic/Hessian coefficients are nonzero.
+* Universal exact Taylor expansion at z+v and its critical-center form;
+  the center satisfies 4a² f(0,z)=1-4a⁴. These statements concern the
+  actual polynomial; they do not posit a node normal form as an input.
+* No solution of u²=1+y⁸ in odd characteristic simultaneously has
+  both displayed derivatives 2u and 8y⁷ zero.
+* The actual integer M=4*5^(4m)-1 is positive; for m>0 every prime in
+  its actual factorization support differs from 2 and 5.
+* Constructed factorization ledger sum_q 2 v_q(M) log q=2 log M,
+  and strict inequalities ledger>8m log5 and
+  m log5-2 ledger < -15m log5. These use actual integer factorization
+  and real logarithms, not an assumed finite-place bound.
+* Instantiation of the actual weighted-Petri cokernel over Z5 gives
+  Module.length=m, for parameter 5^m.
+* Correct conditional target defect including delta_F, its bound
+  equivalence, and a nonnegative abstract-ledger countermodel to deriving
+  a uniform bound from the degree identity alone.
+
+Explicit remaining geometric bridges:
+1. No weighted-Proj relative dualizing sheaf or global Hodge-section
+   identification is constructed; the weighted multiplication map has
+   not been identified with actual geometric Petri multiplication.
+2. The expansions and nondegenerate quadratic coefficients do not yet
+   construct formal square-root substitutions and a completed-local-ring
+   isomorphism rs=(1-4a⁴)/(8a²). Thus actual smoothing thickness is not
+   claimed as kernel-verified here.
+3. The prime-factor ledger is not identified with stable boundary degree.
+   Global gluing, separating/nonseparating type, the prime 2 and the
+   Hermitian/archimedean terms still require geometry and analysis.
+4. No general genus-three thickness inequality is proved. The ledger
+   countermodel is algebraic, not a counterexample consisting of curves.
+
+Verification: 3,196 focused Lake jobs passed. All 44 declarations in the
+three producers passed exhaustive kernel/recursive-axiom audit; only
+propext, Classical.choice and Quot.sound occurred. The 24-file local
+source closure, configuration, compiler and archived-source hashes stayed
+unchanged. Source-token scanning found no forbidden tokens.
+See DOUBLE_CONIC_COMPENSATION_2026-10-10.verification.json and its
+focused-check.txt. No full-repository build performed.

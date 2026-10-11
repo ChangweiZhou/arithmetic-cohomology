@@ -1,0 +1,44 @@
+Actual completed characters and cover injection (2026-10-10)
+
+This advances the human's completed-normalization request and accompanying
+PICARD_MU3_NORMALIZATION_CLOSURE_20261009 package. Its archived source checksums
+are retained in the verification receipt. No de Jong result is used.
+
+Solved gates:
+- Actual signed-degree coefficient projections on bivariate formal series,
+  descended through the actual ideal (UV-s). This works over any CommRing R.
+- Actual orthogonal projector identities and sum of three projectors = identity.
+- Character multiplication adds degrees. completedGrading constructs an actual
+  GradedRing (component s), including an explicit DirectSum decomposition.
+- The actual degree-zero component equals the actual completedBaseMap image;
+  zero_part_iff and base_range_equiv identify it with SeriesNode(s^3).
+- completed_cover_injective proves injection of the actual completed Picard
+  cover map, with gamma a unit of the base and IsLeftRegular s. It uses the
+  concrete projections and the actual coordinate regularity producer.
+- domain_completed_cover_injective derives this cancellation input from
+  IsDomain R and s nonzero. No target-domain/normality, abstract grading,
+  special-fibre injection or supplied base-map injection is assumed.
+
+This is stronger than the proposed root-of-unity character argument for these
+local gates: no root of unity or invertibility of three is needed. The cube
+root gamma and its cubic equation remain inputs, as in the source construction.
+Trivial base rings are handled separately in the cover injection proof.
+
+Dependencies already verified:
+PicardInvariantNormalization2 supplies actual base injection and coordinate
+regularity. PicardCompletedIntegralClosure supplies actual s^4 conductor
+containment and annihilation of the image quotient as a T-module.
+
+Not yet solved:
+Actual SeriesNode(pi^n) domain and integral closedness/normality over a complete
+DVR. The quadratic-domain route is being developed separately; irreducibility
+of a generic quadratic root algebra is not yet an identification with the
+actual completed node. No unconditional integral-closure claim is made here.
+Global normalization atlas/completion descent, Hensel/unramified construction
+of gamma, and global stable geometry and metrics remain separate work.
+
+Validation:
+See the accompanying frozen-source verification JSON and complete build log.
+All originating declarations, including generated definitions, are traversed
+for axioms; only propext, Classical.choice and Quot.sound are allowed. Producer
+budgets remain default. The seven producer modules compiled successfully.

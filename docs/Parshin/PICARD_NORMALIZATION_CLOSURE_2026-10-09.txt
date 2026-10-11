@@ -1,0 +1,30 @@
+PICARD THEOREM A NORMALIZATION CLOSURE — proof boundary
+
+New producer: RequestProject.Parshin.PicardNormalizationClosure.
+
+FiveGenerators proves that 1,U,U^2,V,V^2 span the actual formal-series
+quotient R[[U,V]]/(UV-s) over the actual cubic completed base map.
+It uses the already proved all-series residue decomposition and reduces
+mixed residue monomials with UV=s. No density/convergence premise is added.
+
+SpecialFibre uses the actual formal quotient and monic cubic algebra,
+over any nontrivial commutative coefficient ring. The element q*y is
+nonzero, has cube zero, and is killed by z->U^3,q->V^3,y->U^2.
+Consequently this actual special-fibre homomorphism is not injective.
+
+The preceding PicardInvariantNormalization checkpoint supplies actual
+linear-retraction/graded normality descent and conditional completed-cover
+injection and fraction-field surjectivity. These are reused, not duplicated.
+
+Remaining gates: actual completed grading and zero-part equivalence;
+regularity/normality of the DVR smooth-node ring and thus actual SeriesNode
+normality; five-generator minimality; global blowup normalization and
+stable Scheme construction; geometric sheaves, base change and Theorem A.
+This checkpoint does not certify global Theorem A or global arithmetic BMY.
+
+Original archive files are unchanged. The three supplied SHA256SUMS
+entries match; ARCHIVE_SHA256.json also pins the original manifest.
+The Python finite computation is archived as provenance, not a Lean oracle.
+
+Validation: see companion focused-check.txt and verification.json.
+No full-repository build claimed. Compiler/proof budgets unchanged.

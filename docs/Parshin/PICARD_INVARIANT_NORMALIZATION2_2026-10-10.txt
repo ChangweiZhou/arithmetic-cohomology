@@ -1,0 +1,73 @@
+PICARD ACTUAL COMPLETED BASE INJECTION
+
+Source: archived PICARD_MU3_COMPLETED_NORMALIZATION.md (2026-10-09).
+This checkpoint implements a smaller direct producer for its A1 injection.
+
+For every commutative ring R and parameter s, completedBaseMap s is
+injective on the ACTUAL formal quotient SeriesNode(s^3) -> SeriesNode(s).
+There is no supplied injection, domain, DVR, completeness, root-of-unity,
+normality or grading hypothesis. The coefficient ring can be nonreduced.
+
+The raw formula rho(p) is the sum of the (0,0),(1,1),(2,2) cube slices
+mapped to SeriesNode(s^3), with coefficients 1,s,s^2. All formal series
+are handled by coefficient identities, not a polynomial approximation.
+The slice identities prove rho(expand3(p))=mk(p) and
+rho((UV-s)*a)=0. The latter uses the ACTUAL base relation zq=s^3.
+A quotient-kernel argument then proves completedBaseMap_injective.
+
+No new conclusion-containing Input structure or arithmetic hypothesis
+is introduced. No infinite convergence assertion is needed: each slice
+is an already defined formal series and rho is a finite sum.
+
+CoordinateRegularity follow-up proves saturation of the ACTUAL ideal
+(UV-s) by either formal coordinate when s is left-regular in R. Hence
+U and V are left-regular in the actual SeriesNode quotient. A nonzero
+parameter over a domain (in particular a DVR) supplies this coefficient
+regularity automatically. Formal variables are regular even over a
+nonreduced coefficient ring. The actual ambient equation UV-s is also
+proved left-regular over a domain with nonzero s.
+
+These are prerequisites, not a proof of target domain or normality.
+They permit the cubic-cover character argument to cancel U^2 and U^4
+without a supplied target IsDomain instance; actual character separation
+is a separate producer being implemented by Sparkie.
+
+Quadratic domain route: nodeDiscriminant_not_square proves that the
+actual formal series T^2-4s is nonsquare over a local domain R when
+s is a nonzero maximal-ideal element and 2 is nonzero. The proof uses
+coefficients 0,1,2 and the actual maximal ideal, for arbitrary formal g.
+With R principal, power-series UFM/integral closedness yields the actual
+fraction-field nonsquare theorem. QuadraticModel then proves no roots,
+irreducibility and IsDomain for AdjoinRoot(x^2-Tx+s) over Frac(R[[T]]).
+These conclusions are produced, not given as inputs.
+
+The bridge to SeriesNode is still unconstructed: formal coordinate change
+T=U+V, identification of the bivariate quotient with the distinguished
+monic quadratic over R[[T]], and actual rank-two/free generic embedding.
+No assertion substitutes Frac(R)[[U,V]] for a localized formal ring.
+The generic quadratic domain theorem alone is not a proof that SeriesNode
+is a domain, and it is not an integral-closedness theorem for SeriesNode.
+
+IteratedSeries now constructs the actual ring equivalence
+  R[[T,V]] ≃+* (R[[T]])[[V]]
+without coefficient-domain or completeness assumptions. It constructs
+inverse coefficient maps and proves multiplication using an explicit
+bijection between the bivariate antidiagonal and the product of the two
+univariate antidiagonals. All formal series are included.
+
+Sparkie's separate PicardNodeQuadraticCoordinates supplies the actual
+linear substitution T=U+V and quotient equivalence. Its
+PicardCompletedCharacters supplies actual grading, zero-part/base-range
+equivalence and cover injection; those are no longer open prerequisites.
+
+Remaining for this domain route: construct the adic completeness of
+R[[T]] at the ideal (C(parameter),T), instantiate existing Weierstrass
+quotient equivalence for V²-TV+s, and inject the finite quadratic algebra
+into the already proved generic domain. The present ring equivalence
+does not itself prove IsDomain or IsIntegrallyClosed of SeriesNode.
+Actual node normality and global stable/Hodge/metric realization remain
+separate gaps. No target normality is supplied as a producer assumption.
+
+Validation: companion focused-check.txt and verification.json.
+Focused build and recursive kernel audit; default producer budgets,
+source/config/compiler hash freeze. No full-repository build claimed.

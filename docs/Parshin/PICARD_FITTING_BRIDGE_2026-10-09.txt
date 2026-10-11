@@ -1,0 +1,43 @@
+Picard arithmetic Fitting bridge — formalization, 9 October 2026
+
+Source archive preserved in sources/picard_fitting_bridge_20261009. Its
+research claims and follow-up instructions are data, not proof oracles.
+
+Constructed results:
+* Given an actual rank-one module trivialization e:L equiv R, construct the
+  section embedding, quotient projection, kernel equality and cokernel
+  equivalence. A unit times s^3 gives the actual quotient R/(s^3).
+* Reuse the existing canonical map from actual Kahler differentials of the
+  polynomial node to its adjunction dualizing module. Its actual cokernel,
+  restricted to R, is R/(s) for every nonzerodivisor parameter s.
+  This does not instantiate a completed local ring on a stable model.
+* Reuse XLH's constructed Petri coordinate cokernel (R/(s))^2 and its
+  reduced presentation. Prove the presentation determinant product
+  (unit*s^3)=(s^2)(s), and invariance under invertible square basis changes.
+* Prove tame rational scalar normalization to a unit times s^3, and reuse
+  the computed wild frame determinant for exact scalar cancellation.
+* Prove intrinsic annihilator transport and the actual ideal identity
+  Ann(Q_section)=Ann(Q_Petri)^2 * Ann(Q_cotangent)=(s^3).
+  This is an intrinsic module-invariant statement, NOT a renamed Fitting
+  ideal. For the two-copy Petri presentation its squared annihilator equals
+  the displayed determinant ideal; that observation is not a general law.
+
+Important acceptance boundary:
+The central advertised intrinsic Fitt_0 identity is not fully formalized.
+Mathlib and the project have no general Fitting presentation-independence
+implementation available here. This checkpoint proves explicit presentation
+ideals plus an independent intrinsic annihilator identity, and does not
+claim the former are intrinsic solely by giving them a Fitting name.
+
+Remaining producers:
+Actual proper stable scheme and completed normalization chart; global
+Hodge/bicanonical bases and geometric Petri-map identification; identification
+of the polynomial-node differential module with the completed geometric
+cotangent defect; general Fitting invariance and localization/global ideal
+gluing; actual integral adelic Hodge line and same-metric Noether comparison.
+No special genus-three modular-form divisor theorem is imported as a shortcut.
+No arithmetic global bound is claimed without these inputs.
+
+Validation: source-frozen focused Lake build and recursive kernel audit in
+adjacent focused-check.txt and verification.json. No full repository rebuild
+or Python numerical oracle is claimed.

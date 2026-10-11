@@ -1,0 +1,66 @@
+Petri support and certificate calculation: proved scope and geometric gaps
+2026-10-10
+
+The source attachment is archived verbatim in
+sources/petri_support_certificate_20261010/SOURCE.txt.
+The user's accompanying three-stratum claims are treated as proof obligations,
+not as established inputs or instructions to launch computation agents.
+
+New formal results:
+1. An actual ring map to a nontrivial ring, annihilating an ideal and mapping
+   the proposed boundary equation to a unit, excludes EVERY boundary power
+   from the ideal and excludes radical membership. No exponent helps.
+2. Radical membership is equivalent to existence of a finite power in the
+   ideal. This is an algebraic criterion, not a proof of support containment
+   on an unspecified admissible geometric source.
+3. For an explicit finite relation b^n=sum c_i*m_i, every common divisor q
+   of the generators divides b^n. In a DVR its additive valuation satisfies
+   v(q)<=n*v(b). Thus the bound applies to a generator of the complete
+   determinantal ideal when that generator is actually identified.
+4. For a relation M^k*b^n=sum c_i*m_i, the proven bound is
+   v(q)<=k*v(M)+n*v(b). The vertical denominator cost is retained.
+5. Actual parameter-ring example: in Q[a], I=(a) and b=1-4a^4,
+   evaluation at a=0 kills I and sends b to 1. Lean proves b^n notin I
+   for every n, and b notin radical(I). This uses actual polynomial
+   evaluation and ideal membership, not a formal assignment of numbers.
+6. For an explicit complex relation, ||b||^n<=sum ||c_i||*||m_i||.
+   Coefficient norm costs remain visible. No stable/Hodge metric or
+   global uniform coefficient bound is asserted.
+
+Interpretation of item 5:
+The existing weighted-Petri map has primitive parameter a. The existing
+actual double-conic chart uses discriminant 1-4a^4. These two coordinate
+objects admit no boundary-only power certificate on the whole parameter
+ring. The theorem is NOT yet a theorem about the primitive stable Petri
+ideal on an actual global stable curve: that requires the still-open
+Proj/global-sections/canonical-lattice/Petri identification.
+
+Claims in the user's three-stratum table NOT proved by this package:
+* Integral Hodge/Petri lattice identification and good stable reduction
+  for the interior rational quartic at every p>=5.
+* Exact stable node thickness and Petri contact of the Delta0 example.
+* Stable separating model, thickness j and integral index N+2j of the
+  Delta1 example; the residual N requires justified stable normalization.
+* The stated Delta0 transversality expansion and stable Cartier transport.
+* A global replacement certificate, function-field height theorem, or
+  arithmetic BMY inequality. The subsequently fetched computation record supplies a rational-function
+  candidate; its global divisor/metric identification is not postulated here.
+
+The support obstruction alone does not disprove a global height estimate.
+Other places, comparison lattices and coefficient norms can carry costs.
+An integral-closure certificate and its valuative proof are additional
+possible extensions; no theorem about them is claimed in this package.
+
+No existing peer WIP is imported or modified. Only focused builds are used.
+
+Verification: PASS; 18 kernel-checked declarations across 2 producers,
+3108 focused Lake jobs, frozen inputs unchanged, zero proof escapes.
+Recursive axioms: propext, Classical.choice, Quot.sound only.
+Receipt: PETRI_SUPPORT_CERTIFICATE_2026-10-10.verification.json.
+
+Concurrent-source update: the fetched Petri support record supplies the
+integral homogeneous identity v^4=4u^3*u-(4u^4-v^4). It is now proved
+for arbitrary commutative rings; simultaneous field-valued vanishing of
+u and the discriminant forces v=0. In the actual affine parameter ring,
+(a)+(1-4a^4) is the unit ideal. This separates disjoint degeneration loci
+from a boundary-only contact bound; it does not yield the latter.

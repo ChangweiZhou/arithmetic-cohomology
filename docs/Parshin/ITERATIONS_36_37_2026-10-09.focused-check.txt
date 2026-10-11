@@ -1,0 +1,71 @@
+ℹ [3103/3142] Replayed RequestProject.Parshin.IterationThirtySix.CharacteristicTwo
+info: RequestProject/Parshin/IterationThirtySix/CharacteristicTwo.lean:36:42: Try this:
+  [apply] abel_nf
+info: RequestProject/Parshin/IterationThirtySix/CharacteristicTwo.lean:39:42: Try this:
+  [apply] abel_nf
+⚠ [3111/3142] Replayed RequestProject.Parshin.Envelope.GraphEnergy
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:31:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.Envelope.divergence_sub`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:38:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Envelope/GraphEnergy.lean:49:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.Envelope.energy_current`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3112/3142] Replayed RequestProject.Parshin.IterationTwentyFive.CurrentJump
+warning: RequestProject/Parshin/IterationTwentyFive/CurrentJump.lean:116:19: 'change laplacian src dst (fun e => a e + b e) us v = _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3137/3142] Replayed RequestProject.Parshin.IterationTwentyFive.EdgeIntegral
+warning: RequestProject/Parshin/IterationTwentyFive/EdgeIntegral.lean:26:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3138/3142] Replayed RequestProject.Parshin.IterationTwentyFive.Banana
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:48:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:77:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:101:42: This simp argument is unused:
+  sq_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  simp [div_eq_zero_iff, hp, mul_eq_zero, sq̵_̵e̵q̵_̵z̵e̵r̵o̵_̵i̵f̵f̵,̵ ̵s̵ub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:110:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/IterationTwentyFive/Banana.lean:110:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [3139/3142] Replayed RequestProject.Parshin.IterationThirtySeven.NormalizedBudget
+info: RequestProject/Parshin/IterationThirtySeven/NormalizedBudget.lean:21:24: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3142/3142] Built RequestProject.Parshin.IterationsThirtySixThirtySevenAudit (94s)
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySix.NetWitness 6
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySix.CharacteristicTwo 6
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySix.NodalDiagonal 21
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySix.NodalLocalization 20
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySeven.IntegralJ 25
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySeven.PrimeParameter 8
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySeven.NormalizedBudget 9
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySeven.RamificationBudget 7
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_MODULE RequestProject.Parshin.IterationThirtySeven.LegendrePolynomial 13
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_TOTAL_DECLARATIONS 115
+info: RequestProject/Parshin/IterationsThirtySixThirtySevenAudit.lean:16:0: GENUS3_ITERATIONS36_37_KERNEL_PASSED
+Build completed successfully (3142 jobs).

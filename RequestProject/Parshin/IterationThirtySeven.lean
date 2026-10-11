@@ -1,0 +1,5 @@
+import RequestProject.Parshin.IterationThirtySeven.IntegralJ
+import RequestProject.Parshin.IterationThirtySeven.PrimeParameter
+import RequestProject.Parshin.IterationThirtySeven.LegendrePolynomial
+import RequestProject.Parshin.IterationThirtySeven.NormalizedBudget
+import RequestProject.Parshin.IterationThirtySeven.RamificationBudget
