@@ -274,3 +274,91 @@ operator needed for Proposition 3.5 remain later gates.
 
 The new lemmas do **not** establish full Proposition 3.5,
 Corollary 3.6 or the spin-one bosonization coefficient theorem.
+
+
+## Iteration: actual completed two-radius trace-difference operator (2026-10-11)
+
+Four new mathematical Lean producers on the canonical Wentworth branch:
+
+1. \`ComplexFibreScalarSmoothGraphCore.lean\` exposes the **literal**
+   smooth scalar graph-pair map as a complex-linear dense map into the
+   independently closed scalar graph. Its exact squared graph norm is
+   the sum of the actual global scalar-area L² norm and original
+   scalar \(\bar\partial\)-energy. This supplies the density and norm
+   normalization for an honest closure argument.
+
+2. \`ComplexFibreSmoothRealTraceDifference.lean\` constructs the
+   original smooth real-part projection as **real-linear**, and forms
+   the difference of the two already constructed original geometric
+   Haar-L² circle traces. The proved smooth energy inequality
+   yields the actual graph-norm bound
+   \[
+     \|T_b(\Re f)-T_a(\Re f)\|_H
+       \le \kappa(a,b)\,\|\operatorname{graph}(f)\|,\qquad
+     \kappa(a,b)=
+       \sqrt{\frac{2(b-a)}{\pi}}, \quad a<b.
+   \]
+   No complex-linearity of \(\Re\) is asserted.
+
+3. \`ComplexFibreScalarCompletedTraceDifference.lean\` uses Mathlib
+   \`LinearMap.extendOfNorm\` on the **dense original smooth scalar
+   graph** to construct a unique bounded real-linear difference
+   \(D_{a,b}:G_{\mathrm{scalar}}\to H\). It agrees exactly with
+   the original two-circle trace difference on all smooth data;
+   \(\|D_{a,b}g\|\le\kappa(a,b)\|g\|\) for all completed graph
+   inputs. Consequently \(D_{a,b}g\to0\) in the true Haar \(L^2\)
+   space as \(a\uparrow b\), for every fixed graph input.
+
+4. \`ComplexFibreIntegratedRealTraceDifference.lean\` restricts the
+   **already proved** scalar/unit graph isometry between the
+   independently constructed closed graphs. The resulting bounded
+   two-circle trace difference is therefore defined directly on
+   \`complexFibreIntegratedGlobalGraph\`—the actual Hilbert graph
+   used by the geometric Dirichlet minimizer—and satisfies the
+   identical bound and smooth-core comparison.
+
+This closes a major functional-analytic **difference-operator**
+construction, subject to kernel verification of the new code.
+It deliberately does **not** infer existence of absolute
+individual traces \(T_b g\) on arbitrary completed graph inputs
+from difference estimates alone. Such an inference would be
+mathematically unjustified because differences annihilate constants.
+
+### Next exact geometric task (not yet proved)
+
+Construct a bounded *radial-average local L² anchor* on a compact
+chart annulus. For an original smooth complex scalar \(f\), prove
+\[
+  \int_{a_0}^{a_1}
+    \|T_t(\Re f)\|_{L^2(d\theta/(2\pi))}^2\,dt
+  \ \le\ C_{a_0,a_1,P,A}
+          \|\operatorname{graph}(f)\|^2 ,
+\]
+where \(a_0<a_1<b\) and the annulus lies in the genuine original chart.
+Use the existing chart-area change-of-variables theorem together with
+strict positivity/compactness of the original area density \(A\);
+derive \(C\) from that density rather than assuming a trace theorem.
+
+Combine that anchor with the already proved two-radius difference
+estimate to construct **individual** bounded real traces
+\(T_b:G_{\rm scalar}\to H\), prove locality under \(L^2\) equality
+near the circle, and show that a disk-vanishing completed variation
+has zero trace on the disk side. The resulting anchored \(O(\sqrt{b-a})\)
+estimate for the actual constrained minimizer \(g_a-f\) is the
+remaining ingredient for real trace-range density; the actual
+smooth harmonic exterior realization is already constructed.
+
+Only **after** real trace density may the completed inward restriction
+be identified with a map on all real circle \(L^2\), then
+complexified and attached to the geometric DtN operator in
+Wentworth Proposition 3.5.
+
+### Audit boundary
+
+These four new Lean proof producers were pushed with separate
+\`#print axioms\` consumers and their exact remote source presence
+was verified. No \`lake\`/Lean compiler run or recursive
+kernel-axiom audit has yet been executed for these files in this
+environment. Until such a check succeeds, all new source proofs
+remain **unverified**; no new \`sorry\` or \`axiom\` commands were
+added, but syntactic/theorem acceptance is not thereby guaranteed.
