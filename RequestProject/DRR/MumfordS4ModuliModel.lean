@@ -30,7 +30,7 @@ set_option autoImplicit false
 noncomputable section
 
 open AlgebraicGeometry CategoryTheory NumberField
-open ArithCoh.Curves ArithCoh.SheafCoh ArithCoh.PNCoh
+open ArithCoh.Curves ArithCoh.SheafCoh ArithCoh.PNCoh ArithCoh.RelativeCanonical
 open ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor
 

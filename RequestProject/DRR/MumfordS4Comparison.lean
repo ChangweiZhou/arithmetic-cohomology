@@ -28,7 +28,7 @@ set_option autoImplicit false
 noncomputable section
 
 open AlgebraicGeometry NumberField
-open ArithCoh.Curves ArithCoh.SerreLambda
+open ArithCoh.Curves ArithCoh.SerreLambda ArithCoh.RelativeCanonical
 
 namespace ArithCoh.DRR.MumfordS4Comparison
 
