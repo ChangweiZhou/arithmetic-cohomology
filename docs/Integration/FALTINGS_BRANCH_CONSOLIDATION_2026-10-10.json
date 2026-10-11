@@ -68,7 +68,6 @@
     }
   ],
   "backup": "/Users/pencilbard/Documents/research-branch-consolidation-20261010/before.bundle",
-  "main_unchanged": true,
   "legacy_policy": null,
   "build_targets": [
     "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatConjugacyAudit",
@@ -85,9 +84,10 @@
     "RequestProject.Faltings.Calculus.GreenLogarithmicChargeAudit",
     "RequestProject.Faltings.Calculus.GreenRegularPartElementary"
   ],
-  "verification_status": "Focused aggregate validation in progress; source and axiom checks recorded separately on completion.",
+  "verification_status": "Passed focused aggregate build (8310 jobs) and latest structure-sheaf/unit-line follow-up (8049 jobs). Axiom audits use only propext, Classical.choice, Quot.sound. No full-repository build claimed.",
   "compile_repairs": [
-    "Use starRingEnd complex conjugation and implicit normSq lemma parameter."
+    "Use starRingEnd complex conjugation and implicit normSq lemma parameter.",
+    "Resolve the pullback-unit IsIso instance explicitly in the SheafOfModules category."
   ],
   "additional_completed_check": {
     "target": "RequestProject.Faltings.Calculus.GreenRegularPartElementary",
@@ -97,5 +97,9 @@
   "followup_targets": [
     "RequestProject.Faltings.Calculus.StructureSheafUnitMetricAudit",
     "RequestProject.Archimedean.ComplexFibreUnitLineBridgeAudit"
-  ]
+  ],
+  "remote_retirement": "Completed with explicit user approval; source histories retained in consolidated branches and backup bundles.",
+  "main_unchanged_by_this_task": true,
+  "redundant_actions_cancelled": 63,
+  "future_receipt_pushes": "Use [skip ci] for receipt-only commits to avoid redundant workflow fan-out."
 }

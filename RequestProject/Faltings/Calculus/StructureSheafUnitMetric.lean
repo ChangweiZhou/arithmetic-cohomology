@@ -32,6 +32,8 @@ noncomputable def schemePullbackStructureSheafIso
       SheafOfModules.unit X.ringCatSheaf := by
   letI : (TopologicalSpace.Opens.map f.base).Final :=
     opensMap_final f.base
+  letI : IsIso (C := SheafOfModules X.ringCatSheaf)
+      (SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom) := inferInstance
   exact asIso (SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom)
 
 /-- The actual global unit section of O_X, not an external section
