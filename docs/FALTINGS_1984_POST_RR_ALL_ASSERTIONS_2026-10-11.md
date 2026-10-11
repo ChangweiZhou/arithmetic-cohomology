@@ -69,7 +69,7 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | GeometricH0UnitOrbit constructs true HR(baseHom C.f)L 0 and Čech unit-orbit equivalence; CyclicSectionUnitCriterion identifies torsion-free H0 unit orbits with cyclic submodules; original zero-divisor/(-2) Cartier correspondence still OPEN |
 | Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives product-formula unit invariance; ActualUnitEpstein derives full weighted L² Green→Epstein source exponent and orbit-weight well-definedness, with original local Green/L² metric and intersection projection OPEN |
 | Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassFromUnitOrbits + ComplexHalfPlaneFromUnitOrbits now derive complex absolute convergence when Re(s)>h0/r from true O_K unit balancing, Green/Epstein and pinned ZLattice; original geometric Γ and weighted L² metric realization OPEN |
-| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **P** | Concurrent DiagonalThetaPoisson, RankTwoThetaFubini, MellinPoleCoefficient, MellinRescaledPole, ResidueFromSummableGreenError supply conditional coefficient/transfer; actual general theta/Mellin integrals, Green summable discrepancy and quotient residue remain OPEN |
+| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **P** | DiagonalThetaPoisson + RankTwoThetaFubini and MellinPoleCoefficient derive diagonal theta and conditional full Epstein pole; synchronized MellinToGreenReverse derives normalized conditional Green residue; NumberFieldUnitDivergence prohibits unquotiented Green sums for positive unit rank, FiniteUnitOrbitFactor derives exact finite quotient factor. Original unit-reduced adelic Mellin, Green error and complex continuation OPEN |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
 | Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | ClassGaussianSummable, HaarBallPacking, GeometricShellCount and UniformSectionPacking form a mathematical route to uniform mass; source L²/Green/units and actual class-lattice identifications remain OPEN |
@@ -317,3 +317,45 @@ The source-level mathematical handoff is
 `docs/FALTINGS_1984_REVERSE_H0_UNIT_ORBIT_2026-10-11.md`.
 Neither these sources nor the simultaneous Z07 Poisson/Mellin work
 has been pinned-Lean typechecked in this iteration. They remain WIP.
+
+### Z07 reverse wave: theta/Mellin and unit-orbit normalization
+
+The newest shared source modules, all **uncompiled WIP**, are
+`DivisorZetaDiagonalThetaPoisson` (all-rank diagonal
+Jacobi/Poisson from pinned Mathlib),
+`DivisorZetaRankTwoThetaFubini` (exact true Z² Gaussian
+sum/product by nonnegative Tonelli),
+`DivisorZetaMellinPoleCoefficient` (correct
+2π^(N/2)/(cΓ(N/2)) residue from explicit Mellin expansion
+and regular tail, with Gamma continuity now DERIVED),
+`DivisorZetaMellinRescaledPole` (correct 1/(r[K:Q])
+factor), and `DivisorZetaResidueFromSummableGreenError`
+(genuine whole-series bounded-error consequence of
+individual-orbit summable discrepancies, NOT a consequence
+of one-sided Green<=Epstein bounds).
+
+The concurrent shared-branch `DivisorZetaMellinToGreenReverse`
+has been synchronized with the new hFactor-free Mellin source.
+The same shared branch now contains real original
+(H^0)/Čech unit-orbit and cyclic-submodule equivalences;
+they do NOT yet identify original Cartier zero divisors
+or their Green metrics.
+
+**Necessary finite/infinite unit distinction:** New
+`DivisorZetaNumberFieldUnitDivergence` uses the
+actual Dirichlet unit rank theorem and product formula:
+when K has POSITIVE unit rank, the UNQUOTIENTED
+unit-invariant Green section series is infinite.
+It is therefore invalid to use the ordinary full-lattice
+Epstein pole as though it were the original unit-quotient
+Green pole. `DivisorZetaFiniteUnitOrbitFactor`
+constructs an exact orbit×finite-group bijection and
+derives the factor 1/#units for the finite-unit case.
+
+**This does not close original Z07.** The original
+general-rank reduced unit theta/Mellin continuation,
+covolume/residue and sufficiently sharp Green transfer
+remain substantive mathematics. Source report:
+`docs/FALTINGS_1984_REVERSE_Z07_THETA_MELLIN_2026-10-11.md`.
+Focused typecheck/axiom probe:
+`RequestProject/Verification/FaltingsZ07ThetaMellinAudit.lean`.
