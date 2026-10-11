@@ -121,3 +121,55 @@ powered maps as a geometrically defined map on the original determinant
 complex, with its norm-Deligne/Delta target, and its generic-frame
 normalization; otherwise resume the direct geometric CP1 section
 construction. Do not mistake the conditional producer for global MUM.
+
+
+## Iteration 3: actual affine Hodge-differential producer (2026-10-11)
+
+The new focused source modules are:
+- RequestProject/Mumford/WeierstrassAffineKahler.lean
+- RequestProject/Mumford/WeierstrassAffineKahlerAudit.lean
+- RequestProject/Mumford/WeierstrassAffineRegularity.lean
+- RequestProject/Mumford/WeierstrassAffineRegularityAudit.lean
+
+For the ACTUAL original quotient A=R[x,y]/(F) with
+F=x^3+a2*x^2+a4*x+a6-y^2-a1*x*y-a3*y, they compute its genuine
+polynomial/quotient derivatives:
+F_x=3x^2+2a2*x+a4-a1*y=:G, F_y=-(2y+a1*x+a3)=:-J.
+
+Under the visible formal-smoothness input on A, the repo's proven
+PlaneSmoothAdjunction.residueEquiv on Ω[A/R] gives eta=residue^-1(1).
+The following are actual identities IN Ω[A/R]:
+
+    dx=-J*eta, dy=-G*eta.
+    omega:=-eta, J*omega=dx, G*omega=dy.
+
+No invertibility of either partial derivative is required separately;
+this uses the full smooth affine plane curve rather than just D(J).
+The normalization comes from the original Kähler/conormal/residue map.
+
+The second module identifies F via MvPolynomial.finSuccEquiv R 1
+with a monic cubic in x over R[y]. It uses
+Polynomial.Monic.isRegular and the concrete algebra equivalence
+to prove F is a non-zero-divisor even over non-domain bases R.
+Consequently its actual smooth-affine differential has NO separate
+regular-equation hypothesis. This is a genuine geometric
+substep and not an assumed Hodge-line isomorphism.
+
+Remaining geometry (in order):
+1. Derive formal smoothness from a discriminant/smooth-locus input.
+2. Build actual admissible quotient-ring coordinate isomorphisms and
+   induced Kähler maps, then compare this SAME intrinsic omega using
+   the previously proved weight-12 discriminant/Jacobian laws.
+3. Extend the differential over the point at infinity and identify
+   global sections with the original proper-curve Hodge line and
+   S4/S6 cohomology determinant.
+4. General genus: construct the canonical smooth generic Mumford
+   comparison and compute its local orders against the original
+   lci cotangent correction. The genus-one Weierstrass case is a
+   normalization fixture, not a proof of the frozen global target.
+
+Validation: source candidates only. No pinned Lean/Lake executable or
+Mathlib cache is installed in the current container; neither kernel
+compilation nor the audit modules' transitive axiom checks ran.
+Symbolic algebra independently checks F_x, F_y, and the unit leading
+coefficient. No GitHub Actions minutes were spent.
