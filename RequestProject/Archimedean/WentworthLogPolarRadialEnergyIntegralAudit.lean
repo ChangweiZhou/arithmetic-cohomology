@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.WentworthLogPolarRadialEnergyIntegral
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.continuous_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_derivative_integral_le_cartesian_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_difference_sq_le_cartesian_energy
