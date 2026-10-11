@@ -628,3 +628,127 @@ new declarations are **source-level** proof attempts; publication,
 absence of \`sorry\`, and mathematical plausibility do not establish
 kernel certification. Do not mark Wentworth Proposition 3.5 or the
 bosonization coefficient theorem as proved.
+
+
+## 2026-10-11 real exterior harmonic trace-density source closure
+
+After completion of the strict-inside-disk zero-trace result by the
+parallel Wentworth agent, the latest forward sweep has **changed the
+mathematical status** of the real trace-density gate.
+
+### Actual geometric harmonic realization and locality
+
+* \`ComplexFibreSmoothAnnulusRestrictedMass.lean\` gives a geometric
+  **open annulus** mass comparison with the original scalar area-L²
+  restriction. The bound comes from the original smooth positive
+  chart-area weight and the exact Euclidean-to-complex annulus
+  change of variables.
+* \`ComplexFibreSmoothRealAnnularTraceAnchor.lean\` and
+  \`ComplexFibreCompletedAnnularRealTraceAnchor.lean\` use it to
+  control the original circle trace from the L² mass *only in that
+  annulus* plus a shrinking derivative error.
+* \`ComplexFibreCompletedAnnularRealTraceLocality.lean\` proves
+  the original completed real circle trace at the annulus's outer
+  boundary depends only on the original scalar L² input on that
+  annulus. This uses no boundary null-measure assertion.
+* \`ComplexFibreExteriorCutoffAnnulusOne.lean\` identifies a
+  **strictly exterior open annulus** where the original smooth
+  cutoff multiplier is identically one.
+* \`ComplexFibreExteriorCutoffRealTraceLocality.lean\` transfers
+  that actual multiplier equality to equality of the original
+  completed real circle trace and ordinary trace of the original
+  globally smooth harmonic exterior realization.
+* \`ComplexFibreHarmonicExteriorRealTraceApproximation.lean\`
+  combines this with the actual Dirichlet minimizer and proves,
+  for any \(a<r<c<b\), a genuine smooth exterior real harmonic
+  representative \(F\) with
+  \[
+   \left\|T_b(\operatorname{Re}F)-T_b f\right\|_{H}^{2}
+       \le \frac{8(b-a)}{\pi}\|D f\|^{2}.
+  \]
+  The outer trace is an original geometric circle Haar-L² trace.
+* \`ComplexFibreHarmonicExteriorRealTraceClosure.lean\` selects
+  \(a\uparrow b\), proves strong convergence of the actual smooth
+  harmonic exterior traces, and closes the original completed
+  real trace range in the genuine smooth harmonic exterior
+  trace set.
+
+### Exact REAL Fourier density and the complete real trace target
+
+* \`ComplexFibreSmoothScalarChartDatum.lean\` constructs an
+  original **global smooth scalar** from arbitrary globally
+  smooth complex plane data on a compact chart disk by using
+  original compact-support chart tests and cancelling the
+  proved canonical unit coefficient. Its value on that original
+  disk is literally the prescribed input function.
+* \`ComplexFibreRealFourierSmoothScalar.lean\` applies the
+  construction to the actual real and imaginary signed disk
+  Fourier modes. It realizes both
+  \(\operatorname{Re}e^{in\theta}\) and
+  \(\operatorname{Im}e^{in\theta}\) as genuine global smooth
+  scalar REAL traces, with every \(n\in\mathbf Z\).
+* \`ComplexFibreOriginalRealTraceFourierSpan.lean\` uses the
+  genuine Mathlib Fourier Hilbert basis to prove density of
+  the COMPLEX span of these original real trace classes.
+  This intermediate result alone is NOT real-range density.
+* \`WentworthCircleRealProjection.lean\` constructs the
+  bounded real-linear operator
+  \(P:H\to H,\;Pf=\operatorname{ofReal}(\operatorname{Re}f)\),
+  and derives the crucial original Fourier identity
+  \[
+     P(c\,e^{in\theta})
+       =(\operatorname{Re}c)\operatorname{Re}e^{in\theta}
+       -(\operatorname{Im}c)\operatorname{Im}e^{in\theta}.
+  \]
+* \`ComplexFibreOriginalRealTraceDensity.lean\` applies \(P\)
+  to Mathlib's Fourier Hilbert-basis series and proves REAL
+  density in \(\operatorname{ran}P\) using finite real
+  combinations of original global smooth scalar traces.
+  No illegitimate complex-scalar real-range step occurs.
+* \`WentworthCircleRealSubspace.lean\` proves \(P^2=P\),
+  identifies the real circle space as the fixed-point space,
+  and proves it is closed in the original Haar complex-L².
+  It also proves original smooth periodic real trace classes
+  lie in this subspace.
+* \`ComplexFibreHarmonicExteriorRealTraceDensity.lean\` and
+  \`ComplexFibreHarmonicExteriorRealTraceFullDensity.lean\`
+  combine these mechanisms and record the exact REAL density
+  conclusion, including all Fourier signs and the zero mode:
+  \[
+  \boxed{
+  \overline{\left\{\operatorname{Tr}_b(\operatorname{Re}F):
+    \begin{array}{l}
+       a<r<b,\quad
+       F\text{ is a genuine globally smooth scalar},\\
+       \operatorname{Re}F\text{ is harmonic on the actual}\\
+       \text{original exterior of radius }e^r
+    \end{array}\right\}}^{\,L^2(S^1,\mathbf C)}
+     \;=\;L^2(S^1,\mathbf R).
+  }
+  \]
+  The right side is represented exactly as the closed range
+  of the genuine real-part projection on the original
+  probability-Haar complex-L² Hilbert space.
+
+### Verification boundary and subsequent critical path
+
+**All the results above are source-level formalization milestones.**
+The commits carry original Lean theorem statements and proof terms,
+but the pinned Lean kernel, all imports, and recursive
+\`#print axioms\` consumers have **not** been executed in this
+runtime. Publication of a source file is not an acceptance receipt
+and the equation above must not be reported as kernel-certified
+until that audit runs. Avoid inserting a new abstract axiom to
+bridge potential Mathlib API mismatches.
+
+Conditional on kernel-checking this sweep, the real density
+obstruction is closed. The next mathematical tasks are:
+(1) complexification on the same original exterior domains,
+while retaining the real versus complex trace distinction;
+(2) identification of the genuine original exterior
+Dirichlet-to-Neumann (DtN) boundary graph with the
+paper's operator and positivity/regularity properties;
+(3) Wentworth §3 Proposition 3.5 and Corollary 3.6,
+followed by determinant gluing/limits and the bosonization
+coefficient. No assertion of Proposition 3.5 or the determinant
+formula is introduced by the current density result.
