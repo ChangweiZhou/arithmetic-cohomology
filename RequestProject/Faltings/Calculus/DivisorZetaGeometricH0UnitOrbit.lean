@@ -113,6 +113,58 @@ abbrev originalCurveIntegralH0
     (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules) :=
   HR (baseHom C.f) L 0
 
+/-!
+## Actual integral H⁰: finite and torsion-free, from the source curve geometry
+
+The DRR/SerreLambda construction ALREADY supplies finiteness and
+flat-affine Čech torsion-freeness inside
+`exists_commonCechFiniteModel`. We expose these as directly
+reusable results on the TRUE sheaf cohomology H⁰, rather than
+assuming torsion-freeness when applying the cyclic span criterion.
+
+There is no class-zeta or unit-orbit input to either proof.
+-/
+
+/-- Finiteness of the ACTUAL integral global H⁰ under the original
+projective-flat arithmetic-curve hypotheses. Reuse the existing
+coherence/finite-generation producer. -/
+theorem originalCurveIntegralH0_finite
+    (C : ProjectiveFlatRelativeCurve K)
+    (L : C.X.Modules) (hL : LocallyRankOne L) :
+    Module.Finite (𝓞 K) (originalCurveIntegralH0 C L) := by
+  have hframes := localFrames_of_locallyRankOne L hL
+  haveI := arithmeticCurve_compactSpace C
+  exact arithmeticCurve_H0_finite C L hframes
+
+/-- Actual H⁰ of an invertible sheaf on a projective FLAT
+arithmetic curve is torsion-free over the integer ring.
+
+The proof transports torsion-freeness through the already
+proved Čech/sheaf H⁰ equivalence. The finite affine line atlas,
+local structural-section torsion-freeness, and sheaf comparison
+are all genuine earlier geometric theorems in the repository.
+No arbitrary hTorsionFree parameter or desired orbit equality. -/
+theorem originalCurveIntegralH0_torsionFree
+    (C : ProjectiveFlatRelativeCurve K)
+    (L : C.X.Modules) (hL : LocallyRankOne L) :
+    Module.IsTorsionFree (𝓞 K) (originalCurveIntegralH0 C L) := by
+  have hframes := localFrames_of_locallyRankOne L hL
+  haveI := arithmeticCurve_compactSpace C
+  haveI := C.flat
+  obtain ⟨𝔘, ⟨A⟩⟩ := exists_finiteAffineAtlas L hframes
+  haveI : Module.IsTorsionFree (𝓞 K)
+      (TwoTermH0 (cechComplexR (baseHom C.f) L 𝔘)) :=
+    cechComplexR_H0_torsionFree (baseHom C.f) A
+      (fun i => isTorsionFree_ΓR_of_flat C.f (𝔘.isAffine i))
+  let e : originalCurveIntegralH0 C L ≃ₗ[𝓞 K]
+      TwoTermH0 (cechComplexR (baseHom C.f) L 𝔘) :=
+    (cechComplexR_H0_sheaf (baseHom C.f) L 𝔘).symm
+  exact ArithCoh.isTorsionFree_of_injective
+    (R := 𝓞 K)
+    (M := originalCurveIntegralH0 C L)
+    (N := TwoTermH0 (cechComplexR (baseHom C.f) L 𝔘))
+    e.toLinearMap e.injective
+
 /-- Unit orbits on true arithmetic-curve sheaf cohomology H⁰. -/
 abbrev originalCurveH0UnitOrbits
     (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules) :=
