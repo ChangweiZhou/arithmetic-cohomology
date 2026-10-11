@@ -1,6 +1,6 @@
 import RequestProject.Faltings.Calculus.ForwardGeometricCartierMeeting
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
-import Mathlib.NumberTheory.NumberField.ProductFormula
+import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!
 # Faltings 1984 §2: finite original Cartier crossings from finite bad primes
