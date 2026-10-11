@@ -19,7 +19,7 @@ invariant differential
 Its defining identities on the original Kähler differentials are
 
   (2y+a1*x+a3) η = dx,
-  (3x²+2a2*x+a4-a1*y) η = dy.
+  (3x²+2a2*x+a4-a1*y) η = -dy.
 
 No inverse of 2, 3, or 1728, no choice of a unit partial derivative,
 and no scalar comparison of unrelated determinant lines is used.
@@ -186,16 +186,19 @@ theorem jacobian_smul_weierstrassDifferential :
   simp only [neg_neg]
   exact (dx_eq_partial_smul_invariant a hregular).symm
 
-/-- Likewise (3x²+2a₂x+a₄-a₁y)*ω=-dy. -/
+/-- Likewise (3x²+2a₂x+a₄-a₁y)*ω=dy. This sign is forced
+by differentiating the original Weierstrass equation. -/
 theorem horizontal_smul_weierstrassDifferential :
     (3 * affineX a ^ 2 +
       2 * (algebraMap R (affineRing a) a.a2) * affineX a +
       algebraMap R (affineRing a) a.a4 -
       (algebraMap R (affineRing a) a.a1) * affineY a) •
         weierstrassDifferential a hregular =
-      -D R (affineRing a) (affineY a) := by
-  rw [weierstrassDifferential, smul_neg, affine_partial_x]
-  exact (dy_eq_partial_smul_invariant a hregular).symm.neg
+      D R (affineRing a) (affineY a) := by
+  rw [weierstrassDifferential, smul_neg]
+  have hd := dy_eq_partial_smul_invariant a hregular
+  rw [affine_partial_x] at hd
+  simpa only [neg_smul] using hd.symm
 
 end SmoothAffine
 end ArithCoh.Mumford.WeierstrassChart
