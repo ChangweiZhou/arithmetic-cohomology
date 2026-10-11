@@ -1,0 +1,42 @@
+name: DRR critical path actual unit Serre determinant
+on:
+  push:
+    branches:
+      - codex/drr-branch
+    paths:
+      - 'RequestProject/Mumford/CriticalPathUnitSerre.lean'
+      - 'RequestProject/Mumford/CriticalPathUnitSerreAudit.lean'
+      - '.github/workflows/drr-critical-unit-serre.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: drr-critical-unit-serre-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  critical-unit-serre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build geometric integral Hodge-Serre determinant comparison and print axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Mumford.CriticalPathUnitSerreAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Reject proof escapes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
+               RequestProject/Mumford/CriticalPathUnitSerre.lean; then
+            exit 1
+          fi
