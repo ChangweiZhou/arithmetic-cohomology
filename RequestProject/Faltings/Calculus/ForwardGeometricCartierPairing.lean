@@ -137,4 +137,71 @@ theorem originalCartierMeetingIntrinsicKernel_symm
     (originalCartierIntersectionImmersion C E F)
     ideals selfFinite green hGreen p q
 
+
+/-- The source-correct forward/reverse §2 chart equality for the ACTUAL
+scheme-theoretic intersection of two original Cartier subschemes.
+Unlike the earlier synthetic theorem, the finite set of intersection
+points is a CONSEQUENCE of zero-dimensional closed geometry.
+
+The only comparison inputs are equality of the original global
+prime-pair kernel and generic degrees with their explicitly computed
+intrinsic local values ON the finite divisor supports. The FINAL
+pairing equality and symmetry are both deduced, not assumed.
+This theorem does not assert the unproved geometric comparison or
+arithmetic Riemann–Roch. -/
+theorem originalCartierMeeting_forward_reverse_pairing
+    (C : ProjectiveFlatRelativeCurve K)
+    (E F : RelEffCartierDivisor C.f)
+    (hZero : topologicalKrullDim
+      (originalCartierIntersectionScheme C E F) ≤ 0)
+    (chart : Prime ↪ section1HeightOnePoint C.X)
+    (ideals : Prime →
+      (z : originalCartierIntersectionScheme C E F) →
+        Ideal (C.X.presheaf.stalk
+          (originalCartierIntersectionImmersion C E F z)))
+    (selfFinite : Prime → ℝ)
+    (green : Prime → Prime → NumberField.InfinitePlace K → ℝ)
+    (hGreen : ∀ p q w, green p q w = green q p w)
+    (globalKernel :
+      section1HeightOnePoint C.X → section1HeightOnePoint C.X → ℝ)
+    (globalDegree : section1HeightOnePoint C.X → ℝ)
+    (chartDegree : Prime → ℝ)
+    (D T : FormalArakelovDivisor Prime (NumberField.InfinitePlace K))
+    (hLocalKernel : ∀ p ∈ D.1.support, ∀ q ∈ T.1.support,
+      globalKernel (chart p) (chart q) =
+        originalCartierMeetingIntrinsicKernel C E F hZero
+          ideals selfFinite green p q)
+    (hDegreeD : ∀ p ∈ D.1.support,
+      globalDegree (chart p) = chartDegree p)
+    (hDegreeT : ∀ p ∈ T.1.support,
+      globalDegree (chart p) = chartDegree p) :
+    (arakelovPairingReverse globalKernel globalDegree
+        (pushArakelovDivisor chart D) (pushArakelovDivisor chart T) =
+      arakelovPairingReverse
+        (originalCartierMeetingIntrinsicKernel C E F hZero
+          ideals selfFinite green)
+        chartDegree D T)
+    ∧
+    (arakelovPairingReverse
+        (originalCartierMeetingIntrinsicKernel C E F hZero
+          ideals selfFinite green)
+        chartDegree D T =
+      arakelovPairingReverse
+        (originalCartierMeetingIntrinsicKernel C E F hZero
+          ideals selfFinite green)
+        chartDegree T D) := by
+  constructor
+  · exact section1_arithmeticPairing_of_geometric_chart C chart
+      globalKernel globalDegree
+      (originalCartierMeetingIntrinsicKernel C E F hZero
+        ideals selfFinite green)
+      chartDegree D T hLocalKernel hDegreeD hDegreeT
+  · exact arakelovPairingReverse_symm
+      (originalCartierMeetingIntrinsicKernel C E F hZero
+        ideals selfFinite green)
+      chartDegree
+      (originalCartierMeetingIntrinsicKernel_symm C E F hZero
+        ideals selfFinite green hGreen)
+      D T
+
 end ArithCoh.Faltings.Calculus
