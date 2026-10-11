@@ -124,8 +124,8 @@ theorem complexFibreSmoothExteriorScaledNormalAt_real_smul
       rw [hpull]
       exact congrArg Neg.neg htrace
     _ = _ := by
-      rw [smul_neg]
-      rw [complexFibreSmoothExteriorScaledNormalAt_eq_neg_longitudinal]
+      rw [complexFibreSmoothExteriorScaledNormalAt_eq_neg_longitudinal,
+        smul_neg]
 
 /-- Real-linear map of the original globally smooth scalar into the
 original geometric radius-scaled exterior Haar normal, built from its
