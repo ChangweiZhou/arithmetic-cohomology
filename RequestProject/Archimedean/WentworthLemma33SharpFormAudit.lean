@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthLemma33SharpFormCore
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonic_position_sq_ge_flux_tangent
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonic_squared_energy_ge_of_formDomain
