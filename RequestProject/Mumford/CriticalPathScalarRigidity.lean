@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Mumford.CriticalPathLocalGlobal
-import Mathlib.Tactic.Omega
+import Lean.Elab.Tactic.Omega
 
 /-!
 # CP1/CP2 normalization rigidity for the original rational section
