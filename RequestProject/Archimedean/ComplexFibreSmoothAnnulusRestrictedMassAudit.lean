@@ -1,0 +1,6 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothAnnulusRestrictedMass
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_annular_mass_eq
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothRealAnnulusRestrictedMassBound
