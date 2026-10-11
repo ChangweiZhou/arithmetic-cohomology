@@ -175,3 +175,57 @@ workflows. No tool-accessible compiler log exists for these runs.
 The files and all theorems added in THIS PR remain proof candidates.
 The **previous merged** Fourier Green and uniform-inverse modules,
 however, retain their earlier successful kernel-check receipts.
+
+
+## Iteration 2 candidate: explicit rank-one operator series
+
+New proof-source modules, added without modifying any accepted Wentworth,
+Faltings or DRR file:
+
+- `WentworthFourierTransferNuclearCore.lean`: construct the real
+  Hilbert-space coordinate projections `P_n f=lp.single 2 n (f n)`,
+  prove `‖P_n‖≤1` using pinned Mathlib's `lp.norm_single` and
+  `lp.norm_apply_le_norm`, and construct the weighted rank-one
+  maps `w_ε(n)P_n`. Prove the physical-frequency zero mode is zero;
+  prove summability both of operator norms and of the operator series
+  in the Banach space `H→L[ℝ]H`, with bound
+  `Σ_n ‖w_ε(n)P_n‖ ≤ 2ε/(1-ε)^3`.
+- `WentworthFourierTransferNuclearIdentity.lean`: construct continuous
+  coordinate and operator evaluation maps and use Mathlib's
+  `ContinuousLinearMap.map_tsum` to commute evaluation with the
+  operator-valued series. The stated target identity is
+
+      (∑' n, w_ε(n) P_n) = transferCLM ε
+
+  as equality of actual bounded operators on H, not merely
+  equality of scalar weights.
+
+This is an explicit **candidate norm-absolutely-summable rank-one
+presentation**, not a formalized Schatten trace-norm theorem.
+The new kernel-audit file imports these modules and prints recursive
+axioms of their endpoints. A full successful CI is still required
+before describing them as verified.
+
+### Existing infrastructure reconnaissance
+
+The pinned Mathlib (commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`)
+already provides `lp.single`, `lp.norm_single`,
+`lp.norm_apply_le_norm`, `Summable.of_norm_bounded`, and
+`ContinuousLinearMap.map_tsum`. These are used rather than
+rebuilding standard `ℓ²` and Banach-series infrastructure.
+
+The external [Lean-SNumbers](https://github.com/mario-ullrich/Lean-SNumbers)
+project formalizes Pietsch s-numbers and inequalities; it targets a
+different, newer Lean/Mathlib pin (Lean v4.33) and is not a ready
+drop-in Schatten-1 library for this repo's Lean v4.28. No external
+theorems or new dependencies are imported in this iteration.
+
+### Still separate
+
+The coefficient identity is for **one real positive-frequency sector**.
+The full Wentworth proof still requires the ± complex Fourier Parseval
+identification, the genuine Riemann-surface exterior DtN Green problem
+and its bounded correction Q, operator-level trace-ideal norms (or a
+verified nuclear-ideal interface), zeta-regularized determinant
+continuity, and BFK gluing. No named hypothesis in this PR asserts
+any of those desired conclusions.
