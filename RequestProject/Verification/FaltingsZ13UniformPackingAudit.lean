@@ -3,6 +3,9 @@ import RequestProject.Faltings.Calculus.DivisorZetaGlobalPoleFromPacking
 import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
 import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
 import RequestProject.Faltings.Calculus.DivisorZetaFiniteIndexCosetGaussian
+import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
+import RequestProject.Faltings.Calculus.DivisorZetaGeometricShellCount
+import RequestProject.Faltings.Calculus.DivisorZetaDyadicSectionPartition
 
 /-!
 Narrow independent acceptance test: Faltings 1984 §8 Theorem 8,
@@ -38,3 +41,16 @@ Mathematical original-geometry requirements remain:
 #print axioms ArithCoh.Faltings.Calculus.translated_gaussian_le_unshifted
 #print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_lattice_translate
 #print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_finitely_many_cosets
+
+-- Newest reverse sweep: quantitative Haar packing and true lattice dyadic partition.
+#print axioms ArithCoh.Faltings.Calculus.haar_separated_finset_card_mul_bound
+#print axioms ArithCoh.Faltings.Calculus.haar_separated_finset_card_le_pow
+#print axioms ArithCoh.Faltings.Calculus.haar_dyadic_shell_card_le
+#print axioms ArithCoh.Faltings.Calculus.haar_dyadic_shell_card_le_maxrank
+#print axioms ArithCoh.Faltings.Calculus.genuineHaar_unitBall_real_pos
+#print axioms ArithCoh.Faltings.Calculus.lattice_dyadic_shell_count_of_hodge_jensen
+#print axioms ArithCoh.Faltings.Calculus.existsUnique_dyadic_interval
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicIndex_spec
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicIndex_eq_iff
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicSigmaEquiv
+#print axioms ArithCoh.Faltings.Calculus.nonzero_integral_sections_tsum_eq_dyadic_shells
