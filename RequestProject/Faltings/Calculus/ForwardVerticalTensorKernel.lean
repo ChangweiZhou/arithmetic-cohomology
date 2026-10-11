@@ -68,7 +68,7 @@ theorem originalAffineVerticalTensor_ker
   have he :
       (Algebra.TensorProduct.includeLeftRingHom
         (R := R) (A := B) (B := R ⧸ I)) =
-        e.toRingHom.comp (Ideal.Quotient.mk J) := by
+        e.toRingEquiv.toRingHom.comp (Ideal.Quotient.mk J) := by
     ext b
     change (b ⊗ₜ[R] 1) = e (Ideal.Quotient.mk J b)
     exact (Algebra.TensorProduct.quotIdealMapEquivTensorQuot_mk B I b).symm
