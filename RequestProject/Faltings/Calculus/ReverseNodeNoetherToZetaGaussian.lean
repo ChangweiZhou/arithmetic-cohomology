@@ -102,7 +102,7 @@ theorem reverse_original_node_noether_to_zeta_gaussian
       I.pair (S i) (S i) + I.pair (S i) omega = 0)
     (hClassExpansion :
       I.pair (∑ i : ι, S i) (∑ i : ι, S i) +
-          (Fintype.card ι : ℝ) * I.pair (∑ i : ι, S i) omega =
+          (Fintype.card ι : ℝ) * I.pair (∑ i : ι, S i) omega ≤
         I.pair (D₀ + E) (D₀ + E) +
           2 * g * (Fintype.card ι : ℝ) * lambdaHeight +
           (Fintype.card ι : ℝ) * I.pair omega (D₀ + E))
