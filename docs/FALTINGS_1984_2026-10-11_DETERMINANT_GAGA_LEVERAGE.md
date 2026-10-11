@@ -125,6 +125,21 @@ Green/residue fibre norm. Finally the paper's theta/Abel-Jacobi
 descent is needed for presentation independence. These last
 steps remain open.
 
+
+### Final downstream-facing GAGA interface
+
+Commit `879e2bac` also introduces
+`theorem1_gagaComparisonData_from_actual_analytic_serre`.
+It produces the exact existing
+`ArithCoh.Archimedean.GagaComparisonData` of the original line
+`L`, with its actual H⁰ and H¹ evaluation-induced maps.
+No H¹ comparison injectivity, H¹ dimension equality, or
+analytic perfect pairing is supplied in the hypotheses.
+The independently constructed dual-H⁰ algebraization remains
+explicit, along with actual algebraic perfect pairing,
+complementary-adjunction identification and trace/cup naturality.
+The focused audit was updated at `67f47eb`.
+
 ## Acceptance firewall and next highest-leverage target
 
 Both new Faltings source modules are WIP, committed with
