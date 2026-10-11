@@ -1,0 +1,7 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreRealMinimizerTraceClosure
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealTrace_mem_closure_minimizer_traces
