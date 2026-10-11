@@ -1,0 +1,252 @@
+ACTUAL CURVE AND BOUNDED EXACT NORM-SEED SEARCH — 2026-10-11
+Status: executed finite algebraic search and actual compact-box control.
+No near-critical stress row, full arithmetic BMY counterexample, or new
+Lean certification is claimed. All costs use full stable thickness and
+retain the coefficient-3 field term. No shared repository file was edited.
+
+REPRODUCIBLE OUTPUTS
+ /private/tmp/stress_actual_curve_20261011.py
+ /private/tmp/stress_actual_curve_20261011.json
+The script uses only Python standard-library integer/rational arithmetic.
+Run: python3 /private/tmp/stress_actual_curve_20261011.py
+It replays the finite search, verifies the complete factor products and
+primality checks, primitive coefficients and support gates, then writes
+the JSON. No random seed, network access, SymPy, or external package is
+needed. Supplied prime factorizations are verified, not silently trusted.
+
+1. WHAT WAS ACTUALLY SEARCHED
+Read-only inputs were STRESS_TEST_CONSTRUCTION_2026-10-11.md, its campaign
+manifest, and scripts/design_genus3_norm_stress.py at the shared checkout.
+The shipped manifest was design-only and contained no actual stress rows.
+I executed a separate bounded exact search for its norm equations.
+
+Take the first128 pairs(A,b), ordered by A then b, with A>=1,
+9A<=b<=10A and gcd(A,b)=1: first(1,9), last(20,197). Put
+ N(C,D)=C^6+45C^4D^2+135C^2D^4+27D^6,
+ T(C,D)=CD(C^2+D^2)(C^2+9D^2),
+ r0=N(A,b), T0=T(A,b), s0=T0/2.
+The compact a-box forces exactly
+ (r0-s0)T(C,D)<=T0*N(C,D)<=(r0-s0/4)T(C,D).
+Indeed T(C,D)=T0*U^4 and N(C,D)=r0*U^4-s0*V^4,
+while a=(U/V)^2 in[1,2] means V^4/U^4 in[1/4,1].
+
+The derivative numerator of N(x,1)/T(x,1) is EXACTLY(x^2-3)^5.
+Thus binary-searching these rational inequalities finds the complete
+profile interval on each of the two reciprocal branches C/D<=1 and
+C/D>=3. The middle branch cannot occur: its ratio is at most52/5,
+whereas every declared source has the required target ratio above27.
+C,D may be taken positive because kappa=-1 and the anti-invariant
+part forces CD>0; simultaneous sign change is immaterial.
+
+For each source, inspect at most4096 such exact pairs in increasing
+max(C,D), up to a nominal12000 coordinate bound. Each inspected pair,
+including a reject, consumes the budget. Test whether T(C,D)/T0 is an
+integer fourth power, then whether the recovered V^4 is an integer
+fourth power; only thereafter apply all primitive/support/four-chunk
+conditions. Successful U values would uniquely determine their moving
+prime allocation, so this search does not prescribe arbitrary chunks.
+
+RESULT:128 sources;524288 inspected pairs; zero fourth-power U hits;
+zero fourth-power V hits; zero paired-sixth norm seeds. All128 sources
+exhausted the4096-pair budget, at coordinate heights between1924 and2150.
+Thus the search is explicitly PARTIAL outside these visited profiles.
+No infeasibility theorem, no unlimited search, and no empty infinite
+cohort is inferred. The JSON records every source and its stopping height.
+The genus15 fixed-source description supplied independently by the reverse
+proof investigator explains why indiscriminate enumeration is unattractive;
+it does not prove a uniform bound as A,b move.
+
+2. AN ACTUAL SMOOTH Q-CURVE WITH SIMULTANEOUS CONTACT AND TAIL COSTS
+Choose A=1,b=9,U=7,V=6. Source normalization gives
+ r=7619144, s=134685,
+ c=7619144/134685, a=(7/6)^2=49/36.
+Both declared boxes hold: A/b=1/9 and1<a<2. The elliptic quotient j=
+1728-4c^2 varies nontrivially in this family; this is not a rescaled
+constant curve.
+
+With q=XZ-Y^2 and f0=X^4-8X^3Z-16XZ^3-4Z^4, the actual equation is
+ s*36^2*q^2-s*49^2*f0-r*49^2*X^2Z^2=0,
+or explicitly
+ -323378685 X^4 +2587029480 X^3Z -18119012984 X^2Z^2
+ -349103520 XY^2Z +5174058960 XZ^3 +174551760 Y^4
+ +1293514740 Z^4=0.
+The coefficient content is1, verified by integer gcd.
+
+FULL SUPPORTS, NO UNFACTORED COFACTOR
+ u=49=7^2,
+ v=36=2^2*3^2,
+ s=134685=3^2*5*41*73,
+ B=r^2-432s^2=50214854027536=2^4*11^12,
+ P=(sv^2-ru^2)^2-432s^2u^4
+  =283122761184234359056
+  =2^4*947*155209*120389309267.
+All supports are disjoint outside2,3. The script constructs recursive
+Lucas primality certificates for every factor: a complete factorization
+of p-1 into recursively certified primes and an integer witness whose
+Fermat and gcd conditions are verified exactly. The certificates are
+stored in JSON, so no probable-prime assertion is needed. It also checks
+every support product exactly. The three large P primes separately
+passed the independent auditor's exact checks.
+
+In the displayed resultant normalization the full plane discriminant is
+ -2^94*3^66*5^15*7^56*11^48*41^15*73^15
+ *947^2*155209^2*120389309267^2.
+This is a PLANE discriminant, not a stable-boundary identity.
+
+SMOOTHNESS WITHOUT ASSUMING THE TERNARY DISCRIMINANT FORMULA
+Write f_c(x)=x^4-8x^3+cx^2-16x-4. Direct univariate elimination gives
+ Disc(f_c)=-64(c^2-432)^2.
+In Z=1, F=q^2-a^2f_c. Its y derivative is-4yq.
+For y!=0, a singular point would have q=0,f_c=f_c'=0, excluded by B!=0.
+For y=0, it would give a repeated root of f_(c-a^-2), excluded by P!=0.
+At Z=0 the equation is v^2Y^4-u^2X^4; its Y derivative is nonzero at
+every zero. Thus the actual plane quartic is smooth over Qbar. It has
+genus3 and is nonhyperelliptic by the standard plane-quartic canonical
+embedding. This argument proves an actual curve, not an Input structure.
+
+3. ACTUAL TAME LOCAL MODELS AND FULL-THICKNESS LEDGER
+All statements in this section concern p>=5;2 and3 are not suppressed.
+
+At7, a has valuation2, while c is integral and B is a unit. The weighted
+model q=aW,W^2=f_c is smooth at a=0: its conic-cover branch polynomial
+is separable. Its degree2 canonical ring has relation q-aW=0; hence
+multiplication Sym^2H0(omega)->H0(omega^2) has exactly one elementary
+factor a. Therefore H_7=2log7 and D0_7=D1_7=0. This is genuine primitive
+Petri contact at good reduction, with no moving ramification.
+
+At11, B has valuation12, P is a unit, and a is a unit. Over an unramified
+chart let beta=1+epsilon*sqrt3 and c0=epsilon*12sqrt3, epsilon=+/-1.
+The EXACT expansion is
+ f_(c0+t)(beta+z)=z^3(z+4(beta-2))+t(beta+z)^2.
+Beta,beta-2 are units at every relevant p>=5. At t=0 its triple root
+produces two plane cusps at Y^2=beta; the coefficient of t is a unit.
+At P support the same expansion applies to c-a^-2, and there is one
+cusp at Y=0. Since B and P supports are separate, the other singular
+locations do not interfere. These are genuine A2 cusp charts.
+
+The standard stable resolution of y^2=x^3+t*(unit+higher terms), after
+sixth-root parameter rescaling t=pi^k*unit, x=pi^(k/3)X,
+y=pi^(k/2)Y, has a j=0 elliptic tail, normalized separating-node
+thickness k/6, and inertia index6/gcd(6,k). The root-of-unit extension
+needed to split a chart is unramified; it is not an additional moving
+global field tax. At11, k=12, so there are two elliptic tails, thickness2
+each: D1_11=4log11, with zero tame different. At each of947,155209,
+120389309267, k=1, so there is one tail of normalized thickness1/6
+and inertia6. The genus2 main component at these one-cusp places and
+genus1 main component at11 are the stable replacements of these actual
+plane singularities; this is not a reduced-node ledger.
+
+At each of5,41,73, s has valuation1; u,v,r are units. Put epsilon=sqrt(s)
+and use the ACTUAL weighted complete intersection
+ XZ=epsilon W,
+ rW^2=(v/u)^2(XZ-Y^2)^2-f0.
+At epsilon=0 the components X=0 and Z=0 are smooth genus1 double
+covers, meeting at the two points with X=Z=0 and W a unit. The local
+node equation XZ=epsilon*W has thickness1/2 at each point. Thus each
+prime contributes D0=log p, H=(1/2)log p, inertia2. The H computation
+uses the degree2 canonical relation XZ-epsilon W: one multiplication
+elementary factor epsilon and no separating-node correction. Splitting
+these two attachment points is unnecessary for stable descent.
+
+WHY THE PRIMITIVE H ENTRY AT THESE TAIL PLACES IS ZERO
+At a P cusp use d=c-a^-2, x=beta+z, y=t*z. Dividing the actual equation
+by z^2 yields a quadratic in z whose hyperelliptic normalization has
+branch polynomial
+ 8beta*t^6+4t^4+8a^2(beta-4)t^2+16a^4(beta-2)^2.
+The attachment is t=0. Its constant is a DVR unit, so this point is
+NOT a Weierstrass point of the genus2 main component. The stable compact-
+type curve therefore lies outside the hyperelliptic closure. Hence its
+primitive Petri equation is a unit: H_p=0, not merely a rational nonzero.
+
+At B, normalize the two cusps by W=q/(x-beta), with
+ W^2=a^2(x-beta)(x-gamma), gamma=8-3beta. The rational base coordinate
+ z=W/(x-beta) gives the genus1 main component
+ Y^2=beta*z^4-a^2(beta+gamma)z^2-a^4(beta-gamma)^2*z+a^4*gamma.
+The attachments are its two points at infinity. Their difference is NOT
+2-torsion: choosing an etale square root of beta, the unique function
+with pole order2 only at one infinity is proportional, up to a constant,
+to Y+sqrt(beta)z^2-a^2(beta+gamma)/(2sqrt(beta)). At the other infinity
+its leading zero has order1 with coefficient proportional to
+ -a^4(beta-gamma)^2, a DVR UNIT; order2 would require that coefficient0.
+(The opposite sign choice exchanges the two points.) Thus no involution
+on this genus1 component fixes both attachments, as required for a
+compact-type hyperelliptic curve. Again its primitive H value is0. All
+roots used in these tests are etale units; no ramified lattice change
+is hidden in these arguments.
+
+TABLE OF NORMALIZED LOCAL COEFFICIENTS, MULTIPLY BY log p
+ p=7: H2, D0=0, D1=0, tame different0.
+ p=11: H0, D0=0, D1=4, tame different0.
+ p=5,41,73: H1/2, D0=1, D1=0, tame different1/2.
+ p=947,155209,120389309267: H0,D0=0,D1=1/6,different5/6.
+All other p>=5: all four entries0.
+
+Consequently the exact tame sums are
+ H_tame=2log7+(1/2)log14965 =8.698555008254026,
+ D0_tame=log14965 =9.6134694202868,
+ D1_tame=4log11+(1/6)logN =16.978218347917153,
+ d_forced=(1/2)log14965+(5/6)logN =41.73992099376176,
+ N=947*155209*120389309267=P/16.
+The field lower bound follows from the actual required tame inertia at
+these disjoint places, not from a gratuitous splitting-field choice.
+
+4. AN ECONOMICAL SPECIFIED TAME FIELD WITH ITS WHOLE DISCRIMINANT BOUND
+Let
+ L0=Q(zeta6, cube_root(2), N^(1/6), sqrt14965).
+Its degree is72: zeta6 has degree2; cube_root(2) is Eisenstein at2
+over the cyclotomic field (which is unramified there); N^(1/6) is
+Eisenstein at947 over that degree6 field; sqrt14965 is Eisenstein at5
+over the preceding degree36 field. No degree is guessed.
+At p>=5 it has exactly the required indices above; all other tame
+places are unramified. The fixed cube root2 supplies B^(1/6), while
+sqrt14965 supplies sqrt s up to the rational factor3. Units in cusp
+normal forms remain smooth elliptic-tail twists and require no further
+ramified extension. Thus L0 supplies the indicated TAME stable charts.
+
+The whole normalized log discriminant of this actual field satisfies
+ d_forced <= d_L0 <= d_forced+(8/3)log2+(5/2)log3
+                  =46.334844196925224.
+This upper bound uses the integral tower polynomials, whose order
+discriminants bound the field discriminants: zeta6 contributes(1/2)log3;
+X^3-2 contributes log3+(2/3)log2; X^6-N contributes log6+(5/6)logN;
+X^2-14965 contributes log2+(1/2)log14965. The bound includes every
+prime of L0, rather than only the favorable tame ones.
+
+IMPORTANT REMAINING OBLIGATION: this does not prove that L0 already
+semistabilizes the curve at2 and3. If a fixed further wild extension is
+needed, its whole different must be added, and the corresponding stable
+lattices must be constructed. This single control curve does not specify
+a uniform K0 for an infinite near-critical source cohort.
+
+5. PRESSURE DIAGNOSIS AND WHAT THE ACTUAL EXAMPLE DOES NOT SHOW
+Both sixth-power channels do not survive here: B is sixth-power away
+from2,3, but the three P valuations are1. The numerator contact survives
+all primitive/support gates and lies in the declared compact complex
+box. Therefore this curve demonstrates genuine simultaneous contact
+and tail costs, but is NOT a solve of the paired-sixth constructor.
+
+The ZERO-ERROR TAME PLANNING RATIO is
+ [2D0_tame+(9/4)d_forced]/H_tame =13.006960462878922.
+This value is only a pressure diagnostic. Actual rho3 has denominator
+J=H-2delta_F-Petri_norm and includes the2,3 lattice/field terms. Unknown
+metric constants, their signs, and finite model errors are NOT set to0.
+The actual curve is NOT admitted as near-critical stress, and certainly
+not a BMY counterexample. An isolated positive finite discrepancy could
+not disprove an unspecified uniform additive C in any event.
+
+What is established: the bounded exact norm search found no seed; actual
+simultaneous good-reduction contact and cusp/two-node degeneration occur
+on a fully explicit smooth Q-curve; its complete tame support shows why
+this control is far from the desired planned pressure. What remains:
+a genuine paired-power solve at adequate height, its actual2,3 models,
+compact metric bounds and whole semistabilizing-field cost. Neither a
+universal reverse impossibility theorem nor a successful strong-stress
+cohort has been manufactured.
+
+INDEPENDENT AUDIT
+cusp_geometric_audit independently checked the primitive equation,
+smoothness split, factorization and exact tame ledger. It agrees that
+13.00696 is a planning ratio and no metric/wild admission is available.
+The independent auditor also checked the degree72 field tower, exact tame
+different, and whole-field polynomial upper bound; all pass. Stable
+reduction at2,3 remains explicitly unverified.

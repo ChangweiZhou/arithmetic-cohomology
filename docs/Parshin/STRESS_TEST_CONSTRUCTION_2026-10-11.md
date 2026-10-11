@@ -6,6 +6,8 @@ W\le3(D_0+D_1+\delta_F)+3d_L+C.
 \]
 The main change is an exact simultaneous power construction with a priced denominator. It removes the unspecified residual-discriminant search. Its arithmetic equations may have no solutions at the requested pressure; that is a measurable constructor failure, not evidence for BMY.
 
+**Same-day reverse audit:** the [executed reverse analysis](STRESS_REVERSE_OBSTRUCTION_2026-10-11.txt) proves fixed-source genus-15 finiteness and rules out high-pressure polynomial streams under explicit polynomial coprimality gates. Ordinary Q-abc would also cap all integer seeds at `log U / log s <= 1/5 + o(1)`, independently of the four chunk allocations. A bounded exact search inspected 524,288 pairs and found no seed. A concrete smooth control curve was checked, but no complete near-critical stress row was obtained. Thus the planned pressure scales below are construction objectives, not demonstrated feasible scales; their arbitrary-integer feasibility remains unresolved unconditionally.
+
 The [campaign manifest](STRESS_TEST_CAMPAIGN_2026-10-11.json) fixes budgets and admission rules. The [generator](../../scripts/design_genus3_norm_stress.py) implements the finite factor-allocation step for future execution. Its default command validates the design only. Construction requires an explicit input file and flag, and emits algebraic seeds, never certified stress rows.
 
 ## Why the earlier main constructor was too weak

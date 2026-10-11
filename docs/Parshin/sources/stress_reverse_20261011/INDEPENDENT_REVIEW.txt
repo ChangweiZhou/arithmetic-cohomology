@@ -1,0 +1,357 @@
+INDEPENDENT ADVERSARIAL AUDIT: REVERSE STRESS AND AN ACTUAL CONTROL CURVE
+2026-10-11. Investigator: cusp_geometric_audit.
+Read-only repository review at checkpoint 0ba265c. No repository/Lean file,
+commit, branch or push was changed. This is a paper-level audit with exact
+algebra replay, not a Lean verification receipt or completed BMY proof.
+
+VERDICT
+
+The reverse results establish genuine obstructions to particular constructors,
+but do not establish that all strong/adverse genus-three examples are impossible.
+The strongest unconditional new restriction is on polynomially parametrized
+paired-sixth norm streams. Fixed-source finiteness is also proved through an
+actual genus-15 curve. Neither result excludes isolated moving-source integer
+points. Under ordinary abc over Q, a stronger source-uniform asymptotic bound
+for this constructor follows, explicitly conditionally.
+
+There is an actual smooth genus-three plane quartic over Q with completely
+factored supports and independently checked tame local geometry. It is a useful
+control, not a paired-sixth solve or admitted stress row. Its tame coefficient-3
+field cost is large. The explicit degree-72 field and its whole discriminant
+upper bound check out; stable reduction at 2,3 and metric/height constants have
+not been delivered. No unspecified O(1) is replaced by zero.
+
+1. TARGET AND PROVENANCE
+
+The target retains full stable node thickness and the requested field term:
+ W <= 3(D0+D1+delta_F)+3d_L+C.
+The source score uses
+ A_T=2delta_F+Petri_norm, J=H-A_T,
+ G3=J-2D0-(9/4)d_L,
+ rho3=(2D0+(9/4)d_L)/J, if J>0.
+The associated W discrepancy is 4G3/3+c in the source convention. The constant
+c and unknown finite/metric errors matter. An isolated positive discrepancy
+cannot contradict a bound whose additive C is unspecified.
+
+Read STRESS_TEST_CONSTRUCTION_2026-10-11.md, its campaign JSON, and the exact
+factor-allocation generator. The campaign manifest remains design-only; it
+contains no executed/admitted stress rows. The arithmetic investigator's new
+finite search is separate, explicitly budget-limited, and contains zero solves.
+An exhausted allocation budget is not an infeasibility theorem.
+
+Reviewed independent artifacts:
+ /private/tmp/stress_reverse_norm_20261011.txt
+ /private/tmp/stress_actual_curve_20261011.txt
+ /private/tmp/stress_actual_curve_20261011.json
+ /private/tmp/stress_actual_curve_20261011.py
+
+2. THE EXACT PAIRED-SIXTH EQUATIONS
+
+Use fixed homogeneous forms
+ N(C,D)=C^6+45C^4D^2+135C^2D^4+27D^6,
+ F(C,D)=CD(C^2+D^2)(C^2+9D^2).
+For a primitive positive source A,b in [1/10,1/9], put
+ r0=N(A,b), T0=F(A,b), s0=T0/2,
+ g0=gcd(r0,s0), r=r0/g0, s=s0/g0.
+In the declared real box the norm sign is -1 and the necessary equations are
+ F(C,D)=T0 U^4,
+ N(C,D)=r0 U^4-s0 V^4,
+ gcd(U,V)=1, gcd(U,6T0)=1,
+ 1 <= U/V <= sqrt(2).
+C,D can be taken positive after simultaneous sign normalization.
+
+With d=gcd(C,D), the second equation and the gates prove gcd(d,U)=1;
+otherwise reducing modulo a common prime forces V to vanish too. Therefore
+ d^6 | T0,
+ F(C/d,D/d)=(T0/d^6)U^4.
+These are actual consequences of the equations, not assumed allocation data.
+The squarefree support of this last integer is at most (T0/d^6)U.
+
+For R=max(C,D), positivity and the source box give uniform absolute comparisons
+ T0 U^4/20 <= R^6 <= 33 T0 U^4.
+Thus log R=(log T0)/6+(2log U)/3+O(1), uniformly across source twists. This
+comparison does not assume that the two C,D coordinates are individually equal
+in size. It supports both the polynomial and conditional abc arguments below.
+
+3. FIXED SOURCE REALLY PRODUCES A GENUS-15 CURVE
+
+Fix A,b and write c=r0/s0. Set x=C/D, y=V/U and
+ Q(x)=x(x^2+1)(x^2+9), N(x)=x^6+45x^4+135x^2+27.
+The norm equations imply exactly
+ y^4=c-2N(x)/Q(x).
+The right-hand rational function has six distinct finite zeros and six simple
+poles, the latter at 0,+/-i,+/-3i,infinity. In particular it cannot be a square;
+the fourth-root cover is geometrically connected.
+
+Independent exact algebra checks:
+ Disc_x(cQ-2N)=2^16*3^6*(c^2-432)^5,
+ Res_x(cQ-2N,Q)=-2^29*3^9,
+ N'Q-NQ'=(x^2-3)^5.
+The zero count also has an explicit proof. With z=sqrt(3),
+ (x+z)^6=N(x)+6zQ(x), (x-z)^6=N(x)-6zQ(x).
+Zeros correspond under a Mobius map to
+ ((x+z)/(x-z))^6=(c+12z)/(c-12z).
+Since c is rational and c^2!=432, these are six distinct roots; none is a pole.
+N(0)=27, N(+/-i)=-64, N(+/-3i)=1728, which independently checks disjointness.
+Infinity is a simple pole because the rational function is asymptotic to -2x.
+
+The normalization's degree-4 map has twelve totally ramified points of index4.
+Riemann-Hurwitz gives 2g-2=-8+12*3=28, hence g=15. Primitive positive seeds
+inject into its rational points: the reduced positive y fixes U,V; x and the
+anti-invariant equation then fix positive C,D. If signs are not normalized,
+allow a harmless finite sign ambiguity.
+
+Faltings therefore implies finiteness for every FIXED source. It supplies no
+effective uniform bound as c varies, no emptiness theorem, and no exclusion of
+an isolated high-height rational point. This distinction is essential.
+Primary inputs: Riemann-Hurwitz (Stacks, https://stacks.math.columbia.edu/tag/0C1B)
+and Faltings, Invent. Math.73 (1983),349-366,
+https://doi.org/10.1007/BF01388432 .
+
+4. UNCONDITIONAL POLYNOMIAL-STREAM OBSTRUCTION
+
+Acceptance hypotheses must be written over Q[t], not inferred from a finite
+list or sparse subsequence of integer seeds:
+ - the two norm equations hold as polynomial identities;
+ - U,V and U,T0 are coprime in Q[t];
+ - the source and a-box hold along all sufficiently large positive real t
+   (the same conclusion follows from all large positive integer t);
+ - parameters are eventually positive and nonzero;
+ - the map [C/d:D/d] is nonconstant, where d=gcd(C,D).
+The constant-map case is handled separately and forces deg U=0 by coprimality.
+
+Let n=max(deg(C/d),deg(D/d))>=1, gamma=deg d, udeg=deg U, tdeg=deg T0.
+The fixed binary sextic F has six distinct projective roots. Total ramification
+of this degree-n rational map is 2n-2. Therefore the inverse image of these six
+points has at least 6n-(2n-2)=4n+2 distinct PROJECTIVE points. Discarding at most
+infinity gives at least 4n+1 finite roots.
+
+The polynomial primitive descent proves d^6|T0 and
+ F(C/d,D/d)=(T0/d^6)U^4,
+so its radical degree is at most tdeg-6gamma+udeg. The uniform real comparison
+from section2 gives exactly
+ 6max(deg C,deg D)=tdeg+4udeg.
+Using n=max(deg C,deg D)-gamma yields the proposed safe bound
+ 5deg U <= deg T0-6deg gcd(C,D)-3.
+This proof is valid and requires no abc or arithmetic BMY assumption.
+
+An optional strengthening is available under the positive limiting profile:
+the same identities and compact real box force C/D to have a finite positive
+limit at infinity. Consequently infinity maps to none of 0,infinity,+/-i,+/-3i,
+so all 4n+2 roots are finite. This sharpens the final constant from -3 to -6.
+The conservative -3 statement is sufficient and has the fewest extra words.
+
+Scope: this excludes high-contact polynomial identity streams in the declared
+constructor, including the planned rate U>=s as the parameter grows. It does
+not exclude arbitrary integer seeds, non-polynomial streams, or other genus3
+families. Q[t] coprimality is a real hypothesis. A claim of coprimality at a
+few sampled integer values is inadequate. The statement is a degree/capacity
+obstruction; the design's sufficient score upper bound is not a lower bound
+on actual rho3 and must not be used as such.
+
+5. CONDITIONAL ABC RESULT AND TWIST/TOWER FILTERS
+
+The algebra investigator's conditional result is mathematically consistent.
+Under ordinary abc over Q, the known fixed-binary-form radical bound applied
+to this squarefree degree6 F gives
+ rad F(m,n) >= c(F,eps)*max(|m|,|n|)^(4-eps)
+for coprime integers m,n. The fixed form makes the constant independent of the
+source A,b; no number-field abc extension is needed. I verified the statement
+in the primary research restatement Nasserden-Xiao, Proposition6.1:
+https://arxiv.org/pdf/2108.04411 (page33), which cites Granville's Theorem5.
+
+Combining the radical bound with section2, put t=log T0,u=log U,l=log d.
+For 0<eps<5/2, direct algebra gives
+ u <= ((2+eps)/(2(5-2eps)))t
+      -(3(2+eps)/(5-2eps))l+O_eps(1).
+Thus limsup logU/logs <=1/5 for a growing-source stream, conditionally on abc.
+At eps=1/10 the displayed coefficients are 7/32 and -21/16.
+No effective numerical abc constant is supplied for finite-row admission.
+
+IF the independent actual wild/lattice/metric producer also provides the
+UNIFORM ledger H=2logU+(log s)/2+O(1),D0=log s+O(1),A_T=O(1), then
+rho3>=20/9-o(1) follows under abc, even before its nonnegative field term.
+The conditional Diophantine bound does not itself prove that uniform ledger.
+This is not an unconditional general genus3 BMY theorem.
+
+The single-prime-tower filter also checks: U=p^n outside6T0 can occupy just
+one of C,D,C^2+D^2,C^2+9D^2. The first two give U^16<=T0. For the last factor,
+9C^2D^2>=C^2+9D^2-9 and C^2+D^2>(C^2+9D^2)/9 give U^6<27sqrt(2)T0<40T0.
+Thus U>=s is impossible in the declared source box. This only excludes that
+conservative planned scale for towers, not all actual ratio<=5/4 points.
+
+The stated Fermat branch filter is correct: equal rational squareclasses for
+C0,D0 and square E0 convert the first allocation equation to x^4+y^4=z^2,
+which is impossible for nonzero positive rational entries. It does not remove
+all twists. Square F0 alone is insufficient: 2^4+9*1^4=5^2.
+
+6. WHAT GEOMETRIC BMY/RH AND GOOD-JACOBIAN FINITENESS DO NOT PROVE
+
+For a fixed five-value signature consisting of four cusp indices6 and one
+quadratic index2, its inertia mass is 4*(5/6)+1/2=23/6. A degree-d rational
+pullback has total ramification2d-2; this limits saving and leaves inertia
+degree at least (23/6)d-(2d-2)=(11/6)d+2. This is a real restriction on rational
+pullbacks of that particular signature. It is not an arithmetic statement
+about all isolated points, varying sources or general genus-three moduli.
+
+For a genuine stable genus3 fibration over a complex base of genus b,
+ K_S^2=kappa+16(b-1), c2(S)=delta+8(b-1).
+Under the hypotheses for surface BMY, it gives kappa-3delta<=8(b-1).
+For an ACTUAL global cover B'->P1 of degree N and total ramification R,
+Riemann-Hurwitz then gives (kappa-3delta)/N<=4(R/N-2).
+Local minimum inertia numbers at number-field primes do not construct this
+global cover; nor are they interchangeable with its R or the field d_L.
+Geometric intersection degrees alone do not give the desired arithmetic
+height inequality for special rational fibers.
+
+Faltings' good-Jacobian finiteness fixes a number field, bad-prime set and
+polarization. With Torelli it can yield qualitative curve finiteness in a
+fixed setting. Moving s changes its bad primes and semistabilizing field;
+a bound on field DEGREE does not fix the field or its discriminant. This
+finiteness theorem supplies no effective source-uniform coefficient-3
+height bound and cannot exclude all moving-prime adversaries. Marked-point
+contact can also vary on a fixed good curve and is not itself a bad-prime
+invariant. Do not quietly enlarge the theorem's quantifiers.
+
+7. INDEPENDENT EXACT ALGEBRA FOR THE ACTUAL CONTROL CURVE
+
+Let q=XZ-Y^2, f0=X^4-8X^3Z-16XZ^3-4Z^4 and
+ F=sv^2q^2-su^2f0-ru^2X^2Z^2,
+ B=r^2-432s^2, P=(sv^2-ru^2)^2-432s^2u^4.
+I independently expanded the binary discriminants for
+ A=sv^2, Q2=-2sv^2x,
+ Q4=sv^2x^2-su^2f0(x)-ru^2x^2:
+ Disc_x Q4=-64s^2u^4P^2,
+ Disc_x(Q2^2-4AQ4)=-2^18s^8u^12v^12B^2.
+Their substitution in 2^-8 A^-3 DiscQ4 DiscD^2 gives exactly
+ -2^34s^15v^18u^28B^4P^2.
+These are exact symbolic identities, with all residual expansions zero. The
+plane discriminant is not silently identified with stable D0+D1.
+
+Actual seed A=1,b=9,U=7,V=6 yields
+ r=7619144,s=134685,u=49,v=36, a=49/36,c=r/s.
+The primitive integral quartic is
+ -323378685X^4+2587029480X^3Z-18119012984X^2Z^2
+ -349103520XY^2Z+5174058960XZ^3+174551760Y^4+1293514740Z^4.
+Independent gcd of these coefficients is1.
+
+Independent factor products and primality checks:
+ s=3^2*5*41*73,
+ B=50214854027536=2^4*11^12,
+ P=283122761184234359056=2^4*947*155209*120389309267.
+The supports are disjoint outside2,3. B,P,s,u,v are nonzero.
+
+Independent smoothness proof, without the ternary formula:
+in Z=1 the y derivative forces y=0 or q=0. At y=0 a singularity would be a
+repeated root of Q4, excluded by its nonzero discriminant. At y!=0 it would
+be a repeated root of sf0(x)+rx^2, excluded by B!=0. At Z=0, simultaneous
+X and Y partials force X=Y=0, impossible projectively. Hence this really is
+a smooth plane quartic over Qbar, genus3/nonhyperelliptic. Its quotient
+elliptic invariant is j=1728-4c^2; this varies genuine geometry.
+
+This curve does not solve the paired-sixth norm constructor: P has three
+valuation-one prime factors. It is an explicit arithmetic control.
+
+8. TAME GEOMETRY AND FULL THICKNESS OF THE CONTROL
+
+The arithmetic investigator's actual charts are consistent and pass the
+independent equation checks. Their paper proofs use standard weighted
+adjunction/cohomology, tame A2 stable replacement, and the compact-type
+hyperelliptic criterion. None is claimed newly instantiated in Lean here.
+
+At7: q=aW,W^2=f_c is a smooth weighted double-conic model; restriction of
+f_c to q=0 is separable because f_c has simple nonzero roots modulo7. Its
+canonical relation q-aW produces one Petri elementary factor a. Thus H7=2,
+D0_7=D1_7=0, with no ramification.
+
+At11 and the three P primes, the exact cusp expansion at beta=1+/-sqrt(3),
+c0=+/-12sqrt(3) is
+ f_(c0+t)(beta+z)=z^3(z+4(beta-2))+t(beta+z)^2.
+All relevant leading constants are units. The usual tame A2 replacement
+has elliptic-tail thickness k/6 and minimal inertia6/gcd(6,k). At11 there
+are two tails,k=12 each, giving D1=4 and no tame different. Each P prime
+has one tail,k=1,giving D1=1/6 and inertia6. Full thickness is retained.
+
+For P, I independently verified the quadratic-in-z normalization discriminant
+of y=t*z,x=beta+z after dividing the curve equation by z^2. Modulo
+beta^2-2beta-2, it is exactly
+ 8beta*t^6+4t^4+8a^2(beta-4)t^2+16a^4(beta-2)^2.
+Its constant is a unit; the attachment t=0 is not Weierstrass on the genus2
+main component. Thus the compact-type stable curve is off the hyperelliptic
+closure and its primitive H equation is a unit.
+
+For B, W=q/(x-beta),z=W/(x-beta) gives exactly the main elliptic quartic
+ Y^2=beta*z^4-a^2(beta+gamma)z^2-a^4(beta-gamma)^2*z+a^4gamma,
+ gamma=8-3beta.
+Its attachments are the two infinities. The linear coefficient is a unit at11;
+the function with its only double pole at one infinity has at most a simple
+zero at the other. Their difference is not2-torsion, so there is no involution
+fixing both attachments. This also gives primitive H=0 integrally.
+
+At5,41,73 set epsilon=sqrt(s). The exact weighted model
+ XZ=epsilon W,
+ rW^2=(v/u)^2(XZ-Y^2)^2-f0
+has two smooth elliptic components at epsilon=0 and two nodes with W a unit.
+Each node has normalized thickness1/2. The relation XZ-epsilon W gives one
+Petri elementary factor epsilon. Thus D0=1,H=1/2,inertia2 at each such prime.
+Its splitting points need not be globally split to obtain stable descent.
+
+This checks the p>=5 full-thickness table:
+ 7: H2,D0=0,D1=0,different0;
+ 11: H0,D0=0,D1=4,different0;
+ 5,41,73: H1/2,D0=1,D1=0,different1/2;
+ 947,155209,120389309267: H0,D0=0,D1=1/6,different5/6.
+The normalizing field costs are averaged by field degree; residue extension
+or a larger splitting field is not a reason to drop or duplicate these costs.
+
+9. THE ACTUAL DEGREE-72 FIELD AND WHOLE DISCRIMINANT BOUND
+
+Write S=14965,N=947*155209*120389309267=17695172574014647441=P/16.
+Take L0=Q(zeta6,cube_root(2),N^(1/6),sqrt(S)).
+The degree is exactly2*3*6*2=72. The successive polynomials are Eisenstein at
+2,947,5 over their preceding fields, which are unramified at that new prime.
+Q(zeta6) has discriminant-3, hence is unramified at2.
+
+At p>=5, inertia is exactly2 on S,6 on N,1 elsewhere (including11).
+Everything is tame. Therefore the exact normalized p>=5 different is
+ d_tame=(log S)/2+(5log N)/6=41.73992099376175.
+This also bounds BELOW the normalized different of any semistabilizing field,
+since the geometric stable inertia is required, not a gratuitous chart choice.
+
+Order discriminants of the integral tower bound the whole field discriminant.
+Their normalized contributions are respectively
+ (log3)/2;
+ (1/3)log(27*4)=log3+(2/3)log2;
+ log6+(5/6)logN;
+ (1/2)log(4S)=log2+(logS)/2.
+Hence
+ d_tame <= d_L0 <= d_tame+(8/3)log2+(5/2)log3
+                 =46.33484419692521.
+The arithmetic field calculation includes every prime of L0. It does NOT
+prove stable reduction of this curve over L0 at2 and3. If a further wild
+extension is necessary, its whole different and lattices must be priced.
+No uniform K0 for an infinite family has been constructed by this one curve.
+
+10. NUMBERS AND PRECISE UNFINISHED OBLIGATIONS
+
+The independently replayed tame ledger is
+ H=log49+(logS)/2=8.698555008254026,
+ D0=logS=9.613469420286799,
+ D1=4log11+(logN)/6=16.978218347917153.
+Its zero-error tame planning ratio is
+ [2D0+(9/4)d_tame]/H=13.00696046287892.
+This is ONLY a pressure diagnostic. It is not a certified actual rho3, not a
+lower bound on rho3 with unknown signed errors, and not a near-critical row.
+The actual denominator J includes delta_F and Petri_norm; the actual full
+ledger includes the2,3 lattices/field costs, convention constants and intrinsic
+height gate. These unresolved terms cannot be set to zero.
+
+Established progress: actual curve smoothness; exact complete plane factor
+identity; actual tame charts/full thickness and nonhyperelliptic attachments;
+an explicit actual field with a whole discriminant bound; fixed-source
+genus15 finiteness; polynomial-stream and branch/tower constructor exclusions.
+Unfinished: source-uniform unconditional control of all integer norm seeds,
+any genuine adequate-pressure paired-sixth seed, the control's actual2,3
+stable models, bounded/effective metric normalization and intrinsic height,
+and a complete coefficient3 stress admission. No general reverse-impossibility
+or arithmetic BMY theorem has been asserted.

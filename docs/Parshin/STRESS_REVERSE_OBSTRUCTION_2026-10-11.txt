@@ -1,0 +1,191 @@
+REVERSE THE STRESS CONSTRUCTOR, THEN TEST AN ACTUAL CURVE
+11 October 2026
+Baseline: 0ba265ca5c50b40a79303eeea3502e093e8a9bd1
+
+Outcome
+The reverse strategy closes several proposed construction routes. It does
+not prove that all stressful genus-three curves are absent, and it has not
+produced a near-critical curve with a complete arithmetic score.
+
+For the published paired-sixth norm constructor, we prove fixed-source
+finiteness and an unconditional obstruction to high-pressure polynomial
+streams. A uniform bound for arbitrary integer seeds follows from ordinary
+Q-abc; that part is explicitly conjectural. An executed finite search found
+no seed. A separate actual smooth Q-curve demonstrates the local phenomena,
+but is a control, not a solution of the paired-sixth equations or an admitted
+stress example.
+
+The target retains ALL stable node thicknesses and the field term:
+ W <= 3(D0+D1+delta_F) + 3d_L + C.
+No reduced-boundary substitution is made. Unknown wild/metric errors and
+the global convention constant C are not set to zero.
+
+1. The exact constructor, rather than a generic scarcity heuristic
+
+Write
+ N(C,D)=C^6+45C^4D^2+135C^2D^4+27D^6,
+ F(C,D)=CD(C^2+D^2)(C^2+9D^2),
+ r0=N(A,b), T0=F(A,b), s0=T0/2,
+ g=gcd(r0,s0), s=s0/g.
+The source box is 1/10 <= A/b <= 1/9, with primitive positive A,b.
+The constructor necessarily satisfies
+ F(C,D)=T0 U^4,
+ N(C,D)=r0 U^4-s0 V^4,
+ gcd(U,V)=1, gcd(U,6T0)=1, 1 <= (U/V)^2 <= 2.
+Primitive support and boundary-intersection gates impose further conditions.
+
+These equations give both proposed cusp factors as sixth powers away from
+2 and 3. The desired gain comes from a large contact numerator U relative
+to the denominator s, rather than from reducing node thickness.
+
+2. Unconditional reverse results
+
+FIXED SOURCE FINITENESS. Fix A,b. Put c=r0/s0, x=C/D and y=V/U. The two
+equations eliminate D and give the actual auxiliary curve
+ y^4 = c - 2(x^6+45x^4+135x^2+27)/[x(x^2+1)(x^2+9)].
+Its smooth projective normalization has genus 15. The right side has six
+simple zeros and six simple poles, each with fourth-root ramification index
+4; Riemann-Hurwitz gives 2g-2=-8+36=28. In particular this is not a rational
+parameter curve which can quietly supply an infinite stream at fixed twist.
+
+The exact discriminant is
+ Disc_x(cQ-2N)=2^16*3^6*(c^2-432)^5,
+ Res_x(cQ-2N,Q)=-2^29*3^9,
+where Q=x(x^2+1)(x^2+9). The source has c^2 != 432. Primitive positive seeds
+inject into rational points: y fixes U,V in lowest terms; x and the first
+identity then fix C,D. Faltings proves finitely many seeds for each source.
+This supplies no effective height cap, no uniform bound as A,b vary, and no
+claim that an isolated large seed is impossible.
+
+POLYNOMIAL STREAM OBSTRUCTION. Suppose the identities hold in Q[t], with
+gcd(A,b)=gcd(U,V)=gcd(U,T0)=1 in Q[t], and the positive real boxes hold for
+all sufficiently large positive t. Let d=gcd(C,D). For a nonconstant map
+[C/d:D/d], the six distinct projective roots of F have at least 4e+2 distinct
+preimages, where e is its degree. There are at least 4e+1 finite preimages.
+
+Primitive descent gives gcd(d,U)=1, d^6|T0 and
+ F(C/d,D/d)=(T0/d^6) U^4.
+Thus its radical degree is at most deg T0-6deg d+deg U. The real box supplies
+ 6 max(deg C,deg D)=deg T0+4deg U.
+Combining these statements gives the unconditional bound
+ 5deg U <= deg T0-6deg d-3.
+If [C/d:D/d] is constant, coprimality instead forces deg U=0. This excludes
+high-pressure polynomial streams in the stated constructor. It does not
+exclude isolated integer seeds, arbitrary nonpolynomial streams, or curves
+outside this family. Pointwise integer support gates must not be silently
+substituted for the stated Q[t] coprimality hypotheses.
+
+OTHER EXACT EXCLUSIONS. A single prime tower U=p^n cannot reach the planned
+U>=s scale: the channel bounds are U^16<=T0 or U^6<40T0, whereas the source
+box has T0>=538740. The constant 40 was checked separately for both quadratic
+channels. Some twist allocations reduce to x^4+y^4=z^2 and are excluded by
+Fermat's fourth-power descent. Neither statement excludes all four-channel
+allocations. The U>=s forecast is a conservative sufficient planning scale,
+not a necessary condition for every actual ratio-5/4 point.
+
+3. The stronger arithmetic conclusion requires abc
+
+Let d=gcd(C,D) over Z and R=max(C,D). Primitive descent and positivity give
+ rad(F(C/d,D/d)) <= (T0/d^6) U,
+ T0 U^4/20 <= R^6 <= 33 T0 U^4.
+The squarefree binary form F is fixed and has degree six. Under ordinary
+Q-abc, Granville's Theorem 5 gives a radical lower bound with exponent
+4-epsilon and constants depending only on this fixed form and epsilon.
+Therefore, uniformly in the source and all chunk allocations,
+ log U <= [(2+epsilon)/(2(5-2epsilon))] log T0
+          -[3(2+epsilon)/(5-2epsilon)] log d + O_epsilon(1).
+Since g|54 and T0=2gs, this gives asymptotically
+ limsup log U/log s <= 1/5.
+
+The published stress proposal needs much larger growth. If its uniform
+actual stable-lattice, wild-neighborhood and metric producers establish
+ H=2log U+(1/2)log s+O(1), D0=log s+O(1), A_T=O(1),
+then the above conditional bound implies
+ rho3=[2D0+(9/4)d_L]/(H-A_T) >= 20/9-o(1).
+Thus abc would rule out an unbounded near-critical stream in this specific
+constructor even if the field cost vanished. Adding the requested field
+term preserves the obstruction. This is a conditional diagnosis, not an
+unconditional BMY proof or a numerical admission certificate. The actual
+uniform geometric ledger remains a separate obligation.
+
+4. Executed search and actual curve
+
+The reproducible exact search used the first 128 primitive sources ordered
+by A,b in 9A<=b<=10A, from (1,9) through (20,197). It inspected 4096 pairs
+(C,D) per source in the exact compact real profiles: 524288 pairs total.
+There were zero fourth-power U hits and consequently no paired-sixth seeds.
+Every source exhausted its pair budget, at coordinate heights 1924--2150.
+This is a bounded partial search, not a verdict on the infinite equations.
+
+An independently checked actual smooth plane quartic over Q is
+ (XZ-Y^2)^2 = (49/36)^2 *
+ [X^4-8X^3Z-16XZ^3-4Z^4+(7619144/134685)X^2Z^2].
+It uses source A=1,b=9 and contact parameters U=7,V=6. Its primitive integral
+equation has coefficient content 1. With u=49,v=36,r=7619144,s=134685,
+ B=r^2-432s^2=2^4*11^12,
+ P=(sv^2-ru^2)^2-432s^2u^4
+  =2^4*947*155209*120389309267.
+Every factor has a recursive Lucas primality certificate; no residual
+cofactor is unpriced. All tame supports are disjoint.
+
+Actual smoothness follows directly from the Jacobian. In Z=1, a singularity
+with y!=0 would require a multiple root of f_c; one with y=0 would require
+a multiple root of f_(c-a^-2). Their binary discriminants are nonzero because
+B and P are nonzero. At Z=0 the Y derivative is nonzero at every point of
+the curve. A smooth plane quartic has genus three and is nonhyperelliptic.
+
+Its actual tame geometric models produce the following full-thickness costs
+(every entry is a coefficient of log p):
+ p=7: H=2, D0=D1=0, different=0;
+ p=11: H=D0=0, D1=4, different=0;
+ p=5,41,73: H=1/2, D0=1, D1=0, different=1/2;
+ p=947,155209,120389309267: H=D0=0, D1=1/6, different=5/6.
+The positive contact at 7 occurs at good reduction. The other places exhibit
+two elliptic-tail cusps, one elliptic-tail cusp, or a two-node denominator
+fiber, respectively. The node entries use their actual thicknesses.
+
+Let N=947*155209*120389309267. The tame sums are
+ H=2log7+(1/2)log14965 = 8.698555008254026,
+ D0=log14965 = 9.6134694202868,
+ D1=4log11+(1/6)log N = 16.978218347917153,
+ d_forced=(1/2)log14965+(5/6)log N = 41.73992099376176.
+The actual field L0=Q(zeta6, cube_root(2), N^(1/6), sqrt14965) has degree 72
+and supplies the tame stable charts. Its whole field discriminant satisfies
+ d_forced <= d_L0 <= d_forced+(8/3)log2+(5/2)log3 = 46.33484419692522.
+This field estimate includes its wild discriminant. It does NOT prove that
+the curve is already semistable at 2 and 3 over L0.
+
+The zero-error tame planning ratio is approximately 13.00696. It is not the
+complete rho3: stable models/lattices at 2 and 3, the actual metric constants
+and the intrinsic-height gate are pending. Moreover P is not a sixth power
+away from 2,3, so this curve does not solve the paired-sixth constructor.
+It is an actual control curve exhibiting the mechanism and its compensating
+cost, not an admitted stressful curve or a BMY counterexample.
+
+5. Verification and remaining scope
+
+sources/stress_reverse_20261011 contains the two full derivations, an
+independent adversarial review, the exact search script and its records.
+scripts/check_stress_reverse_research.py replays all 524288 pairs, compares
+the exact records, verifies recursive primality certificates and symbolic
+resultants/discriminants, and freezes all input hashes.
+
+This is an ordinary mathematical proof plus exact computational checking.
+No Lean source changed. Riemann-Hurwitz, Faltings, standard plane-quartic
+geometry and tame stable cusp resolution are standard mathematical inputs,
+not new Lean axioms or implemented scheme instances. The abc section remains
+conjectural. No full Lake build was run for this research iteration.
+
+The unanswered alternative is precise: either prove a uniform integer
+height/radical obstruction without abc, or exhibit a surviving high-pressure
+integer seed and then construct its wild, field and metric producers. This
+iteration does neither. It removes failed polynomial and prime-tower routes
+and exposes the arithmetic reason that moving all four channels is difficult.
+
+Primary references
+Faltings, Invent. Math.73 (1983),349--366:
+https://doi.org/10.1007/BF01388432
+Granville, ABC Allows Us to Count Squarefrees, IMRN1998, Theorem5,p994:
+https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf
+Riemann-Hurwitz formula, Stacks Project, Algebraic Curves:
+https://stacks.math.columbia.edu/download/curves.pdf

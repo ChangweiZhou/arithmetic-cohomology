@@ -1,0 +1,273 @@
+PAIRED-SIXTH NORM STRESS: REVERSE DIAGNOSIS AND PROVEN EXCLUSIONS
+11 October 2026. Research derivation; no shared repository edits or commits.
+Sources inspected: docs/Parshin/STRESS_TEST_CONSTRUCTION_2026-10-11.md and
+scripts/design_genus3_norm_stress.py in arithmetic_cohomology, baseline 0ba265c.
+
+RESULT
+
+There is no unconditional uniform impossibility theorem established here for
+all moving-source, four-chunk integer solutions. The exact obstruction is an
+explicit pair of generalized-Fermat equations plus a fourth-power filter.
+However, three substantive reverse results can be proved:
+
+(1) Every fixed source (A,b) has only finitely many primitive positive seeds,
+    by reduction to an explicitly verified genus-15 curve and Faltings.
+(2) Certain genuine twist allocations are impossible by Fermat's fourth-power
+    descent. The document's single-prime-tower exclusion is also valid, with
+    the previously unstated constant 40 checked below.
+(3) Assuming ordinary abc over Q, uniformly over all source twists and all
+    chunk allocations in the prescribed boxes,
+       log U <= (1/5+o(1)) log T0,
+    with a stronger negative correction for gcd(C,D). This rules out an
+    unbounded high-pressure stream in this constructor. It is CONDITIONAL,
+    not an unconditional BMY theorem or an effective finite search verdict.
+A separate unconditional polynomial-parameter stream obstruction is given.
+
+1. EXACT EQUATIONS AND GATES
+
+Let A,b positive coprime integers, 1/10 <= A/b <= 1/9. Set
+
+ N(X,Y)=X^6+45X^4Y^2+135X^2Y^4+27Y^6,
+ F(X,Y)=XY(X^2+Y^2)(X^2+9Y^2),
+ r0=N(A,b), T0=F(A,b), s0=T0/2,
+ g=gcd(r0,s0), r=r0/g, s=s0/g.
+
+The repository proves/records g|54; this fixed exceptional factor is retained.
+The exact norm constructor, in its real box, has kappa=-1 and can be written
+with C,D positive:
+
+ F(C,D)=T0 U^4,                                  (1)
+ N(C,D)=r0 U^4-s0 V^4,                           (2)
+ gcd(U,V)=1, gcd(U,6T0)=1,
+ 1 <= U/V <= sqrt(2).
+
+All additional primitive-support and B/P intersection gates remain required
+for an actual geometric seed. The reverse inequalities below require only
+these weaker necessary gates, so they continue to apply after extra gates.
+The norm factors are
+ B=(A^2-3b^2)^6/g^2, P=(C^2-3D^2)^6/g^2.
+
+The constructor's four allocation equations are
+ C=C0 UC^4, D=D0 UD^4,
+ C^2+D^2=E0 UE^4, C^2+9D^2=F0 UF^4,
+ C0 D0 E0 F0=T0, U=UC UD UE UF,
+followed by the exact requirement that (r0 U^4-N(C,D))/s0 be V^4.
+Pairwise coprime chunks allow different primes to occupy all four factors.
+No argument about a single prime proves exclusion of this moving allocation.
+
+2. PRIMITIVE DESCENT AND UNIFORM ARCHIMEDEAN SIZE
+
+Put d=gcd(C,D), c1=C/d, d1=D/d. Then gcd(d,U)=1: if p divided
+both d and U, gcd(U,6T0)=1 makes p>=5 and s0 a p-unit. Reducing
+(2) modulo p would force p|V, contradicting gcd(U,V)=1. Equation (1)
+therefore gives d^6|T0 and
+
+ F(c1,d1)=(T0/d^6) U^4, gcd(c1,d1)=1.             (3)
+
+In particular
+ rad(F(c1,d1)) <= (T0/d^6) U.                    (4)
+
+This radical bound makes no assumption that T0 is squarefree.
+
+Write R=max(C,D). Positivity yields F(C,D)<=20 R^6, while N(C,D)>=R^6.
+For x=A/b in the source box,
+ N(x,1)<29, F(x,1)>=9/10, hence r0/T0<290/9<33.
+Thus (1),(2) give the explicit uniform comparison
+
+       T0 U^4/20 <= R^6 <= 33 T0 U^4.            (5)
+
+Consequently log R=(1/6)log T0+(2/3)log U+O(1), with an absolute
+constant independent of A,b, all chunks, and V. No unproved angular balance
+or compactness of C/D is needed for this comparison.
+
+3. FIXED SOURCE: AN ACTUAL GENUS-15 CURVE
+
+Fix A,b, and let c=r0/s0. Put x=C/D and y=V/U. Eliminating D^6 by (1)
+from (2) gives
+
+ y^4=c-2 N(x,1)/Q(x), Q(x)=x(x^2+1)(x^2+9).      (6)
+
+This is an exact equation, not an asymptotic forecast. Here
+ c^2-432=(A^2-3b^2)^6/s0^2 !=0.
+
+There are six simple zeros and six simple poles of the rational function
+on the right of (6). To verify the zeros directly, write z=sqrt(3):
+
+ (x+z)^6=N(x,1)+6z Q(x),
+ (x-z)^6=N(x,1)-6z Q(x).
+
+The equation cQ-2N=0 becomes
+ ((x+z)/(x-z))^6=(c+12z)/(c-12z).
+The right side is nonzero and finite since c^2 !=432; the six distinct sixth
+roots pull back through a Mobius transformation to six distinct finite roots.
+They do not hit the poles: Q has roots 0,+/-i,+/-3i, and
+ N(0)=27, N(+/-i)=-64, N(+/-3i)=1728.
+At infinity c-2N/Q has a simple pole (asymptotic -2x).
+
+Useful exact algebraic certificates:
+ Res_x(N,Q)=2^24*3^9,
+ Res_x(cQ-2N,Q)=-2^29*3^9,
+ Disc_x(cQ-2N)=2^16*3^6*(c^2-432)^5,
+ Res_x(cQ-2N,(cQ-2N)')=2^17*3^6*(c^2-432)^5.
+The discriminant formula also follows without elimination software: write
+cQ-2N=a(x+z)^6+b(x-z)^6 with
+ a=(c-12z)/(12z), b=-(c+12z)/(12z),
+and transform the binary discriminant of a X^6+b Y^6 by determinant -2z.
+Independent integer Bareiss resultant spot checks at c=0,1,17,42,100 agree.
+The displayed identities themselves follow from the symbolic argument.
+
+The fourth-root cover is geometrically connected: a simple pole prevents
+its defining rational function from being a square or a fourth power. Every
+one of the twelve zeros/poles is totally ramified, index4. Riemann-Hurwitz
+for its smooth projective normalization gives
+ 2g_curve-2=4*(-2)+12*(4-1)=28, hence g_curve=15.
+
+Primitive positive integer seeds inject into the rational points of this
+curve: y=V/U in lowest terms determines positive U,V; x gives C/D; (1) then
+fixes positive D^6, so fixes positive C,D. By Faltings, there are finitely many
+seeds for each fixed source (A,b). This says neither that the curve has no
+rational points nor that the height bound is effective or uniform in A,b.
+It does not rule out isolated points with large log U/log s.
+
+Primary finiteness source: G. Faltings, Endlichkeitssatze fur abelsche
+Varietaten uber Zahlkorpern, Invent. Math.73 (1983),349-366,
+https://doi.org/10.1007/BF01388432
+Original paper scan:
+https://math.uchicago.edu/~drinfeld/Deligne%27s_conjecture_Manin_conf/Faltings_argument/Faltings.pdf
+
+4. UNCONDITIONAL TWIST BRANCH OBSTRUCTION
+
+If C0 and D0 have the same rational squareclass and E0 is a rational square,
+then the first allocation equation is impossible for nonzero chunks.
+Write C0=d0 a^2, D0=d0 b1^2, E0=e^2 over positive rationals. It becomes
+
+ (a UC^2)^4+(b1 UD^2)^4=(e UE^2/d0)^2.
+
+Clearing denominators produces a positive integer solution to
+x^4+y^4=z^2, forbidden by Fermat's classical infinite descent. Thus this
+criterion removes entire source-dependent coefficient allocation branches,
+not just a finite search box. It does not remove all twists. In particular,
+a square F0 in the second equation is not alone enough: x^4+9y^4=z^2 has
+x=2,y=1,z=5.
+
+5. CHECKED SINGLE-PRIME-TOWER EXCLUSION
+
+Suppose U=p^n, p>=5, p does not divide T0, and the primitive V gate holds.
+Then p divides exactly one of C,D,E=C^2+D^2,F1=C^2+9D^2.
+It cannot divide both C,D by (2), and pairwise overlap of E,F1 would force
+p|8D^2; overlap with C or D likewise forces both C,D divisible. Thus the
+entire U^4 occurs in one factor.
+
+If it occurs in C or D, positivity gives T0 U^4>=U^20, so U^16<=T0.
+If it occurs in E, use CD>=sqrt(E-1), F1>E, E>=U^4; since U>=5,
+T0 U^4>U^10/sqrt(2), hence U^6<sqrt(2) T0.
+If it occurs in F1, E>F1/9 and
+ 9 C^2 D^2 >= F1-9
+(the difference is (C^2-1)(9D^2-1)+8>=0).
+As F1>=U^4>=625, CD>sqrt(F1)/(3 sqrt(2)); hence
+ T0 U^4 > F1^(5/2)/(27 sqrt(2)) >= U^10/(27 sqrt(2)),
+so U^6<27 sqrt(2) T0<40 T0.
+
+Thus the document's constant40 is valid, although the cited E-inequality
+alone did not display the F1 case sharply enough. If U>=s=T0/(2g), then
+T0^5<40(2g)^6<=40*108^6, forcing T0<600. But the source box has
+T0>=F(1,9)=538740. Prime towers therefore cannot reach that particular
+conservative U>=s pressure scale. This does not prove absence of every
+ratio5/4 point: U>=s is a conservative planned sufficient scale based on
+an upper field-cost forecast; an exceptionally small actual different can
+change the score. Nor does it extend to four independently moving chunks.
+
+6. CONDITIONAL Q-ABC EXCLUSION FOR ALL CHUNKS
+
+Assume ordinary abc over Q. For a fixed integral squarefree homogeneous
+binary form G of degree k and every epsilon>0, its standard consequence is
+ rad(G(m,n)) >= C(G,epsilon)*max(|m|,|n|)^(k-2-epsilon)
+for coprime integer m,n with G(m,n)!=0.
+
+Primary reference: Andrew Granville, ABC Allows Us to Count Squarefrees,
+IMRN1998(19),991-1009, Theorem5, printedp994 (PDFp4):
+https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf
+A modern primary research restatement is Nasserden-Xiao,
+Heights and quantitative arithmetic on stacky curves, Proposition6.1:
+https://arxiv.org/pdf/2108.04411
+
+The required hypothesis is Q-abc, not an extra number-field abc assumption.
+Applying the cited theorem directly to the fixed rational binary form avoids
+an unjustified extension-field abc step after splitting the quadratic factors.
+Its constants depend only on F and epsilon, not on source A,b or allocation.
+Ordinary abc does not supply a numerical constant for a finite admission test.
+
+Our fixed F has six distinct projective roots over C, so k=6. Apply the
+radical bound to (c1,d1) in (3), and combine (4),(5). Put
+ t=log T0, u=log U, ell=log d. For 0<epsilon<5/2,
+
+ (4-epsilon)*(t/6+2u/3-ell+O(1)) <= t-6ell+u,
+
+ hence
+ u <= [(2+epsilon)/(2(5-2epsilon))]*t
+      -[3(2+epsilon)/(5-2epsilon)]*ell + O_epsilon(1).    (7)
+
+As epsilon tends to zero, the coefficients are 1/5 and -6/5. For example,
+epsilon=1/10 gives log U <= (7/32)log T0-(21/16)log d+O(1).
+Since g<=54 and T0=2gs, (7) gives uniformly
+ limsup(log U/log s)<=1/5 for a stream with s tending to infinity.
+
+This is much stronger than the tower obstruction and covers all primitive
+moving allocations. It still permits finitely many arbitrarily uncomputed
+exceptions for any fixed epsilon, and asserts no unconditional emptiness.
+
+If, additionally, the actual stable-lattice, wild-chart and compact metric
+producers certify the document's UNIFORM ledger
+ H=2log U+(1/2)log s+O(1), D0=log s+O(1), A_T=O(1),
+then (7) implies H/log s<=9/10+o(1), so
+ 2D0/(H-A_T)>=20/9-o(1).
+The full coefficient3 field score has nonnegative additional (9/4)d_L:
+ rho3=(2D0+(9/4)d_L)/(H-A_T)>=20/9-o(1).
+This keeps FULL stable thickness and the requested field coefficient3. It
+uses no reduced-node count. The arithmetic/geometric ledger is not certified
+by the Diophantine argument: the conditional conclusion only applies once
+those actual producers and bounded errors are available.
+In particular, under abc this constructor cannot yield an unbounded near1
+or near5/4 stream, even if the field contribution happens to be zero.
+
+7. UNCONDITIONAL POLYNOMIAL STREAM OBSTRUCTION
+
+This subsection is over Q[t], not a theorem about arbitrary isolated integer
+points. Suppose the equations hold identically for polynomial A,b,C,D,U,V;
+gcd(A,b)=gcd(U,V)=gcd(U,T0)=1 in Q[t]. Assume positive integer values and
+both real boxes hold for all sufficiently large positive integer t. Let
+ d=gcd(C,D), c1=C/d,d1=D/d, n=max(deg c1,deg d1).
+If the map [c1:d1]:P1->P1 is nonconstant, n>=1. Pull back the six distinct
+roots of the same fixed F. Riemann-Hurwitz bounds the total ramification
+by2n-2, so there are at least6n-(2n-2)=4n+2 distinct projective preimages.
+Discarding at most infinity leaves
+ deg(rad F(c1,d1))>=4n+1.
+
+The polynomial version of the primitive descent gives d^6|T0 and (3), so
+ deg(rad F(c1,d1))<=deg T0-6deg d+deg U.
+Comparison (5), valid along the positive ray, gives exactly
+ 6max(deg C,deg D)=deg T0+4deg U.
+Since n=max(deg C,deg D)-deg d, substitution yields
+
+           5deg U <= deg T0-6deg d-3.             (8)
+
+No abc is used. If [c1:d1] is constant, omit the negative3 formula: (3) and
+coprimality imply deg U=0 directly. Thus polynomially parametrized primitive
+high-pressure streams are impossible. This does not forbid exceptional
+integer seeds without a polynomial parametrization, nor does finite search
+plus (8) prove a uniform number-theoretic theorem.
+
+8. PRECISE REMAINING QUESTION
+
+After all unconditional filters, the unresolved problem is to control or
+produce primitive positive solutions of (1),(2) with A/b and U/V in the
+fixed boxes and all actual support gates, as A,b vary, at unusually large
+log U/log T0. Fixed-source Faltings, local quadratic characters, fourth-power
+residues, the Fermat branch obstruction, and the prime-tower cap do not solve
+this source-uniform question. Ordinary abc WOULD solve its asymptotic
+high-pressure version via (7), with constants uniform because F is fixed.
+
+An actual smooth curve from a seed, a predicted stress ratio from an
+unproved stable ledger, and a certified coefficient3 full-thickness stress
+row are three different outputs. This artifact contains no claimed complete
+stress row and no proof of general genus3 arithmetic BMY.
