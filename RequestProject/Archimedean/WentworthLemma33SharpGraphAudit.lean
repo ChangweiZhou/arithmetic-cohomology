@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthLemma33SharpGraph
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonicTraceHilbert_apply
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_harmonic_graph_lower_bound_meanzero
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_harmonic_graph_lower_bound_zero_range
