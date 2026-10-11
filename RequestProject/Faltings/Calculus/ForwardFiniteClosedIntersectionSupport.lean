@@ -124,6 +124,7 @@ theorem projectiveCurve_closed_zeroDim_support_coe
     (hZeroDim : topologicalKrullDim W ≤ 0) :
     (projectiveCurve_closed_zeroDim_support C i hZeroDim : Set C.X) =
       Set.range i := by
-  exact Set.Finite.coe_toFinset _
+  exact Set.Finite.coe_toFinset
+    (projectiveCurve_closed_zeroDim_image_finite C i hZeroDim)
 
 end ArithCoh.Faltings.Calculus
