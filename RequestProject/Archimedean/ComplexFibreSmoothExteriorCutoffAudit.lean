@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreSmoothExteriorCutoff
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothScalar_cutoff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichlet_closedExterior_subset
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothScalar_exteriorCutoff

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletExteriorRealization
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_mem_harmonicExterior
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_exterior_realization
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletSmoothDatum_exterior_realization
