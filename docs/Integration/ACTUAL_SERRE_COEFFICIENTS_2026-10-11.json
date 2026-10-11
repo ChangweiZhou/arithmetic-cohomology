@@ -1,0 +1,138 @@
+{
+  "base_main": "80cf9724b6a3077864f3cb22db3bec08ce77294b",
+  "scope": "Construct literal metric conjugation H_i*conj(a_i) of original smooth line-valued (0,1)-form coefficients, prove its conjugate linearity and complementary chart/frame transition. Derive local analytic normalized coefficients for actual harmonic-one vectors from their original adjoint-kernel equation.",
+  "transition": "t_i(z) = g_ij(z)^(-1) * t_j(T_ij(z)) * deriv(T_ij)(z), proved from genuine original form descent, Hermitian metric transition, and inverse-frame identity.",
+  "harmonic_normalization": "The completed coordinate q includes the positive partition weight rho. The unconditional harmonic endpoint yields a local analytic function equal almost everywhere to H*conj(q)/rho. The denominator and positive partition target remain explicit.",
+  "smooth_specialization": "If an original smooth form represents the same completed harmonic vector, continuity upgrades the a.e. equality and proves its literal H*conj(a) coefficient holomorphic on the positive partition chart. Global smooth reconstruction is not assumed to have been constructed.",
+  "inputs": "Original curve, line, smoothness, finite frame partition, positive area and line metric. The original harmonic-one subtype supplies its zero adjoint derivative. No perfect pairing, algebraic-analytic rank identity, PDE regularity hypothesis or artificial transition cocycle is supplied. The smooth specialization explicitly assumes only equality with its given original smooth representative.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreMetricConjugateFormCoefficient.lean",
+      "source_sha256": "081672cdf4eb3eeb77d143cc102e6e831d985391d4a32822a6a360ff66ff3b11",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreMetricConjugateFormCoefficient",
+        "source_sha256": "081672cdf4eb3eeb77d143cc102e6e831d985391d4a32822a6a360ff66ff3b11",
+        "exit_code": 0,
+        "seconds": 5.779130116003216,
+        "log": "ComplexFibreMetricConjugateFormCoefficient-actual-metric-conjugate-form-first01-20261011T0438.log",
+        "finished_at_utc": "2026-10-11T04:38:17.506634+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/MetricConjugateFormCoefficientAudit.lean",
+      "source_sha256": "ec91c0600c0adffea913a9f8d996c69270332ff7a924cc92d399a6513f6327cf",
+      "result": {
+        "module": "RequestProject.Verification.MetricConjugateFormCoefficientAudit",
+        "source_sha256": "ec91c0600c0adffea913a9f8d996c69270332ff7a924cc92d399a6513f6327cf",
+        "exit_code": 0,
+        "seconds": 10.851481858000625,
+        "log": "MetricConjugateFormCoefficientAudit-actual-metric-conjugate-form-audit-first01-20261011T0438.log",
+        "finished_at_utc": "2026-10-11T04:38:28.390913+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "058ab0bd38353854d63fcca790170646cc860022b0a9c6684e83ace82f982738",
+      "log_path": "docs/Integration/Logs/actual-serre-coefficients-2026-10-11/MetricConjugateFormCoefficientAudit-actual-metric-conjugate-form-audit-first01-20261011T0438.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicMetricConjugateAnalytic.lean",
+      "source_sha256": "9e3ffa914771a8804dc7a46937887d4ef3e29c8e7b15e03b17ae6669d6199cf5",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreHarmonicMetricConjugateAnalytic",
+        "source_sha256": "9e3ffa914771a8804dc7a46937887d4ef3e29c8e7b15e03b17ae6669d6199cf5",
+        "exit_code": 0,
+        "seconds": 6.080139452009462,
+        "log": "ComplexFibreHarmonicMetricConjugateAnalytic-actual-harmonic-metric-conjugate-analytic-typed02-20261011T0445.log",
+        "finished_at_utc": "2026-10-11T04:45:46.973180+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "841c036e7b377689f2569d0f8f720d0c9c521541f9e0d1e8f0236a37a11a5716",
+      "log_path": "docs/Integration/Logs/actual-serre-coefficients-2026-10-11/ComplexFibreHarmonicMetricConjugateAnalytic-actual-harmonic-metric-conjugate-analytic-typed02-20261011T0445.log"
+    },
+    {
+      "path": "RequestProject/Verification/HarmonicMetricConjugateAnalyticAudit.lean",
+      "source_sha256": "1df3d558f9edd40972d96315d97d9cf6fb765254912d7527cea8bf42b5040708",
+      "result": {
+        "module": "RequestProject.Verification.HarmonicMetricConjugateAnalyticAudit",
+        "source_sha256": "1df3d558f9edd40972d96315d97d9cf6fb765254912d7527cea8bf42b5040708",
+        "exit_code": 0,
+        "seconds": 16.61464608699316,
+        "log": "HarmonicMetricConjugateAnalyticAudit-actual-harmonic-metric-conjugate-audit-first02-20261011T0445.log",
+        "finished_at_utc": "2026-10-11T04:46:03.628510+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "4933cc7a084d28e1af10ab3996b10978fdf4086474ed7fc8461648ef85f3a2f8",
+      "log_path": "docs/Integration/Logs/actual-serre-coefficients-2026-10-11/HarmonicMetricConjugateAnalyticAudit-actual-harmonic-metric-conjugate-audit-first02-20261011T0445.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedAdjointGraph_harmonic_metricConjugate_locally": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_metricConjugate_locally": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smooth_metricConjugate_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "necessary_published_input_checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAdjointCutoffCancellation",
+      "source_sha256": "96c0bd057da7054906fdbb1d16257f87095fab7e99cf4e18c5cad62a184a9b8e",
+      "exit_code": 0,
+      "seconds": 6.8324770420003915,
+      "log": "ComplexFibreAdjointCutoffCancellation-necessary-serre-regularity-input-1-20261011T0442.log",
+      "finished_at_utc": "2026-10-11T04:42:36.137076+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHarmonicOneLocalRegularity",
+      "source_sha256": "810aacc45d73f55b5c2339fa4f55fa393174b4a754a9f79eb4ea542dead8d511",
+      "exit_code": 0,
+      "seconds": 7.135857867004233,
+      "log": "ComplexFibreHarmonicOneLocalRegularity-necessary-serre-regularity-input-2-20261011T0442.log",
+      "finished_at_utc": "2026-10-11T04:42:43.308560+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verification": "Four new source-bound local Lean4.28.0 checks at unchanged default heartbeats, one thread,6500MB,180seconds per file. Two direct audits report six standard-only axiom sets. The harmonic producer has only ordinary unused/unreachable-tactic lint; all exact nonempty logs are included, with no panic/error/proof-hole diagnostics. Two necessary missing published inputs were locally restored once; existing artifacts were preserved. No hosted CI.",
+  "limits": "These are genuine coefficient-level steps toward analytic Serre duality. The analytic representatives have not yet been globally glued for arbitrary completed harmonic vectors, identified with sections of the actual algebraic omegaAdj tensor L inverse, or assembled into a perfect pairing compatible with algebraic cup/trace. GAGA, integral transport, Mumford norm comparison and DRR remain separate.",
+  "publication": "Four additive Lean files, three exact nonempty logs and this receipt. Existing APIs unchanged; no new branch; [skip ci]."
+}
