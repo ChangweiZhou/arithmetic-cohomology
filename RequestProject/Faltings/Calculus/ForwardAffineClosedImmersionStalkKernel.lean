@@ -97,8 +97,7 @@ theorem originalHorizontalVertical_fibreStalkKernel_localizedGlobal
     let j := (originalHorizontalCartierToBase C E).fiberι
       (originalFiniteBasePrime v)
     ∃ (p : PrimeSpectrum Γ(E.D, ⊤))
-      (α : E.D.presheaf.stalk (j z) ≃+
-        * Localization.AtPrime p.asIdeal),
+      (α : E.D.presheaf.stalk (j z) ≃+* Localization.AtPrime p.asIdeal),
       (RingHom.ker (j.stalkMap z).hom).map α.toRingHom =
         (RingHom.ker (j.appTop).hom).map
           (algebraMap Γ(E.D, ⊤)
@@ -123,7 +122,7 @@ theorem originalHorizontalVertical_fibreStalkKernel_localizedGlobal
   let q := hV.primeIdealOf ⟨z, hz⟩
   let f : Γ(E.D, ⊤) →+* Γ(W, ⊤) := (j.appTop).hom
   have hp : q.comap f = p := by
-    simpa only [U, V, Scheme.Hom.appLE_top] using
+    simpa only [U, V] using
       (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hz)
   let ι := IsAffineOpen.arrowStalkMapIso j U hU V hV hVU hz
   haveI : IsIso ι.hom.left := inferInstance
@@ -139,7 +138,7 @@ theorem originalHorizontalVertical_fibreStalkKernel_localizedGlobal
   have hw : g.comp α.toRingHom =
       β.toRingHom.comp (j.stalkMap z).hom := by
     simpa only [CommRingCat.hom_comp] using
-      congrArg (fun k => k.hom) ι.hom.w
+      congrArg (fun k : _ => k.hom) ι.hom.w
   have hAffine : (RingHom.ker (j.stalkMap z).hom).map α.toRingHom =
       RingHom.ker g :=
     ringHom_ker_map_of_equiv_square
