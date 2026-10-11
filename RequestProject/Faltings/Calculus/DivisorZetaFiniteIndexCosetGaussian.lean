@@ -1,5 +1,6 @@
 import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
 import Mathlib.Tactic
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # Faltings 1984 p.421: analytic finite-index / coset correction
@@ -96,5 +97,24 @@ theorem class_gaussian_summable_on_lattice_translate
   intro z
   exact translated_gaussian_le_unshifted
     a ha (z:V) x
+
+
+/-- The original paper's "finite index does not matter" ANALYTIC
+claim, with the finite collection of shifted lattices made explicit.
+No disjointness assumption is needed to prove summability on their
+disjoint sigma index; a true union/counting identification on the
+original arithmetic divisor class group remains geometric. -/
+theorem class_gaussian_summable_on_finitely_many_cosets
+    {ι : Type*} [Fintype ι]
+    (shifts : ι → V) (a : ℝ) (ha : 0 < a) :
+    Summable (fun p : Σ _i : ι, L =>
+      Real.exp (-a*‖(p.2 : V)-shifts p.1‖^2)) := by
+  apply (summable_sigma_of_nonneg
+    (fun p : Σ _i : ι, L => (Real.exp_pos _).le)).2
+  constructor
+  · intro i
+    exact class_gaussian_summable_on_lattice_translate
+      L a ha (shifts i)
+  · exact Summable.of_finite
 
 end ArithCoh.Faltings.Calculus
