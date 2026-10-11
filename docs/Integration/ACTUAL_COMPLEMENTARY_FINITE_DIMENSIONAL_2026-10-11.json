@@ -1,0 +1,62 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Finite-dimensionality, actual H1/harmonic dimension equality and finite coefficient expansions for the genuine full-atlas complementary holomorphic section carrier.",
+  "construction": "The already proved H1 semilinear equivalence gives finiteness; the actual complex-linear Serre dual equivalence gives the dimension equality. The basis consists of actual holomorphic sections with exact original chart coefficients.",
+  "inputs": "Original C,sigma,hSmooth,L and genuine P,A,H, with all finiteness and duality endpoints constructed in the preceding analytic checkpoint.",
+  "limits": "A finite basis is not asserted orthonormal. The actual unit-line coefficient correction, physical holomorphic-form metric, canonical measure, algebraic canonical-line realization and GAGA remain separate.",
+  "publication_scope": "Separate later local checkpoint; outside the still-pending34-file request.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryFiniteDimensional.lean",
+      "source_sha256": "ac64f6f8a2ea505094b2622701900d31c9b963114aee04e95f4a263b3df26f21",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreComplementaryFiniteDimensional",
+        "source_sha256": "ac64f6f8a2ea505094b2622701900d31c9b963114aee04e95f4a263b3df26f21",
+        "exit_code": 0,
+        "seconds": 5.178315345008741,
+        "log": "ComplexFibreComplementaryFiniteDimensional-actual-complementary-finite-dimensional-producer-doc03-20261011T0646.log",
+        "finished_at_utc": "2026-10-11T06:47:48.072883+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/ComplementaryFiniteDimensionalAudit.lean",
+      "source_sha256": "c212a02904dbf41eb81a57c2ef054f3a7ed6ecb9d22e716b726727136a1749ec",
+      "result": {
+        "module": "RequestProject.Verification.ComplementaryFiniteDimensionalAudit",
+        "source_sha256": "c212a02904dbf41eb81a57c2ef054f3a7ed6ecb9d22e716b726727136a1749ec",
+        "exit_code": 0,
+        "seconds": 18.52994264299923,
+        "log": "ComplementaryFiniteDimensionalAudit-actual-complementary-finite-dimensional-audit-doc03-20261011T0646.log",
+        "finished_at_utc": "2026-10-11T06:48:06.644695+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "8d140418b6101b4f0255f856a2d118b167a0528ce76590de6bf8167485c8d2b7",
+      "log_path": "docs/Integration/Logs/complementary-finite-dimensional-2026-10-11/ComplementaryFiniteDimensionalAudit-actual-complementary-finite-dimensional-audit-doc03-20261011T0646.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finiteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finrank_eq_h1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreComplementaryHolomorphicBasis_coefficient_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

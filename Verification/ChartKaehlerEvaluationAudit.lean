@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation
+
+#print axioms ArithCoh.Archimedean.complexFibreChartPointDerivation
+#print axioms ArithCoh.Archimedean.complexFibreChartKaehlerEvaluation_D
+#print axioms ArithCoh.Archimedean.complexFibreChartPointDerivation_coordinate
+#print axioms ArithCoh.Archimedean.complexFibreChartKaehlerEvaluation_coordinate
