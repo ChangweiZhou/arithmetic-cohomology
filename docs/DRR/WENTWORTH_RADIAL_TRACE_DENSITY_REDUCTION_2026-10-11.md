@@ -752,3 +752,148 @@ paper's operator and positivity/regularity properties;
 followed by determinant gluing/limits and the bosonization
 coefficient. No assertion of Proposition 3.5 or the determinant
 formula is introduced by the current density result.
+
+
+## 2026-10-11 geometric real DtN graph single-valuedness and operator milestone
+
+The subsequent original-geometry sweep has now gone beyond the REAL
+harmonic exterior trace-density source endpoint. The geometric boundary
+value / scaled exterior normal relation is constructed on the original
+compact complex fibre, with witness
+\((a,r,F)\), \(a<r<b\), \(\Re F\) original smooth harmonic on
+the exterior of the disk of radius \(e^r\).
+
+### Exact mathematical argument
+
+The new proof sources establish:
+
+* \`WentworthLongitudinalTraceLinear.lean\`: the actual longitudinal
+  Fréchet derivative and Haar-\(L^2\) trace are additive and real-linear.
+* \`WentworthGeometricNormalLongitudinal.lean\`: the original
+  scaled **exterior** outward normal is
+  \[
+      e^b\,\partial_{\nu_{\mathrm{ext}}}F
+          =-\partial_t(F\circ\operatorname{logPolar})|_{t=b}.
+  \]
+  Here the physical radius cancels the \(e^{-b}\) in the
+  radial-derivative chain rule. The negative sign is essential.
+* \`ComplexFibreGeometricExteriorNormalLinear.lean\`: the actual
+  original scaled exterior normal is a REAL-linear map on original
+  globally smooth scalars.
+* \`ComplexFibreGeometricExteriorDtNRealSubmodule.lean\`: the ACTUAL
+  exterior boundary/normal relation is a real submodule of
+  \(H\times H\). For two original harmonic representatives
+  starting at distinct inner radii \(r_1,r_2\), their sum is
+  harmonic outside \(\max(r_1,r_2)\). This proves additivity
+  on the original geometry.
+* \`ComplexFibreGeometricExteriorDtNSingleValued.lean\`: the
+  relation has **zero vertical kernel** and is therefore
+  SINGLE-VALUED in the smooth original harmonic exterior
+  domain. This is not assumed.
+
+The single-valuedness proof uses the old genuine Green nonnegativity,
+the newly proved real graph linearity, and the old exact density of
+its geometric real boundary domain in the original closed real Haar
+boundary subspace \(H_{\mathbf R}\). If \((0,n)\) is in the
+geometric relation and \((v,m)\) is another pair, the relation
+contains \((v,m+t n)\) for all real \(t\).
+Green positivity then gives
+\[
+  0\le \operatorname{Re}\langle v,m+t n\rangle
+    = \operatorname{Re}\langle v,m\rangle
+       +t\,\operatorname{Re}\langle v,n\rangle
+       \qquad(t\in\mathbf R).
+\]
+Thus \(\operatorname{Re}\langle v,n\rangle=0\) on the dense REAL
+boundary domain. Continuity gives the same equality for
+all \(v\in H_{\mathbf R}\). The independently proved reality
+of the normal implies \(n\in H_{\mathbf R}\); hence taking \(v=n\)
+gives \(\|n\|^2=0\) and \(n=0\). This avoids a new
+maximum-principle assumption or a false pointwise inference from
+a global energy equality.
+
+### Exact partial-operator target
+
+* \`ComplexFibreGeometricExteriorDtNOperator.lean\` uses
+  Mathlib \`Submodule.toLinearPMap\` to turn the SINGLE-VALUED
+  original geometric real relation into a partial real-linear
+  operator on ambient complex Haar \(H\). Its graph is exactly
+  the original geometric relation. Its domain is dense only
+  in \(H_{\mathbf R}\), not in all complex \(H\); its outputs
+  retain the original zero-mode conservation and positivity.
+* \`ComplexFibreGeometricExteriorDtNRealOperator.lean\`
+  restricts BOTH coordinates along the proved real Haar
+  inclusions, yielding the correctly typed partial real
+  operator
+  \[
+     \Lambda_{\mathrm{ext},\mathbf R}:
+       \operatorname{Dom}\Lambda
+       \subset H_{\mathbf R}\longrightarrow H_{\mathbf R}
+  \]
+  with **dense domain in \(H_{\mathbf R}\)**, and with a graph
+  equal to the original geometric relation restricted to
+  real Haar boundary values and normals.
+* \`ComplexFibreGeometricExteriorDtNMonotone.lean\` transports
+  the genuine original compact-exterior Green identity
+  \[
+     (2\pi)\,\operatorname{Re}\langle v,\Lambda v\rangle
+          = 4\, E_{\bar\partial,\mathrm{ext}}(F)
+  \]
+  to the partial real operator's graph. Real graph linearity
+  also gives
+  \[
+      \operatorname{Re}\langle v-w,
+             \Lambda v-\Lambda w\rangle\ge0
+  \]
+  for all \(v,w\) in its genuine domain.
+
+### Critical next mathematical gap: symmetry is NOT implied by positivity
+
+An arbitrary densely defined positive REAL linear relation
+may have a skew-symmetric component. Therefore the proofs above
+do NOT yet establish symmetry or self-adjointness of
+\(\Lambda_{\mathrm{ext},\mathbf R}\). It would be a false inference
+to deduce
+\(\langle v,\Lambda w\rangle=\langle\Lambda v,w\rangle\)
+merely from the quadratic Green positivity or monotonicity.
+
+The next strict critical path should reuse existing genuine
+\`WentworthBilinearDiskTrace.lean\` /
+\`WentworthBilinearDiskGreen.lean\`, and the independent
+\`complexFibreSmoothScalarLaplacian_green_integral\`
+global MIXED scalar Green identity:
+
+1. Prove a **mixed compact-chart Green localization** for two
+   original globally smooth REAL scalars \(F,G\) whose
+   original Laplacians vanish on the same compact exterior.
+   This must identify the original mixed area terms with
+   the actual Euclidean coordinate disk integrals and
+   preserve the negative quarter-Wirtinger factor.
+2. Apply original global mixed Green self-adjointness to cancel
+   the skew part of the disk bulk Laplacian integrals.
+   Use the existing bilinear disk trace Green identity to
+   derive symmetry of the true radius-scaled EXTERIOR
+   mixed normal pairing.
+3. Deduce that the original densely defined REAL geometric
+   DtN is symmetric and positive on its true real Hilbert
+   domain. Only THEN investigate graph closure,
+   a Friedrichs realization if needed, and comparison with
+   the relevant Wentworth model. Do **not** identify the
+   compact-exterior DtN with the universal Fourier \(|n|\)
+   multiplier without an independently proved smoothing/
+   pseudodifferential remainder comparison.
+4. Preserve the complexification and determinant normalization
+   as separate, later gates toward Wentworth Proposition 3.5
+   and Corollary 3.6.
+
+### Verification honesty
+
+The sources and \`#print axioms\` consumers above were published to
+\`codex/wentworth-branch\`. Several static tactic/API corrections
+have also been committed. There has been **no pinned Lean kernel
+build or executed recursive axiom audit in this runtime**. The
+claims in this section therefore describe mathematically valid
+arguments and their authored Lean proof sources, not
+kernel-certified formal theorems. The original global mixed Green
+dependency also retains its existing chart-test publication
+hold; this sweep does not silently remove it.
