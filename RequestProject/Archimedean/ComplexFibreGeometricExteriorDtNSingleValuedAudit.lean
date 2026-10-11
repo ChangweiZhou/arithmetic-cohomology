@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNSingleValued
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_vertical_zero
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_single_valued
