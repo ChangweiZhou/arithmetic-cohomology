@@ -166,6 +166,56 @@ theorem infinityDifferential_relation (a : WeierstrassChart R) :
     formsMap_basis] at hdf
   exact hdf
 
+/-- Elementary differential cancellation used with the ACTUAL
+Euler identity and the ACTUAL defining-equation differential below.
+It does not posit any comparison map between geometric lines. -/
+private theorem clearedFractionDifferential
+    {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
+    (x z p q j : A) (dx dz : M)
+    (hEuler : x * p + z * q = z * j)
+    (hDiff : p • dx + q • dz = 0) :
+    q • (z • dx - x • dz) = (z * j) • dx := by
+  have hz : q • dz = -(p • dx) :=
+    eq_neg_of_add_eq_zero_left hDiff
+  calc
+    q • (z • dx - x • dz) =
+        (z * q) • dx - x • (q • dz) := by
+      simp only [smul_sub, smul_smul]
+      rw [mul_comm q z, mul_comm q x]
+    _ = (z * q) • dx + (x * p) • dx := by
+      rw [hz, smul_neg, sub_neg_eq_add, smul_smul]
+    _ = (x * p + z * q) • dx := by
+      rw [add_smul]
+      abel
+    _ = (z * j) • dx := by rw [hEuler]
+
+/-- **Cleared-denominator differential overlap identity** in the
+ORIGINAL quotient's Kähler module Ω[R[x,z]/(G)/R].
+
+On the overlap of the two Weierstrass projective charts the rational
+coordinates would satisfy old_x=x/z and old_y=1/z. Their differential
+has numerator z dx - x dz and denominator z J. This theorem proves
+
+  G_z (z dx - x dz) = z J dx,
+
+with no fractions or nonexistent gluing maps: both sides are actual
+elements of Ω on the Y-chart. Together with G_z invertible on D(G_z),
+this is precisely the local algebra needed to compare
+dx_old/(2 old_y+a1 old_x+a3) with dx/G_z. -/
+theorem infinityOverlap_cleared_differential (a : WeierstrassChart R) :
+    infinityPartialZ a •
+      (infinityZ a • D R (infinityAffineRing a) (infinityX a) -
+        infinityX a • D R (infinityAffineRing a) (infinityZ a)) =
+    (infinityZ a * infinityJacobianFactor a) •
+      D R (infinityAffineRing a) (infinityX a) := by
+  exact clearedFractionDifferential
+    (infinityX a) (infinityZ a)
+    (infinityPartialX a) (infinityPartialZ a)
+    (infinityJacobianFactor a)
+    (D R (infinityAffineRing a) (infinityX a))
+    (D R (infinityAffineRing a) (infinityZ a))
+    (infinityEuler_quotient a) (infinityDifferential_relation a)
+
 /-- The genuine open neighborhood of infinity on which G_z is a unit. -/
 abbrev infinityDerivativeOpen (a : WeierstrassChart R) :=
   DerivativeChart R (infinityEquation a)
