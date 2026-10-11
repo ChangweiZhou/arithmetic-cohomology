@@ -1,0 +1,36 @@
+name: Picard quadratic integral producer
+on:
+  push:
+    branches:
+      - research/picard-quadratic-integral-closure-20261010
+    paths:
+      - "RequestProject/Parshin/PicardNodeWeierstrass/**"
+      - ".github/workflows/picard-quadratic-normality.yml"
+      - "lean-toolchain"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+  workflow_dispatch:
+
+concurrency:
+  group: picard-quadratic-normality-20261010
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and recursively audit quadratic integrality producer
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: "--no-cache RequestProject.Parshin.PicardNodeWeierstrass.IntegralTraceNormProducerAudit"
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
