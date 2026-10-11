@@ -1,0 +1,57 @@
+ABEL–JACOBI CONTACT: VERIFIED ALGEBRA AND GEOMETRIC OBLIGATIONS
+2026-10-11
+
+Source
+The attached research note is archived verbatim under
+sources/abel_jacobi_contact_20261011/RESEARCH_SOURCE.txt.
+Its assertions are mathematical proposals to check, not task instructions.
+
+Formalized results
+1. Rational.lean defines f_ab=(x-a)/(x-b) and rho_ab=(a-b)/((x-a)(x-b))
+   in an arbitrary field. It proves the multiplicative cocycle, additive cocycle,
+   inverse-difference expression, and exact quotient formula, with the requisite
+   nonzero denominators. For a genuine k-linear derivation D on a field extension,
+   it proves D(f_ab)/f_ab=rho_ab*D(x), with a,b embedded constants. Thus the
+   logarithmic derivative is calculated, rather than supplied as a hypothesis.
+2. LocalSeries.lean constructs actual formal power series after x=a0+u^2.
+   If 2, a-b, a0-a and a0-b are nonzero, rho is u times a unit. Two such
+   expressions at a common other branch point differ by an actual unit.
+   For the specified rational example, the first coefficients are -1 and
+   -1/15, giving leading ratio 15. The Wronskian series is the explicitly
+   cancelled coordinate expression; it is not yet identified with the global
+   canonical Wronskian of a constructed projective curve.
+3. Contact.lean proves in any DVR that a unit multiple preserves order, and
+   a packet of unit multiples of a free parameter admits any prescribed power
+   of a uniformizer. This is an algebraic obstruction to bounding depth. It
+   does not assert that arbitrary parameter choices have been realized by
+   actual smooth genus-three curves over a number field.
+
+What has NOT been formalized
+- The smooth projective hyperelliptic curve, its Jacobian or Picard functor,
+  the equivalence between a 2-torsion point difference and a degree-two map,
+  and the distinctness of the 28 difference classes.
+- Div(f_ab)=2Wa-2Wb and the global divisor formula for rho. The formal local
+  simple-zero result proves only the explicitly chosen coordinate calculation.
+  Geometric local coordinates, endpoint poles and the infinity charts remain
+  necessary for a global divisor theorem.
+- A compact-type relative Jacobian, its finite-etale 2-torsion extension,
+  the actual Cech plumbing class or its Serre-duality interpretation.
+- Endpoint elimination, the intrinsic incidence ideal, G=sH, and comparison
+  H=unit*h with the actual residual Petri Cartier divisor.
+- Cross-component or elliptic-component channels, global arithmetic bounds.
+
+No new structure stores any of these desired geometric conclusions as fields.
+No numerical 10+15+3 census has been substituted for the geometric construction.
+The claimed geometric comparison remains a proof obligation. Matching supports
+on the smooth locus alone needs a reduced/saturated divisor argument in the
+actual local ring, in addition to the geometric producers above.
+
+Validation
+Run scripts/check_abel_jacobi_contact.py. Its receipt freezes the source closure,
+compiler, configuration, script and archived input before and after a focused
+Lake build. Audit.lean exhaustively checks declarations in the three producer
+modules and recursively rejects axioms outside propext, Classical.choice and
+Quot.sound. The accompanying receipt/log provide the exact counts and result.
+Result: PASS; 44 declarations in three producer modules; 3,124 focused Lake
+jobs. Only the three standard logical axioms occur. Frozen inputs unchanged.
+No full-repository build is claimed for this change.

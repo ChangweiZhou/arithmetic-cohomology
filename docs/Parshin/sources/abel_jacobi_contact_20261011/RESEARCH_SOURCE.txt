@@ -1,0 +1,423 @@
+# 研究结果：发现了一种不同于 Petri determinant 的 Abel–Jacobi 接触机制
+
+我把问题推进到了 Jacobian 的 2-torsion（2-挠点）与 Abel–Jacobi 差映射。这条路线比继续计算普通端点 jet 更有内容，因为它直接利用 Jacobian 的群结构和实际曲线上的主除子关系。
+
+目前得到三个结论：
+
+1. 可以构造新的内在几何对象。 它不是 Petri 行列式，而是一个非零 2-torsion 类能否由曲线上两个点的差表示，以及这种表示在节点平滑中受到什么阻碍。
+2. 在 separating boundary 上，可以显式算出该阻碍。 它由 genus 2 曲线上的第三类微分 \\(d\log f\\) 给出，并满足精确的零极点公式与加法关系。这些关系包含 Wronskian 单一标量没有记录的分支点信息。
+3. 但这些新增信息尚未产生独立的深接触控制。 在局部正规形下，各个 2-torsion 接触条件仍然检测同一个 hyperelliptic divisor。它们提供多个受约束的几何表达，而不是多个独立的横向消失方向。
+
+下面给出具体构造和计算。相对 Jacobian 的一阶变形部分是本轮的数学推导，尚未作为新的 Lean 定理验证；我会区分直接可证的公式和仍需完成的相对几何比较。
+
+## 一、先改变研究对象：从端点微分改为 2-torsion 碰撞
+
+对任意光滑 genus 3 曲线 \\(C\\)，考虑不需要选择基点的差映射
+
+\\[ d:C\times C\longrightarrow J(C), \qquad (P,Q)\longmapsto[P-Q]. \\]
+
+设 \\(P\ne Q\\)。则
+
+\\[ d(P,Q)\in J(C)[2] \\]
+
+当且仅当
+
+\\[ 2P\sim2Q. \\]
+
+后者意味着存在一个非恒定有理函数，其除子为
+
+\\[ (f)=2P-2Q. \\]
+
+所以 \\(f:C\to\mathbf P^1\\) 是一个二次映射，\\(C\\) 必须是 hyperelliptic，且 \\(P,Q\\) 是分支点。
+
+反过来，如果 \\(C\\) 是 hyperelliptic genus 3 曲线，它有八个 Weierstrass 点 \\(W_1,\ldots,W_8\\)，并且
+
+\\[ 2W_i\sim2W_j. \\]
+
+从而得到精确刻画：
+
+\\[ \boxed{ C\text{ hyperelliptic} \iff \exists P\ne Q,\ [P-Q]\in J(C)[2]. } \tag{1} \\]
+
+在特征不为 \\(2\\) 的代数闭域上，八个 Weierstrass 点进一步给出
+
+\\[ \binom82=28 \\]
+
+个不同的非零 2-torsion 差类。
+
+这里的新意在于：Petri 机制检测典范乘法的退化；这个机制检测 Jacobian 的固定 2-torsion 点何时落入 Abel–Jacobi 差映射的像。
+
+它是一个关于群法则与曲线嵌入的关联条件，而不是另一个人为定义的 Petri 标量。
+
+## 二、把这个机制放到 separating smoothing 中
+
+设中心纤维为
+
+\\[ C_0=M\cup\_{P_0}E, \\]
+
+其中 \\(M\\) 为 genus 2，\\(E\\) 为椭圆曲线，且 \\(P_0\\) 是 \\(M\\) 的 Weierstrass 点。
+
+取局部节点方程
+
+\\[ uv=s. \\]
+
+由于这是一种 compact-type degeneration，相对 Jacobian 在该局部族上有阿贝尔概形模型，其中心纤维自然分解为
+
+\\[ J(C_0)=J(M)\times E. \\]
+
+对于 \\(2\\) 可逆的基底，\\(\mathcal J[2]\\) 是有限 étale 的。因此，在适当的 Henselian 或 étale 局部基底上，中心纤维的 2-torsion 类具有唯一的相对 2-torsion 延拓。
+
+这给出了我们所需要的规范延拓对象，不必任意延拓原来定义在边界上的一个标量函数。
+
+取 \\(M\\) 的两个不同 Weierstrass 点 \\(W_i,W_j\\)，并要求它们都不是节点 \\(P_0\\)。
+
+于是
+
+\\[ t\_{ij}=[W_i-W_j]\in J(M)[2]. \\]
+
+其相对延拓记作
+
+\\[ \widetilde t\_{ij}\in\mathcal J[2]. \\]
+
+现在研究：
+
+\\[ \boxed{ \text{平滑纤维上，是否存在 }P_i(s),P_j(s) \text{ 满足 } [P_i(s)-P_j(s)]=\widetilde t\_{ij}(s)? } \tag{2} \\]
+
+这就是一个真正的 Abel–Jacobi 延拓问题。
+
+在中心纤维上答案肯定，因为 \\(W_i-W_j\\) 本身就表示该挠点。但一般平滑后，答案是否定的；如果答案仍然肯定，光滑 genus 3 纤维就必须是 hyperelliptic。
+
+因此，式 (2) 定义了一个可能检测 residual hyperelliptic contact 的独立几何构造。
+
+## 三、关键计算：一阶延拓阻碍是一个 \\(d\log f\\)
+
+令 genus 2 曲线为
+
+\\[ M:\quad y^2=\prod\_{k=0}^{5}(x-a_k), \\]
+
+其中六个 \\(a_k\\) 互异，对应六个 Weierstrass 点 \\(W_k\\)。
+
+对 \\(i\ne j\\)，定义
+
+\\[ f\_{ij}(x)=\frac{x-a_i}{x-a_j}. \\]
+
+它满足
+
+\\[ \boxed{(f\_{ij})=2W_i-2W_j.} \tag{3} \\]
+
+在节点 \\(P_0\\) 附近选局部坐标 \\(u\\)，且 \\(P_0\notin\\{W_i,W_j\\}\\)。将该函数展开：
+
+\\[ f\_{ij}(u) =f\_{ij}(0)\left(1+c\_{ij}u+O(u^2)\right), \\]
+
+其中
+
+\\[ c\_{ij}= \left.\frac{d\log f\_{ij}}{du}\right|\_{P_0}. \\]
+
+将主除子关系从 \\(M\\) 向节点平滑延拓时，椭圆分支一侧取常数 \\(f\_{ij}(0)\\)。因为
+
+\\[ u=\frac{s}{v}, \\]
+
+两个局部平凡化之间的一阶失配为
+
+\\[ \frac{f\_{ij}(s/v)}{f\_{ij}(0)} = 1+c\_{ij}\frac{s}{v}+O(s^2). \tag{4} \\]
+
+所以，一阶阻碍由椭圆分支上的 principal part
+
+\\[ c\_{ij}\frac1v \\]
+
+表示。
+
+在 Serre 对偶下，与椭圆微分 \\(\eta_E=g(v)\\,dv\\) 配对，得到
+
+\\[ \operatorname{Res}\_{v=0} \left(c\_{ij}\frac{g(v)}v\\,dv\right) =c\_{ij}g(0). \\]
+
+因为 \\(g(0)\ne0\\)，该阻碍消失当且仅当
+
+\\[ \boxed{d\log f\_{ij}(P_0)=0.} \tag{5} \\]
+
+更内在地，这是相对 2-torsion 差类的一阶正规变形在
+
+\\[ \operatorname{Lie}J(C_0)/ \bigl(dAJ(T\_{W_i}M)+dAJ(T\_{W_j}M)\bigr) \simeq\operatorname{Lie}E \\]
+
+中的像。两个不同 Weierstrass 点的 Abel–Jacobi 切线在 \\(J(M)\\) 内线性独立，因此这个商确实是一维的。不同端点提升的选择只能改变被商掉的方向。
+
+这说明：我们得到的是一个关于实际线丛延拓的阻碍，而非任意坐标下对端点积分求导的数值。
+
+### 阻碍有一个精确、简单的公式
+
+直接计算：
+
+\\[ \begin{aligned} \rho\_{ij} &:=d\log f\_{ij}\\\ &=\left(\frac1{x-a_i}-\frac1{x-a_j}\right)dx\\\ &=\boxed{ \frac{(a_i-a_j)\\,dx} {(x-a_i)(x-a_j)}. } \end{aligned} \tag{6} \\]
+
+这是本轮找到的具体新对象：一组规范定义的第三类微分 \\(\rho\_{ij}\\)。
+
+它们满足两个非平凡的几何约束。
+
+首先是加法关系：
+
+\\[ \boxed{\rho\_{ij}+\rho\_{jk}=\rho\_{ik}.} \tag{7} \\]
+
+这是从有理函数的乘法关系 \\(f\_{ij}f\_{jk}=f\_{ik}\\) 直接推出的，因而不仅是形式上的线性代数巧合。
+
+其次是精确除子公式：
+
+\\[ \boxed{ \operatorname{div}(\rho\_{ij}) = \sum\_{k\ne i,j}W_k-W_i-W_j. } \tag{8} \\]
+
+也就是说，\\(\rho\_{ij}\\) 在其余四个 Weierstrass 点各有一个简单零点，在 \\(W_i,W_j\\) 各有一个简单极点。
+
+这也与
+
+\\[ \deg K_M=2 \\]
+
+完全吻合：四个零点减两个极点，次数恰好为 \\(2\\)。
+
+因此，我们没有凭空增加一个「非退化假设」；这组阻碍的零点、极点、相加关系均由曲线几何精确决定。
+
+## 四、进一步推进：在整个平滑族上构造 residual incidence，而不只是在边界上计算
+
+这是最重要的一步。
+
+设 \\(B\\) 为 \\(C_0=M\cup\_{P_0}E\\) 的一个带标架的形式局部变形基底：
+
+\\[ \widehat{\mathcal O}\_{B,0} \simeq k[[s,w,z_1,z_2,z_3,z_4]]. \\]
+
+其中 \\(s\\) 是节点平滑参数，\\(w\\) 在边界上是移动 genus 2 附着点的参数。
+
+令
+
+\\[ \Psi\_{ij}(R,S;b) = [R-S]-\widetilde t\_{ij}(b) \in\mathcal J_b. \\]
+
+这里 \\(R,S\\) 是靠近 \\(W_i,W_j\\) 的两个可变端点。
+
+我们的目标是求解
+
+\\[ \Psi\_{ij}=0. \tag{9} \\]
+
+### 4.1 先消去两个端点方向
+
+在中心纤维上，
+
+\\[ T_0J(C_0)=T_0J(M)\oplus T_0E \\]
+
+的维数为 \\(2+1\\)。
+
+两个端点运动方向投影到 \\(T_0J(M)\\) 后，具有矩阵
+
+\\[ \begin{pmatrix} \omega_1(W_i)&-\omega_1(W_j)\\\ \omega_2(W_i)&-\omega_2(W_j) \end{pmatrix}. \\]
+
+其行列式在局部框架下是
+
+\\[ \text{unit}\cdot(a_j-a_i)\ne0. \\]
+
+因此，形式隐函数定理允许我们在适当的局部群坐标中，利用 \\(\Psi\_{ij}\\) 的两个 genus 2 分量，唯一解出端点 \\(R,S\\) 的局部位置。
+
+留下的是一个标量方程：
+
+\\[ G\_{ij}(s,w,z)=0, \\]
+
+它表示 2-torsion 类能否由平滑后的两个端点差表示。
+
+由于 \\(s=0\\) 时 genus 2 上的 2-torsion 关系总是存在，
+
+\\[ G\_{ij}(0,w,z)=0. \\]
+
+故
+
+\\[ \boxed{G\_{ij}=sH\_{ij}.} \tag{10} \\]
+
+### 4.2 计算 \\(H\_{ij}\\) 在边界上的限制
+
+第三部分的 principal-part 计算给出
+
+\\[ \boxed{ H\_{ij}|\_{s=0} = \varepsilon\_{ij}\\,\rho\_{ij}(P), } \tag{11} \\]
+
+其中右边以局部坐标表示，\\(\varepsilon\_{ij}\\) 为单位。
+
+假设 \\(P_0=W_0\\)，且 \\(i,j\ne0\\)。由式 (8)，
+
+\\[ \rho\_{ij}(P)=w\cdot\text{unit}. \\]
+
+因此
+
+\\[ H\_{ij}(0,w,z)=w\cdot\text{unit}. \\]
+
+特别地，
+
+\\[ \boxed{ \frac{\partial H\_{ij}}{\partial w}(0)\ne0. } \tag{12} \\]
+
+这意味着 \\(H\_{ij}\\) 本身就是一个形式横向坐标。
+
+### 4.3 它是否定义真正的 hyperelliptic divisor？
+
+是的，在上述局部几何实现及消元成立的前提下，可以给出直接论证。
+
+当 \\(s\ne0\\) 时，纤维 \\(C_s\\) 是光滑 genus 3 曲线。而
+
+\\[ H\_{ij}=0 \iff \exists R\ne S,\quad [R-S]=\widetilde t\_{ij}\in J(C_s)[2]. \\]
+
+由第一部分的二次映射判据，
+
+\\[ H\_{ij}=0\implies C_s\text{ hyperelliptic}. \\]
+
+反过来，\\(H\_{ij}\\) 在 \\(s=0\\) 上具有简单零点，故其零集并不被包含在 separating boundary 内。通过形式隐函数定理，它确实给出穿过中心点、泛纤维光滑的一个除子；这个除子的光滑纤维都是 hyperelliptic。
+
+这就从 Abel–Jacobi 的 2-torsion incidence 出发，构造出了一个 residual hyperelliptic Cartier divisor 的局部候选，并证明其横向约化性。
+
+这一构造没有把想证明的 Petri determinant 等式当作输入。
+
+不过，规范独立性还应通过局部消元理想或 Fitting 理想来陈述，不能把某次选定的椭圆坐标 \\(G\_{ij}\\) 当作规范函数；此外，相对 Jacobian、端点提升和 Čech 阻碍必须在同一实际几何族上实现。这些是将上述推导升级为完全形式化定理所需的工作。
+
+### 4.4 与 residual Petri 的比较
+
+现在可以比较两个由不同机制构造的除子：
+
+\\[ H\_{ij}=0 \quad\text{与}\quad h=\frac{\det\nu}{s^2}=0. \\]
+
+在光滑 genus 3 纤维上，两者都检测 hyperelliptic locus。
+
+如果使用仓库现有 Petri normal form 的几何输入，即
+
+\\[ h|\_{s=0}=\text{unit}\cdot\operatorname{Wr}\_M(P), \\]
+
+那么 \\(h\\) 和 \\(H\_{ij}\\) 都具有简单的横向零点，而且在 \\(s\ne0\\) 的区域具有同一约化支集。由于两者均不含 separating boundary 作为分量，在该正规形式局部环中得到
+
+\\[ \boxed{ H\_{ij}=u\_{ij}\\,h, \qquad u\_{ij}\in\widehat{\mathcal O}\_{B,0}^{\times}. } \tag{13} \\]
+
+这给出了问题要求的完整平滑比较的一条具体证明路线。
+
+它的意义在于：
+
+- Petri 通过 \\(H^0(K)\\) 的二次乘法检测 hyperelliptic contact；
+- Abel–Jacobi 通过 2-torsion 表示关系检测同一 contact；
+- 两者来自不同几何构造；
+- 但作为局部约化 Cartier divisor，并没有出现第二个独立的接触方向。
+
+式 (13) 的结论依赖前述实际相对几何构造以及 Petri 的相对层比较；它目前是本文推导的几何结论，不是仓库中已完成的 Lean 证书。
+
+## 五、真正独立于 Petri 的信息在哪里？
+
+虽然 \\(H\_{ij}\\) 与 \\(h\\) 只相差单位，但各个单位之间的比值并非毫无内容。
+
+从式 (6) 可以计算
+
+\\[ \boxed{ \frac{\rho\_{ij}}{\rho\_{k\ell}} = \frac{a_i-a_j}{a_k-a\_\ell} \frac{(x-a_k)(x-a\_\ell)} {(x-a_i)(x-a_j)}. } \tag{14} \\]
+
+这个比值是 genus 2 曲线上的有理函数，能够记录 branch point 配置的信息。
+
+特别地，选择 \\(i,j,k,\ell\\) 都不同于附着的 Weierstrass 点 \\(W_0\\)，则 \\(\rho\_{ij}\\) 和 \\(\rho\_{k\ell}\\) 在 \\(W_0\\) 都具有简单零点，其比值却是一个单位。
+
+这个单位会随着 branch point 的模数而变化。因此，它不是单一 residual Petri 参数能够决定的数值。
+
+我们实际得到了两类不同的信息：
+
+\\[ \underbrace{h}\_{\text{接触的横向坐标}} \qquad\text{与}\qquad \underbrace{\left(\frac{\rho\_{ij}}{\rho\_{k\ell}}\right)}\_{\text{分支点构型及其群法则约束}}. \\]
+
+后者满足加法恒等式、明确的零极点分布及相互之间的有理函数关系。这些都是新的几何数据。
+
+但由于它们在 \\(W_0\\) 附近是单位，它们的非退化并不能阻止 \\(h\\) 沿 DVR 弧具有任意高的消失阶数。
+
+### 一个可直接验证的例子
+
+取
+
+\\[ M:y^2=\prod\_{k=0}^5(x-k) \\]
+
+并在 \\(W_0=(0,0)\\) 附近取 \\(x=u^2\\)。
+
+选择 \\(W_1,W_2\\)。那么
+
+\\[ \rho\_{12} = -\frac{dx}{(x-1)(x-2)} =-u\\,du+O(u^3)\\,du. \\]
+
+另一方面，genus 2 典范 Wronskian 是
+
+\\[ \operatorname{Wr} =\frac{(dx)^3}{y^2} =-\frac{u}{15}(du)^3+O(u^3)(du)^3. \\]
+
+因此，在这些指定框架下，两者的首项之比恰好为 \\(15\\)。这是精确的代数计算，而非数量级估计。
+
+由此可见，torsion obstruction 和 Wronskian 的消失阶数相同；它们在单位因子中保留的却是不同的几何表达。
+
+## 六、检验它究竟能不能控制任意高阶接触
+
+现在对这个新机制做一次必要的反例测试。
+
+在上述带标架的局部变形基底上，令
+
+\\[ s=\pi^n,\qquad h=\pi^m, \\]
+
+其中 \\(n\ge1\\)，而 \\(m\\) 任意增大。
+
+因为
+
+\\[ H\_{ij}=u\_{ij}h, \\]
+
+所以
+
+\\[ v\_\pi(H\_{ij})=m. \\]
+
+同时，所有非零的单位比值都满足
+
+\\[ v\_\pi\left(\frac{H\_{ij}}{H\_{k\ell}}\right)=0. \\]
+
+因此，任意选择的深接触参数弧，都可以同时满足以下全部条件：Jacobian 的 2-torsion 群法则、第三类微分的加法关系、各个 branch point 的区别性，以及相对 torsion-incidence 除子的单位比较。
+
+换言之，新机制有独立的几何信息，但其局部代数约束仍不足以给出任意深度的上界。
+
+这实际上是一项局部不可能性结论：只要允许完整的 versal deformation，那么上述全部关系都是实际曲线族所满足的关系，故不可能单靠它们排除参数弧 \\(h=\pi^m\\)。
+
+它不排除某个特定算术族因额外的全局结构而受到限制，也不意味着这些单位比值在将来的算术交叉分析中没有价值。
+
+## 七、下一处真正值得计算的地方：十个、十五个、三个 torsion channels
+
+这里还有一个比增加 endpoint jet 阶数更具体的研究对象。
+
+在 Weierstrass separating smoothing 中，hyperelliptic genus 3 的八个分支点可按来源分为：
+
+- genus 2 分支留下的五个点；
+- 椭圆分支留下的三个点。
+
+因此，八个点产生的 28 个无序 2-torsion 差类分成
+
+\\[ \boxed{ 28=\binom52+5\cdot3+\binom32 =10+15+3. } \tag{15} \\]
+
+# 10
+
+\\(M\\)-\\(M\\)
+
+同在 genus 2 分支
+
+# 15
+
+\\(M\\)-\\(E\\)
+
+跨两个分支
+
+# 3
+
+\\(E\\)-\\(E\\)
+
+同在椭圆分支
+
+本轮完成一阶计算的是第一类 \\(M\\)-\\(M\\) channels。
+
+余下两类不应直接套用同一个公式：跨分支的点差需要处理相对 Picard 的 multidegree 或 twister，而椭圆分支内部的 principal function 具有不同的局部奇偶结构。它们的首个非零平滑阶数需要另行计算。
+
+这里存在一个有限、明确、值得验证的可能性：不同 channels 除了共同检测 \\(h\\)，还可能携带不同的 \\(s\\)-adic 基准因子，以及非平凡的单位比例关系。
+
+即使这些关系最终不能控制 \\(v\_\pi(h)\\)，它们也可能揭示 separating thickness 如何进入 Abel–Jacobi 的不同代数通道。比起无限增加 endpoint jet 阶数，这与当前项目的厚度机制更加直接相关。
+
+## 最终判断
+
+本轮找到了所要求的内在几何不变量的一种具体实现：
+
+\\[ \boxed{ \text{相对 Jacobian 的 2-torsion incidence} \longrightarrow \text{节点平滑的一阶线丛阻碍} \longrightarrow d\log f\_{ij}(P). } \\]
+
+它满足精确的群法则和除子约束，并且在整个平滑变形上具有构造 residual hyperelliptic divisor 的路径。
+
+但研究结论必须分成两层：
+
+作为几何构造，确实超出了单一 Petri determinant。 它包含有限 étale 2-torsion、不同端点的表示关系、第三类微分以及 branch point 比值。尤其是这些单位比值可以随 genus 2 模数变化，即使 residual Petri 参数保持不变。
+
+作为深接触控制，尚未突破原来的障碍。 已计算的 \\(M\\)-\\(M\\) channels 归一化后仍然定义同一个 residual divisor；它们的独立信息主要保留在单位和模数方向，而不是产生新的横向消失条件。
+
+因此，我认为目前最有价值的后续研究关口是：在同一个实际相对 Jacobian 上，计算式 (15) 三类 torsion-incidence channels 的完整局部阶数和相互比较，检验是否存在独立的厚度贡献。 这是一个有限的几何计算问题，可以逐项验证成败，而且不需要预先假设任何新的高度不等式。
+
+仓库对应基础为 [Petri contact normal form](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-branch/docs/Parshin/PETRI_CONTACT_NORMAL_FORM_2026-10-10.md) 和 [Petri arithmetic jet bridge](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-branch/docs/Parshin/PETRI_ARITHMETIC_JET_BRIDGE_2026-10-10.md)。本轮新推导尚未写入或推送仓库。
