@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarCompletedTraceDifference
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothRealGraphCore_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTraceDifference
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTraceDifference_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTraceDifference_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTraceDifference_tendsto_zero
