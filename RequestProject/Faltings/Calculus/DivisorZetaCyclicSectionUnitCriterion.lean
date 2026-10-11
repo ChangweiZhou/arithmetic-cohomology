@@ -75,8 +75,10 @@ two nonzero sections. This is NOT assumed as an orbit relation. -/
 theorem arithmeticOrbitToCyclicSpan_injective :
     Function.Injective (arithmeticOrbitToCyclicSpan (K := K) (M := M)) := by
   intro q₁ q₂ heq
+  revert heq
   refine Quotient.inductionOn' q₁ (fun f => ?_)
   refine Quotient.inductionOn' q₂ (fun g => ?_)
+  intro heq
   have hspan : (𝓞 K) ∙ f.val = (𝓞 K) ∙ g.val :=
     congrArg Subtype.val heq
   obtain ⟨u, hu⟩ := (Submodule.span_singleton_eq_span_singleton).mp hspan
