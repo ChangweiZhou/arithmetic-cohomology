@@ -76,7 +76,7 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z11 | 422 | Effective divisor inequality D²+d(D,ω)≥0 | **W** | EffectiveDivisorQuadraticBound; field extension/decomposition open |
 | Z12 | 422 | Class expansion retains C²≤0 vertical correction with correct sign | **W** | ReverseDivisorClassExpansion; original pairings open |
 | Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | DivisorZetaGlobalPole; entire original divisor series not instantiated |
-| Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **M** | Actual series counting |
+| Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **W** | DivisorZetaReducibleConvolution: injective chosen splitting, exact degree sigma partition and ENNReal Tonelli majorant; original effective-divisor/-2 quotient and height multiplicativity still to attach |
 | Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **W** | ReducibleDivisorPoleGap: source-convolution bound and strict h0 pole gap; actual divisor majorant and lower-degree analytic bounds open |
 | Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **W** | IrreducibleDivisorPoleReverse: positive residue and infinitude derived; source divisor factorization and negligible reducible bound open |
 | Z17 | 423 | Degree of cover, residue extension identity d'=μd | **W** | ClosedPointResidueDegree: derives d'=μd from genuine field-tower finrank; residue-field geometry of original cover open |
@@ -123,3 +123,7 @@ The register is still 74 ORIGINAL-PAPER assertions. W means a **WIP conditional 
 - Z15: The Clifford/Serre low-degree bound plus high-degree RR gives h0(j)≤d−g for every proper degree 0<j<d when d≥2g, hence a strict 1/r pole gap; a finite convolution of locally bounded smaller-degree series has zero relative density. Original degree-j divisor estimates and the actual reducible-convolution majorization remain open.
 
 New files: `DivisorZetaAllResidueDegrees.lean`, `DivisorZetaInfiniteResiduePartition.lean`, `DivisorZetaSelectedLiftDegrees.lean`, `QuadraticBadImageLocus.lean`, `ClosedPointResidueDegree.lean`, `FiniteFieldSquareCoverContrast.lean`, `IrreducibleDivisorPoleReverse.lean`, `ReducibleDivisorPoleGap.lean`. A focused verification entry point is `RequestProject/Verification/FaltingsReverseWaveP424Audit.lean`. **No compiler has been run**; do not treat source-only WIP text as kernel-accepted proofs.
+
+### New Z14 producer (post-audit update)
+
+`DivisorZetaReducibleConvolution.lean` does not assume the source convolution majorant. It chooses one positive ordered decomposition of every reducible degree-d divisor, proves that choice injective into the positive degree-d pairs by summing A+B, reindexes those pairs by each exact integer degree 1≤j<d, and applies ENNReal Tonelli to derive the full degree convolution bound. The assumption that a divisor is *reducible* is precisely the existence of such an effective split; no conclusion about the Dirichlet density is assumed. Still open: instantiate the actual semistable arithmetic divisor monoid modulo the exceptional (-2) components, its degree and exact multiplicative weights, then pass from ENNReal bounds to the real analytic series at the source abscissa. No Lean compile or kernel audit has run.
