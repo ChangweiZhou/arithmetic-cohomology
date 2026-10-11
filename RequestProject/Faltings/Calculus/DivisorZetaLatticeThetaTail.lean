@@ -97,10 +97,12 @@ theorem discreteLattice_gaussian_tail_pointwise
     Real.exp (-Real.pi*t*‖v.val‖^2) ≤
       Real.exp (-Real.pi*m^2*(t-1)-Real.pi*‖v.val‖^2) :=
         Real.exp_le_exp.mpr hExponent
-    _ = Real.exp (-Real.pi*m^2*(t-1))*
-        Real.exp (-Real.pi*‖v.val‖^2) := by
-      rw [Real.exp_sub, Real.exp_add]
+    _ = Real.exp (-Real.pi*m^2*(t-1)+(-Real.pi*‖v.val‖^2)) := by
+      congr 1
       ring
+    _ = Real.exp (-Real.pi*m^2*(t-1))*
+        Real.exp (-Real.pi*‖v.val‖^2) :=
+      Real.exp_add _ _
 
 /-- The actual nonzero theta series decays EXPONENTIALLY in t,
 not merely polynomially, for every t>=1.
