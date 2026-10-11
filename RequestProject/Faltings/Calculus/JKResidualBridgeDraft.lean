@@ -4,9 +4,10 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 /-!
 Faltings 1984, Theorem 1(iii): Jorgenson--Kramer residual normalization.
 
-STATUS: UNVERIFIED WORK-IN-PROGRESS. This source has not passed Lean
-elaboration or an axioms audit. It is not imported into the Faltings root,
-and no critical-path milestone is claimed by this commit.
+Conditional residual-normalization bridge; the legacy Draft module path
+is retained for import compatibility. GreenConventionAudit checks this
+source together with the shared M5 convention adapter. The leading Green
+limit remains an explicit prerequisite; no Green PDE milestone is claimed.
 
 The normalized multiplicative Green coefficient in a local coordinate has a
 first-order zero. The canonical cotangent residual norm is its inverse square.
@@ -27,7 +28,7 @@ open scoped Topology
 
 namespace ArithCoh.Faltings.Calculus
 
-/-- Draft: reciprocal Green-distance ratio tends to the residual squared norm.
+/-- Conditional: reciprocal Green-distance ratio tends to the residual squared norm.
 The Green leading limit is an explicit unproved prerequisite. -/
 theorem jkResidualSquaredNorm_of_greenLeading
     {X : Type*} (l : Filter X) (green distance : X → ℝ) (rho : ℝ)
@@ -57,7 +58,7 @@ variable {K : Type} [Field K] [NumberField K]
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
   (L : C.X.Modules)
 
-/-- Draft: for distinct geometric points, the reciprocal squared Green factor
+/-- Conditional: for distinct geometric points, the reciprocal squared Green factor
 agrees with the exponent in the Jorgenson--Kramer residual expression.
 This does not identify the actual PDE Green kernel. -/
 theorem jkResidualSquaredNorm_m5_offDiagonal
@@ -65,31 +66,15 @@ theorem jkResidualSquaredNorm_m5_offDiagonal
     (P Q : ComplexRationalPoint C sigma) (hPQ : P ≠ Q) (d : ℝ) :
     (d / m5OffDiagonalGreenFactor C sigma hSmooth L G P Q) ^ 2 =
       Real.exp (2 * G.green ⟨(P, Q), hPQ⟩) * d ^ 2 := by
-  classical
-  have hFactor :
-      m5OffDiagonalGreenFactor C sigma hSmooth L G P Q =
-        Real.exp (-G.green ⟨(P, Q), hPQ⟩) := by
-    simp only [m5OffDiagonalGreenFactor, dif_pos hPQ]
-  rw [hFactor, div_eq_mul_inv]
-  have hExpInv :
-      (Real.exp (-G.green ⟨(P, Q), hPQ⟩))⁻¹ =
-        Real.exp (G.green ⟨(P, Q), hPQ⟩) := by
-    rw [Real.exp_neg, inv_inv]
-  rw [hExpInv, mul_pow]
-  have hExpSquare :
-      (Real.exp (G.green ⟨(P, Q), hPQ⟩)) ^ 2 =
-        Real.exp (2 * G.green ⟨(P, Q), hPQ⟩) := by
-    rw [pow_two, ← Real.exp_add]
-    congr 1
-    ring
-  rw [hExpSquare]
-  ring
+  rw [m5OffDiagonalGreenFactor_eq_shared]
+  simpa only [m5JKGreenLog,m5GreenExtend,dif_pos hPQ] using
+    m5GreenConvention_residual C sigma hSmooth L G P Q hPQ d
 
 local instance jkResidualPointTopology :
     TopologicalSpace (ComplexRationalPoint C sigma) :=
   complexRationalPointTopology C sigma
 
-/-- Draft: the residual squared norm changes by the square of the modulus
+/-- Conditional: the residual squared norm changes by the square of the modulus
 of the derivative of an ACTUAL complex-fibre coordinate transition.
 The source Green leading-limit hypothesis is still necessary. -/
 theorem jkResidualSquaredNorm_actualChartTransition

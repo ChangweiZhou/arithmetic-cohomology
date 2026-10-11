@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.M5ArakelovGreen
+import RequestProject.Archimedean.M5GreenConvention
 import RequestProject.Faltings.Calculus.ReducedGreenMetricProduct
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -61,6 +61,19 @@ noncomputable def m5OffDiagonalGreenFactor
     (P Q : ComplexRationalPoint C σ) : ℝ := by
   classical
   exact if h : P ≠ Q then Real.exp (-G.green ⟨(P, Q), h⟩) else 0
+
+/-- The Faltings adapter is exactly the shared M5 multiplicative convention,
+including its zero diagonal. -/
+theorem m5OffDiagonalGreenFactor_eq_shared
+    (G : M5ArakelovGreenData C σ hSmooth L)
+    (P Q : ComplexRationalPoint C σ) :
+    m5OffDiagonalGreenFactor C σ hSmooth L G P Q =
+      m5MultiplicativeGreen C σ hSmooth L G P Q := by
+  classical
+  by_cases h : P ≠ Q
+  · simp [m5OffDiagonalGreenFactor,m5MultiplicativeGreen,
+      m5FaltingsGreenLog,m5GreenExtend,h]
+  · simp [m5OffDiagonalGreenFactor,m5MultiplicativeGreen,h]
 
 @[simp] theorem m5OffDiagonalGreenFactor_self
     (G : M5ArakelovGreenData C σ hSmooth L)
