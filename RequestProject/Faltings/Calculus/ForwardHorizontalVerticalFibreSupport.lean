@@ -134,7 +134,12 @@ theorem originalHorizontalVerticalMeeting_image_eq_set
     _ = E.ι '' ((E.ι ≫ C.f) ⁻¹' {v}) := by
       rw [Scheme.Hom.range_fiberι]
     _ = E.ι '' (E.ι ⁻¹' (C.f ⁻¹' {v})) := by
-      congr 1
+      have hPreimage :
+          ((E.ι ≫ C.f) ⁻¹' ({v} : Set (Spec (CommRingCat.of (𝓞 K))))) =
+            E.ι ⁻¹' (C.f ⁻¹' {v}) := by
+        ext z
+        simp only [Set.mem_preimage, Scheme.Hom.comp_apply]
+      rw [hPreimage]
     _ = Set.range E.ι ∩ C.f ⁻¹' {v} :=
       Set.image_preimage_eq_range_inter
 
