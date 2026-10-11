@@ -43,14 +43,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch pinned Mathlib compiled cache
         run: lake exe cache get
-      - name: Check accepted elementary Green and Cauchy lemmas (focused)
+      - name: Check actual scalar unit metric and original sheaf morphism (G0a)
         if: github.ref == 'refs/heads/codex/faltings1984-regularpart-20261010'
         shell: bash
         run: |
           set -euo pipefail
-          lake env lean RequestProject/Faltings/Calculus/GreenRegularPartElementary.lean
-          lake build RequestProject.Faltings.Calculus.GreenLogarithmicCharge
-          lake env lean RequestProject/Faltings/Calculus/GreenLogarithmicChargeAudit.lean
+          lake build RequestProject.Archimedean.ComplexFibreCanonicalScalarMetric
+          lake env lean RequestProject/Archimedean/ComplexFibreCanonicalScalarMetricAudit.lean
           lake build RequestProject.Archimedean.ComplexFibreUnitLineBridge
           lake env lean RequestProject/Archimedean/ComplexFibreUnitLineBridgeAudit.lean
       - name: Typecheck independent proofs and show all errors
