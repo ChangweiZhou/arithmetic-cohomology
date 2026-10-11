@@ -23,6 +23,26 @@ as a canonical metrized integral-line map with the required singular-fibre discr
 * The specialized theorem uses actual `cotangentNodeMultiplicity = thickness × residueDegree` from `CotangentBoundaryDiscriminant` and `nodeDiscriminantDivisor`, not a freely prescribed discriminant class. The arithmetic-degree endpoint includes the **actual** `boundaryCorrection` and retains `infiniteDefect`. No metric-isometry or anomaly-cancellation hypothesis is hidden.
 * Separate focused `#print axioms` modules cover each added producer/consumer.
 
+## Geometric vs. fractional-line boundary (critical)
+
+The parameters `lambda kappa : MetrizedFractionalLine K` in the new
+Noether bridge are the existing **fractional-line ledger**, **not yet**
+the canonically transported original `arithmeticLambdaLine C O` and
+norm-defined geometric `<omega,omega>` of a particular
+`LCIProjectiveFlatRelativeCurve K`. The latter comparison is an
+additional genuinely open geometric/line-level dependency, not merely
+a notation change. In particular,
+`DRR/MumfordS4FractionBridge.lean` currently provides conditional
+**class-level** links using principal factor transport; it does not
+supply the required canonical comparison of the chosen actual lines,
+their generic sections, and the Quillen/Deligne metrics.
+
+Consequently the new linear equivalence is a **conditional
+fixed-section lattice** milestone in CP3, not a geometric proof of
+MUM-int. Its name `original_mumford_...` means that it keeps the
+*original Noether input scalar* instead of replacing it by a free
+comparison scalar; it does not certify the original arithmetic surface.
+
 ## Remaining explicit theorem parameters
 
 * The **canonical generic section `c`** is still unconstructed. It must come from the real generic determinant/Deligne pairing, not an input labeled `MumfordIso`.
