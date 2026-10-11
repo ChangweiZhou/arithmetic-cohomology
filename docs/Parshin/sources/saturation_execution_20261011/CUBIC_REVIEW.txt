@@ -1,0 +1,45 @@
+Independent adversarial review: cubic saturation obstruction
+Date: 2026-10-11
+Reviewer: cubic_adversarial
+Pinned source: Claude saturation-search note at 9d346bb2.
+
+VERDICT
+The advertised cubic constructor is ruled out under its stated nondegeneracy gates. In fact the proof supports a broader theorem:
+
+Over an algebraically closed field of characteristic zero, a generically nonsingular plane-quartic family represented by a base-point-free polynomial map P^1 -> P^14 of degree at most 3 cannot contain, at five distinct parameter values, squares of nonsingular conics, and also contain a squarefree product of four concurrent lines.
+
+This theorem is an obstruction to this particular low-degree signature. It does not rule out higher-degree families, arbitrary genus-three families, near-critical stress in general, or any arithmetic BMY counterexample. The cusp in Claude's proposed signature is not used.
+
+DETAILED PROOF AUDIT
+1. The full-support relation does not need an extra square-span-four assumption.
+Choose a parameter coordinate making all six relevant values finite; call the first four conic parameters t_i, the fifth t_5 and the concurrent-lines parameter t_0. Normalize the conic equations over the algebraically closed field so F(t_i)=q_i^2. With cubic Lagrange polynomials L_i, interpolation gives
+  sum_{i=1}^4 L_i(t_5) q_i^2 - q_5^2 = 0,
+and b=F(t_0)=sum_{i=1}^4 L_i(t_0) q_i^2.
+Every relation coefficient is nonzero. Define delta_i=L_i(t_5), delta_5=-1, beta_i=L_i(t_0), beta_5=0. The five relative eigenvalues beta_i/delta_i are pairwise distinct: for i<=4 they equal a common nonzero factor times (t_5-t_i)/(t_0-t_i), and the fifth is zero. This uses only pairwise distinctness of the six parameter values.
+
+2. Classifying the quadratic relation is legitimate, but the classification needs the following proof in prose, beyond checking three matrices.
+The kernel of Sym^2(Sym^2 k^3) -> Sym^4 k^3 has dimension six and consists of Q_B=trace(B adj(T)), for symmetric 3x3 B. Congruence diagonalization of B over an algebraically closed characteristic-zero field reduces its rank to 1,2 or3. The corresponding Q_B has rank3,4 or6. Thus a nonzero relation has no rank1,2 or5 case.
+Let R be the span of q_i and r=dim R. The induced tensor from the nondegenerate diagonal form on k^5 has rank at least 2r-5.
+- r=5: rank5 relation, impossible.
+- r<=2: all conics have a common projective point by Bezout (or trivially r<=1).
+- r=3: the tensor has rank at least1 and at most3, hence rank3. Its support is R, equivalent to binary conics, so there is a common point.
+- r=4, rank4 relation: support equivalent to span{z^2,x^2+y^2,xz,yz}; this has common points z=0,x^2+y^2=0.
+A common point of all q_i makes every family member singular there because F lies in the span of their squares. Thus generically nonsingular families leave only r=4, rank3.
+
+3. The rank3 base-point-free case is the bielliptic conic space.
+The relation support is span{x^2,xy,y^2}; add a fourth conic h. If its z^2 coefficient vanishes then (0:0:1) is a common base point. Otherwise completing the square in z and subtracting a binary quadratic identifies R with span{x^2,xy,y^2,z^2}. This coordinate change is justified in characteristic zero. Every nonsingular q_i has a nonzero z^2 coefficient a_i.
+The five conic-coefficient vectors form a hyperplane H in k^5. Their relation implies H is a-perp for D_0=diag(delta), with a=(a_i); D_0(a,a)=0 and every a_i is nonzero. The restriction D_0|H has rank3.
+
+4. Diagonal-pencil corank bound is exact.
+For finite lambda, D_lambda=diag(beta_i-lambda delta_i). Distinct relative eigenvalues mean D_lambda is invertible or has a single-coordinate radical. In the invertible case its restriction to a hyperplane has corank at most1. In the rank4 case its radical e_j does not belong to H because delta_j a_j is nonzero, so H maps isomorphically to the nondegenerate quotient and the restriction is nondegenerate. At infinity D_0|H has corank1. Every member of this pencil therefore has corank at most1.
+
+5. Concurrent lines force a forbidden pencil member.
+All quartics in Sym^2 R are invariant under z->-z. The unique concurrence point of four distinct concurrent lines must be fixed by this involution.
+- If the concurrence point is the isolated fixed point (0:0:1), b is a binary quartic. Every representing quadratic form on R has z^2 in its radical, because the unique kernel relation Q=x^2 y^2-(xy)^2 involves only binary coordinates. But D_1|H is nondegenerate (lambda=0 is the fifth eigenvalue), contradiction.
+- If the concurrence point lies on z=0, choose binary coordinates so b=A y^4+B y^2 z^2+C z^4. Squarefreeness implies A C !=0 and B^2-4AC !=0. Its basic representing matrix on R has rank2. The multiplication map Sym^2 R -> Sym^4 k^3 has one-dimensional kernel, spanned by Q. Therefore the actual matrix of D_1|H differs from this rank2 matrix by a multiple of Q=D_0|H. The pencil contains a rank2 member, contradicting the corank-at-most1 bound. No assumption that this multiple is nonzero is needed.
+
+CERTIFICATE REVIEW
+I inspected and executed check_cubic.py with SymPy1.14.0; all assertions passed. It verifies representative Veronese ranks3/4/6, multiplication-map kernel dimension6, the rank2 concurrent-lines pencil member, the source slice identity, and exact signature arithmetic. It does not itself prove the general congruence classification or interpolation/hyperplane argument; those are supplied above as mathematical proofs. The A4 accounting section depends on a standard stable-model normalization beyond the cubic no-go and must be described separately.
+
+NO MATERIAL GAP FOUND
+The safe broad theorem above follows from elementary projective/linear algebra. It requires nonsingular conics, distinct selected parameter values, squarefree concurrent lines, and degree<=3 as a map to the projective space of plane quartic equations. It is not a theorem about arbitrary geometric families whose quartic coordinate degree has not been bounded. No Lean kernel verification was performed in this review.

@@ -1,5 +1,7 @@
 # Searching for genus-3 families with saturation above the cusp pencil
 
+**Follow-up status (11 October 2026):** The exact [stress execution](SATURATION_STRESS_EXECUTION_2026-10-11.txt) supersedes the degree-two and cubic conclusions below. The degree-two ansatz is permanently singular. A reviewed general algebraic proof excludes the proposed cubic signature; its explicit coefficient and pencil certificates now have focused Lean checks. No new stress row was admitted. The remaining text preserves the original search report.
+
 **11 October 2026, codex/parshin-branch.** This follows `STRESS_MW_TWIST_2026-10-11.md`. It is a paper-level calculation with exact and numerical checks. It makes no Lean claim and reports no new admitted stress row.
 
 Scripts are in `sources/saturation_search_20261011/`. They need Python with SymPy, NumPy and SciPy. The pickles are produced by the scripts, in the order of the reproduction section below.

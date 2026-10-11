@@ -1,0 +1,268 @@
+CUBIC SATURATION SEARCH: INDEPENDENT EXACT GEOMETRIC AUDIT
+2026-10-11. Source: Claude commit9d346bb2, codex/parshin-branch,
+extracted at claude_input.
+Investigator: cusp_geometric_audit. No repository changes, Lean claims,
+commits, numerical least-squares searches or stress admissions.
+
+RESULT
+
+The advertised cubic candidate is impossible with its stated nondegeneracy.
+This is an exact algebraic obstruction, not an inference from stalled starts.
+More generally, a rational family of plane quartics of degree at most3 cannot
+have a smooth generic fiber, five distinct parameter fibers that are doubles
+of smooth conics, and a sixth distinct parameter fiber consisting of four
+DISTINCT concurrent lines. All qualifications are necessary to the statement.
+The proof uses Veronese quadric ranks and a diagonal-pencil corank obstruction.
+It does not prohibit higher-degree families or arbitrary genus-three families.
+
+The degree2 candidate also has two permanent projective singularities and is
+not a genus-three family, independently found by the algebra investigator.
+Its finite-chart eliminants and A6/E6 jet computations cannot repair this.
+
+The LP's cubic values mu=2/5,rho*=15/8 are arithmetically correct as abstract
+signature bookkeeping, but the signature has no geometric producer here and
+would not reach the near1 goal even if it existed. The A4 LP contribution is
+wrong: the standard transverse local chart contributes Hbar=1/10, not0.
+Parameter counting and numerical discriminant windings are not existence or
+exact-multiplicity certificates.
+
+EXACT REPLAY
+
+ check_cubic.py
+Run with a Python containing SymPy, e.g.
+ python check_cubic.py
+All assertions passed. The script verifies the Veronese multiplication kernel,
+rank3/4/6 normal forms, the concurrent-lines pencil's rank2 member, the exact
+unrotated coefficient obstruction, A4 scaling arithmetic and signature values.
+The general proof below is supplied in full; the script's sample normal forms
+are not substituted for the general congruence/classification argument.
+
+1. EXACT ELIMINATION IN THE UNROTATED red1 SLICE
+
+After h=z+lambda/2, the script's conics have the form
+ q1=h^2+R1, q2=h^2+R2,
+ q3=l3*h+k4*l4*rho, q4=l4*h-k3*l3*rho,
+ L=k3*l3^2+k4*l4^2, R1-R2=-L/2.
+The desired relation is q5^2=sum xi qi^2.
+The imposed q5 z^2 coefficient1 means q5=h^2+A*h+B. The h^3 coefficient
+forces A=0. The h coefficient is exactly
+ 2rho*l3*l4*(x3*k4-x4*k3).
+For nonzero rho,l3,l4 this forces x3*k4=x4*k3. But these are precisely the
+colliding cubic parameters -x3/k3=-x4/k4. Every term in the displayed cubic
+F(t) then has the same parameter factor. The nominal degree3 map ceases to
+be a basepoint-free twisted cubic and cannot have the target five separated
+smooth double-conic members.
+
+The concurrent-lines identity is exactly
+ q1^2-q2^2+k3*q3^2+k4*q4^2
+ =L*(L/4-R2+k3*k4*rho^2),
+a binary quartic. This explains the observed branch algebraically.
+This coefficient proof alone applies only to the imposed unrotated gauge;
+a smooth q5 could have zero z^2 coefficient outside that gauge. The invariant
+proof below closes the whole cubic candidate, including such charts and O(K)
+rotations. Excluding the branch by a Rabinowitsch variable cannot create a
+solution to an impossible nondegenerate system.
+
+2. THE VERONESE RANK CLASSIFICATION
+
+Work over an algebraically closed field of characteristic0. Put
+ Z=[[z11,z12,z13],[z12,z22,z23],[z13,z23,z33]].
+The kernel of Sym^2 H0(P2,O(2))->H0(P2,O(4)) is six-dimensional. Its quadrics
+are exactly tr(B*adj(Z)), B a symmetric3x3 matrix. Indeed all six entries of
+adj(Z) vanish on Z=vv^T; they are independent, and dimensions are21-15=6.
+Coordinate changes act by congruence on B up to a nonzero scalar. Diagonalizing
+B reduces it to rank1,2,3. The corresponding nonzero quadric ranks are
+ 3,4,6, respectively; rank5 never occurs.
+Explicit normal forms are
+ rank3: z22*z33-z23^2;
+ rank4: z33*(z11+z22)-z13^2-z23^2;
+ rank6: z11*z22+z11*z33+z22*z33-z12^2-z13^2-z23^2.
+These ranks and their vanishing after substitution zij=vi*vj were checked.
+
+Consequences for a full-support relation among five squared conics:
+Let R be the span of the five conics, r=dim R. The diagonal coefficient form
+on the five coordinates is nondegenerate. Its restriction to the r-dimensional
+image has rank at least2r-5.
+ - r=5 would give a rank5 Veronese relation, impossible.
+ - r<=2 gives a common projective zero by Bezout, so every squared-conic
+   linear combination is singular there.
+ - r=3 gives a nonzero relation of rank<=3, hence rank3. Its support is all
+   R and the normal form makes all conics binary in two linear variables;
+   again they have a common projective zero.
+ - r=4 gives rank3 or4. A rank4 relation has support
+   R=span{z^2,x^2+y^2,xz,yz}; these vanish at[1:+/-i:0], so every quartic in
+   the squared-conic span is singular at these common base points.
+
+Thus a smooth generic quartic can only occur in the r4/rank3 case. Its system
+contains all binary quadrics in two variables and one extra conic. If that
+extra conic has zero coefficient in the transverse variable's square, there
+is again a common base point. Otherwise completing that square puts it in
+ R=span{x^2,y^2,yz,z^2},
+with its unique quadratic relation
+ Q=y^2*z^2-(yz)^2.
+Every quartic in the squared-conic span is invariant under sigma:x->-x.
+Every smooth conic in R has NONZERO x^2 coefficient; otherwise it is binary
+and reducible over the algebraic closure.
+
+3. A GENERAL DIAGONAL-PENCIL LEMMA
+
+Let Delta=diag(delta1,...,delta5) be nondegenerate, and let a=(ai) have all
+ai nonzero and a^T Delta a=0. Put
+ H={z: a^T Delta z=0}.
+Let Beta=diag(beta1,...,beta5), with the five beta_i/delta_i pairwise distinct.
+Then every member of the restricted pencil (Beta-lambda*Delta)|H has corank
+at most1. The restriction of Delta itself has corank1.
+
+Proof: if D=Beta-lambdaDelta is invertible, a restricted kernel vector satisfies
+ Dz=c Delta a. It lies in the span of D^-1Delta a, so the kernel has dimension
+at most1. If D is singular, exactly one diagonal entry, say j, vanishes.
+Its j equation0=c delta_j a_j forces c=0. Thus z is supported on j, but
+z in H and delta_j a_j!=0 then force z=0. The restriction is nonsingular.
+No numerical eigenvalue calculation or genericity assumption is used here.
+
+4. APPLY THE LEMMA TO THE CUBIC INTERPOLATION
+
+For the advertised ansatz, delta=(-x1,-x2,-x3,-x4,1), beta=(1,-1,k3,k4,0).
+The relative diagonal values beta_i/delta_i are pairwise distinct exactly
+when the five double-conic parameters -xi/beta_i and infinity are distinct.
+The smooth-conic x^2 coefficients ai are all nonzero. The rank3 relation's
+radical is x^2, so the four-dimensional conic coefficient image is H above.
+Thus every pencil member formed from the Veronese relation Q and the
+concurrent-lines representing form B must have corank at most1. In particular
+B itself is nonsingular since beta5=0 is the unique zero diagonal entry.
+
+The same argument extends to any degree<=3 family, not merely the ansatz.
+Choose four distinct finite parameters ti carrying doubled smooth conics.
+Lagrange-interpolate the actual degree<=3 vector of quartic coefficients.
+Evaluation at the fifth such parameter t5 gives a relation with every
+coefficient nonzero. Evaluation at the sixth parameter t0, the concurrent
+member, gives beta5=0 and
+ beta_i/delta_i =constant*(t5-ti)/(t0-ti), i=1..4.
+These four values are nonzero and distinct, and are different from beta5/delta5=0.
+The arbitrary scalar representatives of each q_i^2 cancel in this ratio.
+No linear independence of the four initial quartic values needs to be assumed:
+Lagrange interpolation is valid as a vector identity regardless. This also
+handles lower-dimensional degree3 images. Basepoint-free parameterization and
+six distinct parameters are required; a common polynomial parameter factor
+must first be canceled before speaking of a family.
+
+5. FOUR CONCURRENT LINES FORCE A CORANK2 PENCIL MEMBER
+
+A quartic of four distinct concurrent lines has a unique singular point, their
+common vertex O. Its sigma invariance forces O to be fixed by x->-x. The fixed
+locus is the point P=[1:0:0] and the line x=0.
+
+If O=P, the quartic is binary in y,z. Every representing quadratic form on
+R=span{x^2,y^2,yz,z^2} then has zero first row/column, since the only kernel
+relation Q is binary too. Its rank is at most3, contradicting nonsingular B.
+
+If O lies on x=0, change y,z coordinates so O=[0:1:0]. Concurrency and sigma
+invariance give
+ b=A*x^4+B*x^2*z^2+C*z^4,
+with A,C nonzero and B^2-4AC nonzero because all four lines are distinct.
+This quartic has a rank2 representing form B0 on span{x^2,z^2}, since its
+2x2 determinant is AC-B^2/4. Any representing form differs from B0 by kQ,
+because the Veronese multiplication kernel restricted to R is exactly the
+one-dimensional span of Q. Hence the pencil member B-kQ=B0 has rank2,
+corank2, contradicting the lemma. This includes k=0 automatically.
+
+For direct replay, on basis(x^2,y^2,yz,z^2),
+ Q=[[0,0,0,0],[0,0,0,1/2],[0,0,-1,0],[0,1/2,0,0]],
+ B=[[A,0,0,B/2],[0,0,0,k/2],[0,0,-k,0],[B/2,k/2,0,C]].
+The checker verifies
+ det B=A*k^3/4,
+ det(Q-tB)=A*t*(kt-1)^3/4,
+ rank(Q-B/k)=2 for nonzero k,
+and its nonzero minor(4AC-B^2)/(4k^2). The simpler B-kQ formulation avoids
+requiring k!=0 in the geometric argument.
+
+Conclusion: the advertised cubic nondegenerate solution does not exist.
+The obstruction actually applies to any degree<=3 rational plane-quartic family
+with the specified six fibers and a smooth generic fiber. The ordinary cusp
+mentioned in the target signature is not needed for the contradiction.
+It does not rule out degree4 or higher, nonconcurrent line arrangements,
+singular double conics, or arbitrary genus-three stress examples.
+
+6. DEGREE2 CANDIDATE: GLOBAL SINGULARITIES WERE MISSED
+
+The independent algebra investigator's exact audit is
+ DEGREE_TWO_PROOF.txt
+and its exact replay script is check_degree_two.py.
+For the supplied F(s), at Z=0 one has identically
+ F=(s*alpha*X^2+beta*Y^2)^2,
+ F_Z=2(s*alpha*X^2+beta*Y^2)(s*epsilon*X+zeta*Y).
+The X,Y partials vanish too whenever s*alpha*X^2+beta*Y^2=0. For generic
+nonzero s,alpha,beta, this gives two permanent singularities. Hence its generic
+plane curve is not smooth genus3. The exact global square-plus-Z^2 identity
+in that audit confirms the defect.
+The six-root finite-chart eliminant only records additional singularities;
+projective-chart dominant singular components were silently omitted when
+there was no parameter-only eliminant. Correctly ruling out particular higher
+isolated jets does not fix this global failure. This invalidates the family's
+claimed genus3 saturation ledger before discussing how its six units combine.
+
+7. SIGNATURE LP: EXACT NUMBERS, MISSING GEOMETRY, AND A4 CORRECTION
+
+For the nominal cubic signature, the code's abstract arithmetic is correct:
+ Hbar=5/2,
+ k=-2+5/2+3/4+5/6=25/12,
+ mu=Hbar/(3k)=2/5,
+ rho3*=((9/4)k)/Hbar=15/8.
+Even this benchmark is1.875, not near1. The exact no-go above means it is
+not a realizable degree3 signature with a smooth generic quartic.
+
+The genus3 relation used in the table is
+ budget-9*(lambda correction)=Hbar+delta0+3delta1.
+For the transverse A4 chart y^2=x^5+t, use t=s^10,x=s^2X,y=s^5Y.
+The two genus2-tail canonical differentials dx/y and xdx/y have pole weights
+3 and1, hence normalized Hodge correction4/10=2/5. Matching the main cusp
+normalization parameter to tail infinity gives separating plumbing parameter
+s, so normalized delta1=1/10. Consequently
+ Hbar=4-9*(2/5)-3*(1/10)=1/10.
+The tail is genus2 attached at its Weierstrass point, consistent with the
+hyperelliptic closure rather than Hbar0. Primary stable-tail reference:
+Hassett, Local stable reduction of plane curve singularities, section6.2.2,
+https://www.math.brown.edu/bhassett/papers/toric/toric.pdf .
+This is a standard local-chart calculation; it does not construct a global
+family realizing any corrected LP row.
+
+lp.py and lp_check.py currently code A4's Hbar contribution as0. For the
+listed abstract degree2 signature{H,2X2,A4}, replacing it by1/10 changes
+Hbar from1/2 to3/5, mu from5/12 to1/2, and rho3* from9/5 to3/2. The explicit
+degree2 family remains invalid, independently of this corrected arithmetic.
+Any reranked LP list would still be only a signature list, not actual geometry.
+
+The parameter budget15d+3 is the expected dimension of degree-d maps toP14
+modulo source and ambient projective changes. Summed incidence codimensions
+are heuristics unless independence is proved. Their passing is not existence;
+their failing need not be an impossibility result on a special dependent locus.
+Miyaoka-Yau is a necessary surface inequality only after the actual stable
+cover/surface is constructed and its hypotheses checked.
+
+The degree27 plane discriminant and its local multiplicity counts do not by
+themselves produce integral stable lattices, a semistabilizing field, metric
+bounds or an arithmetic ratio. Monodromy costs must also be derived for the
+actual family and twist; a generic local index is not automatically an
+unremovable global orbifold tax. The claimed numeric winding tests are useful
+experiments but not exact multiplicity proofs without certified contour/error
+control. The other report's rho*=1.2 or1.25 rows remain potential signatures
+only, not admitted strong stress examples.
+
+8. WHAT SHOULD BE DISTILLED
+
+Retain the exact Veronese-rank/diagonal-pencil obstruction and the permanent
+singularity identity. They replace repeated least-squares probing with finite
+proof obligations and explain the observed numerical degenerations. Correct
+the A4 signature input and keep all surviving higher-degree signatures as
+unconstructed. If formalized later, the appropriate Lean targets are finite
+symmetric-matrix rank statements, interpolation, and explicit polynomial
+identities, with the geometric coordinate reductions recorded separately.
+
+Do not preserve the cubic numerical near-solutions as evidence of an unknown
+nondegenerate component. Do not infer a global genus3 saturation cap, arithmetic
+BMY, or nonexistence of stress examples from these two constructor failures.
+Full node thickness and the coefficient3 field term remain the target; no
+reduced-node refinement is necessary for any conclusion in this audit.
+
+Independent adversarial reviewer cubic_adversarial checked the broad degree<=3
+interpolation extension and the corank argument and agrees with this no-go.
