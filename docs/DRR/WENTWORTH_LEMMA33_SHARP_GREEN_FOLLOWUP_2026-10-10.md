@@ -94,3 +94,22 @@ the mathematical statements were not weakened. Fixes are being tested.
 This route still does not create a geometric punctured-surface DtN,
 actual complex ± Fourier Parseval equivalence, a Schatten-1 ideal,
 BFK determinant gluing or a global Quillen/Faltings comparison.
+
+## Additional warning: smooth L² is not the unbounded operator domain
+
+The original p. 344 proof says that checking smooth initial boundary data
+suffices. For an unbounded inward harmonic continuation, **smooth alone
+does not ensure that the trace at the inward radius remains in L²**.
+Already in the diagonal benchmark, smooth nonanalytic Fourier data such
+as f_n=e^{-sqrt(n)} (positive n, with conjugate negative coefficients)
+are rapidly decaying in every polynomial weight, but e^{nt}f_n fails
+to be square summable at every t>0. The correct statement needs a
+specified graph-domain core or a proof directly for graph-domain data.
+
+Our new sharp proof intentionally follows the second route: first prove
+weighted form regularity from the *actual* graph via B_t and S_t²,
+then apply scalar finite-mode tangent inequalities and convergent tsums.
+Neither smooth input density in the graph norm nor analytic continuation
+for arbitrary smooth data is silently assumed. This observation is a
+precision warning, not a demonstration that the corrected geometric
+Wentworth Lemma 3.3 is false.
