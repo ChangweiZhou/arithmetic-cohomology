@@ -52,3 +52,20 @@ An inspection of the existing algebraic-to-analytic sheaf map narrows G0a substa
 Thus the first Lean target is **not** analytic frame descent. It is the concrete algebraic construction of the canonical nowhere-zero section s_one of complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf), via actual pullback of the sheaf unit, and a proof that each existing evaluated coefficient u_i is nonzero. ONLY THEN instantiate the explicit formula H_unit,i=1/|u_i|² using existing positivity/smoothness/overlap facts. Avoid an additional chosen unit-coefficient structure or free nonzero-section hypothesis disguised as a constructed object.
 
 **Source-evidence conclusion:** local frames, realization, analytic coefficients, overlap cocycle and scalar section evaluation are already solved. The remaining G0a proof obligation has narrowed to the *canonical pullback unit section and its nonvanishing*. No new Lean theorem is claimed in this audit.
+
+
+## Supplementary metric conventions — Jorgenson–Kramer (user-supplied PDF, §2.1–2.2)
+
+These are SOURCE DEFINITIONS, not a Lean claim. The supplement covers genus g>1; Faltings's original genus-one case remains a separate gate.
+
+**Canonical probability measure and Arakelov residual metric must not be conflated.**
+
+1. The Petersson inner product on the original H⁰(X,Ω¹) is (i/2) ∫ ω ∧ conjugate(η), with the paper's complex form orientation. For an orthonormal basis ω₁,...,ω_g, the canonical form is μ_can = (i/(2g)) Σ ω_j ∧ conjugate(ω_j). It is basis-independent and has total mass one. These are Jorgenson–Kramer §2.1, PDF pp.2–3.
+2. The Green function g_μ satisfies d_z d_z^c g_μ(z,w) + δ_w(z) = μ(z)/vol_μ(X), integral_X g_μ(z,w) μ(z)=0, and g_μ(z,w)+log|z−w|² is locally bounded. The Green regular part must be proved for the ACTUAL kernel.
+3. The residual squared Hermitian metric on Ω¹ is ||dz||²_(μ,res) = lim_(w→z) exp(g_μ(z,w)) |z−w|². Jorgenson–Kramer define μ_Ar as the (1,1)-form associated to the residual metric of μ_can: μ_Ar=(i/2)dz∧dbar(z)/||dz||²_(μ_can,res). Thus μ_Ar and μ_can are GENERALLY DISTINCT. Faltings's canonical probability measure in the normalized Green inversion is μ_can.
+4. The independent canonical metric on the trivial analytic O_X is ||f(P)||² = |f(P)|² in the actual global unit trivialization: ||1||=1. The supplementary paper does not prove the algebraic base-change sheaf isomorphism or its analytification.
+5. Source SIGN WARNING: Faltings §3 uses an additive g_F whose local behavior is +log|z−w| and a vanishing multiplicative exp(g_F). Jorgenson–Kramer use an additive g_JK whose local behavior is −log|z−w|² and a blowing-up exp(g_JK). Locally g_JK is −2g_F to leading logarithmic order, but a GLOBAL conversion must match the canonical measure, PDE normalization and mean zero; do NOT identify their respective G functions as the same symbol.
+
+**G0a updated gate:** an earlier attempted scheme-theoretic base-change unit ISOMORPHISM failed (CI #38101048451), precisely because generic Mathlib pullbackObjUnitToUnit was not known to be invertible for this scheme morphism. It has now been corrected to an actual constructed canonical MORPHISM. The separate new module ComplexFibreCanonicalScalarMetric.lean constructs the norm-one smooth scalar unit on the actual complex-fibre point type. A genuine sheaf-level isomorphism and transport of this norm remain open, independently of any metric on Omega_X.
+
+The omega residual metric cannot be constructed from the Jorgenson–Kramer formula until the actual canonical Green function and regular part have been proved. Never assume the desired residual diagonal limit as a hidden metric structure field and claim G0 or G2 complete.
