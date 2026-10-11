@@ -1,5 +1,15 @@
 # Vojta covering trick versus the genus-three thickness obstruction
 
+
+> **Substantial refinement, 11 October 2026:** The proposed degree-two étale cover / Prym–Petri experiment has now been worked out at the smooth hyperelliptic genus-three point. See the companion [complete 28/35 classification, canonical quadrics, Prym codifferential, and signed Noether transfer gate](PRYM_PETRI_ETALE_DOUBLE_COVER_TEST_2026-10-11.md).
+>
+> There are **28** two-torsion covers of branch-partition type \(2+6\), whose genus-five covering curves **remain hyperelliptic**; their Prym first derivative is blind to the original hyperelliptic normal. The **35** balanced \(4+4\) covers have **nonhyperelliptic, nontrigonal genus-five** canonical curves, but the mixed Prym differential is \((dx)^2/y\), precisely the one missing genus-three Petri quadratic. In appropriate smooth framed local charts the Prym splitting coordinate is a unit times the original Petri transverse coordinate: the new Prym theta curve can **repackage deep Petri contact as genus-two separating-node thickness**, rather than suppress it. This is a strong negative result for the suggested *first-order independent Prym signal*, not a disproof of every global Vojta covering descent.
+>
+> A quantitative **Hodge** transfer exists: \(J(\widetilde C)\) is degree-32 isogenous to \(J(C)\times P\); subtraction of arithmetic Noether gives \(W_3=W_5+(T_5-T_3)-12h_F(P)+O(1)\), with the exact isogeny and genus-normalization constants retained in the companion note. Under a *hypothetical independently proven* \(W_5\le3T_5+O(1)\), an additional sufficient condition is \(T_5-T_3\le3h_F(P)+O(1)\). **This signed comparison is the missing global step, not the existence of a comparison formula.**
+>
+> The original note below remains relevant to the *different* problem of removing full node-thickness multiplicities in favor of reduced conductor/radical counting. The genus-three Petri contact problem and the truncated-counting thickness problem must not be conflated.
+
+
 **Research note — 2026-10-11.** Repository: `ChangweiZhou/arithmetic-cohomology`, branch `codex/parshin-branch`. This note records a **research assessment**, not a new theorem on arithmetic BMY, a Lean formalization, or a completed Vojta descent. No proof by authority is intended. Every conditional step below is identified.
 
 ## 0. Verdict
