@@ -33,3 +33,14 @@ lake env lean RequestProject/Faltings/Calculus/DivisorZetaCoverDensity.lean
 ```
 
 After typechecking, build a **finite-μ union theorem** and then prove the actual cover-series majorization from divisor pushforward and projection formula on the source curve. Work on the same branch; do not repair irrelevant §3 heat-parametrix infrastructure just to progress §8. In parallel track §7 genus-one eta/Delta calculations as an independent earlier-section obligation. Cross-check any merge only after inspecting newer `main` sources.
+
+
+## Same-branch continuation: all finite residue degrees
+
+`RequestProject/Faltings/Calculus/DivisorZetaFiniteUnion.lean` has now also been
+added at commit `b1b8d85` (still **UNVERIFIED**):
+
+- `divisorSeries_density_zero_of_finite_majorant`: proves the finite exceptional-series sum is locally bounded and density-zero when the base has a positive simple-pole lower estimate.
+- `theorem9b_finiteResidueDegrees_conditional`: derives the fixed-μ strict gap separately for every integer μ in a finite index set, proves each bound from the explicit cover hypotheses, then handles their sum. It does **not** assume zero density for any μ.
+
+This removes the *numerical/finite-union* proof bottleneck in Theorem 9(b), subject to Lean verification. The remaining real mathematical bottlenecks are supplying the actual divisor series and the three interface estimates from original geometry. In particular, the input `hUnion` is the unproved divisor lifting/degree partition, **not** a harmless set-theoretic axiom. Do not call Theorem 9(b) proved until it is discharged.
