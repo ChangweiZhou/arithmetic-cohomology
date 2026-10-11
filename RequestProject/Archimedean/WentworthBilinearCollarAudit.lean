@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthBilinearCollar
+#print axioms ArithCoh.Archimedean.WentworthCollar.mixedEnergy_symm
+#print axioms ArithCoh.Archimedean.WentworthCollar.divergence_mixedFlux
+#print axioms ArithCoh.Archimedean.WentworthCollar.rectangle_bilinear_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.mixedNormalFlux_eq_shift
+#print axioms ArithCoh.Archimedean.WentworthCollar.periodic_bilinear_green_shift

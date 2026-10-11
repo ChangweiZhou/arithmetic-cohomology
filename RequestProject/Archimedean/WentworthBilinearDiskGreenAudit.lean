@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthBilinearDiskGreen
+#print axioms ArithCoh.Archimedean.WentworthCollar.mixedEnergy_logPullback
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_mixedGreen_logPolar
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_bilinear_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.continuous_mixedRoundFlux
+#print axioms ArithCoh.Archimedean.WentworthCollar.mixedNormalFlux_logPullback_eq
+#print axioms ArithCoh.Archimedean.WentworthCollar.tendsto_mixedNormalFlux_logPullback_atBot
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_bilinear_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_mixed_harmonic_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_harmonic_mixedFlux_symm

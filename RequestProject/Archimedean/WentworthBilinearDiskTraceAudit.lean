@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthBilinearDiskTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_mixed_inner
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_mixed_inner
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_bilinear_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_harmonic_symm
