@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ComplexFibreScalarAdjointWeakPDE
+
+/-! Direct trust audit of compact holomorphic cancellation and the actual weak scalar PDE. -/
+
+#print axioms ArithCoh.Archimedean.exists_chartCompactHolomorphicExtension
+#print axioms ArithCoh.Archimedean.ChartHasWeakDpartial.compact_conjugate_holomorphic
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaCutoffWeight_continuousOn
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaWeightedChartCutoff
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaWeightedChartCutoff_ae
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaWeightedChartCutoff_support
+#print axioms ArithCoh.Archimedean.complexFibreAdjointScalarCutoff_conjugate_unit
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedAdjointGraph_hasWeakDpartial
+#print axioms ArithCoh.Archimedean.complexFibreScalarAdjointGraph_hasWeakDpartial
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarAdjoint_hasWeakDpartial
