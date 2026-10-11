@@ -1,17 +1,16 @@
 module
 
 public import RequestProject.Archimedean.AlgebraicFibres
-public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import RequestProject.Faltings.Calculus.StructureSheafUnitMetric
 public import RequestProject.Faltings.Calculus.TopologicalOpensFinal
 
 /-!
 # Faltings G0a: the genuine unit line under the original complex-fibre base change
 
 The original structure-sheaf pullback carries its canonical comparison map.
-This file constructs the exact finality condition missing in the earlier
-attempt: inverse images of open sets preserve the terminal object.
-The comparison then becomes a genuine sheaf-module isomorphism. The proof
-is split into a Mathlib-only module, allowing rapid independent checking.
+The exact unit-sheaf base-change isomorphism and its global section are
+provided by the standalone scheme-theoretic source module. This file
+specializes them to the original complex fibre; no metric is postulated.
 
 The source is exactly the original sheaf pullback used by complexLine,
 not a newly supplied trivialization or a free metric witness.
@@ -46,10 +45,9 @@ previous attempted `asIso`, this provides the precise finality proof:
 continuous inverse image on opens sends ⊤ to ⊤. -/
 noncomputable def complexFibrePullbackUnitIso :
     complexLine C sigma (SheafOfModules.unit C.X.ringCatSheaf) ≅
-      SheafOfModules.unit (complexFibre C sigma).ringCatSheaf := by
-  letI : (TopologicalSpace.Opens.map (complexFibreι C sigma).base).Final :=
-    ArithCoh.Faltings.Calculus.opensMap_final (complexFibreι C sigma).base
-  exact asIso (complexFibrePullbackUnitHom C sigma)
+      SheafOfModules.unit (complexFibre C sigma).ringCatSheaf :=
+  ArithCoh.Faltings.Calculus.schemePullbackStructureSheafIso
+    (complexFibreι C sigma)
 
 /-- The actual global unit section of the original pulled-back sheaf.
 It is the inverse image of the unit sheaf's identity section under the
@@ -59,9 +57,7 @@ The independent source-side finality lemma compiled in CI #38103750100.
 This original geometric integration module is not yet compiler-certified. -/
 noncomputable def complexFibrePulledUnitSection :
     (complexLine C sigma (SheafOfModules.unit C.X.ringCatSheaf)).sections :=
-  SheafOfModules.sectionsMap
-    (complexFibrePullbackUnitIso C sigma).inv
-    ((SheafOfModules.unit (complexFibre C sigma).ringCatSheaf).unitHomEquiv
-      (𝟙 (SheafOfModules.unit (complexFibre C sigma).ringCatSheaf)))
+  ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection
+    (complexFibreι C sigma)
 
 end ArithCoh.Archimedean
