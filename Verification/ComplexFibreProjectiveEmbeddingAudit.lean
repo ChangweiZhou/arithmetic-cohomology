@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreProjectiveEmbedding
+
+#print axioms ArithCoh.Archimedean.complexFibreProjectiveEmbedding_projection
+#print axioms ArithCoh.Archimedean.complexFibreProjectiveEmbedding_base
+#print axioms ArithCoh.Archimedean.complexFibreProjectiveEmbedding_isPullback
+#print axioms ArithCoh.Archimedean.complexFibreProjectiveEmbedding_isClosedImmersion
+#print axioms ArithCoh.Archimedean.complexFibreProjectiveEmbedding_chart

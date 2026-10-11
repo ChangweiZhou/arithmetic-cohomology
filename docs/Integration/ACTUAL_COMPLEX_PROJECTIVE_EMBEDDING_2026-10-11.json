@@ -1,0 +1,72 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The original arithmetic closed projective embedding is base changed to the already constructed actual complex fibre, with genuine cartesian square and proved closed immersion.",
+  "construction": "Constructs the actual ambient projective base change and the unique map from the original complex fibre using its genuine arithmetic square. Proves the square is cartesian by pullback cancellation, derives closed immersion by base change, and identifies inverse images of every standard projective chart with the original complex-fibre charts.",
+  "remaining": "Original conormal base-change comparison and determinant adjunction remain separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean",
+      "source_sha256": "9cff07722f37478e34e5cb805ad4c3148ed116c23225418009c1c4b4c3085efa",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+        "source_sha256": "9cff07722f37478e34e5cb805ad4c3148ed116c23225418009c1c4b4c3085efa",
+        "exit_code": 0,
+        "seconds": 4.57880409900099,
+        "log": "ComplexFibreProjectiveEmbedding-actual-complex-embedding-complexfibreprojectiveembedding-first01-20261011T1018.log",
+        "finished_at_utc": "2026-10-11T10:24:56.027515+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreProjectiveEmbeddingAudit.lean",
+      "source_sha256": "fd68cc30a57c29107be6fbac708ca1781a8b8256921838bb0f2d2bf95da069ad",
+      "result": {
+        "module": "Verification.ComplexFibreProjectiveEmbeddingAudit",
+        "source_sha256": "fd68cc30a57c29107be6fbac708ca1781a8b8256921838bb0f2d2bf95da069ad",
+        "exit_code": 0,
+        "seconds": 9.394117957999697,
+        "log": "ComplexFibreProjectiveEmbeddingAudit-actual-complex-embedding-complexfibreprojectiveembeddingaudit-first01-20261011T1018.log",
+        "finished_at_utc": "2026-10-11T10:25:05.453930+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "29fe301ff64c15c98b2b175ecf1ee520277d61c211aa82af2f2e12c3a6001c60",
+      "log_path": "docs/Integration/Logs/actual-complex-projective-embedding-2026-10-11/ComplexFibreProjectiveEmbeddingAudit-actual-complex-embedding-complexfibreprojectiveembeddingaudit-first01-20261011T1018.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreProjectiveEmbedding_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreProjectiveEmbedding_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreProjectiveEmbedding_isPullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreProjectiveEmbedding_isClosedImmersion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreProjectiveEmbedding_chart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside the unchanged pending 34-file approval request."
+}

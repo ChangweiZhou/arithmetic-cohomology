@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveCanonicalSheafNormalization
+
+#print axioms ArithCoh.Geom.chartCoordinateSheafificationIso_unit_apply
+#print axioms ArithCoh.Projective.projectiveCanonicalSheafIso_coordinate_generator
