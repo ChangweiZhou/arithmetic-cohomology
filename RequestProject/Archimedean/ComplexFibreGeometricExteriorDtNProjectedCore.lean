@@ -130,11 +130,9 @@ theorem graphSum_projectedGraphPair_exact_of_surjective
     (hSurj : Function.Surjective (graphSum G))
     (f : V) :
     graphSum G (projectedGraphPair G hClosed hPositive f) = f := by
-  have hR : (graphSum G).range = ⊤ :=
-    LinearMap.range_eq_top.mpr hSurj
   rw [graphSum_projectedGraphPair]
-  exact Subtype.ext_iff.mp ((graphSum G).range.orthogonalProjection_starProjection_eq_self
-    (by rw [hR]; trivial))
+  change (graphSum G).range.starProjection f = f
+  exact ((graphSum G).range.starProjection_eq_self_iff).2 (hSurj f)
 
 end ArithCoh.Archimedean.GeometricShiftRange
 
