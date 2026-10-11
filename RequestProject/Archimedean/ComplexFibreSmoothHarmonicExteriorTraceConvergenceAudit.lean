@@ -1,0 +1,10 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothHarmonicExteriorTraceConvergence
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothHarmonicExteriorTraceApproxChoice
+#print axioms ArithCoh.Archimedean.complexFibreSmoothHarmonicExteriorTraceApproxChoice_spec
+#print axioms ArithCoh.Archimedean.complexFibreSmoothHarmonicExteriorTraceApproxChoice_tendsto
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealTrace_mem_closure_smoothHarmonicExterior_traces
