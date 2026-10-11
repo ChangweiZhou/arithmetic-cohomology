@@ -1,6 +1,7 @@
 import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Tactic
+import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
 
 /-!
 # Faltings 1984 p.421: exact finite-unit orbit-volume factor
@@ -112,5 +113,33 @@ theorem finiteUnitAction_full_tsum_eq_card_mul_orbits
           intro q
           simp [tsum_fintype, Finset.sum_const, nsmul_eq_mul]
     _ = _ := by rw [ENNReal.tsum_mul_left]
+
+/-- The same exact finite-orbit factor on genuine nonzero
+O_K-integral sections; no artificial group action or abstract orbit
+cardinality factor is assumed. The hTorsionFree hypothesis is the
+source's geometric fact from flatness of the original section sheaf,
+not a disguised analytic residue or summability condition. -/
+theorem numberField_finiteUnits_fullSectionSum_factor
+    {K : Type*} [Field K] [NumberField K]
+    [Fintype ((𝓞 K)ˣ)]
+    {M : Type*} [AddCommGroup M] [Module (𝓞 K) M]
+    (hTorsionFree : ∀ (f : M), f ≠ 0 →
+      ∀ a : (𝓞 K), a • f = 0 → a = 0)
+    (weight : {f : M // f ≠ 0} → ℝ≥0∞)
+    (hInvariant : ∀ (u : (𝓞 K)ˣ)
+      (f : {f : M // f ≠ 0}), weight (u • f) = weight f) :
+    (∑' f : {f : M // f ≠ 0}, weight f) =
+      (Fintype.card ((𝓞 K)ˣ) : ℝ≥0∞) *
+        (∑' q : arithmeticSectionUnitOrbits (K := K) (M := M),
+          weight (arithmeticSectionOrbitRep q)) := by
+  have hFree : ∀ f : {f : M // f ≠ 0},
+      Function.Injective (fun u : (𝓞 K)ˣ => u • f) := by
+    intro f u v h
+    exact (torsionFree_unit_orbit_injective f.val f.property
+      (hTorsionFree f.val f.property))
+      (congrArg Subtype.val h)
+  exact finiteUnitAction_full_tsum_eq_card_mul_orbits
+    hFree weight hInvariant
+
 
 end ArithCoh.Faltings.Calculus
