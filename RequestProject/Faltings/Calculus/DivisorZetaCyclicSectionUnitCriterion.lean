@@ -113,14 +113,16 @@ noncomputable def arithmeticUnitOrbitsEquivCyclicSubmodules :
 
 /-- Original geometric H⁰: the cyclic-submodule interpretation
 applies to the true scheme-theoretic integral section space.
-Torsion-freeness must come from the original flat curve geometry;
-it is not postulated as a consequence of the class zeta theorem. -/
+Its torsion-freeness is now a THEOREM from the actual projective-flat
+curve and line-bundle hypotheses in GeometricH0UnitOrbit; it is no
+longer a hypothesis of this endpoint or a hidden class-zeta input. -/
 noncomputable def originalCurveH0UnitOrbitsEquivCyclicSubmodules
     (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
-    [Module.IsTorsionFree (𝓞 K) (originalCurveIntegralH0 C L)] :
+    (hL : LocallyRankOne L) :
     originalCurveH0UnitOrbits C L ≃
       nonzeroCyclicSectionSubmodules
-        (K := K) (M := originalCurveIntegralH0 C L) :=
-  arithmeticUnitOrbitsEquivCyclicSubmodules
+        (K := K) (M := originalCurveIntegralH0 C L) := by
+  letI := originalCurveIntegralH0_torsionFree C L hL
+  exact arithmeticUnitOrbitsEquivCyclicSubmodules
 
 end ArithCoh.Faltings.Calculus
