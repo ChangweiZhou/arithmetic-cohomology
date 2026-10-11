@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletEuler
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_unitCore_derivative
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_hasWeakDbarOn
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletWeakExterior_exists
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_cutoff_pairing
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_test
