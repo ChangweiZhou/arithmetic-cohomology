@@ -124,3 +124,59 @@ There is NO `hNormUpper` premise in that final endpoint. The source's exact -s*r
 **Compiler status:** source-level only. New named declarations contain no intentionally added `sorry`/custom `axiom`, but that is NOT a kernel acceptance test. Audit: `RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean`. The original `RequestProject/Faltings.lean` umbrella import has not been changed. No CI or GitHub Actions run was triggered. No merge to main.
 
 **Next reverse producer:** use the genuine original `Γ(X,O(D₀+E))` integral section module from existing DRR global-cohomology infrastructure; prove its O_K-unit action and Cartier principal divisor class-preservation on the actual semistable surface; then identify fixed-class orbits with source effective divisors. This is more useful than adding a new generic `hOrbitCount` assumption. In parallel investigate the genuine Epstein lattice zeta simple-pole producer for Z07, which is NOT available from the right-half-plane lattice convergence lemma alone.
+
+## Additional Z06/Z07 source-faithfulness: COMPLEX parameter and positive pole
+
+`DivisorZetaFixedClassFromUnitOrbits.lean` now assumes
+covariance of BOTH the original local L² metric and the Green
+logarithmic means under actual integral units, and derives that
+the quotient height is well-defined. It proves REAL `s>h0/r`
+series convergence with the existing Green/Epstein-to-discrete
+lattice majorant.
+
+`DivisorZetaComplexHalfPlaneFromUnitOrbits.lean` transports
+this to the source's COMPLEX half-plane using the exact norm
+
+```
+‖exp(-s·r·λ)‖_ℂ = exp(-(Re(s)·r)·λ).
+```
+
+It proves absolute summability of the genuine unit-orbit
+Dirichlet weights for `Re(s)>h0/r` under the displayed original
+metric/geometric inputs, **not** meromorphic continuation.
+
+For Z07, Mathlib's pinned
+`tendsto_sub_mul_tsum_nat_rpow` proves the 1-dimensional
+Riemann zeta right-hand residue. The new
+`DivisorZetaRankOnePoleTest.lean` derives the rescaled rank-one
+norm-lattice pole
+
+```
+lim_{s↓1/r} (s-1/r) Σ_{n≥1} n^(-s r) = 1/r > 0.
+```
+
+It is a model of the rank-one quotient over Q, not an
+identification with Faltings's original arithmetic divisor
+series. In particular, neither this test nor an upper Epstein
+bound determines the pole of a general Green-weighted class
+series: an arbitrary exponentially thinned positive subseries
+may lie under an Epstein majorant yet have no pole.
+
+The genuinely missing analytic Z07 critical path is:
+
+1. Construct the actual unit-orbit theta kernel and geometry-of-numbers
+   normalization for a full projective module (arithmetic section lattice)
+   over O_K, with the original real/complex L² metrics.
+2. Prove Poisson transformation / Mellin continuation with exact
+   covolume factor (and torsion-unit quotient), not merely a
+   convergence comparison.
+3. Control Faltings's original Green-based height against that
+   kernel sufficiently precisely to transfer the residue; a
+   one-sided inequality does not suffice.
+4. Establish a strictly positive residue for each relevant
+   effective class using the genuine nonzero section lattice
+   and its covolume. Then invoke Z13's uniform class envelope.
+
+Current focused source audit is
+`RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean`.
+None of the new Lean sources has been kernel-checked here.
