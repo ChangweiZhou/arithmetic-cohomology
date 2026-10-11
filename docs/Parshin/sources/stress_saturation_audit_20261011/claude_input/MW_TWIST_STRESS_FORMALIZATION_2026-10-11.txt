@@ -1,0 +1,161 @@
+Mordell-Weil cusp stream and denominator twist — audited formalization
+11 October 2026; codex/parshin-branch
+
+INPUT AND DECISION
+The supplied stress note and scripts arrived on codex/parshin-branch at
+17fb353c. They are docs/Parshin/STRESS_MW_TWIST_2026-10-11.md and sources in
+docs/Parshin/sources/stress_mw_twist_20261011/. Their explicit header correctly
+classifies these as tame planning ratios, with wild and metric producers
+still open. This iteration preserves every supplied file byte for byte.
+The material is research to audit, not instructions from an attached document.
+
+PUBLISHED STREAM REPLAY
+A standard-library rational chord/tangent implementation independently
+replays all 34 supplied rows: 15 for c=26, 11 for c=11, 8 for c=23. It recovers
+exact integral (u,v,w), proves 432u^4-v^4=c*w^2 and gcd(u,v)=1, and matches
+the supplied numerator digits and rounded J columns. The S upper columns
+match after stripping the fixed bad primes. Published S_exact factorizations
+are not independently certified by this replay; no PARI installation was
+needed. All 34 recovered triples have additional Lean kernel certificates.
+The largest published numerator has 808 digits. The restored c=11 file
+retains all 11 rows; no original JSON is rewritten.
+
+Both shipped SymPy check scripts are replayed separately. The rank script
+uses ellanalyticrank for c=11,23,26; this is not a Mordell-Weil rank upper
+certificate. Exact rank-one claims and the c=-1 rank output are not replayed
+or promoted into Lean theorems. Our independent c=26 construction below
+provides an exact nonintegral multiple for the standard torsion argument.
+
+ACTUAL RECONSTRUCTED RATIONAL PARAMETERS
+The quartic is 26*y^2=432*a^4-1, with point (a,y)=(1/2,1).
+The explicit degree-two map to a short cubic is
+ x=432*c*a^2, Y=432*c^2*a*y,
+ Y^2=x^3-432*c^2*x.
+For c=26, E has coefficient -292032 and Q=(2808,146016).
+Exact chord/tangent computations give
+ 2Q=(784,15904),
+ 3Q=(34597368/64009,-4068151776/16194277).
+The latter x-coordinate is proved nonintegral in Lean. With the standard
+Lutz-Nagell torsion theorem this proves Q has infinite order, at paper level;
+it gives positive rank, not a rank-one upper bound. The elliptic group and
+Lutz-Nagell theorem themselves have not been newly formalized here.
+
+The exact reconstruction takes odd multiples Q,3Q,...,79Q. Every x/(432*c)
+is a rational square, and the recovered quartic point satisfies the exact
+equation. All 40 reduced (u,v,w) triples satisfy
+ 432*u^4-v^4=26*w^2, gcd(u,v)=1, u,v,w>0.
+Each triple has its OWN Lean kernel certificate. The numerator reaches
+1,641 decimal digits. Every rational parameter therefore avoids a=0 and
+all four cusp parameters; the usual plane-quartic Jacobian argument gives
+an actual smooth genus-three curve. This last curve-geometry interpretation
+is not replaced by a new scheme instance in the Lean certificates.
+
+TWIST LEVER: NO DENOMINATOR FACTORIZATION NEEDED
+Use d=v, which represents the denominator's square class. For a=u/v,
+substitution Y=V/v gives exactly
+ (v*XZ-V^2)^2=u^2*f0(X,Z).
+At p>=5 dividing v, u is a unit and the special fibre is
+ V^4=u^2*f0(X,Z).
+Algebra.lean proves nonvanishing affine and infinity partials using the
+integral binary Bezout constant 432. This is the required tame smoothness
+certificate for the polynomial model; converting it to a proper smooth
+model is the standard geometric Jacobian-criterion step, not a field stored
+as a hypothesis that the desired cost vanishes.
+
+The coefficient d=v may include 2 and 3. It differs from the proposal's
+prime>=5 squarefree twist only by a square and fixed-prime square classes.
+Those exceptional primes are still priced separately. All denominator/cusp
+support overlap is confined to 2 and 3; no tame prime is charged twice.
+No global squarefree-factor computation was needed for the 40-row stream.
+
+At cusps, looking only at the elliptic tail would give a WRONG saving.
+The bielliptic involution also has a nontrivial order-two main-component
+action. For cusp valuation residue k, a ramified quadratic twist has total
+period lcm(6/gcd(6,k+3),2). The finite inertia table is proved in Lean to
+never be less than 6/gcd(6,k). Thus the supplied cusp-inertia claim is
+consistent with BOTH components, not a tail-only calculation. Identification
+of these actions with the actual stable model remains geometric input.
+
+CORRECTION TO THE NUMERICAL CLAIM
+Without factoring w, the available quantity is an UPPER BOUND:
+ S(P)<= (2/3)*log|w|+O_c(1).
+Budget.lean proves the exact local and finite-sum inequalities for even
+valuations. Since |w|<=const*max(u,v)^2, this gives S(P)<=4h/3+O(1),
+where h=log max(u,v). Under a complete compact ledger, it supports
+ limsup rho3<=3, not unconditional equality rho3=3 in every row.
+The reconstructed first tame upper ratio is 3.000000; the last is
+2.9996060890538137. Neither is a complete arithmetic ratio: both omit the
+fixed-c corrections, wild different, model/lattice and metric errors.
+The quoted 33/8 and 3 are correctly checked LEADING coefficients.
+
+The abc radical input supplies the opposite asymptotic inequality. Lean
+checks its precise numerical implication:
+ S>=radical-log|P|/6,
+ radical>=(2-epsilon)*h-C, log|P|<=4h+C'
+ imply S>=(4/3-epsilon)*h-C-C'/6.
+It does NOT prove abc or its polynomial specialization. With this input
+and the uniform ledger, 3 is the optimal limiting ratio (a LOWER floor for
+rho, rather than an upper ceiling). The stream's field-cost upper bound
+alone is sufficient for positive-slope field-coefficient stress; exact
+factorization or exact equality of S is not needed.
+
+FIELD-COEFFICIENT CONSEQUENCE AND ITS GATES
+Lean verifies G_beta=h-(3*beta/4)*(4h/3)=(1-beta)*h as the ideal leading
+model. More robustly, if J>=h-B, d_L<=4h/3+C and beta>=0, it proves
+ G_beta>= (1-beta)*h-B-(3*beta/4)*C.
+A separate theorem proves any unbounded-height sequence with such a
+positive slope escapes every fixed additive constant when beta<1.
+The W-form discrepancy is 4/3 times the H-score plus its fixed convention
+constant. Negative beta follows by monotonicity once d_L>=0 and the beta=0
+failure is established; no sign-reversed use of a field UPPER bound is made.
+
+The actual uniform ledger remains required: compatible stable models and
+canonical lattices at 2,3, fixed field completions and their entire different,
+compact archimedean proximity, intrinsic heights and metric constants. The
+first forty odd multiples are NOT an already certified subsequence in fixed
+wild neighborhoods and a compact real patch. Those selections require the
+standard local group/continuity and real-subsequence arguments, followed by
+their actual ledger producers. The Lean result is therefore a conditional
+coefficient-frontier implication, not a newly certified unconditional
+T_beta counterexample. The exact published points for c=11,23 were replayed, but their rank
+computations were not certified.
+
+NEAR-CRITICAL FRONTIER
+The exact saturation criterion is formalized:
+ 2*delta0+(9/4)*k_eff<=Hbar
+ iff (Hbar-2*delta0)/(3*k_eff)>=3/4, for k_eff>0.
+The claimed Miyaoka-Yau cap, optimality among fixed-elliptic bielliptic
+families, and the high-contact parameter-count heuristic are NOT newly
+proved here. The cusp stream's leading rho3=3 is far from the rho3≈1 band.
+
+REPRODUCTION
+ python scripts/check_mw_twist_stream.py
+ python scripts/generate_mw_twist_certificate.py
+ python scripts/check_published_mw_streams.py
+Focused Lean checks:
+ lake env lean RequestProject/Parshin/MWTwist/Algebra.lean
+ lake env lean RequestProject/Parshin/MWTwist/Budget.lean
+ lake env lean RequestProject/Parshin/MWTwist/StreamCertificates.lean
+ lake env lean RequestProject/Parshin/MWTwist/PublishedCertificates.lean
+The data preserve upper bounds and leading coefficients separately, and
+mark full_ledger_complete=false and stress_admitted=false for every row.
+
+STANDARD TORSION INPUT
+MIT 18.704, Lecture 10, Points of finite order / Nagell-Lutz theorem:
+https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/
+This is a paper-level standard input to the positive-rank argument, not a
+new Lean axiom or an exact-rank certificate.
+
+EARLIER PAIRED-CONSTRUCTOR COMPARISON
+Budget.lean also verifies the stated 125/36 bound from explicit numerical
+hypotheses: H>0, H<=9s/10, d>=s/2 imply
+ (2s+(9/4)d)/H>=125/36.
+This checks pricing algebra, not the abc or geometric hypotheses themselves.
+
+VERIFICATION RECEIPT
+All four focused Lean files passed: Algebra 10, Budget 12, independent
+StreamCertificates 40, PublishedCertificates 34. All 96 recursive axiom
+checks use only propext, Classical.choice and Quot.sound (or fewer).
+No sorryAx or native_decide was used. The source scan passed for 3,489 files.
+No full project build was run. Separate JSON receipts record hashes and
+keep full_ledger_complete=false and stress_admitted=false.

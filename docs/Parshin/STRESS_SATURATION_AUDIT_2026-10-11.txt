@@ -1,0 +1,245 @@
+EXACT OBSTRUCTIONS AND THE SURVIVING ARITHMETIC STREAM
+11 October 2026
+
+Source under review: ChangweiZhou/arithmetic-cohomology,
+codex/parshin-branch, pinned commit 9d346bb2 (parent 21a729d4).
+This audit lives on the existing codex/parshin-ramification branch. It does
+not merge the source branch. Mathematical proofs and exact computational
+checks are distinguished below; no new Lean verification is claimed.
+
+RESULT
+
+Two suggested routes to greater saturation can be ruled out by exact
+algebra. The degree-two ansatz never has a smooth plane-quartic member.
+The cubic signature is impossible even beyond the supplied ansatz.
+Neither obstruction rules out stressful genus-three curves in general.
+
+The pointwise bielliptic twist and Mordell--Weil construction survive.
+They give actual smooth rational curves, an infinite stream, and a useful
+upper bound on the field cost. They do not yet give an admitted
+near-critical row for full-thickness BMY with field coefficient three.
+The remaining separation is between exact algebraic/local construction
+and the actual stable/Petri/metric ledger, including fixed wild costs.
+
+1. THE DEGREE-TWO CANDIDATE HAS PERMANENT SINGULARITIES
+
+The proposed family is
+ F_s=s q^2+(1-s)(g1-s g2),
+ q=alpha X^2+beta Y^2+gamma Z^2+epsilon XZ+zeta YZ,
+ g1=beta^2Y^4+2beta zeta Y^3Z+c1Y^2Z^2+c2YZ^3+c3Z^4,
+ g2=alpha^2X^4+2alpha epsilon X^3Z+d1X^2Z^2+d2XZ^3+d3Z^4.
+Four distinct concurrent lines at the two specified endpoints require
+alpha beta !=0. The endpoint contact constraints produce the displayed
+absence of an XY term and the copied leading coefficients.
+
+Exact expansion gives
+ F_s=Q_s^2+(1-s)Z^2 R_s,
+ Q_s=s alpha X^2+beta Y^2+s epsilon XZ+zeta YZ+s gamma Z^2,
+ R_s=s(epsilon^2+2alpha gamma-d1)X^2+(c1-zeta^2)Y^2
+     +s(2gamma epsilon-d2)XZ+c2YZ+(s gamma^2+c3-s d3)Z^2.
+
+In particular, on Z=0,
+ F_s=(s alpha X^2+beta Y^2)^2,
+ (F_s)_Z=2(s alpha X^2+beta Y^2)(s epsilon X+zeta Y).
+The X and Y derivatives also contain s alpha X^2+beta Y^2. For every
+finite s !=0 there are two distinct geometric points on Z=0 at which
+F_s and all its partial derivatives vanish. At s=0 and infinity there
+are concurrent lines, and at s=1 a double conic. No member is smooth.
+
+The permanent singularities are ordinary nodes when
+ s(1-s)alpha beta K !=0,
+ K=beta(epsilon^2+2alpha gamma-d1)-alpha(c1-zeta^2).
+An irreducible reduced member then has normalization genus at most one,
+and genus one if it has no other singularities. The plane discriminant
+is identically zero. Consequently the source's finite discriminant
+budget, six residual units and proposed saturation bound do not apply.
+
+The source elimination script discarded the zero elimination ideal in
+the infinity charts: the singular locus there dominates the parameter
+line. This is not evidence for absence of singularities. As an additional
+check, the rational member
+ (X^2-Y^2+Z^2)^2+Z^3(X-Y)=0
+has an A4 point at (1:1:0) and an A2 point at (1:-1:0), while the original
+q is nonsingular and both endpoint binary quartics are squarefree. This
+also disproves the global 'only A1--A3' assertion. The repaired finite
+chart classification is isolated A1, A2, A3, or a reducible D4 case.
+
+Full derivation and exact local coefficients:
+ sources/stress_saturation_audit_20261011/DEGREE_TWO_PROOF.txt.
+
+2. A GENERAL LOW-DEGREE CUBIC OBSTRUCTION
+
+Theorem. Over an algebraically closed field of characteristic zero, a
+generically nonsingular plane-quartic parameter map P1 -> P14 of degree
+at most three cannot have five distinct fibers that are squares of
+nonsingular conics and a sixth fiber that is a squarefree product of
+four concurrent lines.
+
+Here degree is the degree of the map to the fixed projective space of
+plane-quartic equations, after removing common factors. This is not a
+degree bound on an arbitrary genus-three moduli family. A cusp is not
+needed in the theorem, so the advertised five-double-conic/concurrent-
+lines/cusp signature is ruled out before its cusp is imposed.
+
+Proof outline, with the full proof and independent review archived:
+
+Choose all six parameters finite. Interpolate F(t) at four conic values
+t_i, with cubic Lagrange polynomials L_i. Absorb nonzero scalar factors
+into conic equations q_i. The fifth conic at t5 and the concurrent member
+at t0 give
+ sum L_i(t5)q_i^2-q5^2=0,
+ b=sum L_i(t0)q_i^2.
+The relation has full support. Its diagonal coefficient form D0 on five
+coordinates is nondegenerate. The second diagonal form D1 has fifth
+coefficient zero, and its five eigenvalue ratios relative to D0 are
+pairwise distinct: the first four are proportional to
+ (t5-t_i)/(t0-t_i), and the fifth is zero.
+
+Quadratic relations among the six plane-conic monomials are exactly
+ trace(B adj(T)), with B symmetric and T a symmetric 3x3 matrix of
+coordinates. Congruence diagonalization shows their nonzero ranks are
+3, 4, 6. If the five conics span five dimensions, the rank-five relation
+is impossible. A span of at most two has a common projective point.
+A span of three, or a four-dimensional span with rank-four relation,
+also has a common point by the rank classification. All quartics in the
+span of the conic squares are singular at a common point.
+
+The only remaining generically smooth case is a four-dimensional conic
+space with rank-three relation. After completing the square it is
+ R=span{x^2,xy,y^2,z^2}, with relation x^2y^2-(xy)^2.
+Every smooth conic has nonzero z^2 coefficient a_i. In the five-coordinate
+space its coefficient image is the hyperplane H=a-perp for D0; every
+a_i is nonzero. Each ambient D1-lambda D0 is invertible or has just one
+coordinate radical. Its restriction to H has corank at most one; when
+that radical occurs it lies outside H, so the restriction is invertible.
+The member D0 at infinity likewise has corank one.
+
+But b is invariant under z -> -z. Its unique concurrence point is fixed.
+If that point is (0:0:1), b is binary and its representing form is singular,
+contrary to invertibility of D1 restricted to H. If it is on z=0, coordinates
+give b=A y^4+B y^2z^2+C z^4. Its basic representing form on R has rank two.
+Any other representative differs by a multiple of the unique relation
+Q=x^2y^2-(xy)^2. Thus the pencil spanned by D0,D1 has a rank-two member,
+contrary to the corank bound. This proves the theorem.
+
+This is an algebraic obstruction, independent of Miyaoka--Yau, arithmetic
+Noether, thickness estimates, and field discriminants. It does not exclude
+degree-four/higher candidates, signatures with singular conics or repeated
+parameters, or arbitrary genus-three arithmetic stress.
+
+Full proof: sources/stress_saturation_audit_20261011/CUBIC_PROOF.txt.
+Independent review: CUBIC_REVIEW.txt in the same directory.
+
+3. WHAT SURVIVES: ACTUAL CURVES AND A FIELD-COST ENVELOPE
+
+Let
+ f0=(X^2+2Z^2)(X^2-8XZ-2Z^2),  a=u/v in lowest terms,
+ P=432u^4-v^4,
+ C_a^(d): (XZ-dY^2)^2=a^2 f0.
+Take d to be the product of primes p>=5 with v_p(v) odd. This is an actual
+Q-form for each rational a, not an extension by sqrt(d). At an odd
+denominator valuation 2m+1, put b=v/u and Y=V/p^(m+1). The equation is
+ (bXZ-epsilon V^2)^2=f0, epsilon=bd/p^(2m+2) a unit.
+Its special fiber epsilon^2 V^4=f0 is smooth, since Disc(f0)=-2^14*3^6.
+Even denominator valuations are already removable by an integral scaling.
+Thus all moving tame denominator inertia is removed pointwise. At cusp
+and numerator primes the chosen twist is unramified.
+
+A simpler implementation needs no denominator factorization: choose d=v
+and change Y=V/v. It gives the integral projective equation
+ (vXZ-V^2)^2=u^2 f0.
+At every p>=5 dividing v, its special fiber is V^4=u^2 f0 and is smooth.
+This differs from the squarefree choice only by squares and fixed 2,3
+square classes. It is still a pointwise twist, with the same global-family
+qualification.
+
+For squarefree c>0, rational points of the genus-one cover
+ E_c: c y^2=432a^4-1
+give P=c w^2 with w an integer. Away the fixed set {2,3,p|c}, the local
+cusp index is 6/gcd(6,2v_p(w)), so its normalized different cost is either
+zero or (2/3)log p. In particular
+ S_away(c) <= (2/3)log rad(w) <= (2/3)log|w|
+           <= (4/3)h(a)+O_c(1).
+A bounded-degree field K0(c^(1/6),w^(1/3)), with fixed K0, has this moving
+tame cost and uniformly bounded fixed-support different. Alternatively,
+the order discriminant of X^3-w gives the whole-field upper bound. Fixed
+stable models at 2 and 3 remain a separate producer obligation.
+
+The supplied points for c=11,23,26 are genuinely non-torsion. Exact group
+law gives a nonzero formal-group point 2Q at p=43, 4Q at p=7, and 2Q at
+p=7, respectively, on good integral models. Their x,y valuations are
+-2,-3. The formal logarithm is injective on pZ_p for p>=5: its differential
+has integral coefficients and terms t^n/n for n>=2 have valuation at least
+two, whereas t has valuation one. This proves non-torsion, independently
+of the source's analytic-rank computation.
+
+Consequently there are infinitely many rational parameters of unbounded
+height. Smoothness holds for a!=0 and P!=0; the exceptional parameters
+are avoided by taking the indicated positive-c stream. A concrete small
+member is
+ 4(XZ-Y^2)^2=(X^2+2Z^2)(X^2-8XZ-2Z^2),
+corresponding to a=1/2,c=26,d=1. Exact projective-chart checks confirm that
+this is a smooth plane quartic, hence a genus-three curve. It is a control
+curve, not an admitted counterexample.
+
+One can choose an infinite subsequence in a compact real arc away from
+cusps and poles, simultaneously in chosen 2,3-adic neighborhoods. Metric
+continuity and local stable-model lifting are standard geometric inputs
+here, not effective constants delivered by these scripts. If the actual
+ledger bridges are instantiated there, J=h(a)+O(1) and
+ d_L <= (4/3)h(a)+O(1), hence limsup rho3 <=3.
+For beta>=0 the valid conclusion is the inequality
+ J-(3beta/4)d_L >= (1-beta)h(a)-O(1).
+Equality, or a limit rho3=3, needs a matching lower bound (for example abc)
+and the same actual ledger. None of this supplies principal-band stress
+at beta=3. A finite row must still include fixed costs and actual metrics.
+
+Full arithmetic proof and corrections: MW_PROOF.txt; independent review:
+MW_REVIEW.txt. The portable replay checks 34 exact rows, not their metrics.
+
+4. CORRECTIONS TO KEEP IN THE PROOF CHAIN
+
+- 'S_exact' in the source excludes fixed c-primes. For c=26,n=2, the
+  omitted cusp contribution includes (5/6)log13. It is bounded in a stream
+  asymptotic, but cannot be omitted from a finite admission score.
+- Most displayed rho3=3 rows use an upper envelope, not a computed whole
+  field discriminant. Without a matching lower bound they do not establish
+  an unconditional limit or optimality.
+- The raw expression -log|432a^4-1| was artificially set to zero for |a|>=10.
+  For c=23,n=9 its real value is about -23.944329, contradicting the stated
+  absolute bound 13. This is not itself an Arakelov metric calculation.
+- The cusp 'twist cannot improve' calculation is verified for the specific
+  sigma quadratic twists, not every form under every automorphism group.
+- The denominator twist is pointwise. It does not construct the global
+  twisted family needed for the source's Miyaoka--Yau argument. A global
+  rational-function twist must account for every added odd divisor.
+- Expected dimension counts and the signature enumeration do not prove
+  existence or nonexistence. The new algebraic no-go supplies such a proof
+  for the cubic signature only.
+- Under the standard transverse A4 stable chart, lambda correction is
+  2/5, delta1 is 1/10, and hyperelliptic contribution is 1/10, not zero.
+  The corresponding hypothetical {H,2X2,A4} signature has mu=1/2 and
+  rho3=3/2. This accounting correction does not construct that family;
+  the supplied degree-two ansatz is already excluded by permanent nodes.
+- The universal untwisted lower value 33/8 is not supplied by the stated
+  abc argument. It needs additional denominator-distribution assumptions.
+  The paired-sixth planned field-cost upper envelope likewise cannot be
+  used as a uniform lower tax to prove every seed has ratio >=125/36.
+
+5. VERIFICATION AND NEXT MATHEMATICAL TARGET
+
+Run, using Python with SymPy:
+ python scripts/check_stress_saturation_audit.py --output <receipt.json>
+The checker freezes hashes, verifies the symbolic identities, rank
+representatives, projective smoothness of the concrete control curve,
+34 exact rational group-law rows and three formal-group certificates.
+The prose proofs supply the universal arguments; finite symbolic matrices
+alone are not claimed to prove a geometric classification. Standard local
+stable charts and actual metrics are explicitly separated. No Lean source
+was changed and no Lake build is necessary for these research artifacts.
+
+The sensible mathematical continuation is a realizable higher-degree
+signature with an actual global stable cover, or a complete field/metric
+receipt on the corrected MW subsequence. The degree-two and cubic searches
+reviewed here need not continue. There is still no universal no-stress
+theorem and no admitted counterexample to the full-thickness beta=3 target.
