@@ -113,7 +113,7 @@ theorem originalHorizontalVertical_kernelCondition_iff_verticalIdealLocalization
         (algebraMap Γ(E.D, ⊤)
           (Localization.AtPrime p.asIdeal))
   rw [ideal_eq_iff_map_ringEquiv α (RingHom.ker (j.stalkMap z).hom) J]
-  exact ⟨fun h => hGlobal.symm.trans h,
+  exact ⟨fun h => h.symm.trans hGlobal,
     fun h => hGlobal.trans h.symm⟩
 
 end ArithCoh.Faltings.Calculus
