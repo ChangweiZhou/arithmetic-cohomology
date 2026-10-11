@@ -1,0 +1,118 @@
+{
+  "source_checkpoint": "6ddd470785d46170d04d3df5ea8afc28a12f8f62",
+  "source_branch": "codex/wentworth-branch",
+  "batch": "zero_mode_and_tangent",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33ZeroModeDiagnostic.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "322f558bd8c5014032afef1bf23a03ec05d0cec7"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33ZeroModeDiagnosticAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b57385ba3f93bbb9b3cfda73c3ad2da0fe71827"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33EnergyTangent.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "832370971d8c68c86ed85c1ac34b686a57a7b12f"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33EnergyTangentAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef7eec76fe1dfd6ea0175bf80057953bfea229f2"
+    }
+  ],
+  "checks": [
+    {
+      "run": 38100947821,
+      "commit": "1090aec59270e35f776a5a484719f57bd815789a",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38100947821",
+      "target": "WentworthLemma33ZeroModeDiagnosticAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.toyFullGreen_nonneg",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.toyMixedHarmonic_eq_exp",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.toyFullGreen_not_enough_for_sharp_bound",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3103",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    },
+    {
+      "run": 38101210138,
+      "commit": "f8fd9f51e0eaf5e50191a82bc58ab22ab6387b51",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101210138",
+      "target": "WentworthLemma33EnergyTangentAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.boundaryEnergy_ge_tangent",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonicMode_sq_ge_tangent",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3108",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    }
+  ],
+  "compatibility": "All28 existing transitive project imports and environment pins are identical to reviewed main4b5b76a5. Prior published batches only add disjoint modules. Exact accepted sources are reused; no new hosted run or whole-main rebuild.",
+  "limits": [
+    "These are actual real lp sequence-space operator statements, with supplied bounded Q and GreenPositive Q. They do not construct geometric DtN or a two-sided complex boundary Fourier realization.",
+    "Sharp inverse/forward contraction requires mean-zero or zero constant-mode output compatibility; GreenPositive alone does not suffice in the frozen-zero model.",
+    "No BFK determinant gluing, bosonization, geometric Green identity or Quillen/Faltings metric comparison is claimed.",
+    "The zero-mode counterexample is a proved finite scalar diagnostic, not an embedded counterexample using the repository full Hilbert predicate."
+  ]
+}
