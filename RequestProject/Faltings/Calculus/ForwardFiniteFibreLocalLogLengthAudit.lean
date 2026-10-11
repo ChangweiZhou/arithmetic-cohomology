@@ -1,0 +1,55 @@
+import RequestProject.Faltings.Calculus.ForwardFiniteFibreLocalLogLength
+
+/-!
+# Focused Faltings §2 actual surface → local fibre → log cardinality audit
+
+UNEXECUTED Lean kernel/axiom audit. This file is not a proof receipt.
+Pinned project version: Lean 4.28.0; Mathlib
+8f9d9cff6bd728b17a24e163c9402775d9e6a365.
+
+NARROW dependency-ordered verification only, <=280 seconds PER file.
+No root lake build or GitHub Actions jobs, particularly while
+the Actions budget is exhausted.
+
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalLengthQuotientTransport.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreLocalLength.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreResidue.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreWeightedSum.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSourceFiniteContributionTransport.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardFiniteFibreLocalLogLength.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardFiniteFibreLocalLogLengthAudit.lean
+
+These tests also require their imported original Faltings §2 WIP
+predecessors to have been checked under the same pinned revision.
+-/
+
+#check ArithCoh.Faltings.Calculus.originalLength_eq_of_surjective_algebraMap
+#check ArithCoh.Faltings.Calculus.originalLength_quotient_eq_self
+#check ArithCoh.Faltings.Calculus.originalRingEquiv_selfLength_eq
+#check ArithCoh.Faltings.Calculus.originalLength_quotient_eq_ringEquivSelf
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_eq_fibreTensorLocalLength
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivFibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueCard_eq_fibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontal_verticalFibrePointEquiv
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_sourceSum_eq_fibreTensorLocalWeightedSum
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_fibreTensorLocalWeightedSum
+#check ArithCoh.Faltings.Calculus.finiteFieldAlgebra_localCard_eq_residueCard_pow_length
+#check ArithCoh.Faltings.Calculus.finiteFieldAlgebra_localLogCard_eq_length_logResidueCard
+#check ArithCoh.Faltings.Calculus.finiteFieldAlgebra_logCard_eq_sum_localLengthLogResidue
+#check ArithCoh.Faltings.Calculus.originalHorizontal_actualFibre_globalLogCard_eq_sum_localLengthResidue
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_globalFibreLogCard
+
+#print axioms ArithCoh.Faltings.Calculus.originalLength_eq_of_surjective_algebraMap
+#print axioms ArithCoh.Faltings.Calculus.originalLength_quotient_eq_self
+#print axioms ArithCoh.Faltings.Calculus.originalRingEquiv_selfLength_eq
+#print axioms ArithCoh.Faltings.Calculus.originalLength_quotient_eq_ringEquivSelf
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_eq_fibreTensorLocalLength
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivFibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_sourceSum_eq_fibreTensorLocalWeightedSum
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_fibreTensorLocalWeightedSum
+#print axioms ArithCoh.Faltings.Calculus.finiteFieldAlgebra_localCard_eq_residueCard_pow_length
+#print axioms ArithCoh.Faltings.Calculus.finiteFieldAlgebra_logCard_eq_sum_localLengthLogResidue
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontal_actualFibre_globalLogCard_eq_sum_localLengthResidue
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_globalFibreLogCard
