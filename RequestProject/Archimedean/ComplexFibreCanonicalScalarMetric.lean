@@ -55,13 +55,13 @@ def complexFibreCanonicalScalarNormSq
 /-- Hermitian pairing in the canonical global scalar frame. -/
 def complexFibreCanonicalScalarPairing
     (_p : ComplexRationalPoint C σ) (a b : ℂ) : ℂ :=
-  conj a * b
+  starRingEnd ℂ a * b
 
 theorem complexFibreCanonicalScalarPairing_self
     (p : ComplexRationalPoint C σ) (a : ℂ) :
     complexFibreCanonicalScalarPairing C σ p a a =
       (complexFibreCanonicalScalarNormSq C σ p a : ℂ) := by
-  exact (Complex.normSq_eq_conj_mul_self a).symm
+  exact Complex.normSq_eq_conj_mul_self.symm
 
 theorem complexFibreCanonicalScalarNormSq_pos
     (p : ComplexRationalPoint C σ) (a : ℂ) (ha : a ≠ 0) :

@@ -3,16 +3,7 @@ name: Faltings two-paper Lean proofs
 on:
   push:
     branches:
-      - codex/faltings-two-papers-20261010
-      - codex/faltings-projection-radical-20261010
-      - codex/faltings-poisson-existence-20261010
-      - codex/faltings1984-rigorous-pivot-20261010
-      - codex/faltings1984-green-metric-integrability-20261010
-      - codex/faltings1984-repeated-point-metrics-20261010
-      - codex/faltings1984-diagonal-chart-covariance-20261010
-      - codex/faltings1984-actual-chart-draft-20261010
-      - codex/faltings1984-actual-chart-three-cocycle-20261010
-      - codex/faltings1984-regularpart-20261010
+      - codex/faltings-branch
     paths:
       - 'RequestProject/Faltings/**'
       - 'RequestProject/Faltings.lean'
@@ -44,7 +35,7 @@ jobs:
       - name: Fetch pinned Mathlib compiled cache
         run: lake exe cache get
       - name: Check actual scalar unit metric and original sheaf morphism (G0a)
-        if: github.ref == 'refs/heads/codex/faltings1984-regularpart-20261010'
+        if: github.ref == 'refs/heads/codex/faltings-branch'
         shell: bash
         run: |
           set -euo pipefail
@@ -53,7 +44,7 @@ jobs:
           lake build RequestProject.Archimedean.ComplexFibreUnitLineBridge
           lake env lean RequestProject/Archimedean/ComplexFibreUnitLineBridgeAudit.lean
       - name: Typecheck independent proofs and show all errors
-        if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'
+        if: github.ref != 'refs/heads/codex/faltings-branch'
         shell: bash
         run: |
           set +e
@@ -67,10 +58,10 @@ jobs:
           done
           exit "$failed"
       - name: Build Faltings-only import root
-        if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'
+        if: github.ref != 'refs/heads/codex/faltings-branch'
         run: lake build RequestProject.Faltings
       - name: Print kernel axioms of Faltings declarations
-        if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'
+        if: github.ref != 'refs/heads/codex/faltings-branch'
         run: lake env lean RequestProject/Faltings/Audit.lean
       - name: Check proof escape policy
         run: python3 scripts/check_source.py
