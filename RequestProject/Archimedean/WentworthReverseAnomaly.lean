@@ -74,13 +74,12 @@ theorem anomaly_log_coefficient (gp gm : ℕ)
         anomalyGradientCoefficient gp gm +
         anomalyGeodesicCoefficient gp gm =
       logQPlumbingCoefficient gp gm - (1 / 3 : ℝ) := by
-  have hg : genusDenom gp gm ≠ 0 := by
-    unfold genusDenom
+  have hg : ((gp : ℝ) + (gm : ℝ)) ≠ 0 := by
     have h1 : (0 : ℝ) < (gp : ℝ) := Nat.cast_pos.mpr hgp
     have h2 : (0 : ℝ) < (gm : ℝ) := Nat.cast_pos.mpr hgm
     exact ne_of_gt (add_pos h1 h2)
   unfold anomalyCurvatureCoefficient anomalyGradientCoefficient
-    anomalyGeodesicCoefficient logQPlumbingCoefficient
+    anomalyGeodesicCoefficient logQPlumbingCoefficient genusDenom
   field_simp [hg]
   ring
 
@@ -89,12 +88,11 @@ error.  Omitting it changes the final bosonization constant. -/
 theorem anomaly_normal_constant (gp gm : ℕ)
     (hgp : 0 < gp) (hgm : 0 < gm) :
     anomalyNormalConstant gp gm = -1 := by
-  have hg : genusDenom gp gm ≠ 0 := by
-    unfold genusDenom
+  have hg : ((gp : ℝ) + (gm : ℝ)) ≠ 0 := by
     have h1 : (0 : ℝ) < (gp : ℝ) := Nat.cast_pos.mpr hgp
     have h2 : (0 : ℝ) < (gm : ℝ) := Nat.cast_pos.mpr hgm
     exact ne_of_gt (add_pos h1 h2)
-  unfold anomalyNormalConstant
+  unfold anomalyNormalConstant genusDenom
   field_simp [hg]
   ring
 
