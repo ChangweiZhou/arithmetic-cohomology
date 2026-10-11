@@ -198,6 +198,52 @@ theorem reframe_coefficients (a : WeierstrassChart R) (u : Rˣ)
   · ring
   · ring
 
+/-- The original vertical Jacobian coefficient of the generalized
+Weierstrass equation. The invariant differential on a smooth chart is
+dx divided by this expression. -/
+def verticalJacobian (a : WeierstrassChart R) (x y : R) : R :=
+  2 * y + a.a1 * x + a.a3
+
+/-- The denominator of the actual invariant differential transforms
+with weight three under a FULL admissible Weierstrass change. Combined
+with d(u²x'+r)=u² dx', this fixes the expected Hodge-frame weight u.
+The actual Kähler differential comparison is still a geometric input. -/
+theorem verticalJacobian_reframe (a : WeierstrassChart R) (u : Rˣ)
+    (r s t x y : R) :
+    verticalJacobian a ((u : R) ^ 2 * x + r)
+      ((u : R) ^ 3 * y + (u : R) ^ 2 * s * x + t) =
+    (u : R) ^ 3 * verticalJacobian (reframe a u r s t) x y := by
+  rcases reframe_coefficients a u r s t with ⟨h1, _, h3, _, _⟩
+  have hu : (u : R) * ((u⁻¹ : Rˣ) : R) = 1 := by simp
+  have hpow1 :
+      (u : R) ^ 3 * ((u⁻¹ : Rˣ) : R) = (u : R) ^ 2 := by
+    calc
+      (u : R) ^ 3 * ((u⁻¹ : Rˣ) : R) =
+          (u : R) ^ 2 * ((u : R) * ((u⁻¹ : Rˣ) : R)) := by ring
+      _ = (u : R) ^ 2 := by rw [hu, mul_one]
+  have hpow3 :
+      (u : R) ^ 3 * (((u⁻¹ : Rˣ) : R) ^ 3) = 1 := by
+    rw [← mul_pow, hu, one_pow]
+  calc
+    verticalJacobian a ((u : R) ^ 2 * x + r)
+      ((u : R) ^ 3 * y + (u : R) ^ 2 * s * x + t) =
+        2 * (u : R) ^ 3 * y +
+          (u : R) ^ 2 * (a.a1 + 2 * s) * x +
+          (a.a3 + a.a1 * r + 2 * t) := by
+            unfold verticalJacobian
+            ring
+    _ = 2 * (u : R) ^ 3 * y +
+          ((u : R) ^ 3 * ((u⁻¹ : Rˣ) : R)) *
+            (a.a1 + 2 * s) * x +
+          ((u : R) ^ 3 * (((u⁻¹ : Rˣ) : R) ^ 3)) *
+            (a.a3 + a.a1 * r + 2 * t) := by
+            rw [hpow1, hpow3]
+            ring
+    _ = (u : R) ^ 3 * verticalJacobian (reframe a u r s t) x y := by
+      unfold verticalJacobian
+      rw [h1, h3]
+      ring
+
 /-- Full coordinate covariance before clearing the unit denominator. -/
 theorem discr_reframe_covariant (a : WeierstrassChart R) (u : Rˣ)
     (r s t : R) :
