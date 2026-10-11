@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthCircleFourierTests
+#print axioms ArithCoh.Archimedean.WentworthCircle.traceC_eq_toLp
+#print axioms ArithCoh.Archimedean.WentworthCircle.traceC_inner
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_traceC_eqOn
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_derivativeTraceC
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_derivativeTraceC_zero
+#print axioms ArithCoh.Archimedean.WentworthCircle.fourierTest_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthCircle.fourierTest_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCircle.traceC_fourierTest
+#print axioms ArithCoh.Archimedean.WentworthCircle.derivativeTraceC_fourierTest
