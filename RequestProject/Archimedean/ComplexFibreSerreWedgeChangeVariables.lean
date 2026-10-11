@@ -63,7 +63,7 @@ theorem complexFibreSerreWedgeCoefficient_eq_twoI
 /-- The oriented Serre wedge coefficient transforms by the *actual* real
 Jacobian normSq(T'), because the inverse original L frame cancels exactly
 and the remaining (0,1) and (1,0) coordinate factors multiply. -/
-theorem complexFibreSerreWedgeCoefficient_transition
+theorem complexFibreOrientedSerreWedgeCoefficient_transition
     (α : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
     (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
     (i j : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
@@ -75,8 +75,7 @@ theorem complexFibreSerreWedgeCoefficient_transition
       complexFibreSerreWedgeCoefficient C σ hSmooth L α t j
         (((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
           (complexFibreLineFrameChart C σ hSmooth L j)) z) := by
-  rw [complexFibreSerreWedgeCoefficient_eq_twoI,
-    complexFibreSerreWedgeCoefficient_eq_twoI]
+  simp only [complexFibreSerreWedgeCoefficient_eq_twoI]
   rw [complexFibreSerreWedgeCoefficient_transition C σ hSmooth L α t i j hz]
   rw [Complex.normSq_eq_conj_mul_self]
   simp only [Complex.star_def]
@@ -109,7 +108,7 @@ theorem complexFibreSerreWedgeIntegral_change_chart
   apply setIntegral_congr_fun hs
   intro z hz
   dsimp only
-  rw [complexFibreSerreWedgeCoefficient_transition C σ hSmooth L α t i j (hsub hz)]
+  rw [complexFibreOrientedSerreWedgeCoefficient_transition C σ hSmooth L α t i j (hsub hz)]
   ring
 
 /-- In particular, the unweighted geometric integral has the same value

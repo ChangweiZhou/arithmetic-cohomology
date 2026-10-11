@@ -45,3 +45,7 @@ Focused audit commands, if a Lean toolchain is available:
 lake build --no-cache RequestProject.Verification.ComplexFibreSerreWedgeChangeVariablesAudit
 lake env lean RequestProject/Verification/ComplexFibreSerreWedgeChangeVariablesAudit.lean
 ```
+
+## Source-level repair
+
+The source audit detected the older producer already uses the name `complexFibreSerreWedgeCoefficient_transition` for the **unoriented product of original coefficients**. The new theorem about the **oriented wedge coefficient** was renamed to `complexFibreOrientedSerreWedgeCoefficient_transition`; the proof deliberately calls the original producer by its unchanged name. This avoids a duplicate declaration. The same audit name was updated. No Lean build receipt is claimed.
