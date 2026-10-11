@@ -51,6 +51,8 @@ jobs:
           lake env lean RequestProject/Faltings/Calculus/GreenRegularPartElementary.lean
           lake build RequestProject.Faltings.Calculus.GreenLogarithmicCharge
           lake env lean RequestProject/Faltings/Calculus/GreenLogarithmicChargeAudit.lean
+          lake build RequestProject.Archimedean.ComplexFibreUnitLineBridge
+          lake env lean RequestProject/Archimedean/ComplexFibreUnitLineBridgeAudit.lean
       - name: Typecheck independent proofs and show all errors
         if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'
         shell: bash
