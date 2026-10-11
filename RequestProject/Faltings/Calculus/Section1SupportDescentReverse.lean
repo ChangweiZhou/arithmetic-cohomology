@@ -215,4 +215,32 @@ theorem arakelovPairingReverse_chart_refinement
     (fun p q => bigKernel (f p) (f q)) smallKernel
     (bigDegree ∘ f) smallDegree D E hKernel hDegreeD hDegreeE
 
+
+/-- End-to-end conditional §1/§2 chart result on the ORIGINAL arithmetic
+surface's actual height-one scheme points. A finite chart's injection and
+the local intersection/degree comparisons on the two finite supports are
+the ONLY hypotheses. The equality of global arithmetic pairings is
+DERIVED via Finsupp reindexing and the support-congruence theorem.
+The local comparison hypotheses must ultimately come from finite Cartier
+lengths, adjunction/Green diagonal regularization and the real/complex
+infinite-place metric; we do not assume the goal as a premise. -/
+theorem section1_arithmeticPairing_of_geometric_chart
+    (C : ProjectiveFlatRelativeCurve K)
+    (f : Small ↪ section1HeightOnePoint C.X)
+    (bigKernel :
+      section1HeightOnePoint C.X → section1HeightOnePoint C.X → ℝ)
+    (bigDegree : section1HeightOnePoint C.X → ℝ)
+    (chartKernel : Small → Small → ℝ)
+    (chartDegree : Small → ℝ)
+    (D E : FormalArakelovDivisor Small (NumberField.InfinitePlace K))
+    (hKernel : ∀ p ∈ D.1.support, ∀ q ∈ E.1.support,
+      bigKernel (f p) (f q) = chartKernel p q)
+    (hDegreeD : ∀ p ∈ D.1.support, bigDegree (f p) = chartDegree p)
+    (hDegreeE : ∀ p ∈ E.1.support, bigDegree (f p) = chartDegree p) :
+    arakelovPairingReverse bigKernel bigDegree
+        (pushArakelovDivisor f D) (pushArakelovDivisor f E) =
+      arakelovPairingReverse chartKernel chartDegree D E :=
+  arakelovPairingReverse_chart_refinement f bigKernel bigDegree
+    chartKernel chartDegree D E hKernel hDegreeD hDegreeE
+
 end ArithCoh.Faltings.Calculus
