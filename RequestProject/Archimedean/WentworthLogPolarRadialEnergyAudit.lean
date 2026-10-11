@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.WentworthLogPolarRadialEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_deriv_sq_le_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_angular_deriv_sq_le_energy

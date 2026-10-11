@@ -1,0 +1,154 @@
+# Wentworth: anchored radial energy and real trace-density argument
+
+**Date:** 2026-10-11. **Branch:** \`codex/wentworth-branch\`.
+**Endpoint:** the density of the genuine real inner boundary trace range
+needed to replace the actual-range continuation by an all-real-L² bounded
+continuation before Wentworth (2008), Proposition 3.5.
+
+## Existing geometric inputs, not new assumptions
+
+The branch constructs the original smooth scalar Dirichlet minimizer in
+\`ComplexFibreScalarDirichletMinimizer.lean\`. Given original smooth \(f\)
+and a smaller logarithmic disk radius \(a\), its actual graph representative
+\(g_a\) satisfies
+
+\[
+ Jg_a=Jf\quad\text{a.e. on }B_a,\qquad
+ \|Dg_a\|\le\|Df\|,\qquad
+ \|D(g_a-f)\|\le2\|Df\|.
+\tag{1}
+\]
+
+Here \(J\) is the original scalar-area L² input and \(D\) the original
+half-normalized global \(\bar\partial\), not an abstract boundary model.
+\`ComplexFibreScalarDirichletExteriorRealization.lean\` constructs, whenever
+\(a<b\) and the closed disk \(B_b\) lies in the original chart, an original
+globally smooth \(F_a\), with \(\Re F_a\) genuinely harmonic on the closed
+exterior of \(B_b\), and with \(JF_a=\chi_a Jg_a\), where \(\chi_a=1\) on a
+neighborhood of the entire closed exterior of \(B_b\).
+
+The **already proved** global Green identity in
+\`ComplexFibreSmoothScalarRealEnergy.lean\` gives the energy contraction
+\(\|D\Re h\|\le\|Dh\|\) for original smooth \(h\). It is important that this
+is an integrated closed-surface identity: a pointwise inequality bounding
+the whole complex gradient by \(\bar\partial h\) would be false. The
+pointwise real-scalar calculation in
+\`WentworthScalarCoordinateEnergy.lean\` gives
+\(\lvert\nabla u\rvert^2=4\lvert\bar\partial u\rvert^2\).
+
+The new \`WentworthLogPolarRadialEnergy.lean\` makes explicit the exact
+pointwise inequalities for the **actual** log-polar field \(u\):
+\[
+ |\partial_t(u\circ\mathrm{logPolar})(t,\theta)|^2
+ \le e^{2t}|\nabla u(e^t\cos\theta,e^t\sin\theta)|^2,
+\tag{2}
+\]
+and the analogous angular bound. Both follow from the already constructed
+\`energy_logPullback\`, with no harmonicity or supplied DtN operator.
+
+## The anchored estimate (mathematical proof)
+
+Let \(v\) be a **real** Sobolev \(H^1\) scalar on the compact surface whose
+restriction vanishes a.e. inside \(B_a\). On \(A_{a,b}=\{e^a<|z|<e^b\}\),
+let \(w(t,\theta)=v(e^t e^{i\theta})\). The real \(H^1\) trace from inside
+at \(t=a\) is zero. Absolute continuity of one-dimensional Sobolev slices
+and Cauchy--Schwarz give for almost all angles
+\[
+ |w(b,\theta)|^2
+ =\left|\int_a^b\partial_t w(t,\theta)\,dt\right|^2
+ \le (b-a)\int_a^b|\partial_t w(t,\theta)|^2\,dt.
+\]
+Integrating against probability Haar measure and applying (2) yields
+\[
+ \|\operatorname{Tr}_b v\|^2_{L^2(d\theta/2\pi)}
+ \le {b-a\over2\pi}
+       \int_{A_{a,b}} |\nabla v(z)|^2\,dx\,dy.
+\tag{3}
+\]
+The Jacobian is \(dx\,dy=e^{2t}dt\,d\theta\); hence no spurious
+\(e^{\pm a}\), radius, or \(2\pi\) factor may be inserted in (3).
+
+The global smooth graph is dense **by the definition of the actual closed
+graph** in \`ComplexFibreIntegratedGlobalGraph.lean\`. If \(h_n\) tends
+in that graph norm, then \(\Re h_n\) tends in original area L² and,
+by the already proved real energy contraction and the real-scalar
+Wirtinger identity, is Cauchy in the local real \(H^1\) gradient norm.
+Thus \(\Re(Jg)\) admits a unique real \(H^1\) representative and
+\[
+ \int_X|\nabla\Re(Jg)|^2 \le4\|Dg\|^2.
+\tag{4}
+\]
+The coordinate-local \(H^1\) construction and its trace are the part of
+this argument **not yet encoded in Lean**. Equation (4) uses precisely
+the original scalar energy normalization and compact closed geometry.
+
+Apply (3)--(4) to \(v_a=\Re(J(g_a-f))\). By (1), \(v_a=0\) a.e. in \(B_a\)
+and its radial trace at \(a\) is zero. Consequently
+\[
+ \|\operatorname{Tr}_b\Re(Jg_a)-\operatorname{Tr}_b f\|_H^2
+ \le {2\over\pi}(b-a)\|D(g_a-f)\|^2
+ \le {8\over\pi}(b-a)\|Df\|^2.
+\tag{5}
+\]
+The exact coefficient is for the half-normalized Wirtinger and Euclidean
+coordinate-area conventions in the cited files; any alternative
+normalization must first be compared to those definitions.
+
+Since \(\chi_a=1\) on a genuine neighborhood of the outer boundary,
+\(JF_a=Jg_a\) there in scalar-area L². Local \(H^1\) trace uniqueness
+identifies
+\(\operatorname{Tr}_b(\Re F_a)=\operatorname{Tr}_b(\Re Jg_a)\).
+Thus (5) provides a sequence of **actual original smooth real harmonic
+exterior** fields \(\Re F_a\), for \(a\uparrow b\), whose true traces converge
+strongly in real \(L^2(d\theta/2\pi)\) to the trace of any original smooth
+real datum \(f\).
+
+Every real smooth \(2\pi\)-periodic circle function \(h\) can be realized
+as such a trace: choose an annulus around \(|z|=e^b\) in the original
+frame, multiply \(h(\arg z)\) by a real smooth radial bump identically
+one near \(|z|=e^b\), and extend by zero outside that chart. The
+real smooth periodic functions are dense in real circle L². Therefore,
+**at the ordinary analytic mathematics level**, the closure of the real
+trace range of the actual original smooth harmonic exterior space at
+radius \(b\) is the full real circle L². Only after that statement is
+established should the constructed continuation be complexified.
+
+## The exact remaining Lean integration gates
+
+These must not be replaced by new axioms, hypotheses for the endpoint,
+or by changing the actual-range domain to all complex L² by fiat.
+
+1. **Completed real graph to local real \(H^1\):** extend the proven smooth
+   real-projection energy contraction by graph density and local
+   Wirtinger energy; prove the equality of the chart representatives with
+   the real part of the genuine area-L² input.
+2. **Anchored Sobolev circle trace:** formalize slicing/FTC, the
+   probability-Haar \(L^2\) estimate (3), and zero trace from zero
+   a.e. on the inner disk. The new Lean producer establishes only the
+   pointwise radial and angular portions of this estimate.
+3. **Outer trace locality:** identify the actual smooth cutoff field
+   \(\Re F_a\) with the completed \(H^1\) trace of \(\Re Jg_a\) at
+   the outer circle, using its proved multiplier equality and
+   \(\chi_a=1\) near the exterior.
+4. **Smooth trace realization and density:** establish the chart-bump
+   construction and density of smooth real periodic functions in the
+   genuine real circle \(L^2\); then close (5) in the original
+   \`ComplexFibreExteriorContinuationGraph\` domain. Complexification
+   is a separate corollary.
+5. **Downstream:** geometric Dirichlet-to-Neumann and normal traces,
+   Proposition 3.5, trace-ideal determinant and Corollary 3.6 remain
+   outside this step.
+
+## Verification boundary
+
+This changes a substantive mathematical estimate and isolates a concrete
+Lean proof producer, but **does not claim that (3)--(5) or density have
+been kernel-checked**. The two new Lean pointwise lemmas have direct
+proof terms and a corresponding \`#print axioms\` audit source, but the
+runtime used for this edit has no Lean/lake compiler or pinned Mathlib
+installation, so no local Lean build or axiom output has been observed.
+Do not treat the audit file's presence as a passing receipt. No hosted
+CI or whole-repository build was run.
+
+This mathematical note is not Wentworth Proposition 3.5, the determinant
+limit \(1/2\), or the spin-1 bosonization theorem.
