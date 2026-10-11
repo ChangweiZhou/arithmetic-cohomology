@@ -1,0 +1,136 @@
+{
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "retained_head": "e921b52c3ab80d440ea3347123c9f7b53d770870",
+  "receipt_commit": "b06672d31978c279ce8f46539952a926a45bb13c",
+  "receipt_path": "docs/Integration/DRR_BRANCH_CONSOLIDATION_2026-10-10.json",
+  "receipt_git_blob_sha": "d5aa32e2ff90cc9bd1f2990f9b34e3598e05042c",
+  "receipt_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/b06672d31978c279ce8f46539952a926a45bb13c/docs/Integration/DRR_BRANCH_CONSOLIDATION_2026-10-10.json",
+  "evidence_class": "Author-reported focused builds and axiom audits; independently verified exact Git source identity and target coverage; no independently recovered compiler logs.",
+  "verification_status": "All listed focused targets validated across the aggregate and follow-up builds. The 9350-job aggregate completed all targets except FractionFieldSteinitzTransport; its universe/instance error was repaired and both dependent fraction-field audit targets passed the 8278-job follow-up. The repaired zero-mode, positive-trace and Mumford model audits also passed their 8846-job focused build. Axiom audits use only propext, Classical.choice, Quot.sound. No successful single aggregate or full-repository build is claimed.",
+  "source_binding": {
+    "embedded_file_hashes": false,
+    "method": "Resolve source blobs from the same immutable Git commit that records the completed focused checks; independently compare all selected blobs to retained e921b52c tree.",
+    "all_selected_blobs_unchanged": true,
+    "retained_delta_from_receipt": "One new preservation JSON; no source changes.",
+    "raw_log_paths_or_hashes_in_receipt": false,
+    "run_ids_in_receipt": false,
+    "exact_compiler_invocations_in_receipt": false
+  },
+  "toolchain": [
+    {
+      "path": "lean-toolchain",
+      "receipt_sha": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "main_sha": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "match": true
+    },
+    {
+      "path": "lakefile.toml",
+      "receipt_sha": "d1331e3725185586634d12846a2ef43f829fc639",
+      "main_sha": "d1331e3725185586634d12846a2ef43f829fc639",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "receipt_sha": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "main_sha": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "match": true
+    }
+  ],
+  "uncertainties": [
+    "The JSON is a retrospective author summary, not a per-module source-hash/checker receipt.",
+    "It does not record raw log paths, invocation dates, exact compiler commands or individual exit codes. Git commit binding does not independently prove the compiler executed those exact bytes.",
+    "No new compile or exhaustive dependency import-DAG reconstruction performed."
+  ],
+  "base_main": "ef02be3c5337ab6bae8936c974d7feec8a76e1e1",
+  "selected": [
+    {
+      "path": "RequestProject/DRR/FractionFieldSteinitzTransport.lean",
+      "git_blob_sha": "a4ddbe917500ef6e73ff3b855112cf83574b740d",
+      "receipt_commit_blob_sha": "a4ddbe917500ef6e73ff3b855112cf83574b740d",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/DRR/FractionFieldTransportAudit.lean",
+      "git_blob_sha": "a7780bfd8734bcc743d0847724ae9f7e2324dec0",
+      "receipt_commit_blob_sha": "a7780bfd8734bcc743d0847724ae9f7e2324dec0",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": true,
+      "axiom_endpoints": [
+        "ArithCoh.DRR.FractionFieldPicard.mapSubmoduleUnit",
+        "ArithCoh.DRR.FractionFieldPicard.mapSubmoduleUnit_val",
+        "ArithCoh.DRR.FractionFieldPicard.unitsToPic_mapSubmoduleUnit",
+        "ArithCoh.DRR.FractionFieldPicard.detClass_eq_of_detIdeal_map",
+        "ArithCoh.DRR.FractionFieldPicard.detClass_eq_of_detIdeal_principal_map",
+        "ArithCoh.DRR.FractionFieldSteinitz.stClass_eq_of_principal_detIdeal_transport",
+        "ArithCoh.DRR.FractionFieldSteinitz.lambdaClass_eq_of_stClass_field",
+        "ArithCoh.DRR.FractionFieldSteinitz.modDet_eq_of_presentation_stClass_field",
+        "ArithCoh.DRR.FractionFieldSteinitz.s4_detComplex_eq_modelLambda_of_principal_transports"
+      ]
+    },
+    {
+      "path": "RequestProject/DRR/MumfordS4Determinant.lean",
+      "git_blob_sha": "f88e2a9af22efbdfe2c9c9f04278ae82cb3a8b03",
+      "receipt_commit_blob_sha": "f88e2a9af22efbdfe2c9c9f04278ae82cb3a8b03",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/DRR/MumfordS4ModuliModel.lean",
+      "git_blob_sha": "7fd606511686fe65429739df46ae47d193a6cfbb",
+      "receipt_commit_blob_sha": "7fd606511686fe65429739df46ae47d193a6cfbb",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/DRR/MumfordS4ModelAudit.lean",
+      "git_blob_sha": "03b0ad77f805b51c820daf66276c8c3ffdb45f93",
+      "receipt_commit_blob_sha": "03b0ad77f805b51c820daf66276c8c3ffdb45f93",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": true,
+      "axiom_endpoints": [
+        "ArithCoh.DRR.MumfordS4Determinant.commonCech_modelLambda_eq_curveLambda",
+        "ArithCoh.DRR.MumfordS4Determinant.chosen_commonCech_modelLambda_eq_curveLambda",
+        "ArithCoh.DRR.MumfordS4ModuliModel.ofFiniteProjectiveModel",
+        "ArithCoh.DRR.MumfordS4ModuliModel.ofFiniteProjectiveModel_d",
+        "ArithCoh.DRR.MumfordS4ModuliModel.detComplexClass_ofFiniteProjectiveModel",
+        "ArithCoh.DRR.MumfordS4ModuliModel.commonCech_moduli_det_eq_sheafDet"
+      ]
+    }
+  ],
+  "scope": {
+    "name": "Repaired fraction-field Steinitz consumer on actual S4 models",
+    "paths": [
+      "RequestProject/DRR/FractionFieldSteinitzTransport.lean",
+      "RequestProject/DRR/FractionFieldTransportAudit.lean",
+      "RequestProject/DRR/MumfordS4Determinant.lean",
+      "RequestProject/DRR/MumfordS4ModuliModel.lean",
+      "RequestProject/DRR/MumfordS4ModelAudit.lean"
+    ],
+    "minimum_compile_plus_transport_audit_paths": [
+      "RequestProject/DRR/FractionFieldSteinitzTransport.lean",
+      "RequestProject/DRR/FractionFieldTransportAudit.lean",
+      "RequestProject/DRR/MumfordS4Determinant.lean",
+      "RequestProject/DRR/MumfordS4ModuliModel.lean"
+    ],
+    "why_include_model_audit": "Prints all six endpoints of the two required S4 producer modules, both added by this batch.",
+    "new_steinitz_endpoints": 4,
+    "s4_endpoints": 6,
+    "author_reported_targets": [
+      "RequestProject.DRR.FractionFieldTransportAudit",
+      "RequestProject.DRR.MumfordS4ModelAudit"
+    ],
+    "build_evidence": "8278-job follow-up explicitly reported passed for both fraction-field audit targets after the universe/instance repair; repaired Mumford model audit separately reported passed in 8846-job build."
+  },
+  "compatibility": "Existing direct imports match main. The locally verified FractionFieldPicardTransport remains unchanged.",
+  "mathematical_boundary": "The actual chosen S4 common Cech finite projective model has determinant class equal to geometric cohomology, including degree-one torsion. Fraction-field independence is reduced to explicit principal-factor determinant-ideal transport on the original terms. Those principal-factor relations remain hypotheses; canonical semilinear transport and full Mumford/DRR metric normalization are not claimed.",
+  "publication": "Author-reported focused local compilation and axiom checks. Exact commit-bound source blobs and named target coverage independently checked. No raw author logs recovered, no new local full rebuild, no hosted CI requested, no workflow added; commit uses [skip ci]."
+}
