@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.WentworthLogPolarAngularEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_angular_radial_difference_sq_le_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_angular_radial_energy_fubini
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_angular_difference_sq_le_bulk_energy
