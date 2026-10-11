@@ -1,0 +1,2 @@
+import RequestProject.Archimedean.ComplexFibreScalarExteriorCircleMean
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_circle_coeff_zero_eq

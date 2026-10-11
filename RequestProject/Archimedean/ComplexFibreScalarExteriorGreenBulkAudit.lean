@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarExteriorGreenBulk
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_green_compact_bulk
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_green_bulk

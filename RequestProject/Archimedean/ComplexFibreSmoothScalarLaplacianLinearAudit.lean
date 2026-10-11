@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacianLinear
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacianLinearMap
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacianLinearMap_apply

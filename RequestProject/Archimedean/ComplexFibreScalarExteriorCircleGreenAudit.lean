@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarExteriorCircleGreen
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_circle_green
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_circle_nonneg
