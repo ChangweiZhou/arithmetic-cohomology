@@ -60,4 +60,26 @@ noncomputable def complexFibrePulledUnitSection :
   ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection
     (complexFibreι C sigma)
 
+
+/-- The genuinely pulled-back unit, viewed in the actual complex-fibre
+structure sheaf, is the canonical unit.  This uses the proved
+scheme-theoretic pullback isomorphism, not a chosen analytic frame. -/
+theorem complexFibrePulledUnitSection_image :
+    SheafOfModules.sectionsMap (complexFibrePullbackUnitIso C sigma).hom
+      (complexFibrePulledUnitSection C sigma) =
+        ArithCoh.Faltings.Calculus.structureSheafUnitSection
+          (complexFibre C sigma) := by
+  exact ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection_image
+    (complexFibreι C sigma)
+
+/-- G0a: the canonical unit of the original pulled-back line has norm
+one at every actual complex-valued scheme point of the fibre. -/
+theorem complexFibrePulledUnitSection_normSq
+    (p : Spec (CommRingCat.of ℂ) ⟶ complexFibre C sigma) :
+    ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq p
+      (SheafOfModules.sectionsMap (complexFibrePullbackUnitIso C sigma).hom
+        (complexFibrePulledUnitSection C sigma)) = 1 := by
+  rw [complexFibrePulledUnitSection_image]
+  exact ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_unit p
+
 end ArithCoh.Archimedean
