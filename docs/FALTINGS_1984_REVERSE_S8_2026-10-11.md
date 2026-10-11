@@ -44,3 +44,21 @@ added at commit `b1b8d85` (still **UNVERIFIED**):
 - `theorem9b_finiteResidueDegrees_conditional`: derives the fixed-μ strict gap separately for every integer μ in a finite index set, proves each bound from the explicit cover hypotheses, then handles their sum. It does **not** assume zero density for any μ.
 
 This removes the *numerical/finite-union* proof bottleneck in Theorem 9(b), subject to Lean verification. The remaining real mathematical bottlenecks are supplying the actual divisor series and the three interface estimates from original geometry. In particular, the input `hUnion` is the unproved divisor lifting/degree partition, **not** a harmless set-theoretic axiom. Do not call Theorem 9(b) proved until it is discharged.
+
+
+## 2026-10-11 reverse iteration: actual progress at §8 / §5 boundary
+
+Three new WIP modules have been added **on the same working branch**, without importing into the Faltings root or merging to main:
+
+1. `DivisorZetaMonotonic.lean` at `4cbe77f`. With a nonnegative actual divisor height `w(D)`, the exponential weights satisfy
+   `exp(-t w(D)) <= exp(-t0 w(D))` for `t >= t0`. The proof builds the Summable comparison and real-axis antitonicity of the infinite series. Consequently, the Theorem 9(b) cover-bound input `C` is **derived from one Theorem 8 convergence input** at the point `sigma_base / mu`.
+2. `DivisorZetaCoverPushforward.lean` at `c1c53f8`. For every exceptional irreducible base divisor, choose one effective cover divisor `E'` above it. The source projection identity `height_cover(E') = mu * height_base(E)` is the *explicit remaining geometric hypothesis*. Injectivity of the chosen lift is **derived** from a recovery map recording its irreducible base image, with `Option` used for reducible cover divisors. Mathlib's injective infinite-sum comparison then proves the full exceptional-series inequality, not an assumed `hMajorize`. The resulting conditional Theorem 9(b) now needs: actual lift/recovery/projection, Theorem 8 convergence at the separated point, and the positive base pole.
+3. `EffectiveDivisorQuadraticBound.lean` at `1044bf3`. This moves backwards to Faltings p.422: if `D = sum_i S_i` consists of `d` sections and the original intersection pairing satisfies **section adjunction** `(S_i,S_i)=-(S_i,omega)` and **Hodge negativity** `(S_i-S_j)^2<=0`, then `(D,D)+d(D,omega)>=0` is DERIVED from the finite double-sum matrix inequality. The geometric passage from an arbitrary effective divisor to such a section sum after number-field extension remains open.
+
+These three files are **NOT COMPILER-VERIFIED**: no Lean 4.28.0 executable or compiled project cache is available in the current tool runtime; Github Actions did not run (`[skip ci]`). Before using these declarations downstream, run exact-file `lake env lean` and `#print axioms` under the pinned toolchain. Do not count them as proved Lean theorems merely because they are committed. No full 8,000-module build should be used for that check.
+
+The §8 mathematical remaining critical path, in dependency order from last assertions backward, is:
+- Theorem 9(b): instantiate **actual geometric** lift/recovery/projection and finite-union over all integer `1<=mu<sqrt(m)`; use Theorem 8 convergence plus the irreducible-series positive pole.
+- Theorem 9(a): produce the proper algebraic bad-image locus in each original high-degree linear system and its **strictly lower-dimensional fixed-class** Dirichlet estimate.
+- Theorem 8: construct the real effective-divisor series modulo -2 components; prove its fixed-class lattice pole, positive residue and *uniform Gaussian suppression* over divisor classes. The finite-section quadratic input now has a targeted proof source but is not yet attached to real surface geometry.
+- §5/§2 glue: realize vertical Hodge and arithmetic intersection/adjunction on the original regular semistable surface. This is the first unavoidable interface with the earlier forward project. §6 and §7 remain separate earlier sections in the reverse full-paper sweep, not invented prerequisites for §8.
