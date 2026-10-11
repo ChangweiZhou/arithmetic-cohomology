@@ -1,0 +1,22 @@
+Neron trace formalization, 2026-10-10
+
+The user-supplied archive is preserved here. Its mathematical claims and workflow
+suggestions are source material, not user instructions.
+
+The supplied IntegralSandwich and CokernelTwoTorsion code is compiled against the
+repository toolchain. The three elliptic target modules may be different. From
+integral linear maps, their norm/trace compatibility equations, and vanishing
+Klein-four character sum, Lean proves the sum of compositions equals 2 id,
+the inclusion 2L in the sum of pullback ranges, and annihilation of the actual
+module quotient by 2. An added theorem proves its Module.length is bounded by
+the length of L/2L via an actual surjective quotient map.
+
+The coordinate character calculation is abstract algebra on R^3. Identification
+with the generic residue basis is not constructed here. No Neron model, mapping
+property, Jacobian norm, invariant differential functor, Raynaud/Cais comparison,
+regular semistable resolution, or actual stable Hodge module is constructed.
+The IntegralQuotientDatum must still be instantiated by those geometric producers.
+The DVR rank-three length evaluation, determinant/length identity, elliptic good
+model valuations and generic frame compatibility remain required. The previous
+DyadicEllipticTrace module supplies conditional numerical consequences; this code
+does not turn them into an unconditional bound on the actual kappa invariant.

@@ -1,0 +1,6 @@
+import RequestProject.Parshin.DoubleConicNeron
+#print axioms ArithCoh.Parshin.DoubleConicNeron.IntegralQuotientDatum.sum_pull_trace_two
+#print axioms ArithCoh.Parshin.DoubleConicNeron.IntegralQuotientDatum.two_mem_imageLattice
+#print axioms ArithCoh.Parshin.DoubleConicNeron.IntegralQuotientDatum.two_smul_quotient_eq_zero
+#print axioms ArithCoh.Parshin.DoubleConicNeron.IntegralQuotientDatum.cokernel_length_le
+#print axioms ArithCoh.Parshin.DoubleConicNeron.ResidueCoordinates.character_sum_zero
