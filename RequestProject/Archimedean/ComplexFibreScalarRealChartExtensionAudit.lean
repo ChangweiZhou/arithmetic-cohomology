@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreScalarRealChartExtension
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealChartExtension_smooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealChartExtension_germ
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealChartExtension_dbar
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealChartExtension_laplacian

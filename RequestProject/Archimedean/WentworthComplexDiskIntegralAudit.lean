@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthComplexDiskIntegral
+#print axioms ArithCoh.Archimedean.WentworthCollar.norm_complexCoordinate
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_eq_complex_preimage
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_complex_closedDisk
