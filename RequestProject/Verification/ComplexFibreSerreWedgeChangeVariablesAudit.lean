@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ComplexFibreSerreWedgeChangeVariables
+
+open ArithCoh.Archimedean
+
+#check complexFibreSerreWedgeCoefficient
+#check complexFibreSerreWedgeCoefficient_eq_twoI
+#check complexFibreSerreWedgeCoefficient_transition
+#check complexFibreSerreWedgeIntegral_change_chart
+#check complexFibreSerreWedgeIntegral_change_chart_unweighted
+
+#print axioms complexFibreSerreWedgeCoefficient_eq_twoI
+#print axioms complexFibreSerreWedgeCoefficient_transition
+#print axioms complexFibreSerreWedgeIntegral_change_chart
+#print axioms complexFibreSerreWedgeIntegral_change_chart_unweighted
