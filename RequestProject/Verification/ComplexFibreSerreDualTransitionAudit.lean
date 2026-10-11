@@ -1,0 +1,18 @@
+import RequestProject.Archimedean.ComplexFibreSerreDualTransition
+
+open ArithCoh.Archimedean
+
+#check complexFibreSerreDualTransition
+#check complexFibreSerreDualTransition_ne_zero
+#check complexFibreSerreDualTransition_analyticOnNhd
+#check complexFibreSerreDualTransition_self
+#check complexFibreSerreDualTransition_mul_reverse
+#check complexFibreSerreDualTransition_cocycle
+#check complexFibreComplementaryHolomorphicSection_serreDualTransition
+
+#print axioms complexFibreSerreDualTransition_ne_zero
+#print axioms complexFibreSerreDualTransition_analyticOnNhd
+#print axioms complexFibreSerreDualTransition_self
+#print axioms complexFibreSerreDualTransition_mul_reverse
+#print axioms complexFibreSerreDualTransition_cocycle
+#print axioms complexFibreComplementaryHolomorphicSection_serreDualTransition
