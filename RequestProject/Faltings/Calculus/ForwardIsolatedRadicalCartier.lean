@@ -109,9 +109,11 @@ theorem projectiveCurve_finiteResidueIntersection_mul_left_of_radical
         (Ideal.Quotient.mk
           (firstIdeal (C.X.presheaf.stalk (point z)) (d z)) (g z)))
     (hRadF : ∀ z,
+      intersectionIdeal (C.X.presheaf.stalk (point z)) (f z) (d z) = ⊤ ∨
       (intersectionIdeal (C.X.presheaf.stalk (point z)) (f z) (d z)).radical =
         IsLocalRing.maximalIdeal (C.X.presheaf.stalk (point z)))
     (hRadG : ∀ z,
+      intersectionIdeal (C.X.presheaf.stalk (point z)) (g z) (d z) = ⊤ ∨
       (intersectionIdeal (C.X.presheaf.stalk (point z)) (g z) (d z)).radical =
         IsLocalRing.maximalIdeal (C.X.presheaf.stalk (point z))) :
     schemeFiniteResidueIntersection C.X point
@@ -121,11 +123,23 @@ theorem projectiveCurve_finiteResidueIntersection_mul_left_of_radical
   apply schemeFiniteResidueIntersection_mul_left
     C.X point f g d hResidueFinite hRegular
   · intro z
-    exact projectiveCurve_cartier_length_ne_top_of_radical
-      C (point z) (f z) (d z) (hRadF z)
+    rcases hRadF z with hDisjoint | hIsolated
+    · change finiteCartierIntersectionLength (C.X.presheaf.stalk (point z))
+        (f z) (d z) ≠ ⊤
+      rw [(finiteCartierIntersectionLength_eq_zero_iff
+        (C.X.presheaf.stalk (point z)) (f z) (d z)).mpr hDisjoint]
+      simp
+    · exact projectiveCurve_cartier_length_ne_top_of_radical
+        C (point z) (f z) (d z) hIsolated
   · intro z
-    exact projectiveCurve_cartier_length_ne_top_of_radical
-      C (point z) (g z) (d z) (hRadG z)
+    rcases hRadG z with hDisjoint | hIsolated
+    · change finiteCartierIntersectionLength (C.X.presheaf.stalk (point z))
+        (g z) (d z) ≠ ⊤
+      rw [(finiteCartierIntersectionLength_eq_zero_iff
+        (C.X.presheaf.stalk (point z)) (g z) (d z)).mpr hDisjoint]
+      simp
+    · exact projectiveCurve_cartier_length_ne_top_of_radical
+        C (point z) (g z) (d z) hIsolated
 
 /-- Full corrected Weil-Cartier/Green §2 forward/reverse join on actual
 height-one scheme points, now without a separate finite-length or
@@ -138,6 +152,8 @@ theorem originalSurface_residue_forward_reverse_glue_of_radical
     (point : Z → C.X)
     (equation : Prime → (z : Z) → C.X.presheaf.stalk (point z))
     (hRadical : ∀ p q, p ≠ q → ∀ z,
+      intersectionIdeal (C.X.presheaf.stalk (point z))
+        (equation p z) (equation q z) = ⊤ ∨
       (intersectionIdeal (C.X.presheaf.stalk (point z))
         (equation p z) (equation q z)).radical =
         IsLocalRing.maximalIdeal (C.X.presheaf.stalk (point z)))
@@ -186,8 +202,14 @@ theorem originalSurface_residue_forward_reverse_glue_of_radical
     selfFinite green hGreen globalKernel globalDegree
     chartDegree D E hLocalKernel hDegreeD hDegreeE
   intro p q hpq z
-  exact projectiveCurve_cartier_length_ne_top_of_radical
-    C (point z) (equation p z) (equation q z)
-    (hRadical p q hpq z)
+  rcases hRadical p q hpq z with hDisjoint | hIsolated
+  · change finiteCartierIntersectionLength (C.X.presheaf.stalk (point z))
+      (equation p z) (equation q z) ≠ ⊤
+    rw [(finiteCartierIntersectionLength_eq_zero_iff
+      (C.X.presheaf.stalk (point z))
+      (equation p z) (equation q z)).mpr hDisjoint]
+    simp
+  · exact projectiveCurve_cartier_length_ne_top_of_radical
+      C (point z) (equation p z) (equation q z) hIsolated
 
 end ArithCoh.Faltings.Calculus
