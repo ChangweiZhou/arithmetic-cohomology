@@ -68,8 +68,8 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z03 | 420 | Finitely generated degree-zero quotient and finite-index representatives | **M** | Original arithmetic class group/MW/vertical quotient |
 | Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | WeightedUnitBalance + UnitOrbitSectionSeries + BalancedUnitOrbits construct genuine integral-unit quotient, all-place weighted balancing and injective orbit representatives; original Γ(X,O(D)), principal divisor and (-2) quotient equivalence OPEN |
 | Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives product-formula unit invariance; ActualUnitEpstein derives full weighted L² Green→Epstein source exponent and orbit-weight well-definedness, with original local Green/L² metric and intersection projection OPEN |
-| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassFromUnitOrbits derives real-s convergence of actual O_K-unit-orbit sum from weighted Green→Epstein plus pinned ZLattice; assumes original integral Γ/Hilbert norm identification and local Green metric covariance, not series convergence |
-| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
+| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassFromUnitOrbits + ComplexHalfPlaneFromUnitOrbits now derive complex absolute convergence when Re(s)>h0/r from true O_K unit balancing, Green/Epstein and pinned ZLattice; original geometric Γ and weighted L² metric realization OPEN |
+| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **P** | RankOnePoleTest derives exact positive residue 1/r for rank-one norm-lattice ζ(sr) using pinned Riemann zeta; general unit-quotient adelic Epstein/Mellin continuation, actual divisor metric and residue remain OPEN |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
 | Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | ClassGaussianSummable, HaarBallPacking, GeometricShellCount and UniformSectionPacking form a mathematical route to uniform mass; source L²/Green/units and actual class-lattice identifications remain OPEN |
@@ -265,3 +265,27 @@ metrics. Do not silently use `hClassLimit` as if it were now derived.
 All five new mathematical modules and
 `RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean`
 remain UNTYPECHECKED WIP. No merge, root import or new CI job.
+
+### Complex half-plane and rank-one pole test (additional reverse iteration)
+
+- `DivisorZetaComplexHalfPlaneFromUnitOrbits.lean` proves
+  `‖Complex.exp(-(s:ℂ)*(r*λ:ℝ))‖=Real.exp(-(s.re*r)*λ)`
+  pointwise. `Summable.of_norm` and the previously DERIVED real
+  unit-orbit theorem supply complex absolute convergence for
+  `Re(s)>h0/r`. This does NOT prove any meromorphic extension;
+  it only corrects the older REAL-only Z06 statement.
+- `DivisorZetaRankOnePoleTest.lean` is an isolated **special-case**
+  of the genuine Z07 positive-pole requirement: the normed rank-one
+  lattice model `Σ_{n≥1} n^{-sr}` has a simple right-hand pole at
+  `s=1/r` with positive residue `1/r`. This is derived by
+  a proper right-neighborhood change of variables from pinned
+  `tendsto_sub_mul_tsum_nat_rpow` of Riemann zeta, not by assuming
+  positivity of the fixed-class pole. It does NOT identify the
+  original semistable arithmetic curve's sections, units, and
+  Green metric with this rank-one model; the general Z07
+  meromorphic assertion remains unproved.
+- Focused checker `FaltingsZ04UnitOrbitAudit.lean` was extended.
+  New source files are NO-SORRY WIP, untypechecked and unmerged.
+
+The register remains 74 paper assertions; Z07 is classified
+PARTIAL, not completely proved.
