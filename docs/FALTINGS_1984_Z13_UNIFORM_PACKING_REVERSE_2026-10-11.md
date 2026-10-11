@@ -99,7 +99,7 @@ A nontrivial **new source-level Lean producer** derives this from Mathlib's pinn
 exp(-a*x²) <= (n/a)^n / x^(2n),  x>0,
 ```
 
-so the nonzero-lattice Gaussian is dominated by a summable inverse power `2n>h`. The zero vector contributes just one term. A separate theorem packages `C exp(-Nα'||E||²)` as a summable envelope. Finite torsion and finite-index **translated cosets** are separate remaining attachment obligations.
+so the nonzero-lattice Gaussian is dominated by a summable inverse power `2n>h`. The zero vector contributes just one term. A separate theorem packages `C exp(-Nα'||E||²)` as a summable envelope. Finite torsion and finite-index **translated cosets** require a separate geometric group/class identification. Their analytic Gaussian summability is now derived in `DivisorZetaFiniteIndexCosetGaussian.lean` from `‖z‖²≤2‖z−x‖²+2‖x‖²` and the unshifted lattice Gaussian, including a finite sigma-family of cosets.
 
 The new composite `global_positive_divisor_pole_of_uniform_section_packing` constructs the above envelope and even derives the *residue* bound by taking the limit. It then invokes the existing Tannery endpoint. Unlike its predecessor, there is **no `hUniform` or `hResidueLe` hypothesis**. It still assumes actual fixed-class right-hand limits with at least one strictly positive residue (Z07).
 
@@ -124,7 +124,7 @@ Focused `#print axioms` entries: `RequestProject/Verification/FaltingsZ13Uniform
 
 - **Z13 packing**: prove finite-dimensional Haar measure packing from the *actual* section lattice with rank bounded uniformly at degree d; establish uniform `5^N`. This is mathlib-supported but has not been formalized.
 - **Z13 section correspondence**: construct actual selected unit-balanced representative per original effective divisor (modulo (−2) components) and the unique dyadic shell partition, prove the termwise source norm comparison with the real/complex multiplicities.
-- **Z13 class geometry**: identify quotient by fibres/principal/exceptional parts with a finite union of lattice translates; attach the coercive Mordell–Weil norm and handle torsion/finitely many cosets.
+- **Z13 class geometry / Z09**: identify quotient by fibres/principal/exceptional parts with a finite union of lattice translates and attach the coercive Mordell–Weil norm. The finite-coset Gaussian SUMMABILITY is now proved conditionally at the lattice level; only the actual arithmetic group/representative/weight identification remains.
 - **Z07**: produce the actual fixed-class simple pole/positive residue at `s=n/r` rather than assuming it. This requires a normed section lattice, units and the exact meromorphic pole with source normalization.
 - **Z12, Z11, Z10**: original p.422 finite/infinite intersection, effective divisor decomposition after field extension, and Hodge/adjunction; existing abstract/formal algebra is not sufficient without the original semistable model.
 
