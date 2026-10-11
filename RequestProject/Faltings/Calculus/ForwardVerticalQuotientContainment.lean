@@ -33,7 +33,7 @@ to have been proved. Source WIP pending focused Lean/kernel checks.
 set_option autoImplicit false
 noncomputable section
 
-open NumberField ArithCoh.DRR.Divisor
+open AlgebraicGeometry NumberField ArithCoh.DRR.Divisor
 
 namespace ArithCoh.Faltings.Calculus
 
