@@ -1,104 +1,161 @@
 module
 
-public import RequestProject.Archimedean.WentworthCircleRealProjection
-public import RequestProject.Archimedean.ComplexFibreRealFourierSmoothScalar
+public import RequestProject.Archimedean.WentworthRealProjectionSpan
+public import RequestProject.Archimedean.ComplexFibreOriginalRealTraceFourierSpan
 
 set_option autoImplicit false
 
 /-!
-# Full REAL boundary trace density for ORIGINAL global smooth scalars
+# Density of the ACTUAL original smooth REAL geometric circle traces
 
-The actual original globally smooth scalar real trace map is
-real-linear into the genuine Haar complex-L² space. Each real and
-imaginary Fourier mode is in its actual image, through the proved
-original compact chart-test construction.
+The earlier theorem only showed that the COMPLEX linear span of
+real original scalar traces was dense in complex Haar H. That theorem
+does NOT imply density of those real traces as a real vector space.
 
-The REAL projection of a complex Fourier term
-  P(c • mode n) = Re(c) • Re(mode n) - Im(c) • Im(mode n)
-is therefore itself in the ORIGINAL REAL-LINEAR trace range.
-Apply the bounded REAL projector P to the genuine Fourier
-Hilbert-basis series for arbitrary f:H. Each projected partial
-sum is a finite REAL combination of original smooth scalar
-traces. It follows that the entire real-valued boundary L²
-subspace (range P) lies in the norm closure of the ORIGINAL
-geometric real trace range.
+The present argument:
+1. constructs the actual closed REAL subspace RealH=fix(P), where P
+   is the genuine bounded pointwise real-part projection on Haar H;
+2. proves the original smooth real trace map is REAL-linear and its
+   entire range consists of fixed points of P;
+3. shows P applied to the dense complex span of that range lands
+   INSIDE its real span (proved independently by simultaneous
+   real/imaginary projection induction);
+4. uses continuity of P and complex Fourier completeness to prove
+   density of the original real range in RealH, and closedness of
+   RealH for the reverse inclusion.
 
-No false inference from complex-span density to real-range
-density is used.
+No complexification is silently identified with the real trace range.
+This is the missing REAL boundary-test density result for Wentworth §3.
 -/
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set MeasureTheory Filter
 open ArithCoh.Curves
-open scoped Topology InnerProductSpace
+open scoped ContDiff Topology InnerProductSpace
 
 namespace ArithCoh.Archimedean
-open WentworthCircle WentworthCollar
+
+open WentworthCircle
 
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
-local instance realSmoothRangeDensityTopology :
+local instance originalRealTraceDensityTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
-/-- The REAL projection of every complex coefficient times one
-genuine Fourier basis mode belongs to the actual real-linear
-range of ORIGINAL globally smooth geometric scalar traces. -/
-theorem realPartH_fourierTerm_mem_originalSmoothRealTraceRange
-    (j : ComplexFibreLineFrameChartIndex C σ O)
-    (b : ℝ)
-    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target)
-    (c : ℂ) (n : ℤ) :
-    realPartH (c • mode n) ∈
-      LinearMap.range
-        (complexFibreSmoothScalarRealCircleTraceAt C σ hSmooth j b hBj) := by
-  let fr := complexFibreRealFourierSmoothScalar
-    C σ hSmooth j b hBj Complex.reCLM n
-  let fi := complexFibreRealFourierSmoothScalar
-    C σ hSmooth j b hBj Complex.imCLM n
-  refine ⟨c.re • fr - c.im • fi, ?_⟩
-  rw [map_sub, map_smul, map_smul,
-    complexFibreRealFourierSmoothScalar_realCircleTrace_eq
-      C σ hSmooth j b hBj Complex.reCLM n,
-    complexFibreRealFourierSmoothScalar_realCircleTrace_eq
-      C σ hSmooth j b hBj Complex.imCLM n]
-  exact (realPartH_smul_mode c n).symm
-
-/-- The real Haar-L² subspace of the actual circle is contained in
-the norm closure of the ORIGINAL globally smooth REAL boundary
-trace range. This is genuine REAL density, not density of a
-complexification or an assumed boundary-data space. -/
-theorem realBoundarySubspace_subset_closure_originalSmoothRealTrace
+/-- The REAL linear range of the original geometrically constructed
+smooth real circle trace is a submodule of the TRUE complex Haar H
+regarded as a real vector space. -/
+def complexFibreOriginalSmoothRealCircleTraceRange
     (j : ComplexFibreLineFrameChartIndex C σ O)
     (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
       (complexFibreLineFrameChart C σ hSmooth O j).target) :
-    (realBoundarySubspace : Set H) ⊆
-      closure (Set.range
-        (complexFibreSmoothScalarRealCircleTraceAt
-          C σ hSmooth j b hBj)) := by
-  intro v hv
-  obtain ⟨f, rfl⟩ := hv
-  have hSeries : HasSum
-      (fun n : ℤ => realPartH (coeff f n • mode n))
-      (realPartH f) := by
-    simpa only [coeff, transform, mode] using
-      ((fourierBasis.hasSum_repr f).mapL realPartH)
-  apply mem_closure_of_tendsto hSeries
-  filter_upwards [] with s
-  apply subset_closure
-  change (∑ n ∈ s, realPartH (coeff f n • mode n)) ∈
-    LinearMap.range
+    Submodule ℝ H :=
+  (complexFibreSmoothScalarRealCircleTraceAt C σ hSmooth j b hBj).range
+
+/-- The COMPLEX span of the original REAL trace range is dense
+by the previously proved two-sided Fourier basis construction. -/
+private theorem originalRealTraces_complexSpan_closure_eq_univ
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+    closure (Submodule.span ℂ (Set.range
       (complexFibreSmoothScalarRealCircleTraceAt
-        C σ hSmooth j b hBj)
-  refine sum_mem ?_
-  intro n hn
-  exact realPartH_fourierTerm_mem_originalSmoothRealTraceRange
-    C σ hSmooth j b hBj (coeff f n) n
+        C σ hSmooth j b hBj)) : Set H) = (Set.univ : Set H) := by
+  rw [← Submodule.topologicalClosure_coe]
+  rw [complexFibreOriginalRealTrace_complexSpan_dense
+    C σ hSmooth j b hBj]
+  rfl
+
+/-- REAL density, with no appeal to closure of the complex span as if
+it were the real span. Every point in the genuine real Haar
+subspace lies in the topological closure of the actual REAL linear
+range of original globally smooth real circle traces. -/
+theorem complexFibreOriginalSmoothRealTrace_dense_in_RealH
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+    RealH ≤
+      (complexFibreOriginalSmoothRealCircleTraceRange
+        C σ hSmooth j b hBj).topologicalClosure := by
+  let T := complexFibreSmoothScalarRealCircleTraceAt
+    C σ hSmooth j b hBj
+  let R : Submodule ℝ H := T.range
+  let S : Submodule ℂ H := Submodule.span ℂ (Set.range T)
+  have hFix (x : H) (hx : x ∈ Set.range T) :
+      realProjection x = x := by
+    rcases hx with ⟨f, rfl⟩
+    exact (mem_RealH_iff _).mp
+      (originalSmoothRealTrace_mem_RealH
+        C σ hSmooth j b hBj f)
+  have hRealSpan :
+      Submodule.span ℝ (Set.range T) = R := by
+    apply le_antisymm
+    · exact Submodule.span_le.mpr (fun x hx => hx)
+    · intro x hx
+      exact Submodule.subset_span hx
+  have hImages :
+      (S : Set H) ⊆ realProjection ⁻¹' closure (R : Set H) := by
+    intro x hx
+    change realProjection x ∈ closure (R : Set H)
+    have hP := realProjection_complexSpan_subset_realSpan
+      (Set.range T) hFix x hx
+    rw [hRealSpan] at hP
+    exact subset_closure hP
+  have hClosed :
+      IsClosed (realProjection ⁻¹' closure (R : Set H)) :=
+    isClosed_closure.preimage realProjection.continuous
+  have hClosure :
+      closure (S : Set H) ⊆
+        realProjection ⁻¹' closure (R : Set H) :=
+    closure_minimal hImages hClosed
+  intro y hy
+  have hlim : y ∈ closure (S : Set H) := by
+    change y ∈ closure (Submodule.span ℂ (Set.range T) : Set H)
+    rw [originalRealTraces_complexSpan_closure_eq_univ
+      C σ hSmooth j b hBj]
+    trivial
+  have hPy := (mem_RealH_iff y).mp hy
+  have hmem := hClosure hlim
+  change realProjection y ∈ closure (R : Set H) at hmem
+  rw [hPy] at hmem
+  change y ∈
+    (complexFibreOriginalSmoothRealCircleTraceRange
+      C σ hSmooth j b hBj).topologicalClosure
+  simpa only [complexFibreOriginalSmoothRealCircleTraceRange,
+    Submodule.topologicalClosure_coe] using hmem
+
+/-- The real range CLOSURE is EXACTLY the genuine real-valued Haar
+subspace. This is the correct, strictly REAL density theorem for
+the original geometric boundary tests of Wentworth §3. -/
+theorem complexFibreOriginalSmoothRealTrace_closure_eq_RealH
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+    (complexFibreOriginalSmoothRealCircleTraceRange
+      C σ hSmooth j b hBj).topologicalClosure = RealH := by
+  apply le_antisymm
+  · intro y hy
+    have hRange :
+        (complexFibreOriginalSmoothRealCircleTraceRange
+          C σ hSmooth j b hBj : Set H) ⊆ (RealH : Set H) := by
+      rintro x ⟨f, rfl⟩
+      exact originalSmoothRealTrace_mem_RealH
+        C σ hSmooth j b hBj f
+    have hClosed :=
+      closure_minimal hRange isClosed_RealH
+    apply hClosed
+    simpa only [Submodule.topologicalClosure_coe] using hy
+  · exact complexFibreOriginalSmoothRealTrace_dense_in_RealH
+      C σ hSmooth j b hBj
 
 end ArithCoh.Archimedean
 end

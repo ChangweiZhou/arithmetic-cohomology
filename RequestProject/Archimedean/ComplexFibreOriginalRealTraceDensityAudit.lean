@@ -4,5 +4,6 @@ public import RequestProject.Archimedean.ComplexFibreOriginalRealTraceDensity
 
 set_option autoImplicit false
 
-#print axioms ArithCoh.Archimedean.realPartH_fourierTerm_mem_originalSmoothRealTraceRange
-#print axioms ArithCoh.Archimedean.realBoundarySubspace_subset_closure_originalSmoothRealTrace
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealCircleTraceRange
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_dense_in_RealH
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_closure_eq_RealH
