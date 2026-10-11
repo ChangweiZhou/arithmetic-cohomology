@@ -26,7 +26,7 @@ The sum of pair differences is over ALL ordered pairs: its diagonal
 terms are identically zero. The coefficient (r-1)(g-1)/g is exactly
 what remains after summing the printed off-diagonal Green correction.
 
-This is an isolated SOURCE CALCULATION, not the full geometric
+The proof is polymorphic over any characteristic-zero field F,\nso it applies to the complex-valued coefficients of (1,1)-forms\nafter the genuine wedge/pullback operations have been constructed.\n\nThis is an isolated SOURCE CALCULATION, not the full geometric
 determinant metric, theta descent, or Theorem 1(iii) isometry.
 -/
 
@@ -36,21 +36,23 @@ open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
 
+variable {F : Type*} [Field F] [CharZero F]
+
 private theorem double_sum_const_left
-    {I : Type*} [Fintype I] (a : I → ℝ) :
+    {I : Type*} [Fintype I] (a : I → F) :
     (∑ i : I, ∑ _j : I, a i) =
-      (Fintype.card I : ℝ) * (∑ i : I, a i) := by
+      (Fintype.card I : F) * (∑ i : I, a i) := by
   calc
     (∑ i : I, ∑ _j : I, a i) =
-        ∑ i : I, (Fintype.card I : ℝ) * a i := by
+        ∑ i : I, (Fintype.card I : F) * a i := by
       apply Finset.sum_congr rfl
       intro i _
       simp [Finset.sum_const, nsmul_eq_mul]
-    _ = (Fintype.card I : ℝ) * (∑ i : I, a i) := by
+    _ = (Fintype.card I : F) * (∑ i : I, a i) := by
       rw [Finset.mul_sum]
 
 private theorem double_sum_prod
-    {I : Type*} [Fintype I] (a b : I → ℝ) :
+    {I : Type*} [Fintype I] (a b : I → F) :
     (∑ i : I, ∑ j : I, a i * b j) =
       (∑ i : I, a i) * (∑ j : I, b j) := by
   calc
@@ -66,14 +68,14 @@ private theorem double_sum_prod
 This is the polarised form of the familiar variance identity.
 It is proved using finite double sums, not a theta-curvature premise. -/
 theorem greenTheta_pairDifference_doubleSum
-    {I : Type*} [Fintype I] (a b : I → ℝ) :
+    {I : Type*} [Fintype I] (a b : I → F) :
     (∑ i : I, ∑ j : I, (a i - a j) * (b i - b j)) =
-      2 * (Fintype.card I : ℝ) * (∑ i : I, a i * b i) -
+      2 * (Fintype.card I : F) * (∑ i : I, a i * b i) -
         2 * (∑ i : I, a i) * (∑ j : I, b j) := by
   have hDiagonal := double_sum_const_left (fun i : I => a i * b i)
   have hDiagonalSwap :
       (∑ i : I, ∑ j : I, a j * b j) =
-        (Fintype.card I : ℝ) * (∑ j : I, a j * b j) := by
+        (Fintype.card I : F) * (∑ j : I, a j * b j) := by
     rw [Finset.sum_comm]
     exact double_sum_const_left (fun j : I => a j * b j)
   have hCross := double_sum_prod a b
@@ -98,7 +100,7 @@ theorem greenTheta_pairDifference_doubleSum
               a i * b j - a j * b i := by ring
       simp_rw [hex, Finset.sum_sub_distrib, Finset.sum_add_distrib]
       ring
-    _ = 2 * (Fintype.card I : ℝ) * (∑ i : I, a i * b i) -
+    _ = 2 * (Fintype.card I : F) * (∑ i : I, a i * b i) -
           2 * (∑ i : I, a i) * (∑ j : I, b j) := by
       rw [hDiagonal, hDiagonalSwap, hCross, hCrossSwap]
       ring
@@ -107,7 +109,7 @@ theorem greenTheta_pairDifference_doubleSum
 the canonical degree r+g-1 and the Green diagonal correction
 (r-1)(g-1) add to rg, for any g != 0. -/
 theorem greenTheta_diagonal_coefficient
-    (r g : ℝ) (hg : g ≠ 0) :
+    (r g : F) (hg : g ≠ 0) :
     (r + g - 1) / g + (r - 1) * (g - 1) / g = r := by
   field_simp [hg]
   ring
@@ -122,11 +124,11 @@ No assumed insertion isometry or theta curvature equality appears
 among the hypotheses. Only the genus denominator g != 0 remains. -/
 theorem theorem1_theta_curvature_algebra
     {I : Type*} [Fintype I]
-    (g : ℝ) (hg : g ≠ 0) (a b : I → ℝ) :
-    (((Fintype.card I : ℝ) + g - 1) / g +
-       ((Fintype.card I : ℝ) - 1) * (g - 1) / g) *
+    (g : F) (hg : g ≠ 0) (a b : I → F) :
+    (((Fintype.card I : F) + g - 1) / g +
+       ((Fintype.card I : F) - 1) * (g - 1) / g) *
         (∑ i : I, a i * b i) -
-      (1 / 2 : ℝ) *
+      (1 / 2 : F) *
         (∑ i : I, ∑ j : I, (a i - a j) * (b i - b j)) =
       (∑ i : I, a i) * (∑ j : I, b j) := by
   rw [greenTheta_diagonal_coefficient _ g hg,
