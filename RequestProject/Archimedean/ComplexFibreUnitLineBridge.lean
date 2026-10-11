@@ -51,4 +51,17 @@ noncomputable def complexFibrePullbackUnitIso :
     ArithCoh.Faltings.Calculus.opensMap_final (complexFibreι C sigma).base
   exact asIso (complexFibrePullbackUnitHom C sigma)
 
+/-- The actual global unit section of the original pulled-back sheaf.
+It is the inverse image of the unit sheaf's identity section under the
+canonical base-change isomorphism, not an arbitrary local-frame choice.
+
+The independent source-side finality lemma compiled in CI #38103750100.
+This original geometric integration module is not yet compiler-certified. -/
+noncomputable def complexFibrePulledUnitSection :
+    (complexLine C sigma (SheafOfModules.unit C.X.ringCatSheaf)).sections :=
+  SheafOfModules.sectionsMap
+    (complexFibrePullbackUnitIso C sigma).inv
+    ((SheafOfModules.unit (complexFibre C sigma).ringCatSheaf).unitHomEquiv
+      (𝟙 (SheafOfModules.unit (complexFibre C sigma).ringCatSheaf)))
+
 end ArithCoh.Archimedean
