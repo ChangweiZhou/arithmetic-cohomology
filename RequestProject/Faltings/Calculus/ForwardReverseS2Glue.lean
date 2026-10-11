@@ -8,9 +8,13 @@ The reverse project identified an arbitrary finite Cartier/Green kernel
 with the formal Arakelov pairing, and proved invariance when a finite
 prime-label chart is enlarged.
 
-The forward producer now CONSTRUCTS the finite multiplicities from
-actual stalks of the original projective-flat arithmetic scheme and
-determines residue-field weights from the genuine map X -> Spec O_K.
+This PRELIMINARY GLUE uses the base-prime-weighted auxiliary kernel.
+It is source-faithful only on charts whose closed intersection points
+have residue degree ONE over their base primes. For general residue
+extensions use ForwardResidueReverseGlue, whose finite kernel uses the
+ACTUAL residue field of each surface point. The present theorem remains
+a correct formal base-weighted identity but does not by itself establish
+the original arithmetic-surface pairing.
 This file connects the two tracks using only the still-open
 GEOMETRIC comparison that the global codimension-one intersection
 kernel agrees with these computed local values on finite support.
