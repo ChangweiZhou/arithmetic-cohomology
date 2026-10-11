@@ -106,7 +106,7 @@ theorem complexFibreActualExteriorRealDtNRelation_smul_mem
     rw [show complexFibreSmoothScalarRealPart C σ hSmooth (c • F) =
       c • complexFibreSmoothScalarRealPart C σ hSmooth F from
       (complexFibreSmoothScalarRealProjectionLinear C σ hSmooth).map_smul c F]
-    rw [← hnormal]
+    rw [hnormal]
     exact (complexFibreSmoothExteriorScaledNormalLinearMap
       C σ hSmooth j b hBj).map_smul c _ |>.symm
 
