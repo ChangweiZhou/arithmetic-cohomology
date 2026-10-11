@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceEnergyBound
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.roundAnnulus_subset_roundDisk
+#print axioms ArithCoh.Archimedean.smooth_roundAnnulus_energy_le_roundDisk
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_circleTrace_difference_energy_le
