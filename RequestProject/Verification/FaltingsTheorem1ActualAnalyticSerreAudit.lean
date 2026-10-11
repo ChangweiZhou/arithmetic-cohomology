@@ -20,3 +20,5 @@ itself a successful verification receipt.
 #print axioms ArithCoh.Faltings.Calculus.theorem1_serreGagaPairingData_from_actual_analytic
 #print axioms ArithCoh.Faltings.Calculus.theorem1_gagaH1_bijective_of_actual_analytic_serre
 #print axioms ArithCoh.Faltings.Calculus.theorem1_gagaH1_inverseTranspose_of_actual_analytic_serre
+
+#print axioms ArithCoh.Faltings.Calculus.theorem1_gagaComparisonData_from_actual_analytic_serre
