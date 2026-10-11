@@ -32,7 +32,7 @@ for the §2 Arakelov pairing, NOT the completed global intersection.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry NumberField
-open ArithCoh.Curves
+open ArithCoh.Curves ArithCoh.Geom ArithCoh.SheafCoh
 
 namespace ArithCoh.Faltings.Calculus
 
