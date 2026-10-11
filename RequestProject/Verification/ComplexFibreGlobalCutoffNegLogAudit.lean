@@ -1,0 +1,22 @@
+import RequestProject.Archimedean.ComplexFibreGlobalCutoffNegLog
+
+/-! Direct recursive trust audit of the actual Borel/L1 global singular
+potential. This packet does not use continuity at the pole. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_apply
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_measurable
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_receiving_integrable
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_supported_integrable
+#print axioms ArithCoh.Archimedean.complexFibreBorelChartExtension_integrable
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_measurable
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_eq_zero_off_cutoff
+#print axioms ArithCoh.Archimedean.complexFibreCutoffLogChartTarget
+#print axioms ArithCoh.Archimedean.complexFibreCutoffLogChartPole
+#print axioms ArithCoh.Archimedean.complexFibreCutoffLogChartPole_mem
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_apply
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_measurable
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_integrable
