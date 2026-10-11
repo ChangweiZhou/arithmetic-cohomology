@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthLemma33EnergyTangent
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.boundaryEnergy_ge_tangent
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonicMode_sq_ge_tangent

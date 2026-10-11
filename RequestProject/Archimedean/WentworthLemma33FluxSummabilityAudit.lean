@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthLemma33FluxSummability
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.lp_pairing_term_abs_le
+#print axioms ArithCoh.Archimedean.WentworthLemma33.lp_pairing_summable
+#print axioms ArithCoh.Archimedean.WentworthLemma33.lp_pairing_tsum_eq_inner
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_initial_flux_tsum_eq
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_initial_flux_nonneg

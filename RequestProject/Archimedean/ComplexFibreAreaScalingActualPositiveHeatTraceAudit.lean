@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualPositiveHeatTrace
+
+#check @ArithCoh.Archimedean.complexFibreAreaScale_actual_positiveHeat_trace
+#print axioms ArithCoh.Archimedean.complexFibreAreaScale_actual_positiveHeat_trace

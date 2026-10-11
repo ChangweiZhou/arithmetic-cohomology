@@ -1,0 +1,177 @@
+{
+  "source_checkpoint": "6ddd470785d46170d04d3df5ea8afc28a12f8f62",
+  "source_branch": "codex/wentworth-branch",
+  "batch": "domain_repair",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33DomainCore.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96aa7060ef4cd3de7419ffd67d6150d801a33f85"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33Counterexample.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8d20566206f9a7061519ca0de79f67f7b075625"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33ClosedGraph.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b4a60d81c88c4d3a20f9cc3c6910173c9b3df17"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33MixedProper.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88448ad5d61b4582b5ac9680a724aeadf3c020af"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33Audit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e517dafa292c2444afad42da895d5200f913367"
+    }
+  ],
+  "checks": [
+    {
+      "run": 38100148534,
+      "commit": "454700c4549118c8e38ae580609518d448c123ab",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38100148534",
+      "target": "WentworthLemma33Audit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.forward_apply",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.backward_val",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.backward_forward",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.forward_backward",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.diagonal_lower_bound",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.inverse_contraction",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.exists_l2_outside_domain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.domain_not_all_l2",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.diagonalGraph_isClosed",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.diagonalGraph_iff",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.greenGraph_isClosed",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.greenGraph_iff",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.mixed_exists_l2_outside_domain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.mixed_domain_not_all_l2",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3146",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    }
+  ],
+  "compatibility": "All28 existing transitive project imports and environment pins are identical to reviewed main4b5b76a5. Prior published batches only add disjoint modules. Exact accepted sources are reused; no new hosted run or whole-main rebuild.",
+  "limits": [
+    "These are actual real lp sequence-space operator statements, with supplied bounded Q and GreenPositive Q. They do not construct geometric DtN or a two-sided complex boundary Fourier realization.",
+    "Sharp inverse/forward contraction requires mean-zero or zero constant-mode output compatibility; GreenPositive alone does not suffice in the frozen-zero model.",
+    "No BFK determinant gluing, bosonization, geometric Green identity or Quillen/Faltings metric comparison is claimed.",
+    "The zero-mode counterexample is a proved finite scalar diagnostic, not an embedded counterexample using the repository full Hilbert predicate."
+  ]
+}
