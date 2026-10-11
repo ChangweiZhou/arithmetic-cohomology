@@ -173,3 +173,46 @@ the proposed graph-to-Sobolev argument. It does not yet prove the completed
 graph trace inequality or real-L² trace density, which require extension by
 closure and an anchored trace theorem. The source and audit declarations
 have been published but not kernel-compiled in this environment.
+
+
+## 2026-10-11 subsequent proof slices on the same branch
+
+Four direct proof producers extend the smooth geometric source above:
+
+* \`ComplexFibreScalarDirichletStability.lean\`: for any two original
+  closed-graph inputs \(f_1,f_2\), their genuine disk-constrained Euler
+  minimizers satisfy
+  \(\|D(g_1-g_2)\|\le\|D(f_1-f_2)\|\), with literal equality of restricted
+  scalar-area L² inputs. The same source proves
+  \(\|D(g-f)\|\le2\|Df\|\). The proof derives these inequalities from the
+  actual variation subspace and Euler orthogonality, not a supplied
+  boundary operator.
+* \`WentworthLogPolarRadialCauchy.lean\`: proves interval
+  Cauchy--Schwarz from nonnegative centered variance and applies the
+  previously constructed radial FTC to the original smooth field.
+* \`WentworthLogPolarRadialEnergyIntegral.lean\`: integrates the existing
+  exact conformal radial-gradient inequality. For a genuine smooth
+  Cartesian \(u\), it obtains
+  \[
+     |u(e^b e^{i\theta})-u(e^a e^{i\theta})|^2
+     \le (b-a)\int_a^b e^{2t}
+       |\nabla u(e^t e^{i\theta})|^2\,dt .
+  \]
+* \`ComplexFibreScalarCircleRadialEnergy.lean\`: specializes the same
+  estimate to the actual original frame-chart circle evaluations of
+  globally smooth real scalars, using the already proved chart-germ
+  identity and its original smooth real projection.
+
+Thus the **radial pointwise analytic gate is represented by explicit
+proof terms**, not merely asserted. The next exact result to construct
+is the angular integration/Fubini step
+\(\|\mathrm{Tr}_b v-\mathrm{Tr}_a v\|_H^2
+ \le (b-a)/(2\pi)\int_{A_{a,b}}|\nabla v|^2\)
+for original *smooth* fields. After that, extend the real gradient and
+trace operators along the genuine global closed graph, apply the
+anchored estimate to disk-vanishing variations, use the already constructed
+smooth exterior cutoff-realization, and prove real trace-density.
+
+These added Lean files have been source-fetched from the published branch,
+but no pinned Lean kernel build or recursive axiom output was executed here.
+They must not be recorded as kernel-certified results until that audit runs.
