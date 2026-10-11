@@ -78,8 +78,13 @@ theorem originalSurfaceResidueCard_eq_pow_finrank
     surfacePointResidueCard C.X (point z) =
       Nat.card (𝓞 K ⧸ P z) ^
         originalSurfaceResidueFinrank C point P z := by
-  unfold surfacePointResidueCard originalSurfaceResidueFinrank
   letI : Field (𝓞 K ⧸ P z) := Ideal.Quotient.field (P z)
+  change Nat.card (C.X.presheaf.stalk (point z) ⧸
+        IsLocalRing.maximalIdeal (C.X.presheaf.stalk (point z))) =
+      Nat.card (𝓞 K ⧸ P z) ^
+        Module.finrank (𝓞 K ⧸ P z)
+          (C.X.presheaf.stalk (point z) ⧸
+            IsLocalRing.maximalIdeal (C.X.presheaf.stalk (point z)))
   exact Module.natCard_eq_pow_finrank
 
 /-- The previously conditional base-place normalization of the
