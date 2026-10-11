@@ -54,7 +54,7 @@ Compared with the three separate conditional tracks:
 - no `hRR` premise survives: RR comes from Noether and the three rules;
 - no `hHodge` premise for differences survives: it comes from theta;
 - no `hEffective` or Gaussian-bound premise survives: it comes
-  from section adjunction, Hodge, and the explicit source expansion.
+  from section adjunction, Hodge, and the source's one-sided decomposition estimate.
 
 The `hClassExpansion` equality is NOT the desired inequality: it is
 the missing geometric calculation of how a positive divisor
@@ -95,7 +95,7 @@ theorem reverse_noether_rr_theta_to_zeta_gaussian
       I.pair (S i) (S i) + I.pair (S i) omega = 0)
     (hClassExpansion :
       I.pair (∑ i : ι, S i) (∑ i : ι, S i) +
-          (Fintype.card ι : ℝ) * I.pair (∑ i : ι, S i) omega =
+          (Fintype.card ι : ℝ) * I.pair (∑ i : ι, S i) omega ≤
         I.pair (D₀ + E) (D₀ + E) +
           2 * g * (Fintype.card ι : ℝ) * lambda +
           (Fintype.card ι : ℝ) * I.pair omega (D₀ + E))
@@ -140,8 +140,7 @@ theorem reverse_noether_rr_theta_to_zeta_gaussian
       0 ≤ I.pair (D₀ + E) (D₀ + E) +
         2 * g * (Fintype.card ι : ℝ) * lambda +
         (Fintype.card ι : ℝ) * I.pair omega (D₀ + E) := by
-    rw [hClassExpansion] at hSections
-    exact hSections
+    exact le_trans hSections hClassExpansion
   -- The previously isolated p.421-422 square completion is now fed
   -- by genuine conditional §6, §4 and §5 producers.
   exact divisorClass_lambda_coercive
