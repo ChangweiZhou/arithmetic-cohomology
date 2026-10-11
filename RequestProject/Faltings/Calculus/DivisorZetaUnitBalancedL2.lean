@@ -73,8 +73,8 @@ theorem archimedeanL2_logMean_upper
   apply (div_le_iff₀ hk).2
   calc
     (∑ v : Place, epsilon v * a v) ≤
-        (∑ v : Place, epsilon v * c v) + k * (d * B) :=
-      hLocal.trans_eq hRewrite
+        (∑ v : Place, epsilon v * (c v + d * B)) := hLocal
+    _ = (∑ v : Place, epsilon v * c v) + k * (d * B) := hRewrite
     _ = ((∑ v : Place, epsilon v * c v) / k + d * B) * k := by
       field_simp [ne_of_gt hk]
       ring
