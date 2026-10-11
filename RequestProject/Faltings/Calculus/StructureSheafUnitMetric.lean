@@ -3,6 +3,7 @@ module
 public import RequestProject.Faltings.Calculus.TopologicalOpensFinal
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Data.Complex.Basic
 
 /-!
 # Faltings 1984 §3: the actual structure sheaf and its unit section
@@ -82,8 +83,7 @@ theorem structureSheafUnitSection_normSq
     (X : Scheme.{0}) (U : X.Opens)
     (ev : X.ringCatSheaf.val.obj (Opposite.op U) →+* ℂ) :
     Complex.normSq (ev ((structureSheafUnitSection X).val (Opposite.op U))) = 1 := by
-  rw [structureSheafUnitSection_eval, map_one]
-  norm_num
+  simp only [structureSheafUnitSection_eval, map_one]
 
 /-- The norm-one identity holds for the GENUINE pulled-back section
 after using its canonical geometric base-change identification. -/
