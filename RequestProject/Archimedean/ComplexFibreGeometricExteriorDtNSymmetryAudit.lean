@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_symmetric
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_real_symmetric
