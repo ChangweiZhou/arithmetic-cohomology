@@ -1,11 +1,8 @@
 module
-
 public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNFourierDefect
-
 set_option autoImplicit false
-
 #print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_mem_absDDomain
-#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormal_contDiff_one
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormal_contDiff
 #print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_mem_absDDomain
 #print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_mem_absDDomain
 #print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_sobolev_pair
