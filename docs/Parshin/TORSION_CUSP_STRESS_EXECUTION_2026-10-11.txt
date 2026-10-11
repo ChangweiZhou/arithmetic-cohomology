@@ -1,0 +1,73 @@
+Two executed stress tests — 11 October 2026
+
+The user selected BOTH tests: cusp rational reparameterization and the
+thick-node torsion-incidence experiment. This execution does not substitute
+the broader BMY construction programme for those requests.
+
+CUSP TEST
+33 exact maps, degrees 1 through 8, were checked: monomials, shifted
+polynomials, unbalanced rational maps, balanced rational maps, and the sharp
+degree-five polynomial. Numerator/denominator gcds are removed before degree
+is recorded. The composed numerator 432A^4-B^4 is decomposed by squarefree
+factorization over Q. Every factor is checked against its derivative and
+against the other factors; the product is reconstructed exactly. These maps
+have no omitted zero at infinity: the numerator degree equals 4 times the
+reduced map degree.
+
+All 33 satisfy the appropriate finite ramification budget and exceed 1/9.
+The first 32 have simple zeros and ratio 5/6. The sharp polynomial has four
+double and twelve simple zeros and ratio 19/30. No rational-reparameterization
+candidate is admitted. This is a finite test plus the earlier conditional
+budget theorem, not a number-field impossibility result.
+
+New Lean certificates establish the sharp factorization, explicit Bezout
+identities for both factors and their coprimality, degrees 4 and 12, root
+counts in algebraically closed extensions, the exact sharp weight/threshold,
+and replay all 33 numeric multiplicity profiles. The profiles of the other
+32 maps are exact Python results; their individual factorization certificates
+are not Lean theorems. General geometric Riemann–Hurwitz remains separate.
+
+THICK-NODE TEST
+320 rows combine n=1,2,4,8,16 with m=1,...,64. Set the smoothing s=5^n and
+attachment parameter u=5^m on M: y^2=x(x-1)(x-2)(x-3)(x-4).
+For each row the unique root near x=0 is Hensel-lifted to precision
+2n+m+8. The script checks the actual curve equation modulo that power of
+five before evaluating the local differential coefficient functions.
+
+With F'=5x^4-40x^3+105x^2-100x+24, the exact functions are
+ rho=-2u/[F'(x)(x-1)(x-2)], Wr=8u/F'(x)^3.
+Their exact ratio is -F'(x)^2/[4(x-1)(x-2)], reducing to -72 modulo 5.
+All 320 rows have ord_5(rho)=ord_5(Wr)=m. Consequently the RAW M-M and E-E
+principal parts have orders n+m and 2n+m. Removing only their displayed
+s and s^2 factors leaves unbounded primitive order m. No row failed.
+The M-E boundary wedge -1/36 is already certified in the preceding module.
+
+The elliptic implicit relation T=v^2(1-T)(1-2T) gives the EXACT identity
+ (1-T)/(1-2T)-1=v^2(1-T).
+The executable series check through v^12 confirms odd-term vanishing and
+quadratic coefficient 1. New Lean theorems prove the exact elliptic identity,
+the channel ratio and zero sets, the Hensel Taylor identity, that F' is prime
+to five, unit-invariant formal-series orders for all n,m, and arbitrary
+primitive depth and lift ambiguity. The numerical condition n divides 2 is
+classified; no geometric Cartier theorem is inferred from that calculation.
+
+GEOMETRIC ACCEPTANCE GATE
+ZERO rows certify a saturated relative-Jacobian incidence ideal. The raw
+principal-part experiment is now executed and formalized; the actual thick-
+node Picard/Neron construction, relative torsion sections, integral endpoint
+elimination, multidegree twister/resolution, and comparison to residual Petri
+remain unbuilt. In particular no length formula for actual incidence is
+asserted. The new computations do not replace that obligation or give an
+independent bound on Petri depth.
+
+Artifacts: scripts/run_torsion_cusp_stress.py, the exact results.json under
+sources/stress_execution_20261011, and TorsionChannelsCusp/Stress.lean.
+The prior coefficient/power regression was also replayed successfully using
+the available SymPy environment. Only focused Lean verification is required;
+no whole-project or Parshin-root build is used.
+
+Verification PASS: focused Lean compile and 22 recursive axiom
+reports, all limited to propext, Classical.choice and Quot.sound.
+The double/simple multiplicity rule is proved for separable coprime factors.
+Reproduce numerical/local runs with a Python containing SymPy, then run
+`lake env lean RequestProject/Parshin/TorsionChannelsCusp/Stress.lean`.
