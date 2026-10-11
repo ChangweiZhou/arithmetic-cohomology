@@ -208,7 +208,7 @@ The family is (XZ − Y²)² = a²(X⁴ + Z⁴), equivalently XZ − Y² = aU, U
 **Balance:**
 
 - H − 2Δ₀ − 2δ − L < −15m·log 5 + O(1), so both (T) and (B) hold on this family.
-- Conditions: the geometric identifications listed under N15, and the 2-adic terms. The claimed uniform bound is not established. At c = 0, a = 2^k gives |a − c|₂ = 2^{-k} and v₂(a) = k, so the distance is not constant and the valuation is unbounded. The 2-adic metric/model terms require a separate calculation; no bounded O(1) correction follows from the earlier assertion.
+- Conditions: the geometric identifications listed under N15, and the 2-adic terms. On this family (a = 5^m), |a − c|₂ is constant for every listed critical c: |5^m|₂ = 1 and |5^m ∓ 1/√2|₂ = |5^m ∓ i/√2|₂ = 2^{1/2}. That the 2-adic terms are therefore bounded is not proved; the 2-adic model terms need a separate calculation. (The earlier counterexample a = 2^k is not on this family; see HOSTILE_AUDIT_2026-10-11.md item 16.)
 
 **Height check.** 9h ≈ m·log 5 + 2·log M ≈ 9m·log 5, so h ≈ m·log 5 = (λ·B)·h(a).
 

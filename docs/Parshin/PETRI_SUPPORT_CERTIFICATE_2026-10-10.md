@@ -273,7 +273,7 @@ This matches `DoubleConicCompensation.finite_compensation`.
 
 It has not been checked whether 2δ_F + L covers Λ_∞/4 on B.
 
-**Correction to FOURTH_SCAN.md:211** [G22]. The claim "|a − c|₂ constant for every critical c" fails for c = 0, where a = 2^k gives |a|₂ = 2^{-k} tending to zero and v₂(a) = k unbounded. It is the valuation, not the norm, that is unbounded.
+**FOURTH_SCAN.md:211 (G22, revised 11 Oct).** The earlier G22 text, copied into FOURTH_SCAN by `c557f3c3`, misread the scope. The line concerns the family a = 5^m, where |a − c|₂ is constant for every listed c: |5^m|₂ = 1 and |5^m ∓ 1/√2|₂ = |5^m ∓ i/√2|₂ = 2^{1/2}. The counterexample a = 2^k is not on that family. What remains open is the claim that the 2-adic terms are bounded, which was never proved. See `HOSTILE_AUDIT_2026-10-11.md` item 16.
 
 ---
 
