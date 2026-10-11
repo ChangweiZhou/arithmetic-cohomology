@@ -44,7 +44,7 @@ theorem harmonic_position_sq_ge_flux_tangent
     (hzero : f 0 * (Q f) 0 = 0)
     (t : ℝ) (ht : 0 ≤ t) (n : ℕ) :
     (f n)^2 + 2 * t *
-        ((n : ℝ) * (f n)^2 + (Q f n) * (f n)) ≤
+        ((n : ℝ) * (f n)^2 + ((Q f) n) * (f n)) ≤
       (harmonicPosition Q f n t)^2 := by
   by_cases hn : n = 0
   · subst n
@@ -61,7 +61,7 @@ theorem harmonic_position_sq_ge_flux_tangent
       simp [harmonicPosition, hn]
     calc
       (f n)^2 + 2 * t *
-          ((n : ℝ) * (f n)^2 + (Q f n) * (f n)) =
+          ((n : ℝ) * (f n)^2 + ((Q f) n) * (f n)) =
         (f n)^2 + 2 * t *
           (f n * ((n : ℝ) * f n + (Q f) n)) := by ring
       _ ≤ (harmonicModePosition (n : ℝ) (f n)
@@ -81,7 +81,7 @@ theorem harmonic_squared_energy_ge_of_formDomain
     (∑' n : ℕ, (f n)^2) ≤
       ∑' n : ℕ, (harmonicPosition Q f n t)^2 := by
   let initial : ℕ → ℝ := fun n =>
-    (n : ℝ) * (f n)^2 + (Q f n) * (f n)
+    (n : ℝ) * (f n)^2 + ((Q f) n) * (f n)
   have hflux : Summable initial :=
     hf.add (lp_pairing_summable (Q f) f)
   have hleft : Summable
@@ -91,13 +91,13 @@ theorem harmonic_squared_energy_ge_of_formDomain
       Summable (fun n : ℕ => (harmonicPosition Q f n t)^2) :=
     hDomain
   have hineq :
-      (∑' n : ℕ, (f n)^2 + 2 * t * initial n) ≤
+      (∑' n : ℕ, ((f n)^2 + 2 * t * initial n)) ≤
         ∑' n : ℕ, (harmonicPosition Q f n t)^2 :=
     hleft.tsum_le_tsum
       (fun n => harmonic_position_sq_ge_flux_tangent
         Q f hzero t ht n) hright
   have hsum :
-      (∑' n : ℕ, (f n)^2 + 2 * t * initial n) =
+      (∑' n : ℕ, ((f n)^2 + 2 * t * initial n)) =
         (∑' n : ℕ, (f n)^2) +
           2 * t * (formEnergy f + ⟪Q f, f⟫_ℝ) := by
     rw [(hilbert_squareSummable f).tsum_add (hflux.mul_left (2 * t))]
