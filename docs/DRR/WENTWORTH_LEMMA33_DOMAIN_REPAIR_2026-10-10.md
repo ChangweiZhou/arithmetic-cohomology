@@ -39,6 +39,7 @@ The new isolated additions give:
 - `WentworthLemma33DomainCore`: a subtype of actual lp² for the maximal domain, an actual bijection `CorrectDomain t ≃ H`, and sharp `‖f‖≤‖E_t f‖` on its domain;
 - `WentworthLemma33Counterexample`: properness in actual lp², excluding a total Hilbert-space forward map;
 - `WentworthLemma33ClosedGraph`: closedness and exact graph characterization for the diagonal case and, conditionally on the existing Green positivity input, for the genuinely frequency-mixing harmonic ODE model.
+- `WentworthLemma33MixedProper`: for every bounded noncommuting Q with Green positivity, choose w_n=e^{-nt} and f=(I+K_t)^{-1}w. The genuine coefficient harmonic extension E_t f is the non-lp² constant sequence. Hence the mixed harmonic graph is a strict subset of H for any t>0 (no small-Q assumption).
 
 For mixed Q the previous checked all-time inverse is bounded by `1+2‖Q‖`,
 **not** the sharp 1 of Wentworth's geometric Lemma 3.3.
@@ -52,8 +53,9 @@ Do not import the broad `RequestProject.Archimedean` root.
 1. Compile only `WentworthLemma33DomainCore` (type/domain and inverse identities).
 2. Compile only `WentworthLemma33Counterexample` (properness witness).
 3. Compile only `WentworthLemma33ClosedGraph` (closed graphs and geometric-model interface).
-4. Compile `WentworthLemma33Audit` and inspect every `#print axioms`.
-5. Compare against moving `main`, preserving concurrent Faltings/DRR work.
+4. Compile only `WentworthLemma33MixedProper` (additional strict-domain witness for noncommuting Q).
+5. Compile `WentworthLemma33Audit` and inspect every `#print axioms`.
+6. Compare against moving `main`, preserving concurrent Faltings/DRR work.
 
 A compile failure in one group must be localized there; do not replace
 missing lemmas with an axiom, `sorry`, a weaker statement, or an
@@ -68,3 +70,12 @@ the geometric harmonic extension/restriction operator. No full BFK
 trace-determinant or bosonization theorem is inferred from these models.
 
 Source: https://www.math.umd.edu/~raw/papers/bose.pdf#page=5
+
+## Verified initial checkpoint and current extension
+
+The initial producer/audit checkpoint `c79d104fc633648c978b788c42854c5ff1410dff`
+passed [GitHub Actions run #38099721294](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38099721294):
+3,145 Lake build jobs and exactly 12 recursively printed theorem endpoints,
+with only `propext`, `Classical.choice`, `Quot.sound` in the proof closures.
+This receipt covers the first three new modules, not the later
+`WentworthLemma33MixedProper` extension. The extension needs its own CI.
