@@ -71,11 +71,11 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | DivisorZetaFixedClassLattice; section/unit bridge missing |
 | Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
-| Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **M** | Explicitly left to reader by Faltings |
-| Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | DivisorZetaCoerciveGaussian/GlobalPole; uniformity not proved geometrically |
+| Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
+| Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | CoerciveGaussian + JensenLatticeSeparation + UniformSectionPacking derive a class-uniform envelope from finite shell packing; actual surface height and shell packing producers open |
 | Z11 | 422 | Effective divisor inequality D²+d(D,ω)≥0 | **W** | EffectiveDivisorQuadraticBound; field extension/decomposition open |
 | Z12 | 422 | Class expansion retains C²≤0 vertical correction with correct sign | **W** | ReverseDivisorClassExpansion; original pairings open |
-| Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | DivisorZetaGlobalPole; entire original divisor series not instantiated |
+| Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | UniformSectionPacking + GlobalPoleFromPacking derive former hUniform from shell counts; ClassGaussianSummable proves class envelope and JensenLatticeSeparation proves separation; genuine uniform volume packing, class/unit-quotient shells and fixed-class residue remain open |
 | Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **W** | DivisorZetaReducibleConvolution: injective chosen splitting, exact degree sigma partition and ENNReal Tonelli majorant; original effective-divisor/-2 quotient and height multiplicativity still to attach |
 | Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **W** | ReducibleDivisorPoleGap: source-convolution bound and strict h0 pole gap; actual divisor majorant and lower-degree analytic bounds open |
 | Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **W** | IrreducibleDivisorPoleReverse: positive residue and infinitude derived; source divisor factorization and negligible reducible bound open |
@@ -127,3 +127,39 @@ New files: `DivisorZetaAllResidueDegrees.lean`, `DivisorZetaInfiniteResidueParti
 ### New Z14 producer (post-audit update)
 
 `DivisorZetaReducibleConvolution.lean` does not assume the source convolution majorant. It chooses one positive ordered decomposition of every reducible degree-d divisor, proves that choice injective into the positive degree-d pairs by summing A+B, reindexes those pairs by each exact integer degree 1≤j<d, and applies ENNReal Tonelli to derive the full degree convolution bound. The assumption that a divisor is *reducible* is precisely the existence of such an effective split; no conclusion about the Dirichlet density is assumed. Still open: instantiate the actual semistable arithmetic divisor monoid modulo the exceptional (-2) components, its degree and exact multiplicative weights, then pass from ENNReal bounds to the real analytic series at the source abscissa. No Lean compile or kernel audit has run.
+
+## Reverse wave continuation: Z13 → Z09, 2026-10-11
+
+Worked BACKWARDS without duplicating the existing Z12/Z11 original-fibre
+bilinear composite (ReverseNoetherToOriginalFibreGaussian already exists).
+
+- **Z13/Z10**: `DivisorZetaUniformSectionPacking` derives an explicit
+  `(s−σ)ζ_E(s)≤C exp(−a‖E‖²)` after a genuine finite-shell packing count
+  and per-section Green/Epstein bound, using the existing dyadic pole factor.
+  `DivisorZetaGlobalPoleFromPacking` constructs `hUniform` and residue
+  domination before calling the existing Tannery theorem. **Neither
+  `hUniform` nor `hResidueLe` is now a premise of the composed endpoint.**
+  But the actual original-scheme identification, the volume-packing bound
+  and the fixed-class residue are still open.
+- **Gaussian class sum**: `DivisorZetaClassGaussianSummable` derives
+  Gaussian lattice summability using pinned Mathlib's
+  `ZLattice.summable_norm_rpow`; it proves the explicit elementary
+  Gaussian-versus-inverse-even-power comparison, treating the zero vector
+  as a finite exception. The original Mordell-Weil/class lattice
+  identification is not yet produced.
+- **Section separation**: `DivisorZetaJensenLatticeSeparation` derives a
+  lower distance bound for any two different lattice sections by applying
+  the Hodge/Jensen bound to their *difference*. This is a genuine
+  prerequisite to the class-independent `5^N` volume-packing estimate.
+- **Z09**: `DivisorZetaFiniteIndexCosetGaussian` proves shifted-lattice
+  Gaussian domination via `‖z‖²≤2‖z−x‖²+2‖x‖²`, then summability for
+  arbitrary lattice translations and finite families of cosets, rather
+  than merely asserting Faltings's "harmless bounded terms". Identifying
+  the Picard class finite-index quotient and correct weights is OPEN.
+- **Verification**: `RequestProject/Verification/FaltingsZ13UniformPackingAudit.lean`
+  contains focused `#print axioms` requests. All new declarations are
+  SOURCE WIP, uncompiled, not accepted into the Faltings root. Pinned
+  `lake`/`lean` are unavailable in this runtime and no CI was triggered.
+
+The original 74 mathematical assertions have NOT all been proved:
+this wave changes evidence status for Z09, not the total obligation count.
