@@ -148,6 +148,10 @@ graph, NOT about a constructed punctured-surface DtN map.
 The additional `WentworthLemma33SharpGraph.lean` module states the source's
 forward inequality directly on the maximal domain:
 `‖f‖ ≤ ‖harmonicTraceHilbert t Q f hf‖`.
-Its independent focused build is run
-[38102098173](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38102098173)
-and must succeed before this endpoint is marked kernel-verified.
+Its independent focused build [38102098173](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38102098173)
+**PASSED 3,139 jobs**, with all three recursive `#print axioms` endpoints
+depending only on `propext`, `Classical.choice`, and `Quot.sound`.
+The exact checked executable source is
+[`4db51bffeb896c9129c64f991a14497d1b73c4cd`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/4db51bffeb896c9129c64f991a14497d1b73c4cd).
+Thus the forward graph estimate is also **KERNEL VERIFIED**.
+These focused builds do not assert the original geometric DtN lemma.
