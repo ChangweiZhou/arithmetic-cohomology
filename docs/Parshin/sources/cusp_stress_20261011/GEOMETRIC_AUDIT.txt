@@ -1,0 +1,268 @@
+T1 CUSP PENCIL — INDEPENDENT GEOMETRIC AND ARITHMETIC AUDIT
+11 October 2026. Reviewer: cusp_geometric_audit subagent.
+
+Scope and executable evidence
+-----------------------------
+I independently ran exact SymPy algebra with
+  /private/tmp/genus3-mixed-check-venv/bin/python /private/tmp/cusp_geometric_check.py
+All assertions passed. Exact results are /private/tmp/cusp_geometric_check.json.
+The script proves polynomial equalities and resultant values, not scheme gluing,
+dualizing-sheaf or stable arithmetic comparison theorems.
+
+1. Actual characteristic-zero projective singularities
+------------------------------------------------------
+f=x^4-8x^3z-16xz^3-4z^4; F=(x-y^2)^2-s f(x,1), s=a^2.
+Binary discriminant=-2^14 3^6. Restriction to the conic x=y^2 has
+branch-octic discriminant=-2^38 3^12. Thus weighted a=0 fiber is a
+smooth genus-three hyperelliptic curve over Z[1/6].
+For a!=0, F_y=-4y(x-y^2). The possibility x=y^2 forces f=0;
+F_x=-s f'(x) there, nonzero because f is separable. Therefore every
+affine singularity has y=0, and is governed by h=x^2-s f.
+  disc_x(h)=-64s^2(432s^2-1)^2,
+  Res_x(h,h')=64s^3(432s^2-1)^2.
+Its triple-root locus has Groebner ideal
+  (36s+x-1, x^2-2x-2).
+Let beta^2-2beta-2=0 and s0=(1-beta)/36. Then
+  h_s0(x)=-s0 (x-beta)^3 (x-(8-3beta)).
+The second root differs from beta by 4(2-beta), with norm -32, so
+there is precisely one triple root and no other multiple root.
+At Z=0, use X=1: F=y^4-s, F_y=4y^3. For s!=0 its roots
+are nonzero, excluding any omitted singularity at infinity.
+
+At the unique cusp,
+  F_yy=-4beta, F_xxx=6(4-beta)/9, F_s=-f(beta).
+All are nonzero. The quadratic part has rank one and the remaining
+cubic direction is nonzero: this is an ordinary A2 cusp. F_s nonzero
+certifies transversality to its constant smoothing direction.
+The norms of beta,4-beta,f(beta) are respectively -2,6,-1728.
+Hence these local nondegeneracy conditions also hold in every
+residue characteristic p>=5.
+
+2. Explicit genus-two normalization and non-Weierstrass attachment
+-----------------------------------------------------------------
+Put x=beta+u and y=t u. The exact equation divided by u^2 is
+  A(t)u^2+B(t)u+C(t)=0,
+  A=t^4-s0,
+  B=(4-beta)/9-2t^2,
+  C=-2beta t^2.
+Thus a birational hyperelliptic model of the normalization is
+  v^2=D(t)=8beta t^6+4t^4+(2/3)(beta-2)t^2+2(3-beta)/27.
+The discriminant is
+  disc_t(D)=2^24(30-11beta)/3^9,
+whose coefficient norm is -2. Consequently D is squarefree in
+characteristic zero and every p>=5, and the smooth projective
+normalization has genus two. This quadratic is irreducible over
+k(t), proving irreducibility of the actual cuspidal quartic.
+The cusp preimage is u=t=0, and
+  D(0)=((4-beta)/9)^2 != 0.
+Its hyperelliptic map t has two distinct points over t=0, hence the
+attaching point is NOT Weierstrass. This is a direct calculation;
+no automorphism-stabilizer argument or remembered quotient genus
+is needed. In particular the genus-two component plus one elliptic
+tail is outside the hyperelliptic closure.
+
+3. Degree-six stable cusp chart and Hodge determinant correction
+---------------------------------------------------------------
+Write tau=s-s0. After tau=r^6, set u=r^2 U,y=r^3 V. The exact
+polynomial is divisible by r^6, and its reduction after division is
+  ((4-beta)/9) U^3 - 2beta V^2 - f(beta)=0.
+This is a smooth elliptic cubic, j=0. Its infinity point is unique.
+The main normalization coordinate t=y/u and the tail infinity
+coordinate ell=U/V satisfy the EXACT overlap equality
+  t ell=r.
+Both have simple zeros at their respective attaching points:
+t is an unramified local coordinate by D(0)!=0, and U/V has
+order one at the infinity point of the elliptic cubic. This gives
+one separating node with thickness ord(r)=ord(tau)/6, normalized
+back to the original base. Completing this to a globally proper
+stable model uses the standard weighted blow-up/gluing construction;
+its algebraic input and the node exponent have now been identified
+on this actual pencil, rather than inferred from Milnor number.
+
+Let eta=dx/F_y and use plane canonical basis eta,x eta,y eta.
+On the tail, eta scales as r^-1 times a regular nonzero elliptic
+differential. A stable basis at the cusp is
+  r eta, (x-beta)eta, y eta.
+On the special fiber its restrictions give one nonzero tail form
+and two independent canonical forms of the genus-two normalization.
+At the node, use eta~unit*dt/t^2. Then r eta is ell*dt/t,
+(x-beta)eta~t*dt/t, and y eta~t^2*dt/t; all are regular
+sections of the relative dualizing line. Nakayama and cohomology
+and base-change promote these three sections to a basis of the
+stable Hodge lattice. Its determinant is r times the plane wedge.
+Therefore each simple cusp subtracts 1/6 from the provisional
+Hodge degree. No sign ambiguity: a rational plane wedge has order
+-ord(r) in the stable determinant lattice.
+
+4. Independent infinity frame and geometric degree table
+-------------------------------------------------------
+At a=0 the weighted complete intersection q=aU,U^2=f has canonical
+residue eta_weighted=dx/(-4yU)=a eta_plane. Its sections X,Y,Z
+are a Hodge basis by weighted adjunction and standard Koszul/cohomology.
+For b=1/a and Y=sqrt(a) V, U=bXZ-V^2. The family becomes
+  (bXZ-V^2)^2=f(X,Z).
+At b=0 it is V^4=f(X,Z), a smooth plane quartic: f has four distinct
+roots and partial derivatives exclude infinity singularities. It is
+nonhyperelliptic. The weighted Hodge frame transforms diagonally by
+  (a^-1/2,1,a^-1/2)
+relative to the infinity plane residue frame. Its determinant is a^-1.
+Thus the provisional degree is one, independently of the Horikawa
+class relation. Four cusp corrections subtract 4/6, giving lambda=1/3.
+H-degree is one at a=0, no cusp H-contact by the explicit non-Weierstrass
+attachment, and none at the smooth nonhyperelliptic infinity fiber.
+The stable node degrees are D0=0, D1=4/6=2/3. Mumford gives
+  kappa=12lambda-D=10/3.
+These numbers pass both class checks:
+  9lambda=H+D0+3D1=3,
+  12lambda=kappa+D=4.
+No repeated coarse-moduli image changes these degrees on the specified
+a-parameter: C_a~C_{ia} merely means the map factors through a^4.
+
+5. Actual full-thickness arithmetic route; signs checked
+-------------------------------------------------------
+Use M>0 integral, P(M)=432M^4-1. Every C_M is smooth over Q.
+For p>=5:
+* p|M: weighted fiber is smooth, and weighted canonical basis integral.
+* p|P(M): one cusp as above, smooth genus-two normalization and one
+  j=0 elliptic tail after tame stable base change, D1,p=v_p(P)/6 log p.
+* other p: smooth nonhyperelliptic plane quartic.
+P is prime to 6 and coprime to M. Since P=432(s-s0)(s+s0), with
+s+s0 a unit at a cusp in p>=5, v_p(tau)=v_p(P). Every coefficient
+needed above has unit norm away from 2,3. Therefore no hidden large
+exceptional prime arises in these geometric charts.
+
+Take the global rational weighted wedge theta0=M^3 theta_plane.
+It has order zero at p|M, order -v_p(P)/6 at p|P, and zero at other
+p>=5. At infinity theta0=M^-1 theta_infty. The limiting curve is
+smooth, so its Hodge L2 norm is bounded above and below. Thus
+  -log||theta0||_infty=log M+O(1).
+Hence the arithmetic Hodge degree is
+  h=log M-(1/6)log|P(M)|+O(1)= (1/3)log M+O(1),
+provided exceptional 2,3 determinant indices are uniformly bounded.
+The same cusp charts give
+  D=(1/6)log|P(M)|+O(1)=(2/3)log M+O(1), D0=O(1).
+Faltings delta is bounded on the smooth limiting complex family.
+Arithmetic Noether alone then gives
+  W=12h-D-delta+constant=(10/3)log M+O(1),
+  W-3D=(4/3)log M+O(1),
+  W-3(D+delta)=(4/3)log M+O(1), W/D -> 5.
+This argument needs neither primitive Petri H at exceptional places
+nor any reduced-node/radical/different argument. It addresses precisely
+the field-free coefficient-three full-thickness target, not all possible
+BMY constants or a target with an allowed field discriminant term.
+
+6. How to close exceptional primes without explicit wild resolution
+-------------------------------------------------------------------
+Primary source independently checked:
+Jakab Schrettner, Local constancy of reduction type and related invariants
+for curves in p-adic families, QJM 77 (2026), 707-734,
+https://academic.oup.com/qjmath/article/77/3/707/8753122
+https://arxiv.org/html/2508.12329
+Theorems1.3/5.3 give the same regular special fiber for sufficiently close
+complete-intersection equations. Theorem6.15 fixes the determinant
+index of the canonical differential lattice for a common ambient basis.
+This provides a specific rigorous route to bounded 2,3 contributions.
+Choose fixed finite local extensions at 2,3 making C_1 semistable;
+then choose r,t large enough and restrict M to 1 mod 2^r 3^t.
+The plane hypersurfaces are coefficientwise close to C_1. Their common
+ambient forms eta=dx/[-4y(x-y^2)], x eta,y eta are independent of M,
+so theorem6.15 applies literally. Multiplying each by M only changes
+the determinant by a unit at 2,3. Regular semistable special fiber
+constancy fixes the chains and hence stable node thicknesses. This
+reduces the exceptional terms to fixed constants on one progression.
+Further global semistabilizing extensions preserve normalized h and D;
+bounded global degree or field discriminant is unnecessary here.
+
+Precise outstanding proof bookkeeping (paper versus Lean)
+--------------------------------------------------------
+The exact algebra certificates and elementary normalization argument are
+complete. A full paper proof can close with: weighted adjunction/Koszul
+Hodge basis, completion of the stated stable cusp blow-up charts, standard
+cohomology/base-change/Nakayama, Schrettner local constancy applied to
+the fixed semistable local extensions, continuity of Hodge L2 metric and
+Faltings delta at the smooth complex limit, and arithmetic Noether.
+These are genuine standard geometric/analytic theorems; none is proved
+by the SymPy script. They are not all instantiated on this curve in Lean.
+The integral progression exponents r,t are existential; this is sufficient
+for an asymptotic sequence and does not constitute an effective numerical
+search bound. If the report demands explicit r,t and explicit error
+constants, wild resolution or an effective version of Schrettner remains.
+
+Additional primary stable reduction source checked:
+S. Casalaina-Martin, A tour of stable reduction with applications,
+https://arxiv.org/html/1207.1048 , sections1.1,1.3.4,4.1.2.
+It supports the standard degree-six A2 construction, but the actual
+node overlap and attaching point were verified above for this pencil.
+
+USER SCOPE CLARIFICATION: RETAIN FIELD DISCRIMINANT TERM
+------------------------------------------------------
+The parent reports the user has clarified that the full-thickness target
+still retains a field-discriminant term. Therefore section5's field-free
+failure is a calibration fact ONLY. It does NOT finish an adverse stress
+test for W<=3(D+delta)+3d_L+C. No such counterexample is established here.
+
+At a tame cusp prime p>=5 with k=v_p(P), the minimal stable ramification
+index is e0=6/gcd(6,k). After a degree-six model base change the generator
+r->zeta_6 r acts on the elliptic tail coordinates by
+  U->zeta_6^-2 U, V->zeta_6^-3 V,
+and trivially on the genus-two component. This action has exact order six.
+For a valuation-k pullback its order is six/gcd(6,k). Stable reduction
+requires trivial finite inertia, so e0 divides the ramification index of
+every semistabilizing local extension. The same necessity is visible in
+the nontrivial finite order of the elliptic summand of H1.
+
+For ANY global semistabilizing L, write local ramification e_w, residue
+f_w and different exponent delta_w. One has delta_w>=e_w-1 and
+sum_{w|p} e_w f_w=[L:Q]. Hence
+ (sum f_w delta_w)/[L:Q] >= 1-1/e0.
+Summing gives the rigorously forced lower cost
+ d_min(M)=sum_{p>=5,p|P(M)} (1-gcd(6,v_p(P))/6) log p.
+No split-prime or residue-degree loophole reduces this normalized cost.
+
+A matching bounded-degree construction is L=K0(P(M)^(1/6)), with fixed
+K0 containing semistabilizing extensions for C1 at2,3 and M in the
+sufficiently small progression from section6. At p>=5 outside the fixed
+ramification set of K0 the Kummer extension has e=e0, is tame, and
+normalized different exactly (1-1/e0)log p. It makes the cusp charts
+semistable: r=P^(1/6), tau=(tau/P)r^6, and the unit tau/P is retained in
+the tail cubic. No global sixth root of that unit is needed. Fixed-prime
+additional different costs are O(1), since degree[L:Q] is bounded and
+there are only finitely many local extensions of bounded degree. Thus
+  d_L=d_min(M)+O(1)
+for this specified construction, pending the standard global/local field
+assembly and stable-model application. The full balanced score is
+  W-3(D+delta)-3d_L
+    = (4/3)log M-3d_min(M)+O(1)
+    = (1/3)log|P(M)|-3d_min(M)+O(1).
+A positive linear adverse margin requires
+  d_min(M) < (1/9-epsilon)log|P(M)|,
+equivalently d_min<(4/9-epsilon')log M.
+When P is squarefree d_min=(5/6)log|P| and the score has negative leading
+coefficient -13/6 per log|P|. Large generic M therefore does NOT stress
+the retained-field target, despite the positive field-free score.
+
+For a general allowed beta*d_L the full-thickness score is
+  (4/3)log M-beta*d_min+O(1).
+The threshold is d_min/log|P|<1/(3beta) for beta>0.
+
+A sufficient (not necessary) cofactor criterion for the balanced beta=3
+case: write P=A Z^6 with positive sixth-power-free A. Then
+  d_min <= (5/6)log rad(A) <= (5/6)log A.
+Thus log A<(2/15-epsilon)log P yields a positive asymptotic margin.
+This is a bound on the ENTIRE remaining cofactor, not one high valuation.
+Weights depend on exponent residue mod6, so the exact d_min certificate
+is better than this sufficient size bound. No infinite sequence satisfying
+this criterion has been produced by the present audit. Fixing A cannot
+supply an infinite rational sequence, since the smooth projective curve
+A Z^6=432M^4-1 has genus seven and Faltings applies.
+
+Acceptance conclusion after scope clarification
+------------------------------------------------
+The actual cusp geometry and its Hodge-degree calculations can be completed
+at paper level using the explicit certificate plus standard theorems above.
+The prospective field-free coefficient-three failure is well-supported.
+For the user's retained-field full-thickness BMY, however, this pencil
+reduces the remaining global stress search to a precise weighted-Kummer
+cofactor problem. Completing that arithmetic search is a separate unresolved
+mathematical obligation. Numerical generic examples, or merely computing the
+positive field-free margin, must not be reported as completion of it.

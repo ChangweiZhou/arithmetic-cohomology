@@ -1,0 +1,226 @@
+CUSP STRESS: ACTUAL EQUATIONS, FULL THICKNESS AND RETAINED FIELD COST
+11 October 2026
+
+Outcome
+The T1 candidate has now received independent exact geometric and local
+arithmetic audits. Its polynomial core is implemented in Lean. It supplies
+an obstruction to a FIELD-FREE coefficient-three bound at the level of the
+ordinary mathematical proof below. It does not yet defeat the user's target,
+which retains the field-discriminant term. For that target it gives a precise
+remaining Diophantine problem. A constrained 256-attempt construction run
+produced zero points meeting its sufficient cofactor admission test.
+This is not a completed global counterexample search or a BMY proof.
+
+Target
+D is the normalized sum of ALL stable node thicknesses. No reduced-node
+count, radical substitution for D, or several-node ramification adversary is
+required in this iteration. Keep d_L=log|Disc(L/Q)|/[L:Q]. Report the target
+W <= 3(D+delta_F) + beta*d_L + C, and also W <= 3D+beta*d_L+C.
+Their leading defects coincide on this particular sequence because delta_F
+is bounded. beta=3 is the balanced coefficient used for calibration here;
+the general beta dependence is retained below. Unknown C prevents declaring
+one positive numerical point a counterexample.
+
+1. Source and curve
+The published design at commit 371bf62 is
+STRESS_TEST_DESIGN_2026-10-11.md. Its prose is a proposal, not evidence that
+stable models or scores were computed. Use
+  C_a: (XZ-Y^2)^2 = a^2 (X^2+2Z^2)(X^2-8XZ-2Z^2).
+Put s=a^2 and f(x)=x^4-8x^3-16x-4.
+Independent exact scripts, outputs and audit notes are archived under
+sources/cusp_stress_20261011. No historical census or claimed margin from
+the earlier handoff is used as evidence.
+
+2. Concrete geometry
+Binary f has discriminant -2^14*3^6. The branch octic f(y^2) has
+explicit Bezout coefficients and discriminant -2^38*3^12. Thus the
+weighted a=0 fiber is smooth hyperelliptic away from 2 and 3.
+For a!=0, every projective singular point lies in Z!=0 with y=0.
+The critical equations reduce to
+  beta^2-2beta-2=0,  36s=1-beta,
+so the singular parameters are exactly 432a^4=1. The quartic has one
+ordinary A2 cusp at each such parameter, not a collection of nodes.
+The exact factorization is
+  x^2-s f(x) = -s (x-beta)^3 (x-(8-3beta)).
+There are no omitted singularities at projective infinity.
+
+Normalize the cusp by x=beta+xi,y=t*xi. Dividing by xi^2 gives
+  A(t)xi^2+B(t)xi+C(t)=0,
+  A=t^4-s, B=(4-beta)/9-2t^2, C=-2beta*t^2.
+The normalization has hyperelliptic model
+  v^2=8beta*t^6+4t^4+(2/3)(beta-2)t^2+2(3-beta)/27.
+Its discriminant is 2^24(30-11beta)/3^9. The norms of beta,4-beta,
+30-11beta are -2,6,-2, respectively; Norm(f(beta))=-1728, so the relevant coefficients remain
+units in every residue characteristic p>=5. At the cusp preimage t=0,
+  D(0)=((4-beta)/9)^2 != 0.
+It is therefore NOT a Weierstrass point. This direct normalization replaces
+the proposed involution argument in the design. A smooth squarefree sextic
+also proves genus two and irreducibility of the cuspidal curve.
+
+3. Actual stable cusp chart and Hodge determinant
+Let tau=s-s0=r^6, xi=x-beta, c=(4-beta)/9. The centered equation is
+  y^4-2(beta+xi)y^2+c*xi^3-s0*xi^4-tau*f(beta+xi)=0.
+Use BIRATIONAL coordinates
+  u=y/xi, v=r/u, A=xi/u^2,
+so xi=u^2*A,y=u^3*A,r=u*v. After dividing by u^6 the node equation is
+  u^6*A^4-2(beta+u^2*A)A^2+c*A^3-s0*u^2*A^4
+    -v^6*f(beta+u^2*A)=0.
+At u=v=0 take A=2beta/c. Its A-derivative is 4beta^2/c, a unit away
+from 2 and 3. The formal implicit-function theorem consequently gives the
+actual completed node chart uv=r. Unlike simply setting xi=u^2, these
+coordinates do not introduce an artificial double cover of the curve.
+On the tail Xi=xi/r^2,V=y/r^3, the limiting equation is
+  c*Xi^3-2beta*V^2-f(beta)=0,
+a smooth elliptic cubic with j=0. Its infinity point attaches to the
+explicit genus-two normalization. Define the model as the normalization of the strict transform in the
+weighted blowup of the ambient coordinates (xi,y,r) with weights (2,3,1):
+use the Rees filtration of monomials of weight at least n. This construction
+is proper. The r-chart supplies the elliptic tail; the A-unit chart above
+normalizes its infinity patch; the unchanged locus supplies the genus-two
+main component. The integral strict transform has r a nonzero divisor,
+so it is flat over the DVR. These charts give only smooth components
+meeting at uv=r, and hence the resulting family is stable.
+Each simple cusp contributes normalized thickness 1/6.
+
+Use plane residue forms eta=dx/F_y, x*eta, y*eta. The stable cusp basis is
+  r*eta, (x-beta)*eta, y*eta.
+On the node, eta is a unit times du/u^2, so these forms have regular
+relative-dualizing coefficients proportional to v,u,u^2 in the generator
+du/u. They restrict to one nonzero canonical form on the tail and two
+independent forms on the genus-two component. Standard cohomology and
+base change with Nakayama show that they form the actual Hodge lattice.
+The determinant is r times the plane wedge, giving the correction -1/6.
+This is a geometric proof using standard theorems, not a conclusion from
+a raw plane-discriminant exponent.
+
+At zero the weighted Hodge frame is a times the plane frame. At infinity
+b=1/a,Y=sqrt(a)*V yields (bXZ-V^2)^2=f(X,Z). The limit V^4=f(X,Z)
+is a smooth nonhyperelliptic plane quartic. The weighted determinant frame
+is a^-1 times its canonical residue frame. Thus its provisional degree
+is one, independently of the Petri class identity; four cusp corrections
+give deg lambda=1/3. Stable degrees per degree of the a-parameter are
+  D0=0, D1=2/3, kappa=10/3.
+Repeated images C_a~C_{ia} do not change degrees on this stated parameter.
+
+4. Ordinary mathematical arithmetic comparison
+Take M>0 integral and P(M)=432M^4-1. For p>=5:
+  p|M: smooth weighted hyperelliptic reduction;
+  p|P: the single separating cusp replacement above, D1,p=k log p/6;
+  other p: smooth nonhyperelliptic reduction.
+P is coprime to 6M. No additional large exceptional prime is hidden in
+the normalized sextic, its attaching point or the tail coefficients.
+
+Fix finite local extensions making C_1 semistable at 2 and 3. There exist
+r0,t0 such that M=1 mod 2^r0*3^t0 has constant exceptional reduction and
+canonical determinant index. This is local constancy for actual models
+and actual canonical lattices, not an appeal to compactness alone:
+Schrettner, Theorems1.3/5.3 and6.15, apply to these plane hypersurfaces and
+the common ambient residue basis dx/[-4y(x-y^2)],x*eta,y*eta.
+https://arxiv.org/html/2508.12329
+Alternatively a stable-moduli etale atlas and p-adic implicit-function
+lift around the actual stable C_1 model gives the same fixed-neighborhood
+statement. The exponents r0,t0 are existential, not yet an effective
+numeric wild-resolution certificate.
+
+Let theta0=M^3 times the plane Hodge wedge. Its local order is zero at
+p|M, -k/6 at cusp primes, and zero at other p>=5. At the complex infinity
+model theta0=M^-1*theta_infinity. The latter has nonzero bounded Hodge
+norm. All embeddings give the same complex rational curve, so this is
+an all-embedding bound. Therefore, on the fixed progression,
+  h_F=log M-(1/6)log P(M)+O(1)=(1/3)log M+O(1),
+  D=(1/6)log P(M)+O(1)=(2/3)log M+O(1),
+  delta_F=O(1).
+Arithmetic Noether in the specified Arakelov normalization then gives
+  W=12 log M-(13/6)log P(M)+O(1)=(10/3)log M+O(1).
+The standard Noether convention can be checked in de Jong, section9:
+https://arxiv.org/html/1711.02990
+Thus W/D tends to5. A field-free coefficient-three thickness bound fails
+on this sequence; this is only a CONTROL for the user's retained-field
+formulation. No admissible-pairing self-intersection is substituted for W.
+
+5. Retained field cost: the actual remaining adversary
+At a cusp prime p>=5 with k=v_p(P), elliptic-tail inertia has exact order
+  e0=6/gcd(6,k).
+The action after r^6=P scales tail coordinates by zeta^-2,zeta^-3; it
+has faithful order6 before the valuation-k pullback. Any semistabilizing
+local extension has ramification index divisible by e0. Since its
+different exponent is at least e-1, normalized residue-degree summation
+forces, for EVERY semistabilizing number field,
+  d_L >= S(M),
+  S(M)=sum_{p>=5,p|P} (1-gcd(6,v_p(P))/6)*log p.
+Weights for k modulo6 are respectively 0,5/6,2/3,1/2,2/3,5/6.
+There is no splitting or increasing-degree loophole in this lower bound.
+
+Choose fixed K0 containing the exceptional semistabilizing extensions
+and sixth roots of unity. L_M=K0(P(M)^(1/6)) semistabilizes the explicit
+cusp charts; the residual unit remains in the tail equation and needs no
+global sixth root. On the chosen progression its 2/3 completions remain
+fixed by Hensel; at other fixed primes extra costs are bounded. Kummer
+ramification away from the fixed set is exactly e0, giving
+  d_LM=S(M)+O(1).
+This is a bounded-degree existence construction. It is not an explicit
+numerical discriminant receipt for each search row.
+
+Consequently the retained-field score on this specified sequence is
+  W-3(D+delta_F)-beta*d_LM
+    = (4/3)log M-beta*S(M)+O(1)
+    = (1/3)log P(M)-beta*S(M)+O(1).
+For beta=3, linear adverse stress requires
+  S(M) <= (1/9-epsilon)*log P(M), epsilon>0.
+Generic squarefree P has S=(5/6)log P and pays more than the positive
+field-free deficit. For general beta>0 the critical ratio is1/(3beta).
+The residual problem is thus weighted ramification, not a reduced-node
+thickness improvement.
+
+6. Executed constrained construction and its outcome
+A sufficient gate writes P=A*Z^6 and requires
+  log A <= (2/15-eta)*log P, eta>0,
+because S <= (5/6)log rad(A) <= (5/6)log A.
+The exact deterministic script search_sixth_power.py forces roots modulo
+p^6 or p^12, chooses the least positive lifted root satisfying M=1 mod6,
+removes all known sixth powers of that prime, and checks
+  A^300 <= P^37  (eta=1/100).
+The mod6 condition is only a construction control, not the uncomputed
+wild-neighborhood precision r0,t0. Rows are not assigned full arithmetic
+scores or presented as stable-model/discriminant receipts.
+
+Run result: 256 construction attempts; 0 sufficient-gate admissions.
+The best cofactor ratio diagnostic was approximately 0.731934, versus the
+required37/300. That comparison is merely a diagnostic: admission itself
+used exact integers. No partial factorization was promoted to a radical
+certificate. The entire remaining cofactor was priced by a safe upper
+bound. An independent reviewer reran both scripts and reproduced both
+JSON outputs, then rechecked all 256 exact integer certificates. Failing this sufficient gate does not prove S exceeds the threshold;
+further powers in the cofactor could improve it. It means this generator
+has not supplied an admitted adverse stream. No generic census replaces
+that failure. Ordinary enlargement of its height range is not the next step.
+
+A new whole-value construction or an exact weighted factorization yielding
+small S is still needed. Fixing A once and searching only its twist cannot
+produce an infinite rational stream: A*Z^6=432M^4-1 has genus seven and
+Faltings finiteness applies. Varying A or tangential moduli must retain
+all added field/model costs. No such growing admitted stream is claimed.
+
+7. Lean scope and validation
+Algebra.lean and Singular.lean prove actual polynomial, branch-octic,
+projective singular-locus, normalization and infinity certificates.
+NodeChart.lean proves the actual birational coordinate reconstruction,
+node equation identity and nonzero center derivative. Audit.lean checks
+all declarations in these modules recursively against the kernel.
+
+These Lean modules do NOT construct the global blowup/stable scheme,
+relative dualizing sheaf, Hodge metric, number field or arithmetic Noether
+comparison. The ordinary mathematical argument in sections3-5 explicitly
+uses weighted adjunction, cohomology/base-change, implicit-function and
+stable gluing, local constancy, metric continuity and arithmetic Noether.
+They are identified standard inputs, not new Lean axioms or structures
+containing the desired conclusion. Thus the algebra is kernel-verified;
+the end-to-end geometric/arithmetic realization is not claimed Lean-verified.
+
+Run scripts/check_cusp_stress.py for the frozen-source focused Lake/kernel
+receipt. Result: PASS, 205 declarations in three producer modules, 3,105
+focused Lake jobs; only propext, Classical.choice and Quot.sound. All frozen
+inputs stayed unchanged. The gate rechecked 256 arithmetic records and zero
+sufficient-cofactor admissions. This iteration does not repeat the full
+repository build. Shared
+work in unrelated files is excluded from this commit.

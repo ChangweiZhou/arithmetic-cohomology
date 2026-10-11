@@ -1,0 +1,310 @@
+CUSP PENCIL: LOCAL STABLE CHARTS, HODGE LATTICE, AND THE 2/3 BOUND
+Independent arithmetic audit, 2026-10-11. No Lean producer, commit, or push.
+
+Curve: F_a=(XZ-Y^2)^2-a^2 f0(X,Z),
+f0=(X^2+2Z^2)(X^2-8XZ-2Z^2).
+Put P(a)=432a^4-1 and a=M>0 integer.
+
+1. Tame local structure and genuine node chart
+
+In Z=1, f(x)=x^4-8x^3-16x-4 and h_s(x)=x^2-s f(x), s=a^2.
+At a cusp, beta^2-2 beta-2=0 and
+  s_beta=1/[12(1-beta)], gamma=8-3 beta,
+  h_sbeta(x)=-s_beta (x-beta)^3 (x-gamma).
+The coefficient of (x-beta)^3 is -4 s_beta(beta-2), and
+F_s(beta,0)=-f(beta)=-beta^2/s_beta. Both are units outside 2,3.
+Likewise F_yy(beta,0)=-4 beta is a unit outside 2,3.
+The norm identities N(beta)=-2, N(beta-2)=-2, and N(4-beta)=6
+show that there are no additional denominator primes in these local tests.
+The binary quartic f has discriminant -2^14*3^6.
+
+For p>=5 dividing P(M), P'(M)=1728 M^3 is a p-adic unit.
+Thus Hensel gives an actual cusp value a_c in Q_p with a_c congruent M.
+Moreover sqrt(3)=+/-1/(12 a_c^2), so the cusp beta is Q_p-rational;
+one does not need to price a new ramified quadratic root here.
+
+Relative Morse reduction in y followed by factorization of the remaining
+simple fourth root and cubic depression yields, over an etale local
+extension (at most unramified), an actual completed cusp equation
+  y^2 = x^3 + t A(t)x + t B(t), B(0) a unit.
+Here t is a local base parameter, t(a) is a unit times P(a), and A,B
+are convergent/formal integral series. Characteristic 2,3 were excluded
+precisely to make the square-root, cubic depression, and transversality
+operations legitimate. This is an A2 equation, not a raw discriminant
+multiplicity assignment.
+
+After t=s^6, use the BIRATIONAL coordinates
+  u=y/x, x=u^2 C, y=u^3 C, s=u v.
+The strict transform equation is exactly
+  C^2-C^3-v^6 B(u^6v^6)-u^2 v^6 A(u^6v^6)C=0.
+At C=1,u=v=0 its derivative in C is -1. Hence the completed
+attachment chart is u v=s, with C an integral unit supplied by the
+implicit-function theorem. No spurious degree-two coordinate cover
+was introduced. The main branch v=0,C=1 has x=u^2,y=u^3.
+On the tail put X=C/v^2,Y=C/v^3; at u=0 the equation is
+  Y^2=X^3+B(0).
+The tail is smooth genus one for p>=5 and attaches at its point at infinity.
+The other charts are the normalization away from the cusp and the
+usual affine/projective charts of this smooth elliptic tail. They are
+the normalized weighted-blow-up charts, which glue to a proper stable
+model (the main component has genus two, the tail genus one, each with
+one attachment). Properness of the modification and algebraization
+of this finite-chart formal calculation are STANDARD geometric steps,
+not yet a Lean scheme construction.
+
+If t=P(M) times a unit, no sixth root of that unit is necessary: substitute
+s=P(M)^(1/6) in the same construction, incorporating the unit in A,B.
+At p>=5 any auxiliary roots used for the Morse normal form are etale;
+uniqueness of the stable model descends along the unramified extension.
+Over any semistabilizing field the normalized node thickness is k/6,
+k=v_p(P(M)). The node is separating. A field stabilizing this cusp must
+have 6 | e k, hence e >= 6/gcd(6,k).
+
+2. Actual Hodge lattice correction
+
+Use plane-adjunction differential eta0=dx/F_y and global basis
+  eta0, x eta0, y eta0.
+At the cusp, after the above unit coordinate changes, eta0 is a unit
+multiple of dx/y. The two combinations (x-beta)eta0 and y eta0 have
+orders 0 and 1 on the normalization at the attachment point. Consequently
+they are independent global regular differentials on the genus-two main
+component. The actual stable frame is
+  s eta0, (x-beta)eta0, y eta0,
+up to an integral invertible change of basis.
+
+For an explicit regularity check, set N=2C+u C_u-v C_v. In the chart uv=s,
+  dx/y=N du/(u^2 C).
+The coefficients of s dx/y, x dx/y, y dx/y relative to the genuine nodal
+relative-dualizing generator du/u are respectively
+  v N/C, u N, u^2 N.
+They are regular. The first restricts to a nonzero regular elliptic-tail
+differential; the other two restrict to an independent genus-two basis.
+Cohomology/base change then proves they generate the stable Hodge lattice.
+Translations of x by O(t) and unit changes of y do not alter this result:
+t=s^6 and s eta0 is already regular. Thus
+  Omega_stable=s Omega_plane (up to a unit),
+a lattice correction -1/6 per simple cusp in base-degree normalization.
+
+The attachment is non-Weierstrass: the independent audit's explicit
+normalization is a smooth genus-two hyperelliptic curve w^2=D(z),
+  D(z)=8 beta z^6+4z^4+(2/3)(beta-2)z^2+2(3-beta)/27.
+At the attachment z=0, D(0)=((4-beta)/9)^2 !=0. Thus the degree-two
+hyperelliptic map is unramified there. Its discriminant is
+  2^24(30-11 beta)/3^9,
+and N(30-11 beta)=-2, so this main component remains smooth at every p>=5.
+It follows that the stable one-tail fiber is not on the hyperelliptic
+closure: in a hyperelliptic compact-type genus-(2+1) fiber the attachment
+on the genus-two component must be a fixed point of its hyperelliptic
+involution. Hence primitive H-contact is zero at these tame cusps.
+
+3. Independent global residue-frame and Hodge-height computation
+
+At a=0 use the weighted complete intersection q=aU, U^2=f0.
+Its residue denominator in the affine chart is -4yU whereas the plane
+residue denominator is -4ayU. Therefore its canonical three-frame is
+  eta_weighted=a eta_plane
+and its determinant is Omega_0=a^3 Omega_plane.
+The branch octic f0(y^2,1) is separable outside 2,3, so at p|M,p>=5 this
+is an actual smooth hyperelliptic model. Weighted adjunction and the
+Koszul/cohomology computation identify the residue frame with pi_*omega;
+this identification is a standard algebraic-geometry proof obligation,
+not permission to assume an arbitrary determinant matrix.
+
+At infinity put b=1/a and Y=a^(1/2)V. Then
+  F=a^2 G, G=(bXZ-V^2)^2-f0,
+  F_y=a^(3/2) G_V.
+Thus the plane frame factors are a^(-3/2),a^(-3/2),a^(-1), and
+  Omega_plane=a^(-4) Omega_infinity,
+  Omega_0=a^(-1) Omega_infinity.
+The limiting quartic V^4=f0(X,Z) is smooth outside 2,3 (and over C),
+because f0 has four distinct roots. It is nonhyperelliptic, so its Hodge
+norm tends to a finite nonzero value, and delta_F is bounded.
+This yields provisional Hodge degree 1, independently of Horikawa.
+Four tame cusps each subtract 1/6, giving degree 1/3 per a-degree.
+
+For the rational integer fibers, use the same actual determinant section
+sigma=Omega_0. At tame good places it is an integral generator. At a cusp
+with k=v_p(P(M)), it has stable-lattice valuation -k/6. At infinity its
+L2 norm is M^(-1) times a norm tending to a nonzero finite limit.
+Once the fixed 2/3 error below is bounded, the ACTUAL stable Faltings
+height (not a predicted divisor tuple) satisfies
+  h_F(C_M)=log M-(1/6)log|P(M)|+O(1)=(1/3)log M+O(1).
+Similarly
+  D0=O(1), D1=(1/6)log|P(M)|+O(1), delta_F=O(1).
+In the repository's normalized arithmetic Noether convention,
+  W=12h-D-delta+constant,
+so
+  W=(10/3)log M+O(1),
+  W-3D=(4/3)log M+O(1),
+  W-3(D+delta)=(4/3)log M+O(1).
+The conclusions concern these specified coefficient-three targets and
+varying semistabilizing fields with all degrees normalized. They do not
+refute an inequality allowing a field-discriminant term or unspecified
+coefficients. In particular this is not a proof of general BMY.
+
+4. A rigorous exceptional-prime neighborhood, without ungrounded compactness
+
+Pick the actual smooth nonhyperelliptic fiber C_1. By stable reduction,
+choose a fixed finite K0/Q for which C_1 has stable models at 2,3. Include
+zeta_6 and 431^(1/6) in K0, and permit a fixed further unramified extension
+at these places so an etale atlas point can be lifted.
+
+Let R be a completion O_(K0,w), w|2 or 3. The ACTUAL stable model defines
+Spec R -> Mbar_3. The stable-curve stack is proper smooth DM over Z,
+so choose an etale scheme atlas U -> Mbar_3 through its closed point.
+After the stated fixed unramified extension, henselian lifting gives an
+R-point u0 above the entire stable C_1 object. Restrict to an affine
+neighborhood of u0.
+
+Pull U back along the generic algebraic coefficient family near a=1.
+This is an etale algebraic space over the parameter line with a chosen
+K0,w-point at a=1. The nonarchimedean implicit-function theorem (equivalently
+Hensel for an etale presentation) supplies a local analytic section over
+|a-1|_p sufficiently small. It lies in U(R), because its finitely many
+coordinate values are sufficiently close to the integral values at u0.
+Pulling back the universal curve gives an ACTUAL stable model of every
+C_a on this disc, with no varying local field needed.
+
+Choose local free frames of actual pi_*omega and pi_*omega^2 on U.
+The multiplication determinant, the boundary equations, and the ratio of
+the algebraic plane Hodge frame to this stable Hodge frame are regular
+or rational analytic functions. Their values at a=1 are nonzero in the
+fraction field: C_1 is generically smooth and nonhyperelliptic. Shrinking
+the disc makes their valuations equal their values at a=1. Thus actual
+D0,D1, determinant-cokernel length, primitive H, and Hodge-frame discrepancy
+are CONSTANT on this disc. This supplies the stable-lattice/model-metric
+identification absent from a bare p-adic compactness assertion. Wild
+reduction of C_1 can be complicated, but its contribution is a fixed
+constant; we do not need its explicit numerical value to prove O(1).
+
+Choose integers r,t large enough for these finitely many discs and use
+  M=1 mod 2^r 3^t.
+There are arbitrarily large positive integers in this progression.
+For L_M=K0(P(M)^(1/6)), the completions at 2,3 remain fixed: P(M)/431 tends
+to 1 and Hensel gives a sixth root already in Q_p whenever
+  v_p(P(M)/431-1)>2v_p(6).
+For sufficiently close M this holds. Since K0 includes all sixth roots
+of 431 and zeta_6, x^6-P(M) splits over each fixed completion K0,w;
+there is no new 2/3 local extension in L_M. Degree [L_M:Q] is uniformly
+bounded by 6[K0:Q]. At p>=5, the explicit cusp chart after adjoining
+P(M)^(1/6) stabilizes all cusp places; good places need no new ramification.
+Further unramified descent is by uniqueness of the stable model.
+
+The missing 'effective residue exponent' r,t is not a missing existence
+proof: the above finite atlas/implicit-function construction proves that
+some r,t work. Explicit values would require a chosen computational wild
+stable model for C_1. Claiming r=t=1 without that data would be unjustified.
+
+5. Field discriminant cannot be silently suppressed
+
+At k=v_p(P(M)), every semistabilizing field has e k divisible by 6.
+For k=1, its normalized local different contributes at least (5/6)log p.
+This is five times the normalized stable thickness (1/6)log p. A full-
+thickness diagnostic omitting field discriminant is meaningful, but the
+original Parshin inequality with field complexity is a different target.
+For fixed semistabilizing field L, outside its finite ramified-prime set
+all v_p(P(M)) are multiples of six. Therefore P(M)=A Z^6 with A in a finite
+set of sixth-power-free twists. The smooth models A Z^6=432M^4-1 have
+genus seven. By Faltings finiteness no single fixed L supports infinitely
+many of these integer fibers. No reduced-node stress conclusion follows
+from the coefficient-three thickness asymptotic alone.
+
+STANDARD INPUTS USED / NOT YET LEAN REALIZED
+- Relative adjunction for plane quartics and weighted complete intersections;
+  finite cohomology/base-change and dualizing modules of nodal curves.
+- Tame relative Morse/Weierstrass normal form and normalized blow-up gluing;
+  the displayed equations independently calculate the actual node thickness.
+- Proper smooth DM stable moduli stack and etale Hensel lifting; nonarchimedean
+  implicit-function theorem, applied to the actual coefficient family.
+- Faltings Hodge-height definition and normalized arithmetic Noether.
+- Continuity of Hodge/delta_F metrics on the smooth complex locus, used only
+  at the explicitly smooth nonhyperelliptic rescaled infinity limit.
+No target height inequality or local H upper bound is among the inputs.
+
+PRIMARY SOURCES VERIFIED
+Stable moduli: Stacks Project Theorem109.25.3,
+https://stacks.math.columbia.edu/tag/0E9C
+Stable curves definition and dualizing positivity: Section109.22,
+https://stacks.math.columbia.edu/tag/0E73
+Henselian etale lifting: Stacks Project Section10.153 / Lemma10.153.7,
+https://stacks.math.columbia.edu/tag/04GK
+Explicit standard cusp stable replacement background: Casalaina-Martin,
+A tour of stable reduction with applications, §§1.1,4.1.2,
+https://arxiv.org/abs/1207.1048
+The explicit node/Hodge algebra above is derived for this family; the
+survey is not being used as a substitute for its transversality calculation.
+
+6. UPDATE: USER RETAINS THE FIELD-DISCRIMINANT TERM
+
+The relevant stress target is now
+  W <= 3(D+delta) + beta d_L + C,
+with beta=3 for the balanced target. No reduced-node count is needed.
+Accordingly the positive field-FREE defect in section3 is a diagnostic,
+not a counterexample to the currently requested target.
+
+Define the forced tame ramification mass
+  S(M)=sum_{p>=5,p|P(M)} [1-gcd(6,v_p(P(M)))/6] log p.
+The coefficient for k mod6 is
+  r=1,5: 5/6; r=2,4: 2/3; r=3: 1/2; r=0: 0.
+For ANY semistabilizing number field L, the actual node equation gives
+6|e_w k at every w|p. The different exponent satisfies d_w>=e_w-1.
+After normalized summation over w, this proves d_L>=S(M), with all
+wild and exceptional contributions nonnegative. This is independent
+of a chosen extension or guessed inertia representation.
+
+For the constructed L_M=K0(P(M)^(1/6)), exact equality holds up to O(1):
+  d_(L_M)=S(M)+O(1).
+Proof: outside the fixed ramification support of K0 and outside2,3,
+K0/Q is unramified, contains zeta6, and local tame Kummer theory gives
+ramification index exactly e=6/gcd(6,k). A unit root introduces only
+unramified extension, since p does not divide6. Thus the local normalized
+different is exactly (1-1/e)logp. At p not dividingP or6 the radical
+extension is etale/unramified. At the finitely many other p>=5 in Disc(K0),
+the radical extension is tame of degree dividing6; its additional
+normalized different is bounded by a fixed multiple of logp, independent
+of k orM. At2,3 the progression makes x^6-P(M) split over every fixed
+completion K0,w, so no new local different occurs. These prove a uniform
+bounded discrepancy from S, even if P has unbounded valuations at one
+of the finitely many ramified K0 primes.
+
+The COMPLETE asymptotic score for this economical extension is
+  W-3(D+delta)-beta d_(L_M)
+    =(4/3)logM-beta S(M)+O(1)
+    =(1/3)log|P(M)|-beta S(M)+O(1).
+For any other semistabilizing field, the score is at most this expression
+up to the same bounded geometric/metric error.
+
+With beta=3, a certified positive linear stream requires
+  S(M) <= (4/9-epsilon)logM
+or equivalently
+  S(M) <= (1/9-epsilon')log|P(M)|.
+The proposed twist/cofactor condition P=A Z^6 obeys
+  S <= (5/6)log rad|A| <= (5/6)log|A|.
+Hence log|A| <= (2/15-eta)log|P| is a sufficient certified gate; then the
+score is at least (5/2)eta log|P|+O(1). This is a sufficient bound, not an
+infinite sequence construction. Fixed A gives a genus-seven curve and
+only finitely many rational points. Neither a large sixth-power factor
+at one prime nor a finite positive sample certifies unbounded stress.
+No counterexample to the user's current field-inclusive BMY target has
+been established by this audit. The output is the explicit arithmetic
+ledger and precise remaining cofactor/construction problem.
+
+7. NORMAL-FORM DETAIL TO MAKE THE TAME CHART AUDITABLE
+
+No generic A2 slogan is needed to pass from this F to the chart:
+  F=h_s(x)-y^2(2x-y^2).
+Near x=beta,y=0, first set Y=y sqrt(2x-y^2); the square root exists
+etale-locally since 2beta is a unit (and gives only an unramified extension
+on a mixed-characteristic disc). Then F=h_s(x)-Y^2 exactly.
+The fourth root gamma=8-3beta is simple and disjoint from beta;
+Hensel factorization gives h_s(x)=U_s(x) g_s(x), with U a unit and
+g monic cubic, specializing to (x-beta)^3. Dividing Y by sqrt(U)
+gives Y'^2=g_s(x). Depress the cubic using division by3; its x and
+constant coefficients vanish at the cusp. The constant coefficient has
+nonzero base derivative because h_s(beta) has derivative -f(beta), and
+shifting the cubic center by O(base-parameter) changes this only in
+second order. It is therefore an integral uniformizer of the base.
+Taking that constant coefficient itself as t gives b(t)=1 and a(t) in t,
+or retaining an initial base parameter gives the A(t),B(t) form above.
+This establishes both the valid sixth-root rescaling and preservation
+of k=v_p(P(M)) without any unidentified ramified unit roots.
