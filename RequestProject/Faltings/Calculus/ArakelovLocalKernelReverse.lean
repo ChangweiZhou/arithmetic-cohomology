@@ -2,27 +2,30 @@ import RequestProject.Faltings.Calculus.ArakelovPairingReverse
 import RequestProject.Faltings.Calculus.FiniteCartierIntersection
 
 /-!
-# Faltings 1984 §2: conditional arithmetic-surface local intersection kernel
+# Faltings 1984 §2: conditional Cartier/Green arithmetic intersection kernel
 
-This is the geometric entry to ArakelovPairingReverse. The finite
-coefficients are natural lengths of actual Cartier-quotient intersection
-rings, explicitly certified at each chosen scheme stalk, and weighted
-by the real logarithm of the ACTUAL number-field residue-field size.
-Symmetry is DEDUCED from FiniteCartierIntersectionLength_swap, never
-assumed for the total pairing.
+A finite labelled type Prime represents ONLY the prime divisors of the
+selected finite-support chart, and finite Z contains the proper
+intersection stalks of DISTINCT prime components. Their coefficients
+are actual lengths of A/(f_p,f_q) weighted by the residue-field logarithm.
+Symmetry follows from the proved Cartier restriction quotient swap.
 
-A finite labelled type Prime represents ONLY the prime divisors present
-in the selected support chart, and finite Z contains their relevant
-geometric intersection stalks. A real global surface has arbitrarily
-many primes: extension under enlargement of both finite indexes,
-together with proper/excess/self-intersection resolution, is an
-additional geometric descent obligation. The archimedean
-input g is the signed logarithmic Arakelov Green contribution,
-assumed symmetric as a PRECEDING §3 theorem.
+CRITICAL DIAGONAL FIREWALL: A/(f_p,f_p) has positive-dimensional support
+at a nonunit Cartier equation and need not have finite length. So we
+NEVER impose a finite-length certificate for p=q. The diagonal input
+selfFinite(p) instead represents the original geometric self-
+intersection obtained from adjunction/moving/residue comparison. Its
+construction is a separate earlier §2 problem, not hidden in a length
+equality or filled with an arbitrary made-up zero.
 
-The output is a conditional symmetric pairing on HONEST formal Arakelov
-divisors, with coefficients Z-valued at finite primes, R-valued on
-infinite fibres. No global symmetry or Noether/RR formula is assumed.
+The archimedean input g includes Faltings's SIGNED negative-log-Green
+pairing off diagonal and the finite diagonal regular-part contribution.
+It must be independently source-normalized and symmetric.
+
+The output is only a conditional symmetric pairing on honest formal
+Arakelov divisors. Enlarging the finite prime/stalk charts consistently,
+attaching exact original geometric line metrics, and identifying the
+principal divisor evaluation are independent predecessor obligations.
 -/
 
 set_option autoImplicit false
@@ -32,76 +35,85 @@ open scoped BigOperators
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type*} [Field K] [NumberField K]
-variable {Prime Z : Type*} [Fintype Prime] [Fintype Z]
+variable {Prime Z : Type*} [Fintype Prime] [DecidableEq Prime] [Fintype Z]
 
-/-- Weighted actual-residue-field finite intersection kernel, from
-local intersection multiplicities certified against true Cartier
-quotient lengths below. -/
+/-- Local FINITE part. Only p ≠ q uses the scheme-theoretic proper
+intersection lengths. The genuine geometric diagonal self-pairing is
+a separate supplied value, never obtained from length A/(f,f). -/
 def finiteArithmeticKernel
     (P : Z → Ideal (𝓞 K))
     (multiplicity : Prime → Prime → Z → ℕ)
+    (selfFinite : Prime → ℝ)
     (p q : Prime) : ℝ :=
-  ∑ z : Z, (multiplicity p q z : ℝ) *
+  if p = q then selfFinite p
+  else ∑ z : Z, (multiplicity p q z : ℝ) *
     Real.log (Nat.card (𝓞 K ⧸ P z))
 
-/-- Analytic intersection contribution at every archimedean place,
-including the precise complex-place multiplicity TWO. The input g
-must be the correct signed -log Green factor for the original metric. -/
+/-- Archimedean signed negative-log-Green contribution, with
+multiplicity 1 at real and 2 at complex infinite places.
+For p=q its value must be supplied by the genuine regular part. -/
 def greenArithmeticKernel
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (p q : Prime) : ℝ :=
   ∑ w : NumberField.InfinitePlace K, (w.mult : ℝ) * g p q w
 
-/-- The assembled original-shaped finite/archimedean prime-prime
-kernel, *before* its bilinear extension to arbitrary divisors. -/
+/-- Arithmetic prime-pair kernel: finite lengths for distinct primes,
+the original self-intersection input on the diagonal, and Green
+regularized log pairing at infinity. -/
 def totalArithmeticKernel
     (P : Z → Ideal (𝓞 K))
     (multiplicity : Prime → Prime → Z → ℕ)
+    (selfFinite : Prime → ℝ)
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (p q : Prime) : ℝ :=
-  finiteArithmeticKernel P multiplicity p q +
+  finiteArithmeticKernel P multiplicity selfFinite p q +
     greenArithmeticKernel g p q
 
-/-- The geometric local input equates the supplied finite integral
-multiplicity with the actual quotient length, a fact that must be
-proved at proper-intersection stalks before instantiation. This
-does not state length symmetry or pairing symmetry. -/
+/-- The ONLY local length hypothesis applies to PROPER intersections.
+Symmetry of the resulting natural-number multiplicities is derived,
+not assumed. -/
 theorem localCartierMultiplicity_symmetric
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z) (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
-    (p q : Prime) (z : Z) :
+    (p q : Prime) (hpq : p ≠ q) (z : Z) :
     multiplicity p q z = multiplicity q p z := by
   have h : (multiplicity p q z : ℕ∞) =
       (multiplicity q p z : ℕ∞) := by
     calc
       _ = finiteCartierIntersectionLength (A z) (equation p z) (equation q z) :=
-        (hLength p q z).symm
+        (hLength p q hpq z).symm
       _ = finiteCartierIntersectionLength (A z) (equation q z) (equation p z) :=
         finiteCartierIntersectionLength_swap (A z) (equation p z) (equation q z)
-      _ = _ := hLength q p z
+      _ = _ := hLength q p hpq.symm z
   exact_mod_cast h
 
-/-- True quotient-length symmetry, with residue-field weights, gives
-finite arithmetic intersection symmetry. -/
+/-- Finite arithmetic symmetry works also ON THE DIAGONAL because
+selfFinite(p) is the same actual self-number under exchange. No false
+finite-length hypothesis on A/(f_p,f_p) is made. -/
 theorem finiteArithmeticKernel_symm_of_Cartier
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z) (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
-    (P : Z → Ideal (𝓞 K))
+    (P : Z → Ideal (𝓞 K)) (selfFinite : Prime → ℝ)
     (p q : Prime) :
-    finiteArithmeticKernel P multiplicity p q =
-      finiteArithmeticKernel P multiplicity q p := by
-  unfold finiteArithmeticKernel
-  apply Finset.sum_congr rfl
-  intro z _
-  rw [localCartierMultiplicity_symmetric A equation multiplicity hLength p q z]
+    finiteArithmeticKernel P multiplicity selfFinite p q =
+      finiteArithmeticKernel P multiplicity selfFinite q p := by
+  by_cases hpq : p = q
+  · subst q
+    rfl
+  · unfold finiteArithmeticKernel
+    rw [if_neg hpq, if_neg hpq.symm]
+    apply Finset.sum_congr rfl
+    intro z _
+    rw [localCartierMultiplicity_symmetric
+      A equation multiplicity hLength p q hpq z]
 
 theorem greenArithmeticKernel_symm
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
@@ -113,46 +125,51 @@ theorem greenArithmeticKernel_symm
   intro w _
   rw [hGreen p q w]
 
-/-- No unproved global symmetric intersection interface is introduced:
-local Cartier lengths plus Green reciprocity imply symmetry of the
-explicit full prime-prime kernel. -/
+/-- Global prime-pair symmetry from genuinely local source inputs,
+including the explicitly separate self-intersection normalization. -/
 theorem totalArithmeticKernel_symm_of_Cartier_Green
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z) (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
     (P : Z → Ideal (𝓞 K))
+    (selfFinite : Prime → ℝ)
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (hGreen : ∀ p q w, g p q w = g q p w)
     (p q : Prime) :
-    totalArithmeticKernel P multiplicity g p q =
-      totalArithmeticKernel P multiplicity g q p := by
+    totalArithmeticKernel P multiplicity selfFinite g p q =
+      totalArithmeticKernel P multiplicity selfFinite g q p := by
   unfold totalArithmeticKernel
-  rw [finiteArithmeticKernel_symm_of_Cartier A equation multiplicity hLength P p q,
+  rw [finiteArithmeticKernel_symm_of_Cartier
+      A equation multiplicity hLength P selfFinite p q,
     greenArithmeticKernel_symm g hGreen p q]
 
-/-- Conditional source §2: full arithmetic symmetry on the
-finite/infinite formal divisor group, deduced from *local* quotient
-lengths and archimedean Green reciprocity. -/
+/-- Conditional source §2: the full arithmetic pairing on the
+finite/infinite divisor group is symmetric, as a DEDUCTION from proper
+Cartier quotient lengths, separately supplied geometric diagonal and
+Green reciprocity. -/
 theorem arakelovPairingReverse_symm_of_Cartier_Green
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z) (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
     (P : Z → Ideal (𝓞 K))
+    (selfFinite : Prime → ℝ)
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (hGreen : ∀ p q w, g p q w = g q p w)
     (degree : Prime → ℝ)
     (D E : FormalArakelovDivisor Prime (NumberField.InfinitePlace K)) :
-    arakelovPairingReverse (totalArithmeticKernel P multiplicity g) degree D E =
-      arakelovPairingReverse (totalArithmeticKernel P multiplicity g) degree E D :=
+    arakelovPairingReverse
+        (totalArithmeticKernel P multiplicity selfFinite g) degree D E =
+      arakelovPairingReverse
+        (totalArithmeticKernel P multiplicity selfFinite g) degree E D :=
   arakelovPairingReverse_symm
-    (totalArithmeticKernel P multiplicity g) degree
+    (totalArithmeticKernel P multiplicity selfFinite g) degree
     (totalArithmeticKernel_symm_of_Cartier_Green
-      A equation multiplicity hLength P g hGreen) D E
+      A equation multiplicity hLength P selfFinite g hGreen) D E
 
 end ArithCoh.Faltings.Calculus
