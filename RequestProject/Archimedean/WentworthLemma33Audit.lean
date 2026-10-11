@@ -1,6 +1,7 @@
 import RequestProject.Archimedean.WentworthLemma33DomainCore
 import RequestProject.Archimedean.WentworthLemma33Counterexample
 import RequestProject.Archimedean.WentworthLemma33ClosedGraph
+import RequestProject.Archimedean.WentworthLemma33MixedProper
 
 /-!
 Focused recursive axiom audit for the Wentworth Lemma 3.3 domain repair.
@@ -19,3 +20,6 @@ No use of the broad RequestProject.Archimedean root import.
 #print axioms ArithCoh.Archimedean.WentworthLemma33.diagonalGraph_iff
 #print axioms ArithCoh.Archimedean.WentworthLemma33.greenGraph_isClosed
 #print axioms ArithCoh.Archimedean.WentworthLemma33.greenGraph_iff
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.mixed_exists_l2_outside_domain
+#print axioms ArithCoh.Archimedean.WentworthLemma33.mixed_domain_not_all_l2
