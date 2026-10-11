@@ -1,0 +1,31 @@
+name: DRR M2 actual geometric scaled compact-resolvent eigenbasis
+on:
+  push:
+    branches:
+      - codex/drr-m2-true-transported-eigenbasis-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualResolventSpectrum.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualResolventSpectrumAudit.lean'
+      - '.github/workflows/drr-m2-actual-transported-spectrum.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove actual scaled compact-resolvent eigenvector from checked original basis
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Archimedean.ComplexFibreAreaScalingActualResolventSpectrumAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
