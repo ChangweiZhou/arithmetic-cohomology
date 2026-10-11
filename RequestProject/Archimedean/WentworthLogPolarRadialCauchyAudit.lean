@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.WentworthLogPolarRadialCauchy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.interval_integral_sq_le_length_mul_integral_sq
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_difference_sq_le_integral
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_zero_anchor_sq_le_integral
