@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreFormL2OverlapCompatibility
+
+open ArithCoh.Archimedean
+
+#check complexFibrePartitionFormTest_weighted_overlap
+#check complexFibreFiniteFormL2Coordinates_weighted_overlap
+#check complexFibreFormL2FiniteCoordinates_weighted_overlap
+
+#print axioms complexFibrePartitionFormTest_weighted_overlap
+#print axioms complexFibreFormL2FiniteCoordinates_weighted_overlap
