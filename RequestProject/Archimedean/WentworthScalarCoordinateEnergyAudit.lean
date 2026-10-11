@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthScalarCoordinateEnergy
+#print axioms ArithCoh.Archimedean.localDbar_ofReal_normSq
+#print axioms ArithCoh.Archimedean.dx_complexCoordinate
+#print axioms ArithCoh.Archimedean.dy_complexCoordinate
+#print axioms ArithCoh.Archimedean.localDbar_ofReal_normSq_eq_quarter_cartesian_energy
