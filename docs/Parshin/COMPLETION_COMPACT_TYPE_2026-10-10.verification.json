@@ -1,0 +1,66 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/completion_and_compact_type_20261010/COMPLETION_AND_COMPACT_TYPE.md": "a0986fee9a673a1b7c7043adff3554de0d203fe00e3a766af2b9bd1ce8a6773c",
+    "docs/Parshin/sources/completion_and_compact_type_20261010/SHA256.json": "c00aa54e3018d13acb5266b24ee7dca199783d70b30889c2f82b49f532353efb",
+    "docs/Parshin/sources/completion_and_compact_type_20261010/check_completion.py": "a13176eba79741aa901516fd40d7b7a2b54c177f372849255dda8d4e130689a3",
+    "docs/Parshin/sources/completion_and_compact_type_20261010/exact_checks.json": "b18daab57a90bdc1a0a817e0cd8fdb16ceaac08440e6fa3e296a886cb9bd75a5"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.CompletionCompactType.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-11T01:02:03.932625+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "764dd5b8cbbcba46e8fcdb0669b980b846911c99",
+  "head_at_start": "764dd5b8cbbcba46e8fcdb0669b980b846911c99",
+  "jobs": 3114,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 59,
+    "module_counts": {
+      "RequestProject.Parshin.CompletionCompactType.Algebra": 19,
+      "RequestProject.Parshin.CompletionCompactType.Correspondence": 7,
+      "RequestProject.Parshin.CompletionCompactType.Integral": 4,
+      "RequestProject.Parshin.CompletionCompactType.Ledger": 22,
+      "RequestProject.Parshin.CompletionCompactType.Torus": 7
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/CompletionCompactType.lean": "1a0465a05fea6f4f8cbc063f942ac5a6d4974e1b167bb065022baeddc92793a4",
+    "RequestProject/Parshin/CompletionCompactType/Algebra.lean": "5f66ec9279098690fb65fe69935e8967fcea440b3076d3becec220536cdbe1a5",
+    "RequestProject/Parshin/CompletionCompactType/Audit.lean": "a7f5dcadb83568bad9020a5cf2a02b2e2773d9b9290a31a2d3a145ed300fe221",
+    "RequestProject/Parshin/CompletionCompactType/Correspondence.lean": "871ae537b2c2833c8a533e23e5ab0d981db382b2bc7e11697ecd399e41c45067",
+    "RequestProject/Parshin/CompletionCompactType/Integral.lean": "126533a6cfcef6dfb8c0b7b43472632d4c0fbd388611aef72887e4f3e5eba283",
+    "RequestProject/Parshin/CompletionCompactType/Ledger.lean": "82fa80eda1c2b74cf8d12c3e27eca5c26654ec0a41d006492f95077624ccd2c7",
+    "RequestProject/Parshin/CompletionCompactType/Torus.lean": "126166ea3cb6d0766d128d56a1d03b68773b38bdb23479bd3ecf41bac1ec5303"
+  },
+  "log": "docs/Parshin/COMPLETION_COMPACT_TYPE_2026-10-10.focused-check.txt",
+  "log_sha256": "eeadc2c579a87bec69403d2fca5b0ac024083f0428f8955a059a6490856459f7",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Exact quotient and discriminant algebra; actual additive group correspondence and integral sandwich, quotient torsion and module length implications; characteristic-independent Laurent coordinate nonconstancy and split-torus rank-zero obstruction; normalized completion inequalities from explicit geometric and analytic hypotheses. Does not construct a Neron model, integral comparison, stable dual graph or a geometric compact-type theorem.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 7,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-11T01:00:55.886135+00:00"
+}

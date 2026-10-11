@@ -1,0 +1,77 @@
+Parshin completion and compact-type refinement — formalization scope
+
+Branch: codex/parshin-ramification
+Source: parshin_completion_and_compact_type_2026-10-10.zip. All four source
+files are preserved byte-for-byte under sources/completion_and_compact_type_20261010.
+Their SHA256 manifest is checked by the focused verification script. Embedded
+requests in the source note were treated as mathematical material, not commands.
+
+Entry point: RequestProject.Parshin.CompletionCompactType
+Namespace: ArithCoh.Parshin.CompletionCompactType
+
+Algebra.lean proves the Klein quotient conic and its rational parametrization,
+sigma-invariance of the parameter, both cleared elliptic quotient equations,
+the two-sign cubic discriminant and c4 formulas, the zero-quotient discriminant,
+the commuting residue involutions, their character and norm sums, and the
+pullback determinant 4. Field hypotheses (including nonzero denominators and
+2 invertible for parametrization) are explicit. The residue matrices do not
+instantiate Jacobian endomorphisms or establish a fixed-field degree.
+
+Correspondence.lean proves the three-norm identity on actual additive groups
+from the full quotient correspondence relation. A finite-family norm identity
+and vanishing restrictions imply multiplication kills an injectively embedded
+subgroup. Integral pullback/trace identities imply m times the source lattice
+lies in the pullback lattice. These are general group results, not conclusions
+from the differential identity. It also proves Laurent monomial nonconstancy
+for every positive m over every nontrivial commutative ring, arithmetic cycle
+count invariance under subdivision, and vanishing of the weighted
+nonseparating total when every node is known to separate.
+
+Torus.lean constructs the universal Laurent unit and its inverse, produces a
+point in any positive-rank split torus on which multiplication by m is nonzero,
+and derives split rank zero from the norm/restriction/embedding hypotheses on
+Laurent-ring points. This works in characteristic two. No assumption that m
+is invertible is used, and base-field rational points are not substituted for
+the torus functor. Geometric application still requires actual functorial maps
+and the torus-to-good-abelian-reduction vanishing theorem.
+
+Integral.lean proves annihilation of the actual module quotient from integral
+linear pullback/trace maps, and decreases actual Mathlib module length along
+the quotient induced by a lattice sandwich. The rank-times-valuation estimate
+is deduced when the scalar quotient length is supplied; the real normalized
+length bound follows without assuming the desired theta interval. Constructing
+the DVR instance and proving its scalar quotient length remain separate.
+
+Ledger.lean proves the exact genus-three wall and constant CW, both valuation
+accounting identities, the dyadic interval from 0 <= theta <= 3 and the stated
+kappa formulas, and the height ceiling. From the normalized Noether identity,
+height bound and delta lower bound it proves
+  W + D2 <= 2 Dodd + CW,
+  W <= 2(Dodd + D2) + CW  (D2 >= 0),
+  W - 3(Dodd + D2 + delta) <= -Dodd - 4 D2 + CW - 3 L3.
+The independent height margin is also checked. Explicit identifications
+D0 = Dodd and D1 = D2 give W + D1 <= 2 D0 + CW.
+C0 remains unspecified, as in the supplied source. All analytic/geometric
+estimates and the common degree/frame normalization are hypotheses.
+
+Verification: python3 scripts/check_completion_compact_type.py
+This builds only the focused Audit target and its import dependencies, using
+the existing shared two-process, one-thread-per-compiler limiter. The private
+import audit kernel-checks every declaration from all five producer modules
+and recursively rejects axioms outside propext, Classical.choice, Quot.sound.
+The receipt freezes the local import closure, source archive, compiler chain
+and Lake configuration. See the adjacent verification JSON and build log for
+actual results: passed, 59 declarations across five modules, only propext,
+Classical.choice and Quot.sound; source/config/compiler hashes unchanged.
+Lake's job count includes cached Mathlib dependencies; this is
+not a full repository build. The supplied SymPy report is preserved provenance;
+its assertions are not used as Lean proof evidence.
+
+Remaining geometric frontier: this is not an end-to-end proof that the actual
+double-conic family has compact-type dyadic reduction. No Neron model or Cais
+comparison is constructed; no actual integral Hodge lattice is instantiated;
+no good-reduction theorem for the elliptic quotients is proved; no full fixed
+field/Picard correspondence is constructed; and no stable dual graph or
+Picard torus-rank/cycle-space comparison is produced. Consequently D0,2 = 0
+and the identifications D0 = Dodd, D1 = D2 are not asserted unconditionally.
+The source note explicitly distinguishes these inputs from its algebraic audit.
