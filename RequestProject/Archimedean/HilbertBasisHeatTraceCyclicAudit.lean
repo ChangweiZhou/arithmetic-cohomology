@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.HilbertBasisHeatTraceCyclic
+
+#check @ArithCoh.Archimedean.complexHilbertBasis_square_diagonal_independent
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_square_diagonal_independent

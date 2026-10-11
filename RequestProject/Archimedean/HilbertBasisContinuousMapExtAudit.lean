@@ -1,4 +1,9 @@
 import RequestProject.Archimedean.HilbertBasisContinuousMapExt
 
 #check @ArithCoh.Archimedean.continuousLinearMap_eq_of_hilbertBasis
+#check @ArithCoh.Archimedean.hilbertBasisDiagonalHeat_apply_basis
+#check @ArithCoh.Archimedean.hilbertBasisDiagonalHeat_scale_eigenvalues
+
 #print axioms ArithCoh.Archimedean.continuousLinearMap_eq_of_hilbertBasis
+#print axioms ArithCoh.Archimedean.hilbertBasisDiagonalHeat_apply_basis
+#print axioms ArithCoh.Archimedean.hilbertBasisDiagonalHeat_scale_eigenvalues
