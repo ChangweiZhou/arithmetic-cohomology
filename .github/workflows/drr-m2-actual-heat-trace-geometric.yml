@@ -1,0 +1,31 @@
+name: DRR M2 actual scaled geometric heat trace
+on:
+  push:
+    branches:
+      - codex/drr-m2-actual-scaled-heat-trace-20261010
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTrace.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTraceAudit.lean'
+      - '.github/workflows/drr-m2-actual-heat-trace-geometric.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove actual scaled heat trace with two independent geometric basis indexes
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatTraceAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
