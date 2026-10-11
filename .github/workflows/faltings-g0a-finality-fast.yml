@@ -1,0 +1,34 @@
+name: Faltings G0a small-finality lemma only
+
+on:
+  push:
+    branches:
+      - codex/faltings1984-regularpart-20261010
+    paths:
+      - 'RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean'
+      - '.github/workflows/faltings-g0a-finality-fast.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: g0a-finality-fast-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mathlib-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib cache
+        run: lake exe cache get
+      - name: Check exact standalone Mathlib-only theorem
+        run: lake env lean RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean

@@ -2,15 +2,16 @@ module
 
 public import RequestProject.Archimedean.AlgebraicFibres
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import RequestProject.Faltings.Calculus.TopologicalOpensFinal
 
 /-!
 # Faltings G0a: the genuine unit line under the original complex-fibre base change
 
-The canonical arrow from the base-changed unit sheaf to the complex-fibre
-unit sheaf is constructed on the original geometric pullback. This file makes
-NO assertion that the arrow is an isomorphism: the generic Mathlib lemma
-requires an unavailable finality assumption, so the G0a sheaf-level equivalence
-remains an explicit, independent proof obligation.
+The original structure-sheaf pullback carries its canonical comparison map.
+This file constructs the exact finality condition missing in the earlier
+attempt: inverse images of open sets preserve the terminal object.
+The comparison then becomes a genuine sheaf-module isomorphism. The proof
+is split into a Mathlib-only module, allowing rapid independent checking.
 
 The source is exactly the original sheaf pullback used by complexLine,
 not a newly supplied trivialization or a free metric witness.
@@ -37,5 +38,17 @@ noncomputable def complexFibrePullbackUnitHom :
       SheafOfModules.unit (complexFibre C sigma).ringCatSheaf
   exact SheafOfModules.pullbackObjUnitToUnit
       (complexFibreι C sigma).toRingCatSheafHom
+
+
+/-- For the actual base change C_X → X, pullback of O_X is canonically
+isomorphic to the true structure sheaf of the complex fibre. Unlike the
+previous attempted `asIso`, this provides the precise finality proof:
+continuous inverse image on opens sends ⊤ to ⊤. -/
+noncomputable def complexFibrePullbackUnitIso :
+    complexLine C sigma (SheafOfModules.unit C.X.ringCatSheaf) ≅
+      SheafOfModules.unit (complexFibre C sigma).ringCatSheaf := by
+  letI : (TopologicalSpace.Opens.map (complexFibreι C sigma).base).Final :=
+    ArithCoh.Faltings.Calculus.opensMap_final (complexFibreι C sigma).base
+  exact asIso (complexFibrePullbackUnitHom C sigma)
 
 end ArithCoh.Archimedean
