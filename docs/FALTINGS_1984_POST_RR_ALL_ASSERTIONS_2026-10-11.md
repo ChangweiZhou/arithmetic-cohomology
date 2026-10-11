@@ -1,0 +1,110 @@
+# Faltings 1984: every mathematical assertion after Riemann–Roch — atomic register
+
+Working branch: codex/faltings-branch. Source: printed pp.405–424, including every numbered result and presently identified mathematical claim from remarks, proofs and discussions. The PDF page images were checked for p.406, p.408–410 and p.420. Date: 2026-10-11.
+
+**This is a source inventory, NOT a proof-completion declaration.** The inventory is deliberately granular and may need subdivision when an inner computation contains a further independent claim.
+
+Status key: W = conditional source WIP, not typechecked or attached to original geometry; P = partial antecedents/model proof but original geometric result open; M = genuine mathematical proof or producer missing; FLAG = printed assertion requires scrutiny before formalization; PREC = mathematical meaning must be sharpened. None of W/P counts as the full printed geometric theorem.
+
+## Register (74 atomic items)
+
+| ID | Source page | Required mathematical statement | State | Concrete source or missing interface |
+|:--|:--|:--|:--|:--|
+| R00 | 405–406 | Theorem 3 original arithmetic χ/RR: genuine H⁰,H¹, volume/base-change, 3 insertion cases | **P** | NoetherToRRReverse; original metrics, insertion, divisor decomposition missing |
+| R01 | 406 | Naive Arakelov volume defined by logarithmic-norm unit convex body | **M** | Original Haar measure and metric needed |
+| R02 | 406 | Naive P¹ O(n∞) fundamental-domain covolume equals printed factorial product | **M** | Derive actual metric/convex body covolume |
+| R03 | 406 | Logarithm of that P¹ factorial expression is not quadratic in n | **W** | P1NaiveVolumeRemark: exact 80/81 third multiplicative difference |
+| R04 | 406 | Therefore naive volume normalization does not produce quadratic RR law | **P** | Finish R02 and normalizations |
+| R05 | 406–407 | Corollary: positive degree and self-intersection imply effective high powers | **M** | Original Theorem 2, Minkowski, RR required |
+| R06 | 407 | Jensen reduces log-norm negativity to L¹ bound | **M** | Actual archimedean section space and measure needed |
+| R07 | 407 | Minkowski 2^rank convex-volume threshold for a nonzero integral section | **M** | Construct convex set, section lattice, exact volume |
+| R08 | 407 | Eventually H¹ generic vanishes and arithmetic H¹ becomes torsion | **P** | Connect classical fibre RR/Serre vanishing to original integral H¹ |
+| R09 | 407 | RR gives exp(−n²(L,L)/2+O(n)) determinant-covolume bound | **M** | Actual χ, tensor metric, torsion normalization |
+| R10 | 407 | Theorem 2 supplies exp(−εn²) L²-unit ball lower estimate | **M** | Green/theta volume estimate not closed |
+| H01 | 407–408 | Existence of a positive-square direction D+tF from positive generic degree | **P** | Geometric full-fibre intersection normalization |
+| H02 | 408–409 | Theorem 4(a): component-space intersection nonpositive | **P** | WeightedFibreHodge numerical proof; actual fibre matrix missing |
+| H03 | 408–409 | Theorem 4(a): square-zero radical exactly weighted full fibre | **P** | IntersectionMatrixRadical; original connected fibre needed |
+| H04 | 408–409 | Theorem 4(b): all distinct place fibre spaces orthogonal, vertical sum nonpositive | **M** | Build original global finite/infinite pairing |
+| H05 | 409 | Relative Pic^(g−1) finite-type open contains all E+nD points | **M** | Actual Picard space and multidegree control |
+| H06 | 409 | Metrized determinant/theta isometry λ(Rp_*ℒ)≅O(−Θ) | **M** | Construct original theta metric/isometry |
+| H07 | 409 | Theta height h(E+nD)=n² NT(D)+O(n) | **M** | Canonical theta height comparison and Jacobian |
+| H08 | 408–409 | Theorem 4(c): (D,D)=−2[K:Q] canonical height | **W** | RRToHodgeReverse; original geometric H05–H07 remain |
+| H09 | 408–410 | Theorem 4(d): one positive sign, stated negative index | **M** | Height-positive quotient, vertical dimensions, full pairing |
+| H10 | 408–410 | Negative semidefinite on any fibre-perpendicular hyperplane | **W** | RRToHodgeReverse split endpoint; actual orthogonal decomposition missing |
+| H11 | 407–410 | Numerical-triviality quotient is torsion in Jac(K) | **M** | Actual principal/fibre quotient and height-zero characterization |
+| H12 | 408–410 | Finite numerical-triviality quotient from MW torsion finiteness | **M** | Actual MW attachment and H11 |
+| C01 | 410 | Vertical-component genus/adjunction and absence of exceptional (−1)-curves | **P** | Actual semistable model and finite Cartier comparison |
+| C02 | 410 | Section adjunction (S,S)+(ω,S)=0, including arch metric | **M** | Residue metric and true arithmetic adjunction |
+| C03 | 410 | ((2g−2)S−ω)²≤0 for source degree-zero divisor | **W** | Conditional RR/theta Hodge for original S |
+| C04 | 410 | Theorem 5(b): canonical lower bound for horizontal sections | **W** | RRToHodgeReverse new canonical_section_bound_of_rr_theta |
+| C05 | 410 | Theorem 5(b): vertical and arbitrary effective divisors | **M** | C01–C04 plus section decomposition under field extension |
+| C06 | 410 | Theorem 5(a): (ω,ω)≥0 | **M** | Effectivity corollary, rational fibre perturbation, C05 |
+| C07 | 411 | Remark: upper bound on ω² by field/genus/bad reduction would imply Mordell | **M** | Formal conditional Szpiro–Parshin implication required |
+| N01 | 411 | Classical family Noether 12degλ=κ+δ | **P** | DRR/Mumford infrastructure; original family comparison missing |
+| N02 | 411 | Powered determinant line relation and moduli-stack boundary divisors | **M** | Stack descent and original line isomorphism |
+| N03 | 412 | Theorem 6 numerical Noether 12χ(ω)=ω²+δfinite+δinfinite | **W** | NoetherReverse; actual Mumford norm/integral bridge missing |
+| N04 | 412 | Finite node δv=log(qv)·number of nodes | **P** | DRR.Noether.Boundary; global node gluing missing |
+| N05 | 412 | For g>1, abelian moduli compactification adds codim-g set | **M** | Analytic moduli geometry not built |
+| N06 | 412 | Analytic line-bundle isomorphism algebraizes up to scalar | **M** | GAGA/Hartogs and multiplier descent |
+| N07 | 412–413 | Degree 2^(2g) theta-divisor/characteristic covers and cartesian square | **M** | Original algebraic/analytic stack covers |
+| N08 | 413 | Siegel theta, translated norm, and det(Im τ) metric identities | **M** | Convergent series and exact modular factors |
+| N09 | 414 | Theta isometry transforms under symplectic group up to μ4 | **M** | Detailed theta multiplier and descent proof |
+| N10 | 414 | Determinant–theta norm anomaly exp(δ(X)/8) | **M** | Actual analytic δ and determinant metric |
+| N11 | 414–415 | Family RR and λ(ω)^13–λ(ω²) metrized relation | **M** | Actual family RR, not single-surface numerical theorem |
+| N12 | 415–416 | Boundary coefficients ci=1 by nodal degeneration | **P** | Local nodes partial; global moduli comparison missing |
+| N13 | 415–416 | One-node geometry Y²=Z²=−1, Y·Z=1; generic spin cohomology vanishes | **M** | Semistable degeneration and bidegree cohomology |
+| N14 | 416 | Arch Noether defect equals §3 δ up to universal constant | **M** | Original theta/modular norm comparison |
+| E01 | 416–417 | Complex elliptic torus uniformization and modular eta/theta definition | **M** | Functions, convergence, equivariance |
+| E02 | 416–417 | Discriminant Δ=η^24 normalized weight-12 cusp form | **M** | Modular form construction and uniqueness |
+| E03 | 417 | Elliptic lemma (a): exact Green formula | **M** | Original Green normalization, theta products |
+| E04 | 417–419 | Elliptic lemma (b): exact dualizing dz norm | **M** | Diagonal Green regularization and adjunction |
+| E05 | 417–419 | Elliptic lemma (c): δ=−log||Δ||−8log(2π) | **M** | E03–E04 with constants |
+| E06 | 417–418 | Theta special-value cusp-form identities, Fourier eigenbasis/eigenvalues | **M** | Original analytic convergence and computation |
+| E07 | 418 | Conditionally convergent Green Fourier series, summation limit log 2 | **M** | Order-of-summation and spectral regularization |
+| E08 | 419 | Theorem 7(a): ω²=0 in genus one | **M** | Semistable fibre classification and canonical vertical equivalence |
+| E09 | 419 | Theorem 7(b): eta/Δ finite/infinite Noether formula | **M** | Tate discriminant isomorphism with exact metrics |
+| Z01 | 419–420 | Zeta setup: positivity and -2 components; assertion r>0⇒g>1 | **FLAG** | The printed genus implication needs repaired hypotheses; see note |
+| Z02 | 420 | Original effective Arakelov divisor Dirichlet series modulo -2 curves | **M** | Actual divisors, local finiteness and quotient |
+| Z03 | 420 | Finitely generated degree-zero quotient and finite-index representatives | **M** | Original arithmetic class group/MW/vertical quotient |
+| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **P** | DivisorZetaUnitBalancedL2; real quotient not attached |
+| Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **P** | ArakelovInfiniteFibreExtension; original geometry missing |
+| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | DivisorZetaFixedClassLattice; section/unit bridge missing |
+| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
+| Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
+| Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **M** | Explicitly left to reader by Faltings |
+| Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | DivisorZetaCoerciveGaussian/GlobalPole; uniformity not proved geometrically |
+| Z11 | 422 | Effective divisor inequality D²+d(D,ω)≥0 | **W** | EffectiveDivisorQuadraticBound; field extension/decomposition open |
+| Z12 | 422 | Class expansion retains C²≤0 vertical correction with correct sign | **W** | ReverseDivisorClassExpansion; original pairings open |
+| Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | DivisorZetaGlobalPole; entire original divisor series not instantiated |
+| Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **M** | Actual series counting |
+| Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **M** | Strict pole gap and full Theorem 8 |
+| Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **M** | Decomposition ζ(0)·flat sum and positive residue |
+| Z17 | 423 | Degree of cover, residue extension identity d'=μd | **P** | Numerical relationship; actual finite cover map missing |
+| Z18 | 423 | Theorem 9(a): bad-image loci in a linear system are proper | **W** | DivisorZetaBadImageDensity; actual proper scheme locus missing |
+| Z19 | 423–424 | Theorem 9(b): low-residue-degree lifts density zero for μ<√m | **W** | DivisorZetaCoverDensity/FiniteUnion; original lifts/projection missing |
+| Z20 | 424 | Strict critical-exponent inequality from genus/cover assumptions | **P** | DivisorZetaCoverDensity; source scope verification |
+| Z21 | 424 | Closing remark contrasting finite-field/number-field behavior | **PREC** | Needs a precise comparator proposition, not rhetoric |
+
+## The precise p.406 counterexample
+
+Faltings prints for O(n∞) on P¹, over a totally complex K, the naive fundamental-domain volume V_n = ( (n!)^n (n+1) / ((2π)^(n+1) ∏_(i=0)^(n−1)(i!)²) )^([K:Q]/2). Define A_n as the same factorial quotient without (2π)^(n+1). Then A_1=2, A_2=12, A_3=216, A_4=11520 and A_4*A_2³/(A_3³*A_1)=80/81≠1. A quadratic q(n) has vanishing third finite difference, so exp(q(n)) has multiplicative third difference 1. The (2π) factor only subtracts an affine function of n from log V_n; [K:Q]/2>0. Thus log V_n cannot be a quadratic polynomial. P1NaiveVolumeRemark.lean is a source-level Lean implementation of this finite arithmetic/logarithmic obstruction. DERIVATION OF THE NAIVE COVOLUME FORMULA ITSELF IS STILL OPEN.
+
+## Important source check: printed p.420 genus implication
+
+After requiring positivity of L against effective divisors and listing L-orthogonal (-2)-components, the paper says that r=deg L>0 implies g>1 and allows choosing omega_X for L. As a deduction from the displayed conditions alone this appears unjustified. In genus 0, P¹ over Z with a positively shifted arithmetically ample O(1) has deg L=1, positive intersections with all nonzero horizontal/vertical effective prime divisors, and no L-orthogonal exceptional components. Genus-one semistable arithmetic curves also admit positive-degree arithmetically ample metrized bundles. Reinspect the global genus convention and source quantifiers before accepting this as an error; if needed require g>1 explicitly for using L=omega_X. Do not encode the printed implication as an axiom. Also strict positivity must exclude D=0.
+
+## Non-circular acceptance contract
+
+1. Each line requires a numbered Lean declaration whose conclusion states the exact assertion, with genuinely earlier geometric assumptions individually identified; not an axiom or renamed target.
+2. For §5, the height-isometry and positive-definite MW height must be built on the original arithmetic surface. The numerical vertical matrix is not the geometric Theorem 4.
+3. For the effectivity corollary, instantiate the original Theorem 2 L²-volume, H¹-torsion, and Minkowski body. Do not replace the printed quantitative claim with generic ampleness.
+4. For §6–§7, all modular isometries, constants, Fourier summation order and boundary coefficients need separately checked proofs; a metric ledger is not a source theorem.
+5. For §8, prove actual divisor/unit quotient, fixed-class positivity, uniform class summation, and every cover projection. Do not assume a uniform Gaussian majorant as though it followed from mere negative definiteness.
+6. Keep conditional Noether→RR backwards reasoning separate from its potentially circular forward dependencies (the original Noether proof invokes a family RR input).
+7. Run exact-file lake env lean under pinned toolchain with <=280s per job, followed by named #print axioms audits, before tagging a module as accepted. Do not add WIP imports to the root and do not merge before verification.
+
+## Current changes in this audit
+
+- P1NaiveVolumeRemark.lean: arithmetic/log nonquadraticity of Faltings p.406, WIP source.
+- RRToHodgeReverse.lean: conditional theorem 4(c), whole-fibre split and p.410 canonical-section bound from RR/theta/adjunction, WIP source.
+- No claim that every assertion in this register has a formal conditional proof. The large majority have not.
