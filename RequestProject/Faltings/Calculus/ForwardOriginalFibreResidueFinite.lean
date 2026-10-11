@@ -166,7 +166,7 @@ theorem originalHorizontalVerticalMeeting_stalk_finite
     originalHorizontal_fibreTensorSpec_localFinite C E v q
   letI : Finite ((Spec (CommRingCat.of T)).presheaf.stalk q) :=
     Finite.of_surjective
-      (Spec.stalkIso (CommRingCat.of T) q).toRingHom
+      (Spec.stalkIso (CommRingCat.of T) q).toRingEquiv.toRingHom
       (Spec.stalkIso (CommRingCat.of T) q).surjective
   haveI : IsIso (α.hom.stalkMap z) := inferInstance
   exact Finite.of_surjective
