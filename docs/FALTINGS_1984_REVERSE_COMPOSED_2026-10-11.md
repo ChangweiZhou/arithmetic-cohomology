@@ -25,7 +25,8 @@ Three new Lean files **reuse the already existing named declarations** contribut
    to `hodge_index_nonpos_of_rr_theta` separately for all section differences.
    The resulting inequalities, plus independent **section adjunction**, feed
    `effective_section_sum_quadratic_nonneg`. A *geometric equality*
-   `hClassExpansion` (not an inequality) turns this into Faltings's p. 422
+   one-sided geometric class-expansion bound `hClassExpansion`
+   (NOT the target zeta bound) turns this into Faltings's p. 422
    effective-divisor bound, which is fed to
    `divisorClass_lambda_coercive`.
    Endpoint: `reverse_noether_rr_theta_to_zeta_gaussian`.
@@ -104,3 +105,41 @@ unit balancing must be verified, not duplicated.
 
 All further work remains on the same branch, with accepted independent
 main-branch changes compared before selective cherry-picks.
+
+
+## Source-sign correction and stronger p.422 producer
+
+A follow-up inspection of Faltings p.422 shows that the vertical correction
+`V` is negative semidefinite. The exact expansion therefore retains
+`⟨V,V⟩`, which is generally **not zero**:
+
+    ⟨D,D⟩ + d⟨D,ω⟩
+    = ⟨D₀+E,D₀+E⟩ + 2gdλ + d⟨ω,D₀+E⟩ + ⟨V,V⟩.
+
+Since `⟨V,V⟩≤0`, the required class-expression interface is a `≤`
+inequality, **not equality**. The original two composite modules were
+corrected at commits `7347929` and `cf6b2bb` to preserve this sign.
+
+`RequestProject/Faltings/Calculus/ReverseDivisorClassExpansion.lean`
+(commits `4327669` and `9443d78`) now DERIVES the exact expansion and
+one-sided bound from explicit individual local intersection formulas:
+principal divisor orthogonality, fibre self-square, horizontal-fibre
+degree, canonical-fibre degree `2g-2`, vertical orthogonality, and vertical
+nonpositivity. Its theorem
+`divisor_zeta_gaussian_of_actual_vertical_components`
+then reuses the existing section adjunction/Hodge inequality and the
+coercive-square-completion producer to deduce the Gaussian lower bound.
+No premise assumes the assembled class expansion or the Gaussian
+conclusion. The remaining inputs are local geometric pairing identities,
+not further generic scalar-zeta interfaces.
+
+**Next concrete geometric target:** produce the specific horizontal/
+canonical-fibre rules and principal orthogonality from the actual
+Arakelov divisor and metrized fractional-line constructions; then
+attach the original section decomposition and vertical correction
+from the regular semistable model. The previously accepted §3 Green
+and §2 Cartier work should be reused, not repeated.
+
+The focused audit was updated to print the axioms of this exact
+vertical-square theorem and its two consumers. It remains UNRUN;
+the new Lean files are source-only drafts until compiler certification.
