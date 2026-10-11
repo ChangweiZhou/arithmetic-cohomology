@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreScalarL2MultiplierCoordinates
+#print axioms ArithCoh.Archimedean.complexFibreScalarPartitionCoefficientTest_mul
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_coordinates_smooth
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_coordinates
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_coordinates_ae
