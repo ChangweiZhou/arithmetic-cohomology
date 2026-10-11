@@ -92,8 +92,18 @@ and subsequent Quillen/DRR metric comparison.
 
 ## Verification
 
-**Proof candidate until successful CI.** The focused workflow compiles
-both mathematical producers and reports recursive `#print axioms`
-for the new endpoints. No `sorry`, `admit`, or custom axiom may
-be added to bypass a compiler failure. Do not merge to main without
-a green build on the pinned Lean 4.28.0 and locked Mathlib.
+**Verified first complete build.** [GitHub Actions run #38097114984](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38097114984), executable source commit
+[`53878c34bd6664185a7cb4f1dc86e3513c46f9fe`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/53878c34bd6664185a7cb4f1dc86e3513c46f9fe),
+compiled **3,122 Lake jobs**, including both mathematical producers and
+the recursive-axiom audit. Exactly **19 declarations** were printed.
+The complete union of axioms is `propext`, `Classical.choice`,
+`Quot.sound`, with **no `sorryAx` or custom axioms**.
+
+A subsequent source-only change simplifies the proof of the
+one-mode CLM operator norm without changing the statement.
+That subsequent commit is not part of the above receipt and requires
+its own successful focused CI before final acceptance.
+
+The check proves the *rank-one norm-summable presentation and
+operator identity*, not an implemented Schatten ideal, operator trace,
+Fredholm determinant or geometric Neumann jump theorem.
