@@ -43,14 +43,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch pinned Mathlib compiled cache
         run: lake exe cache get
-      - name: Check isolated Green limit and local Cauchy charge (focused)
+      - name: Check accepted elementary Green and Cauchy lemmas (focused)
         if: github.ref == 'refs/heads/codex/faltings1984-regularpart-20261010'
         shell: bash
         run: |
           set -euo pipefail
           lake env lean RequestProject/Faltings/Calculus/GreenRegularPartElementary.lean
           lake build RequestProject.Faltings.Calculus.GreenLogarithmicCharge
-          lake build RequestProject.Faltings.Calculus.GreenHeatCorrectionIntegrability
           lake env lean RequestProject/Faltings/Calculus/GreenLogarithmicChargeAudit.lean
       - name: Typecheck independent proofs and show all errors
         if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'

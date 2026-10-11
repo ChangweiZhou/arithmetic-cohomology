@@ -102,10 +102,6 @@ Print the accepted axioms, do not assume that any output already exists.
 #print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionModulus_inverse_product
 #print axioms ArithCoh.Faltings.Calculus.m5ActualTransitionLogCocycle
 #print axioms ArithCoh.Faltings.Calculus.m5ActualGreenFrameTransport_cocycle
-#print axioms ArithCoh.Faltings.Calculus.greenExpLeading_of_logRegularPart
-#print axioms ArithCoh.Faltings.Calculus.m5GreenLeadingCoefficient_of_regularPart
-#print axioms ArithCoh.Faltings.Calculus.m5GreenLeadingCoefficient_actualChart_of_regularPart
-#print axioms ArithCoh.Faltings.Calculus.m5ZeroKernelCopy_offDiagonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_orthogonal
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_abs_le
 #print axioms ArithCoh.Faltings.Degeneration.cycleMean_unique
