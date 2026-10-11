@@ -158,7 +158,6 @@
     }
   ],
   "backup": "/Users/pencilbard/Documents/research-branch-consolidation-20261010/before.bundle",
-  "main_unchanged": true,
   "legacy_policy": "Obsolete S5B mass-deletion snapshot preserved as ancestry only; current tree retained.",
   "build_targets": [
     "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatConjugacyAudit",
@@ -185,10 +184,16 @@
     "RequestProject.Mumford.CriticalPathLocalGlobalAudit",
     "RequestProject.Mumford.CriticalPathUnitSerreAudit"
   ],
-  "verification_status": "Focused aggregate validation in progress; source and axiom checks recorded separately on completion.",
+  "verification_status": "All listed focused targets validated across the aggregate and follow-up builds. The 9350-job aggregate completed all targets except FractionFieldSteinitzTransport; its universe/instance error was repaired and both dependent fraction-field audit targets passed the 8278-job follow-up. The repaired zero-mode, positive-trace and Mumford model audits also passed their 8846-job focused build. Axiom audits use only propext, Classical.choice, Quot.sound. No successful single aggregate or full-repository build is claimed.",
   "compile_repairs": [
     "Expose IsUnit.unit_spec before mapping determinant-ideal units.",
     "Normalize RCLike image of one before one_pow in heat diagonal.",
-    "Rewrite zero resolvent eigenvalue explicitly inside finrank types."
-  ]
+    "Rewrite zero resolvent eigenvalue explicitly inside finrank types.",
+    "Provide proven HR finiteness instances in the Mumford comparison theorem statement.",
+    "Match module determinant universe to the base ring and specify its base-ring argument."
+  ],
+  "remote_retirement": "Completed with explicit user approval; source histories retained in consolidated branches and backup bundles.",
+  "main_unchanged_by_this_task": true,
+  "redundant_actions_cancelled": 63,
+  "future_receipt_pushes": "Use [skip ci] for receipt-only commits to avoid redundant workflow fan-out."
 }

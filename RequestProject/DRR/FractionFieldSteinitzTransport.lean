@@ -36,7 +36,9 @@ noncomputable section
 
 namespace ArithCoh.DRR.FractionFieldSteinitz
 
-variable {R K L : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+universe v
+
+variable {R : Type v} {K L : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
   [Field L] [Algebra R L] [IsFractionRing R L]
 
@@ -86,11 +88,11 @@ an arbitrary finitely presented module uses *the same presentation*
 and its Steinitz-class identities; no extra Schanuel argument is
 needed because presentation independence is already proved. -/
 theorem modDet_eq_of_presentation_stClass_field
-    {T : Type*} [AddCommGroup T] [Module R T] [Module.Finite R T]
+    {T : Type v} [AddCommGroup T] [Module R T] [Module.Finite R T]
     (P : Presentation R T)
     (hA : stClass R K P.A = stClass R L P.A)
     (hB : stClass R K P.B = stClass R L P.B) :
-    modDet K T = modDet L T := by
+    modDet (R := R) K T = modDet (R := R) L T := by
   rw [modDet_eq K P, modDet_eq L P]
   change stClass R K P.B * (stClass R K P.A)⁻¹ =
     stClass R L P.B * (stClass R L P.A)⁻¹
