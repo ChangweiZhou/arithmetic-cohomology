@@ -1,0 +1,72 @@
+{
+  "status": "passed_focused_local",
+  "checked_at_utc": "2026-10-11T05:42:42.988748+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/wentworth-branch",
+  "base_commit": "7630d571fa3c72f673aeccb53fcbec662a8c5cb2",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "modules": [
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleFourier",
+      "source_sha256": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+      "exit_code": 0,
+      "seconds": 3.6758931820077123,
+      "finished_at_utc": "2026-10-11T05:15:49.579004+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleFourier.lean",
+      "log": "verification/wentworth-circle-20261011/WentworthCircleFourier.log",
+      "olean_sha256": "da21102719944cc2b61367981e17509bbf6ae92b58e70b1876e518f3f148f9b0"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleAbsD",
+      "source_sha256": "f88ea9a83520428039bbf0429b9c34b4da5fe03a0030340e00239cf1f3338a20",
+      "exit_code": 0,
+      "seconds": 2.8714612490002764,
+      "finished_at_utc": "2026-10-11T05:29:35.428596+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleAbsD.lean",
+      "log": "verification/wentworth-circle-20261011/WentworthCircleAbsD.log",
+      "olean_sha256": "06e0252bf09a3e2d8740bb5ebfad69b148ad8146d1e4451205805bd023c6369a"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleAbsDGraph",
+      "source_sha256": "b6da1dd9485b4cdbf78544a522cca374583aefacdcf680cfe3b5147cfce542dd",
+      "exit_code": 0,
+      "seconds": 3.2223147089971462,
+      "finished_at_utc": "2026-10-11T05:38:12.583427+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleAbsDGraph.lean",
+      "log": "verification/wentworth-circle-20261011/WentworthCircleAbsDGraph.log",
+      "olean_sha256": "f280b0e7b833f04b668654c40accd0cdacbecee1ed3373ee9954e6573be4440c"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleAbsDAudit",
+      "source_sha256": "ceec2bc2ad89a097ec46b32f4113e72597e395d7e8a902ec06bf5b0b937677c2",
+      "exit_code": 0,
+      "seconds": 17.364019775995985,
+      "finished_at_utc": "2026-10-11T05:42:16.922744+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleAbsDAudit.lean",
+      "log": "verification/wentworth-circle-20261011/WentworthCircleAbsDAudit.log",
+      "olean_sha256": "e34173e1c044d1f6dfb5d31064197b5a717dc449f5a44ccc80b94e9790b857c6"
+    }
+  ],
+  "axiom_endpoints": 14,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "whole_repository_build": false,
+  "hosted_ci_started": false,
+  "scope": "Actual two-sided complex circle Fourier transform; maximal |V| domain and closed graph, dense domain, exact constant kernel, unconditional weighted-energy positivity. Does not construct exterior DtN, full Sobolev trace, determinant gluing or bosonization."
+}
