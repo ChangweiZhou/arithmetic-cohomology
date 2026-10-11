@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarDirichletStability
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_derivative_sub_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletMinimizer_pair_stable
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletMinimizer_difference_bound
