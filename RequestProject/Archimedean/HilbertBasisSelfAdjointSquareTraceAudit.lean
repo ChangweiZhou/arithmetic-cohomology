@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.HilbertBasisSelfAdjointSquareTrace
+
+#check @ArithCoh.Archimedean.complexHilbertBasis_selfAdjoint_square_sum_transfer
+#check @ArithCoh.Archimedean.complexHilbertBasis_selfAdjoint_square_diagonal_independent
+
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_selfAdjoint_square_sum_transfer
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_selfAdjoint_square_diagonal_independent
