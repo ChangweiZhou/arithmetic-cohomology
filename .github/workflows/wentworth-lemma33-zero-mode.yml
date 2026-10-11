@@ -1,0 +1,28 @@
+name: Wentworth 3.3 zero-mode diagnostic
+on:
+  push:
+    branches: [codex/wentworth-lemma33-energy-tangent-20261010]
+    paths:
+      - 'RequestProject/Archimedean/WentworthLemma33ZeroModeDiagnostic*.lean'
+      - '.github/workflows/wentworth-lemma33-zero-mode.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit finite constant-mode mismatch and positivity
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthLemma33ZeroModeDiagnosticAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
