@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreOriginalRealTraceDensity
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.realPartH_fourierTerm_mem_originalSmoothRealTraceRange
+#print axioms ArithCoh.Archimedean.realBoundarySubspace_subset_closure_originalSmoothRealTrace
