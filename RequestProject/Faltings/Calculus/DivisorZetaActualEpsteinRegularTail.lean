@@ -87,8 +87,31 @@ theorem actualEpsteinMellinRegularPart_continuousAt
       Continuous (mellin (nonzeroLatticeThetaLargeTail Ldual)) :=
     hDual.continuous
   have hnonzero : N ≠ 0 := ne_of_gt hN
-  unfold actualEpsteinMellinRegularPart
-  fun_prop
+  have hFirst : Continuous
+      (fun p : ℝ =>
+        (mellin (nonzeroLatticeThetaLargeTail L)
+          ((p:ℂ)/2)).re) :=
+    Complex.continuous_re.comp
+      (hContTheta.comp (by fun_prop))
+  have hSecond : Continuous
+      (fun p : ℝ =>
+        (mellin (nonzeroLatticeThetaLargeTail Ldual)
+          (((N-p:ℝ):ℂ)/2)).re) :=
+    Complex.continuous_re.comp
+      (hContDual.comp (by fun_prop))
+  have hRational : ContinuousAt (fun p : ℝ => -2/p) N :=
+    continuousAt_const.div continuousAt_id hnonzero
+  have hTail :
+      ContinuousAt (fun p : ℝ =>
+        -2/p +
+        (mellin (nonzeroLatticeThetaLargeTail L)
+          ((p:ℂ)/2)).re +
+        (1/c) *
+          (mellin (nonzeroLatticeThetaLargeTail Ldual)
+            (((N-p:ℝ):ℂ)/2)).re) N :=
+    (hRational.add hFirst.continuousAt).add
+      (continuousAt_const.mul hSecond.continuousAt)
+  exact hTail
 
 /-- The actual regular tail has a FINITE right-hand limit,
 DERIVED from continuous theta Mellin transforms. -/
