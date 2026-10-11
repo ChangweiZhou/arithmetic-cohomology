@@ -199,10 +199,10 @@ theorem projectiveCurveArakelovPairing_symm_of_localCartier
           (schemeCartierMultiplicity C.X point equation) selfFinite green)
         degree E D := by
   exact arakelovPairingReverse_symm_of_Cartier_Green
-    (A := fun z => C.X.presheaf.stalk (point z))
-    (equation := equation)
-    (multiplicity := schemeCartierMultiplicity C.X point equation)
-    (hLength := schemeCartierMultiplicity_length C.X point equation hFinite)
+    (fun z => C.X.presheaf.stalk (point z))
+    equation
+    (schemeCartierMultiplicity C.X point equation)
+    (schemeCartierMultiplicity_length C.X point equation hFinite)
     P selfFinite green hGreen degree D E
 
 end ArithCoh.Faltings.Calculus
