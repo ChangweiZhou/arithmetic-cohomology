@@ -96,4 +96,46 @@ theorem pulledStructureSheafUnitSection_normSq
   rw [pulledStructureSheafUnitSection_image]
   exact structureSheafUnitSection_normSq X U ev
 
+
+/-- Original algebraic evaluation of a global function at a genuine
+complex-valued point p : Spec ℂ ⟶ X. Derived from the scheme morphism
+on global rings; no independently supplied analytic evaluation map. -/
+noncomputable def structureSheafComplexPointEvaluation
+    {X : Scheme.{0}} (p : Spec (CommRingCat.of ℂ) ⟶ X) :
+    X.ringCatSheaf.val.obj (Opposite.op (⊤ : X.Opens)) →+* ℂ :=
+  (Scheme.ΓSpecIso (CommRingCat.of ℂ)).commRingCatIsoToRingEquiv.toRingHom.comp
+    p.appTop.hom
+
+/-- Faltings §3: canonical fibre squared norm on an actual global O_X
+section evaluated at a complex-valued scheme point. -/
+noncomputable def structureSheafComplexPointNormSq
+    {X : Scheme.{0}} (p : Spec (CommRingCat.of ℂ) ⟶ X)
+    (s : (SheafOfModules.unit X.ringCatSheaf).sections) : ℝ :=
+  Complex.normSq (structureSheafComplexPointEvaluation p
+    (s.val (Opposite.op (⊤ : X.Opens))))
+
+theorem structureSheafComplexPointNormSq_nonneg
+    {X : Scheme.{0}} (p : Spec (CommRingCat.of ℂ) ⟶ X)
+    (s : (SheafOfModules.unit X.ringCatSheaf).sections) :
+    0 ≤ structureSheafComplexPointNormSq p s :=
+  Complex.normSq_nonneg _
+
+/-- The canonical unit has squared length exactly one at EVERY actual
+complex-valued point of the scheme. -/
+theorem structureSheafComplexPointNormSq_unit
+    {X : Scheme.{0}} (p : Spec (CommRingCat.of ℂ) ⟶ X) :
+    structureSheafComplexPointNormSq p (structureSheafUnitSection X) = 1 :=
+  structureSheafUnitSection_normSq X ⊤ (structureSheafComplexPointEvaluation p)
+
+/-- The actual sheaf-pullback unit preserves the canonical pointwise
+metric under its genuine base-change isomorphism. -/
+theorem pulledStructureSheafComplexPointNormSq_unit
+    {X Y : Scheme.{0}} (f : X ⟶ Y)
+    (p : Spec (CommRingCat.of ℂ) ⟶ X) :
+    structureSheafComplexPointNormSq p
+      (SheafOfModules.sectionsMap (schemePullbackStructureSheafIso f).hom
+        (pulledStructureSheafUnitSection f)) = 1 := by
+  rw [pulledStructureSheafUnitSection_image]
+  exact structureSheafComplexPointNormSq_unit p
+
 end ArithCoh.Faltings.Calculus

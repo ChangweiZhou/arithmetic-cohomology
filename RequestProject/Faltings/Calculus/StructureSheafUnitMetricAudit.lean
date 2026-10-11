@@ -7,3 +7,7 @@ import RequestProject.Faltings.Calculus.StructureSheafUnitMetric
 #print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection_image
 #print axioms ArithCoh.Faltings.Calculus.structureSheafUnitSection_normSq
 #print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection_normSq
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointEvaluation
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_nonneg
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_unit
+#print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafComplexPointNormSq_unit
