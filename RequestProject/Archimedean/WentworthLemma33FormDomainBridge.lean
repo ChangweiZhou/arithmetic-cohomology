@@ -130,6 +130,7 @@ theorem green_inverse_formDomain
   have hfEq : f = outwardHilbert t ht.le g -
       harmonicK t ht.le Q f :=
     (eq_sub_iff_add_eq).2 hsum
+  change FormDomain f
   rw [hfEq]
   exact formDomain_sub _ _
     (outward_formDomain t ht g)
