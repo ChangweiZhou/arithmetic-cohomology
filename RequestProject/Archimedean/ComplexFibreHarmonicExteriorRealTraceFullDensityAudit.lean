@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreHarmonicExteriorRealTraceFullDensity
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_mem_realBoundarySubspace
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_mem_realBoundarySubspace
+#print axioms ArithCoh.Archimedean.complexFibreActualSmoothHarmonicExteriorRealTrace_closure_eq
