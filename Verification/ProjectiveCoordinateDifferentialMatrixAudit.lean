@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveCoordinateDifferentialMatrix
+
+#print axioms ArithCoh.Projective.projectiveCoordinateDifferentialMatrix_action
+#print axioms ArithCoh.Projective.projectiveCoordinateDifferentialMatrix_det
