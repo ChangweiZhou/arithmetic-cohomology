@@ -1,0 +1,82 @@
+{
+  "base_main": "169097d99bdbd8008285475fcd2782cff795f12e",
+  "scope": "Prove canonical area-density transport of the actual integrated Dolbeault H0 and H1 metrics. The H0 identity on original classes under A -> cA has norm factor sqrt(c), with its normalized unitary. The H1 identity on original classes is an isometry for arbitrary area densities A and A-prime, with fixed partition P and line metric H.",
+  "inputs": "Only original curve, line, smoothness, finite frame partition, positive smooth area densities and positive line metric; c > 0 for H0 constant scaling. No cohomology compatibility or isometry supplied.",
+  "construction": "H1 graph ranges coincide by actual graph density, closed range and the shared smooth image. This induces the literal weak quotient isometry and naturality through the existing original Dolbeault-to-weak comparison. H0 uses its actual area-weighted pairing.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH0AreaScaling.lean",
+      "source_sha256": "3289a815bcce0bd365cd559579435f41c629a4cbe7a68bafccc099e7d058c4fd",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedH0AreaScaling",
+        "source_sha256": "3289a815bcce0bd365cd559579435f41c629a4cbe7a68bafccc099e7d058c4fd",
+        "exit_code": 0,
+        "seconds": 8.339279235995491,
+        "log": "ComplexFibreIntegratedH0AreaScaling-actual-h0-area-scaling-first01-20261011T0356.log",
+        "finished_at_utc": "2026-10-11T03:57:40.375736+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1AreaScaling.lean",
+      "source_sha256": "fbf739ec15d33516117c60d6fb1acdbd3c1e42d832da151ad1b88f93a1f54dc1",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedH1AreaScaling",
+        "source_sha256": "fbf739ec15d33516117c60d6fb1acdbd3c1e42d832da151ad1b88f93a1f54dc1",
+        "exit_code": 0,
+        "seconds": 10.541075436005485,
+        "log": "ComplexFibreIntegratedH1AreaScaling-actual-h1-area-scaling-coercion03-20261011T0406.log",
+        "finished_at_utc": "2026-10-11T04:06:01.000846+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IntegratedCohomologyAreaMetricAudit.lean",
+      "source_sha256": "d3fe461772d243791bc77fb8573e131854b4194310bd99e346aab8a78d701033",
+      "result": {
+        "module": "RequestProject.Verification.IntegratedCohomologyAreaMetricAudit",
+        "source_sha256": "d3fe461772d243791bc77fb8573e131854b4194310bd99e346aab8a78d701033",
+        "exit_code": 0,
+        "seconds": 24.229671686000074,
+        "log": "IntegratedCohomologyAreaMetricAudit-actual-cohomology-area-audit-first01-20261011T0413.log",
+        "finished_at_utc": "2026-10-11T04:13:48.208311+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "488995f1a4df6930777e28af9b9d895eed42ee358e4259dcf2b609659e7d4afe",
+      "log_path": "docs/Integration/Logs/actual-cohomology-area-metric-2026-10-11/IntegratedCohomologyAreaMetricAudit-actual-cohomology-area-audit-first01-20261011T0413.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative_range_eq_of_area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Three source-bound local Lean 4.28.0 checks with default heartbeats, one thread, 6500 MB and 180 seconds per file. Both producers have empty logs; the direct declaration-free endpoint audit has four standard-only reports. No panic, proof-hole or error diagnostic. No hosted CI.",
+  "limits": "The H1 theorem changes only area density while P and H are fixed. The H0 theorem concerns constant positive scaling. This does not assert general line-metric anomaly, GAGA metric compatibility, integral lattice transport or a Mumford isometry. Determinant and spectral-norm area transport remain separately checked consumers.",
+  "publication": "Three additive Lean files, the one nonempty direct audit log, and this receipt. Existing APIs unchanged; no new remote branch; [skip ci]."
+}

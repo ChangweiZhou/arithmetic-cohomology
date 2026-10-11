@@ -1,0 +1,74 @@
+def ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    (c : ℝ) →
+                      (hc : 0 < c) →
+                        ArithCoh.Archimedean.ComplexFibreIntegratedH0 C σ hSmooth L P A H ≃ₗ[ℂ]
+                          ArithCoh.Archimedean.ComplexFibreIntegratedH0 C σ hSmooth L P
+                            (ArithCoh.Archimedean.complexFibreSmoothAreaDensityScale C σ hSmooth L A c hc) H :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L P A H c hc =>
+  LinearEquiv.refl ℂ
+    ↑(HomologicalComplex.homology (ArithCoh.Archimedean.complexFibreLineDolbeaultComplex C σ hSmooth L) 0)
+def ArithCoh.Archimedean.complexFibreIntegratedH1AreaEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A A' : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ArithCoh.Archimedean.ComplexFibreIntegratedH1 C σ hSmooth L P A H ≃ₗ[ℂ]
+                      ArithCoh.Archimedean.ComplexFibreIntegratedH1 C σ hSmooth L P A' H :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L P A A' H =>
+  LinearEquiv.refl ℂ
+    ↑(HomologicalComplex.homology (ArithCoh.Archimedean.complexFibreLineDolbeaultComplex C σ hSmooth L) 1)
+@ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (c : ℝ) (hc : 0 < c)
+  (u : ArithCoh.Archimedean.ComplexFibreIntegratedH0 C σ hSmooth L P A H),
+  ‖(ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv C σ hSmooth L P A H c hc) u‖ = √c * ‖u‖
+@ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A A' : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ArithCoh.Archimedean.ComplexFibreIntegratedH1 C σ hSmooth L P A H ≃ₗᵢ[ℂ]
+                      ArithCoh.Archimedean.ComplexFibreIntegratedH1 C σ hSmooth L P A' H
+@ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A A' : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (u : ArithCoh.Archimedean.ComplexFibreIntegratedH1 C σ hSmooth L P A H),
+  (ArithCoh.Archimedean.complexFibreIntegratedWeakL2H1AreaIsometry C σ hSmooth L P A A' H)
+      ((ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak C σ hSmooth L P A H) u) =
+    (ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak C σ hSmooth L P A' H)
+      ((ArithCoh.Archimedean.complexFibreIntegratedH1AreaEquiv C σ hSmooth L P A A' H) u)
+'ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative_range_eq_of_area' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
