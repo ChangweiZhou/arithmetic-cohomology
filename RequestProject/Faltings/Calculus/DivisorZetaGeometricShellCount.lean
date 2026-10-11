@@ -46,7 +46,7 @@ theorem genuineHaar_unitBall_real_pos :
   change 0 < (μ (Metric.ball (0 : V) 1)).toReal
   exact ENNReal.toReal_pos_iff.mpr
     ⟨Metric.measure_ball_pos μ (0 : V) (by norm_num),
-      Metric.measure_ball_lt_top⟩
+      MeasureTheory.measure_ball_lt_top⟩
 
 /-- A finite shell S of genuine lattice sections satisfying the
 SOURCE Hodge/Jensen inequalities has cardinality bounded by the
