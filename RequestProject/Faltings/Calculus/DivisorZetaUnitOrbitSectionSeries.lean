@@ -86,7 +86,12 @@ theorem arithmeticSectionOrbitRep_related
           arithmeticSectionUnitOrbits (K := K) (M := M)) = u • f := by
   have h := (Quotient.mk_out
     (s := MulAction.orbitRel ((𝓞 K)ˣ) {f : M // f ≠ 0}) f)
-  exact h
+  change ∃ u : (𝓞 K)ˣ,
+    u • f = arithmeticSectionOrbitRep
+      (Quotient.mk'' f :
+        arithmeticSectionUnitOrbits (K := K) (M := M)) at h
+  obtain ⟨u, hu⟩ := h
+  exact ⟨u, hu.symm⟩
 
 /-- Arithmetic logarithmic heights which are unchanged by actual
 unit multiplication are well-defined on the genuine quotient.
