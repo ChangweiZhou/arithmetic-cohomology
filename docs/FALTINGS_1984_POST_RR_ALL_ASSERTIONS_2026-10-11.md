@@ -77,13 +77,13 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z12 | 422 | Class expansion retains C²≤0 vertical correction with correct sign | **W** | ReverseDivisorClassExpansion; original pairings open |
 | Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | DivisorZetaGlobalPole; entire original divisor series not instantiated |
 | Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **M** | Actual series counting |
-| Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **M** | Strict pole gap and full Theorem 8 |
-| Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **M** | Decomposition ζ(0)·flat sum and positive residue |
-| Z17 | 423 | Degree of cover, residue extension identity d'=μd | **P** | Numerical relationship; actual finite cover map missing |
-| Z18 | 423 | Theorem 9(a): bad-image loci in a linear system are proper | **W** | DivisorZetaBadImageDensity; actual proper scheme locus missing |
-| Z19 | 423–424 | Theorem 9(b): low-residue-degree lifts density zero for μ<√m | **W** | DivisorZetaCoverDensity/FiniteUnion; original lifts/projection missing |
-| Z20 | 424 | Strict critical-exponent inequality from genus/cover assumptions | **P** | DivisorZetaCoverDensity; source scope verification |
-| Z21 | 424 | Closing remark contrasting finite-field/number-field behavior | **PREC** | Needs a precise comparator proposition, not rhetoric |
+| Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **W** | ReducibleDivisorPoleGap: source-convolution bound and strict h0 pole gap; actual divisor majorant and lower-degree analytic bounds open |
+| Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **W** | IrreducibleDivisorPoleReverse: positive residue and infinitude derived; source divisor factorization and negligible reducible bound open |
+| Z17 | 423 | Degree of cover, residue extension identity d'=μd | **W** | ClosedPointResidueDegree: derives d'=μd from genuine field-tower finrank; residue-field geometry of original cover open |
+| Z18 | 423 | Theorem 9(a): bad-image loci in a linear system are proper | **W** | QuadraticBadImageLocus proves a=0 hyperplane for t↦t², degree2; general curve properness and dimension drop remain open |
+| Z19 | 423–424 | Theorem 9(b): low-residue-degree lifts density zero for μ<√m | **W** | AllResidueDegrees, InfiniteResiduePartition and SelectedLiftDegrees remove finite cutoff/overlap assumptions; actual cover lifts, height projection, pole input remain |
+| Z20 | 424 | Strict critical-exponent inequality from genus/cover assumptions | **W** | DivisorZetaCoverDensity + AllResidueDegrees derive strict gap for every integer 1≤μ, μ²<m; actual Riemann–Hurwitz map required |
+| Z21 | 424 | Closing remark contrasting finite-field/number-field behavior | **P** | FiniteFieldSquareCoverContrast proves ≥1/2 of affine finite-field points lift through t↦t²; comparable closed-point/Chebotarev densities and number-field case open |
 
 ## The precise p.406 counterexample
 
@@ -109,3 +109,17 @@ After requiring positivity of L against effective divisors and listing L-orthogo
 - CanonicalSquareNonnegativeReverse.lean: proof of p.410 rational-perturbation step yielding omega-square nonnegative, conditional on actual RR-effectivity plus Theorem 5(b) geometric positivity, WIP source.
 - RRToHodgeReverse.lean: conditional theorem 4(c), whole-fibre split and p.410 canonical-section bound from RR/theta/adjunction, WIP source.
 - No claim that every assertion in this register has a formal conditional proof. The large majority have not.
+
+## Reverse wave p.424 → p.422 (2026-10-11, live)
+
+The register is still 74 ORIGINAL-PAPER assertions. W means a **WIP conditional Lean proof of one aspect**, not the completion or Lean verification of the original geometric assertion. No row in this wave is asserted unconditionally complete.
+
+- Z21: A concrete finite-field rational-point counting contrast is supplied; the full *closed-point Dirichlet density* comparison and number-field Chebotarev are not proved. Do not confuse F_{q^n}-point proportions with prime/divisor Dirichlet density.
+- Z20: The strict exponent gap was already in CoverDensity; the new all-degree index set makes its finite completeness proof source-exact rather than an assumption.
+- Z19: Proved a finite weighted partition and constructed a sigma reindexing of infinite nonnegative series. CRUCIAL FIX: some base divisors admit multiple cover lifts of different residue degrees. SelectedLiftDegrees chooses ONE witness for each exceptional divisor before partitioning, so no double-counting. The finite-morphism lift/recovery/projection and actual real-series convergence remain genuinely geometric/analytic obligations.
+- Z18: Concrete quadratic cover t↦t²: the two-point collision in a monic quadratic T²+aT+b occurs exactly when a=0 (char≠2). This establishes the properness mechanism for ONE 2-dimensional linear system, not all higher genus.
+- Z17: The residue degree multiplication d'=μd is the original field tower finrank identity once κ(E) and κ(E') are supplied by the geometric map.
+- Z16: A positive irreducible pole follows analytically from the total Theorem 8 residue, a finite nonzero vertical factor, and negligible reducibles; a positive exponential-series residue forces an INFINITE irreducible index set. The original divisor factorization still needs a producer.
+- Z15: The Clifford/Serre low-degree bound plus high-degree RR gives h0(j)≤d−g for every proper degree 0<j<d when d≥2g, hence a strict 1/r pole gap; a finite convolution of locally bounded smaller-degree series has zero relative density. Original degree-j divisor estimates and the actual reducible-convolution majorization remain open.
+
+New files: `DivisorZetaAllResidueDegrees.lean`, `DivisorZetaInfiniteResiduePartition.lean`, `DivisorZetaSelectedLiftDegrees.lean`, `QuadraticBadImageLocus.lean`, `ClosedPointResidueDegree.lean`, `FiniteFieldSquareCoverContrast.lean`, `IrreducibleDivisorPoleReverse.lean`, `ReducibleDivisorPoleGap.lean`. A focused verification entry point is `RequestProject/Verification/FaltingsReverseWaveP424Audit.lean`. **No compiler has been run**; do not treat source-only WIP text as kernel-accepted proofs.
