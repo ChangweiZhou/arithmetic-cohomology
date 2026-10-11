@@ -718,3 +718,84 @@ is in progress. It still requires independent geometric moduli
 Deligne/discriminant dictionary. No claim of full GAGA, global Mumford
 isomorphism, Quillen isometry or arithmetic DRR follows.
 
+
+
+## 12. Iteration 6b: actual canonical lattice map; S4 compiler remediation
+
+The first full S4 determinant audit
+[run 38094561843](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094561843)
+completed with **failure** at precisely
+`RequestProject/DRR/MumfordS4Determinant.lean:44`:
+`Unknown identifier LocallyRankOne`. The other reported errors
+were missing `hL` references caused by the undeclared dependent
+parameter. The log did **not** report a mathematical proof
+counterexample or a failure of the S4 determinant identity.
+
+The working branch repair
+[commit 80caffa](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/80caffa48a7506bcfe1eee204c0f6dd1fcb6a075)
+opens `ArithCoh.RelativeCanonical` in the three affected S4
+modules, matching the already accepted
+`DRR.Divisor.CurveCrossEffect` namespace convention.
+The corrected full S4
+[run 38097182163](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38097182163)
+and S4 comparison
+[run 38097182189](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38097182189)
+are pending fresh Lean receipts. Do not label them green.
+
+### 12.1 Concrete original canonical Steinitz lattice
+
+New source `RequestProject/DRR/FractionFieldCanonicalLattice.lean`
+imports the existing `DRR.Steinitz` and Mathlib's
+`LinearEquiv.rTensor` and `LinearEquiv.ofSubmodules` APIs.
+It proves the actual `R`-linear field-change tensor map
+
+```text
+genericTensorEquiv T (e : K ≃ₐ[R] L) :
+  K ⊗[R] T ≃ₗ[R] L ⊗[R] T
+```
+
+takes every pure tensor `k ⊗ t` to `e(k) ⊗ t`. The theorem
+`genericTensorEquiv_canLattice` establishes the literal submodule
+equality
+
+```text
+  (canLattice R K T).map (genericTensorEquiv T e).toLinearMap
+    = canLattice R L T.
+```
+
+The proof uses the original `canLattice` definition as the image of
+`t ↦ 1 ⊗ t`, not a chosen basis or a hypothetical isomorphism.
+`canonicalLatticeEquiv` restricts this exact tensor comparison to
+the two actual canonical lattice submodules.
+
+This is the original-module (torsion-compatible) lattice part of the
+fraction-field problem. It does **not** by itself compare determinant
+ideals because the tensor map is semilinear for the two different
+scalar fields and chosen bases need to be transported. The remaining
+equation is the difference of the two basis determinants by a
+principal invertible scalar; it must be derived from the semilinear
+coefficient calculation, not inserted as a bare Picard-class
+equality.
+
+The [focused canonical-lattice audit](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38097298364)
+was scheduled, not yet green at the time of this report.
+
+### 12.2 Accepted and unaccepted scope
+
+- **Accepted:** GAGA Serre inverse-transpose comparison under stated
+  perfect-pairing/line-naturality and dual H⁰ rank inputs:
+  8,289 Lake jobs and exact three-endpoint standard-axiom receipt
+  [run 38094868830](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094868830).
+- **New but unverified:** ambient field Picard unit transport,
+  principal determinant-ideal reduction, genuine canonical lattice
+  tensor transport, concrete S4 Mumford normalization, and all
+  dependent endpoints.
+- **Not yet proved:** the semilinear determinant comparison,
+  an original moduli-family Čech-to-S4 quasi-isomorphism,
+  the required global integral Mumford data, independent
+  Deligne/discriminant geometric identification and the
+  archimedean isometry.
+
+The source does not use `sorry` or define new axioms, but static
+inspection alone is not acceptance. No unconditional full
+GAGA/Mumford arithmetic DRR is claimed.
