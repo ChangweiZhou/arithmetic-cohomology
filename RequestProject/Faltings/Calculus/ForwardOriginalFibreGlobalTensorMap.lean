@@ -153,8 +153,12 @@ theorem originalHorizontal_fibreGlobalTensorIso_restriction
       (Scheme.ΓSpecIso (CommRingCat.of B)).hom ≫
         j.appTop ≫ inv α.hom.appTop =
       (Spec.map t).appTop := by
-    rw [← Category.assoc, ← hs]
-    simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+    calc
+      _ = ((Spec.map t).appTop ≫ α.hom.appTop) ≫
+            inv α.hom.appTop := by
+          rw [hs, hB]
+      _ = (Spec.map t).appTop := by
+          simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   have h₂ : j.appTop ≫ inv α.hom.appTop =
       (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
         (Spec.map t).appTop := by
@@ -200,7 +204,7 @@ theorem originalHorizontal_fibreGlobalKernel_eq_tensorKernel
     originalHorizontal_fibreGlobalTensorIso_restriction C E v
   rw [← RingHom.ker_comp_of_injective
     (((E.ι ≫ C.f).fiberι v).appTop).hom hinj]
-  exact congrArg RingHom.ker
-    (congrArg CommRingCat.Hom.hom hcompat)
+  simpa only [CommRingCat.hom_comp, CommRingCat.ofHom_hom] using
+    congrArg (fun h => RingHom.ker h.hom) hcompat
 
 end ArithCoh.Faltings.Calculus
