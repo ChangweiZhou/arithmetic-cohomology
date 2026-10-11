@@ -43,7 +43,11 @@ theorem pinchingOuter_split_zero (B c w : ℂ) (a d κ : ℝ)
     houter.comp_injective hp_inj
   have hn : Summable (fun j : ℕ => pinchingSlice B c w (-((j + 1 : ℕ) : ℤ))) :=
     houter.comp_injective hn_inj
-  have hsplit := tsum_of_add_one_of_neg_add_one hp hn
+  have hp' : Summable (fun j : ℕ => pinchingSlice B c w ((j : ℤ) + 1)) := by
+    simpa only [Int.natCast_add, Int.natCast_one] using hp
+  have hn' : Summable (fun j : ℕ => pinchingSlice B c w (-((j : ℤ) + 1))) := by
+    simpa only [Int.natCast_add, Int.natCast_one] using hn
+  have hsplit := tsum_of_add_one_of_neg_add_one hp' hn'
   simpa [positivePinchingTail, negativePinchingTail,
     Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hsplit
 
@@ -67,7 +71,7 @@ theorem pinchingTheta_sub_normalization_bound
       ‖(∑' p : ℤ × ℤ, pinchingTerm B c w p.2 p.1) - jacobiTheta₂ 0 B‖ =
         ‖positivePinchingTail B c w 0 + negativePinchingTail B c w 0‖ := by
     rw [pinchingDouble_eq_outer B c w a d κ hB hc hw ha hκ]
-    rw [hsplit, ← pinchingSlice_zero]
+    rw [hsplit, ← pinchingSlice_zero B c w]
     congr 1
     abel
   rw [hcore]
