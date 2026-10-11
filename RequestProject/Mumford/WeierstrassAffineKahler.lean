@@ -18,8 +18,11 @@ invariant differential
 
 Its defining identities on the original Kähler differentials are
 
-  (2y+a1*x+a3) η = dx,
+  (2y+a1*x+a3) η = -dx,
   (3x²+2a2*x+a4-a1*y) η = -dy.
+
+The conventional Weierstrass differential is ω=-η, so
+J*ω=dx and G*ω=dy.
 
 No inverse of 2, 3, or 1728, no choice of a unit partial derivative,
 and no scalar comparison of unrelated determinant lines is used.
