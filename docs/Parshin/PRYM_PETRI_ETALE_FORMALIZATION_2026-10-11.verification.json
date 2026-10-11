@@ -1,0 +1,106 @@
+{
+  "branch": "codex/parshin-branch",
+  "research_commits": [
+    "fe8660529fc4283e7914b13d9008017b4e30c5b0",
+    "f5e6a0497feb3c446b740cae483e1b84ac28f129"
+  ],
+  "checks": [
+    {
+      "module": "RequestProject/Parshin/PrymPetriEtale/Partitions.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 10,
+      "theorems": [
+        "ArithCoh.Parshin.PrymPetriEtale.balanced_count",
+        "ArithCoh.Parshin.PrymPetriEtale.unbalanced_count",
+        "ArithCoh.Parshin.PrymPetriEtale.all_channel_count",
+        "ArithCoh.Parshin.PrymPetriEtale.pair_count",
+        "ArithCoh.Parshin.PrymPetriEtale.pair_multiplicity",
+        "ArithCoh.Parshin.PrymPetriEtale.all_channel_product",
+        "ArithCoh.Parshin.PrymPetriEtale.discriminant_product",
+        "ArithCoh.Parshin.PrymPetriEtale.channel_discriminants",
+        "ArithCoh.Parshin.PrymPetriEtale.all_discriminants",
+        "ArithCoh.Parshin.PrymPetriEtale.even_block_sizes"
+      ]
+    },
+    {
+      "module": "RequestProject/Parshin/PrymPetriEtale/ExplicitExample.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 11,
+      "theorems": [
+        "ArithCoh.Parshin.PrymPetriEtale.quartics_coprime",
+        "ArithCoh.Parshin.PrymPetriEtale.quarticA_separable",
+        "ArithCoh.Parshin.PrymPetriEtale.quarticB_separable",
+        "ArithCoh.Parshin.PrymPetriEtale.conic_substitution",
+        "ArithCoh.Parshin.PrymPetriEtale.canonical_quadrics",
+        "ArithCoh.Parshin.PrymPetriEtale.anti_invariant_products",
+        "ArithCoh.Parshin.PrymPetriEtale.quartic_j_values",
+        "ArithCoh.Parshin.PrymPetriEtale.quarticB_derivative_certificate",
+        "ArithCoh.Parshin.PrymPetriEtale.affine_jacobian_minors",
+        "ArithCoh.Parshin.PrymPetriEtale.infinity_jacobian_minor",
+        "ArithCoh.Parshin.PrymPetriEtale.explicit_quartic_invariants"
+      ]
+    },
+    {
+      "module": "RequestProject/Parshin/PrymPetriEtale/NormalDirection.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 10,
+      "theorems": [
+        "ArithCoh.Parshin.PrymPetriEtale.petri_normal_zero",
+        "ArithCoh.Parshin.PrymPetriEtale.petri_image",
+        "ArithCoh.Parshin.PrymPetriEtale.balanced_normal",
+        "ArithCoh.Parshin.PrymPetriEtale.balanced_pure_squares",
+        "ArithCoh.Parshin.PrymPetriEtale.balanced_mixed_response",
+        "ArithCoh.Parshin.PrymPetriEtale.balanced_same_missing_direction",
+        "ArithCoh.Parshin.PrymPetriEtale.unbalanced_normal_zero",
+        "ArithCoh.Parshin.PrymPetriEtale.unbalanced_in_old_image",
+        "ArithCoh.Parshin.PrymPetriEtale.unit_preserves_contact",
+        "ArithCoh.Parshin.PrymPetriEtale.arbitrary_contact_depth"
+      ]
+    },
+    {
+      "module": "RequestProject/Parshin/PrymPetriEtale/Descent.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 5,
+      "theorems": [
+        "ArithCoh.Parshin.PrymPetriEtale.genus_and_isogeny_numbers",
+        "ArithCoh.Parshin.PrymPetriEtale.signed_noether_transfer",
+        "ArithCoh.Parshin.PrymPetriEtale.coefficient_three_descent",
+        "ArithCoh.Parshin.PrymPetriEtale.descent_with_slack",
+        "ArithCoh.Parshin.PrymPetriEtale.degree32_descent"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_guard": {
+    "gate": "source_scan",
+    "files_scanned": 3485,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "geometric_cover_classification_formalized": false,
+  "actual_prym_codifferential_constructed": false,
+  "analytic_period_comparison_formalized": false,
+  "uniform_integral_period_comparison_proved": false,
+  "arithmetic_compensation_proved": false,
+  "scope": "Exact partition/root-discriminant identity, equation and Jacobian-minor certificates, coefficient-model Prym/Petri response, conditional contact order and signed Noether descent. Not end-to-end curve/Prym geometry.",
+  "sha256": {
+    "RequestProject/Parshin/PrymPetriEtale/Descent.lean": "10e1f8b6a33d6561a34b237ba8e71a5b04a7c0f0e1bd1bce79796a1bce7aadea",
+    "RequestProject/Parshin/PrymPetriEtale/ExplicitExample.lean": "7ae12c49090c631c1e0f31f88a989f50f337cc4b78d539b967555d182172c01a",
+    "RequestProject/Parshin/PrymPetriEtale/NormalDirection.lean": "87d2a9b3d3d0340a41a7772e8a40af1563a153a3133b0ae0fad2fe7121b1d988",
+    "RequestProject/Parshin/PrymPetriEtale/Partitions.lean": "8bae4090fc7e931d7fe1f7320f7d77d6cbfec5ecd52a97b88ccd710c850a52d4",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.Descent-check.txt": "2e1a203e140be48bbfcb6a7708793dd0aca1d22fac4a1520ac9979be95f45e11",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.ExplicitExample-check.txt": "2fd6ab271959e5d6fcdde63ae04eedcd39b5c45f20cea4f3e919beb8e4c779a9",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.NormalDirection-check.txt": "caea585e712221d68e8566eda4b545ee6d34bd60f20aaa15781519ccf1c855d4",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.Partitions-check.txt": "e073428a9f24415a5a1f9f4996e726eb3600187e68151c4e160cb0ce8b44a0f6",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.source-guard.json": "3e7a7d3162cb47a35c7ab3073e5adb9b5d64efdad9c01fa7194ed72f2953654e",
+    "docs/Parshin/PRYM_PETRI_ETALE_FORMALIZATION_2026-10-11.txt": "278ab07bef5e2fdbddab64a1f0cb944a90ca34a8403856a121a08154ec55cec8",
+    "docs/Parshin/sources/prym_petri_etale_20261011/USER_RESEARCH.txt": "3ac50329ecea29eb72b410b6f39f10e15bc720d2dbe90af05c4edc02d0736333",
+    "docs/Parshin/PRYM_PETRI_ETALE_DOUBLE_COVER_TEST_2026-10-11.md": "bc6b215e4330ae47b0802f00d2fff210ae3c51b2008d4a16df5291e17e8f1152",
+    "docs/Parshin/VOJTA_COVERING_TRICK_THICKNESS_AUDIT_2026-10-11.md": "655a40b3e83d102f3149b10d946d90af7a0477430d0adf4533737e32ebb039cb"
+  }
+}

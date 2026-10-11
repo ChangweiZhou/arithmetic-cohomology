@@ -1,0 +1,211 @@
+## 研究结论：étale double cover 的第一项关键实验可以直接完成
+
+这次不必停留在“值得尝试”。对光滑 hyperelliptic genus-3 曲线，我们可以显式计算所有非平凡二阶 torsion 对应的 étale double covers，并进一步计算 Prym 的一阶变形。
+
+结果比原先的判断更明确：
+
+覆盖确实可以消除新曲线的超椭圆性质，但 Prym 所提供的横向信息，在最自然的情况下，恰好重新检测原曲线的 Petri contact，而不是提供独立的接触控制量。
+
+这不是说全部 covering 方法失败，而是可以直接筛掉一个相当具体、此前看起来很有希望的机制。
+
+### 一、63 个二阶 torsion 分成两类
+
+设中心曲线为
+
+\\[ C_0:\quad y^2=F_8(x)=\prod\_{i=1}^{8}(x-a_i), \\]
+
+其中八个分支点互异，在代数闭域上工作且特征不为 \\(2\\)。
+
+非零的 \\(J(C_0)[2]\\) 对应将八个 Weierstrass 点分成两个非空、偶数大小的子集，交换两个子集视为同一种划分。
+
+因此恰有两类：
+
+| 分支点划分     | 数量 | 覆盖曲线亏格 | 覆盖曲线是否超椭圆 |
+| --------- | -- | ------ | --------- |
+| \\(2+6\\) | 28 | 5      | 是         |
+| \\(4+4\\) | 35 | 5      | 否         |
+
+这是穷尽分类，不只是一般位置上的实验。
+
+构造也非常简单。写
+
+\\[ F_8(x)=A(x)B(x) \\]
+
+且 \\(A,B\\) 的次数均为正偶数，则对应的 étale double cover 是下面的光滑射影模型：
+
+\\[ \boxed{ \widetilde C:\quad u^2=A(x),\qquad v^2=B(x), \qquad y=uv. } \\]
+
+Deck involution 为 \\((u,v)\mapsto(-u,-v)\\)。
+
+其余两个 involution 的商曲线分别是
+
+\\[ C_A:u^2=A(x),\qquad C_B:v^2=B(x). \\]
+
+具体而言，\\(2+6\\) 情况下 \\(C_A\\) 为 genus 0，因此 \\(\widetilde C\\) 仍是 hyperelliptic。\\(4+4\\) 情况下两个商均为椭圆曲线，而 \\(\widetilde C\\) 是非超椭圆 genus-5 曲线。
+
+这一分类也符合已发表的 hyperelliptic étale-cover 几何描述。
+
+[image](https://www.google.com/s2/favicons?domain=https://doi.org\&sz=32)
+
+Springer Nature Link
+
++1
+
+
+
+所以，在建议研究的 63 个覆盖中，真正可能绕开 hyperelliptic canonical geometry 的只有那 35 个 \\(4+4\\) 覆盖。
+
+### 二、35 个非超椭圆覆盖：Prym 确实检测横向变形，但并不产生新的法向方向
+
+取 \\(4+4\\) 划分，记
+
+\\[ A(x),B(x)\text{ 都为四次多项式},\qquad y^2=A(x)B(x). \\]
+
+覆盖的 Prym 是一个 principally polarized abelian surface。在中心纤维上有
+
+\\[ \boxed{\operatorname{Prym}(\widetilde C/C) \simeq E_A\times E_B,} \\]
+
+其中 \\(E_A:u^2=A(x)\\)、\\(E_B:v^2=B(x)\\)。
+
+这里可以直接计算 Prym map 的余切微分。令
+
+\\[ V=H^0(C,K_C\otimes\eta), \\]
+
+则 \\(\dim V=2\\)，并且
+
+\\[ (d\operatorname{Prym})^\*: \operatorname{Sym}^2V\longrightarrow H^0(C,2K_C) \\]
+
+就是典范乘法映射的相应部分。
+
+[image](https://www.google.com/s2/favicons?domain=https://onlinelibrary.wiley.com\&sz=32)
+
+Wiley Online Library
+
+
+
+在覆盖上选择反不变微分
+
+\\[ \alpha=\frac{dx}{u},\qquad \beta=\frac{dx}{v}. \\]
+
+三个乘积下降为
+
+\\[ \boxed{ \begin{aligned} \alpha^2&=B(x)\left(\frac{dx}{y}\right)^2,\\\ \beta^2&=A(x)\left(\frac{dx}{y}\right)^2,\\\ \alpha\beta&=\frac{dx^2}{y}. \end{aligned}} \\]
+
+另一方面，hyperelliptic genus-3 曲线上有分解
+
+\\[ H^0(C,2K_C)= \underbrace{\left\langle x^i\frac{dx^2}{y^2}:0\le i\le4 \right\rangle}\_{\operatorname{im}(\operatorname{Sym}^2 H^0(K_C))} \oplus \underbrace{\left\langle\frac{dx^2}{y}\right\rangle}\_{\text{Petri 缺失方向}}. \\]
+
+这给出一个直接结论：
+
+\\[ \boxed{ (d\operatorname{Prym})^\*(\alpha\beta) =\frac{dx^2}{y}. } \\]
+
+Prym 的 mixed elliptic direction 正好映入原 genus-3 Petri 映射的唯一缺失方向。
+
+这已经回答了此前建议实验的核心问题：新产生的 Prym 横向信号并不是独立于 residual Petri parameter 的第二个法向不变量。
+
+更准确地说，在光滑 hyperelliptic 点附近，选择适当的局部变形坐标、Prym period framing，以及原曲线 Petri divisor 的局部参数 \\(\tau\\)，则 Prym period matrix 的非对角元 \\(z\_{\mathrm{Pr}}\\) 满足
+
+\\[ \boxed{z\_{\mathrm{Pr}}=u\\,\tau,\qquad u\in\mathcal O^\times.} \\]
+
+这是局部解析（或适当 framed deformation）意义下的等式；不能未经证明就把这个单位延拓到所有退化算术模型。
+
+它还有一个已发表的几何佐证：Lahoz 等人研究的 genus-3 even semicanonical Prym divisor，正是 Prym map 下 decomposable abelian surfaces locus 的逆像。也就是说，\\(4+4\\) 情况的 Prym splitting divisor，本来就对应原曲线的 hyperelliptic divisor。
+
+[image](https://www.google.com/s2/favicons?domain=https://onlinelibrary.wiley.com\&sz=32)
+
+Wiley Online Library
+
+
+
+所以，至少在 smooth interior：
+
+\\[ \operatorname{ord}(\text{Prym splitting}) = \operatorname{ord}(\text{Petri contact}) \\]
+
+采用合适的一阶局部定义参数时成立。
+
+原先期望的“覆盖得到独立信息，从而控制任意高阶接触”，在这个自然的一阶机制上没有实现。
+
+### 三、我把实验落实到了具体方程
+
+取
+
+\\[ A(x)=x^4-1,\qquad B(x)=x^4-x-1. \\]
+
+这两个多项式互素且无重根。得到
+
+\\[ C_0:\quad y^2=(x^4-1)(x^4-x-1). \\]
+
+相应的 genus-5 覆盖有显式典范模型：
+
+\\[ \boxed{ \begin{cases} z_0z_2-z_1^2=0,\\\ p^2-z_2^2+z_0z_1+z_0^2=0,\\\ q^2-z_2^2+z_0^2=0. \end{cases} } \\]
+
+它是三个二次曲面的光滑完全交，确实为非超椭圆 genus-5 曲线，不是仅凭维数猜测的形式模型。
+
+而且它可以直接嵌入目前项目使用的横向族：
+
+\\[ XZ-Y^2=tU, \\]
+
+\\[ U^2=Z^4-XYZ^2-2X^2Z^2+X^3Y+X^4. \\]
+
+在这个族上，原曲线的 Petri determinant 对 \\(t\\) 一阶消失；选择 \\(4+4\\) torsion 后，Prym 的 mixed period 也对 \\(t\\) 一阶响应。于是，尽管覆盖后的 genus-5 典范几何已经正常，Prym 仍然沿着原来的接触方向退化。
+
+更值得注意的是：\\(4+4\\) Prym 在中心成为 \\(E_A\times E_B\\)。若将附近的非分裂 Prym 解释为 genus-2 Jacobian，其 theta 曲线会趋向两条椭圆曲线在一个 separating node 相交的稳定曲线。
+
+局部解析上，其节点平滑参数满足
+
+\\[ \boxed{q\_{\mathrm{Prym}}=\text{unit}\cdot\tau.} \\]
+
+这意味着：原 genus-3 的深 Petri contact，可以被转换成 Prym genus-2 曲线的深 separating-node contact。 覆盖并没有自动消除问题，反而可能把它转移到另一个度量对象上。
+
+这里的单位比较在光滑复解析变形中成立；要在任意 \\(p\\)-进整数模型上使用相同的 valuation 等式，还需要独立证明其整性和边界延拓。
+
+### 四、真正的定量下降条件，现在可以明确写出
+
+原先“覆盖后还缺少比较公式”的说法需要进一步修正。对 étale double cover，其实存在次数为 \\(32\\) 的自然同源
+
+\\[ J(C)\times P\longrightarrow J(\widetilde C). \\]
+
+因此稳定 Faltings 高度满足有界误差的加法比较。
+
+设 \\(T_g=D_g+\delta\_{F,g}\\)，使用相容的 Arakelov/Noether 归一化，则有精确的带符号关系：
+
+\\[ \boxed{ W_3=W_5+(T_5-T_3)-12h_F(P) -12e\_{\mathrm{iso}}-(c_5-c_3), } \\]
+
+其中 \\(|e\_{\mathrm{iso}}|\le\tfrac12\log32\\)，而 \\(c_g\\) 是固定的亏格相关归一化常数。
+
+因此，假设将来能够独立证明覆盖曲线满足
+
+\\[ W_5\le3T_5+O(1), \\]
+
+那么要推回
+
+\\[ W_3\le3T_3+O(1), \\]
+
+一个明确的充分条件就是
+
+\\[ \boxed{ T_5-T_3\le3h_F(P)+O(1). } \\]
+
+这才是覆盖下降路线应当研究的定量命题。 同源已经给出了 Hodge 高度比较，但 Prym 高度是否足以支付覆盖造成的 finite/archimedean 总成本，尚未证明。
+
+我还得到一个可以核算的全通道恒等式。对全部 35 个 \\(4+4\\) 划分，在八个分支点的首一多项式表示下，
+
+\\[ \boxed{ \prod\_{\\{A,B\\}}\operatorname{Disc}(A)\operatorname{Disc}(B) = \operatorname{Disc}(F_8)^{15}. } \\]
+
+理由是每一对分支点恰好在 15 个划分中属于同一个四元子集。这提供了一个同时比较 35 个椭圆商判别式的代数关系，但尚不能代替稳定最小判别式或无穷处模形式范数的估计。
+
+## 修正后的最终判断
+
+目前可以更有把握地排除一种特定的救急策略：不应期望仅通过选择一个 genus-3 曲线的 étale double cover，再利用 Prym 的一阶非退化性，就自动消除 hyperelliptic contact。
+
+真正没有排除的是利用 35 个覆盖的椭圆模参数、整数格、判别式和无穷处高度，建立新的全局带符号补偿。那需要一个独立的算术定理，而不是单纯再计算更多 Prym 导数。
+
+### GitHub 已更新
+
+我把这次更深入的推导整理进了 `codex/parshin-branch`：
+
+- [新的 Prym–Petri 28/35 完整研究笔记](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-branch/docs/Parshin/PRYM_PETRI_ETALE_DOUBLE_COVER_TEST_2026-10-11.md) — 包含覆盖分类、显式典范方程、Prym 微分、局部接触比较、判别式恒等式和 Noether 下降条件。
+- [修订后的 Vojta covering thickness audit](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-branch/docs/Parshin/VOJTA_COVERING_TRICK_THICKNESS_AUDIT_2026-10-11.md) — 现在明确区分 hyperelliptic contact 与 reduced-conductor thickness 两个问题。
+
+提交：[`fe86605`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/fe8660529fc4283e7914b13d9008017b4e30c5b0)、[`f5e6a04`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/f5e6a0497feb3c446b740cae483e1b84ac28f129)。
+
+这些是研究推导和精确代数检查；尚未声称完成 Lean 几何形式化或一般 BMY 证明。
