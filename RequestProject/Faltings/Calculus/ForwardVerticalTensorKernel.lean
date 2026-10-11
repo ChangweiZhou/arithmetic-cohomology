@@ -75,6 +75,34 @@ theorem originalAffineVerticalTensor_ker
   rw [he, RingHom.ker_comp_of_injective _ e.injective]
   exact Ideal.mk_ker
 
+
+/-- Exact LOCAL AFFINE criterion for the reverse kernel inclusion.
+
+Suppose the ACTUAL target local fibre ring T has been identified by
+a ring equivalence with the genuine tensor fibre B ⊗_R R/I, and the
+original map g:B->T agrees with the canonical tensor inclusion
+under that identification. Then the full stalk-kernel equality
+follows automatically from the just-proved tensor kernel theorem.
+
+This does NOT assume kernel equality or intersection multiplicity.
+Its input is instead the SPECIFIC original geometric affine-stalk
+fibre identification still to be constructed by localizing the true
+scheme-theoretic pullback. -/
+theorem originalAffineVerticalTensor_ker_of_fibreEquiv
+    (R B T : Type*)
+    [CommRing R] [CommRing B] [CommRing T]
+    [Algebra R B]
+    (I : Ideal R)
+    (e : (B ⊗[R] (R ⧸ I)) ≃+* T)
+    (g : B →+* T)
+    (hFibre :
+      g = e.toRingHom.comp
+        (Algebra.TensorProduct.includeLeftRingHom
+          (R := R) (A := B) (B := R ⧸ I))) :
+    RingHom.ker g = I.map (algebraMap R B) := by
+  rw [hFibre, RingHom.ker_comp_of_injective _ e.injective]
+  exact originalAffineVerticalTensor_ker R B I
+
 variable {K : Type} [Field K] [NumberField K]
 variable {B : Type*} [CommRing B] [Algebra (𝓞 K) B]
   [Module.Finite (𝓞 K) B]
