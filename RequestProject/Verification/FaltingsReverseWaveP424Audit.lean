@@ -6,12 +6,13 @@ import RequestProject.Faltings.Calculus.ClosedPointResidueDegree
 import RequestProject.Faltings.Calculus.FiniteFieldSquareCoverContrast
 import RequestProject.Faltings.Calculus.IrreducibleDivisorPoleReverse
 import RequestProject.Faltings.Calculus.ReducibleDivisorPoleGap
+import RequestProject.Faltings.Calculus.DivisorZetaReducibleConvolution
 
 /-!
 Faltings 1984 reverse wave §8 p.424 → p.422, focused declaration and
 axiom-closure audit. WIP FILE ONLY: this has not been compiled.
 
-Using the pinned project toolchain, first compile each of the eight
+Using the pinned project toolchain, first compile each of the nine
 imports SEPARATELY, <= 280 seconds each, then this file:
   timeout 280s lake env lean RequestProject/Verification/FaltingsReverseWaveP424Audit.lean
 Do not add these to RequestProject/Faltings.lean, merge to main,
@@ -44,3 +45,9 @@ or declare paper-level theorems before the geometric producers exist.
 #print axioms ArithCoh.Faltings.Calculus.h0max_proper_summand_bound
 #print axioms ArithCoh.Faltings.Calculus.proper_summand_pole_strict_gap
 #print axioms ArithCoh.Faltings.Calculus.reducible_subseries_density_zero_of_convolution
+
+#print axioms ArithCoh.Faltings.Calculus.reducibleSelectedPair_injective
+#print axioms ArithCoh.Faltings.Calculus.reducible_tsum_le_positive_pair_tsum
+#print axioms ArithCoh.Faltings.Calculus.positivePairDegreeSigmaEquiv
+#print axioms ArithCoh.Faltings.Calculus.positive_pair_tsum_eq_degree_convolution
+#print axioms ArithCoh.Faltings.Calculus.reducible_tsum_le_degree_convolution
