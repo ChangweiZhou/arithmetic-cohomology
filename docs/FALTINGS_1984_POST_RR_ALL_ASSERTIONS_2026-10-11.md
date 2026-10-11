@@ -66,10 +66,10 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z01 | 419–420 | Zeta setup: positivity and -2 components; assertion r>0⇒g>1 | **FLAG** | The printed genus implication needs repaired hypotheses; see note |
 | Z02 | 420 | Original effective Arakelov divisor Dirichlet series modulo -2 curves | **M** | Actual divisors, local finiteness and quotient |
 | Z03 | 420 | Finitely generated degree-zero quotient and finite-index representatives | **M** | Original arithmetic class group/MW/vertical quotient |
-| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | WeightedUnitBalance + UnitOrbitSectionSeries + BalancedUnitOrbits construct genuine integral-unit quotient, all-place weighted balancing and injective orbit representatives; original Γ(X,O(D)), principal divisor and (-2) quotient equivalence OPEN |
+| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | GeometricH0UnitOrbit constructs true HR(baseHom C.f)L 0 and Čech unit-orbit equivalence; CyclicSectionUnitCriterion identifies torsion-free H0 unit orbits with cyclic submodules; original zero-divisor/(-2) Cartier correspondence still OPEN |
 | Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives product-formula unit invariance; ActualUnitEpstein derives full weighted L² Green→Epstein source exponent and orbit-weight well-definedness, with original local Green/L² metric and intersection projection OPEN |
 | Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassFromUnitOrbits + ComplexHalfPlaneFromUnitOrbits now derive complex absolute convergence when Re(s)>h0/r from true O_K unit balancing, Green/Epstein and pinned ZLattice; original geometric Γ and weighted L² metric realization OPEN |
-| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **P** | RankOnePoleTest derives exact positive residue 1/r for rank-one norm-lattice ζ(sr) using pinned Riemann zeta; general unit-quotient adelic Epstein/Mellin continuation, actual divisor metric and residue remain OPEN |
+| Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **P** | Concurrent DiagonalThetaPoisson, RankTwoThetaFubini, MellinPoleCoefficient, MellinRescaledPole, ResidueFromSummableGreenError supply conditional coefficient/transfer; actual general theta/Mellin integrals, Green summable discrepancy and quotient residue remain OPEN |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
 | Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | ClassGaussianSummable, HaarBallPacking, GeometricShellCount and UniformSectionPacking form a mathematical route to uniform mass; source L²/Green/units and actual class-lattice identifications remain OPEN |
@@ -289,3 +289,31 @@ remain UNTYPECHECKED WIP. No merge, root import or new CI job.
 
 The register remains 74 paper assertions; Z07 is classified
 PARTIAL, not completely proved.
+
+### Latest Z04 reverse continuation: original H0/Cech and cyclic section orbits
+
+`DivisorZetaGeometricH0UnitOrbit.lean` replaces the arbitrary section
+module in the unit-orbit discussion by the ALREADY CONSTRUCTED actual
+scheme-theoretic `HR (baseHom C.f) L 0` for a
+`ProjectiveFlatRelativeCurve K`. From the actual
+`commonCechTruncationH0 C L` linear equivalence it derives an
+equivalence of nonzero section unit-orbit quotients and, by
+`ℝ≥0∞` reindexing, exact equality of arbitrary nonnegative
+orbit series across the original sheaf H0 and Cech H0.
+
+`DivisorZetaCyclicSectionUnitCriterion.lean` invokes Mathlib's pinned
+torsion-free `Submodule.span_singleton_eq_span_singleton` to derive,
+not assume, that actual O_K unit-orbits of nonzero sections
+correspond exactly to nonzero CYCLIC O_K-submodules. It
+instantiates on original arithmetic-curve H0 under an explicit
+torsion-freeness premise. This cyclic-submodule theorem is
+NOT the same as equality of effective Cartier zero divisors;
+the full source p.420 divisor quotient and exceptional (-2)
+vertical corrections remain independent original geometry.
+
+The new focused verification entrypoint is
+`RequestProject/Verification/FaltingsZ04GeometricH0OrbitAudit.lean`.
+The source-level mathematical handoff is
+`docs/FALTINGS_1984_REVERSE_H0_UNIT_ORBIT_2026-10-11.md`.
+Neither these sources nor the simultaneous Z07 Poisson/Mellin work
+has been pinned-Lean typechecked in this iteration. They remain WIP.
