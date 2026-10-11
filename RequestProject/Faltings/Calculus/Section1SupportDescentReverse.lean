@@ -158,7 +158,11 @@ theorem finiteKernelPair_mapDomain
           (E.mapDomain f).sum (fun q b => (b : ℝ) * kernel (f p) q)) :=
       hOuter
     _ = finiteKernelPair (fun p q => kernel (f p) (f q)) D E := by
-      unfold finiteKernelPair Finsupp.sum
+      change
+        D.support.sum (fun p => (D p : ℝ) *
+          (E.mapDomain f).sum (fun q b => (b : ℝ) * kernel (f p) q)) =
+        D.support.sum (fun p => (D p : ℝ) *
+          E.sum (fun q b => (b : ℝ) * kernel (f p) (f q)))
       apply Finset.sum_congr rfl
       intro p hp
       rw [hInner p]
