@@ -210,4 +210,70 @@ theorem schemeFiniteResidueIntersection_eq_base_norm
   intro z _
   rw [surfacePointResidueLog_base_norm X point P residueDegree hCard z]
 
+
+/-- The CORRECT point-residue finite kernel is unchanged under unit
+changes of its original local Cartier defining equations. This is
+derived from genuine scheme-stalk quotient isomorphisms, not assumed. -/
+theorem schemeResidueFinitePrimeKernel_frame_change
+    (X : Scheme) (point : Z → X)
+    (equation : Prime → (z : Z) → X.presheaf.stalk (point z))
+    (units : Prime → (z : Z) → (X.presheaf.stalk (point z))ˣ)
+    (selfFinite : Prime → ℝ)
+    (p q : Prime) :
+    schemeResidueFinitePrimeKernel X point
+        (schemeCartierUnitFrameChange X point equation units)
+        selfFinite p q =
+      schemeResidueFinitePrimeKernel X point equation selfFinite p q := by
+  unfold schemeResidueFinitePrimeKernel
+  by_cases hpq : p = q
+  · simp [hpq]
+  · simp only [if_neg hpq]
+    apply Finset.sum_congr rfl
+    intro z _
+    rw [schemeCartierMultiplicity_frame_change
+      X point equation units p q z]
+
+/-- Genuine residue-normalized finite/Green kernel frame change. -/
+theorem schemeResidueTotalKernel_frame_change
+    (X : Scheme) (point : Z → X)
+    (equation : Prime → (z : Z) → X.presheaf.stalk (point z))
+    (units : Prime → (z : Z) → (X.presheaf.stalk (point z))ˣ)
+    (selfFinite : Prime → ℝ)
+    (green : Prime → Prime → NumberField.InfinitePlace K → ℝ)
+    (p q : Prime) :
+    schemeResidueTotalKernel X point
+        (schemeCartierUnitFrameChange X point equation units)
+        selfFinite green p q =
+      schemeResidueTotalKernel X point equation selfFinite green p q := by
+  unfold schemeResidueTotalKernel
+  rw [schemeResidueFinitePrimeKernel_frame_change X point
+    equation units selfFinite p q]
+
+/-- Full §2 pairing is invariant under local frame changes at all
+chosen finite intersection stalks, using ACTUAL residue fields. -/
+theorem schemeResidueArakelovPairing_frame_change
+    (X : Scheme) (point : Z → X)
+    (equation : Prime → (z : Z) → X.presheaf.stalk (point z))
+    (units : Prime → (z : Z) → (X.presheaf.stalk (point z))ˣ)
+    (selfFinite : Prime → ℝ)
+    (green : Prime → Prime → NumberField.InfinitePlace K → ℝ)
+    (degree : Prime → ℝ)
+    (D E : FormalArakelovDivisor Prime (NumberField.InfinitePlace K)) :
+    arakelovPairingReverse
+        (schemeResidueTotalKernel X point
+          (schemeCartierUnitFrameChange X point equation units)
+          selfFinite green) degree D E =
+      arakelovPairingReverse
+        (schemeResidueTotalKernel X point equation selfFinite green)
+        degree D E := by
+  have hKernel :
+      schemeResidueTotalKernel X point
+        (schemeCartierUnitFrameChange X point equation units)
+        selfFinite green =
+      schemeResidueTotalKernel X point equation selfFinite green := by
+    funext p q
+    exact schemeResidueTotalKernel_frame_change
+      X point equation units selfFinite green p q
+  rw [hKernel]
+
 end ArithCoh.Faltings.Calculus
