@@ -1,5 +1,4 @@
 import RequestProject.Faltings.RRVariation
-import Mathlib.Tactic
 
 /-!
 # Faltings 1984, Theorem 4(c): reverse implication from RR to Hodge
@@ -87,12 +86,14 @@ private theorem quadraticCoeff_nonpos_of_linear_upper
   have hT : 0 < T := by dsimp [T]; positivity
   obtain ⟨n, hn⟩ := exists_nat_gt (2 * T / a + 2)
   have hDivNonneg : 0 ≤ 2 * T / a :=
-    div_nonneg (by positivity) (le_of_lt ha)
+    div_nonneg (le_of_lt (by positivity : 0 < 2 * T)) (le_of_lt ha)
   have hn1 : (1 : ℝ) ≤ (n : ℝ) := by linarith
   have hnpos : (0 : ℝ) < (n : ℝ) := by linarith
   have haN : 2 * T < a * (n : ℝ) := by
-    apply (div_lt_iff₀ ha).mp
-    linarith
+    have hd : 2 * T / a < (n : ℝ) := by linarith
+    calc
+      2 * T < (n : ℝ) * a := (div_lt_iff₀ ha).mp hd
+      _ = a * (n : ℝ) := mul_comm _ _
   have haNsq : 2 * T * (n : ℝ) < a * (n : ℝ)^2 := by
     have hh := mul_lt_mul_of_pos_right haN hnpos
     nlinarith
@@ -259,9 +260,9 @@ theorem hodge_index_nonpos_of_vertical_orthogonal_decomposition
   have hSquare :
       I.pair (horizontal + vertical) (horizontal + vertical) =
         I.pair horizontal horizontal + I.pair vertical vertical := by
-    rw [I.add_left, I.add_right, I.add_right,
-      I.symm vertical horizontal, hOrthogonal]
-    ring
+    rw [I.add_left, I.add_right, I.add_right]
+    simp only [I.symm vertical horizontal, hOrthogonal,
+      add_zero, zero_add]
   rw [hSquare]
   exact add_nonpos hHorizontal hVertical
 
