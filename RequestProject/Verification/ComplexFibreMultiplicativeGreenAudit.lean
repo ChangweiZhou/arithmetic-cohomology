@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreMultiplicativeGreen
+
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pole
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_apply_of_ne
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pos
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_chart_eventuallyEq
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_ratio_eventuallyEq
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_ratio_limit
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_ratio_limit_pos
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_continuousAt_pole
