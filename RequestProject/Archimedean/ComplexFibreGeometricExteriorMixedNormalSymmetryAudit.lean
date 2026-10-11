@@ -1,0 +1,7 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorMixedNormalSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormal_mixed_symm
