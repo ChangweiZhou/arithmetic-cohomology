@@ -58,11 +58,14 @@ postulate about the Fourier projector. -/
 theorem oneModeLinear_norm_le (n : ℕ) (f : H) :
     ‖oneModeLinear n f‖ ≤ ‖f‖ := by
   have happly : oneModeLinear n f = lp.single (2 : ENNReal) n (f n) := rfl
-  have hnorm : ‖lp.single (2 : ENNReal) n (f n)‖ = ‖f n‖ :=
-    lp.norm_single (E := fun _ : ℕ => ℝ)
+  have hnorm := lp.norm_single (E := fun _ : ℕ => ℝ)
       (by norm_num : (0 : ENNReal) < 2) n (f n)
-  rw [happly, hnorm]
-  exact lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) f n
+  calc
+    ‖oneModeLinear n f‖ = ‖lp.single (2 : ENNReal) n (f n)‖ :=
+      congrArg norm happly
+    _ = ‖f n‖ := hnorm
+    _ ≤ ‖f‖ := lp.norm_apply_le_norm
+      (by norm_num : (2 : ENNReal) ≠ 0) f n
 
 /-- Actual continuous real-linear projection onto the n-th coordinate. -/
 def oneModeCLM (n : ℕ) : H →L[ℝ] H :=
