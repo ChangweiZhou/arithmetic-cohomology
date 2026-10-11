@@ -38,3 +38,17 @@ For genus g>0, Faltings (1984) p.393 defines the Arakelov probability area form 
 - The preliminary M5GreenRegularPart proof required an unproved logarithmic regular-part hypothesis and its original geometric import was never compiler-certified; remove it from the active branch/import root rather than claim G2 progress. The accepted elementary lemma and Cauchy charge proof remain available in their isolated modules.
 - Do not run the full Faltings root build as a substitute for a missing scalar operator comparison.
 - Next coding is ONLY u_i/H_unit and its canonical transition equality, using original unit-sheaf frame geometry. If the geometric evaluation needed for u_i is absent, report that one exact missing source theorem instead of introducing an abstract section coefficient.
+
+
+## Iteration 1b: precise source of the unit coefficient (additional deduplication)
+
+An inspection of the existing algebraic-to-analytic sheaf map narrows G0a substantially. These original-geometry declarations **already exist on main**:
+
+- Archimedean/ComplexFibreAlgebraicLineSections.lean: ComplexFibreAlgebraicLineSection is Γ(complexLine C σ L, ⊤), complexFibreAlgebraicLineRealization sends its actual section to a smooth coefficient family, and complexFibreAlgebraicLineRealization_dbar_zero proves it lies in the actual global dbar kernel.
+- Archimedean/ComplexFibreAlgebraicLineCoefficients.lean: complexFibreAlgebraicLineCoefficient_apply / _overlap / _analyticOnNhd produce actual analytic frame coefficients, with EXACT transformation u_i(z) = g_ij(z) u_j(T_ij z). No new frame cocycle or smoothness proof is needed.
+- Archimedean/ComplexFibreAlgebraicLineSections.lean: sectionEvaluation_affineSectionScalarMap verifies that evaluation of an original constant scalar section really gives that scalar in the complex fibre.
+- The pinned Mathlib revision 8f9d9cff6bd728b17a24e163c9402775d9e6a365 includes SheafOfModules.pullbackObjUnitToUnit and pullbackObjFreeIso in Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackFree.lean. **Caution:** the generic isomorphism has final-functor hypotheses. Its applicability to the original Scheme.Modules.pullback and the exact sheaf unit must be checked, not inferred merely from a name.
+
+Thus the first Lean target is **not** analytic frame descent. It is the concrete algebraic construction of the canonical nowhere-zero section s_one of complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf), via actual pullback of the sheaf unit, and a proof that each existing evaluated coefficient u_i is nonzero. ONLY THEN instantiate the explicit formula H_unit,i=1/|u_i|² using existing positivity/smoothness/overlap facts. Avoid an additional chosen unit-coefficient structure or free nonzero-section hypothesis disguised as a constructed object.
+
+**Source-evidence conclusion:** local frames, realization, analytic coefficients, overlap cocycle and scalar section evaluation are already solved. The remaining G0a proof obligation has narrowed to the *canonical pullback unit section and its nonvanishing*. No new Lean theorem is claimed in this audit.
