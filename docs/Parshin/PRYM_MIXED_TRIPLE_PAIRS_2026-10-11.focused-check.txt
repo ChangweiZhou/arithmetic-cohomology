@@ -1,0 +1,1201 @@
+⚠ [3101/3145] Replayed RequestProject.Parshin.PrymPair.Determinant
+warning: RequestProject/Parshin/PrymPair/Determinant.lean:26:51: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵F̵i̵n̵.̵p̵r̵e̵d̵A̵b̵o̵v̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵r̵e̵m̵a̵i̵n̵d̵e̵r̵0̵,̵r̵e̵m̵a̵i̵n̵d̵e̵r̵1̵]̵[̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲,̲ ̲F̲i̲n̲.̲p̲r̲e̲d̲A̲b̲o̲v̲e̲,̲ ̲r̲e̲m̲a̲i̲n̲d̲e̲r̲0̲,̲ ̲r̲e̲m̲a̲i̲n̲d̲e̲r̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymPair/Determinant.lean:27:59: This simp argument is unused:
+  Fin.predAbove
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵F̵i̵n̵.̵p̵r̵e̵d̵A̵b̵o̵v̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵r̵e̵m̵a̵i̵n̵d̵e̵r̵0̵,̵r̵e̵m̵a̵i̵n̵d̵e̵r̵1̵]̵[̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲,̲ ̲r̲e̲m̲a̲i̲n̲d̲e̲r̲0̲,̲ ̲r̲e̲m̲a̲i̲n̲d̲e̲r̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymPair/Determinant.lean:50:118: This simp argument is unused:
+  Fin.predAbove
+
+Hint: Omit it from the simp argument list.
+  simp [̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵F̵i̵n̵.̵p̵r̵e̵d̵A̵b̵o̵v̵e̵]̵[̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3102/3145] Replayed RequestProject.Parshin.PrymPair.Polynomials
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:33:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:34:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:74:19: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:75:35: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:74:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/PrymPair/Polynomials.lean:75:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3363/3406] Replayed RequestProject.Parshin.Ramification.Invariants
+warning: RequestProject/Parshin/Ramification/Invariants.lean:40:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:42:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:74:120: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [id_eq,̵ ̵P̵i̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:74:98: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:74:134: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:81:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:81:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:86:131: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:93:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:93:93: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:104:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:119:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:119:104: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Ramification/Invariants.lean:127:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3393/3406] Replayed RequestProject.Parshin.K4Pencil.Polynomials
+warning: RequestProject/Parshin/K4Pencil/Polynomials.lean:95:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/K4Pencil/Polynomials.lean:97:93: unused variable `h3`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/K4Pencil/Polynomials.lean:106:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3394/3406] Replayed RequestProject.Parshin.K4Pencil.Growth
+warning: RequestProject/Parshin/K4Pencil/Growth.lean:42:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/K4Pencil/Growth.lean:49:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3395/3406] Replayed RequestProject.Parshin.K4Pencil.Gram
+warning: RequestProject/Parshin/K4Pencil/Gram.lean:21:34: 'positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/K4Pencil/Gram.lean:21:34: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/K4Pencil/Gram.lean:38:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3396/3406] Replayed RequestProject.Parshin.K4Pencil.Height
+warning: RequestProject/Parshin/K4Pencil/Height.lean:29:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3397/3406] Replayed RequestProject.Parshin.ModuliChart.Estimates
+warning: RequestProject/Parshin/ModuliChart/Estimates.lean:22:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3402/3406] Replayed RequestProject.Parshin.K4Pencil.Parameter
+warning: RequestProject/Parshin/K4Pencil/Parameter.lean:125:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3403/3485] Replayed RequestProject.Parshin.K4Pencil.Results
+warning: RequestProject/Parshin/K4Pencil/Results.lean:42:50: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/K4Pencil/Results.lean:91:5: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/K4Pencil/Results.lean:99:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/K4Pencil/Results.lean:99:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3404/3485] Replayed RequestProject.Parshin.K4Pencil.AlgebraicTests
+warning: RequestProject/Parshin/K4Pencil/AlgebraicTests.lean:34:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/K4Pencil/AlgebraicTests.lean:39:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3405/3485] Replayed RequestProject.Parshin.K4Pencil.Singular
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:60:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:182:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:186:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:190:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:182:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:186:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/K4Pencil/Singular.lean:190:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3406/3485] Replayed RequestProject.Parshin.K4Pencil.Separable
+warning: RequestProject/Parshin/K4Pencil/Separable.lean:14:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/K4Pencil/Separable.lean:34:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3407/3485] Replayed RequestProject.Parshin.K4Pencil.LinearResultant
+warning: RequestProject/Parshin/K4Pencil/LinearResultant.lean:18:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3411/3485] Replayed RequestProject.Parshin.AllPrime.Vertical
+warning: RequestProject/Parshin/AllPrime/Vertical.lean:20:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.AllPrime.fiberCost_zero`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/AllPrime/Vertical.lean:54:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.AllPrime.dominatingFiber_order`:
+  [PartialOrder D]
+  [IsOrderedAddMonoid D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PartialOrder D] [IsOrderedAddMonoid D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3412/3485] Replayed RequestProject.Parshin.AllPrime.Normalized
+warning: RequestProject/Parshin/AllPrime/Normalized.lean:13:18: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3413/3485] Replayed RequestProject.Parshin.AllPrime.Comparison
+warning: RequestProject/Parshin/AllPrime/Comparison.lean:13:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.AllPrime.modelConstant_nonnegative`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3414/3485] Replayed RequestProject.Parshin.AllPrime.Homogeneous
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:34:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:49:66: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:49:66: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:68:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:74:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/AllPrime/Homogeneous.lean:74:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3415/3485] Replayed RequestProject.Parshin.AllPrime.Compact
+warning: RequestProject/Parshin/AllPrime/Compact.lean:21:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3416/3485] Replayed RequestProject.Parshin.AllPrime.Results
+warning: RequestProject/Parshin/AllPrime/Results.lean:103:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3417/3485] Replayed RequestProject.Parshin.AllPrime.Frames
+warning: RequestProject/Parshin/AllPrime/Frames.lean:21:8: This simp argument is unused:
+  Matrix.det_smul
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵m̵u̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3419/3485] Replayed RequestProject.Parshin.AllPrime.Taylor
+warning: RequestProject/Parshin/AllPrime/Taylor.lean:33:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3420/3485] Replayed RequestProject.Parshin.AllPrime.Hensel
+warning: RequestProject/Parshin/AllPrime/Hensel.lean:22:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/AllPrime/Hensel.lean:22:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/AllPrime/Hensel.lean:75:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3423/3485] Replayed RequestProject.Parshin.Atlas.Algebra
+warning: RequestProject/Parshin/Atlas/Algebra.lean:22:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Atlas/Algebra.lean:34:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Atlas/Algebra.lean:64:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3433/3485] Replayed RequestProject.Parshin.ModuliChart.Arithmetic
+warning: RequestProject/Parshin/ModuliChart/Arithmetic.lean:76:54: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵e̵l̵e̵c̵t̵e̵d̵I̵n̵t̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲s̲e̲l̲e̲c̲t̲e̲d̲I̲n̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/ModuliChart/Arithmetic.lean:76:75: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵e̵l̵e̵c̵t̵e̵d̵I̵n̵t̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲s̲e̲l̲e̲c̲t̲e̲d̲I̲n̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/ModuliChart/Arithmetic.lean:76:95: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵e̵l̵e̵c̵t̵e̵d̵I̵n̵t̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲s̲e̲l̲e̲c̲t̲e̲d̲I̲n̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3434/3485] Replayed RequestProject.Parshin.ModuliChart.GeometryChecks
+warning: RequestProject/Parshin/ModuliChart/GeometryChecks.lean:39:33: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/ModuliChart/GeometryChecks.lean:39:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3436/3485] Replayed RequestProject.Parshin.ModuliChart.Frames
+warning: RequestProject/Parshin/ModuliChart/Frames.lean:22:83: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵y̵c̵l̵e̵M̵a̵t̵r̵i̵x̵,̵p̵e̵r̵i̵o̵d̵B̵l̵o̵c̵k̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲c̲y̲c̲l̲e̲M̲a̲t̲r̲i̲x̲,̲ ̲p̲e̲r̲i̲o̲d̲B̲l̲o̲c̲k̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/ModuliChart/Frames.lean:28:73: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵e̵r̵i̵o̵d̵B̵l̵o̵c̵k̵,̵c̵y̵c̵l̵e̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲p̲e̲r̲i̲o̲d̲B̲l̲o̲c̲k̲,̲ ̲c̲y̲c̲l̲e̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3444/3485] Replayed RequestProject.Parshin.Horikawa.SymmetricSquare
+warning: RequestProject/Parshin/Horikawa/SymmetricSquare.lean:26:4: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵y̵m̵m̵e̵t̵r̵i̵c̵S̵q̵u̵a̵r̵e̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵h̵r̵e̵e̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵u̵n̵i̵q̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲s̲y̲m̲m̲e̲t̲r̲i̲c̲S̲q̲u̲a̲r̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲u̲n̲i̲q̲u̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Horikawa/SymmetricSquare.lean:26:25: This simp argument is unused:
+  Matrix.det_fin_two
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵y̵m̵m̵e̵t̵r̵i̵c̵S̵q̵u̵a̵r̵e̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵h̵r̵e̵e̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵u̵n̵i̵q̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲s̲y̲m̲m̲e̲t̲r̲i̲c̲S̲q̲u̲a̲r̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲h̲r̲e̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲u̲n̲i̲q̲u̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3445/3485] Replayed RequestProject.Parshin.Horikawa.Multiplication
+warning: RequestProject/Parshin/Horikawa/Multiplication.lean:23:6: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵a̵n̵o̵n̵i̵c̵a̵l̵M̵u̵l̵t̵i̵p̵l̵i̵c̵a̵t̵i̵o̵n̵,̵c̵o̵l̵u̵m̵n̵O̵p̵e̵r̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲c̲a̲n̲o̲n̲i̲c̲a̲l̲M̲u̲l̲t̲i̲p̲l̲i̲c̲a̲t̲i̲o̲n̲,̲ ̲c̲o̲l̲u̲m̲n̲O̲p̲e̲r̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Horikawa/Multiplication.lean:40:52: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Fintype.card_fin,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Horikawa/Multiplication.lean:43:18: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3446/3485] Replayed RequestProject.Parshin.Horikawa.Regression
+warning: RequestProject/Parshin/Horikawa/Regression.lean:64:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3452/3485] Replayed RequestProject.Parshin.Transition.Metric
+warning: RequestProject/Parshin/Transition/Metric.lean:31:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3455/3485] Replayed RequestProject.Parshin.Transition.Asymptotics
+warning: RequestProject/Parshin/Transition/Asymptotics.lean:76:118: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/Transition/Asymptotics.lean:76:118: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/Transition/Asymptotics.lean:77:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3456/3485] Replayed RequestProject.Parshin.Transition.Geometry
+warning: RequestProject/Parshin/Transition/Geometry.lean:16:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Transition/Geometry.lean:47:25: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵4̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵h̵z̵4̵]̵[̲h̲4̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲h̲z̲4̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Transition/Geometry.lean:95:23: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+warning: RequestProject/Parshin/Transition/Geometry.lean:96:23: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+warning: RequestProject/Parshin/Transition/Geometry.lean:98:23: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+warning: RequestProject/Parshin/Transition/Geometry.lean:118:21: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+warning: RequestProject/Parshin/Transition/Geometry.lean:119:21: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+warning: RequestProject/Parshin/Transition/Geometry.lean:120:21: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead
+⚠ [3468/3538] Replayed RequestProject.Parshin.Tangential.Chart
+warning: RequestProject/Parshin/Tangential/Chart.lean:47:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Tangential/Chart.lean:120:22: This simp argument is unused:
+  MvPolynomial.pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵e̵n̵t̵r̵a̵l̵B̵i̵n̵a̵r̵y̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵X̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵]̵[̲c̲e̲n̲t̲r̲a̲l̲B̲i̲n̲a̲r̲y̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Chart.lean:120:68: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵e̵n̵t̵r̵a̵l̵B̵i̵n̵a̵r̵y̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵X̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵]̵[̲c̲e̲n̲t̲r̲a̲l̲B̲i̲n̲a̲r̲y̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Chart.lean:120:84: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  simp [centralBinary, ̲MvPolynomial.pderiv_pow, ̲MvPolynomial.pderiv_X, ̲Pi.single_apply,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3469/3538] Replayed RequestProject.Parshin.Tangential.Geometry
+warning: RequestProject/Parshin/Tangential/Geometry.lean:39:39: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵i̵a̵n̵i̵M̵a̵t̵r̵i̵x̵,̵F̵i̵n̵.̵p̵r̵o̵d̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵p̵l̵a̵n̵e̵D̵i̵s̵c̵,̵b̵o̵u̵n̵d̵a̵r̵y̵S̵h̵a̵p̵e̵]̵[̲c̲i̲a̲n̲i̲M̲a̲t̲r̲i̲x̲,̲ ̲F̲i̲n̲.̲p̲r̲o̲d̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲p̲l̲a̲n̲e̲D̲i̲s̲c̲,̲ ̲b̲o̲u̲n̲d̲a̲r̲y̲S̲h̲a̲p̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:50:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:77:80: unused variable `hε`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:84:13: This simp argument is unused:
+  hd2
+
+Hint: Omit it from the simp argument list.
+  simp only [hd2̵,̵h̵d̵4, ̲affineSlice, ̲pderiv_mul, ̲pderiv_pow, ̲pderiv_C, ̲pderiv_X, ̲pderiv_one, ̲map_sub,
+  ̲ ̲ ̲ ̲ ̲map_add, ̲map_mul, ̲map_pow, ̲map_zero, ̲map_one, ̲map_natCast, ̲eval_X, ̲Pi.single_apply, ̲Fin.ext_iff,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_two, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_succ, ̲vec_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:84:17: This simp argument is unused:
+  hd4
+
+Hint: Omit it from the simp argument list.
+  simp only [hd2,h̵d̵4̵,̵ ̲affineSlice, ̲pderiv_mul, ̲pderiv_pow, ̲pderiv_C, ̲pderiv_X, ̲pderiv_one, ̲map_sub,
+  ̲ ̲ ̲ ̲ ̲map_add, ̲map_mul, ̲map_pow, ̲map_zero, ̲map_one, ̲map_natCast, ̲eval_X, ̲Pi.single_apply, ̲Fin.ext_iff,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_two, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_succ, ̲vec_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:84:55: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  simp only [hd2, ̲hd4, ̲affineSlice, ̲pderiv_mul, ̲pderiv_pow, ̲pderiv_C̵,̵p̵d̵e̵r̵i̵v̵_̵X, ̲pderiv_one, ̲map_sub, ̲map_add,
+  ̲ ̲ ̲ ̲ ̲map_mul, ̲map_pow, ̲map_zero, ̲map_one, ̲map_natCast, ̲eval_X, ̲Pi.single_apply, ̲Fin.ext_iff,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_two, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_succ, ̲vec_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:84:221: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [hd2, ̲hd4, ̲affineSlice, ̲pderiv_mul, ̲pderiv_pow, ̲pderiv_C, ̲pderiv_X, ̲pderiv_one, ̲map_sub,
+  ̲ ̲ ̲ ̲ ̲map_add, ̲map_mul, ̲map_pow, ̲map_zero, ̲map_one, ̲map_natCast, ̲eval_X, ̲Pi.single_apply, ̲Fin.ext_iff,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_two, ̲Matrix.cons_val_zero,M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵ ̲va̵l̵_̵s̵u̵c̵c̵,̵v̵ec_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:86:39: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵d̵2̵,̵h̵d̵4̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵]̵[̲h̲d̲2̲,̲ ̲h̲d̲4̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Geometry.lean:86:57: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵d̵2̵,̵h̵d̵4̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵]̵[̲h̲d̲2̲,̲ ̲h̲d̲4̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3470/3538] Replayed RequestProject.Parshin.Tangential.Mixed
+warning: RequestProject/Parshin/Tangential/Mixed.lean:25:49: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:25:94: This simp argument is unused:
+  partial_nat
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:26:45: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:27:20: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:27:65: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:27:75: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:28:30: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:28:38: This simp argument is unused:
+  zero_pow (by omega : (2 : ℕ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵ ̵(̵b̵y̵ ̵o̵m̵e̵g̵a̵ ̵:̵ ̵(̵2̵:̵ℕ̵)̵ ̵≠̵ ̵0̵)̵]̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:35:68: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:36:73: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:37:65: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:38:22: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲z̲e̲r̲o̲_̲p̲o̲w̲ (by omega : (̵2̵:̵ℕ̵)̵(̲2̲ ̲:̲ ̲ℕ̲)̲ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/Tangential/Mixed.lean:38:38: This simp argument is unused:
+  zero_pow (by omega : (2 : ℕ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵x̵e̵d̵E̵q̵u̵a̵t̵i̵o̵n̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵t̵w̵o̵,̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵p̵d̵e̵r̵i̵v̵_̵C̵,̵p̵d̵e̵r̵i̵v̵_̵X̵,̵p̵d̵e̵r̵i̵v̵_̵o̵n̵e̵,̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵s̵u̵b̵,̵p̵a̵r̵t̵i̵a̵l̵_̵n̵a̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵m̵i̵x̵e̵d̵_̵v̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵m̵a̵p̵_̵p̵o̵w̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵o̵n̵e̵,̵e̵v̵a̵l̵_̵X̵,̵m̵a̵p̵_̵n̵a̵t̵C̵a̵s̵t̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵o̵n̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵p̵o̵w̵ ̵(̵b̵y̵ ̵o̵m̵e̵g̵a̵ ̵:̵ ̵(̵2̵:̵ℕ̵)̵ ̵≠̵ ̵0̵)̵]̵[̲m̲i̲x̲e̲d̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲t̲w̲o̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲C̲,̲ ̲p̲d̲e̲r̲i̲v̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲d̲e̲r̲i̲v̲_̲o̲n̲e̲,̲ ̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲s̲u̲b̲,̲ ̲p̲a̲r̲t̲i̲a̲l̲_̲n̲a̲t̲,̲ ̲P̲i̲.̲s̲i̲n̲g̲l̲e̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲e̲x̲t̲_̲i̲f̲f̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲t̲w̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲m̲i̲x̲e̲d̲_̲v̲e̲c̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲m̲a̲p̲_̲n̲a̲t̲C̲a̲s̲t̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲i̲t̲e̲_̲f̲a̲l̲s̲e̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲u̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3477/3538] Replayed RequestProject.Parshin.PrymBoundary.Quotient
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:49: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:63: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [n, ̲extended, ̲jointMatrix, ̲Matrix.mulVec,d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵ ̲Fin.sum_univ_succ, ̲Pi.sub_apply,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲Pi.smul_apply, ̲smul_eq_mul, ̲Matrix.vecHead, ̲Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:74: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:92: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  simp [n, ̲extended, ̲jointMatrix, ̲Matrix.mulVec, ̲dotProduct, ̲Fin.sum_univ_succ,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲Pi.su̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵mul_apply, ̲smul_eq_mul, ̲Matrix.vecHead, ̲Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:166: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymBoundary/Quotient.lean:106:166: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3478/3538] Replayed RequestProject.Parshin.PrymBoundary.Local
+warning: RequestProject/Parshin/PrymBoundary/Local.lean:43:8: This simp argument is unused:
+  two_nsmul
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵w̵o̵_̵n̵s̵m̵u̵l̵,̵t̵w̵o̵_̵m̵u̵l̵]̵[̲t̲w̲o̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3499/3538] Replayed RequestProject.Parshin.PrymBoundary.Length
+warning: RequestProject/Parshin/PrymBoundary/Length.lean:12:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymBoundary.order_of_unit`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDiscreteValuationRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3501/3538] Replayed RequestProject.Parshin.PrymBoundary.Anchor
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:56:21: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵r̵e̵m̵₁̵,̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲r̲e̲m̲₁̲,̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:56:34: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵r̵e̵m̵₁̵,̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲r̲e̲m̲₁̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:73:49: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:73:63: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:73:74: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵P̵i̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲n̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲P̲i̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:74:6: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  simp [n, ̲extended, ̲jointMatrix, ̲Matrix.mulVec, ̲dotProduct, ̲Fin.sum_univ_succ,
+        Pi.su̵b̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵mul_apply, ̲smul_eq_mul, ̲Matrix.vecHead, ̲Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:74:80: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymBoundary/Anchor.lean:74:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3505/3538] Replayed RequestProject.Parshin.PrymBoundary.Census
+warning: RequestProject/Parshin/PrymBoundary/Census.lean:54:4: This simp argument is unused:
+  show b = a ↔ a = b from eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp only [show a̵=̵r̵a̲ ̲=̲ ̲r̲ ↔ r̵=̵a̵r̲ ̲=̲ ̲a̲ from e̵q̵_̵c̵o̵m̵m̵,̵s̵h̵o̵w̵ ̵b̵=̵r̵e̲q̲_̲c̲o̲m̲m̲,̲ ̲s̲h̲o̲w̲ ̲b̲ ̲=̲ ̲r̲ ↔ r̵=̵b̵r̲ ̲=̲ ̲b̲ from eq_comm,
+      show a̵=̵s̵a̲ ̲=̲ ̲s̲ ↔ s̵=̵a̵s̲ ̲=̲ ̲a̲ from e̵q̵_̵c̵o̵m̵m̵,̵s̵h̵o̵w̵ ̵b̵=̵s̵ ̵↔̵ ̵s̵=̵b̵ ̵f̵r̵o̵m̵ ̵eq_comm, show b̵=̵a̵b̲ ̲=̲ ̲s̲ ↔ a̵=̵b̵s̲ ̲=̲ ̲b̲ from eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymBoundary/Census.lean:58:37: 'aesop' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymBoundary/Census.lean:58:37: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/PrymBoundary/Census.lean:57:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3511/3538] Replayed RequestProject.Parshin.PrymMixed.Minors
+warning: RequestProject/Parshin/PrymMixed/Minors.lean:43:6: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [coprimeSelection, ̲fourPacket, ̲Matrix.fromCols, ̲branchMatrix, ̲repairMatrix, ̲repairLabels,
+        F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵,̵jointMatrix, ̲quadratic, ̲shiftedQuadratic, ̲Matrix.submatrix_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Minors.lean:67:4: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵o̵u̵r̵P̵a̵c̵k̵e̵t̵,̵M̵a̵t̵r̵i̵x̵.̵f̵r̵o̵m̵C̵o̵l̵s̵,̵b̵r̵a̵n̵c̵h̵M̵a̵t̵r̵i̵x̵,̵r̵e̵p̵a̵i̵r̵M̵a̵t̵r̵i̵x̵,̵r̵e̵p̵a̵i̵r̵L̵a̵b̵e̵l̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵e̵x̵t̵e̵n̵d̵e̵d̵,̵F̵₁̵,̵G̵₁̵,̵F̵₂̵,̵G̵₂̵,̵q̵u̵a̵r̵t̵i̵c̵,̵r̵o̵o̵t̵s̵C̵u̵b̵i̵c̵]̵[̲f̲o̲u̲r̲P̲a̲c̲k̲e̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲f̲r̲o̲m̲C̲o̲l̲s̲,̲ ̲b̲r̲a̲n̲c̲h̲M̲a̲t̲r̲i̲x̲,̲ ̲r̲e̲p̲a̲i̲r̲M̲a̲t̲r̲i̲x̲,̲ ̲r̲e̲p̲a̲i̲r̲L̲a̲b̲e̲l̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲e̲x̲t̲e̲n̲d̲e̲d̲,̲ ̲F̲₁̲,̲ ̲G̲₁̲,̲ ̲F̲₂̲,̲ ̲G̲₂̲,̲ ̲q̲u̲a̲r̲t̲i̲c̲,̲ ̲r̲o̲o̲t̲s̲C̲u̲b̲i̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Minors.lean:67:79: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PrymMixed/Minors.lean:67:79: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3515/3538] Replayed RequestProject.Parshin.PrymMixed.CRT
+warning: RequestProject/Parshin/PrymMixed/CRT.lean:104:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3548/3587] Replayed RequestProject.Parshin.Envelope.CauchyBinet
+warning: RequestProject/Parshin/Envelope/CauchyBinet.lean:86:32: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵,̵b̵,̵P̵i̵.̵b̵a̵s̵i̵s̵F̵u̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵]̵[̲f̲,̲ ̲b̲,̲ ̲P̲i̲.̲b̲a̲s̲i̲s̲F̲u̲n̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3551/3587] Replayed RequestProject.Parshin.PrymDesign.Enumeration
+warning: RequestProject/Parshin/PrymDesign/Enumeration.lean:70:52: This simp argument is unused:
+  Finset.mem_union
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵u̵n̵i̵o̵n̵]̵[̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲i̲n̲s̲e̲r̲t̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3552/3587] Replayed RequestProject.Parshin.PrymDesign.Fitting
+warning: RequestProject/Parshin/PrymDesign/Fitting.lean:17:19: This simp argument is unused:
+  addVal_one
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵a̵d̵d̵V̵a̵l̵_̵o̵n̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymDesign/Fitting.lean:18:35: This simp argument is unused:
+  addVal_mul
+
+Hint: Omit it from the simp argument list.
+  simp [hi, a̵d̵d̵V̵a̵l̵_̵m̵u̵l̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3553/3587] Replayed RequestProject.Parshin.Envelope.Finite
+warning: RequestProject/Parshin/Envelope/Finite.lean:62:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.Envelope.prym_minorIdeal`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] [IsDiscreteValuationRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3554/3587] Replayed RequestProject.Parshin.PrymMixed.Determinantal
+warning: RequestProject/Parshin/PrymMixed/Determinantal.lean:32:10: This simp argument is unused:
+  Matrix.mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲_̲s̲i̲n̲g̲l̲e̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Determinantal.lean:32:33: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲L̲i̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3555/3587] Replayed RequestProject.Parshin.PrymMixed.Ideal
+warning: RequestProject/Parshin/PrymMixed/Ideal.lean:19:55: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵C̵o̵o̵r̵d̵i̵n̵a̵t̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵F̵i̵n̵.̵p̵r̵e̵d̵A̵b̵o̵v̵e̵]̵[̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲C̲o̲o̲r̲d̲i̲n̲a̲t̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲,̲ ̲F̲i̲n̲.̲p̲r̲e̲d̲A̲b̲o̲v̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Ideal.lean:20:59: This simp argument is unused:
+  Fin.predAbove
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵C̵o̵o̵r̵d̵i̵n̵a̵t̵e̵s̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵u̵c̵c̵_̵r̵o̵w̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵F̵i̵n̵.̵s̵u̵c̵c̵A̵b̵o̵v̵e̵,̵F̵i̵n̵.̵p̵r̵e̵d̵A̵b̵o̵v̵e̵]̵[̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲C̲o̲o̲r̲d̲i̲n̲a̲t̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲s̲u̲c̲c̲_̲r̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲A̲b̲o̲v̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Ideal.lean:94:30: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵N̵,̵M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵h̵x̵,̵h̵y̵]̵[̲N̲,̲ ̲h̲x̲,̲ ̲h̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3556/3587] Replayed RequestProject.Parshin.PrymMixed.Bound
+warning: RequestProject/Parshin/PrymMixed/Bound.lean:23:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Bound.lean:38:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Bound.lean:61:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Bound.lean:100:13: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: RequestProject/Parshin/PrymMixed/Bound.lean:111:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3557/3587] Replayed RequestProject.Parshin.PrymMixed.Length
+warning: RequestProject/Parshin/PrymMixed/Length.lean:35:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymMixed.evaluation_ideal_nonzero`:
+  [IsDiscreteValuationRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3558/3587] Replayed RequestProject.Parshin.PrymMixed.Rank
+warning: RequestProject/Parshin/PrymMixed/Rank.lean:26:8: This simp argument is unused:
+  Matrix.mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵q̵B̵a̵s̵i̵s̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲q̲B̲a̲s̲i̲s̲]̲ at h2 h1 h0 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Rank.lean:69:57: unused variable `hrs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Parshin/PrymMixed/Rank.lean:129:8: This simp argument is unused:
+  Six
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵S̵i̵x̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Rank.lean:122:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3559/3587] Replayed RequestProject.Parshin.PrymMixed.Counterexample
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:39:33: This simp argument is unused:
+  I
+
+Hint: Omit it from the simp argument list.
+  simp [I̵,̵clusterCoordinates]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:42:33: This simp argument is unused:
+  I
+
+Hint: Omit it from the simp argument list.
+  simp [I̵,̵clusterCoordinates]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:39:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:39:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:42:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:42:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:44:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymMixed/Counterexample.lean:44:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3562/3587] Replayed RequestProject.Parshin.PrymUniversal.Polynomial
+warning: RequestProject/Parshin/PrymUniversal/Polynomial.lean:102:23: This simp argument is unused:
+  succ_nsmul
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵u̵c̵c̵_̵n̵s̵m̵u̵l̵,̵i̵h̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵a̵d̵d̵]̵[̲i̲h̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲a̲d̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymUniversal/Polynomial.lean:102:34: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [succ_nsmul,i̵h̵,̵ ̲Nat.cast_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3563/3587] Replayed RequestProject.Parshin.PrymUniversal.Raw
+warning: RequestProject/Parshin/PrymUniversal/Raw.lean:81:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3564/3587] Replayed RequestProject.Parshin.PrymUniversal.CRT
+warning: RequestProject/Parshin/PrymUniversal/CRT.lean:45:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymUniversal/CRT.lean:52:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3565/3587] Replayed RequestProject.Parshin.PrymUniversal.FourPolynomial
+warning: RequestProject/Parshin/PrymUniversal/FourPolynomial.lean:120:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3567/3587] Replayed RequestProject.Parshin.PrymUniversal.Minors
+warning: RequestProject/Parshin/PrymUniversal/Minors.lean:27:23: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [degreeRowEquiv,̵N̵a̵t̵.̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3570/3587] Replayed RequestProject.Parshin.PrymUniversal.Frames
+warning: RequestProject/Parshin/PrymUniversal/Frames.lean:77:10: This simp argument is unused:
+  Matrix.mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲_̲s̲i̲n̲g̲l̲e̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymUniversal/Frames.lean:77:33: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲L̲i̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲m̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3574/3587] Replayed RequestProject.Parshin.PrymUniversal.MatrixImage
+warning: RequestProject/Parshin/PrymUniversal/MatrixImage.lean:13:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymUniversal.coefficient_matrix_image`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PrymUniversal/MatrixImage.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymUniversal.span_reindex`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PrymUniversal/MatrixImage.lean:46:14: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RequestProject/Parshin/PrymUniversal/MatrixImage.lean:45:14: This simp argument is unused:
+  Matrix.mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵t̵o̵F̵n̵,̵l̵c̵o̵e̵f̵f̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵]̵[̲M̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲_̲s̲i̲n̲g̲l̲e̲_̲o̲n̲e̲,̲ ̲t̲o̲F̲n̲,̲ ̲l̲c̲o̲e̲f̲f̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymUniversal/MatrixImage.lean:45:37: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵L̵i̵n̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵,̵t̵o̵F̵n̵,̵l̵c̵o̵e̵f̵f̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵l̵]̵[̲M̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲L̲i̲n̲_̲a̲p̲p̲l̲y̲,̲ ̲t̲o̲F̲n̲,̲ ̲l̲c̲o̲e̲f̲f̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3575/3587] Replayed RequestProject.Parshin.PrymUniversal.FourMatrix
+warning: RequestProject/Parshin/PrymUniversal/FourMatrix.lean:71:62: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵o̵u̵r̵P̵o̵l̵y̵,̵F̵₁̵,̵F̵₂̵,̵G̵₁̵,̵G̵₂̵,̵t̵a̵i̵l̵F̵o̵r̵m̵,̵q̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵m̵a̵p̵_̵p̵r̵o̵d̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]̵[̲f̲o̲u̲r̲P̲o̲l̲y̲,̲ ̲F̲₁̲,̲ ̲F̲₂̲,̲ ̲G̲₁̲,̲ ̲G̲₂̲,̲ ̲t̲a̲i̲l̲F̲o̲r̲m̲,̲ ̲q̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲m̲a̲p̲_̲p̲r̲o̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3577/3587] Replayed RequestProject.Parshin.PrymUniversal.Stabilization
+warning: RequestProject/Parshin/PrymUniversal/Stabilization.lean:49:9: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+⚠ [3578/3587] Replayed RequestProject.Parshin.PrymUniversal.Results
+warning: RequestProject/Parshin/PrymUniversal/Results.lean:10:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymUniversal.AtMostTwo.reindex`:
+  [CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3580/3587] Replayed RequestProject.Parshin.PrymTriple.Weights
+warning: RequestProject/Parshin/PrymTriple/Weights.lean:57:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymTriple/Weights.lean:64:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymTriple/Weights.lean:70:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PrymTriple/Weights.lean:79:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3581/3587] Replayed RequestProject.Parshin.PrymTriple.Stable
+warning: RequestProject/Parshin/PrymTriple/Stable.lean:28:59: This simp argument is unused:
+  Finset.insert_inter
+
+Hint: Omit it from the simp argument list.
+  simp [̵h̵i̵t̵,̵F̵i̵n̵s̵e̵t̵.̵i̵n̵s̵e̵r̵t̵_̵i̵n̵t̵e̵r̵,̵h̵c̵]̵[̲h̲i̲t̲,̲ ̲h̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/Stable.lean:74:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵r̵a̵w̵_̵c̵o̵n̵s̵t̵a̵n̵t̵]̵[̲r̲a̲w̲_̲c̲o̲n̲s̲t̲a̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/Stable.lean:89:40: This simp argument is unused:
+  Fin.prod_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵a̵r̵g̵e̵t̵F̵r̵a̵m̵e̵,̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵d̵i̵a̵g̵o̵n̵a̵l̵,̵F̵i̵n̵.̵p̵r̵o̵d̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲t̲a̲r̲g̲e̲t̲F̲r̲a̲m̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲d̲i̲a̲g̲o̲n̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3582/3587] Replayed RequestProject.Parshin.PrymTriple.Regime
+warning: RequestProject/Parshin/PrymTriple/Regime.lean:58:32: This simp argument is unused:
+  and_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵h̵i̵,̵n̵e̵_̵c̵o̵m̵m̵,̵a̵n̵d̵_̵c̵o̵m̵m̵]̵[̲h̲i̲,̲ ̲n̲e̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3583/3587] Replayed RequestProject.Parshin.PrymTriple.BlockCokernel
+warning: RequestProject/Parshin/PrymTriple/BlockCokernel.lean:35:4: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵b̵l̵o̵c̵k̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵M̵a̵t̵r̵i̵x̵.̵f̵r̵o̵m̵B̵l̵o̵c̵k̵s̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵s̵u̵m̵_̵t̵y̵p̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲b̲l̲o̲c̲k̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲f̲r̲o̲m̲B̲l̲o̲c̲k̲s̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲t̲y̲p̲e̲.̲s̲u̲m̲_̲s̲u̲m̲_̲t̲y̲p̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/BlockCokernel.lean:42:4: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵b̵l̵o̵c̵k̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵M̵a̵t̵r̵i̵x̵.̵f̵r̵o̵m̵B̵l̵o̵c̵k̵s̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵s̵u̵m̵_̵t̵y̵p̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵]̵[̲b̲l̲o̲c̲k̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲f̲r̲o̲m̲B̲l̲o̲c̲k̲s̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲t̲y̲p̲e̲.̲s̲u̲m̲_̲s̲u̲m̲_̲t̲y̲p̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/BlockCokernel.lean:117:8: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵s̵c̵h̵u̵r̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵]̵[̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲s̲c̲h̲u̲r̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/BlockCokernel.lean:117:61: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵f̵i̵n̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵s̵c̵h̵u̵r̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵]̵[̲M̲a̲t̲r̲i̲x̲.̲d̲e̲t̲_̲f̲i̲n̲_̲o̲n̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲u̲b̲_̲a̲p̲p̲l̲y̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲c̲h̲u̲r̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/BlockCokernel.lean:133:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymTriple.pivot_blocks`:
+  [CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3584/3587] Replayed RequestProject.Parshin.PrymTriple.Examples
+warning: RequestProject/Parshin/PrymTriple/Examples.lean:65:80: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵e̵p̵a̵i̵r̵M̵a̵t̵r̵i̵x̵,̵r̵e̵p̵a̵i̵r̵L̵a̵b̵e̵l̵s̵,̵b̵r̵a̵n̵c̵h̵M̵a̵t̵r̵i̵x̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵q̵u̵a̵r̵t̵i̵c̵,̵r̵o̵o̵t̵s̵C̵u̵b̵i̵c̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]̵[̲r̲e̲p̲a̲i̲r̲M̲a̲t̲r̲i̲x̲,̲ ̲r̲e̲p̲a̲i̲r̲L̲a̲b̲e̲l̲s̲,̲ ̲b̲r̲a̲n̲c̲h̲M̲a̲t̲r̲i̲x̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲q̲u̲a̲r̲t̲i̲c̲,̲ ̲r̲o̲o̲t̲s̲C̲u̲b̲i̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/Examples.lean:76:66: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵h̵i̵r̵d̵L̵a̵b̵e̵l̵s̵,̵b̵r̵a̵n̵c̵h̵M̵a̵t̵r̵i̵x̵,̵j̵o̵i̵n̵t̵M̵a̵t̵r̵i̵x̵,̵q̵u̵a̵r̵t̵i̵c̵,̵r̵o̵o̵t̵s̵C̵u̵b̵i̵c̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]̵[̲t̲h̲i̲r̲d̲L̲a̲b̲e̲l̲s̲,̲ ̲b̲r̲a̲n̲c̲h̲M̲a̲t̲r̲i̲x̲,̲ ̲j̲o̲i̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲q̲u̲a̲r̲t̲i̲c̲,̲ ̲r̲o̲o̲t̲s̲C̲u̲b̲i̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PrymTriple/Examples.lean:124:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymTriple.firstUnit_isUnit`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PrymTriple/Examples.lean:141:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymTriple.repairUnit_isUnit`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/PrymTriple/Examples.lean:176:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.PrymTriple.third_raw_isUnit`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3585/3587] Built RequestProject.Parshin.PrymMixedTriplePairs.Matrix (49s)
+✔ [3586/3587] Built RequestProject.Parshin.PrymMixedTriplePairs.UnitMinor (60s)
+ℹ [3587/3587] Built RequestProject.Parshin.PrymMixedTriplePairs.Audit (205s)
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_MODULE RequestProject.Parshin.PrymMixedTriplePairs.Matrix 18
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_MODULE RequestProject.Parshin.PrymMixedTriplePairs.UnitMinor 4
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_AXIOMS [Quot.sound, propext, Classical.choice]
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_TOTAL_MODULES 2
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_TOTAL_DECLARATIONS 22
+info: RequestProject/Parshin/PrymMixedTriplePairs/Audit.lean:8:0: PRYM_MIXED_TRIPLE_PAIRS_KERNEL_PASSED
+Build completed successfully (3587 jobs).

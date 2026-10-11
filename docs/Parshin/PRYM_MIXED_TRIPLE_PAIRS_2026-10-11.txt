@@ -1,0 +1,64 @@
+Mixed triple / disjoint external pair Prym packet — exact formalization scope
+2026-10-11
+
+Sources: MIXED_TRIPLE_PAIR_PRYM_MECHANISM.md and .tex, archived verbatim
+under sources/prym_mixed_triple_pairs_20261011/.
+Namespace: ArithCoh.Parshin.PrymMixedTriplePairs.
+
+The fixed four blocks use the manuscript's labels (translated to zero-based
+indices): {0,1}, {0,2,3,4}, {2,5}, {1,2,3,4}. The last class is
+encoded by its complement {0,5,6,7}, as required by the repository
+canonical four-label convention (representatives contain label zero). The new twelve-column packet
+is a selection from the existing constructed stablePacket. Its six-column
+selection is q12, xq12, x²q12, f_{J1 complement}, q36, y, in that order.
+It uses only the first three blocks, without relabeling them adaptively.
+
+Proved:
+* The raw selected columns equal the universal joint coefficient matrix.
+* Its determinant is -(a1-a6)(a1-a7)(a1-a8)(a2-a3)(a2-a6),
+  as a universal commutative-ring identity. Existing remainder determinant
+  algebra is reused; no fraction-field evaluation/division is postulated.
+* The six selected source weights are zero in the triple {1,2,3}.
+* Applying the existing proved integral frame identity and cancelling the
+  nonzero r² gives the exact normalized stable determinant in the note.
+* In a local domain with nonzero nonunit r, the selected determinant is a
+  unit from only IsUnit(b2-b3), IsUnit(a6), IsUnit(a7), IsUnit(a8) (where
+  outside coordinates are the unscaled b's). No difference between external
+  roots, external separation hypothesis, or pair-depth bound is used.
+* The constructed fixed twelve-column coordinate packet is surjective;
+  its actual linear-map cokernel is subsingleton, and its complete maximal
+  minor ideal is the unit ideal. The last statement is not a selected-row
+  ideal: a proved unit selected minor belongs to the complete ideal.
+
+Why this is new:
+The earlier PrymTriple.Separated condition demanded unit differences of
+all exterior roots. This result avoids that condition. Exterior/exterior
+collisions do not affect the selected determinant. The algebraic theorem
+actually tolerates arbitrary exterior coincidences; applicability to
+geometric stable frames is limited by their separate realization proof.
+
+Unproved geometric interfaces:
+* Construction of actual mixed-cluster stable double covers and their
+  completed local node equations, including tame square-root comparisons.
+* Identification of the constructed stable coordinate target with actual
+  global bicanonical sections after outer pair collisions.
+* Identification of all actual Prym Hodge lattices with the old coordinate
+  bases, including integral pullback/norm comparisons.
+* Consequently the geometric claims delta1=n, delta0=2 sum k_i and the
+  zero geometric Fitting cost are not asserted as Lean theorems here.
+The algebraic cokernel and minor ideal statements apply to the explicitly
+constructed packet matrix; no Input structure supplies the conclusion.
+
+Not asserted: characteristic-two geometric validity, nested/overlapping
+cluster realization, global adelic metric control, Jacobian isogeny height
+comparison, or a universal Arakelov BMY upper bound.
+
+No Python regression checker was attached; the 1386 claimed runs are not
+verification inputs. The universal Lean identity replaces reliance on those
+samples for the matrix theorem. Only a focused build and recursive kernel
+axiom audit are run; shared peer WIP is preserved.
+
+Verification: PASS; 22 kernel-checked declarations across 2 producers,
+3587 focused Lake jobs; 157 local source closure files, zero proof escapes,
+frozen inputs unchanged. Recursive axioms: propext, Classical.choice,
+Quot.sound only. Receipt: PRYM_MIXED_TRIPLE_PAIRS_2026-10-11.verification.json.
