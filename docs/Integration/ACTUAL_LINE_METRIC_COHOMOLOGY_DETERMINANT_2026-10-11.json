@@ -1,0 +1,214 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual class-preserving H0/H1 line-metric homotheties and the resulting genuine exterior/tensor/dual determinant norm law under H -> dH.",
+  "construction": "Derive closed-range transport from the original dbar graph, construct the quotient unitary and prove smooth and original Dolbeault class naturality. Both original cohomology class identities have norm factor sqrt(d). The actual determinant map has norm factor (sqrt(d))^h0 / (sqrt(d))^h1, including the inverse exterior dual in degree one.",
+  "inputs": "Original geometry and d > 0 only, plus a nonzero determinant vector for the ratio formulation. Neither range equality, cohomology compatibility nor metric homothety is supplied.",
+  "limits": "This is the actual L2 determinant metric. Invariance of the spectral correction still requires the separate independent-basis heat/zeta comparison; general metric anomaly and arithmetic comparisons remain.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH0LineMetricScaling.lean",
+      "source_sha256": "4346d247deb4cb7bc9f8cb53998f63a00e1099f3b905706ebeda1dde235456e3",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedH0LineMetricScaling",
+        "source_sha256": "4346d247deb4cb7bc9f8cb53998f63a00e1099f3b905706ebeda1dde235456e3",
+        "exit_code": 0,
+        "seconds": 7.637834292996558,
+        "log": "ComplexFibreIntegratedH0LineMetricScaling-actual-h0-line-metric-scaling-first01-20261011T0509.log",
+        "finished_at_utc": "2026-10-11T05:09:55.474995+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingWeakH1.lean",
+      "source_sha256": "5d877788e1c810d17dded6e263c5caefd13039fc1aaf86d7af54b6d087afde4a",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingWeakH1",
+        "source_sha256": "5d877788e1c810d17dded6e263c5caefd13039fc1aaf86d7af54b6d087afde4a",
+        "exit_code": 0,
+        "seconds": 13.350786199007416,
+        "log": "ComplexFibreLineMetricScalingWeakH1-actual-weak-h1-line-metric-first01-20261011T0509.log",
+        "finished_at_utc": "2026-10-11T05:10:08.857136+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1LineMetricScaling.lean",
+      "source_sha256": "d8499fff9d2d3c9336042c32f34d4d90bdab041f7eb34d02bf6da842575fa512",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedH1LineMetricScaling",
+        "source_sha256": "d8499fff9d2d3c9336042c32f34d4d90bdab041f7eb34d02bf6da842575fa512",
+        "exit_code": 0,
+        "seconds": 11.543990396996378,
+        "log": "ComplexFibreIntegratedH1LineMetricScaling-actual-h1-line-metric-first01-20261011T0511.log",
+        "finished_at_utc": "2026-10-11T05:11:50.151833+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/CohomologyLineMetricScalingAudit.lean",
+      "source_sha256": "e48b44fd352daf3d38e7c04cbb9396fd1b01c227f242fb0571f8a368a41e46f6",
+      "result": {
+        "module": "RequestProject.Verification.CohomologyLineMetricScalingAudit",
+        "source_sha256": "e48b44fd352daf3d38e7c04cbb9396fd1b01c227f242fb0571f8a368a41e46f6",
+        "exit_code": 0,
+        "seconds": 37.01974787599465,
+        "log": "CohomologyLineMetricScalingAudit-actual-cohomology-line-metric-audit-header02-20261011T0516.log",
+        "finished_at_utc": "2026-10-11T05:21:56.591063+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "70349772d85fb9187a0c71cff7e52b8314a89b0fc2dbd393fa227599506f3f9e",
+      "log_path": "docs/Integration/Logs/line-determinant-2026-10-11/CohomologyLineMetricScalingAudit-actual-cohomology-line-metric-audit-header02-20261011T0516.log"
+    },
+    {
+      "path": "RequestProject/FiniteHermitian/DeterminantTwoHomotheties.lean",
+      "source_sha256": "c87b17a3fc589be7d74f885783d7ac2f753a3c14a41afb90b99b73acd6a3cd8d",
+      "result": {
+        "module": "RequestProject.FiniteHermitian.DeterminantTwoHomotheties",
+        "source_sha256": "c87b17a3fc589be7d74f885783d7ac2f753a3c14a41afb90b99b73acd6a3cd8d",
+        "exit_code": 0,
+        "seconds": 3.525138157987385,
+        "log": "DeterminantTwoHomotheties-determinant-two-homotheties-inverse02-20261011T0514.log",
+        "finished_at_utc": "2026-10-11T05:15:08.493281+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/DeterminantTwoHomothetiesAudit.lean",
+      "source_sha256": "78c1bb85263c01a57e9e447252adeaa86cdf4a8bae12e313f2c4483ae978c0bd",
+      "result": {
+        "module": "RequestProject.Verification.DeterminantTwoHomothetiesAudit",
+        "source_sha256": "78c1bb85263c01a57e9e447252adeaa86cdf4a8bae12e313f2c4483ae978c0bd",
+        "exit_code": 0,
+        "seconds": 3.0223529460054124,
+        "log": "DeterminantTwoHomothetiesAudit-determinant-two-homotheties-audit-first02-20261011T0516.log",
+        "finished_at_utc": "2026-10-11T05:21:59.650882+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "4f5c32d1bab9133a2bd2d709756f885496e663afccd85fa2ad89953bf3a9c897",
+      "log_path": "docs/Integration/Logs/line-determinant-2026-10-11/DeterminantTwoHomothetiesAudit-determinant-two-homotheties-audit-first02-20261011T0516.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantLineMetricScaling.lean",
+      "source_sha256": "b1be8b2cda9de52fd0e2bbc985792ed191ef16b5253be17a5fd9b649025adaf5",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantLineMetricScaling",
+        "source_sha256": "b1be8b2cda9de52fd0e2bbc985792ed191ef16b5253be17a5fd9b649025adaf5",
+        "exit_code": 0,
+        "seconds": 6.981783736002399,
+        "log": "ComplexFibreIntegratedDeterminantLineMetricScaling-actual-determinant-line-metric-first01-20261011T0514.log",
+        "finished_at_utc": "2026-10-11T05:15:15.507713+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/DeterminantLineMetricScalingAudit.lean",
+      "source_sha256": "f5761ad7a1990bcc240fc80ecd6943b0836d4fdb17ff63bffaa938f0289db25e",
+      "result": {
+        "module": "RequestProject.Verification.DeterminantLineMetricScalingAudit",
+        "source_sha256": "f5761ad7a1990bcc240fc80ecd6943b0836d4fdb17ff63bffaa938f0289db25e",
+        "exit_code": 0,
+        "seconds": 16.80971763600246,
+        "log": "DeterminantLineMetricScalingAudit-actual-determinant-line-metric-audit-first01-20261011T0516.log",
+        "finished_at_utc": "2026-10-11T05:22:16.492916+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e5bf9ad88b8bfdcb8a022154a3909ee5cd5e722cba6b76eb22ab1c03877c2af9",
+      "log_path": "docs/Integration/Logs/line-determinant-2026-10-11/DeterminantLineMetricScalingAudit-actual-determinant-line-metric-audit-first01-20261011T0516.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedH0LineMetricScaleEquiv_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH0LineMetricScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH0LineMetricScaleUnitary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative_range_map_lineMetricScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedWeakL2H1LineMetricScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreDolbeaultH1WeakEquiv_lineMetricScale_naturality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1LineMetricScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1LineMetricScaleUnitary_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1LineMetricScaleEquiv_eq_sqrt_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.FiniteHermitian.detLineMap_eq_smul_of_twoHomotheties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.FiniteHermitian.detLineNorm_detLineMap_twoHomotheties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_norm_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

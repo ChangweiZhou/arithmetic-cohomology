@@ -1,0 +1,8 @@
+import RequestProject.FiniteHermitian.DeterminantTwoHomotheties
+
+open ArithCoh.FiniteHermitian
+
+#check detLineMap_eq_smul_of_twoHomotheties
+#check detLineNorm_detLineMap_twoHomotheties
+#print axioms detLineMap_eq_smul_of_twoHomotheties
+#print axioms detLineNorm_detLineMap_twoHomotheties
