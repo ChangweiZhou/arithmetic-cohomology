@@ -31,7 +31,7 @@ theorem picard_quadratic_fraction_no_root
     (hchar : (2 : R) ≠ 0)
     (x : FractionRing (PowerSeries R)) :
     x^2 ≠
-      -(algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) (PowerSeries.C s)) +
+      algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) (-PowerSeries.C s) +
       algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) PowerSeries.X * x := by
   intro hx
   apply quadraticNodePolynomial_no_root s hs hm hchar x
@@ -39,12 +39,13 @@ theorem picard_quadratic_fraction_no_root
   unfold quadraticNodePolynomial
   simp only [Polynomial.eval_add,Polynomial.eval_sub,Polynomial.eval_mul,
     Polynomial.eval_pow,Polynomial.eval_X,Polynomial.eval_C]
+  simp only [map_neg] at hx
   linear_combination hx
 
 /-- The genuine base-changed Picard quadratic algebra is a field. The
 denominator/squarefree route can therefore work in this explicit field
 rather than postulating an unrelated field extension. -/
-theorem picard_quadratic_fraction_field
+def picard_quadratic_fraction_field
     (s : R) (hs : s ≠ 0)
     (hm : s ∈ IsLocalRing.maximalIdeal R)
     (hchar : (2 : R) ≠ 0) :
@@ -52,9 +53,9 @@ theorem picard_quadratic_fraction_field
       (-(PowerSeries.C s)) (PowerSeries.X : PowerSeries R)) := by
   letI : Fact (∀ x : FractionRing (PowerSeries R),
       x^2 ≠
-      -(algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) (PowerSeries.C s)) +
+      algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) (-PowerSeries.C s) +
       algebraMap (PowerSeries R) (FractionRing (PowerSeries R)) PowerSeries.X * x) :=
-    ⟨picard_quadratic_fraction_no_root s hs hm hchar⟩
+    ⟨by intro x; simpa only [map_neg] using picard_quadratic_fraction_no_root s hs hm hchar x⟩
   exact inferInstance
 
 /-- Consequently the *constructed quadratic order* is an integral domain
@@ -68,7 +69,8 @@ theorem picard_quadratic_order_domain
   letI : Field (QuadraticFracTarget
       (-(PowerSeries.C s)) (PowerSeries.X : PowerSeries R)) :=
     picard_quadratic_fraction_field s hs hm hchar
-  exact (quadraticFracRingHom_injective
-    (-(PowerSeries.C s)) (PowerSeries.X : PowerSeries R)).isDomain _
+  exact Function.Injective.isDomain
+    (quadraticFracRingHom (-(PowerSeries.C s)) (PowerSeries.X : PowerSeries R))
+    (quadraticFracRingHom_injective (-(PowerSeries.C s)) (PowerSeries.X : PowerSeries R))
 
 end ArithCoh.Parshin.PicardNodeWeierstrass

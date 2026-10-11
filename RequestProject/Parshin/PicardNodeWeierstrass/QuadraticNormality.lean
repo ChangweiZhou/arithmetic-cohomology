@@ -37,20 +37,47 @@ theorem picard_quadratic_order_integrallyClosed
       (-(PowerSeries.C s)) PowerSeries.X) := by
   let A := PowerSeries R
   let B := QuadraticAlgebra A (-(PowerSeries.C s)) PowerSeries.X
-  let F := QuadraticFracTarget (-(PowerSeries.C s)) PowerSeries.X
+  let F := QuadraticAlgebra (FractionRing A)
+    (-(algebraMap A (FractionRing A) (PowerSeries.C s)))
+    (algebraMap A (FractionRing A) PowerSeries.X)
   have hchar : (2:R) ≠ 0 := h2.ne_zero
-  letI : Field F := picard_quadratic_fraction_field s hs hm hchar
+  letI : Fact (∀ x : FractionRing A, x^2 ≠
+      -(algebraMap A (FractionRing A) (PowerSeries.C s)) +
+      algebraMap A (FractionRing A) PowerSeries.X*x) :=
+    ⟨by intro x; simpa only [map_neg] using picard_quadratic_fraction_no_root s hs hm hchar x⟩
+  letI : Field F := inferInstance
   letI : GCDMonoid A := UniqueFactorizationMonoid.toGCDMonoid A
   letI : IsIntegrallyClosed A := UniqueFactorizationMonoid.instIsIntegrallyClosed
   let f : B →ₐ[A] F :=
-    { toRingHom := quadraticFracRingHom (-(PowerSeries.C s)) PowerSeries.X
+    { toFun := fun z => ⟨algebraMap A (FractionRing A) z.re,
+        algebraMap A (FractionRing A) z.im⟩
+      map_zero' := by apply QuadraticAlgebra.ext <;> simp
+      map_one' := by
+        apply QuadraticAlgebra.ext
+        · change algebraMap A (FractionRing A) 1 = 1; exact map_one _
+        · change algebraMap A (FractionRing A) 0 = 0; exact map_zero _
+      map_add' := by
+        intro x y
+        apply QuadraticAlgebra.ext
+        · change algebraMap A (FractionRing A) (x.re+y.re) = _; exact map_add _ _ _
+        · change algebraMap A (FractionRing A) (x.im+y.im) = _; exact map_add _ _ _
+      map_mul' := by
+        intro x y
+        apply QuadraticAlgebra.ext <;>
+          dsimp [F, B] <;>
+          simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul,
+            map_add, map_mul, map_neg]
       commutes' := by
         intro r
         apply QuadraticAlgebra.ext
         · rfl
-        · rfl }
-  have hf : Function.Injective f :=
-    quadraticFracRingHom_injective (-(PowerSeries.C s)) PowerSeries.X
+        · change algebraMap A (FractionRing A) 0 = 0
+          exact map_zero _ }
+  have hf : Function.Injective f := by
+    intro x y h
+    apply QuadraticAlgebra.ext
+    · exact IsFractionRing.injective A (FractionRing A) (congrArg QuadraticAlgebra.re h)
+    · exact IsFractionRing.injective A (FractionRing A) (congrArg QuadraticAlgebra.im h)
   apply integrallyClosed_of_integral_image A B F f hf
   intro z hz
   have h2A : IsUnit (2:A) := by

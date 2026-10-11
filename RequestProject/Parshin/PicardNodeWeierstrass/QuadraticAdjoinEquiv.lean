@@ -35,10 +35,7 @@ theorem twoCoordinate_root_relation (w s : A) :
   simp only [twoCoordinatePolynomial, Polynomial.eval₂_add,
     Polynomial.eval₂_sub,Polynomial.eval₂_mul,Polynomial.eval₂_pow,
     Polynomial.eval₂_X,Polynomial.eval₂_C] at h
-  change (AdjoinRoot.root (twoCoordinatePolynomial w s))^2 -
-      (algebraMap A (AdjoinRoot (twoCoordinatePolynomial w s)) w) *
-        AdjoinRoot.root (twoCoordinatePolynomial w s) +
-      algebraMap A (AdjoinRoot (twoCoordinatePolynomial w s)) s = 0 at h
+  dsimp [twoCoordinatePolynomial] at *
   linear_combination h
 
 /-- A faithful quadratic coordinate model of the actual monic root algebra.
@@ -55,11 +52,11 @@ def twoCoordinateEquiv (w s : A) :
       Polynomial.eval₂_sub,Polynomial.eval₂_mul,Polynomial.eval₂_pow,
       Polynomial.eval₂_X,Polynomial.eval₂_C]
     have he := QuadraticAlgebra.omega_mul_omega_eq_add (R:=A) (a:=(-s)) (b:=w)
-    have hω² : (QuadraticAlgebra.omega : Q)^2 =
+    have hOmegaSq : (QuadraticAlgebra.omega : Q)^2 =
         (algebraMap A Q) (-s) +
           (algebraMap A Q) w * QuadraticAlgebra.omega := by
       simpa only [pow_two, Algebra.smul_def, mul_one] using he
-    rw [hω², map_neg]
+    rw [hOmegaSq, map_neg]
     ring
   let f : P →ₐ[A] Q :=
     AdjoinRoot.liftAlgHom (twoCoordinatePolynomial w s)
@@ -79,7 +76,8 @@ def twoCoordinateEquiv (w s : A) :
       (R:=A) (a:=(-s)) (b:=w)
       (A:=P) ⟨root,hrel⟩
   have hfroot : f root = (QuadraticAlgebra.omega : Q) := by
-    simp [f,root]
+    exact AdjoinRoot.liftAlgHom_root (twoCoordinatePolynomial w s)
+      (Algebra.ofId A Q) (QuadraticAlgebra.omega : Q) hω
   have hgroot : g (QuadraticAlgebra.omega : Q) = root := by
     change (QuadraticAlgebra.lift (R:=A) (a:=(-s)) (b:=w)
       (A:=P) ⟨root,hrel⟩) QuadraticAlgebra.omega = root

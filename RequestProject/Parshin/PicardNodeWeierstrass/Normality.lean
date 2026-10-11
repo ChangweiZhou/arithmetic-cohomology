@@ -32,7 +32,7 @@ def actualNodeQuadraticEquiv (s : R) (hs : s ∈ IsLocalRing.maximalIdeal R) :
   let e₁ := (PicardNodeQuadraticCoordinates.node_quadratic_equiv s).toRingEquiv
   let e₂ := quadratic_iterated_equiv s
   let e₃ := (weierstrass_root_equiv s hs).symm
-  let e₄ := twoCoordinateEquiv (PowerSeries.X : PowerSeries R) (PowerSeries.C s)
+  let e₄ := (twoCoordinateEquiv (PowerSeries.X : PowerSeries R) (PowerSeries.C s)).toRingEquiv
   exact e₁.trans (e₂.trans (e₃.trans e₄))
 
 /-- The actual *constructed* completed nodal quotient
