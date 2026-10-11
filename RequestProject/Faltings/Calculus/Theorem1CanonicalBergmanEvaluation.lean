@@ -280,4 +280,94 @@ theorem complexFibreOmegaH0LeastNormLift_norm
   change ‖rieszLeastNormLift u t‖ = ‖t‖ / ‖ℓ‖
   rw [rieszLeastNormLift_norm u hu t, hNorm]
 
+/-!
+## Original two-point Bergman kernel
+
+The canonical area and Abel-Jacobi curvature calculations require
+not only a diagonal density but the TWO-POINT reproducing kernel.
+Construct it using genuine omegaAdj section evaluation and show it
+is the Riesz pairing independent of orthonormal frames. The
+differential-geometric identification with the canonical (1,1)-form,
+rather than arbitrary integrated A,H, remains open.
+-/
+
+/-- The genuine canonical-H0 two-point evaluation kernel, in the
+existing chosen analytic sheaf frames and the true integrated H0
+orthonormal basis. No postulated Green kernel appears here. -/
+noncomputable def complexFibreOmegaH0BergmanKernel
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ H0)
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
+    (z w : ℂ) : ℂ :=
+  ∑ k : Fin g,
+    complexFibreOmegaH0Eval C σ hSmooth P A H i z (b k) *
+      star (complexFibreOmegaH0Eval C σ hSmooth P A H j w (b k))
+
+/-- The full two-point Bergman kernel is the intrinsic Riesz
+inner product, hence independent of the orthonormal basis. -/
+theorem complexFibreOmegaH0BergmanKernel_eq_riesz
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ H0)
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
+    (z w : ℂ) :
+    complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
+      ⟪complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z,
+        complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w⟫_ℂ := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let v := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w
+  have hLeft (k : Fin g) :
+      complexFibreOmegaH0Eval C σ hSmooth P A H i z (b k) =
+        ⟪u, b k⟫_ℂ :=
+    (complexFibreOmegaH0EvalRiesz_inner C σ hSmooth P A H i z (b k)).symm
+  have hRight (k : Fin g) :
+      star (complexFibreOmegaH0Eval C σ hSmooth P A H j w (b k)) =
+        ⟪b k, v⟫_ℂ := by
+    rw [← complexFibreOmegaH0EvalRiesz_inner
+      C σ hSmooth P A H j w (b k)]
+    exact inner_conj_symm (b k) v
+  unfold complexFibreOmegaH0BergmanKernel
+  calc
+    (∑ k : Fin g,
+      complexFibreOmegaH0Eval C σ hSmooth P A H i z (b k) *
+        star (complexFibreOmegaH0Eval C σ hSmooth P A H j w (b k))) =
+      ∑ k : Fin g, ⟪u, b k⟫_ℂ * ⟪b k, v⟫_ℂ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [hLeft k, hRight k]
+    _ = ⟪u, v⟫_ℂ := b.sum_inner_mul_inner u v
+
+theorem complexFibreOmegaH0BergmanKernel_basis_independent
+    (g : ℕ) (b b' : OrthonormalBasis (Fin g) ℂ H0)
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
+    (z w : ℂ) :
+    complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
+      complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b' i j z w := by
+  rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
+    complexFibreOmegaH0BergmanKernel_eq_riesz]
+
+/-- Exact Hermitian symmetry at the level of the ACTUAL original
+two-point omega section evaluation, for any chosen ON basis. -/
+theorem complexFibreOmegaH0BergmanKernel_hermitian
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ H0)
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
+    (z w : ℂ) :
+    complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
+      star (complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b j i w z) := by
+  rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
+    complexFibreOmegaH0BergmanKernel_eq_riesz]
+  exact (inner_conj_symm _ _).symm
+
+/-- In one actual local frame, the diagonal is precisely the
+operator-norm square of section evaluation (not an arbitrary area). -/
+theorem complexFibreOmegaH0BergmanKernel_diagonal
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ H0)
+    (i : ComplexFibreLineFrameChartIndex X σ ω)
+    (z : ℂ) :
+    complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i i z z =
+      ((‖complexFibreOmegaH0EvalContinuous
+        C σ hSmooth P A H i z‖ : ℂ) ^ 2) := by
+  rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
+    inner_self_eq_norm_sq_to_K]
+  congr 1
+  exact (InnerProductSpace.toDual ℂ H0).symm.norm_map
+    (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z)
+
 end ArithCoh.Archimedean
