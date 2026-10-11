@@ -1,0 +1,90 @@
+Exact global power stress campaign — execution dossier
+11 October 2026; branch codex/parshin-branch.
+
+SPECIFICATION AND TARGET
+The user requested execution of the stress test just designed. The current
+STRESS_TEST_CONSTRUCTION_2026-10-11.md supersedes the prior three-conic and
+inverse-cusp construction priorities. Its specification, design manifest,
+and supplied factor-allocation generator are frozen verbatim under
+sources/exact_norm_campaign_20261011. The target is full stable thickness
+with beta=3 and the full normalized field different retained.
+
+EXECUTED CONSTRUCTION
+Seed 20261011. Three source windows: A=1..32, A=128..256, and
+A=4096..4352; b=9A..10A, gcd(A,b)=1. The first window includes (1,9)
+and (1,10). Exactly 128 distinct source pairs are proposed per window.
+These are SOURCE scales, not certified intrinsic-height bins.
+
+The coefficient caps are 512,1024,2048 bits. All proposals have a sufficient
+output coefficient bound inside their cap for V<=U. Thus the search does
+not count an impossible coefficient box as a failed construction.
+
+Four nontrivial, distinct prime chunks are selected near the declared
+logarithmic weights 1:1:2:2, cycling through the six planned pressure
+milestones. The E/F primes are 1 modulo 4. The specified four quadratic
+characters are checked. Chunks avoid 6*T0 AND A^2-3b^2, so input contact
+already conflicting with B is excluded before factor allocation.
+This feasibility tightening replaced 12 profiles in the preliminary run.
+
+T0 is factored through its four explicit degree-one/two factors, with a
+30-second factor budget. Every factor block is checked for primality and
+its product is reconstructed. Source sixth-power identities and the fixed
+normalization factor gate g|54 are checked exactly for every proposal.
+The prescribed generator and an independently instrumented allocation
+loop agree on the number of inspected pairs. Every rejected pair consumes
+budget. The limits remain 4096 pairs and 65536 materialized divisors.
+
+RESULT
+384 source/chunk proposals; 1,564,928 allocation pairs inspected.
+No tested eligible pair passes the E fourth-power divisibility condition.
+Hence zero paired allocations, zero fourth-power denominator tests, zero
+algebraic curve seeds, zero complete arithmetic ledgers, and zero admitted
+stress rows. Five profiles in the first scale and one in the second finish
+all divisor pairs. The other 378 stop at the declared allocation budget.
+The partial searches are not exhaustive infeasibility claims.
+
+The constructor did NOT generate adequate stress. No best certified full
+rho3 exists because there is no complete row. The logarithmic input
+pressure stored in the data is planning information; it is not an actual
+arithmetic score and is not used to claim admission. There is no sequence
+across three intrinsic-height bins and no new coefficient constraint.
+
+LEAN RESULTS
+Algebra.lean proves the universal sixth-power norm identity, integrality
+of the source denominator, the source norm identity, allocation
+anti-invariant identity, recovered paired norm identity, the necessary
+E divisibility gate, the planning pressure equivalence, and campaign counts.
+
+Exclusions.lean proves the six completely searched source/chunk profiles
+infeasible. For each one, Lean verifies the source's prime factorization,
+constructs its COMPLETE divisor set, checks the exact E congruence for all
+eligible divisor pairs, and derives a quantified no-allocation theorem.
+These exclusions have no hypotheses postulating the failed search or its
+conclusion. They apply to the six prescribed profiles, not every chunk
+allocation or every source twist. The 378 partial searches are exact Python
+receipts, not universal Lean exclusions.
+
+GEOMETRIC GATES
+The stable atlas at u,v,B,P,s, actual Petri lattice at s, effective wild
+neighborhoods, explicit K0 and its entire discriminant, and compact metric
+bounds remain unbuilt. No candidate reached their certification stage.
+No unknown metric constant is set to zero and no plane discriminant is
+substituted for stable thickness. This failure is a construction outcome,
+not evidence for or against BMY and not a completed relative-Jacobian proof.
+
+REPRODUCTION
+Use a Python environment with SymPy:
+ python scripts/run_exact_norm_campaign.py
+ python scripts/generate_exact_norm_exclusions.py
+Then run focused checks:
+ lake env lean RequestProject/Parshin/ExactNormStress/Algebra.lean
+ lake env lean RequestProject/Parshin/ExactNormStress/Exclusions.lean
+No whole-project or Parshin-root build is needed.
+
+VERIFICATION
+Both focused Lean files passed (26 recursive theorem axiom checks).
+Only propext, Classical.choice, and Quot.sound occur; no sorryAx.
+The supplementary source scan passed across 3,479 Lean sources.
+Final data checks confirmed all 384 primitive input support gates and
+coefficient caps, and the six complete / 378 partial allocation outcomes.
+Verification receipts and SHA-256 provenance accompany this dossier.

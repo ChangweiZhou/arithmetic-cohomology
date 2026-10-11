@@ -1,0 +1,77 @@
+{
+  "branch": "codex/parshin-branch",
+  "campaign_seed": 20261011,
+  "sources": 384,
+  "allocation_pairs": 1564928,
+  "fully_exhausted_profiles": 6,
+  "budget_limited_profiles": 378,
+  "algebraic_seeds": 0,
+  "complete_geometric_ledgers": 0,
+  "admitted_stress_rows": 0,
+  "adequate_stress": false,
+  "certified_full_ratio": null,
+  "lean_checks": [
+    {
+      "module": "RequestProject/Parshin/ExactNormStress/Algebra.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 8,
+      "theorems": [
+        "ArithCoh.Parshin.ExactNormStress.norm_sixth",
+        "ArithCoh.Parshin.ExactNormStress.source_norm",
+        "ArithCoh.Parshin.ExactNormStress.source_denominator_even",
+        "ArithCoh.Parshin.ExactNormStress.allocation_anti",
+        "ArithCoh.Parshin.ExactNormStress.recovered_norm",
+        "ArithCoh.Parshin.ExactNormStress.allocation_requires_E",
+        "ArithCoh.Parshin.ExactNormStress.pressure_equivalence",
+        "ArithCoh.Parshin.ExactNormStress.execution_totals"
+      ]
+    },
+    {
+      "module": "RequestProject/Parshin/ExactNormStress/Exclusions.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 18,
+      "theorems": [
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate0",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion0",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation0",
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate1",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion1",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation1",
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate2",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion2",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation2",
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate3",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion3",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation3",
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate4",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion4",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation4",
+        "ArithCoh.Parshin.ExactNormStress.divisor_certificate5",
+        "ArithCoh.Parshin.ExactNormStress.finite_exclusion5",
+        "ArithCoh.Parshin.ExactNormStress.no_allocation5"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_guard_passed": true,
+  "sha256": {
+    "RequestProject/Parshin/ExactNormStress/Algebra.lean": "ed4327e269f53bfe42d908d59cfedef8dc5eae0b17a3f91a23f9be2aaf07e441",
+    "RequestProject/Parshin/ExactNormStress/Exclusions.lean": "7e77ef564c1006ef80c2890d19df5bde3528d7d28bc2b0162f1182905bee726d",
+    "scripts/run_exact_norm_campaign.py": "b826a999fe62c26e514fa3e06e65ab8fc29afad0ef003ca4c21379a8ddf26e19",
+    "scripts/generate_exact_norm_exclusions.py": "addae7f13136e8dbc32bfe4fffe0c66231ddc4449dad80c231f54902801d03c7",
+    "docs/Parshin/sources/exact_norm_campaign_20261011/SPECIFICATION.md": "fbe02a6e40db35f9daf59354b621cb4a9df7520873d0470900d268bdd35f8b0a",
+    "docs/Parshin/sources/exact_norm_campaign_20261011/design_generator.py": "afba9ba0fc07d4c1224755c32d46e436837cecb0654caac9c22bcbf3d86bf162",
+    "docs/Parshin/sources/exact_norm_campaign_20261011/design_manifest.json": "a1714d191d492387d80486114bc7e32331aab62684f33e42415367afd4ec2c71",
+    "docs/Parshin/sources/exact_norm_campaign_20261011/execution.log": "2347d7027883ff0c13ae16b07f9787784523b060e332266a2d3139cfb497cf2d",
+    "docs/Parshin/sources/exact_norm_campaign_20261011/results.json": "c2d8e249ea072911ef45323a174e392a46b605bb53ee8bb3076be065cee4f9a8",
+    "docs/Parshin/EXACT_NORM_STRESS_EXECUTION_2026-10-11.txt": "b9b5c728c85742be59f70736391682a26af8438d8a45e248ae5bb05f3e95796e",
+    "docs/Parshin/EXACT_NORM_STRESS_EXECUTION_2026-10-11.source-guard.json": "35c00763e6ac607739063e7b69ea768b0d1d892ac68a4a5a85bd4a4203204ea2",
+    "docs/Parshin/EXACT_NORM_STRESS_EXECUTION_2026-10-11.algebra-check.txt": "a2be0be4975b18eb77b8f275d51d5d559ffff264adb5fb15c9ecf54df94839e3",
+    "docs/Parshin/EXACT_NORM_STRESS_EXECUTION_2026-10-11.exclusions-check.txt": "318150428a944429a6dccc1d57deb2fe363e71496efdd7a1e63e898fe642868a"
+  },
+  "scope": "Exhaustive Lean exclusions for six prescribed source/chunk profiles only. Other searches are partial receipts, not universal exclusions."
+}
