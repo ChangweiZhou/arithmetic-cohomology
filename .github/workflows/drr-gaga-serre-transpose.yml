@@ -1,0 +1,39 @@
+name: DRR GAGA Serre transpose
+on:
+  push:
+    branches:
+      - claude/drr-gap-attack-20261010
+    paths:
+      - 'RequestProject/Archimedean/GagaSerreTranspose.lean'
+      - 'RequestProject/Archimedean/GagaSerreTransposeAudit.lean'
+      - '.github/workflows/drr-gaga-serre-transpose.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: drr-gaga-serre-transpose-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-serre-transpose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile actual H1 Serre transpose identity and print axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.GagaSerreTransposeAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Reject proof escapes
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
+               RequestProject/Archimedean/GagaSerreTranspose.lean; then exit 1; fi
