@@ -270,3 +270,25 @@ The p.422 coefficient `2gd λ` is consistent with
 cancellation along with the reverse §6→§8 composite. All new modules
 remain **unverified Lean drafts**; no available Lean/Lake compiler or
 GitHub Actions run has checked them in this session.
+
+
+### Diagonal self-intersection correction in the concurrent §2 producer
+
+The concurrent `ArakelovLocalKernelReverse.lean` was corrected at
+`740ab48`: it no longer assigns a finite length to
+`A/(f_p,f_p)`. Such a self-intersection quotient is generally
+not finite length. The proper Cartier-length premise now applies
+**only to p ≠ q**, while `selfFinite(p)` supplies the geometric
+diagonal via the still-open adjunction/moving comparison.
+
+`ArakelovFiniteKernelInfinityGluing.lean` was updated at
+`1f69b4b` to use precisely the corrected signature:
+`[DecidableEq Prime]`, a `p ≠ q` local length certificate, and a
+separate `selfFinite` argument. The definitional equality between
+the resulting full Cartier/Green pairing and our infinity-extension
+formula remains intact. This is a **source-compatible repair**, not
+a claim that diagonal geometric self-intersection has been proved.
+The overall conditional `ReverseNoetherToOriginalFibreGaussian`
+endpoint still requires real geometric diagonal, finite support and
+principal-divisor realization before it can be instantiated on the
+original arithmetic surface.
