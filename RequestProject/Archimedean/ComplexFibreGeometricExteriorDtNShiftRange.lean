@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNShiftCoercive
 public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+public import Mathlib.Analysis.Normed.Operator.Prod
 
 set_option autoImplicit false
 
