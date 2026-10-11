@@ -1,0 +1,121 @@
+module
+public import RequestProject.Mumford.PrincipalConormalUnit
+
+/-!
+# The original Cartier normal dual under a unit equation change
+
+On I/I², [uf] is the image of the ORIGINAL generator under the residue
+unit. The inverse residue unit on Hom_D(I/I²,D) cancels this change,
+uniquely and with its strict two-unit cocycle. No synthetic line map.
+Lean source candidate awaiting kernel compilation.
+-/
+@[expose] public section
+noncomputable section
+
+namespace ArithCoh.Mumford.PrincipalConormalNormalDualUnit
+open PrincipalConormalFrame PrincipalConormalUnit
+
+variable {A : Type*} [CommRing A]
+
+/-- A genuine invertible residue class in the ORIGINAL Cartier quotient. -/
+def residueUnit (f : A) (u : Aˣ) : DivisorRing f :=
+  Ideal.Quotient.mk (EquationIdeal f) (u : A)
+
+def residueUnitInv (f : A) (u : Aˣ) : DivisorRing f :=
+  Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)
+
+theorem residueUnit_mul_inv (f : A) (u : Aˣ) :
+    residueUnit f u * residueUnitInv f u = 1 := by
+  unfold residueUnit residueUnitInv
+  rw [← map_mul]
+  simp
+
+theorem residueUnit_inv_mul (f : A) (u : Aˣ) :
+    residueUnitInv f u * residueUnit f u = 1 := by
+  rw [mul_comm]
+  exact residueUnit_mul_inv f u
+
+/-- Equality in the actual Cartier conormal over D=A/I, not merely
+an equality after restriction of scalars to the ambient ring A. -/
+theorem unitEquationClass_quotient (f : A) (u : Aˣ) :
+    (EquationIdeal f).toCotangent (unitEquationElement f u) =
+      residueUnit f u • equationClass f := by
+  change (EquationIdeal f).toCotangent ((u : A) • equationElement f) = _
+  rw [← generatorMap_mk f (u : A)]
+  simp only [generatorMap, LinearMap.smulRight_apply, LinearMap.id_apply]
+  rfl
+
+/-- The actual normal functional evaluated on [u f], with no
+new normal-line type or chosen target isomorphism. -/
+def normalUnitEvaluation (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) : DivisorRing f :=
+  φ ((EquationIdeal f).toCotangent (unitEquationElement f u))
+
+/-- Change of the ORIGINAL dual frame, induced by the inverse residue
+unit. Its value is in the existing normal dual. -/
+def normalReframe (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent :=
+  residueUnitInv f u • φ
+
+theorem normalUnitEvaluation_eq (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalUnitEvaluation f u φ = residueUnit f u * normalFrame f hf φ := by
+  unfold normalUnitEvaluation
+  rw [unitEquationClass_quotient, map_smul, normalFrame_apply]
+  exact smul_eq_mul _ _
+
+theorem normalReframe_coordinate (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalFrame f hf (normalReframe f u φ) =
+      residueUnitInv f u * normalFrame f hf φ := by
+  unfold normalReframe
+  rw [map_smul]
+  exact smul_eq_mul _ _
+
+/-- **Unit normalization of the ACTUAL normal dual.** The inverse
+unit on the normal functional cancels evaluation on [u f]. -/
+theorem normalReframe_cancellation (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalUnitEvaluation f u (normalReframe f u φ) = normalFrame f hf φ := by
+  rw [normalUnitEvaluation_eq, normalReframe_coordinate]
+  rw [← mul_assoc, residueUnit_mul_inv, one_mul]
+
+/-- The new equation-frame evaluation uniquely specifies the inverse
+normal frame. No abstract comparison is given as a hypothesis. -/
+theorem normalReframe_unique (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
+    (φ ψ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent)
+    (h : normalUnitEvaluation f u ψ = normalFrame f hf φ) :
+    ψ = normalReframe f u φ := by
+  apply (normalFrame f hf).injective
+  rw [normalReframe_coordinate]
+  rw [normalUnitEvaluation_eq] at h
+  calc
+    normalFrame f hf ψ = (residueUnitInv f u * residueUnit f u) *
+        normalFrame f hf ψ := by rw [residueUnit_inv_mul, one_mul]
+    _ = residueUnitInv f u * (residueUnit f u * normalFrame f hf ψ) := by ring
+    _ = residueUnitInv f u * normalFrame f hf φ := by rw [h]
+
+/-- A second ambient-equation unit changes the dual frame by the
+inverse product, giving the actual two-unit cocycle on the dual. -/
+theorem normalReframe_cocycle (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u v : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalReframe f (u * v) φ = normalReframe f u (normalReframe f v φ) := by
+  apply (normalFrame f hf).injective
+  rw [normalReframe_coordinate, normalReframe_coordinate,
+    normalReframe_coordinate]
+  change (Ideal.Quotient.mk (EquationIdeal f) (((u * v)⁻¹ : Aˣ) : A)) *
+      normalFrame f hf φ =
+      (Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)) *
+        ((Ideal.Quotient.mk (EquationIdeal f) ((v⁻¹ : Aˣ) : A)) *
+          normalFrame f hf φ)
+  rw [← mul_assoc, ← map_mul]
+  congr 1
+  simp [mul_comm]
+
+end ArithCoh.Mumford.PrincipalConormalNormalDualUnit
