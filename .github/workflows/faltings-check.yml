@@ -50,6 +50,7 @@ jobs:
           set -euo pipefail
           lake env lean RequestProject/Faltings/Calculus/GreenRegularPartElementary.lean
           lake build RequestProject.Faltings.Calculus.GreenLogarithmicCharge
+          lake build RequestProject.Faltings.Calculus.GreenHeatCorrectionIntegrability
           lake env lean RequestProject/Faltings/Calculus/GreenLogarithmicChargeAudit.lean
       - name: Typecheck independent proofs and show all errors
         if: github.ref != 'refs/heads/codex/faltings1984-regularpart-20261010'
