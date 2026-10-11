@@ -133,4 +133,115 @@ theorem reducible_tsum_le_positive_pair_tsum
     (fun D => le_of_eq (hTerm D))
     ENNReal.summable ENNReal.summable
 
+
+/-!
+## Complete ordered-pair convolution
+
+The preceding injective majorant is only useful after grouping
+positive pairs by the first summand's degree j. The next equivalence
+constructs precisely that finite decomposition, and Tonelli's theorem
+supplies the original Dirichlet convolution (in ℝ≥0∞).
+-/
+
+/-- Ordered positive divisor pairs of total generic degree d are
+exactly the disjoint union, over 1≤j<d, of degree-j and degree-(d-j)
+pairs. This is a constructed bijection, not a union hypothesis. -/
+noncomputable def positivePairDegreeSigmaEquiv :
+    {p : Div × Div // IsPositivePairAtDegree degree d p} ≃
+      (Σ j : {j : ℕ // j ∈ properDegreeSplits d},
+        {A : Div // degree A = j.val} ×
+          {B : Div // degree B = d - j.val}) where
+  toFun p :=
+    ⟨⟨degree p.val.1, by
+        apply (mem_properDegreeSplits_iff d (degree p.val.1)).2
+        obtain ⟨hA, hB, hTotal⟩ := p.property
+        constructor
+        · omega
+        · omega⟩,
+      (⟨p.val.1, rfl⟩, ⟨p.val.2, by
+        obtain ⟨_, _, hTotal⟩ := p.property
+        omega⟩)⟩
+  invFun p :=
+    ⟨(p.2.1.val, p.2.2.val), by
+      obtain ⟨hJpos, hJlt⟩ :=
+        (mem_properDegreeSplits_iff d p.1.val).1 p.1.property
+      change 0 < degree p.2.1.val ∧
+        0 < degree p.2.2.val ∧
+        degree p.2.1.val + degree p.2.2.val = d
+      have hA := p.2.1.property
+      have hB := p.2.2.property
+      rw [hA, hB]
+      omega⟩
+  left_inv := by
+    intro p
+    apply Subtype.ext
+    rfl
+  right_inv := by
+    rintro ⟨⟨j, hj⟩, ⟨⟨A, hA⟩, ⟨B, hB⟩⟩
+    cases hA
+    rfl
+
+/-- Exact Tonelli decomposition of the positive-pair sum into the
+finite proper-degree convolution. All sums are nonnegative, so NO
+unproved convergence or exchange-of-infinite-sums premise is needed. -/
+theorem positive_pair_tsum_eq_degree_convolution
+    (weight : Div → ℝ≥0∞) :
+    (∑' p : {p : Div × Div // IsPositivePairAtDegree degree d p},
+      weight p.val.1 * weight p.val.2) =
+      ∑' j : {j : ℕ // j ∈ properDegreeSplits d},
+        (∑' A : {A : Div // degree A = j.val}, weight A.val) *
+        (∑' B : {B : Div // degree B = d - j.val}, weight B.val) := by
+  let e := positivePairDegreeSigmaEquiv degree d
+  calc
+    (∑' p : {p : Div × Div // IsPositivePairAtDegree degree d p},
+      weight p.val.1 * weight p.val.2) =
+      ∑' z : (Σ j : {j : ℕ // j ∈ properDegreeSplits d},
+        {A : Div // degree A = j.val} ×
+          {B : Div // degree B = d - j.val}),
+        weight (e.symm z).val.1 * weight (e.symm z).val.2 := by
+          simpa using (e.symm.tsum_eq
+            (fun p : {p : Div × Div //
+              IsPositivePairAtDegree degree d p} =>
+                weight p.val.1 * weight p.val.2))
+    _ = ∑' j : {j : ℕ // j ∈ properDegreeSplits d},
+        ∑' p : {A : Div // degree A = j.val} ×
+          {B : Div // degree B = d - j.val},
+          weight p.1.val * weight p.2.val := by
+          rw [ENNReal.tsum_sigma]
+          rfl
+    _ = _ := by
+      apply tsum_congr
+      intro j
+      rw [ENNReal.tsum_prod]
+      simp_rw [ENNReal.tsum_mul_left]
+      rw [ENNReal.tsum_mul_right]
+
+/-- Faltings pp.422-423: COMPLETE conditional arithmetic-divisor
+convolution majorant, with the inequality, injective counting and
+FINITE degree partition all deduced rather than postulated.
+
+Only geometric additive degree and multiplicative height weight remain
+to be attached to the actual effective arithmetic-divisor monoid.
+The exact original -2-curve quotient may invalidate a naive free
+monoid model, so that identification must be audited independently. -/
+theorem reducible_tsum_le_degree_convolution
+    (hDegreeAdd : ∀ A B : Div,
+      degree (A+B) = degree A + degree B)
+    (weight : Div → ℝ≥0∞)
+    (hWeightMul : ∀ A B : Div,
+      weight (A+B) = weight A * weight B) :
+    (∑' D : {D : Div // IsReducibleAtDegree degree d D},
+      weight D.val) ≤
+      ∑' j : {j : ℕ // j ∈ properDegreeSplits d},
+        (∑' A : {A : Div // degree A = j.val}, weight A.val) *
+        (∑' B : {B : Div // degree B = d - j.val}, weight B.val) := by
+  calc
+    (∑' D : {D : Div // IsReducibleAtDegree degree d D},
+        weight D.val) ≤
+      ∑' p : {p : Div × Div // IsPositivePairAtDegree degree d p},
+        weight p.val.1 * weight p.val.2 :=
+      reducible_tsum_le_positive_pair_tsum degree d
+        hDegreeAdd weight hWeightMul
+    _ = _ := positive_pair_tsum_eq_degree_convolution degree d weight
+
 end ArithCoh.Faltings.Calculus
