@@ -1,0 +1,105 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual complex cotangent-fibre equivalence from the analytic derivative evaluator on a constructed genuine principal chart.",
+  "construction": "The smooth relative curve produces an actual affine principal refinement and a rank-one basis for its K\u00e4hler differentials. Scalar extension along the literal inverse-chart point evaluation has dimension one; the coordinate differential maps to one, so the constructed evaluator is bijective.",
+  "inputs": "Original projective flat relative curve, complex embedding, smooth relative dimension one, and actual complex point. No cotangent frame or Jacobian equality is supplied as a premise.",
+  "remaining": "Actual local coordinate differential frames, canonical omegaAdj identification, cup/trace compatibility, GAGA and integral transport remain separate.",
+  "compatibility": "The six source-identical generic reuse inputs are ordinary Lean imports. The two new actual consumers are ordinary imports too; the generic scalar-extension helper remains in module mode. No accepted input was rebuilt.",
+  "publication_scope": "Separate later local package, outside the pending 34-file approval. Its six generic reuse dependencies and exact attribution are frozen with their existing accepted receipts.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ScalarExtensionRankOne.lean",
+      "source_sha256": "d6ea452180a43daf9300356aa906b7ad742eea3b4fe663043ea323c30624ed13",
+      "result": {
+        "module": "RequestProject.Archimedean.ScalarExtensionRankOne",
+        "source_sha256": "d6ea452180a43daf9300356aa906b7ad742eea3b4fe663043ea323c30624ed13",
+        "exit_code": 0,
+        "seconds": 1.868702766005299,
+        "log": "ScalarExtensionRankOne-actual-cotangent-fibre-scalarextensionrankone-typed02-20261011T0700.log",
+        "finished_at_utc": "2026-10-11T07:02:57.647283+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.lean",
+      "source_sha256": "5b2c37a99b18ead4f7d8f99cb290b7256271cc27d43cbaeb82427b8f2cb3fb0a",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis",
+        "source_sha256": "5b2c37a99b18ead4f7d8f99cb290b7256271cc27d43cbaeb82427b8f2cb3fb0a",
+        "exit_code": 0,
+        "seconds": 5.028015557996696,
+        "log": "ComplexFibrePrincipalKaehlerBasis-actual-cotangent-fibre-complexfibreprincipalkaehlerbasis-ordinary03-20261011T0710.log",
+        "finished_at_utc": "2026-10-11T07:10:21.590483+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCotangentFibre.lean",
+      "source_sha256": "eab23978ff7272ca516758627cade08cd0061bf20d3e457c9f3dc0a7153e2d3b",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCotangentFibre",
+        "source_sha256": "eab23978ff7272ca516758627cade08cd0061bf20d3e457c9f3dc0a7153e2d3b",
+        "exit_code": 0,
+        "seconds": 6.0301148899889085,
+        "log": "ComplexFibreCotangentFibre-actual-cotangent-fibre-complexfibrecotangentfibre-ordinary03-20261011T0710.log",
+        "finished_at_utc": "2026-10-11T07:10:27.658301+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/CotangentFibreAudit.lean",
+      "source_sha256": "f88ab0b5b2290f2d7bca3d1d7f3b24cc2d516ace7453864a1411fc6fd4eb8b12",
+      "result": {
+        "module": "Verification.CotangentFibreAudit",
+        "source_sha256": "f88ab0b5b2290f2d7bca3d1d7f3b24cc2d516ace7453864a1411fc6fd4eb8b12",
+        "exit_code": 0,
+        "seconds": 13.453498332004528,
+        "log": "CotangentFibreAudit-actual-cotangent-fibre-cotangentfibreaudit-ordinary03-20261011T0710.log",
+        "finished_at_utc": "2026-10-11T07:10:41.144812+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "74a6594a430ec51a2d79d9ac58d50f0f9f56e08a1997b3a3f62e622c325e50cc",
+      "log_path": "docs/Integration/Logs/actual-cotangent-fibre-2026-10-11/CotangentFibreAudit-actual-cotangent-fibre-cotangentfibreaudit-ordinary03-20261011T0710.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.scalarExtension_lift_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChosenChart_exists_principalKaehlerBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibrePrincipalCotangentEvaluation_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibrePrincipalCotangentEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChosenChart_exists_cotangentFibreEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}
