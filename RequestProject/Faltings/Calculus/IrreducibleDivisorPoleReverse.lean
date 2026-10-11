@@ -96,7 +96,7 @@ theorem infinitely_many_irreducibles_of_positive_pole
     Infinite Irred := by
   classical
   by_contra hNotInfinite
-  haveI : Finite Irred := not_infinite_iff.mp hNotInfinite
+  haveI : Finite Irred := Finite.of_not_infinite hNotInfinite
   letI : Fintype Irred := Fintype.ofFinite Irred
   have hSeriesContinuous : Continuous
       (fun s : ℝ => ∑ E : Irred, Real.exp (-s * height E)) := by
