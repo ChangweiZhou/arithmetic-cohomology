@@ -1,4 +1,4 @@
-import RequestProject.Faltings.Calculus.Section1SupportDescentReverse
+import RequestProject.Round4E.ProjectiveCurve
 import RequestProject.Faltings.Calculus.ArakelovLocalKernelReverse
 import Mathlib.Data.ENat.Basic
 
