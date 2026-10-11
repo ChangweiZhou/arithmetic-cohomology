@@ -70,6 +70,35 @@ theorem orders_of_integral_scalar
     _ = -count K p D := by rw [hRatio]
     _ = delta p := by rw [hD, count_divisorIdeal, Finsupp.neg_apply]; ring
 
+/-- Two unpowered integral scalars carrying the SAME original determinant
+lattice onto the SAME target differ by a base unit, as detected by their
+principal fractional ideals. This does NOT force a sign, so it does not
+establish a canonical geometric or metrized Mumford normalization. -/
+theorem integral_comparison_scalar_unique_up_to_unit
+    (I H D : FractionalIdeal (𝓞 K)⁰ K)
+    (hI : I ≠ 0) (q r : K) (hq : q ≠ 0) (hr : r ≠ 0)
+    (hMapQ : spanSingleton (𝓞 K)⁰ q * I = H * D)
+    (hMapR : spanSingleton (𝓞 K)⁰ r * I = H * D) :
+    spanSingleton (𝓞 K)⁰ (q * r⁻¹) = 1 := by
+  have hspan :
+      spanSingleton (𝓞 K)⁰ q = spanSingleton (𝓞 K)⁰ r := by
+    calc
+      spanSingleton (𝓞 K)⁰ q =
+          (spanSingleton (𝓞 K)⁰ q * I) * I⁻¹ := by
+            rw [mul_assoc, mul_inv_cancel₀ hI, mul_one]
+      _ = (spanSingleton (𝓞 K)⁰ r * I) * I⁻¹ := by
+            rw [hMapQ, hMapR]
+      _ = spanSingleton (𝓞 K)⁰ r := by
+            rw [mul_assoc, mul_inv_cancel₀ hI, mul_one]
+  calc
+    spanSingleton (𝓞 K)⁰ (q * r⁻¹) =
+        spanSingleton (𝓞 K)⁰ q * spanSingleton (𝓞 K)⁰ r⁻¹ := by
+          rw [spanSingleton_mul_spanSingleton]
+    _ = spanSingleton (𝓞 K)⁰ r *
+          (spanSingleton (𝓞 K)⁰ r)⁻¹ := by
+            rw [hspan, spanSingleton_inv]
+    _ = 1 := mul_inv_cancel₀ (spanSingleton_ne_zero_iff.mpr hr)
+
 /-- The unpowered section constructed from the coprime powered scalars,
 with the inverse orientation required by the original Noether line. -/
 noncomputable def coprimeMumfordSection
