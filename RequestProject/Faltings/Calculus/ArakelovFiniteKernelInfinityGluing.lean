@@ -89,53 +89,55 @@ theorem arakelovInfinityExtension_eq_pairingReverse
   rfl
 
 /-- A single finite-part producer from actual local Cartier length
-and Green symmetry data on a chosen finite-support chart.
+and Green symmetry data on a chosen finite-support chart,\nwith diagonal self-intersection supplied separately. Only p ≠ q\nrequires a finite local Cartier quotient-length certificate.
 The outputs of the other agent are reused rather than reconstructed. -/
 noncomputable def finiteCartierGreenAdditiveIntersection
-    [Fintype Prime] {Z : Type*} [Fintype Z]
+    [Fintype Prime] [DecidableEq Prime] {Z : Type*} [Fintype Z]
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z)
         (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
     (P : Z → Ideal (𝓞 K))
+    (selfFinite : Prime → ℝ)
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (hGreen : ∀ p q w, g p q w = g q p w) :
     AdditiveIntersection (FiniteWeilFormal Prime) :=
   finiteKernelAdditiveIntersection
-    (totalArithmeticKernel P multiplicity g)
+    (totalArithmeticKernel P multiplicity selfFinite g)
     (totalArithmeticKernel_symm_of_Cartier_Green
-      A equation multiplicity hLength P g hGreen)
+      A equation multiplicity hLength P selfFinite g hGreen)
 
 /-- The globally assembled pairing of the concurrent reverse §2
 track is definitionally the extension of the local Cartier/Green
 finite restriction by the correctly weighted real infinity fibres. -/
 theorem localCartierGreen_fullPair_eq_extension
-    [Fintype Prime] {Z : Type*} [Fintype Z]
+    [Fintype Prime] [DecidableEq Prime] {Z : Type*} [Fintype Z]
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
-    (hLength : ∀ p q z,
+    (hLength : ∀ p q, p ≠ q → ∀ z,
       finiteCartierIntersectionLength (A z)
         (equation p z) (equation q z) =
         (multiplicity p q z : ℕ∞))
     (P : Z → Ideal (𝓞 K))
+    (selfFinite : Prime → ℝ)
     (g : Prime → Prime → NumberField.InfinitePlace K → ℝ)
     (hGreen : ∀ p q w, g p q w = g q p w)
     (degree : Prime → ℝ)
     (D E : FormalArakelovDivisor Prime (NumberField.InfinitePlace K)) :
     (arakelovInfinityExtension
         (finiteCartierGreenAdditiveIntersection
-          A equation multiplicity hLength P g hGreen)
+          A equation multiplicity hLength P selfFinite g hGreen)
         (finiteGenericDegreeHom degree)).pair D E =
       arakelovPairingReverse
-        (totalArithmeticKernel P multiplicity g) degree D E :=
+        (totalArithmeticKernel P multiplicity selfFinite g) degree D E :=
   arakelovInfinityExtension_eq_pairingReverse
-    (totalArithmeticKernel P multiplicity g)
+    (totalArithmeticKernel P multiplicity selfFinite g)
     (totalArithmeticKernel_symm_of_Cartier_Green
-      A equation multiplicity hLength P g hGreen)
+      A equation multiplicity hLength P selfFinite g hGreen)
     degree D E
 
 /-- The product-formula principal cancellation is transported to the
