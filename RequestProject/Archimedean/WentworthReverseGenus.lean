@@ -16,7 +16,7 @@ The analytic inputs are visible:
 * actual surface relation δ(M) + 6 log Q(M) = actualC(g);
 * separating δ degeneration;
 * separating log Q degeneration (Proposition 5.1);
-* actual genus-zero and genus-one values.
+* formal genus-zero extrapolation and actual genus-one anchor.
 
 A nontrivial filter is necessary when using uniqueness of asymptotic
 limits.  This file does not assume a target coefficient identity.
@@ -88,7 +88,7 @@ separating-genus recurrence.
 filter.  The limits carry *no* target coefficient equality.
 
 The leading logarithms cancel solely because A_delta = 6 A_Q.
-The delta residual tends to delta_plus+delta_minus; the log Q residual
+The residual of deltaT + A_delta*log|t| tends to delta_plus+delta_minus; the log Q residual
 tends to logQ_plus+logQ_minus - c0/6.
 
 This theorem isolates, rather than proves, the geometric identifications,
@@ -105,7 +105,7 @@ theorem splitting_from_delta_and_logQ_limits
     (hminus : GenusConstantRelation actualC g₂ deltaMinus logQMinus)
     (hfamily : ∀ t, GenusConstantRelation actualC (g₁ + g₂)
       (deltaT t) (logQT t))
-    (hdelta : Tendsto (fun t => deltaT t - A_delta * L t) F
+    (hdelta : Tendsto (fun t => deltaT t + A_delta * L t) F
       (nhds (deltaPlus + deltaMinus)))
     (hQ : Tendsto (fun t => logQT t - A_Q * L t) F
       (nhds (logQPlus + logQMinus - wC0 ζd / 6))) :
@@ -117,7 +117,7 @@ theorem splitting_from_delta_and_logQ_limits
     exact tendsto_const_nhds.mul hQ
   have hsum := hdelta.add hscale
   have hpoint (t : α) :
-      (deltaT t - A_delta * L t) +
+      (deltaT t + A_delta * L t) +
           6 * (logQT t - A_Q * L t) = actualC (g₁ + g₂) := by
     calc
       _ = deltaT t + 6 * logQT t := by
@@ -125,7 +125,7 @@ theorem splitting_from_delta_and_logQ_limits
         ring
       _ = actualC (g₁ + g₂) := hfamily t
   have hfun :
-      (fun t : α => (deltaT t - A_delta * L t) +
+      (fun t : α => (deltaT t + A_delta * L t) +
         6 * (logQT t - A_Q * L t)) =
           (fun _ : α => actualC (g₁ + g₂)) := by
     funext t
