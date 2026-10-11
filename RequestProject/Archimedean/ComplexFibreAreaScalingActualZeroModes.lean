@@ -57,6 +57,7 @@ theorem complexFibreAreaScale_heatZeroIndex_card :
       C σ hSmooth L P A H]
   have hr := complexFibreIntegratedResolventEigenspace_areaScale_finrank
     C σ hSmooth L P A H c hc (0 : ℂ) (by norm_num) (by norm_num)
-  simpa using hr.symm
+  rw [mul_zero, add_zero, inv_one, add_zero, inv_one] at hr
+  exact hr.symm
 
 end ArithCoh.Archimedean

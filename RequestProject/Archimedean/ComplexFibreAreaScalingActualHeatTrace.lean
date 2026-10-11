@@ -105,7 +105,7 @@ theorem complexFibreAreaScaleHeat_transport_diagonal
   rw [complexFibreIntegratedHeatNNReal_scaled_transportBasis
     C σ hSmooth L P A H c hc i (Real.toNNReal t),
     inner_smul_right, inner_self_eq_norm_sq_to_K,
-    (BT).orthonormal.norm_eq_one, one_pow, Complex.ofReal_one, mul_one,
+    (BT).orthonormal.norm_eq_one, RCLike.ofReal_one, one_pow, mul_one,
     Real.coe_toNNReal t ht]
   congr 1
   ring

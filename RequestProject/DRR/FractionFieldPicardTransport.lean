@@ -116,6 +116,7 @@ theorem detClass_eq_of_detIdeal_principal_map
     detClass b Λ hΛ = detClass c Γ hΓ := by
   have hmapUnit :
       IsUnit (Submodule.map e.toLinearMap (detIdeal b Λ)) := by
+    rw [← hΛ.unit_spec]
     rw [← mapSubmoduleUnit_val e hΛ.unit]
     exact (mapSubmoduleUnit e hΛ.unit).isUnit
   have hval :
