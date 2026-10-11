@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Data.Real.Archimedean
 import Mathlib.Tactic
 
 /-!
