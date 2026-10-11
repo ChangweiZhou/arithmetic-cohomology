@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
@@ -71,6 +71,32 @@ theorem epsteinMellin_residue_coefficient_pos
   unfold epsteinMellinFactor
   positivity
 
+/-- At a positive critical exponent the explicit Gamma/pi Mellin
+prefactor is continuous. This is DERIVED from Mathlib's real
+Gamma differentiability, not an independent assumption about
+a completed zeta function or its pole. -/
+theorem epsteinMellinFactor_tendsto_of_pos
+    (N : ℝ) (hN : 0 < N) :
+    Tendsto epsteinMellinFactor
+      (𝓝[>] N) (𝓝 (epsteinMellinFactor N)) := by
+  have hNhalf : 0 < N/2 := by linarith
+  have hNoPole : ∀ m : ℕ, N/2 ≠ -(m:ℝ) := by
+    intro m h
+    have hm : (0:ℝ) ≤ (m:ℝ) := Nat.cast_nonneg _
+    linarith
+  have hGamma :
+      ContinuousAt (fun s : ℝ => Real.Gamma (s/2)) N :=
+    (Real.differentiableAt_Gamma hNoPole).continuousAt.comp N
+      (by fun_prop)
+  have hPi :
+      ContinuousAt (fun s : ℝ => Real.pi^(s/2)) N := by
+    fun_prop
+  have hFactor : ContinuousAt epsteinMellinFactor N := by
+    unfold epsteinMellinFactor
+    exact hPi.div hGamma
+      (ne_of_gt (Real.Gamma_pos_of_pos hNhalf))
+  exact hFactor.tendsto.mono_left nhdsWithin_le_nhds
+
 /-- The SOURCE Mellin singular term isolates a positive simple
 right-hand Epstein pole.
 
@@ -81,8 +107,9 @@ a finite right-hand limit; a future producer should identify
 the actual theta-integral formula and prove this regularity
 from Gaussian exponential decay.
 
-The other input, `hFactor`, is ordinary continuity of the known
-Gamma/pi prefactor; it does NOT contain any new zeta information.
+The continuity of the known Gamma/pi prefactor is PROVED above,
+using the pinned Gamma differentiability theorem; it is no longer
+a hypothesis of the Epstein-pole endpoint.
 -/
 theorem epstein_positive_pole_of_theta_Mellin_expansion
     (N c delta : ℝ) (Z regularTail : ℝ → ℝ)
@@ -92,9 +119,7 @@ theorem epstein_positive_pole_of_theta_Mellin_expansion
       Z s = epsteinMellinFactor s *
         (2/(c*(s-N)) + regularTail s))
     (hRegular : Tendsto regularTail
-      (𝓝[>] N) (𝓝 R))
-    (hFactor : Tendsto epsteinMellinFactor
-      (𝓝[>] N) (𝓝 (epsteinMellinFactor N))) :
+      (𝓝[>] N) (𝓝 R)) :
     Tendsto (fun s => (s-N)*Z s)
       (𝓝[>] N)
       (𝓝 (2*epsteinMellinFactor N/c)) ∧
@@ -112,6 +137,7 @@ theorem epstein_positive_pole_of_theta_Mellin_expansion
       epsteinMellinFactor s *
         (2/c + (s-N)*regularTail s))
       (𝓝[>] N) (𝓝 (2*epsteinMellinFactor N/c)) := by
+    have hFactor := epsteinMellinFactor_tendsto_of_pos N hN
     have hh := hFactor.mul (tendsto_const_nhds.add hRegZero)
     convert hh using 1 <;> ring
   have hLocal :
