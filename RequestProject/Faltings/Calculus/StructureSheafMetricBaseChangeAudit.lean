@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.StructureSheafMetricBaseChange
+
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointEvaluation_comp
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_mul
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_eq_zero_iff
+#print axioms ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_pullback
