@@ -2,6 +2,7 @@ import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
 import RequestProject.Faltings.Calculus.DivisorZetaGlobalPoleFromPacking
 import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
 import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
+import RequestProject.Faltings.Calculus.DivisorZetaFiniteIndexCosetGaussian
 
 /-!
 Narrow independent acceptance test: Faltings 1984 §8 Theorem 8,
@@ -32,3 +33,8 @@ Mathematical original-geometry requirements remain:
 #print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_discrete_ZLattice
 #print axioms ArithCoh.Faltings.Calculus.class_gaussian_envelope_summable
 #print axioms ArithCoh.Faltings.Calculus.global_positive_divisor_pole_of_uniform_section_packing
+
+#print axioms ArithCoh.Faltings.Calculus.shifted_norm_square_lower
+#print axioms ArithCoh.Faltings.Calculus.translated_gaussian_le_unshifted
+#print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_lattice_translate
+#print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_finitely_many_cosets
