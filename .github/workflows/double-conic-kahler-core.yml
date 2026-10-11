@@ -1,0 +1,30 @@
+name: Double-conic actual Kahler frame (isolated core)
+on:
+  push:
+    branches:
+      - codex/double-conic-actual-kahler-20261010
+    paths:
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerFrame.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerFrameAudit.lean'
+      - '.github/workflows/double-conic-kahler-core.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Parshin.DoubleConicSections.KaehlerFrameAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

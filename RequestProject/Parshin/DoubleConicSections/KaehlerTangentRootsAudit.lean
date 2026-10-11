@@ -1,0 +1,4 @@
+import RequestProject.Parshin.DoubleConicSections.KaehlerTangentRoots
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_u_relation
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_y_relation
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_generators_reduce
