@@ -1,0 +1,83 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/ciani_full_parameter_thickness_20261010/CIANI_FULL_PARAMETER_THICKNESS.md": "159ef97a59fc94ab5f72b88397a242e1c15af9b6f89f2a4bb3a4da94ffe6f959",
+    "docs/Parshin/sources/ciani_full_parameter_thickness_20261010/README.md": "da2171fcd22550a1196ea989ffbcf2f4cd9198136ab1e89d761294352356f750",
+    "docs/Parshin/sources/ciani_full_parameter_thickness_20261010/sha256_manifest.json": "186604454e170391f4957c3549fb5a7dd9e4c6e5b0a0ec92a833f859428ed68f",
+    "docs/Parshin/sources/ciani_full_parameter_thickness_20261010/verification.json": "8fe05a13828fc7c43d38f45671ea5f6f909ca3c3a659fc734b413a715ecda4b2",
+    "docs/Parshin/sources/ciani_full_parameter_thickness_20261010/verify_quotient_switch.py": "46af635dbbfe3bd341a433ce32375963fc1873cfff16973272788fe53ef04d94"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.CianiFullThickness.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-11T02:15:29.877228+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exit_code": 0,
+  "head_at_end": "a96092dc83ce0598923515db6da35c9aba451a38",
+  "head_at_start": "a96092dc83ce0598923515db6da35c9aba451a38",
+  "jobs": 3128,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Quot.sound, Classical.choice]",
+    "declarations": 146,
+    "module_counts": {
+      "RequestProject.Parshin.CianiFullThickness.Constants": 21,
+      "RequestProject.Parshin.CianiFullThickness.Consumer": 4,
+      "RequestProject.Parshin.CianiFullThickness.DenominatorBudgets": 10,
+      "RequestProject.Parshin.CianiFullThickness.Ledger": 6,
+      "RequestProject.Parshin.CianiFullThickness.LogBudget": 3,
+      "RequestProject.Parshin.CianiFullThickness.ModularCost": 4,
+      "RequestProject.Parshin.CianiFullThickness.Moving": 5,
+      "RequestProject.Parshin.CianiFullThickness.QuotientAlgebra": 24,
+      "RequestProject.Parshin.CianiFullThickness.Rotation": 21,
+      "RequestProject.Parshin.CianiFullThickness.Size": 8,
+      "RequestProject.Parshin.CianiFullThickness.Transport": 40
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/CianiFullThickness.lean": "34736b204c6692b822a3cd074b729ceee1b635b499b513ae688ec5247180bd23",
+    "RequestProject/Parshin/CianiFullThickness/Audit.lean": "507f107bef263926b6fccc3e9c744c40c711e6cf38a0268421a335354e789b59",
+    "RequestProject/Parshin/CianiFullThickness/Constants.lean": "e66f74345acb4e6f9d440e3d2d9d7368133598a6e02cfb317c73625f5dadfb63",
+    "RequestProject/Parshin/CianiFullThickness/Consumer.lean": "9db12a5adcbc0e05584527866c5e816e28097b5297ef869e29d49e8108414d26",
+    "RequestProject/Parshin/CianiFullThickness/DenominatorBudgets.lean": "aaa5eb4197b744f2e6b1e55a45b8215b8d841f16c67a68d22dab14d0f9c381a1",
+    "RequestProject/Parshin/CianiFullThickness/Ledger.lean": "61158490df3e8da4c8cdb14ff966f471888acaa9f5bed8b65b97e2c041f6a559",
+    "RequestProject/Parshin/CianiFullThickness/LogBudget.lean": "3950828ec862089aee76c2e5349461582d52b0f95a4e36c0b5ef69f1173e4065",
+    "RequestProject/Parshin/CianiFullThickness/ModularCost.lean": "3283da6d467c417aeab1ccbe194aaf511e572830032b4e395fecc9d3bfc8ef9a",
+    "RequestProject/Parshin/CianiFullThickness/Moving.lean": "06ef2a207bcf48e3dfdcc9fbdebc5b7573d7fb387b15cc89cd32df697b0586b1",
+    "RequestProject/Parshin/CianiFullThickness/QuotientAlgebra.lean": "9f1ffba753f0bb79b5d48d53ee2e24fc619dce152213e88710d2bd2b013672a0",
+    "RequestProject/Parshin/CianiFullThickness/Rotation.lean": "0ac7add167f190a9def2b6c9c2068eb8003317f8d75c38797771b5a24e88acc7",
+    "RequestProject/Parshin/CianiFullThickness/Size.lean": "7ab734c9bd81bbf59d80fa92f1adc3a74c507179393a652318451b9504424a7a",
+    "RequestProject/Parshin/CianiFullThickness/Transport.lean": "34eeb0b392d89418aaa17b54e32286df6d3d8fcd3bfd5a1b9c350f11162d0379",
+    "RequestProject/Parshin/CianiSkeletalAudit/Arithmetic.lean": "774dec51e74688d039b3c7adc38f5993b16809cbc87283e206e8556377fbb73b",
+    "RequestProject/Parshin/CianiSkeletalAudit/Denominator.lean": "47799c2bba11a8b88f93defb7d65ed85c7502880e08bda57acb76b6740f0c0d1",
+    "RequestProject/Parshin/CianiSkeletalAudit/Ledger.lean": "ac709a30d954524d6718b92ae9ed0b69563de670a06a949ac297450b5f30a313",
+    "RequestProject/Parshin/CompletionCompactType/Ledger.lean": "82fa80eda1c2b74cf8d12c3e27eca5c26654ec0a41d006492f95077624ccd2c7"
+  },
+  "log": "docs/Parshin/CIANI_FULL_THICKNESS_2026-10-10.focused-check.txt",
+  "log_sha256": "c1d6c134cadd991966186f94fc031c31c7875a3f0d3f101d6b2002e3f351bd56",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Equation rotation with explicit point-set inverse; alternate involution and quartic j algebra; rational diagram selection; universal primitive cancellation caps and actual Rat.den square-root/log budgets; one-sided scalar modular consumers; exact logarithmic constants; selected-three height/Noether/thickness consumer. Quotient scheme/genus/isogeny realization, normalized skeletal/discriminant identities, convergent Fourier/product estimates and Zhou delta bound are explicit inputs.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 17,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-11T02:10:08.194763+00:00"
+}
