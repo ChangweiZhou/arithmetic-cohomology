@@ -74,7 +74,7 @@ theorem global_positive_divisor_pole_of_uniform_section_packing
       alpha*(size c)^2-beta+(n : ℝ)*Real.log 2 ≤
         logNorm c f)
     (hEpstein : ∀ c t n f, 0 < t → f ∈ shell c n →
-      weight c t f ≤ B * Real.exp (-(N+rk*t)*logNorm c f))
+      weight c t f ≤ B * Real.exp (-((sigma+t)*rk)*logNorm c f))
     (hClassByShells : ∀ c s, sigma < s → s < sigma+delta →
       classSeries c s = ∑' n : ℕ, ∑ f ∈ shell c n,
         weight c (s-sigma) f)
@@ -120,7 +120,10 @@ theorem global_positive_divisor_pole_of_uniform_section_packing
         n N rk t alpha beta (size c) A B hN hrk ht hA hB
         (hShellCount c n)
         (fun f hf => hShellLogNorm c n f hf)
-        (fun f hf => hEpstein c t n f ht hf)
+        (fun f hf => by
+          have hq : (sigma+t)*rk = N+rk*t := by
+            nlinarith [hClassRank]
+          simpa only [hq] using hEpstein c t n f ht hf)
     obtain ⟨hSummable, hPoleBound⟩ :=
       class_series_uniform_gaussian_of_shell_bounds
         shellMass N rk t delta alpha beta (size c) A B
