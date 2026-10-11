@@ -208,4 +208,41 @@ theorem haar_dyadic_shell_card_le
         ((j:ℝ)*(N:ℝ)*Real.log 2) := by
       rw [mul_pow, hExp]
 
+
+/-- The same dyadic shell count with ONE ambient rank bound N.
+This avoids falsely assuming that h⁰(D) is constant as the divisor
+class varies. For the original Theorem 8, N is the maximal real
+rank [K:Q] * sup_D h⁰(X_K,O(D)) over all relevant classes. -/
+theorem haar_dyadic_shell_card_le_maxrank
+    (S : Finset V) (m : ℝ) (j N : ℕ)
+    (hm : 0 < m)
+    (hRank : Module.finrank ℝ V ≤ N)
+    (hSeparated : ∀ x ∈ S, ∀ y ∈ S,
+      x ≠ y → m ≤ dist x y)
+    (hBound : ∀ x ∈ S, ‖x‖ < m*(2:ℝ)^(j+1))
+    (hUnit : 0 < μ.real (Metric.ball (0 : V) 1)) :
+    (S.card : ℝ) ≤
+      (5:ℝ)^N * Real.exp ((j:ℝ)*(N:ℝ)*Real.log 2) := by
+  have hExact := haar_dyadic_shell_card_le μ
+    S m j hm hSeparated hBound hUnit
+  have hPow : (5:ℝ)^Module.finrank ℝ V ≤ (5:ℝ)^N :=
+    pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 5) hRank
+  have hlog : 0 ≤ Real.log (2:ℝ) :=
+    (Real.log_pos (by norm_num : (1:ℝ) < 2)).le
+  have hExponent :
+      (j:ℝ)*(Module.finrank ℝ V:ℝ)*Real.log 2 ≤
+        (j:ℝ)*(N:ℝ)*Real.log 2 := by
+    have hRankReal : (Module.finrank ℝ V:ℝ) ≤ (N:ℝ) :=
+      Nat.cast_le.mpr hRank
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hRankReal (Nat.cast_nonneg _)) hlog
+  have hExp := Real.exp_le_exp.mpr hExponent
+  calc
+    (S.card : ℝ) ≤
+      (5:ℝ)^Module.finrank ℝ V *
+        Real.exp ((j:ℝ)*(Module.finrank ℝ V:ℝ)*Real.log 2) := hExact
+    _ ≤ (5:ℝ)^N * Real.exp ((j:ℝ)*(N:ℝ)*Real.log 2) := by
+      exact mul_le_mul hPow hExp (Real.exp_pos _).le
+        (pow_nonneg (by norm_num) _)
+
 end ArithCoh.Faltings.Calculus
