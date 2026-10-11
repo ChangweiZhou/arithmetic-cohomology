@@ -122,7 +122,8 @@ theorem m5GreenLeadingCoefficient_of_regularPart
       (fun w => Real.exp (-g w) / ‖w - z‖) =ᶠ[𝓝[≠] z]
         (fun w => m5OffDiagonalGreenFactor C sigma hSmooth L G
           (phi.symm z) (phi.symm w) / ‖w - z‖) := by
-    filter_upwards [phi.open_target.mem_nhds hz, self_mem_nhdsWithin] with w hw hwne
+    filter_upwards [nhdsWithin_le_nhds (phi.open_target.mem_nhds hz),
+      self_mem_nhdsWithin] with w hw hwne
     have hwz : w ≠ z := by simpa using hwne
     have hpq : phi.symm z ≠ phi.symm w := by
       intro h
