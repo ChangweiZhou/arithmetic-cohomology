@@ -1,0 +1,6 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreCompletedAnnularRealTraceLocality
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealTrace_zero_of_openAnnulusRestriction_zero
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealTrace_eq_of_openAnnulusInput_eq
