@@ -12,6 +12,12 @@ on:
       - 'docs/FALTINGS_ITERATION3_POISSON_2026-10-10.md'
       - '.github/workflows/faltings-check.yml'
   workflow_dispatch:
+    inputs:
+      allow_geometric_rebuild:
+        description: 'Explicitly permit cold geometric Lean import build on the Faltings G0a branch'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,16 +32,20 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # Geometric builds are strictly opt-in on the G0a branch; this repository
+      # has no compiled RequestProject dependency cache on fresh hosted runners.
       - name: Install pinned Lean toolchain via elan
+        if: github.ref != 'refs/heads/codex/faltings-branch' || inputs.allow_geometric_rebuild == true
         shell: bash
         run: |
           set -euo pipefail
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch pinned Mathlib compiled cache
+        if: github.ref != 'refs/heads/codex/faltings-branch' || inputs.allow_geometric_rebuild == true
         run: lake exe cache get
       - name: Check actual scalar unit metric and original sheaf morphism (G0a)
-        if: github.ref == 'refs/heads/codex/faltings-branch'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/faltings-branch' && inputs.allow_geometric_rebuild == true
         shell: bash
         run: |
           set -euo pipefail

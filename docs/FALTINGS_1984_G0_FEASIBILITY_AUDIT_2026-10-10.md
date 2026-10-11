@@ -86,3 +86,16 @@ original project already has chart derivative and cocycle lemmas in
 M5ActualChartDiagonalGreen.lean and M5ActualChartScaleCocycle.lean.
 Do not reprove these as an abstract exercise. The missing geometric input
 is the ACTUAL normalized scalar Green kernel, not the chart derivative.
+
+
+## G0a resumed: finality theorem ACCEPTED; original geometric bridge pending compilation
+
+- Standalone exact file: `RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean`.
+- Lean CI receipt: [#38103750100](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38103750100), **completed success**, pinned Mathlib cache, exact `lake env lean RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean`, no project geometry imports and no project-module builds. No Lean errors.
+- Accepted theorem `ArithCoh.Faltings.Calculus.opensMap_final`: the inverse-image functor on open sets of an arbitrary continuous map is final. Proof uses the existing source-side `Opens.leMapTop` and filtered-category characterization of finality, with common cocone `⊤`. It is a genuine theorem, NOT an extra geometric assumption.
+- Geometric application: `RequestProject/Archimedean/ComplexFibreUnitLineBridge.lean` now uses this theorem to supply the missing `Final` instance, then invokes Mathlib's `SheafOfModules.pullbackObjUnitToUnit` isomorphism. The intended actual result is `complexFibrePullbackUnitIso : (complexFibreι)^* O_X ≅ O_(Xσ)`. A canonical section `complexFibrePulledUnitSection` has also been defined as the inverse image of the identity section.
+- **Verification boundary:** these last two geometric declarations have not been elaborated by Lean on this branch. Their original import closure was 8,000+ jobs in a cold runner. DO NOT claim the sheaf isomorphism or its global section is compiler-certified. Only the independent finality theorem is checked.
+- **Canonical metric status:** `ComplexFibreCanonicalScalarMetric.lean` defines the correct pointwise norm `||f(P)||² = |f(P)|²` and `||1||=1` on the actual complex-fibre scalar function model, but the actual sheaf-to-smooth-section comparison and metric transport are separate unverified gates. The Arakelov residual metric on `Ω_X` depends on the actual canonical Green regular part, per Jorgenson–Kramer §2.2, and is not completed at G0a.
+- No automatic cold geometric build was reenabled. The new fast workflow matches only changes to the standalone finality module, is time-capped at eight minutes, and did not compile an 8,000-module project closure.
+
+**Next and only justified G0a action:** elaborate the `complexFibrePullbackUnitIso` and `complexFibrePulledUnitSection` using a prebuilt geometric environment or an explicitly authorized one-off integration check, then derive original frame evaluation of the global unit and transport the canonical scalar norm. Do not resume M5 spectral Green infrastructure in place of this proof.
