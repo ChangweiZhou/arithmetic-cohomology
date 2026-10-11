@@ -68,7 +68,7 @@ theorem existsUnique_dyadic_interval
       pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hjk
     have hmul := mul_le_mul_of_nonneg_left hpow hm.le
     linarith [hUpper, hk.1]
-  exact Nat.le_antisymm hkle hjle
+  exact Nat.le_antisymm hjle hkle
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : Submodule ℤ V)
