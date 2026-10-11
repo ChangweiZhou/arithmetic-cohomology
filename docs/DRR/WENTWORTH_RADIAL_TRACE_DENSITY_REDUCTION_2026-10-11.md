@@ -1022,3 +1022,116 @@ For the next iteration, follow these strict gates:
 checked. No Lean/lake compile or recursive kernel axiom audit
 was available in this runtime. These are authored, unverified
 Lean proof attempts, not accepted theorems.
+
+
+## 2026-10-11 forward iteration: closed real geometric DtN and shift coercivity
+
+The preceding sweep proved mixed Green symmetry for the original
+geometric REAL exterior Dirichlet-to-Neumann operator. This
+iteration develops its genuine unbounded Hilbert-operator
+consequences. It does NOT claim a self-adjoint realization or
+a resolvent that has not been geometrically constructed.
+
+### New original-operator source producers
+
+1. \`ComplexFibreGeometricExteriorDtNClosable.lean\`:
+   imports the actual Mathlib \`LinearPMap\` adjoint and
+   closed-operator API. The earlier REAL geometric mixed Green
+   symmetry is converted to Mathlib
+   \`T.IsFormalAdjoint T\` on the actual real-valued Haar-L²
+   closed subspace, with the real inner product derived
+   from \(\operatorname{Re}\langle-,-\rangle_{L^2(\mathbf C)}\).
+   The earlier original harmonic-exterior trace-density theorem
+   supplies a DENSE real domain. Thus
+   \[
+      T\subseteq T^*.
+   \]
+   Mathlib proves that the adjoint of a densely defined
+   Hilbert operator has a closed graph, yielding the actual
+   \`T.IsClosable\` result and the minimal canonical graph
+   closure \(T^{\rm cl}\) with
+   \`T^{cl}.IsClosed\` and \(T\subseteq T^{cl}\).
+   There is no independent PDE operator supplied.
+
+2. \`ComplexFibreGeometricExteriorDtNClosedPositive.lean\`:
+   proves the original compact Green nonnegativity extends to
+   the smallest graph closure, by closedness of the set
+   \[
+      \{(v,n)\in H_{\mathbf R}^2:
+             0\le\operatorname{Re}\langle v,n\rangle\}.
+   \]
+   It also proves \(T^{cl}\) has a DENSE real domain, since
+   it extends the original densely defined geometric operator.
+   The new conclusion is not self-adjointness.
+
+3. \`ComplexFibreGeometricExteriorDtNClosedSymmetric.lean\`:
+   extends the independently derived MIXED original Green
+   symmetry to the closed graph, using Mathlib's
+   \`DenseRange.induction_on₂\` and the actual inclusion of
+   the original graph in its topological closure. This is a
+   genuinely bilinear closed-property argument on PAIRS of
+   graph elements, rather than an inference from positivity.
+   In particular \(T^{cl}\) is a densely defined CLOSED
+   nonnegative SYMMETRIC real partial operator.
+
+4. \`ComplexFibreGeometricExteriorDtNShiftCoercive.lean\`:
+   uses the genuine positive closed graph and the real Hilbert
+   norm expansion to prove the sharp inequality
+   \[
+        \boxed{\;
+          \|u+T^{cl}u\|_{H_{\mathbf R}}
+              \ge \|u\|_{H_{\mathbf R}},
+          \qquad u\in\operatorname{Dom}(T^{cl}).
+        \;}
+   \]
+   Consequently the identity shift has TRIVIAL kernel and
+   its inverse is a norm contraction on the shift's existing
+   range. There is still NO theorem that the shift's range
+   is all of \(H_{\mathbf R}\).
+
+Each module has an accompanying \`#print axioms\` audit consumer.
+The new consumers have been authored but not executed in this
+environment. Existing global Green / chart-test-decomposition
+publication holds are unchanged.
+
+### The next genuinely mathematical gate
+
+A CLOSED, densely defined, nonnegative, SYMMETRIC Hilbert
+operator is not necessarily self-adjoint. The remaining
+resolvent condition is the NONCIRCULAR geometric range theorem
+
+\[
+  \boxed{\quad
+  \operatorname{Ran}\bigl(I+T^{cl}\bigr)
+     =H_{\mathbf R}.
+  \quad}
+\]
+
+The coercivity bound alone gives injectivity and stability of
+a prospective inverse but **not surjectivity**. Do not
+deduce self-adjointness or an actual Wentworth resolvent from it.
+
+The next forward sweep should examine the ALREADY constructed
+original exterior Dirichlet minimizer, its exact real
+boundary-trace and smooth-cutoff locality maps, and the
+closed positive form completion. It must prove that each real
+boundary datum can be represented as
+\(u+T^{cl}u\) by an actual geometric variational solution,
+or separately construct the justified Friedrichs realization
+from a proved closed quadratic form. The latter operator
+must not silently be identified with \(T^{cl}\) without a
+range/core theorem.
+
+Only after an appropriate geometric self-adjoint realization
+is obtained should the forward proof address the global
+compact-exterior DtN versus local Fourier model comparison,
+Wentworth Proposition 3.5, Corollary 3.6, determinant limits
+and the bosonization coefficient.
+
+### Certification
+
+All new Lean files are present on the named GitHub branch and
+have explicit proof terms and audit consumers. No Lean/lake
+kernel build or recursive axiom audit has run in this
+environment. All statements above are SOURCE-LEVEL theorem
+declarations, **not kernel-certified Lean theorems**.
