@@ -83,9 +83,9 @@ No theta-function construction is required *in addition to* (1.1) for this route
 
 The proof of Proposition 5.1 is an exact product of **three numerical asymptotics** after determinant factorization:
 
-**D (disk)**, from [Wb, Eq. (28)], source p. 352:
-$$
-\mathcal Q(B_t)^2
+**D (disk)**, from [Wb, Eq. (28)], source p. 352. Here $\mathcal D_{\mathrm{disk}}(t)=\det_\zeta\Delta_{B_t,\mathrm{Dirichlet}}$ is a boundary Dirichlet determinant, **not** the closed-surface area-normalized $\mathcal Q(M)$:
+$
+\mathcal D_{\mathrm{disk}}(t)^2
 = C_{\mathrm{disk}}|t|^{-1/3},\qquad
 \log C_{\mathrm{disk}}
 =\tfrac23\log2-\log(2\pi)-4\zeta'_{\mathbb R}(-1)-\tfrac56.
