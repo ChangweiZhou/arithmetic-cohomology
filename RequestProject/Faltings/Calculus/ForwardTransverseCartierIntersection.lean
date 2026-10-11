@@ -146,4 +146,46 @@ theorem transverseArithmeticLocalWeight
     X point equation p q z hTransverse]
   norm_num
 
+
+/-- Explicit finite arithmetic prime-pair formula for a chart where
+the original Cartier equations are either disjoint or transverse at
+every selected closed point. In the transverse case the coefficient
+is EXACTLY log #κ(x), and in the disjoint case it is zero. The
+diagonal is deliberately excluded: self-intersections require
+adjunction and Green regularization instead of quotient length. -/
+theorem schemeResidueFinitePrimeKernel_eq_disjoint_transverse_sum
+    (X : Scheme) (point : Z → X)
+    (equation : Prime → (z : Z) → X.presheaf.stalk (point z))
+    (selfFinite : Prime → ℝ)
+    (p q : Prime) (hpq : p ≠ q)
+    (hLocal : ∀ z : Z,
+      intersectionIdeal (X.presheaf.stalk (point z))
+        (equation p z) (equation q z) = ⊤ ∨
+      intersectionIdeal (X.presheaf.stalk (point z))
+        (equation p z) (equation q z) =
+          IsLocalRing.maximalIdeal (X.presheaf.stalk (point z))) :
+    schemeResidueFinitePrimeKernel X point equation selfFinite p q =
+      ∑ z : Z,
+        if intersectionIdeal (X.presheaf.stalk (point z))
+            (equation p z) (equation q z) = ⊤
+        then 0
+        else Real.log (surfacePointResidueCard X (point z) : ℝ) := by
+  unfold schemeResidueFinitePrimeKernel
+  rw [if_neg hpq]
+  apply Finset.sum_congr rfl
+  intro z _
+  rcases hLocal z with hd | ht
+  · rw [if_pos hd, schemeCartierMultiplicity_eq_zero_of_disjoint
+      X point equation p q z hd]
+    simp
+  · have hn :
+        intersectionIdeal (X.presheaf.stalk (point z))
+          (equation p z) (equation q z) ≠ ⊤ := by
+      rw [ht]
+      exact (IsLocalRing.maximalIdeal.isMaximal
+        (X.presheaf.stalk (point z))).ne_top
+    rw [if_neg hn, schemeCartierMultiplicity_eq_one_of_transverse
+      X point equation p q z ht]
+    simp
+
 end ArithCoh.Faltings.Calculus
