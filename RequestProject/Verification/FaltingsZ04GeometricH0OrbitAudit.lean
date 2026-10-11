@@ -32,6 +32,8 @@ Narrow commands (each job <=280 seconds, pinned Lean):
 
 #print axioms ArithCoh.Faltings.Calculus.nonzeroSectionLinearEquiv
 #print axioms ArithCoh.Faltings.Calculus.arithmeticUnitOrbitsOfLinearEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalCurveIntegralH0_finite
+#print axioms ArithCoh.Faltings.Calculus.originalCurveIntegralH0_torsionFree
 #print axioms ArithCoh.Faltings.Calculus.originalCurveH0UnitOrbitCechEquiv
 #print axioms ArithCoh.Faltings.Calculus.originalCurveH0UnitOrbit_series_transport
 
