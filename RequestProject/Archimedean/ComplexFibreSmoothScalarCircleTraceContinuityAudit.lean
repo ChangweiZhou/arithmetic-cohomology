@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceContinuity
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_outerTrace_sq_le_of_inner_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_circleTrace_tendsto_outer
