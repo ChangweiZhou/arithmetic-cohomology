@@ -92,7 +92,7 @@ theorem arakelovInfinityExtension_eq_pairingReverse
 and Green symmetry data on a chosen finite-support chart.
 The outputs of the other agent are reused rather than reconstructed. -/
 noncomputable def finiteCartierGreenAdditiveIntersection
-    {Z : Type*} [Fintype Z]
+    [Fintype Prime] {Z : Type*} [Fintype Z]
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
@@ -113,7 +113,7 @@ noncomputable def finiteCartierGreenAdditiveIntersection
 track is definitionally the extension of the local Cartier/Green
 finite restriction by the correctly weighted real infinity fibres. -/
 theorem localCartierGreen_fullPair_eq_extension
-    {Z : Type*} [Fintype Z]
+    [Fintype Prime] {Z : Type*} [Fintype Z]
     (A : Z → Type*) [∀ z, CommRing (A z)]
     (equation : Prime → (z : Z) → A z)
     (multiplicity : Prime → Prime → Z → ℕ)
