@@ -1,0 +1,16 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNFourierCoefficientBridge
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_sub_genuine
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_neg_genuine
+#print axioms ArithCoh.Archimedean.WentworthCollar.inner_modePartH_periodicTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.inner_modePartH_longitudinalTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.inner_modePartH_boundaryTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.inner_modePartH_radialRobinTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeff_radialRobinTrace_eq_realTests
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_coeff
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_mean_zero
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_coeff_original_realTests
