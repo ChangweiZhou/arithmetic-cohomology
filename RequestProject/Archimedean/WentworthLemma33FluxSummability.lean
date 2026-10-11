@@ -53,16 +53,17 @@ theorem lp_pairing_tsum_eq_inner (f g : H) :
   apply tsum_congr
   intro n
   simp only [RCLike.inner_apply, RCLike.conj_to_real]
+  ring
 
 /-- The literal initial harmonic flux is summable on the weighted
 form domain and equals the **actual** Hilbert Green quadratic form. -/
 theorem green_initial_flux_tsum_eq (Q : H →L[ℝ] H)
     (f : H) (hf : FormDomain f) :
-    (∑' n : ℕ, (n : ℝ) * (f n)^2 + (Q f n) * (f n)) =
+    (∑' n : ℕ, ((n : ℝ) * (f n)^2 + ((Q f) n) * (f n))) =
       formEnergy f + ⟪Q f,f⟫_ℝ := by
   have hpair := lp_pairing_summable (Q f) f
   rw [hf.tsum_add hpair]
-  change formEnergy f + (∑' n : ℕ, (Q f n) * (f n)) =
+  change formEnergy f + (∑' n : ℕ, ((Q f) n * (f n))) =
     formEnergy f + ⟪Q f, f⟫_ℝ
   rw [lp_pairing_tsum_eq_inner]
 
@@ -70,7 +71,7 @@ theorem green_initial_flux_tsum_eq (Q : H →L[ℝ] H)
 checked weighted Green positivity hypothesis is available. -/
 theorem green_initial_flux_nonneg (Q : H →L[ℝ] H)
     (hGreen : GreenPositive Q) (f : H) (hf : FormDomain f) :
-    0 ≤ (∑' n : ℕ, (n : ℝ) * (f n)^2 + (Q f n) * (f n)) := by
+    0 ≤ (∑' n : ℕ, ((n : ℝ) * (f n)^2 + ((Q f) n) * (f n))) := by
   rw [green_initial_flux_tsum_eq Q f hf]
   exact hGreen f hf
 
