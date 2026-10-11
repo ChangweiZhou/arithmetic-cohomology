@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthCollarMean
+#print axioms ArithCoh.Archimedean.WentworthCollar.angularMean_sub
+#print axioms ArithCoh.Archimedean.WentworthCollar.angularSlope_eq_of_harmonic
+#print axioms ArithCoh.Archimedean.WentworthCollar.angularMean_eq_of_harmonic_of_outer_slope_zero
