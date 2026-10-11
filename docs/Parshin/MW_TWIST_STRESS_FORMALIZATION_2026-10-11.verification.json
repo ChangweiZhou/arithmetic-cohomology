@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-11",
+  "branch": "codex/parshin-branch",
+  "source_commit": "17fb353c",
+  "modules": {
+    "Algebra": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 10
+    },
+    "Budget": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 12
+    },
+    "StreamCertificates": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 40
+    },
+    "PublishedCertificates": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 34
+    }
+  },
+  "total_recursive_axiom_checks": 96,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_guard": {
+    "gate": "source_scan",
+    "files_scanned": 3489,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "independent_exact_rows": 40,
+  "published_exact_rows": 34,
+  "published_source_files_unchanged": true,
+  "exact_rank_certified": false,
+  "abc_proved": false,
+  "full_ledger_complete": false,
+  "stress_admitted": false,
+  "near_critical_row_admitted": false,
+  "sha256": {
+    "RequestProject/Parshin/MWTwist/Algebra.lean": "24aa6d173059b0cc0bad09c4d6d45d2fec72ed0c0cb9039fca83e99402817b30",
+    "RequestProject/Parshin/MWTwist/Budget.lean": "d9db46e2ad88a24f6684c1a3ac2232ef4ce46b34e75177a6812790df84c14733",
+    "RequestProject/Parshin/MWTwist/StreamCertificates.lean": "f5f545dca6009edbb305b812edf5f8d3844a2a4b4b06ff3cb532548a7cf35edc",
+    "RequestProject/Parshin/MWTwist/PublishedCertificates.lean": "3da9ccae089b297b4776c8043c73d1f6734ef9d740feefb0a533118b4558953c",
+    "docs/Parshin/sources/stress_mw_twist_20261011/check_identities.py": "69dccb129ce3a75bd2d178bbfbb76bc3456a5972217d71c53794aead72d87598",
+    "docs/Parshin/sources/stress_mw_twist_20261011/stream2_c26.json": "c93f6c8dff2f474bb1331449cfe968536fe2608b17f0b1de6f2972fb39453836",
+    "docs/Parshin/sources/stress_mw_twist_20261011/stream2_c11.json": "26e9160738c7d155be110fbd8a475ef7c3502a2b496f84f8e7a67f9a3a8787ce",
+    "docs/Parshin/sources/stress_mw_twist_20261011/ec_stream2.py": "8c036eafda462aa4b617ed417e0aa12bfff2816d230490c595e806cd35e9e516",
+    "docs/Parshin/sources/stress_mw_twist_20261011/ec_rank.py": "86c8b04599c6b7bdcf845af03236e0ce28ac5aa2377f8cb78a31b8eda91b024e",
+    "docs/Parshin/sources/stress_mw_twist_20261011/twist_check.py": "bb472a17ca7a836d510da7d02da7b15fbaacb009eeb71885dc878180b0905e20",
+    "docs/Parshin/sources/stress_mw_twist_20261011/stream2_c23.json": "a4a9d3d86ab7b7274b2fdbf0cf1ff49623812aee43cf5ac30985c1b6d0dd7703",
+    "docs/Parshin/sources/mw_twist_20261011/reconstructed_stream.json": "fabcb6f2df176cead73e59cb9bb3bf9a4f2117d1048fc71d1e0aa50d4308e89d",
+    "docs/Parshin/sources/mw_twist_20261011/published_exact_streams.json": "57016d63217a71396b27dd9f49dc1c6507234e7f7abf8b4f8494c50a9285f972",
+    "scripts/check_published_mw_streams.py": "c37818f9f9e2548abe889d3cdf35f2d933af2c7b1a525cdaf882f87ecf6e45db",
+    "scripts/check_mw_twist_stream.py": "bc9761f21b2f56c50b290168f6d5418f139346c00cbf044b81abf0257efdd79d",
+    "scripts/generate_mw_twist_certificate.py": "3dfa6e76c9458c70b46f6496c9dd5be9b0075c766f837fa1b6ed798d3652acab"
+  }
+}
