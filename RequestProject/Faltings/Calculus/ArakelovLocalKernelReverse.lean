@@ -11,10 +11,12 @@ by the real logarithm of the ACTUAL number-field residue-field size.
 Symmetry is DEDUCED from FiniteCartierIntersectionLength_swap, never
 assumed for the total pairing.
 
-A separate finite index Z is the finite set of geometric intersection
-stalks in the pair of divisor supports; in an application Z and the
-equations must be supplied by the original surface, as must support
-independence and excess/self-intersection resolution. The archimedean
+A finite labelled type Prime represents ONLY the prime divisors present
+in the selected support chart, and finite Z contains their relevant
+geometric intersection stalks. A real global surface has arbitrarily
+many primes: extension under enlargement of both finite indexes,
+together with proper/excess/self-intersection resolution, is an
+additional geometric descent obligation. The archimedean
 input g is the signed logarithmic Arakelov Green contribution,
 assumed symmetric as a PRECEDING §3 theorem.
 
@@ -30,7 +32,7 @@ open scoped BigOperators
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type*} [Field K] [NumberField K]
-variable {Prime Z : Type*} [Fintype Z]
+variable {Prime Z : Type*} [Fintype Prime] [Fintype Z]
 
 /-- Weighted actual-residue-field finite intersection kernel, from
 local intersection multiplicities certified against true Cartier
