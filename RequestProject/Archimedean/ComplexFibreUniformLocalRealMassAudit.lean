@@ -1,0 +1,6 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreUniformLocalRealMass
+
+#print axioms ArithCoh.Archimedean.exists_complexFibreUniformLocalRealDiskMass
+#print axioms ArithCoh.Archimedean.exists_complexFibreUniformLocalRealAnnulusMass
