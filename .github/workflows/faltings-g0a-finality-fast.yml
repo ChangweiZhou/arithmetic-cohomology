@@ -1,4 +1,4 @@
-name: Faltings G0a small-finality lemma only
+name: Faltings G0a actual structure-sheaf unit
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - codex/faltings1984-regularpart-20261010
     paths:
       - 'RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean'
+      - 'RequestProject/Faltings/Calculus/StructureSheafUnitMetric.lean'
       - '.github/workflows/faltings-g0a-finality-fast.yml'
   workflow_dispatch:
 
@@ -30,5 +31,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Restore pinned Mathlib cache
         run: lake exe cache get
-      - name: Check exact standalone Mathlib-only theorem
-        run: lake env lean RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean
+      - name: Build actual sheaf unit and audit axioms (no project geometry)
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build RequestProject.Faltings.Calculus.StructureSheafUnitMetric
+          lake env lean RequestProject/Faltings/Calculus/StructureSheafUnitMetricAudit.lean
