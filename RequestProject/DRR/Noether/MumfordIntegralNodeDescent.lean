@@ -26,6 +26,14 @@ nodes over the same prime come from the existing NodeDiscriminantLine and
 CotangentBoundaryDiscriminant theorems; no fictitious discriminant input
 is inserted. An arithmetic degree formula retains the infinite defect.
 
+IMPORTANT: `lambda` and `kappa` here are the existing
+`MetrizedFractionalLine` inputs of the Noether ledger. These inputs are
+NOT yet proved to be the original geometric `arithmeticLambdaLine C O`
+and the norm-defined `DelignePairing(omega,omega)` of a fixed curve.
+The result concerns their *fixed-section lattice realization* only.
+Constructing and checking the comparison to those geometric objects
+is a separate essential arrow of the global Mumford critical path.
+
 OPEN geometry, deliberately NOT asserted here:
 1. construct the canonical `c` on the original generic fibre;
 2. derive the *same* `c`'s local orders from the original global surface;
