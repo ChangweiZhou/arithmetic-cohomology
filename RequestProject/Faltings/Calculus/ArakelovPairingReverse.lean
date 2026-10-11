@@ -181,7 +181,8 @@ theorem arakelovPairingReverse_infinite_infinite
 
 /-- CONDITIONAL §2 principal-divisor orthogonality for a nonzero BASE
 scalar x. The three trace hypotheses are local section-restriction
-computations. Their sum vanishes by the independently established,
+computations, with the finite and infinite logs both NEGATED
+as in div(x) and -log|x|. Their sum vanishes by the independently established,
 actual number-field product formula, not by assuming orthogonality. -/
 theorem arakelovPairingReverse_base_principal_zero
     (kernel : Prime → Prime → ℝ) (degree : Prime → ℝ)
@@ -190,18 +191,18 @@ theorem arakelovPairingReverse_base_principal_zero
     (D : FormalArakelovDivisor Prime (NumberField.InfinitePlace K))
     (hPrincipalDegree : finiteGenericDegree degree principal.1 = 0)
     (hFiniteTrace : finiteKernelPair kernel principal.1 D.1 =
-        finiteGenericDegree degree D.1 * Real.log (principalFiniteMass x))
+        -(finiteGenericDegree degree D.1 * Real.log (principalFiniteMass x)))
     (hInfiniteTrace : infiniteFibreMass principal.2 =
-        Real.log (principalArchimedeanMass x)) :
+        -Real.log (principalArchimedeanMass x)) :
     arakelovPairingReverse kernel degree principal D = 0 := by
   calc
     arakelovPairingReverse kernel degree principal D =
-        finiteGenericDegree degree D.1 * principalLogDegree x := by
+        -(finiteGenericDegree degree D.1 * principalLogDegree x) := by
       unfold arakelovPairingReverse principalLogDegree
       rw [hFiniteTrace, hPrincipalDegree, hInfiniteTrace]
       ring
     _ = 0 := by
-      rw [principalLogDegree_eq_zero hx, mul_zero]
+      rw [principalLogDegree_eq_zero hx, mul_zero, neg_zero]
 
 theorem arakelovPairingReverse_base_principal_zero_right
     (kernel : Prime → Prime → ℝ) (degree : Prime → ℝ)
@@ -211,9 +212,9 @@ theorem arakelovPairingReverse_base_principal_zero_right
     (D : FormalArakelovDivisor Prime (NumberField.InfinitePlace K))
     (hPrincipalDegree : finiteGenericDegree degree principal.1 = 0)
     (hFiniteTrace : finiteKernelPair kernel principal.1 D.1 =
-        finiteGenericDegree degree D.1 * Real.log (principalFiniteMass x))
+        -(finiteGenericDegree degree D.1 * Real.log (principalFiniteMass x)))
     (hInfiniteTrace : infiniteFibreMass principal.2 =
-        Real.log (principalArchimedeanMass x)) :
+        -Real.log (principalArchimedeanMass x)) :
     arakelovPairingReverse kernel degree D principal = 0 := by
   rw [arakelovPairingReverse_symm kernel degree hKernel]
   exact arakelovPairingReverse_base_principal_zero
