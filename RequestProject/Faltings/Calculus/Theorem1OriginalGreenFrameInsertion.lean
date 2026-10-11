@@ -40,7 +40,7 @@ Therefore this source does NOT claim full Faltings Theorem 1(iii).
 
 set_option autoImplicit false
 noncomputable section
-open AlgebraicGeometry CategoryTheory NumberField
+open AlgebraicGeometry CategoryTheory NumberField Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open scoped BigOperators Topology
 
@@ -49,6 +49,10 @@ namespace ArithCoh.Faltings.Calculus
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance originalGreenFramePointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
 
 variable (FP : ComplexFibreFiniteFramePartition C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
@@ -104,8 +108,8 @@ theorem originalGreenResidue_ratio_limit (i : I) :
               (SheafOfModules.unit C.X.ringCatSheaf)
               (complexFibreCanonicalUnitFrameChart C σ (points i))).symm z) /
           ‖z - complexFibreCutoffLogChartPole C σ hSmooth (points i)‖)
-      (Filter.𝓝[≠] (complexFibreCutoffLogChartPole C σ hSmooth (points i)))
-      (Filter.𝓝 (Real.exp (originalGreenResidueLog
+      (𝓝[≠] (complexFibreCutoffLogChartPole C σ hSmooth (points i)))
+      (𝓝 (Real.exp (originalGreenResidueLog
         C σ hSmooth FP A hConnected points i))) := by
   simpa only [originalGreenResidueLog] using
     (complexFibreMultiplicativeGreen_ratio_limit
