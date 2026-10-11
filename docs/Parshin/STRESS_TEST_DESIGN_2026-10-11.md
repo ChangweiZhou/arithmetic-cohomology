@@ -1,5 +1,7 @@
 # Genus three arithmetic stress test design
 
+**Superseded execution priorities:** use the [stronger retained-field full-thickness protocol](STRESS_TEST_REFINEMENT_2026-10-11.md). The cusp execution is now documented separately, and reduced-node field-extension gains are not stress against the full-thickness target. This file preserves the earlier design and its distinctions for reference.
+
 **11 October 2026. Revised design for future execution.** The principal adversary is arbitrarily deep hyperelliptic contact at places with zero or fixed finite budget, combined with unusually small payment at every other place. A test qualifies as serious stress only after accounting for the whole corrected discrepancy. Increasing local contact, finding one square factor, or enlarging a random census does not meet that requirement.
 
 The programme has three distinct objectives: certify a structural obstruction to field-free thickness (T); attack the fixed reduced-node coefficients \((3,3/4)\); and test whether any uniform coefficients can survive. The cusp pencil is the first structural candidate and a calibration family. The main general-genus-three search uses six moduli directions, joint control of contact and residual cofactors, and an independent adversary based on field extension. Success on one objective is not success on the others.

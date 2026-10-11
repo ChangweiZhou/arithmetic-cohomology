@@ -1,10 +1,10 @@
 # Parshin and Frey proof formalization
 
-The [genus-three stress-test design](STRESS_TEST_DESIGN_2026-10-11.md)
-specifies six-direction contact constructions, whole-value cofactor gates,
-and a several-node field-extension adversary with full compensation ledgers.
-It separates thickness, balanced reduced-node, and unspecified-coefficient
-targets. This is a design for future execution, not a new stress-test run.
+The [refined genus-three stress-test protocol](STRESS_TEST_REFINEMENT_2026-10-11.md)
+targets full stable thickness with the field term retained. It replaces the
+zero-yield least-lift emphasis with contact at three prime sets, smooth-pole
+charts, inverse weighted-cusp construction, and near-critical admission bands.
+This is a design for future execution; existing cusp results are linked separately.
 
 The supplied iterations XXXVI and XXXVII are formalized in
 `RequestProject.Parshin.IterationThirtySix` and `IterationThirtySeven`.
