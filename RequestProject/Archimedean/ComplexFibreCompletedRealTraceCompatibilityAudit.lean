@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreCompletedRealTraceCompatibility
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTrace_sub_eq_difference
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompletedRealCircleTrace_sub_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTrace_sub_eq_difference
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTrace_sub_norm_le
