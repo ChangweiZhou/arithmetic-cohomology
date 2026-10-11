@@ -150,6 +150,53 @@ theorem arithmeticBalancedOrbit_L2sq_upper_of_Green
   rw [hOriginal]
   simpa only [weightedInfiniteLogMass, epsilon, c] using hEstimate
 
+/-- Multiplicativity of the true local section norm under an integral
+K-unit forces the GLOBAL weighted logarithmic height to be invariant,
+using the number-field product formula. Neither a divisor-series
+invariance premise nor an abstract unit cocycle is assumed. -/
+theorem arithmetic_section_unit_log_mass_invariant
+    (localLog : {f : M // f ≠ 0} → InfinitePlace K → ℝ)
+    (hLocalScale : ∀ (u : (𝓞 K)ˣ)
+      (f : {f : M // f ≠ 0}) (w : InfinitePlace K),
+      localLog (u • f) w =
+        localLog f w + Real.log (w (u : K)))
+    (u : (𝓞 K)ˣ) (f : {f : M // f ≠ 0}) :
+    weightedInfiniteLogMass K (localLog (u • f)) =
+      weightedInfiniteLogMass K (localLog f) := by
+  have hUnit :=
+    weightedInfiniteLogMass_unit_invariant K (localLog f) u
+  convert hUnit using 1
+  congr 1
+  funext w
+  exact hLocalScale u f w
+
+/-- The arithmetic logarithmic divisor weight, expressed as the
+weighted mean of original local Green norms, is INDEPENDENT of the
+chosen section representative of its actual integral-unit orbit.
+
+This discharges the previous hInvariant premise by the ORIGINAL
+number-field product formula and local metric covariance. The
+remaining quotient-to-effective-divisor identification is geometric. -/
+theorem arithmetic_fixed_class_log_height_well_defined
+    (localLog : {f : M // f ≠ 0} → InfinitePlace K → ℝ)
+    (hLocalScale : ∀ (u : (𝓞 K)ˣ)
+      (f : {f : M // f ≠ 0}) (w : InfinitePlace K),
+      localLog (u • f) w =
+        localLog f w + Real.log (w (u : K)))
+    (f : {f : M // f ≠ 0}) :
+    weightedInfiniteLogMass K
+      (localLog (arithmeticSectionOrbitRep
+        (Quotient.mk'' f :
+          arithmeticSectionUnitOrbits (K := K) (M := M)))) =
+    weightedInfiniteLogMass K (localLog f) := by
+  apply arithmeticSectionOrbit_weight_independent
+    (weight := fun z : {f : M // f ≠ 0} =>
+      weightedInfiniteLogMass K (localLog z))
+  intro u z
+  exact arithmetic_section_unit_log_mass_invariant
+    localLog hLocalScale u z
+
+
 /-- Faltings's exact p.421 arithmetic-divisor/Epstein comparison
 with no unit-balancing or norm-upper hypothesis: both have been
 DERIVED from the existing Green-product estimate and the actual
