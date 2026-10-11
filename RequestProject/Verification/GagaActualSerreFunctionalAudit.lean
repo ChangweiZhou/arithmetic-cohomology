@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.GagaActualSerreFunctional
+
+open ArithCoh.Archimedean
+
+#check gagaActualSerreFunctional
+#check gagaActualSerreFunctional_apply
+#check gagaActualSerreFunctional_eq_twoI_inner
+#check gagaActualSerreFunctional_eq_orientedIntegral
+#check gagaActualSerreFunctional_injective_iff
+#check gagaActualSerreFunctional_surjective_iff
+
+#print axioms gagaActualSerreFunctional_eq_twoI_inner
+#print axioms gagaActualSerreFunctional_eq_orientedIntegral
+#print axioms gagaActualSerreFunctional_injective_iff
+#print axioms gagaActualSerreFunctional_surjective_iff
