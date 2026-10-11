@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreSerrePartitionOverlap
+
+open ArithCoh.Archimedean
+
+#check complexFibreLiteralSerreIntegral_eq_partitionWedge
+#check complexFibreSerreWedge_twoPartitions_overlap_integral
+#print axioms complexFibreLiteralSerreIntegral_eq_partitionWedge
+#print axioms complexFibreSerreWedge_twoPartitions_overlap_integral
