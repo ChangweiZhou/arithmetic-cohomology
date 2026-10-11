@@ -18,6 +18,7 @@ No measure-mass or normalization theorem is claimed here.
 -/
 
 @[expose] public noncomputable section
+set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -60,9 +61,9 @@ noncomputable def complexFibreOmegaH0Eval
     intro c u
     change complexFibreOriginalLineCoefficient X σ hSmooth ω (S (c • u)).val i z =
       c • complexFibreOriginalLineCoefficient X σ hSmooth ω (S u).val i z
-    simpa only [map_smul] using
+    simpa only [map_smul, RingHom.id_apply] using
       (complexFibreOriginalLineCoefficient_smul X σ hSmooth ω
-        (S u) i z c)
+        c (S u) i z)
 
 /-- The local Bergman density of the ACTUAL canonical H0, for a
 finite orthonormal basis. No arbitrary family of hypothetical sections is
