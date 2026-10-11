@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.WentworthCollarExteriorGreen
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTraceMap_coe
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_inner
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_periodic
+#print axioms ArithCoh.Archimedean.WentworthCollar.hasDerivAt_radial
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundary_longitudinal_inner
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormal_eq
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_pairing
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_nonneg

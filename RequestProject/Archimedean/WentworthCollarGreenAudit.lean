@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthCollarGreen
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.divergence_flux
+#print axioms ArithCoh.Archimedean.WentworthCollar.dy_eq_deriv_slice
+#print axioms ArithCoh.Archimedean.WentworthCollar.dy_periodic
+#print axioms ArithCoh.Archimedean.WentworthCollar.rectangle_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.periodic_collar_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.harmonic_collar_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.harmonic_collar_flux_mono
