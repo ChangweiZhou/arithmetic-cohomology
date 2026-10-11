@@ -205,4 +205,52 @@ theorem theorem1_gagaH1_inverseTranspose_of_actual_analytic_serre
     hLdual Pdual Adual Hdual hrankDual
 
 
+/-- Complete the ORIGINAL geometric GAGA comparison record from:
+(1) already proved analytically oriented Serre perfectness;
+(2) algebraic Serre trace and its naturality (still geometric inputs);
+(3) dual-H0 adjunction and H0 algebraization, independently constructed.
+
+The H0 and H1 comparison maps remain the original evaluation-induced
+maps. No H1 rank equality, H1 injectivity or arbitrary comparison
+isomorphism is supplied as a premise. The output feeds the existing
+determinant-line comparison interface directly.
+-/
+noncomputable def theorem1_gagaComparisonData_from_actual_analytic_serre
+    (dualH0 : Theorem1DualH0Identification C σ hSmooth L Ldual)
+    (algPair :
+      ((modAb (complexLine C σ L)).H' 1 ⊤) ≃ₗ[ℂ]
+        Module.Dual ℂ ((modAb (complexLine C σ Ldual)).H' 0 ⊤))
+    (hTraceNatural :
+      ∀ (x : (modAb (complexLine C σ L)).H' 1 ⊤)
+        (a : (modAb (complexLine C σ Ldual)).H' 0 ⊤),
+        algPair x a =
+          (complexFibreIntegratedSheafH1EquivComplementaryDual
+            C σ hSmooth L P A H hL
+            (complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap
+              C σ L hSmooth 1 x))
+          (dualH0
+            (complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap
+              C σ Ldual hSmooth 0 a)))
+    (hrank0 :
+      Module.finrank ℂ ((modAb (complexLine C σ L)).H' 0 ⊤) =
+      Module.finrank ℂ
+        ((complexFibreHolomorphicLineAdditiveSheaf
+          C σ hSmooth L).H' 0 ⊤))
+    (hLdual : LocallyRankOne Ldual)
+    (Pdual : ComplexFibreFiniteFramePartition C σ hSmooth Ldual)
+    (Adual : ComplexFibreSmoothAreaDensity C σ hSmooth Ldual)
+    (Hdual : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth Ldual)
+    (hrankDual :
+      Module.finrank ℂ ((modAb (complexLine C σ Ldual)).H' 0 ⊤) =
+      Module.finrank ℂ
+        ((complexFibreHolomorphicLineAdditiveSheaf
+          C σ hSmooth Ldual).H' 0 ⊤)) :
+    GagaComparisonData C σ hSmooth L :=
+  gagaComparisonDataOfSerre
+    C σ hSmooth L Ldual hL P A H hrank0
+    (theorem1_serreGagaPairingData_from_actual_analytic
+      C σ hSmooth L Ldual hL P A H dualH0 algPair hTraceNatural)
+    hLdual Pdual Adual Hdual hrankDual
+
+
 end ArithCoh.Faltings.Calculus
