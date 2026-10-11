@@ -1,5 +1,6 @@
 import RequestProject.Faltings.Calculus.ForwardFiniteFlatVerticalQuotient
 import RequestProject.Faltings.Calculus.ForwardVerticalTensorFibreFinite
+import RequestProject.Faltings.Calculus.ForwardOriginalVerticalAffineIdeal
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Length
 
@@ -73,5 +74,33 @@ theorem numberFieldVertical_quotient_length_ne_top_of_containsBasePrime
     ArithCoh.DRR.Divisor.isNoetherianRing_of_finite (𝓞 K) B
   letI : IsNoetherian B (B ⧸ J) := inferInstance
   exact Module.length_ne_top
+
+variable {K : Type} [Field K] [NumberField K]
+
+/-- Source-specific version on the TRUE affine DRR horizontal Cartier
+divisor. The input J need only CONTAIN the original pulled-back
+vertical ideal sheaf at the global affine chart. Because this genuine
+ideal was previously identified with v·Γ(E), finite composition
+length follows for every such J without any equality of fibre stalk
+kernels or intersection numbers. -/
+theorem originalHorizontal_globalQuotient_length_ne_top_of_containsVerticalIdeal
+    (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+    (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (J : Ideal (Γ(E.D, ⊤)))
+    (hJ :
+      ((originalVerticalFibreIdealSheaf C v).comap E.ι).ideal
+        ⟨⊤, isAffineOpen_top E.D⟩ ≤ J) :
+    Module.length (Γ(E.D, ⊤)) (Γ(E.D, ⊤) ⧸ J) ≠ ⊤ := by
+  letI : Algebra (𝓞 K) Γ(E.D, ⊤) :=
+    originalHorizontalGlobalSectionsAlgebra C E
+  letI : Module.Finite (𝓞 K) Γ(E.D, ⊤) :=
+    originalHorizontalGlobalSections_moduleFinite C E
+  have hv : numberFieldVerticalExtendedIdeal (B := Γ(E.D, ⊤)) v ≤ J := by
+    change v.asIdeal.map (originalHorizontalGlobalBaseRingHom C E) ≤ J
+    rw [← originalHorizontal_verticalCartierIdeal_top_eq_basePrime C E v]
+    exact hJ
+  exact numberFieldVertical_quotient_length_ne_top_of_containsBasePrime
+    (B := Γ(E.D, ⊤)) v J hv
 
 end ArithCoh.Faltings.Calculus
