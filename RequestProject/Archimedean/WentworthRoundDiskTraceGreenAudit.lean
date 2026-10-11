@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthRoundDiskTraceGreen
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_pairing
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_nonneg

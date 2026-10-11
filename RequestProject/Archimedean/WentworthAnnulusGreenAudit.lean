@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthAnnulusGreen
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.normalFlux_eq_shift
+#print axioms ArithCoh.Archimedean.WentworthCollar.periodic_collar_green_shift
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_image_annulus
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_image_annulus_ae
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_roundAnnulus_eq_image
+#print axioms ArithCoh.Archimedean.WentworthCollar.logAnnulus_rectangle_ae
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_harmonic_energy
