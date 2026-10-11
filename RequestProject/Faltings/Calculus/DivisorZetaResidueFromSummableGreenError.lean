@@ -137,4 +137,57 @@ theorem fixedClass_green_residue_of_summable_Epstein_error
     ring
   · simp
 
+
+/-- **Normalization-aware** fixed-class residue transfer.
+
+For the ACTUAL Arakelov metric the leading Green residue need not
+equal the unscaled Epstein residue. A positive scalar c accounts
+for the original covolume, unit quotient, torsion-unit and metric
+normalizations. This theorem derives the residue c*rho from an
+INDIVIDUAL-ORBIT summable error of `green-c*epstein`.
+It does not assume an arbitrary equality of final zeta residues. -/
+theorem fixedClass_green_residue_of_scaled_Epstein_error
+    {Orbit : Type*}
+    (green epstein : ℝ → Orbit → ℝ)
+    (majorant : Orbit → ℝ)
+    (sigma rho c delta : ℝ)
+    (hrho : 0 < rho) (hc : 0 < c) (hdelta : 0 < delta)
+    (hMajorantSummable : Summable majorant)
+    (hMajorantNonneg : ∀ q, 0 ≤ majorant q)
+    (hSeriesSummable : ∀ s, sigma < s →
+      s < sigma + delta →
+      Summable (green s) ∧ Summable (epstein s))
+    (hTermError : ∀ s, sigma < s →
+      s < sigma + delta → ∀ q,
+      |green s q - c*epstein s q| ≤ majorant q)
+    (hEpsteinPole : Tendsto (fun s : ℝ =>
+        (s - sigma) * ∑' q : Orbit, epstein s q)
+      (𝓝[>] sigma) (𝓝 rho)) :
+    Tendsto (fun s : ℝ =>
+      (s - sigma) * ∑' q : Orbit, green s q)
+      (𝓝[>] sigma) (𝓝 (c*rho)) ∧ 0 < c*rho := by
+  have hPoleScaled : Tendsto (fun s : ℝ =>
+      (s - sigma) * ∑' q : Orbit, c*epstein s q)
+      (𝓝[>] sigma) (𝓝 (c*rho)) := by
+    have hh := hEpsteinPole.const_mul c
+    convert hh using 1
+    · ext s
+      rw [tsum_mul_left]
+      ring
+    · ring
+  have hScaledSummable : ∀ s, sigma < s →
+      s < sigma + delta →
+      Summable (green s) ∧
+        Summable (fun q : Orbit => c*epstein s q) := by
+    intro s hs hsδ
+    obtain ⟨hg, he⟩ := hSeriesSummable s hs hsδ
+    exact ⟨hg, he.mul_left c⟩
+  refine ⟨?_, mul_pos hc hrho⟩
+  exact fixedClass_green_residue_of_summable_Epstein_error
+    green (fun s q => c*epstein s q)
+    majorant sigma (c*rho) delta
+    (mul_pos hc hrho) hdelta
+    hMajorantSummable hMajorantNonneg
+    hScaledSummable hTermError hPoleScaled
+
 end ArithCoh.Faltings.Calculus
