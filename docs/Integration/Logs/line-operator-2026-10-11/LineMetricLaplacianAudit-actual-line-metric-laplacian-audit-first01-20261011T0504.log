@@ -1,0 +1,43 @@
+ArithCoh.Archimedean.complexFibreIntegratedLaplacian_domain_lineMetricScale_iff {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (x : ComplexFibreLineL2 C σ hSmooth L P A H) :
+  (∃ (hx : x ∈ (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).domain),
+      ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H) ⟨x, hx⟩ ∈
+        (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).adjoint.domain) ↔
+    ∃ (hx1 :
+      (complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x ∈
+        (complexFibreIntegratedDbarOperator C σ hSmooth L P A
+            (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).domain),
+      ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+              (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+          ⟨(complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x, hx1⟩ ∈
+        (complexFibreIntegratedDbarOperator C σ hSmooth L P A
+              (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).adjoint.domain
+'ArithCoh.Archimedean.complexFibreIntegratedLaplacian_domain_lineMetricScale_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.complexFibreIntegratedLaplacian_lineMetricScale_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (x : ComplexFibreLineL2 C σ hSmooth L P A H)
+  (hx : x ∈ (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).domain)
+  (hy :
+    ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H) ⟨x, hx⟩ ∈
+      (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).adjoint.domain) :
+  ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+            (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).adjoint
+      ⟨↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+              (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+          ⟨(complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x, ⋯⟩,
+        ⋯⟩ =
+    (complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd)
+      (↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H).adjoint
+        ⟨↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H) ⟨x, hx⟩, hy⟩)
+'ArithCoh.Archimedean.complexFibreIntegratedLaplacian_lineMetricScale_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

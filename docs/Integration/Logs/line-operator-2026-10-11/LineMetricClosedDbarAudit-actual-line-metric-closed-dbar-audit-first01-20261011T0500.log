@@ -1,0 +1,46 @@
+ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_domain_lineMetricScale_iff {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (x : ComplexFibreLineL2 C σ hSmooth L P A H) :
+  x ∈ (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).domain ↔
+    (complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x ∈
+      (complexFibreIntegratedDbarOperator C σ hSmooth L P A
+          (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).domain
+'ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_domain_lineMetricScale_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_lineMetricScale_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (x : ComplexFibreLineL2 C σ hSmooth L P A H)
+  (hx : x ∈ (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).domain) :
+  ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+          (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+      ⟨(complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x, ⋯⟩ =
+    (complexFibreFormL2LineMetricScaleUnitary C σ hSmooth L P H d hd)
+      (↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H) ⟨x, hx⟩)
+'ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_lineMetricScale_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.complexFibreLineMetricScale_closedDbar_on_invUnitary {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (z :
+    ↥(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+          (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).domain) :
+  ∃ x,
+    (complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) ↑x = ↑z ∧
+      ↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A
+              (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+          z =
+        (complexFibreFormL2LineMetricScaleUnitary C σ hSmooth L P H d hd)
+          (↑(complexFibreIntegratedDbarOperator C σ hSmooth L P A H) x)
+'ArithCoh.Archimedean.complexFibreLineMetricScale_closedDbar_on_invUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
