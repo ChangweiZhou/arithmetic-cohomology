@@ -897,3 +897,128 @@ arguments and their authored Lean proof sources, not
 kernel-certified formal theorems. The original global mixed Green
 dependency also retains its existing chart-test publication
 hold; this sweep does not silently remove it.
+
+
+## 2026-10-11: genuine MIXED exterior Green and geometric real DtN symmetry
+
+This iteration targets the previously explicit gap: **positivity alone
+does not imply symmetry** of the original geometric exterior
+Dirichlet-to-Neumann operator. We derive an actual two-field
+compact-exterior reciprocity instead; no abstract operator symmetry,
+Green formula, or maximum principle is supplied to the producer.
+
+### The new geometric proof chain
+
+1. \`ComplexFibreMixedCompactGreen.lean\` generalizes the previous
+   diagonal compact-chart localization to **independent** original
+   smooth scalars \(f,g\), with only the original Laplacian of
+   \(g\) zero outside the original geometric disk. It proves
+   \[
+     \langle \bar\partial f,\bar\partial g\rangle_{\mathrm{global}}
+       =-\frac14\int_{B_b}
+                \overline{f(z)}\,\Delta_{\mathrm{Euc}}g(z)
+                \,dx\,dy .
+   \]
+   The factor \(-1/4\) comes from the actual original scalar
+   Laplacian \(L=-(4A)^{-1}\Delta_{\mathrm{Euc}}\) and the
+   independently constructed genuine chart density \(A\).
+   The same module derives equality of the REAL parts of the
+   two global mixed form pairings from their genuine Hermitian
+   Hilbert-space inner product, not diagonal polarization.
+2. \`ComplexFibreMixedRealDiskGreen.lean\` proves the original
+   mixed Cartesian disk conversion by applying the independently
+   constructed compact-chart extension germ to the FIRST scalar
+   and the separately proved coordinate-Laplacian comparison to
+   the SECOND scalar.
+3. \`ComplexFibreMixedRealDiskSymmetry.lean\` applies the mixed
+   Green localization in both orders. For original REAL
+   scalars harmonic on the same exterior it proves
+   \[
+     \int_{B_b}u_f\,\Delta u_g
+       =\int_{B_b}u_g\,\Delta u_f.
+   \]
+   This step genuinely uses the global mixed Green identity;
+   the self-pairing identity alone would not be enough.
+4. \`ComplexFibreRealExteriorMixedFluxSymmetry.lean\` invokes
+   the existing actual
+   \`WentworthBilinearDiskGreen.roundDisk_bilinear_green\`.
+   The mixed energy density
+   \(\nabla u_f\cdot\nabla u_g\) is symmetric pointwise;
+   the preceding theorem makes the two mixed Laplacian
+   integrals equal. Thus the ORIGINAL mixed boundary fluxes
+   agree even though the disk fields are NOT assumed
+   harmonic on the disk interior.
+5. \`ComplexFibreGeometricExteriorMixedNormalSymmetry.lean\`
+   uses the existing exact complex Haar-\(L^2\)
+   \`roundDiskTrace_mixed_inner\` identity to obtain the genuine
+   radius-scaled EXTERIOR normal reciprocity
+   \[
+     \langle T_bf,e^b\partial_{\nu_{\rm ext}}g\rangle_H
+       =\langle T_bg,e^b\partial_{\nu_{\rm ext}}f\rangle_H .
+   \]
+   Both sides retain the original negative exterior
+   outward-normal sign. There is no \(|n|\) Fourier multiplier.
+6. \`ComplexFibreGeometricExteriorDtNRelationSymmetry.lean\`
+   transports the two-field reciprocity to arbitrary pairs
+   of the original geometric exterior DtN RELATION,
+   allowing different harmonicity thresholds \(r_1,r_2<b\).
+   It also proves that the original smooth real boundary trace
+   is invariant under the actual smooth real projection.
+7. \`ComplexFibreGeometricExteriorDtNSymmetry.lean\`
+   applies that relation theorem to the proved graph equality
+   of the original densely defined real DtN partial operator:
+   \[
+     \boxed{
+       \langle v,\Lambda_{\rm ext,\mathbb R}w\rangle_H
+       =\langle w,\Lambda_{\rm ext,\mathbb R}v\rangle_H,
+       \quad v,w\in\operatorname{Dom}\Lambda_{\rm ext,\mathbb R}.
+     }
+   \]
+   The equality is stated in the original complex probability-Haar
+   inner product, stronger than the equality of real parts needed
+   for the underlying real Hilbert pairing. Both value and normal
+   were separately proved real-valued.
+
+Each producer has a corresponding
+\`#print axioms\` consumer committed on the Wentworth branch.
+
+### Precise status and remaining operator-theoretic gates
+
+The original geometric real exterior DtN now has a **source-level**
+proof chain for: true real-linearity of the relation, single-valuedness,
+correctly typed REAL Hilbert partial operator, dense REAL domain,
+normal zero-mode conservation, positivity, monotonicity, genuine
+mixed Green reciprocity, and **symmetry**.
+
+**Symmetric is not self-adjoint.** The current source does NOT
+prove that its partially defined graph is closed, that its
+adjoint has the same domain, that the operator admits the required
+canonical self-adjoint realization, or that any
+\((\Lambda+\lambda)^{-1}\) exists. None of these conclusions
+follows from positivity and symmetry alone.
+
+For the next iteration, follow these strict gates:
+
+* Check the pinned Lean kernel and explicit recursive axiom
+  provenance on this entire producer chain; the original global
+  mixed Green consumer still inherits the existing
+  chart-test-decomposition publication hold. Do not report
+  a formally certified DtN symmetry theorem until this succeeds.
+* Investigate the genuine symmetric graph's closability
+  and establish the appropriate nonnegative self-adjoint
+  realization (for example by deriving the necessary closed
+  quadratic form and its density from the original exterior
+  harmonic energy, not by postulating an extension).
+* Distinguish the compact-exterior operator from the universal
+  flat-disk/annulus Fourier \(|n|\) multiplier. Wentworth
+  Proposition 3.5 still needs its actual geometric
+  trace/Poisson/DtN comparison; if a smoothing remainder
+  is claimed, prove it instead of assuming it.
+* Only after that continue to the universal \(1/2\) of
+  Corollary 3.6, the determinant gluing/limits, and the
+  bosonization coefficient.
+
+**Certification:** Files were published and source presence
+checked. No Lean/lake compile or recursive kernel axiom audit
+was available in this runtime. These are authored, unverified
+Lean proof attempts, not accepted theorems.
