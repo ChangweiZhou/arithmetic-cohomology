@@ -83,3 +83,19 @@ The **next genuine gap** is the missing arrow:
 \]
 
 The subsequent regularity argument should reuse `ChartCauchyRightInverse`, `ChartWeakDbarSmoothRegularity`, and `ChartSmoothRepresentativeGluing`, rather than rebuilding Cauchy/Weyl. In particular, the current spectral record `ArakelovGreenSpectralData` has no independently proved comparison with the original scalar Laplacian's distributional weak equation and therefore does not prove a unit logarithmic pole. The earlier geometric-specialization candidate in `M5GreenRegularPart.lean` is **not yet compiled at this head**; the 3,164-job green receipt covers ONLY the isolated Green limit and Cauchy charge modules. A later *single targeted* geometric compile, with reused compiled dependencies if available, remains required before integrating that candidate into main.
+
+
+## Critical architectural correction: use the existing two-point heat parametrix
+
+The previous attempts conflated diagonal heat-trace asymptotics with the stronger two-point data required to obtain the Green singularity. The source audit shows the stronger material *already exists*:
+
+- `HeatKernelParametrixProfile.lean` proves `norm_measureHeatParametrixTerm_le` for every pair `x,y`, of size `(4 B C / sqrt t) (2 pi C sqrt t)^n`. This is genuine **two-point**, not integrated diagonal information.
+- `HeatKernelParametrixRemainder.lean` proves the convergent correction series and the second-order tail bound.
+- `ComplexFibreCutoffLocalKernelComparison.lean` proves a pointwise local-to-global kernel comparison (not merely L² equality); `ComplexFibreFrozenCorrectedKernelSemigroup.lean` proves a pointwise semigroup identity.
+- `ChartHeatLocalCorrectedDiagonalAsymptotic.lean` gives a *diagonal* corrected-kernel expansion; this particular statement alone cannot establish an off-diagonal Green logarithmic pole.
+
+The new `GreenHeatCorrectionIntegrability.lean` directly imports the first theorem and targets the time-integrability of each correction term for fixed endpoints (conditional on explicit time measurability); CI will validate it independently of the enormous Faltings root. The existing corrected-kernel tail estimates suggest an integrable `t^(-1/2)` correction, provided the *uniform* sum bound and measurability are specialized to the actual operator and neighborhood.
+
+**The indispensable missing bridge** remains to identify a genuine **scalar** normalized Laplacian heat kernel with the constructed local/global heat kernel, then decompose it as `(4πt)^(-1) exp(-d(x,y)^2/(4t)) + R(t,x,y)` (up to the proven operator/measure convention), with uniform `t^(-1/2)` domination and joint continuity of its integrated remainder in a neighborhood of the diagonal. After the large-time zero-mode subtraction, integration gives the logarithmic pole with its **correct unit coefficient** for Faltings and continuity of the regular part. No part of this arrow may be filled by declaring the desired Green singularity as a data field.
+
+Avoid another abstract spectral model, standalone local derivative cocycle, or full-root Lean build. Verify the **actual pointwise two-point bounds** and produce the local scalar heat kernel comparison first.
