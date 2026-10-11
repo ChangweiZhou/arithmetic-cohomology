@@ -1,0 +1,63 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminant
+
+/-! Direct single-import endpoint audit of the accepted actual determinant.
+No wrapper theorem, instance, or example is declared here. This preserves the
+producer's exact signatures and avoids rebuilding large theorem types solely
+for library-suggestion metadata. The earlier wrapper audit remains separate
+historical evidence; its serialization panic is not a clean audit pass.
+
+These commands inspect the actual finite H0/H1 top-exterior tensor/dual carrier,
+constructed bases, basis-independent norm, inverse-dual harmonic map, and both
+harmonic norm comparisons. They add no Quillen/anomaly/GAGA/integral-lattice
+claim and change no compiler or heartbeat option. -/
+
+open ArithCoh.Archimedean
+
+/- Exact producer hypotheses and result types. -/
+#check @complexFibreIntegratedH0OrthonormalBasis
+#check @complexFibreIntegratedH1OrthonormalBasis
+#check @ComplexFibreIntegratedCohomologyDeterminantLine
+#check @ComplexFibreIntegratedHarmonicDeterminantLine
+#check @complexFibreIntegratedCohomologyDeterminantCoordinate
+#check @complexFibreIntegratedCohomologyDeterminant_finrank
+#check @complexFibreIntegratedCohomologyDeterminantNorm
+#check @complexFibreIntegratedCohomologyDeterminantNorm_nonneg
+#check @complexFibreIntegratedCohomologyDeterminantNorm_eq_zero
+#check @complexFibreIntegratedCohomologyDeterminantNorm_add_le
+#check @complexFibreIntegratedCohomologyDeterminantNorm_smul
+#check @complexFibreIntegratedCohomologyDeterminantNorm_basis_independent
+#check @complexFibreIntegratedCohomologyDeterminantEquivHarmonic
+#check @complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul
+#check @complexFibreIntegratedHarmonicZeroOrthonormalBasis
+#check @complexFibreIntegratedHarmonicOneOrthonormalBasis
+#check @complexFibreIntegratedHarmonicDeterminantNorm
+#check @complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis
+#check @complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm
+
+/- Literal carrier and map definitions, including the inverse-dual convention. -/
+#print ArithCoh.FiniteHermitian.DetLine
+#print ArithCoh.FiniteHermitian.detLineMap
+#print ComplexFibreIntegratedCohomologyDeterminantLine
+#print complexFibreIntegratedCohomologyDeterminantEquivHarmonic
+#print complexFibreIntegratedHarmonicDeterminantNorm
+
+/- Transitive axiom dependencies of the actual producer endpoints. -/
+#print axioms complexFibreIntegratedH0OrthonormalBasis
+#print axioms complexFibreIntegratedH1OrthonormalBasis
+#print axioms ComplexFibreIntegratedCohomologyDeterminantLine
+#print axioms ComplexFibreIntegratedHarmonicDeterminantLine
+#print axioms complexFibreIntegratedCohomologyDeterminantCoordinate
+#print axioms complexFibreIntegratedCohomologyDeterminant_finrank
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm_nonneg
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm_eq_zero
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm_add_le
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm_smul
+#print axioms complexFibreIntegratedCohomologyDeterminantNorm_basis_independent
+#print axioms complexFibreIntegratedCohomologyDeterminantEquivHarmonic
+#print axioms complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul
+#print axioms complexFibreIntegratedHarmonicZeroOrthonormalBasis
+#print axioms complexFibreIntegratedHarmonicOneOrthonormalBasis
+#print axioms complexFibreIntegratedHarmonicDeterminantNorm
+#print axioms complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis
+#print axioms complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm
