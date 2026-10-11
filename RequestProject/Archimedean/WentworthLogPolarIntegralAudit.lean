@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthLogPolarIntegral
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_injOn_strip
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_image_logPolar
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_energy_logPolar
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_green_logPolar

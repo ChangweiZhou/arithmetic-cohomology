@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthLogPolarEnergy
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.contDiff_logPolar
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_periodic
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_logPullback
+#print axioms ArithCoh.Archimedean.WentworthCollar.dy_logPullback
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_radius_sq
+#print axioms ArithCoh.Archimedean.WentworthCollar.energy_logPullback
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_collar_inputs
