@@ -3,6 +3,8 @@ import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
 import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
 import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
 import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
+import RequestProject.Faltings.Calculus.DivisorZetaComplexHalfPlaneFromUnitOrbits
+import RequestProject.Faltings.Calculus.DivisorZetaRankOnePoleTest
 
 /-!
 Faltings 1984 p.420–421, focused reverse-sweep Z04/Z05 audit.
@@ -24,6 +26,8 @@ use pinned toolchain/cache and <=280 seconds per single-file job:
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaBalancedUnitOrbits.lean
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaActualUnitEpstein.lean
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaFixedClassFromUnitOrbits.lean
+  lake env lean RequestProject/Faltings/Calculus/DivisorZetaComplexHalfPlaneFromUnitOrbits.lean
+  lake env lean RequestProject/Faltings/Calculus/DivisorZetaRankOnePoleTest.lean
   lake env lean RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean
 Never run an 8k-module full build just to verify this track.
 Do not import these drafts into RequestProject.Faltings.lean.
@@ -59,3 +63,10 @@ Do not import these drafts into RequestProject.Faltings.lean.
 #print axioms ArithCoh.Faltings.Calculus.arithmetic_section_unit_log_mass_invariant
 #print axioms ArithCoh.Faltings.Calculus.arithmetic_fixed_class_log_height_well_defined
 #print axioms ArithCoh.Faltings.Calculus.fixedClass_unitOrbitSeries_summable_of_Green
+
+-- Complex analytic half-plane; Z07 rank-one NON-general pole test.
+#print axioms ArithCoh.Faltings.Calculus.arithmeticDivisorComplexExp_summable_of_real
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_unitOrbitSeries_complex_summable_of_Green
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_positive_pole
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_residue
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_residue_pos
