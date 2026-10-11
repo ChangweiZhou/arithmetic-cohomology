@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreCommonCotangentFrames
+
+#print axioms ArithCoh.Archimedean.exists_affine_principalKaehlerTensorBasis
+#print axioms ArithCoh.Archimedean.finiteProjective_exists_principal_tensor_basis
+#print axioms ArithCoh.Archimedean.finiteProjective_rankOne_exists_common_principal_bases
+#print axioms ArithCoh.Archimedean.complexFibre_exists_commonCotangentFrames

@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreConormalFiniteProjective
+
+#print axioms ArithCoh.Archimedean.projective_of_product_equiv
+#print axioms ArithCoh.Archimedean.finite_of_product_equiv
+#print axioms ArithCoh.Archimedean.complexFibreCoordinateConormal_finite_projective
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingConormal_finite_projective
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingConormal_finitePresentation

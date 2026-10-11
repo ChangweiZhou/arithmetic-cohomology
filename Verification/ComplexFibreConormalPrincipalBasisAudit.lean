@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreConormalPrincipalBasis
+
+#print axioms ArithCoh.Archimedean.finiteProjective_exists_principal_basis
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingConormal_exists_principal_basis
