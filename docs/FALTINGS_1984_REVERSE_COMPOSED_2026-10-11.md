@@ -292,3 +292,27 @@ The overall conditional `ReverseNoetherToOriginalFibreGaussian`
 endpoint still requires real geometric diagonal, finite support and
 principal-divisor realization before it can be instantiated on the
 original arithmetic surface.
+
+
+### Principal-gauge sign synchronized to printed p.392
+
+The concurrent §2 producer corrected `arakelovPairingReverse_base_principal_zero`
+at `ae02eb5` to reflect the original gauge sign. Printed p.392 gives
+
+    r_v((f)) = - integral_{X_v} log||f||_v dμ_v.
+
+For a nonzero BASE scalar `x`, both the finite trace and infinite
+coefficient in its product-formula calculation therefore appear with
+a leading minus relative to the positive log-mass expressions.
+Our `ArakelovFiniteKernelInfinityGluing.lean` was updated at
+`e1bda4e` to require the corrected negative
+`finiteKernelPair = -deg(D)*log(principalFiniteMass x)` and
+`infiniteFibreMass(principal_∞) = -log(principalArchimedeanMass x)`.
+Their sum vanishes by the independently established product formula.
+
+This is compatible with p.391: an ARBITRARY coefficient `r_v`
+rescales the metric by `exp(-r_v)`, and the arithmetic degree
+weights it by `ε_v`. For a PRINCIPAL divisor the coefficient
+itself has the extra negative sign from p.392. Neither the
+infinite-fibre pairing nor the p.422 coefficient `2gd λ` is
+altered by this gauge correction.
