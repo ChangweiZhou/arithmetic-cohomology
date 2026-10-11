@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.ForwardProjectiveNoetherianStalk
 import RequestProject.Faltings.Calculus.ForwardResidueIsolatedIntersection
 
 /-!
@@ -19,3 +20,6 @@ Expected axioms: propext, Classical.choice, Quot.sound only.
 #print axioms ArithCoh.Faltings.Calculus.projectiveCurveArakelovPairing_symm_of_zeroDim
 #print axioms ArithCoh.Faltings.Calculus.schemeFiniteResidueIntersection_mul_left_of_zeroDim
 #print axioms ArithCoh.Faltings.Calculus.originalSurface_residue_forward_reverse_glue_of_zeroDim
+
+#print axioms ArithCoh.Faltings.Calculus.projectiveCurve_stalk_noetherian
+#print axioms ArithCoh.Faltings.Calculus.projectiveCurve_cartier_length_ne_top_of_zeroDim
