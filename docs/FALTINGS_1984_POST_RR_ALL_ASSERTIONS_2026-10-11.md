@@ -66,9 +66,9 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z01 | 419–420 | Zeta setup: positivity and -2 components; assertion r>0⇒g>1 | **FLAG** | The printed genus implication needs repaired hypotheses; see note |
 | Z02 | 420 | Original effective Arakelov divisor Dirichlet series modulo -2 curves | **M** | Actual divisors, local finiteness and quotient |
 | Z03 | 420 | Finitely generated degree-zero quotient and finite-index representatives | **M** | Original arithmetic class group/MW/vertical quotient |
-| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | UnitOrbitSectionSeries + WeightedUnitBalance + BalancedUnitOrbits construct actual O_K-unit quotient, representative injection, all-place balance and series comparison; original Γ(X,O(D)), principal-divisor and (-2) geometric identification OPEN |
-| Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives actual multiplicity/product-formula invariance; ActualUnitEpstein derives weighted L² Green→Epstein source exponent without hNormUpper; geometric original metric/pairing still OPEN |
-| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassLattice + UnitOrbitSectionSeries derive summable lattice and unit-orbit comparison; actual integral Γ and Green norm setup, orbit-to-effective-divisor identification still OPEN |
+| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | WeightedUnitBalance + UnitOrbitSectionSeries + BalancedUnitOrbits construct genuine integral-unit quotient, all-place weighted balancing and injective orbit representatives; original Γ(X,O(D)), principal divisor and (-2) quotient equivalence OPEN |
+| Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives product-formula unit invariance; ActualUnitEpstein derives full weighted L² Green→Epstein source exponent and orbit-weight well-definedness, with original local Green/L² metric and intersection projection OPEN |
+| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassFromUnitOrbits derives real-s convergence of actual O_K-unit-orbit sum from weighted Green→Epstein plus pinned ZLattice; assumes original integral Γ/Hilbert norm identification and local Green metric covariance, not series convergence |
 | Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
@@ -227,3 +227,41 @@ original K-unit action, complete original metric/Green covariance,
 divisor-vs-unit-orbit equivalence including perpendicular (-2)-curves,
 the fixed-class positive simple pole Z07, and Lean typechecks. As
 always: SOURCE-WIP only; no root import, CI, or main merge.
+
+### Reverse Z06 follow-through: actual O_K-unit fixed-class convergence
+
+`DivisorZetaFixedClassFromUnitOrbits.lean` now combines, rather
+than restates, the EXISTING and independently contributed proofs:
+(1) `DirichletUnitRadius` plus `WeightedUnitBalance` constructs an
+actual balanced integral K-unit; (2) `UnitOrbitSectionSeries` and
+`BalancedUnitOrbits` construct a genuine injective orbit
+representative; (3) `ActualUnitEpstein` derives the exact individual
+source Green/Epstein bound without `hUnitBalanced`, `hNormUpper`,
+or abstract `hEpstein` inputs; (4) the earlier
+`fixedClassSectionLattice_summable` uses Mathlib's discrete lattice
+inverse-power summability with original exponent
+`-s·r·[K:Q]`; (5) injection comparison and summable domination
+produce the right-half-plane fixed-class unit-orbit series convergence
+for real `s > h0/r`.
+
+The final endpoint also requires local covariance of the ORIGINAL
+Green metric under K-units and DERIVES well-definedness of the
+arithmetic height on orbits. Its remaining geometric hypotheses are
+the original integral section lattice, exact real archimedean
+L² norm identity and the original Green inequality/covariance;
+it does NOT assume zeta convergence. Original exceptional (-2)
+divisor representatives remain a separate source bridge.
+
+**Z07 STILL MISSING.** Neither convergence to the right nor
+two-sided comparison with an Epstein lattice series entails
+meromorphic continuation or a simple pole. The pinned Mathlib has
+one-dimensional Gaussian Poisson summation and Riemann zeta residue,
+but does not supply the general number-field unit-quotient
+Epstein/adelic Poisson + positive residue theorem directly. That
+producer needs separate lattice/adelic theta transformation and
+Mellin continuation, compatible with Dirichlet units and original
+metrics. Do not silently use `hClassLimit` as if it were now derived.
+
+All five new mathematical modules and
+`RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean`
+remain UNTYPECHECKED WIP. No merge, root import or new CI job.
