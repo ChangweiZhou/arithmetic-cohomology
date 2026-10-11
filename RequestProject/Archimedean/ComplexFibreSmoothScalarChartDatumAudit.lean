@@ -1,0 +1,9 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarChartDatum
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarChartDatumTest
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarChartDatum
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarChartDatum_apply
