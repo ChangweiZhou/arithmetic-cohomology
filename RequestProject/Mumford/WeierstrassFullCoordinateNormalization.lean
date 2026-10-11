@@ -25,6 +25,7 @@ set_option autoImplicit false
 set_option maxRecDepth 2048
 set_option maxHeartbeats 800000
 noncomputable section
+open scoped TensorProduct
 
 namespace ArithCoh.Mumford
 
@@ -231,6 +232,42 @@ theorem discr_reframe_twice (a : WeierstrassChart R)
     _ = discr (reframe a u r s t) * (u : R) ^ 12 := by
       rw [discr_reframe (reframe a u r s t) v r' s' t']
     _ = discr a := discr_reframe a u r s t
+
+section HodgeTensorSection
+
+variable {K : Type*} [Field K] [Algebra R K]
+  {V : Type*} [AddCommGroup V] [Module K V]
+
+/-- All twelve copies of the SAME actual ambient generic-fibre vector
+scale together with weight twelve. This is proved by the multilinear
+tensor constructor, not stipulated as a new Hodge-line map. -/
+theorem tprod_unit_frame (u : Rˣ) (omega : V) :
+    PiTensorProduct.tprod K
+      (fun _ : Fin 12 => algebraMap R K (u : R) • omega) =
+    (algebraMap R K (u : R)) ^ 12 •
+      PiTensorProduct.tprod K (fun _ : Fin 12 => omega) := by
+  have h := (PiTensorProduct.tprod K :
+      MultilinearMap K (fun _ : Fin 12 => V)
+        (⨂[K] (_ : Fin 12), V)).map_smul_univ
+      (fun _ : Fin 12 => algebraMap R K (u : R))
+      (fun _ : Fin 12 => omega)
+  simpa [Finset.prod_const] using h
+
+/-- Genuine element-level equality of the discriminant sections under
+the full chart change, in the original 12-fold tensor of the ambient
+generic-fibre module. The Hodge differential itself must be shown to
+transform by u on the original curve; no geometric Hodge
+identification is smuggled into this theorem. -/
+theorem discr_twelve_tensor_section_invariant
+    (a : WeierstrassChart R) (u : Rˣ) (r s t : R) (omega : V) :
+    algebraMap R K (discr (reframe a u r s t)) •
+      PiTensorProduct.tprod K
+        (fun _ : Fin 12 => algebraMap R K (u : R) • omega) =
+    algebraMap R K (discr a) •
+      PiTensorProduct.tprod K (fun _ : Fin 12 => omega) := by
+  rw [tprod_unit_frame, smul_smul, ← map_pow, ← map_mul, discr_reframe]
+
+end HodgeTensorSection
 
 section ArithmeticOrders
 
