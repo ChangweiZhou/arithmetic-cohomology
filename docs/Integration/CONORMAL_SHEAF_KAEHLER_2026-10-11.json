@@ -1,0 +1,93 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual sheafification of the natural literal conormal wedge, and canonical K\u00e4hler comparison for two \u00e9tale scalar extensions.",
+  "remaining": "Actual original global adjunction gluing remains separate.",
+  "publication_scope": "Newer checked DRR results explicitly approved by the user on 2026-10-11 after the completed 303-file main publication. These exact checked sources, receipts, and logs form this separate bounded push.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/CompatibleConormalWedgeSheaf.lean",
+      "source_sha256": "5bfbe57deafa2828a0c7c6e0b6c07c19327a232c60cd7e3332854da7e63ab371",
+      "result": {
+        "module": "RequestProject.Archimedean.CompatibleConormalWedgeSheaf",
+        "source_sha256": "5bfbe57deafa2828a0c7c6e0b6c07c19327a232c60cd7e3332854da7e63ab371",
+        "exit_code": 0,
+        "seconds": 3.6767514910025056,
+        "log": "CompatibleConormalWedgeSheaf-adjunction-sheaf-kaehler-compatibleconormalwedgesheaf-first01-20261011T1316.log",
+        "finished_at_utc": "2026-10-11T13:18:06.738077+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/CompatibleConormalWedgeSheafAudit.lean",
+      "source_sha256": "e26dbde2702a628e028ad088b3859b4b43cf53696f1e95d9ef88bd4ee310fed9",
+      "result": {
+        "module": "Verification.CompatibleConormalWedgeSheafAudit",
+        "source_sha256": "e26dbde2702a628e028ad088b3859b4b43cf53696f1e95d9ef88bd4ee310fed9",
+        "exit_code": 0,
+        "seconds": 3.1237940470018657,
+        "log": "CompatibleConormalWedgeSheafAudit-adjunction-sheaf-kaehler-compatibleconormalwedgesheafaudit-first01-20261011T1316.log",
+        "finished_at_utc": "2026-10-11T13:18:09.899885+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "d0a3b7184fae2afb72b6af2dfaf41584caafbcf3ecab7d4e222f2ac804896206",
+      "log_path": "docs/Integration/Logs/conormal-sheaf-kaehler-2026-10-11/CompatibleConormalWedgeSheafAudit-adjunction-sheaf-kaehler-compatibleconormalwedgesheafaudit-first01-20261011T1316.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/IteratedEtaleKaehler.lean",
+      "source_sha256": "3c397ffa8622737c8515fb957e55f986a0f1e9727b8b3edaaf052ffbca8b608f",
+      "result": {
+        "module": "RequestProject.Archimedean.IteratedEtaleKaehler",
+        "source_sha256": "3c397ffa8622737c8515fb957e55f986a0f1e9727b8b3edaaf052ffbca8b608f",
+        "exit_code": 0,
+        "seconds": 2.577949433005415,
+        "log": "IteratedEtaleKaehler-adjunction-sheaf-kaehler-iteratedetalekaehler-first01-20261011T1316.log",
+        "finished_at_utc": "2026-10-11T13:18:12.518299+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/IteratedEtaleKaehlerAudit.lean",
+      "source_sha256": "cb39ace51faa865fbfcd42ab6e3f42bf32326545d7865c0339afe48295b0cc4b",
+      "result": {
+        "module": "Verification.IteratedEtaleKaehlerAudit",
+        "source_sha256": "cb39ace51faa865fbfcd42ab6e3f42bf32326545d7865c0339afe48295b0cc4b",
+        "exit_code": 0,
+        "seconds": 2.8404095659934683,
+        "log": "IteratedEtaleKaehlerAudit-adjunction-sheaf-kaehler-iteratedetalekaehleraudit-first01-20261011T1316.log",
+        "finished_at_utc": "2026-10-11T13:18:15.401183+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "1925d4d9a0b926514509a18e90a09ff8b28d59b823aea5fc5dcac349cc6e4bef",
+      "log_path": "docs/Integration/Logs/conormal-sheaf-kaehler-2026-10-11/IteratedEtaleKaehlerAudit-adjunction-sheaf-kaehler-iteratedetalekaehleraudit-first01-20261011T1316.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.compatibleConormalWedgeSheafIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}
