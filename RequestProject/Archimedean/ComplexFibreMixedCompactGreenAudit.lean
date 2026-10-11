@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreMixedCompactGreen
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_green_compact_mixed
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_green_mixed_real_symm
