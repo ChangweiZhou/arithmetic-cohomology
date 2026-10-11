@@ -208,7 +208,11 @@ theorem originalHorizontal_actualFibre_globalLogCard_eq_sum_localLengthResidue
           (originalFiniteBasePrime v)) :=
       (originalBaseSchemeResidueRingHom
         (originalFiniteBasePrime v)).toAlgebra
-    let T := Γ(E.D, ⊤) ⊗[𝓞 K]
+    letI : Finite
+      ((Spec (CommRingCat.of (𝓞 K))).residueField
+        (originalFiniteBasePrime v)) :=
+    originalFinitePrime_schemeResidueFinite v
+  let T := Γ(E.D, ⊤) ⊗[𝓞 K]
       (Spec (CommRingCat.of (𝓞 K))).residueField
         (originalFiniteBasePrime v)
     letI : Finite T := originalHorizontal_fibreTensorSpecRing_finite C E v
