@@ -54,7 +54,7 @@ private theorem arithmetic_unit_smul_nonzero
 
 /-- The genuine units of the number-field integer ring act on
 nonzero integral sections without ever leaving that subtype. -/
-local instance : MulAction ((𝓞 K)ˣ) {f : M // f ≠ 0} where
+instance arithmeticNonzeroSectionUnitAction : MulAction ((𝓞 K)ˣ) {f : M // f ≠ 0} where
   smul u f := ⟨u • f.val, arithmetic_unit_smul_nonzero u f.property⟩
   one_smul f := Subtype.ext (one_smul _ f.val)
   mul_smul u v f := Subtype.ext (mul_smul u v f.val)
