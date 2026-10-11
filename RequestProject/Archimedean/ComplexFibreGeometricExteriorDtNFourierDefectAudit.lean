@@ -1,0 +1,18 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNFourierDefect
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormal_contDiff_one
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_sobolev_pair
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_sobolev_pair
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNCoreToAbsD
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDLinear
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_reconstruct
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_green_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_form_lower
