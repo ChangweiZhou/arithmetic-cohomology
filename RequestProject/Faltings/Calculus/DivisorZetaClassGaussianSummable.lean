@@ -146,4 +146,18 @@ theorem class_gaussian_summable_on_discrete_ZLattice
   exact hMajor.of_nonneg_of_le
     (fun z => (Real.exp_pos _).le) hCompare
 
+
+/-- Exact Z13 class envelope in the form consumed by
+DivisorZetaGlobalPoleFromPacking. Once a genuine Mordell--Weil
+class quotient is identified with L and the Hodge height defines
+a coercive Euclidean norm, Gaussian summability requires NO
+additional global-zeta or Tannery hypothesis. -/
+theorem class_gaussian_envelope_summable
+    (N alpha C : ℝ) (hN : 0 < N) (halpha : 0 < alpha) :
+    Summable (fun E : L =>
+      C * Real.exp (-N*alpha*‖E‖^2)) := by
+  have ha : 0 < N*alpha := mul_pos hN halpha
+  exact (class_gaussian_summable_on_discrete_ZLattice L
+    (N*alpha) ha).mul_left C
+
 end ArithCoh.Faltings.Calculus
