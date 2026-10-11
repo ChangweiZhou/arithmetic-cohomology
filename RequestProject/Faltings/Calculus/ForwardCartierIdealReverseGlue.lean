@@ -79,12 +79,18 @@ theorem schemeCartierIdealResidueKernel_eq_selected
   by_cases hpq : p = q
   · subst q
     rfl
-  · rw [if_neg hpq, if_neg hpq]
+  · simp only [if_neg hpq]
     apply Finset.sum_congr rfl
     intro z _
+    change
+      ((schemeCartierIdealIntersectionLength X point ideals p q z).toNat : ℝ) *
+          Real.log (surfacePointResidueCard X (point z) : ℝ) =
+        ((finiteCartierIntersectionAt X (point z)
+          (schemeCartierEquationOfIdeal X point ideals hPrincipal p z)
+          (schemeCartierEquationOfIdeal X point ideals hPrincipal q z)).toNat : ℝ) *
+          Real.log (surfacePointResidueCard X (point z) : ℝ)
     rw [schemeCartierEquationOfIdeal_length
       X point ideals hPrincipal p q z]
-    rfl
 
 /-- Complete finite + archimedean kernel comparison; this equation is
 DERIVED by independent geometry and finite sums. -/
