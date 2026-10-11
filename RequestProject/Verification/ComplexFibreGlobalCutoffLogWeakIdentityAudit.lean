@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ComplexFibreGlobalCutoffLogWeakIdentity
+
+/-! Direct recursive audit of the compact-germ localization and the actual
+original global cutoff weak identity. Original publication gates remain. -/
+
+#print axioms ArithCoh.Archimedean.chartLogLocalizedTest
+#print axioms ArithCoh.Archimedean.chartLogLocalizedTest_eventuallyEq
+#print axioms ArithCoh.Archimedean.chartLogLocalizedTest_derivatives
+#print axioms ArithCoh.Archimedean.chartLogLocalizedTest_laplacian_eq
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_flat_smooth_identity
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalLogAreaResidual_eq_borelExtension
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalLogAreaResidual_smooth_test_pairing
+#print axioms ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_faltings_weak_identity
