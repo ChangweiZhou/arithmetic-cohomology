@@ -78,3 +78,84 @@ lambda >= (-(E,E) - 2(D0,E) - d(omega,E)
 This is the desired positive quadratic suppression term `-(E,E)/(2gd)` plus terms affine in E. Its sign was independently checked against the original page image. The still-unproved geometric step is the exact identity obtained from the divisor decomposition and finite/infinite intersection product, followed by the actual negative-definite Mordell–Weil class lattice needed for Gaussian summability.
 
 Static source audit on the six current reverse-module drafts confirms the intended named declarations exist and reveals no standalone `sorry`/`admit` or user-defined `axiom` declarations in proof bodies. It is **not** a substitute for typechecking: no Lean compiler run, no source-closure kernel audit and no CI success on these new modules. They remain outside the accepted import root.
+
+
+## Reverse iteration: §8 fixed-class, bad image and global pole (2026-10-11)
+
+Continuing on `codex/faltings-branch` without merging to main, the following
+three WIP sources advance the proof from the printed terminal statements:
+
+1. `DivisorZetaFixedClassLattice.lean` (`b9aaff0`) proves the precise
+   lattice-power convergence in Faltings p.421:
+   for a discrete `ℤ`-lattice `L` of real rank
+   `n * [K:ℚ]`, the sum over `f ≠ 0` of
+   `‖f‖ ^ (-s*r*[K:ℚ])` converges when `s > n/r`.
+   The result uses `ZLattice.summable_norm_rpow`, whose **exact signature
+   was checked in the repo-pinned Mathlib commit
+   8f9d9cff6bd728b17a24e163c9402775d9e6a365**.
+   This is not yet a proof of the comparison with the logarithmic
+   Arakelov norm, the `K`-unit quotient, or the fixed-class positive pole.
+2. `DivisorZetaBadImageDensity.lean` (`57e9b7d`) proves the
+   **conditional Theorem 9(a) density-zero conclusion**: if the
+   bad-image subseries is summable at the main-class pole, positivity
+   and monotonicity give a local uniform bound, and the main positive
+   pole gives ratio tending to zero. The remaining geometrical/dimensional
+   obligation is to construct the locus of sections with image degree drop,
+   prove it is a proper `K*`-stable algebraic subset, and apply Faltings's
+   p.421 lower-dimensional subvariety counting estimate. No density-zero
+   proposition was assumed.
+3. `DivisorZetaGlobalPole.lean` (`014a21b`) proves the reverse
+   **conditional Theorem 8 global-pole assembly**. From fixed-class
+   right-hand limits, a *single* summable majorant uniform both in class
+   and in `s` near the pole, and a positive residue for one class, it
+   obtains a positive global residue. This uses Mathlib's exact
+   `tendsto_tsum_of_dominated_convergence` theorem, verified to exist
+   at the repo-pinned Mathlib commit in
+   `Mathlib/Analysis/Normed/Group/Tannery.lean`.
+   Positivity is deduced from summable nonnegative class residues and
+   one positive class; it is not an input.
+
+**Important uniformity firewall:** Faltings's p.422 classwise lower
+bound has a positive quadratic term `-⟨E,E⟩/(2gd)`, but that inequality
+alone controls the minimum height in each class, not automatically
+the total section-lattice zeta mass in the class. The next honest gate
+must prove a uniform (in `E`) lattice-counting/covolume bound strong
+enough to dominate the entire classwise renormalized series by a
+summable Gaussian. This is the exact missing hypothesis `hUniform` in
+the new global-pole theorem, and must not be silently inferred merely
+from negative definiteness. The still-missing finite-index choices
+and quotient by `K`-units on p.421 require their own geometric check.
+
+**Acceptance statuses:** all three new Lean sources are source-committed
+but NOT yet compiler verified, kernel-audited or attached to the actual
+geometric divisor types. They are outside the accepted import root.
+No Github Actions workflow was triggered and no proof-completeness claim
+is made. The local execution environment has no `lean` or `lake`
+binary and cannot download them through DNS; keep verification blocked
+rather than calling the unverified declarations proved.
+
+**Narrow verification order** (not one huge import/build):
+
+```sh
+timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaFixedClassLattice.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaBadImageDensity.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/DivisorZetaGlobalPole.lean
+```
+
+The reverse critical path is now:
+- **§8 Theorem 9(b):** actual cover divisor lifting/recovery/projection, plus
+  Theorem 8 cover-series convergence and base positive pole.
+- **§8 Theorem 9(a):** actual proper bad-image algebraic locus and strictly
+  lower-dimensional section-subseries estimate.
+- **§8 Theorem 8:** fixed-class positive pole, actual class-uniform section
+  counting (the primary analytic gap), then attach the p.422 Hodge/adjunction
+  Gaussian lower bound to an actual finitely generated arithmetic divisor
+  class lattice. The present Tannery statement is the precise conditional
+  endpoint of the final global summation.
+- **Glue back toward §5/§2:** the genuine semistable surface intersection
+  pairing, adjunction, degree-zero height negativity, and divisor/section
+  lattice identifications. The already checked §3 Green work does not need
+  to be re-created in this §8 iteration.
+
+After these last-section gates, continue to §7 and §6 separately rather
+than inventing a dependence of §8 on genus-one theta/Noether.
