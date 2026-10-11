@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.Theorem1OriginalGreenResidueCovariance
 import RequestProject.Faltings.Calculus.Theorem1OriginalGreenFrameInsertion
 
 /-!
@@ -17,3 +18,5 @@ Only compile after the pinned Lean/Mathlib toolchain is available:
 #print axioms ArithCoh.Faltings.Calculus.originalGreenResidue_ratio_limit
 #print axioms ArithCoh.Faltings.Calculus.originalGreenDivisorNormScale_insert
 #print axioms ArithCoh.Faltings.Calculus.originalGreen_fr_detInsertion_isometry
+
+#print axioms ArithCoh.Faltings.Calculus.originalGreenResidue_actualChart_change
