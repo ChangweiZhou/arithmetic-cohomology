@@ -13,8 +13,9 @@ ideal using the number-field product formula.
 Here the input `pullback` denotes the (still unconstructed) geometric
 line O(D)|_s with its admissible metric. The predecessor hypothesis
 identifies the pullback under D -> D + div(f) with the actual number-
-field fractional ideal transport, for the nonzero rational evaluation
-x=f|_s. The equality of arithmetic degrees is a DERIVED consequence,
+field fractional ideal transport, for the nonzero rational generic change-of-frame scalar x.
+Whether the geometric scalar is f|_s or its inverse depends on the
+chosen O(D) generator convention and remains part of hPullback. The equality of arithmetic degrees is a DERIVED consequence,
 not an assumed principal-invariance field.
 
 This covers sections over the original base, or sections after the
@@ -47,7 +48,8 @@ DERIVED from the original rank-one lattice's product formula.
 
 The transport identity is purely a geometric line/pullback hypothesis,
 NOT equality of arithmetic degrees. The nonzero scalar is exactly
-the restricted generic function evaluated in K. -/
+the generic restriction/trivialization scalar in K; it is NOT
+identified with f or f^-1 until the actual geometric map is proved. -/
 theorem sectionPullback_principal_transport_invariant
     (pullback : OriginalFormalDivisor K Prime → MetrizedFractionalLine K)
     (D principal : OriginalFormalDivisor K Prime)
