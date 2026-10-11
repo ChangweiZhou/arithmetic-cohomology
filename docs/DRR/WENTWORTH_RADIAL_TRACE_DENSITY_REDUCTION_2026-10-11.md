@@ -216,3 +216,61 @@ smooth exterior cutoff-realization, and prove real trace-density.
 These added Lean files have been source-fetched from the published branch,
 but no pinned Lean kernel build or recursive axiom output was executed here.
 They must not be recorded as kernel-certified results until that audit runs.
+
+
+## Smooth geometric endpoint obtained in the next iteration
+
+The following source proofs have now been published in succession on the
+same Wentworth branch:
+
+1. \`WentworthLogPolarAngularEnergy.lean\` — angular integration of the
+   radial Cauchy estimate and Fubini on the actual smooth rectangle.
+2. \`WentworthRoundDiskRadialTraceEnergy.lean\` — identifies its angular
+   integral with the squared difference of the constructed
+   probability-Haar circle L² traces (including the exact \(1/(2\pi)\)).
+3. \`WentworthLogPolarAnnulusTraceEnergy.lean\` — uses genuine
+   log-polar Jacobian/zero-measure seam/periodic derivatives to identify
+   the cylinder integral with the true Cartesian annulus energy:
+   \[
+     \|T_bu-T_au\|_H^2
+       \le \frac{b-a}{2\pi}
+          \int_{\{e^a\le|z|\le e^b\}}|\nabla u(z)|^2\,dx\,dy .
+   \]
+   Here \(u\) is any actual smooth real Cartesian field and \(a<b\).
+4. \`ComplexFibreSmoothScalarCircleTraceEnergyBound.lean\` — integrates
+   this annulus result with the original global real-part energy
+   contraction, yielding a direct theorem for every original smooth
+   complex scalar \(f\) on the actual compact complex fibre:
+   \[
+      \|T_b(\operatorname{Re}f)-T_a(\operatorname{Re}f)\|_H^2
+        \le \frac{2(b-a)}{\pi}\,
+               \mathcal E_{\bar\partial}(f).
+   \]
+   This is valid for \(a<b\) and the original chart's closed disk of
+   radius \(e^b\) contained in its target.
+5. \`ComplexFibreSmoothScalarCircleTraceContinuity.lean\` —
+   specializes to zero inner trace and derives strong \(H\)-continuity
+   of the original smooth real traces as \(a\uparrow b\).
+
+All five files have separate \`#print axioms\` audit source files.
+**Publication is verified, but no kernel build/audit has yet been run
+for this new set**, and the proof interfaces should be treated as
+source-level rather than kernel-certified until the pinned Lean build
+reports success. No new \`axiom\` or \`sorry\` command is introduced
+in these sources.
+
+The remaining proof-theoretic gap is sharply localized:
+the genuine original completed graph
+\`complexFibreIntegratedGlobalGraph\` must acquire a **real local H¹
+representative and its circle trace** by density and the already
+proved smooth gradient contraction. Then show (i) its trace agrees
+with the original smooth cutoff realization where \(\chi=1\);
+(ii) zero disk restriction implies zero anchored inner trace;
+(iii) the resulting \(O(\sqrt{b-a})\) bound applies to the
+actual minimizer-minus-input difference. This gives real trace-range
+density, and only then permits identifying the completed continuation
+with full real \(L^2\). The complexification and geometric DtN
+operator needed for Proposition 3.5 remain later gates.
+
+The new lemmas do **not** establish full Proposition 3.5,
+Corollary 3.6 or the spin-one bosonization coefficient theorem.
