@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.WentworthCircleDiskGraphCore
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.arcLength_univ
+#print axioms ArithCoh.Archimedean.WentworthCircle.fourier_angle
+#print axioms ArithCoh.Archimedean.WentworthCircle.norm_fourier_one
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_harmonic
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_polar
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_boundary
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_outward_derivative
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_scaled_outward_derivative
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskNormalTrace_scaled
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.hasSum_disk_normal_graph

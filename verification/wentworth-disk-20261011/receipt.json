@@ -1,0 +1,73 @@
+{
+  "status": "passed_focused_local",
+  "checked_at_utc": "2026-10-11T05:47:49.911422+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/wentworth-branch",
+  "base_commit": "f24d243a58ca9a2b9d28bb4b5c8e77e6e7814382",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "modules": [
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleDiskModes",
+      "source_sha256": "da4f5e2a16b950baf38e6997f89d5349375be2d4a6b67dad8c20697e5d14ef4e",
+      "exit_code": 0,
+      "seconds": 3.723940448006033,
+      "finished_at_utc": "2026-10-11T05:47:14.100685+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleDiskModes.lean",
+      "log": "verification/wentworth-disk-20261011/WentworthCircleDiskModes.log",
+      "olean_sha256": "bb943e6610093a05217e63f94b2a287d08dc43f25dc0f5ce661df3d766261e92"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleDiskGraphCore",
+      "source_sha256": "4dc0bbf69a3e9c185e88bdd32985adfbf5e6530122b64dbf5a25c20dec224f54",
+      "exit_code": 0,
+      "seconds": 2.5730148190050386,
+      "finished_at_utc": "2026-10-11T05:47:16.674250+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleDiskGraphCore.lean",
+      "log": "verification/wentworth-disk-20261011/WentworthCircleDiskGraphCore.log",
+      "olean_sha256": "071151837754aaf3c61bb4f908531980b35f4fe4beffd3f81e0797d2caf1991c"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleDiskModesAudit",
+      "source_sha256": "b4fccb1a0879766f19171303f8cbb79e31562adeda0b23cd2bc0e16e724bc11f",
+      "exit_code": 0,
+      "seconds": 9.03935250500217,
+      "finished_at_utc": "2026-10-11T05:47:25.714451+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleDiskModesAudit.lean",
+      "log": "verification/wentworth-disk-20261011/WentworthCircleDiskModesAudit.log",
+      "olean_sha256": "1971672253260f41be07261d03d7a2a5084ef20d673fc852fbe41fbaac63abb7"
+    }
+  ],
+  "axiom_endpoints": 10,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "whole_repository_build": false,
+  "hosted_ci_started": false,
+  "scope": "Actual Euclidean harmonic disk polynomials, their outward radial derivatives and L2 normal traces; maximal |V| graph jointly approximated by genuine disk boundary/normal modes. Does not construct arbitrary Sobolev boundary solutions, exterior DtN or determinants.",
+  "unchanged_circle_dependencies": [
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleFourier.lean",
+      "source_sha256": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleAbsD.lean",
+      "source_sha256": "f88ea9a83520428039bbf0429b9c34b4da5fe03a0030340e00239cf1f3338a20"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleAbsDGraph.lean",
+      "source_sha256": "b6da1dd9485b4cdbf78544a522cca374583aefacdcf680cfe3b5147cfce542dd"
+    }
+  ]
+}
