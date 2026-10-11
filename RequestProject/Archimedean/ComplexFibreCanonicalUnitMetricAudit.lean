@@ -1,0 +1,20 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalUnitMetric
+
+open ArithCoh.Faltings.Calculus ArithCoh.Archimedean
+
+#check @pulledStructureSheafUnitSection_frame_isUnit
+#print axioms pulledStructureSheafUnitSection_frame_isUnit
+#check @pulledStructureSheafUnitSection_frame_evaluation_ne_zero
+#print axioms pulledStructureSheafUnitSection_frame_evaluation_ne_zero
+#check @complexFibreCanonicalUnitCoefficient_eq_evaluated_section
+#print axioms complexFibreCanonicalUnitCoefficient_eq_evaluated_section
+#check @complexFibreCanonicalUnitCoefficient_ne_zero
+#print axioms complexFibreCanonicalUnitCoefficient_ne_zero
+#check @complexFibreCanonicalUnitWeight_transition
+#print axioms complexFibreCanonicalUnitWeight_transition
+#check @complexFibreCanonicalUnitMetric
+#print axioms complexFibreCanonicalUnitMetric
+#check @complexFibreCanonicalUnitWeight_unit_norm
+#print axioms complexFibreCanonicalUnitWeight_unit_norm
+#check @complexFibreCanonicalUnitMetric_unique
+#print axioms complexFibreCanonicalUnitMetric_unique
