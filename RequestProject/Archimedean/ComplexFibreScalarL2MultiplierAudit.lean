@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreScalarL2Multiplier
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaL2Multiplier_smooth
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_area
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_area_ae
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineL2ScalarMultiplier_smooth
