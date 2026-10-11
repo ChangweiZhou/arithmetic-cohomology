@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedH0AreaScaling
+import RequestProject.Archimedean.ComplexFibreIntegratedH1AreaScaling
+
+-- Direct inspection of the original class-preserving maps and actual metric laws.
+#print ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv
+#print ArithCoh.Archimedean.complexFibreIntegratedH1AreaEquiv
+#check @ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm
+#check @ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry
+#check @ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative_range_eq_of_area
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry

@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ChartHolomorphicTestStokes
+
+open ArithCoh.Archimedean
+
+#check integral_test_fderiv_eq_zero
+#check integral_test_localDbar_eq_zero
+#check chartSupportedComplexCoefficientTest_localDbar_of_analyticOnNhd
+#check integrable_localDbar_test_mul_analytic
+#check integral_localDbar_test_mul_analytic_eq_zero
+#check integral_test_dbar_wedge_holomorphic_eq_zero
+
+#print axioms integrable_localDbar_test_mul_analytic
+#print axioms integral_localDbar_test_mul_analytic_eq_zero
+#print axioms integral_test_dbar_wedge_holomorphic_eq_zero

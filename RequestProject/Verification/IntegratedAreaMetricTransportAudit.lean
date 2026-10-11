@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedSpectralNormAreaScaling
+
+-- Canonical maps retain original Dolbeault classes and the exterior/dual carrier.
+#print ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv
+#print ArithCoh.Archimedean.complexFibreIntegratedH1AreaEquiv
+#print ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantAreaScaleEquiv
+
+-- Actual metric transport and the zero-mode cancellation endpoint.
+#check @ArithCoh.Archimedean.complexFibreIntegratedH0AreaScaleEquiv_norm
+#check @ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative_range_eq_of_area
+#check @ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak_area_naturality
+#check @ArithCoh.Archimedean.complexFibreIntegratedH1AreaIsometry
+#check @ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantAreaScaleEquiv_norm
+#check @ArithCoh.Archimedean.complexFibreIntegratedHeatZeroIndex_card_cohomologyH0
+#check @ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_areaScale
+#check @ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_log_ratio
+#check @ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_ratio
+
+-- Narrow direct reports; no new wrapper declarations or enlarged limits.
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantAreaScaleEquiv_norm
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedHeatZeroIndex_card_cohomologyH0
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_areaScale
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_log_ratio
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_ratio
