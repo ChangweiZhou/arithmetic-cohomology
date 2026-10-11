@@ -52,14 +52,14 @@ theorem disk_jump_anomaly_normalization (ζd : ℝ) :
 /-- W08 Proposition 5.1 follows conditionally from the four *earlier*
 analytic inputs D, J, A, G.
 
-\`diskLogSq t\` is log (det_\zeta Δ_disk(t))^2, not log det of the
-closed surface.  \`jumpLogRatio t\` is the logarithm of the normalized
-jump determinant.  \`anomaly t\` is the TOTAL anomaly, with the
+`diskLogSq t` is log (det_\zeta Δ_disk(t))^2, not log det of the
+closed surface.  `jumpLogRatio t` is the logarithm of the normalized
+jump determinant.  `anomaly t` is the TOTAL anomaly, with the
 normal-derivative boundary term.  The factorization uses the BFK/Proposition 2.5 sign convention.
 Crucially, Proposition 2.5 states a LIMIT; the gluingDefect models
 its remaining o(1) logarithmic correction, not an identically zero term.
 
-\`L t\` denotes log|t| and \`A_Q\` is the degeneration exponent.
+`L t` denotes log|t| and `A_Q` is the degeneration exponent.
 An arbitrary nontrivial filter allows the genuine t -> 0 limit to be
 instantiated only after geometric plumbing data are constructed.
 -/
@@ -125,7 +125,7 @@ theorem splitting_from_disk_jump_anomaly
     (hMinus : GenusConstantRelation actualC g₂ deltaMinus logQMinus)
     (hFamily : ∀ t, GenusConstantRelation actualC (g₁ + g₂)
       (deltaT t) (logQT t))
-    (hDelta : Tendsto (fun t => deltaT t - A_delta * L t) F
+    (hDelta : Tendsto (fun t => deltaT t + A_delta * L t) F
       (nhds (deltaPlus + deltaMinus)))
     (hGluing : ∀ t,
       logQT t = logQPlus + logQMinus -
