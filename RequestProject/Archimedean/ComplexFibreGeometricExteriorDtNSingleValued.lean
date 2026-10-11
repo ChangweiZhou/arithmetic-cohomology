@@ -91,8 +91,8 @@ theorem complexFibreActualExteriorRealDtNRelation_vertical_zero
       change (v, m) + t • ((0 : H), n) ∈
         complexFibreActualExteriorRealDtNRelation
           C σ hSmooth P A j b hBj at hp
-      simpa only [Prod.fst_add, Prod.snd_add,
-        Prod.fst_smul, Prod.snd_smul, smul_zero, add_zero] using hp
+      simpa only [Prod.smul_mk, Prod.mk_add_mk,
+        smul_zero, add_zero] using hp
     let α : ℝ := (inner ℂ v m).re
     let β : ℝ := (inner ℂ v n).re
     have hPositive (t : ℝ) : 0 ≤ α + t * β := by
