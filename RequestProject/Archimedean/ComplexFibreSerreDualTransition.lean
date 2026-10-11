@@ -155,4 +155,48 @@ theorem complexFibreComplementaryHolomorphicSection_serreDualTransition
             (complexFibreLineFrameChart C σ hSmooth L j)) z := h
     _ = _ := by ring
 
+/-- The actual cup/wedge coefficient is independent of the line frame.
+The original (0,1)-form transforms by g times conjugate derivative;
+the original Serre-dual holomorphic coefficient transforms by g⁻¹ times
+the derivative. Their *product* therefore picks up exactly the real
+Jacobian star(d) * d, with no free normalization scalar.
+
+This is chartwise covariance of the actual would-be Serre trace integrand,
+NOT yet equality of algebraic residue trace and analytic integral. -/
+theorem complexFibreSerreWedgeCoefficient_transition
+    (ω : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+    (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+    (i j : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
+    (hz : z ∈ ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (complexFibreLineFrameChart C σ hSmooth L j)).source) :
+    complexFibreOriginalFormCoefficient C σ hSmooth L ω i z * t.val i z =
+      (complexFibreOriginalFormCoefficient C σ hSmooth L ω j
+        (((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (complexFibreLineFrameChart C σ hSmooth L j)) z) *
+        t.val j (((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (complexFibreLineFrameChart C σ hSmooth L j)) z)) *
+          (star (deriv ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+            (complexFibreLineFrameChart C σ hSmooth L j)) z) *
+            deriv ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (complexFibreLineFrameChart C σ hSmooth L j)) z) := by
+  let T := (complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+    (complexFibreLineFrameChart C σ hSmooth L j)
+  let g := complexFibreLineFrameCoefficient C σ hSmooth L i j z
+  let d := deriv T z
+  let a := complexFibreOriginalFormCoefficient C σ hSmooth L ω j (T z)
+  let b := t.val j (T z)
+  have ha : complexFibreOriginalFormCoefficient C σ hSmooth L ω i z =
+      g * (a * star d) :=
+    complexFibreOriginalFormCoefficient_transition C σ hSmooth L ω i j hz
+  have ht : t.val i z = g⁻¹ * b * d := t.property.2.1 i j z hz
+  have hg : g ≠ 0 :=
+    complexFibreLineFrameCoefficient_ne_zero C σ hSmooth L i j z hz
+  change complexFibreOriginalFormCoefficient C σ hSmooth L ω i z * t.val i z =
+    (a * b) * (star d * d)
+  rw [ha, ht]
+  calc
+    (g * (a * star d)) * (g⁻¹ * b * d) =
+        (g * g⁻¹) * ((a * b) * (star d * d)) := by ring
+    _ = (a * b) * (star d * d) := by rw [mul_inv_cancel₀ hg, one_mul]
+
 end ArithCoh.Archimedean

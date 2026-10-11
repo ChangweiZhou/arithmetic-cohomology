@@ -9,6 +9,7 @@ open ArithCoh.Archimedean
 #check complexFibreSerreDualTransition_mul_reverse
 #check complexFibreSerreDualTransition_cocycle
 #check complexFibreComplementaryHolomorphicSection_serreDualTransition
+#check complexFibreSerreWedgeCoefficient_transition
 
 #print axioms complexFibreSerreDualTransition_ne_zero
 #print axioms complexFibreSerreDualTransition_analyticOnNhd
@@ -16,3 +17,4 @@ open ArithCoh.Archimedean
 #print axioms complexFibreSerreDualTransition_mul_reverse
 #print axioms complexFibreSerreDualTransition_cocycle
 #print axioms complexFibreComplementaryHolomorphicSection_serreDualTransition
+#print axioms complexFibreSerreWedgeCoefficient_transition

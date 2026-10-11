@@ -19,3 +19,8 @@ Local verification commands once the Lean environment is available:
     lake env lean RequestProject/Verification/ComplexFibreSerreDualTransitionAudit.lean
 
 Proof escape scan (source): no sorry, admit, axiom or unsafe declaration.
+## Exact chartwise Serre cup/wedge covariance
+
+The additional source theorem complexFibreSerreWedgeCoefficient_transition proves, for the ORIGINAL smooth L-valued (0,1)-form omega and ANY ORIGINAL complementary holomorphic section t, that the product of their coefficient families transforms by star(T'_ij) * T'_ij. It is proved from the existing original anti-holomorphic form transition, the complementary holomorphic section transition, and the verified nonvanishing of g_ij, with cancellation g_ij * g_ij^(-1) = 1. No analytic metric and no free scalar enter.
+
+This is a genuine **local integrand covariance** lemma required before the original algebraic cup/residue trace can be compared with analytic integration. It does not itself establish global integration, trace normalization by 2 pi i, sheaf-level canonical identification, H0 GAGA or an integral determinant-line comparison. This new theorem is a source candidate pending Lean typechecking.
