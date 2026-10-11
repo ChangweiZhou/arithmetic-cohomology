@@ -143,3 +143,78 @@ and §2 Cartier work should be reused, not repeated.
 The focused audit was updated to print the axioms of this exact
 vertical-square theorem and its two consumers. It remains UNRUN;
 the new Lean files are source-only drafts until compiler certification.
+
+
+## 2026-10-11 reverse iteration: actual infinite-place fibre extension and joined p.422 endpoint
+
+The original 1984 paper's p.422 equality was checked against the supplied
+page image. The negative vertical correction `⟨C,C⟩≤0` was retained
+in the preceding corrected numerical expansion. We have now removed
+several **hypotheses** from that expansion using actual formal divisor
+and existing numerical special-fibre producers:
+
+- `ArakelovInfiniteFibreExtension.lean` (`6358ea0`) constructs the
+  §2 infinite-fibre extension of a supplied finite-divisor Arakelov
+  intersection restriction and generic degree. Its fibre coefficients
+  are indexed by the **actual** `NumberField.InfinitePlace K` and
+  use `InfinitePlace.mult` (1 for real, 2 for complex). Symmetry and
+  bilinearity are proved for the constructed extension. It PROVES
+  `(A,F_∞)=deg(A_f) λ`, `(ω,F_∞)=deg(ω_f)λ`, and `F_∞²=0`.
+  This is not a construction of the finite-divisor Green pairing:
+  `finiteI` and `degree` remain separate real geometric producers.
+
+- `ReverseFibreWeightedMatrixBridge.lean` (`cebc833`) combines the
+  three infinity-fibre identities with the existing
+  `WeightedFibreHodge.fibreIntersection_nonpos` on a full
+  positive-multiplicity connected or disconnected special fibre.
+  Instead of assuming `⟨C,C⟩≤0`, it assumes the *geometric matrix
+  identification* `⟨C,C⟩=componentIntersection M u u` and proves
+  the sign from `M` symmetry, weighted fibre orthogonality and
+  nonnegative off-diagonal intersections. The resulting p.422
+  class-expansion inequality is an explicit derived theorem.
+
+- `ReverseThetaClassCoercivity.lean` (`90edbb3`) removes the supplied
+  numerical Hodge-coercivity conclusion: from the preexisting reverse
+  RR/theta identity `⟨E,E⟩=-2[K:Q] h_NT(E)` and an explicit genuine
+  Mordell–Weil height lower bound, it *derives*
+  `κ‖E‖²≤-⟨E,E⟩`. The quantitative height lower bound remains
+  genuine arithmetic geometry, not a fake assumption about the target
+  intersection sign.
+
+- `ReverseNoetherToOriginalFibreGaussian.lean` (`045cf5d`) is the
+  single named conditional consumer assembling these sources with
+  existing `NoetherReverse` (actual node lengths),
+  `NoetherToRRReverse` (three-rule divisor induction),
+  `RRToHodgeReverse` (theta coefficient comparison), and
+  `EffectiveDivisorQuadraticBound` (section adjunction).
+  It derives the exact coercive Gaussian lower bound of p.421-422
+  **without hNoether, hRR, hHodge, hClassExpansion,
+  hVerticalNegative, hFibreDegreePairing, or hClassCoercive
+  as theorem premises**.
+
+The remaining live assumptions are the actual finite-divisor
+intersection restriction and geometric degree; principal-divisor
+vanishing, true section-to-divisor presentation, local vertical matrix
+identification and orthogonalities; the powered metrized Mumford
+comparison independently of RR; metrized Serre, actual horizontal/
+vertical/infinity Euler-characteristic insertion rules; actual
+theta-height comparison and a positive-definite Mordell–Weil
+lattice norm. These are explicitly in the new theorem signature.
+The still-open normalizations and geometric identifications cannot
+be inferred from the formal extension alone.
+
+**Verification:** Source files were pushed on the CURRENT branch
+and statically checked for named declarations and absence of literal
+`sorry`, `admit`, `axiom` declarations. A dedicated audit file
+`RequestProject/Verification/FaltingsOriginalInfiniteFibreCompositeAudit.lean`
+(`8b8bfdc`) imports the final endpoint and prints the axioms for
+the actual source-level substeps. It has NOT been executed with Lean.
+There is no installed Lean/Lake executable here, external DNS is
+unavailable and no GitHub Actions job was dispatched. Thus these are
+not kernel-certified and remain OUTSIDE the accepted umbrella import.
+
+The next nonredundant geometric task is to construct the **finite-part
+intersection restriction** from local Cartier lengths plus the
+actual Green divisor norms, then prove principal vanishing and the
+geometric matrix projection. That is where this reverse path now
+encounters the original §2–§3 forward frontier.
