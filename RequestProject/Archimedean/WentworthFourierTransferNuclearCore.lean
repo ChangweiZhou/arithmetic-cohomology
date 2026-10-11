@@ -80,7 +80,7 @@ theorem oneModeCLM_opNorm_le_one (n : ℕ) :
     ‖oneModeCLM n‖ ≤ 1 := by
   apply (oneModeCLM n).opNorm_le_bound (by norm_num)
   intro f
-  simpa only [one_mul] using oneModeLinear_norm_le n f
+  simpa [oneModeCLM, oneModeLinear] using oneModeLinear_norm_le n f
 
 /-- The previously constructed weight function is ℓ¹ in PHYSICAL
 frequency indexing, with n=0 a zero constant Fourier coefficient. -/
