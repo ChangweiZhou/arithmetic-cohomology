@@ -2,6 +2,7 @@ import RequestProject.Faltings.Calculus.DivisorZetaWeightedUnitBalance
 import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
 import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
 import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
+import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
 
 /-!
 Faltings 1984 p.420–421, focused reverse-sweep Z04/Z05 audit.
@@ -22,6 +23,7 @@ use pinned toolchain/cache and <=280 seconds per single-file job:
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaUnitOrbitSectionSeries.lean
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaBalancedUnitOrbits.lean
   lake env lean RequestProject/Faltings/Calculus/DivisorZetaActualUnitEpstein.lean
+  lake env lean RequestProject/Faltings/Calculus/DivisorZetaFixedClassFromUnitOrbits.lean
   lake env lean RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean
 Never run an 8k-module full build just to verify this track.
 Do not import these drafts into RequestProject.Faltings.lean.
@@ -53,3 +55,7 @@ Do not import these drafts into RequestProject.Faltings.lean.
 #print axioms ArithCoh.Faltings.Calculus.arithmeticWeightedL2Square_pos
 #print axioms ArithCoh.Faltings.Calculus.arithmeticBalancedOrbit_L2sq_upper_of_Green
 #print axioms ArithCoh.Faltings.Calculus.arithmeticUnitOrbit_Epstein_term_of_Green
+
+#print axioms ArithCoh.Faltings.Calculus.arithmetic_section_unit_log_mass_invariant
+#print axioms ArithCoh.Faltings.Calculus.arithmetic_fixed_class_log_height_well_defined
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_unitOrbitSeries_summable_of_Green
