@@ -148,7 +148,70 @@ theorem complexFibreActualExteriorRealClosedRobin_surjective_iff_defectSpace_bot
   change Function.Surjective S ↔ S.rangeᗮ = ⊥
   rw [← S.range.topologicalClosure_eq_top_iff]
   rw [hClosed]
-  exact LinearMap.range_eq_top
+  exact LinearMap.range_eq_top.symm
+
+/-- Exact geometric obstruction: membership in the closed Robin
+defect space is precisely a (-1)-eigenvector equation for the
+adjoint of the ORIGINAL densely defined real exterior DtN. -/
+theorem complexFibreActualExteriorRealRobinDefectSpace_mem_iff_adjoint_neg_one
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (y : E) :
+    y ∈ complexFibreActualExteriorRealRobinDefectSpace
+      C σ hSmooth P A j b hBj ↔
+    ∃ hy : y ∈ (complexFibreActualExteriorRealDtNRealOperator
+      C σ hSmooth P A j b hBj).adjoint.domain,
+      (complexFibreActualExteriorRealDtNRealOperator
+        C σ hSmooth P A j b hBj).adjoint ⟨y, hy⟩ = -y := by
+  exact (complexFibreActualExteriorRealRobinDefectSpace_mem_iff
+    C σ hSmooth P A j b hBj y).trans
+    (complexFibreActualExteriorRealRobinDefect_iff_adjoint_negative_one
+      C σ hSmooth P A j b hBj y)
+
+/-- The ENTIRE true closed adjoint defect space lies in the original
+real mean-zero sector, from the separately established geometric
+constant harmonic exterior and Green/Stokes conservation laws. -/
+theorem complexFibreActualExteriorRealRobinDefectSpace_orthogonal_constant
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (y : E)
+    (hy : y ∈ complexFibreActualExteriorRealRobinDefectSpace
+      C σ hSmooth P A j b hBj) :
+    inner ℝ y wentworthConstantRealBoundary = 0 :=
+  complexFibreActualExteriorRealRobinDefect_orthogonal_constant
+    C σ hSmooth P A j b hBj y
+      ((complexFibreActualExteriorRealRobinDefectSpace_mem_iff
+        C σ hSmooth P A j b hBj y).mp hy)
+
+/-- For an INDIVIDUAL forcing f, the canonical geometric projected
+Robin residual vanishes exactly when f actually lies in the
+shifted image of the minimal closed original geometric DtN. -/
+theorem complexFibreActualExteriorRealProjectedRobinResidual_eq_zero_iff_range
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (f : E) :
+    complexFibreActualExteriorRealProjectedRobinResidual
+      C σ hSmooth P A j b hBj f = 0 ↔
+    f ∈ (complexFibreActualExteriorRealDtNClosedShiftGraph
+      C σ hSmooth P A j b hBj).range := by
+  let S := complexFibreActualExteriorRealDtNClosedShiftGraph
+    C σ hSmooth P A j b hBj
+  rw [complexFibreActualExteriorRealProjectedRobinResidual_eq_defectProjection]
+  change (S.rangeᗮ).starProjection f = 0 ↔ f ∈ S.range
+  rw [S.range.starProjection_orthogonal_val]
+  constructor
+  · intro h
+    have heq : f = S.range.starProjection f := sub_eq_zero.mp h
+    rw [heq]
+    exact S.range.starProjection_apply_mem f
+  · intro hf
+    rw [(S.range.starProjection_eq_self_iff).mpr hf, sub_self]
 
 end ArithCoh.Archimedean
 end
