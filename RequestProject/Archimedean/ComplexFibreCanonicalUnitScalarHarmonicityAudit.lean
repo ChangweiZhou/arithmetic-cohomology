@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletRegularity
 import RequestProject.Archimedean.ComplexFibreCanonicalUnitScalarHarmonicity
 #print axioms ArithCoh.Archimedean.localDbar_div_eqOn_star_mul_of_unitMetric
 #print axioms ArithCoh.Archimedean.localEuclideanLaplacian_div_eq_zero_of_unitMetric

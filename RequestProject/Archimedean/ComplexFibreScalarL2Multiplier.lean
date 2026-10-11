@@ -15,9 +15,9 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
-local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-local instance : MeasurableSpace (ComplexRationalPoint C σ) := borel (ComplexRationalPoint C σ)
-local instance : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
+local instance scalarL2MultiplierPointTopology : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+local instance scalarL2MultiplierPointMeasurable : MeasurableSpace (ComplexRationalPoint C σ) := borel (ComplexRationalPoint C σ)
+local instance scalarL2MultiplierPointBorel : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
 
 /-- Pointwise multiplication preserves the original smooth scalar carrier. -/
 def complexFibreSmoothScalarMul

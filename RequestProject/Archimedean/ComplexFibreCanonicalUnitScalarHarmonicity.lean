@@ -28,7 +28,7 @@ variable {K : Type} [Field K] [NumberField K]
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
-local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+local instance scalarHarmonicityPointTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
 /-- The canonical pairing supplies the exact coefficient identity needed
