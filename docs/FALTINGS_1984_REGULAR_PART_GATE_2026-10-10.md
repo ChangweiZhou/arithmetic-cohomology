@@ -61,3 +61,25 @@ c_{j}=\exp(-r_i)/|T'_{ij}(z)|.
 ### Verification standard
 
 Run focused `lake build RequestProject.Faltings`, `lake env lean RequestProject/Faltings/Audit.lean`, and `python3 scripts/check_source.py` on pinned Lean 4.28/Mathlib. Inspect new `#print axioms`: only standard Lean logical axioms accepted. A green run verifies these particular implications, *not* PDE input A or full Faltings Theorem 1/3. Do not merge an unverified draft.
+
+
+## Focused iteration: actual local Cauchy charge (checked)
+
+As of CI [#38099779144](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38099779144), branch head `d8dc6def713bf61326bac20ec4e7d18046fa3554`, the new analytic module `RequestProject/Faltings/Calculus/GreenLogarithmicCharge.lean` compiled in a **targeted 3,164-job import closure**, with the full Faltings root deliberately skipped. The source check passed. Each of the four printed axioms receipts is limited to `propext`, `Classical.choice`, `Quot.sound`.
+
+This module **reuses** the existing checked `ChartCauchyFundamentalIdentity.complexInv_mul_localDbar_integral`, which gives the distributional identity
+
+\[
+\int_{\mathbb C}z^{-1}\partial_{\bar z}\varphi(z)\,dA(z)=-\pi\varphi(0).
+\]
+
+It now proves `chartCauchyPoleCharge_eq` for a literal `c/z` field, its unit and twice-unit normalizations, and `chartCauchyPoleCharge_unique_of_test` (one compactly supported \(C^1\) test \(\varphi\) with \(\varphi(0)\ne0\) and normalized charge forces \(c=1\)). This is **not a new fundamental-solution proof**: the previously accepted chart Cauchy integral is the analytic source. The result fixes the convention needed downstream and protects against an arbitrary-coefficient logarithmic pole.
+
+The **next genuine gap** is the missing arrow:
+
+\[
+\text{actual M5 scalar Green inverse}\;\xrightarrow{\text{weak Laplacian identification}}\;
+\text{normalized local Cauchy charge + smooth residual PDE}.
+\]
+
+The subsequent regularity argument should reuse `ChartCauchyRightInverse`, `ChartWeakDbarSmoothRegularity`, and `ChartSmoothRepresentativeGluing`, rather than rebuilding Cauchy/Weyl. In particular, the current spectral record `ArakelovGreenSpectralData` has no independently proved comparison with the original scalar Laplacian's distributional weak equation and therefore does not prove a unit logarithmic pole. The earlier geometric-specialization candidate in `M5GreenRegularPart.lean` is **not yet compiled at this head**; the 3,164-job green receipt covers ONLY the isolated Green limit and Cauchy charge modules. A later *single targeted* geometric compile, with reused compiled dependencies if available, remains required before integrating that candidate into main.
