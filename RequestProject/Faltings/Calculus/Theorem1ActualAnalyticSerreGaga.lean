@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.GagaSerreDualityBridge
+import RequestProject.Archimedean.GagaSerreTranspose
 import RequestProject.Archimedean.ComplexFibreAnalyticSerrePerfectPairing
 
 /-!
@@ -154,5 +154,55 @@ theorem theorem1_gagaH1_bijective_of_actual_analytic_serre
     (theorem1_serreGagaPairingData_from_actual_analytic
       C σ hSmooth L Ldual hL P A H dualH0 algPair hTraceNatural)
     hLdual Pdual Adual Hdual hrankDual
+
+/-- Map-level consequence: the original algebraic-to-analytic H¹ map
+is the inverse transpose of the ACTUAL H⁰ evaluation comparison,
+computed against the actual oriented analytic Serre pairing.
+
+This is stronger than a dimension equality and does not assume
+a chosen H¹ comparison isomorphism. It is the precise H¹ ingredient
+for the original determinant-line GAGA normalization.
+
+The remaining geometric inputs are still the dual-H⁰ identification,
+algebraic perfect pairing, and trace/cup-product naturality.
+-/
+theorem theorem1_gagaH1_inverseTranspose_of_actual_analytic_serre
+    (dualH0 : Theorem1DualH0Identification C σ hSmooth L Ldual)
+    (algPair :
+      ((modAb (complexLine C σ L)).H' 1 ⊤) ≃ₗ[ℂ]
+        Module.Dual ℂ ((modAb (complexLine C σ Ldual)).H' 0 ⊤))
+    (hTraceNatural :
+      ∀ (x : (modAb (complexLine C σ L)).H' 1 ⊤)
+        (a : (modAb (complexLine C σ Ldual)).H' 0 ⊤),
+        algPair x a =
+          (complexFibreIntegratedSheafH1EquivComplementaryDual
+            C σ hSmooth L P A H hL
+            (complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap
+              C σ L hSmooth 1 x))
+          (dualH0
+            (complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap
+              C σ Ldual hSmooth 0 a)))
+    (hLdual : LocallyRankOne Ldual)
+    (Pdual : ComplexFibreFiniteFramePartition C σ hSmooth Ldual)
+    (Adual : ComplexFibreSmoothAreaDensity C σ hSmooth Ldual)
+    (Hdual : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth Ldual)
+    (hrankDual :
+      Module.finrank ℂ ((modAb (complexLine C σ Ldual)).H' 0 ⊤) =
+      Module.finrank ℂ
+        ((complexFibreHolomorphicLineAdditiveSheaf
+          C σ hSmooth Ldual).H' 0 ⊤)) :
+    (serreDualTransfer
+        (gagaH0LinearEquivOfFinrank C σ hSmooth Ldual
+          hLdual Pdual Adual Hdual hrankDual)
+        algPair
+        ((complexFibreIntegratedSheafH1EquivComplementaryDual
+            C σ hSmooth L P A H hL).trans dualH0.dualMap)).toLinearMap =
+      complexFibreGlobalAlgebraicAnalyticCohomologyLinearMap
+        C σ L hSmooth 1 := by
+  exact gagaH1_eq_serreDualTransfer C σ hSmooth L Ldual
+    (theorem1_serreGagaPairingData_from_actual_analytic
+      C σ hSmooth L Ldual hL P A H dualH0 algPair hTraceNatural)
+    hLdual Pdual Adual Hdual hrankDual
+
 
 end ArithCoh.Faltings.Calculus
