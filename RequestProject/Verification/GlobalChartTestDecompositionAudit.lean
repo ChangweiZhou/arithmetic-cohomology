@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition
+
+open ArithCoh.Archimedean
+
+#check complexFibreGlobalChartTest_partitionCoefficient_apply
+#check complexFibreGlobalChartTest_partition_sum
+#check complexFibreOpenLineDbar_globalChartTest_partition_sum
+
+#print axioms complexFibreGlobalChartTest_partitionCoefficient_apply
+#print axioms complexFibreGlobalChartTest_partition_sum
+#print axioms complexFibreOpenLineDbar_globalChartTest_partition_sum

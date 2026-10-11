@@ -1,0 +1,91 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "requires_local_packages": [
+    "ACTUAL_LINE_METRIC_HEAT_INVARIANCE_2026-10-11.json",
+    "ACTUAL_LINE_METRIC_COHOMOLOGY_DETERMINANT_2026-10-11.json"
+  ],
+  "scope": "Actual independently indexed Mellin continuation equality near zero, degree-zero and complete degree-one zeta determinant invariance, then the genuine cohomological determinant spectral norm under its canonical original-class transport.",
+  "construction": "Use the proved positive heat equality and existing Mellin analytic uniqueness. The actual complete degree-one spectral identification gives its derivative and determinant equality. Combine invariant spectral correction with the proved H0/H1 determinant L2 factor to obtain (sqrt d)^h0/(sqrt d)^h1 on every determinant vector and the generator-independent ratio.",
+  "inputs": "Original C,sigma,hSmooth,L,P,A,H and d>0; actual independently constructed spectra and canonical determinant maps. No spectral or metric compatibility premise.",
+  "limits": "This proves constant line-metric homothety, including either sign of the Euler characteristic without natural-number subtraction. It does not assert general metric anomaly, GAGA/integral lattice comparison, Mumford norm comparison or DRR completion.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingActualMellinDeterminant.lean",
+      "source_sha256": "6ba1b622dd625220f4e3567186545cdb97365fc9bb5070f1da47fd38762e036e",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingActualMellinDeterminant",
+        "source_sha256": "6ba1b622dd625220f4e3567186545cdb97365fc9bb5070f1da47fd38762e036e",
+        "exit_code": 0,
+        "seconds": 5.579634934998467,
+        "log": "ComplexFibreLineMetricScalingActualMellinDeterminant-actual-line-metric-mellin-determinant-first01-20261011T0548.log",
+        "finished_at_utc": "2026-10-11T05:52:23.469533+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantLineSpectralScaling.lean",
+      "source_sha256": "9021e731b57d853fee21e70d960d2b30ee18d5047cf6935556233d9d2a05af52",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantLineSpectralScaling",
+        "source_sha256": "9021e731b57d853fee21e70d960d2b30ee18d5047cf6935556233d9d2a05af52",
+        "exit_code": 0,
+        "seconds": 5.729916718002642,
+        "log": "ComplexFibreIntegratedDeterminantLineSpectralScaling-actual-line-metric-spectral-norm-first01-20261011T0548.log",
+        "finished_at_utc": "2026-10-11T05:52:29.231284+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/LineMetricScalingSpectralNormAudit.lean",
+      "source_sha256": "040b87eb5e856663200ffcbfbcf1cc9aa17fc07be995db3a525cc50d001c92c8",
+      "result": {
+        "module": "RequestProject.Verification.LineMetricScalingSpectralNormAudit",
+        "source_sha256": "040b87eb5e856663200ffcbfbcf1cc9aa17fc07be995db3a525cc50d001c92c8",
+        "exit_code": 0,
+        "seconds": 32.35775536998699,
+        "log": "LineMetricScalingSpectralNormAudit-actual-line-metric-spectral-norm-audit-first01-20261011T0548.log",
+        "finished_at_utc": "2026-10-11T05:53:01.619517+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "c89adf5a2fcc04dc4bb8b50492b2789a0c441c23938d7e6748dcdb5e74727429",
+      "log_path": "docs/Integration/Logs/line-spectral-norm-2026-10-11/LineMetricScalingSpectralNormAudit-actual-line-metric-spectral-norm-audit-first01-20261011T0548.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreLineMetricScale_actual_spectralZeta_eventuallyEq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneSpectralZeta_deriv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneZetaDeterminant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_lineMetricScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_spectralNorm_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}
