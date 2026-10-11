@@ -159,3 +159,52 @@ The reverse critical path is now:
 
 After these last-section gates, continue to §7 and §6 separately rather
 than inventing a dependence of §8 on genus-one theta/Noether.
+
+## Reverse §8: shape-independent packing and comparison firewall (2026-10-11)
+
+This iteration produced three WIP Lean modules on the EXISTING branch, not on main:
+
+- DivisorZetaCoerciveGaussian.lean (86a1be4): completes the square in the exact p.422 class-height lower bound, from independently supplied Hodge coercivity and linear intersection bounds. It derives positive quadratic suppression rather than assuming it.
+- DivisorZetaDyadicPoleFactor.lean (ebc291c): proves t/(1-exp(-t)) <= 2 for 0<t<=1. This uniformly cancels the simple-pole geometric-series factor near the critical exponent.
+- DivisorZetaDyadicShell.lean (8d92223): proves the finite-shell inequality using separately supplied packing-count and termwise power-weight bounds. It does NOT assume a class-uniform zeta estimate.
+
+### Mathematical reduction: no covolume uniformity is needed for the COMPARISON lattice series
+
+Let k=[K:Q], let n_E be the dimension of the generic-fibre section space of O(D0+E), let N=k*n_max be the maximum real section dimension in degree d, and put q(s)=s*r*k. This follows the printed p.421 squared-L2 comparison series, whose power is -s*r*k/2 on the squared norm.
+
+**Shape-independent packing lemma.** A Euclidean lattice Lambda in dimension at most N, with shortest nonzero vector length rho>0, has rho-separated points. Packing disjoint radius-rho/2 balls in a radius-(R+rho/2) ball gives
+
+    #(Lambda intersect B(0,R)) <= (1+2R/rho)^N.
+
+For dyadic shell j>=0 (2^j rho <= ||x|| < 2^(j+1) rho), its cardinality is bounded by 5^N * 2^(jN). For q>N, summing the reciprocal powers gives the uniform lattice-SHAPE-free estimate
+
+    sum_{x in Lambda, x != 0} ||x||^(-q)
+       <= 5^N * rho^(-q) / (1-2^(-(q-N))).
+
+Unlike a bound based on a chosen lattice basis, its constant depends only on N and q, not on the varying lattice's covolume or aspect ratios. This improves the older ledger's apparent demand for a separate uniform covolume comparison. The geometric packing theorem is still to be formalized, so this is presently a mathematical derivation, not a checked Lean theorem.
+
+**First minimum from p.422.** Faltings defines lambda_E(f) as the weighted sum over archimedean places of the integral of log ||f||. Jensen (normalizing the total archimedean multiplicity to k) gives
+
+    lambda_E(f) <= k * log ||f||_(2,average).
+
+If the proved p.422 intersection estimate yields lambda_E(f) >= A_E = a ||E||^2 - b ||E|| - c for all nonzero integral sections f, then rho_E >= exp(A_E/k). Outside a finite set of E, A_E >= 0 and rho_E >= 1.
+
+For s0=n_max/r, the shell exponent gap is q(s)-N=r*k*(s-s0). The elementary pole lemma, applied with t=(q(s)-N)*log 2, gives for s just above s0:
+
+    (s-s0) * sum_{f != 0 in Lambda_E} ||f||^(-q(s))
+       <= [2 * 5^N /(r*k*log 2)] * exp(-r*s0*A_E).
+
+The right side is Gaussian in the divisor-class parameter E; negative definiteness and finite generation of the Mordell-Weil/class lattice would make it summable. Classes inside the finite exceptional ball are treated individually. This is the source-faithful route to the uniform envelope in the existing conditional Tannery endpoint.
+
+### Crucial direction of the ORIGINAL arithmetic-divisor comparison
+
+Jensen has the WRONG direction for the needed majorization of the source Dirichlet series:
+
+    lambda_E(f) <= k*log ||f||_2
+    implies exp(-sr*lambda_E(f)) >= ||f||_2^(-sr*k),
+
+not <=. Therefore the packing estimate **does not yet prove** Faltings's global Theorem 8, even conditionally on the known Hodge estimate alone.
+
+The real next geometric step is a UNIFORM reverse logarithmic-to-L2 norm comparison, after choosing one balanced representative of each K-unit orbit. A possible proof must (i) show a bounded log-integral versus local L2-norm defect for normalized holomorphic sections varying in the fixed-degree compact Picard family; (ii) use the Dirichlet-unit logarithmic lattice to balance the norms at all archimedean places, with constants independent of E; and (iii) embed the chosen representatives injectively into the original integral-section Euclidean lattices. None of (i)--(iii) is currently proved or to be treated as a black-box equality. The class-lattice packing argument can be attached only AFTER these steps.
+
+The rank bound and explicit fixed-class series comparison require their own geometric instantiations on the regular semistable arithmetic surface. This remains a reverse conditional proof, not a completed source theorem. All new source files are committed but lack Lean compilation and kernel-axiom receipts. No workflows were run or broad imports introduced.
