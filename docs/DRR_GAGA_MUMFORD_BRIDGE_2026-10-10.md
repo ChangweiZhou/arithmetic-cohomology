@@ -604,3 +604,117 @@ The genuinely open work remains:
 
 No theorem in this iteration eliminates these unproved geometric
 obligations or claims a completed DRR/isometry.
+
+
+## 11. Iteration 6: fraction-field Picard transport and real kernel receipt
+
+### 11.1 GAGA Serre-transpose CI now green (exact source)
+
+[GitHub Actions run 38094868830](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38094868830)
+completed successfully at commit `60e544acc726eba763ff3320330734421a74d43d`.
+The job log reports **8,289 Lake jobs, build exit 0**. Its
+`#print axioms` audit for
+
+- `ArithCoh.Archimedean.serreDualTransfer`,
+- `ArithCoh.Archimedean.serreDualTransfer_toLinearMap`, and
+- `ArithCoh.Archimedean.gagaH1_eq_serreDualTransfer`
+
+reports exactly `[propext, Classical.choice, Quot.sound]`.
+The job's proof-escape grep step also passed.
+`GagaSerreDualityBridge.lean` and
+`GagaFiniteRankBridge.lean` compiled transitively in that run.
+This is a genuine kernel compilation receipt for the **conditional**
+Serre inverse-transpose comparison. It does *not* supply the
+perfect algebraic/analytic pairings, naturality or dual-H0 algebraization.
+
+### 11.2 Unconditional Picard invariance across ambient fraction fields
+
+New Lean source:
+
+- `RequestProject/DRR/FractionFieldPicardTransport.lean`;
+- `RequestProject/DRR/FractionFieldSteinitzTransport.lean`;
+- `RequestProject/DRR/FractionFieldTransportAudit.lean`;
+- `.github/workflows/drr-fraction-field-picard.yml`.
+
+In the repository's Steinitz model the class of a determinant lattice is
+`Submodule.unitsToPic R K I`, where `I` is an invertible
+`R`-submodule of the fraction field `K`. There is no reason to
+prove that `K` and `FractionRing R` are definitionally equal.
+
+For any genuine algebra equivalence `e : K ≃ₐ[R] L`,
+`mapSubmoduleUnit` uses Mathlib's *multiplicative*
+`Submodule.mapHom e.toAlgHom` to transport an invertible submodule
+`I` to `e(I)`. The theorem
+`unitsToPic_mapSubmoduleUnit` uses the actual restricted
+`R`-linear equivalence `I ≃ₗ[R] e(I)` and the
+`CommRing.Pic.mk_eq_mk_iff` characterization of Picard equality.
+**This theorem has no hypotheses equating Picard classes or
+postulating a determinant-field normalization.**
+
+The subsequent `detClass_eq_of_detIdeal_principal_map` combines
+that lemma with the project's existing
+`unitsToPic_eq_of_eq_span_mul` to remove the nonzero scalar
+`x : L` introduced by *independent generic-fibre basis choices*.
+It consumes exactly:
+
+```text
+  detIdeal bL ΛL =
+    Submodule.span R {x} *
+      Submodule.map e.toLinearMap (detIdeal bK ΛK),
+  x ≠ 0.
+```
+
+`stClass_eq_of_principal_detIdeal_transport` instantiates the
+same statement for the two original lattice embeddings
+`canLattice R K T` and `canLattice R L T`.
+`lambdaClass_eq_of_stClass_field` and
+`modDet_eq_of_presentation_stClass_field` transport two-term and
+module determinants without any new presentation-independence lemma.
+Finally `s4_detComplex_eq_modelLambda_of_principal_transports`
+reduces the exact previous `hFraction` equality for an **actual S4
+model** to two explicit principal determinant-ideal transport laws,
+one per cochain term.
+
+These are **committed source awaiting CI compilation**:
+[focused Picard/Steinitz audit](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38096895196).
+Do not promote to kernel-verified status until the log completes.
+
+### 11.3 Structure-sheaf application and exact residual obstruction
+
+`RequestProject/DRR/MumfordS4FractionBridge.lean` now defines
+`canonicalFractionEquiv` using Mathlib's existing
+`FractionRing.algEquiv (𝓞 K) K`. It packages the two literal
+principal-factor conditions for the *actual*
+`MumfordS4Normalization.unitS4Model C`, not arbitrary moduli
+bundles. The Hodge class and conditional global Mumford normalization
+are recovered by the previous geometric S4 comparison and the
+new field-transport lemma.
+
+The precise remaining fraction-field lemma is:
+
+**For a finite `R`-module `T` and the canonical
+`e : FractionRing R ≃ₐ[R] K`, the R-algebra-semilinear equivalence
+`FractionRing R ⊗[R] T → K ⊗[R] T` sends the
+canonical lattice onto the canonical lattice, and
+the two chosen determinant bases differ by a nonzero scalar.
+Consequently the displayed principal-factor equality holds.**
+
+A viable route without rebuilding class-group theory:
+- use `TensorProduct.congr` on the actual tensor modules to get the
+  underlying R-linear equivalence, and check its semilinearity;
+- transport the basis coefficients across `e` using the
+  existing basis coefficient-change machinery;
+- use the existing `detIdeal_map_equiv`/
+  `detIdeal_basis_change` lemmas to account for the unique
+  nonzero principal scalar.
+
+This semilinear lattice/coordinate compatibility is **not proved in
+iteration 6**, and cannot be waived by applying
+`FractionRing.algEquiv` directly to a `Pic R` class.
+
+A separate [S4 fraction normalization audit](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38097026150)
+is in progress. It still requires independent geometric moduli
+Čech-to-S4 quasi-isomorphism, two-primary/odd Mumford data and the
+Deligne/discriminant dictionary. No claim of full GAGA, global Mumford
+isomorphism, Quillen isometry or arithmetic DRR follows.
+
