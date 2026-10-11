@@ -18,7 +18,7 @@ discrete Z-lattice norm-power series for s > h⁰/deg L.
 THIS module composes them. It does NOT assume convergence of
 the unit-quotient series. Instead, the termwise comparison,
 injectivity, and pinned Mathlib's inverse-power convergence
-produce its summability and an explicit numerical upper bound.
+produce its summability, an explicit numerical upper bound, and\nwell-definedness of the height on unit orbits from the local metric law.
 
 The remaining mathematical input is a genuine geometric one:
 the weighted squared L² norm across infinite places equals
@@ -70,9 +70,19 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
       (f : {f : L // f ≠ 0}) (w : InfinitePlace K),
       localL2Log (u • f) w =
         localL2Log f w + Real.log (w (u : K)))
+    (hGreenScale : ∀ (u : (𝓞 K)ˣ)
+      (f : {f : L // f ≠ 0}) (w : InfinitePlace K),
+      logGreenMean (u • f) w =
+        logGreenMean f w + Real.log (w (u : K)))
     (hNorm : ∀ f : {f : L // f ≠ 0},
       arithmeticWeightedL2Square localL2Log f /
           (Module.finrank ℚ K : ℝ) = ‖f.val‖^2) :
+    (∀ f : {f : L // f ≠ 0},
+      weightedInfiniteLogMass K
+        (logGreenMean (arithmeticSectionOrbitRep
+          (Quotient.mk'' f :
+            arithmeticSectionUnitOrbits (K := K) (M := L)))) =
+      weightedInfiniteLogMass K (logGreenMean f)) ∧
     Summable (fun q : arithmeticSectionUnitOrbits
           (K := K) (M := L) =>
       Real.exp (-(s*r) *
@@ -161,7 +171,10 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
       (fun f _ => mul_nonneg (Real.exp_pos _).le
         (Real.rpow_nonneg (norm_nonneg _) _))
       (fun _ => le_rfl) hBalancedSummable hFull
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · intro f
+    exact arithmetic_fixed_class_log_height_well_defined
+      logGreenMean hGreenScale f
   · exact hSummableOrbit
   · change (∑' q, wOrbit q) ≤ _
     calc
