@@ -16,5 +16,7 @@ The general-genus Mumford comparison is not obtained in this module.
 #print axioms ArithCoh.Mumford.WeierstrassChart.discr_reframe_covariant
 #print axioms ArithCoh.Mumford.WeierstrassChart.discr_reframe
 #print axioms ArithCoh.Mumford.WeierstrassChart.discr_reframe_twice
+#print axioms ArithCoh.Mumford.WeierstrassChart.tprod_unit_frame
+#print axioms ArithCoh.Mumford.WeierstrassChart.discr_twelve_tensor_section_invariant
 #print axioms ArithCoh.Mumford.WeierstrassChart.discr_reframe_principalIdeal
 #print axioms ArithCoh.Mumford.WeierstrassChart.discr_reframe_localOrder
