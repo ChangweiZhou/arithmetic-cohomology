@@ -128,7 +128,11 @@ theorem class_gaussian_summable_on_discrete_ZLattice
         (if z=0 then (1:ℝ) else 0) + C*‖z‖^r := by
     by_cases hz : z=0
     · subst z
-      simp [r, C, Real.zero_rpow (by dsimp [n]; norm_num)]
+      have hr0 : r ≠ 0 := by
+        have hneg : r < 0 := lt_of_lt_of_le hr
+          (neg_nonpos.mpr (Nat.cast_nonneg _))
+        exact ne_of_lt hneg
+      simp [Real.zero_rpow hr0]
     · have hnorm : 0 < ‖z‖ := norm_pos_iff.mpr hz
       have hb := gaussian_le_inverse_even_power
         a ‖z‖ n ha hnorm hn
