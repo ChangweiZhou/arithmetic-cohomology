@@ -67,7 +67,7 @@ noncomputable def correctedMumfordSection (μ : V) :
   μ ⊗ₜ[K] (LinearMap.id : Module.Dual K K)
 
 theorem correctedMumfordSection_ne_zero {μ : V} (hμ : μ ≠ 0) :
-    correctedMumfordSection μ ≠ 0 := by
+    correctedMumfordSection (K := K) μ ≠ 0 := by
   unfold correctedMumfordSection
   have hid : (LinearMap.id : Module.Dual K K) ≠ 0 := by
     intro h
@@ -94,7 +94,7 @@ theorem correctedMumfordSection_order
     {μ : V} (hμ : μ ≠ 0)
     (δ : HeightOneSpectrum R →₀ ℤ) :
     sectionOrd K v (correctedMumfordLine J μ δ)
-      (correctedMumfordSection μ) =
+      (correctedMumfordSection (K := K) μ) =
         sectionOrd K v (lineSpan (J : Submodule R K) μ) μ - δ v := by
   simpa only [correctedMumfordLine, correctedMumfordSection] using
     (sectionOrd_mumford_correction (K := K) v hJ hμ δ)
@@ -112,7 +112,7 @@ theorem correctedMumfordLine_eq_span_of_orders
     (hTensor : Module.finrank K (V ⊗[K] Module.Dual K K) = 1)
     (hOrders : ∀ v : HeightOneSpectrum R,
       sectionOrd K v (lineSpan (J : Submodule R K) μ) μ = δ v) :
-    correctedMumfordLine J μ δ = R ∙ correctedMumfordSection μ := by
+    correctedMumfordLine J μ δ = R ∙ correctedMumfordSection (K := K) μ := by
   apply (eq_span_iff_forall_sectionOrd_eq_zero hTensor
     (correctedMumfordLine_isLineLattice hJ hμ δ)
     (correctedMumfordSection_ne_zero hμ)).2
