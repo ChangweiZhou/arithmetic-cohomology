@@ -1,4 +1,8 @@
-import RequestProject.Archimedean.WentworthLemma33SharpFormCore
+import RequestProject.Archimedean.WentworthLemma33SharpInverse
 
 #print axioms ArithCoh.Archimedean.WentworthLemma33.harmonic_position_sq_ge_flux_tangent
 #print axioms ArithCoh.Archimedean.WentworthLemma33.harmonic_squared_energy_ge_of_formDomain
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_of_zero_flux
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_inverse_zero_mode
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_meanzero
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_of_zero_range
