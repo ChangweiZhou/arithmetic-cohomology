@@ -240,3 +240,92 @@ success and actual geometric instantiation are both required.
 generic μ_K using only accepted determinant/Deligne sources;
 (iii) prove CP2 local orders from nodal/cotangent geometry; only then
 ( iv) instantiate CP3 and move to arbitrary-L variation.
+
+
+## 8. Focused CP1 iteration: exact geometric λ(O) → λ(ω) factor
+
+**New source (current working branch)**:
+`RequestProject/Mumford/CriticalPathUnitSerre.lean`;
+`RequestProject/Mumford/CriticalPathUnitSerreAudit.lean`.
+
+This is a genuine producer substep, not a new Mumford-data interface.
+The project already has:
+
+```lean
+SerreLambda.SERRE_lambda C O hO :
+    arithmeticLambdaLine C O hO ≃ₗ[𝓞 K]
+      arithmeticLambdaLine C (arithmeticSerreTarget C O hO) _
+
+HorizontalIteration.serreUnitIso C :
+    arithmeticSerreTarget C O hO ≅ (omegaLine C).sheaf
+
+SerreLambda.arithmeticLambdaIsoMap C ... (serreUnitIso C)
+```
+
+Their *literal composition* yields
+`CriticalPath.unitSerreLambdaEquiv C`:
+
+```text
+  arithmeticLambdaLine(C, O_X) ≃ₗ[O_K] arithmeticLambdaLine(C, ω_X).
+```
+
+The first map comes from the actual chosen-embedding geometric residue
+trace and S4/S6 determinant model; the second is induced by the actual
+sheaf adjunction iso. It is **integral, not only a class equality**.
+It discharges the Hodge/dualizing identification actually needed
+when specifying the CP1 generic Mumford comparison's source.
+
+**It is not the generic Mumford μ_K.** Neither the
+`TensorDeterminantCharacter.tensorDeterminantRatioEquiv` (a correct,
+basis-independent finite-dimensional tensor-kernel map) nor this Serre
+line map yields a canonical isomorphism from
+`λ(O_X)^{⊗12}` to `⟨ω_X,ω_X⟩`. That requires the **specific**
+geometric determinant-to-Deligne pairing normalization on the smooth
+generic fibre. We must construct it rather than compose unspecified
+isomorphisms of 1-dimensional vector spaces or import an unexplained
+`MumfordIso`.
+
+The real CP1 completion test is therefore:
+
+1. On the smooth generic fibre, construct a nonzero canonical section
+   of `λ(O)^{⊗12} ⊗ ⟨ω,ω⟩^∨`, using the actual cohomology
+   determinant and actual norm-defined Deligne pairing (not a
+   freely chosen `K`-linear equivalence);
+2. show invariance under the S4/S6 model, covering and
+   rational-section choices with exactly the Koszul sign convention,
+   and compatibility with the `SERRE_lambda` normalization;
+3. verify the generic map is compatible with base change and is the
+   *same* μ whose order is computed in CP2.
+
+The new `CriticalPathUnitSerreAudit` has a dedicated
+[focused CI](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/workflows/drr-critical-unit-serre.yml).
+Its typechecking outcome must be checked; source existence is
+not a kernel receipt.
+
+## 9. Local-to-global CI diagnostics and repair
+
+[First CP3 run](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38098013585)
+failed at `CriticalPathLocalGlobal.lean:70`: Lean could not infer
+the scalar field in `correctedMumfordSection μ ≠ 0`; subsequent
+unknown-identifier errors were consequences. A first repair specified
+the scalar at `tmul_ne_zero_of_ne_zero`, but the
+[next run](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38098318434)
+identified the same ambiguity **in the theorem's type**.
+The corrected source now explicitly writes
+`correctedMumfordSection (K := K) μ` throughout the
+dependent statements. Verification continues at
+[run 38098456036](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38098456036).
+Do not mark CP3 kernel-verified without that receipt.
+
+## 10. Additional accepted substrate correction
+
+`RequestProject.DRR.HorizontalCube.RelativeRR` already contains
+`relativeRR_of_horizontalPresentation`,
+`relativeRR_tensor_of_horizontalPresentation`,
+`relativeRR_word` and `relativeRR_word_background`.
+Thus CP4 does **not** need to rebuild finite signed horizontal
+presentations or relative CUBE; the remaining CP4 problem is
+the general arbitrary invertible sheaf outside the currently
+established horizontal-presentation class, including the required
+canonical line maps and coherence. Use this sharper frontier
+in every subsequent roadmap update.
