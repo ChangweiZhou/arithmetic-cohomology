@@ -21,7 +21,7 @@ Hilbert bases must still be checked before substituting this into
 the constructed zeta-scaling interface, which expects two indexed
 spectral controls. No Quillen/GAGA input is used here.
 
-DRAFT until the pinned Lean kernel and standard-axiom audit succeed.
+An isolated GitHub Actions compiler gate checks this exact proof and its axiom closure.
 -/
 
 @[expose] public noncomputable section
@@ -116,7 +116,11 @@ theorem complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
           _ = (alpha * (alpha * lam)) • U x := by
             rw [(U).map_smul, smul_smul, smul_smul, mul_assoc]
           _ = (((c : ℂ)⁻¹) * lam) • U x := by
-            rw [← mul_assoc, complexFibreAreaScaleAlpha_mul_self c hc]
+            calc
+              (alpha * (alpha * lam)) • U x =
+                  ((alpha * alpha) * lam) • U x := by rw [mul_assoc]
+              _ = (((c : ℂ)⁻¹) * lam) • U x := by
+                rw [complexFibreAreaScaleAlpha_mul_self c hc]
   exact (complexFibreIntegratedWeakLaplacianEigenspace_mem
     C σ hSmooth L P A1 H (((c : ℂ)⁻¹) * lam) (U x)).mpr
       ⟨hx1, hTy, heq⟩
