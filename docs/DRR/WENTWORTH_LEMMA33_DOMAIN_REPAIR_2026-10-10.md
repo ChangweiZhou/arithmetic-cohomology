@@ -77,5 +77,24 @@ The initial producer/audit checkpoint `c79d104fc633648c978b788c42854c5ff1410dff`
 passed [GitHub Actions run #38099721294](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38099721294):
 3,145 Lake build jobs and exactly 12 recursively printed theorem endpoints,
 with only `propext`, `Classical.choice`, `Quot.sound` in the proof closures.
-This receipt covers the first three new modules, not the later
-`WentworthLemma33MixedProper` extension. The extension needs its own CI.
+This initial receipt covers the first three new modules. The second
+run below separately checks the later mixed-Q proper-domain extension.
+
+## Final focused CI acceptance
+
+The full producer and audit source at
+[`454700c4549118c8e38ae580609518d448c123ab`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/454700c4549118c8e38ae580609518d448c123ab)
+passed [GitHub Actions #38100148534](https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38100148534):
+**3,146 Lake build jobs**, all four theorem-producer imports, and **14 explicit
+recursive `#print axioms` results**. The entire axiom union was
+`propext`, `Classical.choice`, `Quot.sound`; no `sorryAx` or custom axioms.
+No whole-repository post-merge build is asserted. Documentation-only changes
+since that executable-source commit do not alter any checked Lean code.
+
+The exact corrected statement for the current coefficient model is:
+for every positive log-radius and every bounded Q satisfying the already
+verified weighted Green-positive hypothesis, the harmonic continuation
+is defined on a **proper**, closed-graph domain, has an everywhere-defined
+bounded inverse, and its graph is exactly the model's literal harmonic
+ODE trace. The sharp norm-one lower bound is verified only for the
+diagonal model. A geometric punctured-surface realization remains open.
