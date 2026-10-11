@@ -97,6 +97,14 @@ theorem finiteFieldAlgebra_localCard_eq_residueCard_pow_length
     change (finiteAlgebra_localFinrank F A q : ℕ∞) =
       Module.length L L * (Module.finrank F κ : ℕ∞)
     exact finiteFieldAlgebra_localFinrank_eq_length_mul_residueFinrank F A q
+  have hLengthFinite : Module.length L L ≠ ⊤ := by
+    letI : IsNoetherian L L := isNoetherian_of_finite
+    letI : IsArtinian L L := isArtinian_of_finite
+    exact Module.length_ne_top
+  have hLengthNat :
+      Module.length L L = ((Module.length L L).toNat : ℕ∞) :=
+    ((ENat.coe_toNat_eq_self).mpr hLengthFinite).symm
+  rw [hLengthNat] at hDegree
   have hDegreeNat :
       Module.finrank F L =
         (Module.length L L).toNat * Module.finrank F κ := by
