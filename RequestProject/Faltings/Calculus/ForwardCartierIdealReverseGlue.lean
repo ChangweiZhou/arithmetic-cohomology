@@ -48,7 +48,7 @@ noncomputable def schemeCartierIdealResidueFiniteKernel
     (selfFinite : Prime → ℝ) (p q : Prime) : ℝ :=
   if p = q then selfFinite p else
     ∑ z : Z,
-      (schemeCartierIdealIntersectionLength X point ideals p q z).toNat *
+      ((schemeCartierIdealIntersectionLength X point ideals p q z).toNat : ℝ) *
         Real.log (surfacePointResidueCard X (point z) : ℝ)
 
 /-- Add the already-identified archimedean Green factor, retaining
