@@ -72,10 +72,10 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
-| Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | CoerciveGaussian + JensenLatticeSeparation + UniformSectionPacking derive a class-uniform envelope from finite shell packing; actual surface height and shell packing producers open |
+| Z10 | 421–422 | Uniform Gaussian class mass dominates all class contributions | **W** | ClassGaussianSummable, HaarBallPacking, GeometricShellCount and UniformSectionPacking form a mathematical route to uniform mass; source L²/Green/units and actual class-lattice identifications remain OPEN |
 | Z11 | 422 | Effective divisor inequality D²+d(D,ω)≥0 | **W** | EffectiveDivisorQuadraticBound; field extension/decomposition open |
 | Z12 | 422 | Class expansion retains C²≤0 vertical correction with correct sign | **W** | ReverseDivisorClassExpansion; original pairings open |
-| Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | UniformSectionPacking + GlobalPoleFromPacking derive former hUniform from shell counts; ClassGaussianSummable proves class envelope and JensenLatticeSeparation proves separation; genuine uniform volume packing, class/unit-quotient shells and fixed-class residue remain open |
+| Z13 | 422 | Theorem 8: global convergence domain, positive pole limit | **W** | HaarBallPacking + GeometricShellCount now derive true 5^N count on normed Z-lattices, and DyadicSectionPartition derives exact nonzero-section sigma reindexing; unit-quotient/effective-divisor identification, original Green/Epstein comparison and fixed-class positive residue remain OPEN |
 | Z14 | 422–423 | Dirichlet density and reducible-convolution majorant | **W** | DivisorZetaReducibleConvolution: injective chosen splitting, exact degree sigma partition and ENNReal Tonelli majorant; original effective-divisor/-2 quotient and height multiplicativity still to attach |
 | Z15 | 422–423 | Corollary: reducible divisors density zero for d≥2g | **W** | ReducibleDivisorPoleGap: source-convolution bound and strict h0 pole gap; actual divisor majorant and lower-degree analytic bounds open |
 | Z16 | 423 | Infinitely many irreducibles; flat irreducible series leading pole | **W** | IrreducibleDivisorPoleReverse: positive residue and infinitude derived; source divisor factorization and negligible reducible bound open |
@@ -163,3 +163,32 @@ bilinear composite (ReverseNoetherToOriginalFibreGaussian already exists).
 
 The original 74 mathematical assertions have NOT all been proved:
 this wave changes evidence status for Z09, not the total obligation count.
+
+## Latest continuation: Z13 Haar packing and dyadic integral-section partition
+
+Two genuinely independent source-level prerequisites, previously
+counted as assumptions at Z13, now have conditional Lean proofs
+on the honest lattice/measure types:
+
+1. `DivisorZetaHaarBallPacking`: disjoint finite Haar-ball measure
+   gives the dimension-only shell count `#S≤5^N·2^(jN)`;
+   the module also derives the bound uniformly for individual
+   section-space dimensions `N_c≤N`.
+2. `DivisorZetaGeometricShellCount`: the earlier Hodge/Jensen
+   shortest-vector inequality supplies pairwise separation on
+   the actual Z-submodule; genuine nonzero Haar unit-ball mass
+   is derived from the measure typeclass.
+3. `DivisorZetaDyadicSectionPartition`: Mathlib Archimedean
+   powers produce a unique dyadic index for every nonzero
+   integral section, an exact sigma equivalence, and a
+   nonnegative infinite tsum partition (no summability premise).
+
+**Original Theorem 8 remains OPEN**: the original divisor series
+identifies sections only up to K-units, and modulo orthogonal
+(-2)-components, so transferring these results to one
+representative per divisor, proving finite shell sets and
+its fixed-class positive pole is still indispensable.
+These three source modules and the updated
+`FaltingsZ13UniformPackingAudit.lean` are UNCOMPILED WIP,
+not accepted mathematical proof certificates.
+The register remains 74 items, with Z13/Z10 still W.
