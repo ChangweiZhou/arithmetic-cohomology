@@ -1,0 +1,7 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreIntegratedRealSingleTrace
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTraceAt
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedRealCircleTraceAt_ofSmooth
+#print axioms ArithCoh.Archimedean.exists_complexFibreIntegratedRealCircleTraceAt_norm_bound
