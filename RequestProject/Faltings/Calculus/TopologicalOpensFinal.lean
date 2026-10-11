@@ -31,3 +31,4 @@ theorem opensMap_final {X Y : TopCat} (f : X ⟶ Y) :
     exact ⟨⊤, homOfLE le_top, Subsingleton.elim _ _⟩
 
 end ArithCoh.Faltings.Calculus
+

@@ -83,3 +83,4 @@ theorem complexFibrePulledUnitSection_normSq
   exact ArithCoh.Faltings.Calculus.structureSheafComplexPointNormSq_unit p
 
 end ArithCoh.Archimedean
+

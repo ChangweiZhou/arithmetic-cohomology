@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexFibreScalarClosedDbar
+
+/-! Declaration-free recursive trust audit of the literal scalar graph closure,
+its equality with the original integrated graph, and its closed partial map. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarGraphCoordinates
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarOpenUnitCore_dbar
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitGraphAmbientEquiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitGraphAmbientEquiv_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitGraphAmbientEquiv_smoothRange
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedGraph_map_unit
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitGraphAmbientEquiv_mem_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarProductGraph_unit_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarProductGraph_zero
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_graph
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_isClosed
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarProductGraph_smooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_denseDomain
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_onSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_graph_unit_iff
