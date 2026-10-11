@@ -4,3 +4,6 @@ open ArithCoh.Archimedean
 
 #check complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
 #print axioms complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
+
+#check complexFibreComplementarySection_eq_originalCotangentSheafFrame
+#print axioms complexFibreComplementarySection_eq_originalCotangentSheafFrame

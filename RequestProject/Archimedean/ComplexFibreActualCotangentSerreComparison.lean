@@ -99,4 +99,53 @@ theorem complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
         hframe
     _ = complexFibreSerreDualTransition C σ hSmooth L i j z := rfl
 
+/-- A complementary holomorphic section changes coordinates through the
+ACTUAL Kähler-sheaf frame coefficient, not an independently chosen
+cotangent multiplier. The common affine refinement and both sheaf frames
+are produced by original geometry. The scalar line inverse is the actual
+evaluated frame coefficient of L.
+
+This is a statement about the honest analytic section carrier and the
+actual Kähler-sheaf frames. Identifying these frames with the arithmetic
+conormal/ambient adjunction line remains a further separate step. -/
+theorem complexFibreComplementarySection_eq_originalCotangentSheafFrame
+    (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+    (i j : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ)
+    (hz : z ∈ ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (complexFibreLineFrameChart C σ hSmooth L j)).source) :
+    ∃ (Z : (complexFibre C σ).Opens) (hZ : IsAffineOpen Z)
+      (i₀ : Z ≤ (complexFibreChosenChart C σ hSmooth i.center).affineOpen)
+      (i₁ : Z ≤ (complexFibreChosenChart C σ hSmooth j.center).affineOpen)
+      (a₀ : ComplexFibreChartSectionRing C σ hSmooth i.center)
+      (a₁ : ComplexFibreChartSectionRing C σ hSmooth j.center)
+      (hZ₀ : Z = (complexFibre C σ).basicOpen a₀)
+      (hZ₁ : Z = (complexFibre C σ).basicOpen a₁)
+      (r : ComplexFibreAffinePoint C σ Z)
+      (b₀ b₁ : Module.Basis (Fin 1) (ComplexFibreOpenSectionRing C σ Z)
+        (KaehlerDifferential ℂ (ComplexFibreOpenSectionRing C σ Z))),
+      b₀ 0 = KaehlerDifferential.D ℂ _
+        (affineSectionRestriction i₀ (complexFibreChosenChart C σ hSmooth i.center).coordinate) ∧
+      b₁ 0 = KaehlerDifferential.D ℂ _
+        (affineSectionRestriction i₁ (complexFibreChosenChart C σ hSmooth j.center).coordinate) ∧
+      Scheme.Modules.IsFrameOn
+        (complexFibreCotangentCoordinateSection C σ hSmooth i.center Z i₀) Z ∧
+      Scheme.Modules.IsFrameOn
+        (complexFibreCotangentCoordinateSection C σ hSmooth j.center Z i₁) Z ∧
+      t.val i z =
+        ((complexFibreLineFrameCoefficient C σ hSmooth L i j z)⁻¹ *
+          sectionEvaluation (complexFibreMap C σ) r
+            (affineKaehlerFrameCoordinate (complexFibreMap C σ) Z hZ b₀ Z le_rfl
+              (complexFibreCotangentCoordinateSection C σ hSmooth j.center Z i₁))) *
+        t.val j (((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (complexFibreLineFrameChart C σ hSmooth L j)) z) := by
+  obtain ⟨Z, hZ, i₀, i₁, a₀, a₁, hZ₀, hZ₁, r, b₀, b₁,
+    hb₀, hb₁, hf₀, hf₁, hframe⟩ :=
+    complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
+      C σ hSmooth L i j z hz
+  refine ⟨Z, hZ, i₀, i₁, a₀, a₁, hZ₀, hZ₁, r, b₀, b₁,
+    hb₀, hb₁, hf₀, hf₁, ?_⟩
+  rw [hframe]
+  exact complexFibreComplementaryHolomorphicSection_serreDualTransition
+    C σ hSmooth L t i j hz
+
 end ArithCoh.Archimedean
