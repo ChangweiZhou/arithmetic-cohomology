@@ -136,6 +136,33 @@ constructed with no independent regular-equation hypothesis. -/
 noncomputable def smoothAffineWeierstrassDifferential : Ω[affineRing a⁄R] :=
   weierstrassDifferential a (affineEquation_regular a)
 
+/-- An actual LINEAR EQUIVALENCE from the original affine coordinate
+ring to the original Kähler-differential module. It sends 1 to the
+conventional Weierstrass differential. No separate line equivalence
+or Hodge-class equality is supplied by the caller. -/
+noncomputable def smoothAffineDifferentialFrame :
+    affineRing a ≃ₗ[affineRing a] Ω[affineRing a⁄R] :=
+  (LinearEquiv.neg (affineRing a)).trans
+    (PlaneSmoothAdjunction.residueEquiv R (affineEquation a)
+      (affineEquation_regular a)).symm
+
+/-- The distinguished integral frame is exactly the SAME normalized
+Kähler element used in the Jacobian identities. -/
+theorem smoothAffineDifferentialFrame_one :
+    smoothAffineDifferentialFrame a 1 =
+      smoothAffineWeierstrassDifferential a := by
+  simp only [smoothAffineDifferentialFrame, smoothAffineWeierstrassDifferential,
+    weierstrassDifferential, invariantDifferential,
+    LinearEquiv.trans_apply, LinearEquiv.neg_apply, map_neg, map_one,
+    LinearEquiv.symm_apply_apply]
+  rfl
+
+/-- In particular the original affine differential module is free
+of rank one, without choosing an unrelated basis. -/
+theorem smoothAffineDifferentialFrame_bijective :
+    Function.Bijective (smoothAffineDifferentialFrame a) :=
+  (smoothAffineDifferentialFrame a).bijective
+
 /-- The genuine local Hodge generator satisfies Jω=dx on the entire
 formally smooth affine plane curve (not merely on D(J)). -/
 theorem jacobian_smul_smoothAffineWeierstrassDifferential :
