@@ -62,3 +62,19 @@ The §8 mathematical remaining critical path, in dependency order from last asse
 - Theorem 9(a): produce the proper algebraic bad-image locus in each original high-degree linear system and its **strictly lower-dimensional fixed-class** Dirichlet estimate.
 - Theorem 8: construct the real effective-divisor series modulo -2 components; prove its fixed-class lattice pole, positive residue and *uniform Gaussian suppression* over divisor classes. The finite-section quadratic input now has a targeted proof source but is not yet attached to real surface geometry.
 - §5/§2 glue: realize vertical Hodge and arithmetic intersection/adjunction on the original regular semistable surface. This is the first unavoidable interface with the earlier forward project. §6 and §7 remain separate earlier sections in the reverse full-paper sweep, not invented prerequisites for §8.
+
+
+## Additional p.421–422 class Gaussian step and source-sign audit
+
+The primary-source **page images** were rechecked to distinguish the signs:
+- p.421 defines `lambda = sum_{v|infinity} epsilon_v integral log ||f||_v dmu_v` (no leading minus), and the fixed-class Dirichlet summand is `exp(-sr lambda)`.
+- p.422 obtains `(D0+E)^2 + 2gd lambda + d(omega,D0+E) >= 0`.
+
+`DivisorZetaClassGaussianLower.lean` (commit `0d43f3e`, unverified Lean draft) now derives by actual symmetric-bilinear expansion:
+```
+lambda >= (-(E,E) - 2(D0,E) - d(omega,E)
+           - (D0,D0) - d(omega,D0)) / (2*g*d).
+```
+This is the desired positive quadratic suppression term `-(E,E)/(2gd)` plus terms affine in E. Its sign was independently checked against the original page image. The still-unproved geometric step is the exact identity obtained from the divisor decomposition and finite/infinite intersection product, followed by the actual negative-definite Mordell–Weil class lattice needed for Gaussian summability.
+
+Static source audit on the six current reverse-module drafts confirms the intended named declarations exist and reveals no standalone `sorry`/`admit` or user-defined `axiom` declarations in proof bodies. It is **not** a substitute for typechecking: no Lean compiler run, no source-closure kernel audit and no CI success on these new modules. They remain outside the accepted import root.
