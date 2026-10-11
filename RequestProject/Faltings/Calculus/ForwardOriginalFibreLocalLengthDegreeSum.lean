@@ -104,6 +104,11 @@ theorem originalHorizontal_fibreTensor_finrank_eq_sum_localLengthWeighted
           (Spec (CommRingCat.of (𝓞 K))).residueField
             (originalFiniteBasePrime v)) :=
       Algebra.TensorProduct.rightAlgebra
+    letI : Finite
+        (Γ(E.D, ⊤) ⊗[𝓞 K]
+          (Spec (CommRingCat.of (𝓞 K))).residueField
+            (originalFiniteBasePrime v)) :=
+      originalHorizontal_fibreTensorSpecRing_finite C E v
     letI : IsArtinianRing
         (Γ(E.D, ⊤) ⊗[𝓞 K]
           (Spec (CommRingCat.of (𝓞 K))).residueField
