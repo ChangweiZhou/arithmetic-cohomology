@@ -34,7 +34,7 @@ set_option autoImplicit false
 noncomputable section
 
 open AlgebraicGeometry NumberField
-open ArithCoh.Curves ArithCoh.SerreLambda
+open ArithCoh.Curves ArithCoh.SerreLambda ArithCoh.SheafCoh
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
@@ -98,16 +98,14 @@ noncomputable def arithmeticUnitOrbitsOfLinearEquiv
     rw [← nonzeroSectionLinearEquiv_units e.symm u b, hu])
   left_inv := by
     intro q
-    induction q using Quotient.inductionOn' with
-    | _ m =>
-      simp only [Quotient.map_mk]
-      exact congrArg Quotient.mk'' (nonzeroSectionLinearEquiv e).left_inv m
+    refine Quotient.inductionOn' q (fun m => ?_)
+    simp only [Quotient.map_mk]
+    exact congrArg Quotient.mk'' ((nonzeroSectionLinearEquiv e).left_inv m)
   right_inv := by
     intro q
-    induction q using Quotient.inductionOn' with
-    | _ n =>
-      simp only [Quotient.map_mk]
-      exact congrArg Quotient.mk'' (nonzeroSectionLinearEquiv e).right_inv n
+    refine Quotient.inductionOn' q (fun n => ?_)
+    simp only [Quotient.map_mk]
+    exact congrArg Quotient.mk'' ((nonzeroSectionLinearEquiv e).right_inv n)
 
 /-- This is the REAL arithmetic-surface section space,
 not an arbitrary O_K-module placeholder. -/
