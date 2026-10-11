@@ -68,19 +68,26 @@ proves **injectivity AND surjectivity**, and packages an explicit equivalence `a
 originalCurveH0UnitOrbitsEquivCyclicSubmodules C L
 ```
 
-under the ORIGINAL geometric section-space torsion-freeness hypothesis.
+with that torsion-freeness now DERIVED from the original flatness and finite affine Čech atlas; it is no longer an external premise.
 
-**Mathematical limitation:** equality of cyclic submodules of GLOBAL H⁰ sections is NOT automatically equality of their effective Cartier zero-divisor subschemes, and still less of Arakelov divisors modulo finite perpendicular (-2)-components. This is a true and necessary intermediate equivalence, not the final geometry of Faltings p.420. Torsion-freeness of the true H⁰ also needs to be derived from flatness/local-freeness in the original curve model rather than permanently assumed.
+**Mathematical limitation:** equality of cyclic submodules of GLOBAL H⁰ sections is NOT automatically equality of their effective Cartier zero-divisor subschemes, and still less of Arakelov divisors modulo finite perpendicular (-2)-components. This is a true and necessary intermediate equivalence, not the final geometry of Faltings p.420. Torsion-freeness of true H⁰ is now DERIVED from flatness and the existing finite affine Čech comparison in `GeometricH0UnitOrbit` (source WIP; still requires Lean compilation).
 
 ## Remaining original-geometry gates (latest first)
 
 1. **Z07, p.421:** true fixed-class theta/Mellin integral and analytically normal tails, with the **unit-quotiented** section lattice/covolume; a full-vector Epstein pole alone is not Faltings's Green divisor pole. Need a real summable Green-error comparison or other residue-preserving transformation. The diagonal theta and rank-two Fubini modules do not close arbitrary positive forms.
 2. **Z06, p.421:** instantiate local real/complex Green and L² norms on the original `HR` model and relate the resulting norm to the true real tensor lattice; match field-degree rank and fixed-class section weight.
 3. **Z04, p.420:** construct `div(f)` for a nonzero global section of an invertible sheaf and its associated finite/archimedean effective Arakelov divisor, with proper care at vertical exceptional components. Prove that **same effective divisor ⇔ global unit multiple**, using the original integral regular scheme and global-function/unit comparison. The cyclic span result alone cannot replace this.
-4. Prove `Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) L 0)` from original flatness/local line-bundle stalk properties, not an arbitrary class-zeta hypothesis.
+4. **Closed at source level, awaiting Lean checking:** `originalCurveIntegralH0_torsionFree C L hL` derives the actual H⁰ torsion-free instance using the repository's `cechComplexR_H0_torsionFree` and flat affine atlas. Separately `originalCurveIntegralH0_finite` reuses arithmetic H⁰ coherence. No external torsion-free hypothesis remains in `originalCurveH0UnitOrbitsEquivCyclicSubmodules C L hL`.
 5. Prove finite/rank/metric structure of the original H⁰ as a discrete lattice, possibly reusing `curve_HR_finite`, `commonCechFiniteModel`, and metric determinant/GAGA producers. Avoid defining a second section space.
 6. Narrow focused proof checking: import exactly `DivisorZetaGeometricH0UnitOrbit`, then `DivisorZetaCyclicSectionUnitCriterion`, then `RequestProject/Verification/FaltingsZ04GeometricH0OrbitAudit.lean`, each <280 seconds. Only after Lean succeeds run `#print axioms` and consider root integration.
 
 ## Acceptance discipline
 
 No result in this report claims the original Theorem 8 or the original `Z04` full effective-divisor parametrization has been accepted. No proof generated in this wave asserts a desired zeta bound or residue as an input. All content is source-level WIP, outside the root and without running Actions. The original 74-item register is unchanged in number; update only descriptive status and distinguish arithmetic-cyclic submodules from Cartier divisors.
+
+## Follow-up: finite/torsion-free original H⁰ and Z07 composed reverse endpoint
+
+- The original `SerreLambda.CommonCechFiniteModel` proof already constructs a finite affine atlas and shows Čech H⁰ torsion-free over `𝓞 K` using flatness of `ProjectiveFlatRelativeCurve`. We expose `originalCurveIntegralH0_torsionFree C L hL` and `originalCurveIntegralH0_finite C L hL` on the TRUE `HR (baseHom C.f) L 0`. Therefore the specialization to cyclic sections NO LONGER assumes a torsion-free H⁰ instance.
+- In a concurrent sweep `DivisorZetaMellinPoleCoefficient` has also been amended to derive Gamma/pi prefactor continuity from pinned Mathlib (no separate hFactor premise). The new `DivisorZetaMellinToGreenReverse.lean` composes the original conditional Mellin decomposition, exact 1/(r*[K:Q]) residue scaling and summable per-orbit Green/Epstein error into a strictly positive Green residue at the source abscissa h0/r. It **does not** assume the desired Green residue.
+- The remaining ORIGINAL geometric front gates are the section-zero Cartier divisor map, global-unit criterion for same effective divisor (including exceptional vertical components), actual norm/Green covariance, and a proof of the Mellin integral and summable Green discrepancy. The latter are far stronger than a one-sided Epstein comparison.
+- The focused proof/axiom audit is `RequestProject/Verification/FaltingsZ04GeometricH0OrbitAudit.lean` plus `RequestProject/Verification/FaltingsZ07MellinToGreenAudit.lean`. These are UNRUN; all files remain source-level WIP, not kernel-certified.
