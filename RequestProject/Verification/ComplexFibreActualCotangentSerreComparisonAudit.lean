@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreActualCotangentSerreComparison
+
+open ArithCoh.Archimedean
+
+#check complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
+#print axioms complexFibreSerreDualTransition_eq_originalCotangentSheafFrame
