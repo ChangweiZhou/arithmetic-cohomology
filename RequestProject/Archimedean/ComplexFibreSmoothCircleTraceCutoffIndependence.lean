@@ -20,6 +20,10 @@ individual traces T_a,T_b with the completed difference D_{a,b}.
 
 @[expose] public noncomputable section
 
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
+open ArithCoh.Curves
+open scoped ContDiff Topology
+
 namespace ArithCoh.Archimedean.WentworthCircle
 
 /-- Equality of actual underlying periodic real values gives equality
