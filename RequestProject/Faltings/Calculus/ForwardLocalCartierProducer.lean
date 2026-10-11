@@ -6,7 +6,11 @@ import Mathlib.Data.ENat.Basic
 # Faltings 1984 forward sweep: genuine surface-stalk Cartier producer
 
 This file moves FORWARD from §1's actual scheme and codimension-one
-divisor labels to the §2 conditional arithmetic intersection interface.
+divisor labels to a base-weighted §2 local intersection interface.
+The quotient multiplicities are genuine local-ring lengths, but the
+base-prime log cardinality omits residue degree when κ(x)≠κ(v).
+The general source-correct arithmetic kernel is constructed separately
+in ForwardResidueCorrectedCartier.lean.
 Unlike the previous reverse ledger, it does NOT pass an arbitrary
 multiplicity table as a geometric input: the finite coefficient is
 literally the natural-number length of the original scheme-stalk
