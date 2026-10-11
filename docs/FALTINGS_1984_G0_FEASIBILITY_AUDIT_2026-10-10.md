@@ -69,3 +69,20 @@ These are SOURCE DEFINITIONS, not a Lean claim. The supplement covers genus g>1;
 **G0a updated gate:** an earlier attempted scheme-theoretic base-change unit ISOMORPHISM failed (CI #38101048451), precisely because generic Mathlib pullbackObjUnitToUnit was not known to be invertible for this scheme morphism. It has now been corrected to an actual constructed canonical MORPHISM. The separate new module ComplexFibreCanonicalScalarMetric.lean constructs the norm-one smooth scalar unit on the actual complex-fibre point type. A genuine sheaf-level isomorphism and transport of this norm remain open, independently of any metric on Omega_X.
 
 The omega residual metric cannot be constructed from the Jorgenson–Kramer formula until the actual canonical Green function and regular part have been proved. Never assume the desired residual diagonal limit as a hidden metric structure field and claim G0 or G2 complete.
+
+
+### Formal-coordinate audit for the omega residual norm (definition, not existence)
+
+Take a local holomorphic coordinate z with the source convention
+g_can(z,w) = −log |z−w|² + ρ_z(z,w), where ρ_z has a finite diagonal limit.
+The Jorgenson–Kramer squared residual metric is h_z(z) = exp(ρ_z(z,z)).
+For another actual chart u=φ(z), φ'(z)≠0,
+ρ_u(z,w) = ρ_z(z,w) + log (|φ(z)−φ(w)|²/|z−w|²)
+and the quotient tends to |φ'(z)|². Consequently
+h_u(u(z)) = |φ'(z)|² h_z(z),
+precisely the cotangent-line transformation law because du=φ'(z)dz.
+This transport is local/conditional on the actual Green regular part; the
+original project already has chart derivative and cocycle lemmas in
+M5ActualChartDiagonalGreen.lean and M5ActualChartScaleCocycle.lean.
+Do not reprove these as an abstract exercise. The missing geometric input
+is the ACTUAL normalized scalar Green kernel, not the chart derivative.
