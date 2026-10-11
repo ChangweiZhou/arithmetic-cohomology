@@ -1,0 +1,108 @@
+{
+  "base_main": "25a221db9aa864ced96ce84a111acdc7a9e0a4a9",
+  "scope": "Construct constant positive line-metric rescaling H -> dH, prove the actual section and form pairings each multiply by d, then construct normalized linear isometry equivalences on both original Hilbert completions. Area A and finite partition P are fixed.",
+  "construction": "The new smooth metric preserves positivity, smoothness and actual inverse-frame transition. The original A H section pairing and H form pairing give a sqrt(d) norm factor. Multiplication by (sqrt(d)) inverse yields a proved smooth isometry and extends along the existing dense embeddings. Both completed maps have explicit formulas on original smooth representatives.",
+  "inputs": "Only original geometric curve, line, smoothness, partition, area, line metric and d > 0. No continuity, norm compatibility, isometry, graph-domain, or spectral premise is supplied.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingPairing.lean",
+      "source_sha256": "c094fdd48ad6faf655869e96d64016ea5f3a4194ae33cbe29efe1afd9b501a29",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingPairing",
+        "source_sha256": "c094fdd48ad6faf655869e96d64016ea5f3a4194ae33cbe29efe1afd9b501a29",
+        "exit_code": 0,
+        "seconds": 4.576005110997357,
+        "log": "ComplexFibreLineMetricScalingPairing-actual-line-metric-pairing-binderfix02-20261011T0440.log",
+        "finished_at_utc": "2026-10-11T04:40:53.726185+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingSectionUnitary.lean",
+      "source_sha256": "ee5427b053e6babb0ed660c1242fb1ab6ccdf39b859ace63dca86763d4e9d99f",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingSectionUnitary",
+        "source_sha256": "ee5427b053e6babb0ed660c1242fb1ab6ccdf39b859ace63dca86763d4e9d99f",
+        "exit_code": 0,
+        "seconds": 7.133151133006322,
+        "log": "ComplexFibreLineMetricScalingSectionUnitary-actual-line-metric-section-unitary-typed02-20261011T0443.log",
+        "finished_at_utc": "2026-10-11T04:44:42.681047+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingFormUnitary.lean",
+      "source_sha256": "927206f5f0babb012cb0cf146d3bd01d360922bddfd5254568eae8013f3a8c00",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingFormUnitary",
+        "source_sha256": "927206f5f0babb012cb0cf146d3bd01d360922bddfd5254568eae8013f3a8c00",
+        "exit_code": 0,
+        "seconds": 8.137163917010184,
+        "log": "ComplexFibreLineMetricScalingFormUnitary-actual-line-metric-form-unitary-typed02-20261011T0443.log",
+        "finished_at_utc": "2026-10-11T04:44:50.850098+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IntegratedLineMetricCompletionTransportAudit.lean",
+      "source_sha256": "cd137a3bcda8a75a2f3ee68300fa66011c191c4d201fa423b0c307227a44e03a",
+      "result": {
+        "module": "RequestProject.Verification.IntegratedLineMetricCompletionTransportAudit",
+        "source_sha256": "cd137a3bcda8a75a2f3ee68300fa66011c191c4d201fa423b0c307227a44e03a",
+        "exit_code": 0,
+        "seconds": 19.971541523002088,
+        "log": "IntegratedLineMetricCompletionTransportAudit-actual-line-metric-completion-audit-first02-20261011T0443.log",
+        "finished_at_utc": "2026-10-11T04:45:10.858177+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "12d176819b8d79c52e04e68fc9fef3ac01b7f0bdb24c9c0334e1609feda12f54",
+      "log_path": "docs/Integration/Logs/actual-line-metric-completion-2026-10-11/IntegratedLineMetricCompletionTransportAudit-actual-line-metric-completion-audit-first02-20261011T0443.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedLinePairing_lineMetricScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFormPairing_lineMetricScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary_onOriginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary_onOriginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Four exact local Lean4.28.0 checks at default heartbeats, one thread,6500MB,180seconds per file. All three mathematical logs are empty. The direct audit has six standard-only reports with no panic/error/proof-hole diagnostics. Existing accepted imports reused without rebuild; no hosted CI.",
+  "limits": "These are actual metric and Hilbert-completion transports. Their dbar graph/adjoint/Laplacian intertwining, spectral invariance, determinant consequences and spatially varying line-metric anomaly require separate proofs and are not asserted here.",
+  "publication": "Four additive Lean files, one exact nonempty direct audit log and this receipt. Existing APIs unchanged; no new branch; [skip ci]."
+}

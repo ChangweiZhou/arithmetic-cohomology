@@ -1,0 +1,98 @@
+{
+  "base_main": "c95323304e67d02091a5f8931998a5c62cab6da8",
+  "scope": "Actual integrated A H H0 Hermitian metric, original H0-to-harmonic and resolvent-one linear isometries, finite dimension and orthonormal basis. Only geometric inputs K,C,sigma,hSmooth,L,P,A,H; no supplied norm equality or isometry.",
+  "verification": "Focused local Lean 4.28.0 checks with unchanged single-thread, 6500 MB and 180-second per-file limits; accepted imports reused. Both mathematical source and single-import endpoint audit passed. Ten endpoint reports use only propext, Classical.choice and Quot.sound. No hosted CI requested.",
+  "limits": "Does not identify the older area-independent M5HodgeMetric with this A H metric. H1, the actual determinant metric, GAGA/lattice transport and full Quillen/DRR norm comparison are separate obligations. No full repository rebuild claimed.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH0Metric.lean",
+      "sha256": "09473371a48fb7e0763c4877129194b9fe2995c394430185c16fb147b52cbd96",
+      "tag": "actual-integrated-h0-metric-typed04-20261011T0244",
+      "results": [
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreIntegratedH0Metric",
+          "source_sha256": "09473371a48fb7e0763c4877129194b9fe2995c394430185c16fb147b52cbd96",
+          "exit_code": 0,
+          "seconds": 23.177515332004987,
+          "log": "ComplexFibreIntegratedH0Metric-actual-integrated-h0-metric-typed04-20261011T0244.log",
+          "finished_at_utc": "2026-10-11T02:45:05.449636+00:00",
+          "memory_mb": 6500,
+          "threads": 1,
+          "timeout_seconds": 180
+        }
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH0MetricAudit.lean",
+      "sha256": "f353f8e28cede65c540b50617563b4e417cf1f6fbdcc989246d345cb143e34fc",
+      "tag": "actual-integrated-h0-metric-audit-headerfix02-20261011T0248",
+      "results": [
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreIntegratedH0MetricAudit",
+          "source_sha256": "f353f8e28cede65c540b50617563b4e417cf1f6fbdcc989246d345cb143e34fc",
+          "exit_code": 0,
+          "seconds": 46.295719904999714,
+          "log": "ComplexFibreIntegratedH0MetricAudit-actual-integrated-h0-metric-audit-headerfix02-20261011T0248.log",
+          "finished_at_utc": "2026-10-11T02:49:18.650658+00:00",
+          "memory_mb": 6500,
+          "threads": 1,
+          "timeout_seconds": 180
+        }
+      ],
+      "log_sha256": "a0c6fb7aac0d83dcc47e813a8bf6bf36e434e7da2e8ceaccedaeb0a57f9e3604"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedH0IsometryHarmonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH0IsometryResolventOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualMetricInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualMetricNormSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualHarmonicInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualInput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualH0FiniteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH0MetricAudit.actualH0OrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+@complexFibreIntegratedH0OrthonormalBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))) ℂ
+                      (ComplexFibreIntegratedH0 C σ hSmooth L P A H)
+@complexFibreIntegratedH1OrthonormalBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))) ℂ
+                      (ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+@ComplexFibreIntegratedCohomologyDeterminantLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ComplexFibreFiniteFramePartition C σ hSmooth L →
+                ComplexFibreSmoothAreaDensity C σ hSmooth L →
+                  ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L → Type
+@ComplexFibreIntegratedHarmonicDeterminantLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ComplexFibreFiniteFramePartition C σ hSmooth L →
+                ComplexFibreSmoothAreaDensity C σ hSmooth L →
+                  ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L → Type
+@complexFibreIntegratedCohomologyDeterminantCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H ≃ₗ[ℂ] ℂ
+@complexFibreIntegratedCohomologyDeterminant_finrank : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L),
+  Module.finrank ℂ (ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H) = 1
+@complexFibreIntegratedCohomologyDeterminantNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H → ℝ
+@complexFibreIntegratedCohomologyDeterminantNorm_nonneg : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  0 ≤ complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t
+@complexFibreIntegratedCohomologyDeterminantNorm_eq_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t = 0 ↔ t = 0
+@complexFibreIntegratedCohomologyDeterminantNorm_add_le : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t u : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H (t + u) ≤
+    complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t +
+      complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H u
+@complexFibreIntegratedCohomologyDeterminantNorm_smul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (z : ℂ)
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H (z • t) =
+    ‖z‖ * complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t
+@complexFibreIntegratedCohomologyDeterminantNorm_basis_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (c0 :
+    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))) ℂ
+      (ComplexFibreIntegratedH0 C σ hSmooth L P A H))
+  (c1 :
+    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))) ℂ
+      (ComplexFibreIntegratedH1 C σ hSmooth L P A H))
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  ArithCoh.FiniteHermitian.detLineNorm c0 c1 t = complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t
+@complexFibreIntegratedCohomologyDeterminantEquivHarmonic : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H ≃ₗ[ℂ]
+                      ComplexFibreIntegratedHarmonicDeterminantLine C σ hSmooth L P A H
+@complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (x :
+    ↥(⋀[ℂ]^(Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))
+        (ComplexFibreIntegratedH0 C σ hSmooth L P A H)))
+  (φ :
+    Module.Dual ℂ
+      ↥(⋀[ℂ]^(Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))
+          (ComplexFibreIntegratedH1 C σ hSmooth L P A H))),
+  (complexFibreIntegratedCohomologyDeterminantEquivHarmonic C σ hSmooth L P A H) (x ⊗ₜ[ℂ] φ) =
+    (ArithCoh.FiniteHermitian.exteriorMapEquiv (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))
+          (complexFibreIntegratedH0IsometryHarmonic C σ hSmooth L P A H).toLinearEquiv)
+        x ⊗ₜ[ℂ]
+      (φ ∘ₗ
+        ↑(ArithCoh.FiniteHermitian.exteriorMapEquiv (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))
+              (complexFibreIntegratedH1IsometryHarmonic C σ hSmooth L P A H).toLinearEquiv).symm)
+@complexFibreIntegratedHarmonicZeroOrthonormalBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))) ℂ
+                      ↥(complexFibreIntegratedHarmonicKernel C σ hSmooth L P A H)
+@complexFibreIntegratedHarmonicOneOrthonormalBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))) ℂ
+                      ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)
+@complexFibreIntegratedHarmonicDeterminantNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedHarmonicDeterminantLine C σ hSmooth L P A H → ℝ
+@complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (c0 :
+    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))) ℂ
+      ↥(complexFibreIntegratedHarmonicKernel C σ hSmooth L P A H))
+  (c1 :
+    OrthonormalBasis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))) ℂ
+      ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H))
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  ArithCoh.FiniteHermitian.detLineNorm c0 c1
+      ((complexFibreIntegratedCohomologyDeterminantEquivHarmonic C σ hSmooth L P A H) t) =
+    complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t
+@complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H),
+  complexFibreIntegratedHarmonicDeterminantNorm C σ hSmooth L P A H
+      ((complexFibreIntegratedCohomologyDeterminantEquivHarmonic C σ hSmooth L P A H) t) =
+    complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H t
+@[reducible] def ArithCoh.FiniteHermitian.DetLine.{u_1, u_2} : ℕ →
+  ℕ →
+    (V : Type u_1) →
+      (W : Type u_2) →
+        [inst : AddCommGroup V] → [Module ℂ V] → [inst : AddCommGroup W] → [Module ℂ W] → Type (max u_1 u_2) :=
+fun n m V W [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] =>
+  TensorProduct ℂ (↥(⋀[ℂ]^n V)) (Module.Dual ℂ ↥(⋀[ℂ]^m W))
+def ArithCoh.FiniteHermitian.detLineMap.{u_1, u_2, u_3, u_4} : {n m : ℕ} →
+  {V0 : Type u_1} →
+    {V1 : Type u_2} →
+      {W0 : Type u_3} →
+        {W1 : Type u_4} →
+          [inst : AddCommGroup V0] →
+            [inst_1 : Module ℂ V0] →
+              [inst_2 : AddCommGroup V1] →
+                [inst_3 : Module ℂ V1] →
+                  [inst_4 : AddCommGroup W0] →
+                    [inst_5 : Module ℂ W0] →
+                      [inst_6 : AddCommGroup W1] →
+                        [inst_7 : Module ℂ W1] →
+                          (V0 ≃ₗ[ℂ] W0) →
+                            (V1 ≃ₗ[ℂ] W1) →
+                              ArithCoh.FiniteHermitian.DetLine n m V0 V1 ≃ₗ[ℂ]
+                                ArithCoh.FiniteHermitian.DetLine n m W0 W1 :=
+fun {n m} {V0} {V1} {W0} {W1} [AddCommGroup V0] [Module ℂ V0] [AddCommGroup V1] [Module ℂ V1] [AddCommGroup W0]
+    [Module ℂ W0] [AddCommGroup W1] [Module ℂ W1] e0 e1 =>
+  TensorProduct.congr (ArithCoh.FiniteHermitian.exteriorMapEquiv n e0)
+    (ArithCoh.FiniteHermitian.exteriorMapEquiv m e1).symm.dualMap
+@[reducible] def ArithCoh.Archimedean.ComplexFibreIntegratedCohomologyDeterminantLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ComplexFibreFiniteFramePartition C σ hSmooth L →
+                ComplexFibreSmoothAreaDensity C σ hSmooth L →
+                  ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L → Type :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L P A H =>
+  ArithCoh.FiniteHermitian.DetLine (Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H))
+    (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H)) (ComplexFibreIntegratedH0 C σ hSmooth L P A H)
+    (ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+def ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H ≃ₗ[ℂ]
+                      ComplexFibreIntegratedHarmonicDeterminantLine C σ hSmooth L P A H :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L P A H =>
+  ArithCoh.FiniteHermitian.detLineMap (complexFibreIntegratedH0IsometryHarmonic C σ hSmooth L P A H).toLinearEquiv
+    (complexFibreIntegratedH1IsometryHarmonic C σ hSmooth L P A H).toLinearEquiv
+def ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminantNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ComplexFibreIntegratedHarmonicDeterminantLine C σ hSmooth L P A H → ℝ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L P A H t =>
+  ArithCoh.FiniteHermitian.detLineNorm (complexFibreIntegratedHarmonicZeroOrthonormalBasis C σ hSmooth L P A H)
+    (complexFibreIntegratedHarmonicOneOrthonormalBasis C σ hSmooth L P A H) t
+'ArithCoh.Archimedean.complexFibreIntegratedH0OrthonormalBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedH1OrthonormalBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreIntegratedCohomologyDeterminantLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicDeterminantLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminant_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicZeroOrthonormalBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneOrthonormalBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminantNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

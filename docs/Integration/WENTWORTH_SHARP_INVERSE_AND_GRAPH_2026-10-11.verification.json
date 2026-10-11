@@ -1,0 +1,156 @@
+{
+  "source_checkpoint": "6ddd470785d46170d04d3df5ea8afc28a12f8f62",
+  "source_branch": "codex/wentworth-branch",
+  "batch": "sharp_inverse_and_graph",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33SharpFormCore.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2e1271fffc6a03cfb7a7c5e62d2f645900cb00a"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33SharpInverse.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e516b18b8e57ea1a9e076e93e90c9e087cc0d52"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33SharpFormAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b42614192658ad85a42530e84e2af5c83f045b3"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33SharpGraph.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46976326bdaa2c72a807d3817ac4ec86dc236f67"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33SharpGraphAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cce704ef2d5aa36de53ae182b90c117e73f00b8"
+    }
+  ],
+  "checks": [
+    {
+      "run": 38101860766,
+      "commit": "f82fa93ff47ce8d06079d637ab8d5797eb81eccd",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101860766",
+      "target": "WentworthLemma33SharpFormAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonic_position_sq_ge_flux_tangent",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonic_squared_energy_ge_of_formDomain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_of_zero_flux",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_inverse_zero_mode",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_meanzero",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_inverse_sharp_of_zero_range",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3138",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    },
+    {
+      "run": 38102098173,
+      "commit": "4db51bffeb896c9129c64f991a14497d1b73c4cd",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38102098173",
+      "target": "WentworthLemma33SharpGraphAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonicTraceHilbert_apply",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_harmonic_graph_lower_bound_meanzero",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_harmonic_graph_lower_bound_zero_range",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3139",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    }
+  ],
+  "compatibility": "All28 existing transitive project imports and environment pins are identical to reviewed main4b5b76a5. Prior published batches only add disjoint modules. Exact accepted sources are reused; no new hosted run or whole-main rebuild.",
+  "limits": [
+    "These are actual real lp sequence-space operator statements, with supplied bounded Q and GreenPositive Q. They do not construct geometric DtN or a two-sided complex boundary Fourier realization.",
+    "Sharp inverse/forward contraction requires mean-zero or zero constant-mode output compatibility; GreenPositive alone does not suffice in the frozen-zero model.",
+    "No BFK determinant gluing, bosonization, geometric Green identity or Quillen/Faltings metric comparison is claimed.",
+    "The zero-mode counterexample is a proved finite scalar diagnostic, not an embedded counterexample using the repository full Hilbert predicate."
+  ]
+}

@@ -1,0 +1,50 @@
+ArithCoh.Archimedean.complexFibrePartitionFormTest_weighted_overlap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (f : ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (i j : ↥P.frames) {z : ℂ}
+  (hz :
+    z ∈
+      ((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j)).source) :
+  ↑(P.weight j (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+      (complexFibrePartitionFormTest C σ hSmooth L P i f) z =
+    ↑(P.weight i (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+      (complexFibreFormFrameCoefficient C σ hSmooth L (↑i) (↑j) z *
+        (complexFibrePartitionFormTest C σ hSmooth L P j f)
+          (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j)) z))
+ArithCoh.Archimedean.complexFibreFiniteFormL2Coordinates_weighted_overlap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (f : ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (i j : ↥P.frames) :
+  ∀ᵐ (z :
+    ℂ) ∂MeasureTheory.volume.restrict
+      ((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j)).source,
+    ↑(P.weight j (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+        ↑↑((complexFibreFiniteFormL2Coordinates C σ hSmooth L P) f i) z =
+      ↑(P.weight i (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+        (complexFibreFormFrameCoefficient C σ hSmooth L (↑i) (↑j) z *
+          ↑↑((complexFibreFiniteFormL2Coordinates C σ hSmooth L P) f j)
+            (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j))
+              z))
+ArithCoh.Archimedean.complexFibreFormL2FiniteCoordinates_weighted_overlap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ComplexFibreFormL2 C σ hSmooth L P H) (i j : ↥P.frames) :
+  ∀ᵐ (z :
+    ℂ) ∂MeasureTheory.volume.restrict
+      ((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j)).source,
+    ↑(P.weight j (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+        ↑↑((complexFibreFormL2FiniteCoordinates C σ hSmooth L P H) f i) z =
+      ↑(P.weight i (↑(complexFibreLineFrameChart C σ hSmooth L ↑i).symm z)) *
+        (complexFibreFormFrameCoefficient C σ hSmooth L (↑i) (↑j) z *
+          ↑↑((complexFibreFormL2FiniteCoordinates C σ hSmooth L P H) f j)
+            (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j))
+              z))
+'ArithCoh.Archimedean.complexFibrePartitionFormTest_weighted_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreFormL2FiniteCoordinates_weighted_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

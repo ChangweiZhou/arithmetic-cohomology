@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ConormalWedgeBasisChange
+
+#print axioms ArithCoh.Archimedean.conormalWedgeAlternating
+#print axioms ArithCoh.Archimedean.conormalWedgeAlternating_apply
+#print axioms ArithCoh.Archimedean.conormalWedgeMap_basisChange
+#print axioms ArithCoh.Archimedean.conormalWedgeDescent_basisChange

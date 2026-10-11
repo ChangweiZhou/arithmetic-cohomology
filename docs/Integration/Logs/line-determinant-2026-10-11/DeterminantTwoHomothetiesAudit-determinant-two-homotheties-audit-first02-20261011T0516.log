@@ -1,0 +1,19 @@
+ArithCoh.FiniteHermitian.detLineMap_eq_smul_of_twoHomotheties.{u_1, u_2, u_3, u_4} {V0 : Type u_1} {V1 : Type u_2}
+  {W0 : Type u_3} {W1 : Type u_4} [AddCommGroup V0] [Module ℂ V0] [AddCommGroup W0] [Module ℂ W0] [AddCommGroup V1]
+  [Module ℂ V1] [AddCommGroup W1] [Module ℂ W1] {n m : ℕ} (e0 u0 : V0 ≃ₗ[ℂ] W0) (e1 u1 : V1 ≃ₗ[ℂ] W1) (a b : ℂ)
+  (hb : b ≠ 0) (h0 : ∀ (x : V0), e0 x = a • u0 x) (h1 : ∀ (x : V1), e1 x = b • u1 x) (t : DetLine n m V0 V1) :
+  (detLineMap e0 e1) t = (a ^ n * b⁻¹ ^ m) • (detLineMap u0 u1) t
+ArithCoh.FiniteHermitian.detLineNorm_detLineMap_twoHomotheties.{u_1, u_2, u_3, u_4} {n m : ℕ} {V0 : Type u_1}
+  {V1 : Type u_2} {W0 : Type u_3} {W1 : Type u_4} [NormedAddCommGroup V0] [InnerProductSpace ℂ V0]
+  [NormedAddCommGroup V1] [InnerProductSpace ℂ V1] [NormedAddCommGroup W0] [InnerProductSpace ℂ W0]
+  [NormedAddCommGroup W1] [InnerProductSpace ℂ W1] (b0 : OrthonormalBasis (Fin n) ℂ V0)
+  (b1 : OrthonormalBasis (Fin m) ℂ V1) (c0 : OrthonormalBasis (Fin n) ℂ W0) (c1 : OrthonormalBasis (Fin m) ℂ W1)
+  (e0 : V0 ≃ₗ[ℂ] W0) (e1 : V1 ≃ₗ[ℂ] W1) (u0 : V0 ≃ₗᵢ[ℂ] W0) (u1 : V1 ≃ₗᵢ[ℂ] W1) (a b : ℂ) (hb : b ≠ 0)
+  (h0 : ∀ (x : V0), e0 x = a • u0 x) (h1 : ∀ (x : V1), e1 x = b • u1 x) (t : DetLine n m V0 V1) :
+  detLineNorm c0 c1 ((detLineMap e0 e1) t) = ‖a‖ ^ n / ‖b‖ ^ m * detLineNorm b0 b1 t
+'ArithCoh.FiniteHermitian.detLineMap_eq_smul_of_twoHomotheties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.FiniteHermitian.detLineNorm_detLineMap_twoHomotheties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

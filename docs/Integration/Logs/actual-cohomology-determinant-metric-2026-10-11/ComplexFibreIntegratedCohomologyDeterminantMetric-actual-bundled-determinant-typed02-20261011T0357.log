@@ -1,0 +1,25 @@
+PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+backtrace:
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(+0xa1452be) [0x7f0c43aaa2be]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn+0x1c) [0x7f0c43aaa74c]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_LibrarySuggestions_SineQuaNon_initFn___lam__2_00___x40_Lean_LibrarySuggestions_SineQuaNon_1146880649____hygCtx___hyg_2____boxed+0x9) [0x7f0c40ecf799]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_apply_3+0x149) [0x7f0c43ab9429]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Lean_mkModuleData_spec__0+0x1f6) [0x7f0c4101f856]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_mkModuleData+0x87) [0x7f0c4101fb77]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_writeModule___lam__0+0x13) [0x7f0c41020083]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_writeModule+0x28a) [0x7f0c4102047a]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_apply_1+0x793) [0x7f0c43ab6333]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_profileitIOUnsafe___redArg___lam__0+0xb) [0x7f0c3d2d901b]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_apply_1+0xb53) [0x7f0c43ab66f3]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_apply_1+0xb53) [0x7f0c43ab66f3]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0c439a1863]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_profileitIOUnsafe___redArg+0x82) [0x7f0c3d2d91d2]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(l_Lean_Elab_runFrontend+0xd40) [0x7f0c432e5860]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_shell_main+0x3c84) [0x7f0c40fd8e14]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(+0x264e182) [0x7f0c3bfb3182]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/../lib/lean/libleanshared.so(lean_main+0x21e) [0x7f0c3bfb360e]
+/lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7f0c39777ca8]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7f0c39777d65]
+/workspace/shared/proof-runtime-20261009T1105/lean-4.28.0-linux/bin/lean(_start+0x2a) [0x5586d7f0a8da]

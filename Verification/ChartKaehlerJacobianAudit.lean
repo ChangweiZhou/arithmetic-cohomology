@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreChartKaehlerJacobian
+
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_D
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_coordinate
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_fullTransition
+#print axioms ArithCoh.Archimedean.complexFibreGlobalTransition_exists_kaehlerEvaluation

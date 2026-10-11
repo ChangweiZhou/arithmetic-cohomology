@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricScalingAdjoint
+
+open ArithCoh.Archimedean
+
+#check complexFibreIntegratedDbarAdjoint_domain_lineMetricScale_iff
+#print axioms complexFibreIntegratedDbarAdjoint_domain_lineMetricScale_iff
+
+#check complexFibreIntegratedDbarAdjoint_lineMetricScale_apply
+#print axioms complexFibreIntegratedDbarAdjoint_lineMetricScale_apply
+

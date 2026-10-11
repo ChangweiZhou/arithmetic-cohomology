@@ -1,0 +1,88 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual coordinate-differential frames of the original curve Kahler module sheaf, on the produced common principal refinement, with all-subopen restriction compatibility and evaluated frame transition equal to the original analytic chart derivative.",
+  "construction": "The actual affine coordinate-differential bases are localized on all affine subopens. Their restrictions define genuine module-sheaf frames, with natural coordinate maps. The original curve consumer attaches both frames to the same refinement and proves the true analytic Jacobian formula.",
+  "remaining": "Conormal-times-ambient adjunction, omegaAdj identification, algebraic cup/trace, and GAGA remain separate.",
+  "dependency_scope": "Reuses exact accepted coordinate-cotangent producers and nine generic reused modules. The three additional sheaf-frame inputs are source/receipt/artifact checked separately; original attribution preserved.",
+  "publication_scope": "Local only, outside the unchanged pending 34-file approval request.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/AffineKaehlerSheafFrame.lean",
+      "source_sha256": "6c3ac1dc207a3248c90b93dd7a3c9540d0a9511cc12dfb11b5f05f362399f2a8",
+      "result": {
+        "module": "RequestProject.Archimedean.AffineKaehlerSheafFrame",
+        "source_sha256": "6c3ac1dc207a3248c90b93dd7a3c9540d0a9511cc12dfb11b5f05f362399f2a8",
+        "exit_code": 0,
+        "seconds": 8.788095545998658,
+        "log": "AffineKaehlerSheafFrame-actual-cotangent-sheaf-affinekaehlersheafframe-normalize02-20261011T0738.log",
+        "finished_at_utc": "2026-10-11T07:38:02.806391+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCotangentSheafFrames.lean",
+      "source_sha256": "fbb9deffde53e7418728e958883c59d8d46a35c93b28366c644ca46632fd7d56",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCotangentSheafFrames",
+        "source_sha256": "fbb9deffde53e7418728e958883c59d8d46a35c93b28366c644ca46632fd7d56",
+        "exit_code": 0,
+        "seconds": 6.7862569950084435,
+        "log": "ComplexFibreCotangentSheafFrames-actual-cotangent-sheaf-consumer-typed02-20261011T0743.log",
+        "finished_at_utc": "2026-10-11T07:44:14.378578+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/CotangentSheafFramesAudit.lean",
+      "source_sha256": "1bfa5dcb43644c579671271abc8968bcc051ec1c0634c30020fff0b265af1ecf",
+      "result": {
+        "module": "Verification.CotangentSheafFramesAudit",
+        "source_sha256": "1bfa5dcb43644c579671271abc8968bcc051ec1c0634c30020fff0b265af1ecf",
+        "exit_code": 0,
+        "seconds": 13.902525049008545,
+        "log": "CotangentSheafFramesAudit-actual-cotangent-sheaf-audit-20261011T0743.log",
+        "finished_at_utc": "2026-10-11T07:44:28.313563+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "bba6f942a5fa76991f8dc27991cff414b8ad8b688449ec96b9c4d5ee130bc398",
+      "log_path": "docs/Integration/Logs/actual-cotangent-sheaf-frames-2026-10-11/CotangentSheafFramesAudit-actual-cotangent-sheaf-audit-20261011T0743.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.affineKaehlerBasis_isFrameOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.affineKaehlerFrameCoordinate_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.affineKaehlerFrameCoordinate_toSections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentCoordinateSection_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalTransition_exists_cotangentSheafFrames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

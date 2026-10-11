@@ -1,0 +1,32 @@
+ArithCoh.Archimedean.complexFibreGlobalChartTest_partitionCoefficient_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (i : ↥P.frames)
+  (f : ↥(complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) (j : ComplexFibreLineFrameChartIndex C σ L)
+  (z : { z // z ∈ (complexFibreOpenLineFrameChart C σ hSmooth L ⊤ j).target }) :
+  ↑(complexFibreGlobalChartTest C σ hSmooth L (↑i) (complexFibrePartitionCoefficientTest C σ hSmooth L P i f)) j z =
+    P.weight i (↑(complexFibreLineFrameChart C σ hSmooth L j).symm ↑z) • ↑f j z
+ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (f : ↥(complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) :
+  ∑ i, complexFibreGlobalChartTest C σ hSmooth L (↑i) (complexFibrePartitionCoefficientTest C σ hSmooth L P i f) = f
+ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (f : ↥(complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) :
+  ∑ i,
+      (complexFibreOpenLineDbar C σ hSmooth L ⊤)
+        (complexFibreGlobalChartTest C σ hSmooth L (↑i) (complexFibrePartitionCoefficientTest C σ hSmooth L P i f)) =
+    (complexFibreOpenLineDbar C σ hSmooth L ⊤) f
+'ArithCoh.Archimedean.complexFibreGlobalChartTest_partitionCoefficient_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

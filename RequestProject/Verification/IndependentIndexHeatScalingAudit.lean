@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.HeatConstructedZetaHeatScaling
+
+/-! Direct audit of the independently indexed heat/Mellin determinant bridge.
+No common spectral index, reindexing, or given zeta continuation is assumed. -/
+
+open ArithCoh.Archimedean.HeatZetaBridge
+
+#check @positiveHeatMellin_eq_of_eqOn
+#check @constructedZetaContinuation_poleRemoved_eq_of_positiveHeat
+#check @constructedZetaContinuation_eq_of_positiveHeat
+#check @constructedZetaContinuation_eventuallyEq_zero_of_positiveHeat
+#check @constructedZetaContinuation_deriv_zero_eq_of_positiveHeat
+#check @constructedZetaDeterminant_eq_of_positiveHeat
+#check @constructedZetaContinuation_deriv_zero_of_heat_scaling
+#check @constructedZetaDeterminant_ratio_of_heat_scaling
+
+#print axioms positiveHeatMellin_eq_of_eqOn
+#print axioms constructedZetaContinuation_poleRemoved_eq_of_positiveHeat
+#print axioms constructedZetaContinuation_eq_of_positiveHeat
+#print axioms constructedZetaContinuation_eventuallyEq_zero_of_positiveHeat
+#print axioms constructedZetaContinuation_deriv_zero_eq_of_positiveHeat
+#print axioms constructedZetaDeterminant_eq_of_positiveHeat
+#print axioms constructedZetaContinuation_deriv_zero_of_heat_scaling
+#print axioms constructedZetaDeterminant_ratio_of_heat_scaling

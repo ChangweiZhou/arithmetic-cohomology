@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ProjectiveCanonicalDifferentialSections
+import RequestProject.Archimedean.ProjectiveCanonicalWedgeCocycle
+
+#print axioms ArithCoh.Archimedean.moduleTopExteriorSection_restrict
+#print axioms ArithCoh.Projective.projectiveCoordinateDifferentialSection_restrict
+#print axioms ArithCoh.Projective.projectiveCoordinateSheafDifferentialMatrix_action
+#print axioms ArithCoh.Projective.projectiveCanonicalDifferentialSection_transition
+#print axioms ArithCoh.Projective.projectiveSignedCoordinateTopWedge_cocycle

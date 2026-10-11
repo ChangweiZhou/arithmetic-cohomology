@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveRatioJacobianDeterminant
+
+#print axioms ArithCoh.Projective.projectiveRatioJacobian_apply
+#print axioms ArithCoh.Projective.projectiveRatioJacobian_det

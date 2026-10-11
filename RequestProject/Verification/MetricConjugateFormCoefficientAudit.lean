@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreMetricConjugateFormCoefficient
+
+#check @ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition
+#check @ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap
+#check @ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition
+#print axioms ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap
+#print axioms ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition

@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricScalingGraphTransport
+
+open ArithCoh.Archimedean
+
+#check complexFibreLineL2SmoothDbar_lineMetricScaleUnitary
+#print axioms complexFibreLineL2SmoothDbar_lineMetricScaleUnitary
+
+#check complexFibreLineMetricScaleGraphEquiv_closedGraph
+#print axioms complexFibreLineMetricScaleGraphEquiv_closedGraph
+
+#check complexFibreIntegratedDbarOperator_graph_lineMetricScale_iff
+#print axioms complexFibreIntegratedDbarOperator_graph_lineMetricScale_iff
+

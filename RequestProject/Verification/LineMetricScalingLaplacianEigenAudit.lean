@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricScalingLaplacianEigen
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_lineMetricScale_forward
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_lineMetricScale_iff

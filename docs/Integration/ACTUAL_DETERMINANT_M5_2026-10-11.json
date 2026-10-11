@@ -1,0 +1,76 @@
+{
+  "base_main": "c5d9f6d4b6f0bda568f9eb244b3c67e100fd009b",
+  "scope": "Construct the L2 and spectral twelfth-power generator weights in the existing M5MetrizedLine model from one nonzero vector of the genuine integrated det H0 tensor dual(det H1) line. Derive the identity defect from the actual complete degree-one spectral zeta; prove it is independent of the nonzero vector.",
+  "identities": {
+    "L2_generator_weight": "actual integrated determinant L2 norm(t)^12",
+    "spectral_generator_weight": "actual degree-one spectral determinant norm(t)^12",
+    "identity_defect_spectral_to_L2": "12 * actual spectralLogScale = 6 * Re(deriv actual degree-one spectral zeta at 0)"
+  },
+  "inputs": "Original geometric data and a nonzero actual cohomology determinant vector. No free torsion parameter, norm compatibility, genus-only anomaly or perfect pairing supplied.",
+  "model_boundary": "M5MetrizedLine stores only a positive generator norm. The new construction supplies those weights by taking twelfth powers of proved norms on the genuine determinant carrier. It does not introduce or assert a separate tensor-power carrier. The same actual vector specifies both weights, and the defect is proved generator independent. The L2 norm uses the integrated A H pairing and actual H1 quotient metric; the older M5 section pairing is not identified with it.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantMetrizedLine.lean",
+      "source_sha256": "8341e0a7680d5874776da829862acf3e4163ade25b6dd54e0df862e55099435a",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantMetrizedLine",
+        "source_sha256": "8341e0a7680d5874776da829862acf3e4163ade25b6dd54e0df862e55099435a",
+        "exit_code": 0,
+        "seconds": 6.03050186400651,
+        "log": "ComplexFibreIntegratedDeterminantMetrizedLine-actual-determinant-m5-first01-20261011T0424.log",
+        "finished_at_utc": "2026-10-11T04:25:37.767821+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IntegratedDeterminantMetrizedLineAudit.lean",
+      "source_sha256": "fabcd98db9e9429fe2d139aeb3c99037a5a3b98ac2772fd2e43cf8abc372eb9f",
+      "result": {
+        "module": "RequestProject.Verification.IntegratedDeterminantMetrizedLineAudit",
+        "source_sha256": "fabcd98db9e9429fe2d139aeb3c99037a5a3b98ac2772fd2e43cf8abc372eb9f",
+        "exit_code": 0,
+        "seconds": 30.299304982996546,
+        "log": "IntegratedDeterminantMetrizedLineAudit-actual-determinant-m5-audit-first01-20261011T0424.log",
+        "finished_at_utc": "2026-10-11T04:26:08.101529+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "fb904a28c363b499308a3cc6804b796331e1e1abdb6761ff4e1921a3a518b4f7",
+      "log_path": "docs/Integration/Logs/actual-determinant-m5-2026-10-11/IntegratedDeterminantMetrizedLineAudit-actual-determinant-m5-audit-first01-20261011T0424.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantL2MetrizedLine12_genNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantSpectralMetrizedLine12_genNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantMetrizedLine12_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantMetrizedLine12_defect_eq_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantMetrizedLine12_defect_generator_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Two exact local Lean 4.28.0 checks with unchanged default heartbeats, one thread, 6500 MB and 180 seconds per file. Mathematical source log empty; direct declaration-free audit has five standard-only reports. No panic/error/proof-hole warning. Three exact previously accepted M5 input families were made visible without rebuilding; their 110 transitive artifacts were preserved. No hosted CI.",
+  "limits": "This supplies only the actual L2/spectral determinant weights and their relative analytic defect. It does not construct a complete MetrizedDRRInput, its right-hand line, its nonzero Mumford scalar, GAGA or integral lattice comparison, the universal Deligne constant comparison, or DRR.",
+  "publication": "Two additive Lean files, one nonempty exact audit log and this receipt. Existing models and APIs remain unchanged; no new branch; [skip ci]."
+}

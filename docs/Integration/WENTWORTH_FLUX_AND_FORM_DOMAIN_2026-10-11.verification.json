@@ -1,0 +1,182 @@
+{
+  "source_checkpoint": "6ddd470785d46170d04d3df5ea8afc28a12f8f62",
+  "source_branch": "codex/wentworth-branch",
+  "batch": "flux_and_form_domain",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33FluxSummability.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4229aba751e4556ad86f18a7e50d9e469ebb4b9"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33FluxSummabilityAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccc0e69b60b0a642ab7beb892c52d79948c0d390"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33FormDomainBridge.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29212a417255bdc46836439e026317284944596f"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLemma33FormDomainBridgeAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e7a131d2b3157b8983d57a21f5d30fa8387d5b1"
+    }
+  ],
+  "checks": [
+    {
+      "run": 38101212633,
+      "commit": "494b203445eb56f3928acb6ac2667c3405ac3b2e",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101212633",
+      "target": "WentworthLemma33FluxSummabilityAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.lp_pairing_term_abs_le",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.lp_pairing_summable",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.lp_pairing_tsum_eq_inner",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_initial_flux_tsum_eq",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_initial_flux_nonneg",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3131",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    },
+    {
+      "run": 38101380356,
+      "commit": "b94e1c76e785503ba718db8f503128eef3338e01",
+      "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/actions/runs/38101380356",
+      "target": "WentworthLemma33FormDomainBridgeAudit",
+      "source_closure_mismatches": [],
+      "axioms": {
+        "reports": [
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.formDomain_add",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.formDomain_neg",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.formDomain_sub",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.outward_frequency_sq_le",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.outward_formDomain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonicK_formDomain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.green_inverse_formDomain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "endpoint": "ArithCoh.Archimedean.WentworthLemma33.harmonic_graph_formDomain",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "build": "3134",
+        "sorry": false,
+        "checkoutFound": true
+      }
+    }
+  ],
+  "compatibility": "All28 existing transitive project imports and environment pins are identical to reviewed main4b5b76a5. Prior published batches only add disjoint modules. Exact accepted sources are reused; no new hosted run or whole-main rebuild.",
+  "limits": [
+    "These are actual real lp sequence-space operator statements, with supplied bounded Q and GreenPositive Q. They do not construct geometric DtN or a two-sided complex boundary Fourier realization.",
+    "Sharp inverse/forward contraction requires mean-zero or zero constant-mode output compatibility; GreenPositive alone does not suffice in the frozen-zero model.",
+    "No BFK determinant gluing, bosonization, geometric Green identity or Quillen/Faltings metric comparison is claimed.",
+    "The zero-mode counterexample is a proved finite scalar diagnostic, not an embedded counterexample using the repository full Hilbert predicate."
+  ]
+}

@@ -1,0 +1,79 @@
+ArithCoh.Archimedean.complexFibreOpenLineOneFromFrameOn {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (V : ComplexFibreAnalyticOpen C σ) (i : ComplexFibreLineFrameChartIndex C σ L)
+  (hV : ↑V ⊆ (complexFibreLineFrameChart C σ hSmooth L i).source) (u : ℂ → ℂ)
+  (hu : ContDiffOn ℝ (↑⊤) u (complexFibreOpenLineFrameChart C σ hSmooth L V i).target) :
+  ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L V)
+ArithCoh.Archimedean.complexFibreFormL2_exists_smooth_of_locally_smooth_coordinates {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ComplexFibreFormL2 C σ hSmooth L P H)
+  (hloc :
+    ∀ (i : ↥P.frames),
+      ∀ z ∈ complexFibrePartitionPositiveTarget C σ hSmooth L P i,
+        ∃ V,
+          IsOpen V ∧
+            z ∈ V ∧
+              V ⊆ ↑(complexFibrePartitionPositiveTarget C σ hSmooth L P i) ∧
+                ∃ g,
+                  ContDiffOn ℝ (↑⊤) g V ∧
+                    g =ᵐ[MeasureTheory.volume.restrict V]
+                      ↑↑((complexFibreFormL2FiniteCoordinates C σ hSmooth L P H) f i)) :
+  ∃ s,
+    (complexFibreFormL2Embedding C σ hSmooth L P H) ((complexFibreFormEnergySectionEquiv C σ hSmooth L P H).symm s) = f
+ArithCoh.Archimedean.exists_complexFibreIntegratedHarmonicOne_smoothRepresentative {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) :
+  ∃ s,
+    (complexFibreSmoothFormToL2 C σ hSmooth L P H) s = (complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H) ↑g
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentative_toL2 {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) :
+  (complexFibreSmoothFormToL2 C σ hSmooth L P H)
+      (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth L P A H g) =
+    (complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H) ↑g
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentative_unique {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H))
+  (s : ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (hs :
+    (complexFibreSmoothFormToL2 C σ hSmooth L P H) s =
+      (complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H) ↑g) :
+  s = complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth L P A H g
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentativeLinear {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H) →ₗ[ℂ]
+    ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentative_metricConjugate_analyticOnNhd {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) (i : ↥P.frames) :
+  AnalyticOnNhd ℂ
+    (complexFibreMetricConjugateFormCoefficient C σ hSmooth L H
+      (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth L P A H g) ↑i)
+    ↑(complexFibrePartitionPositiveTarget C σ hSmooth L P i)
+'ArithCoh.Archimedean.exists_complexFibreIntegratedHarmonicOne_smoothRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentativeLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentative_metricConjugate_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

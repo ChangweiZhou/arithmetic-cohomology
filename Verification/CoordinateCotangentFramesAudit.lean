@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCoordinateCotangentFrames
+
+#print axioms ArithCoh.Archimedean.exists_affinePoint_principalKaehlerBasis
+#print axioms ArithCoh.Archimedean.exists_affinePoint_coordinateFrames
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCoordinate_coefficient_ne_zero
+#print axioms ArithCoh.Archimedean.complexFibreCoordinateFrame_transitionCoefficient
+#print axioms ArithCoh.Archimedean.complexFibreGlobalTransition_exists_coordinateCotangentFrames

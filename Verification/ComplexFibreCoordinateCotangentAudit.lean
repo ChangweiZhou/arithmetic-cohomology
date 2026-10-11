@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreSmoothCotangentSplitting
+
+#print axioms ArithCoh.Archimedean.complexFibreCurveCoordinateSection_self
+#print axioms ArithCoh.Archimedean.complexFibreComplementaryCoordinates_adjoin_top
+#print axioms ArithCoh.Archimedean.complexFibreCoordinatePolynomialMap_surjective
+#print axioms ArithCoh.Archimedean.smoothPresentationCotangentSplitting
+#print axioms ArithCoh.Archimedean.smoothPresentationCotangentEquiv_equation
+#print axioms ArithCoh.Archimedean.affineSection_smooth
+#print axioms ArithCoh.Archimedean.complexFibreChartSection_smooth
+#print axioms ArithCoh.Archimedean.complexFibreCoordinateCotangentSplitting

@@ -1,0 +1,119 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual original complex-fibre chart has a surjective polynomial presentation by precisely the complementary projective coordinates. Genuine generic-fibre smoothness produces a splitting of its actual conormal-to-ambient-differentials-to-Kaehler sequence.",
+  "construction": "Proves the self coordinate is 1 and removes it from the actual section-algebra generators. Builds the actual surjective extension, derives formal smoothness of the actual scalar section algebra from the geometric smooth morphism, and constructs a genuine linear splitting with exact original map formulas.",
+  "remaining": "The comparison with the original arithmetic immersion conormal sheaf, determinant adjunction and algebraic-to-analytic canonical/cohomology comparison remain separate gates.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCoordinatePolynomialExtension.lean",
+      "source_sha256": "94842bdf795dda652f50fe6be93295bbabb126abe73430e18c1b03047c28865d",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCoordinatePolynomialExtension",
+        "source_sha256": "94842bdf795dda652f50fe6be93295bbabb126abe73430e18c1b03047c28865d",
+        "exit_code": 0,
+        "seconds": 5.930207805999089,
+        "log": "ComplexFibreCoordinatePolynomialExtension-actual-cotangent-splitting-complexfibrecoordinatepolynomialextension-first01-20261011T1003.log",
+        "finished_at_utc": "2026-10-11T10:04:30.757857+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/SmoothPresentationCotangentSplitting.lean",
+      "source_sha256": "c120b2a9ff81fdb8d2b4dc1e80905c30bbef46a0e1323c640471811a5fe3ef20",
+      "result": {
+        "module": "RequestProject.Archimedean.SmoothPresentationCotangentSplitting",
+        "source_sha256": "c120b2a9ff81fdb8d2b4dc1e80905c30bbef46a0e1323c640471811a5fe3ef20",
+        "exit_code": 0,
+        "seconds": 2.47126454001409,
+        "log": "SmoothPresentationCotangentSplitting-actual-cotangent-splitting-smoothpresentationcotangentsplitting-first01-20261011T1003.log",
+        "finished_at_utc": "2026-10-11T10:04:33.265900+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothCotangentSplitting.lean",
+      "source_sha256": "80b7ce25f8284bdfb926fae24ddfea3af8bc84ef72d57f0f7293546a415af539",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreSmoothCotangentSplitting",
+        "source_sha256": "80b7ce25f8284bdfb926fae24ddfea3af8bc84ef72d57f0f7293546a415af539",
+        "exit_code": 0,
+        "seconds": 5.12808161599969,
+        "log": "ComplexFibreSmoothCotangentSplitting-actual-cotangent-splitting-complexfibresmoothcotangentsplitting-ringinstance02-20261011T1005.log",
+        "finished_at_utc": "2026-10-11T10:07:42.698694+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreCoordinateCotangentAudit.lean",
+      "source_sha256": "8923bfecd4289479296fe70b3e99eb0a724078e4c2719562831f4977e6e8f4fe",
+      "result": {
+        "module": "Verification.ComplexFibreCoordinateCotangentAudit",
+        "source_sha256": "8923bfecd4289479296fe70b3e99eb0a724078e4c2719562831f4977e6e8f4fe",
+        "exit_code": 0,
+        "seconds": 13.652220157993725,
+        "log": "ComplexFibreCoordinateCotangentAudit-actual-cotangent-splitting-complexfibrecoordinatecotangentaudit-ringinstance02-20261011T1005.log",
+        "finished_at_utc": "2026-10-11T10:07:56.381862+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "fce7517b31e22b8245c0d70ff2cba47121bc442184328aae0d5f23eb4069f090",
+      "log_path": "docs/Integration/Logs/actual-complex-coordinate-cotangent-2026-10-11/ComplexFibreCoordinateCotangentAudit-actual-cotangent-splitting-complexfibrecoordinatecotangentaudit-ringinstance02-20261011T1005.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreCurveCoordinateSection_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreComplementaryCoordinates_adjoin_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCoordinatePolynomialMap_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.smoothPresentationCotangentSplitting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.smoothPresentationCotangentEquiv_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.affineSection_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChartSection_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCoordinateCotangentSplitting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside the unchanged pending 34-file approval request."
+}

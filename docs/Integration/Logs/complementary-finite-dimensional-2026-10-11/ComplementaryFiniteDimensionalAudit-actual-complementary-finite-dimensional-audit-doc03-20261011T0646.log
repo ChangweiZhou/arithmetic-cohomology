@@ -1,0 +1,55 @@
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finiteDimensional {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  FiniteDimensional ℂ (ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finrank_eq_h1 {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  Module.finrank ℂ (ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) =
+    Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finrank_eq_harmonic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  Module.finrank ℂ (ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) =
+    Module.finrank ℂ ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphicBasis {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  Module.Basis (Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H))) ℂ
+    (ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphicBasis_analyticOnNhd {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (k : Fin (Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H)))
+  (i : ComplexFibreLineFrameChartIndex C σ L) :
+  AnalyticOnNhd ℂ (↑((complexFibreComplementaryHolomorphicBasis C σ hSmooth L P A H) k) i)
+    (complexFibreLineFrameChart C σ hSmooth L i).target
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphicBasis_coefficient_sum {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (i : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ) :
+  ∑ k,
+      ((complexFibreComplementaryHolomorphicBasis C σ hSmooth L P A H).repr t) k *
+        ↑((complexFibreComplementaryHolomorphicBasis C σ hSmooth L P A H) k) i z =
+    ↑t i z
+'ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryHolomorphic_finrank_eq_h1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryHolomorphicBasis_coefficient_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

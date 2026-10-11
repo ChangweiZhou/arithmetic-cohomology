@@ -1,0 +1,58 @@
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricCoefficient_contDiffOn {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (i : ComplexFibreLineFrameChartIndex C σ L) :
+  ContDiffOn ℝ (↑⊤) (complexFibreComplementaryInverseMetricCoefficient C σ hSmooth L H t i)
+    (complexFibreLineFrameChart C σ hSmooth L i).target
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricCoefficient_transition {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (i j : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
+  (hz :
+    z ∈ ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans (complexFibreLineFrameChart C σ hSmooth L j)).source) :
+  complexFibreComplementaryInverseMetricCoefficient C σ hSmooth L H t i z =
+    complexFibreLineFrameCoefficient C σ hSmooth L i j z *
+      (complexFibreComplementaryInverseMetricCoefficient C σ hSmooth L H t j
+          (↑((complexFibreLineFrameChart C σ hSmooth L i).symm.trans (complexFibreLineFrameChart C σ hSmooth L j)) z) *
+        star
+          (deriv
+            (↑((complexFibreLineFrameChart C σ hSmooth L i).symm.trans (complexFibreLineFrameChart C σ hSmooth L j)))
+            z))
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) :
+  ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm_coefficient {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (i : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ) :
+  complexFibreOriginalFormCoefficient C σ hSmooth L (complexFibreComplementaryInverseMetricForm C σ hSmooth L H t) i z =
+    (starRingEnd ℂ) (↑t i z) / ↑(H.weight i z)
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm_metricConjugate {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (i : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ) :
+  complexFibreMetricConjugateFormCoefficient C σ hSmooth L H
+      (complexFibreComplementaryInverseMetricForm C σ hSmooth L H t) i z =
+    ↑t i z
+ArithCoh.Archimedean.complexFibreComplementaryInverseMetricFormMap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  ComplexFibreComplementaryHolomorphicSections C σ hSmooth L →ₗ⋆[ℂ]
+    ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+'ArithCoh.Archimedean.complexFibreComplementaryInverseMetricCoefficient_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm_metricConjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryInverseMetricFormMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

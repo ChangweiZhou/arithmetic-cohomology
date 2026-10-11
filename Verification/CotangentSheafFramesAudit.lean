@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCotangentSheafFrames
+
+#print axioms ArithCoh.Archimedean.affineKaehlerBasis_isFrameOn
+#print axioms ArithCoh.Archimedean.affineKaehlerFrameCoordinate_restrict
+#print axioms ArithCoh.Archimedean.affineKaehlerFrameCoordinate_toSections
+#print axioms ArithCoh.Archimedean.complexFibreCotangentCoordinateSection_restrict
+#print axioms ArithCoh.Archimedean.complexFibreGlobalTransition_exists_cotangentSheafFrames

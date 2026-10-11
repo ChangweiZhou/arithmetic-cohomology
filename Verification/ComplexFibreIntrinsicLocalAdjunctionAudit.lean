@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreIntrinsicLocalAdjunction
+
+#print axioms ArithCoh.Archimedean.complexFibre_exists_intrinsicLocalAdjunction

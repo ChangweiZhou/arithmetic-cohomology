@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCotangentFibre
+
+#print axioms ArithCoh.Archimedean.scalarExtension_lift_bijective
+#print axioms ArithCoh.Archimedean.complexFibreChosenChart_exists_principalKaehlerBasis
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCotangentEvaluation_coordinate
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCotangentEquiv
+#print axioms ArithCoh.Archimedean.complexFibreChosenChart_exists_cotangentFibreEquiv

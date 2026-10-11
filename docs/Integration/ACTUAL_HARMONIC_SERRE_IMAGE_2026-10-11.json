@@ -1,0 +1,120 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "requires_local_package": "ACTUAL_HARMONIC_SMOOTH_RECONSTRUCTION_2026-10-11.json",
+  "scope": "Actual harmonic forms map conjugate-linearly into full-atlas complementary holomorphic sections. Their literal oriented wedge pairing equals 2i times the original integrated Hermitian pairing and kills original Dolbeault boundaries.",
+  "construction": "Full-atlas holomorphy is derived from the positive partition cover and genuine metric-conjugate transition identity. The pairing integrates original smooth coefficients against the actual constructed complementary harmonic coefficient; integrability is proved through original pairing densities. The original dbar image lies in the actual graph derivative range and is orthogonal to the harmonic kernel.",
+  "inputs": "Original C,sigma,hSmooth,L,P,A,H and actual original forms/harmonic vectors. No supplied representation equality, pairing identity or boundary vanishing.",
+  "limits": "This is the harmonic-image direction. The converse from arbitrary complementary holomorphic sections, pairing perfectness, algebraic omegaAdj identification and algebraic cup/trace compatibility remain separate. The two-term geometric DRR norm comparison is not asserted.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryHolomorphicSections.lean",
+      "source_sha256": "0b79c883880a217b2c265feaf4ca3eaa605b5c04547cccda56367839a7a158c3",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreComplementaryHolomorphicSections",
+        "source_sha256": "0b79c883880a217b2c265feaf4ca3eaa605b5c04547cccda56367839a7a158c3",
+        "exit_code": 0,
+        "seconds": 5.12797801499255,
+        "log": "ComplexFibreComplementaryHolomorphicSections-actual-complementary-holomorphic-sections-typed02-20261011T0527.log",
+        "finished_at_utc": "2026-10-11T05:28:35.290126+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/ComplementaryHolomorphicSectionsAudit.lean",
+      "source_sha256": "bff9c3e782176415c3cec4ac16273d4aae0b345bba9db413006aff7c9ac64107",
+      "result": {
+        "module": "RequestProject.Verification.ComplementaryHolomorphicSectionsAudit",
+        "source_sha256": "bff9c3e782176415c3cec4ac16273d4aae0b345bba9db413006aff7c9ac64107",
+        "exit_code": 0,
+        "seconds": 22.475461869005812,
+        "log": "ComplementaryHolomorphicSectionsAudit-actual-complementary-holomorphic-sections-audit-first02-20261011T0530.log",
+        "finished_at_utc": "2026-10-11T05:37:35.876333+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "9610181fd76f348c0084025568338771f9ab2ac37a37f56d85e0b23d667c3ede",
+      "log_path": "docs/Integration/Logs/harmonic-serre-image-2026-10-11/ComplementaryHolomorphicSectionsAudit-actual-complementary-holomorphic-sections-audit-first02-20261011T0530.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicSerrePairing.lean",
+      "source_sha256": "52841b63117fe71c45604078aca9fc229614329a3e0c97cd962bbfe13e2e4e49",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreHarmonicSerrePairing",
+        "source_sha256": "52841b63117fe71c45604078aca9fc229614329a3e0c97cd962bbfe13e2e4e49",
+        "exit_code": 0,
+        "seconds": 6.330306518997531,
+        "log": "ComplexFibreHarmonicSerrePairing-actual-harmonic-serre-pairing-first01-20261011T0527.log",
+        "finished_at_utc": "2026-10-11T05:28:41.653168+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/HarmonicSerrePairingAudit.lean",
+      "source_sha256": "608fa0e5d084b2386a142c06c9dfc41d2333edbcd7d661c780b7d71a1b4e1286",
+      "result": {
+        "module": "RequestProject.Verification.HarmonicSerrePairingAudit",
+        "source_sha256": "608fa0e5d084b2386a142c06c9dfc41d2333edbcd7d661c780b7d71a1b4e1286",
+        "exit_code": 0,
+        "seconds": 22.126589587001945,
+        "log": "HarmonicSerrePairingAudit-actual-harmonic-serre-pairing-audit-first01-20261011T0530.log",
+        "finished_at_utc": "2026-10-11T05:37:58.034134+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "9e9009d9db0d2588eb02c593a57c8992bda4dc10e6eb159279224e7a16f4b793",
+      "log_path": "docs/Integration/Logs/harmonic-serre-image-2026-10-11/HarmonicSerrePairingAudit-actual-harmonic-serre-pairing-audit-first01-20261011T0530.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_metricConjugate_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneToComplementaryHolomorphic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneToComplementaryHolomorphic_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSupportedMetricConjugateSerreDensity_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreSmoothMetricConjugateSerrePairing_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreHarmonicSerrePairing_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreHarmonicSerrePairing_dbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreHarmonicSerrePairing_add_dbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

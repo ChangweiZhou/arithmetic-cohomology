@@ -1,0 +1,61 @@
+{
+  "base_main": "9e14def3a1ea4a1109bb6dca79d4bf4bafccd652",
+  "scope": "The actual closed dbar graph intertwines under constant positive line-metric scaling H -> dH with fixed area A and partition P.",
+  "construction": "The same inverse-square-root scalar in the already constructed section and form unitaries gives smooth dbar commutation. Their product carries the literal smooth graph onto the scaled smooth graph, and its homeomorphism carries the actual graph closures onto each other. This proves graph membership equivalence for the original closed dbar operators.",
+  "inputs": "Original curve, line, smoothness, finite partition, area, line metric and positive scaling factor only. No graph-domain, operator, adjoint or spectral comparison is supplied.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingGraphTransport.lean",
+      "source_sha256": "0551e3f45612aec2725e5e9a79bf4daa44f9ac56fae46a2ac78e15cfed92b374",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingGraphTransport",
+        "source_sha256": "0551e3f45612aec2725e5e9a79bf4daa44f9ac56fae46a2ac78e15cfed92b374",
+        "exit_code": 0,
+        "seconds": 13.30443605101027,
+        "log": "ComplexFibreLineMetricScalingGraphTransport-actual-line-metric-graph-first01-20261011T0455.log",
+        "finished_at_utc": "2026-10-11T04:55:30.782591+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/LineMetricGraphTransportAudit.lean",
+      "source_sha256": "0b98d66322a7c9261f1d2f7c78d264149feb3f34e501262e532a7b991048a76a",
+      "result": {
+        "module": "RequestProject.Verification.LineMetricGraphTransportAudit",
+        "source_sha256": "0b98d66322a7c9261f1d2f7c78d264149feb3f34e501262e532a7b991048a76a",
+        "exit_code": 0,
+        "seconds": 13.248932190006599,
+        "log": "LineMetricGraphTransportAudit-actual-line-metric-graph-audit-first01-20261011T0455.log",
+        "finished_at_utc": "2026-10-11T04:55:44.064794+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "dcf323b425a17c387cb6bb8c7de2e5ededfff403bbe08d988725713e355c302b",
+      "log_path": "docs/Integration/Logs/actual-line-metric-graph-2026-10-11/LineMetricGraphTransportAudit-actual-line-metric-graph-audit-first01-20261011T0455.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreLineL2SmoothDbar_lineMetricScaleUnitary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScaleGraphEquiv_closedGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_graph_lineMetricScale_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Two exact local Lean 4.28.0 checks with default heartbeats, one thread, 6500 MB and 180 seconds per file. Producer log empty; declaration-free direct audit has three standard-only axiom reports. All accepted imports reused. No hosted CI.",
+  "limits": "Adjoint and Laplacian intertwining, spectral invariance, and spatially varying line-metric anomaly remain separate obligations. This checkpoint only asserts the proved smooth and closed dbar graph transports.",
+  "publication": "Two additive Lean files, the exact nonempty audit log, and this receipt. Existing APIs preserved. [skip ci]."
+}

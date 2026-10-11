@@ -1,0 +1,76 @@
+ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap_injective {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  Function.Injective ⇑(complexFibreMetricConjugateFormCoefficientMap C σ hSmooth L H)
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneEquivComplementaryHolomorphic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) :
+  ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H) ≃ₗ⋆[ℂ]
+    ComplexFibreComplementaryHolomorphicSections C σ hSmooth L
+ArithCoh.Archimedean.complexFibreIntegratedH1EquivComplementaryHolomorphic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) :
+  ComplexFibreIntegratedH1 C σ hSmooth L P A H ≃ₗ⋆[ℂ] ComplexFibreComplementaryHolomorphicSections C σ hSmooth L
+ArithCoh.Archimedean.complexFibreIntegratedSheafH1EquivComplementaryHolomorphic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ComplexFibreIntegratedSheafH1 C σ hSmooth L P A H hL ≃ₗ⋆[ℂ] ComplexFibreComplementaryHolomorphicSections C σ hSmooth L
+ArithCoh.Archimedean.complexFibreComplementaryHolomorphicEquivH1Dual_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) (u : ComplexFibreIntegratedH1 C σ hSmooth L P A H) :
+  ((complexFibreComplementaryHolomorphicEquivH1Dual C σ hSmooth L P A H) t) u =
+    2 * Complex.I * inner ℂ ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth L H P A).symm t) u
+ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (u : ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) :
+  ((complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H) u) t =
+    2 * Complex.I * inner ℂ ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth L H P A).symm t) u
+ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing_isPerfPair {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) :
+  (complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H).IsPerfPair
+ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing_eq_orientedIntegral {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (u : ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+  (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L) :
+  ((complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H) u) t =
+    complexFibreHarmonicSerrePairing C σ hSmooth L P A H
+      (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth L P A H
+        ((complexFibreIntegratedH1IsometryHarmonic C σ hSmooth L P A H) u))
+      ((complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t)
+ArithCoh.Archimedean.complexFibreIntegratedSheafH1EquivComplementaryDual {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ComplexFibreIntegratedSheafH1 C σ hSmooth L P A H hL ≃ₗ[ℂ]
+    Module.Dual ℂ (ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneEquivComplementaryHolomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryHolomorphicEquivH1Dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing_isPerfPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing_eq_orientedIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

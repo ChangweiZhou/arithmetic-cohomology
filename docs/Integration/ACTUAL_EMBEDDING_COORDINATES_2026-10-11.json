@@ -1,0 +1,124 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The original complex closed embedding has exactly the independently defined curve coordinate polynomial presentation.",
+  "construction": "The actual ambient section algebra has the finite complementary coordinate variables. Actual scheme section pullback respects the original geometric complex scalars. Its composite with the produced polynomial equivalence is literally the original curve coordinate polynomial map, and surjectivity is derived.",
+  "remaining": "Final original conormal polynomial attachment and determinant adjunction remain separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexProjectiveAmbientPolynomial.lean",
+      "source_sha256": "61623f2ce1ddc676db8b8a7704af1c5c7cef0b88d7411a22a23b241428d64820",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexProjectiveAmbientPolynomial",
+        "source_sha256": "61623f2ce1ddc676db8b8a7704af1c5c7cef0b88d7411a22a23b241428d64820",
+        "exit_code": 0,
+        "seconds": 7.642904326989083,
+        "log": "ComplexProjectiveAmbientPolynomial-actual-embedding-coordinates-complexprojectiveambientpolynomial-first01-20261011T1118.log",
+        "finished_at_utc": "2026-10-11T11:18:23.904002+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineSectionPullback.lean",
+      "source_sha256": "ea9358ea54dce5d44a0c86a581467245ca41fdcfc08d20f6643a73e6fa9ea87f",
+      "result": {
+        "module": "RequestProject.Archimedean.AffineSectionPullback",
+        "source_sha256": "ea9358ea54dce5d44a0c86a581467245ca41fdcfc08d20f6643a73e6fa9ea87f",
+        "exit_code": 0,
+        "seconds": 2.320323883992387,
+        "log": "AffineSectionPullback-actual-embedding-coordinates-affinesectionpullback-include02-20261011T1119.log",
+        "finished_at_utc": "2026-10-11T11:21:52.631186+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreEmbeddingCoordinates.lean",
+      "source_sha256": "9bd1364113c49f4d3b5216c234f27aa0371437a57bb234263c26fee114ee771c",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreEmbeddingCoordinates",
+        "source_sha256": "9bd1364113c49f4d3b5216c234f27aa0371437a57bb234263c26fee114ee771c",
+        "exit_code": 0,
+        "seconds": 5.430803909010137,
+        "log": "ComplexFibreEmbeddingCoordinates-actual-embedding-conormal-complexfibreembeddingcoordinates-motive05-20261011T1131.log",
+        "finished_at_utc": "2026-10-11T11:33:59.333572+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreEmbeddingCoordinatesAudit.lean",
+      "source_sha256": "23599792e6f9e8430a5acd4cb3516def02478613708a02dc06be92eb924c6c44",
+      "result": {
+        "module": "Verification.ComplexFibreEmbeddingCoordinatesAudit",
+        "source_sha256": "23599792e6f9e8430a5acd4cb3516def02478613708a02dc06be92eb924c6c44",
+        "exit_code": 0,
+        "seconds": 13.558754565994604,
+        "log": "ComplexFibreEmbeddingCoordinatesAudit-actual-embedding-conormal-complexfibreembeddingcoordinatesaudit-motive05-20261011T1131.log",
+        "finished_at_utc": "2026-10-11T11:34:12.926663+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "945a72d2073a51b225082eb8f508b3fb879dfd06a0c50b5b9f00dd1214349b99",
+      "log_path": "docs/Integration/Logs/actual-embedding-coordinates-2026-10-11/ComplexFibreEmbeddingCoordinatesAudit-actual-embedding-conormal-complexfibreembeddingcoordinatesaudit-motive05-20261011T1131.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.affineSectionScalarMap_pullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.affineSectionPullbackAlgHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.affineSectionPullbackAlgHom_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreEmbeddingChartMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreEmbeddingChartMap_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreEmbeddingChartMap_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreEmbeddingChartMap_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside unchanged pending 34-file approval."
+}

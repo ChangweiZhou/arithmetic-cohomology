@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ConormalAdjunctionNormalization
+
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_lift
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_auxiliary_independent
+#print axioms ArithCoh.Archimedean.conormalAdaptedBasis_card

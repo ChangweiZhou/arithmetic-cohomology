@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ProjectiveOrderedDifferentialMatrix
+
+#print axioms ArithCoh.Projective.projectiveComplementPermutationMatrix_smul_sum
+#print axioms ArithCoh.Projective.projectiveOrderedDifferentialMatrix_factor
+#print axioms ArithCoh.Projective.projectiveOrderedDifferentialMatrix_det
+#print axioms ArithCoh.Projective.projectiveOrderedDifferentialMatrix_action

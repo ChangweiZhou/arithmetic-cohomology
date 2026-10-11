@@ -1,0 +1,65 @@
+{
+  "base_main": "eabdefc5b7e885168e0a1cb91ee681c0ce968729",
+  "scope": "Apply the actual cohomology determinant area map and proved norm ratios to the existing M5 twelfth-power generator-weight model. The source generator is t at A; the target is its canonical image at cA. The map has scalar one relative to those generators.",
+  "identities": {
+    "spectral_M5_defect_A_to_cA": "-6 * actual heat constantTerm * log(c)",
+    "L2_M5_defect_A_to_cA": "-6 * finrank(actual original H0) * log(c)"
+  },
+  "inputs": "Original curve, line, smoothness, finite partition, positive area and line metric, c > 0, and one nonzero actual determinant vector. The image is proved nonzero by the accepted canonical equivalence. No independent map, anomaly or norm compatibility is supplied.",
+  "construction": "M5 uses minus log of target/source norm. The existing actual M5 weights are twelfth powers of genuine L2/spectral norms. Applying their established canonical area ratios gives both defects with the correct sign and exponent.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantMetrizedLineAreaScaling.lean",
+      "source_sha256": "268b73f74918fc1b3d748b4de057f54360994b8054dc669f64a3591e665417fb",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantMetrizedLineAreaScaling",
+        "source_sha256": "268b73f74918fc1b3d748b4de057f54360994b8054dc669f64a3591e665417fb",
+        "exit_code": 0,
+        "seconds": 7.688355760008562,
+        "log": "ComplexFibreIntegratedDeterminantMetrizedLineAreaScaling-actual-determinant-m5-area-first01-20261011T0429.log",
+        "finished_at_utc": "2026-10-11T04:29:27.539112+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IntegratedDeterminantM5AreaAudit.lean",
+      "source_sha256": "a65bc95b9f788c04cb1090137b53abf361afa64d958661aa867414bba2fbe6bf",
+      "result": {
+        "module": "RequestProject.Verification.IntegratedDeterminantM5AreaAudit",
+        "source_sha256": "a65bc95b9f788c04cb1090137b53abf361afa64d958661aa867414bba2fbe6bf",
+        "exit_code": 0,
+        "seconds": 18.569859074996202,
+        "log": "IntegratedDeterminantM5AreaAudit-actual-determinant-m5-area-audit-first01-20261011T0429.log",
+        "finished_at_utc": "2026-10-11T04:29:46.142115+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e87a66a2de3aba072a7f9d338191849d7d9388834e2e6c85af1582b52daee342",
+      "log_path": "docs/Integration/Logs/actual-determinant-m5-area-2026-10-11/IntegratedDeterminantM5AreaAudit-actual-determinant-m5-area-audit-first01-20261011T0429.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantAreaScale_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantSpectralMetrizedLine12_areaScale_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedDeterminantL2MetrizedLine12_areaScale_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Two exact local Lean4.28.0 checks at default heartbeats, one thread,6500MB,180seconds per file. Producer log empty; direct audit has three standard-only reports and no panic/error/proof-hole diagnostics. Existing accepted producers were reused, not rebuilt. No hosted CI.",
+  "limits": "These are scalar-model consequences of the genuine canonical area map, for constant positive area scaling with fixed line metric. They do not prove spatially varying metric anomaly, GAGA/integral transport, a Mumford isomorphism or the universal Deligne comparison.",
+  "publication": "Two additive Lean files, one exact nonempty direct audit log and this receipt. Existing APIs unchanged; no new branch; [skip ci]."
+}

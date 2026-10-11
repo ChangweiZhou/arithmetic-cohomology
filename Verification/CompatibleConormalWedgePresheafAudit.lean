@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.CompatibleConormalWedgePresheaf
+
+#print axioms ArithCoh.Archimedean.compatibleConormalWedgePresheafIso
+#print axioms ArithCoh.Archimedean.compatibleConormalWedgePresheafIso_lift

@@ -1,0 +1,99 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Produced common conormal and rank-one Kahler tensor bases near every original scheme point of each complex curve chart.",
+  "construction": "Original smooth geometry produces a principal Kahler chart and its actual spectrum point; finite projectivity produces a second principal neighborhood where the genuine conormal and quotient have simultaneous bases.",
+  "remaining": "The actual localized tensor adjunction and original ambient-degree normalization, followed by sheaf gluing and omegaAdj comparison, remain separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/AffinePrincipalKaehlerTensorBasis.lean",
+      "source_sha256": "16c1b6cbcb0d2ef582c8e09a7d7ffd7aa0627a1a0cfb3d60673e45664c22df05",
+      "result": {
+        "module": "RequestProject.Archimedean.AffinePrincipalKaehlerTensorBasis",
+        "source_sha256": "16c1b6cbcb0d2ef582c8e09a7d7ffd7aa0627a1a0cfb3d60673e45664c22df05",
+        "exit_code": 0,
+        "seconds": 5.981379962002393,
+        "log": "AffinePrincipalKaehlerTensorBasis-common-cotangent-frames-affineprincipalkaehlertensorbasis-first01-20261011T1219.log",
+        "finished_at_utc": "2026-10-11T12:26:27.529387+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/FiniteProjectivePrincipalTensorBasis.lean",
+      "source_sha256": "1330f7f4977c26b61eb1a58fffbd4b936d9ae04bad01392e0c0e28a30ed84336",
+      "result": {
+        "module": "RequestProject.Archimedean.FiniteProjectivePrincipalTensorBasis",
+        "source_sha256": "1330f7f4977c26b61eb1a58fffbd4b936d9ae04bad01392e0c0e28a30ed84336",
+        "exit_code": 0,
+        "seconds": 2.6224439479992725,
+        "log": "FiniteProjectivePrincipalTensorBasis-common-cotangent-frames-finiteprojectiveprincipaltensorbasis-first01-20261011T1219.log",
+        "finished_at_utc": "2026-10-11T12:26:30.187049+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCommonCotangentFrames.lean",
+      "source_sha256": "f77db2e2b408a9b0b0ee3cf0d3bf9b955b9f8dd84834e993e024d60718ef4553",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCommonCotangentFrames",
+        "source_sha256": "f77db2e2b408a9b0b0ee3cf0d3bf9b955b9f8dd84834e993e024d60718ef4553",
+        "exit_code": 0,
+        "seconds": 6.634385230005137,
+        "log": "ComplexFibreCommonCotangentFrames-common-cotangent-frames-complexfibrecommoncotangentframes-first01-20261011T1219.log",
+        "finished_at_utc": "2026-10-11T12:26:36.856269+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreCommonCotangentFramesAudit.lean",
+      "source_sha256": "0906aaa34b4dd4dc7c6aaff5fb2b0a337e9c2bac166a9e80af4614af9f0e3f15",
+      "result": {
+        "module": "Verification.ComplexFibreCommonCotangentFramesAudit",
+        "source_sha256": "0906aaa34b4dd4dc7c6aaff5fb2b0a337e9c2bac166a9e80af4614af9f0e3f15",
+        "exit_code": 0,
+        "seconds": 9.540981336002005,
+        "log": "ComplexFibreCommonCotangentFramesAudit-common-cotangent-frames-complexfibrecommoncotangentframesaudit-first01-20261011T1219.log",
+        "finished_at_utc": "2026-10-11T12:26:46.435501+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "b4f520da723c020edc607ce864a9a3339d6b66c60767d0cbb7aeb4001c2dd365",
+      "log_path": "docs/Integration/Logs/actual-common-cotangent-frames-2026-10-11/ComplexFibreCommonCotangentFramesAudit-common-cotangent-frames-complexfibrecommoncotangentframesaudit-first01-20261011T1219.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.exists_affine_principalKaehlerTensorBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.finiteProjective_exists_principal_tensor_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.finiteProjective_rankOne_exists_common_principal_bases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibre_exists_commonCotangentFrames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside unchanged pending 34-file approval."
+}

@@ -1,0 +1,100 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual normalized K\u00e4hler differential evaluation on every point of a genuine full complex chart overlap.",
+  "construction": "Localization proves analyticity of actual affine section evaluation on a common principal restriction. This constructs its derivative derivation and universal K\u00e4hler evaluator. The first retained coordinate differential evaluates to1; the other retained coordinate differential evaluates to the derivative of the genuine full chart transition. The common restriction and actual point are produced from original overlap membership.",
+  "inputs": "Original C,sigma,hSmooth,p,q,z and z in the actual full transition source. No Jacobian equality, common-refinement witness, cotangent frame or duality is assumed.",
+  "limits": "A scalar-extended cotangent fibre equivalence, algebraic adjunction/canonical frame identification, cup/trace compatibility and GAGA remain separate. This theorem identifies the differential evaluator with the analytic Jacobian coefficient; it does not yet identify an arbitrary algebraic canonical frame with that coefficient.",
+  "publication_scope": "Separate later local package; outside the pending34-file approval request.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.lean",
+      "source_sha256": "c4e639b4a12332eb007998af6bb811675d5b9a7ad42069d5ee5ebf24606c8b73",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation",
+        "source_sha256": "c4e639b4a12332eb007998af6bb811675d5b9a7ad42069d5ee5ebf24606c8b73",
+        "exit_code": 0,
+        "seconds": 5.22885911699268,
+        "log": "ComplexFibrePrincipalChartKaehlerEvaluation-actual-principal-chart-kaehler-first01-20261011T0644.log",
+        "finished_at_utc": "2026-10-11T06:44:33.552026+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartKaehlerOverlap.lean",
+      "source_sha256": "bad99c6be08e4469a5e8f9ba3dda9a1c02b1d1e4aa8b34894fb88f522a68dec8",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreChartKaehlerOverlap",
+        "source_sha256": "bad99c6be08e4469a5e8f9ba3dda9a1c02b1d1e4aa8b34894fb88f522a68dec8",
+        "exit_code": 0,
+        "seconds": 4.175465798005462,
+        "log": "ComplexFibreChartKaehlerOverlap-actual-chart-kaehler-overlap-eqon02-20261011T0650.log",
+        "finished_at_utc": "2026-10-11T06:51:46.278727+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartKaehlerJacobian.lean",
+      "source_sha256": "6fe6fe7c47dfb9e9e031c072b7e1e20ebca5f85548d10840cee172785ebbd0a1",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreChartKaehlerJacobian",
+        "source_sha256": "6fe6fe7c47dfb9e9e031c072b7e1e20ebca5f85548d10840cee172785ebbd0a1",
+        "exit_code": 0,
+        "seconds": 4.277918380990741,
+        "log": "ComplexFibreChartKaehlerJacobian-actual-chart-kaehler-jacobian-first01-20261011T0650.log",
+        "finished_at_utc": "2026-10-11T06:51:50.594806+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "aec0f6e36ff39df6a62c0910a92afa66dff361d762c5cfc9feba522512d87592",
+      "log_path": "docs/Integration/Logs/actual-kaehler-jacobian-2026-10-11/ComplexFibreChartKaehlerJacobian-actual-chart-kaehler-jacobian-first01-20261011T0650.log"
+    },
+    {
+      "path": "Verification/ChartKaehlerJacobianAudit.lean",
+      "source_sha256": "7f83347a46ac3f9aa2098d3d6d31b906908dc48d6483847c571bf038c1b9b8c3",
+      "result": {
+        "module": "Verification.ChartKaehlerJacobianAudit",
+        "source_sha256": "7f83347a46ac3f9aa2098d3d6d31b906908dc48d6483847c571bf038c1b9b8c3",
+        "exit_code": 0,
+        "seconds": 12.448655107000377,
+        "log": "ChartKaehlerJacobianAudit-actual-chart-kaehler-jacobian-audit-first01-20261011T0650.log",
+        "finished_at_utc": "2026-10-11T06:52:03.077114+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "3c5624d589cc684968a1e873248ed572661af7eb7352863d204501934231bdb4",
+      "log_path": "docs/Integration/Logs/actual-kaehler-jacobian-2026-10-11/ChartKaehlerJacobianAudit-actual-chart-kaehler-jacobian-audit-first01-20261011T0650.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibrePrincipalChartKaehlerEvaluation_fullTransition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalTransition_exists_kaehlerEvaluation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

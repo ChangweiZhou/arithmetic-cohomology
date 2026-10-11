@@ -1,0 +1,8 @@
+import RequestProject.DRR.FractionFieldPicardTransport
+
+#print axioms ArithCoh.DRR.FractionFieldPicard.mapSubmoduleUnit
+#print axioms ArithCoh.DRR.FractionFieldPicard.mapSubmoduleUnit_val
+#print axioms ArithCoh.DRR.FractionFieldPicard.unitsToPic_mapSubmoduleUnit
+#print axioms ArithCoh.DRR.FractionFieldPicard.detClass_eq_of_detIdeal_map
+#print axioms ArithCoh.DRR.FractionFieldPicard.detClass_eq_of_detIdeal_principal_map
+

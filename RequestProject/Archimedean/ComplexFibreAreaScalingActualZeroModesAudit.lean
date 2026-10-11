@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualZeroModes
+
+#check @ArithCoh.Archimedean.complexFibreAreaScale_heatZeroIndex_card
+#print axioms ArithCoh.Archimedean.complexFibreAreaScale_heatZeroIndex_card

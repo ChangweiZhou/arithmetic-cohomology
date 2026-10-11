@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientChart
+
+#print axioms ArithCoh.Archimedean.sectionsAlgebra_spec
+#print axioms ArithCoh.Archimedean.affineBaseChangeChartTensorIso
+#print axioms ArithCoh.Projective.projectiveOriginalScalarPolynomialAlgEquiv
+#print axioms ArithCoh.Projective.projectiveOriginalScalarPolynomialAlgEquiv_X
+#print axioms ArithCoh.Projective.projectiveChartScalarExtensionEquiv
+#print axioms ArithCoh.Projective.projectiveChartScalarExtensionEquiv_coordinate
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartTensorIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartPolynomialIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChart_isAffine
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChart_curve_preimage

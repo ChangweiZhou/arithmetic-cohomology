@@ -1,0 +1,77 @@
+{
+  "base_main": "5baa37b3e99038f5b18c0d5bd8472f872f096495",
+  "scope": "Construct the genuine Dolbeault H1 and intrinsic holomorphic sheaf H1 Hermitian metrics from the existing weak L2 quotient and canonical harmonic comparison. The original maps become linear isometries; quotient norm equalities and finite dimension are proved. Only geometric K,C,sigma,hSmooth,L,P,A,H and locally rank-one input for the sheaf are supplied. No assumed isometry or norm equality.",
+  "verification": "Focused local Lean 4.28.0 producer and single-import endpoint audit, standard default bounds, one thread, 6500 MB and 180 seconds per file. Six axiom reports have only propext, Classical.choice and Quot.sound. Eight missing published H1 prerequisite artifacts and the exact original FormPairing artifact were restored in an isolated overlay; unchanged accepted imports reused and old bytes retained.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1Metric.lean",
+      "sha256": "081f1e570c459f07d03eaa9054fa28d6c23352beb8bcaacb15c424ab8abaaa0e",
+      "results": [
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreIntegratedH1Metric",
+          "source_sha256": "081f1e570c459f07d03eaa9054fa28d6c23352beb8bcaacb15c424ab8abaaa0e",
+          "exit_code": 0,
+          "seconds": 23.03020762599772,
+          "log": "ComplexFibreIntegratedH1Metric-actual-integrated-h1-metric-typed03-20261011T0313.log",
+          "finished_at_utc": "2026-10-11T03:13:34.309354+00:00",
+          "memory_mb": 6500,
+          "threads": 1,
+          "timeout_seconds": 180
+        }
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1MetricAudit.lean",
+      "sha256": "d3621f873748c8d6bc1288b4d3f0878e005778adfdb49d9a6585ef634347768e",
+      "results": [
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreIntegratedH1MetricAudit",
+          "source_sha256": "d3621f873748c8d6bc1288b4d3f0878e005778adfdb49d9a6585ef634347768e",
+          "exit_code": 0,
+          "seconds": 39.27592964300129,
+          "log": "ComplexFibreIntegratedH1MetricAudit-actual-integrated-h1-metric-audit-first01-20261011T0314.log",
+          "finished_at_utc": "2026-10-11T03:14:38.857201+00:00",
+          "memory_mb": 6500,
+          "threads": 1,
+          "timeout_seconds": 180
+        }
+      ],
+      "log_sha256": "4b3a622247d48c700f3d804b91b19695c71db872c85d604273cdeb97469c5641"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualH1OrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualWeakQuotientNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualHarmonicNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualSheafHarmonicComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualSheafWeakQuotientNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.IntegratedH1MetricAudit.actualSheafH1FiniteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "limits": "This is the actual H1 cohomology metric and harmonic isometry. Construction of the determinant-line norm, spectral Quillen normalization, analytic anomaly, GAGA metric/integral lattice comparison, and full DRR are separate obligations. No full repository rebuild claimed.",
+  "publication": "Two additive Lean files and this receipt. No hosted CI requested; [skip ci] commit. Existing public APIs preserved."
+}

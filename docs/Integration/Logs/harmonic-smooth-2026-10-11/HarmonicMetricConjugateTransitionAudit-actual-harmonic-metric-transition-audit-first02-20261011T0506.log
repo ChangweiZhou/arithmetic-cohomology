@@ -1,0 +1,43 @@
+ArithCoh.Archimedean.complexFibrePartitionPositiveOverlap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (i j : ↥P.frames) : Set ℂ
+ArithCoh.Archimedean.complexFibrePartitionPositiveOverlap_isOpen {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (i j : ↥P.frames) :
+  IsOpen (complexFibrePartitionPositiveOverlap C σ hSmooth L P i j)
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_normalizedMetricConjugate_transition_ae {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (h : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) (i j : ↥P.frames) :
+  ∀ᵐ (z : ℂ) ∂MeasureTheory.volume.restrict (complexFibrePartitionPositiveOverlap C σ hSmooth L P i j),
+    complexFibreIntegratedHarmonicOne_normalizedMetricConjugate C σ hSmooth L P A H h i z =
+      (complexFibreLineFrameCoefficient C σ hSmooth L (↑i) (↑j) z)⁻¹ *
+          complexFibreIntegratedHarmonicOne_normalizedMetricConjugate C σ hSmooth L P A H h j
+            (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j))
+              z) *
+        deriv
+          (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j))) z
+ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_analyticMetricConjugate_transition {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (h : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) (i j : ↥P.frames) {z : ℂ}
+  (hz : z ∈ complexFibrePartitionPositiveOverlap C σ hSmooth L P i j) :
+  complexFibreIntegratedHarmonicOne_analyticMetricConjugate C σ hSmooth L P A H h i z =
+    (complexFibreLineFrameCoefficient C σ hSmooth L (↑i) (↑j) z)⁻¹ *
+        complexFibreIntegratedHarmonicOne_analyticMetricConjugate C σ hSmooth L P A H h j
+          (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j))
+            z) *
+      deriv (↑((complexFibreLineFrameChart C σ hSmooth L ↑i).symm.trans (complexFibreLineFrameChart C σ hSmooth L ↑j)))
+        z
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_normalizedMetricConjugate_transition_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_analyticMetricConjugate_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

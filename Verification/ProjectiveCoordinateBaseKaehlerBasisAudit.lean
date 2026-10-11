@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis
+
+#print axioms ArithCoh.Projective.projectiveDehomogenize_mk
+#print axioms ArithCoh.Projective.projectiveCoordinatePolynomialEquiv
+#print axioms ArithCoh.Projective.projectiveCoordinatePolynomialEquiv_X
+#print axioms ArithCoh.Archimedean.exists_kaehlerBasis_of_algEquiv
+#print axioms ArithCoh.Projective.projectiveCoordinateFraction_exists_kaehlerBasis
+#print axioms ArithCoh.Projective.projectiveCoordinateFraction_exists_baseKaehlerBasis

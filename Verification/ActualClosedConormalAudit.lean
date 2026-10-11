@@ -1,0 +1,17 @@
+import RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent
+
+#print axioms ArithCoh.Archimedean.originalAffineSectionsLinearIso
+#print axioms ArithCoh.Archimedean.originalRestriction_isQuasicoherent
+#print axioms ArithCoh.Archimedean.originalIdealSectionsIso
+#print axioms ArithCoh.Archimedean.originalIdealAffineTildeIso
+#print axioms ArithCoh.Archimedean.originalConormalAffineTensorIso
+#print axioms ArithCoh.Archimedean.originalRestrictPushforwardIso
+#print axioms ArithCoh.Archimedean.originalRestrictPushforwardIsoSquare
+#print axioms ArithCoh.Archimedean.originalAffinePresentation
+#print axioms ArithCoh.Archimedean.originalAffineChartPushforwardIso
+#print axioms ArithCoh.Archimedean.originalClosedImmersion_pushforward_isQuasicoherent
+#print axioms ArithCoh.Archimedean.originalRestriction_preservesFiniteLimits
+#print axioms ArithCoh.Archimedean.originalRestrictKernelIso
+#print axioms ArithCoh.Archimedean.originalKernel_isQuasicoherent
+#print axioms ArithCoh.Archimedean.originalClosedImmersionIdeal_isQuasicoherent
+#print axioms ArithCoh.Archimedean.originalClosedConormalAffineTensorIso

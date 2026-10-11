@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ProjectiveCanonicalSheafIso
+
+#print axioms ArithCoh.Archimedean.topExteriorBasisCoordinate_naturality
+#print axioms ArithCoh.Projective.projectiveCoordinateSheafBasis_apply
+#print axioms ArithCoh.Projective.projectiveTopExteriorCoordinate_restrict
+#print axioms ArithCoh.Geom.chartCoordinateComparison_bijective
+#print axioms ArithCoh.Geom.chartCoordinateComparisonHom
+#print axioms ArithCoh.Archimedean.presheafChart_sheafification_isIso
+#print axioms ArithCoh.Geom.chartCoordinateSheafificationIso
+#print axioms ArithCoh.Projective.projectiveSignedExteriorCoordinate_cocycle
+#print axioms ArithCoh.Projective.projectiveTopDifferentialsIsoTwist

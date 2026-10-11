@@ -1,0 +1,119 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The genuine original smooth complex-curve cotangent sequence remains split and exact after arbitrary scalar extension, with its literal base-changed maps.",
+  "construction": "Tensor-product distribution over the geometrically produced splitting identifies the actual injection and quotient, proving exactness and surjectivity.",
+  "remaining": "Common original conormal/Kahler frames, localized determinant attachment and global omegaAdj comparison are separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/SplitCotangentBaseChange.lean",
+      "source_sha256": "8a79340c577f781b1028ef474e32f691519322ba7bfb41b2fee5ec4f0f0aa058",
+      "result": {
+        "module": "RequestProject.Archimedean.SplitCotangentBaseChange",
+        "source_sha256": "8a79340c577f781b1028ef474e32f691519322ba7bfb41b2fee5ec4f0f0aa058",
+        "exit_code": 0,
+        "seconds": 2.8734580899908906,
+        "log": "SplitCotangentBaseChange-cotangent-basechange-splitcotangentbasechange-zerofix02-20261011T1217.log",
+        "finished_at_utc": "2026-10-11T12:22:03.741330+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/SplitCotangentBaseChangeAudit.lean",
+      "source_sha256": "de14ada784e74bc7d527c226e82f198872611a918c8df592a4a62c89933a5537",
+      "result": {
+        "module": "Verification.SplitCotangentBaseChangeAudit",
+        "source_sha256": "de14ada784e74bc7d527c226e82f198872611a918c8df592a4a62c89933a5537",
+        "exit_code": 0,
+        "seconds": 1.8716476910049096,
+        "log": "SplitCotangentBaseChangeAudit-cotangent-basechange-splitcotangentbasechangeaudit-zerofix02-20261011T1217.log",
+        "finished_at_utc": "2026-10-11T12:22:05.644661+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "718bd86c68272f6b0ec9872c4a39e3b414a86efc20cdff3b7163e30a33daf1e6",
+      "log_path": "docs/Integration/Logs/actual-cotangent-basechange-2026-10-11/SplitCotangentBaseChangeAudit-cotangent-basechange-splitcotangentbasechangeaudit-zerofix02-20261011T1217.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCotangentBaseChange.lean",
+      "source_sha256": "db2998528db72840ff7a427ebeccb13fb87686dea4fc29e1579f2a71e58446c5",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCotangentBaseChange",
+        "source_sha256": "db2998528db72840ff7a427ebeccb13fb87686dea4fc29e1579f2a71e58446c5",
+        "exit_code": 0,
+        "seconds": 12.003319974988699,
+        "log": "ComplexFibreCotangentBaseChange-cotangent-basechange-complexfibrecotangentbasechange-zerofix02-20261011T1217.log",
+        "finished_at_utc": "2026-10-11T12:22:17.680422+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreCotangentBaseChangeAudit.lean",
+      "source_sha256": "7c2da23202bbecf9469995f4d3a1ac5864a77a6f45b301767509a1fb49207872",
+      "result": {
+        "module": "Verification.ComplexFibreCotangentBaseChangeAudit",
+        "source_sha256": "7c2da23202bbecf9469995f4d3a1ac5864a77a6f45b301767509a1fb49207872",
+        "exit_code": 0,
+        "seconds": 10.34764583701326,
+        "log": "ComplexFibreCotangentBaseChangeAudit-cotangent-basechange-complexfibrecotangentbasechangeaudit-zerofix02-20261011T1217.log",
+        "finished_at_utc": "2026-10-11T12:22:28.061946+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e57d28706766fee1b5eaa3f98c6e8396bab707c4dc8816250666b75d00584a40",
+      "log_path": "docs/Integration/Logs/actual-cotangent-basechange-2026-10-11/ComplexFibreCotangentBaseChangeAudit-cotangent-basechange-complexfibrecotangentbasechangeaudit-zerofix02-20261011T1217.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.splitCotangentBaseChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.splitCotangentBaseChange_tmul": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.splitCotangentBaseChange_injection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.splitCotangentBaseChange_quotient": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.splitCotangentBaseChange_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.splitCotangentBaseChange_surjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentBaseChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentBaseChange_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentBaseChange_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside unchanged pending 34-file approval."
+}

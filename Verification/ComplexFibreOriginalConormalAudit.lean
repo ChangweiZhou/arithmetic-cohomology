@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreOriginalConormal
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalIdeal_isQuasicoherent
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormalAffineIso
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormal_chart

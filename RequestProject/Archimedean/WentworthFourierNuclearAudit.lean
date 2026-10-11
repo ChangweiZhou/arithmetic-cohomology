@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.WentworthFourierTransferNuclearIdentity
+
+/-!
+Wentworth §3: kernel axiom audit for the new rank-one operator-series bridge.
+This imports the ALREADY VERIFIED transfer CLM and zero-mode implementation
+from main, without modifying its source or audit files.
+The new assertions concern a norm-summable rank-one presentation, not a
+Schatten/trace-class norm or a geometric surface Dirichlet-to-Neumann map.
+-/
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeLinear_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeCLM_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.oneModeCLM_opNorm_le_one
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_tsum_eq_abs_tsum
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferWeight_tsum_le_normBound
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_zero
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_norm_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_operator_summable
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_total_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_total_norm_le_bound
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.coordinateLinear_norm_le
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.coordinateCLM_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.operatorEvaluationCLM_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_tsum_coordinate
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_coordinate
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_tsum_apply
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferOneMode_tsum_eq_transferCLM

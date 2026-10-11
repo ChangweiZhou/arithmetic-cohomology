@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthLemma33FormDomainBridge
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.formDomain_add
+#print axioms ArithCoh.Archimedean.WentworthLemma33.formDomain_neg
+#print axioms ArithCoh.Archimedean.WentworthLemma33.formDomain_sub
+#print axioms ArithCoh.Archimedean.WentworthLemma33.outward_frequency_sq_le
+#print axioms ArithCoh.Archimedean.WentworthLemma33.outward_formDomain
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonicK_formDomain
+#print axioms ArithCoh.Archimedean.WentworthLemma33.green_inverse_formDomain
+#print axioms ArithCoh.Archimedean.WentworthLemma33.harmonic_graph_formDomain

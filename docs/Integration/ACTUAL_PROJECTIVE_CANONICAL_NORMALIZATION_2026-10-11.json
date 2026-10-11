@@ -1,0 +1,74 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The constructed actual projective canonical-sheaf isomorphism sends each original signed coordinate differential wedge to coordinate 1 on every subopen of its original standard chart.",
+  "construction": "First proves the actual sheafification unit section formula through the genuine adjunction. Then computes the image of the original signed determinant-sheaf section under the constructed isomorphism, using the produced original differential basis.",
+  "dependency_scope": "Uses the separate frozen actual-projective-canonical-sheaf checkpoint and its earlier source-matched inputs, all local pending publication.",
+  "remaining": "Curve conormal adjunction and algebraic-to-analytic canonical/cohomology comparison remain distinct gates.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ChartCoordinateSheafificationSection.lean",
+      "source_sha256": "fa7360a9654096a115772aaa95f4a224af4ee1916821e64f629887bc6ac40ac8",
+      "result": {
+        "module": "RequestProject.Archimedean.ChartCoordinateSheafificationSection",
+        "source_sha256": "fa7360a9654096a115772aaa95f4a224af4ee1916821e64f629887bc6ac40ac8",
+        "exit_code": 0,
+        "seconds": 7.1838830310007324,
+        "log": "ChartCoordinateSheafificationSection-projective-canonical-sheaf-chartcoordinatesheafificationsection-reflection04-20261011T0941.log",
+        "finished_at_utc": "2026-10-11T09:44:49.464606+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCanonicalSheafNormalization.lean",
+      "source_sha256": "45a43b79d1db2b2952ed0f65120fa7ee18fdb9ca1f929ea738df19a9d7a2891d",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCanonicalSheafNormalization",
+        "source_sha256": "45a43b79d1db2b2952ed0f65120fa7ee18fdb9ca1f929ea738df19a9d7a2891d",
+        "exit_code": 0,
+        "seconds": 9.894198962996597,
+        "log": "ProjectiveCanonicalSheafNormalization-projective-canonical-normalization-projectivecanonicalsheafnormalization-exact03-20261011T0952.log",
+        "finished_at_utc": "2026-10-11T09:55:15.810610+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveCanonicalSheafNormalizationAudit.lean",
+      "source_sha256": "1491c04b61dddb16d8341eefab50828703540a3004ca5e17b25a4f4d01b987f7",
+      "result": {
+        "module": "Verification.ProjectiveCanonicalSheafNormalizationAudit",
+        "source_sha256": "1491c04b61dddb16d8341eefab50828703540a3004ca5e17b25a4f4d01b987f7",
+        "exit_code": 0,
+        "seconds": 6.382568675006041,
+        "log": "ProjectiveCanonicalSheafNormalizationAudit-projective-canonical-normalization-projectivecanonicalsheafnormalizationaudit-exact03-20261011T0952.log",
+        "finished_at_utc": "2026-10-11T09:55:22.225021+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "ba13b6d0c9383910949d59f19ccf8a1227f3e8fc7c1a002a00b0f129f7b8a772",
+      "log_path": "docs/Integration/Logs/actual-projective-canonical-normalization-2026-10-11/ProjectiveCanonicalSheafNormalizationAudit-projective-canonical-normalization-projectivecanonicalsheafnormalizationaudit-exact03-20261011T0952.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Geom.chartCoordinateSheafificationIso_unit_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCanonicalSheafIso_coordinate_generator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside the unchanged pending 34-file approval request."
+}
