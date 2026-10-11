@@ -126,12 +126,24 @@ ideal stalks, weighted by log #kappa(x_z).
 This is a defined source-shaped number, not the assertion that the
 global intersection pairing already agrees with it.
 The two source-geometric checks (zero-dimensionality of the
-local quotients and finite residue fields) are made explicit in
-the next theorem; they are not silently assumed by this formula. -/
+local quotients and finite residue fields) are REQUIRED PARAMETERS
+of this definition. It cannot be invoked with infinite local
+module length or non-finite surface residue fields. -/
 noncomputable def originalHorizontalVertical_finiteContribution
     (C : ProjectiveFlatRelativeCurve K)
     (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K))) : ℝ := by
+    (v : Spec (CommRingCat.of (𝓞 K)))
+    (hZeroDim : ∀ z : originalHorizontalVerticalMeetingScheme C E v,
+      Ring.KrullDimLE 0
+        (C.X.presheaf.stalk
+          (originalHorizontalVerticalMeetingImmersion C E v z) ⧸
+         (originalHorizontalVertical_localHorizontalIdeal C E v z ⊔
+          originalHorizontalVertical_localVerticalIdeal C E v z)))
+    (hResidueFinite : ∀ z : originalHorizontalVerticalMeetingScheme C E v,
+      Finite (C.X.presheaf.stalk
+        (originalHorizontalVerticalMeetingImmersion C E v z) ⧸
+        IsLocalRing.maximalIdeal (C.X.presheaf.stalk
+          (originalHorizontalVerticalMeetingImmersion C E v z)))) : ℝ := by
   letI : Finite (originalHorizontalVerticalMeetingScheme C E v) :=
     originalHorizontalVerticalMeeting_finite C E v
   letI : Fintype (originalHorizontalVerticalMeetingScheme C E v) :=
