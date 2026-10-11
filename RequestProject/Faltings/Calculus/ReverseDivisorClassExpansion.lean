@@ -1,4 +1,4 @@
-import RequestProject.Faltings.RRVariation
+import RequestProject.Faltings.Calculus.DivisorZetaCoerciveGaussian
 import Mathlib.Tactic
 
 /-!
@@ -122,5 +122,65 @@ theorem divisor_class_expansion_le_of_actual_components
         (Fintype.card ι : ℝ)*I.pair omega (D₀+E) +
         I.pair C C := hExact
     _ ≤ _ := by linarith
+
+
+/-- An independently usable p.422 Gaussian endpoint. It no longer
+assumes the expanded class inequality: the complete vertical/principal
+pairing calculation is supplied by the previous named theorem.
+The Hodge sign for section differences is the exact input already
+produced by RRToHodgeReverse under its theta-height hypotheses. -/
+theorem divisor_zeta_gaussian_of_actual_vertical_components
+    {D ι : Type*} [AddCommGroup D] [Fintype ι]
+    (I : AdditiveIntersection D)
+    (D₀ E F V P omega : D) (S : ι → D)
+    (g lambda kappa B C₀ size : ℝ)
+    (hg : 0 < g) (hd : (0 : ℝ) < (Fintype.card ι : ℝ))
+    (hkappa : 0 < kappa)
+    (hSectionPresentation :
+      (∑ i : ι, S i) = D₀ + E + F + V + P)
+    (hPrincipal : ∀ x : D, I.pair P x = 0)
+    (hFibreSq : I.pair F F = 0)
+    (hFibreBase :
+      I.pair (D₀+E) F = (Fintype.card ι : ℝ) * lambda)
+    (hFibreOmega :
+      I.pair omega F = (2*g-2)*lambda)
+    (hVBase : I.pair V (D₀+E) = 0)
+    (hVFibre : I.pair V F = 0)
+    (hVOmega : I.pair V omega = 0)
+    (hVNegative : I.pair V V ≤ 0)
+    (hAdjunction : ∀ i,
+      I.pair (S i) (S i) + I.pair (S i) omega = 0)
+    (hHodge : ∀ i j,
+      I.pair (S i - S j) (S i - S j) ≤ 0)
+    (hClassCoercive : kappa * size^2 ≤ -I.pair E E)
+    (hClassLinear :
+      2 * I.pair D₀ E +
+        (Fintype.card ι : ℝ) * I.pair omega E ≤ B * size)
+    (hClassConstant :
+      I.pair D₀ D₀ +
+        (Fintype.card ι : ℝ) * I.pair omega D₀ ≤ C₀) :
+    ((kappa / 2) * size^2 -
+      (B^2 / (2 * kappa) + C₀)) /
+      (2 * g * (Fintype.card ι : ℝ)) ≤ lambda := by
+  have hSections :
+      0 ≤ I.pair (∑ i : ι, S i) (∑ i : ι, S i) +
+        (Fintype.card ι : ℝ) *
+          I.pair (∑ i : ι, S i) omega :=
+    effective_section_sum_quadratic_nonneg
+      I S omega hAdjunction hHodge
+  have hExpansion :=
+    divisor_class_expansion_le_of_actual_components
+      I D₀ E F V P omega S g lambda
+      hSectionPresentation hPrincipal hFibreSq hFibreBase
+      hFibreOmega hVBase hVFibre hVOmega hVNegative
+  have hEffective :
+      0 ≤ I.pair (D₀+E) (D₀+E) +
+        2*g*(Fintype.card ι : ℝ)*lambda +
+        (Fintype.card ι : ℝ)*I.pair omega (D₀+E) :=
+    le_trans hSections hExpansion
+  exact divisorClass_lambda_coercive
+    I D₀ E omega g (Fintype.card ι : ℝ)
+    lambda kappa B C₀ size hg hd hkappa
+    hClassCoercive hClassLinear hClassConstant hEffective
 
 end ArithCoh.Faltings.Calculus
