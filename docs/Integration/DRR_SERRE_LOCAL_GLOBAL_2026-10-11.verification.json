@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-11",
+  "base_main": "85b5ed39e1d43cf6d26ca9494480bb1dbd266167",
+  "source_branch": "claude/drr-gap-attack-20261010",
+  "source_head": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/GagaSerreDualityBridge.lean",
+      "git_blob_sha": "5ba33d431f3c8d6079a84bb604c961494c00b5da",
+      "source_commit": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+      "imports": [
+        "public import RequestProject.Archimedean.GagaFiniteRankBridge",
+        "public import RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomologyScalars"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/GagaSerreTranspose.lean",
+      "git_blob_sha": "06360f4f5040573a38a4243f0daf14bdf6b645d8",
+      "source_commit": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+      "imports": [
+        "public import RequestProject.Archimedean.GagaSerreDualityBridge",
+        "public import Mathlib.LinearAlgebra.Dual.Defs"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/GagaSerreTransposeAudit.lean",
+      "git_blob_sha": "1b71e25848cf831ea09b921ceba6f53206975469",
+      "source_commit": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+      "imports": [
+        "import RequestProject.Archimedean.GagaSerreTranspose"
+      ]
+    },
+    {
+      "path": "RequestProject/Mumford/CriticalPathLocalGlobal.lean",
+      "git_blob_sha": "3285749aeaaa9aeccc1fcba0cb215d0fcbde5e0b",
+      "source_commit": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+      "imports": [
+        "public import RequestProject.Mumford.GlobalMumford"
+      ]
+    },
+    {
+      "path": "RequestProject/Mumford/CriticalPathLocalGlobalAudit.lean",
+      "git_blob_sha": "d285e7cbaf8ddb6cb0a6fe48bfadc0de95ff31de",
+      "source_commit": "3a4207a659c50eb2294fbd33a7fd02ce74ae72f0",
+      "imports": [
+        "import RequestProject.Mumford.CriticalPathLocalGlobal"
+      ]
+    }
+  ],
+  "accepted_checks": [
+    {
+      "name": "GAGA inverse-transpose",
+      "new_files": [
+        "RequestProject/Archimedean/GagaSerreDualityBridge.lean",
+        "RequestProject/Archimedean/GagaSerreTranspose.lean",
+        "RequestProject/Archimedean/GagaSerreTransposeAudit.lean"
+      ],
+      "checked_commit": "60e544acc726eba763ff3320330734421a74d43d",
+      "run_id": 38094868830,
+      "job_id": 114338604823,
+      "jobs": 8289,
+      "audited_endpoints": 3,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_current_blob_match": true
+    },
+    {
+      "name": "Mumford local-to-global consumer",
+      "new_files": [
+        "RequestProject/Mumford/CriticalPathLocalGlobal.lean",
+        "RequestProject/Mumford/CriticalPathLocalGlobalAudit.lean"
+      ],
+      "checked_commit": "6028088f84075309ad1b0a197b780649c8c9844e",
+      "run_id": 38098456036,
+      "job_id": 114349197820,
+      "jobs": 2403,
+      "audited_endpoints": 7,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_current_blob_match": true
+    }
+  ],
+  "remaining_assumptions": {
+    "gaga": "Both actual algebraic and analytic perfect Serre pairing linear equivalences, their evaluation/Ext cup-trace naturality, actual Serre-dual coefficient and locally rank-one proof, finite frame partition, smooth area density and coefficient metric, independent H0 rank equality for dual coefficient; full comparison and determinant also require H0 rank equality for L. No independent H1 injectivity/rank assumption. No integral lattice or metric/isometry constructed.",
+    "mumford_local_global": "Caller supplies nonzero fractional ideal J, nonzero generic section mu, discriminant divisor delta, tensor finrank=1, and equality of section order to delta at every height-one prime. Actual determinant/Deligne/discriminant realization, generic Mumford section, geometric order equations remain open."
+  },
+  "verification_scope": "Exact checked source blobs reused; direct existing project dependencies match the successful CI commits and the integration base. Three GAGA transpose endpoints and seven Mumford endpoints have standard-only axiom reports. Additional DualityBridge bijectivity endpoints compiled transitively but were not separately axiom-printed. No whole-main rebuild claimed.",
+  "excluded": "GagaDeterminantTransport and MumfordS4Determinant need their narrow endpoint audits; broader S4/fraction-field sources have unresolved failures and are excluded."
+}
