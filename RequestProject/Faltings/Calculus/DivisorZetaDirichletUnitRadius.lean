@@ -54,4 +54,24 @@ theorem numberField_unitLogLattice_covering
   refine ⟨⟨(w : logSpace K), hw⟩, ?_⟩
   simpa only [ZSpan.fract_apply] using ZSpan.norm_fract_le b x
 
+
+/-- The covering lattice point above is the logarithm of a *genuine*
+integral number-field unit, not an arbitrary element of real logSpace.
+This explicitly discharges the unit-existence part of the §8 balancing
+input, using the actual image description of unitLattice in Mathlib. -/
+theorem numberField_unitLog_exists_balanced
+    (K : Type*) [Field K] [NumberField K]
+    (x : logSpace K) :
+    ∃ u : (𝓞 K)ˣ,
+      ‖x - logEmbedding K (Additive.ofMul u)‖ ≤
+        ∑ i : Fin (Units.rank K),
+          ‖((basisUnitLattice K).ofZLatticeBasis ℝ) i‖ := by
+  obtain ⟨y, hy⟩ := numberField_unitLogLattice_covering K x
+  have hmem : (y : logSpace K) ∈
+      Submodule.map (logEmbedding K).toIntLinearMap ⊤ := y.property
+  obtain ⟨a, _, ha⟩ := hmem
+  refine ⟨Additive.toMul a, ?_⟩
+  change ‖x - logEmbedding K a‖ ≤ _
+  simpa only [ha] using hy
+
 end ArithCoh.Faltings.Calculus
