@@ -1,0 +1,115 @@
+{
+  "base_main": "39534a20fc61c24f521c839498aca2bbfbad88a9",
+  "scope": "Construct canonical constant-area transport on the actual det H0 tensor dual(det H1) carrier and prove its exact L2 and degree-one spectral norm ratios. The determinant map is induced by the actual class-preserving H0/H1 maps, with exterior degrees transported through their proved finrank equalities.",
+  "identities": {
+    "L2_norm_ratio": "(sqrt(c)) ^ finrank(actual H0)",
+    "removed_spectral_zero_modes": "Nat.card(actual ZeroIndex) = finrank(actual H0)",
+    "spectral_log_ratio": "actual heat constantTerm * log(c) / 2",
+    "spectral_norm_ratio": "c ^ (actual heat constantTerm / 2)"
+  },
+  "inputs": "Only original geometric curve, line, smoothness, finite frame partition, positive area density, positive line metric, c > 0, and a nonzero determinant vector for ratio formulas. No anomaly, isometry, zero-mode dimension, or eigenvalue-reindexing hypothesis is supplied.",
+  "construction": "Use published actual H0 area homothety and H1 area isometry for the exterior/tensor/inverse-dual map. The independently indexed actual Mellin determinant law supplies the spectral derivative variation. The established H0/harmonic isometry identifies the removed zero modes. Their contributions cancel in the spectral norm ratio.",
+  "checks": [
+    {
+      "path": "RequestProject/FiniteHermitian/DeterminantHomothety.lean",
+      "source_sha256": "09d76c9be150edfc4eeb75e115337d84a780d8bacd138f41c1e38f61da04488a",
+      "result": {
+        "module": "RequestProject.FiniteHermitian.DeterminantHomothety",
+        "source_sha256": "09d76c9be150edfc4eeb75e115337d84a780d8bacd138f41c1e38f61da04488a",
+        "exit_code": 0,
+        "seconds": 3.524035783993895,
+        "log": "DeterminantHomothety-actual-determinant-homothety-first01-20261011T0357.log",
+        "finished_at_utc": "2026-10-11T03:59:33.135663+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantAreaScaling.lean",
+      "source_sha256": "fa72cd557e02e572bebf7b997e6bd172ca945cfbd2d625b41d7285df567962cd",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantAreaScaling",
+        "source_sha256": "fa72cd557e02e572bebf7b997e6bd172ca945cfbd2d625b41d7285df567962cd",
+        "exit_code": 0,
+        "seconds": 7.032236775994534,
+        "log": "ComplexFibreIntegratedDeterminantAreaScaling-actual-determinant-area-scaling-publicdegree04-20261011T0418.log",
+        "finished_at_utc": "2026-10-11T04:18:46.339213+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedSpectralNormAreaScaling.lean",
+      "source_sha256": "5c64417fb59bb6dfcfd2809b8a7a24451563b362c59e9d71409254d4ba391e90",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedSpectralNormAreaScaling",
+        "source_sha256": "5c64417fb59bb6dfcfd2809b8a7a24451563b362c59e9d71409254d4ba391e90",
+        "exit_code": 0,
+        "seconds": 8.037548056992819,
+        "log": "ComplexFibreIntegratedSpectralNormAreaScaling-actual-spectral-norm-area-scaling-castfix02-20261011T0420.log",
+        "finished_at_utc": "2026-10-11T04:20:56.124393+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IntegratedAreaMetricTransportAudit.lean",
+      "source_sha256": "a347742bd57c3d756dcf79807e268304e84ca7b76b33795bb09953df1b815bce",
+      "result": {
+        "module": "RequestProject.Verification.IntegratedAreaMetricTransportAudit",
+        "source_sha256": "a347742bd57c3d756dcf79807e268304e84ca7b76b33795bb09953df1b815bce",
+        "exit_code": 0,
+        "seconds": 30.555832425001427,
+        "log": "IntegratedAreaMetricTransportAudit-actual-area-metric-transport-audit-first03-20261011T0420.log",
+        "finished_at_utc": "2026-10-11T04:21:26.714652+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "040628dc55d5ae3214543c8a6e16f0ad0512b40c2488ee4598e5d368f84a27dc",
+      "log_path": "docs/Integration/Logs/actual-spectral-area-metric-2026-10-11/IntegratedAreaMetricTransportAudit-actual-area-metric-transport-audit-first03-20261011T0420.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantAreaScaleEquiv_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatZeroIndex_card_cohomologyH0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_areaScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_log_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_areaScale_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Four source-bound local Lean 4.28.0 checks at unchanged default heartbeats, one thread, 6500 MB and 180 seconds per file. All three mathematical producers have empty logs. The direct declaration-free audit has five standard-only reports, with no panic/error/proof-hole diagnostics. Earlier failed drafts are excluded. No accepted source rebuild or hosted CI.",
+  "existing_dependencies": {
+    "actual_area_mellin_determinant": "318b99b295d8450b71be4f29eff32b49d3d0f413",
+    "actual_cohomology_area_metrics": "39534a20fc61c24f521c839498aca2bbfbad88a9",
+    "actual_degree_one_spectral_norm": "8dd99a62639ebca38041e073e7be7453e8018956",
+    "genuine_cohomology_determinant": "5f9adcf23c77ee10bb222750738c58ed720553ec"
+  },
+  "limits": "This proves constant scaling of area for the constructed spectral norm on the genuine cohomology determinant line. It does not prove general spatially varying metric anomaly, GAGA/algebraic determinant compatibility, integral lattice transport, the global Mumford norm comparison, or DRR. The heat constant is the actual constructed coefficient; no independent topological identification is presumed.",
+  "publication": "Four additive Lean files, the one nonempty audit log, and this receipt. Existing APIs unchanged; no new branch; [skip ci]."
+}
