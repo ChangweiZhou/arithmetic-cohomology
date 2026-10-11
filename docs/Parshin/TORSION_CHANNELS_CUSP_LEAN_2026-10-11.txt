@@ -1,0 +1,34 @@
+Torsion channels and cusp gate: Lean scope
+
+Source: ABEL_JACOBI_TORSION_CHANNELS_CUSP_GATE_2026-10-11.md.
+Producer: RequestProject/Parshin/TorsionChannelsCusp/Algebra.lean.
+
+The finite ramification-index algebra is proved over Q: the pointwise gcd
+inequality, summation with total index 4d, rational and polynomial bounds
+from their respective ramification budgets, normalized ratios, and strict
+exclusion of the 1/9 threshold. The budgets are explicit hypotheses. The sixth-power-free cofactor degree
+bound is also proved from the finite ramification budget.
+This does not construct a rational map or prove Riemann–Hurwitz for it.
+
+The degree-five factorization is a universal commutative-ring identity.
+The four-double/twelve-simple multiplicity profile has exact weight 19/30,
+which equals the polynomial bound at d=5. The factorization theorem alone
+does not prove squarefreeness, coprimality, or the geometric zero census.
+
+Channel algebra covers the 10/15/3 census, rational leading coefficients,
+integer certificates that their denominators and the ratio 72 are prime to
+five, genus-two polynomial expansion and inverse coefficients, elliptic
+expansion modulo degree six, and the second-order Wronskian wedge identity.
+These are coefficient identities, not construction of the plumbing family
+or the actual boundary difference map.
+
+Remaining: geometric ramification budgets, complete formal power-series
+expansions and residue realization, saturated relative-Jacobian incidence
+ideals, actual integral Hodge frames and multidegree twisters, geometric
+sharp-example zero multiplicities.
+No arithmetic contact-depth theorem or number-field impossibility follows.
+
+Verification: focused Lean compile passed; all 20 theorem axiom reports
+contain only propext, Classical.choice and Quot.sound (or fewer). Source
+guard passed with no findings. No full project build. The Python regression
+was not replayed: the host Python lacks SymPy.
