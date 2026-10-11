@@ -83,6 +83,10 @@ convention. Cokernel torsion is retained. -/
 theorem commonCech_moduli_det_eq_sheafDet
     (M : FiniteProjectiveModel (𝓞 K)
       (commonCechTruncation C L)) :
+    letI : Module.Finite (𝓞 K) (HR (baseHom C.f) L 0) :=
+      curve_HR_finite C L hL 0
+    letI : Module.Finite (𝓞 K) (HR (baseHom C.f) L 1) :=
+      curve_HR_finite C L hL 1
     ArithCoh.Moduli.detComplexClass (ofFiniteProjectiveModel M) =
       ArithCoh.DRR.modDet (FractionRing (𝓞 K))
           (HR (baseHom C.f) L 0) *
