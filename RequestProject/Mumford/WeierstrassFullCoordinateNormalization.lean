@@ -103,7 +103,7 @@ theorem yTranslate_b8 (a : WeierstrassChart R) (s t : R) :
 theorem discr_yTranslate (a : WeierstrassChart R) (s t : R) :
     discr (yTranslate a s t) = discr a := by
   unfold discr weierstrassDelta
-  rw [yTranslate_b2, yTranslate_b4, yTranslate_b6, yTranslate_b8]
+  simp_rw [yTranslate_b2, yTranslate_b4, yTranslate_b6, yTranslate_b8]
 
 theorem xTranslate_b2 (a : WeierstrassChart R) (r : R) :
     weierstrassB2 (xTranslate a r).a1 (xTranslate a r).a2 =
@@ -157,7 +157,7 @@ including residue characteristic 2 and 3. -/
 theorem discr_xTranslate (a : WeierstrassChart R) (r : R) :
     discr (xTranslate a r) = discr a := by
   unfold discr weierstrassDelta
-  rw [xTranslate_b2, xTranslate_b4, xTranslate_b6, xTranslate_b8]
+  simp_rw [xTranslate_b2, xTranslate_b4, xTranslate_b6, xTranslate_b8]
   rw [shifted_b_discriminant]
   rw [b_relation]
   ring
