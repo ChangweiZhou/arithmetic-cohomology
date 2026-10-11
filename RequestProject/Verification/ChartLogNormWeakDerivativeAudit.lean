@@ -1,0 +1,29 @@
+import RequestProject.Archimedean.ChartLogNormWeakDerivative
+
+/-! Direct recursive trust audit of literal logarithmic integrability, derivatives and charge. -/
+
+#print axioms ArithCoh.Archimedean.chartLogNorm
+#print axioms ArithCoh.Archimedean.chartLogNorm_zero
+#print axioms ArithCoh.Archimedean.chartLogNorm_measurable
+#print axioms ArithCoh.Archimedean.chartLogNorm_norm_le
+#print axioms ArithCoh.Archimedean.chartLogNorm_integrableOn_ball
+#print axioms ArithCoh.Archimedean.chartLogNorm_locallyIntegrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_integrable
+#print axioms ArithCoh.Archimedean.complexInv_re_mul_integrable
+#print axioms ArithCoh.Archimedean.complexInv_neg_im_mul_integrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_hasFDerivAt
+#print axioms ArithCoh.Archimedean.chartLogNorm_fderiv_one
+#print axioms ArithCoh.Archimedean.chartLogNorm_fderiv_I
+#print axioms ArithCoh.Archimedean.chartLogNorm_localDpartial
+#print axioms ArithCoh.Archimedean.chartLogNorm_hasDerivAt_horizontal
+#print axioms ArithCoh.Archimedean.chartLogNorm_hasDerivAt_vertical
+#print axioms ArithCoh.Archimedean.chartC1_hasDerivAt_horizontal
+#print axioms ArithCoh.Archimedean.chartC1_hasDerivAt_vertical
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_fderiv_integrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_fderiv_one_integral
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_fderiv_I_integral
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_localDpartial_integrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_localDpartial_integral
+#print axioms ArithCoh.Archimedean.chartHalfCauchy_mul_integrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_weakDpartial
+#print axioms ArithCoh.Archimedean.chartLogNorm_dpartial_dbar_test_integral
