@@ -122,10 +122,53 @@ Focused `#print axioms` entries: `RequestProject/Verification/FaltingsZ13Uniform
 
 ## Precisely remaining gates, in reverse order
 
-- **Z13 packing**: prove finite-dimensional Haar measure packing from the *actual* section lattice with rank bounded uniformly at degree d; establish uniform `5^N`. This is mathlib-supported but has not been formalized.
-- **Z13 section correspondence**: construct actual selected unit-balanced representative per original effective divisor (modulo (−2) components) and the unique dyadic shell partition, prove the termwise source norm comparison with the real/complex multiplicities.
+- **Z13 packing**: the finite-dimensional Haar-volume argument and uniform `5^N` bound are now written as conditional Lean proofs in `DivisorZetaHaarBallPacking` and `DivisorZetaGeometricShellCount` (NOT typechecked). Remaining: instantiate the original algebraic (H^0) sections with the correct global real (L^2) norm and Haar space; connect to unit-orbit representatives.
+- **Z13 section correspondence**: the unique dyadic index and nonnegative infinite tsum partition of ALL nonzero integral sections are now constructed in `DivisorZetaDyadicSectionPartition.lean` (unverified source). Still missing: **one selected K-unit-balanced representative per original effective divisor class modulo (−2) components**, the transfer of the partition through that quotient, finiteness of each original shell, and source Green/Epstein norm comparison with real/complex place multiplicities.
 - **Z13 class geometry / Z09**: identify quotient by fibres/principal/exceptional parts with a finite union of lattice translates and attach the coercive Mordell–Weil norm. The finite-coset Gaussian SUMMABILITY is now proved conditionally at the lattice level; only the actual arithmetic group/representative/weight identification remains.
 - **Z07**: produce the actual fixed-class simple pole/positive residue at `s=n/r` rather than assuming it. This requires a normed section lattice, units and the exact meromorphic pole with source normalization.
 - **Z12, Z11, Z10**: original p.422 finite/infinite intersection, effective divisor decomposition after field extension, and Hodge/adjunction; existing abstract/formal algebra is not sufficient without the original semistable model.
 
 The next backwards move after the PACKING producer is Z12→Z10; do not start another generic 'uniform series' axiom. This document is a specific mathematical handoff, not a certificate that original Theorem 8 is proved.
+
+## Later reverse-wave delta: genuine Haar packing and section partition
+
+The original ball-packing hypothesis `hShellCount` is **no longer
+mathematically primitive** for a finite subset of a real normed
+integral section lattice:
+
+- `DivisorZetaHaarBallPacking.lean` proves
+  `#S·(m/2)^N≤(R+m/2)^N` using pairwise-disjoint balls and
+  the pinned Mathlib `Measure.addHaar_ball_of_pos` theorem.
+  Algebraically it yields `#S≤(1+2R/m)^N` and then
+  `#S≤5^N·2^(jN)` for dyadic radius `R=m·2^(j+1)`.
+  It includes a separate theorem for variable section dimension
+  `N_c≤N`, not a false assertion that all classes have equal h⁰.
+- `DivisorZetaGeometricShellCount.lean` takes the prior
+  `arithmetic_section_lattice_pairwise_separated` theorem,
+  obtains pairwise separation for the IMAGE of a Finset of
+  actual Z-submodule sections in their ambient real vector space,
+  derives positivity of unit-ball Haar mass from the Haar
+  measure typeclass, and then applies the new packing theorem.
+  Neither finite-shell counts nor pairwise separation are inputs.
+- `DivisorZetaDyadicSectionPartition.lean` proves unique
+  containment of any nonzero integral section with norm ≥m in
+  a dyadic annulus. It constructs an equivalence between all such
+  sections and the dependent sum of index fibres and applies
+  ENNReal Tonelli to get exact infinite-series reindexing without
+  a summability premise.
+
+**Crucial firewall:** the final Z13 composite still takes
+`hShellCount` and `hClassByShells` as explicit inputs because
+the original effective arithmetic divisor set is not yet
+identified with the unit-quotiented section lattice.
+Those hypotheses are now supported by genuine source-level
+packing/partition PRODUCERS on the integral lattice type,
+not yet fully wired to original geometry. No theorem about
+original effective divisors has been certified.
+All new declarations are source WIP with [skip ci],
+with zero accepted Lean typechecks or kernel audits here.
+
+Focused audit in
+`RequestProject/Verification/FaltingsZ13UniformPackingAudit.lean`
+includes these new declarations. Do not substitute a new generic
+`hUniform` axiom for the remaining unit quotient or fixed-class pole.
