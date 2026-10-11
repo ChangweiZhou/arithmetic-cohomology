@@ -28,3 +28,8 @@ propext, Classical.choice, Quot.sound; check the output for sorryAx.
 #print axioms ArithCoh.Archimedean.rieszLeastNormLift_minimal
 #print axioms ArithCoh.Archimedean.complexFibreOmegaH0LeastNormLift_minimal
 #print axioms ArithCoh.Archimedean.complexFibreOmegaH0LeastNormLift_norm
+
+#print axioms ArithCoh.Archimedean.complexFibreOmegaH0BergmanKernel_eq_riesz
+#print axioms ArithCoh.Archimedean.complexFibreOmegaH0BergmanKernel_basis_independent
+#print axioms ArithCoh.Archimedean.complexFibreOmegaH0BergmanKernel_hermitian
+#print axioms ArithCoh.Archimedean.complexFibreOmegaH0BergmanKernel_diagonal
