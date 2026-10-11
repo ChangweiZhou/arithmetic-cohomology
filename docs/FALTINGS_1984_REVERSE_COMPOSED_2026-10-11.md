@@ -218,3 +218,55 @@ intersection restriction** from local Cartier lengths plus the
 actual Green divisor norms, then prove principal vanishing and the
 geometric matrix projection. That is where this reverse path now
 encounters the original §2–§3 forward frontier.
+
+
+## Finite Cartier/Green and infinity-extension agreement — concurrent source merge
+
+The concurrently published §2 proof sources have been inspected and REUSED,
+not duplicated:
+`ArakelovLocalKernelReverse.lean` builds the weighted finite
+Cartier-length and Green kernels;
+`ArakelovPairingReverse.lean` extends their pair to the finite-support
+integral/real Arakelov divisor group, proving symmetry and additive
+pairing from local kernel symmetry;
+`ArakelovPrincipalPresentationReverse.lean` handles repeated
+**base-scalar** principal changes; and
+`ArakelovSectionGaugeReverse.lean` relates base-section pullback to
+an actual metrized fractional-ideal transport.
+
+`ArakelovFiniteKernelInfinityGluing.lean` (commits `4a28b54`,
+`81b40cc`) now identifies the concurrent finite-sum pairing
+**definitionally** with this iteration's `arakelovInfinityExtension`:
+it constructs `finiteKernelAdditiveIntersection` from Finsupp sums,
+constructs `finiteGenericDegreeHom` from `finiteGenericDegree_add`,
+and proves equality of the FULL arithmetic pairing for arbitrary
+formal finite/infinite divisors. Thus the `finiteI` and `degree`
+inputs of `ReverseNoetherToOriginalFibreGaussian` have a concrete
+same-branch producer based on finite Cartier quotient lengths and
+Green reciprocity.
+
+The product-formula principal-vanishing theorem for the concurrent
+explicit pairing is transported to our extension, but ONLY in its
+stated **nonzero base-field scalar** case. The p.422 arbitrary
+principal `(f)`, for `f ∈ K(X)^×`, requires the genuine surface
+meromorphic divisor, its section-restriction and global
+finite-support/codimension-one descent. No substitution of
+base-scalar invariance for that missing theorem is claimed.
+
+### Normalization source audit
+
+The ORIGINAL 1984 paper, printed p.391 (PDF page 6), says an
+archimedean divisor `E∞ = ∑ r_v F_v` rescales the metric at place
+`v` by `exp(-r_v)`; its arithmetic degree is weighted by
+`ε_v=1` at real and `ε_v=2` at complex embeddings.
+Therefore the mass is **`∑ ε_v r_v`**, as implemented by
+`InfinitePlace.mult` in both concurrent formulas. This was
+checked against the rendered printed page, not an OCR guess.
+The p.422 coefficient `2gd λ` is consistent with
+`(A,F)=dλ` and `(ω,F)=(2g-2)λ`.
+
+`FaltingsOriginalInfiniteFibreCompositeAudit.lean` was updated
+(commit `ebb7a1e`) to check this identification and principal
+cancellation along with the reverse §6→§8 composite. All new modules
+remain **unverified Lean drafts**; no available Lean/Lake compiler or
+GitHub Actions run has checked them in this session.
