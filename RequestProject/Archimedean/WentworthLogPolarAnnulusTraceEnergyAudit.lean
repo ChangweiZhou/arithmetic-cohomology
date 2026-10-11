@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.WentworthLogPolarAnnulusTraceEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_energy_periodic
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_energy_integral_full_period_eq_strip
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_double_energy_eq_roundAnnulus
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_sub_norm_sq_le_annulusEnergy
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_zero_anchor_norm_sq_le_annulusEnergy
