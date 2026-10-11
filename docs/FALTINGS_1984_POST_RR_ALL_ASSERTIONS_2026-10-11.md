@@ -38,7 +38,7 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | C03 | 410 | ((2g−2)S−ω)²≤0 for source degree-zero divisor | **W** | Conditional RR/theta Hodge for original S |
 | C04 | 410 | Theorem 5(b): canonical lower bound for horizontal sections | **W** | RRToHodgeReverse new canonical_section_bound_of_rr_theta |
 | C05 | 410 | Theorem 5(b): vertical and arbitrary effective divisors | **M** | C01–C04 plus section decomposition under field extension |
-| C06 | 410 | Theorem 5(a): (ω,ω)≥0 | **M** | Effectivity corollary, rational fibre perturbation, C05 |
+| C06 | 410 | Theorem 5(a): (ω,ω)≥0 | **W** | CanonicalSquareNonnegativeReverse rational-density proof; actual effectivity/canonical bound open |
 | C07 | 411 | Remark: upper bound on ω² by field/genus/bad reduction would imply Mordell | **M** | Formal conditional Szpiro–Parshin implication required |
 | N01 | 411 | Classical family Noether 12degλ=κ+δ | **P** | DRR/Mumford infrastructure; original family comparison missing |
 | N02 | 411 | Powered determinant line relation and moduli-stack boundary divisors | **M** | Stack descent and original line isomorphism |
@@ -106,5 +106,6 @@ After requiring positivity of L against effective divisors and listing L-orthogo
 ## Current changes in this audit
 
 - P1NaiveVolumeRemark.lean: arithmetic/log nonquadraticity of Faltings p.406, WIP source.
+- CanonicalSquareNonnegativeReverse.lean: proof of p.410 rational-perturbation step yielding omega-square nonnegative, conditional on actual RR-effectivity plus Theorem 5(b) geometric positivity, WIP source.
 - RRToHodgeReverse.lean: conditional theorem 4(c), whole-fibre split and p.410 canonical-section bound from RR/theta/adjunction, WIP source.
 - No claim that every assertion in this register has a formal conditional proof. The large majority have not.
