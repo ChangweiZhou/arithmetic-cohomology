@@ -362,3 +362,141 @@ kernel-axiom audit has yet been executed for these files in this
 environment. Until such a check succeeds, all new source proofs
 remain **unverified**; no new \`sorry\` or \`axiom\` commands were
 added, but syntactic/theorem acceptance is not thereby guaranteed.
+
+
+## 2026-10-11 further iteration: individual completed trace and local zero-trace route
+
+This iteration has advanced beyond the earlier construction of
+**differences** of circle traces. The actual single-circle real trace
+is now a published Lean source construction on the same original
+integrated Hilbert graph as the Dirichlet minimizers. Its proof
+dependency chain is:
+
+1. \`ComplexFibreAreaWeightLower.lean\`: derives a strictly positive
+   minimum of the actual chart-area weight on a compact disk. No
+   supplied lower-weight constant.
+2. \`ComplexFibreRealDiskAreaAnchor.lean\` and
+   \`ComplexFibreRealAreaL2NormAnchor.lean\`: derive the exact
+   compact-chart real-squared mass identity and compare its unweighted
+   disk integral with the original global scalar-area L² norm.
+3. \`WentworthLogPolarRadialMass.lean\`: proves the exp(2t) Jacobian
+   identity for the actual smooth radial value mass and bounds
+   unweighted log-cylinder mass by Cartesian annulus mass.
+4. \`WentworthRoundDiskRadialAverageAnchor.lean\`: supplies the
+   missing **absolute-trace anchor** using radial averaging,
+   the already constructed trace differences, and the genuine
+   annular gradient energy. Its proof includes the constant mode.
+5. \`ComplexFibreRealAnnulusMassGraph.lean\` and
+   \`ComplexFibreUniformRealAreaAnchor.lean\`: connect annulus mass
+   to the original scalar-area L² input and make the geometric lower
+   constant independent of every smooth datum.
+6. \`ComplexFibreSmoothRealSingleTraceAnchor.lean\`: derives
+   \(\|T_b(\Re f)\|\le M\|\mathrm{graph}(f)\|\) for a single \(M\)
+   depending on the geometric chart and chosen radii, but **not** on f.
+   The proof uses no trace-field or assumed elliptic estimate.
+7. \`ComplexFibreScalarCompletedRealSingleTrace.lean\`: constructs
+   the unique bounded real-linear \(T_b\) on the independent closed
+   scalar graph by the original dense smooth core and Mathlib's
+   \`LinearMap.extendOfNorm\`.
+8. \`ComplexFibreIntegratedRealSingleTrace.lean\`: transports the
+   constructed \(T_b\) to the **actual integrated unit-line graph**
+   used by the original disk-constrained Euler minimizer.
+9. \`ComplexFibreSmoothCircleTraceCutoffIndependence.lean\`: proves
+   the original smooth Haar-L² circle trace is independent of the
+   enclosing compact chart cutoff used to construct the Cartesian field.
+10. \`ComplexFibreCompletedRealTraceCompatibility.lean\`: proves
+   on the dense smooth core, then on every completed scalar and unit
+   graph input, that the separately constructed traces and differences
+   agree:
+   \[
+       T_b(g)-T_a(g)=D_{a,b}(g),\qquad
+       \|T_b(g)-T_a(g)\|_H
+          \le \sqrt{\frac{2(b-a)}{\pi}}\,\|g\|_{\mathrm{graph}}.
+   \]
+   This is a mathematical compatibility theorem, not a definition
+   of the single-circle trace by the difference operator.
+11. \`ComplexFibreUniformLocalRealMass.lean\` and
+   \`ComplexFibreSmoothLocalRealTraceAnchor.lean\`: preserve the
+   original **disk-restricted** scalar-area mass, rather than
+   replacing it by global L². This distinction is essential for
+   Dirichlet variations whose scalar input vanishes inside the disk
+   but need not vanish on its exterior.
+
+The local smooth anchor established by the last producer can be
+rewritten in a particularly useful quantitative form. With
+\(a=b-2\varepsilon\), \(c=b-\varepsilon\), \(\varepsilon>0\), and
+the strictly positive original geometric disk-weight lower bound
+\(m_b\), one has, for an original smooth scalar \(f\),
+
+\[
+  \boxed{\;
+  \|T_b(\operatorname{Re}f)\|_H^2
+  \le
+  \frac{e^{-2(b-2\varepsilon)}}{\pi m_b\,\varepsilon}
+       \int_{B_b}(\operatorname{Re}f)^2\,d\mu[P,A]
+     + \frac{8\varepsilon}{\pi}\,
+       \mathcal E_{\bar\partial}(f).
+  \;}
+\tag{Local-anchor}
+\]
+
+Here \(B_b\) is the original inverse-chart closed disk. The real
+area and dbar energy are the genuine existing ones; no other metric
+normalization is introduced.
+
+### The next precise closed-graph argument
+
+Let \(g\in G\) satisfy the actual disk-vanishing constraint
+\(\mathrm{DiskRestriction}_b(g)=0\). By the definition of the
+independent scalar closed graph and the already proved graph density,
+take original smooth \(f_n\) converging to \(g\) in full graph norm.
+At fixed \(\varepsilon\), the local area term in (Local-anchor)
+must tend to zero, while the derivative energy tends to
+\(\|Dg\|^2\). The completed single-circle trace already exists and
+is continuous, so passing \(n\to\infty\) gives
+
+\[
+  \|T_b g\|_H^2 \le \frac{8\varepsilon}{\pi}\|Dg\|^2.
+\]
+
+Sending \(\varepsilon\downarrow0\) forces **\(T_b g=0\)**.
+The precise remaining Lean obligation is the equality/bound connecting
+the original geometric disk area integral of smooth approximants with
+the already constructed \`complexFibreScalarDiskRestriction\`
+operator, and carrying it through graph closure.
+
+**Boundary subtlety:** \`complexFibreScalarDiskRestriction\` uses an
+open coordinate disk, while (Local-anchor) uses a closed disk. One must
+either prove the boundary circle has zero mass for the genuine
+constructed smooth area measure, or apply the anchor using averaging
+radii strictly inside a smaller closed disk contained in the open
+Dirichlet disk. Do NOT silently identify these integrals before
+proving that measure-theoretic fact.
+
+Once this local trace-zero theorem is proved, applying it to the
+actual minimizer difference \(g_a-f\) gives
+\[
+  \|T_b(g_a)-T_b(f)\|_H^2
+  \le \frac{2(b-a)}{\pi}\|D(g_a-f)\|^2
+  \le \frac{8(b-a)}{\pi}\|Df\|^2,
+\]
+using the previously checked source-level factor-two minimizer bound.
+The constructed smooth exterior realization agrees with \(g_a\) near
+the outer circle, subject to the genuine completed trace locality
+bridge. Smooth real circle functions are dense in the real Hilbert
+boundary space, so the intended real trace-density theorem then
+follows. Complexification and the true geometric DtN formula of
+Wentworth Proposition 3.5 remain subsequent gates.
+
+### Verification boundary
+
+These new source files were written directly on
+\`codex/wentworth-branch\`, with corresponding \`#print axioms\`
+files. They have **not** been Lean/lake kernel-compiled or given a
+recursive axiom-audit receipt in this runtime; a successfully
+published source file is not a kernel-certified proof. The
+single-circle trace and compatibility claims above describe
+the intended explicit Lean theorem statements and proof terms.
+Full trace density, Wentworth Proposition 3.5, Corollary 3.6,
+determinant limits, and the bosonization constant are not claimed
+complete.
