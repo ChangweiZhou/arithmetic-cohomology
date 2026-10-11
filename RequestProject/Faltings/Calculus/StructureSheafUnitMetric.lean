@@ -52,4 +52,48 @@ noncomputable def pulledStructureSheafUnitSection
     (schemePullbackStructureSheafIso f).inv
     (structureSheafUnitSection X)
 
+
+/-- Faltings §3: the *actual global unit section* evaluates to the ring unit
+on every algebraic open. This is a property of the original structure sheaf,
+not a postulated trivialization or a metric axiom. -/
+theorem structureSheafUnitSection_eval (X : Scheme.{0}) (U : X.Opens) :
+    (structureSheafUnitSection X).val (Opposite.op U) =
+      (1 : X.ringCatSheaf.val.obj (Opposite.op U)) := by
+  change ((SheafOfModules.unit X.ringCatSheaf).unitHomEquiv
+    (𝟙 (SheafOfModules.unit X.ringCatSheaf))).val (Opposite.op U) = _
+  rw [SheafOfModules.unitHomEquiv_apply_coe]
+  rfl
+
+/-- The actual pullback unit, transported through the constructed
+structure-sheaf isomorphism, is the canonical global unit on the fibre. -/
+theorem pulledStructureSheafUnitSection_image
+    {X Y : Scheme.{0}} (f : X ⟶ Y) :
+    SheafOfModules.sectionsMap (schemePullbackStructureSheafIso f).hom
+      (pulledStructureSheafUnitSection f) = structureSheafUnitSection X := by
+  unfold pulledStructureSheafUnitSection
+  rw [← SheafOfModules.sectionsMap_comp]
+  simp only [Iso.inv_hom_id, SheafOfModules.sectionsMap_id]
+
+/-- Exact squared-norm normalization at any complex-valued evaluation of an
+original structure-sheaf section. In particular its canonical unit has
+squared norm 1. The evaluator is a ring homomorphism, not an arbitrary
+norm or metric chosen to force an isometry. -/
+theorem structureSheafUnitSection_normSq
+    (X : Scheme.{0}) (U : X.Opens)
+    (ev : X.ringCatSheaf.val.obj (Opposite.op U) →+* ℂ) :
+    Complex.normSq (ev ((structureSheafUnitSection X).val (Opposite.op U))) = 1 := by
+  rw [structureSheafUnitSection_eval, map_one]
+  norm_num
+
+/-- The norm-one identity holds for the GENUINE pulled-back section
+after using its canonical geometric base-change identification. -/
+theorem pulledStructureSheafUnitSection_normSq
+    {X Y : Scheme.{0}} (f : X ⟶ Y) (U : X.Opens)
+    (ev : X.ringCatSheaf.val.obj (Opposite.op U) →+* ℂ) :
+    Complex.normSq
+      (ev ((SheafOfModules.sectionsMap (schemePullbackStructureSheafIso f).hom
+          (pulledStructureSheafUnitSection f)).val (Opposite.op U))) = 1 := by
+  rw [pulledStructureSheafUnitSection_image]
+  exact structureSheafUnitSection_normSq X U ev
+
 end ArithCoh.Faltings.Calculus

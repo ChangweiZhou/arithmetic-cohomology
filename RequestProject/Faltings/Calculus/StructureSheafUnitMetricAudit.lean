@@ -2,3 +2,8 @@ import RequestProject.Faltings.Calculus.StructureSheafUnitMetric
 #print axioms ArithCoh.Faltings.Calculus.schemePullbackStructureSheafIso
 #print axioms ArithCoh.Faltings.Calculus.structureSheafUnitSection
 #print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection
+
+#print axioms ArithCoh.Faltings.Calculus.structureSheafUnitSection_eval
+#print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection_image
+#print axioms ArithCoh.Faltings.Calculus.structureSheafUnitSection_normSq
+#print axioms ArithCoh.Faltings.Calculus.pulledStructureSheafUnitSection_normSq
