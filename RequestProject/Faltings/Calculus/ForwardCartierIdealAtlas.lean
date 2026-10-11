@@ -168,7 +168,7 @@ theorem schemeResidueFiniteKernel_eq_of_same_ideals
   by_cases hpq : p = q
   · subst q
     rfl
-  · rw [if_neg hpq, if_neg hpq]
+  · simp only [if_neg hpq]
     apply Finset.sum_congr rfl
     intro z _
     rw [schemeCartierMultiplicity_eq_of_same_ideals
