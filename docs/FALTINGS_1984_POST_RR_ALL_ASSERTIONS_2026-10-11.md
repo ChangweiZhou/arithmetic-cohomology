@@ -66,9 +66,9 @@ Status key: W = conditional source WIP, not typechecked or attached to original 
 | Z01 | 419–420 | Zeta setup: positivity and -2 components; assertion r>0⇒g>1 | **FLAG** | The printed genus implication needs repaired hypotheses; see note |
 | Z02 | 420 | Original effective Arakelov divisor Dirichlet series modulo -2 curves | **M** | Actual divisors, local finiteness and quotient |
 | Z03 | 420 | Finitely generated degree-zero quotient and finite-index representatives | **M** | Original arithmetic class group/MW/vertical quotient |
-| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **P** | DivisorZetaUnitBalancedL2; real quotient not attached |
-| Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **P** | ArakelovInfiniteFibreExtension; original geometry missing |
-| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | DivisorZetaFixedClassLattice; section/unit bridge missing |
+| Z04 | 420 | Fixed-class divisors parameterized by nonzero integral sections modulo units | **W** | UnitOrbitSectionSeries + WeightedUnitBalance + BalancedUnitOrbits construct actual O_K-unit quotient, representative injection, all-place balance and series comparison; original Γ(X,O(D)), principal-divisor and (-2) geometric identification OPEN |
+| Z05 | 420–421 | Arch λ coefficient and pairing projection identity | **W** | WeightedUnitBalance derives actual multiplicity/product-formula invariance; ActualUnitEpstein derives weighted L² Green→Epstein source exponent without hNormUpper; geometric original metric/pairing still OPEN |
+| Z06 | 421 | Fixed-class lattice series convergence at Re(s)>h0/r | **W** | FixedClassLattice + UnitOrbitSectionSeries derive summable lattice and unit-orbit comparison; actual integral Γ and Green norm setup, orbit-to-effective-divisor identification still OPEN |
 | Z07 | 421 | Fixed-class meromorphic continuation and positive simple pole | **M** | Actual Epstein / quotient/covolume comparison |
 | Z08 | 421 | Proper K*-stable subvariety lowers abscissa by dimension drop | **M** | Original algebraic bad locus and lattice count |
 | Z09 | 421 | Finite-index class choice contributes only bounded perturbations | **W** | FiniteIndexCosetGaussian derives translated/coset Gaussian summability; original Picard finite-index quotient, representatives and weighted counting remain open |
@@ -192,3 +192,38 @@ These three source modules and the updated
 `FaltingsZ13UniformPackingAudit.lean` are UNCOMPILED WIP,
 not accepted mathematical proof certificates.
 The register remains 74 items, with Z13/Z10 still W.
+
+## Latest reverse wave: actual integral-unit quotient, p.420–421
+
+The reverse frontier was Z13's unproved transfer from balanced section
+shells to the original unit-quotiented arithmetic divisor series.
+The existing `DivisorZetaDirichletUnitRadius` already produced a
+genuine unit on Mathlib's reduced logSpace; the NEW code restores
+the omitted distinguished infinite place using the original weighted
+number-field product formula, with true multiplicities 1 and 2.
+
+- `DivisorZetaWeightedUnitBalance`: derives all-place log balancing
+  for a real array from a genuinely constructed O_K unit, plus
+  weighted-mass invariance and `[K:Q]=∑_w mult(w)`.
+- `DivisorZetaUnitOrbitSectionSeries`: actual O_K units act
+  invertibly on nonzero integral sections; construct
+  `MulAction.orbitRel.Quotient`, injective `Quotient.out`
+  representatives, and derived orbit-series-to-lattice summability.
+- `DivisorZetaBalancedUnitOrbits`: choose one Dirichlet-balanced
+  representative per genuine unit orbit and show injectivity,
+  all-place norm bound, mass invariance and series inequality.
+- `DivisorZetaActualUnitEpstein`: supply actual weighted L²
+  norm S from log norms and source Green bound, then derive
+  `S≤k·exp(2*(λ/k+dB+C_K))` and the exact
+  `exp(-srλ)≤exp(srk(dB+C_K))*(S/k)^(-srk/2)` without
+  an arbitrary hNormUpper or hUnitBalanced input. It also
+  derives genuine quotient-height invariance from local scaling.
+- Focused non-running checker:
+  `RequestProject/Verification/FaltingsZ04UnitOrbitAudit.lean`.
+  Report: `docs/FALTINGS_1984_REVERSE_Z04_UNIT_ORBIT_GREEN_EPSTEIN_2026-10-11.md`.
+
+**Not yet discharged on the original source:** actual integral H⁰ module and
+original K-unit action, complete original metric/Green covariance,
+divisor-vs-unit-orbit equivalence including perpendicular (-2)-curves,
+the fixed-class positive simple pole Z07, and Lean typechecks. As
+always: SOURCE-WIP only; no root import, CI, or main merge.
