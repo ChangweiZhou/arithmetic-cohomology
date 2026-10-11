@@ -47,9 +47,7 @@ theorem boundaryEnergy_ge_tangent
       (2 * boundaryFlux u v s - 2 * F0) s
     convert (boundaryEnergy_hasDerivAt u v hu s).sub
       ((hasDerivAt_id s).const_mul (2 * F0)) using 1
-    · funext r
-      rfl
-    · ring
+    all_goals ring
   have hdiff : Differentiable ℝ G := fun s => (hG s).differentiableAt
   have hmono : MonotoneOn G (Set.Ici (0 : ℝ)) := by
     apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
