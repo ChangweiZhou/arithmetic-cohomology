@@ -128,10 +128,12 @@ residue-degree case. Do not use it to assert full original geometry.
 **F1 (immediate)**: Starting from the actual arithmetic scheme,
 construct the Cartier local equations for each original
 codimension-one divisor on regular charts, prove finite support of
-all proper closed intersection points, and prove their quotients
-have finite length. Then instantiate the existing new
-`hFinite` hypotheses. This is the main local geometric gate;
-do not replace it with arbitrary numbers or assume the final pairing.
+all proper closed intersection points, and prove the local stalk is
+Noetherian with the intersection quotient zero-dimensional.
+A CONCURRENT same-branch producer now derives finite length from
+these hypotheses (see below), so a separate naked `hFinite`
+input is no longer the central frontier. Do not replace the
+remaining genuine geometric conditions with arbitrary numbers.
 
 **F2**: Show the actual morphism on finite residue fields
 `κ(v) → κ(x)` is a finite extension and derive its cardinal
@@ -166,3 +168,35 @@ Run kernel axiom checks from the narrow audit files and the repository's
 source gate before accepting/merging. Until then this is mathematical
 source work, NOT confirmed Lean compilation. Avoid rerunning the
 multi-thousand-import root just for a local step.
+
+
+## Concurrent same-branch forward progress identified before closeout
+
+During the same shared-branch iteration, another agent committed
+`FiniteCartierIntersectionArtinian.lean` and
+`ForwardResidueIsolatedIntersection.lean`
+(commit `5bd702f2` for the second producer). These did NOT modify or
+overwrite the present forward files. They complement rather than
+duplicate the corrected residue-weighted construction:
+
+- `finiteCartierIntersectionLength_ne_top_of_zeroDim` takes the
+  original local algebra A, proves that a NOETHERIAN quotient
+  A/(f,g) of Krull dimension zero is Artinian, and derives
+  `Module.length A (A/(f,g)) != ⊤`. It does NOT assume finiteness
+  of length as a premise.
+- `schemeFiniteResidueIntersection_mul_left_of_zeroDim` attaches
+  that exact finiteness producer to the **actual residue-cardinality
+  weighted** finite arithmetic additivity theorem.
+- `originalSurface_residue_forward_reverse_glue_of_zeroDim`
+  similarly discharges the former `hFinite` premise on the general
+  corrected Weil/Cartier forward–reverse chart join.
+
+The new mathematical frontier is therefore more precise:
+**construct the regular Noetherian original-surface stalks and the
+zero-dimensional quotient for a genuinely PROPER meeting of two
+distinct Cartier divisors**. A generic projective-flat model or
+just `p != q` does NOT supply that by itself. The actual source
+residue-degree comparison, self-adjunction and Green metric remain.
+
+Both concurrent files are likewise WIP source: no independently
+observed Lean compilation or kernel-axiom receipt at this checkpoint.
