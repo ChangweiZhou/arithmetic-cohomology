@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthDiskModeCartesian
+#print axioms ArithCoh.Archimedean.WentworthCollar.secondDirectional_eq_iteratedFDeriv
+#print axioms ArithCoh.Archimedean.WentworthCollar.laplace_eq_iteratedFDeriv
+#print axioms ArithCoh.Archimedean.WentworthCollar.laplace_complexCoordinate
+#print axioms ArithCoh.Archimedean.WentworthCollar.harmonic_complexCoordinate
+#print axioms ArithCoh.Archimedean.WentworthCollar.diskModePart_harmonic
+#print axioms ArithCoh.Archimedean.WentworthCollar.diskModePart_laplace

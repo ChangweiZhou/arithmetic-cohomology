@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.WentworthSmoothDiskDtN
+#print axioms ArithCoh.Archimedean.WentworthCollar.complexCoordinate_roundPoint
+#print axioms ArithCoh.Archimedean.WentworthCollar.diskModePart_boundary
+#print axioms ArithCoh.Archimedean.WentworthCollar.diskModePart_radial_hasDerivAt
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_diskModePart
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_diskModePart
+#print axioms ArithCoh.Archimedean.WentworthCollar.modePartH_re_add_im
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_inner_symm
+#print axioms ArithCoh.Archimedean.WentworthCollar.inner_modePartH_normal
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeff_roundDiskNormalTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_scaled_eq_absD
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_mean_zero
