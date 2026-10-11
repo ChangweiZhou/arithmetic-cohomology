@@ -37,7 +37,6 @@ Do not import these drafts into RequestProject.Faltings.lean.
 #print axioms ArithCoh.Faltings.Calculus.numberFieldUnitLogRadius_nonneg
 #print axioms ArithCoh.Faltings.Calculus.numberField_exists_weighted_all_place_balancing_unit
 
-#print axioms ArithCoh.Faltings.Calculus.arithmetic_unit_smul_nonzero
 #print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbitRep_injective
 #print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbitRep_related
 #print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbit_weight_independent
