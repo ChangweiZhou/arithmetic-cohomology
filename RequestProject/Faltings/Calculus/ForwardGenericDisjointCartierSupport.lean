@@ -1,5 +1,6 @@
 import RequestProject.Faltings.Calculus.ForwardFiniteCartierBadPrimes
 import Mathlib.RingTheory.Spectrum.Prime.Topology
+import Mathlib.AlgebraicGeometry.Fiber
 
 /-!
 # Faltings 1984 §2: generic-disjoint Cartier divisors have finite crossings
@@ -56,6 +57,27 @@ def originalCartierMeetingGenericDisjoint
     (E F : RelEffCartierDivisor C.f) : Prop :=
   (⊥ : PrimeSpectrum (𝓞 K)) ∉
     Set.range (originalCartierMeetingToBase C E F)
+
+/-- The generic-disjointness condition is EXACTLY emptiness of
+the ACTUAL scheme-theoretic generic fibre of the Cartier meeting.
+This uses the existing Mathlib equivalence between emptiness of
+a fibre product and disjointness of the corresponding morphism
+images; no abstract generic-fibre disjointness class is postulated. -/
+theorem originalCartierMeetingGenericDisjoint_iff_emptyGenericFibre
+    (C : ProjectiveFlatRelativeCurve K)
+    (E F : RelEffCartierDivisor C.f) :
+    originalCartierMeetingGenericDisjoint C E F ↔
+      IsEmpty ((originalCartierMeetingToBase C E F).fiber
+        (⊥ : Spec (CommRingCat.of (𝓞 K)))) := by
+  change
+    (⊥ : PrimeSpectrum (𝓞 K)) ∉
+        Set.range (originalCartierMeetingToBase C E F) ↔
+      IsEmpty (pullback (originalCartierMeetingToBase C E F)
+        ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
+          (⊥ : Spec (CommRingCat.of (𝓞 K)))))
+  rw [Scheme.isEmpty_pullback_iff,
+    Scheme.range_fromSpecResidueField]
+  exact Set.disjoint_singleton_right.symm
 
 /-- SOURCE PRODUCER: a nonzero algebraic integer annihilating the
 meeting's image is DERIVED from genuine closedness of the finite
