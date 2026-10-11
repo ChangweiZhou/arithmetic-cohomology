@@ -1,0 +1,320 @@
+**The updates give a clearer result than “the mechanism failed”: the endpoint mechanism survives as a detector, but the proposed inference from detection to independent control has failed. Separately, the new cusp stress test failed to produce an admitted adverse sequence—not because its geometry failed, but because its construction did not suppress the remaining arithmetic cost.**
+
+Those are different failures, with different consequences.
+
+I reviewed both active branches: `codex/parshin-branch` at **`fbf28c9`** and the re-created `codex/parshin-ramification` at **`9bbd431`**. The latter contains substantial work newer than Claude’s sixth-scan summary, including the executed cusp stress test. Reading only the consolidated branch would miss that update.  
+
+I also independently replayed the **256 cusp construction/admission tests** and reproduced their result. I did not rebuild Lean or independently reprove the complete stable-model and arithmetic comparison arguments.
+
+## 1. What has actually been formalized
+
+The useful distinction is between verified calculations and their realization on the geometric objects.
+
+| Package | What the checked code establishes | What it does not yet establish |
+|---|---|---|
+| `TangentSeparation`, `8bd2e007` | Gram estimates, finite weighted projector-gap argument, canonical-conic kernel, explicit mixed determinant; reported 47 audited declarations | The matrix’s identification with the actual mixed Abel–Jacobi differential, including periods and transport |
+| `EndpointJetContact`, `e4ee9358` | Endpoint Taylor expansion, exact \(\mathbf Z_5\) jet orders, arbitrary-depth example, coordinate-shift and completed-node maps; reported 60 declarations | Complete geometric jet/Petri realization and global equivariant smoothing |
+| `AbelJacobiContact`, `4ca6432e` | Actual rational-function cocycles and logarithmic derivatives, formal simple zeros, unit comparisons, and the arbitrary-depth unit-packet theorem; reported 44 declarations | Relative Jacobian incidence, endpoint elimination and its identification with the actual residual Petri divisor |
+| `CuspStress`, `9bbd431` | Polynomial separability, projective singular-locus and normalization identities, infinity checks, and the birational node-chart identities; reported 205 declarations | The global stable scheme, actual Hodge lattice and arithmetic height comparison as Lean objects |
+
+These are substantive calculations, not merely declarations that assume every conclusion. But their geometric boundaries are explicitly retained in the source. In particular, `MixedBlock.lean` states that its matrix definition is **not** the identification with a geometric Abel–Jacobi derivative.     
+
+The most important new formalization is actually a **negative theorem**: a unit higher jet can coexist with arbitrarily deep lower-order contact.
+
+## 2. The endpoint stress test decisively rejects one proposed mechanism
+
+The endpoint expansion now has the form
+\[
+\det(A(u),A(v))
+=
+uv(v-u)\left(
+\frac{\operatorname{Wr}(P)}2
++\frac{\operatorname{Wr}'(P)}6(u+v)
++\text{higher terms}
+\right).
+\]
+
+At a Weierstrass point, the first coefficient vanishes while the next can be nonzero. The tempting interpretation was that the higher jet might supply an independent constraint missing from the Wronskian/Petri detector.
+
+The arithmetic example disproves that inference.
+
+### The exact example
+
+On
+\[
+M_m:\quad
+y^2=x(x-1)(x-2)(x-3)(x-4)+5^{2m},
+\qquad P_m=(0,5^m),
+\]
+the source computes
+\[
+\operatorname{Wr}(P_m)=\frac{5^m}{1728},
+\]
+and
+\[
+\operatorname{Wr}'(P_m)
+=\frac{24+25\cdot5^{2m}}{41472}.
+\]
+
+Thus the actual coefficients used in `Arithmetic.lean` are
+\[
+c_2=\frac{5^m}{3456},
+\qquad
+c_3=\frac{24+25\cdot5^{2m}}{248832},
+\]
+and
+\[
+\boxed{v_5(c_2)=m,\qquad v_5(c_3)=0.}
+\]
+
+The theorem
+`arbitrarily_deep_contact_with_unit_third_jet`
+proves the corresponding unboundedness statement in \(\mathbf Z_5\), for arbitrary \(m\), not merely for a finite sample. Its identification with the full geometric jet construction remains separately stated.  
+
+**The correct interpretation is that the third jet detects the simplicity of the zero, not the distance of an arithmetic point from that zero.**
+
+A regular coordinate \(w\) has a unit derivative, but points \(w=5^m\) still approach its zero to arbitrary order. The example realizes precisely that phenomenon in the proposed endpoint coefficients.
+
+### This does not contradict the earlier mixed determinant
+
+The previously derived
+\[
+-\frac{(q-p)^2}{8u(P)u(Q)}
+\]
+detects a response to **unit motion in a transverse deformation parameter**. It does not bound how small that parameter can be along a chosen family or arc. The matrix calculation remains valid; the hoped-for stronger interpretation does not follow. 
+
+Accordingly, we should preserve the endpoint mechanism as a tool for detecting infinitesimal geometry, but stop treating **mere higher-jet nonvanishing** as a new constraint on contact.
+
+## 3. The extension calculation closes another apparent escape route
+
+The new code also formalizes why an apparent correction away from the boundary need not be new information.
+
+Suppose a residual equation is written
+\[
+h=a\,w+s\,b,
+\qquad a\text{ a unit},
+\]
+where \(s=0\) is the separating boundary and \(w\) lifts its Wronskian coordinate.
+
+The ideal identity
+\[
+(s,h)=(s,w)
+\]
+is invariant, but the individual term \(s\,b\) depends on the chosen lift of \(w\). For example,
+\[
+h=w-s
+\]
+becomes simply \(h=w'\) under the actual coordinate change \(w'=w-s\).
+
+`Extensions.lean` now proves that coordinate change, the associated ideal identities, and the exact truncated-order statement. It also gives the arc
+\[
+s=\pi,\qquad w=\pi+\pi^N,\qquad h=\pi^N.
+\]
+So the displayed correction can cancel to arbitrary order. 
+
+This gives us an important acceptance rule:
+
+> **A proposed “extra term” is not a mechanism until it survives the permissible changes of coordinates and trivializations.**
+
+My earlier suggestion to look for an additional term in the endpoint/Petri comparison was too permissive. The new formalization supplies the exact test it must pass.
+
+## 4. The torsion-incidence work adds geometry, but its scalar contact equation is not independent
+
+The new torsion construction has more content than another Taylor coefficient. It uses the actual candidate functions
+\[
+f_{ij}(x)=\frac{x-a_i}{x-a_j},
+\qquad
+\rho_{ij}=d\log f_{ij}
+=\frac{(a_i-a_j)\,dx}{(x-a_i)(x-a_j)},
+\]
+together with their multiplicative and additive cocycle relations.
+
+The paper argument relates these to representing a relative two-torsion class as an Abel–Jacobi point difference. For the computed \(M\!-\!M\) channels, however, its conclusion is
+\[
+H_{ij}=u_{ij}h,
+\qquad u_{ij}\text{ a unit},
+\]
+where \(h\) is the same residual Petri parameter. The actual relative-Jacobian incidence and this geometric comparison are not yet formalized.  
+
+The checked theorem `packet_unbounded` makes the scalar limitation explicit:
+\[
+H_i=u_i h,\quad u_i\in R^\times
+\quad\Longrightarrow\quad
+v(H_i)=v(h)
+\]
+for every channel. Choosing \(h=\pi^m\) makes every order equal to \(m\).
+
+**Increasing the number of unit-equivalent detectors does not produce independent contact information.** 
+
+There is nevertheless information in the ratios:
+\[
+\frac{\rho_{ij}}{\rho_{k\ell}}
+=
+\frac{a_i-a_j}{a_k-a_\ell}
+\frac{(x-a_k)(x-a_\ell)}
+     {(x-a_i)(x-a_j)}.
+\]
+These vary with branch configuration. They record geometry *along* the hyperelliptic locus even when the common vanishing parameter has been removed. What has not been found is a relation making those tangential data constrain the independent normal parameter \(h\). Claude’s mechanism-status note makes this distinction explicitly. 
+
+### An additional normalization issue worth retaining
+
+There are two different meanings of “unit” in these calculations.
+
+`LocalSeries.lean` proves unit comparisons in a formal power-series ring **over a field**. `Contact.lean` assumes units in an **arithmetic DVR**. The former does not automatically supply the latter.
+
+The example’s leading ratio \(15\) illustrates the distinction: it is a unit over \(\mathbf Q\), but not in \(\mathbf Z_5\). This is not a contradiction to a good-reduction unit statement under stronger hypotheses; it means the integral normalization must be proved before transferring the formal comparison into an arithmetic lattice. The source already keeps the relevant geometric realization open.  
+
+That is a concrete missing calculation—not a reason to construct another abstract interface.
+
+## 5. The newer cusp stress test has a different outcome
+
+The latest stress report on `parshin-ramification` studies
+\[
+C_a:\quad
+(XZ-Y^2)^2
+=
+a^2(X^2+2Z^2)(X^2-8XZ-2Z^2).
+\]
+
+Its important geometric correction is that the nonzero singular fibres have **one cusp**, not two nodes. The report derives a genus-two normalization, a non-Weierstrass attachment and an elliptic-tail replacement. The Lean package checks the equation-level certificates supporting that argument; the full stable-model and Hodge-lattice construction remains a paper argument. 
+
+For an integer parameter \(M\) on a specified progression, put
+\[
+P(M)=432M^4-1.
+\]
+The report’s arithmetic comparison gives
+\[
+h_F=\frac13\log M+O(1),\qquad
+D=\frac23\log M+O(1),
+\]
+\[
+W=\frac{10}{3}\log M+O(1),
+\qquad
+\delta_F=O(1).
+\]
+
+Thus its **field-free** coefficient-three discrepancy grows. But that is not the target the stress report ultimately tests: it retains a field-discriminant term. The report explicitly distinguishes these conclusions. 
+
+### Why the retained-field stress has not succeeded
+
+For a prime \(p\ge5\), let \(k=v_p(P(M))\). The report computes the required local semistabilizing ramification index
+\[
+e_0=\frac6{\gcd(6,k)}.
+\]
+Its resulting field cost is
+\[
+S(M)=
+\sum_{p\mid P(M)}
+\left(1-\frac{\gcd(6,v_p(P(M)))}6\right)\log p.
+\]
+
+For its chosen semistabilizing fields, the proposed score becomes
+\[
+\boxed{
+W-3(D+\delta_F)-\beta d_L
+=
+\frac13\log P(M)-\beta S(M)+O(1).
+}
+\]
+At the report’s calibration \(\beta=3\), an adverse linear-growth sequence needs
+\[
+S(M)\le\left(\frac19-\varepsilon\right)\log P(M).
+\]
+
+Consequently, large contact or a positive field-free discrepancy is not enough. The construction must produce unusually small **total weighted field cost**. These are the costs already specified in this stress test, not a new requirement added to the endpoint investigation. 
+
+### I reproduced the executed failure
+
+The script forces a prime-power divisor, removes its known sixth-power part, and writes
+\[
+P=A Z^6.
+\]
+Its sufficient admission gate is the exact integer inequality
+\[
+\boxed{A^{300}\le P^{37}.}
+\]
+
+My independent replay returned:
+
+| Quantity | Result |
+|---|---:|
+| Construction attempts | 256 |
+| Admissions | **0** |
+| Best \(\log A/\log P\) | \(0.7319338210109977\) |
+| Required threshold | \(37/300\approx0.1233333333\) |
+| Best record | \(p=229\), prescribed depth \(12\) |
+
+This agrees with the archived receipt. The gate is sufficient, not necessary: unrecognized higher powers in the remaining cofactor might improve the exact \(S(M)\). Therefore the run proves neither that all candidates are harmless nor that no adverse sequence exists. It establishes that **this generator supplied no admitted candidate**.  
+
+### Why simply extending the search is poorly motivated
+
+There is a straightforward size diagnosis.
+
+The generator usually creates a parameter of size roughly \(p^k\) to force divisibility by \(p^k\). Since \(P(M)\) has degree four, one then expects
+\[
+\log P\approx4k\log p.
+\]
+Removing that forced factor leaves approximately
+\[
+\frac{\log A}{\log P}
+\approx1-\frac{k}{4k}
+=\frac34.
+\]
+
+That is close to the observed best value \(0.7319\), and far from \(0.1233\).
+
+This is a **scaling explanation, not an impossibility theorem for all lifted roots**. It shows what a successful replacement must change: it needs unusually small lifts, coordinated large powers, or a whole-value identity—not merely a larger version of the same local lifting search.
+
+## 6. What I recommend doing next
+
+### First: close the failed inference, not the entire Abel–Jacobi programme
+
+The following conclusions should now be treated as settled limitations of the present approach:
+
+**A unit third jet does not constrain second-jet contact. A coordinate-dependent smoothing correction is not an invariant. A packet of unit multiples of \(h\) supplies no independent scalar contact constraint.**
+
+The valid tangent-separation and endpoint-response calculations remain useful. They describe what can be detected and how. They should not be repeatedly promoted into statements about contact depth.
+
+Likewise, the proposed full \(D_4\) mixed-rank calculation is a separate geometric question. Completing it would not, by itself, undo the stress-test result. It should not be the automatic next response to this failure.
+
+### Second: perform a short, targeted test of the two uncomputed torsion-channel types
+
+The current source splits the 28 channels as
+\[
+28=10+15+3,
+\]
+corresponding to \(M\!-\!M\), \(M\!-\!E\), and \(E\!-\!E\). Only the first type has been worked out in the reported geometric calculation. The others require different component and twister bookkeeping. 
+
+**My proposed next mechanism experiment is one representative \(M\!-\!E\) channel and one representative \(E\!-\!E\) channel, on the same completed family.**
+
+The output should be their actual incidence equations and their transformations under the required twisters and frame changes. After removing only justified common factors, ask whether they retain anything beyond:
+
+\[
+\text{the same residual parameter }h
+\quad+\quad
+\text{branch-moduli-dependent units}.
+\]
+
+This has a clear stopping rule. If both reduce to the same scalar normal direction, record that and stop adding scalar detectors. If an additional intrinsic component remains, identify precisely what it measures before undertaking more formalization.
+
+Claude’s theta-null description already suggests that the horizontal support is still the hyperelliptic divisor. Therefore these missing channels are **not presumptive evidence of a new divisor**; their value is in checking the full incidence structure and normalization, which the current \(M\!-\!M\) calculation does not settle. 
+
+### Third: change the stress construction before allocating more runs
+
+For the cusp programme, the next candidate should first come with an explicit explanation of why its **whole** remaining cofactor or exact weighted \(S(M)\) can improve on the current \(3/4\)-scale loss.
+
+An isolated additional prime power is not that explanation. Nor is a larger parameter census.
+
+The report itself reaches this conclusion: its executed generator failed the sufficient cofactor gate, and ordinary enlargement of the height range is not the next step. It also correctly refuses to turn the earlier stress-design document into evidence that those proposed tests have been executed.  
+
+These two next tasks should remain separate: the torsion-channel calculation tests **geometric independence**, while the cusp construction tests a specified **global compensation pattern**.
+
+## Bottom line
+
+**The new work has eliminated a false route more convincingly than it has supplied a replacement. That is useful progress, provided we do not restart the same route under another name.**
+
+The endpoint and torsion calculations show that we can detect the residual hyperelliptic divisor very accurately. What has failed is the expectation that extra derivative information or additional unit-equivalent channels automatically constrain approach to that divisor.
+
+The cusp experiment gives a complementary lesson: even when the local geometry produces an adverse contribution, a construction can lose through costs elsewhere. Its exact replay exposes a specific defect in the generator, not a verdict on the final target.
+
+**The next mechanism calculation should be the two missing torsion-channel types with their actual integral normalization. The next stress run should wait for a construction that changes the whole-value scaling. More jet order, more conditional pairing identities, and more of the same Hensel samples would not address what these tests actually revealed.**

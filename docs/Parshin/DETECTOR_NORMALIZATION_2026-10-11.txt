@@ -1,0 +1,73 @@
+INTEGRAL DETECTOR NORMALIZATION — 2026-10-11
+
+Purpose
+The supplied endpoint/torsion/cusp synthesis is primarily an audit of existing
+results. This iteration closes its concrete coefficient-ring gap: field units
+cannot be silently treated as arithmetic units. It does not introduce another
+Input structure or repeat the existing endpoint or cusp calculations.
+
+New theorem and its exact scope
+Work in a commutative coefficient ring R. Let 2, delta=a_i-a_j and the five
+branch differences d_k=a_0-a_k be units in R. Put x=a_0+u^2. The normalized
+coordinate expressions are
+  rho_ij = u * 2 delta / ((d_i+u^2)(d_j+u^2)),
+  Wr     = u * 8 / product_k(d_k+u^2).
+Their comparison is the actual power-series unit
+  Q(u) = delta/4 * product_{k != i,j}(d_k+u^2).
+IntegralSeries constructs both normalized expressions and Q as units of R[[u]],
+proves cancellation, its explicit polynomial formula, its constant coefficient,
+and rho_ij=Q*Wr. The theorem comparison_constant_normalized checks the chosen
+unit called two is the actual element 2. The factors d_k+u^2 are units because
+their constant coefficients are units of R itself.
+
+This is stronger than a fraction-field comparison: it applies to an arithmetic
+DVR whenever these branch-unit conditions hold. Those conditions are explicit
+algebraic restrictions, not an assertion that every integral curve model has
+separated branches. The coordinate expressions still need to be identified
+with the geometric integral differentials in an actual relative family.
+
+The supplied branch example
+For branches 0,1,2,3,4,5, with attachment at 0 and detector 1,2, the cancelled
+comparison is
+  Q(u) = -(u^2-3)(u^2-4)(u^2-5)/4.
+FiveAdic proves its constant is 15, a unit over Q but a nonunit over Z_5 with
+exact order one. It proves Q itself is not a unit in Z_5[[u]]. It also proves
+that the displayed sextic reduces to
+  x^2(x-1)(x-2)(x-3)(x-4)
+over F_5, so zero is a repeated residue root. The example therefore fails the
+integral branch-unit conditions. This does NOT establish bad reduction for
+every model of the curve, nor provide a good-reduction counterexample to the
+integral unit theorem. The raw Wronskian expression is not asserted to be an
+integral basis in this example.
+
+Source-to-proof disposition
+* Higher unit endpoint jets with unbounded second-jet contact: already proved
+  by EndpointJetContact.Arithmetic on origin/codex/parshin-branch, notably
+  arbitrarily_deep_contact_with_unit_third_jet. Not copied or merged here.
+* Changes h=a*w+s*b and deep cancelling arcs: already proved by
+  EndpointJetContact.Extensions, including boundary_ideal_unit and
+  deep_extension_arc on that branch. Not duplicated here.
+* M-M rational dlog and field-local comparison, unbounded DVR packet order:
+  already in AbelJacobiContact on this branch. The present integral comparison
+  addresses its normalization gap; it does not furnish incidence geometry.
+* Cusp construction and retained-field-discriminant stress score: already in
+  CUSP_STRESS_2026-10-11.txt and CuspStressAlgebra/Singular/NodeChart. No new
+  adverse sequence or BMY counterexample is claimed. Keep full thickness and
+  the field-discriminant term. A failed search is not an impossibility theorem.
+* M-E and E-E torsion channels, relative Jacobian incidence, actual Petri
+  comparison, and global arithmetic bounds remain open. The source supplies
+  research obligations rather than constructed equations for these channels;
+  none has been made a theorem by assuming its desired geometric conclusion.
+
+Verification
+Run python3 scripts/check_detector_normalization.py. It freezes the local
+source import closure, compiler/runtime inputs and verbatim research source,
+checks forbidden proof shortcuts, runs a focused Lake build, and recursively
+checks every declaration in the two producer modules against the standard Lean
+axioms propext, Classical.choice and Quot.sound. The JSON and focused log record
+the actual outcome. No full-repository build is requested or claimed.
+
+Completed verification: focused build passed (3,177 jobs); 39 declarations
+in the two producer modules passed recursive kernel/axiom audit. The 15-file
+local import closure passed the source guard and frozen input hashes were
+unchanged. Only the three standard Lean logical axioms occurred.
