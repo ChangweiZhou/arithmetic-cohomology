@@ -1,0 +1,111 @@
+Ciani elliptic quotient / skeletal audit — Lean formalization
+
+Branch: codex/parshin-ramification
+Entry point: RequestProject.Parshin.CianiSkeletalAudit
+Namespace: ArithCoh.Parshin.CianiSkeletalAudit
+
+The supplied parshin_ciani_skeletal_audit_20261010.zip is preserved byte-for-byte
+under sources/ciani_skeletal_audit_20261010, including the source article, PDF,
+checker, original logs and result JSON. The eight manifest checksums are checked
+by our focused script. The source's reproduction and branch instructions were
+read as source material, not executed as user instructions. Archived checker
+logs are provenance and are not the evidence for the Lean claims below.
+
+Proved without geometric or analytic axioms
+
+Skeleton.lean: the sharp edgewise sum-of-squares bound 4 for three real flows;
+the integer slope version; summation of the three degree-two energy identities
+with zero bridge flows, giving sum ell_i <= 2 delta_0; and positive weighted
+global summation. The coefficient 2 is derived, rather than assumed globally.
+The geometric edge constraints, bridge vanishing and energy identities are
+explicit inputs. No restriction on a residue prime occurs in this argument.
+
+Characters.lean: an orientation-preserving fixed edge makes the other two
+real-character flow coefficients vanish. With the degree-two fixed-edge
+hypothesis, this proves slope-two exclusion and the edge budget. Ordinary
+kernel evaluation proves exactly 33 admissible signed patterns, with no
+native_decide. This does not construct a group action on Berkovich skeleta.
+
+Moduli.lean: defines the given rational functions L, R, T, J0 and J1 over the
+reals. For |a| <= 1 and q >= 4 it proves the stated factor estimates and
+0 < J0 <= 16*13^3/9, 0 < J1 <= 16*61^3/9 < 404000.
+For 0 <= q <= 1/16 it also proves the old small-band cutoff 404000.
+It proves J1(0,q) equals the one-parameter rational function and, for q >= 1,
+0 < J1(0,q) <= 42592. These are proofs for every real parameter satisfying the
+bounds, not finite rational sample checks. Denominator positivity is proved.
+The identification of these functions with actual elliptic j-invariants is
+not introduced as a theorem about constructed elliptic curves.
+
+Denominator.lean: for every primitive signed integer pair (m,n), proves
+  gcd(16*(m^2+12*n^2)^3, (n*(m^2-4*n^2))^2) divides 65536,
+and hence is 2^c for some c <= 16. The proof uses Bezout, coprime factors and
+power-gcd divisibility, and covers all parity cases at once. The archive's
+four finer exact v2 case formulas are not separately formalized.
+
+Arithmetic.lean: constructs the actual rational N/D^2, proves
+  |D|^2 = den(N/D^2) * 2^c,
+  2 log |D| = log den(N/D^2) + c log 2,
+with c <= 16. Thus, from log den(N/D^2) <= 2 D0, it derives
+  log |n(m^2-4*n^2)| <= D0 + 8 log 2.
+D must be nonzero. The logarithmic ledger is derived from actual rational
+reduction, rather than supplied as an assumption. Identification of the
+stable elliptic discriminant with this log denominator is still geometric.
+
+Pell.lean: constructs (U,V) recursively from (1,0) by (3U+4V,2U+3V).
+Proves U^2 = 2 V^2 + 1, primitive coprimality, and U >= n+1. The exact pole
+expression is
+  J1(0,(V/U)^2) = 64*(8 U^2-3)^3/(2 U^2-1).
+For U >= 1, its value lies between 4000 U^4 and 32768 U^4.
+It follows that the sequence exceeds every real bound. This proves the
+failure of a uniform j cutoff on all parameters; it does not establish a
+counterexample to a coefficient-one arithmetic inequality. No asymptotic
+modular-expansion theorem for A_infinity is claimed here.
+
+Conditional arithmetic and compactness consequences
+
+Ledger.lean: from sum Delta_i <= 2 D0, the stable isogeny-height estimate,
+12 h_i = Delta_i + A_i, the stated normalized Noether identity and the Wilms
+lower bound as explicit hypotheses, proves the exact signed all-parameter
+bound
+  W <= D0-D1 + sum A_i
+       + 6 log 8 + 12 log(2 pi) + 6 log(2 pi^4).
+Given A_i <= log(1+|j_i|)+Cmod, it derives the explicit logarithmic remainder
+and accounts for the two equal quotients. The uniform-cost corollary introduces
+no second lattice-index/isogeny charge.
+
+UniformRegion.lean: proves that a continuous real modular-cost function on
+[-404000,404000] has a uniform upper bound. Combining this with the explicit
+cutoffs gives existence of a single coefficient-one constant on
+  |a| <= 1, (0 < |s| <= 1/4 or |s| >= 2),
+and on the a=0 slice with (0 < |s| <= 1/4 or |s| >= 1).
+The valid-parameter predicate, the actual signed arithmetic bound and the
+continuous cost function are explicit hypotheses. Constants are uniform over
+the entire regions, independently of rational numerator/denominator heights.
+
+Verification
+
+Run python3 scripts/check_ciani_skeletal_audit.py. It builds only the focused
+Audit target and its import dependencies with the existing two-process limiter
+and one compiler thread per process. The private-import audit kernel-checks
+every declaration in all eight producer modules and recursively allows only
+propext, Classical.choice and Quot.sound. The script rejects proof escapes and
+freezes the local import closure, archive, compiler chain and Lake configuration.
+Actual results are in CIANI_SKELETAL_AUDIT_2026-10-10.verification.json and the
+adjacent focused-check log. The final check passed: 97 declarations across
+eight producer modules; only propext, Classical.choice and Quot.sound;
+source/config/compiler hashes unchanged. Lake's job count includes cached Mathlib dependency
+targets; this is not a full repository build.
+
+Remaining geometric and analytic frontier
+
+No actual Berkovich skeleton, compatible skeletal morphism, harmonic pullback,
+Tate circle or stable-model smoothing length is constructed. ABBR compatibility
+and its characteristic-two application remain external geometric inputs.
+The package does not construct the Ciani quotient elliptic curves, the actual
+degree-eight polarized isogeny, a Neron/Picard-to-dualizing comparison, or the
+standard elliptic/Noether identities and Wilms bound. Continuity and the
+all-parameter logarithmic modular-cost estimate are hypotheses, not results
+of a formalized modular product/Fourier expansion. Existing integral sandwich
+work is complementary and is not charged again or copied as an a=0 frame
+formula for the two-parameter family. Consequently the geometric coefficient-
+one theorem and full BMY/ABC are not claimed as end-to-end kernel results.
