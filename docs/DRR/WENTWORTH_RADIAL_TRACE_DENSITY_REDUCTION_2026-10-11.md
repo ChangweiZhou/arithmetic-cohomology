@@ -152,3 +152,24 @@ CI or whole-repository build was run.
 
 This mathematical note is not Wentworth Proposition 3.5, the determinant
 limit \(1/2\), or the spin-1 bosonization theorem.
+
+
+## Additional direct geometric producer (this iteration)
+
+\`ComplexFibreSmoothScalarRealDiskEnergyBound.lean\` proves, by composition
+of the **actual** global form-energy identity, nonnegative compact-exterior
+energy, and the original real-projection contraction, that every globally
+smooth complex scalar \`f\` obeys the disk-local bound
+\[
+ \int_{|z|\le e^b} |\nabla\operatorname{Re}(f\circ\phi^{-1})(z)|^2\,dx\,dy
+ \le 4\,\mathcal E_{\bar\partial}(f),
+\]
+with the disk field constructed using the original cutoff/chart carrier.
+In Lean the endpoints are
+\`complexFibreSmoothRealScalar_roundDisk_energy_le\` and
+\`complexFibreSmoothScalar_realPart_roundDisk_energy_le\`.
+This eliminates a separate local energy axiom for the smooth-core part of
+the proposed graph-to-Sobolev argument. It does not yet prove the completed
+graph trace inequality or real-L² trace density, which require extension by
+closure and an anchored trace theorem. The source and audit declarations
+have been published but not kernel-compiled in this environment.

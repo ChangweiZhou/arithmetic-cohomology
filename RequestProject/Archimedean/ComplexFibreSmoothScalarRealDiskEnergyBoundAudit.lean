@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealDiskEnergyBound
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothRealScalar_roundDisk_energy_le
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_roundDisk_energy_le
