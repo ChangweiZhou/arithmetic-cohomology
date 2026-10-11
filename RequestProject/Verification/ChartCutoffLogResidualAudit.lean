@@ -1,0 +1,22 @@
+import RequestProject.Archimedean.ChartCutoffLogResidual
+
+/-! Direct recursive trust audit of the genuinely constructed smooth compact residual. -/
+
+#print axioms ArithCoh.Archimedean.chartLog_chartLaplacian_eq_localEuclideanLaplacian
+#print axioms ArithCoh.Archimedean.chartLogResidual
+#print axioms ArithCoh.Archimedean.chartLogResidual_eq_zero_of_eventuallyEq_const
+#print axioms ArithCoh.Archimedean.chartLogResidual_eventuallyEq_zero_of_eventuallyEq_const
+#print axioms ArithCoh.Archimedean.chartLogResidual_tsupport_subset
+#print axioms ArithCoh.Archimedean.chartLogResidual_hasCompactSupport
+#print axioms ArithCoh.Archimedean.chartLogResidual_contDiffAt_of_ne
+#print axioms ArithCoh.Archimedean.chartLogResidual_contDiff_of_eventuallyEq_const
+#print axioms ArithCoh.Archimedean.chartLogCutoff
+#print axioms ArithCoh.Archimedean.chartLogCutoff_eventuallyEq_one
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_contDiff
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_hasCompactSupport
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_tsupport_subset
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_notMem_tsupport_pole
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_integrable
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_hasCompactSupport
