@@ -197,3 +197,45 @@ imports the new curvature algebra source and prints its axioms.
 The source has no declared `sorry` or `axiom`, but
 **it is not typechecked**. Run exactly that audit in the
 pinned local toolchain before accepting the algebraic milestone.
+
+
+## 6. Further original-geometric Green producer (same iteration)
+
+After the first mathematical audit, two more SOURCE modules were
+pushed on `codex/faltings-branch`:
+
+* `Theorem1OriginalGreenFrameInsertion.lean`
+  (`fcb2d01`; topology/scope repairs `9a1b5df` and explicit area
+  firewall `f1a56c4`): specializes the repeated-point potential
+  and chosen-frame norm to
+  `complexFibreMultiplicativeGreen` on the ORIGINAL
+  complex fibre. Green symmetry comes from the actual theorem
+  `complexFibreMultiplicativeGreen_reciprocity`, not from a
+  hypothetical M5 spectral Green structure; diagonal
+  `rho(q)= -Re(regularPart_q(q))` is computed from the constructed
+  Green logarithmic regular part, and the exact leading
+  ratio limit is REUSED from
+  `complexFibreMultiplicativeGreen_ratio_limit`.
+  This removes two old arbitrary scalar premises for the
+  local chosen-frame construction.
+* `Theorem1OriginalGreenResidueCovariance.lean`
+  (`efc66de`): applies the existing ACTUAL analytic chart
+  derivative theorem to the preceding Green ratio limit.
+  For overlapping charts `w=f(z)` with f'(0)≠0, it derives
+  the actual new-coordinate leading coefficient
+
+       exp(rho_z - log |f'(0)|),
+
+  with no separately supplied target-chart limit. This is the
+  cotangent/tangent frame transformation the source requires
+  for O(P)|P. Again: its global quotient-line metric and its
+  equality with the geometric determinant quotient norm are
+  NOT yet proved. The area P,A is still an arbitrary
+  original positive smooth area; the canonical genus-g
+  differential measure must still be identified.
+
+`RequestProject/Verification/FaltingsTheorem1OriginalGreenInsertionAudit.lean`
+was added (`cf1fde4`) and updated (`c2cef6a`) to check
+the precise derived local statements. It has not been executed
+with Lean. The section remains an auditable local proof source,
+not a full Theorem 1(iii) kernel certificate.
