@@ -1,0 +1,12 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarSmoothGraphCore
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothGraphCore_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothGraphCore_input
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothGraphCore_derivative
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothFormDbar_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothGraphCore_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreScalarSmoothFormDbar_norm_le_graph
