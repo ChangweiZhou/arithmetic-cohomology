@@ -28,6 +28,7 @@ by the desired final closed form is present.
 namespace ArithCoh.Archimedean.WentworthReverse
 
 open Filter
+open ArithCoh.Archimedean.Wentworth
 
 /-- The full paper-relative reverse implication through Proposition 5.1
 and Lemma 5.2, with no separately assumed anomaly lemma, no assumed
