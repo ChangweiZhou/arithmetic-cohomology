@@ -111,10 +111,12 @@ theorem splitting_from_delta_and_logQ_limits
       (nhds (logQPlus + logQMinus - wC0 ζd / 6))) :
     actualC (g₁ + g₂) =
       actualC g₁ + actualC g₂ - wC0 ζd := by
+  have hSix : Tendsto (fun _ : α => (6 : ℝ)) F (nhds 6) :=
+    tendsto_const_nhds
   have hscale : Tendsto
       (fun t => (6 : ℝ) * (logQT t - A_Q * L t)) F
       (nhds (6 * (logQPlus + logQMinus - wC0 ζd / 6))) := by
-    exact tendsto_const_nhds.mul hQ
+    exact hSix.mul hQ
   have hsum := hdelta.add hscale
   have hpoint (t : α) :
       (deltaT t + A_delta * L t) +
