@@ -1,0 +1,20 @@
+⚠ [3104/3116] Replayed RequestProject.Parshin.AbelJacobiYuanDGH.Multipoint
+warning: RequestProject/Parshin/AbelJacobiYuanDGH/Multipoint.lean:13:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.AbelJacobiYuanDGH.double_sum_triangle`:
+  [Module ℚ B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module ℚ B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3114/3116] Built RequestProject.Parshin.YuanDGHQuantitative.Bounds (8.3s)
+warning: RequestProject/Parshin/YuanDGHQuantitative/Bounds.lean:21:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3115/3116] Built RequestProject.Parshin.YuanDGHQuantitative (1.6s)
+ℹ [3116/3116] Built RequestProject.Parshin.YuanDGHQuantitative.Audit (49s)
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_MODULE RequestProject.Parshin.YuanDGHQuantitative.Bounds 9
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_MODULE RequestProject.Parshin.YuanDGHQuantitative.Diagonal 9
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_TOTAL_MODULES 2
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_TOTAL_DECLARATIONS 18
+info: RequestProject/Parshin/YuanDGHQuantitative/Audit.lean:8:0: YUAN_DGH_QUANTITATIVE_KERNEL_PASSED
+Build completed successfully (3116 jobs).
