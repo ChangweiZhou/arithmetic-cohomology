@@ -1,4 +1,5 @@
-import RequestProject.Faltings.Calculus.ForwardResidueIsolatedIntersection
+import RequestProject.Faltings.Calculus.FiniteCartierIntersectionArtinian
+import RequestProject.Round4E.ProjectiveCurve
 import Mathlib.AlgebraicGeometry.Noetherian
 
 /-!
