@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.ReverseDivisorClassExpansion
 import RequestProject.Faltings.Calculus.ReverseNodeNoetherToZetaGaussian
 
 /-!
@@ -11,3 +12,7 @@ a failed build means NO verification.
 #print axioms ArithCoh.Faltings.Calculus.rr_of_actual_node_noether_three_insertion_rules
 #print axioms ArithCoh.Faltings.Calculus.reverse_noether_rr_theta_to_zeta_gaussian
 #print axioms ArithCoh.Faltings.Calculus.reverse_original_node_noether_to_zeta_gaussian
+
+#print axioms ArithCoh.Faltings.Calculus.divisor_class_expansion_with_vertical_square
+#print axioms ArithCoh.Faltings.Calculus.divisor_class_expansion_le_of_actual_components
+#print axioms ArithCoh.Faltings.Calculus.divisor_zeta_gaussian_of_actual_vertical_components
