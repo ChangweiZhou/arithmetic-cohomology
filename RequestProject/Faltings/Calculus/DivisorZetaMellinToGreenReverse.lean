@@ -66,8 +66,6 @@ theorem fixedClass_green_positive_residue_from_theta_Mellin
       Z p = epsteinMellinFactor p *
         (2/(covol*(p-N)) + regularTail p))
     (hTail : Tendsto regularTail (𝓝[>] N) (𝓝 R))
-    (hFactor : Tendsto epsteinMellinFactor
-      (𝓝[>] N) (𝓝 (epsteinMellinFactor N)))
     (hEpsteinOrbitIdentification : ∀ s,
       N/(r*k) < s → s < N/(r*k)+deltaOrbit →
       (∑' q : Orbit, epstein s q) = Z ((r*k)*s))
@@ -91,7 +89,7 @@ theorem fixedClass_green_positive_residue_from_theta_Mellin
   have hEpsteinSource :=
     epstein_positive_pole_of_theta_Mellin_expansion
       N covol deltaM Z regularTail R
-      hN hcovol hdeltaM hMellin hTail hFactor
+      hN hcovol hdeltaM hMellin hTail
   have hRescaled :=
     epstein_pole_rescaled_to_arithmetic_parameter
       N r k (2*epsteinMellinFactor N/covol)
@@ -138,8 +136,6 @@ theorem fixedClass_green_positive_residue_at_source_abscissa
       Z p = epsteinMellinFactor p *
         (2/(covol*(p-n*k)) + regularTail p))
     (hTail : Tendsto regularTail (𝓝[>] (n*k)) (𝓝 R))
-    (hFactor : Tendsto epsteinMellinFactor
-      (𝓝[>] (n*k)) (𝓝 (epsteinMellinFactor (n*k))))
     (hEpsteinOrbitIdentification : ∀ s,
       n/r < s → s < n/r+deltaOrbit →
       (∑' q : Orbit, epstein s q) = Z ((r*k)*s))
@@ -166,7 +162,7 @@ theorem fixedClass_green_positive_residue_at_source_abscissa
     (n*k) covol r k unitFactor deltaM deltaOrbit
     Z regularTail R green epstein majorant
     hnk hcovol hr hk hUnit hdeltaM hdeltaOrbit
-    hMellin hTail hFactor
+    hMellin hTail
     (by
       intro s hs hsδ
       rw [hSigma] at hs hsδ
