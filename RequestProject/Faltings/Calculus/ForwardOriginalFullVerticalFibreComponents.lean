@@ -128,19 +128,10 @@ theorem originalVerticalFibre_allGlobalComponentPoints_overPrime
     C.f y = originalFiniteBasePrime v := by
   rcases hy with ⟨z, -, rfl⟩
   let vp := originalFiniteBasePrime v
-  have hSquare :
-      C.f.fiberι vp ≫ C.f =
-        CategoryTheory.Limits.pullback.snd C.f
-          ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField vp) ≫
-        ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField vp) := by
-    simpa only [Scheme.Hom.fiberι] using
-      (CategoryTheory.Limits.pullback.condition
-        C.f ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField vp)).symm
-  have hz := congrArg
-    (fun f : C.f.fiber vp ⟶ Spec (CommRingCat.of (𝓞 K)) =>
-      f z) hSquare
-  simpa only [Scheme.Hom.comp_apply,
-    Scheme.fromSpecResidueField_apply] using hz
+  have hz : C.f.fiberι vp z ∈ Set.range (C.f.fiberι vp) :=
+    Set.mem_range_self z
+  rw [Scheme.Hom.range_fiberι C.f vp] at hz
+  exact Set.mem_singleton_iff.mp hz
 
 /-- A derived FINSET of all the ORIGINAL vertical
 component generic points of X_v, without E-visibility
