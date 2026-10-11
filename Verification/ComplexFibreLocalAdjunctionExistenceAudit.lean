@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreLocalAdjunctionExistence
+
+#print axioms ArithCoh.Archimedean.complexFibre_exists_localTensorAdjunction
