@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.WentworthCircleRealSubspace
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.realPartH_idempotent
+#print axioms ArithCoh.Archimedean.WentworthCircle.mem_realBoundarySubspace_iff
+#print axioms ArithCoh.Archimedean.WentworthCircle.realBoundarySubspace_isClosed
+#print axioms ArithCoh.Archimedean.WentworthCircle.realPartH_periodicTrace
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_mem_realBoundarySubspace
