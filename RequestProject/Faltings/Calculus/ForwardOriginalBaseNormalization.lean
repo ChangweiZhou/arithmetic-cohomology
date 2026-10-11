@@ -3,11 +3,14 @@ import RequestProject.Faltings.Calculus.ForwardLocalCartierAdditivity
 /-!
 # Faltings 1984 forward §1 -> §2: use the ACTUAL arithmetic base prime
 
-The earlier local-stalk producer made finite arithmetic weights explicit
-but accepted a list P(z) of ideals of O_K. This module removes that
-arbitrary ideal list: P(z) is DEFINED to be the actual image in
-Spec(O_K) of the scheme-theoretic intersection point z under the
-original projective-flat morphism C.f.
+The earlier local-stalk producer accepted a list P(z) of ideals of O_K.
+This module constructs P(z) from the actual image of z in Spec(O_K).
+IMPORTANT: it computes a BASE-PRIME-WEIGHTED auxiliary kernel only.
+For a general closed point with residue degree f_z>1, the genuine
+intersection weight is f_z*log #k(P_z), not just log #k(P_z).
+The source-correct general producer is ForwardResidueCorrectedCartier;
+ForwardResidueBaseComparison proves that the present kernel matches
+it on residue-degree-ONE charts.
 
 For the finite terms to be genuine log #k(v), the chosen intersection
 points must lie over CLOSED finite primes: this is a separately
