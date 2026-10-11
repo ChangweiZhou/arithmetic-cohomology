@@ -122,6 +122,7 @@ theorem originalRelativeCartier_meetingFiniteSet_coe
     (hDiscrete : IsDiscrete (Set.range E.ι ∩ Set.range F.ι)) :
     (originalRelativeCartier_meetingFiniteSet C E F hDiscrete : Set C.X) =
       Set.range E.ι ∩ Set.range F.ι :=
-  Set.Finite.coe_toFinset _
+  Set.Finite.coe_toFinset
+    (originalRelativeCartier_meeting_support_finite C E F hDiscrete)
 
 end ArithCoh.Faltings.Calculus
