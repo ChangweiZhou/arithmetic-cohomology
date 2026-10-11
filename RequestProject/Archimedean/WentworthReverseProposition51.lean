@@ -14,7 +14,8 @@ recurrence.  The explicit inputs are:
 * D: exact log of the SQUARED Dirichlet disk zeta determinant;
 * J: log jump determinant/length ratio, with limit log(1/2);
 * A: Polyakov–Alvarez anomaly, including the boundary term and -1;
-* G: the geometric gluing factorization (with its normalization).
+* G: the asymptotic geometric gluing factorization (with its normalization)
+  and a separately convergent-to-zero logarithmic gluing defect.
 
 No field of a structure asserts Proposition 5.1 itself.
 The real zeta derivative at -1 is an explicit parameter, not manufactured
@@ -54,8 +55,9 @@ analytic inputs D, J, A, G.
 \`diskLogSq t\` is log (det_\zeta Δ_disk(t))^2, not log det of the
 closed surface.  \`jumpLogRatio t\` is the logarithm of the normalized
 jump determinant.  \`anomaly t\` is the TOTAL anomaly, with the
-normal-derivative boundary term.  The factorization uses the exact
-BFK/Proposition 2.5 sign convention.
+normal-derivative boundary term.  The factorization uses the BFK/Proposition 2.5 sign convention.
+Crucially, Proposition 2.5 states a LIMIT; the gluingDefect models
+its remaining o(1) logarithmic correction, not an identically zero term.
 
 \`L t\` denotes log|t| and \`A_Q\` is the degeneration exponent.
 An arbitrary nontrivial filter allows the genuine t -> 0 limit to be
@@ -64,10 +66,11 @@ instantiated only after geometric plumbing data are constructed.
 theorem logQ_prop51_from_disk_jump_anomaly
     {α : Type*} (F : Filter α)
     (ζd : ℝ) (logQPlus logQMinus A_Q : ℝ)
-    (L logQT diskLogSq jumpLogRatio anomaly : α → ℝ)
+    (L logQT diskLogSq jumpLogRatio anomaly gluingDefect : α → ℝ)
     (hgluing : ∀ t,
       logQT t = logQPlus + logQMinus -
-        diskLogSq t - jumpLogRatio t + anomaly t)
+        diskLogSq t - jumpLogRatio t + anomaly t + gluingDefect t)
+    (hGluingDefect : Tendsto gluingDefect F (nhds 0))
     (hDisk : Tendsto
       (fun t => diskLogSq t + (1 / 3 : ℝ) * L t) F
       (nhds (diskLogConstant ζd)))
@@ -83,21 +86,21 @@ theorem logQ_prop51_from_disk_jump_anomaly
   have hSum : Tendsto
       (fun t => (logQPlus + logQMinus -
         (diskLogSq t + (1 / 3 : ℝ) * L t) - jumpLogRatio t) +
-        (anomaly t - (A_Q - (1 / 3 : ℝ)) * L t)) F
+        (anomaly t - (A_Q - (1 / 3 : ℝ)) * L t) + gluingDefect t) F
       (nhds ((logQPlus + logQMinus -
-        diskLogConstant ζd - (-Real.log 2)) + (-1))) :=
-    ((hBase.sub hDisk).sub hJump).add hAnomaly
+        diskLogConstant ζd - (-Real.log 2)) + (-1) + 0)) :=
+    (((hBase.sub hDisk).sub hJump).add hAnomaly).add hGluingDefect
   have hFunction :
       (fun t : α => logQT t - A_Q * L t) =
       (fun t : α => (logQPlus + logQMinus -
         (diskLogSq t + (1 / 3 : ℝ) * L t) - jumpLogRatio t) +
-        (anomaly t - (A_Q - (1 / 3 : ℝ)) * L t)) := by
+        (anomaly t - (A_Q - (1 / 3 : ℝ)) * L t) + gluingDefect t) := by
     funext t
     rw [hgluing t]
     ring
   have hNorm :
       ((logQPlus + logQMinus -
-          diskLogConstant ζd - (-Real.log 2)) + (-1)) =
+          diskLogConstant ζd - (-Real.log 2)) + (-1) + 0) =
         logQPlus + logQMinus - wC0 ζd / 6 := by
     have hsmoke := disk_jump_anomaly_normalization ζd
     linarith
@@ -115,7 +118,7 @@ theorem splitting_from_disk_jump_anomaly
     {α : Type*} (F : Filter α) [NeBot F]
     (ζd : ℝ) (actualC : ℕ → ℝ) (g₁ g₂ : ℕ)
     (deltaPlus deltaMinus logQPlus logQMinus : ℝ)
-    (deltaT logQT L diskLogSq jumpLogRatio anomaly : α → ℝ)
+    (deltaT logQT L diskLogSq jumpLogRatio anomaly gluingDefect : α → ℝ)
     (A_delta A_Q : ℝ)
     (hCoeff : A_delta = 6 * A_Q)
     (hPlus : GenusConstantRelation actualC g₁ deltaPlus logQPlus)
@@ -126,7 +129,8 @@ theorem splitting_from_disk_jump_anomaly
       (nhds (deltaPlus + deltaMinus)))
     (hGluing : ∀ t,
       logQT t = logQPlus + logQMinus -
-        diskLogSq t - jumpLogRatio t + anomaly t)
+        diskLogSq t - jumpLogRatio t + anomaly t + gluingDefect t)
+    (hGluingDefect : Tendsto gluingDefect F (nhds 0))
     (hDisk : Tendsto
       (fun t => diskLogSq t + (1 / 3 : ℝ) * L t) F
       (nhds (diskLogConstant ζd)))
@@ -138,7 +142,8 @@ theorem splitting_from_disk_jump_anomaly
       actualC g₁ + actualC g₂ - wC0 ζd := by
   have hQ := logQ_prop51_from_disk_jump_anomaly F ζd
     logQPlus logQMinus A_Q L logQT diskLogSq
-    jumpLogRatio anomaly hGluing hDisk hJump hAnomaly
+    jumpLogRatio anomaly gluingDefect hGluing hGluingDefect
+    hDisk hJump hAnomaly
   exact splitting_from_delta_and_logQ_limits F ζd actualC g₁ g₂
     deltaPlus deltaMinus logQPlus logQMinus deltaT logQT L
     A_delta A_Q hCoeff hPlus hMinus hFamily hDelta hQ
