@@ -151,11 +151,12 @@ Kähler element used in the Jacobian identities. -/
 theorem smoothAffineDifferentialFrame_one :
     smoothAffineDifferentialFrame a 1 =
       smoothAffineWeierstrassDifferential a := by
-  simp only [smoothAffineDifferentialFrame, smoothAffineWeierstrassDifferential,
-    weierstrassDifferential, invariantDifferential,
-    LinearEquiv.trans_apply, LinearEquiv.neg_apply, map_neg, map_one,
-    LinearEquiv.symm_apply_apply]
-  rfl
+  change
+    (PlaneSmoothAdjunction.residueEquiv R (affineEquation a)
+      (affineEquation_regular a)).symm (-(1 : affineRing a)) =
+    -((PlaneSmoothAdjunction.residueEquiv R (affineEquation a)
+      (affineEquation_regular a)).symm (1 : affineRing a))
+  exact map_neg _ _
 
 /-- In particular the original affine differential module is free
 of rank one, without choosing an unrelated basis. -/
