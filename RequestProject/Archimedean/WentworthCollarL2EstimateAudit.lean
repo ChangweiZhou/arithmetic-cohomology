@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthCollarL2Estimate
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryMass_sub
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryMass_antitone
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryTrace_norm_sq
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryTrace_norm_outer_le_inner
