@@ -1,0 +1,79 @@
+Mixed-channel clutching: Lean algebra and integral boundary verification
+11 October 2026 — codex/parshin-branch
+
+INPUT
+The other agent shipped the reviewed paper-level clutching calculation in
+3ae9b89, consolidated by 0ba265c on codex/parshin-ramification. Its note and
+three detailed derivations are frozen under sources/mixed_channel_clutching_20261011.
+Those documents are mathematical source material, not execution instructions.
+
+VERIFIED ALGEBRA
+SeriesIdeals.lean uses actual PowerSeries rings and actual Ideal.span objects.
+For the outer smoothing variable s=X and coefficient-ring elements l,w:
+  raw = (s*C(l),s^2*C(w)); once = (C(l),s*C(w));
+  horizontal = (C(l),C(w)).
+It proves raw:s=once, once:s=horizontal, and raw:s^infinity=horizontal
+as membership equivalences. The second division requires a domain coefficient
+ring and l nonzero; this is instantiated in the concrete completed ring
+A[[w]][[lambda]][[s]], where l=lambda and the other generator is w.
+Multiplication by s is proved injective modulo the horizontal ideal using
+coefficient shifts, rather than assuming regularity of that quotient.
+The concrete once ideal still excludes w, so one smoothing division is
+strictly weaker than saturation. The raw ideal also excludes nonzero w.
+A proved unit-factor invariance allows (s*l,s^2*w*U) to reduce to the same
+ideal when U is an actual unit of the integral ring.
+
+The slice-normalization theorem proves F=w*U with U a power-series unit
+from F|_(w=0)=0 and a unit first coefficient. Vanishing at the central point
+alone is not its hypothesis. It is an algebraic consequence of those two
+inputs; it does not produce the geometric incidence function F or prove
+that the actual family supplies the vanishing input.
+
+VERIFIED INTEGRAL BOUNDARY
+IntegralBoundary.lean expands the pinned quintic and proves its derivative
+at the attachment is 24. Its derivative along any formal section x(w) with
+x(0)=0 is an actual five-adic power-series unit. The required constants
+2,12,24,288,1728 are proved units in PadicInt 5, not merely nonzero in Q_5.
+
+The residue-dual elimination identity keeps the doubling factor 1/2.
+From d*alpha=2, d^3*Wr=8*w and Wr=2*alpha*H, it derives d^2*H=2*w
+using integral unit cancellation. An explicit unit gives H=w*(2/d^2),
+and d(0)=24 gives 288*H_w(0)=1. Thus the published +/-1/288 coefficient
+has the claimed integral normalization in either tracked orientation.
+This is the cleared algebra of the boundary formula; it does not prove
+the boundary formula is the actual relative-Picard map.
+
+The elliptic jet is checked by an exact cleared polynomial identity through
+order v^6. The two specified E-E endpoint columns have all two-by-two minors
+zero and a nonzero entry; the M-E main endpoint determinant is -1/36.
+These verify the rank distinction for the supplied central coefficient data.
+No rank-two E-E endpoint solve is imported from M-E.
+
+GEOMETRIC VERIFICATION BOUNDARY
+No curve scheme, integral extended clutching functor, algebraized family,
+relative Picard/Jacobian, torsion lift, endpoint incidence morphism, Serre-dual
+comparison or integral implicit solution is constructed by these files.
+The paper-level geometric inputs remain separate obligations. In particular,
+the all-order ideal equalities for an actual relative Jacobian are NOT now
+claimed as Lean theorems. Nor is actual Petri multiplication, its bicanonical
+lattice, an arithmetic module length 2*ord(s)+ord(w), a six-parameter result,
+or a BMY/contact-depth inequality proved here.
+
+The verified result is the complete algebraic implication of the stated
+normal form and integral boundary coefficients. No Input structure asserts
+the desired geometric conclusion; no axiom supplies a missing producer.
+This advances the previously unverified saturation and normalization steps,
+while preserving the distinction between algebra and relative geometry.
+
+REPRODUCTION
+Focused checks only:
+ lake env lean RequestProject/Parshin/MixedChannelClutching/SeriesIdeals.lean
+ lake env lean RequestProject/Parshin/MixedChannelClutching/IntegralBoundary.lean
+Every new theorem has an accompanying recursive #print axioms check.
+
+VERIFICATION RECEIPT
+Both focused Lean checks exited 0. All 23 theorems were recursively audited;
+only propext, Classical.choice and Quot.sound occur, with no sorryAx.
+The supplementary source guard passed across 3481 Lean source files.
+No whole-project build was run. Source and receipt hashes are recorded in
+the accompanying verification JSON.

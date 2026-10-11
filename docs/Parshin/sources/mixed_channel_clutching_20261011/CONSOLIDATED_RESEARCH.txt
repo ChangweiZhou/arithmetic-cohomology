@@ -1,0 +1,131 @@
+MIXED CHANNEL CLUTCHING RESEARCH — 2026-10-11
+
+Outcome and verification boundary
+Three researchers investigated the missing M–E and E–E channels, including an
+independent geometric review. The original source had no actual completed
+transverse family. This follow-up supplies a PAPER-LEVEL construction using
+standard integral clutching, algebraization and compact-type Picard theory.
+On that specified two-parameter family, both reduced local incidence channels
+give the same attachment coordinate times an arithmetic unit. The E–E raw
+scalar also carries two separating smoothing factors. These statements are
+not new Lean-certified scheme or Picard instances. No BMY inequality or
+independent arithmetic control of contact depth is established.
+
+One actual family for both channels
+Let R=Z_5, B=R[[s,w]],
+  M: y^2=F(x), F(x)=x(x-1)(x-2)(x-3)(x-4),
+  E: z^2=X(X-1)(X-2), Q=infinity.
+F'(0)=24 is a unit. Formal implicit solving gives an actual marked section
+P(w)=(x(w),w), with F(x(w))=w^2 and x(0)=0. Use the parameters
+  u=y-w at P(w), v=-X/z at Q.
+For B_n=R[[w]][s]/(s^(n+1)), apply the integral extended clutching construction
+to the constant pointed curves (M,P(w),u), (E,Q,v). Polishchuk's Propositions
+3.3–3.4 construct proper flat curves, compatibly with base change, with actual
+completed node uv=s. Compatible ample dualizing powers algebraize the formal
+system over B. Compact-type relative Picard theory and finite-etale lifting
+of 2-torsion (2 is a unit) supply the relative Jacobian and marked torsion.
+These are named standard geometric inputs, not fields asserting the desired
+incidence equation. Their Lean instances are still absent from this work.
+
+The source is Alexander Polishchuk, Extended clutching construction for the
+moduli of stable curves, arXiv:2110.04682v3, Section 3.1, Propositions 3.3–3.4:
+https://arxiv.org/pdf/2110.04682
+The propositions work integrally over Z[q]/q^(n+1)-algebras; the later period
+computations over Q are not an integral substitute for this construction.
+
+This new constant-component clutching family is NOT literally the earlier
+polynomial triple-cluster calibration. That calibration's component moduli
+vary. Its global rational functions must not be copied into the new family.
+Central differential/frame calculations can be compared through actual units.
+At w=0, u and v are odd under the component hyperelliptic involutions; those
+involutions preserve uv=s and extend through clutching/algebraization. The
+smooth fibres have eight continued Weierstrass sections and genus-zero
+quotient, hence are hyperelliptic. This supplies actual incidence vanishing
+on w=0. No coarse moduli quotient by the entire special-fibre automorphism
+group is used; its possible wild automorphisms cannot be treated as tame.
+
+M–E channel
+The central torsion class is ([W_1-W_0],[Q-V_1]). The unsquared cross-component
+line O(R_1-S_1-E_vert), with the justified vertical twister on the universal
+node, has precisely these restrictions. Its square is trivial at the central
+configuration and along w=0 with the fixed branch endpoints. Off that locus
+the balanced point-difference line is not automatically torsion; equality with
+the torsion lift is the incidence condition. Its square is not itself the
+nonzero torsion class. Thick arithmetic pullback requires
+pulling back the original line or a justified regular resolution, not freely
+using the reduced vertical component as a Cartier divisor.
+With alpha=dx/y, beta=x dx/y,
+  eval(W_0)=(1/12,0), eval(W_1)=(-1/3,-1/3).
+The two endpoint directions span one main and one elliptic direction. Integral
+endpoint elimination therefore leaves a scalar G_ME with attachment derivative
+1/12 up to the tracked orientation. The actual hyperelliptic w=0 slice supplies
+G_ME(s,0)=0. Divisibility by w and the unit derivative give
+  G_ME=w U_ME, U_ME in B^times.
+This conclusion uses the actual family and incidence map, not just the central
+matrix or a supposed Petri identity.
+
+E–E channel and justified vertical factors
+The central torsion class is (0,[V_1-V_2]); no multidegree twister is needed.
+Both E endpoint directions lie in the same one-dimensional Lie(E). Thus its
+boundary endpoint rank is ONE. The M–E rank-two elimination cannot be reused.
+Use eta=dX/(2z). This differs by the unit factor 1/2 from the dX/z basis used
+in the M–E matrix calculation. The main alpha,beta frame is identical.
+The elliptic function f=(X-1)/(X-2) has expansion
+  f(v)=1+v^2-v^4+O(v^6).
+For a common translation point T with scalar coordinate lambda=v(T), its
+normalized translated node value starts with 1+v^2-2 lambda v. After solving
+the elliptic endpoint equation and setting lambda=sL, the ACTUAL doubled point-difference line has transferred transition
+  1+s^2(u^(-2)-2L/u) modulo s^3.
+The actual torsion lift adds no unknown term: [2](line-tau)=[line^2], and [2]
+is formally etale with differential 2. No integral formal logarithm is used.
+The second graded Picard class is therefore half the displayed Cech class.
+It lies in H^1(M,O); the solved elliptic endpoint correction begins at s^3
+on this lambda=sL slice and cannot change this second graded coefficient.
+
+First the two main incidence coordinates vanish on s=0, so division by s is
+justified. The first divided equation has Lambda derivative -alpha(P(w)), a
+unit near zero. Its implicit solve forces lambda=sL(s,w). The second raw
+coordinate then has a second justified factor s. The fully reduced residual
+H_EE has boundary value
+  H_EE(0,w)=Wr_M(P(w))/(2 alpha(P(w)))
+up to the tracked sign. Since
+  Wr_M(P(w))=8w/F'(x(w))^3, alpha(P(0))=1/12,
+its w derivative at zero is +/-1/288, a Z_5 unit. Actual incidence on the
+hyperelliptic w=0 slice, uniqueness of endpoint solves and the domain property
+give H_EE(s,0)=0, hence
+  H_EE=w U_EE, U_EE in B^times.
+After eliminating the elliptic equation and choosing the divided first
+endpoint coordinate lambda', the raw main ideal has shape
+  (s lambda', s^2 w).
+Its saturation by s is (lambda',w), not the raw ideal. Thus two smoothing
+factors belong to the raw scalar, while the reduced horizontal divisor is w.
+An arithmetic length 2 ord(s)+ord(w) still requires identifying the specific
+actual module/lattice; the scalar calculation alone is not that identification.
+
+Research decision
+These two representative channels detect the same normal contact on this
+actual two-parameter family. They supply no additional independent scalar
+normal invariant and no bound on ord(w). Stop adding equivalent scalar
+detectors to seek a depth inequality. The remaining productive tasks are
+actual Petri multiplication and its integral bicanonical lattice on this same
+family, any extension to full six-parameter moduli, and an independent global
+arithmetic estimate. This work proves no full-family BMY bound.
+
+Review provenance
+The accompanying three research artifacts contain the derivations, source
+checks and adversarial corrections, including the distinction between the
+polynomial calibration and the new clutching family, the unsquared torsion
+line, elliptic frame units, rank-one E–E elimination, and the two separate
+smoothing divisions. The research uses cited standard geometric theorems.
+No Lean source changed, no new kernel receipt is claimed, and no full Lake
+build was run for this research note. The previous dd93e04 Lean verification
+continues to cover only its published integral-series normalization scope.
+
+Standard input references checked during consolidation
+* Strong formal effectiveness for polarized schemes, Stacks Project 0D4T:
+  https://stacks.math.columbia.edu/tag/0D4T
+* Compact-type relative Picard and prime-to-characteristic torsion, Moonen–Oort,
+  The Torelli locus and special subvarieties, Sections 1.1 and 1.3:
+  https://www.math.ru.nl/personal/bmoonen/Papers/SpecialSubvarsTorelli.pdf
+These references justify standard geometric inputs at paper level. They are
+not substitutes for Lean constructions of those objects.

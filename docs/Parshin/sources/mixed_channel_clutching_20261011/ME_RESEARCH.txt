@@ -1,0 +1,505 @@
+M–E ABEL–JACOBI 2-TORSION CHANNEL: ACTUAL CLUTCHING FAMILY AND INCIDENCE
+11 October 2026
+Research review only. No shared repository file has been changed.
+
+Repository checkpoint read: dd93e04, codex/parshin-ramification.
+Additional source read without checkout:
+origin/codex/parshin-branch:docs/Parshin/
+ABEL_JACOBI_TORSION_CHANNELS_CUSP_GATE_2026-10-11.md.
+
+Conclusion
+----------
+On the SAME actual constant-component formal clutching family used by the
+E–E calculation, over B=Z_5[[s,w]], the eliminated M–E incidence satisfies
+
+    G_ME(s,w)=w U(s,w),       U(0,0)=1/12 in Z_5^times.
+
+This is a paper-level geometric derivation using explicit component curves,
+Polishchuk's extended clutching construction, algebraization, compact-type
+relative Picard representability, finite-etale torsion lifting and the
+integral formal inverse-function theorem. It is not a new Lean receipt.
+The initial M–M factor s must NOT be assigned to M–E: ME is already
+transverse on the separating boundary. Its boundary ratio to the actual
+main-component Wronskian has leading integral unit 144.
+
+Sections 4–5 retain the polynomial hyperelliptic calibration ONLY as an
+independent boundary/twister/frame check. It is not the all-orders family
+used in the conclusion: its component moduli need not remain constant.
+Section 6 constructs the chosen actual clutching family and derives its
+all-orders incidence. No desired incidence identity is taken as an input.
+
+The result shows that this ME channel gives the same residual attachment
+coordinate w times an integral unit; it produces no second scalar invariant
+and no bound on ord(w). An identification with an actual residual genus-three
+Petri line remains a separate geometric comparison, absent from Lean.
+
+1. Pinning the same central model, rather than changing curves silently
+---------------------------------------------------------------------
+The first AbelJacobiContact source specifies M union E and uv=s, an abstract
+six-variable versal ring, and one genus-two example. It gives neither a
+global formal genus-three family nor the relative Jacobian on that ring.
+PrymMixedTriplePairs supplies actual hyperelliptic cluster equations, but
+does not supply their nonhyperelliptic smoothing or its relative Picard map.
+
+The later branch note pins a good model at 5:
+
+    R = Z_5,
+    M: y_M^2 = F(x) = x(x-1)(x-2)(x-3)(x-4),
+    P_0 = W_0 = (0,0),
+    E: z^2 = X(X-1)(X-2),   Q=O=infinity.
+
+M is smooth at 5 because F mod 5 = x^5-x has derivative -1, including the
+standard odd-degree infinity chart. E's three finite branch roots are
+distinct modulo 5 and its infinity is smooth. This avoids the earlier
+degree-six example's collision of 0 and 5 modulo 5.
+
+The main component's two canonical forms are
+
+    alpha=dx/y_M,    beta=x dx/y_M.
+
+Their regularity and integral basis are checked by the ordinary
+hyperelliptic charts: at a branch point, 2y_M dy_M=F'(x)dx; at infinity,
+X_0=1/x, Y_0=y_M/x^3 gives
+alpha=-X_0 dX_0/Y_0 and beta=-dX_0/Y_0. Equivalently, the finite double
+cover's dualizing calculation gives the usual rank-two O(1) summand.
+This is an argument for these actual smooth component curves. No genus-three
+canonical-lattice identity is inferred from it.
+
+2. The actual balanced specialization and its square trivialization
+------------------------------------------------------------------
+Choose W_1=(1,0) on M and V_1=(1,0) on E. The central nonzero torsion class is
+
+    tau = ([W_1-W_0], [Q-V_1]) in J(M)[2] x E[2].
+
+Its components are certified by the actual rational functions
+
+    f_M=(x-1)/x,       div(f_M)=2W_1-2W_0,
+    f_E=1/(X-1),       div(f_E)=2Q-2V_1.
+
+For R_M on M and S_E on E, the raw point difference has multidegree
+(+1,-1); it is not the multidegree-zero central Picard class. On a regular
+thickness-one smoothing let E_vert denote the elliptic component. Then
+
+    O(E_vert)|_M = O_M(P),
+    O(E_vert)|_E = O_E(-Q).
+
+The balanced line is therefore the UNSQUARED line
+
+    L_ME = O(R_M-S_E-E_vert),
+
+with restrictions (O_M(R-P), O_E(Q-S)). It specializes to tau at
+(R,S,P)=(W_1,V_1,W_0). Its square is trivial there. The squared line
+O(2R-2S-2E_vert) is the trivialization problem, not the nonzero torsion line.
+
+This sign is forced by multidegrees: subtracting E_vert changes (+1,-1)
+to (0,0). It is not a discretionary frame normalization.
+
+On the compact-type boundary the Picard product can also be obtained
+directly: a line bundle is a pair of component line bundles together with
+an identification of their fibres at the node. Because the dual graph is
+a tree, the fibre scalar can be removed by component automorphisms. Thus
+the balanced boundary difference map is genuinely
+
+    d_0(R,S;P)=([R-P], [Q-S]).
+
+3. Derived integral boundary incidence equation
+-----------------------------------------------
+Move the attaching point P=P(w) on M using w=y_M(P), near W_0. The unique
+formal solution of F(x(P))=w^2 exists because F'(0)=24 is an R-unit. Let
+t=y_M(R) near W_1 and q=z(S) near V_1.
+
+Consider the actual central incidence
+
+    [R-P]=[W_1-W_0],
+    [Q-S]=[Q-V_1].
+
+Choose formal group parameters on J(M) with cotangent basis alpha,beta,
+and on E with cotangent basis eta=dX/z. Integral formal parameters exist
+because these component Jacobians are smooth over R. This does not require
+an integral logarithm, so no hidden 5-adic logarithmic denominators occur.
+
+The differential evaluations are calculated from the displayed curve
+equations:
+
+    F'(0)=24,         eval_M(W_0)=(1/12,0),
+    F'(1)=-6,         eval_M(W_1)=(-1/3,-1/3),
+    (X(X-1)(X-2))'(1)=-1,    eval_E(V_1)=-2.
+
+For Psi=d_0-tau, with columns (t,w,q), the actual differential matrix is
+
+    [ -1/3   -1/12    0 ]
+    [ -1/3      0     0 ]
+    [   0       0     2 ].
+
+Its determinant is -1/18, a 5-adic unit. More particularly, the first M
+component and E component eliminate t,q integrally, since their endpoint
+Jacobian is diag(-1/3,2). The linear solution is
+
+    t=-w/4+O(w^2),   q=0.
+
+The remaining M component is
+
+    G_ME(0,w)=w/12+O(w^2).
+
+It vanishes at w=0 and its linear coefficient is a unit, so its exact
+formal boundary ideal is (w): G_ME(0,w)=w U(w), U(0)=1/12. Before endpoint
+elimination the full central incidence ideal is (t,w,q), by the integral
+formal inverse-function theorem and the invertible displayed matrix.
+
+There is also a geometric check of its support. The M equation means
+R+W_0 is linearly equivalent to P+W_1. A nontrivial movable degree-two
+divisor on the genus-two hyperelliptic curve is a hyperelliptic fibre.
+R+W_0 is not such a fibre when R is near W_1 distinct from W_0; hence the
+effective divisors must coincide. Locally this forces R=W_1 and P=W_0.
+The E equation forces S=V_1 because its Abel map is an isomorphism.
+
+The canonical Wronskian in the specified y_M coordinate is
+
+    Wr_M=(dx)^3/y_M^2 = (8 y_M/F'(x)^3)(dy_M)^3,
+    Wr_M(P(w))/(dw)^3 = w/1728+O(w^3).
+
+Consequently the eliminated ME equation and this actual component
+Wronskian differ on the boundary by a unit in R[[w]], with constant
+
+    (1/12)/(1/1728)=144 in R^times.
+
+This comparison is proved for the chosen integral component frames; it is
+not an identification with an unconstructed genus-three Petri map. It
+detects the same simple attachment coordinate and cannot bound ord(w).
+
+4. A concrete hyperelliptic smoothing and actual node algebra
+------------------------------------------------------------
+Use the degree-seven family
+
+    C_s: y^2=x(x-s^2)(x-2s^2)(x-1)(x-2)(x-3)(x-4).
+
+This is the triple-cluster construction with outer branch point infinity.
+At the main side put y_M=y/x; the central normalization is the exact M
+above. In the tail chart put x=s^2 X, y=s^3 Y; the central tail is
+
+    Y^2=24 X(X-1)(X-2).
+
+Let c^2=24, c congruent 2 mod 5. This is a fixed etale UNIT extension,
+since 2c is a unit; the branch has a unique lift in Z_5. Set z=Y/c to
+identify the tail with the source's E. No ramified extension is introduced
+by this twist at 5.
+
+An exact rational node chart avoids informal square-root coordinate
+changes. Put
+
+    u=y/x,  v_cal=s/u,  A=x/u^2,
+    x=u^2 A,  y=u^3 A,  s=u v_cal.
+
+Write G(x)=product_{i=1}^4(x-i), C=G(0)=24. The node algebra is
+
+    Phi(A,u,v_cal)=
+      A^2-A(A-v_cal^2)(A-2v_cal^2)G(u^2 A)=0,
+
+localized/completed at u=v_cal=0, A=1/24. There
+
+    Phi_A=-1/24 in R^times.
+
+Thus A is an actual uniquely determined formal unit, and the completed
+chart is R[[u,v_cal]], with base equation s=u v_cal. The equation of C_s
+is recovered by multiplying Phi by u^6. On the generic overlap the inverse
+formulas are u=y/x, v_cal=sx/y, A=x^3/y^2. This is a birational local
+normalization chart, not an imposed copy of uv=s detached from the curve.
+
+Tail and main open charts glue through these actual formulas. At main
+infinity use x_0=1/x, y_0=y/x^4; its equation is
+
+    y_0^2=x_0(1-s^2 x_0)(1-2s^2 x_0) product_{i=1}^4(1-i x_0).
+
+The standard proper model is the normalization of the admissible double
+cover over the blow-up separating x and x/s^2. The charts above explicitly
+check its unique separating node and component equations. Scheme-level
+normalization/proper gluing has not been implemented in the Lean packages.
+
+The source's elliptic parameter is v_src=-X/z. Since v_cal=X/Y,
+
+    v_src=-c v_cal,    s_src=-c s_cal.
+
+These are integral unit changes. They must be recorded when claiming a
+same-family comparison; the two smoothing parameters are not literally
+equal. Invariant orders are unchanged by this proved unit transition.
+
+5. Actual cross-component principal relation, including its vertical factor
+-------------------------------------------------------------------------
+Let R_1(s) be the branch section x=1 and S_1(s) the branch section x=s^2.
+The actual rational function
+
+    F_ME=(x-1)/(x-s^2)
+
+has generic divisor 2R_1-2S_1. In the node chart it is
+
+    F_ME=u^-2 * (u^2 A-1)/(A-v_cal^2).
+
+The last factor is an actual unit with constant -24. Consequently the
+vertical divisor is -2E_vert and
+
+    div(F_ME)=2R_1-2S_1-2E_vert.
+
+This certifies L_ME^2=O, not by postulating torsion but by displaying its
+principal trivialization. Its main restriction is (x-1)/x. Its tail
+restriction, after the REQUIRED vertical frame change, is
+
+    s_cal^2 F_ME -> -1/(X-1).
+
+The two normalized expressions glue because
+
+    (s_cal^2 F_ME)/v_cal^2 = u^2 F_ME.
+
+In source parameter s_src the tail frame instead gives -24/(X-1). The
+factor 24 is a certified integral unit. It is not the nonunit ratio 15
+from the older badly reduced component model.
+
+The torsion section furnished by this line therefore specializes to tau
+and has zero incidence on the entire actual hyperelliptic calibration.
+This proves no extra scalar obstruction on that family.
+
+Thickness note, limited to the honest line construction: for a pullback
+s_cal=pi^n, u has valuation n along the reduced elliptic component. The
+pullback of the universal Cartier component is n E_red, not E_red. The
+line O(R_1-S_1-nE_red) is defined by that Cartier pullback and its square
+is again trivialized by F_ME. O(-E_red) must not be introduced when it is
+non-Cartier on uv=pi^n. This bookkeeping supplies no new thickness estimate.
+
+6. Actual constant-component producer and all-orders ME incidence
+----------------------------------------------------------------
+This section supersedes the earlier missing-producer diagnosis. Missing
+repo code does not imply that no genuine family can be constructed. The
+construction here uses the SAME fixed M and E as the E–E calculation and
+does not silently replace them by the polynomial calibration of Section 4.
+
+6.1. Complete geometric data and actual formal parameters
+
+Let A=R[[w]], B=A[[s]], R=Z_5. Keep M and E constant over A. There is an
+actual formal section P(w) on M determined by
+
+    y_M(P(w))=w,   F(x(P(w)))=w^2,   x(P(0))=0.
+
+Hensel/formal implicit inversion applies because F'(0)=24 is a unit.
+Consequently x(P(w))=w^2/24+O(w^4). The attaching sections are P(w) on M
+and Q=O on E. Specify their formal coordinates, not just tangent vectors:
+
+    u=y_M-w on M at P(w),       v=-X/z on E at Q.
+
+The first is a genuine A-relative parameter: near P(w) one uniquely solves
+F(x)=(u+w)^2 since F'(x(P(w))) is a unit. For the elliptic parameter write
+r=1/X, k=z/X^2 near infinity. Its equation is
+
+    k^2=r(1-r)(1-2r),    v=-r/k=-k/((1-r)(1-2r)).
+
+Since the last denominator is a unit, v is an actual parameter at Q.
+
+For each n, use q=s in the nilpotent ring B_n=A[s]/(s^(n+1)). Apply the
+extended clutching construction to the disjoint union M_A and E_A with
+these two sections and full formal parameters. It glues their complements
+to the node uv=s; the overlap maps are u↦u, v↦s/u on the M side and
+u↦s/v, v↦v on the E side. Polynomial component equations determine the
+punctured-chart embeddings. Thus the gluing datum is specified, rather than
+merely declaring that a node ring exists.
+
+Polishchuk, Extended clutching construction, Section 3 and Propositions
+3.3–3.4, constructs proper flat curves from these data, supplies the node
+completion, and proves base-change compatibility. Taking all n gives a
+compatible proper stable formal curve. This construction is over general
+commutative rings; the Q-only statement of that paper's Theorem 1.2 is NOT
+being used at 5.
+Source: https://arxiv.org/pdf/2110.04682
+
+The compatible relative dualizing lines exist because the curves are flat
+and nodal. Their third powers are ample on the central stable curve.
+Grothendieck algebraization therefore gives an actual proper curve over
+Spec(B) whose s-adic completion is the constructed family. Flatness and
+stability hold by formal flatness and the open stable locus containing the
+closed fibre. This is an invocation of an explicitly identified standard
+geometric theorem, not a structure carrying a presumed geometric result.
+Source: https://stacks.math.columbia.edu/tag/089A
+Stable-curve properties: https://stacks.math.columbia.edu/tag/0E99
+
+The required gauge is now fixed: the actual component equations, labels
+W_0,W_1,Q,V_1, the full parameters u=y_M-w and v=-X/z, and q=s. Formal
+coordinate changes can change the family unless the gluing maps are changed
+compatibly. In particular the polynomial cluster family's s_cal cannot
+simply be substituted for this s. The unit relation s_src=-c s_cal from
+Section 4 compares its boundary frames, not its off-boundary moduli.
+
+6.2. Stack automorphisms and what has actually been chosen
+
+No coarse moduli quotient is used in this producer. The marked components
+and full coordinates are actual curves with specified plumbing data;
+Polishchuk constructs the curve itself at each order. Finite stabilizers
+therefore do not require division by their order. This matters at 5: the
+reduction of M has extra automorphisms, so an unqualified tame coarse
+quotient argument would be wrong. If the family is subsequently presented
+through a moduli atlas, one must choose an etale atlas and a lift of this
+curve, retaining the labels and coordinates; a fixed unramified extension
+can supply a chosen residue-field point. One must not assert that the
+coarse local ring is B or silently remove the hyperelliptic involution.
+There are no infinitesimal automorphisms of stable curves, but that is a
+statement about a framed deformation problem, not the absence of finite
+curve automorphisms. The curve-level construction above avoids this issue.
+
+The family is a two-parameter test family, not a claim to have constructed
+the whole six-dimensional miniversal genus-three atlas. Additional branch
+parameters could be included, but are not needed for the same-family ME
+versus EE comparison requested here.
+
+6.3. Actual relative Jacobian, twister, torsion and difference map
+
+The constructed family has only a separating node on s=0 and is smooth
+when s≠0 in its formal neighbourhood. All its fibres there are compact
+type. The degree-zero compact-type Picard is an abelian scheme J/B of
+relative dimension three. This is the standard compact-type Jacobian
+representability theorem, used on the actual curve, not an assumed target
+identity. On s=0 it is the actual product J(M)×E established in Section 2.
+A classical relative-Picard reference is Deligne, Le lemme de Gabber,
+Proposition 3.4, as cited by Schroeer in his compact-type argument.
+https://www.numdam.org/item/AST_1985__127__131_0/
+See also the author's compact-type application in Schroeer, Section 2:
+https://www.math.uni-duesseldorf.de/~schroeer/publications_pdf/franchetta.pdf
+
+The elliptic component E_vert over s=0 is an actual Cartier divisor on the
+universal thickness-one total curve. Its node equation is u=0, and away
+from the node its local equation is s=0 on the elliptic side. These glue
+because s=uv. Its restrictions and signs are precisely those in Section 2.
+It supplies the actual balanced line O(R-S-E_vert) for endpoints R near
+W_1 and S near V_1. Its multidegree is zero, so it defines a genuine
+relative difference map into J. This is where an unbalanced generic
+point-difference formula would fail.
+
+The constant boundary torsion class tau=([W_1-W_0],[Q-V_1]) extends uniquely
+to a section tau_B of J[2]. Indeed 2 is invertible, so J[2] is finite etale;
+(B,(s)) is henselian, and finite-etale objects and their sections lift
+uniquely from B/(s). This uses finite-etale henselian lifting, not a chosen
+unproved torsion-class identification.
+Source: https://stacks.math.columbia.edu/tag/0D49
+
+Let Psi be the actual map [O(R-S-E_vert)]-tau_B. Its completion at
+(R,S,s,w)=(W_1,V_1,0,0) takes values in the completion of J at the identity.
+Choose integral formal coordinates whose cotangent frame specializes to
+(alpha,beta,eta), eta=dX/z. Smoothness supplies such coordinates; no
+integral logarithm is used. EE uses eta_E=dX/(2z), and eta=2 eta_E. The
+factor 2 is an actual R-unit, not an unspecified field rescaling.
+
+6.4. Genuine endpoint elimination
+
+Endpoints have actual parameters t=y_M(R) and q_E=z(S). The endpoint
+Jacobian for Psi_1,Psi_3 at the closed point is diag(-1/3,2). Its determinant
+is an R-unit. The integral formal inverse-function theorem gives unique
+series T(s,w), Q_E(s,w) solving these two equations with endpoints in
+the specified formal discs. Define
+
+    G_ME(s,w)=Psi_2(T(s,w),Q_E(s,w);s,w).
+
+This is an actual eliminated incidence, constructed from the map. The
+boundary calculation in Section 3 gives
+
+    ∂G_ME/∂w(0,0)=1/12.
+
+Any group-coordinate change or different choice of invertible endpoint
+minor changes a local Cartier generator by an integral unit after retaining
+the same geometry. It does not create another geometric scalar invariant.
+
+6.5. All-orders vanishing on the actual w=0 slice
+
+When w=0, the simultaneous component involutions are
+
+    (x,y_M)↦(x,-y_M),       (X,z)↦(X,-z).
+
+They act on the specified node coordinates by (u,v)↦(-u,-v), preserving
+uv=s. Functoriality of the actual clutching fibre product therefore glues
+them into an involution of each C_n and hence of the algebraized family on
+w=0. Away from the attaching points, the unchanged complements retain
+exactly eight fixed sections: five main Weierstrass sections W_1,...,W_4,
+W_infinity and three finite elliptic branch sections V_0,V_1,V_2. On the
+smooth generic fibre the node region has no fixed point because 2 is a
+unit and s≠0. Riemann–Hurwitz with these eight fixed points gives quotient
+genus zero. Its rational branch section makes this quotient P^1 over the
+generic field. Thus the actual w=0 smoothing is hyperelliptic.
+
+In particular the two fixed endpoint sections R=W_1 and S=V_1 lie over
+branch points of this actual degree-two map. Hence 2R-2S is principal on
+the smooth generic fibre. The balanced line L=O(R-S-E_vert) consequently
+has square trivial as a generic Jacobian class. The separated abelian
+scheme J and density of that generic point show [2]L=0 over the entire
+w=0 base. Its central specialization is tau, so uniqueness of finite-etale
+torsion lifting gives L=tau_B there.
+
+Therefore these ACTUAL endpoint sections solve Psi=0 for every s on w=0.
+The formal endpoint IFT uniqueness implies that the eliminated equation
+vanishes identically:
+
+    G_ME(s,0)=0.
+
+This proves vanishing rather than taking it as a desired geometric input.
+The polynomial calibration of Sections 4–5 is not used in this argument.
+
+6.6. Exact formal-ideal conclusion and its limitation
+
+Coefficientwise division in B=R[[s,w]] now yields
+
+    G_ME(s,w)=w U(s,w),       U(0,0)=1/12.
+
+Since B is local and 1/12 is a unit, U is an integral unit. Thus
+
+    (G_ME)=(w),     (G_ME):s^infinity=(w).
+
+Saturation is an output: B/(w)=R[[s]] has no s-torsion. It is not a hidden
+assumption. In the endpoint incidence ring, after the proved formal
+coordinate change, the full ideal is
+
+    (t-T(s,w), q_E-Q_E(s,w), w).
+
+For any arithmetic arc into a complete DVR over Z_5 that maps the formal
+parameters into the maximal ideal, U maps to a unit. Therefore the actual
+ME incidence order equals ord(w); there is no independent scalar depth.
+There is no factor s to remove in this channel.
+
+Here w is the explicit actual moving-attachment coordinate. Its vanishing
+slice has just been proved hyperelliptic, and ME is transverse to it. This
+paper does NOT identify w with a specific existing Lean symbol for a
+residual genus-three Petri determinant. Doing so requires the actual Petri
+line/map on this same curve and its Cartier-divisor comparison. Nor does
+this two-parameter construction on its own prove that w generates the
+whole reduced hyperelliptic divisor in a six-dimensional arithmetic atlas.
+That latter statement needs the compatible miniversal atlas plus the local
+hyperelliptic deformation/Cartier identification. Neither identification
+is needed for the same-family channel conclusion (G_ME)=(w).
+
+7. What can be formalized next without pretending geometry is Lean-complete
+-------------------------------------------------------------------------
+The finite commutative-algebra step is short and meaningful: for a formal
+series G in R[[s,w]], zero restriction to w=0 gives G=wU; a unit normal
+coefficient makes U a unit; hence principal ideals agree and s-saturation
+changes nothing. Along a local DVR arc their valuations agree. These are
+conclusions of Sections 6.5–6.6 on the actual paper-level family, not a new
+Input structure asserting geometric identities.
+
+The present repository does NOT implement Polishchuk's clutching schemes,
+Grothendieck algebraization, relative compact-type Picard, the relative
+balanced line map or its finite-etale torsion extension in Lean. Standard
+geometric inputs have been named and cited explicitly; there is no new
+end-to-end Lean claim. The proved component Jacobian differential and
+all-orders clutching-family argument are worthwhile mathematical producer
+work, but a generic formal-series lemma alone cannot be labelled as their
+Lean realization.
+
+Research decision
+-----------------
+On this specified good integral clutching family the ME detector gives
+only the residual attachment coordinate w times an integral unit. The
+channel cannot control arbitrary deep contact in w; adding it as another
+scalar detector does not supply a genus-three arithmetic BMY bound. No
+thickness estimate is claimed or required. This answers the requested
+same-family comparison without assuming a desired Petri identity.
+
+Coordination
+------------
+The E–E investigator and independent geometric auditor received the same
+fixed component models, coordinate gauge u=y_M-w,v=-X/z,q=s and the unit
+E-differential conversion eta=2 eta_E. The independent reviewer checked the
+original ME twister sign, boundary coefficient 1/12, calibration node chart
+and constant -24. Final Section 6 is a paper derivation with explicit
+standard geometric inputs; it is not a new Lean kernel receipt.

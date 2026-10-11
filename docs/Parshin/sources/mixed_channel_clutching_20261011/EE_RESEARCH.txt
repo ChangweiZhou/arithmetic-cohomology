@@ -1,0 +1,437 @@
+E–E ABEL–JACOBI TWO-TORSION CHANNEL: SAME-FAMILY INTEGRAL REVIEW
+2026-10-11. Read-only repository investigation; no Lean edits or commits.
+
+INITIAL DIAGNOSIS / UPDATED FAMILY PIN
+The early Abel–Jacobi source specifies C0=M union E, uv=s, and an abstract
+ring k[[s,w,z1,...,z4]], but does not construct a completed six-parameter
+nonhyperelliptic family. The newly located read-only remote note
+ origin/codex/parshin-branch:
+ docs/Parshin/ABEL_JACOBI_TORSION_CHANNELS_CUSP_GATE_2026-10-11.md
+pins the ACTUAL SAME good-reduction-at5 central curves in §1:
+  M: y_M^2=x(x-1)(x-2)(x-3)(x-4), P=(0,0),
+  E: z^2=X(X-1)(X-2), Q=infinity.
+All calculations below use precisely these curves and Z5-integral frames.
+The remote note explicitly states that its saturated relative incidence
+ideal and actual transverse completion remain unbuilt. The following
+actual hyperelliptic calibration realizes the SAME central data, after
+an explicitly derived Z5-unit identification. It is h=0 only; it is not
+being substituted for the absent nonhyperelliptic deformation.
+
+COMMON ACTUAL CALIBRATION AND INTEGRAL COEFFICIENT RING
+Work over R=Z5, or a complete unramified extension thereof. Put
+  G(x)=(x-1)(x-2)(x-3)(x-4), C=G(0)=24 in R^times.
+Let c in R^times be the unique Hensel root c^2=24, c congruent2 mod5.
+Existence is immediate from c0=2: c0^2-24=-20 and derivative2c0=4 is a unit.
+Use a distinct calibration parameter sigma:
+  C_sigma: y^2=x(x-sigma^2)(x-2sigma^2) G(x).
+The main central component is EXACTLY M, with y_M=y/x. The tail is
+  Y^2=24 X(X-1)(X-2), x=sigma^2X,y=sigma^3Y.
+The R-integral identification Y=c z gives EXACTLY the source E.
+No new ramified coefficient extension is involved. All branch differences
+among0,1,2 on E and0,...,4 plus infinity on M are good-reduction units;
+M mod5 is y_M^2=x^5-x with derivative -1.
+
+1. TORSION SPECIALIZATION AND TWISTER
+
+Choose V1=(1,0), V2=(2,0) on E and
+  f_E=(X-1)/(X-2).
+Its ACTUAL divisor is 2V1-2V2. Each X-i has a double zero at Vi and a
+common double pole at Q, which cancels in the ratio. Thus
+  T=[V1-V2] in E[2] is nonzero (indeed the third finite two-torsion point).
+On C0 the compact-type specialization is
+  tau0=(0,T) in J(M) x E.
+The unsquared line O(V1-V2) has multidegree(0,0): its restrictions are
+O_M and the E line. NO vertical twister is required for E–E. This remains
+true for thickness-n models: the marked sections lie in the smooth locus
+and their difference is Cartier; no possibly non-Cartier component divisor
+is needed. This contrasts with the M–E correction.
+
+Once an actual relative compact-type Jacobian is constructed, its finite
+etale two-torsion (2 invertible) provides the unique marked extension on a
+henselian/etale local base. That standard fact does not by itself construct
+the missing relative family or identify a scalar incidence ideal.
+
+2. ACTUAL ENDPOINT RANK IS ONE, WITH Z5-UNIT ENTRIES
+
+Use eta_E=dX/(2z). At Vi take ti=z. The cubic derivatives are
+  d1=F_E'(1)=-1, d2=F_E'(2)=2,
+and implicit inversion gives
+  X=1-ti^2+O(ti^4) at V1,
+  X=2+ti^2/2+O(ti^4) at V2.
+Consequently eta_E=(-1+O(t1^2))dt1 and
+eta_E=(1/2+O(t2^2))dt2. Both leading coefficients are Z5 units.
+The difference-map endpoint columns in Lie J(M) directsum Lie E are
+  (0,0,-1), (0,0,-1/2).
+Their rank is ONE and all two-by-two minors vanish. Thus the M–M rank-two
+implicit-function argument cannot be reused. One elliptic endpoint
+constraint can be eliminated; one endpoint parameter and TWO M equations
+remain.
+
+This is actual special-fibre geometry: fixing T gives the smooth entire
+graph S=R-T on E. Near (V1,V2), it is simultaneous group translation
+  R=V1+Lambda, S=V2+Lambda.
+It is one-dimensional, not an isolated marked pair. Suppressing that
+parameter would suppress a vertical excess component of the incidence.
+
+3. ELLIPTIC ATTACHMENT EXPANSION IN THE SOURCE FRAME
+
+The source odd parameter is v=-X/z at Q. Put q=1/X. The exact relation is
+  q=v^2(1-3q+2q^2),
+so q=v^2-3v^4+O(v^6). Therefore
+  f_E=(1-q)/(1-2q)=1+v^2-v^4+O(v^6),
+  eta_E=dv+O(v^2)dv,
+  dlog f_E=2v dv+O(v^3)dv.
+The linear coefficient is zero and quadratic coefficient1 is an ACTUAL
+Z5 unit. This follows from the inversion parity, not an arbitrary
+normalization. The first E-to-M collar transfer is order s^2.
+
+No full arithmetic formal logarithm is used here: later logarithm
+coefficients can have residue-characteristic denominators. The graded
+leading cocycle 1+s^2/u^2 gives the stated order without that mistake.
+Any factor1/2 from doubling the Picard equation is a Z5 unit but must be
+retained in an actual relative-Picard comparison; it is not silently
+claimed that the unsquared AJ equation equals this cocycle.
+
+4. ACTUAL CALIBRATION NODE AND FRAME COMPARISON
+
+The exact birational chart (not an artificial u^2 double cover) is
+  u=y/x, v_cal=sigma/u, A=x/u^2,
+  x=u^2 A, y=u^3 A, sigma=u v_cal,
+  Phi=A^2-A(A-v_cal^2)(A-2v_cal^2)G(u^2 A)=0.
+At its node A0=1/24 and Phi_A=-1/24 is a Z5 unit. Hence elimination of A
+identifies the actual completed node with u v_cal=sigma. On M, u=y_M;
+on the tail X=A/v_cal^2,Y=A/v_cal^3, so v_cal=X/Y.
+The source v=-X/z is related EXACTLY by
+  v=-c v_cal, s=u v=-c sigma.
+Thus the source smoothing parameter differs by the verified Z5 unit -c;
+calling sigma and s the same parameter without this correction would
+miss the integral frame comparison. Also
+  eta_cal=dX/(2Y)=c^-1 eta_E.
+Every transition here is a Z5 unit, not merely a nonzero rational scalar.
+
+The global calibration function
+  F_sigma=(x-sigma^2)/(x-2sigma^2)
+has actual divisor 2R1(sigma)-2R2(sigma) at the branch sections and is
+  F_sigma=(A-v_cal^2)/(A-2v_cal^2)
+in the node chart. Its quadratic coefficient is24 in v_cal, hence1 in the
+source v=-c v_cal because c^2=24. On M it limits to1; on E it limits to
+f_E. This simultaneously checks actual torsion, no twister, node parameter,
+and arithmetic normalization. The incidence is IDENTICALLY satisfied in
+this h=0 hyperelliptic family, so it does not measure transverse contact.
+
+5. ACTUAL GENUS-TWO JETS AND RESIDUE FUNCTIONAL
+
+At P take the source coordinate u=y_M. Formal inversion gives
+  x(u)=u^2/24+25u^4/6912+O(u^6),
+  alpha=dx/y_M=(1/12+25u^2/1728+O(u^4))du,
+  beta=x dx/y_M=(u^2/288+O(u^4))du.
+Thus the actual Wronskian begins
+  Wr_M=(u/1728+O(u^3))(du)^3.
+Both alpha(P)=1/12 and Wr'_M(P)=1/1728 are Z5 units.
+This avoids the old six-finite-root model's ratio15, which was not a Z5
+unit because that different model was bad at5.
+
+Substituting v=s/u in f_E gives the honest leading collar cocycle
+  1+s^2/u^2+... .
+For an actual M differential omega=(a0+a1u+...)du, its Serre residue is
+  Res[(1/u^2)omega]=a1.
+At P all M canonical differentials are even in u, so this is zero for
+both alpha and beta. This is the actual central cancellation, consistent
+with the global calibration function. Equivalently u^-2 differs by a
+regular function from (1/24)/x, an actual rational principal part at P.
+This residue computation is proved on the explicit M; it is not yet the
+identification with the relative Jacobian incidence of an unbuilt family.
+
+The remaining endpoint parameter must be retained. For actual elliptic
+group translation define
+  f_Lambda(Z)=f_E(Z-Lambda)/f_E(-Lambda).
+It has divisor2(V1+Lambda)-2(V2+Lambda). Writing lambda=v(Lambda), formal
+inversion is v->-v; since2 is invertible the formal group has no quadratic
+terms. Therefore its normalized linear coefficient satisfies
+  c1(lambda)=-2lambda+O(lambda^2), c1'(0)=-2 in Z5^times.
+Its quadratic coefficient at lambda0 is1. These are calculations of
+actual elliptic group translation, not a surrogate arbitrary matrix.
+
+For the first cross-component endpoint tangent, the integral second-kind
+space on E is spanned by eta_E and X eta_E. The latter has a double pole
+at Q and no residue. Its evaluations at V1,V2, divided by eta_E, differ
+by 1-2=-1, an actual Z5 unit; adding any holomorphic multiple of eta_E
+cancels in this difference. Local matching of a main form a0du under
+u=s/v forces its first elliptic principal part -s a0 dv/v^2. Accordingly
+this normalized second-kind class is exactly the possible first s-order
+endpoint direction. Establishing that it is the first coefficient of
+the actual GLOBAL relative Hodge lift still needs the completed family
+and its cohomology/base-change map; the local matching alone is not the
+full Abel–Jacobi identification.
+
+6. WHAT THE TWO EQUATIONS WOULD REQUIRE, WITHOUT CLAIMING REALIZATION
+
+The calculated graded leading Picard class has the shape
+  s c1(lambda) A0+s^2 A1+O(s^3,s^2lambda,s lambda^2),
+where A0,A1 are canonical value and derivative vectors at the moving
+attachment. If an actual completed family identifies these with its
+two M equations, division by a PROVED common s and elimination using
+c1'(0)=-2 and alpha(P)=1/12 are integral. AFTER this first division by s,
+the remaining leading scalar is
+  s*(a_10 a_21-a_20 a_11)/a_10.
+The ORIGINAL unsaturated M equation, after restoring the removed factor s,
+has leading scalar
+  s^2*(a_10 a_21-a_20 a_11)/a_10.
+A fully saturated incidence would require removing the remaining vertical
+s factor from the divided equation and comparing its residual Wronskian
+coefficient to h. These are different ideals and must not be conflated.
+At this calculated order, each normalized coefficient is a Z5 unit times
+Wr_M(P); no independent second normal direction appears.
+
+This does NOT prove all-order G_EE=s^2*unit*h. In particular it does not
+prove length2n+ord(h) for an actual thickness-n curve. The incidence has
+an excess vertical endpoint graph, its vector equations must be saturated
+correctly, and the global Hodge/Picard comparison is missing. A selected
+scalar equation or formal ring alone cannot supply these producers.
+
+7. PERMISSIBLE TRANSFORMATIONS AND INTRINSIC CONTENT
+
+A base-unit multiple of f cancels in f/f(Q). Changing v by gamma v+O(v^2)
+with gamma a DVR unit multiplies its first quadratic coefficient by
+ gamma^-2, a DVR unit. A main change u'=a u+b u^2+..., a a DVR unit,
+changes a double principal part by an a^2 multiple plus a simple principal
+part. Modulo the endpoint-removable simple-pole direction only the unit
+factor remains. Integral GL2(R) Hodge-frame changes preserve the canonical
+Wronskian vanishing up to the matching determinant/cotangent units.
+Smoothing-coordinate changes multiply s by a unit. The explicit c^2=24
+comparison proves that all these transitions are allowed for this source.
+Replacing these units by arbitrary Frac(R)^times would change valuations
+and is not allowed. No nonunit factor has been discarded in this review.
+
+8. EXACT MISSING PRODUCER IN THE SUPPLIED SOURCE (SUPERSEDED IN PART BELOW)
+
+To complete this E–E channel on the intended SAME separating family:
+ (i) construct and glue/algebraize an actual nonhyperelliptic completed
+     deformation of the pinned M and E over an integral base containing
+     s and an independent attachment/Petri normal coordinate;
+ (ii) construct its compact-type relative Jacobian/Picard and marked tau;
+ (iii) construct the endpoint incidence ideal, including its central
+       one-dimensional graph and BOTH M components;
+ (iv) identify the displayed Cech/second-kind classes with the actual
+      integral relative maps; prove the needed s-divisibilities, then
+      eliminate using only the verified units and saturate the vertical
+      component rather than simply ignoring it;
+ (v) identify the resulting reduced Cartier divisor with the actual
+     geometric residual Petri line through a reduced/saturated comparison.
+
+The sources presently supply none of (i)-(v) as a completed producer.
+They supply the exact special fibre, its hyperelliptic calibration, raw
+collar class, unit tangent response and the expected Wronskian coefficient.
+These are now verified in one consistent Z5 frame. The leading-order
+calculation exposes no extra invariant beyond the same normal Wronskian
+and tangential units. At this stage of the source audit, all-order absence of extra components/invariants
+remained undecided until an actual family and incidence ideal were built.
+Sections9-11 below supply that construction and paper-level calculation
+on a specified two-parameter clutching family; the actual Petri comparison
+is still outstanding. Hence this is a useful completion of the integral normalization
+and rank audit, NOT completion of the requested relative geometry.
+
+SOURCE PROVENANCE
+- detector_normalization_20261011/RESEARCH_SOURCE.txt §6
+- ABEL_JACOBI_CONTACT_2026-10-11.txt and archived original note
+- PRYM_MIXED_TRIPLE_PAIRS_2026-10-11.txt and archived triple-cluster notes
+- origin/codex/parshin-branch: PETRI_CONTACT_NORMAL_FORM_2026-10-10.md
+- origin/codex/parshin-branch: ABEL_JACOBI_TORSION_CHANNELS_CUSP_GATE_2026-10-11.md
+The new remote note pins the quintic M and cubic E; earlier generic six-
+finite-root formulas must not be used as if this were the same integral
+model. The actual calibration and c-Hensel transformation above repair
+that normalization gap explicitly.
+
+9. COACHING FOLLOW-UP: ACTUAL FORMAL CLUTCHING, RATHER THAN AN UNSPECIFIED FAMILY
+
+This section advances beyond the supplied source by pinning a concrete
+completed family and showing which producers can be constructed by
+standard algebraic patching. It is a paper-level construction, not Lean.
+Let A=Z5[[w]], B=A[[s]]. The implicit equation F(x(w))=w^2, F'(0)=24
+provides an actual integral section P(w)=(x(w),w) on the fixed M_A.
+Choose its actual formal coordinate u=y_M-w, and choose v=-X/z on E_A.
+For every n take these two pointed curves and glue their formal parameters
+with uv=s over B/(s^(n+1)). The extended-clutching construction of
+Polishchuk, Proposition3.3, gives a proper flat actual curve X_n over that
+ring; Proposition3.4 identifies its completed node with uv=s. This
+construction works over Z, not only over Q. Its functoriality makes the
+X_n compatible. Their relative dualizing sheaves are compatible and
+ample on the stable boundary. Grothendieck algebraization therefore
+produces an ACTUAL projective stable curve X/B with these completions.
+The resulting family keeps M and E fixed away from the plumbing points
+formally and moves the main attachment via the chosen section P(w).
+
+Primary theorem:
+https://arxiv.org/html/2110.04682, Propositions3.3 and3.4.
+Algebraization:
+https://stacks.math.columbia.edu/tag/0D4T.
+No characteristic-zero canonical-parameter or period theorem from that
+paper is being transferred to Z5. The gluing itself is integral.
+
+Every fibre is compact type: at s=0 it is M union_P(w) E with a tree
+node; at s!=0 the constructed node is smooth and there are no other
+singularities. The standard relative compact-type Picard theorem produces
+an ACTUAL abelian scheme J=Pic^0_(X/B). Its boundary restriction is
+J(M) x E. For a primary statement of the standard theorem, see Moonen–Oort,
+The Torelli locus and special subvarieties, §1.3:
+https://www.math.ru.nl/personal/bmoonen/Papers/SpecialSubvarsTorelli.pdf.
+Since2 is invertible, J[2] is finite etale; the marked F5-point(0,T) has
+a unique B-section tau by henselian lifting. The smooth marked endpoint
+patches at V1,V2 survive the clutching and algebraization. They give actual
+formal endpoint discs and an ACTUAL incidence morphism
+  Psi=[R1-R2]-tau : Spf B[[t1,t2]] -> J-hat_0.
+This constructs family, Picard, torsion, and endpoint maps. None is stored
+as a hypothesis saying that a desired scalar equation already holds.
+
+10. THE GRADED PICARD CALCULATION THAT THE HIGHER-ORDER SOLVE NEEDS
+
+One can now state the required computation precisely in terms of an
+actual line bundle. Parameterize the E endpoint discs by common formal
+group translation Lambda and a difference parameter Zeta:
+  R1=V1+Lambda, R2=V2+Lambda+Zeta.
+The boundary E component has derivative -1 in Zeta, a DVR unit. Choose
+integral formal coordinates on J that reduce on the ENTIRE boundary to
+coordinates on J(M) x E. Integral formal implicit-function elimination
+of Psi_E gives Zeta=zeta(s,w,lambda). The two remaining M coordinates
+are DIVISIBLE BY s because their reductions on all s=0 are identically
+zero, not merely because they vanish at the central point.
+
+The key graded comparison can be proved directly from the actual clutching
+cover. First restrict Zeta=0 and take Lambda=sL. The squared point line
+O_X(2R1-2R2) is trivialized on the E patch by the actual translated
+principal function f_Lambda, on the M patch by1, and near the node by the
+unit f_Lambda(v)/f_Lambda(0). Its transferred M-side cocycle is EXACTLY
+  f_Lambda(s/u)/f_Lambda(0)
+    =1+s^2*(u^-2-2L/u) mod s^3.
+It is trivial mod s^2. Therefore its SECOND graded Picard class is
+canonically the class of (u^-2-2L/u) in H^1(M,O_M), with zero E component.
+This uses the honest nilpotent exact sequence1+s^2O -> O^times, not an
+arithmetic formal logarithm. Global scalar units lift between the
+nilpotent thickenings because H^0(O_Xn)=B/(s^(n+1)), so the graded class
+is not changed by an unrecorded H^0-unit obstruction.
+
+Doubling Psi gives precisely this squared line, because2tau=0. The
+endomorphism[2] of the formal abelian scheme is etale with derivative2;
+since Psi is zero mod s^2 on this restricted path, its second coefficient
+is HALF the displayed cohomology class. In the actual Serre-dual frame
+alpha,beta this coefficient is
+  (1/2)*(a_11-2L a_10, a_21-2L a_20),
+where a_j0,a_j1 are actual value/first-derivative coefficients at P(w).
+The E component is zero at this order, so solving its endpoint equation
+changes Zeta only by O(s^3) on Lambda=sL. Such a change cannot alter this
+second M graded coefficient.
+
+At first s order the same actual Cech construction gives
+  (1/2)c1(lambda)*(a_10,a_20), c1'(0)=-2.
+Thus the first DIVIDED M coordinate has lambda derivative -a_10, with
+-a_10(0)=-1/12 a Z5 unit. Its integral implicit-function theorem produces
+lambda=s L(s,w). The second ORIGINAL M coordinate then has the proved
+factor s^2, with residual H whose boundary coefficient is
+  H(0,w)=(a_10 a_21-a_20 a_11)/(2a_10)
+         =Wr_M(P(w))/(2alpha(P(w))),
+up to only the sign fixed by Cech/Serre conventions. In particular
+  H_w(0,0)=+/-1/288,
+a Z5 UNIT. This identifies the second-order coefficient with the actual
+Picard class rather than assuming a vector matrix represents it.
+
+The incidence ring bookkeeping remains essential. After eliminating the
+E equation by its integral unit implicit solve, put lambda'=G1 using the
+unit lambda derivative. Since G2 at lambda'=0 is sH, subtracting an
+integral multiple of the first equation gives the EXACT original ideal
+  I=(s*lambda',s^2*H) in B[[lambda']].
+Its successive colon ideals are
+  I:s=(lambda',s*H),
+  I:s^2=(lambda',H).
+After the all-order argument H=wU below, with U a unit, (s,w) is a
+regular parameter pair; thus further colons do not change this ideal:
+  I:s^infinity=(lambda',w).
+These identities are stated after quotienting by the E equation; before
+that quotient, retain the E equation as an additional generator. Dividing
+once by s is NOT full saturation. The first divided residual scalar is
+sH; the original scalar is s^2H; the fully saturated scalar is H. No
+Petri-cokernel length follows without the separate actual Petri bridge.
+
+11. A FEASIBLE ALL-ORDER CONCLUSION ON THIS SPECIFIED TWO-PARAMETER FAMILY
+
+At w=0 the chosen coordinates u=y_M and v=-X/z are odd under the
+hyperelliptic involution of M and inversion of E. These automorphisms
+preserve uv=s and hence glue through the ACTUAL clutching construction.
+They algebraize along with X. On smooth generic fibres the resulting
+involution has the five surviving M Weierstrass sections and three E
+finite two-torsion sections as fixed points. Riemann–Hurwitz gives a
+genus-zero quotient, and the fixed rational marked section makes it P1.
+Thus the family at w=0 is hyperelliptic and the fixed V1,V2 sections give
+the actual two-torsion incidence for every s there.
+
+Consequently Psi(s,0,lambda=0,Zeta=0)=0. The two proven integral implicit
+solves are unique, so they return lambda=Zeta=0 on w=0. Therefore the
+actual residual H(s,0) vanishes identically. Since B is regular and
+H_w(0,0)=+/-1/288 is a unit, one obtains
+  H=w U(s,w), U in B^times.
+The saturated E–E incidence in the endpoint space is, after these proved
+integral coordinate changes, generated by the E equation, the divided
+M endpoint equation, and w. Its projection to the base is the single
+Cartier divisor(w). No additional normal invariant survives for this
+specified two-parameter clutching family. The unsaturated raw scalar
+still carries the two separating factors and is s^2*w times a unit.
+
+Remaining theorem for the original project's requested Petri comparison:
+construct the ACTUAL Petri multiplication on this same algebraized X,
+compute its two divided mixed products and their boundary principal-parts
+matrix, and prove the simple Wronskian residual coefficient in its actual
+bicanonical lattice. Only then can the actual E–E H=wU be compared with
+actual h=det(nu)/s^2 as another unit times w. It must not be claimed that
+this last relative-sheaf producer already exists in Lean or follows from
+our Picard calculation alone. Likewise extension to the full six-parameter
+versal deformation requires tracking component-moduli parameters, although
+the same units and graded argument suggest how to do it.
+
+STATUS OF THIS FOLLOW-UP
+The family/Picard/torsion construction is feasible through the explicit
+integral clutching and standard theorems cited above. The actual graded
+Picard comparison and consequent H=wU argument are supplied here as a
+paper-level proof to be independently audited; they are not a Lean scheme
+or relative-Jacobian producer. No arbitrary H_EE structure field or
+conditional scalar restatement has been substituted for this construction.
+
+12. FINAL VERIFICATION AND SCOPE FREEZE
+
+The independent coefficient replay used exact rational arithmetic and
+confirmed
+ q(v)=v^2-3v^4+11v^6-45v^8+O(v^10),
+ fE(v)=1+v^2-v^4+3v^6+O(v^8),
+ x(u)=u^2/24+25u^4/6912+65u^6/124416+O(u^8),
+ alpha=(1/12+25u^2/1728+65u^4/20736+O(u^6))du,
+ beta=(u^2/288+25u^4/27648+O(u^6))du,
+ Wr=(u/1728+25u^3/82944+O(u^5))(du)^3.
+All required leading inverses (-1,1/2,24,1/12,-2,1/1728,1/288)
+are actual Z5 units. This is an exact arithmetic replay, not a Lean
+certificate or a substitute for the cited geometric construction.
+
+The M-E investigator uses dX/z; the E-E frame here is dX/(2z).
+Their transition is multiplication by2, which is a Z5 unit. The actual
+calibration/source coordinate transition is v=-c*vcal, c^2=24,
+c congruent2 modulo5, also a Z5 unit. Thus neither comparison conceals a
+5-adic lattice index.
+
+Standard geometric inputs used explicitly: integral extended clutching
+and its completed-node theorem; algebraization of compatible polarized
+proper schemes; relative dualizing/cohomology-base-change for stable
+curves; compact-type Picard as an abelian scheme; finite etale [2]-torsion
+and henselian lifting; the nilpotent Picard exact sequence and Serre-dual
+residue description; integral formal implicit-function theorem; tame
+Riemann-Hurwitz. None is claimed newly formalized in Lean here. The
+actual second graded class is derived from a specified point-difference
+square cocycle; no integral logarithm is used.
+
+Conclusions: the supplied notes alone lacked the off-h family. The new
+specified constant-component clutching constructs one, and yields the
+paper-level E-E raw ideal(s*lambda',s^2*w*unit) and its fully saturated
+ideal(lambda',w). Thus this channel has no extra transverse invariant on
+this actual two-parameter family. An actual Petri multiplication/line
+comparison on the same X, and its Lean scheme/Picard realization, remain
+explicit construction obligations. The result does not claim a full
+six-parameter versal proof, an arithmetic BMY inequality, or a new Lean
+certification. No shared repository files were changed.
+
+FROZEN AFTER INDEPENDENT INTEGRAL/SCOPE AUDIT, 2026-10-11.
