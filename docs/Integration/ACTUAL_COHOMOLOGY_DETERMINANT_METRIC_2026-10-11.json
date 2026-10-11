@@ -1,0 +1,131 @@
+{
+  "base_main": "318b99b295d8450b71be4f29eff32b49d3d0f413",
+  "scope": "Bundle normed complex inner-product structures on the actual integrated cohomology determinant and harmonic determinant carriers, retaining their literal exterior/tensor/dual algebra. The new norms are proved equal to the previously accepted explicit basis-independent norms. Construct the existing harmonic determinant map as a LinearIsometryEquiv, with its underlying linear map exactly the accepted map.",
+  "inputs": "Only the existing geometric curve, line, partition, area and metric data. Coordinate equivalences and finite-dimensionality are constructed from actual H0/H1. No input norm/isometry or replacement of the determinant carrier by complex scalars.",
+  "checks": [
+    {
+      "path": "RequestProject/FiniteHermitian/CoordinateMetric.lean",
+      "sha256": "dc80e98583c64d65104e294313af656343a8f67d63fefd389cafe7782b5a3bc5",
+      "result": {
+        "module": "RequestProject.FiniteHermitian.CoordinateMetric",
+        "source_sha256": "dc80e98583c64d65104e294313af656343a8f67d63fefd389cafe7782b5a3bc5",
+        "exit_code": 0,
+        "seconds": 1.819562254997436,
+        "log": "CoordinateMetric-actual-bundled-determinant-1-first01-20261011T0347.log",
+        "finished_at_utc": "2026-10-11T03:48:43.992700+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "optional_metadata_panic_count": 0
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedCohomologyDeterminantMetric.lean",
+      "sha256": "8678f3f52075bed3fe0f3d97f2d90ca03b31104e71be8344d989ee420be8f745",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminantMetric",
+        "source_sha256": "8678f3f52075bed3fe0f3d97f2d90ca03b31104e71be8344d989ee420be8f745",
+        "exit_code": 0,
+        "seconds": 57.0656361089932,
+        "log": "ComplexFibreIntegratedCohomologyDeterminantMetric-actual-bundled-determinant-typed02-20261011T0357.log",
+        "finished_at_utc": "2026-10-11T03:59:29.575881+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "ff00a78b9953b96e5c9722c1dca564d43446550fccda0285aa23c79403182fe3",
+      "optional_metadata_panic_count": 1,
+      "log_path": "docs/Integration/Logs/actual-cohomology-determinant-metric-2026-10-11/ComplexFibreIntegratedCohomologyDeterminantMetric-actual-bundled-determinant-typed02-20261011T0357.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedCohomologyDeterminantMetricAudit.lean",
+      "sha256": "767778ddea5080ae8f90aeb9701f4eded36ac54991e0999d97874b14852e884b",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminantMetricAudit",
+        "source_sha256": "767778ddea5080ae8f90aeb9701f4eded36ac54991e0999d97874b14852e884b",
+        "exit_code": 0,
+        "seconds": 53.11358470500272,
+        "log": "ComplexFibreIntegratedCohomologyDeterminantMetricAudit-actual-bundled-determinant-direct-audit-first01-20261011T0402.log",
+        "finished_at_utc": "2026-10-11T04:03:58.952684+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "c0c0b4c12ea98c665c1b6b4c432fbbbbe0811a993ae9d2e8cf3f608c3c619227",
+      "optional_metadata_panic_count": 0,
+      "log_path": "docs/Integration/Logs/actual-cohomology-determinant-metric-2026-10-11/ComplexFibreIntegratedCohomologyDeterminantMetricAudit-actual-bundled-determinant-direct-audit-first01-20261011T0402.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.FiniteHermitian.complexCoordinateNormedAddCommGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.FiniteHermitian.complexCoordinateInnerProductSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminant_norm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminant_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantCoordinateIsometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantCoordinateIsometry_toLinearEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantFiniteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminant_norm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminant_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminantCoordinateIsometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminantFiniteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantIsometryHarmonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantIsometryHarmonic_toLinearEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Local Lean4.28.0, unchanged default heartbeats, one thread,6500MB,180seconds per file. The generic helper passed cleanly. The concrete metric producer exited0 with one optional suggestion-metadata panic; separate declaration-free direct import audit passed cleanly with13standard-only reports and no panic/error.",
+  "export_limitation": "The concrete metric source encountered one Lean.LibrarySuggestions.SymbolFrequency/SineQuaNon heartbeat panic while exporting optional premise-suggestion metadata after declaration checking. It still returned0 and emitted importable artifacts. The exact source was then independently imported by the clean direct endpoint audit, verifying signatures, norm equalities, bundled structures, harmonic isometry, and standard-only axiom dependencies. Source/limits/options were not changed to suppress the metadata diagnostic. Automatic suggestion metadata may be incomplete; exact logs are included.",
+  "limits": "This bundles the already established actual L2 determinant metric. The separately published spectral norm still has its own proved explicit formula. Constant-area canonical metric transport, general anomaly, GAGA/integral lattice compatibility, Mumford norm comparison, and DRR are separate obligations.",
+  "publication": "Three additive Lean files, their two nonempty exact logs, and this receipt. Original explicit determinant and spectral normalization APIs are unchanged. No hosted CI, no new branch, [skip ci]."
+}
