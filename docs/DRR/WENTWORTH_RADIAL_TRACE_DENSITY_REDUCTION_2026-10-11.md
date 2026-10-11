@@ -500,3 +500,131 @@ the intended explicit Lean theorem statements and proof terms.
 Full trace density, Wentworth Proposition 3.5, Corollary 3.6,
 determinant limits, and the bosonization constant are not claimed
 complete.
+
+
+## 2026-10-11 next reverse/forward iteration: disk trace-zero and quantitative minimizer convergence
+
+The previous iteration stopped at the difference between an original
+CLOSED inner-disk area integral and the prescribed OPEN-disk
+\`complexFibreScalarDiskRestriction\`. This iteration resolves that
+comparison **without claiming the boundary circle has zero measure**:
+for any logarithmic radii \(\rho<a\), the closed coordinate disk
+\(B_\rho\) is contained in the original open Dirichlet disk \(B_a^\circ\).
+The smooth local real-square integral on \(B_\rho\) is controlled by the
+true restricted \`Lp ℂ 2\` norm on \(B_a^\circ\).
+
+Direct source producers added and published:
+
+1. \`ComplexFibreSmoothRestrictedRealArea.lean\`: derives the
+   L²-restriction mass bound from \`L2.inner_def\`,
+   \`LpToLpRestrictCLM_coeFn\`, and the original smooth scalar
+   a.e.-class comparison; proves closed-inner versus open-outer
+   set inclusion.
+2. \`ComplexFibreIntegratedSmoothScalarGraphNorm.lean\`: proves
+   the actual original smooth scalar core dense in the
+   \`complexFibreIntegratedGlobalGraph\`, and identifies its
+   completed derivative squared norm **exactly** with the
+   original smooth scalar Dolbeault energy.
+3. \`ComplexFibreIntegratedLocalRealTraceAnchor.lean\`:
+   transfers the uniform original local trace anchor to the
+   **actual completed integrated Hilbert graph** by closed-property
+   density. Another writer also published an overlapping theorem
+   in \`ComplexFibreCompletedLocalRealTraceAnchor.lean\`, which
+   should be reused instead of re-proving it in later iterations.
+4. \`ComplexFibreDirichletInnerRealTraceZero.lean\`: proves that
+   every original variation with zero scalar-area L² input
+   inside the prescribed OPEN disk has zero completed REAL
+   trace on every strictly smaller geometric circle, by
+   sending the radial averaging interval to the outer circle.
+5. \`ComplexFibreDirichletBoundaryRealTraceZero.lean\`:
+   combines the preceding inner-zero theorem with
+   original completed circle-trace continuity to deduce
+   **zero REAL trace at the prescribed disk boundary**
+   (the closed disk must be contained in the original chart).
+   No boundary-measure-zero premise is used.
+6. \`ComplexFibreCompletedRadialDerivativeEnergy.lean\`:
+   strengthens the earlier completed trace-difference estimate
+   from the full graph norm to the **original completed dbar
+   derivative seminorm**:
+   \[
+      \|T_b(g)-T_a(g)\|_H^2
+       \le \frac{2(b-a)}{\pi}\,\|Dg\|^2.
+   \]
+   It uses the original smooth scalar estimate, the original
+   graph derivative normalization and dense-core closure.
+   This avoids inserting a separate Poincaré inequality into
+   the critical path.
+7. \`ComplexFibreDirichletOuterRealTraceApproximation.lean\`:
+   combines the completed zero inner trace, sharp radial
+   estimate, and original Dirichlet minimizer derivative bound
+   \(\|D(g_a-f)\|\le2\|Df\|\). Consequently for any
+   \(a<b\) with the outer closed disk contained in the chart,
+   there is an **actual disk-constrained Euler minimizer**
+   \(g_a\in G\) with exact original restricted L² input
+   \(R_ag_a=R_af\) and
+   \[
+     \boxed{\;
+       \|T_b(g_a)-T_b(f)\|_H^2
+          \le \frac{8(b-a)}{\pi}\,\|Df\|^2.
+     \;}
+   \]
+8. \`ComplexFibreDirichletRealTraceConvergence.lean\`:
+   uses a choice of the original minimizer at each \(a<b\)
+   to derive actual strong Haar-L² convergence
+   \[
+      T_b(g_a)\longrightarrow T_b(f)
+         \quad (a\uparrow b)
+   \]
+   for every fixed completed graph input \(f\).
+   The choice is not a supplied continuation; every selected
+   point satisfies the previously established original Euler
+   existence result.
+9. \`ComplexFibreRealMinimizerTraceClosure.lean\`:
+   formalizes the closure statement that every actual
+   completed trace \(T_b(f)\) lies in the closure of the
+   original Euler minimizer traces \(T_b(g_a)\), retaining
+   their exact original disk restriction and Euler conditions.
+
+### Remaining geometric frontier
+
+This iteration gives **density of original minimizer traces inside
+the range of the completed real trace map**. It does **not yet**
+identify these completed traces with the independent original
+smooth harmonic exterior realizations, or prove that the completed
+trace range is dense in all *real* circle L².
+
+The now sharply localized missing bridges are:
+
+* **Cutoff trace locality**: the already established original
+  exterior realization produces genuine original smooth
+  \(\chi,F\) with \(\chi=1\) on a neighborhood of the
+  exterior of the outer circle, and
+  \([F]_{L^2}=\chi\,[g_a]_{L^2}\).
+  Derive \(T_b(F)=T_b(g_a)\) from that literal L² equality on
+  a collar. This requires an **annulus-local** radial-average
+  trace inequality; the disk-local anchor alone would
+  incorrectly constrain the entire disk.
+* **Density of original smooth boundary traces** in the
+  *real* Haar-L² circle: exploit the existing
+  \`complexFibreGlobalChartTest\` lift and original
+  compact chart cutoffs to realize real trigonometric
+  polynomial boundary functions. Use the existing
+  two-sided Fourier basis for real-L² density. Do NOT
+  assert an all-complex-L² continuation from real data.
+* Once those are built, promote the already proved
+  minimizer trace convergence to density of **actual smooth
+  harmonic exterior traces**. Only then compare the
+  completed real boundary restriction with Wentworth's
+  geometric Dirichlet-to-Neumann map (Proposition 3.5),
+  complexify correctly, and continue to Corollary 3.6.
+
+### Verification status
+
+All newly added theorem statements, proof-source files, and their
+\`#print axioms\` audit consumers are published to
+\`codex/wentworth-branch\`. **A Lean/lake kernel build and recursive
+axiom audit have not been run in this runtime.** Accordingly the
+new declarations are **source-level** proof attempts; publication,
+absence of \`sorry\`, and mathematical plausibility do not establish
+kernel certification. Do not mark Wentworth Proposition 3.5 or the
+bosonization coefficient theorem as proved.
