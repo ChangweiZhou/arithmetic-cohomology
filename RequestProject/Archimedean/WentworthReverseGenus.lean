@@ -8,9 +8,9 @@ set_option autoImplicit false
 /-!
 # Wentworth W08 Theorem 1.3 — reverse sweep, terminal coefficient gate
 
-This is the *backwards* endpoint of the proof.  Unlike \`wCg\` (the
-closed-form expression), \`actualC : ℕ → ℝ\` below is an independently
-supplied genus-indexed constant.  It is NEVER defined to equal \`wCg\`.
+This is the *backwards* endpoint of the proof.  Unlike `wCg` (the
+closed-form expression), `actualC : ℕ → ℝ` below is an independently
+supplied genus-indexed constant.  It is NEVER defined to equal `wCg`.
 
 The analytic inputs are visible:
 * actual surface relation δ(M) + 6 log Q(M) = actualC(g);
@@ -44,7 +44,7 @@ theorem reverse_wCg_succ (ζd : ℝ) (g : ℕ) :
 anchors explicitly required of an *independently constructed* constant.
 
 This is algebra, not an assertion that the recurrence/anchors have been
-established geometrically.  In particular no hypothesis states \`actualC = wCg\`.
+established geometrically.  In particular no hypothesis states `actualC = wCg`.
 -/
 theorem coefficient_from_splitting (ζd : ℝ) (actualC : ℕ → ℝ)
     (hzero : actualC 0 = wC0 ζd)
@@ -83,8 +83,8 @@ def GenusConstantRelation (actualC : ℕ → ℝ) (g : ℕ)
 /-- Reverse step from W08 Proposition 5.1 and Theorem 1.7 to the
 separating-genus recurrence.
 
-\`deltaT\` and \`logQT\` represent the actual degenerating invariants,
-\`L\` is log|t| in a plumbing parameter, and \`F\` is the approach-to-node
+`deltaT` and `logQT` represent the actual degenerating invariants,
+`L` is log|t| in a plumbing parameter, and `F` is the approach-to-node
 filter.  The limits carry *no* target coefficient equality.
 
 The leading logarithms cancel solely because A_delta = 6 A_Q.
