@@ -73,7 +73,7 @@ theorem correctedMumfordSection_ne_zero {μ : V} (hμ : μ ≠ 0) :
     intro h
     have hh := LinearMap.congr_fun h (1 : K)
     simpa using hh
-  exact tmul_ne_zero_of_ne_zero hμ hid
+  exact tmul_ne_zero_of_ne_zero (K := K) hμ hid
 
 /-- This is an invertible rank-one integral lattice because both
 factors are the original invertible lattices. -/
