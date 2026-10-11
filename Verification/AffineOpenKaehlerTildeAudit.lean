@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.AffineOpenKaehlerTilde
+
+#print axioms ArithCoh.Archimedean.affineOpenSectionsScalarMap
+#print axioms ArithCoh.Archimedean.affineOpenSectionsAlgEquiv
+#print axioms ArithCoh.Archimedean.affineOpenKaehlerSectionsEquiv
+#print axioms ArithCoh.Archimedean.affineOpenKaehlerTildeIso
