@@ -1,0 +1,102 @@
+{
+  "base_commit": "110a8eed3221882f1fcea4696c9ccfd6d5fc1ef6",
+  "status": "passed locally: historical original contradiction, repaired interface, non-isometry witness, and focused affected consumer",
+  "runtime": {
+    "lean": "4.28.0",
+    "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "threads": 1,
+    "memory_mb": 6500,
+    "timeout_seconds_per_module": 180,
+    "unchanged_runner_sha256": "a3d842545c1f70bb28729bc2b2d3f7cdeeddda8c36c9c1448a9ff6fc022c8c85"
+  },
+  "checks": [
+    {
+      "check": "original_contradiction",
+      "module": "OriginalDegreeBridgeContradiction",
+      "source_sha256": "2514949c8f0081a5828d3e3014d18d629fa3f1f77183aa9607670c17df735e2a",
+      "exit_code": 0,
+      "seconds": 5.529898381995736,
+      "finished_at_utc": "2026-10-11T02:25:28.027118+00:00",
+      "receipt_sha256": "d6ca28093e54c93ca9eb6e37d19586108db69a375f2ecceaee18565750b6c2cd",
+      "log_sha256": "54975d503c8352c62ddeafec75b7f328a7ca4a42aa0d48b335b9ab2836104939"
+    },
+    {
+      "check": "repaired_interface_and_model",
+      "module": "RequestProject.DRR.ArithmeticDRRIsometry_Lemma5",
+      "source_sha256": "3a37052a3cff32e1898ad02c7dfb59967a3e61f79123a1e93db40d3a029d8719",
+      "exit_code": 0,
+      "seconds": 3.874644035997335,
+      "finished_at_utc": "2026-10-11T02:29:54.512151+00:00",
+      "receipt_sha256": "951a4f7e9bf274cf31cd1b3a9b0c9b259745a479d4ec4d01af86dc58e15136cd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "repaired_interface_and_model",
+      "module": "RepairedDegreeBridgeRegression",
+      "source_sha256": "bd776c919d772705e0b0bd2e20f715af981b2cf2e20823ff0e97ac63feb5d118",
+      "exit_code": 0,
+      "seconds": 5.22936094198667,
+      "finished_at_utc": "2026-10-11T02:29:59.741997+00:00",
+      "receipt_sha256": "951a4f7e9bf274cf31cd1b3a9b0c9b259745a479d4ec4d01af86dc58e15136cd",
+      "log_sha256": "2ea969405ac8a4a4a422e8703acf1917d5fae2e074df96846b4b79796251499d"
+    },
+    {
+      "check": "affected_consumer",
+      "module": "RequestProject.DRR.ArithmeticDRRDegreeBridgeAudit",
+      "source_sha256": "bded10eaf1ef6632fdd7bf179e50866dc4c107da5a63d0b7e769a06528659ca6",
+      "exit_code": 0,
+      "seconds": 5.579253378993599,
+      "finished_at_utc": "2026-10-11T02:35:18.547078+00:00",
+      "receipt_sha256": "045ff553840021f9d58f6e2bc510267e4241ef048251583c7e49c65a3a45e855",
+      "log_sha256": "49af77b8806905613155e3f30b47adda8f40429a48fa0919c1a3a255d1f160ce"
+    }
+  ],
+  "logical_axioms": {
+    "DegreeBridgeRegression.originalDegreeBridge_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeBridgeRegression.originalDegreeBridge_not_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.DRR.Isometry.noether_shape_of_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RepairedDegreeBridgeRegression.scopedBridge_does_not_assume_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.DRR.Isometry.DegreeBridgeAudit.scoped_degree_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "RequestProject/DRR/ArithmeticDRRIsometry_Lemma5.lean": "3a37052a3cff32e1898ad02c7dfb59967a3e61f79123a1e93db40d3a029d8719",
+    "RequestProject/DRR/ArithmeticDRRIsometry.lean": "1a163cce05e5c8d707f26cd8914ba2d06625165ee9b997451f349d7d105fc7d0",
+    "RequestProject/DRR/ArithmeticDRRDegreeBridgeAudit.lean": "bded10eaf1ef6632fdd7bf179e50866dc4c107da5a63d0b7e769a06528659ca6",
+    "verification/degree-interface-20261011/RepairedDegreeBridgeRegression.lean": "bd776c919d772705e0b0bd2e20f715af981b2cf2e20823ff0e97ac63feb5d118"
+  },
+  "history": {
+    "original_interface_sha256": "145ff62ec979bc35b6eead692a1bb8a3f17cbd5e9589d489e3362f6a4d8f0d05",
+    "original_regression_sha256": "2514949c8f0081a5828d3e3014d18d629fa3f1f77183aa9607670c17df735e2a",
+    "unchanged_m5_defect_git_blob": "eae8365c90a01dd010f6eca6cab5f7a45576f7d4",
+    "original_prerequisite_receipt_sha256": "141d7d4c65c2b0f17199f93ba903d31fb4bd662473f4f9a5e384d887dcb830a3"
+  },
+  "scope": {
+    "actual_imports_used": true,
+    "full_assembly_rebuilt": false,
+    "full_normalization_audit_rebuilt": false,
+    "assembly_change": "documentation paragraph and two ledger strings only",
+    "consumer_commands": "Exact Noether #check/#print commands from ArithmeticDRRNormalizationAudit plus an application with IsometryDegreeBridge I",
+    "geometric_arithmetic_realization_proved": false,
+    "degree_sign_compatibility_proved": false
+  }
+}

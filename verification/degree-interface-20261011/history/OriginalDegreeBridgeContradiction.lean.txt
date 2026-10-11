@@ -1,0 +1,39 @@
+import RequestProject.DRR.ArithmeticDRRIsometry_Lemma5
+
+/-!
+Focused regression against the ORIGINAL pinned module at
+110a8eed3221882f1fcea4696c9ccfd6d5fc1ef6.
+Compile with original/ before any repaired module on LEAN_PATH.
+This imports the actual definitions; it does not restate the bridge.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open ArithCoh.Archimedean ArithCoh.DRR.Isometry
+
+namespace DegreeBridgeRegression
+
+def unitLine : M5MetrizedLine where
+  genNorm := 1
+  genNorm_pos := by norm_num
+
+theorem unitLine_two_defect :
+    m5NormDefect unitLine unitLine (2 : ℂ) = -Real.log 2 := by
+  simp [m5NormDefect, unitLine]
+
+/-- The original universal bridge has no inhabitants. -/
+theorem originalDegreeBridge_false (B : IsometryDegreeBridge) : False := by
+  have h := B.deg_defect unitLine unitLine (2 : ℂ) (by norm_num)
+  rw [unitLine_two_defect] at h
+  have hlog : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
+  linarith
+
+theorem originalDegreeBridge_not_nonempty : ¬ Nonempty IsometryDegreeBridge := by
+  rintro ⟨B⟩
+  exact originalDegreeBridge_false B
+
+#print axioms originalDegreeBridge_false
+#print axioms originalDegreeBridge_not_nonempty
+
+end DegreeBridgeRegression

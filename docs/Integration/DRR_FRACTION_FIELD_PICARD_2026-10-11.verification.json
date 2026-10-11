@@ -1,0 +1,28 @@
+{
+  "source_branch": "codex/drr-branch",
+  "source_commit": "706b45ff5dccb38c839cd698ee4b2291f9f297a0",
+  "checked_locally": [
+    {
+      "module": "RequestProject.DRR.FractionFieldPicardOnlyAudit",
+      "source_sha256": "748986b39024bfeb4e21a9ab2d7650c09a8e7b7b9f5844387ee3129167f1412f",
+      "exit_code": 0,
+      "seconds": 3.123412514993106,
+      "finished_at_utc": "2026-10-11T02:35:49.403231+00:00"
+    },
+    {
+      "module": "RequestProject.DRR.FractionFieldPicardTransport",
+      "source_sha256": "b9cd58d5cd9accc8dcedf838f7312f3e212466a51935b6b5389a37bb219a3662",
+      "exit_code": 0,
+      "seconds": 3.022353866996127,
+      "finished_at_utc": "2026-10-11T02:33:04.218019+00:00"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Transport invertible fractional submodules and their Picard classes across an R-algebra equivalence of fraction fields; derive determinant-class identities from explicit mapped/principal determinant ideals. This does not construct the geometric Mumford section or its local orders.",
+  "runtime": "Lean4.28.0; Mathlib8f9d9cff6bd728b17a24e163c9402775d9e6a365; j1,M6500,180seconds per source, unchanged limits.",
+  "dependencies": "Three exact missing main inputs Lattice, DetSum, Steinitz were materialized and passed; existing Mathlib artifacts reused. No broad rebuild or hosted run."
+}

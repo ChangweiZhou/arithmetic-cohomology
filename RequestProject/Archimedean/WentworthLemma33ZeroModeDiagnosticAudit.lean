@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthLemma33ZeroModeDiagnostic
+
+#print axioms ArithCoh.Archimedean.WentworthLemma33.toyFullGreen_nonneg
+#print axioms ArithCoh.Archimedean.WentworthLemma33.toyMixedHarmonic_eq_exp
+#print axioms ArithCoh.Archimedean.WentworthLemma33.toyFullGreen_not_enough_for_sharp_bound

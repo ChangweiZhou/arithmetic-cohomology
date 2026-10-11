@@ -4,12 +4,13 @@ public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma1
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma2
 
 /-!
-# DRR isometry — Lemma 5: degree form, the (N) shape (proved)
+# DRR isometry — Lemma 5: conditional degree-form algebra
 
-Taking Arakelov degrees of the L²→Arakelov leg gives the Noether-shaped
-identity 12·hF = W + Dthick + δF − 4g·log(2π) — the M6 (N)/(M) pattern at
-the general level. The bridge (degree detects defect) is the one named
-hypothesis; the rest is proved.
+The Noether-shaped identity is a rearrangement of a degree relation for
+one specified DRR map. The actual arithmetic realization, including its
+integral lines, finite-place contributions and degree-sign convention,
+is a separate obligation. A positive generator norm alone does not
+determine an arithmetic degree.
 -/
 
 @[expose] public section
@@ -20,25 +21,38 @@ open ArithCoh.Archimedean
 
 namespace ArithCoh.DRR.Isometry
 
-/-- Arakelov degree data with the standard defect relation. -/
-structure IsometryDegreeBridge where
-  deg : M5MetrizedLine → ℝ
-  /-- Standard Arakelov fact (named hypothesis): the defect is the degree
-      discrepancy of the isomorphism. -/
-  deg_defect : ∀ (L₁ L₂ : M5MetrizedLine) (μ : ℂ), μ ≠ 0 →
-    deg L₁ = deg L₂ + m5NormDefect L₁ L₂ μ
+/-- Scoped numerical degree input for the specified L²-to-Arakelov DRR map.
 
-/-- **The (N) shape.** The degree of the master isometry's L²→Arakelov leg
-    is 12·hF = W + Dthick + δF − 4g·log(2π), with δF defined (decision A). -/
+The two degrees belong to the source and target arithmetic realizations,
+not to arbitrary `M5MetrizedLine` values. Such a value remembers only one
+archimedean generator norm; it forgets integral lattices and finite places.
+
+`deg_defect` is an explicit input in the displayed sign convention. This
+file does not construct the arithmetic realization or justify that sign
+convention. In particular, it is not asserted for other complex scalars,
+and it does not assert that the supplied map has zero norm defect. -/
+structure IsometryDegreeBridge {g : ℕ} (I : MetrizedDRRInput g) where
+  /-- Degree assigned to the source arithmetic line of this realization. -/
+  lamDegree : ℝ
+  /-- Degree assigned to the target arithmetic line of this realization. -/
+  rhsDegree : ℝ
+  /-- The named degree relation for this map only, with the convention
+      required by the Noether-shaped algebra below. -/
+  deg_defect :
+    lamDegree = rhsDegree + m5NormDefect I.lamL2 I.rhsArakelov I.mu
+
+/-- **Conditional (N)-shape algebra.** This rearranges the supplied degree
+    relation. It does not construct an arithmetic degree, an integral DRR
+    isomorphism, or an isometry of the original metrics. -/
 theorem noether_shape_of_isometry {g : ℕ} (I : MetrizedDRRInput g)
-    (B : IsometryDegreeBridge)
+    (B : IsometryDegreeBridge I)
     (hF W Dthick : ℝ)
-    (hLam : B.deg I.lamL2 = 12 * hF)
-    (hRhs : B.deg I.rhsArakelov
+    (hLam : B.lamDegree = 12 * hF)
+    (hRhs : B.rhsDegree
       = W + Dthick - 4 * (g : ℝ) * Real.log (2 * Real.pi)) :
     12 * hF = W + Dthick + m5DeltaF I.lamL2 I.rhsArakelov I.mu
       - 4 * (g : ℝ) * Real.log (2 * Real.pi) := by
-  have h := B.deg_defect I.lamL2 I.rhsArakelov I.mu I.mu_ne
+  have h := B.deg_defect
   rw [hLam, hRhs] at h
   have hD : m5DeltaF I.lamL2 I.rhsArakelov I.mu
       = m5NormDefect I.lamL2 I.rhsArakelov I.mu := rfl

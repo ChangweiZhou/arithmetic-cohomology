@@ -1,12 +1,10 @@
 import RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigen
 
 /-!
-Original domain-exact unbounded Dolbeault Laplacian eigenvalue scaling.
-The implication is forward, with the real geometric c>0 area density,
-not a free hscale premise on a set of eigenvalue labels.
-
-Canonical resolvent index reindexing and Mellin/zeta determinant scaling
-must still be constructed separately, using actual operator spectra.
+Original unbounded T* T eigenvalue law: the actual area-scaling unitary takes
+lam-eigenvectors into (lam/c)-eigenvectors with exact operator domains. No
+supplied spectral scaling or named Quillen metric assumption is used here.
+This isolated branch builds on the accepted main adjoint-transport proofs.
 -/
 
 #check @ArithCoh.Archimedean.complexFibreAreaScaleAlpha_mul_self
@@ -14,5 +12,3 @@ must still be constructed separately, using actual operator spectra.
 
 #print axioms ArithCoh.Archimedean.complexFibreAreaScaleAlpha_mul_self
 #print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_areaScale_forward
-
-/-! CI iteration: all original adjoint transport producers compiled; fix the sole local-unitary projection error in the eigenvalue endpoint. -/
