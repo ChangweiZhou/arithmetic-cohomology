@@ -15,9 +15,11 @@ property is used to construct an equation. In particular:
 The finite pairwise kernel is defined WITHOUT any local generator.
 The bridge proves it agrees with the existing equation-based source,
 and uses the prior Noetherian/Artinian producer for isolated
-intersections. It establishes the same three consequences on the
-original height-one Weil chart: pairing compatibility, symmetry and
-independence from local frames.
+intersections. Its final displayed theorem establishes pairing
+compatibility and symmetry on the original height-one Weil chart.
+Independence from arbitrary local generators is established by the
+separate theorem `schemeResidueArakelovPairing_eq_of_same_ideals`
+in ForwardCartierIdealAtlas; no third field or conclusion is hidden.
 
 The remaining geometric inputs are the actual ideal-stalk assignment
 of a Weil prime, local PRINCIPALITY on the original REGULAR surface,
