@@ -1,0 +1,263 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual polynomial model and coordinate differential basis on original projective standard-chart sections, relative to the literal structural base ring R, with exact complementary-coordinate orientation.",
+  "construction": "The genuine dehomogenization and coordinate-generation maps give inverse algebra equivalences; universal differentials of independent coordinates give the genuine homogeneous-localization basis. Exact formally-unramified coefficient change restores R, and the existing structural-scalar theorem transports this to the actual chart section ring.",
+  "remaining": "The all-subopen K\u00e4hler sheaf basis, ordered actual Jacobian attachment, top exterior-power canonical-twist isomorphism and conormal adjunction are separate successors.",
+  "dependency_scope": "Reuses the unchanged original ProjectiveCoordinateGeneration and ProjectiveSectionGeneration sources already on main, with exact published source/artifact restoration recorded. The new complement-generation lemma has a distinct path. The exact accepted generic coefficient-change source from Vasiu is recorded separately for explicit inclusion.",
+  "publication_scope": "Local only; outside the unchanged pending 34-file request. No external write authorized by this local package.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ProjectiveDehomogenization.lean",
+      "source_sha256": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveDehomogenization",
+        "source_sha256": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+        "exit_code": 0,
+        "seconds": 6.231206236989237,
+        "log": "ProjectiveDehomogenization-projective-affine-coordinates-projectivedehomogenization-second02-20261011T0751.log",
+        "finished_at_utc": "2026-10-11T07:53:39.498074+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveDehomogenizationAudit.lean",
+      "source_sha256": "d6eba55fee5acb14de96eb3661771790350cd611d53b6db4b50671a440e27cf1",
+      "result": {
+        "module": "Verification.ProjectiveDehomogenizationAudit",
+        "source_sha256": "d6eba55fee5acb14de96eb3661771790350cd611d53b6db4b50671a440e27cf1",
+        "exit_code": 0,
+        "seconds": 4.730420422987663,
+        "log": "ProjectiveDehomogenizationAudit-projective-affine-coordinates-projectivedehomogenizationaudit-second02-20261011T0751.log",
+        "finished_at_utc": "2026-10-11T07:53:44.260302+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "a01cf3ee1da1f627b0cb62fd4dd3cc6e26bcc5d51f2e9750e0a036e401ccc924",
+      "log_path": "docs/Integration/Logs/actual-projective-coordinate-bases-2026-10-11/ProjectiveDehomogenizationAudit-projective-affine-coordinates-projectivedehomogenizationaudit-second02-20261011T0751.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean",
+      "source_sha256": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+        "source_sha256": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+        "exit_code": 0,
+        "seconds": 4.377623477004818,
+        "log": "ProjectiveCoordinateComplementGeneration-projective-coordinate-basis-projectivecoordinatecomplementgeneration-originalinput05-20261011T0804.log",
+        "finished_at_utc": "2026-10-11T08:04:31.669844+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean",
+      "source_sha256": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+        "source_sha256": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+        "exit_code": 0,
+        "seconds": 5.532161705996259,
+        "log": "ProjectiveCoordinatePolynomialEquiv-projective-coordinate-basis-projectivecoordinatepolynomialequiv-originalinput05-20261011T0804.log",
+        "finished_at_utc": "2026-10-11T08:04:37.236011+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean",
+      "source_sha256": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+      "result": {
+        "module": "RequestProject.Archimedean.KaehlerBasisAlgEquiv",
+        "source_sha256": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+        "exit_code": 0,
+        "seconds": 1.6695221420086455,
+        "log": "KaehlerBasisAlgEquiv-projective-base-coordinate-basis-kaehlerbasisalgequiv-selfetale07-20261011T0815.log",
+        "finished_at_utc": "2026-10-11T08:15:36.834235+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean",
+      "source_sha256": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+        "source_sha256": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+        "exit_code": 0,
+        "seconds": 5.478085153998109,
+        "log": "ProjectiveCoordinateKaehlerBasis-projective-base-coordinate-basis-projectivecoordinatekaehlerbasis-selfetale07-20261011T0815.log",
+        "finished_at_utc": "2026-10-11T08:15:42.343550+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean",
+      "source_sha256": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+        "source_sha256": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+        "exit_code": 0,
+        "seconds": 6.98439036399941,
+        "log": "ProjectiveCoordinateBaseKaehlerBasis-projective-base-section-basis-projectivecoordinatebasekaehlerbasis-typed08-20261011T0816.log",
+        "finished_at_utc": "2026-10-11T08:17:41.584244+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveCoordinateBaseKaehlerBasisAudit.lean",
+      "source_sha256": "1d592b9d50ec12810db9240f4e6dc147fc0160329cd5eb91897dccbd62c05c6d",
+      "result": {
+        "module": "Verification.ProjectiveCoordinateBaseKaehlerBasisAudit",
+        "source_sha256": "1d592b9d50ec12810db9240f4e6dc147fc0160329cd5eb91897dccbd62c05c6d",
+        "exit_code": 0,
+        "seconds": 6.281359113010694,
+        "log": "ProjectiveCoordinateBaseKaehlerBasisAudit-projective-base-section-basis-projectivecoordinatebasekaehlerbasisaudit-typed08-20261011T0816.log",
+        "finished_at_utc": "2026-10-11T08:17:47.896265+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "c6e3035a3d1ee8ac31a60ec70e9312c57523b74b696222aea6d6e157cbb0e88c",
+      "log_path": "docs/Integration/Logs/actual-projective-coordinate-bases-2026-10-11/ProjectiveCoordinateBaseKaehlerBasisAudit-projective-base-section-basis-projectivecoordinatebasekaehlerbasisaudit-typed08-20261011T0816.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean",
+      "source_sha256": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+        "source_sha256": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+        "exit_code": 0,
+        "seconds": 6.638951551009086,
+        "log": "ProjectiveChartSectionKaehlerBasis-projective-base-section-basis-projectivechartsectionkaehlerbasis-typed08-20261011T0816.log",
+        "finished_at_utc": "2026-10-11T08:17:54.567407+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveComplementOrientation.lean",
+      "source_sha256": "c7a2d2dd14c72b75fb5c138df248f11b907988d99e6678c5b34427d3b6dae430",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveComplementOrientation",
+        "source_sha256": "c7a2d2dd14c72b75fb5c138df248f11b907988d99e6678c5b34427d3b6dae430",
+        "exit_code": 0,
+        "seconds": 1.668761466993601,
+        "log": "ProjectiveComplementOrientation-projective-complement-orientation-first01-20261011T0816.log",
+        "finished_at_utc": "2026-10-11T08:17:56.269085+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveChartSectionKaehlerBasisAudit.lean",
+      "source_sha256": "428f9c00a578a079486646a9eb2ef5ee0bed415fa2c912cfe85d44c44abbee17",
+      "result": {
+        "module": "Verification.ProjectiveChartSectionKaehlerBasisAudit",
+        "source_sha256": "428f9c00a578a079486646a9eb2ef5ee0bed415fa2c912cfe85d44c44abbee17",
+        "exit_code": 0,
+        "seconds": 7.1340374130086275,
+        "log": "ProjectiveChartSectionKaehlerBasisAudit-projective-section-orientation-projectivechartsectionkaehlerbasisaudit-first01-20261011T0820.log",
+        "finished_at_utc": "2026-10-11T08:20:40.569301+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "106f51c3b4470d0982fe287bd21705626592bcf4ded02c636a7aba78c6c0cbf4",
+      "log_path": "docs/Integration/Logs/actual-projective-coordinate-bases-2026-10-11/ProjectiveChartSectionKaehlerBasisAudit-projective-section-orientation-projectivechartsectionkaehlerbasisaudit-first01-20261011T0820.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Projective.projectiveDehomogenize_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveDehomogenize_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveDehomogenize_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinatePolynomialEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinatePolynomialEquiv_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.exists_kaehlerBasis_of_algEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateFraction_exists_kaehlerBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateFraction_exists_baseKaehlerBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveChart_sectionsAlgebra_algebraMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveChartSectionAlgEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveChartSectionAlgEquiv_coordinateSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.coordinateSection_exists_baseKaehlerBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveComplementPermutationMatrix_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveComplementSwapMatrix_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

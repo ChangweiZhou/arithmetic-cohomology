@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ProjectiveCoordinateTopWedge
+
+#print axioms ArithCoh.Archimedean.alternatingMap_matrix_action
+#print axioms ArithCoh.Archimedean.exteriorPower_matrix_action
+#print axioms ArithCoh.Projective.projectiveCoordinateTopWedge_transition
+#print axioms ArithCoh.Projective.projectiveSignedCoordinateTopWedge_transition

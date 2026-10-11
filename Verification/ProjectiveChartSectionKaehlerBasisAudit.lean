@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis
+import RequestProject.Archimedean.ProjectiveComplementOrientation
+
+#print axioms ArithCoh.Projective.projectiveChart_sectionsAlgebra_algebraMap
+#print axioms ArithCoh.Projective.projectiveChartSectionAlgEquiv
+#print axioms ArithCoh.Projective.projectiveChartSectionAlgEquiv_coordinateSection
+#print axioms ArithCoh.Projective.coordinateSection_exists_baseKaehlerBasis
+#print axioms ArithCoh.Projective.projectiveComplementPermutationMatrix_det
+#print axioms ArithCoh.Projective.projectiveComplementSwapMatrix_det

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ProjectiveDehomogenization
+
+#print axioms ArithCoh.Projective.projectiveDehomogenize_mk
+#print axioms ArithCoh.Projective.projectiveDehomogenize_coordinate
+#print axioms ArithCoh.Projective.projectiveDehomogenize_scalar

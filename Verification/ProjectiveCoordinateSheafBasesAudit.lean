@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveCoordinateSheafBases
+
+#print axioms ArithCoh.Archimedean.affineKaehlerBasis_on_all_subopens
+#print axioms ArithCoh.Projective.projectiveCoordinateDifferentialSection_basis_on_all_subopens
