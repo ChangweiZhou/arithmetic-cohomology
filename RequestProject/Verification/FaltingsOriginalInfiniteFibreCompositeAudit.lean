@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing
 import RequestProject.Faltings.Calculus.ReverseNoetherToOriginalFibreGaussian
 
 /-!
@@ -20,3 +21,10 @@ the umbrella root until the focused closure actually compiles.
 #print axioms ArithCoh.Faltings.Calculus.p422_expansion_from_infinite_fibres_and_weighted_matrix
 #print axioms ArithCoh.Faltings.Calculus.class_intersection_coercive_of_rr_theta
 #print axioms ArithCoh.Faltings.Calculus.reverse_node_rr_theta_to_arithmetic_class_gaussian
+
+#print axioms ArithCoh.Faltings.Calculus.finiteKernelAdditiveIntersection
+#print axioms ArithCoh.Faltings.Calculus.finiteGenericDegreeHom
+#print axioms ArithCoh.Faltings.Calculus.arakelovInfinityExtension_eq_pairingReverse
+#print axioms ArithCoh.Faltings.Calculus.finiteCartierGreenAdditiveIntersection
+#print axioms ArithCoh.Faltings.Calculus.localCartierGreen_fullPair_eq_extension
+#print axioms ArithCoh.Faltings.Calculus.arakelovInfinityExtension_base_principal_zero
