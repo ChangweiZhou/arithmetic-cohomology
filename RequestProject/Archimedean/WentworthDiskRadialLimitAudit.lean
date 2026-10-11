@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthDiskRadialLimit
+#print axioms ArithCoh.Archimedean.WentworthCircle.summable_radialModeMap
+#print axioms ArithCoh.Archimedean.WentworthCircle.radialBoundaryMap_eq_field
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_radialTrace
+#print axioms ArithCoh.Archimedean.WentworthCircle.radialTrace_ae_field
+#print axioms ArithCoh.Archimedean.WentworthCircle.radialTrace_sub_norm_sq
+#print axioms ArithCoh.Archimedean.WentworthCircle.radialTrace_tendsto
+#print axioms ArithCoh.Archimedean.WentworthCircle.exists_harmonic_disk_L2_extension

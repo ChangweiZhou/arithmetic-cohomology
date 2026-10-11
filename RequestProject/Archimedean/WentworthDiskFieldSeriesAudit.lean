@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthDiskFieldSeries
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskMode_neg_nat
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskFourierField_hasSum

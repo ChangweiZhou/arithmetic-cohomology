@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthDiskFourierField
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_norm_le
+#print axioms ArithCoh.Archimedean.WentworthCircle.positiveDiskSeries_radius
+#print axioms ArithCoh.Archimedean.WentworthCircle.negativeDiskSeries_radius
+#print axioms ArithCoh.Archimedean.WentworthCircle.positiveDiskSeries_analyticAt
+#print axioms ArithCoh.Archimedean.WentworthCircle.negativeDiskSeries_analyticAt
+#print axioms ArithCoh.Archimedean.WentworthCircle.diskFourierField_harmonicAt
