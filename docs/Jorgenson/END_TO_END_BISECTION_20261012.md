@@ -493,3 +493,6 @@ The square Mellin zeta regularization is now constructed explicitly, with value 
 
 [Checked positive spectral Mellin Dirichlet identity](HEAT_MELLIN_DIRICHLET_MILESTONE_20261012.md)
 The positive heat Mellin transform now equals Gamma(s) times the absolutely convergent positive spectral Dirichlet series on Re(s)>1, with the summability and interchange hypotheses derived.
+
+[Checked actual square spectral zeta Dirichlet identity](SQUARE_SPECTRAL_ZETA_DIRICHLET_MILESTONE_20261012.md)
+The explicit square zeta function now agrees with the actual positive Fourier spectral Dirichlet sum on Re(s)>1, completing the analytic continuation construction for that computed spectrum. The eta/Kronecker evaluation and paper-level geometric identifications remain open.

@@ -68,6 +68,7 @@ dated reports remain historical evidence.
 58. [Checked positive spectral inverse-power summability](Jorgenson/HEAT_POSITIVE_DIRICHLET_SUMMABILITY_MILESTONE_20261012.md).
 59. [Checked actual square Mellin zeta regularization](Jorgenson/SQUARE_ZETA_REGULARIZATION_MILESTONE_20261012.md).
 60. [Checked positive spectral Mellin Dirichlet identity](Jorgenson/HEAT_MELLIN_DIRICHLET_MILESTONE_20261012.md).
+61. [Checked actual square spectral zeta Dirichlet identity](Jorgenson/SQUARE_SPECTRAL_ZETA_DIRICHLET_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -271,6 +272,8 @@ Positive inverse-power summability for p>1 is now derived from the genuine heat 
 The square Mellin zeta regularization is now constructed explicitly, with value -1 at zero and complex differentiability away from1. Identification with the positive spectral Dirichlet series and its determinant evaluation remain separate checks.
 
 The positive heat Mellin transform now equals Gamma(s) times the absolutely convergent positive spectral Dirichlet series on Re(s)>1, with the summability and interchange hypotheses derived.
+
+The explicit square zeta function now agrees with the actual positive Fourier spectral Dirichlet sum on Re(s)>1, completing the analytic continuation construction for that computed spectrum. The eta/Kronecker evaluation and paper-level geometric identifications remain open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
