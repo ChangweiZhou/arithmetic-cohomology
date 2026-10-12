@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original canonical divisor section
+
+The [canonical divisor section checkpoint](FALTINGS_ORIGINAL_CANONICAL_DUAL_2026-10-12.md) identifies the actual original O(D) point-fibre section with the original ideal inclusion and derives its literal Cartier coefficient. Six ordinary recursive reports pass. The Green weight and smooth metric descent remain separate proof steps.
+
 ## Checked point-dual choice independence
 
 The [original point-dual overlap checkpoint](FALTINGS_ORIGINAL_POINT_DUAL_OVERLAP_2026-10-12.md) proves independence of the actual comparison from local frames and open neighbourhoods, through literal restrictions and a constructed common open. Five ordinary recursive reports pass. The original canonical O(p) section attachment is the next proof step.
