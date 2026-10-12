@@ -67,7 +67,7 @@ theorem originalSquareEpsteinSeries_eq_punctured
     simpa only [hp] using
       originalSquareEpsteinKernel_at_origin s (lt_trans zero_lt_one hs)
   rw [hzero, add_zero] at hsplit
-  exact hsplit
+  simpa only [originalSquareEpsteinSeries, T] using hsplit.symm
 
 /-- The ORIGINAL spectral positive-mode Dirichlet sum is the
 actual full Epstein integral lattice, times its eigenvalue
