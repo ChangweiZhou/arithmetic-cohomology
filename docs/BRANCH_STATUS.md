@@ -48,6 +48,31 @@ lines, derive its finite-prime orders including lci corrections,
 and prove its GAGA/Quillen/Deligne metric isometry. No
 unconditional arithmetic DRR or global Mumford theorem yet.
 
+## October 12 original geometric top-Ext trace cohomology (seventh iteration)
+
+**Source-only continuation; no new branch, compilation or executed audit.**
+The intervening commits on the SAME Mumford branch already added actual
+S4 derived-H1 naturality and the normalized original Yoneda top-Ext
+geometric trace/inverse on the original finite projective models,
+including a SOURCE-ONLY two-term chain homotopy.
+
+New `RequestProject/SerreLambda/ArithmeticOriginalTopExtTraceCohomology.lean`
+applies precisely that existing ORIGINAL homotopy to the native kernel
+and full cokernel of the **negative-dual Hodge** two-term model.
+It produces named exact H0 and H1 left-inverse maps and pointwise
+identities, retaining integral torsion. It does not introduce an
+abstract duality structure, any arbitrary normalization scalar,
+or a new trace map.
+
+`Verification/ArithmeticOriginalTopExtTraceCohomologyAudit.lean`
+stages narrow `#check` and `#print axioms` endpoints **without
+executing them**. No completed kernel proof is claimed for the new file.
+
+**Still open:** intrinsic Grothendieck dualizing/trace comparison and
+independence of projective embedding; the one canonical general-genus
+Mumford section, its own local orders and native norm/Deligne pairing;
+actual oriented GAGA trace and Quillen isometry, then arithmetic degree.
+
 ## October 12 original top-Ext Serre for every coefficient L (sixth iteration)
 
 **Source-only, no Lean or new branch.** Extend the previous fixed-embedding
