@@ -239,3 +239,64 @@ To claim the *actual physical* Wentworth Neumann jump, still prove all of:
 **Unchanged downstream open gates:** G1C-4 original global physical harmonic Dirichlet-to-Neumann trace and metric/normal comparison; G2 primed global jump determinant, trace ideal and actual normalized limit `1/2`; G3 BFK/disk gluing; G4 actual Fay/period/prime-form/Arakelov and exact anomaly coefficients; G5 original delta/Faltings and genus-one anchor to derive the genuine bosonization coefficient.
 
 **No Lean/lake compilation, CI, Actions, axiom audit, new branch or unrelated merge.** Only source candidates are committed. The immediate next iteration should attack the *original quotient neck map's OPEN IMAGE and continuous inverse*, then the full global holomorphic atlas; do not return to detached Fourier estimates or conditional determinant algebra.
+
+
+## Latest iteration 2026-10-12 — original sewn neck OPEN IMAGE, full topological charts
+
+**Permanent per-iteration gap log:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md); that log records each new module, the exact producer theorem and the next mathematically OPEN leaf. Earlier bisection descriptions remain as historical checkpoints and are superseded here.
+
+**First prior missing G1C-2 theorem:** prove that the actual original `neckPoint : NeckCoordinate → CutGlued` (already continuous and injective) maps original coordinate opens to OPEN subsets of the sewn quotient, and has a continuous inverse.
+
+**New source-level mathematical chain (all candidate only):**
+
+```
+true original cut-curve positive/negative chart slices of W
+  -> each OPEN in its genuine original curve topology
+  -> seam membership matches under ACTUAL z_plus*z_minus=t
+  -> saturation under exact generated original quotient equivalence
+  -> open image in ORIGINAL sewn quotient topology
+  -> this image = old neckPoint '' {z | z.val ∈ W}
+  -> neckPoint is OPEN, continuous, injective
+  -> open embedding + genuine homeomorphism onto its OPEN image
+  -> actual OpenPartialHomeomorph sewn quotient -> complex coordinate
+
+ORIGINAL compact closed disk image compact/closed in old curve
+  -> surviving ORIGINAL exterior core is OPEN, exactly cut minus seam
+  -> open embeddings of BOTH unchanged original curve exteriors
+  -> lift the repo's PREVIOUSLY CONSTRUCTED chosen complex-fibre charts
+  -> plus original core ∪ minus original core ∪ physical neck = whole sewn X_t^cut
+  -> chosen source-containing real original chart at EVERY quotient point
+  -> global ChartedSpace ℂ X_t^cut candidate
+```
+
+**New source files** (all in `RequestProject/Archimedean`):
+`WentworthPlumbingOriginalNeckOpenSaturation.lean`,
+`WentworthPlumbingOriginalNeckImageEquivalence.lean`,
+`WentworthPlumbingOriginalNeckOpenEmbedding.lean`,
+`WentworthPlumbingOriginalNeckOpenChart.lean`,
+`WentworthPlumbingOriginalOpenCoreNeckCover.lean`,
+`WentworthPlumbingOriginalNeckCoreTransitions.lean`,
+`WentworthPlumbingOriginalExteriorOpenCore.lean`,
+`WentworthPlumbingOriginalExteriorCoreSeamCharacterization.lean`,
+`WentworthPlumbingOriginalExteriorOpenEmbeddings.lean`,
+`WentworthPlumbingOriginalLiftedCoreCharts.lean`,
+`WentworthPlumbingOriginalGlobalChartedSpace.lean`,
+`WentworthPlumbingOriginalCoreHolomorphicInputs.lean`.
+
+The reciprocal transition on the negative original compact core is still the SAME true complex function `w ↦ t/w`, with physical derivative `-t/w² ≠ 0`. The positive marked-core-to-neck transition is literally the unchanged marked coordinate, and existing `ComplexFibreGlobalTransitions` proves arbitrary original chosen-to-chosen chart analytic compatibility, which the new source specializes to each original marked physical chart. These are exact inputs for the remaining full sewn compatibility theorem, NOT its completion.
+
+### Revised ranked gaps (latest)
+
+- **G1C-2B — filled at SOURCE-CANDIDATE LEVEL**: original neck image OPEN, open embedding and continuous inverse on its actual quotient open image, derived from original saturated open curve slices. No Lean proof acceptance asserted.
+- **G1C-2C — SOURCE-CANDIDATE GLOBAL CHARTED SPACE**: unchanged original plus/minus chosen core charts lifted via actual open original exterior embeddings; plusCore/minusCore/neck cover and a source-containing selected chart for every actual point. `ChartedSpace` alone does not give a complex `IsManifold`.
+- **G1C-2D — FIRST MATHEMATICALLY OPEN LEAF**: assemble and prove the full sewn global analytic overlap transition family, including all lifted original chosen charts and true neck, then a genuine `IsManifold` complex-analytic atlas on every X_t. The existing original transition lemmas and `t/w` Jacobian are the immediate producers, but their exact transported global `IsManifold` chain remains absent.
+- **G1C-3 — OPEN**: construct ONE jointly topologized, proper holomorphic family over the fixed complex t-disk from the already constructed original fibrewise quotient and joint `(t,z)` collar, with a central stable nodal fibre at t=0 and actual relative complex smoothness over t≠0. An indexed `Sigma` of individual compact Hausdorff charted spaces is NOT a holomorphic family.
+- **G1C-4 — OPEN**: physical metric/canonical density and matched globally harmonic PDE trace/normal comparison, to identify the actual physical Wentworth Neumann jump with the previously constructed two-original-cap sewn operator. The local Euclidean radius and Haar arclength comparison do not replace metric-specific analysis.
+- **G2 — OPEN**: actual original physical primed jump zeta determinant, trace-ideal/Fredholm or relative-zeta determinant continuity and real normalized limit 1/2.
+- **G3 — OPEN**: genuine BFK gluing and physical shrinking disk determinant, including zero modes and boundary length.
+- **G4 — OPEN**: actual globally plumbed normalized periods/Fay/prime form/Arakelov density and Polyakov–Alvarez (5.4)–(5.8).
+- **G5 — OPEN**: original Faltings/delta degeneration, genus-one anchor and final bosonization normalization with no conditional geometric inputs.
+
+**Critical certification boundary:** Every new declaration in the list is an UNCOMPILED, unelaborated SOURCE-ONLY proof candidate. Read-back found no literal `sorry`/`admit`/`axiom`, but this does NOT certify theorem kernel validity or pre-existing imported axioms. No compilation, GitHub Actions, new branch or merge. Do not claim full original holomorphic family, IsManifold, physical jump or bosonization until the corresponding mathematical source exists and is separately certified.
+
+**Next iteration instruction:** attack the exact full `IsManifold` holomorphic-overlap compatibility on the ORIGINAL sewn quotient using the already constructed lifted original chosen core charts, the original full chart transition analyticity, and the actual neck positive-identity/negative-reciprocal formulas. Maintain this log and [the permanent per-iteration log](WENTWORTH_ITERATION_GAP_LOG.md) with precise statuses every round.
