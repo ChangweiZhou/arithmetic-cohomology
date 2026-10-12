@@ -1,0 +1,4 @@
+import RequestProject.Mumford.FiniteTensorExteriorBaseChangeCoordinates
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteTensorExteriorBaseChange_coordinate
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteTensorExteriorBaseChange_coordinateSquare
