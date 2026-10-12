@@ -187,4 +187,33 @@ noncomputable def originalOmegaCoefficientMultiplication :
         originalOmegaSquaredCoefficientModule C E a :=
   originalOmegaChartMultiplication C E a
 
+
+/-- The original B-balanced tensor product of omega|E with itself is
+finite over O_K. The equivalence is the ACTUAL original chart
+multiplication, not a hypothetical tensor/determinant comparison. -/
+theorem originalOmegaTensorCoefficient_finite :
+    Module.Finite (𝓞 K)
+      (originalOmegaCoefficientModule C E a ⊗[Γ(E.D, ⊤)]
+        originalOmegaCoefficientModule C E a) := by
+  haveI : Module.Finite (𝓞 K)
+      (originalOmegaSquaredCoefficientModule C E a) :=
+    originalOmegaSquaredCoefficient_finite C E a
+  exact Module.Finite.equiv
+    ((originalOmegaCoefficientMultiplication C E a).symm.restrictScalars (𝓞 K))
+
+/-- The same actual B-balanced original coefficient tensor is
+PROJECTIVE over the Dedekind base. This follows from the genuine
+omega-squared geometric H0 and the actual multiplication equivalence,
+so it retains the torsion-free lattice needed for subsequent
+height-one localization and top exterior descent. -/
+theorem originalOmegaTensorCoefficient_projective :
+    Module.Projective (𝓞 K)
+      (originalOmegaCoefficientModule C E a ⊗[Γ(E.D, ⊤)]
+        originalOmegaCoefficientModule C E a) := by
+  haveI : Module.Projective (𝓞 K)
+      (originalOmegaSquaredCoefficientModule C E a) :=
+    originalOmegaSquaredCoefficient_projective C E a
+  exact Module.Projective.of_equiv
+    ((originalOmegaCoefficientMultiplication C E a).symm.restrictScalars (𝓞 K))
+
 end ArithCoh.Mumford.OriginalS6Divisor
