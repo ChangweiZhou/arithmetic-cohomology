@@ -192,9 +192,7 @@ theorem OriginalBalancedCutPlumbing.continuous_quotient_projection :
       complexRationalPointTopology pl.minus.C σ
     letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
     Continuous (fun p : pl.Preglued => Quot.mk pl.seamRelation p) := by
-  intro
-  intro
-  intro
+  dsimp only
   exact continuous_coinduced_rng
 
 end ArithCoh.Archimedean.WentworthPlumbingSeam
