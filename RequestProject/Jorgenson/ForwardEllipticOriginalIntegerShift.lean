@@ -232,6 +232,11 @@ theorem originalIntegerSpectralRemainder_tendsto_one
     intro m
     exact originalIntegerSpectralRowResidual_eq_fractional
       a b p hb (by linarith) m
+  have htarget :
+      originalIntegerSpectralRemainder a b 1 =
+        originalFractionalSpectralRemainder a b 1 :=
+    hpoint 1 (by norm_num)
+  rw [htarget]
   have hlim :=
     originalFractionalSpectralRemainder_tendsto_one a b hb
   apply hlim.congr'
