@@ -1,0 +1,23 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexContinuousToTorus_inverse (a b : ℝ) (hb : b ≠ 0)
+  (f : C(UnitAddTorus (Fin 2), ℂ)) : flatComplexContinuousToTorus a b hb (flatTorusContinuousToComplex a b hb f) = f
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexContinuousToTorus_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusContinuousToComplex_inverse (a b : ℝ) (hb : b ≠ 0)
+  (f : C(ℂ ⧸ flatComplexPeriodLattice a b hb, ℂ)) :
+  flatTorusContinuousToComplex a b hb (flatComplexContinuousToTorus a b hb f) = f
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusContinuousToComplex_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusC2Derivatives.toComplex {f : C(UnitAddTorus (Fin 2), ℂ)}
+  (D : FlatTorusC2Derivatives f) (a b : ℝ) (hb : b ≠ 0) :
+  FlatComplexC2Derivatives a b hb (flatTorusContinuousToComplex a b hb f)
+'ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusC2Derivatives.toComplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_of_torus {f : C(UnitAddTorus (Fin 2), ℂ)}
+  (D : FlatTorusC2Derivatives f) (a b : ℝ) (hb : b ≠ 0) :
+  flatComplexC2Laplacian (D.toComplex a b hb) = flatTorusContinuousToComplex a b hb (flatTorusC2Laplacian a b D)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_of_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

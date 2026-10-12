@@ -52,6 +52,8 @@ dated reports remain historical evidence.
 42. [Checked actual complex-cover C2 differential transfer](Jorgenson/FLAT_TORUS_COMPLEX_C2_MILESTONE_20261012.md).
 43. [Checked original continuous representatives and geometric area mass](Jorgenson/FLAT_TORUS_COMPLEX_L2_CONTINUOUS_MILESTONE_20261012.md).
 44. [Checked actual constant kernel and zero multiplicity](Jorgenson/FLAT_TORUS_ZERO_MODE_MILESTONE_20261012.md).
+45. [Checked inverse original-cover C2 derivative construction](Jorgenson/FLAT_TORUS_COMPLEX_C2_INVERSE_MILESTONE_20261012.md).
+46. [Checked actual original-complex C2 graph closure](Jorgenson/FLAT_TORUS_COMPLEX_GRAPH_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -223,6 +225,10 @@ Ordinary first and second derivatives on the original complex covering plane now
 Actual compactness and total normalized geometric-area mass are proved for the complex quotient. Its unitary now identifies every original continuous function with its literal Fourier-coordinate L2 representative.
 
 The actual closed differential operator has precisely the constant kernel, and the complete computed spectral enumeration has zero multiplicity one.
+
+The reverse original-cover derivative construction now passes: actual torus C2 data produce ordinary derivatives on the complex covering plane, with inverse continuous-function maps and the literal differential identity.
+
+The actual original-complex C2 differential graph now has exactly the proved geometric-unitary image of the coordinate closed operator graph as its closure. Both function and differential components use the actual normalized Euclidean quotient area.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

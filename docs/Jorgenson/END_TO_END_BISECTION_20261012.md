@@ -445,3 +445,9 @@ Actual compactness and total normalized geometric-area mass are proved for the c
 
 [Checked actual constant kernel and zero multiplicity](FLAT_TORUS_ZERO_MODE_MILESTONE_20261012.md)
 The actual closed differential operator has precisely the constant kernel, and the complete computed spectral enumeration has zero multiplicity one.
+
+[Checked inverse original-cover C2 derivative construction](FLAT_TORUS_COMPLEX_C2_INVERSE_MILESTONE_20261012.md)
+The reverse original-cover derivative construction now passes: actual torus C2 data produce ordinary derivatives on the complex covering plane, with inverse continuous-function maps and the literal differential identity.
+
+[Checked actual original-complex C2 graph closure](FLAT_TORUS_COMPLEX_GRAPH_MILESTONE_20261012.md)
+The actual original-complex C2 differential graph now has exactly the proved geometric-unitary image of the coordinate closed operator graph as its closure. Both function and differential components use the actual normalized Euclidean quotient area.

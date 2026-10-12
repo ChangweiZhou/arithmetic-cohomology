@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexGraph
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexC2Graph_eq_image
+#print axioms flatComplexC2Graph_eq_image
+#check flatComplexC2Graph_closure
+#print axioms flatComplexC2Graph_closure
