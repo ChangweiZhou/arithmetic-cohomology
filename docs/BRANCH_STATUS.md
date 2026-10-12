@@ -36,6 +36,7 @@ dated reports remain historical evidence.
 26. [Checked actual square-Gaussian two-term expansion](Jorgenson/SQUARE_GAUSSIAN_EXPANSION_MILESTONE_20261012.md).
 27. [Checked actual unit-square Fourier heat expansion](Jorgenson/SQUARE_TORUS_HEAT_EXPANSION_MILESTONE_20261012.md).
 28. [Checked actual complex-period quotient homeomorphism](Jorgenson/FLAT_TORUS_COMPLEX_HOMEOMORPH_MILESTONE_20261012.md).
+29. [Checked genuine circle derivative Fourier multipliers](Jorgenson/CIRCLE_FOURIER_DERIVATIVE_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -145,6 +146,11 @@ The literal complex-period quotient is now homeomorphic to the actual
 unit-torus Fourier carrier by the constructed coordinate map. Continuity
 and openness are proved through actual quotient maps; smooth and area
 normalization comparisons remain separate.
+
+Actual circle derivatives now have their proved first- and second-order
+Fourier multipliers by integration by parts, including zero frequency.
+This supplies an analytic bridge toward the full smooth-domain operator
+comparison, with two-dimensional and geometric gates still open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

@@ -367,3 +367,9 @@ The literal complex-period quotient is now homeomorphic to the actual
 unit-torus Fourier carrier by the constructed coordinate map. Continuity
 and openness are proved through actual quotient maps; smooth and area
 normalization comparisons remain separate.
+
+[Checked genuine circle derivative Fourier multipliers](CIRCLE_FOURIER_DERIVATIVE_MILESTONE_20261012.md)
+Actual circle derivatives now have their proved first- and second-order
+Fourier multipliers by integration by parts, including zero frequency.
+This supplies an analytic bridge toward the full smooth-domain operator
+comparison, with two-dimensional and geometric gates still open.
