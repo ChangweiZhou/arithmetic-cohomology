@@ -276,3 +276,24 @@ None of the subsequent non-tautological global exponent-13 Mumford section, its 
 **Mathematical status:** The original local whole-lattice/determinant-ideal localization equalities are now AUTHORED as candidate Lean theorems. They are not verified by the kernel. The **actual positive norm map** `originalOmegaLocalS6PositiveNorm` still uses locally chosen Frac(R_v)-basis coordinates and MUST be compared to these K-reference ideal lines via an explicit semilinear determinant-scalar formula; verify that the scalar ratio is independent of local choices and that the original multiplication section-square normalization is retained. Only then start genuine overlap compatibility and R_v-local-to-global descent, and finally the non-tautological Mumford-13 and Quillen/Deligne identity.
 
 **No compilation, Lake, GitHub Actions, or axiom audit was executed. No new branch was created.**
+
+
+## 13. 2026-10-12 G1.8 semilinear determinant scalar and real positive norm generator
+
+**Living remaining-gap ledger:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`, checkpoint H3. Update that file on EVERY Mumford iteration; do not let this append-only audit substitute for an accurate current G1.8–G3 status.
+
+**New source-only mathematical work (no Lean/Lake/Actions/axiom audit):**
+
+- `OriginalS6SemilinearReferenceDeterminant.lean` (`3784368b`, repair `95d0e17a`): establishes actual field-equivariant determinant formula on genuine `Basis.mapCoeffs` vectors, with normalized determinantScalar and principal determinant-ideal change in arbitrary fixed K-reference basis.
+- `OriginalS6HeightOneSemilinearGenericEquiv.lean` (`abb6e006`): proves true Fv-to-K semilinearity of the previously constructed *geometric* local tensor/H0 comparison, then upgrades it to a genuine K-linear equivalence by transporting the K-action along the canonical field equivalence. The map is not arbitrarily chosen.
+- `OriginalS6HeightOneReferenceBases.lean` (`a2fb6f89`): maps the true original Cartier Bv/Pv/Tv integral bases, first by base change to Fv, then by field-coefficient equivalence and the actual H0 generic map, into the fixed ORIGINAL S6 K-vector spaces.
+- `OriginalS6HeightOneNormReferenceScalars.lean` (`c11c7dc2`, repair `8528dd6f`): measures the local-vs-original K-basis change by the NATIVE `determinantScalar`, explicitly reindexes finite basis indices so signs are visible, proves `δ_B,δ_P,δ_T ≠ 0`, and derives the exact positive norm-coordinate factor `ρ_v=δ_P²/(δ_T δ_B)` and the equation `(δ_T/δ_P) ρ_v=δ_P/δ_B`.
+- `OriginalS6HeightOneNormalizedIdealGenerators.lean` (`9bd6ccfa`): proves the S-canonical local lattice transported from the ACTUAL integral frame has unit determinant ideal in that transported basis; uses this and the previous original S6 exact lattice equation to derive `span_S(p.lattice)=span_S{δ(p,b)}`, retaining the original global p.basis (not merely the Picard class).
+- `OriginalS6HeightOneActualReferenceGenerators.lean` (`b2c3a6ab`): produces `span_(R_v)(Q1)=span_(R_v){δ_P}`, `span_(R_v)(Q2)=span_(R_v){δ_T}`, and `span_(R_v)(det B)=span_(R_v){δ_B}` on the true original curve, original Cartier E, and genuine local coefficients, with positive Q2/Q1 and P/B line types.
+- `FiniteNormPositiveRatioGenerator.lean` (`02ad065c`): proves the positive quotient-line mate `ratioFromNormSquare` sends `x⊗f_Y` to `y⊗f_Z` when the true multiplication square sends `x⊗z` to `y⊗y` and the dual original basis functionals are normalized. Applies it to native `localOriginalPositiveNormRatio` on actual geometric finite-algebra exterior vectors, with coefficient exactly ONE.
+- `OriginalS6HeightOneActualPositiveNormGenerator.lean` (`5912c726`): specializes this coefficient-one POSITIVE NORM LINEAR MAP statement to the same ACTUAL original Cartier height-one Bv/Pv/Tv and multiplication used to construct the normalized δ_B/P/T scalars.
+
+**Remaining G1.8 mathematical gap is now specifically the *conjugacy of the actual positive norm map* with the field/linear reference transports, including exterior and contravariant dual functoriality:**
+the source-local true map is unit normalized, and the original basis conversion factor is precisely `δ_P²/(δ_T δ_B)`, but the two facts must be combined in a commuting diagram of **actual integral tensor/dual line equivalences**. This diagram must retain reindexing signs, confirm compatibility with genuine original atlas change under localization, then descend to an integral global `Q2 ⊗ Q1^vee → N(omega|E)` line equivalence. No global norm/Deligne comparison, Mumford-13 section, vertical order or Quillen metric is claimed.
+
+**Verification:** source files were pushed directly to `codex/mumford-branch` using `[skip ci]`; no Lean kernel check, Lake compilation, GitHub Actions, or axiom audit. No new branch.
