@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SheafCohomology.H0Sections
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 
 /-!
 # A criterion for the vanishing of `H¹(U, F)`

@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.CategoryTheory.Adjunction.Whiskering
 
 /-!
 # Degree-zero sheaf cohomology is sections

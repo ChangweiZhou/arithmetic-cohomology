@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.Geometry.P1Laurent
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.Algebra.Polynomial.Laurent
 
 /-!
 # The standard two-affine Čech complex of `O(n) ⊗ M` on `ℙ¹_R`

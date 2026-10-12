@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked narrow cohomology inputs
+
+The [narrow prerequisite checkpoint](FALTINGS_NARROW_COHOMOLOGY_INPUTS_2026-10-12.md) repairs eight import headers with identical mathematical bodies. Seven existing cohomology endpoints pass an ordinary recursive audit in the narrow lineage. The remaining Green prerequisites continue in small explicit groups.
+
 ## Checked original complex-fibre pole attachment
 
 The [original point and pole checkpoint](FALTINGS_ORIGINAL_POINT_POLE_2026-10-12.md) specializes the canonical off-pole inclusion equivalence to the actual arithmetic complex fibre. It also identifies the retained principal chart inverse at zero with the original pole and its evaluation kernel with the original ideal. Two producers and four ordinary standard-only reports pass. Global Green metric attachment remains the next proof step.

@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.SheafCohomology.H1Criterion
+public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+public import Mathlib.CategoryTheory.Sites.EpiMono
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Local Čech condition ⇒ `H¹(U, F) = 0` (sheaves on a topological space)
