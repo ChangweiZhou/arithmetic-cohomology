@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ComplexFibreConormalPolynomial
+
+#print axioms ArithCoh.Archimedean.algebraExtendScalarsTensorIso
+#print axioms ArithCoh.Archimedean.extensionScalarsCotangentIso
+#print axioms ArithCoh.Archimedean.extensionIdealPullbackCotangentIso
+#print axioms ArithCoh.Archimedean.originalClosedConormalAffineTensorIsoLE
+#print axioms ArithCoh.Archimedean.extensionCoordinateHom
+#print axioms ArithCoh.Archimedean.extensionCoordinateInvHom
+#print axioms ArithCoh.Archimedean.extensionCotangentCoordinateEquiv
+#print axioms ArithCoh.Archimedean.extensionCotangentCoordinateEquiv_mk
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingExtension
+#print axioms ArithCoh.Archimedean.complexFibreConormalCoordinateEquiv
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormalPolynomialIso

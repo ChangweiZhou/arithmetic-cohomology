@@ -1,0 +1,94 @@
+@ArithCoh.Archimedean.complexFibreIntegratedFullOneHilbertBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    HilbertBasis (ArithCoh.Archimedean.ComplexFibreIntegratedFullOneIndex C σ hSmooth L P A H) ℂ
+                      (ArithCoh.Archimedean.ComplexFibreFormL2 C σ hSmooth L P H)
+@ArithCoh.Archimedean.complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreIntegratedFullOneIndex C σ hSmooth L P A H),
+  (ArithCoh.Archimedean.complexFibreIntegratedFullOneHilbertBasis C σ hSmooth L P A H) i ∈
+    ArithCoh.Archimedean.complexFibreIntegratedWeakOneLaplacianEigenspace C σ hSmooth L P A H
+      ↑(ArithCoh.Archimedean.complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H i)
+@ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveIndexEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    ArithCoh.Archimedean.HeatZetaBridge.PositiveIndex
+                        (ArithCoh.Archimedean.complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H) ≃
+                      ArithCoh.Archimedean.HeatZetaBridge.PositiveIndex
+                        (ArithCoh.Archimedean.complexFibreIntegratedResolventBasisLaplacianEigenvalue C σ hSmooth L P A
+                          H)
+@ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveDirichlet_summable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) {s : ℂ},
+  1 < s.re →
+    Summable fun i => ↑(ArithCoh.Archimedean.complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H ↑i) ^ (-s)
+@ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_eq_tsum : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) {s : ℂ},
+  1 < s.re →
+    ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta C σ hSmooth L P A H s =
+      ∑' (i :
+        ArithCoh.Archimedean.HeatZetaBridge.PositiveIndex
+          (ArithCoh.Archimedean.complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H)),
+        ↑(ArithCoh.Archimedean.complexFibreIntegratedFullOneEigenvalue C σ hSmooth L P A H ↑i) ^ (-s)
+@ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L),
+  AnalyticOnNhd ℂ (ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta C σ hSmooth L P A H)
+    ({s | -(1 / 2) < s.re} \ {1})
+@ArithCoh.Archimedean.complexFibreIntegratedFullOneZetaDeterminant_eq_degreeZero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L),
+  ArithCoh.Archimedean.complexFibreIntegratedFullOneZetaDeterminant C σ hSmooth L P A H =
+    ArithCoh.Archimedean.complexFibreIntegratedZetaDeterminant C σ hSmooth L P A H
+'ArithCoh.Archimedean.complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveIndexEquiv_eigenvalue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveDirichlet_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_eq_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_deriv_zero_im' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFullOneZetaDeterminant_eq_degreeZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

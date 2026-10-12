@@ -1,0 +1,295 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The actual sheafified top exterior power of the original relative projective Kaehler sheaf is isomorphic to the existing PNTwist(-N-1), for every commutative base ring and projective dimension.",
+  "construction": "Original coordinate differential bases on every chart subopen give actual top-exterior coordinate equivalences. Their signed Jacobian transition is the literal existing twist cocycle. The constructed presheaf map to compatible tuples is locally bijective and therefore induces the actual module-sheafification isomorphism. Actual signed determinant-sheaf section restriction and transition are also proved.",
+  "remaining": "The exact local generator normalization is a separately prepared successor. Curve conormal adjunction, algebraic cup/trace comparison, GAGA, genus identification and global canonical basepoint-freeness remain distinct gates.",
+  "dependency_scope": "Uses the frozen projective coordinate-bases and top-wedges packages and their explicit earlier actual cotangent/differential inputs. It does not imply those unpublished dependency packages are on main.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCanonicalWedgeCocycle.lean",
+      "source_sha256": "ca5e86ae8ab10c5d8900e59d2c108c5618eb14687d232c1435e190636e597a67",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCanonicalWedgeCocycle",
+        "source_sha256": "ca5e86ae8ab10c5d8900e59d2c108c5618eb14687d232c1435e190636e597a67",
+        "exit_code": 0,
+        "seconds": 5.178909529000521,
+        "log": "ProjectiveCanonicalWedgeCocycle-projective-determinant-sections-projectivecanonicalwedgecocycle-explicit02-20261011T0859.log",
+        "finished_at_utc": "2026-10-11T09:02:11.339074+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ModuleTopExteriorSection.lean",
+      "source_sha256": "ee8ec707207acaab33011d72f1bc75228aad7d64115b0bded558778d1509a836",
+      "result": {
+        "module": "RequestProject.Archimedean.ModuleTopExteriorSection",
+        "source_sha256": "ee8ec707207acaab33011d72f1bc75228aad7d64115b0bded558778d1509a836",
+        "exit_code": 0,
+        "seconds": 3.6245099200023105,
+        "log": "ModuleTopExteriorSection-projective-determinant-sections-moduletopexteriorsection-natural03-20261011T0902.log",
+        "finished_at_utc": "2026-10-11T09:07:56.928017+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateSheafDifferentials.lean",
+      "source_sha256": "f90ca17c99b5a7e446264ff5ee41d3348da662fc5a9e25b48417cfb77a2a4737",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateSheafDifferentials",
+        "source_sha256": "f90ca17c99b5a7e446264ff5ee41d3348da662fc5a9e25b48417cfb77a2a4737",
+        "exit_code": 0,
+        "seconds": 9.890952907007886,
+        "log": "ProjectiveCoordinateSheafDifferentials-projective-determinant-coordinates-projectivecoordinatesheafdifferentials-natural04b-20261011T0915.log",
+        "finished_at_utc": "2026-10-11T09:16:44.665851+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCanonicalDifferentialSections.lean",
+      "source_sha256": "6618ada75005a2c79a2075ab14fed133519f3c96aa9ee18a787c71bfb30364e7",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCanonicalDifferentialSections",
+        "source_sha256": "6618ada75005a2c79a2075ab14fed133519f3c96aa9ee18a787c71bfb30364e7",
+        "exit_code": 0,
+        "seconds": 10.744259087005048,
+        "log": "ProjectiveCanonicalDifferentialSections-projective-determinant-coordinates-projectivecanonicaldifferentialsections-typed05-20261011T0917.log",
+        "finished_at_utc": "2026-10-11T09:21:31.323101+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveCanonicalDifferentialSectionsAudit.lean",
+      "source_sha256": "403c05b489e571364c7e5973492ea0dfc68fe6c7f3c123e6c04bc5e4d96d7237",
+      "result": {
+        "module": "Verification.ProjectiveCanonicalDifferentialSectionsAudit",
+        "source_sha256": "403c05b489e571364c7e5973492ea0dfc68fe6c7f3c123e6c04bc5e4d96d7237",
+        "exit_code": 0,
+        "seconds": 8.187685600001714,
+        "log": "ProjectiveCanonicalDifferentialSectionsAudit-projective-determinant-coordinates-projectivecanonicaldifferentialsectionsaudit-typed05-20261011T0917.log",
+        "finished_at_utc": "2026-10-11T09:21:39.543251+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "0fa45f38e706ebd1547d75e85122df128d8b6e728e3a184dcc101a873b290548",
+      "log_path": "docs/Integration/Logs/actual-projective-canonical-sheaf-2026-10-11/ProjectiveCanonicalDifferentialSectionsAudit-projective-determinant-coordinates-projectivecanonicaldifferentialsectionsaudit-typed05-20261011T0917.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/TopExteriorBasisNaturality.lean",
+      "source_sha256": "7b6a87efe061a51783fcdc5b6f34bba0c1d9768890bf6d37dc811163e12a71db",
+      "result": {
+        "module": "RequestProject.Archimedean.TopExteriorBasisNaturality",
+        "source_sha256": "7b6a87efe061a51783fcdc5b6f34bba0c1d9768890bf6d37dc811163e12a71db",
+        "exit_code": 0,
+        "seconds": 3.674340020996169,
+        "log": "TopExteriorBasisNaturality-projective-determinant-coordinates-topexteriorbasisnaturality-typed05-20261011T0917.log",
+        "finished_at_utc": "2026-10-11T09:21:43.250923+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveTopExteriorCoordinates.lean",
+      "source_sha256": "f6fa54877ec44e0caf584365ae4060418f5984411262b647a1ae042416d0775b",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveTopExteriorCoordinates",
+        "source_sha256": "f6fa54877ec44e0caf584365ae4060418f5984411262b647a1ae042416d0775b",
+        "exit_code": 0,
+        "seconds": 5.6301885829889216,
+        "log": "ProjectiveTopExteriorCoordinates-projective-determinant-coordinates-projectivetopexteriorcoordinates-typed05-20261011T0917.log",
+        "finished_at_utc": "2026-10-11T09:21:48.913491+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartCoordinateComparison.lean",
+      "source_sha256": "594c5dd3c8cd857b41d10b61c57d0f02e3db29986811ce5c293bdc101711fc07",
+      "result": {
+        "module": "RequestProject.Archimedean.ChartCoordinateComparison",
+        "source_sha256": "594c5dd3c8cd857b41d10b61c57d0f02e3db29986811ce5c293bdc101711fc07",
+        "exit_code": 0,
+        "seconds": 9.892413398003555,
+        "log": "ChartCoordinateComparison-projective-local-coordinate-chartcoordinatecomparison-typed02-20261011T0933.log",
+        "finished_at_utc": "2026-10-11T09:35:41.319813+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/PresheafChartLocalBijection.lean",
+      "source_sha256": "c02b0619aa83bfe17848c0b9e38be9e1cea0bcd97f7e33919297c65220404e2c",
+      "result": {
+        "module": "RequestProject.Archimedean.PresheafChartLocalBijection",
+        "source_sha256": "c02b0619aa83bfe17848c0b9e38be9e1cea0bcd97f7e33919297c65220404e2c",
+        "exit_code": 0,
+        "seconds": 2.620907419011928,
+        "log": "PresheafChartLocalBijection-projective-canonical-sheaf-presheafchartlocalbijection-includefix03-20261011T0936.log",
+        "finished_at_utc": "2026-10-11T09:40:56.464334+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartCoordinateSheafification.lean",
+      "source_sha256": "e66608b5874d8630a7d76a5a46b18a8de45d932b473f4be3f0757eb75a84c94c",
+      "result": {
+        "module": "RequestProject.Archimedean.ChartCoordinateSheafification",
+        "source_sha256": "e66608b5874d8630a7d76a5a46b18a8de45d932b473f4be3f0757eb75a84c94c",
+        "exit_code": 0,
+        "seconds": 10.492328855994856,
+        "log": "ChartCoordinateSheafification-projective-canonical-sheaf-chartcoordinatesheafification-reflection04-20261011T0941.log",
+        "finished_at_utc": "2026-10-11T09:44:24.553478+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveSignedExteriorCoordinates.lean",
+      "source_sha256": "f4743aabdb11e52a375dc1c089258c81895322d9f1f004a8956b840b10e71c42",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveSignedExteriorCoordinates",
+        "source_sha256": "f4743aabdb11e52a375dc1c089258c81895322d9f1f004a8956b840b10e71c42",
+        "exit_code": 0,
+        "seconds": 13.50251393900544,
+        "log": "ProjectiveSignedExteriorCoordinates-projective-local-coordinate-projectivesignedexteriorcoordinates-typed02-20261011T0933.log",
+        "finished_at_utc": "2026-10-11T09:35:57.214853+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCanonicalSheafIso.lean",
+      "source_sha256": "9dfe7580e9071b063ad80226f12b3dc6a4a9fc00d2a2293b19a2286cfb3ad27e",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCanonicalSheafIso",
+        "source_sha256": "9dfe7580e9071b063ad80226f12b3dc6a4a9fc00d2a2293b19a2286cfb3ad27e",
+        "exit_code": 0,
+        "seconds": 4.828604551003082,
+        "log": "ProjectiveCanonicalSheafIso-projective-canonical-sheaf-projectivecanonicalsheafiso-reflection04-20261011T0941.log",
+        "finished_at_utc": "2026-10-11T09:44:29.414235+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveCanonicalSheafIsoAudit.lean",
+      "source_sha256": "1ca9f2cb7dde7099f2d7f299a957e4f31876856004780ce982b4cfc18d2a9543",
+      "result": {
+        "module": "Verification.ProjectiveCanonicalSheafIsoAudit",
+        "source_sha256": "1ca9f2cb7dde7099f2d7f299a957e4f31876856004780ce982b4cfc18d2a9543",
+        "exit_code": 0,
+        "seconds": 12.802922378003132,
+        "log": "ProjectiveCanonicalSheafIsoAudit-projective-canonical-sheaf-projectivecanonicalsheafisoaudit-reflection04-20261011T0941.log",
+        "finished_at_utc": "2026-10-11T09:44:42.249544+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "a8720253430ffc2d5d1d26d50d029739ce30098683bb3ef2a8c3325d18b04cca",
+      "log_path": "docs/Integration/Logs/actual-projective-canonical-sheaf-2026-10-11/ProjectiveCanonicalSheafIsoAudit-projective-canonical-sheaf-projectivecanonicalsheafisoaudit-reflection04-20261011T0941.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.moduleTopExteriorSection_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateDifferentialSection_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateSheafDifferentialMatrix_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCanonicalDifferentialSection_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveSignedCoordinateTopWedge_cocycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.topExteriorBasisCoordinate_naturality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateSheafBasis_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveTopExteriorCoordinate_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Geom.chartCoordinateComparison_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Geom.chartCoordinateComparisonHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.presheafChart_sheafification_isIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Geom.chartCoordinateSheafificationIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveSignedExteriorCoordinate_cocycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveTopDifferentialsIsoTwist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only. Separate from the unchanged pending 34-file request, which has not been enlarged or retried."
+}

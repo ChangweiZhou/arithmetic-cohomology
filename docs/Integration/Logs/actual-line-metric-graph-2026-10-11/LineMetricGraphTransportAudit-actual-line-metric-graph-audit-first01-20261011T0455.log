@@ -1,0 +1,39 @@
+ArithCoh.Archimedean.complexFibreLineL2SmoothDbar_lineMetricScaleUnitary {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (f : ComplexFibreLineEnergySection C σ hSmooth L P A H) :
+  (complexFibreLineL2SmoothDbar C σ hSmooth L P (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) A)
+      ((complexFibreLineEnergySectionLineMetricScaleUnitary C σ hSmooth L P A H d hd) f) =
+    (complexFibreFormL2LineMetricScaleUnitary C σ hSmooth L P H d hd)
+      ((complexFibreLineL2SmoothDbar C σ hSmooth L P H A) f)
+'ArithCoh.Archimedean.complexFibreLineL2SmoothDbar_lineMetricScaleUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.complexFibreLineMetricScaleGraphEquiv_closedGraph {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  ⇑(complexFibreLineMetricScaleGraphEquiv C σ hSmooth L P A H d hd) ''
+      ↑(complexFibreIntegratedGlobalGraph C σ hSmooth L P A H) =
+    ↑(complexFibreIntegratedGlobalGraph C σ hSmooth L P A
+        (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+'ArithCoh.Archimedean.complexFibreLineMetricScaleGraphEquiv_closedGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_graph_lineMetricScale_iff {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (x : ComplexFibreLineL2 C σ hSmooth L P A H) (y : ComplexFibreFormL2 C σ hSmooth L P H) :
+  (x, y) ∈ (complexFibreIntegratedDbarOperator C σ hSmooth L P A H).graph ↔
+    ((complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd) x,
+        (complexFibreFormL2LineMetricScaleUnitary C σ hSmooth L P H d hd) y) ∈
+      (complexFibreIntegratedDbarOperator C σ hSmooth L P A
+          (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).graph
+'ArithCoh.Archimedean.complexFibreIntegratedDbarOperator_graph_lineMetricScale_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

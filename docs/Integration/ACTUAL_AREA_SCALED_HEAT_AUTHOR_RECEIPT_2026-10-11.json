@@ -1,0 +1,131 @@
+{
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "main": "6ad4d0053b16d34a20c5164dc6456fb5ef43ace4",
+  "retained_head": "e921b52c3ab80d440ea3347123c9f7b53d770870",
+  "receipt_commit": "b06672d31978c279ce8f46539952a926a45bb13c",
+  "receipt_path": "docs/Integration/DRR_BRANCH_CONSOLIDATION_2026-10-10.json",
+  "receipt_git_blob_sha": "d5aa32e2ff90cc9bd1f2990f9b34e3598e05042c",
+  "receipt_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/b06672d31978c279ce8f46539952a926a45bb13c/docs/Integration/DRR_BRANCH_CONSOLIDATION_2026-10-10.json",
+  "evidence_class": "Author-reported focused builds and axiom audits; independently verified exact Git source identity and target coverage; no independently recovered compiler logs.",
+  "verification_status": "All listed focused targets validated across the aggregate and follow-up builds. The 9350-job aggregate completed all targets except FractionFieldSteinitzTransport; its universe/instance error was repaired and both dependent fraction-field audit targets passed the 8278-job follow-up. The repaired zero-mode, positive-trace and Mumford model audits also passed their 8846-job focused build. Axiom audits use only propext, Classical.choice, Quot.sound. No successful single aggregate or full-repository build is claimed.",
+  "source_binding": {
+    "embedded_file_hashes": false,
+    "method": "Resolve source blobs from the same immutable Git commit that records the completed focused checks; independently compare all selected blobs to retained e921b52c tree.",
+    "all_selected_blobs_unchanged": true,
+    "retained_delta_from_receipt": "One new preservation JSON; no source changes.",
+    "raw_log_paths_or_hashes_in_receipt": false,
+    "run_ids_in_receipt": false,
+    "exact_compiler_invocations_in_receipt": false
+  },
+  "toolchain": [
+    {
+      "path": "lean-toolchain",
+      "receipt_sha": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "main_sha": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "match": true
+    },
+    {
+      "path": "lakefile.toml",
+      "receipt_sha": "d1331e3725185586634d12846a2ef43f829fc639",
+      "main_sha": "d1331e3725185586634d12846a2ef43f829fc639",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "receipt_sha": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "main_sha": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "match": true
+    }
+  ],
+  "uncertainties": [
+    "The JSON is a retrospective author summary, not a per-module source-hash/checker receipt.",
+    "It does not record raw log paths, invocation dates, exact compiler commands or individual exit codes. Git commit binding does not independently prove the compiler executed those exact bytes.",
+    "No new compile or exhaustive dependency import-DAG reconstruction performed."
+  ],
+  "selected": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTrace.lean",
+      "git_blob_sha": "ca2cffb807671a2cd497d6a75fa601f560281b54",
+      "receipt_commit_blob_sha": "ca2cffb807671a2cd497d6a75fa601f560281b54",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTraceAudit.lean",
+      "git_blob_sha": "67fa18ce8805809069a5c12211e7ce5c4fbb3451",
+      "receipt_commit_blob_sha": "67fa18ce8805809069a5c12211e7ce5c4fbb3451",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": true,
+      "axiom_endpoints": [
+        "ArithCoh.Archimedean.complexFibreAreaScaleHeat_halfTime_transport_norm_sq",
+        "ArithCoh.Archimedean.complexFibreAreaScaleHeat_halfTime_transport_square_summable",
+        "ArithCoh.Archimedean.complexFibreAreaScaleHeat_transport_diagonal",
+        "ArithCoh.Archimedean.complexFibreIntegratedHeatReal_actual_areaScale_trace"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualZeroModes.lean",
+      "git_blob_sha": "06169c40b67308f6c00b0914352648951c2f91ff",
+      "receipt_commit_blob_sha": "06169c40b67308f6c00b0914352648951c2f91ff",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualZeroModesAudit.lean",
+      "git_blob_sha": "c7e727fdc7f791670f7923359d848f6059009e95",
+      "receipt_commit_blob_sha": "c7e727fdc7f791670f7923359d848f6059009e95",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": true,
+      "axiom_endpoints": [
+        "ArithCoh.Archimedean.complexFibreAreaScale_heatZeroIndex_card"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTrace.lean",
+      "git_blob_sha": "6de37ce2e4b4aa841cd7deb2e7a79f57ad80eb69",
+      "receipt_commit_blob_sha": "6de37ce2e4b4aa841cd7deb2e7a79f57ad80eb69",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": false,
+      "axiom_endpoints": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTraceAudit.lean",
+      "git_blob_sha": "19dca3c519a913f4b35ac91c02ee91e98096a729",
+      "receipt_commit_blob_sha": "19dca3c519a913f4b35ac91c02ee91e98096a729",
+      "absent_from_main": true,
+      "exact_retained_match": true,
+      "explicit_build_target": true,
+      "axiom_endpoints": [
+        "ArithCoh.Archimedean.complexFibreAreaScale_actual_positiveHeat_trace"
+      ]
+    }
+  ],
+  "scope": {
+    "name": "Actual geometric area-scaled full heat, zero modes, and positive heat trace",
+    "paths": [
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTrace.lean",
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualHeatTraceAudit.lean",
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualZeroModes.lean",
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualZeroModesAudit.lean",
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTrace.lean",
+      "RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTraceAudit.lean"
+    ],
+    "endpoint_count": 6,
+    "author_reported_targets": [
+      "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatTraceAudit",
+      "RequestProject.Archimedean.ComplexFibreAreaScalingActualZeroModesAudit",
+      "RequestProject.Archimedean.ComplexFibreAreaScalingActualPositiveHeatTraceAudit"
+    ],
+    "build_evidence": "9350-job aggregate reports all targets completed except FractionFieldSteinitzTransport; repaired zero-mode/positive-trace/Mumford-model audits separately reported passed in 8846-job focused build."
+  },
+  "compatibility": "All seven existing direct dependencies have the same source blobs as main; existing APIs are unchanged. New sources retain the independent actual geometric basis index sets and prove full trace scaling, zero-mode cardinality invariance, and positive heat trace scaling.",
+  "verification_limit": "The author reports successful local focused builds and standard-only axiom audits. We independently checked exact source identity and named target coverage, but did not recover the raw build logs or rerun their large closure. The separately canceled hosted run is not acceptance evidence. No complete DRR, Quillen metric comparison, or independently reproduced kernel check is claimed.",
+  "publication": "Selected addition under standing branch-integration authorization. No workflow added or hosted CI requested; commit uses [skip ci]."
+}

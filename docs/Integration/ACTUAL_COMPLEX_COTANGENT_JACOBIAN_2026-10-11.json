@@ -1,0 +1,72 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual cotangent sequence of the original complex-fibre polynomial chart, with literal original complementary coordinates and evaluated polynomial Jacobian.",
+  "construction": "The ambient cotangent basis is the genuine base change of dX. The conormal equation map has coefficients given by evaluating each partial derivative in the original section ring; the quotient map sends each basis vector to the differential of the original coordinate section.",
+  "remaining": "Original global conormal-sheaf attachment and determinant adjunction are separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCotangentJacobian.lean",
+      "source_sha256": "2c81009b30c7d1b4a42bd5b23d0e58d108e3708aabbd17a07607837dd5b64a18",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreCotangentJacobian",
+        "source_sha256": "2c81009b30c7d1b4a42bd5b23d0e58d108e3708aabbd17a07607837dd5b64a18",
+        "exit_code": 0,
+        "seconds": 7.336843761004275,
+        "log": "ComplexFibreCotangentJacobian-actual-cotangent-jacobian-complexfibrecotangentjacobian-mul05-20261011T1040.log",
+        "finished_at_utc": "2026-10-11T10:40:56.207833+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreCotangentJacobianAudit.lean",
+      "source_sha256": "a4f191e47f413b1690ad99c451ee65671f53cda0f5d4bd2bba901ec9657683d8",
+      "result": {
+        "module": "Verification.ComplexFibreCotangentJacobianAudit",
+        "source_sha256": "a4f191e47f413b1690ad99c451ee65671f53cda0f5d4bd2bba901ec9657683d8",
+        "exit_code": 0,
+        "seconds": 10.798076910999953,
+        "log": "ComplexFibreCotangentJacobianAudit-actual-cotangent-jacobian-complexfibrecotangentjacobianaudit-mul05-20261011T1040.log",
+        "finished_at_utc": "2026-10-11T10:41:07.059637+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "9b6e2c86521d58e6646edbf80fbe3f78a177871bebc7c21ab5da3ff35200808d",
+      "log_path": "docs/Integration/Logs/actual-complex-cotangent-jacobian-2026-10-11/ComplexFibreCotangentJacobianAudit-actual-cotangent-jacobian-complexfibrecotangentjacobianaudit-mul05-20261011T1040.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreCotangentAmbientBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentAmbientBasis_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentAmbientBasis_repr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentComplex_equation_jacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreCotangentToKaehler_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside the unchanged pending 34-file approval request."
+}

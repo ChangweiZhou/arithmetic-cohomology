@@ -1,0 +1,62 @@
+@positiveHeatMellin_eq_of_eqOn : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ},
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    ∀ (s : ℂ), mellin (positiveHeatFunction ev) s = mellin (positiveHeatFunction fv) s
+@constructedZetaContinuation_poleRemoved_eq_of_positiveHeat : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv),
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    Set.EqOn (twoTermMellinZetaPoleRemoved ev E E.time) (twoTermMellinZetaPoleRemoved fv F F.time)
+      {s | -min E.exponent F.exponent < s.re}
+@constructedZetaContinuation_eq_of_positiveHeat : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv),
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    ∀ {s : ℂ},
+      -min E.exponent F.exponent < s.re →
+        s ≠ 1 → (constructedZetaContinuation S E).zeta s = (constructedZetaContinuation T F).zeta s
+@constructedZetaContinuation_eventuallyEq_zero_of_positiveHeat : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ}
+  {fv : κ → ℝ} (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv),
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    (constructedZetaContinuation S E).zeta =ᶠ[nhds 0] (constructedZetaContinuation T F).zeta
+@constructedZetaContinuation_deriv_zero_eq_of_positiveHeat : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv),
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    deriv (constructedZetaContinuation S E).zeta 0 = deriv (constructedZetaContinuation T F).zeta 0
+@constructedZetaDeterminant_eq_of_positiveHeat : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv),
+  (∀ (t : ℝ), 0 < t → positiveHeatFunction ev t = positiveHeatFunction fv t) →
+    constructedZetaDeterminant S E = constructedZetaDeterminant T F
+@constructedZetaContinuation_deriv_zero_of_heat_scaling : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv) (r : ℝ),
+  0 < r →
+    (∀ (t : ℝ), 0 < t → positiveHeatFunction fv t = positiveHeatFunction ev (t * r)) →
+      deriv (constructedZetaContinuation T F).zeta 0 =
+        deriv (constructedZetaContinuation S E).zeta 0 - ↑(Real.log r) * (constructedZetaContinuation S E).zeta 0
+@constructedZetaDeterminant_ratio_of_heat_scaling : ∀ {ι : Type u_1} {κ : Type u_2} {ev : ι → ℝ} {fv : κ → ℝ}
+  (S : SpectralControl ev) (T : SpectralControl fv) (E : TwoTermExpansion ev) (F : TwoTermExpansion fv) (r : ℝ),
+  0 < r →
+    (∀ (t : ℝ), 0 < t → positiveHeatFunction fv t = positiveHeatFunction ev (t * r)) →
+      constructedZetaDeterminant T F / constructedZetaDeterminant S E =
+        r ^ (E.constantTerm - ↑(Nat.card (ZeroIndex ev)))
+'ArithCoh.Archimedean.HeatZetaBridge.positiveHeatMellin_eq_of_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_poleRemoved_eq_of_positiveHeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_eq_of_positiveHeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_eventuallyEq_zero_of_positiveHeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_eq_of_positiveHeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_eq_of_positiveHeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_of_heat_scaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_ratio_of_heat_scaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

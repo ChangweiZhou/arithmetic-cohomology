@@ -1,0 +1,67 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "publication_scope": "Separate later local checkpoint; not included in the pending34-file approval request.",
+  "scope": "Construct the actual complex chart point evaluation algebra homomorphism, its derivative derivation and universal algebraic K\u00e4hler differential evaluator.",
+  "construction": "Analytic evaluation of genuine affine sections supplies the Leibniz rule. The universal property of K\u00e4hler differentials produces the evaluator. The actual retained regular coordinate has derivative one, hence its universal differential evaluates to one.",
+  "inputs": "Original C,sigma,hSmooth,p and z in the retained chart target. No cotangent frame, Jacobian realization or differential evaluator is assumed.",
+  "limits": "Restriction/overlap naturality and conormal adjunction/Jacobian identification are separate forthcoming steps; no GAGA or DRR closure claim.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.lean",
+      "source_sha256": "5de4be7ff5271445858b38322d04f2523ad6053039b8dca26683b3d57f9200ed",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation",
+        "source_sha256": "5de4be7ff5271445858b38322d04f2523ad6053039b8dca26683b3d57f9200ed",
+        "exit_code": 0,
+        "seconds": 5.229281141000683,
+        "log": "ComplexFibreChartKaehlerEvaluation-actual-chart-kaehler-evaluation-binders03-20261011T0636.log",
+        "finished_at_utc": "2026-10-11T06:37:26.340482+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ChartKaehlerEvaluationAudit.lean",
+      "source_sha256": "878f77688e4eed854d0df1a25f8d1af77fccaac52608d55f66c0e944219e7f53",
+      "result": {
+        "module": "Verification.ChartKaehlerEvaluationAudit",
+        "source_sha256": "878f77688e4eed854d0df1a25f8d1af77fccaac52608d55f66c0e944219e7f53",
+        "exit_code": 0,
+        "seconds": 12.802014778004377,
+        "log": "ChartKaehlerEvaluationAudit-actual-chart-kaehler-evaluation-audit-first03-20261011T0636.log",
+        "finished_at_utc": "2026-10-11T06:37:39.177995+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "4956a51640f8243959d1957df231d9f35fa5062d33697a7f8273b423f50d6315",
+      "log_path": "docs/Integration/Logs/chart-kaehler-evaluation-2026-10-11/ChartKaehlerEvaluationAudit-actual-chart-kaehler-evaluation-audit-first03-20261011T0636.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreChartPointDerivation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChartKaehlerEvaluation_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChartPointDerivation_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreChartKaehlerEvaluation_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

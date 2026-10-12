@@ -1,0 +1,355 @@
+{
+  "base_main": "8dd99a62639ebca38041e073e7be7453e8018956",
+  "scope": "Derive actual spectral zeta and regularized determinant scaling under literal positive constant rescaling of the curve area density. The two geometric eigenvalue families retain independent index sets. Equality of their constructed positive heat functions is carried through Mellin integrals and analytic uniqueness; an auxiliary multiplied spectrum supplies the already proved scalar scaling law.",
+  "actual_endpoint": "complexFibreAreaScale_actual_zetaDeterminant_ratio: det(A*c)/det(A) = (c^-1)^(actualHeatExpansion.constantTerm - actualZeroModeCount), with only K,C,sigma,hSmooth,L,P,A,H,c and c>0 as inputs. The derivative-at-zero identity is also proved. No eigenvalue-by-eigenvalue identification or common-index/reindexing hypothesis is assumed.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/HeatConstructedZetaHeatIdentification.lean",
+      "sha256": "c1a650210300e19ec84d63f8fc62dbf759ad3b352e5d13a383dd99145b4753d6",
+      "result": {
+        "module": "RequestProject.Archimedean.HeatConstructedZetaHeatIdentification",
+        "source_sha256": "c1a650210300e19ec84d63f8fc62dbf759ad3b352e5d13a383dd99145b4753d6",
+        "exit_code": 0,
+        "seconds": 5.480110282005626,
+        "log": "HeatConstructedZetaHeatIdentification-independent-index-heat-zeta-identification-betafix02-20261011T0326.log",
+        "finished_at_utc": "2026-10-11T03:31:19.263267+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "1d23bd001ddd871dbd582fb545de932c919cd290c38b36f2c72b8021dcefaa5b",
+      "log_path": "docs/Integration/Logs/actual-area-mellin-determinant-2026-10-11/HeatConstructedZetaHeatIdentification-independent-index-heat-zeta-identification-betafix02-20261011T0326.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/HeatConstructedZetaHeatScaling.lean",
+      "sha256": "e8967860f5fc89708264728225ea16f1aa2548242115eabed0b8597c80fec65a",
+      "result": {
+        "module": "RequestProject.Archimedean.HeatConstructedZetaHeatScaling",
+        "source_sha256": "e8967860f5fc89708264728225ea16f1aa2548242115eabed0b8597c80fec65a",
+        "exit_code": 0,
+        "seconds": 4.229335269003059,
+        "log": "HeatConstructedZetaHeatScaling-independent-index-heat-zeta-scaling-betafix02-20261011T0334.log",
+        "finished_at_utc": "2026-10-11T03:36:17.220115+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/IndependentIndexHeatScalingAudit.lean",
+      "sha256": "7b2287c6f3d5b352dc5fca4b35a52f6b7954f8ca91e2a78fe2747b1255310b0b",
+      "result": {
+        "module": "RequestProject.Verification.IndependentIndexHeatScalingAudit",
+        "source_sha256": "7b2287c6f3d5b352dc5fca4b35a52f6b7954f8ca91e2a78fe2747b1255310b0b",
+        "exit_code": 0,
+        "seconds": 20.7252416810079,
+        "log": "IndependentIndexHeatScalingAudit-independent-index-heat-scaling-endpoints-first01-20261011T0339.log",
+        "finished_at_utc": "2026-10-11T03:39:57.916773+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "8ee4a96b15e28665d2fdf5f18ec87d8e08300c70962556bc98cf6e94f657fd4f",
+      "log_path": "docs/Integration/Logs/actual-area-mellin-determinant-2026-10-11/IndependentIndexHeatScalingAudit-independent-index-heat-scaling-endpoints-first01-20261011T0339.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAreaScalingActualMellinDeterminant.lean",
+      "sha256": "af3cc08d1eac56ce36adff6146fc65c021ed9700e72a6bcb87704ed8e3f1b242",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualMellinDeterminant",
+        "source_sha256": "af3cc08d1eac56ce36adff6146fc65c021ed9700e72a6bcb87704ed8e3f1b242",
+        "exit_code": 0,
+        "seconds": 5.980459797006915,
+        "log": "ComplexFibreAreaScalingActualMellinDeterminant-actual-area-mellin-determinant-first01-20261011T0356.log",
+        "finished_at_utc": "2026-10-11T03:57:11.796365+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/ActualMellinAreaScalingAudit.lean",
+      "sha256": "01fb0c4da4182552a43701bf917865a8b929af986b909d3c484a3db3f1fd6187",
+      "result": {
+        "module": "RequestProject.Verification.ActualMellinAreaScalingAudit",
+        "source_sha256": "01fb0c4da4182552a43701bf917865a8b929af986b909d3c484a3db3f1fd6187",
+        "exit_code": 0,
+        "seconds": 20.17262874500011,
+        "log": "ActualMellinAreaScalingAudit-actual-area-mellin-determinant-audit-first01-20261011T0356.log",
+        "finished_at_utc": "2026-10-11T03:57:32.001515+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "3797b7dff2ee2e8b68a3befc122b11ae038795429268d1d96b9d02416a8f5645",
+      "log_path": "docs/Integration/Logs/actual-area-mellin-determinant-2026-10-11/ActualMellinAreaScalingAudit-actual-area-mellin-determinant-audit-first01-20261011T0356.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.HeatZetaBridge.positiveHeatMellin_eq_of_eqOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_poleRemoved_eq_of_positiveHeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_eq_of_positiveHeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_eventuallyEq_zero_of_positiveHeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_eq_of_positiveHeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_eq_of_positiveHeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaContinuation_deriv_zero_of_heat_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.HeatZetaBridge.constructedZetaDeterminant_ratio_of_heat_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAreaScale_actual_positiveHeatFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAreaScale_actual_spectralZeta_deriv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreAreaScale_actual_zetaDeterminant_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "necessary_published_inputs": {
+    "pinned_main": "ac571bfb6787f42dd4820055511a25aa2fccd2c8",
+    "reason": "Restore only missing artifacts needed to import the actual positive heat trace into the new Mellin consumer. Existing coherent artifacts and default runtime reused. No broad rebuild or repetition of present accepted families.",
+    "modules": [
+      {
+        "module": "RequestProject.Archimedean.HilbertBasisHeatTraceCyclic",
+        "source_sha256": "8446fe514b18f75dff50aa3dcbf795f49ebc62915d402bda3420525e58f1fd71",
+        "git_blob": "7a34aa824e6298f43ae08d7d61a6adad61c1145e",
+        "exit_code": 0,
+        "seconds": 2.119697140995413,
+        "finished_at_utc": "2026-10-11T03:36:19.372129+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.HilbertBasisSpectralHeatEigen",
+        "source_sha256": "b6e911eb07a56609ef9ae993dbc79930061d7edc31df15f5f252dce45a08cd91",
+        "git_blob": "9740e42459d4fb3617658356ba26f7d3597fdc89",
+        "exit_code": 0,
+        "seconds": 2.5214136760041583,
+        "finished_at_utc": "2026-10-11T03:36:21.926398+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingSmoothUnitary",
+        "source_sha256": "b38dd39da705768cc72878fedf52c76d651eb7e15c990af28d679c3a89c3074f",
+        "git_blob": "dc84951e7ac0da3ab2f0f57e7b688864df9c5a42",
+        "exit_code": 0,
+        "seconds": 5.127851939003449,
+        "finished_at_utc": "2026-10-11T03:40:48.094982+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingCompletionUnitary",
+        "source_sha256": "9f32b901d76791a63ff55cb568990a68c4d932fa043de8707855508f376b3212",
+        "git_blob": "7a935d633b33fa078cebd5dfa37a727fe46e2e8b",
+        "exit_code": 0,
+        "seconds": 5.581095441011712,
+        "finished_at_utc": "2026-10-11T03:40:53.676755+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingTransportedResolventBasis",
+        "source_sha256": "7df43a70edf4648834b36dfafda39d77074b71389b47e500c53c1ccbcfb78a0c",
+        "git_blob": "5db54ffa3d61459bfa3e2ce159107dd2c9c6629a",
+        "exit_code": 0,
+        "seconds": 5.778433995990781,
+        "finished_at_utc": "2026-10-11T03:40:59.455801+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingGraphTransport",
+        "source_sha256": "6880c8533263068b9ab917284401753139842d422b079c5a15b6379880fe1a0c",
+        "git_blob": "5befe663242fe251c9495737894c0c5ed7330120",
+        "exit_code": 0,
+        "seconds": 11.595799773989711,
+        "finished_at_utc": "2026-10-11T03:41:11.052388+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingClosedDbar",
+        "source_sha256": "63ed1925cfa685c65d4839f231a0795ffeff0b68bb2e61a800124d45df4fc5e5",
+        "git_blob": "5dd6ed12f1e49f22e60c25346d7dce1489565ec9",
+        "exit_code": 0,
+        "seconds": 8.13466526499542,
+        "finished_at_utc": "2026-10-11T03:41:19.187628+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingAdjointForward",
+        "source_sha256": "f6cf9f553a111694512fe4255475944afd483b496b4873a449f021a17986dea4",
+        "git_blob": "cca478b8174b0f879d6073a68e7fe51b64d75111",
+        "exit_code": 0,
+        "seconds": 7.483101334000821,
+        "finished_at_utc": "2026-10-11T03:41:26.671338+00:00",
+        "log_sha256": "f5f269d716453c06fe1f16d4fe81b0de361675955af66c6c80efa51548a23fed"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingAdjointBijection",
+        "source_sha256": "08868b4eb3caf201ede80240b0f9a686bd56a658b06baf0fc489e035924a7ff3",
+        "git_blob": "3ba56eba03e2cf54c78822d4f06c289e7f6dd6bf",
+        "exit_code": 0,
+        "seconds": 9.539071359991794,
+        "finished_at_utc": "2026-10-11T03:44:29.418626+00:00",
+        "log_sha256": "17897f292c207330f19a71e86abf26b0443b71aec981f6ef7e295652912d680f"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigen",
+        "source_sha256": "6a403cf21f1cba0edd5e38145da32a1645b283bf952107ad1a08670cccef9ae4",
+        "git_blob": "21d995db30f776fa5298cf597509218f6e4e9f2d",
+        "exit_code": 0,
+        "seconds": 10.292138899007114,
+        "finished_at_utc": "2026-10-11T03:47:14.211923+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualSpectrum",
+        "source_sha256": "5f728f4e2a1af6dab77f26b9a92baba1aa9ed5cade40397ff51cc9acbdf3166d",
+        "git_blob": "f3beb2900a9156e80a26c35d4ee8cfff30b955a1",
+        "exit_code": 0,
+        "seconds": 5.226991189003456,
+        "finished_at_utc": "2026-10-11T03:47:19.481255+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualResolventSpectrum",
+        "source_sha256": "8bacbc76a3702a47691a2ae40dee36aca168fdb9fbceb12708a1f979535138ea",
+        "git_blob": "ac2a9bb684640b07e21ddbb9dde978fa0d057dd6",
+        "exit_code": 0,
+        "seconds": 4.87711456901161,
+        "finished_at_utc": "2026-10-11T03:47:24.391477+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatEigen",
+        "source_sha256": "9ed3cb4cdae56e3e697de9656139301c360623ef4f36f766979150d9e2c34c0c",
+        "git_blob": "a76eb0a3d99c3cfd60454da273f6421509d7fb73",
+        "exit_code": 0,
+        "seconds": 6.383008248987608,
+        "finished_at_utc": "2026-10-11T03:50:50.563538+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.HilbertBasisContinuousMapExt",
+        "source_sha256": "ab388dbf2ac3f68893ba2d0714e4ea53bdd48cca566427dc06efb5713d1fb2a9",
+        "git_blob": "6cee3a0b5d7d784515285500673629e6d4803e89",
+        "exit_code": 0,
+        "seconds": 2.5720149200060405,
+        "finished_at_utc": "2026-10-11T03:50:53.136084+00:00",
+        "log_sha256": "dc90850c490e54930be567ae70c85082e64edf520c118df1deaa545323364fa5"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingTransportedHeat",
+        "source_sha256": "3e4ad26487d2d2436e05287a35add215a6d6ba7b07437829eccc4329b0158bb0",
+        "git_blob": "e42e2c1f159e989663a0044860ffbd30bf06c9dd",
+        "exit_code": 0,
+        "seconds": 6.533942724010558,
+        "finished_at_utc": "2026-10-11T03:50:59.670711+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatConjugacy",
+        "source_sha256": "71fbf148f5596c1ee4fccf2e6d95aba2ebbe34f84a6a3dfacc5653009eb5a942",
+        "git_blob": "cb5095dc59a561cbd8a2afe711f07ff3318803f3",
+        "exit_code": 0,
+        "seconds": 5.87988459400367,
+        "finished_at_utc": "2026-10-11T03:51:05.551191+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatTrace",
+        "source_sha256": "a05df0133edcbb5379fc799601bf304571d2d859f6dbd8da5b4b090d774ebcc3",
+        "git_blob": "ca2cffb807671a2cd497d6a75fa601f560281b54",
+        "exit_code": 0,
+        "seconds": 6.68237154900271,
+        "finished_at_utc": "2026-10-11T03:51:12.234135+00:00",
+        "log_sha256": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenReverse",
+        "source_sha256": "07bce65023477b8debb07566e69842929f9ebcebefd4fe418e64e50eb4795341",
+        "git_blob": "a3c04dd0358354f1663b98d8757370d814d59eba",
+        "exit_code": 0,
+        "seconds": 11.299229691998335,
+        "finished_at_utc": "2026-10-11T03:51:23.533961+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenEquiv",
+        "source_sha256": "7998ced0482979c0b48bad229ab9d995e061622c5dd7827c7b3df10bf94435db",
+        "git_blob": "7b7955709df16f7b3c996ee7b57191096de9fa5a",
+        "exit_code": 0,
+        "seconds": 6.2819280109979445,
+        "finished_at_utc": "2026-10-11T03:55:47.204382+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingResolventMultiplicities",
+        "source_sha256": "4193b678f767ba3d5f5cbfa6e3a8c8969e8a4e84db48aa6aa870d5657addd4df",
+        "git_blob": "d4fa95b27fbd71fcbff6110c64074be1ed8788da",
+        "exit_code": 0,
+        "seconds": 4.629545787000097,
+        "finished_at_utc": "2026-10-11T03:55:51.834495+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualZeroModes",
+        "source_sha256": "183ce384e89d1193a54e42fd3e178b6c74dda4e45652de83c3980bf185121e78",
+        "git_blob": "06169c40b67308f6c00b0914352648951c2f91ff",
+        "exit_code": 0,
+        "seconds": 5.239149774002726,
+        "finished_at_utc": "2026-10-11T03:55:57.075468+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreAreaScalingActualPositiveHeatTrace",
+        "source_sha256": "e1a72c311d99ec17dd6ce61e89e3a2483d36af9b84c13d152f5fef4e07c0c0e2",
+        "git_blob": "6de37ce2e4b4aa841cd7deb2e7a79f57ad80eb69",
+        "exit_code": 0,
+        "seconds": 4.62723238801118,
+        "finished_at_utc": "2026-10-11T03:56:01.703583+00:00",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "prior_receipt_reconciliation": "The exact actual full/zero/positive heat producer sources previously published with explicitly author-reported receipts are now independently compiled locally as necessary imports of this new theorem. Their old optional audit files were not rerun, and the cancelled hosted run remains excluded as proof evidence."
+  },
+  "verification": "Five new focused local Lean4.28.0 checks at unchanged default heartbeats, one thread,6500MB,180seconds per file. Eleven direct axiom reports have only propext, Classical.choice and Quot.sound. No panic or proof-hole diagnostic; the generic identification log has only an ordinary style lint. No hosted CI.",
+  "limits": "This closes the independent-index attachment for actual constant-area spectral determinant scaling. Canonical cohomology determinant metric transport and zero-mode cancellation in the spectral norm are separate next producers. No general metric anomaly, GAGA/integral lattice identification, canonical Mumford norm comparison, or full DRR is claimed.",
+  "publication": "Five additive Lean files, nonempty exact local check logs, and this receipt. Existing generic shared-index scaling API preserved and reused. [skip ci]; no remote branch creation."
+}

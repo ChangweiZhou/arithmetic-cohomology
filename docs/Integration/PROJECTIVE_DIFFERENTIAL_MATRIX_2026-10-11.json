@@ -1,0 +1,101 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual universal differential transition matrix of projective coordinate ratios and its determinant, with explicit target-denominator slot ordering.",
+  "construction": "An explicit inverse-ratio matrix has determinant minus inverse-ratio to dimension-plus-one. Its entries, formed from genuine coordinate sections and the genuine denominator unit on a common chart open, act on the actual universal source differentials to give the actual target differentials.",
+  "remaining": "This computes actual differential transitions without assuming a basis. The standard projective coordinate differential basis, signed top-wedge identification with omegaPN, and conormal adjunction remain separate.",
+  "dependency_scope": "Reuses the exact checked projective coordinate-ratio differential producer and its published CoordinateRatios input.",
+  "publication_scope": "Local only, outside the unchanged pending 34-file approval request.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ProjectiveRatioJacobianDeterminant.lean",
+      "source_sha256": "a73823bd8ca67553667274e63f97386d6b2260f23a3ee87a655a8523b8f99766",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveRatioJacobianDeterminant",
+        "source_sha256": "a73823bd8ca67553667274e63f97386d6b2260f23a3ee87a655a8523b8f99766",
+        "exit_code": 0,
+        "seconds": 1.469227358000353,
+        "log": "ProjectiveRatioJacobianDeterminant-projective-ratio-projectiveratiojacobiandeterminant-first01-20261011T0730.log",
+        "finished_at_utc": "2026-10-11T07:31:03.622364+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "232fba975f7371315ebc4be1815812ee0bce803295090b534dbe5cf1c9e8d103",
+      "log_path": "docs/Integration/Logs/projective-differential-matrix-2026-10-11/ProjectiveRatioJacobianDeterminant-projective-ratio-projectiveratiojacobiandeterminant-first01-20261011T0730.log"
+    },
+    {
+      "path": "Verification/ProjectiveRatioJacobianDeterminantAudit.lean",
+      "source_sha256": "cd74e7aa56cb2bdd8d0a68c80fc4bc44dcb421f141543d36485d63a93ebd92df",
+      "result": {
+        "module": "Verification.ProjectiveRatioJacobianDeterminantAudit",
+        "source_sha256": "cd74e7aa56cb2bdd8d0a68c80fc4bc44dcb421f141543d36485d63a93ebd92df",
+        "exit_code": 0,
+        "seconds": 1.7186357659957139,
+        "log": "ProjectiveRatioJacobianDeterminantAudit-projective-ratio-projectiveratiojacobiandeterminantaudit-first01-20261011T0730.log",
+        "finished_at_utc": "2026-10-11T07:31:05.372214+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "d854e3653d5a71154615baa2e0e15d73232970a70ef854526c25876837c09720",
+      "log_path": "docs/Integration/Logs/projective-differential-matrix-2026-10-11/ProjectiveRatioJacobianDeterminantAudit-projective-ratio-projectiveratiojacobiandeterminantaudit-first01-20261011T0730.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateDifferentialMatrix.lean",
+      "source_sha256": "ef2fe96d21f958bd05561390f3c65a3888e77123d6fba594981196972f691b12",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateDifferentialMatrix",
+        "source_sha256": "ef2fe96d21f958bd05561390f3c65a3888e77123d6fba594981196972f691b12",
+        "exit_code": 0,
+        "seconds": 6.0306453890079865,
+        "log": "ProjectiveCoordinateDifferentialMatrix-actual-projective-differential-matrix-normalize02-20261011T0738.log",
+        "finished_at_utc": "2026-10-11T07:38:14.334104+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "24d891930861a52cf274e58e97300c11c103652a61a44cb72f03f33bf3bbe789",
+      "log_path": "docs/Integration/Logs/projective-differential-matrix-2026-10-11/ProjectiveCoordinateDifferentialMatrix-actual-projective-differential-matrix-normalize02-20261011T0738.log"
+    },
+    {
+      "path": "Verification/ProjectiveCoordinateDifferentialMatrixAudit.lean",
+      "source_sha256": "27463ff095df8d66324640b01783aac3a588fa404bef29cbdc8ebc489a241df0",
+      "result": {
+        "module": "Verification.ProjectiveCoordinateDifferentialMatrixAudit",
+        "source_sha256": "27463ff095df8d66324640b01783aac3a588fa404bef29cbdc8ebc489a241df0",
+        "exit_code": 0,
+        "seconds": 5.429984789996524,
+        "log": "ProjectiveCoordinateDifferentialMatrixAudit-actual-projective-differential-matrix-audit-20261011T0743.log",
+        "finished_at_utc": "2026-10-11T07:44:33.786726+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "6209d429aa573ecfad52294c49051e59b282f3b9e60bfb0726fd737e0b9ae64a",
+      "log_path": "docs/Integration/Logs/projective-differential-matrix-2026-10-11/ProjectiveCoordinateDifferentialMatrixAudit-actual-projective-differential-matrix-audit-20261011T0743.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Projective.projectiveRatioJacobian_apply": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveRatioJacobian_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateDifferentialMatrix_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.projectiveCoordinateDifferentialMatrix_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveCoordinateDifferentials
+
+#print axioms ArithCoh.Projective.coordinateSection_comp_twoCharts
+#print axioms ArithCoh.Projective.coordinateSection_kaehler_transition

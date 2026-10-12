@@ -1,0 +1,57 @@
+@ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (ω : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L ω i z =
+      ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z *
+        (ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L ω j
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+              z) *
+          star
+            (deriv
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+              z))
+@ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L →
+                ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤) →ₗ⋆[ℂ]
+                  ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L → ℂ → ℂ
+@ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (ω : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient C σ hSmooth L H ω i z =
+      (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z)⁻¹ *
+          ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient C σ hSmooth L H ω j
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+              z) *
+        deriv
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+          z
+'ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

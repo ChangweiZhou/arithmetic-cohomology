@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ConormalWedgeEquivalence
+
+#print axioms ArithCoh.Archimedean.conormalWedgeMap
+#print axioms ArithCoh.Archimedean.conormalWedgeMap_basis
+#print axioms ArithCoh.Archimedean.conormalWedgeMap_image
+#print axioms ArithCoh.Archimedean.conormalWedgeDescent
+#print axioms ArithCoh.Archimedean.conormalWedgeDescent_apply
+#print axioms ArithCoh.Archimedean.conormalWedgeDescent_unique
+#print axioms ArithCoh.Archimedean.conormalAdaptedBasis
+#print axioms ArithCoh.Archimedean.conormalAdaptedBasis_castSucc
+#print axioms ArithCoh.Archimedean.conormalAdaptedBasis_last
+#print axioms ArithCoh.Archimedean.conormalWedgeDescent_bijective
+#print axioms ArithCoh.Archimedean.conormalWedgeEquiv
+#print axioms ArithCoh.Archimedean.conormalWedgeEquiv_apply

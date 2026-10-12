@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreLocalizedAdjunction
+
+#print axioms ArithCoh.Archimedean.complexFibreDoubleCotangentSplitting
+#print axioms ArithCoh.Archimedean.complexFibreDoubleCotangent_exact
+#print axioms ArithCoh.Archimedean.complexFibreDoubleCotangent_surjective
+#print axioms ArithCoh.Archimedean.complexFibreLocalizedTensorAdjunction
+#print axioms ArithCoh.Archimedean.complexFibreLocalizedTensorAdjunction_lift
+#print axioms ArithCoh.Archimedean.complexFibreLocalizedTensorAdjunction_basis_independent

@@ -1,0 +1,56 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Literal conormal wedge comparison as a natural presheaf isomorphism from actual sectionwise exact maps and compatible conormal bases.",
+  "remaining": "Original sheaf gluing and original arithmetic omegaAdj comparison remain separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/CompatibleConormalWedgePresheaf.lean",
+      "source_sha256": "173d215f9b8695d138655530665bdeae8cef9ff7886775ff61b2483e0a63ed20",
+      "result": {
+        "module": "RequestProject.Archimedean.CompatibleConormalWedgePresheaf",
+        "source_sha256": "173d215f9b8695d138655530665bdeae8cef9ff7886775ff61b2483e0a63ed20",
+        "exit_code": 0,
+        "seconds": 5.278600424993783,
+        "log": "CompatibleConormalWedgePresheaf-local-adjunction-presheaf-compatibleconormalwedgepresheaf-component04-20261011T1300.log",
+        "finished_at_utc": "2026-10-11T13:01:26.052134+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/CompatibleConormalWedgePresheafAudit.lean",
+      "source_sha256": "eb52cd5480620d4d07ce287667b303329925120dd6afcebde7632bc0be7741da",
+      "result": {
+        "module": "Verification.CompatibleConormalWedgePresheafAudit",
+        "source_sha256": "eb52cd5480620d4d07ce287667b303329925120dd6afcebde7632bc0be7741da",
+        "exit_code": 0,
+        "seconds": 2.521967552995193,
+        "log": "CompatibleConormalWedgePresheafAudit-local-adjunction-presheaf-compatibleconormalwedgepresheafaudit-component04-20261011T1300.log",
+        "finished_at_utc": "2026-10-11T13:01:28.607010+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "d24c656235a3d351979708e0738e92959fb037af0a8712f018992007a22c0fbf",
+      "log_path": "docs/Integration/Logs/conormal-wedge-presheaf-2026-10-11/CompatibleConormalWedgePresheafAudit-local-adjunction-presheaf-compatibleconormalwedgepresheafaudit-component04-20261011T1300.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.compatibleConormalWedgePresheafIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.compatibleConormalWedgePresheafIso_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "User approved accumulated checked DRR publication to main on2026-10-11; excludes unaccepted drafts."
+}

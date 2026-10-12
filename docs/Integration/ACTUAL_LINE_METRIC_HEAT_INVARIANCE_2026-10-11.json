@@ -1,0 +1,224 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "requires_local_packages": [
+    "ACTUAL_LINE_METRIC_OPERATORS_2026-10-11.json",
+    "ACTUAL_LINE_METRIC_COHOMOLOGY_DETERMINANT_2026-10-11.json"
+  ],
+  "scope": "Actual constant line-metric eigenspace transport, unitary conjugacy of the independently constructed geometric heat operators at the same time, full heat trace equality and positive heat trace equality.",
+  "construction": "Transport the actual complete resolvent basis via the proved completion unitary and original Laplacian graph. The target independent basis and self-adjointness prove the same heat action. A small generic diagonal-heat operator lemma gives literal CLM conjugacy. Proved geometric spectral summability supplies the cyclic half-time-square trace comparison. Actual H0 class and resolvent-one isometries give equal zero-mode counts.",
+  "inputs": "Original geometric C,sigma,hSmooth,L,P,A,H and d>0. No common spectral index, pointwise eigenvalue matching, heat identity, trace convergence or zero-mode equality is assumed.",
+  "limits": "Constant line-metric scaling only. The general spatial metric anomaly and geometric DRR norm comparison remain separate.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingLaplacianEigen.lean",
+      "source_sha256": "82236f76ff03ccc2dd4a4d8502a407834faf91501d042397959e3c290c3447a6",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingLaplacianEigen",
+        "source_sha256": "82236f76ff03ccc2dd4a4d8502a407834faf91501d042397959e3c290c3447a6",
+        "exit_code": 0,
+        "seconds": 6.130189948002226,
+        "log": "ComplexFibreLineMetricScalingLaplacianEigen-actual-line-metric-eigen-first01-20261011T0522.log",
+        "finished_at_utc": "2026-10-11T05:25:24.015799+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/LineMetricScalingLaplacianEigenAudit.lean",
+      "source_sha256": "a45b7a9c41a0c3bec775079f50950c7609eeed9a0670711fda1062762a47c22e",
+      "result": {
+        "module": "RequestProject.Verification.LineMetricScalingLaplacianEigenAudit",
+        "source_sha256": "a45b7a9c41a0c3bec775079f50950c7609eeed9a0670711fda1062762a47c22e",
+        "exit_code": 0,
+        "seconds": 11.143316603003768,
+        "log": "LineMetricScalingLaplacianEigenAudit-actual-line-metric-eigen-audit-first01-20261011T0522.log",
+        "finished_at_utc": "2026-10-11T05:25:35.190459+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "0506ce1db8b8316f3deb0f86830c08adf166ff79164e109cfd1f4eaba1f5cf31",
+      "log_path": "docs/Integration/Logs/line-heat-invariance-2026-10-11/LineMetricScalingLaplacianEigenAudit-actual-line-metric-eigen-audit-first01-20261011T0522.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingResolventBasis.lean",
+      "source_sha256": "a2e11aacd9151133e43147a83eec2ddb5ad1e2f943a64d834b744b4c2605016e",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingResolventBasis",
+        "source_sha256": "a2e11aacd9151133e43147a83eec2ddb5ad1e2f943a64d834b744b4c2605016e",
+        "exit_code": 0,
+        "seconds": 6.382685054995818,
+        "log": "ComplexFibreLineMetricScalingResolventBasis-actual-line-metric-resolvent-basis-first01-20261011T0527.log",
+        "finished_at_utc": "2026-10-11T05:28:24.214857+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingActualHeatEigen.lean",
+      "source_sha256": "adba75868d5df579bdeac9b2ea13272f7df2820b461c9ebd605c44431455de99",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingActualHeatEigen",
+        "source_sha256": "adba75868d5df579bdeac9b2ea13272f7df2820b461c9ebd605c44431455de99",
+        "exit_code": 0,
+        "seconds": 5.881940213002963,
+        "log": "ComplexFibreLineMetricScalingActualHeatEigen-actual-line-metric-heat-eigen-first01-20261011T0527.log",
+        "finished_at_utc": "2026-10-11T05:28:30.129752+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingActualHeat.lean",
+      "source_sha256": "3c8809baf797483852c366d325b82fd68e497fcbb72b92d72b6c966afe2afd82",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingActualHeat",
+        "source_sha256": "3c8809baf797483852c366d325b82fd68e497fcbb72b92d72b6c966afe2afd82",
+        "exit_code": 0,
+        "seconds": 6.333228773000883,
+        "log": "ComplexFibreLineMetricScalingActualHeat-actual-line-metric-heat-conjugacy-generic02-20261011T0540.log",
+        "finished_at_utc": "2026-10-11T05:46:13.586690+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/LineMetricScalingActualHeatAudit.lean",
+      "source_sha256": "d3a7b5da58f7e5d41fc69dabb78fdbc9c7c59a0b2018343187eed956897cc768",
+      "result": {
+        "module": "RequestProject.Verification.LineMetricScalingActualHeatAudit",
+        "source_sha256": "d3a7b5da58f7e5d41fc69dabb78fdbc9c7c59a0b2018343187eed956897cc768",
+        "exit_code": 0,
+        "seconds": 27.84225560699997,
+        "log": "LineMetricScalingActualHeatAudit-actual-line-metric-heat-audit-first02-20261011T0540.log",
+        "finished_at_utc": "2026-10-11T05:46:41.465994+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "5e1b176e5f61a8651de3d385c39c33fce34d4e7aaa42558bc317f4f757eb335c",
+      "log_path": "docs/Integration/Logs/line-heat-invariance-2026-10-11/LineMetricScalingActualHeatAudit-actual-line-metric-heat-audit-first02-20261011T0540.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingActualHeatTrace.lean",
+      "source_sha256": "942dd60843858f09192b4c6e50069d9c741ac6b671a433c3c309a2fbfe352b87",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingActualHeatTrace",
+        "source_sha256": "942dd60843858f09192b4c6e50069d9c741ac6b671a433c3c309a2fbfe352b87",
+        "exit_code": 0,
+        "seconds": 6.983396449009888,
+        "log": "ComplexFibreLineMetricScalingActualHeatTrace-actual-line-metric-heat-trace-first01-20261011T0540.log",
+        "finished_at_utc": "2026-10-11T05:46:48.482060+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricScalingActualPositiveHeatTrace.lean",
+      "source_sha256": "25dfc9f2051838b0144bc51e46ab56cfa1f046f690057c7fc8d3240b6264e1f2",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreLineMetricScalingActualPositiveHeatTrace",
+        "source_sha256": "25dfc9f2051838b0144bc51e46ab56cfa1f046f690057c7fc8d3240b6264e1f2",
+        "exit_code": 0,
+        "seconds": 5.980924028990557,
+        "log": "ComplexFibreLineMetricScalingActualPositiveHeatTrace-actual-line-metric-positive-heat-trace-first01-20261011T0540.log",
+        "finished_at_utc": "2026-10-11T05:46:54.494638+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/LineMetricScalingActualHeatTraceAudit.lean",
+      "source_sha256": "971ef3a82a87ed2350614d9b5c15f6113ffb54cdc6e0fdcfb67b1cb9ba238eb7",
+      "result": {
+        "module": "RequestProject.Verification.LineMetricScalingActualHeatTraceAudit",
+        "source_sha256": "971ef3a82a87ed2350614d9b5c15f6113ffb54cdc6e0fdcfb67b1cb9ba238eb7",
+        "exit_code": 0,
+        "seconds": 23.0767440500058,
+        "log": "LineMetricScalingActualHeatTraceAudit-actual-line-metric-trace-audit-first01-20261011T0548.log",
+        "finished_at_utc": "2026-10-11T05:52:17.854988+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "51c4ee8e8b93d9eccdf4f6342e1a3492be1e5d2025c6f0e5ed87fcefbf58ea0c",
+      "log_path": "docs/Integration/Logs/line-heat-invariance-2026-10-11/LineMetricScalingActualHeatTraceAudit-actual-line-metric-trace-audit-first01-20261011T0548.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_lineMetricScale_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedWeakLaplacianEigen_lineMetricScale_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScaleTransportedResolventHilbertBasis_dense_span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScaleTransportedBasis_mem_originalResolvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_lineMetricScale_transportBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_lineMetricScale_eq_transported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_lineMetricScale_conjugacy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_lineMetricScale_conjugacy_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScaleHeat_halfTime_transport_square_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHeatReal_actual_lineMetricScale_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScale_heatZeroIndex_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreLineMetricScale_actual_positiveHeat_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

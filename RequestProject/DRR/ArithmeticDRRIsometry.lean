@@ -51,6 +51,11 @@ and states the dependency ledger.
   bijectivity; the modeled determinant defect equals a scalar log
   only after a supplied identification and proportionality premise.
   None constructs those comparison maps for the actual curve.
+* DEGREE FORM: conditional numerical rearrangement (Lemma 5) —
+  `IsometryDegreeBridge I` supplies two degrees and one signed relation
+  for the specified map. The universal relation for arbitrary complex
+  scalars was inconsistent. Actual integral/finite-place realization and
+  agreement with the arithmetic degree-sign convention remain open.
 -/
 
 @[expose] public section
@@ -74,7 +79,7 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Constant pinning algebra after explicit DeligneUniversalComparison hypothesis", true)
   , ("Conditional Deligne factorization after composite geometric comparison", true)
   , ("Algebraic exactness after adjusting target by its observed defect (tautology)", true)
-  , ("Degree form / (N) shape (noether_shape_of_isometry)", true)
+  , ("Conditional (N)-shape rearrangement for a specified degree input", true)
   , ("δF as norm defect, decision A (m5DeltaF, defined)", true)
   , ("Modeled generator norm and algebraic anomaly = −logT", true)
   , ("Wentworth c_g/a(g)/a(0) defs + sum relation (WentworthConstants)", true)
@@ -97,7 +102,7 @@ def drrIsometryLedger : List (String × Bool) :=
       A0SpectralData; torsion = a(g) needs Bott–Chern)", false)
   , ("4log(2π) shift = Bose2008−Jorgenson difference, (1−g)-propagated \
       (shift_reconciliation, shift_reconciliation_genus)", true)
-  , ("Degree-detects-defect bridge (IsometryDegreeBridge)", false)
+  , ("Arithmetic realization and signed degree relation for the specified DRR map", false)
   ]
 
 

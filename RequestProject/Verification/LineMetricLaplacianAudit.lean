@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricScalingLaplacian
+
+open ArithCoh.Archimedean
+
+#check complexFibreIntegratedLaplacian_domain_lineMetricScale_iff
+#print axioms complexFibreIntegratedLaplacian_domain_lineMetricScale_iff
+
+#check complexFibreIntegratedLaplacian_lineMetricScale_apply
+#print axioms complexFibreIntegratedLaplacian_lineMetricScale_apply
+

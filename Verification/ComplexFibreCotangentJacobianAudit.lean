@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCotangentJacobian
+
+#print axioms ArithCoh.Archimedean.complexFibreCotangentAmbientBasis
+#print axioms ArithCoh.Archimedean.complexFibreCotangentAmbientBasis_apply
+#print axioms ArithCoh.Archimedean.complexFibreCotangentAmbientBasis_repr
+#print axioms ArithCoh.Archimedean.complexFibreCotangentComplex_equation_jacobian
+#print axioms ArithCoh.Archimedean.complexFibreCotangentToKaehler_coordinate

@@ -1,0 +1,22 @@
+ArithCoh.Archimedean.integral_test_fderiv_eq_zero {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤) (v : ℂ) :
+  ∫ (z : ℂ), (fderiv ℝ (⇑f) z) v = 0
+ArithCoh.Archimedean.integral_test_localDbar_eq_zero {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤) :
+  ∫ (z : ℂ), localDbar (⇑f) z = 0
+ArithCoh.Archimedean.chartSupportedComplexCoefficientTest_localDbar_of_analyticOnNhd {Ω : TopologicalSpace.Opens ℂ}
+  (f : TestFunction Ω ℂ ⊤) (h : ℂ → ℂ) (hh : AnalyticOnNhd ℂ h ↑Ω) (z : ℂ) :
+  localDbar (⇑(chartSupportedComplexCoefficientTest f h ⋯)) z = localDbar (⇑f) z * h z
+ArithCoh.Archimedean.integrable_localDbar_test_mul_analytic {Ω : TopologicalSpace.Opens ℂ} (f : TestFunction Ω ℂ ⊤)
+  (h : ℂ → ℂ) (hh : AnalyticOnNhd ℂ h ↑Ω) :
+  MeasureTheory.Integrable (fun z => localDbar (⇑f) z * h z) MeasureTheory.volume
+ArithCoh.Archimedean.integral_localDbar_test_mul_analytic_eq_zero {Ω : TopologicalSpace.Opens ℂ}
+  (f : TestFunction Ω ℂ ⊤) (h : ℂ → ℂ) (hh : AnalyticOnNhd ℂ h ↑Ω) : ∫ (z : ℂ), localDbar (⇑f) z * h z = 0
+ArithCoh.Archimedean.integral_test_dbar_wedge_holomorphic_eq_zero {Ω : TopologicalSpace.Opens ℂ}
+  (f : TestFunction Ω ℂ ⊤) (h : ℂ → ℂ) (hh : AnalyticOnNhd ℂ h ↑Ω) :
+  ∫ (z : ℂ), orientedCoefficient (wedgeOne (form01 (localDbar (⇑f) z)) (form10 (h z))) = 0
+'ArithCoh.Archimedean.integrable_localDbar_test_mul_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.integral_localDbar_test_mul_analytic_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.integral_test_dbar_wedge_holomorphic_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

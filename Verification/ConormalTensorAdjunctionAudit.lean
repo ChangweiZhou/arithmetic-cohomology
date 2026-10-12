@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ConormalTensorAdjunction
+
+#print axioms ArithCoh.Archimedean.dualTopExteriorBasisCoordinate
+#print axioms ArithCoh.Archimedean.dualTopExteriorBasisCoordinate_apply
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_tmul
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_basis_independent

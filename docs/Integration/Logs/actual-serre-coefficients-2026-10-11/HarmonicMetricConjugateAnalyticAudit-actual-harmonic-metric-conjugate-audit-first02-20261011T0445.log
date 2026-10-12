@@ -1,0 +1,71 @@
+@ArithCoh.Archimedean.complexFibreIntegratedAdjointGraph_harmonic_metricConjugate_locally : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ArithCoh.Archimedean.complexFibreIntegratedAdjointGraph C σ hSmooth L P A H)),
+  (ArithCoh.Archimedean.complexFibreIntegratedAdjointGraphDerivative C σ hSmooth L P A H) g = 0 →
+    ∀ (i : ↥P.frames) {a : ℂ},
+      a ∈ ArithCoh.Archimedean.complexFibrePartitionPositiveTarget C σ hSmooth L P i →
+        ∃ r > 0,
+          Metric.ball a r ⊆ ↑(ArithCoh.Archimedean.complexFibrePartitionPositiveTarget C σ hSmooth L P i) ∧
+            ∃ F,
+              ContDiff ℝ (↑⊤) F ∧
+                AnalyticOnNhd ℂ F (Metric.ball a r) ∧
+                  ∀ᵐ (z : ℂ),
+                    z ∈ Metric.ball a r →
+                      F z =
+                        ↑(H.weight (↑i) z) *
+                            (starRingEnd ℂ)
+                              (↑↑((ArithCoh.Archimedean.complexFibreFormL2CoordinateProjection C σ hSmooth L P H i)
+                                      ((ArithCoh.Archimedean.complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A
+                                          H)
+                                        g))
+                                z) /
+                          ↑(ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth L P i z)
+@ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_metricConjugate_locally : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)) (i : ↥P.frames) {a : ℂ},
+  a ∈ ArithCoh.Archimedean.complexFibrePartitionPositiveTarget C σ hSmooth L P i →
+    ∃ r > 0,
+      Metric.ball a r ⊆ ↑(ArithCoh.Archimedean.complexFibrePartitionPositiveTarget C σ hSmooth L P i) ∧
+        ∃ F,
+          ContDiff ℝ (↑⊤) F ∧
+            AnalyticOnNhd ℂ F (Metric.ball a r) ∧
+              ∀ᵐ (z : ℂ),
+                z ∈ Metric.ball a r →
+                  F z =
+                    ↑(H.weight (↑i) z) *
+                        (starRingEnd ℂ)
+                          (↑↑((ArithCoh.Archimedean.complexFibreFormL2CoordinateProjection C σ hSmooth L P H i)
+                                  ((ArithCoh.Archimedean.complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H)
+                                    ↑g))
+                            z) /
+                      ↑(ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth L P i z)
+@ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smooth_metricConjugate_analyticOnNhd : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (g : ↥(ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H))
+  (form : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.complexFibreSmoothFormToL2 C σ hSmooth L P H) form =
+      (ArithCoh.Archimedean.complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H) ↑g →
+    ∀ (i : ↥P.frames),
+      AnalyticOnNhd ℂ (ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient C σ hSmooth L H form ↑i)
+        ↑(ArithCoh.Archimedean.complexFibrePartitionPositiveTarget C σ hSmooth L P i)
+'ArithCoh.Archimedean.complexFibreIntegratedAdjointGraph_harmonic_metricConjugate_locally' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_metricConjugate_locally' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smooth_metricConjugate_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

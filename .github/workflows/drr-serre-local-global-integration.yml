@@ -1,0 +1,31 @@
+name: DRR Serre and integral local-to-global checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'RequestProject/Archimedean/GagaSerre*.lean'
+      - 'RequestProject/Archimedean/GagaFiniteRankBridge.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAlgebraicAnalyticCohomologyScalars.lean'
+      - 'RequestProject/Mumford/CriticalPathLocalGlobal*.lean'
+      - 'RequestProject/Mumford/GlobalMumford.lean'
+      - '.github/workflows/drr-serre-local-global-integration.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: RequestProject.Archimedean.GagaSerreTransposeAudit RequestProject.Mumford.CriticalPathLocalGlobalAudit
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

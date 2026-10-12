@@ -1,0 +1,61 @@
+{
+  "base_main": "db0e1ab03d7750fc29ee6d74394ef39e50d3d16b",
+  "scope": "Construct the analytic normalized metric-conjugate coefficient of every actual harmonic-one vector on each whole positive partition chart.",
+  "construction": "The already proved local analytic representatives agree almost everywhere with H times conjugate(q) divided by rho, where q is the actual completed partition coordinate. Full support gives equality on open intersections; the existing smooth representative gluing theorem and local equality yield an analytic representative on the whole positive target, with proved uniqueness.",
+  "inputs": "Original geometric data and an actual harmonic-one vector. No smooth harmonic reconstruction, analytic representative, overlap compatibility or gluing premise is supplied.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicMetricConjugateGluing.lean",
+      "source_sha256": "36b7475a0bf1ae40aca2b7f712078fcee354c3aa1195f91724c763b428ad3e12",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreHarmonicMetricConjugateGluing",
+        "source_sha256": "36b7475a0bf1ae40aca2b7f712078fcee354c3aa1195f91724c763b428ad3e12",
+        "exit_code": 0,
+        "seconds": 5.580012315011118,
+        "log": "ComplexFibreHarmonicMetricConjugateGluing-actual-harmonic-metric-gluing-typed02-20261011T0457.log",
+        "finished_at_utc": "2026-10-11T04:57:42.327707+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/HarmonicMetricConjugateGluingAudit.lean",
+      "source_sha256": "a04cd3cc9abe2f18cec17590d73f45949842ddb012ca8535528c2878f206aa3f",
+      "result": {
+        "module": "RequestProject.Verification.HarmonicMetricConjugateGluingAudit",
+        "source_sha256": "a04cd3cc9abe2f18cec17590d73f45949842ddb012ca8535528c2878f206aa3f",
+        "exit_code": 0,
+        "seconds": 16.26022418300272,
+        "log": "HarmonicMetricConjugateGluingAudit-actual-harmonic-metric-gluing-audit-first02-20261011T0457.log",
+        "finished_at_utc": "2026-10-11T04:57:58.623343+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "f9720b22ee4c2002bb07cc84d00aea37366fdc9f61f3967f8439573aec25fa8e",
+      "log_path": "docs/Integration/Logs/actual-harmonic-chart-gluing-2026-10-11/HarmonicMetricConjugateGluingAudit-actual-harmonic-metric-gluing-audit-first02-20261011T0457.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.exists_complexFibreIntegratedHarmonicOne_analyticMetricConjugate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_analyticMetricConjugate_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_analyticMetricConjugate_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Two exact local Lean 4.28.0 checks at default heartbeats, one thread, 6500 MB, 180 seconds per file. Mathematical log empty; direct audit has three standard-only reports. Accepted imports reused, no hosted CI.",
+  "limits": "The normalization denominator is explicit and assertions are restricted to positive partition targets. Completed cross-chart compatibility, global Serre pairing/perfectness, and comparison with the original algebraic cotangent line are separate remaining proofs.",
+  "publication": "Two additive Lean files, exact nonempty audit log, and this receipt. Existing APIs preserved; [skip ci]."
+}

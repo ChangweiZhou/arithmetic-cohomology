@@ -1,0 +1,58 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual projective coordinate-ratio and universal differential transition formulas on the two genuine denominator charts.",
+  "construction": "Prove the ratio cocycle without the unneeded third numerator-chart premise, then derive the exact Kaehler differential transition from Leibniz and the actual inverse ratio.",
+  "inputs": "Original Proj polynomial grading, actual structure-sheaf coordinate sections and original common open. The differential formula works over any supplied coefficient-ring algebra; it does not identify a canonical line by assumption.",
+  "remaining": "Standard-coordinate differential bases, signed top-exterior-power transition, existing omegaPN twist comparison and the conormal adjunction map remain separate.",
+  "verification_inputs": "CoordinateRatios source bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650 matches pinned main123b6877 and its accepted 2026-10-10 09:10:08 receipt. Its harmless unused-hk warning was inspected and preserved. Accepted inputs reused.",
+  "publication_scope": "Later local package; outside the frozen pending34-file approval.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateDifferentials.lean",
+      "source_sha256": "cefa907270599a6c84c8f092bd77be3a3610d066486d633042c2b70b2cacf82c",
+      "result": {
+        "module": "RequestProject.Archimedean.ProjectiveCoordinateDifferentials",
+        "source_sha256": "cefa907270599a6c84c8f092bd77be3a3610d066486d633042c2b70b2cacf82c",
+        "exit_code": 0,
+        "seconds": 6.0804734349949285,
+        "log": "ProjectiveCoordinateDifferentials-actual-projective-coordinate-differentials-first01-20261011T0721.log",
+        "finished_at_utc": "2026-10-11T07:20:52.375139+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ProjectiveCoordinateDifferentialsAudit.lean",
+      "source_sha256": "dd83a78b5eb0d899bd3ad0dc8d7877847c51845356a17bfb022af34f0c63b44e",
+      "result": {
+        "module": "Verification.ProjectiveCoordinateDifferentialsAudit",
+        "source_sha256": "dd83a78b5eb0d899bd3ad0dc8d7877847c51845356a17bfb022af34f0c63b44e",
+        "exit_code": 0,
+        "seconds": 5.077967737990548,
+        "log": "ProjectiveCoordinateDifferentialsAudit-actual-projective-coordinate-differentials-audit-first01-20261011T0723.log",
+        "finished_at_utc": "2026-10-11T07:23:27.249269+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "a057b6d45a80480866790ce63011f88621ba5335449dd083b5d71825a82e6f76",
+      "log_path": "docs/Integration/Logs/projective-coordinate-differentials-2026-10-11/ProjectiveCoordinateDifferentialsAudit-actual-projective-coordinate-differentials-audit-first01-20261011T0723.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Projective.coordinateSection_comp_twoCharts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Projective.coordinateSection_kaehler_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

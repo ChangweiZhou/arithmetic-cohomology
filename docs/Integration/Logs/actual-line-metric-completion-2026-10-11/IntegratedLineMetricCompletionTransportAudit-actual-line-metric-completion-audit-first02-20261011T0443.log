@@ -1,0 +1,94 @@
+@ArithCoh.Archimedean.complexFibreIntegratedLinePairing_lineMetricScale : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (f g : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A
+      (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) f g =
+    ↑d * ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H f g
+@ArithCoh.Archimedean.complexFibreIntegratedFormPairing_lineMetricScale : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (alpha beta : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedFormPairing C σ hSmooth L P
+      (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) alpha beta =
+    ↑d * ArithCoh.Archimedean.complexFibreIntegratedFormPairing C σ hSmooth L P H alpha beta
+@ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    (d : ℝ) →
+                      (hd : 0 < d) →
+                        ArithCoh.Archimedean.ComplexFibreLineL2 C σ hSmooth L P A H ≃ₗᵢ[ℂ]
+                          ArithCoh.Archimedean.ComplexFibreLineL2 C σ hSmooth L P A
+                            (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)
+@ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary_onOriginal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary C σ hSmooth L P A H d hd)
+      ((ArithCoh.Archimedean.complexFibreLineL2Embedding C σ hSmooth L P A H)
+        ((ArithCoh.Archimedean.complexFibreLineEnergySectionEquiv C σ hSmooth L P A H).symm f)) =
+    (↑√d)⁻¹ •
+      (ArithCoh.Archimedean.complexFibreLineL2Embedding C σ hSmooth L P A
+          (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+        ((ArithCoh.Archimedean.complexFibreLineEnergySectionEquiv C σ hSmooth L P A
+              (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)).symm
+          f)
+@ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                  (d : ℝ) →
+                    (hd : 0 < d) →
+                      ArithCoh.Archimedean.ComplexFibreFormL2 C σ hSmooth L P H ≃ₗᵢ[ℂ]
+                        ArithCoh.Archimedean.ComplexFibreFormL2 C σ hSmooth L P
+                          (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)
+@ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary_onOriginal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (alpha : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary C σ hSmooth L P H d hd)
+      ((ArithCoh.Archimedean.complexFibreSmoothFormToL2 C σ hSmooth L P H) alpha) =
+    (↑√d)⁻¹ •
+      (ArithCoh.Archimedean.complexFibreSmoothFormToL2 C σ hSmooth L P
+          (ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+        alpha
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_lineMetricScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedFormPairing_lineMetricScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineL2LineMetricScaleUnitary_onOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreFormL2LineMetricScaleUnitary_onOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

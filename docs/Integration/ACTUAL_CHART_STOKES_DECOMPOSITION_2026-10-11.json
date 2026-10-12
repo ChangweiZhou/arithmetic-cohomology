@@ -1,0 +1,109 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "Actual compact-test Stokes against arbitrary holomorphic chart coefficients, and finite decomposition of every original global smooth line section and its original Dolbeault boundary into constructed chart tests.",
+  "construction": "The actual compact product has the proved Wirtinger derivative; real integration by parts against constant one yields the zero integral, including the fixed oriented wedge convention. Actual partition-weighted original coefficients lift through genuine line frames, and the partition sum-one identity reconstructs the original section and its differential.",
+  "inputs": "Original chart tests, holomorphic functions and geometric C,sigma,hSmooth,L,P. No Stokes/extension/decomposition premise is supplied.",
+  "limits": "These are concrete prerequisites for the analytic Serre converse; algebraic adjunction and cup/trace comparison are not asserted.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ChartHolomorphicTestStokes.lean",
+      "source_sha256": "75619ee19a806d01cc57bff65f8be4658826a7eaf953158ed94e748177e6f147",
+      "result": {
+        "module": "RequestProject.Archimedean.ChartHolomorphicTestStokes",
+        "source_sha256": "75619ee19a806d01cc57bff65f8be4658826a7eaf953158ed94e748177e6f147",
+        "exit_code": 0,
+        "seconds": 5.478806626008009,
+        "log": "ChartHolomorphicTestStokes-actual-holomorphic-test-stokes-typed02-20261011T0544.log",
+        "finished_at_utc": "2026-10-11T05:49:08.450251+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/ChartHolomorphicTestStokesAudit.lean",
+      "source_sha256": "d63ac9c299d0de44c2aad6cd9c7e729afcd8980318445b709ed02086675acc0a",
+      "result": {
+        "module": "RequestProject.Verification.ChartHolomorphicTestStokesAudit",
+        "source_sha256": "d63ac9c299d0de44c2aad6cd9c7e729afcd8980318445b709ed02086675acc0a",
+        "exit_code": 0,
+        "seconds": 8.798125558008906,
+        "log": "ChartHolomorphicTestStokesAudit-actual-holomorphic-test-stokes-audit-typed02-20261011T0544.log",
+        "finished_at_utc": "2026-10-11T05:49:17.281419+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "2b8b661a48b073e993e6e8efcfbe28a7f9f9f05e622d3b5f59e0d7f94ed634c0",
+      "log_path": "docs/Integration/Logs/chart-stokes-decomposition-2026-10-11/ChartHolomorphicTestStokesAudit-actual-holomorphic-test-stokes-audit-typed02-20261011T0544.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean",
+      "source_sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition",
+        "source_sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+        "exit_code": 0,
+        "seconds": 4.676780091991532,
+        "log": "ComplexFibreGlobalChartTestDecomposition-actual-global-chart-test-decomposition-scalar03-20261011T0551.log",
+        "finished_at_utc": "2026-10-11T05:57:17.729124+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/GlobalChartTestDecompositionAudit.lean",
+      "source_sha256": "dfae6dbb4943b8f97c6a6837a6b2799d2c8905254627fc38b90ee4a2f3cc5b47",
+      "result": {
+        "module": "RequestProject.Verification.GlobalChartTestDecompositionAudit",
+        "source_sha256": "dfae6dbb4943b8f97c6a6837a6b2799d2c8905254627fc38b90ee4a2f3cc5b47",
+        "exit_code": 0,
+        "seconds": 12.350457282009302,
+        "log": "GlobalChartTestDecompositionAudit-actual-global-chart-test-decomposition-audit-first03-20261011T0551.log",
+        "finished_at_utc": "2026-10-11T05:57:30.112709+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "6f9d73c27d90297ce34864ba45e3180805d48592d1a598cb39fde5df66a668bd",
+      "log_path": "docs/Integration/Logs/chart-stokes-decomposition-2026-10-11/GlobalChartTestDecompositionAudit-actual-global-chart-test-decomposition-audit-first03-20261011T0551.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.integrable_localDbar_test_mul_analytic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.integral_localDbar_test_mul_analytic_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.integral_test_dbar_wedge_holomorphic_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalChartTest_partitionCoefficient_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci]."
+}

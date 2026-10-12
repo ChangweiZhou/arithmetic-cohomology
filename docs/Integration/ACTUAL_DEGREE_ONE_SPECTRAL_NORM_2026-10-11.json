@@ -1,0 +1,148 @@
+{
+  "base_main": "5f9adcf23c77ee10bb222750738c58ed720553ec",
+  "scope": "Identify the entire positive Dirichlet series of the complete original DD* eigenbasis with the already constructed degree-zero continuation, using an explicit equivalence of their positive multiplicity indices. Attach exp(+Re(zeta1 derivative at zero)/2), equivalently inverse square root of det-prime(Delta1), to the genuine det H0 tensor dual(det H1) integrated cohomology norm. Prove the resulting norm laws, finite-part and log-ratio formulas, and exact harmonic determinant transport.",
+  "inputs": "Only the existing geometric curve, complex embedding, smoothness, line, finite frame partition, area density and line coefficient metric. The actual full eigenbasis, both unbounded eigenvector domain memberships, positive-index comparison, heat spectral controls and zeta continuation are reused from proved producers. No supplied trace identity, continuation, basis, isometry or spectral matching hypothesis is added.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFullOneSpectralZeta.lean",
+      "sha256": "7fcdf9d687d1ccd80e1da27e5c26ebc6bc4689c85b59e43725b78d0a70f6c271",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedFullOneSpectralZeta",
+        "source_sha256": "7fcdf9d687d1ccd80e1da27e5c26ebc6bc4689c85b59e43725b78d0a70f6c271",
+        "exit_code": 0,
+        "seconds": 6.334449631001917,
+        "log": "ComplexFibreIntegratedFullOneSpectralZeta-actual-full-one-spectral-zeta-transport03-20261011T0342.log",
+        "finished_at_utc": "2026-10-11T03:42:51.692868+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/FullOneSpectralZetaAudit.lean",
+      "sha256": "ded533d536a673e6db57be6edfdcddc8c2ba8ba2a7dbdf274d227f71ef469748",
+      "result": {
+        "module": "RequestProject.Verification.FullOneSpectralZetaAudit",
+        "source_sha256": "ded533d536a673e6db57be6edfdcddc8c2ba8ba2a7dbdf274d227f71ef469748",
+        "exit_code": 0,
+        "seconds": 38.132594206996146,
+        "log": "FullOneSpectralZetaAudit-actual-full-one-zeta-endpoints-first02-20261011T0342.log",
+        "finished_at_utc": "2026-10-11T03:43:29.855763+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "8409b0e4901c7c0699006ec3f2186c46fe7fd141ffddb25e913e2138b74e7495",
+      "log_path": "docs/Integration/Logs/actual-degree-one-spectral-norm-2026-10-11/FullOneSpectralZetaAudit-actual-full-one-zeta-endpoints-first02-20261011T0342.log"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantSpectralNorm.lean",
+      "sha256": "0eeb0a3bab8bd35dbc723722f779a90a15c5611942494f8d905f0960e3311d32",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantSpectralNorm",
+        "source_sha256": "0eeb0a3bab8bd35dbc723722f779a90a15c5611942494f8d905f0960e3311d32",
+        "exit_code": 0,
+        "seconds": 49.95958035399963,
+        "log": "ComplexFibreIntegratedDeterminantSpectralNorm-actual-cohomology-spectral-norm-first02-20261011T0342.log",
+        "finished_at_utc": "2026-10-11T03:44:19.846144+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RequestProject/Verification/DeterminantSpectralNormAudit.lean",
+      "sha256": "d2af5cb33befaf505cff4e2b1247819b3284f304ba1b87ae5ef78ff7654a764a",
+      "result": {
+        "module": "RequestProject.Verification.DeterminantSpectralNormAudit",
+        "source_sha256": "d2af5cb33befaf505cff4e2b1247819b3284f304ba1b87ae5ef78ff7654a764a",
+        "exit_code": 0,
+        "seconds": 43.58056201800355,
+        "log": "DeterminantSpectralNormAudit-actual-determinant-spectral-norm-audit-first01-20261011T0346.log",
+        "finished_at_utc": "2026-10-11T03:47:03.885057+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "9a4d1f3932810e366f008496d6ea7df17f734f976762f41203c0d9ae7c750636",
+      "log_path": "docs/Integration/Logs/actual-degree-one-spectral-norm-2026-10-11/DeterminantSpectralNormAudit-actual-determinant-spectral-norm-audit-first01-20261011T0346.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOneHilbertBasis_mem_originalEigenspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveIndexEquiv_eigenvalue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOnePositiveDirichlet_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_eq_tsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_analyticOnNhd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOneSpectralZeta_deriv_zero_im": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedFullOneZetaDeterminant_eq_degreeZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_eq_zetaScaledNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_log_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralNorm_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_spectralNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Four focused local Lean4.28.0 checks at unchanged default heartbeats, one thread,6500MB,180seconds per source. Both new mathematical producer logs are empty; both direct audits have seven standard-only axiom reports and no warning/panic/error. Existing complete artifacts reused, fourteen exact published missing compatibility/FullOne artifacts restored in an isolated overlay. No whole-repository build or hosted CI.",
+  "limits": "The spectral zeta is attached to the complete actual DD* eigenvalue family. The operator heat semigroup/functional-calculus trace and full unbounded diagonal-domain identification remain separate. These norm definitions do not prove geometric metric anomaly, GAGA isometry/integral lattice compatibility, canonical Mumford norm comparison, or DRR. Bundling the actual line as a normed inner-product object is a separate small follow-on. The imported explicit determinant producer retains its documented optional suggestion-export limitation from main5f9adcf2; this tranche has clean logs.",
+  "publication": "Four additive Lean files, two direct audit logs and this receipt. Current-main corrected zetaScaledNorm convention retained. [skip ci]; local-only checks; existing public APIs preserved."
+}

@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreEmbeddingCoordinates
+
+#print axioms ArithCoh.Archimedean.affineSectionScalarMap_pullback
+#print axioms ArithCoh.Archimedean.affineSectionPullbackAlgHom
+#print axioms ArithCoh.Archimedean.affineSectionPullbackAlgHom_apply
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv_X
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingChartMap
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingChartMap_coordinate
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingChartMap_polynomial
+#print axioms ArithCoh.Archimedean.complexFibreEmbeddingChartMap_surjective

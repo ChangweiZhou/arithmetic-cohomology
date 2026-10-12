@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualMellinDeterminant
+
+/-! Actual independently chosen geometric spectra under area scaling.
+All heat and Mellin data in these endpoint signatures are constructed. -/
+
+open ArithCoh.Archimedean
+
+#check @complexFibreAreaScale_actual_positiveHeatFunction
+#check @complexFibreAreaScale_actual_spectralZeta_deriv_zero
+#check @complexFibreAreaScale_actual_zetaDeterminant_ratio
+
+#print axioms complexFibreAreaScale_actual_positiveHeatFunction
+#print axioms complexFibreAreaScale_actual_spectralZeta_deriv_zero
+#print axioms complexFibreAreaScale_actual_zetaDeterminant_ratio

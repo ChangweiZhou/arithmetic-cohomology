@@ -1,0 +1,143 @@
+{
+  "base_main": "ac571bfb6787f42dd4820055511a25aa2fccd2c8",
+  "scope": "Construct the actual one-dimensional determinant carrier det H0 tensor (det H1)^dual from the genuine integrated cohomology spaces, with constructed orthonormal bases, basis-independent positive definite norm, scalar and triangle laws, and norm-preserving canonical harmonic determinant comparison using the inverse exterior map in the dual factor. Only the existing geometric curve, line, partition, area and line-metric data are inputs.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedCohomologyDeterminant.lean",
+      "sha256": "e368e5c36c41eaef951a5d3669616a76748fd73fa727e602c7eb8defef1d054b",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminant",
+        "source_sha256": "e368e5c36c41eaef951a5d3669616a76748fd73fa727e602c7eb8defef1d054b",
+        "exit_code": 0,
+        "seconds": 102.27504561700334,
+        "log": "ComplexFibreIntegratedCohomologyDeterminant-actual-integrated-cohomology-determinant-typed03-20261011T0326.log",
+        "finished_at_utc": "2026-10-11T03:28:31.536734+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_path": "docs/Integration/Logs/actual-cohomology-determinant-2026-10-11/ComplexFibreIntegratedCohomologyDeterminant-actual-integrated-cohomology-determinant-typed03-20261011T0326.log",
+      "log_sha256": "14bbd42727f9d0f3e96bb805a9ac2eaaa9756e83e024842675fac6b5dee7f479",
+      "optional_metadata_panic_count": 3
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedCohomologyDeterminantEndpointAudit.lean",
+      "sha256": "299afd6fda8cbd5363a7c7604a819a24d9e06163e90190c1cdd5c96aa5040de3",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminantEndpointAudit",
+        "source_sha256": "299afd6fda8cbd5363a7c7604a819a24d9e06163e90190c1cdd5c96aa5040de3",
+        "exit_code": 0,
+        "seconds": 87.12270922999596,
+        "log": "ComplexFibreIntegratedCohomologyDeterminantEndpointAudit-determinant-declaration-free-endpoints-first01-20261011T0334.log",
+        "finished_at_utc": "2026-10-11T03:36:12.958345+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_path": "docs/Integration/Logs/actual-cohomology-determinant-2026-10-11/ComplexFibreIntegratedCohomologyDeterminantEndpointAudit-determinant-declaration-free-endpoints-first01-20261011T0334.log",
+      "log_sha256": "522ee008213b739f276d473fd9742c7a1b8ec8b6e224edb89f7f055751b27eec",
+      "optional_metadata_panic_count": 0
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreIntegratedH0OrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedH1OrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.ComplexFibreIntegratedCohomologyDeterminantLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicDeterminantLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantCoordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminant_finrank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantNorm_basis_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicZeroOrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneOrthonormalBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedHarmonicDeterminantNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Local Lean4.28.0 at unchanged one-thread,6500MB,180second per-file limits and default heartbeats. Producer exited0 and emitted importable artifacts. A separate declaration-free single-import audit checked all19 actual endpoint signatures/axiom dependencies and literal carrier/map definitions, exiting0 with a clean log. All reports use only propext, Classical.choice and Quot.sound. No hosted CI or whole-repository rebuild.",
+  "export_limitation": "The producer log includes three PANIC diagnostics from optional Lean.LibrarySuggestions.SymbolFrequency/SineQuaNon metadata export at the default200000 heartbeat limit. These occur while Lean.writeModule collects suggestion metadata, after declaration checking; the command returned0. No source option, kernel limit or theorem body was changed to suppress them. The original wrapper audit also returned0 with14standard reports but one metadata-export panic and is not claimed as a clean audit. The included declaration-free audit imports the emitted exact producer and is clean. Automatic suggestion metadata for these declarations may be incomplete. Exact accepted producer and clean direct-audit logs are preserved in this commit.",
+  "limits": "This provides an explicit real-valued norm with proved laws on the actual determinant carrier and its harmonic transport. It does not yet bundle a NormedAddCommGroup/InnerProductSpace instance or prove Quillen anomaly, GAGA metric/integral lattice compatibility, canonical Mumford norm comparison, or full DRR. The spectral normalization is a separate next attachment.",
+  "publication": "Two additive Lean files, their two exact local logs and this receipt. Existing APIs unchanged. [skip ci]; no new remote branch or hosted run."
+}

@@ -1,0 +1,61 @@
+{
+  "base_main": "123b6877b7e473b8701d36c5a635819bbdf3ed4b",
+  "scope": "The original complex closed embedding has the genuine global conormal affine kernel model on its constructed ambient charts; actual inverse images are the original complex curve charts.",
+  "remaining": "Literal polynomial-presentation attachment and determinant adjunction remain separate.",
+  "publication_scope": "Included in the user-approved accumulated checked DRR backlog to arithmetic-cohomology/main. This exact package was frozen in the303-file publication manifest before the2026-10-11 approval, then retained unchanged in the authorization to finish the remaining checked push. Historical freeze scope below is preserved for provenance.",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalConormal.lean",
+      "source_sha256": "22fcc65cdc156994281baa8f6f77682cbf318b970de05016b3ee03b2a8f983c9",
+      "result": {
+        "module": "RequestProject.Archimedean.ComplexFibreOriginalConormal",
+        "source_sha256": "22fcc65cdc156994281baa8f6f77682cbf318b970de05016b3ee03b2a8f983c9",
+        "exit_code": 0,
+        "seconds": 5.480707805996644,
+        "log": "ComplexFibreOriginalConormal-actual-complex-conormal-complexfibreoriginalconormal-first01-20261011T1109.log",
+        "finished_at_utc": "2026-10-11T11:12:16.682887+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/ComplexFibreOriginalConormalAudit.lean",
+      "source_sha256": "bc3b977dee0cfda373d13c26cda4605a21dff002aefd77d099d928f2b0e7165a",
+      "result": {
+        "module": "Verification.ComplexFibreOriginalConormalAudit",
+        "source_sha256": "bc3b977dee0cfda373d13c26cda4605a21dff002aefd77d099d928f2b0e7165a",
+        "exit_code": 0,
+        "seconds": 8.385996610013535,
+        "log": "ComplexFibreOriginalConormalAudit-actual-complex-conormal-complexfibreoriginalconormalaudit-first01-20261011T1109.log",
+        "finished_at_utc": "2026-10-11T11:12:25.101868+00:00",
+        "memory_mb": 6500,
+        "threads": 1,
+        "timeout_seconds": 180
+      },
+      "log_sha256": "bb4458f399a19746cc0ea328cd6cc0ed4a6ea46b2aa6ce4f8b9f2445737de00d",
+      "log_path": "docs/Integration/Logs/actual-complex-conormal-2026-10-11/ComplexFibreOriginalConormalAudit-actual-complex-conormal-complexfibreoriginalconormalaudit-first01-20261011T1109.log"
+    }
+  ],
+  "axioms": {
+    "ArithCoh.Archimedean.complexFibreOriginalIdeal_isQuasicoherent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOriginalConormalAffineIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Archimedean.complexFibreOriginalConormal_chart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Exact local Lean4.28.0 checks with default heartbeats, one thread,6500MB and180s per file; accepted artifacts reused. Every listed producer and declaration-free direct audit passed with no error, panic or proof-hole diagnostic; printed axioms are standard only. No hosted CI.",
+  "publication": "Additive checked source files, exact nonempty logs and this source-bound receipt. No existing API overwritten. [skip ci].",
+  "publication_scope_at_freeze": "Local only, outside unchanged pending 34-file approval."
+}

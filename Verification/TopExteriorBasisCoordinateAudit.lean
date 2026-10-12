@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.TopExteriorBasisCoordinate
+
+#print axioms ArithCoh.Archimedean.topExterior_basis_expansion
+#print axioms ArithCoh.Archimedean.topExteriorBasisCoordinate
+#print axioms ArithCoh.Archimedean.topExteriorBasisCoordinate_symm_one

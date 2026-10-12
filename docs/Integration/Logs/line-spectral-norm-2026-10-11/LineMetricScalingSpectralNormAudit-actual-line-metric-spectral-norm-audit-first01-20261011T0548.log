@@ -1,0 +1,93 @@
+ArithCoh.Archimedean.complexFibreLineMetricScale_actual_positiveHeatFunction {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) (t : ℝ) (ht : 0 < t) :
+  HeatZetaBridge.positiveHeatFunction
+      (complexFibreIntegratedResolventBasisLaplacianEigenvalue C σ hSmooth L P A
+        (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+      t =
+    HeatZetaBridge.positiveHeatFunction (complexFibreIntegratedResolventBasisLaplacianEigenvalue C σ hSmooth L P A H) t
+ArithCoh.Archimedean.complexFibreLineMetricScale_actual_spectralZeta_eventuallyEq_zero {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  complexFibreIntegratedSpectralZeta C σ hSmooth L P A
+      (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) =ᶠ[nhds 0]
+    complexFibreIntegratedSpectralZeta C σ hSmooth L P A H
+ArithCoh.Archimedean.complexFibreLineMetricScale_actual_spectralZeta_deriv_zero {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  deriv
+      (complexFibreIntegratedSpectralZeta C σ hSmooth L P A
+        (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+      0 =
+    deriv (complexFibreIntegratedSpectralZeta C σ hSmooth L P A H) 0
+ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneSpectralZeta_deriv_zero {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  deriv
+      (complexFibreIntegratedFullOneSpectralZeta C σ hSmooth L P A
+        (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd))
+      0 =
+    deriv (complexFibreIntegratedFullOneSpectralZeta C σ hSmooth L P A H) 0
+ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneZetaDeterminant {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  complexFibreIntegratedFullOneZetaDeterminant C σ hSmooth L P A
+      (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) =
+    complexFibreIntegratedFullOneZetaDeterminant C σ hSmooth L P A H
+ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_lineMetricScale {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d) :
+  complexFibreIntegratedCohomologySpectralLogScale C σ hSmooth L P A
+      (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd) =
+    complexFibreIntegratedCohomologySpectralLogScale C σ hSmooth L P A H
+ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_spectralNorm {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  (t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H) :
+  complexFibreIntegratedCohomologySpectralNorm C σ hSmooth L P A
+      (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)
+      ((complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv C σ hSmooth L P A H d hd) t) =
+    √d ^ Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H) /
+        √d ^ Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H) *
+      complexFibreIntegratedCohomologySpectralNorm C σ hSmooth L P A H t
+ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_spectralNorm_ratio {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (d : ℝ) (hd : 0 < d)
+  {t : ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H} (ht : t ≠ 0) :
+  complexFibreIntegratedCohomologySpectralNorm C σ hSmooth L P A
+        (complexFibreSmoothLineCoefficientMetricScale C σ hSmooth L H d hd)
+        ((complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv C σ hSmooth L P A H d hd) t) /
+      complexFibreIntegratedCohomologySpectralNorm C σ hSmooth L P A H t =
+    √d ^ Module.finrank ℂ (ComplexFibreIntegratedH0 C σ hSmooth L P A H) /
+      √d ^ Module.finrank ℂ (ComplexFibreIntegratedH1 C σ hSmooth L P A H)
+'ArithCoh.Archimedean.complexFibreLineMetricScale_actual_spectralZeta_eventuallyEq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneSpectralZeta_deriv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineMetricScale_actual_fullOneZetaDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologySpectralLogScale_lineMetricScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedCohomologyDeterminantLineMetricScaleEquiv_spectralNorm_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

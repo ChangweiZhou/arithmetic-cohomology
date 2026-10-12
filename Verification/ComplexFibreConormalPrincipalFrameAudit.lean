@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreConormalPrincipalFrame
+
+#print axioms ArithCoh.Archimedean.principalTildeBasisFrame
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormalEmbeddingIso
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormal_exists_principal_frame
