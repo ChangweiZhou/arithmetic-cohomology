@@ -1,0 +1,109 @@
+module
+
+public import RequestProject.Mumford.FiniteNormFrameBaseChangeBases
+public import RequestProject.Mumford.FiniteTensorExteriorBaseChangeCoordinates
+public import RequestProject.Mumford.FiniteTensorExteriorTransportCoordinates
+
+/-!
+# Scalar extension of the actual finite-algebra norm square
+
+Both vertical maps are built from the actual tensor/exterior base-change
+maps and the actual underlying-module comparisons for the coefficient
+algebra. The equation concerns the full linear maps on the original
+modules. No determinant comparison or normalization premise is supplied.
+Pending a focused kernel check; global integral descent remains separate.
+-/
+
+@[expose] public section
+noncomputable section
+open scoped TensorProduct
+
+namespace ArithCoh.Mumford.FiniteNormSquare
+
+variable {R S B P Q : Type*} [CommRing R] [CommRing S] [CommRing B]
+  [Algebra R S] [Algebra R B]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q] {n : ℕ}
+
+attribute [local instance] Algebra.TensorProduct.rightAlgebra
+
+/-- The source determinant tensor is extended by the genuine exterior
+base-change maps and the actual tensor-product carrier identification. -/
+def finiteNormSourceBaseChange (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) :
+    (S ⊗[R] ((⋀[R]^n (P ⊗[B] Q)) ⊗[R] (⋀[R]^n B))) ≃ₗ[S]
+      ((⋀[S]^n (((S ⊗[R] B) ⊗[B] P) ⊗[S ⊗[R] B]
+        ((S ⊗[R] B) ⊗[B] Q))) ⊗[S] (⋀[S]^n (S ⊗[R] B))) :=
+  (finiteTensorExteriorBaseChange (frameBasis b (tensorFrame e f)) b).trans
+    (TensorProduct.congr
+      (exteriorMapEquiv n (algebraModuleTensorBaseChange
+        (R := R) (S := S) (B := B) (P := P) (Q := Q)).symm).symm
+      (LinearEquiv.refl S (⋀[S]^n (S ⊗[R] B))))
+
+/-- The target is extended through the actual two coefficient carriers. -/
+def finiteNormTargetBaseChange (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) :
+    (S ⊗[R] ((⋀[R]^n P) ⊗[R] (⋀[R]^n Q))) ≃ₗ[S]
+      ((⋀[S]^n ((S ⊗[R] B) ⊗[B] P)) ⊗[S]
+        (⋀[S]^n ((S ⊗[R] B) ⊗[B] Q))) :=
+  (finiteTensorExteriorBaseChange (frameBasis b e) (frameBasis b f)).trans
+    (TensorProduct.congr
+      (exteriorMapEquiv n (algebraModuleBaseChange
+        (R := R) (S := S) (B := B) (P := P))).symm
+      (exteriorMapEquiv n (algebraModuleBaseChange
+        (R := R) (S := S) (B := B) (P := Q))).symm)
+
+/-- The source transport preserves precisely the extended original frame. -/
+theorem finiteNormSourceBaseChange_coordinate (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) (s : S)
+    (z : (⋀[R]^n (P ⊗[B] Q)) ⊗[R] (⋀[R]^n B)) :
+    tensorDetCoordinate
+        (frameBasis (b.baseChange S)
+          (tensorFrame (algebraFrameBaseChange e) (algebraFrameBaseChange f)))
+        (b.baseChange S) (finiteNormSourceBaseChange b e f (s ⊗ₜ[R] z)) =
+      s * algebraMap R S (tensorDetCoordinate (frameBasis b (tensorFrame e f)) b z) := by
+  unfold finiteNormSourceBaseChange
+  rw [LinearEquiv.trans_apply, tensorDetCoordinate_exteriorMapEquiv_symm_left,
+    algebraTensorFrameBaseChange_basis, finiteTensorExteriorBaseChange_coordinate]
+
+/-- The target transport preserves both actual extended frame coordinates. -/
+theorem finiteNormTargetBaseChange_coordinate (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) (s : S)
+    (z : (⋀[R]^n P) ⊗[R] (⋀[R]^n Q)) :
+    tensorDetCoordinate (frameBasis (b.baseChange S) (algebraFrameBaseChange e))
+        (frameBasis (b.baseChange S) (algebraFrameBaseChange f))
+        (finiteNormTargetBaseChange b e f (s ⊗ₜ[R] z)) =
+      s * algebraMap R S (tensorDetCoordinate (frameBasis b e) (frameBasis b f) z) := by
+  unfold finiteNormTargetBaseChange
+  rw [LinearEquiv.trans_apply, tensorDetCoordinate_exteriorMapEquiv_symm,
+    algebraFrameBaseChange_basis, algebraFrameBaseChange_basis,
+    finiteTensorExteriorBaseChange_coordinate]
+
+/-- Scalar extension commutes with the original norm square through the
+actual determinant-module identifications, as an equality of full maps. -/
+theorem finiteNormSquare_baseChange (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) :
+    (LinearEquiv.baseChange R S _ _ (finiteNormSquare b e f)).trans
+        (finiteNormTargetBaseChange b e f) =
+      (finiteNormSourceBaseChange b e f).trans
+        (finiteNormSquare (b.baseChange S)
+          (algebraFrameBaseChange e) (algebraFrameBaseChange f)) := by
+  apply LinearEquiv.toLinearMap_injective
+  apply TensorProduct.AlgebraTensorModule.ext
+  intro s z
+  apply (tensorDetCoordinate
+    (frameBasis (b.baseChange S) (algebraFrameBaseChange e))
+    (frameBasis (b.baseChange S) (algebraFrameBaseChange f))).injective
+  change tensorDetCoordinate
+      (frameBasis (b.baseChange S) (algebraFrameBaseChange e))
+      (frameBasis (b.baseChange S) (algebraFrameBaseChange f))
+      (finiteNormTargetBaseChange b e f (s ⊗ₜ[R] finiteNormSquare b e f z)) =
+    tensorDetCoordinate
+      (frameBasis (b.baseChange S) (algebraFrameBaseChange e))
+      (frameBasis (b.baseChange S) (algebraFrameBaseChange f))
+      (finiteNormSquare (b.baseChange S) (algebraFrameBaseChange e)
+        (algebraFrameBaseChange f) (finiteNormSourceBaseChange b e f (s ⊗ₜ[R] z)))
+  rw [finiteNormTargetBaseChange_coordinate, finiteNormSquare_coordinate,
+    finiteNormSquare_coordinate, finiteNormSourceBaseChange_coordinate]
+
+end ArithCoh.Mumford.FiniteNormSquare

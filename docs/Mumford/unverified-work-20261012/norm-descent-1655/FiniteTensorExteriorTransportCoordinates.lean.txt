@@ -1,0 +1,62 @@
+module
+
+public import RequestProject.Mumford.FiniteNormSquare
+
+/-!
+# Coordinates of the inverse of actual exterior tensor transport
+
+These formulas use the inverse of the exterior map induced by an actual
+linear equivalence. They will compare the original and extended coefficient
+modules in the finite norm square. Pending a focused kernel check.
+-/
+
+@[expose] public section
+noncomputable section
+open scoped TensorProduct
+
+namespace ArithCoh.Mumford.FiniteNormSquare
+
+variable {R M N U V : Type*} [CommRing R]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  [AddCommGroup U] [Module R U] [AddCommGroup V] [Module R V] {n : ℕ}
+
+/-- Coordinates through the inverse of the actual induced exterior map. -/
+theorem detCoordinate_exteriorMapEquiv_symm
+    (b : Module.Basis (Fin n) R M) (u : M ≃ₗ[R] U) (x : ⋀[R]^n U) :
+    detCoordinate b ((exteriorMapEquiv n u).symm x) =
+      detCoordinate (b.map u) x := by
+  have h := detCoordinate_exteriorMapEquiv b u ((exteriorMapEquiv n u).symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using h.symm
+
+/-- Both coefficient modules are transported through their actual maps. -/
+theorem tensorDetCoordinate_exteriorMapEquiv_symm
+    (b : Module.Basis (Fin n) R M) (c : Module.Basis (Fin n) R N)
+    (u : M ≃ₗ[R] U) (v : N ≃ₗ[R] V)
+    (z : (⋀[R]^n U) ⊗[R] (⋀[R]^n V)) :
+    tensorDetCoordinate b c
+        (TensorProduct.congr (exteriorMapEquiv n u).symm
+          (exteriorMapEquiv n v).symm z) =
+      tensorDetCoordinate (b.map u) (c.map v) z := by
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.map_zero]
+  | add z w hz hw => simp only [LinearEquiv.map_add, hz, hw]
+  | tmul x y =>
+      simp only [TensorProduct.congr_tmul, tensorDetCoordinate_tmul,
+        detCoordinate_exteriorMapEquiv_symm]
+
+/-- Transport of only the first original determinant factor. -/
+theorem tensorDetCoordinate_exteriorMapEquiv_symm_left
+    (b : Module.Basis (Fin n) R M) (c : Module.Basis (Fin n) R N)
+    (u : M ≃ₗ[R] U) (z : (⋀[R]^n U) ⊗[R] (⋀[R]^n N)) :
+    tensorDetCoordinate b c
+        (TensorProduct.congr (exteriorMapEquiv n u).symm
+          (LinearEquiv.refl R (⋀[R]^n N)) z) =
+      tensorDetCoordinate (b.map u) c z := by
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.map_zero]
+  | add z w hz hw => simp only [LinearEquiv.map_add, hz, hw]
+  | tmul x y =>
+      simp only [TensorProduct.congr_tmul, LinearEquiv.refl_apply,
+        tensorDetCoordinate_tmul, detCoordinate_exteriorMapEquiv_symm]
+
+end ArithCoh.Mumford.FiniteNormSquare
