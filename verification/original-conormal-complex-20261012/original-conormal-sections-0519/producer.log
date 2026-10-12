@@ -1,0 +1,11 @@
+⚠ [2492/2493] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2493/2493] Built RequestProject.Archimedean.OriginalConormalDifferentialSections (6.6s)
+Build completed successfully (2493 jobs).

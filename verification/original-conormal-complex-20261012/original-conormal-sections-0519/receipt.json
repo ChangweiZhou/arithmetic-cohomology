@@ -1,0 +1,69 @@
+{
+  "status": "passed producer and four standard-only recursive reports",
+  "session": 63020,
+  "exit_code": 0,
+  "captured_utc": "2026-10-12T05:26:00.971053+00:00",
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T05:25:15.117242+00:00",
+      "finished_at_utc": "2026-10-12T05:25:21.613014+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalConormalDifferentialSections.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalDifferentialSections.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalDifferentialSections.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalDifferentialSections.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalDifferentialSections.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalConormalDifferentialSections.lean": "cda88322d33bb7816e868614c1cd90aca9cf26328b6b46c229b54013ec3f4ca5"
+      },
+      "source_unchanged": true,
+      "seconds": 6.495,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5588904,
+        "VmSize": 5588904,
+        "VmHWM": 3182848,
+        "VmRSS": 3182848
+      },
+      "peak_child_rss_kb": 3189784
+    },
+    {
+      "started_at_utc": "2026-10-12T05:25:22.738033+00:00",
+      "finished_at_utc": "2026-10-12T05:25:29.025844+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalConormalDifferentialSectionsAudit.lean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalConormalDifferentialSectionsAudit.lean": "021138a7d2a3a340b349a7436a0726071077b89a22bfede08b835d3b98365eca"
+      },
+      "source_unchanged": true,
+      "seconds": 6.288,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5212312,
+        "VmSize": 5146788,
+        "VmHWM": 3136040,
+        "VmRSS": 3136040
+      },
+      "peak_child_rss_kb": 3135660
+    }
+  ],
+  "source_binding_sha256": "539e59bafb105c68309a5298eccf222b605cbc9df7b62e74b0393824d16e226a",
+  "scope": "Literal original kernel-ideal differential, linearity from kernel condition, structural restriction naturality. Global sheaf assembly and kernel exactness pending."
+}

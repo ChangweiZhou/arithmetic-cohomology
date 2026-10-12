@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-10-12T05:19:05.177715+00:00",
+  "status": "uncompiled differential repair; original ideal-value source accepted unchanged",
+  "source_closure": [
+    {
+      "relative": "Verification/OriginalConormalDifferentialSectionsAudit.lean",
+      "source": "prepared/Verification/OriginalConormalDifferentialSectionsAudit.lean",
+      "sha256": "021138a7d2a3a340b349a7436a0726071077b89a22bfede08b835d3b98365eca",
+      "dependencies": [
+        "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean",
+      "source": "prepared/RequestProject/Archimedean/OriginalConormalDifferentialSections.lean",
+      "sha256": "cda88322d33bb7816e868614c1cd90aca9cf26328b6b46c229b54013ec3f4ca5",
+      "dependencies": [
+        "RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean",
+        "RequestProject/Reuse/AnthropicKaehlerPullback.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean",
+      "source": "prepared/RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean",
+      "sha256": "7b99c013a78e226633b7b64d281c05ee711a629098b678d4ef97f371febcebf1",
+      "dependencies": [
+        "RequestProject/RelativeCanonical/ConormalSheaf.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "source": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "dependencies": []
+    },
+    {
+      "relative": "RequestProject/Reuse/AnthropicKaehlerPullback.lean",
+      "source": "RequestProject/Reuse/AnthropicKaehlerPullback.lean",
+      "sha256": "69f24ab2ee3122a00ff18adfbce9b8d36bd6905a783400d5bc95fd7af293e3d5",
+      "dependencies": [
+        "RequestProject/Reuse/AnthropicKaehlerModule.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/Reuse/AnthropicKaehlerModule.lean",
+      "source": "RequestProject/Reuse/AnthropicKaehlerModule.lean",
+      "sha256": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+      "dependencies": [
+        "RequestProject/Reuse/AnthropicModuleExteriorPower.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/Reuse/AnthropicModuleExteriorPower.lean",
+      "source": "RequestProject/Reuse/AnthropicModuleExteriorPower.lean",
+      "sha256": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+      "dependencies": [
+        "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean"
+      ]
+    },
+    {
+      "relative": "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean",
+      "source": "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean",
+      "sha256": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+      "dependencies": []
+    }
+  ],
+  "new_sources": [
+    "Verification/OriginalConormalDifferentialSectionsAudit.lean",
+    "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean",
+    "RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean"
+  ],
+  "missing_artifacts": [
+    "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean"
+  ],
+  "max_checks": 2,
+  "scope": "Literal original ideal section values and the induced linear differential with structural restriction naturality; global kernel and adjunction still pending.",
+  "prior_failure": "original-conormal-sections-0514, actual98580; first producer passed, differential normalization repair"
+}

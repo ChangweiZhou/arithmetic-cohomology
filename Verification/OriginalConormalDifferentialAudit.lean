@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalConormalDifferentialComplex
+import RequestProject.Archimedean.OriginalIdealSectionsNormalization
+
+#print axioms ArithCoh.Archimedean.originalConormalDifferential_unit_section
+#print axioms ArithCoh.Archimedean.originalIdealDifferential_projection_zero
+#print axioms ArithCoh.Archimedean.originalConormalDifferential_projection_zero
+#print axioms ArithCoh.Archimedean.originalIdealSectionsIso_value
