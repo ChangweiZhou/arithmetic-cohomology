@@ -56,7 +56,7 @@ theorem cartierLeftMultiplication_injective
   calc
     (x - y) * t = t * (x - y) := mul_comm _ _
     _ = t * x - t * y := mul_sub t x y
-    _ = 0 := sub_eq_zero.mpr hxy
+    _ = 0 := sub_eq_zero.mpr (congrArg (fun z : R => t * z) hxy)
 
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
