@@ -316,3 +316,87 @@ in this runtime; no Lean kernel compilation or actual #print axioms
 run has occurred, and no GitHub Actions build was started.
 Static source checks and independent polynomial identities are
 not substitutes for kernel verification.
+
+
+## Iteration 6: canonical double localization and genuine Y-chart cover
+
+**New source candidates, kernel NOT VERIFIED:**
+- RequestProject/Mumford/WeierstrassDoubleLocalization.lean
+- RequestProject/Mumford/WeierstrassDoubleLocalizationAudit.lean
+- RequestProject/Mumford/WeierstrassInfinityCover.lean
+- RequestProject/Mumford/WeierstrassInfinityCoverAudit.lean
+
+**Localization-order comparison:** For the original Y-chart ring
+B=R[x,z]/(G), q=G_z, the prior differential equality was on
+T1=(B_z)_q, whereas the genuine independent regular-at-infinity
+frame is constructed on B_q. The new source uses the ACTUAL pinned
+Mathlib v4.28.0 theorems IsLocalization.Away.mul / mul' and
+IsLocalization.algEquiv to construct the canonical B-algebra
+equivalence
+
+    (B_z)_q ≃_B (B_q)_z.
+
+The maps agree on all elements of B, in particular x and q.
+Mapping the SAME original smooth affine differential through this
+canonical equivalence and independently restricting the ACTUAL
+infinity frame from B_q yields, conditionally on smoothness of the
+original affine Z chart,
+
+    pullback(omega_Z) = eta_infinity
+    inside Omega[(B_q)_z / R].
+
+The second neighborhood is thus not replaced by a formal tangent
+line or arbitrary local comparison.
+
+**Coverage of infinity:** The original Y-chart has the exact
+presentation
+  G = x^3 + z*H,
+  H = a2*x^2+a4*x*z+a6*z^2-1-a1*x-a3*z.
+Its real vertical partial is
+  q = G_z = -(1+b) + z*Q,
+  b = a1*x - a2*x^2,
+  Q = 2*a4*x+3*a6*z-2*a3.
+Set
+  E = 1-b+b^2,
+  C = (a1-a2*x)^3.
+Then the integral polynomial identity is
+
+  (-q)*E + z*(C*H+Q*E) = 1 + C*G.
+
+This was checked by exact symbolic expansion (including the FULL
+a2*x^2 term). Therefore in B=R[x,z]/(G) the RHS is 1, proving the
+UNCONDITIONAL original quotient-ring identity
+
+    ideal(z, q) = B.
+
+Consequently the actual prime spectrum of B is covered by D(z) and
+D(q) over ANY commutative coefficient ring, including potentially
+singular and nonreduced fibers. This supplies the missing
+affine sheaf-cover premise rather than assuming it.
+
+**Correction log:** An earlier version of this iteration
+erroneously omitted a2*x^2 from the constant-in-z part of G_z.
+The first candidate failed an independent SymPy exact polynomial
+check. That error was corrected in commit 370ac048... before this
+handoff: the current source contains b=a1*x-a2*x^2 and the VERIFIED
+polynomial identity above. The corrected source also proves the
+prime-spectrum open-cover consequence.
+
+**Where this stops:** Given the actual principal cover of the Y
+affine chart, the actual normalized equality of Kähler sections
+on the overlap, and existing genuine residue frames, the remaining
+global task is to instantiate the *sheaf gluing* on the actual
+projective Weierstrass curve and identify its H0 with the genuine
+proper-curve Hodge line/determinant of cohomology. The
+unconditional general-genus canonical Mumford section and
+its local node order still remain open. There is no Quillen
+isometry or global DRR claim.
+
+**Verification limits:** Both new implementation modules and
+their focused axiom files are committed. The precise pinned
+Mathlib v4.28.0 localization/prime-spectrum APIs were inspected.
+No Lean or Lake executable is available in this runtime; no
+kernel typecheck or transitive axiom report was run, and no
+GitHub Actions minutes were used. Static source scans and the
+independent exact symbolic certificate do NOT substitute for
+Lean kernel verification.
