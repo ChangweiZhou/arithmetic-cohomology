@@ -406,3 +406,10 @@ Actual finite quotient polynomials now construct all continuous first
 and second derivatives used by the coordinate Laplacian, and their
 resulting differential values equal the existing literal polynomial
 values. This supplies genuine smooth-domain approximation inputs.
+
+[Checked actual C2 differential graph closure equality](FLAT_TORUS_SMOOTH_CLOSURE_MILESTONE_20261012.md)
+The full actual C2 coordinate differential graph now has exactly the
+accepted self-adjoint operator graph as its closure. Both components are
+approximated by genuine differentiated finite quotient polynomials.
+Complex-quotient smooth atlas/area and determinant normalization remain
+separate geometric and analytic endpoints.
