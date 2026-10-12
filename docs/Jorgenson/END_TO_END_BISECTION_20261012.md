@@ -337,3 +337,9 @@ nonrectangular leading coefficient and determinant remain open.
 The actual elliptic Fourier heat sum now has an explicit C/t upper bound
 for a concrete small-time interval, by the checked Poisson majorant.
 This does not yet give the leading coefficient or the determinant.
+
+[Checked actual complex-period coordinate metric](FLAT_TORUS_METRIC_COORDINATES_MILESTONE_20261012.md)
+The actual complex-period coordinate map is now a proved continuous
+real-linear equivalence, and its Euclidean pullback supplies the explicit
+Gram matrix, determinant and inverse. Quotient and area identifications
+remain open.

@@ -31,6 +31,7 @@ dated reports remain historical evidence.
 21. [Checked explicit elliptic coercivity and Fourier heat convergence](Jorgenson/FLAT_TORUS_HEAT_SUMMABILITY_MILESTONE_20261012.md).
 22. [Checked square-lattice Poisson reciprocity and reciprocal-time bound](Jorgenson/FINITE_GAUSSIAN_POISSON_MILESTONE_20261012.md).
 23. [Checked actual Fourier heat reciprocal-time growth](Jorgenson/FLAT_TORUS_HEAT_GROWTH_MILESTONE_20261012.md).
+24. [Checked actual complex-period coordinate metric](Jorgenson/FLAT_TORUS_METRIC_COORDINATES_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -115,6 +116,11 @@ nonrectangular leading coefficient and determinant remain open.
 The actual elliptic Fourier heat sum now has an explicit C/t upper bound
 for a concrete small-time interval, by the checked Poisson majorant.
 This does not yet give the leading coefficient or the determinant.
+
+The actual complex-period coordinate map is now a proved continuous
+real-linear equivalence, and its Euclidean pullback supplies the explicit
+Gram matrix, determinant and inverse. Quotient and area identifications
+remain open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
