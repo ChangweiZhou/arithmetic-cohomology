@@ -61,7 +61,9 @@ theorem elliptic_nome_denominator_lower (q : ℂ)
       (1 : ℝ) ≤ ‖1 - q ^ (n + 1)‖ + ‖q ^ (n + 1)‖ := by
     calc
       (1 : ℝ) = ‖(1 : ℂ)‖ := norm_one.symm
-      _ = ‖(1 - q ^ (n + 1)) + q ^ (n + 1)‖ := by ring
+      _ = ‖(1 - q ^ (n + 1)) + q ^ (n + 1)‖ := by
+        congr 1
+        ring
       _ ≤ ‖1 - q ^ (n + 1)‖ + ‖q ^ (n + 1)‖ :=
         norm_add_le _ _
   linarith
