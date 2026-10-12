@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked positive Hermitian structure at the original pole
+
+The [original pole-Hermitian checkpoint](FALTINGS_ORIGINAL_POLE_HERMITIAN_2026-10-12.md) identifies the actual evaluation kernel with the original point ideal and derives the nonzero derivative of its regular equation. It constructs a positive Hermitian structure on the genuine pulled-back ideal fibre, with norm exactly the previously proved equation-independent reciprocal-coefficient function. Four new producers, one import-only repair and ten standard-only reports passed. The global Green regular-part attachment, global metric descent and original determinant insertion remain open.
+
 ## Checked equation-independent function on the original ideal fibre
 
 The [principal Cartier norm checkpoint](FALTINGS_ORIGINAL_PRINCIPAL_CARTIER_NORM_2026-10-12.md) derives zero evaluation of the original pole-ideal equation and constructs the reciprocal-coefficient function on its actual point-pullback fibre. It proves independence of the regular equation using actual chart evaluation and the produced unit. Four producers and six standard-only reports passed. Positivity/Hermitian structure and specialization to the constructed global Green regular part remain next; global descent and original determinant insertion are not yet asserted.

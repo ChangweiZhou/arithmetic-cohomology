@@ -1,4 +1,5 @@
-import RequestProject.Archimedean.ComplexFibreCartierParameterDerivative
+import RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation
+import RequestProject.Archimedean.ChartSimpleParameterFactor
 import RequestProject.Archimedean.PointDerivationPrincipalKernel
 
 /-! The actual point-ideal equation supplies the analytic simple zero,
