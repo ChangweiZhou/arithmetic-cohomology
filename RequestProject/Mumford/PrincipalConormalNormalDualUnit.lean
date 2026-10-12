@@ -60,7 +60,7 @@ theorem normalUnitEvaluation_eq (f : A)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalUnitEvaluation f u φ = residueUnit f u * normalFrame f hf φ := by
   unfold normalUnitEvaluation
-  rw [unitEquationClass_quotient, map_smul, normalFrame_apply]
+  rw [unitEquationClass_quotient f u, map_smul, normalFrame_apply f hf φ]
   exact smul_eq_mul _ _
 
 theorem normalReframe_coordinate (f : A)
@@ -78,7 +78,8 @@ theorem normalReframe_cancellation (f : A)
     (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalUnitEvaluation f u (normalReframe f u φ) = normalFrame f hf φ := by
-  rw [normalUnitEvaluation_eq, normalReframe_coordinate]
+  rw [normalUnitEvaluation_eq f hf u (normalReframe f u φ),
+      normalReframe_coordinate f hf u φ]
   rw [← mul_assoc, residueUnit_mul_inv, one_mul]
 
 /-- The new equation-frame evaluation uniquely specifies the inverse
@@ -89,8 +90,8 @@ theorem normalReframe_unique (f : A)
     (h : normalUnitEvaluation f u ψ = normalFrame f hf φ) :
     ψ = normalReframe f u φ := by
   apply (normalFrame f hf).injective
-  rw [normalReframe_coordinate]
-  rw [normalUnitEvaluation_eq] at h
+  rw [normalReframe_coordinate f hf u φ]
+  rw [normalUnitEvaluation_eq f hf u ψ] at h
   calc
     normalFrame f hf ψ = (residueUnitInv f u * residueUnit f u) *
         normalFrame f hf ψ := by rw [residueUnit_inv_mul, one_mul]
@@ -104,8 +105,9 @@ theorem normalReframe_cocycle (f : A)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalReframe f (u * v) φ = normalReframe f u (normalReframe f v φ) := by
   apply (normalFrame f hf).injective
-  rw [normalReframe_coordinate, normalReframe_coordinate,
-    normalReframe_coordinate]
+  rw [normalReframe_coordinate f hf (u * v) φ,
+      normalReframe_coordinate f hf u (normalReframe f v φ),
+      normalReframe_coordinate f hf v φ]
   change (Ideal.Quotient.mk (EquationIdeal f) (((u * v)⁻¹ : Aˣ) : A)) *
       normalFrame f hf φ =
       (Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)) *
