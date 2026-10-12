@@ -184,5 +184,34 @@ theorem complexFibreActualExteriorDtNClosure_eq_maxFourierGraph_of_reverse
       C σ hSmooth P A j a b hab hAj hBj)
     hReverse
 
+/-- The maximal Fourier-plus-ACTUAL geometric DtN comparison
+graph is INTRINSIC to its original inner boundary. The outer
+auxiliary circle was used only for the bounded Wronskian estimate:
+different admissible outer radii give exactly the same Q_geom by
+the original dense harmonic exterior trace core, hence the same
+maximal graph, not just isomorphic abstract spaces. -/
+theorem complexFibreActualExteriorDtNMaxFourierGraph_outerRadius_independent
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (a b₁ b₂ : ℝ) (hab₁ : a < b₁) (hab₂ : a < b₂)
+    (hAj : Metric.closedBall (0 : ℂ) (Real.exp a) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (hB₁j : Metric.closedBall (0 : ℂ) (Real.exp b₁) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (hB₂j : Metric.closedBall (0 : ℂ) (Real.exp b₂) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+    complexFibreActualExteriorDtNMaxFourierGraph
+      C σ hSmooth P A j a b₁ hab₁ hAj hB₁j =
+    complexFibreActualExteriorDtNMaxFourierGraph
+      C σ hSmooth P A j a b₂ hab₂ hAj hB₂j := by
+  apply Submodule.ext
+  intro p
+  rw [
+    complexFibreActualExteriorDtNMaxFourierGraph_mem_iff
+      C σ hSmooth P A j a b₁ hab₁ hAj hB₁j p,
+    complexFibreActualExteriorDtNMaxFourierGraph_mem_iff
+      C σ hSmooth P A j a b₂ hab₂ hAj hB₂j p,
+    complexFibreActualExteriorBoundedFourierDefect_outerRadius_independent
+      C σ hSmooth P A j a b₁ b₂ hab₁ hab₂ hAj hB₁j hB₂j]
+
 end ArithCoh.Archimedean
 end
