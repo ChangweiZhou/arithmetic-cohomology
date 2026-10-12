@@ -1,0 +1,19 @@
+⚠ [1851/1887] Replayed RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates
+warning: RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean:43:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean:48:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2492/2492] Built RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates (3.6s)
+warning: RequestProject/Jorgenson/ForwardFlatTorusAreaCoordinates.lean:31:27: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [flatPeriodCoordinatePi, flatPeriodCoordinate, flatPeriodRealMatrix,
+  ̵  ̵ ̵ ̵ ̵ ̵Matrix.toLin'_apply,
+  ̲ M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵  ̲ ̲ ̲ ̲dotProduct, Fin.sum_univ_two,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.mul_re, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (2492 jobs).

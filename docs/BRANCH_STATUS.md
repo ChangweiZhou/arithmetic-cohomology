@@ -44,6 +44,8 @@ dated reports remain historical evidence.
 34. [Checked actual second-derivative differential graph inclusion](Jorgenson/FLAT_TORUS_SMOOTH_GRAPH_MILESTONE_20261012.md).
 35. [Checked genuine polynomial first and second derivative data](Jorgenson/FLAT_TORUS_SMOOTH_POLYNOMIAL_MILESTONE_20261012.md).
 36. [Checked actual C2 differential graph closure equality](Jorgenson/FLAT_TORUS_SMOOTH_CLOSURE_MILESTONE_20261012.md).
+37. [Checked actual Euclidean period-coordinate area transport](Jorgenson/FLAT_TORUS_AREA_COORDINATES_MILESTONE_20261012.md).
+38. [Checked actual unit-cell projection to Fourier Haar measure](Jorgenson/FLAT_TORUS_CELL_MEASURE_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -191,6 +193,15 @@ accepted self-adjoint operator graph as its closure. Both components are
 approximated by genuine differentiated finite quotient polynomials.
 Complex-quotient smooth atlas/area and determinant normalization remain
 separate geometric and analytic endpoints.
+
+The literal complex-period coordinate map now has its actual Euclidean
+area pushforward proved, with determinant b and density |b^{-1}|.
+This makes the required geometric normalization explicit.
+
+The actual Euclidean unit-cell quotient projection is now proved
+measure-preserving for precisely the probability-Haar measure used by
+the complete Fourier basis. The geometric normalization is constructed
+from the original quotient map.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
