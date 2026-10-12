@@ -1,7 +1,9 @@
 module
 
 public import RequestProject.Archimedean.WentworthReverseLaurentDivision49
-public import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 
@@ -103,7 +105,8 @@ theorem fay_finite_normal_form
     exact fay_mode_regroup (a n) (b (n + 1)) (q n) t z n hz (hq n)
   unfold fayFiniteLaurentPlus fayFiniteNormalPlus
   rw [hsum, hb]
-  field_simp [hz]
+  simp only [div_eq_mul_inv]
+  ring
 
 /-- The analytic Laurent coefficients and Fay's zero-order
 relations produce the entire family of exact finite normal
