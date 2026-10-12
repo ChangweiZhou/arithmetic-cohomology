@@ -9,5 +9,7 @@ set_option autoImplicit false
 #print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealL2_output_real
 #print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealEndomorphism
 #print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealEndomorphism_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullReal_coeff_zero_eq
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullReal_mean_zero
 
 end
