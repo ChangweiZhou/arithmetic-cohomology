@@ -162,4 +162,27 @@ theorem SERRE_lambda_originalTopExt_eq_recomputed_geometric :
   rw [SERRE_lambda_originalTopExt_eq,
     SERRE_lambda_eq_recomputed_geometric]
 
+
+/-- Cover-independence endpoint for the SAME original Yoneda Ext
+coefficient target. The old canonical S6 trace is reconstructed
+from the original arbitrary-cover finite-model family; transporting
+by the original Ext sheaf equivalence changes no residue normalization.
+The anchor models here are genuine Čech models of C.X. -/
+theorem SERRE_lambda_originalTopExt_eq_cover_family :
+    SERRE_lambda_originalTopExt C L hL =
+      (arithmeticSerreLambdaOnCovers C L hL
+        (arithmeticSerreSourceAnchorModel C L hL)
+        (arithmeticSerreTargetAnchorModel C L hL)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreSourceAnchorModel C L hL).P0)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreSourceAnchorModel C L hL).P1)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreTargetAnchorModel C L hL).P0)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreTargetAnchorModel C L hL).P1)).trans
+        (arithmeticOriginalTopExtSerreLambdaTransport C L hL) := by
+  rw [SERRE_lambda_originalTopExt_eq, SERRE_lambda_eq_cover_family]
+
+
 end ArithCoh.SerreLambda
