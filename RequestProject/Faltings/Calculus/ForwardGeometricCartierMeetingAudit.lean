@@ -1,0 +1,24 @@
+import RequestProject.Faltings.Calculus.ForwardGeometricCartierPairing
+
+/-!
+# Faltings forward actual Cartier fibre-product/intersection pairing
+No new divisor category or arbitrary finite Z. Pending focused checks.
+-/
+
+#check ArithCoh.Faltings.Calculus.originalCartierIntersectionScheme
+#check ArithCoh.Faltings.Calculus.originalCartierIntersectionImmersion
+#check ArithCoh.Faltings.Calculus.originalCartierIntersection_isClosedImmersion
+#check ArithCoh.Faltings.Calculus.originalCartierIntersection_finite
+#check ArithCoh.Faltings.Calculus.originalCartierIntersection_image_finite
+#check ArithCoh.Faltings.Calculus.originalCartierIntersection_support
+#check ArithCoh.Faltings.Calculus.originalCartierIntersection_support_coe
+#check ArithCoh.Faltings.Calculus.originalCartierMeetingIntrinsicKernel
+#check ArithCoh.Faltings.Calculus.schemeCartierIdealIntersectionLength_symm
+#check ArithCoh.Faltings.Calculus.schemeCartierIdealResidueTotalKernel_symm
+#check ArithCoh.Faltings.Calculus.originalCartierMeetingIntrinsicKernel_symm
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_forward_reverse_pairing
+
+#print axioms ArithCoh.Faltings.Calculus.originalCartierIntersection_isClosedImmersion
+#print axioms ArithCoh.Faltings.Calculus.originalCartierIntersection_finite
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeetingIntrinsicKernel_symm
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeeting_forward_reverse_pairing

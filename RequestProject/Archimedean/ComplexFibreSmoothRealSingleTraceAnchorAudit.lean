@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreSmoothRealSingleTraceAnchor
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceAt
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothScalarRealCircleTraceAt_graph_bound
