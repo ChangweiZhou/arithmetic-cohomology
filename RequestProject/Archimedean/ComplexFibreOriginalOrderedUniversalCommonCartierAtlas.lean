@@ -2,6 +2,7 @@ import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalCommonCart
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleCartierTransitions
 import RequestProject.RelativeCanonical.LineRepresentation
 import RequestProject.RelativeCanonical.SectionFrameIso
+import RequestProject.RelativeCanonical.GeneratingSectionLineCoordinates
 import RequestProject.Vasiu.IdealSheafModuleFrames
 
 /-!
@@ -145,8 +146,13 @@ noncomputable def originalUniversalCartierFirstTrivialOn
     ModuleTrivialOn
       ((complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.toModules)
       (originalUniversalCartierAtlasOpen C σ q) :=
-  lineCoordinatesOfRestrictionIso
-    (originalUniversalCartierFirstFrameIso C σ q)
+  generatingSectionTrivialOn
+    (complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.toModules
+    q.U.1
+    ((complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.regularEquationSection
+      q.U q.t1 q.firstEq)
+    ((complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.isFrameOn_regularEquationSection
+      q.U q.regular1 q.firstEq)
 
 /-- Actual scalar coordinates of the second original ideal. -/
 noncomputable def originalUniversalCartierSecondTrivialOn
@@ -154,8 +160,13 @@ noncomputable def originalUniversalCartierSecondTrivialOn
     ModuleTrivialOn
       ((complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.toModules)
       (originalUniversalCartierAtlasOpen C σ q) :=
-  lineCoordinatesOfRestrictionIso
-    (originalUniversalCartierSecondFrameIso C σ q)
+  generatingSectionTrivialOn
+    (complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.toModules
+    q.U.1
+    ((complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.regularEquationSection
+      q.U q.t2 q.secondEq)
+    ((complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.isFrameOn_regularEquationSection
+      q.U q.regular2 q.secondEq)
 
 /-- Actual scalar coordinates of the original double ideal. -/
 noncomputable def originalUniversalCartierDoubleTrivialOn
@@ -163,7 +174,13 @@ noncomputable def originalUniversalCartierDoubleTrivialOn
     ModuleTrivialOn
       ((complexFibreOriginalOrderedDoubleIdeal C σ).toModules)
       (originalUniversalCartierAtlasOpen C σ q) :=
-  lineCoordinatesOfRestrictionIso
-    (originalUniversalCartierDoubleFrameIso C σ q)
+  generatingSectionTrivialOn
+    (complexFibreOriginalOrderedDoubleIdeal C σ).toModules
+    q.U.1
+    ((complexFibreOriginalOrderedDoubleIdeal C σ).regularEquationSection
+      q.U (q.t1 * q.t2) (OriginalUniversalCartierPairChart.doubleEq C σ q))
+    ((complexFibreOriginalOrderedDoubleIdeal C σ).isFrameOn_regularEquationSection
+      q.U (OriginalUniversalCartierPairChart.regularDouble C σ q)
+      (OriginalUniversalCartierPairChart.doubleEq C σ q))
 
 end ArithCoh.Archimedean
