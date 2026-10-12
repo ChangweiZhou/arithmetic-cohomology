@@ -72,14 +72,14 @@ private abbrev F := FractionRing (S v)
 /-- The actual original K-generic module carries its coefficient
 action of the arithmetic LOCAL ring S through the canonical
 algebra map S -> K. No nonstandard module structure is chosen. -/
-private noncomputable def originalGenericLocalModule
+noncomputable def originalGenericLocalModule
     (M : Type*) [AddCommGroup M] [Module (𝓞 K) M] :
     Module (S v) (K ⊗[𝓞 K] M) :=
   Module.compHom (K ⊗[𝓞 K] M) (algebraMap (S v) K)
 
 /-- The exact local coefficient action is the ordinary
 restriction of the original K-module action. -/
-private theorem originalGenericLocal_tower
+theorem originalGenericLocal_tower
     (M : Type*) [AddCommGroup M] [Module (𝓞 K) M] :
     letI := originalGenericLocalModule v M
     IsScalarTower (S v) K (K ⊗[𝓞 K] M) :=
@@ -87,7 +87,7 @@ private theorem originalGenericLocal_tower
 
 /-- The original global O_K-action and its scalar-localized
 action agree on every original generic module. -/
-private theorem originalGenericArithmeticLocal_tower
+theorem originalGenericArithmeticLocal_tower
     (M : Type*) [AddCommGroup M] [Module (𝓞 K) M] :
     letI := originalGenericLocalModule v M
     IsScalarTower (𝓞 K) (S v) (K ⊗[𝓞 K] M) := by
