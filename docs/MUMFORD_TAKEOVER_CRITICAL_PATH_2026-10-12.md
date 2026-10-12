@@ -297,3 +297,22 @@ None of the subsequent non-tautological global exponent-13 Mumford section, its 
 the source-local true map is unit normalized, and the original basis conversion factor is precisely `δ_P²/(δ_T δ_B)`, but the two facts must be combined in a commuting diagram of **actual integral tensor/dual line equivalences**. This diagram must retain reindexing signs, confirm compatibility with genuine original atlas change under localization, then descend to an integral global `Q2 ⊗ Q1^vee → N(omega|E)` line equivalence. No global norm/Deligne comparison, Mumford-13 section, vertical order or Quillen metric is claimed.
 
 **Verification:** source files were pushed directly to `codex/mumford-branch` using `[skip ci]`; no Lean kernel check, Lake compilation, GitHub Actions, or axiom audit. No new branch.
+
+
+## 14. 2026-10-12 G1.8 actual integral positive norm map conjugacy
+
+**Current living frontier:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`, checkpoint H4, which MUST be updated on every subsequent Mumford iteration.
+
+**New mathematical source modules, all on EXISTING `codex/mumford-branch`:**
+
+- `FiniteNormPositiveCoordinateConjugacy.lean` (`644885c5`, focused source repair `b4ee7da2`): proves an R-linear map on `R ⊗_R Dual_R(R)` is determined by the genuine `1 ⊗ id` generator, and converts a geometric norm generator identity into equality of whole linear maps in determinant/contravariant dual-frame coordinates.
+- `FiniteNormPositiveGeometricConjugacy.lean` (`b875bbad`): specializes the full map equality to the original `FiniteNormSquare.localOriginalPositiveNormRatio b m` formed from the ACTUAL B-linear multiplication and the SAME local R-bases.
+- `FiniteNormPositivePrincipalConjugacy.lean` (`1ca5670b`): builds true linear equivalences from nonzero δT,δP,δB to the principal determinant ideal modules, including the dual sign/orientation, and proves actual positive norm whole-map conjugacy to the principal ideal normalized form.
+- `OriginalS6HeightOneActualNormConjugacy.lean` (`899fff33`, repairs `169f11d2`, `b9a77e9c`): attaches those actual source/target transports to the PRECISE original global S6 `Q2⊗Q1^vee` and `Q1⊗det(B)^vee` localized ideal modules, via the previously derived exact δ-spans. **Defines** `originalS6HeightOnePositiveNormOnQuotients` as a conjugate of the PRE-EXISTING TRUE geometric height-one norm `originalOmegaLocalPositiveNormExterior`; separately derives equality with the original principal-coordinate line map on every element.
+- `OriginalS6HeightOneActualNormGenerator.lean` (`37140880`): applies that whole-map equality to the true generator of the ORIGINAL S6 Q2/Q1 local ideal line, proves it maps to the actual P/B normalized generator, and keeps the previously determined generic K-coordinate factor `rho_v=δP²/(δT δB)`.
+
+**Important mathematical distinction:** the newly authored G1.8 endpoint is a complete *source-level* equality of R_v-linear integral line maps (actual geometric positive norm conjugate versus original principal-ideal coordinate comparison), not just the earlier `ρ_v` numeric identity or class equality. The proof uses invertible local rank-one coordinate modules and contravariant dual normalization. But NO new file has been Lean-kernel-checked; without compilation these remain *candidates*, not independently verified Lean theorems. The original full DRR/Mumford isomorphism is NOT proved by this local map.
+
+**NEXT MISSING G1.9:** Change-of-atlas and height-one descent of the same norm map. Derive actual localized B_v multiplication-natural squares for two genuine different original omega frame atlases, use the native `localNormSquareAlongMultiplication_natural`, prove the induced positive quotient/dual map commutes under original sheaf changes (including frame/permutation scalars), descend the now defined exact integral local Q2/Q1 map over the original Dedekind base, identify it with the intrinsic geometric norm-Deligne line, and prove canonical divisor presentation independence. Then tackle the non-tautological Mumford-13 section and its vertical orders and metric/arithmetic-degree comparison.
+
+**Execution:** No Lean compilation, no Lake, no GitHub Actions, no axiom audit; all commits include `[skip ci]`; no new branch was created.
