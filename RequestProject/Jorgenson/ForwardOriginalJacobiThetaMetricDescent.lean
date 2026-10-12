@@ -102,4 +102,23 @@ theorem originalJacobiThetaSquaredNorm_period_tau (tau : ℂ)
   intro z
   exact originalJacobiThetaSquaredNorm_add_tau z tau hb
 
+
+/-- The actual normalized theta norm is invariant under the FULL integral
+period lattice m+n*tau, not just its two generators. This is deduced
+from the two proved theta-automorphy generators and Periodic.int_mul;
+no separate lattice-invariance field is introduced. -/
+theorem originalJacobiThetaSquaredNorm_add_lattice
+    (z tau : ℂ) (hb : 0 < tau.im) (m n : ℤ) :
+    originalJacobiThetaSquaredNorm
+        (z + ((m : ℂ) + (n : ℂ) * tau)) tau =
+      originalJacobiThetaSquaredNorm z tau := by
+  let f : ℂ → ℝ := fun v => originalJacobiThetaSquaredNorm v tau
+  have hm : Function.Periodic f (m : ℂ) := by
+    simpa only [Int.cast_mul, mul_one] using
+      (originalJacobiThetaSquaredNorm_period_one tau).int_mul m
+  have hn : Function.Periodic f ((n : ℂ) * tau) := by
+    simpa only [Int.cast_mul] using
+      (originalJacobiThetaSquaredNorm_period_tau tau hb).int_mul n
+  exact (hm.add_period hn) z
+
 end ArithCoh.Jorgenson.ForwardThetaMetric
