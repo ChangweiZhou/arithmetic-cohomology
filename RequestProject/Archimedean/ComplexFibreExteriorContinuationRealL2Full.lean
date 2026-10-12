@@ -135,10 +135,16 @@ theorem complexFibreExteriorContinuation_innerDomain_closure_eq_realHaar
       (complexFibreScalarRealDiskField_smooth C σ hSmooth
         (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
         j b hBj) a
-    change v = (complexFibreScalarCircleTraceLinearMap
-      C σ hSmooth j b hBj a
-      (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) at hvEq
-    rw [hvEq]
+    have hTrace : v = complexFibreScalarCircleTraceLinearMap
+        C σ hSmooth j b hBj a
+          (f : complexFibreSmoothScalarSubmodule C σ hSmooth) := by
+      calc
+        v = pair.1 := hvEq.symm
+        _ = (complexFibreExteriorContinuationTracePair
+          C σ hSmooth P A j a b hBj f).1 :=
+          congrArg Prod.fst hf.symm
+        _ = _ := rfl
+    rw [hTrace]
     exact hReal
   have hRange :
       complexFibreActualSmoothRealHarmonicExteriorTraceSet
