@@ -9,7 +9,7 @@
 \`ComplexFibreOriginalOrderedUniversalSmoothFamily.lean\`,
 \`ComplexFibreOriginalOrderedUniversalSectionCartier.lean\`, and
 \`ComplexFibreOriginalOrderedUniversalLocalQuotient.lean\`.
-**Compiler/CI:** Not run, by scope. Treat these two new Lean sources as **U**, not kernel-proved.
+**Compiler/CI:** Not run, by scope. Treat the original five source files plus the subsequent five quotient/gluing source files as **U**, not kernel-proved.
 **Papers:** *Calculus on Arithmetic Surfaces* (1984) and *Arakelov Geometry on
 Degenerating Curves* (2021). Neither is claimed completely formalized.
 
@@ -105,6 +105,20 @@ The minimally sufficient scheme-theoretic route is:
   \`B\`, and rank-two projectivity/flatness. Local regular generators
   and exact rows over \`O_T(U)\` are **not** automatically a globally
   finite-flat family over \`O_B\`.
+
+### Iteration 2 (2026-10-12): explicit quotient, canonical tensor, overlap and restriction
+
+Further work directly on the same original universal double family (all **U** source, none Lean-compiled):
+
+1. **Local isomorphism:** `ComplexFibreOriginalOrderedUniversalAffineQuotientEquiv` constructs the actual `R/I2 → I1/(I1I2)` equivalence by `[r] ↦ [t r]`, including kernel equality and surjectivity.
+2. **Cartier units:** `ComplexFibreOriginalOrderedUniversalCartierTransitions` derives a unique change-of-frame unit `t'=u t` for regular principal generators and proves its triple-overlap cocycle; instantiated on both original section ideals.
+3. **Actual open restrictions:** `ComplexFibreOriginalOrderedUniversalAffineRestrictionSquares` constructs quotient-ring restriction maps for the three true original closed subschemes and commuting projection squares with the genuine `O_T(U)` restrictions.
+4. **Original quotient covariance:** `ComplexFibreOriginalOrderedUniversalQuotientFrameChange` proves in the actual intermediate quotient that `[t' r]=[t(u r)]`, not just a scalar equality.
+5. **Canonical, generator-free comparison:** `ComplexFibreOriginalOrderedUniversalTensorQuotient` specializes pinned `TensorProduct.tensorQuotEquivQuotSMul` after proving `I2 • top(I1) = inside(I1 I2,I1)`. Thus the *actual* original affine quotient has a canonical `I1 ⊗_R R/I2 ≃ I1/(I1I2)` comparison, and symmetrically for the other order.
+
+**Narrowed first M-edge:** upgrade this CANONICAL affine tensor/quotient equivalence to an honest isomorphism of sheaf modules `I1/(I1I2) ≅ (s2)_*(s2^*I1)` with true restriction naturality. Establish invertibility of `I1` as an original sheaf, then push the actual exact sequence along finite `d:D→B` to derive rank-two locally free `d_*O_D`. Only then address the scheme-theoretic factor-swap/Sym² descent and actual S6 determinant filtration. **Neither finite flatness nor a paper endpoint is currently asserted.**
+
+Detailed source inventory: [FALTINGS_BISECTION_ITERATION_2026-10-12_QUOTIENT_GLUE.md](FALTINGS_BISECTION_ITERATION_2026-10-12_QUOTIENT_GLUE.md).
 
 ### Bisect A2: actual Green O(p) metric and canonical area
 
