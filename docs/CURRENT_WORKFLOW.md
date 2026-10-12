@@ -1,12 +1,26 @@
-# Current implementation order
+# Current workflow
 
-Updated 2026-10-02 following the user's latest sequencing instructions.
+Updated 2026-10-12 after recovery and reconciliation of main.
 
-1. Finish S3A's actual closed-immersion pushforward, derived-cohomology transport, canonical base action, and QC/finite-presentation mathematics
-2. Finish S3B's genuine finite twist generators, epimorphisms and arbitrary finite-depth partial presentations
-3. Semantically integrate the newest supplied Aristotle archive (9), retaining one canonical projective geometry/twisting-sheaf implementation and preserving history
-4. Perform the full repository build at the very end
+1. Publish completed, source-exact checked work and verify the remote result.
+2. Refresh each active branch against its current remote history before choosing
+   the next change. Preserve concurrent work and distinguish a remote snapshot
+   refresh from a local Git pull.
+3. Streamline navigation, status documents and demonstrated integration problems
+   on the requested branches. Parshin is excluded from this cleanup.
+4. Keep one owner per active branch and exchange precise reusable interfaces.
+   The DRR branch owns the end-to-end arithmetic DRR proof; main integrates
+   completed, verified contributions from the branches.
 
-During implementation, run only focused compiler checks needed to develop and connect the new proofs. Broad regression/audit passes are deferred. Preserve checked source/import/artifact receipts, immutable failed/interrupted attempts, regular private checkpoints and backups. Never call an unverified draft or author-supplied build report a fresh local proof result.
+The current main evidence is indexed in [CURRENT_MAIN_STATUS.md](CURRENT_MAIN_STATUS.md).
+The October 11 integration ledger explicitly records an incomplete full build.
+A checked subset is not a full-build result or a completed DRR theorem.
 
-Archive (9) is retained unchanged in `inputs/newest-aristotle/`; its identity and hash are recorded in `PROVENANCE.json`. It is not yet integrated. Aristotle independently owns the projective-space cohomology computation F2.
+Preserve exact source and verification provenance. Recovered proof text must
+match its recorded accepted hash; missing raw logs and compiled artifacts must
+be disclosed. Keep failed, unadmitted and dependency-incomplete sources out of
+checked publication packages. Documentation cleanup does not establish a new
+Lean check. Any proof or import change needs its relevant focused verification.
+
+The earlier October 2 order for S3A/S3B and Aristotle archive integration is a
+historical plan, retained in Git history. It is superseded by the sequence above.

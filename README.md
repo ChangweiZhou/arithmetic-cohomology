@@ -1,5 +1,17 @@
 # Arithmetic cohomology
 
+## Current main status, 2026-10-12
+
+Start with the [current main status and evidence index](docs/CURRENT_MAIN_STATUS.md)
+and [current workflow](docs/CURRENT_WORKFLOW.md). Main includes the later
+checked DRR, Faltings, Wentworth and theta subsets, and the exact recovered
+affine Kähler normalization sources. The integration is partial: the full
+repository build and an end-to-end arithmetic DRR proof remain incomplete.
+
+The dated integration and checkpoint descriptions below are historical records.
+Their source-level hypotheses and verification limits remain relevant; their
+implementation order is superseded by the current workflow.
+
 ## Second main integration, 2026-10-10
 
 New Wentworth, Faltings and full degree-one spectral work is integrated and
@@ -19,7 +31,7 @@ Lean formalization of the arithmetic-cohomology manuscript, starting from
 Aristotle's Round 4D delivery. The preserved upstream reports document the scope
 and assumptions of each previous round.
 
-## Current mathematical boundary
+## Mathematical boundary recorded on 2026-10-10
 
 The delivered development constructs base-ring-linear finite projective models,
 model-independent compact-cone duality and detailed projective-line calculations.
@@ -40,18 +52,14 @@ integral Mumford/discriminant gluing; determinant-lattice/GAGA transport;
 and actual Quillen/Arakelov/Bott–Chern metric normalization are
 separate from these accepted finiteness endpoints.
 
-The plan and exact exit gates are in [docs/ITERATIONS.md](docs/ITERATIONS.md).
-The external checker is the official Lean comparator; see
-[docs/COMPARATOR.md](docs/COMPARATOR.md) for the exact tool and pending runner
-requirements. It has not yet been run. A Lean build or listed axiom audit is
-not a comparator pass. The immediate target is
-[geometric projective-curve finiteness](docs/ROUND4E_SPEC.md).
+The original iteration plan is preserved in [docs/ITERATIONS.md](docs/ITERATIONS.md).
+[Round 4E-A projective geometry](docs/ROUND4E_A.md) records an early prerequisite
+checkpoint; the subsequent arithmetic-curve finiteness result is described above.
+For present work, use the [current workflow](docs/CURRENT_WORKFLOW.md).
+[The comparator specification](docs/COMPARATOR.md) remains separate from Lean
+builds and listed axiom audits; none of those checks alone is a comparator pass.
 
-The first checked new slice is [Round 4E-A projective geometry](docs/ROUND4E_A.md):
-three theorem modules and 14 fresh axiom receipts. It establishes prerequisites;
-projective-curve cohomology finiteness and the external comparator remain open.
-
-## Current stacked draft: projective twists
+## Historical projective-twist checkpoint
 
 The checked twisting-sheaf core is now available in `RequestProject/ProjectiveTwists`:
 actual `O(n)` on the existing Proj, genuine integer-degree localizations, coordinate
