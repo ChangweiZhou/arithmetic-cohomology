@@ -1,0 +1,94 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.fullBlockQuadratic_complete_square.{u_1} {ι : Type u_1} (S : Finset ι)
+  (A : ι → ι → ℝ) (m d : ι → ℝ) (κ n : ℝ) : fullBlockQuadratic S A m d κ n = shiftedBlockQuadratic S A m d κ n
+ArithCoh.Jorgenson.ForwardThetaGaussian.finite_centered_shift_square_lower.{u_1} {ι : Type u_1} (S : Finset ι)
+  (x r : ι → ℝ) (hr : ∀ i ∈ S, r i ^ 2 ≤ 1 / 4) : ∑ i ∈ S, (x i ^ 2 / 2 - 1 / 4) ≤ ∑ i ∈ S, (x i + r i) ^ 2
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeProduct_hasSum (g : ℕ) (f : Fin g → ℤ → ℝ) (s : Fin g → ℝ)
+  (hf : ∀ (i : Fin g), HasSum (f i) (s i)) : HasSum (fun m => ∏ i, f i (m i)) (∏ i, s i)
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_summable (g : ℕ) (shift : Fin g → ℝ) (t : ℝ)
+  (ht : 0 < t) : Summable (finiteLatticeGaussian g shift t)
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_tsum_uniform (g : ℕ) (shift : Fin g → ℝ) (t : ℝ)
+  (ht : 0 < t) : ∑' (m : Fin g → ℤ), finiteLatticeGaussian g shift t m ≤ (2 / (1 - Real.exp (-Real.pi * t))) ^ g
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_summable (g : ℕ) (Q : (Fin g → ℤ) → ℂ) (shift : Fin g → ℝ)
+  (c K : ℝ) (hc : 0 < c) (hQ : ∀ (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift i) ^ 2 + K ≤ (Q m).im) :
+  Summable (finiteThetaTerm g Q)
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_tendsto.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (Q : α → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (shift : Fin g → ℝ) (c K : ℝ) (hc : 0 < c)
+  (hQ : ∀ᶠ (t : α) in l, ∀ (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift i) ^ 2 + K ≤ (Q t m).im)
+  (hlim : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t m) l (𝓝 (Q0 m))) :
+  Tendsto (fun t => ∑' (m : Fin g → ℤ), finiteThetaTerm g (Q t) m) l (𝓝 (∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m))
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_norm_tsum_uniform (g : ℕ) (Q : (Fin g → ℤ) → ℂ) (shift : Fin g → ℝ)
+  (c K : ℝ) (hc : 0 < c) (hQ : ∀ (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift i) ^ 2 + K ≤ (Q m).im) :
+  ∑' (m : Fin g → ℤ), ‖finiteThetaTerm g Q m‖ ≤ Real.exp (-Real.pi * K) * (2 / (1 - Real.exp (-Real.pi * c))) ^ g
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_summable (g : ℕ) (Q : ℤ → (Fin g → ℤ) → ℂ)
+  (shift : ℤ → Fin g → ℝ) (c κ : ℝ) (hc : 0 < c) (hκ : 0 < κ)
+  (hQ : ∀ (n : ℤ) (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift n i) ^ 2 + κ * ↑n ^ 2 ≤ (Q n m).im) :
+  Summable fun p => finiteThetaTerm g (Q p.1) p.2
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_fubini (g : ℕ) (Q : ℤ → (Fin g → ℤ) → ℂ)
+  (shift : ℤ → Fin g → ℝ) (c κ : ℝ) (hc : 0 < c) (hκ : 0 < κ)
+  (hQ : ∀ (n : ℤ) (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift n i) ^ 2 + κ * ↑n ^ 2 ≤ (Q n m).im) :
+  ∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q p.1) p.2 = ∑' (n : ℤ) (m : Fin g → ℤ), finiteThetaTerm g (Q n) m
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_tendsto.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (Q : α → ℤ → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (shift : α → ℤ → Fin g → ℝ) (κ : α → ℝ) (c : ℝ) (hc : 0 < c)
+  (hκ : Tendsto κ l atTop)
+  (hQ : ∀ᶠ (t : α) in l, ∀ (n : ℤ) (m : Fin g → ℤ), c * ∑ i, (↑(m i) + shift t n i) ^ 2 + κ t * ↑n ^ 2 ≤ (Q t n m).im)
+  (hshift : ∀ᶠ (t : α) in l, shift t 0 = 0) (hzero : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t 0 m) l (𝓝 (Q0 m))) :
+  Tendsto (fun t => ∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q t p.1) p.2) l
+    (𝓝 (∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m))
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_of_schur.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (Q : α → ℤ → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (A : α → Fin g → Fin g → ℝ) (d : α → Fin g → ℝ) (κ : α → ℝ)
+  (c : ℝ) (hc : 0 < c) (hκ : Tendsto κ l atTop)
+  (hA : ∀ᶠ (t : α) in l, ∀ (v : Fin g → ℝ), c * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A t i j * v i * v j)
+  (hIm :
+    ∀ᶠ (t : α) in l,
+      ∀ (n : ℤ) (m : Fin g → ℤ), (Q t n m).im = fullBlockQuadratic Finset.univ (A t) (fun i => ↑(m i)) (d t) (κ t) ↑n)
+  (hzero : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t 0 m) l (𝓝 (Q0 m))) :
+  Tendsto (fun t => ∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q t p.1) p.2) l
+    (𝓝 (∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m))
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_norm.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (Q : α → ℤ → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (A : α → Fin g → Fin g → ℝ) (d : α → Fin g → ℝ) (κ : α → ℝ)
+  (c : ℝ) (hc : 0 < c) (hκ : Tendsto κ l atTop)
+  (hA : ∀ᶠ (t : α) in l, ∀ (v : Fin g → ℝ), c * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A t i j * v i * v j)
+  (hIm :
+    ∀ᶠ (t : α) in l,
+      ∀ (n : ℤ) (m : Fin g → ℤ), (Q t n m).im = fullBlockQuadratic Finset.univ (A t) (fun i => ↑(m i)) (d t) (κ t) ↑n)
+  (hzero : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t 0 m) l (𝓝 (Q0 m)))
+  (hne : ∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m ≠ 0) :
+  Tendsto (fun t => Real.log (‖∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q t p.1) p.2‖ ^ 2)) l
+    (𝓝 (Real.log (‖∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m‖ ^ 2)))
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeProduct_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.fullBlockQuadratic_complete_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finite_centered_shift_square_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_tsum_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_norm_tsum_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_fubini' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_of_schur' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

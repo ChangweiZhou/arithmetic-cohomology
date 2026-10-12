@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.Tactic.Ring
 
@@ -109,6 +111,7 @@ theorem finite_separating_theta_factor
     (∑ ij ∈ S.product T, u ij.1 * v ij.2) =
       (∑ i ∈ S, u i) * (∑ j ∈ T, v j) := by
   classical
-  simp only [Finset.sum_product, Finset.mul_sum, Finset.sum_mul]
+  exact (Finset.sum_product S T (fun ij : ι × κ => u ij.1 * v ij.2)).trans
+    (Finset.sum_mul_sum S T u v).symm
 
 end ArithCoh.Jorgenson.ForwardThetaGaussian

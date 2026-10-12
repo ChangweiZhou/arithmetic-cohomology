@@ -1,7 +1,8 @@
 # Jorgenson branch status
 
-Updated 2026-10-12 for `jorgenson/branch`. Reviewed source snapshot:
-[`6504e078`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/6504e078a3965b8ad809fa7671128f17d0740c52).
+Updated 2026-10-12 for `jorgenson/branch`. Published starting point:
+[`7ae4c7b5`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7ae4c7b5f85c3a1f833def840909405e42d8b8cf).
+The linked receipts bind the newer checked producer bytes exactly.
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
@@ -14,6 +15,7 @@ dated reports remain historical evidence.
 5. [Metric conventions and source reading notes](STAGE1B_METRIC_REFERENCE_JORGENSON.md).
 6. [Checked all-integer-shear theta milestone and exact receipts](Jorgenson/INTEGER_SHEAR_KERNEL_MILESTONE_20261012.md).
 7. [Full-paper endpoint bisection and first missing producers](Jorgenson/END_TO_END_BISECTION_20261012.md).
+8. [Checked arbitrary-genus one-node theta producer](Jorgenson/FINITE_THETA_ONE_NODE_KERNEL_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -23,20 +25,26 @@ regression examples. Its exact source manifest supersedes historical
 draft/uncompiled headers only for those five files. It proves the full
 shifted outer-`tsum`/Fubini transport for every integral shear.
 
+The six-module arbitrary-genus one-node closure now also passes, with 13
+standard-only axiom reports and three regression examples. It constructs
+the actual Gaussian lattice bound, absolute theta/Fubini transport, and
+one-node unnormalized log-norm limit from explicit coefficient hypotheses.
+Its exact receipt supersedes candidate headers only for those six files.
+
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
 Theorem 2.4, actual compact homology A-cycle action, or meeting of forward
 and reverse proofs is established. The first 2,300-root permitted build
 stopped on a memory allocation failure in `FiniteChartGluing` after 29 new
 compiler passes; it did not pass as a whole. Parshin sources and dependency
-closures reaching them remain excluded. The next one-node check stopped
-in an older Gaussian prerequisite before reaching the new candidates.
+closures reaching them remain excluded. The subsequent focused one-node checks repaired the three older
+prerequisites and validated the three new analytic producers and their audit.
 Current checks use small import/declaration bisections and preserve passing
 artifacts; another full-scope run is not scheduled under that instruction.
 
 ## Current critical path
 
-1. Finish and check the arbitrary-transverse-genus, one-node theta limit. Two applications of dominated convergence suffice; quantitative tail or simultaneous multi-node machinery is unnecessary for the adjacent-genus recurrence. The three new producer candidates remain uncompiled.
+1. Connect the checked arbitrary-genus one-node theta limit to the actual period family and its normalized metric, including the genuine polarization determinant factor. The series proof uses two applications of dominated convergence; quantitative tail or simultaneous multi-node machinery is unnecessary for the adjacent-genus recurrence.
 2. Produce the actual compact nonseparating family, integral homology/characteristic transport, normalized period comparison and its Schur/coefficient limits. Abstract coefficient identities do not supply this geometry. The explicit genus-two curve is an optional stepping stone, not the arbitrary-genus endpoint.
 3. Supply the matched actual scalar/spin determinant limits of Theorems 3.11/3.12 and the genuine elliptic anchor a(1)=0. The flat-torus spectrum and Kronecker-limit evaluation remain missing; a stored `a1_eq_zero` field does not prove them.
 4. Prove the sphere spectral evaluation in Theorem 6.3 and identify the actual composite Deligne metric defect. Reuse original Green/residue insertion and constructed zeta scaling with their remaining geometric hypotheses visible.

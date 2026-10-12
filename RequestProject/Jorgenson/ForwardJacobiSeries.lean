@@ -62,7 +62,7 @@ theorem hurwitzGaussian_uniform (shift : UnitAddCircle) (t : ℝ) (ht : 0 < t) :
       _ ≤ 1 / (1 - Real.exp (-Real.pi * t)) :=
           div_le_div_of_nonneg_right hexp hden
   obtain ⟨x, hx, rfl⟩ := shift.eq_coe_Ico
-  rw [HurwitzKernelBounds.F_int_eq_of_mem_Icc 0 (Ico_subset_Icc_self hx) ht]
+  rw [HurwitzKernelBounds.F_int_eq_of_mem_Icc 0 (Set.Ico_subset_Icc_self hx) ht]
   calc
     HurwitzKernelBounds.F_nat 0 x t + HurwitzKernelBounds.F_nat 0 (1 - x) t ≤
         1 / (1 - Real.exp (-Real.pi * t)) +
@@ -120,6 +120,8 @@ theorem separatingGenusTwo_summable (B D : ℂ)
     Summable (fun p : ℤ × ℤ =>
       jacobiTheta₂_term p.1 0 B * jacobiTheta₂_term p.2 0 D) := by
   exact summable_mul_of_summable_norm
+    (f := fun m : ℤ => jacobiTheta₂_term m 0 B)
+    (g := fun n : ℤ => jacobiTheta₂_term n 0 D)
     (((summable_jacobiTheta₂_term_iff 0 B).2 hB).norm)
     (((summable_jacobiTheta₂_term_iff 0 D).2 hD).norm)
 
@@ -132,6 +134,8 @@ theorem separatingGenusTwo_tsum (B D : ℂ)
   have h1 := (summable_jacobiTheta₂_term_iff 0 B).2 hB
   have h2 := (summable_jacobiTheta₂_term_iff 0 D).2 hD
   simpa only [jacobiTheta₂] using
-    (tsum_mul_tsum_of_summable_norm h1.norm h2.norm).symm
+    (tsum_mul_tsum_of_summable_norm
+      (f := fun m : ℤ => jacobiTheta₂_term m 0 B)
+      (g := fun n : ℤ => jacobiTheta₂_term n 0 D) h1.norm h2.norm).symm
 
 end ArithCoh.Jorgenson.ForwardThetaGaussian

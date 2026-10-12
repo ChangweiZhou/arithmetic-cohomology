@@ -1,5 +1,10 @@
 # Jorgenson end-to-end dependency bisection
 
+The original source pins below remain the basis of this reverse map. The
+subsequent [checked arbitrary-genus one-node milestone](FINITE_THETA_ONE_NODE_KERNEL_MILESTONE_20261012.md)
+closes the analytic lattice/series cut described below; the geometric and
+spectral cuts remain open.
+
 ## Pins and evidence classes
 
 - Jorgenson branch: `6504e078a3965b8ad809fa7671128f17d0740c52`.
@@ -20,8 +25,9 @@ receipt is `verification/jorgenson-integer-shear-20261012/summary.json`.
 analytic/geometric premises. Such a consumer is not a producer of those
 premises, regardless of whether the implication itself has compiled.
 
-**Unvalidated candidate:** existing geometric/analytic drafts, or the three
-new finite-lattice/one-node candidates, without a matching accepted kernel receipt.
+**Unvalidated candidate:** existing geometric/analytic drafts without a
+matching accepted kernel receipt. The three new finite-lattice/one-node
+producers now have the separate accepted six-module receipt linked above.
 
 **Missing mathematical producer:** no construction establishes the specified
 original-object input at the identified dependency cut. Adding a record
@@ -55,10 +61,12 @@ The first absent producers on its independent arms are:
 1. Actual compact nonseparating plumbing, integral homology basis,
    A-normalized differentials, period comparison and spin-characteristic
    transport, with the one-node period expansion of Proposition 2.2.
-2. The arbitrary-dimensional transverse theta L1 bound and resulting
-   one-node/log-norm limit for that family. The checked branch theorem
-   covers a special genus-two Humbert locus only. Other branch theta
-   perturbation/log-metric files remain unvalidated candidates.
+2. Identification of the actual family with the now-checked arbitrary-genus
+   transverse theta L1 bound and one-node/log-norm limit. The analytic series
+   producer is proved from explicit Schur/coefficient hypotheses. Its
+   geometric inputs and the actual polarization determinant factor in the
+   normalized theta metric remain missing. Other branch theta
+   perturbation/log-metric drafts retain their earlier evidence status.
 3. The matched scalar and spin relative determinant limits in Theorems
    3.11 and 3.12. The spin arm needs the actual family parametrix, uniform
    heat-trace bounds, and continuation/derivative convergence near zero;
@@ -183,13 +191,12 @@ a sign solely because the final ring identity closes is not a proof.
 
 ## Smallest next proof and division of work
 
-Continue with a checked arbitrary-finite-lattice Gaussian product theorem,
-then derive shift-uniform absolute theta-slice bounds and one-normal-mode
-Fubini from an explicit coercive imaginary-part inequality. The three local
-candidate files remain uncompiled and are excluded from this publication.
-Their intended proofs derive convergence rather than assume it. Acceptance
-would remove the analytic dimensional restriction on the minimal one-node
-genus-law route; no such acceptance is claimed here.
+The arbitrary-finite-lattice Gaussian product, shift-uniform absolute theta
+slice bound, one-normal-mode Fubini and twice-dominated-convergence limit
+now pass in the six-module receipt linked above. Their proofs derive
+convergence rather than assume it, removing the former analytic dimensional
+restriction. The next small bridge is uniform coercivity from convergent
+positive period blocks and the actual polarization determinant factor.
 
 After that, the next bridge is positive-definite period-block coercivity
 and the actual normalized plumbing/characteristic comparison. Coordinate
@@ -205,14 +212,14 @@ obligations is discharged by the newly checked theta identity.
 A second use of dominated convergence removes the need for a quantitative
 normal-tail theorem: a fixed positive Gaussian dominates all normal slices,
 each nonzero slice tends to zero as the Schur complement tends to infinity,
-and the zero slice converges from its coefficient limits. The candidate
+and the zero slice converges from its coefficient limits. The checked theorem
 `ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_tendsto` implements this
 argument for arbitrary transverse genus, including zero. It assumes explicit
 coercivity of the actual exponential coefficients, a zero-mode shift equal
 to zero, and coefficientwise convergence of that mode; it does not assume
 theta convergence, absolute convergence, or the final genus recurrence.
-Its first focused check stopped in a legacy Gaussian prerequisite, before
-reaching the new producer. It remains uncompiled. The actual marked compact
+Its first focused check stopped in a legacy Gaussian prerequisite; the
+subsequent narrow repairs and final audit now pass. The actual marked compact
 family, characteristic transport,
 period identification and nonvanishing limit remain indispensable.
 
@@ -224,16 +231,17 @@ and the flat-torus spectral determinant evaluation by Kronecker's second
 limit formula. The algebra after those producers is elementary, but their
 absence cannot be filled by the assumed `a1_eq_zero` field.
 
-## Build boundary at publication
+## Build boundary, updated with the checked one-node milestone
 
 The first explicit non-Parshin full-scope attempt admitted 2,300 roots.
 Twenty-nine new compiler invocations passed before `FiniteChartGluing`
 failed with `std::bad_alloc` under the 6,500 MiB cap; it was not a timeout
 or a reported mathematical proof error. This is not a successful full build.
-The next focused one-node attempt stopped in the older
-`ForwardThetaGaussian` prerequisite on a missing explicit pi import and
-a finite-product sum rewrite. Its three new producers were not reached.
-All candidate repairs remain outside this documentation-only publication.
+The first focused one-node attempt stopped in the older
+`ForwardThetaGaussian` prerequisite. Subsequent small checks repaired those
+prerequisites and validated all six modules. The standalone audit has 13
+standard-only reports and three examples. These checked sources and their
+exact receipts are now published; unrelated candidates remain unvalidated.
 
 The current checking strategy is narrow import/declaration bisection, with
 passing artifacts preserved. No repeat full-scope run is scheduled while
@@ -241,10 +249,11 @@ that strategy is in effect.
 
 ## Pinned source references
 
-The source-byte receipt is
+The historical map source-byte receipt is
 [verification/jorgenson-gap-map-20261012/source-pins.json](../../verification/jorgenson-gap-map-20261012/source-pins.json).
-It distinguishes checked theorem evidence, local failed build diagnostics,
-and the still-uncompiled follow-on candidates.
+It records the earlier checked boundary and failed diagnostics. The new
+[one-node receipt](../../verification/jorgenson-finite-theta-one-node-20261012/summary.json)
+supersedes its candidate status only for the six listed source hashes.
 
 - [RequestProject/Archimedean/DeligneConstant_Lemma1.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma1.lean)
 - [RequestProject/Archimedean/DeligneConstant_Lemma2.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma2.lean)

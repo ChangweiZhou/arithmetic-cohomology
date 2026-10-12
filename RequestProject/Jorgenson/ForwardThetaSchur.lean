@@ -26,9 +26,9 @@ open scoped BigOperators
 def fullBlockQuadratic {ι : Type*} (S : Finset ι)
     (A : ι → ι → ℝ) (m d : ι → ℝ) (κ n : ℝ) : ℝ :=
   (∑ i ∈ S, ∑ j ∈ S,
-      A i j * m i * m j +
+      (A i j * m i * m j +
         n * (A i j * (m i * d j + d i * m j)) +
-        n ^ 2 * (A i j * d i * d j)) + κ * n ^ 2
+        n ^ 2 * (A i j * d i * d j))) + κ * n ^ 2
 
 /-- Complete square with arbitrary transverse/off-diagonal entries. -/
 def shiftedBlockQuadratic {ι : Type*} (S : Finset ι)
@@ -82,7 +82,7 @@ theorem centered_shift_square_lower (x r : ℝ)
 theorem finite_centered_shift_square_lower {ι : Type*}
     (S : Finset ι) (x r : ι → ℝ)
     (hr : ∀ i ∈ S, (r i) ^ 2 ≤ (1 / 4 : ℝ)) :
-    (∑ i ∈ S, (x i) ^ 2 / 2 - 1 / 4) ≤
+    (∑ i ∈ S, ((x i) ^ 2 / 2 - 1 / 4)) ≤
       (∑ i ∈ S, (x i + r i) ^ 2) := by
   apply Finset.sum_le_sum
   intro i hi
@@ -93,7 +93,7 @@ theorem finite_centered_shift_gaussian_envelope {ι : Type*}
     (S : Finset ι) (x r : ι → ℝ) (c : ℝ)
     (hc : 0 ≤ c) (hr : ∀ i ∈ S, (r i) ^ 2 ≤ (1 / 4 : ℝ)) :
     Real.exp (-c * (∑ i ∈ S, (x i + r i) ^ 2)) ≤
-      Real.exp (-c * (∑ i ∈ S, (x i) ^ 2 / 2 - 1 / 4)) := by
+      Real.exp (-c * (∑ i ∈ S, ((x i) ^ 2 / 2 - 1 / 4))) := by
   apply Real.exp_le_exp.mpr
   exact mul_le_mul_of_nonpos_left
     (finite_centered_shift_square_lower S x r hr) (neg_nonpos.mpr hc)
