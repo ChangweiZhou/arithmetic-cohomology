@@ -234,3 +234,24 @@ The remaining missing arrow is now the **global localization/descent of that par
 - descend these maps to a single functorial global integral equivalence `Q2 ⊗ Q1^dual ≃ N_{E/S}(omega|_E)`, and identify the right-hand line with the intrinsic geometrically defined norm-Deligne pairing. Prove choice independence for canonical-divisor presentations.
 
 None of the subsequent non-tautological global exponent-13 Mumford section, its original vertical/discriminant orders, or Quillen/Deligne metric normalization is closed by this iteration.
+
+
+## 11. 2026-10-12 height-one localization iteration — living gap ledger established
+
+**Current remaining gaps:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`. This stable file is the authoritative CURRENT frontier and MUST be updated on each subsequent Mumford iteration; this historical document keeps completed iteration details.
+
+**Source-only commits:** `1eed2de6`, `98f4942c`, `4832041c`, `9479b3ad`, `decf0cd3`, `aeed8e2f`, `01f4c6b0`.
+
+1. `OriginalS6DivisorHeightOneLocalModules.lean`: from the genuine original finite projective global Cartier-divisor B/P/T modules, authors height-one R_v-localized **finite free** structures and actual local bases. Constructs the original H0-to-chart localization equivalences by genuine tensor base change.
+2. `OriginalS6DivisorHeightOneMultiplication.lean`: uses the native `PairingMaps.extendedInsertion` and original geometric omega multiplication to construct **B_v-linear** multiplication on the real localized B_v-modules and its normalized pure-tensor formula. Invertibility comes from the original B-module and base change, not a local norm map assumption; the local positive exterior norm map is instantiated for this product.
+3. `OriginalS6DivisorHeightOnePositiveNorm.lean`: derives a local B_v-frame for omega, aligned R_v bases for B_v/P'_v/T'_v using the genuine multiplication, generic Frac(R_v) bases, and authors the positive local map in native S6 `IntegralDeterminantData` conventions; it is NOT the localization of original GLOBAL Q1/Q2 without further proof.
+4. `OriginalS6DivisorHeightOneFractionField.lean`: constructs an **O_K-algebra equivalence** `Frac((O_K)_v) ≃ K` using the *existing* fraction-field universal property, with normalization on each original O_K coefficient, avoiding a generic-scalar choice.
+5. `OriginalS6DivisorHeightOneGenericTensor.lean`: constructs the **actual O_K-linear module map**
+   `Frac(R_v) ⊗_R_v (R_v ⊗_O_K M) ≃ K ⊗_O_K M`
+   by cancellation and original O_K-field transport. Specializes it to the literal original S6 omega/omega² quotient H0 generic fibres and connects the actual localized Cartier coefficient modules through the existing geometric H0-to-chart equivalences.
+6. `OriginalS6DivisorHeightOneH0Generators.lean`: authors precise *generator* normalization for both original omega|E and omega²|E H0 sections:
+   `(1 ⊗ (1 ⊗ h))` transported through the actual localized H0-to-Cartier map gives exactly `1 ⊗ h` in the ORIGINAL global S6 K-generic module.
+
+**Remaining mathematical obstruction:** Extend that generator normalization to the actual R_v-canonical lattice and its top exterior using ORIGINAL chosen S6 generic bases; compare the induced determinant IDEAL with the base localization of the true global Q1/Q2 lattices (not just a Picard class); prove the resulting local positive norm map agrees across primes and different geometric omega atlases; descend to the global integral norm-defined Deligne pairing and prove canonical-divisor choice independence. The non-tautological Mumford-13 section, its vertical orders, and Quillen/Deligne metric and arithmetic-degree comparison remain open.
+
+**Proof certification:** NO Lean compilation, Lake or Actions, and NO axiom audit were run. All newly authored modules are source candidates. Status labels in `docs/MUMFORD_REMAINING_GAPS_CURRENT.md` are intentionally not `verified` or `closed` for these candidates.
