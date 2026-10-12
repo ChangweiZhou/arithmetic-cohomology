@@ -206,6 +206,6 @@ of the actual omega multiplication in finite-divisor chart coordinates.
 All original geometrical frames come from `affineCommonFrames` applied to
 the actual dualizing sheaf. -/
 noncomputable def originalOmegaChartMultiplicationFromCurve :=
-  originalOmegaChartMultiplication C E (originalOmegaFrames C E)
+  originalOmegaChartMultiplication C E (originalOmegaFrames C)
 
 end ArithCoh.Mumford.OriginalS6Divisor
