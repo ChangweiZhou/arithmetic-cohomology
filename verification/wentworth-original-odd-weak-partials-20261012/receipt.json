@@ -1,0 +1,87 @@
+{
+  "at_utc": "2026-10-12T10:39:46.948095+00:00",
+  "captured_session": 30390,
+  "captured_exit": 0,
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.lean",
+      "source_sha256": "67d3c1806a26b0dc1f2acd2421976cd9658b8ba63e7b873a5201f19d05814da7",
+      "compiler": {
+        "started_at_utc": "2026-10-12T10:38:48.857865+00:00",
+        "finished_at_utc": "2026-10-12T10:38:52.142217+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartials.lean": "67d3c1806a26b0dc1f2acd2421976cd9658b8ba63e7b873a5201f19d05814da7"
+        },
+        "source_unchanged": true,
+        "seconds": 3.284,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4497480,
+          "VmSize": 4431956,
+          "VmHWM": 1700572,
+          "VmRSS": 1700572
+        },
+        "peak_child_rss_kb": 1704616
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-original-odd-weak-partials-20261012/logs/WentworthChartLogPolarOddWeakPartials.log",
+      "log_sha256": "a5cfc44933f5728d1d4bce4185651f3ad2f1a8703cd40b43d8d2d16909ce907e"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartialsAudit.lean",
+      "source_sha256": "366593eb0608a17ee58a7022cf76525d66b695fc40fbce0933f102e3eb5f0b4e",
+      "compiler": {
+        "started_at_utc": "2026-10-12T10:39:03.078037+00:00",
+        "finished_at_utc": "2026-10-12T10:39:08.970304+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartialsAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/original-odd-weak-1032/WentworthChartLogPolarOddWeakPartialsAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartLogPolarOddWeakPartialsAudit.lean": "366593eb0608a17ee58a7022cf76525d66b695fc40fbce0933f102e3eb5f0b4e"
+        },
+        "source_unchanged": true,
+        "seconds": 5.892,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5238740,
+          "VmSize": 5238740,
+          "VmHWM": 3324996,
+          "VmRSS": 3324996
+        },
+        "peak_child_rss_kb": 3327128
+      },
+      "axiom_reports": 1,
+      "log": "verification/wentworth-original-odd-weak-partials-20261012/logs/WentworthChartLogPolarOddWeakPartialsAudit.log",
+      "log_sha256": "67d5a9c65306a37416d5dd904f12341c48093c3199ff7b1c789f89eec194ee37"
+    }
+  ],
+  "source_count": 41,
+  "new_checked_sources": 2,
+  "standard_only_reports": 1,
+  "scope": "Literal odd logarithmic scalar of the original closed chart graph has genuine L2 weak partials",
+  "full_branch_acceptance": false
+}
