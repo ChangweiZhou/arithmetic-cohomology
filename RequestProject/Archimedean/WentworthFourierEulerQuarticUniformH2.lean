@@ -216,10 +216,13 @@ theorem exists_complexFibreFourierEuler_quartic_uniformH2
         256 * K₀ + β ^ 2 * Mc ^ 2 := by
       exact add_le_add hTailBound
         (mul_le_mul_of_nonneg_left hCsq (sq_nonneg β))
-    exact (add_le_add hFirst
-      (mul_le_mul_of_nonneg_left hSecond
-        (by norm_num : (0 : ℝ) ≤ 2))).trans_eq
-        (by dsimp [M₂, β]; ring)
+    calc
+      _ ≤ 2 * frequency n ^ 4 * Mb ^ 2 +
+          2 * (256 * K₀ + β ^ 2 * Mc ^ 2) :=
+        add_le_add hFirst
+          (mul_le_mul_of_nonneg_left hSecond
+            (by norm_num : (0 : ℝ) ≤ 2))
+      _ = M₂ := rfl
   have hInput :
       complexFibreIntegratedRealCircleTraceAt
         C σ hSmooth P A j b hBj fG = modePartH L n := by
