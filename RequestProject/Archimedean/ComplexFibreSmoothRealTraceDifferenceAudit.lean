@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreSmoothRealTraceDifference
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealProjectionLinear
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceDifference
+#print axioms ArithCoh.Archimedean.complexFibreRealCircleTraceDifferenceConstant_sq
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceDifference_norm_le_graph

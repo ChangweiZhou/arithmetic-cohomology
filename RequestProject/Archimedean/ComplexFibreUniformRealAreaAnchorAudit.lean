@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreUniformRealAreaAnchor
+
+#print axioms ArithCoh.Archimedean.exists_complexFibreUniformRealDiskAreaAnchor
+#print axioms ArithCoh.Archimedean.exists_complexFibreUniformRealAnnulusAreaAnchor
