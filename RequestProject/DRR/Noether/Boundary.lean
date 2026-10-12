@@ -76,7 +76,7 @@ end Node
 
 section Family
 
-variable {Z : Type} [Fintype Z] (P : Z → Ideal (𝓞 K))
+variable {Z : Type*} [Fintype Z] (P : Z → Ideal (𝓞 K))
   [∀ z, (P z).IsMaximal] (hP : ∀ z, P z ≠ ⊥)
   (S : Z → Type) [∀ z, CommRing (S z)] [∀ z, Algebra (𝓞 K) (S z)]
   (t : ∀ z, S z) (ht : ∀ z, ∀ s : S z, t z * s = 0 → s = 0) (e : Z → ℕ)
