@@ -105,6 +105,20 @@ def localOriginalPositiveNormRatio
   exact ratioFromNormSquare
     (localNormSquareAlongMultiplication (P := P) (Q := P) b m)
 
+/-- The positive quotient-line map is the SAME canonical map for
+any two auxiliary local bases of the finite-flat divisor algebra.
+The dual-line cancellation is fixed; only the already proved local
+norm square varies with the basis, and that variation is trivial. -/
+theorem localOriginalPositiveNormRatio_basis_independent
+    (b b' : Module.Basis (Fin n) R B)
+    (m : P ⊗[B] P ≃ₗ[B] T) :
+    localOriginalPositiveNormRatio b' m =
+      localOriginalPositiveNormRatio b m := by
+  unfold localOriginalPositiveNormRatio
+  exact congrArg ratioFromNormSquare
+    (localNormSquareAlongMultiplication_basis_independent
+      (P := P) (Q := P) b b' m)
+
 end ActualFiniteLocalAlgebra
 
 section ActualAffineDivisor
