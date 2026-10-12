@@ -1,0 +1,197 @@
+SIGNED ARITHMETIC STRESS TEST — 11 October 2026
+
+Result and scope
+
+The old base-cover formula has geometric ratio >=3 by construction. Its
+119-type campaign was a formula regression, not 119 complete arithmetic
+BMY evaluations. This test changes a genuinely arithmetic input instead:
+the signed square class of the cusp polynomial, and its actual 3-adic
+maximal-order behavior. It supplies twelve actual rational genus-three
+curves, complete factorizations with integer primality certificates, and
+the discriminants of twelve whole chosen cusp fields of degree six.
+
+There is a real finite arithmetic saving, not an improved asymptotic
+geometric coefficient. Rows 3,7,12 have 3-adic field-discriminant exponent
+3 instead of 7. After subtracting the moving tame cost, the measured wild
+field cost is smaller by (2/3)log3. This is not a claim that row7's total
+field cost is smaller than row6's: their moving prime supports differ.
+No complete BMY ledger has yet been evaluated. Its admission count, J and
+G3 are pending/null, not zero or false. Unknown wild-model and metric
+terms are not assigned zero.
+
+Actual curve and infinite parameter producer
+
+Put f0=(X^2+2Z^2)(X^2-8XZ-2Z^2). For a=u/v in lowest terms, choose the
+actual twist parameter d=v, and define the Q-curve
+
+ C_(u,v): (vXZ-Y^2)^2=u^2 f0.
+
+It is the Q-linear coordinate transform V=vY of
+ (XZ-vY^2)^2=(u/v)^2 f0.
+The Y^4 coefficient is1, so the displayed integer equation is primitive.
+The odd squarefree twist stored in the raw search capture is an earlier
+diagnostic. It is not the chosen curve here and its wild data are not
+ported to this model. In particular no unpriced square-root extension
+is needed to identify our two displayed equations.
+
+Take E:y^2=x^3+48x and Q=(4,-16). Exact group addition gives
+ 2Q=(1,7), 4Q=(2209/196,-121871/2744).
+The elliptic discriminant is -2^18*3^3. The nonzero point4Q lies in the
+good7-adic formal group with v7(x)=-2,v7(y)=-3. Its formal parameter has
+valuation1. Over Q7 the formal logarithm is injective there: writing the
+integral invariant differential as sum b_n z^(n-1)dz gives logarithm
+sum (b_n/n)z^n, and for n>=2 its valuation is >=n-v7(n)>=2. Thus the
+linear term cannot cancel and the logarithm homomorphism rules out
+torsion. Q is non-torsion; no numerical rank computation is used.
+
+For nQ=(x,y), set N=y+6x-24, D=y+2x+24,
+ R=x^3-36x^2-48x-576-96y, a=N/(6D), z=-R/(3D^2).
+The polynomial identity
+
+ 3D^4-N^4-2R^2
+ =(y^2-x^3-48x)(2x^3-144x^2+3552x+2y^2+384y-11520)
+
+implies -6z^2=432a^4-1. Each finite parameter is checked individually
+for nonzero denominators, a!=0, and P=432u^4-v^4=-6w^2!=0, with
+w=|z|v^2. The nonconstant rational map a has finite fibers; non-torsion
+therefore supplies infinitely many rational parameters outside its
+finite exceptional set. Their rational heights are unbounded. This
+does not assert that all parameters have squarefree A below.
+
+Every such primitive integer signed-square profile has
+ v2(v)=1, v3(v)>=1, gcd(u,6)=1, w=12A, gcd(A,6)=1,
+ P=-864A^2.
+Indeed v odd would give P=15 mod16, impossible for -6w^2. If4|v,
+v2(P)=4, impossible for the odd valuation1+2v2(w). If v2(v)=1,
+P has valuation5, so v2(w)=2. Mod3 forces3|v, and then v3(P)=3,
+v3(w)=1. A rational w from the map is integral: negative valuation at
+any prime would contradict integrality of -6w^2, since6 is squarefree.
+All twelve recorded A are squarefree, proved from their exact factors.
+
+Projective smoothness and tame geometry
+
+The checker proves these symbolic discriminant identities:
+ Disc_x(f0(x,1))=-2^14*3^6,
+ Disc_x(v^2*x^2-u^2*f0(x,1))=-64u^4(432u^4-v^4)^2.
+At a singular point of F=(vXZ-Y^2)^2-u^2f0, F_Y=-4Y(vXZ-Y^2).
+If Y=0, both binary derivatives would vanish on the second binary
+quartic, excluded by its nonzero discriminant. If vXZ-Y^2=0, both
+binary derivatives of f0 would vanish, likewise excluded. The remaining
+possibility X=Z=0 is not on F=0 for a nonzero projective point. The
+binary leading coefficients are nonzero, so the infinity charts are
+included. Thus these are smooth plane quartics over Qbar, hence
+nonhyperelliptic genus-three curves, not formal divisor signatures.
+
+At p>=5 dividing v, the reduction is Y^4=u^2f0 and is smooth, using
+the first discriminant and p-unit u. At p>=5 dividing u, the usual
+weighted model q=aW, W^2=f0 gives a smooth hyperelliptic special fiber:
+on q=XZ-vY^2=0 the eight branch points are simple, as v is a unit and
+the four roots of f0 are distinct and nonzero. The Petri contact is
+v_p(u). At moving cusp primes p>=5 dividing P, the existing local cusp
+producer (see STRESS_SATURATION_AUDIT_2026-10-11.txt and its sources)
+gives separating thickness v_p(P)/6 and ramification index
+6/gcd(6,v_p(P)). The chosen sextic field contains the required smoothing
+root. Splitting a residual chart is unramified; this does not price a
+global additional extension as zero.
+
+Consequently the known tame pieces for the actual curves are
+ H_tame=log u, D0_tame=0,
+ D1_tame=sum_(p>=5) v_p(P)log(p)/6=(1/3)log A,
+ S_tame=sum_(p>=5)(1-gcd(6,v_p(P))/6)log(p)=(2/3)log A.
+D1 retains full thickness: none of these sums replaces v_p(P) by1.
+
+Whole chosen field, including wild different
+
+The field is K_A=Q(P^(1/6))=Q(cuberoot(2A),sqrt(-6)), not a cubic
+component. For positive squarefree A coprime6, the attached local proof
+establishes the full maximal-order formula
+
+ Disc(K_A)=-2^11*3^b*A^4,
+ b=3 if2A=+/-1 mod9, and7 otherwise.
+
+The cubic is Eisenstein2, so the compositum has degree6. At2 a sextic
+Eisenstein uniformizer theta^5/16 has polynomial X^6+2*3^15*A^10,
+giving different exponent11. At3 the local cubic algebra splits if
+2A=+/-1 mod9, giving discriminant exponent3; otherwise an Eisenstein
+cubic followed by a tame quadratic gives exponent7. At every p|A the
+exponent is4; no other primes occur. This is a local maximal-order
+argument, not an inference from the discriminant of x^6-P.
+
+PARI/GP nfdisc and nfbasis independently agree for all twelve fields.
+The portable checker verifies each archived basis contains1, is closed
+under multiplication, and has the claimed trace discriminant and index
+in the power order. Closure alone would only prove an integral order;
+maximality comes from the local proof and independent nfdisc replay.
+All factor primes are proved by160 recursive full Lucas certificates,
+using integer arithmetic rather than probable-prime assertions.
+
+Known row data (rounded display only; exact integers and bases attached)
+
+ n     a                      b   H_tame     D1_tame     d_K        R_req
+ 3     25/114                 3    3.218876   0.854983    3.530042   4.723719
+ 4    -167/2694               7    5.117994   4.137860   10.828203  19.245463
+ 5    -21961/136134            7    9.997023   6.696316   15.945116  25.879487
+ 6     3471863/20203122        7   15.060202  10.008500   22.569484  35.721138
+ 7     451080529/9184114578    3   19.927156  14.166479   30.153034  47.917171
+ 12    negative, see JSON     3   64.895637  44.239418   90.298912 138.276915
+
+A concrete compact-real test is
+ (20203122XZ-Y^2)^2=3471863^2 f0,
+ P=-864*10962489040931^2, Disc(K)=-2^11*3^7*10962489040931^4.
+Row7 has A=229*1091*11471254229291 and the smaller wild exponent3.
+The declared selection rule 1/25<=|a|<=9/50 keeps a away from both the
+hyperelliptic point0 and the real cusps |a|=432^(-1/4). Rows3 and8 are
+near-cusp controls; rows1 and2 have u=1 and are small-height controls.
+No favorable raw height ratio from those controls is counted as J.
+The raw capture's height ratios are diagnostics, never BMY scores.
+
+Exact completion obligation for the retained field term
+
+The target retains beta=3 and full node thickness:
+ W<=3(D0+D1+delta_F)+3d_M+C,
+ G3=H-2delta_F-L_Petri-2D0-(9/4)d_M.
+
+K is the whole chosen cusp field, but geometric stabilization at2,3
+has not been proved over K. If M/K is required, set
+ d_extra=d_M-d_K>=0 (relative discriminant tower formula), and define
+
+ R=H_wild-2D0_wild-2delta_F-L_Petri-(9/4)d_extra.
+ R_req=(9/4)d_K-H_tame.
+
+Then G3=R-R_req exactly. This identifies the unfilled producer, rather
+than replacing it with log u or declaring no stress. To evaluate a row
+one must construct its wild stable model over the specified field,
+price any further field extension, and compute actual normalized metric
+terms with error bounds. A finite positive G3 would still not disprove
+an inequality with unspecified global constant C.
+
+Reproduction and validation
+
+From the repository root, with Python>=3.10 and SymPy:
+ python3 scripts/check_signed_arithmetic_stress.py
+Optional independent fresh maximal-order calculation:
+ python3 scripts/check_signed_arithmetic_stress.py --gp /path/to/gp
+Optional save receipt: add --output /path/to/receipt.json.
+Optional adversarial check: add --check-guards. It rejects substitution of
+a height proxy for actualJ, degree3 instead of6, discarded node thickness,
+an omitted discriminant factor, fabricated wild semistability, and a
+corrupt integral basis. These are six rejection checks, not six more
+arithmetic curves.
+
+Data: docs/Parshin/sources/signed_arithmetic_stress_20261011/
+ - curve_data.json: immutable exact search capture; includes old proxies.
+ - field_data.json: twelve whole-field receipts, actual_J/G3=null.
+ - prime_certificates.json: full Lucas trees and denominator factors.
+ - whole_field_proof.txt: independent complete local discriminant proof.
+Verifier: scripts/signed_field_verifier.py uses standard-library Fraction
+arithmetic for integral orders. The main checker independently generates
+all twelve EC points and rational parameters, proves the polynomial
+identities, verifies primes/factors, checks all field and scope gates,
+and evaluates the known logarithms at60 decimal digits. Printed decimal
+values are diagnostics; admission never depends on their rounding.
+
+The verification receipt records twelve fresh nfdisc/nfbasis replays with
+PARI/GP2.17.3, all symbolic and exact order checks passing, and pending
+complete-ledger status. No Lean source changed and no Lake build is
+claimed for this research/test shipment. This test does not supersede
+the established no-amplification or low-degree obstruction theorems.
