@@ -1,0 +1,18 @@
+import RequestProject.SerreLambda.ArithmeticOriginalTopExtGeometricTraceHomotopy
+
+/-! Focused STAGED ONLY, NOT EXECUTED. True original S6 geometric
+trace, original top-Ext target finite models, chain homotopies and
+integral cone determinant normalization. -/
+
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetModelMap
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelInverse
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelTrace
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelDeterminant
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelDeterminant_eq_SERRE
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtTargetModelHomotopy_left
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtTargetModelHomotopy_right
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricTrace_inverse_homotopy
+
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelInverse
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricModelDeterminant_eq_SERRE
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtGeometricTrace_inverse_homotopy
