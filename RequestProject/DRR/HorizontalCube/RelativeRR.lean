@@ -129,6 +129,34 @@ theorem relativeRR_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve
   · exact cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
       L hL L (L.inverse C.toProjectiveFlatRelativeCurve)
 
+/-- The background line is completely arbitrary. For its tensor with L,
+the two explicit CUBE instances for L alone are enough for relative RR. -/
+theorem relativeRR_tensor_of_two_cube_instances (C : LCIProjectiveFlatRelativeCurve K)
+    (N L : CurveLine C.toProjectiveFlatRelativeCurve)
+    (hSerre : L.cross C.toProjectiveFlatRelativeCurve
+        ((omegaLine C).tensor C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) =
+      L.cross C.toProjectiveFlatRelativeCurve (omegaLine C) *
+        L.cross C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve))
+    (hInverse : L.cross C.toProjectiveFlatRelativeCurve
+        (L.tensor C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) =
+      L.cross C.toProjectiveFlatRelativeCurve L *
+        L.cross C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) :
+    (N.tensor C.toProjectiveFlatRelativeCurve L).lambda C.toProjectiveFlatRelativeCurve ^ 2 =
+      N.lambda C.toProjectiveFlatRelativeCurve ^ 2 *
+        (L.cross C.toProjectiveFlatRelativeCurve N) ^ 2 *
+        L.cross C.toProjectiveFlatRelativeCurve L *
+        (L.cross C.toProjectiveFlatRelativeCurve (omegaLine C))⁻¹ := by
+  rw [lambda_tensor, cross_symm C.toProjectiveFlatRelativeCurve N L]
+  simp only [mul_pow, inv_pow]
+  rw [relativeRR_of_two_cube_instances C L hSerre hInverse]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_inv]
+  abel
+
 /-- The background line is arbitrary; only the twisting factor needs a presentation. -/
 theorem relativeRR_tensor_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve K)
     (N L : CurveLine C.toProjectiveFlatRelativeCurve)
