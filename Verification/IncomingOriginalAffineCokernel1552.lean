@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.OriginalAffineConormalCokernel
+
+#print axioms ArithCoh.Archimedean.originalAffineConormalIsCokernel

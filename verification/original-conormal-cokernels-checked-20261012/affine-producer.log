@@ -1,0 +1,72 @@
+⚠ [2695/2786] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2699/2786] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2743/2786] Replayed RequestProject.Archimedean.OriginalAffineRingCoordinateValues
+warning: RequestProject/Archimedean/OriginalAffineRingCoordinateValues.lean:25:95: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [2749/2786] Replayed RequestProject.Vasiu.ModuleFrameBasicOpenClearing
+info: RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean:61:0: 'AlgebraicGeometry.Scheme.Modules.frame_exists_eq_pow_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean:62:0: 'AlgebraicGeometry.Scheme.Modules.frame_exists_pow_smul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2750/2786] Replayed RequestProject.Vasiu.ModuleSectionBasicOpenLocalization
+info: RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean:64:0: 'AlgebraicGeometry.Scheme.Modules.basicOpenSectionRestrictionLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean:65:0: 'AlgebraicGeometry.Scheme.Modules.basicOpenSectionRestriction_isLocalizedModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2751/2786] Replayed RequestProject.Vasiu.ModuleOpenImmersionBasicOpenClearing
+info: RequestProject/Vasiu/ModuleOpenImmersionBasicOpenClearing.lean:98:0: 'AlgebraicGeometry.Scheme.Modules.HasBasicOpenClearing.restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2753/2786] Replayed RequestProject.Vasiu.ModuleAffineClearingLocalization
+info: RequestProject/Vasiu/ModuleAffineClearingLocalization.lean:77:0: 'AlgebraicGeometry.Scheme.Modules.affine_basicOpenRestriction_isLocalizedModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2754/2786] Replayed RequestProject.Vasiu.SheafIsoOfBasis
+info: RequestProject/Vasiu/SheafIsoOfBasis.lean:44:0: 'TopCat.Sheaf.isIso_of_basis_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2755/2786] Replayed RequestProject.Vasiu.ModuleTildeFromLocalizedSections
+info: RequestProject/Vasiu/ModuleTildeFromLocalizedSections.lean:68:0: 'AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_basicOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Vasiu/ModuleTildeFromLocalizedSections.lean:69:0: 'AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_localized_restrictions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2762/2786] Replayed RequestProject.Archimedean.OpenModulePushforwardComparison
+warning: RequestProject/Archimedean/OpenModulePushforwardComparison.lean:28:52: This simp argument is unused:
+  CommRingCat.id_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv,̵ ̵C̵o̵m̵m̵R̵i̵n̵g̵C̵a̵t̵.̵i̵d̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2781/2786] Replayed RequestProject.Archimedean.OriginalAffineKaehlerProjectionModule
+warning: RequestProject/Archimedean/OriginalAffineKaehlerProjectionModule.lean:16:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.originalSameBaseKaehlerProjection_square`:
+  [IsClosedImmersion i]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsClosedImmersion i] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2786/2786] Built RequestProject.Archimedean.OriginalAffineConormalCokernel (8.9s)
+Build completed successfully (2786 jobs).
