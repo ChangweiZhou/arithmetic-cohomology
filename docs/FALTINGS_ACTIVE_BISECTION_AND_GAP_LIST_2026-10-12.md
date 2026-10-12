@@ -233,6 +233,44 @@ Detailed [iteration 6 log](FALTINGS_BISECTION_ITERATION_2026-10-12_COCYCLE_CLOSE
 \]
 This **local value equality remains OPEN**. The preceding source already proves e_D(q) maps to t1_q*t2_q in O_T and actual Submodule.mulMap' sends first/second generators to that same product with coefficient 1. The final needed comparison is to unfold the real sheafified chartTensorIso versus the DRR multiplication's inclusion into I1, including the genuine ideal-image morphism. **The global-map detection from these values is source CLOSED U.** All M2a-3/M2b comparisons remain conditional C on the local value equality; M3 finite-flat rank two remains open. Source statics on 10 files passed import/hole/cycle/delimiter checks, but NO Lean/Lake/CI/certification was run.
 
+### Iteration 7 (2026-10-12): original inclusion coherence and true evaluation line SOURCE-CLOSED
+
+Starting branch head: 02f1ae27d8756b83e27e0b4cc97c7761fdfa7e1a. Eight new Lean source modules; one upstream common Cartier refinement file REPAIRED. No compilation/CI. Source class **U**, not kernel-verified.
+
+**Mathematical delta:**
+
+1. The TRUE original nested ideal injection ID.toModules→I1.toModules, transported through its canonical original closed-section image comparison, is shown at SHEAF-MORPHISM level to have the actual ambient composite ID.toModulesι.
+2. Existing pinned SerreLambda SheafTensorFrameCoordinates lemmas are now used to prove the ACTUAL chart tensor isomorphism sends the original normalized tensor of Cartier frame generators e2⊗e1 to the double product generator eD with coefficient exactly one, and its inverse sends eD back to that pure sheaf tensor.
+3. The genuine DRR.Divisor.twistDownIdealTensorIso was normalized on original pure sheaf tensors through the sheafification adjunction: its kernel inclusion sends a⊗b to the actual multiplication (immersionIdealInclusion a)·b. The original closed-section image iso preserves the literal ideal ambient inclusion.
+4. Applied to the TRUE original q-chart, the second-insertion productKernelIso gives t2·t1=t1·t2 in O_T on the same original double generator, including the nilpotent diagonal. The two actual maps are equal on generators after applying the MONIC first ideal inclusion. The existing source sheafHom_eq_of_cover_generators then proves the **GLOBAL ORIGINAL INCLUSION MAP EQUALITY** in BOTH orders, with NO extra coherence hypothesis. Thus **M2a-2 is now SOURCE CLOSED U**.
+5. The earlier ACTUAL categorical cokernel uniqueness result now gives the original supported quotient i_*I(j1) ≅ s2_*s2^*I1 unconditionally source-level; pushing via the real d=i≫π and s2≫π=id_B gives actual ker(ev_j1)≅s2^*I1; similarly for the reverse. **M2a-3/M2b SOURCE CLOSED U.**
+6. Combining that line with the genuine original split evaluation gives d_*O_D ≅ (s2^*I1)⊞O_B. The new LocallyRankTwo predicate gives an actual restricted sheaf iso to O_U⊞O_U around every B-point. **M3a SOURCE CLOSED U**. Do NOT declare Flat d from this without identifying the actual finite affine algebra module.
+7. Upstream audit REPAIRED an incorrect common affine-chart refinement argument: instead of an unsupported claim that a chosen basicOpen is inside both V1,V2, choose a genuine affine open inside V1∩V2 and present it as basicOpen(1) of itself. Both restrictions and the two regular Cartier equations now have actual supported source domains.
+
+**FIRST REMAINING ORIGINAL MATHEMATICAL GAP M3b:**
+\[
+ \mathrm{Flat}(d:D\to B),\qquad
+ \mathrm{finite\ locally\ free\ rank}=2
+\]
+for the TRUE d, including original nonreduced collision. Transport actual source-level rank-two sheaf frames into genuine affine modules Γ(D,d⁻¹V) over Γ(B,V), respecting the original d.app V ring map; show local free rank 2 then RingHom.Flat / scheme Flat. Distinguish the sheaf-level source fact from an actual proven scheme-morphism flatness theorem. Once complete proceed to original ordered-pair swap, Sym² descent and two-degree determinant insertion.
+
+| Gap | Iteration-7 status | Next edge |
+|---|---|---|
+| M2a-1 true triple original Cartier cocycle | SOURCE CLOSED U | Later Lean checking |
+| M2a-2 original product-to-kernel embedding map equality (both orders) | **SOURCE CLOSED U** | Later Lean checking |
+| M2a-3 supported quotient i_*I(j1) versus s2_*s2^*I1 | **SOURCE CLOSED U** | Later Lean checking |
+| M2b true B-evaluation kernel receiving line | **SOURCE CLOSED U** | Later Lean checking |
+| M3a actual d_*O_D sheaf biproduct and local rank 2 | **SOURCE CLOSED U** | Translate to affine finite algebra |
+| **M3b** genuine finite-flat d of exact relative degree two | **OPEN / FIRST CRITICAL GATE** | Actual affine ring map and local free-to-flat |
+| M4 ordered swap/Sym² descent; determinant H0/H1 and signs | OPEN | Follows M3b and determinant-specific work |
+| A2/A3 global Green O(p), normalized canonical area, theta/metric comparison | OPEN | Genuine analytic metric attachment |
+| A5/B vertical RR, adjunction, Noether/Mumford/Quillen, global divisor-zeta | OPEN | Original global arithmetic inputs |
+| Faltings 2021 genuine semistable family and Green/period/δ asymptotics | OPEN | Analytic degeneration family and uniform estimates |
+
+**Audit:** 9 new/edited Lean source files; static import paths, explicit declaration-level holes, balanced delimiters and new-file import cycles checked, 40 declarations total (including the older repaired source's two). **NO Lean, Lake, GitHub Actions, kernel certification or axiom inspection.** No original paper-level theorem is marked proved.
+
+**Full iteration report:** [FALTINGS_BISECTION_ITERATION_2026-10-12_INCLUSION_RANK_TWO.md](FALTINGS_BISECTION_ITERATION_2026-10-12_INCLUSION_RANK_TWO.md).
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
