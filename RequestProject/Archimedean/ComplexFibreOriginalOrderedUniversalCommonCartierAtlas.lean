@@ -134,9 +134,9 @@ noncomputable def originalUniversalCartierDoubleFrameIso
   sectionFrameRestrictionUnitIso
     (complexFibreOriginalOrderedDoubleIdeal C σ).toModules q.U.1
     ((complexFibreOriginalOrderedDoubleIdeal C σ).regularEquationSection
-      q.U (q.t1 * q.t2) (q.doubleEq C σ))
+      q.U (q.t1 * q.t2) (OriginalUniversalCartierPairChart.doubleEq C σ q))
     ((complexFibreOriginalOrderedDoubleIdeal C σ).isFrameOn_regularEquationSection
-      q.U (q.regularDouble C σ) (q.doubleEq C σ))
+      q.U (OriginalUniversalCartierPairChart.regularDouble C σ q) (OriginalUniversalCartierPairChart.doubleEq C σ q))
 
 /-- Actual scalar coordinates of the first original ideal
 on every subopen of the common Cartier chart. -/
