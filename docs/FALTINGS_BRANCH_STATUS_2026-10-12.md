@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original projective-line cohomology
+
+The [projective-line checkpoint](FALTINGS_P1_COHOMOLOGY_CLEANUP_2026-10-12.md) restores the existing actual sheaf/Čech comparisons with two import-only repairs. Four ordinary recursive axiom reports pass. The dependency bisection removed the earlier timeout without changing mathematical bodies or resource limits.
+
 ## Checked Mayer–Vietoris and projective-chart repair
 
 The [two-open cohomology checkpoint](FALTINGS_MV_SECTIONS_CLEANUP_2026-10-12.md) preserves the original comparison statements and passes three ordinary recursive axiom reports in the narrow lineage. Original projective twisting-sheaf sections compile against the same verified prerequisites. The actual Green metric construction continues through small dependency-ready cuts.

@@ -3,6 +3,9 @@ module
 public import RequestProject.SheafCohomology.SchemeCech
 public import RequestProject.SheafCohomology.MayerVietorisSections
 public import RequestProject.Geometry.P1ActualCech
+public import Mathlib.Algebra.Category.ModuleCat.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 
 /-!
 # Round 3B: actual sheaf cohomology of `O(n)` on `ℙ¹_R = Proj R[X₀,X₁]`
