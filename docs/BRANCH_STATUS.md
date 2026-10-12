@@ -5,6 +5,37 @@ Updated 2026-10-12 for `codex/mumford-branch`. Reviewed source snapshot:
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+
+## October 12 intrinsic adjunction continuation (fourth iteration)
+
+**Now checked by separate exact-source receipts:** the original affine
+conormal differential and Kähler projection comparisons and the
+**global right-exact original conormal sequence**; see
+`verification/original-conormal-cokernels-checked-20261012/STATUS.md`.
+This supersedes the historical *uncompiled* label for those specific
+earlier producer bytes below, but does NOT prove integral adjunction.
+
+**New source candidates (uncompiled at explicit user direction):**
+`RelativeCanonical/ArithmeticConormalIntrinsicExterior.lean`,
+`ArithmeticConormalIntrinsicAtlasCoherence.lean`,
+`ArithmeticConormalIntrinsicNormalization.lean`, and
+`ArithmeticAdjunctionActualTopDifferentials.lean`.
+These connect the actual conormal top exterior sheaf to the
+global determinant cocycle (independent of free-frame atlas),
+prove coefficient **1** on the original equation wedge, and attach
+the actual projective ambient top Kähler sheaf and both
+intrinsic conormal/normal evaluations to the existing `omegaAdj`.
+They are NOT a proof of embedding-independent Grothendieck duality.
+
+See [the fourth-iteration geometric report](MUMFORD_INTRINSIC_CONORMAL_ADJUNCTION_2026-10-12.md)
+and the staged unexecuted audit at
+`Verification/ArithmeticIntrinsicConormalAdjunctionAudit.lean`.
+
+**Still open:** comparison of that embedded adjunction line with the
+intrinsic relative dualizing sheaf, the canonical general-genus
+Mumford section and its actual local orders, and the same
+section's Serre/GAGA--Quillen metric isometry.
+
 ## October 12 source-only conormal continuation (third iteration)
 
 The latest work adds original geometric conormal/cotangent map-identification
