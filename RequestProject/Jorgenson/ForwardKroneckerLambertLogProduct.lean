@@ -49,7 +49,8 @@ theorem kroneckerLogDoubleTerm_le_geometric
   have hn : m + 1 + k ≤ (m + 1) * (k + 1) := by omega
   have hpow : q ^ ((m + 1) * (k + 1)) ≤ q ^ (m + 1 + k) :=
     pow_le_pow_of_le_one hq0 hq1 hn
-  have hk : (1 : ℝ) ≤ (k + 1 : ℕ) := by exact_mod_cast Nat.le_add_left k 1
+  have hk : (1 : ℝ) ≤ (k + 1 : ℕ) := by
+    exact_mod_cast Nat.succ_le_succ (Nat.zero_le k)
   have hk0 : (0 : ℝ) < (k + 1 : ℕ) := by positivity
   have hdiv : q ^ ((m + 1) * (k + 1)) / (k + 1 : ℕ) ≤
       q ^ ((m + 1) * (k + 1)) := by
