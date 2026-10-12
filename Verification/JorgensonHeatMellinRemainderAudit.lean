@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardHeatTwoTermMellinRemainder
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+
+#print axioms SpectralControl.positiveHeatFunction_eq
+#print axioms SpectralControl.trace_continuousOn
+#print axioms SpectralControl.twoTermHeatRemainder_mellinConvergent
+#print axioms SpectralControl.twoTermHeatRemainder_mellin_differentiableAt

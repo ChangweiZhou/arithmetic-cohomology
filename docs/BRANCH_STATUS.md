@@ -61,6 +61,7 @@ dated reports remain historical evidence.
 51. [Checked actual torus spectral control and square Mellin inputs](Jorgenson/FLAT_TORUS_ZETA_INPUTS_MILESTONE_20261012.md).
 52. [Checked narrow heat-to-spectral-counting proof extraction](Jorgenson/HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md).
 53. [Checked narrow positive spectral gap and heat decay](Jorgenson/HEAT_SPECTRAL_GAP_MILESTONE_20261012.md).
+54. [Checked narrow regularized heat Mellin remainder](Jorgenson/HEAT_MELLIN_REMAINDER_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -250,6 +251,8 @@ The actual torus now supplies every spectral-control field, and the actual squar
 The existing generic heat-to-counting proofs now pass in a two-module closure with exact unchanged-body provenance. Finite bounded spectral intervals and the quantitative counting bound are derived from heat control.
 
 The narrow unchanged-body spectral-gap and exponential-decay producers now pass. The positive gap and whole positive-heat tail bound follow from spectral heat control, rather than additional spectral hypotheses.
+
+The narrow regularized heat remainder now has a genuine convergent and holomorphic Mellin transform across zero, with all four audit reports checked. The actual square-torus spectral-zeta evaluation remains open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

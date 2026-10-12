@@ -472,3 +472,6 @@ The existing generic heat-to-counting proofs now pass in a two-module closure wi
 
 [Checked narrow positive spectral gap and heat decay](HEAT_SPECTRAL_GAP_MILESTONE_20261012.md)
 The narrow unchanged-body spectral-gap and exponential-decay producers now pass. The positive gap and whole positive-heat tail bound follow from spectral heat control, rather than additional spectral hypotheses.
+
+[Checked narrow regularized heat Mellin remainder](HEAT_MELLIN_REMAINDER_MILESTONE_20261012.md)
+The narrow regularized heat remainder now has a genuine convergent and holomorphic Mellin transform across zero, with all four audit reports checked. The actual square-torus spectral-zeta evaluation remains open.
