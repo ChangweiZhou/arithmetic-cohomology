@@ -154,8 +154,9 @@ theorem complexFibreActualExterior_realMode_corrected_in_closure
     obtain ⟨F, hHarm, ⟨hv, hValueSq, hNormalSq⟩⟩ :=
       hFamily a hda hab hHalf
     let r : ℝ := a + (b - a) ^ 4 / 2
-    obtain ⟨har, _hrs, hrb⟩ :=
+    obtain ⟨har, hrs, hsb⟩ :=
       quartic_collars_nested a b hab hHalf
+    have hrb : r < b := hrs.trans hsb
     have hCore :
         Φ (complexFibreSmoothScalarRealCircleTraceAt
           C σ hSmooth j b hBj F,
