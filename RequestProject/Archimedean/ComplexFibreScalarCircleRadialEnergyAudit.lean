@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreScalarCircleRadialEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_real_circle_radial_energy_bound
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realPart_circle_radial_energy_bound

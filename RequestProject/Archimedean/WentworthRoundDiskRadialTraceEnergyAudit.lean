@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthRoundDiskRadialTraceEnergy
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_sub
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryTrace_sub_norm_sq
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_sub_norm_sq_le_logBulkEnergy
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_zero_anchor_norm_sq_le_logBulkEnergy

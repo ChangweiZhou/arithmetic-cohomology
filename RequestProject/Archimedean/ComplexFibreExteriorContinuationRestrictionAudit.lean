@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreExteriorContinuationRestriction
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationGraph_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationGraph_vertical_zero
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationRestriction
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationRestriction_graph
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationRestriction_norm_le
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_add
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_real_smul
+#print axioms ArithCoh.Archimedean.complexFibreScalarCircleTraceLinearMap
