@@ -130,8 +130,9 @@ theorem complexFibreOriginalDoublePointToBase_isFinite :
 rank-two fibre algebra. The dual-number specialization stays flat. -/
 theorem complexFibreOriginalDoublePointToBase_flat :
     Flat (complexFibreOriginalDoublePointToBase z w) := by
-  letI : Module.Flat ℂ (ComplexFibreOriginalDoublePointAlgebra z w) :=
-    Module.Free.flat _ _
-  exact (flat_SpecMap_iff _).mpr inferInstance
+  haveI : Module.Flat ℂ (ComplexFibreOriginalDoublePointAlgebra z w) :=
+    inferInstance
+  exact (Flat.SpecMap_iff).mpr
+    ((RingHom.flat_algebraMap_iff).mpr inferInstance)
 
 end ArithCoh.Archimedean
