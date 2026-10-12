@@ -124,4 +124,22 @@ theorem cube_inverse_of_horizontalPresentation (C : ProjectiveFlatRelativeCurve 
   cube_of_horizontalPresentation C (L.inverse C)
     (horizontalPresentationInverse C L hL) M N
 
+/-- Exact geometric converse to the cofinal-twist condition:
+if H and L tensor H are actually horizontally presented, then L itself
+has a signed horizontal presentation. The inverse is constructed above,
+and cancellation uses the genuine line-sheaf associator and evaluation.
+No statement about every invertible sheaf having such a presentation follows. -/
+def horizontalPresentationOfCofinal (C : ProjectiveFlatRelativeCurve K)
+    (L H : CurveLine C)
+    (hH : HorizontalPresentation C H)
+    (hLH : HorizontalPresentation C (L.tensor C H)) :
+    HorizontalPresentation C L :=
+  horizontalPresentationTransport C
+    (horizontalPresentationTensor C hLH
+      (horizontalPresentationInverse C H hH))
+    (tensorAssocLineIso _ _ _
+      L.rankOne H.rankOne (H.inverse C).rankOne ≪≫
+      sheafTensorIso (Iso.refl L.sheaf) (tensorInverseIso C H) ≪≫
+      sheafTensorRightUnitIso L.sheaf)
+
 end ArithCoh.DRR.HorizontalCube
