@@ -439,3 +439,6 @@ The actual normalized geometric-area L2 space on the original complex-period quo
 
 [Checked actual complex-cover C2 differential transfer](FLAT_TORUS_COMPLEX_C2_MILESTONE_20261012.md)
 Ordinary first and second derivatives on the original complex covering plane now produce the actual coordinate C2 data, with a proved literal inverse-Gram Laplacian identity. The raw Euclidean metric and normalized L2 area are recorded separately.
+
+[Checked original continuous representatives and geometric area mass](FLAT_TORUS_COMPLEX_L2_CONTINUOUS_MILESTONE_20261012.md)
+Actual compactness and total normalized geometric-area mass are proved for the complex quotient. Its unitary now identifies every original continuous function with its literal Fourier-coordinate L2 representative.

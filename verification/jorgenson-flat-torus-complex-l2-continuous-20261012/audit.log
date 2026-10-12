@@ -1,0 +1,18 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotient_compact (a b : ℝ) (hb : b ≠ 0) :
+  CompactSpace (ℂ ⧸ flatComplexPeriodLattice a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotient_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientArea_probability (a b : ℝ) (hb : b ≠ 0) :
+  MeasureTheory.IsProbabilityMeasure (flatComplexQuotientArea a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientArea_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_continuous (a b : ℝ) (hb : b ≠ 0)
+  (f : C(ℂ ⧸ flatComplexPeriodLattice a b hb, ℂ)) :
+  (flatComplexQuotientL2Equiv a b hb)
+      ((ContinuousMap.toLp 2 MeasureTheory.volume ℂ) (flatComplexContinuousToTorus a b hb f)) =
+    (ContinuousMap.toLp 2 (flatComplexQuotientArea a b hb) ℂ) f
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
