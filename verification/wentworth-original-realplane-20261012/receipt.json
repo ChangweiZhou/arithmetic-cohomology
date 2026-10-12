@@ -1,0 +1,88 @@
+{
+  "at_utc": "2026-10-12T09:32:21.572777+00:00",
+  "captured_session": 73758,
+  "captured_session_exit": 1,
+  "listed_checks_accepted": true,
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/WentworthChartRealL2Continuity.lean",
+      "source_sha256": "a88b0ac3159dc5b87cfffa6cd72803815e658e3187f288ee85379c0f5f38e921",
+      "compiler": {
+        "started_at_utc": "2026-10-12T09:22:48.766862+00:00",
+        "finished_at_utc": "2026-10-12T09:22:53.912134+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealL2Continuity.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartRealL2Continuity.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartRealL2Continuity.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartRealL2Continuity.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartRealL2Continuity.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealL2Continuity.lean": "a88b0ac3159dc5b87cfffa6cd72803815e658e3187f288ee85379c0f5f38e921"
+        },
+        "source_unchanged": true,
+        "seconds": 5.145,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4492960,
+          "VmSize": 4427448,
+          "VmHWM": 1691676,
+          "VmRSS": 1691676
+        },
+        "peak_child_rss_kb": 1695704
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-original-realplane-20261012/logs/WentworthChartRealL2Continuity.log",
+      "log_sha256": "c811179bb230340242cddf1815e45166ee988ed4ea5baa6a6500bf66350c9a80"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthChartRealL2ContinuityAudit.lean",
+      "source_sha256": "3c95edafa679943cd29fe746e08a6797ad8e36c94d90acdc9e3b41f8e7409064",
+      "compiler": {
+        "started_at_utc": "2026-10-12T09:23:07.019447+00:00",
+        "finished_at_utc": "2026-10-12T09:23:24.425828+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/WentworthChartRealL2ContinuityAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/realplane-weaklimit-0917/WentworthChartRealL2ContinuityAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealL2ContinuityAudit.lean": "3c95edafa679943cd29fe746e08a6797ad8e36c94d90acdc9e3b41f8e7409064"
+        },
+        "source_unchanged": true,
+        "seconds": 17.406,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5436804,
+          "VmSize": 5371280,
+          "VmHWM": 3307316,
+          "VmRSS": 3307316
+        },
+        "peak_child_rss_kb": 3306816
+      },
+      "axiom_reports": 7,
+      "log": "verification/wentworth-original-realplane-20261012/logs/WentworthChartRealL2ContinuityAudit.log",
+      "log_sha256": "17f817a5d45239ba6518144368a829c07f042dd353f2f7c7a44662b746889aed"
+    }
+  ],
+  "source_count": 18,
+  "new_checked_sources": 2,
+  "standard_only_reports": 7,
+  "scope": "Actual original complex-to-real planar L2 continuity and literal smooth directional derivative identification",
+  "full_branch_acceptance": false
+}
