@@ -1,0 +1,167 @@
+{
+  "session": 83749,
+  "terminal_exit": 1,
+  "terminal_at_utc": "2026-10-12T18:23:16.704904+00:00",
+  "source_binding_sha256": "5ed1c58926499ed395eb64124038061ed1a4f3397ff31f2bb812bca68cb1e09c",
+  "checks": [
+    {
+      "path": "RequestProject/Mumford/NodeChartUnit.lean",
+      "source_sha256": "4b5de92163abd5650645fbb439d82f214903af30f2631312cd10f079663b7654",
+      "setup_sha256": "cd3390434adda169f17af7d4076c8481afbb2bb634a3cd5125da2bc638ea882b",
+      "log_sha256": "a4518c88ad17c06b7c996e2fc27a9060f53b980cbafe058186e9da9a36abb303",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T18:22:44.135691+00:00",
+        "finished_at_utc": "2026-10-12T18:23:05.647136+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeChartUnit.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeChartUnit.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeChartUnit.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeChartUnit.lean": "4b5de92163abd5650645fbb439d82f214903af30f2631312cd10f079663b7654"
+        },
+        "source_unchanged": true,
+        "seconds": 21.511,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4222064,
+          "VmSize": 4157580,
+          "VmHWM": 1397040,
+          "VmRSS": 1397040
+        },
+        "peak_child_rss_kb": 1396524
+      }
+    },
+    {
+      "path": "RequestProject/Mumford/NodeChartUnitAlgebraEquiv.lean",
+      "source_sha256": "9365823ee3e0fe75df6c61559e970fb04b68be8615133f44aa23253380a7b17d",
+      "setup_sha256": "e077542359ba982da5f70255202659bb823d8ce858562e0560ccc6e05bd7b541",
+      "log_sha256": "504548bef497624ed28ffa1525b6cb2ef0f65fd436eee2efe21d96befc93f535",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T18:23:12.310940+00:00",
+        "finished_at_utc": "2026-10-12T18:23:16.704904+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeChartUnitAlgebraEquiv.lean": "9365823ee3e0fe75df6c61559e970fb04b68be8615133f44aa23253380a7b17d"
+        },
+        "source_unchanged": true,
+        "seconds": 4.394,
+        "exit_code": 1,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4994352,
+          "VmSize": 4994352,
+          "VmHWM": 2539488,
+          "VmRSS": 2539488
+        },
+        "peak_child_rss_kb": 2539196
+      }
+    }
+  ],
+  "actual_compiler_calls": 2,
+  "proof_records": [
+    {
+      "module": "RequestProject.Mumford.NodeChartUnit",
+      "source_sha256": "4b5de92163abd5650645fbb439d82f214903af30f2631312cd10f079663b7654",
+      "setup": ".lake/build/ir/RequestProject/Mumford/NodeChartUnit.setup.json",
+      "setup_sha256": "8cb567385e4de0d6273bc798952771d5f825ae62d4c007fa8dceac115fd88e45",
+      "project_importArts": [
+        "RequestProject.Lattice.NodeAlgebra",
+        "RequestProject.Mumford.NodeCotangentDefect"
+      ],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean",
+          "sha256": "911643fd296ca629af3fbeb00c1284f6f1a560e0a14a102d077aa01c1218e65f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.ir",
+          "sha256": "1dc307b98b2c8833ddbe8687690cb4f7538f1f6956100deebca1e88992183f81"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.ir.hash",
+          "sha256": "0db9e934b0d55e071d423a17f8ce23dd4ca0a193bf810d1358fcd99b0bbb6479"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean.private.hash",
+          "sha256": "450ca30c811315d494445aba7a948111be321ea27645db78921cbdec61efd346"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean.private",
+          "sha256": "e2f53555f89639e52f68d34ad2e2d06b6cdd97c3527f53ce4b0531a4e834408b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.ilean",
+          "sha256": "9c807a05b431be18a2889ef26bd7366c748eddebbef141fbffd332a8b9f47d36"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean.hash",
+          "sha256": "b18b14a28a5c3a3ac01485b55b8f07dedc89f113f0f3e13403b0cac48e71d28a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean.server",
+          "sha256": "f5e9c70ce1e194caaed9588ee28c459d58c73d811d6752f107fb87faf6370f8b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.trace",
+          "sha256": "54b41d1f25406f8caa7b4fc710e4d4245977f9bdd080bdf76b8802282a4e251e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.olean.server.hash",
+          "sha256": "1947cb82fede46a820728db95505e7f5aab019c36f397d85e7144baf27d2a30a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeChartUnit.ilean.hash",
+          "sha256": "f3eb2cf62a09e43904c2cf07e3941a08f0fc406f11cb34a299d3db6b562164ed"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeChartUnit.c.hash",
+          "sha256": "4489c816e09991e862c4bca0f37fdd0581415ff9f16b0f50fcb39da7350aa869"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeChartUnit.setup.json",
+          "sha256": "8cb567385e4de0d6273bc798952771d5f825ae62d4c007fa8dceac115fd88e45"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeChartUnit.c",
+          "sha256": "6fcac5ca12529dc3196eac9b5aa92bb73c166924fa0a58226adeabef72f09c8e"
+        }
+      ]
+    }
+  ],
+  "audit_reports": [],
+  "stop_marker_present": true,
+  "scope": [
+    "RequestProject.Mumford.NodeChartUnit",
+    "RequestProject.Mumford.NodeChartUnitAlgebraEquiv",
+    "Verification.NodeChartUnitAlgebraEquivAudit"
+  ],
+  "status": "Only exit0 rows are accepted; later gated rows are not checked. Original node unit-rescaling algebraic map retained; no determinant transport identification or global section gluing claim yet."
+}

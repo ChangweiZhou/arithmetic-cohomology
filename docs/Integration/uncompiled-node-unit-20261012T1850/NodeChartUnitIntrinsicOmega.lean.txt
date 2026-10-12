@@ -1,0 +1,65 @@
+import RequestProject.Mumford.NodeChartUnitConormalMap
+import RequestProject.Mumford.NodeChartUnitAlternatingForm
+
+/-! Actual adjunction-line transport for the original unit-changed node.
+The conormal factor is the inverse of the restricted universal derivative;
+the alternating-form factor is pullback along that same derivative. Their
+unit factors cancel on the original tensor generator. -/
+noncomputable section
+set_option autoImplicit false
+open ArithCoh.Mumford TensorProduct
+namespace ArithCoh.Mumford.NodeChartUnit
+variable {R : Type*} [CommRing R]
+local instance nodeUnitOmegaSelfMulAction (π : R) :
+    MulAction (NodeRing R π) (NodeRing R π) := Monoid.toMulAction _
+local instance nodeUnitOmegaSelfModule (π : R) :
+    Module (NodeRing R π) (NodeRing R π) := Semiring.toModule
+
+def unitChartIntrinsicOmegaMap (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    NodeOmega R (((u : R) * t) ^ e) →ₛₗ[(unitChartNodeEquiv u t e).toRingHom]
+      NodeOmega R (t ^ e) :=
+  omegaModelSemilinearMap (unitChartNodeEquiv u t e).toRingEquiv
+    (unitChartAmbientMap u t e) (unitChartConormalEquiv u t e hOld)
+
+/-- Cancellation takes place in the actual tensor carrier before any dual
+functional or scalar coordinate is evaluated. -/
+theorem unitChartTensorPullback_frame (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    omegaModelTensorPullback (unitChartNodeEquiv u t e).toRingEquiv
+      (unitChartAmbientMap u t e) (unitChartConormalEquiv u t e hOld)
+      ((⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ : nodeConormal R (t ^ e)) ⊗ₜ
+        (formsBasis R (t ^ e)).det) =
+      (⟨nodeDf R (((u : R) * t) ^ e), nodeDf_mem R (((u : R) * t) ^ e)⟩ :
+        nodeConormal R (((u : R) * t) ^ e)) ⊗ₜ
+          (formsBasis R (((u : R) * t) ^ e)).det := by
+  rw [omegaModelTensorPullback_tmul, unitChartConormalEquiv_symm_df,
+    unitChartAlternatingPullback_det, smul_tmul_smul, ← map_mul, ← mul_pow]
+  simp
+
+/-- The intrinsic map has the original coordinate-ring transition with
+factor exactly one; this is derived from the two original tensor factors. -/
+theorem unitChartIntrinsicOmegaMap_coord (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0)
+    (φ : NodeOmega R (((u : R) * t) ^ e)) :
+    nodeOmegaEquiv hOld (unitChartIntrinsicOmegaMap u t e hOld φ) =
+      unitChartNodeEquiv u t e
+        (nodeOmegaEquiv (unitChartNewParameter_nzd u t e hOld) φ) := by
+  rw [nodeOmegaEquiv_apply, nodeOmegaEquiv_apply]
+  change omegaModelSemilinearMap (unitChartNodeEquiv u t e).toRingEquiv
+    (unitChartAmbientMap u t e) (unitChartConormalEquiv u t e hOld) φ _ = _
+  rw [omegaModelSemilinearMap_apply, unitChartTensorPullback_frame]
+
+/-- Independently of the frame computation, the intrinsic transport carries
+the original wedge construction to the wedge of the actual derivative. -/
+theorem unitChartIntrinsicOmegaMap_wedge (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0)
+    (v : NodeForms R (((u : R) * t) ^ e)) :
+    unitChartIntrinsicOmegaMap u t e hOld
+      (wedgeTensor (nodeConormal R (((u : R) * t) ^ e)) v) =
+        wedgeTensor (nodeConormal R (t ^ e)) (unitChartAmbientMap u t e v) :=
+  omegaModelSemilinearMap_wedgeTensor (unitChartNodeEquiv u t e).toRingEquiv
+    (unitChartAmbientMap u t e) (unitChartConormalEquiv u t e hOld)
+      (unitChartConormalEquiv_val u t e hOld) v
+
+end ArithCoh.Mumford.NodeChartUnit

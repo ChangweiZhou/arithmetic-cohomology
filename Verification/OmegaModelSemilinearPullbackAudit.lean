@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OmegaModelSemilinearPullback
+
+#print axioms ArithCoh.Mumford.alt2SemilinearPullback_apply
+#print axioms ArithCoh.Mumford.omegaModelSemilinearMap_apply_tmul
+#print axioms ArithCoh.Mumford.omegaModelSemilinearMap_generator_compare
+#print axioms ArithCoh.Mumford.omegaModelSemilinearMap_wedgeTensor

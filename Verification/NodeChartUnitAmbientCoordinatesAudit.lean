@@ -1,0 +1,5 @@
+import RequestProject.Mumford.NodeChartUnitAmbientCoordinates
+
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartAmbientMap_zero
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartAmbientMap_one
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartAmbientMap_df

@@ -1,7 +1,6 @@
 module
 
 public import RequestProject.Mumford.NodeCotangentDefect
-public import RequestProject.Mumford.SemistableBookkeeping
 
 /-!
 # Normalized transition and cocycle for the actual node cotangent cokernel

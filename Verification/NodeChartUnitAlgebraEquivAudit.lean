@@ -1,0 +1,5 @@
+import RequestProject.Mumford.NodeChartUnitAlgebraEquiv
+
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartPolynomial_inverse
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartNodeEquiv_toAlgHom
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartNodeEquiv_inverse

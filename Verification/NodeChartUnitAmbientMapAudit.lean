@@ -1,0 +1,5 @@
+import RequestProject.Mumford.NodeChartUnitAmbientMap
+
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartNodeEquiv_algebraMap
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartPolynomialDifferential_D
+#print axioms ArithCoh.Mumford.NodeChartUnit.unitChartAmbientMap_tmul_D

@@ -1,0 +1,172 @@
+import RequestProject.Mumford.NodeChartUnitAmbientCoordinates
+
+/-! The actual conormal transport is the restriction of the universal ambient
+derivative. Its equivalence is obtained by proving this existing map bijective;
+the conormal frames are used in the proof, not to define its forward map. -/
+
+noncomputable section
+set_option autoImplicit false
+open ArithCoh.Mumford
+
+namespace ArithCoh.Mumford.NodeChartUnit
+
+variable {R : Type*} [CommRing R]
+
+local instance nodeUnitConormalSelfMulAction (π : R) :
+    MulAction (NodeRing R π) (NodeRing R π) := Monoid.toMulAction _
+local instance nodeUnitConormalSelfModule (π : R) :
+    Module (NodeRing R π) (NodeRing R π) := Semiring.toModule
+
+/-- The original derivative preserves the actual conormal submodule. -/
+theorem unitChartAmbientMap_mem_conormal (u : Rˣ) (t : R) (e : ℕ)
+    {k : NodeForms R (((u : R) * t) ^ e)}
+    (hk : k ∈ nodeConormal R (((u : R) * t) ^ e)) :
+    unitChartAmbientMap u t e k ∈ nodeConormal R (t ^ e) := by
+  rw [nodeConormal_eq_span, Submodule.mem_span_singleton] at hk ⊢
+  obtain ⟨a, rfl⟩ := hk
+  refine ⟨unitChartNodeEquiv u t e a *
+    algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e), ?_⟩
+  rw [map_smulₛₗ, unitChartAmbientMap_df, smul_smul]
+
+/-- Restrict the actual tensor/Kähler differential map to its conormal
+submodules. No frame-coordinate map is substituted for this restriction. -/
+def unitChartConormalMap (u : Rˣ) (t : R) (e : ℕ) :
+    nodeConormal R (((u : R) * t) ^ e) →ₛₗ[(unitChartNodeEquiv u t e).toRingHom]
+      nodeConormal R (t ^ e) :=
+  ((unitChartAmbientMap u t e).domRestrict
+    (nodeConormal R (((u : R) * t) ^ e))).codRestrict
+      (nodeConormal R (t ^ e))
+      (fun k => unitChartAmbientMap_mem_conormal u t e k.property)
+
+/-- Literal equality after inclusion into the ambient differential module. -/
+theorem unitChartConormalMap_val (u : Rˣ) (t : R) (e : ℕ)
+    (k : nodeConormal R (((u : R) * t) ^ e)) :
+    (unitChartConormalMap u t e k : NodeForms R (t ^ e)) =
+      unitChartAmbientMap u t e (k : NodeForms R (((u : R) * t) ^ e)) := rfl
+
+/-- The subtype-inclusion square commutes as an equality of actual maps. -/
+theorem unitChartConormalMap_subtype (u : Rˣ) (t : R) (e : ℕ) :
+    (nodeConormal R (t ^ e)).subtype.comp (unitChartConormalMap u t e) =
+      (unitChartAmbientMap u t e).comp
+        (nodeConormal R (((u : R) * t) ^ e)).subtype := by
+  ext k
+  rfl
+
+/-- The conormal generator transforms by the actual equation multiplier. -/
+theorem unitChartConormalMap_df (u : Rˣ) (t : R) (e : ℕ) :
+    unitChartConormalMap u t e
+        ⟨nodeDf R (((u : R) * t) ^ e), nodeDf_mem R (((u : R) * t) ^ e)⟩ =
+      algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e) •
+        (⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ : nodeConormal R (t ^ e)) := by
+  apply Subtype.ext
+  exact unitChartAmbientMap_df u t e
+
+/-- Old-chart regularity implies new-chart regularity because `u ^ e` is a unit. -/
+theorem unitChartNewParameter_nzd (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    ∀ r : R, ((u : R) * t) ^ e * r = 0 → r = 0 := by
+  simpa only [mul_pow, Units.val_pow_eq_pow_val] using
+    unitParameter_nzd (t ^ e) hOld (u ^ e)
+
+/-- This is a theorem about the already-defined original conormal map,
+not a definition by conjugation through the conormal frames. -/
+theorem unitChartConormalMap_conormalEquiv (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0)
+    (a : NodeRing R (((u : R) * t) ^ e)) :
+    unitChartConormalMap u t e
+        (conormalEquiv (unitChartNewParameter_nzd u t e hOld) a) =
+      conormalEquiv hOld (unitChartNodeEquiv u t e a *
+        algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e)) := by
+  apply Subtype.ext
+  change unitChartAmbientMap u t e (a • nodeDf R (((u : R) * t) ^ e)) =
+    (unitChartNodeEquiv u t e a *
+      algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e)) • nodeDf R (t ^ e)
+  rw [map_smulₛₗ, unitChartAmbientMap_df, smul_smul]
+
+/-- Bijectivity of the original restricted map follows from its proved
+generator multiplier being a unit and the original quotient map being an equivalence. -/
+theorem unitChartConormalMap_bijective (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    Function.Bijective (unitChartConormalMap u t e) := by
+  have hu : IsUnit (algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e)) := by
+    simpa only [Units.val_pow_eq_pow_val] using
+      (Units.isUnit (u ^ e)).map (algebraMap R (NodeRing R (t ^ e)))
+  constructor
+  · intro k l h
+    obtain ⟨a, rfl⟩ :=
+      (conormalEquiv (unitChartNewParameter_nzd u t e hOld)).surjective k
+    obtain ⟨b, rfl⟩ :=
+      (conormalEquiv (unitChartNewParameter_nzd u t e hOld)).surjective l
+    rw [unitChartConormalMap_conormalEquiv,
+      unitChartConormalMap_conormalEquiv] at h
+    apply congrArg (conormalEquiv (unitChartNewParameter_nzd u t e hOld))
+    apply (unitChartNodeEquiv u t e).injective
+    exact hu.mul_right_cancel ((conormalEquiv hOld).injective h)
+  · intro k
+    obtain ⟨b, rfl⟩ := (conormalEquiv hOld).surjective k
+    obtain ⟨c, hc⟩ := (IsUnit.isUnit_iff_mulRight_bijective.mp hu).surjective b
+    refine ⟨conormalEquiv (unitChartNewParameter_nzd u t e hOld)
+      ((unitChartNodeEquiv u t e).symm c), ?_⟩
+    rw [unitChartConormalMap_conormalEquiv, AlgEquiv.apply_symm_apply, hc]
+
+/-- The scalar equivalence and its literal inverse supply semilinear inverse pairs. -/
+instance unitChartNodeEquiv_invPair (u : Rˣ) (t : R) (e : ℕ) :
+    RingHomInvPair (unitChartNodeEquiv u t e).toRingHom
+      (unitChartNodeEquiv u t e).symm.toRingHom :=
+  RingHomInvPair.of_ringEquiv (unitChartNodeEquiv u t e).toRingEquiv
+
+instance unitChartNodeEquiv_symm_invPair (u : Rˣ) (t : R) (e : ℕ) :
+    RingHomInvPair (unitChartNodeEquiv u t e).symm.toRingHom
+      (unitChartNodeEquiv u t e).toRingHom :=
+  RingHomInvPair.symm (unitChartNodeEquiv u t e).toRingHom
+    (unitChartNodeEquiv u t e).symm.toRingHom
+
+/-- Package the actual restricted derivative, with its proved bijectivity,
+as a semilinear equivalence. -/
+def unitChartConormalEquiv (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    nodeConormal R (((u : R) * t) ^ e) ≃ₛₗ[(unitChartNodeEquiv u t e).toRingHom]
+      nodeConormal R (t ^ e) :=
+  LinearEquiv.ofBijective (unitChartConormalMap u t e)
+    (unitChartConormalMap_bijective u t e hOld)
+
+theorem unitChartConormalEquiv_apply (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0)
+    (k : nodeConormal R (((u : R) * t) ^ e)) :
+    unitChartConormalEquiv u t e hOld k = unitChartConormalMap u t e k := rfl
+
+/-- Retain the literal ambient inclusion identity after packaging the equivalence. -/
+theorem unitChartConormalEquiv_val (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0)
+    (k : nodeConormal R (((u : R) * t) ^ e)) :
+    (unitChartConormalEquiv u t e hOld k : NodeForms R (t ^ e)) =
+      unitChartAmbientMap u t e (k : NodeForms R (((u : R) * t) ^ e)) := rfl
+
+theorem unitChartConormalEquiv_df (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    unitChartConormalEquiv u t e hOld
+        ⟨nodeDf R (((u : R) * t) ^ e), nodeDf_mem R (((u : R) * t) ^ e)⟩ =
+      algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e) •
+        (⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ : nodeConormal R (t ^ e)) :=
+  unitChartConormalMap_df u t e
+
+/-- The inverse factor needed for the adjunction-line cancellation, proved
+by applying the actual forward equivalence. -/
+theorem unitChartConormalEquiv_symm_df (u : Rˣ) (t : R) (e : ℕ)
+    (hOld : ∀ r : R, t ^ e * r = 0 → r = 0) :
+    (unitChartConormalEquiv u t e hOld).symm
+        ⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ =
+      algebraMap R (NodeRing R (((u : R) * t) ^ e)) ((↑u⁻¹ : R) ^ e) •
+        (⟨nodeDf R (((u : R) * t) ^ e), nodeDf_mem R (((u : R) * t) ^ e)⟩ :
+          nodeConormal R (((u : R) * t) ^ e)) := by
+  apply (unitChartConormalEquiv u t e hOld).injective
+  rw [LinearEquiv.apply_symm_apply, map_smulₛₗ, unitChartConormalEquiv_df]
+  change (⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ : nodeConormal R (t ^ e)) =
+    unitChartNodeEquiv u t e
+      (algebraMap R (NodeRing R (((u : R) * t) ^ e)) ((↑u⁻¹ : R) ^ e)) •
+        (algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e) •
+          (⟨nodeDf R (t ^ e), nodeDf_mem R (t ^ e)⟩ : nodeConormal R (t ^ e)))
+  rw [AlgEquiv.commutes, smul_smul, ← map_mul, ← mul_pow]
+  simp
+
+end ArithCoh.Mumford.NodeChartUnit

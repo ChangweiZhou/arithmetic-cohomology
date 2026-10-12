@@ -1,0 +1,50 @@
+import RequestProject.Mumford.NodeChartUnitAmbientCoordinates
+import RequestProject.Mumford.OmegaModelSemilinearPullback
+
+/-! The alternating-form factor of the actual ambient differential.
+Its unit coefficient is derived from the original derivative, rather than
+specified as a determinant transport. -/
+noncomputable section
+set_option autoImplicit false
+open ArithCoh.Mumford
+namespace ArithCoh.Mumford.NodeChartUnit
+variable {R : Type*} [CommRing R]
+
+local instance nodeUnitAltSelfMulAction (π : R) :
+    MulAction (NodeRing R π) (NodeRing R π) := Monoid.toMulAction _
+local instance nodeUnitAltSelfModule (π : R) :
+    Module (NodeRing R π) (NodeRing R π) := Semiring.toModule
+
+theorem unitChartAmbientMap_det (u : Rˣ) (t : R) (e : ℕ) :
+    (formsBasis R (t ^ e)).det
+      (unitChartAmbientMap u t e ∘ formsBasis R (((u : R) * t) ^ e)) =
+      algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e) := by
+  have hv : unitChartAmbientMap u t e ∘ formsBasis R (((u : R) * t) ^ e) =
+      ![algebraMap R (NodeRing R (t ^ e)) ((u : R) ^ e) •
+        formsBasis R (t ^ e) 0, formsBasis R (t ^ e) 1] := by
+    funext i
+    fin_cases i
+    · exact unitChartAmbientMap_zero u t e
+    · exact unitChartAmbientMap_one u t e
+  have hb : ![formsBasis R (t ^ e) 0, formsBasis R (t ^ e) 1] =
+      formsBasis R (t ^ e) := by
+    funext i
+    fin_cases i <;> rfl
+  rw [hv, AlternatingMap.map_vecCons_smul, hb,
+    Module.Basis.det_self, smul_eq_mul, mul_one]
+
+/-- Pullback by the genuine ambient derivative gives the inverse-ring image
+of its determinant coefficient on the original alternating-form frame. -/
+theorem unitChartAlternatingPullback_det (u : Rˣ) (t : R) (e : ℕ) :
+    alt2SemilinearPullback (unitChartNodeEquiv u t e).toRingEquiv
+      (unitChartAmbientMap u t e) (formsBasis R (t ^ e)).det =
+      algebraMap R (NodeRing R (((u : R) * t) ^ e)) ((u : R) ^ e) •
+        (formsBasis R (((u : R) * t) ^ e)).det := by
+  rw [(alt2SemilinearPullback (unitChartNodeEquiv u t e).toRingEquiv
+    (unitChartAmbientMap u t e) (formsBasis R (t ^ e)).det).eq_smul_basis_det
+      (formsBasis R (((u : R) * t) ^ e))]
+  congr 1
+  rw [alt2SemilinearPullback_apply, unitChartAmbientMap_det]
+  exact (unitChartNodeEquiv u t e).symm.commutes _
+
+end ArithCoh.Mumford.NodeChartUnit
