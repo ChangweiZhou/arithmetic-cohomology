@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original Cartier point frames
+
+The [original Cartier point-frame checkpoint](FALTINGS_ORIGINAL_CARTIER_POINT_FRAMES_2026-10-12.md) has four checked producer sources and eight standard-only reports. It produces regular equations and frames of the actual point-ideal pullback fibre at every original complex point of the original arithmetic curve, including the pole. Equation-change attachment, common-refinement coherence and intrinsic Green norm descent remain open.
+
 ## Checked original section frames
 
 The [original section-frame checkpoint](FALTINGS_ORIGINAL_SECTION_FRAMES_2026-10-12.md) checks the actual all-subopen generating-section isomorphism, its literal restriction formula, and evaluation of the actual point-fibre transition. It has three producer checks and eight standard-only reports. Original Cartier specialization, common-refinement coherence, and global Green norm descent remain open. The source-backed upstream update includes the checked local finite-flat determinant norm square and narrower arithmetic-zeta producers, with their original geometric attachment gates retained.
