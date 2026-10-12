@@ -192,3 +192,25 @@ To claim the *actual physical* Wentworth Neumann jump, still prove all of:
 - **G5**: genuine Faltings/delta degeneration and same-normalization genus-one constant to discharge the conditional reverse bosonization recurrence.
 
 **Do not compile, create a new branch, re-prove old individual Fourier rank-one sums, or conflate a source-only sewn DtN candidate with the actual global physical Neumann jump.**
+
+
+## 2026-10-12 subsequent iteration — G1C actual fixed-curve global cut quotient (LATEST)
+
+**Detailed permanent per-iteration tracking:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md). Future iterations must append there AND refresh this detailed register, never rely on chat history alone.
+
+**New mathematical result (source candidates):** From TWO FIXED original smooth projective arithmetic-curve complex fibres and their ORIGINAL holomorphic marked charts, for EVERY sufficiently small original complex parameter t != 0, build the actual two-cut-surface quotient where each cut deletes the inverse-chart image of the open disk radius sqrt(||t||), and only the balanced seam points related by z_plus z_minus=t are identified. In particular:
+- Original inverse-chart seam endpoints really lie on their cut surfaces;
+- The quotient's generated equivalence is **exactly equality or genuine geometric cross-cap seam matching**: no spurious same-side collapse or wrong interior identification from taking equivalence closure;
+- The authentic original target-overlap domain {z !=0, z in plus.target, t/z in minus.target} maps piecewise to the quotient by the two original inverse charts and the maps agree on the original balanced seam;
+- Compatible scalar functions on the two ORIGINAL curves descend canonically and continuously to this quotient;
+- Both compact original complex curve point spaces already exist/prove compactness in `ComplexFibreCompact.lean`; the removed chart disks are open, so cut pieces are compact and the sewn quotient is compact;
+- One FIXED marked pair of original curves/charts yields all these t-indexed compact point carriers on the concrete punctured disk, not unrelated cap choices at each t;
+- The previously source-constructed two-cap normal is attached to the SAME t-dependent original curves/cut data and its original signed-Haar correction is parameterized by physical ratios sqrt(||t||)/exp(b_plus), sqrt(||t||)/exp(b_minus).
+
+**Source producers:** `WentworthPlumbingOriginalCutCaps`, `WentworthPlumbingOriginalGlobalCutQuotient`, `WentworthPlumbingOriginalGlobalScalarDescent`, `WentworthPlumbingOriginalNeckChartDomain`, `WentworthPlumbingOriginalSeamPairingUniqueness`, `WentworthPlumbingOriginalGlobalNoncollapse`, `WentworthPlumbingOriginalFixedCurveRecut`, `WentworthPlumbingOriginalFixedCurveFamily`, `WentworthPlumbingOriginalFixedFamilyDtN`, `WentworthPlumbingOriginalGlobalCompactness`, `WentworthPlumbingOriginalFixedFamilyCompactness`. There were also two source-level fixes to prior sewing operator and quotient topology calculations. ALL UNCOMPILED. There is no new branch/CI/Actions run.
+
+**First remaining G1C gate — genuinely OPEN:** Give the compact cut quotient a proven Hausdorff structure and actual complex-analytic neck chart: continuity, local bijectivity and openness of the constructed piecewise `neckPoint`, compatibility with original marked holomorphic charts and true analytic transition t/z. Next prove a jointly holomorphic total-family atlas varying with t and a stable nodal central fibre. The current Sigma total point carrier is NOT a holomorphic family.
+
+**Still OPEN:** Global physical-metric Dirichlet problem/normal identification with this constructed X_t, conformal boundary density and normal scaling; original jump determinant and 1/2 normalized limit (G2); BFK/disk gluing (G3); normalized Fay/period/Arakelov anomaly on SAME global family (G4); Faltings/delta and bosonization (G5). The explicitly constructed topological cut quotient cannot be substituted into any spectral/gluing identity without those geometric producers.
+
+**Certification caution:** All new files and all dependent G1B sources are source-level only; no Lean compilation or kernel/axiom audit. Do not infer acceptance from having no textual `sorry`. The next bisection stops at analytic neck chart/Hausdorff, NOT at a model determinant or recurrence.
