@@ -463,3 +463,9 @@ The actual Riemann zeta function now has a proved removable formula at zero and 
 
 [Checked narrow scalar heat and zeta interface extraction](HEAT_ZETA_INTERFACE_MILESTONE_20261012.md)
 The generic scalar heat/zeta interface is now checked in a one-module closure, with exact unchanged-proof-body provenance and no imports of the unrelated geometric frontier.
+
+[Checked actual torus spectral control and square Mellin inputs](FLAT_TORUS_ZETA_INPUTS_MILESTONE_20261012.md)
+The actual torus now supplies every spectral-control field, and the actual square Poisson expansion supplies the complete two-term Mellin input with constant coefficient zero and exact zero multiplicity one. The determinant anchor remains downstream.
+
+[Checked narrow heat-to-spectral-counting proof extraction](HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md)
+The existing generic heat-to-counting proofs now pass in a two-module closure with exact unchanged-body provenance. Finite bounded spectral intervals and the quantitative counting bound are derived from heat control.

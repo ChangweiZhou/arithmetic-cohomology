@@ -58,6 +58,8 @@ dated reports remain historical evidence.
 48. [Checked original-complex closed self-adjoint differential operator](Jorgenson/FLAT_TORUS_COMPLEX_CLOSED_MILESTONE_20261012.md).
 49. [Checked actual scalar zeta removable formula at zero](Jorgenson/RIEMANN_ZETA_ZERO_REGULARIZATION_MILESTONE_20261012.md).
 50. [Checked narrow scalar heat and zeta interface extraction](Jorgenson/HEAT_ZETA_INTERFACE_MILESTONE_20261012.md).
+51. [Checked actual torus spectral control and square Mellin inputs](Jorgenson/FLAT_TORUS_ZETA_INPUTS_MILESTONE_20261012.md).
+52. [Checked narrow heat-to-spectral-counting proof extraction](Jorgenson/HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -241,6 +243,10 @@ The original-complex differential operator is now constructed from the actual C2
 The actual Riemann zeta function now has a proved removable formula at zero and an explicit completed finite value. This is a scalar analytic prerequisite for the future Kronecker calculation, not yet the torus spectral zeta or determinant.
 
 The generic scalar heat/zeta interface is now checked in a one-module closure, with exact unchanged-proof-body provenance and no imports of the unrelated geometric frontier.
+
+The actual torus now supplies every spectral-control field, and the actual square Poisson expansion supplies the complete two-term Mellin input with constant coefficient zero and exact zero multiplicity one. The determinant anchor remains downstream.
+
+The existing generic heat-to-counting proofs now pass in a two-module closure with exact unchanged-body provenance. Finite bounded spectral intervals and the quantitative counting bound are derived from heat control.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
