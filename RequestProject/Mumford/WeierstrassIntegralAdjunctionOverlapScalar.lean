@@ -35,6 +35,34 @@ namespace ArithCoh.Mumford.WeierstrassChart
 
 variable {R : Type*} [CommRing R] (a : WeierstrassChart R)
 
+private abbrev overlapDerivation :
+    Derivation R (yOverlap a) Ω[yOverlap a⁄R] :=
+  KaehlerDifferential.D R (yOverlap a)
+
+/-- The first ROW of the actual coordinate-change Jacobian is obtained by
+differentiating `x_Z = u/z` in the ORIGINAL overlap ring, not by declaring
+matrix coefficients separately. This uses the checked localization inverse
+relation and Kähler Leibniz law. -/
+theorem originalOverlap_dx_coefficients :
+    overlapDerivation a (yX a * yZinv a) =
+      yZinv a • overlapDerivation a (yX a) -
+        (yX a * (yZinv a) ^ 2) • overlapDerivation a (yZ a) := by
+  rw [d_yX_over_yZ, smul_sub, smul_smul, smul_smul]
+  have hcoeff : (yZinv a) ^ 2 * yZ a = yZinv a := by
+    calc
+      (yZinv a) ^ 2 * yZ a =
+        yZinv a * (yZinv a * yZ a) := by ring
+      _ = yZinv a := by
+        rw [mul_comm (yZinv a) (yZ a), yZ_mul_inv, mul_one]
+  rw [hcoeff, mul_comm ((yZinv a) ^ 2) (yX a)]
+
+/-- The second ROW follows by differentiating `y_Z = 1/z` in that SAME
+original localized Kähler module. No smoothness of the fibre is used. -/
+theorem originalOverlap_dy_coefficients :
+    overlapDerivation a (yZinv a) =
+      (-(yZinv a) ^ 2) • overlapDerivation a (yZ a) := by
+  simpa only [neg_smul] using (d_yZinv a)
+
 /-- The Jacobian determinant of the original coordinate substitution
 `(u,z) ↦ (u/z,1/z)`, with coefficients obtained from the previously
 proved genuine Kähler derivative formulas. -/
