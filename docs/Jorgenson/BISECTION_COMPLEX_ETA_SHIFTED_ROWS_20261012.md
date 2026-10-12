@@ -172,12 +172,32 @@ Important limitations, kept explicit:
   expansion and normalized Mellin/Dirichlet match still require their
   own attachment before the first Kronecker limit is complete.
 
+## Further original-integer reindexing producer
+
+### F. Actual integer-indexed Epstein row and floor reindexing
+
+`RequestProject/Jorgenson/ForwardEllipticOriginalIntegerShift.lean`
+
+Separately defines the genuine `Z`-indexed reciprocal-quadratic row,
+proves both half-lattice summability statements, and uses the actual
+`tsum_of_nat_of_neg_add_one`, the EVENNESS of the original kernel,
+`Equiv.addRight` integer-translation reindexing, and
+`Int.fract_add_floor` to identify the original row at ANY real shift
+u with `S_(fract u)`. No eta, Kronecker, or spectral determinant
+constant enters the reindexing.
+
+Consequently the phase-uniform bound and the `p->1` Tannery
+construction apply to the **literal original integer Fourier row**
+when b>=1. This closes Stage S1 as a SOURCE-LEVEL proof candidate,
+subject to eventual Lean checking.
+
 ## Precise next analytic critical path
 
-**Stage S1** (mathematical): Pair `Z` into two half-lattices and prove
-integer translation invariance for the TRUE original
-`((n-m*a)^2+(m*b)^2)^(-p)`. Identify this with the
-`theta_m=fract(-m*a)` source, uniformly in p.
+**Stage S1: candidate constructed, uncompiled.** Pair `Z` into the
+two genuine positive half-lattices, prove integer translation
+invariance, and identify the shifted original Fourier row with
+`theta_m=fract(-m*a)`. See producer F. Do not count this as
+a certified Lean milestone.
 
 **Stage S2**: Extend the b>=1 Tannery result to all b>0 by choosing
 `M>=1/b`, proving the finite initial rows continuous individually
@@ -242,7 +262,12 @@ scalar/spin eigenvalues, multiplicities, genuine zeta derivatives
 and normalization; then a truly geometric Theorem 3.13 recurrence
 and the Deligne/Mumford/Quillen isometry remain missing.
 
-**Status:** Several real mathematical cuts in the original elliptic
-anchor now have explicit source-level producers. Jorgenson's full
-paper-level theorem is **not complete**. No files in this iteration
-have a new Lean compilation receipt; none is labelled checked.
+**Status:** Complex Lambert evaluation, actual eta normalization,
+fixed-exponent original shifted-row summation, shift-uniform fractional
+bounds, and integer-floor reindexing/Tannery for b>=1 have
+source-level candidates. The finite-prefix extension to all b>0,
+the complete original Kronecker/Epstein Laurent constant and the
+global geometric/spectral/metric branches remain open.
+Jorgenson's full paper-level theorem is **not complete**.
+No files in this iteration have a new Lean compilation receipt;
+none is labelled checked.
