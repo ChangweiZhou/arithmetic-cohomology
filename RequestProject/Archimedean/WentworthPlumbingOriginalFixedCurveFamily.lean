@@ -158,7 +158,7 @@ abbrev OriginalFixedTwoCurvePlumbing.Fibre
 complex t-disk, using the genuinely constructed sewn
 cut compact-fibre point carrier at each parameter. -/
 abbrev OriginalFixedTwoCurvePlumbing.TotalPoints : Type _ :=
-  (t : P.Parameter) × (P.Fibre t)
+  Σ t : P.Parameter, P.Fibre t
 
 /-- Projection of the set-level indexed sewn family to
 its ACTUAL original complex plumbing parameter. No
