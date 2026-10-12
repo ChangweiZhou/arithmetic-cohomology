@@ -126,7 +126,7 @@ theorem semilinearReferenceDeterminantScalar_det
             simpa only [LinearEquiv.refl_apply] using
               (determinantScalar_mul_det
                 (b.mapCoeffs sigma hAction) c
-                (LinearEquiv.refl K V) z).symm
+                (LinearEquiv.refl K V) z)
     _ = _ := by
       rw [semilinearBasis_det sigma hAction b z]
       rfl
