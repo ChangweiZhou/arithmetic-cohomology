@@ -316,6 +316,7 @@ Commits:
 - `5db55de`: `Divisor/DoubleTwistCommutation.lean`;
 - `8ab93ff`: `Divisor/DoubleTwistDeterminantTransport.lean`;
 - `4d4dd79`, `f8cc2ee`: source-only transitive axiom audit files.
+- `bde4130`: source-only namespace repair exposing the original `SerreLambda` integral determinant names in the two-stage insertion module.
 
 Results (UNCOMPILED source candidates, not certified formal theorems):
 
@@ -333,7 +334,8 @@ Results (UNCOMPILED source candidates, not certified formal theorems):
    isomorphism N(-F)(-E) ≅ N(-E)(-F), by tensoring the actual Cartier
    ideal sheaves, applying the existing sheaf tensor commutor, and
    transporting back through original kernel/tensor isomorphisms.
-   It is not a Picard-class equality standing in for a map.
+   It is not a Picard-class equality standing in for a map. **Uniqueness or
+   compatibility with all independent presentation choices remains unproved.**
 4. `arithmeticDoubleTwistLambdaEquiv` applies the existing
    `SerreLambda.arithmeticLambdaIsoMap` to that SAME constructed
    original sheaf isomorphism, producing an actual integral S6
