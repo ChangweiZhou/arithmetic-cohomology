@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original point-frame restriction
+
+The [point-frame restriction checkpoint](FALTINGS_ORIGINAL_POINT_FRAME_RESTRICTION_2026-10-12.md) proves that the actual adjunction-unit image of an original generating section has coordinate one and is invariant under restriction. Thus the original point-fibre coordinates agree on smaller neighborhoods. Five new producers, one exact shared unit-normalization input and eight standard-only reports are recorded. The original Cartier common-affine application and intrinsic Green norm descent remain the next local gates.
+
 ## Checked original Cartier point coefficients
 
 The [actual Cartier coefficient checkpoint](FALTINGS_ORIGINAL_CARTIER_POINT_COEFFICIENTS_2026-10-12.md) proves that equality of regular Cartier ideals produces a unit multiplier, identifies it in the original ideal-sheaf frame transition, and evaluates that same multiplier on the actual point-pullback fibre. It has three producer checks and five standard-only reports. Common-refinement coherence and intrinsic Green norm descent remain the next local gates.
