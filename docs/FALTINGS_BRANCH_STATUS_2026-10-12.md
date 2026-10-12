@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked Mayer–Vietoris and projective-chart repair
+
+The [two-open cohomology checkpoint](FALTINGS_MV_SECTIONS_CLEANUP_2026-10-12.md) preserves the original comparison statements and passes three ordinary recursive axiom reports in the narrow lineage. Original projective twisting-sheaf sections compile against the same verified prerequisites. The actual Green metric construction continues through small dependency-ready cuts.
+
 ## Constructed original pole Hermitian core
 
 The [constructed pole checkpoint](FALTINGS_CONSTRUCTED_ORIGINAL_POLE_2026-10-12.md) derives every local chart, equation and fibre-coordinate input from the original curve and point, and proves the literal norm formula on the original ideal fibre. Eight ordinary reports pass. The regular-part function is still explicit; actual global Green specialization and smooth metric descent remain next.
