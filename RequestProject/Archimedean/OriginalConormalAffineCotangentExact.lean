@@ -1,8 +1,6 @@
-module
-
-public import RequestProject.Archimedean.ExtensionAffineConormal
-public import RequestProject.Archimedean.SmoothPresentationCotangentSplitting
-public import Mathlib.RingTheory.Extension.Cotangent.Basic
+import RequestProject.Archimedean.ExtensionAffineConormal
+import RequestProject.Archimedean.SmoothPresentationCotangentSplitting
+import Mathlib.RingTheory.Extension.Cotangent.Basic
 
 /-!
 # The original affine kernel differential and the cotangent complex
@@ -26,7 +24,6 @@ section or compare Quillen metrics.
 SOURCE CANDIDATE. No compilation or axiom audit was run for this change.
 -/
 
-@[expose] public section
 noncomputable section
 
 open scoped TensorProduct
@@ -49,7 +46,7 @@ compare with the original geometric sheaf differential. -/
     originalAffineKernelDifferential P (1 ⊗ₜ[P.Ring] x) =
       (1 : A) ⊗ₜ[P.Ring] KaehlerDifferential.D R P.Ring x.1 := by
   simp only [originalAffineKernelDifferential, LinearMap.comp_apply,
-    Algebra.Extension.Cotangent.cotangentEquiv_tmul, one_smul,
+    LinearEquiv.coe_coe, Algebra.Extension.contangentEquiv_tmul, one_smul,
     Algebra.Extension.cotangentComplex_mk]
 
 /-- The same formula for arbitrary coefficients. The change of coefficient
@@ -58,7 +55,7 @@ theorem originalAffineKernelDifferential_tmul (a : A) (x : P.ker) :
     originalAffineKernelDifferential P (a ⊗ₜ[P.Ring] x) =
       a • ((1 : A) ⊗ₜ[P.Ring] KaehlerDifferential.D R P.Ring x.1) := by
   simp only [originalAffineKernelDifferential, LinearMap.comp_apply,
-    Algebra.Extension.Cotangent.cotangentEquiv_tmul,
+    LinearEquiv.coe_coe, Algebra.Extension.contangentEquiv_tmul,
     map_smul, Algebra.Extension.cotangentComplex_mk]
 
 /-- Identification with the existing algebraic cotangent-complex map. It
@@ -80,6 +77,7 @@ equivalence, rather than a new exactness hypothesis. -/
 theorem originalAffineKernelDifferential_exact :
     Function.Exact (originalAffineKernelDifferential P) P.toKaehler := by
   apply (LinearMap.exact_iff).2
+  symm
   calc
     (originalAffineKernelDifferential P).range = P.cotangentComplex.range := by
       apply Submodule.ext
@@ -93,9 +91,9 @@ theorem originalAffineKernelDifferential_exact :
         refine ⟨P.cotangentEquiv.symm x, ?_⟩
         simpa only [originalAffineKernelDifferential,
           LinearMap.comp_apply,
-          LinearEquiv.apply_symm_apply] using hx
+          LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] using hx
     _ = P.toKaehler.ker :=
-      (LinearMap.exact_iff).1 P.exact_cotangentComplex_toKaehler
+      ((LinearMap.exact_iff).1 P.exact_cotangentComplex_toKaehler).symm
 
 /-- The second affine differential is genuinely surjective for the
 surjection constituting the original extension. -/
@@ -110,7 +108,7 @@ theorem originalAffineKernelDifferential_projection_zero :
   apply LinearMap.ext
   intro x
   have hx : (originalAffineKernelDifferential P) x ∈ P.toKaehler.ker := by
-    rw [← (LinearMap.exact_iff).1 (originalAffineKernelDifferential_exact P)]
+    rw [(LinearMap.exact_iff).1 (originalAffineKernelDifferential_exact P)]
     exact ⟨x, rfl⟩
   exact LinearMap.mem_ker.mp hx
 

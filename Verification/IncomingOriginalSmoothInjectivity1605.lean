@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.OriginalConormalAffineCotangentExact
+
+#print axioms ArithCoh.Archimedean.originalAffineKernelDifferential_one_tmul
+#print axioms ArithCoh.Archimedean.originalAffineKernelDifferential_injective_of_smooth
+#print axioms ArithCoh.Archimedean.originalAffineKernelDifferential_shortExact_of_smooth
