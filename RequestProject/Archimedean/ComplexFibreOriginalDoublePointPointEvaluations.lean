@@ -92,4 +92,32 @@ theorem complexFibreOriginalDoublePoint_evalFirst_original :
     (complexFibrePrincipalOriginalFirstJet_apply
       C σ hSmooth p W i a hW r z hz s)
 
+
+/-- The SECOND endpoint of the SAME ACTUAL original quadratic quotient
+is exactly the other genuine affine geometric point evaluator E_w.
+The divided-difference equation supplies the comparison for all
+pairs, even at collision, with no distinctness hypothesis. -/
+theorem complexFibreOriginalDoublePoint_evalSecond_original :
+    (complexFibreOriginalDoublePoint_evalSecond z w).comp
+      (complexFibreOriginalDoublePointAlgHom
+        C σ hSmooth p W i a hW r z w hz hw) =
+      complexFibrePrincipalChartEvaluationAlgHom
+        C σ hSmooth p W i a hW r w := by
+  apply AlgHom.ext
+  intro s
+  rw [AlgHom.comp_apply,
+    complexFibreOriginalDoublePoint_evalSecond_apply]
+  let E := complexFibrePrincipalChartEvaluationAlgHom
+    C σ hSmooth p W i a hW r
+  let T := complexFibreOriginalLengthTwoEvaluation
+    C σ hSmooth p W i a hW r z w hz
+  change (T s).1 + (w-z)*(T s).2 = E w s
+  rw [complexFibreOriginalLengthTwoEvaluation_apply]
+  have h := sub_smul_dslope (fun x => E x s) z w
+  have h' : (w-z) * dslope (fun x => E x s) z w =
+      E w s - E z s := by
+    simpa only [smul_eq_mul] using h
+  rw [h']
+  ring
+
 end ArithCoh.Archimedean
