@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.OriginalLocalPullbackUnit
+import RequestProject.Archimedean.OriginalPullbackSquareUnit
+
+#print axioms ArithCoh.Archimedean.originalLocalPullback_unit
+#print axioms ArithCoh.Archimedean.originalPushforwardCongr_refl
+#print axioms ArithCoh.Archimedean.originalPullbackCongr_unit

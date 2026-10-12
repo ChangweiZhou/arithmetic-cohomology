@@ -1,0 +1,91 @@
+{
+  "started_utc": "2026-10-12T09:51:47.853440+00:00",
+  "captured_utc": "2026-10-12T09:52:12.982926+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalLocalCoordinateSection.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T09:51:53.529412+00:00",
+      "finished_at_utc": "2026-10-12T09:52:00.963527+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.lean": "65294915ff255ad90f529b54709d61a90e8dd6e38e01d63fb03d6d6c2880f7eb"
+      },
+      "source_unchanged": true,
+      "seconds": 7.434,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5855084,
+        "VmSize": 5790600,
+        "VmHWM": 3386196,
+        "VmRSS": 3386196
+      },
+      "peak_child_rss_kb": 3385592
+    },
+    {
+      "started_at_utc": "2026-10-12T09:52:09.085992+00:00",
+      "finished_at_utc": "2026-10-12T09:52:12.775907+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalCoordinateSection.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalCoordinateSection.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalCoordinateSection.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalCoordinateSection.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalCoordinateSection.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalCoordinateSection.lean": "9eba55ce81ae57577cffef095b87ab23762d52f4fea3814c95ca4b238953d141"
+      },
+      "source_unchanged": true,
+      "seconds": 3.689,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5411924,
+        "VmSize": 5346400,
+        "VmHWM": 3043432,
+        "VmRSS": 3043432
+      },
+      "peak_child_rss_kb": 3043008
+    }
+  ],
+  "generator_producer_passed": true,
+  "unit_section_producer_passed": false,
+  "audit_passed": false
+}

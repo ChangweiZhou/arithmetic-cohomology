@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.OriginalConormalKernelNormalization
+
+#print axioms ArithCoh.Archimedean.originalIdealSectionsIso_inv_value
+#print axioms ArithCoh.Archimedean.originalConormalDifferential_unit_kernel

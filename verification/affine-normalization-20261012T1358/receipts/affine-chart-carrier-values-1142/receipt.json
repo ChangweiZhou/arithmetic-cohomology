@@ -1,0 +1,92 @@
+{
+  "started_utc": "2026-10-12T11:42:33.942835+00:00",
+  "captured_utc": "2026-10-12T11:43:03.540991+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T11:42:42.879882+00:00",
+      "finished_at_utc": "2026-10-12T11:42:52.058738+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalUnitValues.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalUnitValues.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalUnitValues.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalUnitValues.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean": "a0143689c8a4f2888fdf7291871660bfb4282f04e33f64f2e694bf327ffa0a00"
+      },
+      "source_unchanged": true,
+      "seconds": 9.179,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5858956,
+        "VmSize": 5794472,
+        "VmHWM": 3381460,
+        "VmRSS": 3381460
+      },
+      "peak_child_rss_kb": 3380764
+    },
+    {
+      "started_at_utc": "2026-10-12T11:42:58.028405+00:00",
+      "finished_at_utc": "2026-10-12T11:43:03.417148+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean": "f6f561bd60fa2f23a771aa797bd7eca378e8001dc86dd5346a21b5006221b823"
+      },
+      "source_unchanged": true,
+      "seconds": 5.389,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5793432,
+        "VmSize": 5793432,
+        "VmHWM": 3330216,
+        "VmRSS": 3330216
+      },
+      "peak_child_rss_kb": 3331448
+    }
+  ],
+  "conormal_unit_passed": true,
+  "differential_unit_passed": false,
+  "actual_differential_formula_passed": false,
+  "ordinary_audit_passed": false
+}

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.AlgebraExtendScalarsSectionUnit
+
+#print axioms ArithCoh.Archimedean.algebraExtendScalarsTensorIso_unit_section
+
+#print axioms ArithCoh.Archimedean.affineTilde_map_unit_section

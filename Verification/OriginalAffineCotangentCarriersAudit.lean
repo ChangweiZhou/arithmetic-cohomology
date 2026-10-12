@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalClosedAffineCotangentSpace
+import RequestProject.Archimedean.ExtensionAffineConormalUnit
+
+#print axioms ArithCoh.Archimedean.originalClosedAffineCotangentSpaceIso
+#print axioms ArithCoh.Archimedean.extensionScalarsCotangentIso_tmul
+#print axioms ArithCoh.Archimedean.extensionScalarsCotangentIso_unit
+#print axioms ArithCoh.Archimedean.extensionScalarsCotangentIso_differential

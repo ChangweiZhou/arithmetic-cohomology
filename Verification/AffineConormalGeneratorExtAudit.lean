@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ExtensionCotangentSpaceHomExt
+import RequestProject.Archimedean.OriginalAffineConormalUnitValues
+
+#print axioms ArithCoh.Archimedean.extensionCotangentSpace_hom_ext
+#print axioms ArithCoh.Archimedean.originalClosedConormalAffineCotangentIso_unit_section

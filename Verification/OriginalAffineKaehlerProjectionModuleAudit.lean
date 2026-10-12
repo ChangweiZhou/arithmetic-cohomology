@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionModule
+
+#print axioms ArithCoh.Archimedean.originalSameBaseKaehlerProjection_square
+#print axioms ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_map

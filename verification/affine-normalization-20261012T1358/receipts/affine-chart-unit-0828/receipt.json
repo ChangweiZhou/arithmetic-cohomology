@@ -1,0 +1,122 @@
+{
+  "started_utc": "2026-10-12T08:31:35.286590+00:00",
+  "captured_utc": "2026-10-12T08:32:23.210767+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineChartPullbackUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalAffineChartPullbackUnitAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T08:31:40.439862+00:00",
+      "finished_at_utc": "2026-10-12T08:32:03.684184+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.lean": "ded2dfc3c3cd673c4356f4ed04c44d23a8bfb383f95bfb8fbd94af0d3e720639"
+      },
+      "source_unchanged": true,
+      "seconds": 23.244,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5493564,
+        "VmSize": 5493564,
+        "VmHWM": 3150900,
+        "VmRSS": 3150900
+      },
+      "peak_child_rss_kb": 3152324
+    },
+    {
+      "started_at_utc": "2026-10-12T08:32:08.815404+00:00",
+      "finished_at_utc": "2026-10-12T08:32:12.195919+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineChartPullbackUnit.lean": "7bc8d2286ea80c245cfe0f47aabaeefb59d4f35de519a0e15a688e19ca400bfc"
+      },
+      "source_unchanged": true,
+      "seconds": 3.38,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5670732,
+        "VmSize": 5670732,
+        "VmHWM": 3205748,
+        "VmRSS": 3205748
+      },
+      "peak_child_rss_kb": 3213720
+    },
+    {
+      "started_at_utc": "2026-10-12T08:32:15.755794+00:00",
+      "finished_at_utc": "2026-10-12T08:32:23.143423+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalAffineChartPullbackUnitAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-chart-unit-0828/affine-chart-unit-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalAffineChartPullbackUnitAudit.lean": "ec0133e2b44f3dfdc2ddd0c577bd42625ac0ced61a70c7bc4ef0e1b6bfb18ffd"
+      },
+      "source_unchanged": true,
+      "seconds": 7.387,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5293900,
+        "VmSize": 5228376,
+        "VmHWM": 3190404,
+        "VmRSS": 3190404
+      },
+      "peak_child_rss_kb": 3190096
+    }
+  ],
+  "producer_audit_passed": true
+}

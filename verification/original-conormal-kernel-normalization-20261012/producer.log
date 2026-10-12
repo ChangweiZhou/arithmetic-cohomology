@@ -1,0 +1,38 @@
+⚠ [2491/2514] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2609/2657] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2694/2697] Built RequestProject.Archimedean.OriginalConormalKernelNormalization (9.2s)
+ℹ [2696/2697] Built RequestProject.Vasiu.ModuleFrameBasicOpenClearing (5.8s)
+info: RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean:61:0: 'AlgebraicGeometry.Scheme.Modules.frame_exists_eq_pow_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean:62:0: 'AlgebraicGeometry.Scheme.Modules.frame_exists_pow_smul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2697/2697] Built RequestProject.Vasiu.ModuleSectionBasicOpenLocalization (7.4s)
+info: RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean:64:0: 'AlgebraicGeometry.Scheme.Modules.basicOpenSectionRestrictionLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean:65:0: 'AlgebraicGeometry.Scheme.Modules.basicOpenSectionRestriction_isLocalizedModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2697 jobs).

@@ -1,0 +1,117 @@
+{
+  "started_utc": "2026-10-12T12:46:29.925143+00:00",
+  "captured_utc": "2026-10-12T12:47:31.444174+00:00",
+  "results": [
+    {
+      "source": "Verification/AffineAmbientConversion1240.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    },
+    {
+      "source": "RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/AffineConormalGeneratorExtAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T12:46:47.611950+00:00",
+      "finished_at_utc": "2026-10-12T12:47:08.798225+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineAmbientConversion1240.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-conversion-ext-1240/ambient-conversion-probe.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineAmbientConversion1240.lean": "ccf037718768b36e3ddf5df784f47bcd15edbaab5b98e395ab92f8131375b008"
+      },
+      "source_unchanged": true,
+      "seconds": 21.186,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5793432,
+        "VmSize": 5793432,
+        "VmHWM": 3346468,
+        "VmRSS": 3346468
+      },
+      "peak_child_rss_kb": 3345760
+    },
+    {
+      "started_at_utc": "2026-10-12T12:47:15.555484+00:00",
+      "finished_at_utc": "2026-10-12T12:47:20.441450+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.lean": "05fc44d86939451a62ebe7505f76c112f93bb958f6c07247f21edf26dcc4923e"
+      },
+      "source_unchanged": true,
+      "seconds": 4.886,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4931736,
+        "VmSize": 4931736,
+        "VmHWM": 2512524,
+        "VmRSS": 2512524
+      },
+      "peak_child_rss_kb": 2522956
+    },
+    {
+      "started_at_utc": "2026-10-12T12:47:25.083920+00:00",
+      "finished_at_utc": "2026-10-12T12:47:31.384943+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineConormalGeneratorExtAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-conversion-ext-1240/conormal-generator-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineConormalGeneratorExtAudit.lean": "33781b611378bf7ef597751bcf2a02c47898cee9ef2f9ab6cd09d888145b5a6f"
+      },
+      "source_unchanged": true,
+      "seconds": 6.3,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5425296,
+        "VmSize": 5425296,
+        "VmHWM": 3307908,
+        "VmRSS": 3307908
+      },
+      "peak_child_rss_kb": 3310084
+    }
+  ],
+  "diagnostic_passed": false,
+  "cotangent_ext_passed": true,
+  "ordinary_audit_passed": true
+}

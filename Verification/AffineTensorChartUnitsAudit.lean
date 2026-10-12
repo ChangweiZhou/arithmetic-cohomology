@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.AffineTildePullbackSectionUnit
+import RequestProject.Archimedean.AlgebraExtendScalarsUnit
+import RequestProject.Archimedean.OriginalAffineChartUnitSection
+
+#print axioms ArithCoh.Archimedean.affineTildePullbackIso_unit_section
+#print axioms ArithCoh.Archimedean.algebraExtendScalarsTensorIso_unit
+#print axioms ArithCoh.Archimedean.originalAffineChartPullbackIso_unit_section
