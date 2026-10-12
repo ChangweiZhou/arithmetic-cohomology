@@ -173,3 +173,85 @@ Mathlib cache is installed in the current container; neither kernel
 compilation nor the audit modules' transitive axiom checks ran.
 Symbolic algebra independently checks F_x, F_y, and the unit leading
 coefficient. No GitHub Actions minutes were spent.
+
+
+## Iteration 4: original Weierstrass Y-chart and overlap (2026-10-11)
+
+New sources:
+- RequestProject/Mumford/WeierstrassInfinityChart.lean
+- RequestProject/Mumford/WeierstrassInfinityChartAudit.lean
+- RequestProject/Mumford/WeierstrassInfinityModuliBridge.lean
+- RequestProject/Mumford/WeierstrassInfinityModuliBridgeAudit.lean
+- RequestProject/Mumford/WeierstrassProjectiveOverlapEquation.lean
+- RequestProject/Mumford/WeierstrassProjectiveOverlapEquationAudit.lean
+
+These work on the ORIGINAL Y≠0 chart of the projective Weierstrass
+cubic using x=X/Y, z=Z/Y. The defining polynomial is
+
+    G=x^3+a2*x^2*z+a4*x*z^2+a6*z^3-z-a1*x*z-a3*z^2.
+
+The true MvPolynomial partials and exact Euler identity are explicit:
+
+    Gx=3*x^2+2*a2*x*z+a4*z^2-a1*z
+    Gz=a2*x^2+2*a4*x*z+3*a6*z^2-1-a1*x-2*a3*z
+    x*Gx+z*Gz=3*G+z*(2+a1*x+a3*z).
+
+Consequently the original quotient ring A=R[x,z]/(G) satisfies
+x*Gx+z*Gz=z*(2+a1*x+a3*z). Direct differentiation of the actual
+quotient's defining equation gives Gx*dx+Gz*dz=0 in Ω[A/R].
+Combining the two yields the GENUINE Kähler-module identity
+
+    Gz*(z*dx-x*dz)=z*(2+a1*x+a3*z)*dx.
+
+This is the rational differential transition with denominators
+cleared, not an abstract comparison theorem.
+
+At x=z=0, G=0 and Gz=-1, independent of the residue
+characteristic. Thus D(Gz) contains the point at infinity.
+PlaneSmoothResidue.chartResidueEquiv on the ACTUAL localization
+constructs a line equivalence
+
+    Localization.Away(Gz) ≃ Ω[Localization.Away(Gz)/R]
+
+whose distinguished generator eta_inf satisfies Gz*eta_inf=dx.
+No formal smoothness premise is required for that derivative open.
+
+The bridge source transports the ORIGINAL two-variable G by
+finSuccEquiv and uniqueAlgEquiv into
+Polynomial (Polynomial R). On the exact universal coefficient ring
+RUniv of the Moduli code, this is the existing Moduli.WtildeY.
+It constructs an ALGEBRA equivalence from the actual Y-chart
+coordinate ring to AdjoinRoot WtildeY, thus connecting the new
+differential to the project's pre-existing finite-free/flat chart
+rather than a replacement family.
+
+The projective overlap polynomial is also derived WITHOUT
+denominators. For arbitrary commutative R and z*w=1:
+
+    z^3 * F_Z(x*w,w) = G_Y(x,z).
+
+This identifies the precise defining-equation condition that a
+localization map must satisfy, without falsely asserting that this
+map or a sheaf-gluing equivalence has been constructed.
+
+**Remaining next arrows (priority):**
+1. Construct the actual isomorphism between the original Z-chart
+   localized at the Y-coordinate and the original Y-chart
+   localized at z. Show its generator images are x_Z -> x_Y/z_Y,
+   y_Z -> 1/z_Y, and conversely. The displayed overlap equation
+   is the required ideal-membership proof.
+2. Apply functorial Kähler differentials to that isomorphism and
+   identify the two ACTUAL normalized frame generators using
+   the proved cleared overlap relation, including the residue sign.
+3. Glue the normalized generator across the infinity point of
+   the proper Weierstrass cubic, then compare its H0 line with the
+   ORIGINAL S4/S6 cohomological Hodge determinant.
+4. This genus-one construction is a regression/normalization case;
+   it still does NOT produce global Mumford for arbitrary genus.
+
+**Verification classification:** source candidate only, NOT Lean
+kernel verified. Six new files received basic static delimiter and
+proof-escape scans; 22 #print axioms requests were committed but have
+not run. The mathematical Euler identity and the projective overlap
+polynomial were independently verified by symbolic expansion.
+No GitHub Actions minutes were consumed.
