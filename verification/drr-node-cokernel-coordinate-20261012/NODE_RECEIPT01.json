@@ -1,0 +1,83 @@
+{
+  "session": 52902,
+  "terminal_exit": 1,
+  "terminal_at_utc": "2026-10-12T17:27:04.618785+00:00",
+  "actual_checks": 2,
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T17:26:24.431708+00:00",
+      "finished_at_utc": "2026-10-12T17:26:27.514120+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Lattice/NodeAlgebra.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Lattice/NodeAlgebra.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Lattice/NodeAlgebra.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Lattice/NodeAlgebra.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Lattice/NodeAlgebra.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Lattice/NodeAlgebra.lean": "6c838c6813a29a2b5ba99db76e9a394689ee6e12e72834aa0be3b80fb458ce4b"
+      },
+      "source_unchanged": true,
+      "seconds": 3.082,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4011392,
+        "VmSize": 3945880,
+        "VmHWM": 1133028,
+        "VmRSS": 1130876
+      },
+      "peak_child_rss_kb": 1139456
+    },
+    {
+      "started_at_utc": "2026-10-12T17:26:35.264533+00:00",
+      "finished_at_utc": "2026-10-12T17:27:04.618785+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeCotangentDefect.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeCotangentDefect.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeCotangentDefect.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeCotangentDefect.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeCotangentDefect.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeCotangentDefect.lean": "5f93e3af96e2c61b39393c582531775790684bdbf476673f3cc4b0137208a00b"
+      },
+      "source_unchanged": true,
+      "seconds": 29.354,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4221256,
+        "VmSize": 4155756,
+        "VmHWM": 1416772,
+        "VmRSS": 1416772
+      },
+      "peak_child_rss_kb": 1416020
+    }
+  ],
+  "passed": [
+    "RequestProject.Lattice.NodeAlgebra"
+  ],
+  "failed": "RequestProject.Mumford.NodeCotangentDefect",
+  "diagnostic": "Missing official Algebra.TensorProduct.basis import; producer and audit gated",
+  "marker_archived": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/failed-node01/stop-before-next-source.json",
+  "binding_sha256": "d650dd8a842bf1d80361b824e4e06505a73a3288a1232fc09a9848b390fcabe2"
+}

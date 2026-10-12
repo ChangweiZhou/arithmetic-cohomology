@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Algebraic cores of D.20 (cotangent defect at a node) and P.11 (nodal jet independence)

@@ -1,0 +1,8 @@
+import RequestProject.DRR.Noether.NodeCokernelPresentationCoordinate
+
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBaseProjection_residue
+#print axioms ArithCoh.DRR.Noether.nodeCokernelRelationIdeal_eq
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBaseProjection_surjective
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBasePresentation_exact
+#print axioms ArithCoh.DRR.Noether.nodeCokernelPresentationCoordinate_range
+#print axioms ArithCoh.DRR.Noether.nodeCokernelPresentationCoordinate_sectionOrd

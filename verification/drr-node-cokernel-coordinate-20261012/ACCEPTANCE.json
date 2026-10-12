@@ -1,0 +1,86 @@
+{
+  "parent": "7e5507df41fd010d489d52ea0119a7e25c154a89",
+  "source_paths": [
+    "RequestProject/Lattice/NodeAlgebra.lean",
+    "RequestProject/Mumford/NodeCotangentDefect.lean",
+    "RequestProject/DRR/Noether/NodeCokernelPresentationCoordinate.lean",
+    "Verification/NodeCokernelPresentationCoordinateAudit.lean"
+  ],
+  "successful_source_checks": 3,
+  "ordinary_audit_reports": 6,
+  "accepted_sessions": [
+    52902,
+    30762
+  ],
+  "scope": "One original node projection/presentation/determinant-coordinate producer and two body-identical import-narrowed prerequisites, plus the producer ordinary audit.",
+  "note": "Session52902 passed NodeAlgebra, then failed on a missing official basis import. Session30762 checks the corrected current NodeCotangentDefect, the new producer and its audit.",
+  "actual_original_map": "ArithCoh.Mumford.nodeCanonicalMap",
+  "actual_quotient": "NodeOmega R pi / LinearMap.range(nodeCanonicalMap R pi)",
+  "derived_facts": [
+    "literal base projection through the original dualizing-frame inverse and quotient map",
+    "relation ideal equals (pi)",
+    "base projection surjective and its kernel inclusion exact",
+    "actual kernel-presentation tensor/dual determinant coordinate has inverse-(pi) range",
+    "same generic section 1 has finite-place order count_v((pi))"
+  ],
+  "no_assumed_target_lattice_or_section_order": true,
+  "import_changes_preserve_all_mathematical_bodies": true,
+  "unchanged_inherited_setting": "NodeCotangentDefect: synthInstance.maxHeartbeats 400000",
+  "external_limits": "180 seconds, 6500 MiB, one compiler thread",
+  "ordinary_audit": [
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBaseProjection_residue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelRelationIdeal_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBaseProjection_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBasePresentation_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelPresentationCoordinate_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelPresentationCoordinate_sectionOrd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "remaining": [
+    "Global original Mumford-section gluing and compatibility are not proved.",
+    "No archimedean metric comparison is supplied.",
+    "No full downstream import-graph or branch build was run."
+  ],
+  "prior_torsion_coordinate_commit": "7e5507df41fd010d489d52ea0119a7e25c154a89"
+}

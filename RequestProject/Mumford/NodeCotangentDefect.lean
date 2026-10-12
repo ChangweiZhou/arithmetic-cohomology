@@ -1,6 +1,15 @@
 module
 
-public import Mathlib
+public import Mathlib.RingTheory.Kaehler.Polynomial
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Length
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Abel
 public import RequestProject.Lattice.NodeAlgebra
 
 /-!
