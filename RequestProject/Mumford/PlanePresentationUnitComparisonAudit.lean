@@ -1,0 +1,16 @@
+import RequestProject.Mumford.PlanePresentationUnitComparison
+
+/-! Focused axioms requests; these are NOT proof receipts until compiled in Lean. -/
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.quotientIdentification_coordinate
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.quotientIdentification_partial
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentification
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentification_coordinate
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentification_smul
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.residue_identification_dX
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.residue_identification_dY
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.residue_identification
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.partial_isUnit_of_old
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.residue_equiv_identification
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentification_injective
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentification_surjective
+#print axioms ArithCoh.Mumford.PlanePresentationUnitComparison.kaehlerIdentificationEquiv

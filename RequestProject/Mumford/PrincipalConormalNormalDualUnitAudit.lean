@@ -1,0 +1,11 @@
+import RequestProject.Mumford.PrincipalConormalNormalDualUnit
+
+/-! The local normal-dual producer can be audited BEFORE importing plane adjunction. -/
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.residueUnit_mul_inv
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.residueUnit_inv_mul
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.unitEquationClass_quotient
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalUnitEvaluation_eq
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_coordinate
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_cancellation
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_unique
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_cocycle
