@@ -80,7 +80,8 @@ theorem complexFibrePrincipalOriginalFirstJet_kernel_iff_square
       C σ hSmooth p W i a hW r u z hz).differentiableAt
     have hv := (complexFibrePrincipalChartEvaluationAlgHom_analytic
       C σ hSmooth p W i a hW r v z hz).differentiableAt
-    exact deriv_fun_mul hu hv
+    rw [deriv_fun_mul hu hv]
+    ring
   constructor
   · intro hjs
     rw [complexFibrePrincipalOriginalFirstJet_apply] at hjs
