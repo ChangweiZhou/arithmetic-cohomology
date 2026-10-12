@@ -54,12 +54,12 @@ theorem canonical_component_mass_from_424_uniform
       Tendsto (fun t => v t x i) F (nhds 0))
     (hNorm : (∫ x,
       realHermitianBlock H0 (u0 x) (u0 x) / (gp : ℝ) ∂μ) = 1)
-    (hHppBound : ∀ t i j, |Hpp t i j| ≤ K)
-    (hHpmBound : ∀ t i j, |Hpm t i j| ≤ K)
-    (hHmpBound : ∀ t i j, |Hmp t i j| ≤ K)
-    (hHmmBound : ∀ t i j, |Hmm t i j| ≤ K)
-    (huBound : ∀ t x, x ∈ S t → ∀ i, ‖u t x i‖ ≤ U)
-    (hvBound : ∀ t x, x ∈ S t → ∀ i, ‖v t x i‖ ≤ U) :
+    (hHppBound : ∀ᶠ t in F, ∀ i j, |Hpp t i j| ≤ K)
+    (hHpmBound : ∀ᶠ t in F, ∀ i j, |Hpm t i j| ≤ K)
+    (hHmpBound : ∀ᶠ t in F, ∀ i j, |Hmp t i j| ≤ K)
+    (hHmmBound : ∀ᶠ t in F, ∀ i j, |Hmm t i j| ≤ K)
+    (huBound : ∀ᶠ t in F, ∀ x, x ∈ S t → ∀ i, ‖u t x i‖ ≤ U)
+    (hvBound : ∀ᶠ t in F, ∀ x, x ∈ S t → ∀ i, ‖v t x i‖ ≤ U) :
     Tendsto (fun t => ∫ x in S t,
       fourBlockCanonicalDensity gp gm
         (Hpp t) (Hpm t) (Hmp t) (Hmm t) (u t x) (v t x) ∂μ) F
@@ -70,13 +70,19 @@ theorem canonical_component_mass_from_424_uniform
       ‖(S t).indicator (fun x => fourBlockCanonicalDensity gp gm
         (Hpp t) (Hpm t) (Hmp t) (Hmm t) (u t x) (v t x)) x‖ ≤
           bound x := by
-    apply Filter.Eventually.of_forall
-    intro t
+    filter_upwards [hHppBound, hHpmBound, hHmpBound, hHmmBound,
+      huBound, hvBound] with t hpp hpm hmp hmm huB hvB
     apply Filter.Eventually.of_forall
     intro x
-    exact canonical_indicator_bound_from_coefficients
-      S gp gm hgp hgm Hpp Hpm Hmp Hmm u v K U hK hU
-      hHppBound hHpmBound hHmpBound hHmmBound huBound hvBound t x
+    by_cases hx : x ∈ S t
+    · simp only [Set.indicator_of_mem hx, Real.norm_eq_abs]
+      exact fourBlockCanonicalDensity_uniform_bound gp gm hgp hgm
+        (Hpp t) (Hpm t) (Hmp t) (Hmm t) (u t x) (v t x)
+        K U hK hU hpp hpm hmp hmm (huB x hx) (hvB x hx)
+    · simp only [Set.indicator_of_notMem hx, norm_zero]
+      have hDen : 0 < genusDenom gp gm := genusDenom_pos gp gm hgp hgm
+      dsimp [bound]
+      positivity
   have hIntegrable : Integrable bound μ :=
     canonical_fourBlock_majorant_integrable μ gp gm K U
   exact canonical_component_mass_from_424 F μ S gp gm hgp hgm
