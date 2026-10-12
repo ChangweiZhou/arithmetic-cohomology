@@ -94,14 +94,19 @@ def complexFibreOriginalDoublePointAlgHom :
     have h := complexFibreOriginalLengthTwoEvaluation_mul
       C σ hSmooth p W i a hW r z w hz hw s t
     apply QuadraticAlgebra.ext
-    · have hh := congrArg Prod.fst h
-      simpa only [originalLengthTwoPairMul, QuadraticAlgebra.re_mul] using hh
-    · have hh := congrArg Prod.snd h
-      simpa only [originalLengthTwoPairMul, QuadraticAlgebra.im_mul] using hh
+    · change (T (s * t)).1 = (T s).1 * (T t).1
+      simpa only [originalLengthTwoPairMul] using congrArg Prod.fst h
+    · change (T (s * t)).2 =
+        (T s).1 * (T t).2 + (T s).2 * (T t).1 +
+          (w-z) * (T s).2 * (T t).2
+      have hh := congrArg Prod.snd h
+      dsimp only [originalLengthTwoPairMul] at hh
+      calc
+        (T (s * t)).2 =
+            (T s).1 * (T t).2 + (T t).1 * (T s).2 +
+              (w-z) * (T s).2 * (T t).2 := hh
+        _ = _ := by ring
   · intro c
-    have h : T (algebraMap ℂ (ComplexFibreOpenSectionRing C σ W) c) = (c,0) :=
-      complexFibrePrincipalOriginalFirstJet_constant
-        C σ hSmooth p W i a hW r z hz c
     -- The actual length-two evaluation sends EVERY original scalar to (c,0),
     -- both off and on the diagonal, by its literal dslope definition.
     have hconst :
