@@ -1,0 +1,40 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T06:53:47.592850+00:00",
+  "baseline_commit": "b6afae3aa37b946e2b97df23d96ad751a45363d2",
+  "scope": "Exact producer retained from successful attempt01 source check, with repaired standalone audit passed in attempt02, over eight unchanged accepted predecessors.",
+  "checks": 2,
+  "axiom_reports": 2,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_ne_zero",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_pos"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_dimensional_positive_determinant": "passed",
+    "one_dimensional_positive_determinant": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "strict positivity of the actual limiting quadratic form",
+    "actual compact family, integral period and characteristic identification",
+    "actual Schur complement tending to infinity and zero-mode coefficient limits",
+    "actual compact-family identification, scalar/spin determinant degeneration and genuine flat-torus anchor"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

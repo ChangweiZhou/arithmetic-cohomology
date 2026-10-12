@@ -205,8 +205,11 @@ identification remain explicit inputs.
 
 The subsequent [strict-positive coercivity producer](FINITE_POSITIVE_COERCIVITY_MILESTONE_20261012.md)
 uses compactness to construct the limiting block’s numeric coercivity constant.
-The next geometric bridge is positivity of the actual period block and the
-normalized plumbing/characteristic comparison. Coordinate
+The [positive-determinant producer](FINITE_POSITIVE_DETERMINANT_MILESTONE_20261012.md)
+also derives the limiting determinant sign from strict quadratic positivity,
+without a spectral-decomposition import. The next geometric bridge is
+positivity of the actual period block and the normalized plumbing/characteristic
+comparison. Coordinate
 the geometric family with Wentworth rather than build two incompatible
 families. Reuse DRR's original operator/heat-zeta construction for the
 spectral arms, Faltings's original Green/residue/insertion route for

@@ -19,6 +19,7 @@ dated reports remain historical evidence.
 9. [Checked coercivity from convergent period blocks](Jorgenson/FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md).
 10. [Checked one-node theta polarization factor](Jorgenson/FINITE_THETA_POLARIZATION_MILESTONE_20261012.md).
 11. [Checked finite coercivity from strict positivity](Jorgenson/FINITE_POSITIVE_COERCIVITY_MILESTONE_20261012.md).
+12. [Checked positive determinant from strict positivity](Jorgenson/FINITE_POSITIVE_DETERMINANT_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -48,6 +49,10 @@ The strict-positive finite quadratic-form producer also passes one
 standard-only report and two examples. Compactness now supplies the numeric
 coercivity constant required by the convergent-period bridge; geometric
 strict positivity remains an explicit input.
+
+The positive-determinant producer also passes two standard-only reports
+and two examples. Matrix injectivity and a nonsingular identity-to-matrix
+segment now derive the determinant sign from strict quadratic positivity.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
