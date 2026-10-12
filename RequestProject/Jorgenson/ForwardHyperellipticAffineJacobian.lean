@@ -118,4 +118,37 @@ theorem genusTwo_tangent_plumbing_on_curve (t x y : ℂ)
   rw [genusTwo_tangent_plumbing_identity, hcurve]
   ring
 
+
+/-- The explicit affine fibre satisfies the Jacobian smoothness criterion:
+if the vertical partial derivative 2*y vanishes, then the nonzero
+horizontal derivative is exactly -sexticFormalDerivative t x. -/
+theorem genusTwo_affine_jacobian_nonzero (t x y : ℂ)
+    (ht0 : t ≠ 0) (ht1 : t ≠ 1) (ht4 : t ≠ 4)
+    (hcurve : genusTwoEquation t x y = 0) :
+    sexticFormalDerivative t x ≠ 0 ∨ 2 * y ≠ 0 := by
+  by_cases hy : y = 0
+  · left
+    apply sextic_no_common_formalDerivative_zero t x ht0 ht1 ht4
+    have hr : genusTwoSextic t x = 0 := by
+      have h := hcurve
+      unfold genusTwoEquation at h
+      rw [hy] at h
+      simpa using h
+    exact hr
+  · right
+    exact mul_ne_zero (by norm_num) hy
+
+/-- At every affine ramification point, the coefficient of dy in
+the locally regular form dx/y = 2 dy/f'(x) has nonzero denominator.
+The holomorphic implicit function theorem and actual differential
+pullback remain separate geometric constructions. -/
+theorem genusTwo_branch_implicit_regular (t x : ℂ)
+    (ht0 : t ≠ 0) (ht1 : t ≠ 1) (ht4 : t ≠ 4)
+    (hcurve : genusTwoEquation t x 0 = 0) :
+    sexticFormalDerivative t x ≠ 0 := by
+  have h := genusTwo_affine_jacobian_nonzero t x 0 ht0 ht1 ht4 hcurve
+  rcases h with h | h
+  · exact h
+  · exact False.elim (h (by ring))
+
 end ArithCoh.Jorgenson.ForwardHyperelliptic
