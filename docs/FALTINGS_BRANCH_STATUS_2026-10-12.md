@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked equation-independent function on the original ideal fibre
+
+The [principal Cartier norm checkpoint](FALTINGS_ORIGINAL_PRINCIPAL_CARTIER_NORM_2026-10-12.md) derives zero evaluation of the original pole-ideal equation and constructs the reciprocal-coefficient function on its actual point-pullback fibre. It proves independence of the regular equation using actual chart evaluation and the produced unit. Four producers and six standard-only reports passed. Positivity/Hermitian structure and specialization to the constructed global Green regular part remain next; global descent and original determinant insertion are not yet asserted.
+
 ## Checked common-refinement coherence and literal Green covariance
 
 The [common-refinement and Green-change checkpoint](FALTINGS_COMMON_REFINEMENT_GREEN_CHANGE_2026-10-12.md) produces a common affine neighborhood for two actual Cartier frames, proves their original point-fibre transition is the same affine evaluator used analytically, and proves reciprocal covariance of the defined Green coefficients including the pole. Four new producers and ten standard-only reports passed. The next gate is their actual principal-chart attachment and frame-independent ideal-fibre norm, followed by the genuine dual O(p) fibre and original insertion coherence. Historical sections below retain their earlier scope.

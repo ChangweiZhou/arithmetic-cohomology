@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.CartierPointKernelEvaluation
+#print axioms ArithCoh.Archimedean.sectionEvaluation_mem_point_kernel
+#print axioms ArithCoh.Archimedean.sectionEvaluation_point_equation_zero
