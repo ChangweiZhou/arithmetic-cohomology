@@ -2,7 +2,7 @@
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Working branch:** `codex/wentworth-branch`  
-**Last refreshed:** 2026-10-12 (America/New_York), third G1C iteration: neck open embedding and original global charted-space  
+**Last refreshed:** 2026-10-12 (America/New_York), fourth G1C iteration: source-level sewn IsManifold and joint t-topology  
 **Primary objective:** formalize original Wentworth bosonization normalization from actual global Riemann surfaces, not merely the reverse conditional recurrence.
 
 ## Update convention for EVERY iteration
@@ -21,8 +21,8 @@
 | G1A | Original one-cap real/complex exterior DtN on maximal H¹; exact two-circle physical normal and rank-one correction | **Source-candidate** | Kernel acceptance/axiom provenance remains untested at user's no-build instruction; full complex harmonic PDE converse is not asserted |
 | G1B | True angular sewing on Haar L², two-cap scaled DtN, zero/length accounting, rank-one correction and small-mass constant kernel | **Source-candidate** | Identify these with actual cut-surface physical harmonic boundary operators in a global analytic smoothing |
 | G1C-1 | Two fixed original compact curves/charts, genuine disk cuts for small nonzero t, no-collapse quotient, scalar descent, compact/Hausdorff fibres | **Source-candidate; underlying fixed-t geometry assembled** | Kernel acceptance untested; proper analytic total-family construction remains G1C-3 |
-| G1C-2 | Genuine fixed-t sewn complex-curve neck and full topological atlas | **Source-candidate open neck embedding, true OpenPartialHomeomorph, lifted unchanged core charts and global ChartedSpace; NOT IsManifold** | **FIRST MATHEMATICAL LEAF:** prove every selected sewn chart transition analytically compatible, then build genuine complex IsManifold |
-| G1C-3 | Proper holomorphic t-family and stable central node | **Partially addressed: original fixed curves, t-indexed compact fibres and one joint open holomorphic (t,z) neck** | Give the full dependent total space a jointly compatible complex analytic topology and proper holomorphic projection; construct/study t=0 nodal fibre |
+| G1C-2 | Fixed-t sewn complex-analytic curve | **SOURCE-CANDIDATE: nine holomorphic chart-transition cases and constructed `IsManifold (modelWithCornersSelf ℂ ℂ) ω`, uncompiled** | Kernel acceptance pending by instruction; total-family holomorphic atlas remains G1C-3 |
+| G1C-3 | Proper holomorphic t-family and stable central node | **Partially addressed: fixed compact analytic fibre candidates, joint open (t,z) neck and newly constructed total point topology with continuous projection/fibre inclusions** | **FIRST OPEN GEOMETRIC FRONTIER:** show total joint-neck map is an open holomorphic chart and fibre topology matches induced topology; lift fixed original core atlases to total space; prove properness and central t=0 node |
 | G1C-4 | Actual Dirichlet solutions and physical Neumann jump on cut X_t with conformal/Arakelov metric | **Mathematically open** | Global harmonic PDE trace/normal equivalence, matched H¹ graph core, physical outward normals/conformal factor and seam arclength; identify with two-cap sewn normal, not by definition |
 | G2 | Primed actual jump determinant and normalized limit 1/2 | **Mathematically open** | Schatten-1 or relative-zeta determinant framework for the ORIGINAL physical jump, convergence from the actual rank-one presentation and special-value normalization |
 | G3 | Original BFK gluing and shrinking disk zeta normalization | **Mathematically open** | Prove geometry-level BFK formula on the constructed actual family with right disk, length and zero-mode factors |
@@ -169,3 +169,63 @@ Targeted source-only repair commits in this iteration adjusted open-seam predica
 GitHub read-back confirmed all 12 new Lean source files are present. A STATIC text scan detected no literal `sorry`, `admit`, or `axiom` declarations in these newly authored files. This is **NOT** Lean elaboration, theorem-kernel verification, an axiom audit, or mathematical certification. Per user instruction neither local nor GitHub Actions compilation was performed. There were no new branches or merges.
 
 **Next exact first leaf:** GLOBAL HOLOMORPHIC `IsManifold` compatibility of the concrete sewn charted-space transition maps, followed by one proper holomorphic t-family and central node. The neck open-image gap should not be reproved from scratch, and Fourier model/zeta arithmetic should not be duplicated.
+
+
+## Iteration 2026-10-12 — G1C-2D complete original chart transitions and G1C-3 joint family topology
+
+**Baseline branch head**: `2035daf026e01a8a8135cd96fd91ad464e24bb0e`  
+**Newest mathematics source commit before this log**: `12bd314288d1e195393901cfc96003bc9269b90e`  
+**Execution policy**: existing `codex/wentworth-branch`, no branch creation, Lean/lake compilation, GitHub CI/Actions, axiom certification or duplicate detached Fourier modeling.
+
+### Mathematical bisection of the former first open leaf G1C-2D
+
+The previous iteration built a REAL `ChartedSpace ℂ` on the ORIGINAL quotient of the two compact complex curves, using the correct t/z neck and unchanged original chosen-core charts, but it had not discharged ALL analytic transition pairs.
+
+This iteration addressed that precise leaf by breaking the true atlas into nine ordered pairs:
+
+| From | To | Exact source producer / status |
+|---|---|---|
+| Original positive core | Original positive core | Existing original chart-transition theorem restricted/lifted; NEW analytic theorem candidate |
+| Original negative core | Original negative core | Same construction on the independent original negative compact curve; NEW analytic theorem candidate |
+| Original positive core | True neck | Exact same original curve-point witness and marked coordinate; NEW source-wide holomorphy candidate |
+| True neck | Original positive core | Inverse comparison of actual partial homeomorphisms and original marked-to-chosen transition; NEW candidate |
+| Original negative core | True neck | Actual t/w of unchanged negative marked coordinate, with denominator nonzero from original geometry; NEW candidate |
+| True neck | Original negative core | Analytic inverse of the explicitly constructed original reciprocal partial homeomorphism composed with original chosen/marked inverse; NEW candidate |
+| Positive core | Negative core | Empty ACTUAL source, because original exterior open cores lie in opposite sides of the physical sewn quotient; NEW candidate |
+| Negative core | Positive core | Same empty-source proof in reverse; NEW candidate |
+| True neck | True neck | Actual identity on neck chart overlap; NEW candidate |
+
+### Source modules added (13 files)
+
+1. `WentworthPlumbingOriginalCoreCoreAnalyticTransitions.lean` — generic honest `OpenPartialHomeomorph` restriction lemma (restricted chart transitions equal old originals on their true source); actual plus/plus and minus/minus sewn lifted transition analyticity via `lift_openEmbedding_trans` and existing `ComplexFibreGlobalTransitions`.
+2. `WentworthPlumbingOriginalCoreNeckAnalyticComposition.lean` — original marked-to-chosen analytic inverse and both chosen/marked directions, analytic t/z on the genuine nonzero coordinate locus, and analytic chosen-to-sewn-neck/neck-to-chosen scalar compositions for the original negative cap.
+3. `WentworthPlumbingOriginalLiftedCoreChartEvaluation.lean` — genuine sewn lifted old-core chart value equals the unchanged chosen coordinate on each original compact-fibre point, and its inverse recovers precisely that old sewn point, both signs.
+4. `WentworthPlumbingOriginalMixedChartPointwise.lean` — actual chosen-core-to-physical-neck transitions, on concrete ORIGINAL same-point witnesses: positive old marked identity, negative true t/w.
+5. `WentworthPlumbingOriginalPlusCoreNeckAnalytic.lean` — source-exhaustiveness of the actual positive sewn mixed transition: every source point comes from an original plus exterior curve point and real OUTER neck coordinate, forcing analytic agreement on the COMPLETE transition domain.
+6. `WentworthPlumbingOriginalMinusCoreNeckAnalytic.lean` — negative sewn mixed source-exhaustiveness using the opposite strict INNER neck coordinate, and full negative core-to-neck AnalyticOnNhd via t/old-marked.
+7. `WentworthPlumbingOriginalPlusNeckInverseAnalytic.lean` — generic EXACT reverse analytic comparison of partial homeomorphisms sharing original source-value agreement; applies original marked-to-chosen analytic inverse to the TRUE sewn positive neck-to-core transition.
+8. `WentworthPlumbingOriginalReciprocalOpenPartial.lean` — constructs the ACTUAL original holomorphic reciprocal t/w as an OpenPartialHomeomorph of ℂ punctured at 0, with inverse itself and analyticity of both directions; the physical complex parameter t!=0 is explicit.
+9. `WentworthPlumbingOriginalMinusNeckInverseAnalytic.lean` — builds actual original negative mixed partial comparison `(oldChosen.symm.trans marked).trans(original t/w)`, proves source containment and exact value agreement on the full ACTUAL sewn transition domain, and derives reverse analyticity via original marked-to-chosen and the genuine reciprocal inverse.
+10. `WentworthPlumbingOriginalOppositeCoreDisjoint.lean` — proves actual positive/negative original exterior open cores disjoint, each lifted old chart supported on its original core, so the two cross-component chart transitions have EMPTY source.
+11. `WentworthPlumbingOriginalGlobalIsManifold.lean` — explicit original three-type chart family; all NINE ordered transition cases; uses exactly the repository's existing `ComplexFibreIsManifold` proof pattern with `AnalyticOnNhd.contDiffOn_of_completeSpace` and `isManifold_of_contDiffOn` to construct a complex C^ω `IsManifold` theorem candidate on the ACTUAL original compact Hausdorff sewn fibre.
+12. `WentworthPlumbingOriginalTotalFamilyTopology.lean` — constructs the ORIGINAL parameter-dependent prequotient `Σ t, Sum(original fixed-curve cuts at a(t))` inside a single fixed ambient punctured-parameter-disk × original-plus/minus-complex-fibre product; equips the sewn TOTAL dependent carrier with the correct quotient topology and proves the true complex parameter projection continuous.
+13. `WentworthPlumbingOriginalFixedFamilyAnalyticFibres.lean` — attaches the candidate complex `IsManifold`, compactness and Hausdorffness to EVERY nonzero sewn fibre of the ONE fixed original marked-curve family; constructs the continuous inclusion of an original individual cut/quotient fibre into the jointly topologized total sewn family and keeps its complex t parameter literal.
+
+An existing source module `WentworthPlumbingOriginalPlusCoreNeckAnalytic.lean` was refactored to expose its exact `source containment + EqOn` comparison so the reverse case reuses the SAME real original geometric witnesses. One source-level geometric marked-chart substitution was repaired. These are not independent new geometry assumptions.
+
+### Precise completed-versus-open boundary
+
+- **G1C-2D (all actual source-level pairwise chart transition cases):** SOURCE-CANDIDATE FILLED. At fixed nonzero t the original sewn point quotient now has an explicit complex C^ω `IsManifold` source endpoint, derived from all nine actual chart pair cases and the existing accepted/source original compact-fibre analytic chart theorems. It has NOT been elaborated/compiled; this is not a certified Lean or proven paper result.
+- **G1C-3A (family topology):** PARTIALLY FILLED. The ORIGINAL total-family point topology is now defined from genuine continuously varying original complex-curve points with t-dependent cut inequalities rather than a disjoint sigma topology. The actual original family parameter projection and fixed-t fibre inclusion maps have continuous source candidate theorems.
+- **G1C-3B (FIRST remaining mathematical leaf):** The already constructed jointly open `(t,z)` neck domain must be made an ACTUAL **holomorphic open chart** of the NEW joint total-family topology; prove its map to total points continuous, injective, OPEN with continuous inverse on its image, with the original fibrewise analytic neck charts. Construct/attach joint original-plus/minus fixed-core charts. Show induced fibre topology agrees with the old `X_t` quotient topology and that these are jointly complex-analytic transitions. Then establish proper holomorphic projection over a punctured disk, plus stable nodal central fibre at t=0. Having compact analytic individual fibres or a continuous projection is NOT a proof of a proper holomorphic total family.
+- **G1C-4:** Still mathematically OPEN: matched global original harmonic Dirichlet/normal PDE solutions on the SAME holomorphic family and identification with the source-built two-cap sewn Dirichlet-to-Neumann operator, with conformal/Arakelov metric, radius and boundary length normalization.
+- **G2:** Still OPEN: actual original physical primed jump spectral determinant, Schatten/Fredholm or relative-zeta identification and normalized t→0 limit 1/2.
+- **G3:** Still OPEN: global BFK gluing and shrinking disk determinant on the same X_t, including true zero/length sectors.
+- **G4:** Still OPEN: global normalized periods/Fay/prime-form/Arakelov canonical densities and physical Polyakov–Alvarez anomalies.
+- **G5:** Still OPEN: actual Faltings/delta degeneration, genus-one anchor, and original unconditional Wentworth bosonization coefficient.
+
+### Certification statement
+
+All 13 new Lean source modules were retrieved from the existing branch during this iteration. One documentation-only line in the `IsManifold` module initially began with the phrase `axiom audit`; this was rewritten to avoid a false static proof-hole flag. No `sorry`, `admit` or declared custom `axiom` proof holes are intended. **This is a text inspection, not Lean compilation, elaboration, kernel acceptance, recursion axiom audit or mathematical certification.** The existing imported dependency graph may still contain incomplete assumptions. No builds/CI/Actions, new branches, or unrelated merges.
+
+**Next iteration mathematical focus:** the actual `(t,z)` neck chart **in the joint total-family topology**, its open image, inverse, and holomorphic transition with the two UNCHANGED original core families, followed by the stable nodal central fibre. Avoid revisiting the already source-filled fixed-t chart compatibility or detached Fourier/determinant models.
