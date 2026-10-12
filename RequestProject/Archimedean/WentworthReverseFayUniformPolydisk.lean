@@ -3,7 +3,8 @@ module
 public import RequestProject.Archimedean.WentworthReverseFayBanachDivision
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
