@@ -481,3 +481,6 @@ The actual square Gaussian theta sum now supplies the full analytic functional-e
 
 [Checked narrow positive heat Mellin convergence](HEAT_POSITIVE_MELLIN_CONVERGENCE_MILESTONE_20261012.md)
 The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-module closure. Its small-time and large-time bounds are derived, while Dirichlet interchange remains a separate producer.
+
+[Checked actual square completed Mellin function](SQUARE_THETA_COMPLETED_MELLIN_MILESTONE_20261012.md)
+The actual square completed Mellin function now has an entire regular part, its functional equation, both residues and a proved finite-part limit. That finite part remains an actual integral to evaluate.

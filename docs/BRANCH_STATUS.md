@@ -64,6 +64,7 @@ dated reports remain historical evidence.
 54. [Checked narrow regularized heat Mellin remainder](Jorgenson/HEAT_MELLIN_REMAINDER_MILESTONE_20261012.md).
 55. [Checked actual square theta functional-equation data](Jorgenson/SQUARE_THETA_FE_PAIR_MILESTONE_20261012.md).
 56. [Checked narrow positive heat Mellin convergence](Jorgenson/HEAT_POSITIVE_MELLIN_CONVERGENCE_MILESTONE_20261012.md).
+57. [Checked actual square completed Mellin function](Jorgenson/SQUARE_THETA_COMPLETED_MELLIN_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -259,6 +260,8 @@ The narrow regularized heat remainder now has a genuine convergent and holomorph
 The actual square Gaussian theta sum now supplies the full analytic functional-equation data: continuity, rapid decay, Poisson reciprocity and both computed constant terms. No determinant value is assumed.
 
 The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-module closure. Its small-time and large-time bounds are derived, while Dirichlet interchange remains a separate producer.
+
+The actual square completed Mellin function now has an entire regular part, its functional equation, both residues and a proved finite-part limit. That finite part remains an actual integral to evaluate.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
