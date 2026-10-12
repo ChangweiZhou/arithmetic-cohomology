@@ -52,6 +52,25 @@ abbrev arithmeticOriginalTopExtSerreLambdaLine :=
     (arithmeticOriginalTopExtSerreTarget C hL)
     (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
 
+/-- The concrete original S4 finite-Čech comparison of the
+actual old Serre coefficient sheaf and the original Yoneda top-Ext
+coefficient sheaf. This is a map of the genuine retained two-term
+cochain complexes, with their ACTUAL DIFFERENTIALS, induced by
+the already constructed O_X-module SHEAF isomorphism. -/
+def arithmeticOriginalTopExtSerreCechComparison :=
+  commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+    (arithmeticOriginalTopExtSerreTargetIso C hL).hom
+
+/-- The actual original cochain map is a QUASI-ISOMORPHISM, because
+the original sheaf map is an actual isomorphism and the S4
+comparison was constructed on the full retained Čech complexes.
+It is not merely an abstract rank equality or a supplied H0/H1
+identification. -/
+theorem arithmeticOriginalTopExtSerreCechComparison_isQuasiIso :
+    IsQuasiIso (arithmeticOriginalTopExtSerreCechComparison C L hL) :=
+  commonCechTruncationMap_isQuasiIso C.toProjectiveFlatRelativeCurve
+    (arithmeticOriginalTopExtSerreTargetIso C hL)
+
 /-- Actual integral determinant transport of the original geometric
 S6 Serre coefficient line to the original top-Ext coefficient line.
 The map is induced by the original sheaf isomorphism, not by a chosen
