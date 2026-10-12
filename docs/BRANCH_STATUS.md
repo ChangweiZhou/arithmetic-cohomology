@@ -17,6 +17,7 @@ dated reports remain historical evidence.
 7. [Full-paper endpoint bisection and first missing producers](Jorgenson/END_TO_END_BISECTION_20261012.md).
 8. [Checked arbitrary-genus one-node theta producer](Jorgenson/FINITE_THETA_ONE_NODE_KERNEL_MILESTONE_20261012.md).
 9. [Checked coercivity from convergent period blocks](Jorgenson/FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md).
+10. [Checked one-node theta polarization factor](Jorgenson/FINITE_THETA_POLARIZATION_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -36,6 +37,11 @@ The new finite-period coercivity producer also passes three standard-only
 reports and two examples. Entrywise convergence to a fixed coercive block
 now produces the uniform family bound used by the one-node limit. The
 fixed limiting coercivity and actual geometric identification remain inputs.
+
+The finite-theta polarization producer also passes four standard-only
+reports and two examples. Its exact block determinant supplies the half-log
+normalizing factor for the zero-argument theta limit. Actual period-block
+identification and limiting positivity remain inputs.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

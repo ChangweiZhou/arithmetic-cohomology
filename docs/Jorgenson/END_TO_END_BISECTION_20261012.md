@@ -64,8 +64,9 @@ The first absent producers on its independent arms are:
 2. Identification of the actual family with the now-checked arbitrary-genus
    transverse theta L1 bound and one-node/log-norm limit. The analytic series
    producer is proved from explicit Schur/coefficient hypotheses. Its
-   geometric inputs and the actual polarization determinant factor in the
-   normalized theta metric remain missing. Other branch theta
+   geometric inputs remain missing. The exact Schur-block polarization factor
+   in the zero-argument theta norm is now checked separately; identifying
+   the geometric matrix and characteristics is still required. Other branch theta
    perturbation/log-metric drafts retain their earlier evidence status.
 3. The matched scalar and spin relative determinant limits in Theorems
    3.11 and 3.12. The spin arm needs the actual family parametrix, uniform
@@ -197,9 +198,10 @@ now pass in the six-module receipt linked above. Their proofs derive
 convergence rather than assume it, removing the former analytic dimensional
 restriction. The subsequent [finite-period coercivity producer](FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md)
 also derives the eventual uniform bound from entrywise convergence to a
-fixed coercive block. The actual polarization determinant factor is the
-next analytic bridge; limiting positivity and geometric identification
-remain explicit inputs.
+fixed coercive block. The subsequent [theta-polarization producer](FINITE_THETA_POLARIZATION_MILESTONE_20261012.md)
+computes the actual finite Schur-block determinant and supplies the normalized
+zero-argument logarithmic limit. Limiting positivity and geometric period
+identification remain explicit inputs.
 
 After that, the next bridge is positive-definite period-block coercivity
 and the actual normalized plumbing/characteristic comparison. Coordinate
