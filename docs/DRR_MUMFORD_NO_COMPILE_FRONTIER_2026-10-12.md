@@ -11,7 +11,11 @@
    - `originalAffineKernelDifferential_injective_of_smooth` uses the existing genuinely smooth splitting, not a new injectivity axiom. `originalAffineKernelDifferential_shortExact_of_smooth` packages the real short-exact affine sequence.
    - **Important boundary:** this is the algebraic affine comparison; it is NOT YET the equality of the original `originalConormalDifferential` SHEAF map and the affine cotangent map on ALL original projective charts. That sheaf comparison and restriction cocycle remain necessary.
 
-2. `RequestProject/Mumford/WeierstrassIntegralAdjunctionOverlapScalar.lean`:
+2. `RequestProject/Archimedean/ComplexFibreOriginalConormalCotangentExact.lean`:
+   - Instantiates the affine conormal map and exactness on each **genuine projective complex-fibre chart** through `complexFibreCoordinatePolynomialExtension C σ i`, whose polynomial evaluation map is actually proved surjective.
+   - Provides the original chart generator derivative, exactness at the ambient differential module, and quotient Kähler projection surjectivity; the comparison with the restricted global sheaf differential remains open.
+
+3. `RequestProject/Mumford/WeierstrassIntegralAdjunctionOverlapScalar.lean`:
    - Uses original `yOverlap`, `yZ`, `yZinv` and the already derived derivative coefficients from `WeierstrassOverlapKaehler`.
    - Computes the oriented Z/Y overlap Jacobian scalar `-w^3`, original equation scaling `F=w^3G`, and their **exact** `(-1)(-w^3)(w^3)^{-1}=1` cancellation.
    - Valid over a general commutative ring on the true overlap; no discriminant inverse, no partial-derivative inverse, and no arbitrary dualizing transition unit.
