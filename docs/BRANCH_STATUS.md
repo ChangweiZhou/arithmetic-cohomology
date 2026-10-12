@@ -7,6 +7,46 @@ dated reports remain historical evidence.
 
 
 
+
+## October 12 original top-Ext Serre for every coefficient L (sixth iteration)
+
+**Source-only, no Lean or new branch.** Extend the previous fixed-embedding
+top-Yoneda-Ext adjunction from the structure sheaf to EVERY locally
+rank-one original coefficient sheaf L.
+
+New `RequestProject/SerreLambda/` producers:
+
+- `ArithmeticOriginalTopExtSerreTarget.lean`: true Ext-adjunction
+  coefficient SHEAF, canonical comparison to original
+  `omegaAdj ⊗ L⁻¹`, contravariant functoriality and exact
+  pure/triple-section Yoneda normalization.
+- `ArithmeticOriginalTopExtSerreDeterminant.lean`: original actual
+  two-term S4 Čech map, strict left/right inverse and coefficient
+  naturality; the corresponding S6 integral determinant is the
+  original trace-induced `SERRE_lambda` followed by the actual
+  geometric sheaf map. Equalities identify it with the original
+  finite-model trace, arbitrary-cover family and real S4 determinant
+  transport, not a newly chosen scalar.
+- `ArithmeticOriginalTopExtCohomology.lean` and
+  `ArithmeticOriginalTopExtCohomologyNaturality.lean`: actual H0
+  kernel and FULL H1 cokernel linear equivalences and their
+  transports to the original derived sheaf-cohomology modules;
+  H0 equals the native sheaf cohomology map, and actual Čech
+  H0/H1 maps commute with original coefficient morphisms.
+
+Three new focused `Verification/ArithmeticOriginalTopExt*Audit.lean`
+files were staged but **NOT executed**. All four new
+producer modules remain **UNCOMPILED SOURCE CANDIDATES**.
+See [sixth-iteration technical handoff](MUMFORD_ORIGINAL_EXT_SERRE_ALL_COEFFICIENTS_2026-10-12.md).
+
+**Not resolved:** intrinsic Grothendieck dualizing/tracial
+comparison across different embeddings; canonical general-genus
+Mumford section and the orders of that same section; analytic
+GAGA/Quillen/Deligne metric equality and absolute arithmetic DRR.
+The previously separately kernel-checked conormal exactness
+retains its own checked receipt; it does not check these files.
+
+
 ## October 12 original Yoneda Ext → arithmetic adjunction (fifth iteration)
 
 **Source-only continuation, no Lean compilation or new branch.**
