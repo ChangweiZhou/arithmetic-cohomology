@@ -1,0 +1,78 @@
+{
+  "at": "2026-10-12T06:40:40.281626+00:00",
+  "source_owner": "Existing Faltings0322 candidates, reused unchanged",
+  "status": "Four independent unaccepted import repairs: H0 adds exactly Adjunction.Whiskering, other three unchanged and unattempted",
+  "sources_in_order": [
+    "RequestProject/SheafCohomology/H0Sections.lean",
+    "RequestProject/Geometry/MayerVietorisBridge.lean",
+    "RequestProject/Geometry/P1Laurent.lean",
+    "RequestProject/Geometry/P1Scheme.lean"
+  ],
+  "source_sha256": {
+    "RequestProject/SheafCohomology/H0Sections.lean": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+    "RequestProject/Geometry/MayerVietorisBridge.lean": "a42b295a78003327713b2f4ee6364d720ecb5f611d5debfc3c999b67ed315abc",
+    "RequestProject/Geometry/P1Laurent.lean": "e431bb44a58d0cbcb7c25c5240a9cb7d636a7096f9adca36d2024d8c62116b34",
+    "RequestProject/Geometry/P1Scheme.lean": "63a09e51fbc61c882857c2af5df6062ce917080a4d5afef46a2e459d1974716c"
+  },
+  "config_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "original_manifest_rows": [
+    {
+      "path": "RequestProject/SheafCohomology/H0Sections.lean",
+      "original_sha256": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+      "candidate_sha256": "79fe8a4f2e6a17de4cc84378d807536b81726cbd8be530e26b3a9e9b7d349f53",
+      "change": "Only replaces the umbrella Mathlib import; all mathematical text unchanged.",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic"
+      ],
+      "diagnostic_path": "Diagnostics/NarrowImports/H0Sections.lean"
+    },
+    {
+      "path": "RequestProject/Geometry/MayerVietorisBridge.lean",
+      "original_sha256": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+      "candidate_sha256": "a42b295a78003327713b2f4ee6364d720ecb5f611d5debfc3c999b67ed315abc",
+      "change": "Only replaces the umbrella Mathlib import; all mathematical text unchanged.",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris",
+        "Mathlib.GroupTheory.QuotientGroup.Basic"
+      ],
+      "diagnostic_path": "Diagnostics/NarrowImports/MayerVietorisBridge.lean"
+    },
+    {
+      "path": "RequestProject/Geometry/P1Laurent.lean",
+      "original_sha256": "b929bd09ebe2b3397ce98ee4915fc3cd9369edc47693a640cfaa9d98703be51d",
+      "candidate_sha256": "e431bb44a58d0cbcb7c25c5240a9cb7d636a7096f9adca36d2024d8c62116b34",
+      "change": "Only replaces the umbrella Mathlib import; all mathematical text unchanged.",
+      "imports": [
+        "Mathlib.LinearAlgebra.Finsupp.Defs",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "diagnostic_path": "Diagnostics/NarrowImports/P1Laurent.lean"
+    },
+    {
+      "path": "RequestProject/Geometry/P1Scheme.lean",
+      "original_sha256": "ea99faae9005fee91f6229f949bcf2005e9618e32990a84766bedc4b6b1626db",
+      "candidate_sha256": "63a09e51fbc61c882857c2af5df6062ce917080a4d5afef46a2e459d1974716c",
+      "change": "Only replaces the umbrella Mathlib import; all mathematical text unchanged.",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme",
+        "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization",
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+        "Mathlib.Algebra.Polynomial.Laurent",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Ring"
+      ],
+      "diagnostic_path": "Diagnostics/NarrowImports/P1Scheme.lean"
+    }
+  ],
+  "scope": "Every target imports only cached official Mathlib modules; no project prerequisites",
+  "caps": {
+    "memory_mib": 6500,
+    "seconds": 180
+  },
+  "helper_sha256": "d639e826fef3fdeb2b08c012ba99156561d5bd3d0998126164fe7d73a00c2622",
+  "independent_failure_protocol": "Capture the exact one-target Lake child status and archive only its source-bound matching stop marker before the next independent source; any mismatch aborts the gate."
+}
