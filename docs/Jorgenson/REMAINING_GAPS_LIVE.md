@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `60b6a7db9221b11b73a1d995c86a8f596c545c60`
+**Latest audited source-edit head:** `7ce041d1af863a42f31f16bf5c439c4610956b2c`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -40,7 +40,7 @@ proof certification. No new branch is allowed.
 | J04 | Shift-uniform row error and `s->1` Tannery for arbitrary `a in R`, `b>0` | **Source candidate constructed** (2026-10-12 iteration 2) | `ForwardEllipticAllScaleRows`, `ForwardEllipticAllModuliRowTannery`, `ForwardEllipticOriginalRowEtaLimit`; correct two-exponent dominating function for `r<1`, uniform `C_b m^(-3/2)`; removes old `b>=1` restriction |
 | J05 | Genuine b-scaled Gamma-zeta pole and finite constant, keeping `pi/b` and `-log b` | **Source candidate constructed** (iteration 2) | `ForwardEllipticScaledGammaPole`; derives scaling derivative from actual real power and previous `ForwardKroneckerZetaPoleGamma` |
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
-| **J07** | **ORIGINAL** arbitrary-`tau` Epstein `Z²\{0}` Dirichlet sum equals the J06 expression for real `s>1`, with genuine absolute Fubini and index/sign bookkeeping | **OPEN MATHEMATICAL PRODUCER; first independent remaining elliptic cut** | Reuse `ForwardSquareEpsteinOriginalRowSplit` pattern, but the original shifted rows are NOT even in `n`; split only in `m`, pair `m` with `-m` by simultaneous `n->-n`, then sum each `n in Z` exactly |
+| **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression on real s>1, with genuine Fubini | **PARTIAL SOURCE CANDIDATE; full Z² summability and zeta-row attachment still OPEN** | `ForwardEllipticOriginalEpsteinSplit.lean` now defines true original Z² kernel, establishes simultaneous (m,n)↦(-m,-n) symmetry and correct conditional Fubini split. Next prove unconditional full-lattice summability and zero/continuum zeta row identities |
 | **J08** | Identify original general-period area-one completed theta Mellin with J07 Epstein Dirichlet on `Re(s)>1`, then derive derivative at zero and `b²*|eta(tau)|^4` raw scalar determinant | **OPEN MATHEMATICAL PRODUCER** | Reuse `ForwardEllipticAreaOneThetaMellin`, `ForwardSpinCoverOriginalDirichlet`; track `(4pi²/b²)^(-s)` and `Z(0)=-1` |
 | **J09** | Evaluate THREE genuinely twisted spin determinants via actual index-two cover scalar determinants and original closed twisted Dolbeault/Dirac graph | **PARTIAL source candidate / OPEN original-operator identification** | `ForwardSpinCoverDeterminantRatio`, `ForwardSpinCoverOriginalDirichlet` already give original Fourier ratio; J08 supplies missing eta values, but spin operator and zero-mode frame normalization require proof |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
@@ -54,7 +54,7 @@ proof certification. No new branch is allowed.
 
 ### Mathematical order after iteration 2
 
-The leading remaining **elliptic** cut is now **J07**, not a generic
+The leading remaining **elliptic** cut is now the **unconditional summability and zeta-row attachment within J07**, not a generic
 uniform-shift lemma. This is a strict reverse-bisection result:
 
 ```
@@ -109,20 +109,27 @@ universal Jorgenson theorem.
   assembles the genuine **row expression's** first Laurent constant,
   using real zeta at 2, scaled pole and the source-level original
   eta row limit. The zero row and eta prefactor cancel exactly.
-- **First remaining mathematical gap after this iteration: J07**, the
-  genuinely independent original elliptic `Z²` Epstein-to-row
-  identification; subsequently J08–J10 and J11–J17.
+- **J07 begun:** `ForwardEllipticOriginalEpsteinSplit.lean` builds
+  the independent original arbitrary-τ Z² kernel and proves the
+  simultaneous-parity / conditional-Fubini split, without the false
+  claim of separate m/n parity for a nonrectangular torus.
+- **First remaining mathematical gap after this iteration: J07** now
+  consists of genuinely independent full-lattice summability and
+  attaching the zero/continuum Riemann-zeta rows; subsequently
+  J08–J10 and J11–J17.
 - **No compilation / kernel audit / Actions / new branch.**
-  All four newly authored Lean files are **source candidates**.
+  All five newly authored Lean files are **source candidates**.
 
 ## Next-iteration protocol
 
 1. Fetch the current head and this ledger; look for concurrent changes
    before editing. Never create a replacement branch.
-2. Work on J07 using the original quadratic `ForwardEllipticOriginalSpectrumQuadratic`,
-   with exact zero mode and summability. Avoid importing
-   the already checked square parity lemmas as if they applied to
-   arbitrary horizontal `a`.
+2. Finish J07 via two distinct mathematical producers: first prove
+   `Summable (originalGeneralEpsteinKernel a b s)` for s>1 from
+   original all-scale shifted real rows and Gamma integrals; then
+   identify the true zero row and continuum series with Riemann zeta.
+   Reuse `ForwardEllipticOriginalEpsteinSplit` for the correct
+   simultaneous parity, never separate m/n evenness for a≠0.
 3. Once J07 is authored, *append another iteration entry* and update
    this table, retaining status distinctions.
 4. If J07 is not reached, record the FIRST missing producer within
