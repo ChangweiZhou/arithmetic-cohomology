@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichlet
 public import RequestProject.Jorgenson.ForwardFlatTorusZetaInputs
-public import RequestProject.Jorgenson.ForwardSquareMellinDerivative
+public import RequestProject.Jorgenson.ForwardSquareZetaRegularization
 
 /-!
 # The genuine square-torus spectral Dirichlet/Mellin bridge
