@@ -1,0 +1,40 @@
+# Mumford branch status
+
+Updated 2026-10-12 for `codex/mumford-branch`. Reviewed source snapshot:
+[`e1f60e2f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e1f60e2fdc3fb9a2dc5c557792760e54d27316d8).
+This page is the branch's current navigation and proof-boundary summary;
+dated reports remain historical evidence.
+
+## Start here
+
+1. [Global fixed-section integration](DRR_GLOBAL_MUMFORD_FIXED_SECTION_INTEGRATION_2026-10-11.md), especially Iteration 7 for the latest Weierstrass dualizing-sheaf frontier.
+2. [Canonical-divisor CP1 producer and exact missing arrows](DRR_CP1_CANONICAL_DIVISOR_ORIGINAL_S6_2026-10-11.md).
+3. [Fixed-section Noether bridge](DRR_MUMFORD_SECTION_NOETHER_BRIDGE_2026-10-11.md) and [historical CP2 receipt boundary](DRR_CP2_HASHED_VERIFICATION_FRONTIER_2026-10-11.md).
+4. [Frozen target](DRR_STAGE1_CONSTITUTION.md) and [CP1–CP6 dependency map](DRR_CRITICAL_PATH_2026-10-10.md); its working-branch and CI labels are historical.
+
+## Evidence boundary
+
+- The shared CP2 provenance report records six unchanged foundational sources and matching configuration hashes against historical successful Lean 4.28 receipts. Those receipts do not certify the later equation-unit chain or Weierstrass candidates.
+- The fixed-section/scalar-rigidity, coprime-powered comparison and Weierstrass iterations explicitly report source candidates without pinned Lean compilation or executed transitive axiom audits. Their symbolic/static tests are separate evidence.
+- The original canonical-divisor ratio and its paired audits are likewise source candidates. A merge or preserved audit source is not a proof receipt.
+- Conditional lattice descent preserves one fixed scalar; powered-map descent still requires actual geometric powered comparisons. Neither supplies the missing general canonical Mumford section.
+
+## Current critical path
+
+1. For general Mumford, construct the original canonical generic determinant-to-norm-Deligne comparison with its scalar, signs, model independence and base-change compatibility. Complete the original quotient-line finite norm and canonical-divisor independence; the exponent-13 comparison remains open.
+2. Prove local orders of that same section against the original global nodal/lci discriminant; then instantiate integral descent and the existing Noether ledger without discarding the infinite-place defect.
+3. For the genus-one normalization fixture, the latest source constructs adjunction sheaves on both original Weierstrass charts and compares their normalized residues on the smooth overlap. Next: build the actual two-chart scheme/open embeddings and an integral overlap isomorphism of the adjunction sheaves, including singular overlap; glue them and identify global sections with the original S4/S6 Hodge determinant. Equality on a smooth open does not supply this integral gluing.
+4. Arbitrary-line DRR coherence and actual Quillen/Deligne metric normalization remain open. A completed genus-one fixture would not prove the general-genus target.
+
+Before extending these candidates, obtain focused pinned kernel and axiom receipts for their dependency chain. The integration report names the first fixed-section gates; the shared CP2 first new gate is `PrincipalConormalUnit`.
+
+## Historical guides
+
+[CURRENT_WORKFLOW](CURRENT_WORKFLOW.md) retains the October 2 sequence.
+The [October 4 route selection](MUM_GLOBAL_ROUTE_SELECTION_2026-10-04.md),
+README integration checkpoints, and early fixed-section/Weierstrass iterations
+are retained context. Read Iteration 7 before treating an older iteration's
+“next” list as current; the newer Noether bridge supersedes the
+[generic degree-sign candidate](DRR_MUMFORD_DEGREE_SIGN_MILESTONE_2026-10-11.md).
+
+All Lean sources, audit files, receipts and dated reports are preserved.

@@ -1,3 +1,14 @@
+# Current branch navigation
+
+Updated 2026-10-12. Use [the branch status index](BRANCH_STATUS.md) for the
+current critical path, source-versus-proof boundary, and latest reports.
+
+The October 2 implementation order below is retained verbatim as a historical
+snapshot. Its “current”, “latest” and “not yet integrated” statements describe
+that date; they are not a fresh status report for this branch.
+
+---
+
 # Current implementation order
 
 Updated 2026-10-02 following the user's latest sequencing instructions.

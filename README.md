@@ -1,5 +1,11 @@
 # Arithmetic cohomology
 
+## Branch guide (2026-10-12)
+
+Start with [this branch's current status and critical path](docs/BRANCH_STATUS.md).
+The dated integration and implementation checkpoints below are preserved as
+historical context; they do not certify later source candidates.
+
 ## Second main integration, 2026-10-10
 
 New Wentworth, Faltings and full degree-one spectral work is integrated and
