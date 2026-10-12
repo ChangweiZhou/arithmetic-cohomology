@@ -27,6 +27,7 @@ dated reports remain historical evidence.
 17. [Checked literal finite trigonometric differential core](Jorgenson/FLAT_TORUS_TRIG_POLYNOMIAL_MILESTONE_20261012.md).
 18. [Checked self-adjointness of the maximal real diagonal graph](Jorgenson/HILBERT_DIAGONAL_SELFADJOINT_MILESTONE_20261012.md).
 19. [Checked actual quotient finite-polynomial differential values](Jorgenson/FLAT_TORUS_DIFFERENTIAL_POLYNOMIAL_MILESTONE_20261012.md).
+20. [Checked actual quotient differential graph closure](Jorgenson/FLAT_TORUS_CLOSED_LAPLACIAN_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -92,6 +93,11 @@ input once the actual torus differential graph has been identified.
 The actual quotient finite-polynomial differential value is now constructed
 from real derivatives and proved continuous with the calculated coefficients.
 Closing the span of these actual input-output pairs remains the next gate.
+
+The operator is now constructed from the closure of actual differentiated
+quotient-polynomial pairs. Its full Fourier-coordinate graph, closedness,
+dense domain and self-adjointness are proved. The full smooth-domain
+comparison, complex-period metric and area, and Kronecker determinant remain open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

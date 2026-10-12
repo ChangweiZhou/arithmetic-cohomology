@@ -1,0 +1,68 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_L2 (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) :
+  (ContinuousMap.toLp 2 MeasureTheory.volume ℂ) (flatTorusPolynomial s c) = ∑ k ∈ s, c k • UnitAddTorus.mFourierLp 2 k
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_L2 (a b : ℝ) (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) :
+  (ContinuousMap.toLp 2 MeasureTheory.volume ℂ) (flatTorusDifferentialPolynomial a b s c) =
+    ∑ k ∈ s, (c k * ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))) • UnitAddTorus.mFourierLp 2 k
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPair_eq (a b : ℝ) (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) :
+  flatTorusDifferentialPair a b s c =
+    ∑ k ∈ s, c k • (UnitAddTorus.mFourierLp 2 k, ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) • UnitAddTorus.mFourierLp 2 k)
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_eq (a b : ℝ) :
+  flatTorusDifferentialCore a b =
+    Submodule.span ℂ
+      (Set.range fun k =>
+        (UnitAddTorus.mFourierLp 2 k, ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) • UnitAddTorus.mFourierLp 2 k))
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_closure (a b : ℝ) :
+  (flatTorusDifferentialCore a b).topologicalClosure =
+    ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph UnitAddTorus.mFourierBasis fun k =>
+      ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_eq_diagonal (a b : ℝ) :
+  flatTorusClosedLaplacian a b =
+    ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator UnitAddTorus.mFourierBasis fun k =>
+      ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_graph (a b : ℝ) :
+  (flatTorusClosedLaplacian a b).graph = (flatTorusDifferentialCore a b).topologicalClosure
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_mem_graph (a b : ℝ) (f g : ↥FlatTorusL2) :
+  (f, g) ∈ (flatTorusClosedLaplacian a b).graph ↔
+    ∀ (k : FlatTorusFrequency),
+      inner ℂ (UnitAddTorus.mFourierLp 2 k) g =
+        ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) * inner ℂ (UnitAddTorus.mFourierLp 2 k) f
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_isClosed (a b : ℝ) :
+  (flatTorusClosedLaplacian a b).IsClosed
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_dense_domain (a b : ℝ) :
+  Dense ↑(flatTorusClosedLaplacian a b).domain
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_selfAdjoint (a b : ℝ) :
+  IsSelfAdjoint (flatTorusClosedLaplacian a b)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_L2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_eq_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_mem_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_dense_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

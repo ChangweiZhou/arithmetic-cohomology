@@ -314,3 +314,9 @@ input once the actual torus differential graph has been identified.
 The actual quotient finite-polynomial differential value is now constructed
 from real derivatives and proved continuous with the calculated coefficients.
 Closing the span of these actual input-output pairs remains the next gate.
+
+[Checked actual quotient differential graph closure](FLAT_TORUS_CLOSED_LAPLACIAN_MILESTONE_20261012.md)
+The operator is now constructed from the closure of actual differentiated
+quotient-polynomial pairs. Its full Fourier-coordinate graph, closedness,
+dense domain and self-adjointness are proved. The full smooth-domain
+comparison, complex-period metric and area, and Kronecker determinant remain open.
