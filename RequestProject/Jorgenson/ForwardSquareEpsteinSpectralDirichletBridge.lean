@@ -124,9 +124,8 @@ theorem squareSpectrum_complexDirichlet_eq_real (s : ℝ) (hs : 1 < s) :
   have hpos :
       0 ≤ squareEigenvalue k.val :=
     (flatTorusSpectralControl 0 1 one_ne_zero).eigenvalue_nonneg k.val
-  rw [← Complex.ofReal_cpow hpos (-s)]
-  push_cast
-  rw [Real.rpow_neg hpos]
+  rw [← Complex.ofReal_cpow hpos (-s), Real.rpow_neg hpos]
+  rfl
 
 /-- Complete original-operator/lattice equality for REAL s>1.
 The previously CHECKED square spectral zeta is not redefined;
