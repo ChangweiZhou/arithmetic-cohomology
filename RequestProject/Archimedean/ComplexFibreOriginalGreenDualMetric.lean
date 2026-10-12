@@ -127,8 +127,7 @@ theorem complexFibreOriginalGreenDualPointCore_canonicalSection_norm
     letI := complexFibreOriginalGreenDualPointCore C σ hSmooth P A hConnected p z hH
     letI : NormedAddCommGroup (GeometricComplexPointFibre (dual p.val.ker.toModules) x) :=
       InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
-    ‖cartierGeometricPointCanonicalSection p.val.ker U x
-      (complexFibrePrincipalCartierPoint_range C σ hSmooth p W i d.a rfl d.r z)‖ =
+    ‖cartierCanonicalDualPoint p.val.ker x‖ =
       complexFibreOriginalGreenCanonicalSectionScalarNorm
         C σ hSmooth P A hConnected p z := by
   let d := complexFibreOriginalPoleDatum C σ hSmooth p
