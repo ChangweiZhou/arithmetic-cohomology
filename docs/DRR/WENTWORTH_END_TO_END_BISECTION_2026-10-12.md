@@ -110,3 +110,27 @@ Wentworth must identify the original determinant and Faltings/Deligne metrics un
 5. On the other half, reuse published Green/theta results while constructing the actual normalized plumbing family. Do not expand more scalar assembly layers ahead of original-object producers.
 
 A permitted trace success is neither a whole permitted-branch build nor a paper-level major theorem. The current bisection selects indispensable actual producers rather than assuming the missing analytic identities.
+
+## 5. Source-bound update, 11:17 UTC
+
+The original preparation heads and build counts above are historical. At preparation the remotely verified Wentworth head was `5376ba101ef6eb20ee746eb4f7a8f110da856af1`; this update compares the selected trace inputs against main `6c80a553a5042bda35c0864f91a40042325870d8`. No whole-branch build or major paper theorem is asserted.
+
+### Boundary-domain bisection, A2
+
+The literal closed complex chart graph now supplies its own common compact-smooth approximation, actual real Cartesian weak derivatives, nonlinear logarithmic weak derivatives, and odd reflected weak derivatives. The final original odd attachment is published with its ordinary recursive audit in [the exact checkpoint](../../verification/wentworth-original-odd-weak-partials-20261012/receipt.json). The preceding [reflection checkpoint](../../verification/wentworth-weak-radial-reflection-20261012/receipt.json) proves restricted-area reflection and the actual normal/tangential signs. These hypotheses refer to the independently defined original chart graph, rather than a supplied H1 field.
+
+The next geometric leaf remains unweighted original global-scalar localization with the original zero-inside-disk condition. The already proved global graph recovery yields partition-weighted frame coefficients. Two routes are being compared: (a) use the original scalar smooth graph core, the uniform area anchor, and global real-energy bound to construct the local field from one smooth sequence; (b) prove compact smooth multiplication in the original closed chart graph, then locally divide its actual nonvanishing partition/frame coefficient. Route (b) still needs scalar-area representative identification and transport from the positive partition chart to the fixed chart defining the circle. Neither route's required equality is assumed as a replacement premise.
+
+Only original finite-Fourier boundary data need smooth boundary realization to obtain a dense Fourier core. The existing genuine disk modes are harmonic. After the local weak zero-Dirichlet reflection argument and interior regularity are attached, compactness of the circle must produce a genuine common collar, then the original global exterior realization. This is a narrower target than asserting regularity of all L2 boundary data, and it still does not turn real L2 density into H1 graph density.
+
+The [actual distributional curl-compatibility producer and its four-report ordinary audit](../../verification/wentworth-actual-weak-curl-20261012/receipt.json) now pass. The complementary angular chart remains a candidate under its separate repaired check. The principal injective logarithmic strip alone does not cover the full geometric circle.
+
+### Real L2-density bisection, A1
+
+The actual exterior realization at `eaad3660` remains reusable. The necessary annulus-energy, collar-L2, exact main radial-mass and original CircleAbsD prerequisites have current local successful checks. Radial mass has four ordinary standard-only reports. Exact comparison discovered old local copies of selected main trace/anchor producers, so thirteen relevant source/audit files were replaced byte-for-byte from the checked main receipt, with every prior byte preserved. Files awaiting their separate local gates are not included in a completed publication merely because main has a receipt.
+
+The isolated real-density source closure has 380 project files, 259 shared with the common narrow analytic lineage. Read-only recursive donor qualification currently accepts 158 exact families and holds 222. These counts describe available source-bound artifacts, not counts of mathematical theorems or historical compilation claims. No artifact transfer or compiler call has yet run in that isolated source-only overlay. Common-input checking is shared with the Faltings owner in bounded dependency-ready groups. The next pure geometric density leaf is the actual round-disk radial-average mass/energy anchor, followed by the original completed trace locality/approximation chain as its shared dependencies become ready.
+
+### Reuse on the other half
+
+Jorgenson's published arbitrary-genus [theta/Fubini and one-node limit checkpoint](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/abfaf6aecead39de6cd10db9895254343feb1b4d/verification/jorgenson-finite-theta-one-node-20261012/summary.json) improves the earlier genus-two series input. It remains a theorem about genuine series under specified coefficients and coercivity. The original marked plumbing family, its period identification, and the original Faltings delta degeneration are still the missing geometric producers on B1/B2. The analytic DRR metric seam and the exact Proposition 3.5 → Corollary 3.6 → Proposition 5.1 → Theorem 1.3 chain above are unchanged.

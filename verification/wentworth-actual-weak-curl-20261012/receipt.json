@@ -1,0 +1,93 @@
+{
+  "at_utc": "2026-10-12T11:26:16.514271+00:00",
+  "parent": "5376ba101ef6eb20ee746eb4f7a8f110da856af1",
+  "captured_session": 9791,
+  "enclosing_turn_exit": 1,
+  "selected_checks_exit": [
+    0,
+    0
+  ],
+  "excluded_failed_source": "ChartDbarClosedNegation.lean",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/WentworthPlaneWeakCurl.lean",
+      "source_sha256": "d0f826ac1828cb5ae48229da5f1a9cbb95b8e6e1463ab645b3cb002d745e27bb",
+      "compiler": {
+        "started_at_utc": "2026-10-12T11:23:01.806893+00:00",
+        "finished_at_utc": "2026-10-12T11:23:06.739155+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneWeakCurl.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthPlaneWeakCurl.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthPlaneWeakCurl.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthPlaneWeakCurl.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthPlaneWeakCurl.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneWeakCurl.lean": "d0f826ac1828cb5ae48229da5f1a9cbb95b8e6e1463ab645b3cb002d745e27bb"
+        },
+        "source_unchanged": true,
+        "seconds": 4.932,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4461724,
+          "VmSize": 4397252,
+          "VmHWM": 1661448,
+          "VmRSS": 1661448
+        },
+        "peak_child_rss_kb": 1661112
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-actual-weak-curl-20261012/logs/WentworthPlaneWeakCurl.log",
+      "log_sha256": "286d369cd99ffb020478e65f08b9e6c7643e98c10882f12861ed0721ff7e437a"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthPlaneWeakCurlAudit.lean",
+      "source_sha256": "e538c1a78c3d183f1fd04877795e190fc66ee96b45e32b687978f3d6f349736a",
+      "compiler": {
+        "started_at_utc": "2026-10-12T11:23:17.367275+00:00",
+        "finished_at_utc": "2026-10-12T11:23:27.791518+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/WentworthPlaneWeakCurlAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/curl-angular-1103/WentworthPlaneWeakCurlAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneWeakCurlAudit.lean": "e538c1a78c3d183f1fd04877795e190fc66ee96b45e32b687978f3d6f349736a"
+        },
+        "source_unchanged": true,
+        "seconds": 10.424,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5265804,
+          "VmSize": 5200280,
+          "VmHWM": 3222656,
+          "VmRSS": 3222656
+        },
+        "peak_child_rss_kb": 3224508
+      },
+      "axiom_reports": 4,
+      "log": "verification/wentworth-actual-weak-curl-20261012/logs/WentworthPlaneWeakCurlAudit.log",
+      "log_sha256": "d1d761a26aa2df58e27de6f394f35bb49c49190820db4b9f5a590af55d9a59c8"
+    }
+  ],
+  "source_count": 4,
+  "new_checked_sources": 2,
+  "standard_only_reports": 4,
+  "scope": "Literal Cartesian mixed partials commute; actual weak partial identities imply distributional curl zero",
+  "full_branch_acceptance": false
+}

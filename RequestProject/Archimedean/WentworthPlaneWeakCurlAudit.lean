@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthPlaneWeakCurl
+#print axioms ArithCoh.Archimedean.WentworthCollar.contDiff_infty_dx
+#print axioms ArithCoh.Archimedean.WentworthCollar.contDiff_infty_dy
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_dy_eq_dy_dx
+#print axioms ArithCoh.Archimedean.WentworthCollar.plane_weak_partials_curl_zero
