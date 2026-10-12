@@ -29,7 +29,7 @@ theorem logPullback_radial_fundamental
   have hlog : Differentiable ℝ (logPullback u) :=
     (contDiff_logPullback hu).differentiable (by norm_num)
   have hs : Differentiable ℝ (fun t : ℝ => (t, θ)) :=
-    differentiable_id.prodMk differentiable_const
+    differentiable_id.prodMk (differentiable_const θ)
   have hdiff : ∀ t ∈ uIcc a b, DifferentiableAt ℝ f t := by
     intro t _
     exact (hlog.comp hs) t

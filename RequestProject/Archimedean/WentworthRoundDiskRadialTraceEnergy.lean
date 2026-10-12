@@ -57,10 +57,7 @@ theorem boundaryTrace_sub_norm_sq (u : Plane → ℝ)
     hu.continuous.comp (continuous_const.prodMk continuous_id)
   have hf : Continuous f := hb.sub ha
   have hp : Function.Periodic f (2 * Real.pi) := by
-    intro θ
-    change u (b, θ + 2 * Real.pi) - u (a, θ + 2 * Real.pi) =
-      u (b, θ) - u (a, θ)
-    rw [hper b θ, hper a θ]
+    exact (hper b).sub (hper a)
   have heq : boundaryTrace u hu hper b - boundaryTrace u hu hper a =
       periodicTrace f hf hp := by
     change periodicTrace (fun θ => u (b, θ)) _ _ -

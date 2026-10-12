@@ -1,6 +1,4 @@
-module
-
-public import RequestProject.Archimedean.WentworthLogPolarRadialMass
+import RequestProject.Archimedean.WentworthLogPolarRadialMass
 
 #print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_weighted_sq_periodic
 #print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_weighted_sq_full_period_eq_strip

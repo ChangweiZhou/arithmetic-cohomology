@@ -1,6 +1,4 @@
-module
-
-public import RequestProject.Archimedean.WentworthLogPolarAnnulusTraceEnergy
+import RequestProject.Archimedean.WentworthLogPolarAnnulusTraceEnergy
 
 set_option autoImplicit false
 

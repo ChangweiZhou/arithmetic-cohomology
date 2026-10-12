@@ -45,7 +45,11 @@ theorem logPullback_energy_periodic
     dy (logPullback u) (t, θ + 2 * Real.pi) ^ 2 =
     dx (logPullback u) (t, θ) ^ 2 +
       dy (logPullback u) (t, θ) ^ 2
-  rw [hx θ, hy θ]
+  have hxθ : dx (logPullback u) (t, θ + 2 * Real.pi) =
+      dx (logPullback u) (t, θ) := hx θ
+  have hyθ : dy (logPullback u) (t, θ + 2 * Real.pi) =
+      dy (logPullback u) (t, θ) := hy θ
+  rw [hxθ, hyθ]
 
 /-- Integrating the actual density over the physical interval [0,2π]
 is identical to integrating over the injective polar strip (-π,π).
@@ -100,7 +104,7 @@ theorem logPullback_double_energy_eq_roundAnnulus
         energy (logPullback u) (t, θ)) =
         ∫ θ in -Real.pi..Real.pi, energy (logPullback u) (t, θ) := by
     rw [intervalIntegral.integral_of_le
-      (show -Real.pi ≤ Real.pi by positivity)]
+      (show -Real.pi ≤ Real.pi by linarith [Real.pi_pos])]
     exact setIntegral_congr_set (Ioo_ae_eq_Ioc :
       Ioo (-Real.pi) Real.pi =ᵐ[volume] Ioc (-Real.pi) Real.pi)
   have hAngular :

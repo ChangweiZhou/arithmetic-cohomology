@@ -1,6 +1,4 @@
-module
-
-public import RequestProject.Archimedean.WentworthRoundDiskRadialAverageAnchor
+import RequestProject.Archimedean.WentworthRoundDiskRadialAverageAnchor
 
 #print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_norm_sq_eq_angular_sq_mass
 #print axioms ArithCoh.Archimedean.WentworthCollar.continuous_roundDiskTrace_norm_sq

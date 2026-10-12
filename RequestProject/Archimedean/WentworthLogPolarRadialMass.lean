@@ -31,7 +31,11 @@ theorem logPullback_weighted_sq_periodic
       (fun θ => Real.exp (2 * t) * (logPullback u (t, θ)) ^ 2)
       (2 * Real.pi) := by
   intro θ
-  rw [logPullback_periodic u t θ]
+  change Real.exp (2 * t) * logPullback u (t, θ + 2 * Real.pi) ^ 2 =
+    Real.exp (2 * t) * logPullback u (t, θ) ^ 2
+  have hp : logPullback u (t, θ + 2 * Real.pi) =
+      logPullback u (t, θ) := logPullback_periodic u t θ
+  rw [hp]
 
 /-- The weighted value mass on one complete angular period is the same
 on the injective polar strip; the original Cartesian periodicity is proved. -/
@@ -59,8 +63,9 @@ theorem logPullback_weighted_sq_mass_eq_roundAnnulus
     rintro p ⟨_, hp⟩
     exact ⟨Set.mem_univ _, hp⟩
   have hWeighted : Continuous (fun p : Plane =>
-      Real.exp (2 * p.1) * (logPullback u p) ^ 2) := by
-    fun_prop
+      Real.exp (2 * p.1) * (logPullback u p) ^ 2) :=
+    (Real.continuous_exp.comp (continuous_const.mul continuous_fst)).mul
+      ((contDiff_logPullback hu).continuous.pow 2)
   have hBig : IntegrableOn (fun p : Plane =>
       Real.exp (2 * p.1) * (logPullback u p) ^ 2)
       (Icc a b ×ˢ Icc (-Real.pi) Real.pi) :=
@@ -87,7 +92,7 @@ theorem logPullback_weighted_sq_mass_eq_roundAnnulus
       ∫ θ in -Real.pi..Real.pi,
         Real.exp (2 * t) * (logPullback u (t, θ)) ^ 2 := by
     rw [intervalIntegral.integral_of_le
-      (show -Real.pi ≤ Real.pi by positivity)]
+      (show -Real.pi ≤ Real.pi by linarith [Real.pi_pos])]
     exact setIntegral_congr_set (Ioo_ae_eq_Ioc :
       Ioo (-Real.pi) Real.pi =ᵐ[volume] Ioc (-Real.pi) Real.pi)
   have hAngular :
@@ -160,7 +165,7 @@ theorem logPullback_unweighted_sq_mass_bound
         (by positivity : (0 : ℝ) ≤ 2 * Real.pi)
         (fun θ _ => sq_nonneg _)
     exact mul_le_mul_of_nonneg_right
-      (Real.exp_le_exp.mpr (by linarith : 2 * a ≤ 2 * t)) hmass
+      (Real.exp_le_exp.mpr (by linarith [ht.1] : 2 * a ≤ 2 * t)) hmass
   have hComp :
       (∫ t in a..b,
         Real.exp (2 * a) * (∫ θ in (0 : ℝ)..(2 * Real.pi),
@@ -186,8 +191,12 @@ theorem logPullback_unweighted_sq_mass_bound
         Real.exp (2 * t) * (logPullback u (t, θ)) ^ 2) := by
         apply intervalIntegral.integral_congr
         intro t _
+        change Real.exp (2 * t) *
+          (∫ θ in (0 : ℝ)..(2 * Real.pi), logPullback u (t, θ) ^ 2) =
+          ∫ θ in (0 : ℝ)..(2 * Real.pi),
+            Real.exp (2 * t) * logPullback u (t, θ) ^ 2
         rw [intervalIntegral.integral_const_mul]
     _ = _ := logPullback_weighted_sq_mass_eq_roundAnnulus u hu a b hab
 
-end ArithCoh.Archimedean
+end ArithCoh.Archimedean.WentworthCollar
 end

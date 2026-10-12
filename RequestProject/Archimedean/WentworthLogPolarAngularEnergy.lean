@@ -103,8 +103,16 @@ theorem logPullback_angular_radial_energy_fubini
   have hProd : IntegrableOn (energy (logPullback u))
       (uIoc a b ×ˢ uIoc (0 : ℝ) (2 * Real.pi)) :=
     hBig.mono_set hIncl
-  exact (intervalIntegral_intervalIntegral_swap
-    (F := fun t θ => energy (logPullback u) (t, θ)) hProd).symm
+  have hTheta : (0 : ℝ) ≤ 2 * Real.pi := by positivity
+  have hIntegrable : Integrable (energy (logPullback u))
+      ((volume.restrict (Ioc a b)).prod
+        (volume.restrict (Ioc (0 : ℝ) (2 * Real.pi)))) := by
+    simpa only [Measure.prod_restrict, ← Measure.volume_eq_prod,
+      uIoc_of_le hab, uIoc_of_le hTheta, IntegrableOn] using hProd
+  simp_rw [intervalIntegral.integral_of_le hab,
+    intervalIntegral.integral_of_le hTheta]
+  exact (integral_integral_swap
+    (f := fun t θ => energy (logPullback u) (t, θ)) hIntegrable).symm
 
 /-- The preceding angular estimate is therefore an actual *bulk* energy
 bound, integrated over both the angle and the logarithmic radius. -/

@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.WentworthLogPolarRadialMass
+public import RequestProject.Archimedean.WentworthCollarL2Estimate
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 set_option autoImplicit false
@@ -80,8 +81,8 @@ theorem integral_roundAnnulus_energy_inner_mono
     ((continuous_energy hu).continuousOn.integrableOn_compact
       (isCompact_roundDisk b)).mono_set (fun z hz => hz.2)
   exact setIntegral_mono_set hint
-    (Eventually.of_forall (fun z => energy_nonneg u z))
-    (roundAnnulus_inner_mono hat).eventuallySubset
+    (ae_of_all _ (fun z => energy_nonneg u z))
+    (ae_of_all _ (fun z hz => roundAnnulus_inner_mono hat hz))
 
 /-- The true smooth outer trace is controlled by averaging the squared
 original inner traces and a fixed physical annulus energy. The outer
@@ -111,7 +112,7 @@ theorem roundDiskTrace_radial_average_energy_bound
         (fun z _ => energy_nonneg u z)
     have hEMono := integral_roundAnnulus_energy_inner_mono
       u hu a t b ht.1
-    have hlen : b - t ≤ b - a := by linarith
+    have hlen : b - t ≤ b - a := by linarith [ht.1]
     have hProduct :
         (b - t) * (∫ z in roundAnnulus t b, energy u z) ≤
           (b - a) * E := by
@@ -120,7 +121,7 @@ theorem roundDiskTrace_radial_average_energy_bound
             (b - a) * (∫ z in roundAnnulus t b, energy u z) :=
           mul_le_mul_of_nonneg_right hlen htE
         _ ≤ (b - a) * E :=
-          mul_le_mul_of_nonneg_left hEMono (by linarith)
+          mul_le_mul_of_nonneg_left hEMono (by linarith [ht.1])
     have hΔBound :
         ‖roundDiskTrace u hu b - roundDiskTrace u hu t‖ ^ 2 ≤
           (2 * Real.pi)⁻¹ * ((b - a) * E) :=
@@ -133,8 +134,12 @@ theorem roundDiskTrace_radial_average_energy_bound
           roundDiskTrace u hu b =
             roundDiskTrace u hu t +
               (roundDiskTrace u hu b - roundDiskTrace u hu t) := by abel
-      rw [heq]
-      exact norm_add_le _ _
+      calc
+        ‖roundDiskTrace u hu b‖ =
+            ‖roundDiskTrace u hu t +
+              (roundDiskTrace u hu b - roundDiskTrace u hu t)‖ :=
+          congrArg norm heq
+        _ ≤ _ := norm_add_le _ _
     have hsum :
         ‖roundDiskTrace u hu b‖ ^ 2 ≤
           2 * ‖roundDiskTrace u hu t‖ ^ 2 +
@@ -147,8 +152,9 @@ theorem roundDiskTrace_radial_average_energy_bound
             2 * ‖roundDiskTrace u hu b - roundDiskTrace u hu t‖ ^ 2 := hsum
       _ ≤ 2 * ‖roundDiskTrace u hu t‖ ^ 2 + K := by
         dsimp [K]
-        exact add_le_add_left
-          (mul_le_mul_of_nonneg_left hΔBound (by norm_num)) _
+        have htwo := mul_le_mul_of_nonneg_left hΔBound
+          (show (0 : ℝ) ≤ 2 by norm_num)
+        nlinarith only [htwo]
   have hconst : IntervalIntegrable (fun _ : ℝ =>
       ‖roundDiskTrace u hu b‖ ^ 2) volume a c := intervalIntegrable_const
   have hvar : IntervalIntegrable (fun t : ℝ =>
@@ -173,7 +179,6 @@ theorem roundDiskTrace_radial_average_energy_bound
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const]
       dsimp only [K, E]
       simp only [smul_eq_mul]
-      ring
 
 /-- The averaged actual squared Haar-L² trace is controlled by the
 physical Euclidean annulus real mass, keeping the polar Jacobian. -/
@@ -227,7 +232,7 @@ theorem roundDiskTrace_radial_mass_energy_anchor
     roundDiskTrace_radial_average_energy_bound u hu a c b hac hcb
   have hMass :=
     roundDiskTrace_radial_average_mass_bound u hu a c hac.le
-  have hMul := mul_le_mul_of_nonneg_left hAvg (Real.exp_pos _).le
+  have hMul := mul_le_mul_of_nonneg_left hAvg (Real.exp_pos (2 * a)).le
   calc
     Real.exp (2 * a) * ((c - a) * ‖roundDiskTrace u hu b‖ ^ 2) ≤
       Real.exp (2 * a) *
@@ -244,8 +249,9 @@ theorem roundDiskTrace_radial_mass_energy_anchor
         Real.exp (2 * a) * ((c - a) *
           (2 * (2 * Real.pi)⁻¹ * ((b - a) *
             (∫ z in roundAnnulus a b, energy u z)))) := by
-      exact add_le_add_right
-        (mul_le_mul_of_nonneg_left hMass (by norm_num)) _
+      have htwo := mul_le_mul_of_nonneg_left hMass
+        (show (0 : ℝ) ≤ 2 by norm_num)
+      nlinarith only [htwo]
 
 end ArithCoh.Archimedean.WentworthCollar
 end
