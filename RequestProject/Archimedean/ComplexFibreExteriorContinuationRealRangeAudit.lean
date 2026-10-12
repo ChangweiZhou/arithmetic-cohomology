@@ -1,0 +1,13 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreExteriorContinuationRealRange
+
+set_option autoImplicit false
+
+/-! Audit requests only. These declarations were NOT compiled. -/
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationClosure_output_real
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealL2_output_real
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealEndomorphism
+#print axioms ArithCoh.Archimedean.complexFibreExteriorContinuationFullRealEndomorphism_norm_le
+
+end
