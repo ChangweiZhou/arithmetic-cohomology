@@ -1,0 +1,62 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarAreaL2Equivalence
+public import RequestProject.Archimedean.ComplexFibreIntegratedFiniteNorms
+
+set_option autoImplicit false
+
+/-! The literal original smooth scalar has the established partition-weighted
+finite chart coordinate under the actual scalar-area isometry. This is an
+uncompiled candidate until its original-geometry source slice is checked. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace MeasureTheory Set Filter
+open ArithCoh.Curves
+open scoped Topology ENNReal
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance : MeasurableSpace (ComplexRationalPoint C σ) :=
+  borel (ComplexRationalPoint C σ)
+local instance : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
+local notation "H" => complexFibreCanonicalUnitMetric C σ hSmooth
+local notation "μ" => complexFibreGlobalAreaMeasure C σ hSmooth O P A
+local notation "e" => complexFibreUnitLineScalarAreaL2Equiv C σ hSmooth P A
+local notation "Co" => complexFibreLineL2FiniteCoordinates C σ hSmooth O P A H
+
+/-- On every original smooth scalar, the completed comparison has its
+literal partition-weighted canonical-unit coefficient. -/
+theorem complexFibreScalarAreaFiniteCoordinates_smooth_ae
+    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (i : P.frames) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+      Co (e.symm (complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f)) i z =
+        (P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) : ℂ) *
+          complexFibreCanonicalUnitCoefficient C σ hSmooth i.val z *
+          f.val ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) := by
+  rw [← complexFibreUnitLineScalarAreaL2Equiv_scalar C σ hSmooth P A f,
+    LinearIsometryEquiv.symm_apply_apply, complexFibreLineL2FiniteCoordinates_coe,
+    LinearEquiv.apply_symm_apply]
+  change ∀ᵐ z ∂(volume : Measure ℂ),
+    z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+    chartTestL2 (complexFibrePartitionCoefficientTest C σ hSmooth O P i
+      (complexFibreScalarOpenUnitCoreEquiv C σ hSmooth f)) z = _
+  filter_upwards [coeFn_chartTestL2
+    (complexFibrePartitionCoefficientTest C σ hSmooth O P i
+      (complexFibreScalarOpenUnitCoreEquiv C σ hSmooth f))] with z hz
+  intro hzt
+  rw [hz, complexFibrePartitionCoefficientTest_apply C σ hSmooth O P i _ hzt]
+  change (P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) : ℝ) •
+    (complexFibreCanonicalUnitCoefficient C σ hSmooth i.val z *
+      f.val ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z)) = _
+  simp only [Complex.real_smul]
+  ring
+
+
+end ArithCoh.Archimedean
+end

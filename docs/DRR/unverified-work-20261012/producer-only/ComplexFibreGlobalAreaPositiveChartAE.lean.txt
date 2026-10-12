@@ -1,0 +1,69 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGlobalAreaMeasure
+
+set_option autoImplicit false
+
+/-! A null-set statement for the literal original area measure pulls back
+through every original inverse chart on the region where its actual partition
+weight is positive. The finite pushforward sum and positivity prove this;
+no change-of-representative or coordinate null-set premise is supplied. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace MeasureTheory Set Filter
+open ArithCoh.Curves
+open scoped Topology ENNReal
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance : MeasurableSpace (ComplexRationalPoint C σ) :=
+  borel (ComplexRationalPoint C σ)
+local instance : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
+
+/-- The actual chart summand is dominated by the independently defined area measure. -/
+theorem complexFibreChartArea_pushforward_le_global
+    (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+    (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) (i : P.frames) :
+    Measure.map (complexFibreLineFrameChart C σ hSmooth L i.val).symm
+      (complexFibreChartAreaMeasure C σ hSmooth L P A i) ≤
+        complexFibreGlobalAreaMeasure C σ hSmooth L P A := by
+  classical
+  unfold complexFibreGlobalAreaMeasure
+  exact Finset.single_le_sum
+    (f := fun k : P.frames =>
+      Measure.map (complexFibreLineFrameChart C σ hSmooth L k.val).symm
+        (complexFibreChartAreaMeasure C σ hSmooth L P A k))
+    (fun k _ => Measure.zero_le _) (Finset.mem_univ i)
+
+/-- Original global almost-everywhere information holds in ordinary plane
+area on the genuine positive partition chart. -/
+theorem complexFibreGlobalArea_ae_positive_chart
+    (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+    (A : ComplexFibreSmoothAreaDensity C σ hSmooth L) (i : P.frames)
+    {Q : ComplexRationalPoint C σ → Prop}
+    (hQ : ∀ᵐ p ∂complexFibreGlobalAreaMeasure C σ hSmooth L P A, Q p) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth L i.val).target →
+      0 < P.weight i ((complexFibreLineFrameChart C σ hSmooth L i.val).symm z) →
+      Q ((complexFibreLineFrameChart C σ hSmooth L i.val).symm z) := by
+  let φ := complexFibreLineFrameChart C σ hSmooth L i.val
+  have hmap := hQ.filter_mono (ae_mono
+    (complexFibreChartArea_pushforward_le_global C σ hSmooth L P A i))
+  have hchart := ae_of_ae_map
+    (complexFibreChartAreaInverse_aemeasurable C σ hSmooth L P A i) hmap
+  have hdensity := (ae_withDensity_iff
+    (complexFibreSupportedAreaDensity_continuous C σ hSmooth L P A i).measurable.ennreal_ofReal).mp hchart
+  have hplain := (ae_restrict_iff' φ.open_target.measurableSet).mp hdensity
+  filter_upwards [hplain] with z hz
+  intro hzt hpos
+  apply hz hzt
+  apply ne_of_gt
+  apply ENNReal.ofReal_pos.mpr
+  change 0 < complexFibrePartitionChartWeight C σ hSmooth L P i z * A.weight i.val z
+  rw [complexFibrePartitionChartWeight_apply C σ hSmooth L P i hzt]
+  exact mul_pos hpos (A.positive i.val z hzt)
+
+end ArithCoh.Archimedean
+end

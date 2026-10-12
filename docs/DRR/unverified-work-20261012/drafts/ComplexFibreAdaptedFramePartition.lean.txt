@@ -1,0 +1,132 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreFiniteFramePartition
+
+set_option autoImplicit false
+
+/-! A genuine finite frame partition containing a prescribed original chart,
+then a genuine refinement whose prescribed weight is one near a compact set.
+This constructs partition data only. No identification of completed energies,
+minimizers or trace operators between different partitions is asserted. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set Filter
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+open scoped ContDiff Manifold Topology
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+
+/-- The prescribed original frame is included in the actually constructed
+finite partition; it need not occur in a previously chosen finite subcover. -/
+theorem exists_complexFibreFiniteFramePartition_containing
+    (hL : LocallyRankOne L) (j : ComplexFibreLineFrameChartIndex C σ L) :
+    ∃ P : ComplexFibreFiniteFramePartition C σ hSmooth L, j ∈ P.frames := by
+  classical
+  obtain ⟨s, hs⟩ := complexFibre_exists_finite_frame_cover C σ hSmooth L hL
+  let t := insert j s
+  have ht : ∀ p : ComplexRationalPoint C σ, ∃ i ∈ t,
+      p ∈ (complexFibreLineFrameChart C σ hSmooth L i).source := by
+    intro p
+    obtain ⟨i, hi, hp⟩ := hs p
+    exact ⟨i, Finset.mem_insert_of_mem hi, hp⟩
+  let U : t → Opens (ComplexRationalPoint C σ) := fun i =>
+    ⟨(complexFibreLineFrameChart C σ hSmooth L i.val).source,
+      (complexFibreLineFrameChart C σ hSmooth L i.val).open_source⟩
+  have hU : (⨆ i, U i) = ⊤ := by
+    apply top_unique
+    intro p _
+    obtain ⟨i, hi, hp⟩ := ht p
+    exact Opens.mem_iSup.mpr ⟨⟨i, hi⟩, hp⟩
+  letI := complexFibreChartedSpace C σ hSmooth
+  obtain ⟨ρ, hρ⟩ := complexFibre_exists_smoothPartition C σ hSmooth U hU
+  let P : ComplexFibreFiniteFramePartition C σ hSmooth L :=
+    { frames := t
+      cover := ht
+      weight := fun i => ρ i
+      smooth := by
+        intro i k
+        exact complexFibre_contMDiff_frame_pullback C σ hSmooth L
+          (ρ i) (ρ i).contMDiff k
+      nonneg := ρ.nonneg
+      sum_one := by
+        intro p
+        simpa only [finsum_eq_sum_of_fintype] using ρ.sum_eq_one (Set.mem_univ p)
+      support := hρ }
+  exact ⟨P, Finset.mem_insert_self j s⟩
+
+/-- An original compact set inside the prescribed frame admits an actual finite
+partition whose prescribed frame has weight one on a neighborhood of the set.
+The partition and its weights are produced from the original compact manifold. -/
+theorem exists_complexFibreFiniteFramePartition_one_near
+    (hL : LocallyRankOne L) (j : ComplexFibreLineFrameChartIndex C σ L)
+    (S : Set (ComplexRationalPoint C σ)) (hS : IsCompact S)
+    (hSj : S ⊆ (complexFibreLineFrameChart C σ hSmooth L j).source) :
+    ∃ (P : ComplexFibreFiniteFramePartition C σ hSmooth L) (ij : P.frames),
+      ij.val = j ∧ ∀ᶠ p in 𝓝ˢ S, P.weight ij p = 1 := by
+  classical
+  letI := complexFibreChartedSpace C σ hSmooth
+  letI := complexFibre_isRealSmoothManifold C σ hSmooth
+  letI := complexRationalPoint_compactSpace C σ
+  letI := complexRationalPoint_t2Space C σ
+  letI := Manifold.metrizableSpace (modelWithCornersSelf ℝ ℂ)
+    (ComplexRationalPoint C σ)
+  let φ := complexFibreLineFrameChart C σ hSmooth L j
+  obtain ⟨T, hT, hST, hTj⟩ := exists_compact_between hS φ.open_source hSj
+  obtain ⟨θ, hθone, hθzero, hθbounds⟩ :=
+    exists_contMDiffMap_one_nhds_of_subset_interior (𝓘(ℝ, ℂ)) hS.isClosed hST
+      (n := (⊤ : ℕ∞))
+  have hθsupport : tsupport (fun p => θ p) ⊆ φ.source := by
+    apply (closure_minimal ?_ hT.isClosed).trans hTj
+    intro p hp
+    by_contra hpt
+    exact (Function.mem_support.mp hp) (hθzero p hpt)
+  have hθsmooth : ComplexFibreFrameSmoothWeight C σ hSmooth L θ := by
+    intro k
+    exact complexFibre_contMDiff_frame_pullback C σ hSmooth L θ θ.contMDiff k
+  obtain ⟨P₀, hj⟩ := exists_complexFibreFiniteFramePartition_containing C σ hSmooth L hL j
+  let ij : P₀.frames := ⟨j, hj⟩
+  let w : P₀.frames → ComplexRationalPoint C σ → ℝ :=
+    fun i p => (1 - θ p) * P₀.weight i p + if i = ij then θ p else 0
+  let P : ComplexFibreFiniteFramePartition C σ hSmooth L :=
+    { frames := P₀.frames
+      cover := P₀.cover
+      weight := w
+      smooth := by
+        intro i k
+        by_cases hi : i = ij
+        · simpa only [w, if_pos hi] using
+            (((contDiffOn_const.sub (hθsmooth k)).mul (P₀.smooth i k)).add (hθsmooth k))
+        · simpa only [w, if_neg hi, add_zero] using
+            ((contDiffOn_const.sub (hθsmooth k)).mul (P₀.smooth i k))
+      nonneg := by
+        intro i p
+        apply add_nonneg
+        · exact mul_nonneg (sub_nonneg.mpr (hθbounds p).2) (P₀.nonneg i p)
+        · split_ifs
+          · exact (hθbounds p).1
+          · exact le_rfl
+      sum_one := by
+        intro p
+        simp only [w, Finset.sum_add_distrib, ← Finset.mul_sum, P₀.sum_one,
+          mul_one, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        ring
+      support := by
+        intro i
+        by_cases hi : i = ij
+        · subst i
+          change tsupport (fun p => (1 - θ p) * P₀.weight ij p + θ p) ⊆ _
+          exact (tsupport_add _ _).trans
+            (Set.union_subset (tsupport_mul_subset_right.trans (P₀.support ij)) hθsupport)
+        · simpa only [w, if_neg hi, add_zero] using
+            (tsupport_mul_subset_right (f := fun p => 1 - θ p)
+              (g := P₀.weight i)).trans (P₀.support i) }
+  refine ⟨P, ij, rfl, ?_⟩
+  filter_upwards [hθone] with p hp
+  change (1 - θ p) * P₀.weight ij p + (if ij = ij then θ p else 0) = 1
+  simp only [hp, sub_self, zero_mul, if_pos rfl, zero_add]
+
+end ArithCoh.Archimedean
+end

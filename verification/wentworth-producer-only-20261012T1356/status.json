@@ -64,5 +64,29 @@
     "verification/wentworth-producer-only-20261012T1356/density-source-binding.json": "e95ed32e4056f1ce4df0beaa48a89057b11f197a1e3e13c0ba79315a100dd309",
     "verification/wentworth-producer-only-20261012T1356/stability-compiler.log": "3944851d5813581bc1a2e8c0374143a7082a64e3392c03d4d68a615e3a69e1bb",
     "verification/wentworth-producer-only-20261012T1356/multiplier-compiler.log": "a4a66178c3777e3bea5e581b25416acf5a6184eb4ca7322f9dd7527bb5b94107"
-  }
+  },
+  "canonical_source_reconciliation": {
+    "verified_head": "090d3af6f4856ea283bc8a37265838a3f87a85cb",
+    "files": {
+      "ComplexFibreScalarDirichletStability": {
+        "remote_sha256": "79bf6f4a683fd249fecdcc254b284aa48708cf257cef92e2c7c8a8f091ec8054",
+        "local_sha256": "56f62140fe17072f670ef2ff406805d272e94a7eaf1ee89d8bf4b8cbb0183377",
+        "equal": false
+      },
+      "ComplexFibreScalarL2Multiplier": {
+        "remote_sha256": "a31a1e7e0e96ffda7ad197a1f404586a02acb636c8c4c113f63ba7eb0f2d344a",
+        "local_sha256": "a31a1e7e0e96ffda7ad197a1f404586a02acb636c8c4c113f63ba7eb0f2d344a",
+        "equal": true
+      }
+    },
+    "remaining_audit_pending_proof_delta": [
+      "New ComplexFibreGlobalAreaPositiveChartAE source",
+      "Exact inherited-main replacement of ComplexFibreScalarDirichletStability"
+    ],
+    "already_canonical_exact": [
+      "ComplexFibreScalarL2Multiplier"
+    ]
+  },
+  "inactive_source_snapshot_manifest": "docs/DRR/unverified-work-20261012/MANIFEST.json",
+  "inactive_source_snapshot_count": 11
 }

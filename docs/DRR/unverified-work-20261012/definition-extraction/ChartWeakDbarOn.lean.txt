@@ -1,0 +1,20 @@
+module
+
+public import RequestProject.Archimedean.ChartL2
+
+/-! The original local weak dbar equation, isolated from regularity theorems.
+The definition is moved verbatim from ChartWeakDbarSmoothRegularity. -/
+@[expose] public noncomputable section
+open TopologicalSpace MeasureTheory Set
+open scoped Distributions ContDiff
+namespace ArithCoh.Archimedean
+
+/-- The actual local distributional equation, allowing a smooth local
+right-hand side without requiring it to be globally square integrable. -/
+def ChartHasWeakDbarOn (u : ChartL2) (v : ℂ → ℂ) (U : Set ℂ) : Prop :=
+  ∀ t : 𝓓((⊤ : Opens ℂ), ℂ), tsupport (t : ℂ → ℂ) ⊆ U →
+    (∫ z, v z * t z) = -(∫ z, u z * localDbar t z)
+
+
+end ArithCoh.Archimedean
+end
