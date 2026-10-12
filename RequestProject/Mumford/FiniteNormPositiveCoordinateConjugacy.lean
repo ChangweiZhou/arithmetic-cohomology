@@ -143,8 +143,7 @@ theorem positiveSourceCoordinates_frame
     (eX : X ≃ₗ[R] R) (eY : Y ≃ₗ[R] R) :
     positiveSourceCoordinates eX eY (positiveFrameTensor eX eY) =
       ((1 : R) ⊗ₜ[R] (LinearMap.id : Module.Dual R R)) := by
-  apply TensorProduct.ext' -- preserve the exact map, not a class identity
-  -- This target is a tensor element; direct reduction of its two factors suffices.
+  -- Direct reduction of the two tensor factors; this is an element identity.
   simp only [positiveSourceCoordinates, positiveFrameTensor,
     TensorProduct.congr_tmul, LinearEquiv.apply_symm_apply]
   congr 1
