@@ -20,6 +20,7 @@ dated reports remain historical evidence.
 10. [Checked one-node theta polarization factor](Jorgenson/FINITE_THETA_POLARIZATION_MILESTONE_20261012.md).
 11. [Checked finite coercivity from strict positivity](Jorgenson/FINITE_POSITIVE_COERCIVITY_MILESTONE_20261012.md).
 12. [Checked positive determinant from strict positivity](Jorgenson/FINITE_POSITIVE_DETERMINANT_MILESTONE_20261012.md).
+13. [Checked pure-imaginary theta nonvanishing](Jorgenson/FINITE_THETA_NONVANISHING_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -53,6 +54,10 @@ strict positivity remains an explicit input.
 The positive-determinant producer also passes two standard-only reports
 and two examples. Matrix injectivity and a nonsingular identity-to-matrix
 segment now derive the determinant sign from strict quadratic positivity.
+
+The pure-imaginary theta producer also passes three standard-only reports
+and two examples. Positivity of its actual summands proves real part at
+least one and nonvanishing for this explicit zero-characteristic case.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

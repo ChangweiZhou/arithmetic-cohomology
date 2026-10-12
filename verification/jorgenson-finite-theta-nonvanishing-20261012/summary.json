@@ -1,0 +1,41 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T07:03:47.903272+00:00",
+  "baseline_commit": "2e112d4d8f87879fbe5eb7a99b560fa194f23de9",
+  "scope": "One new producer and one standalone audit over five unchanged accepted predecessors.",
+  "checks": 3,
+  "axiom_reports": 3,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_pure_imaginary",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_re_ge_one",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_ne_zero"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_dimensional_theta_nonzero": "passed",
+    "one_dimensional_positive_gaussian_theta_nonzero": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "strict positivity of the actual limiting quadratic form",
+    "actual compact family, integral period and characteristic identification",
+    "actual Schur complement tending to infinity and zero-mode coefficient limits",
+    "actual compact-family identification, scalar/spin determinant degeneration and genuine flat-torus anchor"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

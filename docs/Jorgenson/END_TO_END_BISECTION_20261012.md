@@ -209,9 +209,11 @@ The [positive-determinant producer](FINITE_POSITIVE_DETERMINANT_MILESTONE_202610
 also derives the limiting determinant sign from strict quadratic positivity,
 without a spectral-decomposition import. The next geometric bridge is
 positivity of the actual period block and the normalized plumbing/characteristic
-comparison. Coordinate
-the geometric family with Wentworth rather than build two incompatible
-families. Reuse DRR's original operator/heat-zeta construction for the
+comparison. A separate [pure-imaginary nonvanishing producer](FINITE_THETA_NONVANISHING_MILESTONE_20261012.md)
+proves the limiting theta value is nonzero for zero-characteristic purely
+imaginary coercive coefficients. Actual families and spin-characteristic
+identification are still required. Coordinate the geometric family with
+Wentworth rather than build two incompatible families. Reuse DRR's original operator/heat-zeta construction for the
 spectral arms, Faltings's original Green/residue/insertion route for
 Theorems 7.3/7.4, and Mumford's actual canonical line comparison for the
 final geometric isomorphism. None of these downstream original-object

@@ -1,0 +1,17 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_pure_imaginary (g : ℕ) (q : (Fin g → ℤ) → ℝ) (m : Fin g → ℤ) :
+  finiteThetaTerm g (fun k => Complex.I * ↑(q k)) m = ↑(Real.exp (-Real.pi * q m))
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_re_ge_one (g : ℕ) (q : (Fin g → ℤ) → ℝ) (c : ℝ)
+  (hc : 0 < c) (hq : ∀ (m : Fin g → ℤ), c * ∑ i, ↑(m i) ^ 2 ≤ q m) (hq0 : q 0 = 0) :
+  1 ≤ (∑' (m : Fin g → ℤ), finiteThetaTerm g (fun k => Complex.I * ↑(q k)) m).re
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_ne_zero (g : ℕ) (q : (Fin g → ℤ) → ℝ) (c : ℝ)
+  (hc : 0 < c) (hq : ∀ (m : Fin g → ℤ), c * ∑ i, ↑(m i) ^ 2 ≤ q m) (hq0 : q 0 = 0) :
+  ∑' (m : Fin g → ℤ), finiteThetaTerm g (fun k => Complex.I * ↑(q k)) m ≠ 0
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_pure_imaginary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_re_ge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_pure_imaginary_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
