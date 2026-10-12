@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original point-fibre evaluation
+
+The [new point-fibre checkpoint](FALTINGS_ORIGINAL_POINT_FIBRE_EVALUATION_2026-10-12.md) has four kernel-checked producer sources and twelve standard-only recursive reports. It constructs the actual sheaf-pullback fibre, same-open frame change, and literal original coefficient evaluation. Original Cartier frame attachment and global Green norm descent remain open.
+
 ## Current end-to-end gap map
 
 The [source-backed backward-bisected gap tree](FALTINGS_END_TO_END_GAP_TREE_2026-10-12.md) covers all nine major theorem targets, with RR first and separate Noether and arithmetic-divisor-zeta branches. It distinguishes proved narrower producers, conditional consumers, unvalidated candidates, and missing geometric mathematics. Its [source binding](../verification/faltings-end-to-end-gap-map-20261012/source-binding.json) records the exact source versions. It is a proof-boundary report, not a kernel acceptance receipt.

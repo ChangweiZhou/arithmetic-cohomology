@@ -1,0 +1,19 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointFrameChange
+import RequestProject.RelativeCanonical.GeometricComplexUnitCoordinates
+
+/-! Direct acceptance audit for the original pullback fibre and its actual coordinate transition. This does not assert Cartier evaluation or metric descent. -/
+
+#print axioms ArithCoh.RelativeCanonical.pointPullbackFrameIso
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_injective
+#print axioms ArithCoh.RelativeCanonical.pointPullbackFrameIso_change
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFrameTransition_apply
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFrameTransition_ne_zero
+
+#print axioms ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_square
+#print axioms ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_apply_map
+#print axioms ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_apply_one
+
+#print axioms ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso_inv_apply
+#print axioms ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso_hom_apply
+#print axioms ArithCoh.RelativeCanonical.geometricComplexUnitEndomorphismScalar_eq
+#print axioms ArithCoh.RelativeCanonical.geometricComplexUnitEndomorphismScalar_pullback
