@@ -59,17 +59,47 @@ theorem cross_inverse_of_horizontalPresentation (C : ProjectiveFlatRelativeCurve
   rw [mul_comm]
   exact h.symm
 
-/-- Relative DRR from proved horizontal CUBE and actual geometric Serre duality. -/
-theorem relativeRR_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve K)
+/-!
+## Bisection: exactly two CUBE instances suffice for a line
+
+This geometric relative-RR reduction uses the actual determinant cross-effect
+and actual Serre duality. Its only extra hypotheses are the two *specific*
+cubicity identities whose production for a general (possibly vertical) line
+remains the genuine DRR-internal geometric gap. Neither hypothesis is a
+restatement of relative RR, and horizontal presentations discharge both.
+-/
+
+/-- A general original line satisfies relative RR once two particular CUBE
+instances (the Serre-target instance and the inverse-cancellation instance)
+have been established for that same line. -/
+theorem relativeRR_of_two_cube_instances (C : LCIProjectiveFlatRelativeCurve K)
     (L : CurveLine C.toProjectiveFlatRelativeCurve)
-    (hL : HorizontalPresentation C.toProjectiveFlatRelativeCurve L) :
+    (hSerre : L.cross C.toProjectiveFlatRelativeCurve
+        ((omegaLine C).tensor C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) =
+      L.cross C.toProjectiveFlatRelativeCurve (omegaLine C) *
+        L.cross C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve))
+    (hInverse : L.cross C.toProjectiveFlatRelativeCurve
+        (L.tensor C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) =
+      L.cross C.toProjectiveFlatRelativeCurve L *
+        L.cross C.toProjectiveFlatRelativeCurve
+          (L.inverse C.toProjectiveFlatRelativeCurve)) :
     L.lambda C.toProjectiveFlatRelativeCurve ^ 2 =
       (unitLine C.toProjectiveFlatRelativeCurve).lambda C.toProjectiveFlatRelativeCurve ^ 2 *
         L.cross C.toProjectiveFlatRelativeCurve L *
         (L.cross C.toProjectiveFlatRelativeCurve (omegaLine C))⁻¹ := by
   let C' := C.toProjectiveFlatRelativeCurve
-  have h := cube_of_horizontalPresentation C' L hL (omegaLine C) (L.inverse C')
-  rw [cross_serre_tensor, cross_inverse_of_horizontalPresentation C' L hL] at h
+  have hu : L.cross C' (L.tensor C' (L.inverse C')) = 1 := by
+    rw [cross_congr C' (Iso.refl L.sheaf) (tensorInverseIso C' L), cross_unit_right]
+  have hinv : L.cross C' (L.inverse C') = (L.cross C' L)⁻¹ := by
+    rw [hu] at hInverse
+    apply (eq_inv_iff_mul_eq_one).mpr
+    rw [mul_comm]
+    exact hInverse.symm
+  have h := hSerre
+  rw [cross_serre_tensor C L, hinv] at h
   calc
     _ = (L.cross C' (omegaLine C) * (L.cross C' L)⁻¹) *
         L.lambda C' ^ 2 * L.cross C' L * (L.cross C' (omegaLine C))⁻¹ := by
@@ -77,11 +107,27 @@ theorem relativeRR_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve
       simp only [ofMul_mul, ofMul_inv]
       abel
     _ = ((unitLine C').lambda C' ^ 2 * (L.lambda C')⁻¹ ^ 2) *
-        L.lambda C' ^ 2 * L.cross C' L * (L.cross C' (omegaLine C))⁻¹ := by rw [← h]
+        L.lambda C' ^ 2 * L.cross C' L * (L.cross C' (omegaLine C))⁻¹ := by
+      rw [← h]
     _ = _ := by
       apply Additive.ofMul.injective
       simp only [pow_two, ofMul_mul, ofMul_inv]
       abel
+
+/-- The established horizontal theorem is now a direct geometric producer
+for the *two* required CUBE equations; no new RR premise is introduced. -/
+theorem relativeRR_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve K)
+    (L : CurveLine C.toProjectiveFlatRelativeCurve)
+    (hL : HorizontalPresentation C.toProjectiveFlatRelativeCurve L) :
+    L.lambda C.toProjectiveFlatRelativeCurve ^ 2 =
+      (unitLine C.toProjectiveFlatRelativeCurve).lambda C.toProjectiveFlatRelativeCurve ^ 2 *
+        L.cross C.toProjectiveFlatRelativeCurve L *
+        (L.cross C.toProjectiveFlatRelativeCurve (omegaLine C))⁻¹ := by
+  apply relativeRR_of_two_cube_instances C L
+  · exact cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL (omegaLine C) (L.inverse C.toProjectiveFlatRelativeCurve)
+  · exact cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL L (L.inverse C.toProjectiveFlatRelativeCurve)
 
 /-- The background line is arbitrary; only the twisting factor needs a presentation. -/
 theorem relativeRR_tensor_of_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve K)
