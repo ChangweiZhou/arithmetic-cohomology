@@ -34,11 +34,11 @@ variable {k : Type} [CommRing k] {X Y : Scheme}
   (i : X ⟶ Y) (hi : i ≫ gY = gX)
   [IsClosedImmersion i] (U : Y.Opens) (hU : IsAffineOpen U)
 
+set_option maxRecDepth 4096 in
 /-- Action of the ORIGINAL geometric conormal morphism on the original
 affine ring-kernel class: precisely the universal equation derivative.
 The source and target coordinates are the original conormal and ambient
 Kähler sheaf pullbacks, not additional isomorphism hypotheses. -/
-set_option maxRecDepth 4096 in
 theorem originalAffineConormalDifferentialModule_mk
     (a : RingHom.ker (i.app U).hom) :
     letI := gY.sectionsAlgebra U
@@ -61,18 +61,18 @@ theorem originalAffineConormalDifferentialModule_mk
     (ArithCoh.RelativeCanonical.immersionIdealSheaf i)
     ((originalIdealSectionsIso i U).inv a)
   have hSquare : e.hom ≫ T.map d = δ ≫ eΩ.hom := by
-    change e.hom ≫ T.map d = δ ≫ eΩ.hom
+    dsimp only [T, d, e, eΩ, δ]
     rw [originalAffineConormalDifferentialModule_map]
-    simp only [Category.assoc, Iso.hom_inv_id_assoc, Category.id_comp]
+    simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   have hv := congrArg (fun f => (Scheme.Modules.Hom.app f ⊤) s) hSquare
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hv
   have hu := originalClosedConormalAffineCotangentIso_unit_section
     gY gX i hi U hU a
   have hd := originalAffineConormalDifferential_unitSection
     (i := i) (U := U) (hU := hU) (gY := gY) a
-  dsimp only [AnthropicKaehlerPullback.OmegaPull.dK,
-    CommRingCat.KaehlerDifferential.d, CommRingCat.KaehlerDifferential.D,
-    ModuleCat.Derivation.d, ModuleCat.Derivation.mk] at hd
+  have hD : AnthropicKaehlerPullback.OmegaPull.dK gY U a.val =
+      KaehlerDifferential.D k Γ(Y, U) a.val := rfl
+  rw [hD] at hd
   have ha := originalClosedAffineCotangentSpaceIso_differential_unit_section
     gY gX i hi U hU a.val
   change (T.map d).app ⊤ (e.hom.app ⊤ s) =

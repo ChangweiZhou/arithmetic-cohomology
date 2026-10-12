@@ -1,0 +1,16 @@
+{
+  "remote_preimage_commit": "e0e64ed56cb65cb62565b4dc174eedfe6c56704d",
+  "remote_preimage_git_blob": "ab94bd95c992ef829d50514385b055d427ae0cef",
+  "remote_preimage_sha256": "ea8768fbf93604f3d3a0c6d58a50e1433272930285021d6a03bf8ae692c7b098",
+  "replacement_sha256": "2f75833c583225361989505e5c01ed7bb0fbe3ee2eaeb2c120dc6c1ba5a40159",
+  "source_path": "RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean",
+  "mathematical_statements": "unchanged",
+  "repairs": [
+    "Place inherited maxRecDepth 4096 before the doc comment.",
+    "Normalize the actual commuting square with named definitions and associativity before cancelling its original isomorphism.",
+    "Identify the existing categorical universal derivative with the typed KaehlerDifferential.D before applying the original ambient comparison."
+  ],
+  "resource_policy": "180 seconds, 6500 MiB, one thread; inherited maxRecDepth 4096 retained, no increase",
+  "earlier_failure_receipt_sha256": "482ddadb072893e07fd2f64b56ccd910e2d04cb7947f2ffa2f2f9a315037a03e",
+  "source_diff": "--- incoming\n+++ checked\n@@ -34,11 +34,11 @@\n   (i : X ⟶ Y) (hi : i ≫ gY = gX)\n   [IsClosedImmersion i] (U : Y.Opens) (hU : IsAffineOpen U)\n \n+set_option maxRecDepth 4096 in\n /-- Action of the ORIGINAL geometric conormal morphism on the original\n affine ring-kernel class: precisely the universal equation derivative.\n The source and target coordinates are the original conormal and ambient\n Kähler sheaf pullbacks, not additional isomorphism hypotheses. -/\n-set_option maxRecDepth 4096 in\n theorem originalAffineConormalDifferentialModule_mk\n     (a : RingHom.ker (i.app U).hom) :\n     letI := gY.sectionsAlgebra U\n@@ -61,18 +61,18 @@\n     (ArithCoh.RelativeCanonical.immersionIdealSheaf i)\n     ((originalIdealSectionsIso i U).inv a)\n   have hSquare : e.hom ≫ T.map d = δ ≫ eΩ.hom := by\n-    change e.hom ≫ T.map d = δ ≫ eΩ.hom\n+    dsimp only [T, d, e, eΩ, δ]\n     rw [originalAffineConormalDifferentialModule_map]\n-    simp only [Category.assoc, Iso.hom_inv_id_assoc, Category.id_comp]\n+    simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp]\n   have hv := congrArg (fun f => (Scheme.Modules.Hom.app f ⊤) s) hSquare\n   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hv\n   have hu := originalClosedConormalAffineCotangentIso_unit_section\n     gY gX i hi U hU a\n   have hd := originalAffineConormalDifferential_unitSection\n     (i := i) (U := U) (hU := hU) (gY := gY) a\n-  dsimp only [AnthropicKaehlerPullback.OmegaPull.dK,\n-    CommRingCat.KaehlerDifferential.d, CommRingCat.KaehlerDifferential.D,\n-    ModuleCat.Derivation.d, ModuleCat.Derivation.mk] at hd\n+  have hD : AnthropicKaehlerPullback.OmegaPull.dK gY U a.val =\n+      KaehlerDifferential.D k Γ(Y, U) a.val := rfl\n+  rw [hD] at hd\n   have ha := originalClosedAffineCotangentSpaceIso_differential_unit_section\n     gY gX i hi U hU a.val\n   change (T.map d).app ⊤ (e.hom.app ⊤ s) =\n"
+}

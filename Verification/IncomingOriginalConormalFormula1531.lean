@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula
+
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule_mk
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule_eq_cotangentComplex
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule_exact_toKaehler
