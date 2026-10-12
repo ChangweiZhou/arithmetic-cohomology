@@ -1,0 +1,70 @@
+module
+
+public import RequestProject.Mumford.AlgebraModuleBaseChange
+
+/-!
+# Naturality of algebra-module scalar extension
+
+The actual S-linear identification of the two scalar-extension carriers
+commutes with the scalar extension of an actual B-linear isomorphism.
+In particular it identifies the extended coefficient frames used in the
+finite norm square with the original underlying-module base-change maps.
+
+This source is pending a focused kernel check.
+-/
+
+@[expose] public section
+noncomputable section
+
+open scoped TensorProduct
+
+namespace ArithCoh.Mumford.FiniteNormSquare
+
+variable {R S B P Q : Type*} [CommRing R] [CommRing S] [CommRing B]
+  [Algebra R S] [Algebra R B]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q]
+
+attribute [local instance] Algebra.TensorProduct.rightAlgebra
+
+/-- On the coefficient algebra itself the carrier comparison is the
+literal multiplication equivalence, with S-linearity retained. -/
+theorem algebraModuleBaseChange_self :
+    algebraModuleBaseChange (R := R) (S := S) (B := B) (P := B) =
+      (TensorProduct.AlgebraTensorModule.rid B (S ⊗[R] B) (S ⊗[R] B)).
+        restrictScalars S := by
+  apply LinearEquiv.ext
+  intro z
+  induction z using TensorProduct.induction_on with
+  | zero => simp
+  | add z w hz hw => simp only [map_add, hz, hw]
+  | tmul x b =>
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
+      | tmul s a =>
+          change s ⊗ₜ[R] (a * b) = b • (s ⊗ₜ[R] a)
+          simp only [Algebra.smul_def, Algebra.TensorProduct.right_algebraMap_apply,
+            Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_comm]
+
+/-- Naturality of the actual carrier identification; this is an equality
+of the full S-linear maps, not only of their determinant classes. -/
+theorem algebraModuleBaseChange_natural (u : P ≃ₗ[B] Q) :
+    ((LinearEquiv.baseChange B (S ⊗[R] B) _ _ u).restrictScalars S).trans
+        (algebraModuleBaseChange (P := Q)) =
+      (algebraModuleBaseChange (P := P)).trans
+        (LinearEquiv.baseChange R S _ _ (u.restrictScalars R)) := by
+  apply LinearEquiv.ext
+  intro z
+  induction z using TensorProduct.induction_on with
+  | zero => simp
+  | add z w hz hw => simp only [map_add, hz, hw]
+  | tmul x p =>
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
+      | tmul s b =>
+          change s ⊗ₜ[R] (b • u p) = s ⊗ₜ[R] u (b • p)
+          rw [map_smul]
+
+end ArithCoh.Mumford.FiniteNormSquare

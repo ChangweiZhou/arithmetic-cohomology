@@ -1,0 +1,71 @@
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionModule
+import RequestProject.Archimedean.OriginalAffineDifferentialUnitValues
+
+/-! The actual affine cotangent projection sends an original structural
+differential to the literal differential of its structural image. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory Opposite
+open scoped TensorProduct
+namespace ArithCoh.Archimedean
+variable {k : Type} [CommRing k] {X Y : Scheme}
+  (gY : Y ⟶ Spec (CommRingCat.of k))
+  (gX : X ⟶ Spec (CommRingCat.of k)) (i : X ⟶ Y)
+  (hi : i ≫ gY = gX) [IsClosedImmersion i]
+  (U : Y.Opens) (hU : IsAffineOpen U)
+
+theorem originalAffineKaehlerProjectionModule_tmul_D (a : Γ(Y, U)) :
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+    originalAffineKaehlerProjectionModule gY gX i hi U hU
+      ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[P.Ring] KaehlerDifferential.D k P.Ring a) =
+      KaehlerDifferential.D k Γ(X, i ⁻¹ᵁ U) (i.app U a) := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+  let q := originalAffineKaehlerProjectionModule gY gX i hi U hU
+  let eΩ := originalClosedAffineCotangentSpaceIso gY gX i hi U hU
+  let eX := affineOpenKaehlerTildeIso gX (hU.preimage i).fromSpec
+    (originalAffineChart_over gX (i ⁻¹ᵁ U) (hU.preimage i))
+  let π := (Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+    (originalSameBaseKaehlerProjection gY gX i hi)
+  have hm : eΩ.hom ≫ (tilde.functor Γ(X, i ⁻¹ᵁ U)).map q = π ≫ eX.inv := by
+    dsimp only [q, eΩ, eX, π]
+    rw [originalAffineKaehlerProjectionModule_map]
+    simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  let s := originalAffinePullbackUnitSection i U hU gY.kaehler
+    (gY.kaehlerToSections U (KaehlerDifferential.D k Γ(Y, U) a))
+  have hv := congrArg (fun f => (Scheme.Modules.Hom.app f ⊤) s) hm
+  simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hv
+  dsimp only [s, eΩ, eX, π, originalSameBaseKaehlerProjection] at hv
+  have hu := originalClosedAffineCotangentSpaceIso_differential_unit_section
+    gY gX i hi U hU a
+  have hd := originalAffineKaehlerProjection_unitSection
+    (gY := gY) (gX := gX) (i := i)
+    (hi := originalSameBaseKaehlerProjection_square gY gX i hi)
+    (U := U) (hU := hU) a
+  dsimp only [AnthropicKaehlerPullback.OmegaPull.dK,
+    CommRingCat.KaehlerDifferential.d, CommRingCat.KaehlerDifferential.D,
+    ModuleCat.Derivation.d, ModuleCat.Derivation.mk] at hd
+  have hmap : (homOfLE (show (hU.preimage i).fromSpec ''ᵁ ⊤ ≤ i ⁻¹ᵁ U by simp)) =
+      eqToHom (show (hU.preimage i).fromSpec ''ᵁ ⊤ = i ⁻¹ᵁ U by simp) :=
+    Subsingleton.elim _ _
+  rw [hmap] at hd
+  have ha := originalAffineKaehlerTildeIso_original_differential_coordinate
+    (gY := gX) (U := i ⁻¹ᵁ U) (hU := hU.preimage i) (i.app U a)
+  have hleft := congrArg
+    (fun x => ((tilde.functor Γ(X, i ⁻¹ᵁ U)).map q).app ⊤ x) hu
+  have hright := congrArg
+    (fun x => (affineOpenKaehlerTildeIso gX (hU.preimage i).fromSpec
+      (originalAffineChart_over gX (i ⁻¹ᵁ U) (hU.preimage i))).inv.app ⊤ x) hd
+  have hn := affineTilde_map_unit_section (B := Γ(X, i ⁻¹ᵁ U)) q
+    ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[P.Ring] KaehlerDifferential.D k P.Ring a)
+  have hr := hright.trans ha
+  have hc := hleft.symm.trans (hv.trans hr)
+  have hresult := hn.symm.trans hc
+  apply (tilde.isoTop (R := Γ(X, i ⁻¹ᵁ U))
+    (ModuleCat.of Γ(X, i ⁻¹ᵁ U) (KaehlerDifferential k Γ(X, i ⁻¹ᵁ U)))).toLinearEquiv.injective
+  exact hresult
+
+end ArithCoh.Archimedean

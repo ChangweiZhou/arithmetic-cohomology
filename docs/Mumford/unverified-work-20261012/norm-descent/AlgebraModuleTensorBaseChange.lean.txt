@@ -1,0 +1,72 @@
+module
+
+public import RequestProject.Mumford.AlgebraModuleBaseChangeNaturality
+
+/-!
+# Tensor multiplication carriers under finite-algebra base change
+
+This is the actual comparison between scalar extension of the original
+tensor product over B and the tensor product over S tensor_R B of the
+extended modules. Its formula retains the original vectors and the scalar.
+No determinant-line comparison is assumed.
+
+This source is pending a focused kernel check.
+-/
+
+@[expose] public section
+noncomputable section
+
+open scoped TensorProduct
+
+namespace ArithCoh.Mumford.FiniteNormSquare
+
+variable {R S B P Q : Type*} [CommRing R] [CommRing S] [CommRing B]
+  [Algebra R S] [Algebra R B]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q]
+
+attribute [local instance] Algebra.TensorProduct.rightAlgebra
+
+/-- The actual tensor-product base-change carrier, linear over S. -/
+def algebraModuleTensorBaseChange :
+    (S ⊗[R] (P ⊗[B] Q)) ≃ₗ[S]
+      (((S ⊗[R] B) ⊗[B] P) ⊗[S ⊗[R] B] ((S ⊗[R] B) ⊗[B] Q)) :=
+  (algebraModuleBaseChange (P := P ⊗[B] Q)).symm.trans
+    ((TensorProduct.AlgebraTensorModule.distribBaseChange B (S ⊗[R] B) P Q).
+      restrictScalars S)
+
+/-- The scalar goes in the first factor and the unit in the second. -/
+@[simp] theorem algebraModuleTensorBaseChange_tmul (s : S) (p : P) (q : Q) :
+    algebraModuleTensorBaseChange (s ⊗ₜ[R] (p ⊗ₜ[B] q)) =
+      (((s ⊗ₜ[R] (1 : B)) ⊗ₜ[B] p) ⊗ₜ[S ⊗[R] B]
+        ((1 : S ⊗[R] B) ⊗ₜ[B] q)) := by
+  simp only [algebraModuleTensorBaseChange, LinearEquiv.trans_apply,
+    algebraModuleBaseChange_symm_tmul]
+  rfl
+
+/-- Scalar extension of an original B-linear coefficient frame. -/
+def algebraFrameBaseChange (e : P ≃ₗ[B] B) :
+    ((S ⊗[R] B) ⊗[B] P) ≃ₗ[S ⊗[R] B] S ⊗[R] B :=
+  (LinearEquiv.baseChange B (S ⊗[R] B) _ _ e).trans
+    (TensorProduct.AlgebraTensorModule.rid B (S ⊗[R] B) (S ⊗[R] B))
+
+/-- The extended frame is exactly coefficient multiplication. -/
+@[simp] theorem algebraFrameBaseChange_tmul (e : P ≃ₗ[B] B)
+    (x : S ⊗[R] B) (p : P) :
+    algebraFrameBaseChange e (x ⊗ₜ[B] p) = e p • x := rfl
+
+/-- The extended coefficient frame agrees with base change of the original
+underlying R-linear frame through the actual carrier identification. -/
+theorem algebraFrameBaseChange_underlying (e : P ≃ₗ[B] B) :
+    (algebraFrameBaseChange (R := R) (S := S) e).restrictScalars S =
+      (algebraModuleBaseChange (P := P)).trans
+        (LinearEquiv.baseChange R S _ _ (e.restrictScalars R)) := by
+  apply LinearEquiv.ext
+  intro z
+  have h := congrArg
+    (fun u : ((S ⊗[R] B) ⊗[B] P) ≃ₗ[S] S ⊗[R] B => u z)
+    (algebraModuleBaseChange_natural (R := R) (S := S) e)
+  rw [algebraModuleBaseChange_self] at h
+  exact h
+
+end ArithCoh.Mumford.FiniteNormSquare
