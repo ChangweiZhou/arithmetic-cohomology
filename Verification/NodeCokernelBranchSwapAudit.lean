@@ -1,0 +1,19 @@
+import RequestProject.DRR.Noether.NodeBranchSwapPresentationTransport
+
+#print axioms ArithCoh.Mumford.NodeBranchSwap.ambientDeterminant_swap
+#print axioms ArithCoh.Mumford.NodeBranchSwap.nodeCanonicalMap_swap
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwap_mk
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwap_baseProjection
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwap_apply
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwap_twice
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwap_relation
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_apply
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_coordinate
+#print axioms ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_sectionOrd
+
+#print axioms ArithCoh.DRR.Noether.nodeCokernelGeneratorLatticeEquiv_coe
+#print axioms ArithCoh.DRR.Noether.nodeCokernelRelationLatticeEquiv_coe
+#print axioms ArithCoh.DRR.Noether.nodeCokernelLatticeSwap_projection
+#print axioms ArithCoh.DRR.Noether.nodeCokernelLatticeSwap_relation
+#print axioms ArithCoh.DRR.Noether.nodeCokernelInducedBranchSwapDeterminant_eq
+#print axioms ArithCoh.DRR.Noether.nodeCokernelInducedBranchSwapDeterminant_coordinate

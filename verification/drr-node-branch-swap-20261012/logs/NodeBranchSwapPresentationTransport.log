@@ -1,0 +1,32 @@
+⚠ [2462/2484] Replayed RequestProject.DRR.Noether.TorsionPresentationLattice
+warning: RequestProject/DRR/Noether/TorsionPresentationLattice.lean:61:8: automatically included section variable(s) unused in theorem `_private.RequestProject.DRR.Noether.TorsionPresentationLattice.0.ArithCoh.DRR.Noether.lineSpan_one_eq_fractional`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/DRR/Noether/TorsionPresentationLattice.lean:74:56: unused variable `hI`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2481/2484] Replayed RequestProject.Mumford.NodeBranchSwap
+warning: RequestProject/Mumford/NodeBranchSwap.lean:54:4: This simp argument is unused:
+  MvPolynomial.rename_C
+
+Hint: Omit it from the simp argument list.
+  simp [polynomialSwap, nodeEquation, MvPolynomial.renameEquiv_apply, M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵r̵e̵n̵a̵m̵e̵_̵C̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2484/2484] Built RequestProject.DRR.Noether.NodeBranchSwapPresentationTransport (6.9s)
+warning: RequestProject/DRR/Noether/NodeBranchSwapPresentationTransport.lean:33:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.Noether.nodeCokernelGeneratorLatticeEquiv_coe`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/DRR/Noether/NodeBranchSwapPresentationTransport.lean:55:0: automatically included section variable(s) unused in theorem `ArithCoh.DRR.Noether.nodeCokernelGeneratorLatticeSwap_eq_neg`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (2484 jobs).

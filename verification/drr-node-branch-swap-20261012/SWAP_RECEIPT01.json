@@ -1,0 +1,168 @@
+{
+  "session": 81220,
+  "terminal_exit": 1,
+  "terminal_at_utc": "2026-10-12T17:51:25.500712+00:00",
+  "source_binding_sha256": "2cfd08d7fa7e08718f0bba4a8e5aa4263187873ddc2de46555ea27eed9c26512",
+  "checks": [
+    {
+      "path": "RequestProject/Mumford/NodeBranchSwap.lean",
+      "source_sha256": "7c9aeae9e2d8f6e4b0608c304581526d8c23969c1f8f73fb8c5a68e99108c564",
+      "setup_sha256": "f5b2d1c9b2488819ca8c6a784ea045d19e20cce9648140d81259b63035b3523a",
+      "log_sha256": "6fd975bd71ddce01bc6bf47930099a46c4ebc9b1366c02fa0c8b0819ea79cf85",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T17:50:57.298231+00:00",
+        "finished_at_utc": "2026-10-12T17:51:05.469716+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeBranchSwap.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeBranchSwap.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/NodeBranchSwap.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/NodeBranchSwap.lean": "7c9aeae9e2d8f6e4b0608c304581526d8c23969c1f8f73fb8c5a68e99108c564"
+        },
+        "source_unchanged": true,
+        "seconds": 8.171,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4157584,
+          "VmSize": 4157584,
+          "VmHWM": 1399896,
+          "VmRSS": 1399896
+        },
+        "peak_child_rss_kb": 1399724
+      }
+    },
+    {
+      "path": "RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+      "source_sha256": "befb7c145c77a42ed57f9169d9ef7df185a3f3fc56d521e7f1d2ceae2cce2d00",
+      "setup_sha256": "34977818d7a8291e745ced2bf3eafaa446f9ab6411ba9595b5d098acc4db21ca",
+      "log_sha256": "6a9281f9b4e1b120048ef9fda915e5e033d4701b401dc2caac9996382cd297df",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T17:51:12.901716+00:00",
+        "finished_at_utc": "2026-10-12T17:51:25.500712+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean": "befb7c145c77a42ed57f9169d9ef7df185a3f3fc56d521e7f1d2ceae2cce2d00"
+        },
+        "source_unchanged": true,
+        "seconds": 12.599,
+        "exit_code": 1,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5507840,
+          "VmSize": 5507840,
+          "VmHWM": 3034776,
+          "VmRSS": 3034776
+        },
+        "peak_child_rss_kb": 3033976
+      }
+    }
+  ],
+  "actual_compiler_calls": 2,
+  "proof_records": [
+    {
+      "module": "RequestProject.Mumford.NodeBranchSwap",
+      "source_sha256": "7c9aeae9e2d8f6e4b0608c304581526d8c23969c1f8f73fb8c5a68e99108c564",
+      "setup": ".lake/build/ir/RequestProject/Mumford/NodeBranchSwap.setup.json",
+      "setup_sha256": "44681d028af7c8fca21acca628a488a9c44ef7fa37cfbd25ed05dafb5dc2927d",
+      "project_importArts": [
+        "RequestProject.Lattice.NodeAlgebra",
+        "RequestProject.Mumford.NodeCotangentDefect"
+      ],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean.server",
+          "sha256": "91a38e88bdcde9c2386fe0f040c47c28170497f69a5c8d08f9babdd2bed5d58f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean.hash",
+          "sha256": "dc6ec5d9872f79a4bf68eb8332b2922257001a056f559b5273f1778857f50ec8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.trace",
+          "sha256": "886be1b116f15db8157d174302384c609851757f6cafac3920f8a31ebba8fe00"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean.server.hash",
+          "sha256": "480d8f59004ca883a78f1f1aee95af25f2f85c542e2352942304c232300f2d86"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.ir",
+          "sha256": "b977be7b1bd0c3750a58b22d937df75f385690fa88248aa86bd0ecd5ae8a5c37"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean",
+          "sha256": "78febe019feb56d548aac53a9eb2bb2f0c8c4377eac5eeb014412d9b5feb56c8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean.private.hash",
+          "sha256": "ef07caea0bc948e8cc6a30f2b1becd9e44c4248e40db7d04914e1acc621f335b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.ilean.hash",
+          "sha256": "9a9432be6712fcaf642d3a7c1c8913d212f70392a91e80e4ee101b57cde496dc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.ilean",
+          "sha256": "f78a2dd08a4ab5151bbd0889db74ff689d499d1e80dccff224913b903b7e3cc9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.ir.hash",
+          "sha256": "8e85e12ecd4bfbf3ca51804c9b9e14a0551eb0e53eb13374341f908b2ca1aac9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/NodeBranchSwap.olean.private",
+          "sha256": "a486b60e13d26bc1149bb6006dec1ab1020dbc74c8282944050e07718539d1b5"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeBranchSwap.c.hash",
+          "sha256": "cb09f4c324ba4e61ed8225b26f1414936eec92550e4243110c31dd6e62aa6f09"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeBranchSwap.setup.json",
+          "sha256": "44681d028af7c8fca21acca628a488a9c44ef7fa37cfbd25ed05dafb5dc2927d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/NodeBranchSwap.c",
+          "sha256": "ceada63bfcd2f0137842716c3f6cf44040178a87acbacf8f04552078efcba259"
+        }
+      ]
+    }
+  ],
+  "audit_reports": [],
+  "stop_marker_present": true,
+  "scope": [
+    "RequestProject.Mumford.NodeBranchSwap",
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwap",
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwapDeterminant",
+    "Verification.NodeCokernelBranchSwapAudit"
+  ],
+  "status": "Only exit0 rows are accepted; later gated rows are not checked. Original canonical node map and signed quotient retained; no global section gluing claim."
+}

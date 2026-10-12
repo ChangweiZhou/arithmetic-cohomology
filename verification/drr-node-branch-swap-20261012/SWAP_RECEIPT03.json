@@ -1,0 +1,150 @@
+{
+  "session": 35103,
+  "terminal_exit": 1,
+  "terminal_at_utc": "2026-10-12T18:03:19.762560+00:00",
+  "source_binding_sha256": "1eae30ab4efdf8019431291f53e9e8c71d1a384e6255d49f9983f51076748992",
+  "checks": [
+    {
+      "path": "RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+      "source_sha256": "9b7b56c84bb9d6bb809b5486c1444cca00e03ce18fe7d84e6dfb58cf37a706c5",
+      "setup_sha256": "34977818d7a8291e745ced2bf3eafaa446f9ab6411ba9595b5d098acc4db21ca",
+      "log_sha256": "b687c6e6d2635cf0625e3c0134ad4e4f76bc412426e0a7fa4bf059865cd3111a",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T18:02:54.111682+00:00",
+        "finished_at_utc": "2026-10-12T18:03:06.774846+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean": "9b7b56c84bb9d6bb809b5486c1444cca00e03ce18fe7d84e6dfb58cf37a706c5"
+        },
+        "source_unchanged": true,
+        "seconds": 12.663,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5434096,
+          "VmSize": 5434096,
+          "VmHWM": 3067784,
+          "VmRSS": 3066820
+        },
+        "peak_child_rss_kb": 3077512
+      }
+    },
+    {
+      "path": "RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.lean",
+      "source_sha256": "713ed0d1c2c01dfe7b003afbfe43f09d6587f38056e3e66cb7ed4826347378d8",
+      "setup_sha256": "4e2148e2790054cdc7d80c8c0717fd8bd4f61752ddd95bea562f305887147aa2",
+      "log_sha256": "bb7242f1f799f31d926466796c5ac5375c28f028d4ed02eb07606a93e03c1412",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T18:03:13.582182+00:00",
+        "finished_at_utc": "2026-10-12T18:03:19.762560+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.lean": "713ed0d1c2c01dfe7b003afbfe43f09d6587f38056e3e66cb7ed4826347378d8"
+        },
+        "source_unchanged": true,
+        "seconds": 6.18,
+        "exit_code": 1,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5573808,
+          "VmSize": 5508284,
+          "VmHWM": 3040880,
+          "VmRSS": 3040880
+        },
+        "peak_child_rss_kb": 3043804
+      }
+    }
+  ],
+  "actual_compiler_calls": 2,
+  "proof_records": [
+    {
+      "module": "RequestProject.DRR.Noether.NodeCokernelBranchSwap",
+      "source_sha256": "9b7b56c84bb9d6bb809b5486c1444cca00e03ce18fe7d84e6dfb58cf37a706c5",
+      "setup": ".lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.setup.json",
+      "setup_sha256": "a50f30746d81795f629aead7c6ca9f774d9c15b11859dc9dc44ed06530eaf98c",
+      "project_importArts": [
+        "RequestProject.DRR.Noether.NodeCokernelPresentationCoordinate",
+        "RequestProject.DRR.Noether.TorsionPresentationCoordinate",
+        "RequestProject.DRR.Noether.TorsionPresentationLattice",
+        "RequestProject.Lattice.NodeAlgebra",
+        "RequestProject.Mumford.GenericLine",
+        "RequestProject.Mumford.NodeBranchSwap",
+        "RequestProject.Mumford.NodeCotangentDefect",
+        "RequestProject.Mumford.RootDescent",
+        "RequestProject.SerreLambda.IntegralLambdaLine"
+      ],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.ilean",
+          "sha256": "a6d204b148437c1246c3164fe3337b33265360641701be8397820ca46f64e511"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.trace",
+          "sha256": "346f486169729cd6e5aed8d733fbaf028dcc94d49a8e7141c5b1cfdf758b7d91"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.olean.hash",
+          "sha256": "18e161b33d763ea66829efc5fe90fc896f2fc586ec355a98e64356a01ac10918"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.olean",
+          "sha256": "777d2501200679a937464f0dd13ec418cc0789a8b67891b173f9312064656366"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.ilean.hash",
+          "sha256": "9a1d8c2cf24e4f14ccc989caae395354fd987903b181fb7ed36fe848b4503ff0"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.c",
+          "sha256": "4f458a0fa23518b6656628444da7d2caba00e0d262809b6bb0a23180de8647d7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.setup.json",
+          "sha256": "a50f30746d81795f629aead7c6ca9f774d9c15b11859dc9dc44ed06530eaf98c"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.c.hash",
+          "sha256": "5c68e2d3bb5f40ba5410e52fa6cf6399e26c675227abc56cfef031241e68228c"
+        }
+      ]
+    }
+  ],
+  "audit_reports": [],
+  "stop_marker_present": true,
+  "scope": [
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwap",
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwapDeterminant",
+    "Verification.NodeCokernelBranchSwapAudit"
+  ],
+  "status": "Only exit0 rows are accepted; later gated rows are not checked. Original canonical node map and signed quotient retained; no global section gluing claim."
+}

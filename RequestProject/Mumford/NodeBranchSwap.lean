@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.Mumford.NodeChartKaehlerPullback
+public import RequestProject.Mumford.NodeCotangentDefect
 
 /-!
 # Interchange of the two branches of the ORIGINAL node: the determinant sign

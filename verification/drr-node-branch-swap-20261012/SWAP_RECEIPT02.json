@@ -1,0 +1,58 @@
+{
+  "session": 52652,
+  "terminal_exit": 1,
+  "terminal_at_utc": "2026-10-12T17:54:52.102269+00:00",
+  "source_binding_sha256": "cb47e5bf963754654e1c6186e7fd28d47e903d33de0427ccbd12d51d6b2125a3",
+  "checks": [
+    {
+      "path": "RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+      "source_sha256": "d4fb3479428997f35ac96255a24414208ba841ce87d9c79e88990b198e75131f",
+      "setup_sha256": "34977818d7a8291e745ced2bf3eafaa446f9ab6411ba9595b5d098acc4db21ca",
+      "log_sha256": "81e06c78e41681dc371fff5b860088124011ad81ae59928c47a127a95a1aa33f",
+      "compiler_invocation": {
+        "started_at_utc": "2026-10-12T17:54:38.751638+00:00",
+        "finished_at_utc": "2026-10-12T17:54:52.102269+00:00",
+        "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+          "-o",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.olean",
+          "-i",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/NodeCokernelBranchSwap.ilean",
+          "-c",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.c",
+          "--setup",
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/NodeCokernelBranchSwap.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean": "d4fb3479428997f35ac96255a24414208ba841ce87d9c79e88990b198e75131f"
+        },
+        "source_unchanged": true,
+        "seconds": 13.35,
+        "exit_code": 1,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5499620,
+          "VmSize": 5434096,
+          "VmHWM": 3063856,
+          "VmRSS": 3063856
+        },
+        "peak_child_rss_kb": 3063336
+      }
+    }
+  ],
+  "actual_compiler_calls": 1,
+  "proof_records": [],
+  "audit_reports": [],
+  "stop_marker_present": true,
+  "scope": [
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwap",
+    "RequestProject.DRR.Noether.NodeCokernelBranchSwapDeterminant",
+    "Verification.NodeCokernelBranchSwapAudit"
+  ],
+  "status": "Only exit0 rows are accepted; later gated rows are not checked. Original canonical node map and signed quotient retained; no global section gluing claim."
+}

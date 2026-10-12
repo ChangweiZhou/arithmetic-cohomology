@@ -1,0 +1,180 @@
+{
+  "parent": "e5bb00266c5239153e11b868ce883bb234ab260d",
+  "source_paths": [
+    "RequestProject/Mumford/NodeBranchSwap.lean",
+    "RequestProject/DRR/Noether/NodeCokernelBranchSwap.lean",
+    "RequestProject/DRR/Noether/NodeCokernelBranchSwapDeterminant.lean",
+    "RequestProject/DRR/Noether/NodeBranchSwapPresentationTransport.lean",
+    "Verification/NodeCokernelBranchSwapAudit.lean"
+  ],
+  "source_checks": 4,
+  "ordinary_audit_reports": 16,
+  "prior_actual_node_coordinate_commit": "e5bb00266c5239153e11b868ce883bb234ab260d",
+  "scope": "Local same-coordinate branch interchange on the original nodal cokernel presentation and its literal tensor/dual determinant.",
+  "actual_signed_map": "ArithCoh.Mumford.NodeBranchSwap.omegaSwap",
+  "original_arrow": "ArithCoh.Mumford.nodeCanonicalMap",
+  "derived": [
+    "actual signed dualizing map descends through the original canonical-map image",
+    "q(r) maps to q(-r); minus one remains explicit on every actual cokernel class",
+    "canonical generator/kernel lattice embeddings are induced by the original algebraMap",
+    "conjugated original minus-one lifts satisfy the original projection and relation squares",
+    "tensor of these original lifts, inverse-dualizing the relation factor, equals the signed determinant transport",
+    "algebraic sign cancellation preserves each original integral determinant coordinate and the same generic section 1"
+  ],
+  "key_stronger_endpoint": "ArithCoh.DRR.Noether.nodeCokernelInducedBranchSwapDeterminant_coordinate",
+  "no_norm_or_absolute_value_in_cancellation": true,
+  "limits": "180 seconds per source, 6500 MiB, one compiler thread",
+  "ordinary_audit": [
+    {
+      "declaration": "ArithCoh.Mumford.NodeBranchSwap.ambientDeterminant_swap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.Mumford.NodeBranchSwap.nodeCanonicalMap_swap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwap_mk",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwap_baseProjection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwap_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwap_twice",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwap_relation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelBranchSwapDeterminant_sectionOrd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelGeneratorLatticeEquiv_coe",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelRelationLatticeEquiv_coe",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelLatticeSwap_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelLatticeSwap_relation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelInducedBranchSwapDeterminant_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.nodeCokernelInducedBranchSwapDeterminant_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "build-logs/swap05/NodeCokernelBranchSwapAudit.log"
+    }
+  ],
+  "remaining": [
+    "No arbitrary-chart or unit-change determinant transport identification.",
+    "No global original Mumford-section gluing.",
+    "No archimedean metric comparison or full-branch build."
+  ],
+  "historical_failures": "Receipts preserve failed theorem-name/explicit-argument and ext-tactic attempts. Only the listed current successful source hashes are accepted.",
+  "import_repair": "NodeBranchSwap imports only NodeCotangentDefect; the entire mathematical body is byte-identical to the prior remote source. Its historical candidate comment is superseded by these exact checks."
+}
