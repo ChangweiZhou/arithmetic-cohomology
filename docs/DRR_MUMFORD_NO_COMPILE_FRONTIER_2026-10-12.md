@@ -82,3 +82,24 @@ New original-geometry source candidates, preserved outside the broad import grap
 **Next exact proof gate for trace/metrics (not yet discharged):** prove that the original algebraic Serre cup/residue trace equals the existing original H1 GAGA functional's oriented analytic integral after identifying the original global dualizing sheaf and complementary-holomorphic section carrier. Apply existing `GagaSerreTranspose`, `GagaDeterminantTransport`, harmonic determinant norm and Quillen torsion constructions; prove isometry of the SAME geometric Mumford map rather than assign an artificial metric, then instantiate the original Noether degree ledger. No new trace/metric theorem was claimed this iteration.
 
 **Verification boundary:** no Lean executable, Lake build, test suite, Actions job, or axiom audit was run at any point in this iteration. These commits are unverified proof candidates; no branch was created. Static inspection of the new sources found no top-level `sorry`, `axiom`, or `admit` declarations, but does not prove elaboration or theorem correctness.
+
+
+## Third no-compilation iteration — original geometric conormal right-exactness
+
+**Same work branch**, no new branch and no Lean compilation. Reused the original affine carrier comparisons, generator identities, and scheme-module locality, rather than rebuilding existing machinery.
+
+New source-only proof candidates:
+
+- `RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean`: identifies the ACTUAL original sheaf conormal map on a closed-immersion affine chart with the existing `Algebra.Extension.cotangentComplex`. Proof works first on the original kernel class through the existing `originalClosedConormalAffineCotangentIso_unit_section`, `originalAffineConormalDifferential_unitSection`, and `originalClosedAffineCotangentSpaceIso_differential_unit_section`, then extends to the whole actual cotangent module. Reworks the previously archived **failed** draft: its giant equality chaining triggered a Lean recursion-depth failure; the new version rewrites the actual commuting square directly instead. **Not compiled**, therefore the repair is provisional.
+
+- `RequestProject/Archimedean/OriginalAffineKaehlerProjectionFormula.lean`: the matching ORIGINAL relative Kähler-sheaf projection is identified with `Algebra.Extension.toKaehler`, using original projection/differential unit-section identities and `extensionCotangentSpace_hom_ext`. Also rewrites the archived recursion-failing proof as a direct square argument. **Not compiled**.
+
+- `RequestProject/Archimedean/OriginalAffineConormalCokernel.lean`: transports the actual algebraic cotangent exactness under the established `tilde` left-adjoint, identifying `Ω_X` as the cokernel of the actual conormal sheaf map **on each genuine affine source chart**. It depends on the two uncompiled arrow identifications and hence is also **unverified**.
+
+- `RequestProject/Archimedean/OriginalGlobalConormalCokernel.lean`: uses the ambient scheme's ACTUAL affine-open cover, the original closed immersion's inverse-image affine opens, the resulting original source `Spec` maps, and `schemeModules_isColimit_of_openCover` to assemble the local cokernels into the global right-exact sheaf sequence. The restriction cofork is explicitly transported through `CokernelCofork.isColimitMapCoconeEquiv`; the latter correction is necessary because image of the zero arrow is not definitionally the zero arrow. **Not compiled**.
+
+- `Verification/OriginalAffineConormalComparisonAudit.lean` and `Verification/OriginalGlobalConormalCokernelAudit.lean`: narrow `#check` and `#print axioms` requests are staged as files but **not executed**.
+
+**Mathematical boundary:** Even if the candidate right-exact sequence succeeds, it is NOT a proof that `I/I² → i*Ω_Y` is injective on all singular lci fibres; the two-term cotangent complex remains the correct derived object. The original global dualizing/adjunction line must be identified with the determinant of the lci cotangent complex and made presentation-independent. The general canonical Mumford section `μ_K`, its SAME finite-prime orders `ord_v μ_K = δ_v`, the native global Deligne norm comparison, and the actual GAGA–Serre/Quillen metric comparison are still outstanding. The conditional integral descent and numerical Noether ledger have **not** been upgraded to unconditional DRR.
+
+**Verification boundary:** no Lean, Lake, CI, tests or axiom audit run. None of the new declarations can be described as kernel-checked. Resolve focused compiler and transitive-axiom gates for these exact sources before integrating them into the main DRR import graph or claiming global exactness established.
