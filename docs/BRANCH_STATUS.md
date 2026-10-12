@@ -29,6 +29,8 @@ dated reports remain historical evidence.
 19. [Checked actual quotient finite-polynomial differential values](Jorgenson/FLAT_TORUS_DIFFERENTIAL_POLYNOMIAL_MILESTONE_20261012.md).
 20. [Checked actual quotient differential graph closure](Jorgenson/FLAT_TORUS_CLOSED_LAPLACIAN_MILESTONE_20261012.md).
 21. [Checked explicit elliptic coercivity and Fourier heat convergence](Jorgenson/FLAT_TORUS_HEAT_SUMMABILITY_MILESTONE_20261012.md).
+22. [Checked square-lattice Poisson reciprocity and reciprocal-time bound](Jorgenson/FINITE_GAUSSIAN_POISSON_MILESTONE_20261012.md).
+23. [Checked actual Fourier heat reciprocal-time growth](Jorgenson/FLAT_TORUS_HEAT_GROWTH_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -104,6 +106,15 @@ An explicit sum-of-squares coercivity bound now controls the computed
 Fourier eigenvalues. The actual heat exponential series is summable at
 every positive time, by domination by the checked lattice Gaussian.
 The small-time coefficients and determinant evaluation remain open.
+
+The actual two-dimensional isotropic lattice Gaussian now satisfies Poisson
+reciprocity and an explicit C/s bound at small positive time. This supplies
+the correct-dimensional majorant for the flat Fourier heat series; the
+nonrectangular leading coefficient and determinant remain open.
+
+The actual elliptic Fourier heat sum now has an explicit C/t upper bound
+for a concrete small-time interval, by the checked Poisson majorant.
+This does not yet give the leading coefficient or the determinant.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

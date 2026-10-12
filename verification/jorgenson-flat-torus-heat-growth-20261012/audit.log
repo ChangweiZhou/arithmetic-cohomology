@@ -1,0 +1,7 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_smallTime (a b t : ℝ) (hb : b ≠ 0) (ht : 0 < t)
+  (ht1 : t ≤ Real.pi / flatTorusCoercivity a b) :
+  ∑' (k : Fin 2 → ℤ), Real.exp (-t * flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) ≤
+    (2 / (1 - Real.exp (-Real.pi))) ^ 2 * Real.pi / flatTorusCoercivity a b / t
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_smallTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

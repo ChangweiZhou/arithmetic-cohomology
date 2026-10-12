@@ -326,3 +326,14 @@ An explicit sum-of-squares coercivity bound now controls the computed
 Fourier eigenvalues. The actual heat exponential series is summable at
 every positive time, by domination by the checked lattice Gaussian.
 The small-time coefficients and determinant evaluation remain open.
+
+[Checked square-lattice Poisson reciprocity and reciprocal-time bound](FINITE_GAUSSIAN_POISSON_MILESTONE_20261012.md)
+The actual two-dimensional isotropic lattice Gaussian now satisfies Poisson
+reciprocity and an explicit C/s bound at small positive time. This supplies
+the correct-dimensional majorant for the flat Fourier heat series; the
+nonrectangular leading coefficient and determinant remain open.
+
+[Checked actual Fourier heat reciprocal-time growth](FLAT_TORUS_HEAT_GROWTH_MILESTONE_20261012.md)
+The actual elliptic Fourier heat sum now has an explicit C/t upper bound
+for a concrete small-time interval, by the checked Poisson majorant.
+This does not yet give the leading coefficient or the determinant.
