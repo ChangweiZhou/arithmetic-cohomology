@@ -52,7 +52,7 @@ integer spectral coordinate n, including the original m-mode
 Gaussian mass and exact Floquet phase. -/
 def originalSpinPoissonMixedKernel (a b t : ℝ)
     (ε δ : Bool) (m l : ℤ) : ℂ :=
-  (((Real.exp (-Real.pi * originalSpinPoissonB t *
+  ((Real.exp (-Real.pi * originalSpinPoissonB t *
         ((m : ℝ) + halfTwist ε) ^ 2) *
       Real.exp (-Real.pi * (l : ℝ)^2 /
         originalSpinPoissonA b t) : ℝ) : ℂ) *
