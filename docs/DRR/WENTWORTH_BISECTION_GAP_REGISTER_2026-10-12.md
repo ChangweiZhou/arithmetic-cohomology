@@ -300,3 +300,50 @@ The reciprocal transition on the negative original compact core is still the SAM
 **Critical certification boundary:** Every new declaration in the list is an UNCOMPILED, unelaborated SOURCE-ONLY proof candidate. Read-back found no literal `sorry`/`admit`/`axiom`, but this does NOT certify theorem kernel validity or pre-existing imported axioms. No compilation, GitHub Actions, new branch or merge. Do not claim full original holomorphic family, IsManifold, physical jump or bosonization until the corresponding mathematical source exists and is separately certified.
 
 **Next iteration instruction:** attack the exact full `IsManifold` holomorphic-overlap compatibility on the ORIGINAL sewn quotient using the already constructed lifted original chosen core charts, the original full chart transition analyticity, and the actual neck positive-identity/negative-reciprocal formulas. Maintain this log and [the permanent per-iteration log](WENTWORTH_ITERATION_GAP_LOG.md) with precise statuses every round.
+
+
+## LATEST — 2026-10-12: full original sewn complex IsManifold source and joint family topology
+
+**Permanent chronological log:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md) (fourth G1C iteration, this date). Earlier notes that say "the first gap is neck openness" or "the first gap is fixed-t IsManifold transitions" are historical and superseded by this update, not current blocker descriptions.
+
+### Critical-path bisection result
+
+**G1C-2D — SOURCE-CANDIDATE FILLED** (NOT compiled/certified).
+
+The former unfilled mathematical transition classification of the ACTUAL original sewn `ChartedSpace ℂ` is now backed by 13 new source modules. They derive all nine ordered types:
+
+```
+plus -> plus    inherited ACTUAL old complex-fibre chosen transitions
+minus -> minus  inherited ACTUAL old complex-fibre chosen transitions
+plus -> neck    same ORIGINAL plus curve point, unchanged marked chart
+neck -> plus    ORIGINAL marked-to-chosen analytic inverse on true target
+minus -> neck   same ORIGINAL minus point, complex holomorphic t/w
+neck -> minus   true reciprocal open partial homeomorphism + original inverse
+plus -> minus   EMPTY overlap of surviving opposite original exterior cores
+minus -> plus   EMPTY overlap of surviving opposite original exterior cores
+neck -> neck    original chart identity
+```
+
+The original chosen-core chart evaluation/inverse is attached to the SAME actual original complex-rational point in the sewn quotient, and each mixed transition proof starts with an arbitrary point of the ACTUAL full partial-homeomorphism source, extracting genuine original curve and neck witnesses. This is not a detached scalar function with a falsely identified domain. The exact original `w ↦ t/w` is constructed as a complex-holomorphic `OpenPartialHomeomorph` of the nonzero complex plane; the real angular reversal is not substituted for complex analyticity.
+
+`WentworthPlumbingOriginalGlobalIsManifold.lean` then classifies the allowed atlas charts and uses the repo's pre-existing `ComplexFibreIsManifold` source pattern (`isManifold_of_contDiffOn` and analyticity ⇒ `C^ω`) to draft a genuine analytic `IsManifold` theorem on the ORIGINAL fixed-t compact sewn quotient. No abstract IsManifold instance or chart compatibility axiom was supplied. This is explicitly **UNCOMPILED SOURCE ONLY**.
+
+**G1C-3A — SOURCE-CANDIDATE PARTIALLY FILLED:** the entire dependent family of original compact-curve cut points now has ONE jointly varying topology. `WentworthPlumbingOriginalTotalFamilyTopology.lean` embeds the parameter-dependent pre-sewing original curve cuts into a SINGLE fixed ambient complex t-disk × (original plus curve ⊔ original minus curve) and gives the actual sewn dependent Sigma total carrier the coinduced original seam quotient topology. Source theorems assert continuous total sewing projection, surjective quotient and continuous original complex parameter projection. `WentworthPlumbingOriginalFixedFamilyAnalyticFibres.lean` attaches each ORIGINAL nonzero compact Hausdorff analytic fibre to that new joint total carrier and constructs source proofs that its inclusion is continuous.
+
+### CURRENT FIRST MATHEMATICAL REMAINING GAP
+
+**G1C-3B — the JOINT holomorphic smoothing total-space atlas**, **OPEN**:
+
+1. Prove the already constructed original `jointNeckPoint : JointNeckCoordinate → TotalPoints` is continuous into the NEW actual joint total topology, injective, OPEN on its true image, with a continuous inverse; show its fibre restriction coincides with the SOURCE-construed fixed-t holomorphic neck chart.
+2. Lift unchanged original compact plus/minus core charts to jointly open local `(t,u)` coordinate charts of the total complex surface, and prove all original-necks relative overlap maps (including `(t,z)↦(t,t/z)`) are jointly complex analytic.
+3. Prove the induced topology and complex structure on each fixed-t fibre coincide with the existing compact sewn `X_t` analytic quotient topology. CURRENT source supplies continuous fibre inclusions, NOT a verified topological embedding or a jointly complex-analytic holomorphic projection.
+4. Establish properness/relative smoothness over the punctured parameter disk; then construct the nodal central fibre `t=0` with original marked-node identifications and appropriate degeneration geometry, rather than silently extending the punctured construction by declaration.
+
+**Downstream unchanged, genuinely OPEN:**
+- **G1C-4:** physical Dirichlet/harmonic boundary solutions, actual global Neumann jump comparison and metric/conformal radius/length factors on the SAME holomorphic family.
+- **G2:** genuine primed jump zeta determinant, relative trace ideal and actual normalized limit 1/2.
+- **G3:** original BFK gluing/disk spectral determinant with zero-mode handling.
+- **G4:** actual canonical normalized period/Fay/Arakelov forms and physically normalized Polyakov–Alvarez anomaly.
+- **G5:** original Faltings delta degeneration, genus-one anchor and unconditioned bosonization coefficient.
+
+**All new mathematical statements are UNCOMPILED Lean SOURCE CANDIDATES**: imports, elaboration and kernel proof acceptance are not established by source text and are expressly not being tested at user instruction. No CI/Actions/new branch, no mergers, no new custom axiom or sorry declaration. Preserve this register and update the [per-iteration log](WENTWORTH_ITERATION_GAP_LOG.md) on EVERY subsequent round. The next source task is G1C-3B, **not** another copy of the fixed-t Fourier or holomorphic chart machinery.
