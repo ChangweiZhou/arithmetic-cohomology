@@ -180,7 +180,6 @@ theorem originalIntegerSpectralRowResidual_majorant_all
     (originalPositiveFrequencyScale b m) p
     (-(((m + 1 : ℕ) : ℝ) * a))
     hr (by linarith : 1 / 2 < p)
-  change |originalIntegerSpectralRowResidual a b p m| ≤ _ at *
   have hmajor := originalShiftedRow_scale_majorant
     b p hb hp0 hp1 m
   calc
