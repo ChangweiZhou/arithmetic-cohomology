@@ -54,6 +54,7 @@ dated reports remain historical evidence.
 44. [Checked actual constant kernel and zero multiplicity](Jorgenson/FLAT_TORUS_ZERO_MODE_MILESTONE_20261012.md).
 45. [Checked inverse original-cover C2 derivative construction](Jorgenson/FLAT_TORUS_COMPLEX_C2_INVERSE_MILESTONE_20261012.md).
 46. [Checked actual original-complex C2 graph closure](Jorgenson/FLAT_TORUS_COMPLEX_GRAPH_MILESTONE_20261012.md).
+47. [Checked actual geometric Fourier basis and spectral equations](Jorgenson/FLAT_TORUS_COMPLEX_SPECTRUM_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -229,6 +230,8 @@ The actual closed differential operator has precisely the constant kernel, and t
 The reverse original-cover derivative construction now passes: actual torus C2 data produce ordinary derivatives on the complex covering plane, with inverse continuous-function maps and the literal differential identity.
 
 The actual original-complex C2 differential graph now has exactly the proved geometric-unitary image of the coordinate closed operator graph as its closure. Both function and differential components use the actual normalized Euclidean quotient area.
+
+The actual geometric L2 space now has its complete Fourier Hilbert basis, and the closure of the original-complex C2 differential graph is characterized by the computed eigenvalue equations.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

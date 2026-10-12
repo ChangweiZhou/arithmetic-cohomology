@@ -451,3 +451,6 @@ The reverse original-cover derivative construction now passes: actual torus C2 d
 
 [Checked actual original-complex C2 graph closure](FLAT_TORUS_COMPLEX_GRAPH_MILESTONE_20261012.md)
 The actual original-complex C2 differential graph now has exactly the proved geometric-unitary image of the coordinate closed operator graph as its closure. Both function and differential components use the actual normalized Euclidean quotient area.
+
+[Checked actual geometric Fourier basis and spectral equations](FLAT_TORUS_COMPLEX_SPECTRUM_MILESTONE_20261012.md)
+The actual geometric L2 space now has its complete Fourier Hilbert basis, and the closure of the original-complex C2 differential graph is characterized by the computed eigenvalue equations.

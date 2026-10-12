@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexSpectrum
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexFourierBasis_apply
+#print axioms flatComplexFourierBasis_apply
+#check flatComplexFourierBasis_inner
+#print axioms flatComplexFourierBasis_inner
+#check flatComplexC2Graph_closure_mem
+#print axioms flatComplexC2Graph_closure_mem
