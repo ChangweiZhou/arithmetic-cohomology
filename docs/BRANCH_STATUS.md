@@ -49,6 +49,7 @@ dated reports remain historical evidence.
 39. [Checked actual normalized complex-period quotient area](Jorgenson/FLAT_TORUS_PERIOD_CELL_MILESTONE_20261012.md).
 40. [Checked genuine L2 measurable-equivalence unitary](Jorgenson/LP_MEASURE_EQUIV_MILESTONE_20261012.md).
 41. [Checked actual complex-period geometric L2 unitary](Jorgenson/FLAT_TORUS_COMPLEX_L2_MILESTONE_20261012.md).
+42. [Checked actual complex-cover C2 differential transfer](Jorgenson/FLAT_TORUS_COMPLEX_C2_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -214,6 +215,8 @@ identification premise; L2 and geometric differential transfer remain next.
 A genuine L2 pullback unitary is now constructed from any proved measure-preserving measurable equivalence, with inverse and surjectivity derived on actual representatives.
 
 The actual normalized geometric-area L2 space on the original complex-period quotient is now unitarily identified with Fourier L2 by its constructed homeomorphism. Literal representatives and norm preservation are proved.
+
+Ordinary first and second derivatives on the original complex covering plane now produce the actual coordinate C2 data, with a proved literal inverse-Gram Laplacian identity. The raw Euclidean metric and normalized L2 area are recorded separately.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

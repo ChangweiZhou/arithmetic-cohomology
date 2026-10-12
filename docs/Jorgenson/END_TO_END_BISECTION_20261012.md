@@ -436,3 +436,6 @@ A genuine L2 pullback unitary is now constructed from any proved measure-preserv
 
 [Checked actual complex-period geometric L2 unitary](FLAT_TORUS_COMPLEX_L2_MILESTONE_20261012.md)
 The actual normalized geometric-area L2 space on the original complex-period quotient is now unitarily identified with Fourier L2 by its constructed homeomorphism. Literal representatives and norm preservation are proved.
+
+[Checked actual complex-cover C2 differential transfer](FLAT_TORUS_COMPLEX_C2_MILESTONE_20261012.md)
+Ordinary first and second derivatives on the original complex covering plane now produce the actual coordinate C2 data, with a proved literal inverse-Gram Laplacian identity. The raw Euclidean metric and normalized L2 area are recorded separately.
