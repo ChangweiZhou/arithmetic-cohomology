@@ -1,0 +1,2 @@
+import RequestProject.Archimedean.WentworthChartRealEnergyPairing
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartDbarClosedGraph_exists_real_plane_energy_pairing
