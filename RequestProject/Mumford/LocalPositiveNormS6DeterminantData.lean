@@ -58,7 +58,8 @@ variable {R K B P T : Type*}
   [CommRing B] [Algebra R B] [Module.Finite R B]
   [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
   [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
-  [Module.Invertible B P] {n : ℕ}
+  [Module.Invertible B P] [Module.Finite R P]
+  [Module.Finite R T] {n : ℕ}
 
 /-- EXACT original local S6-compatible determinant data
 of the actual module B, with original generic basis cB. -/
