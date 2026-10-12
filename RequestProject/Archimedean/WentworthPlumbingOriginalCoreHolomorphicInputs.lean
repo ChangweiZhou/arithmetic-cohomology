@@ -90,10 +90,12 @@ theorem OriginalCompactExteriorCap.originalChosen_to_marked_analyticOnNhd
       (e : ℂ → ℂ) =
         (fullP.symm.trans fullJ : ℂ → ℂ) := by
     funext z
-    exact congrArg (fun h : ℂ → ℂ => h (fullP.symm z))
-      (complexFibreLineFrameChart_apply
-        cap.C σ cap.hSmooth
-        (SheafOfModules.unit cap.C.X.ringCatSheaf) cap.j)
+    change cap.originalChart (fullP.symm z) =
+      fullJ (fullP.symm z)
+    exact complexFibreLineFrameChart_apply
+      cap.C σ cap.hSmooth
+      (SheafOfModules.unit cap.C.X.ringCatSheaf)
+      cap.j (fullP.symm z)
   rw [hFun]
   exact hOriginal
 
