@@ -349,3 +349,15 @@ The continuous inverse-period coordinate map now has kernel exactly
 Z+(a+i*b)Z, is surjective onto (R/Z)^2, and yields the actual additive
 quotient equivalence. Topological, smooth and measure identification
 remain separate.
+
+[Checked actual square-Gaussian two-term expansion](SQUARE_GAUSSIAN_EXPANSION_MILESTONE_20261012.md)
+The actual isotropic square-Gaussian sum now has proved leading term 1/s,
+zero constant term and explicit O(s) remainder. Integer-frequency gap,
+large-time exponential decay and Poisson produce this expansion. Geometric
+normalization and the Kronecker constant remain open.
+
+[Checked actual unit-square Fourier heat expansion](SQUARE_TORUS_HEAT_EXPANSION_MILESTONE_20261012.md)
+The actual unit-square Fourier heat sum now has proved leading coefficient
+1/(4*pi), zero constant coefficient and explicit O(t) remainder. This
+supplies the actual two-term analytic expansion for that computed spectrum;
+geometric comparison and Kronecker determinant evaluation remain open.
