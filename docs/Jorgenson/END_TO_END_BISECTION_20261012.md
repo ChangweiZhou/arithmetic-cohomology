@@ -343,3 +343,9 @@ The actual complex-period coordinate map is now a proved continuous
 real-linear equivalence, and its Euclidean pullback supplies the explicit
 Gram matrix, determinant and inverse. Quotient and area identifications
 remain open.
+
+[Checked actual complex-period lattice quotient](FLAT_TORUS_COMPLEX_QUOTIENT_MILESTONE_20261012.md)
+The continuous inverse-period coordinate map now has kernel exactly
+Z+(a+i*b)Z, is surjective onto (R/Z)^2, and yields the actual additive
+quotient equivalence. Topological, smooth and measure identification
+remain separate.

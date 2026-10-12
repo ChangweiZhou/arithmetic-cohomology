@@ -1,0 +1,20 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_continuous (a b : ℝ) (hb : b ≠ 0) :
+  Continuous ⇑(flatComplexCoordinatesHom a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPeriodLattice_mem_iff (a b : ℝ) (hb : b ≠ 0) (z : ℂ) :
+  z ∈ flatComplexPeriodLattice a b hb ↔ ∃ m n, z = ↑m + (↑a + ↑b * Complex.I) * ↑n
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPeriodLattice_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_surjective (a b : ℝ) (hb : b ≠ 0) :
+  Function.Surjective ⇑(flatComplexCoordinatesHom a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv (a b : ℝ) (hb : b ≠ 0) :
+  ℂ ⧸ flatComplexPeriodLattice a b hb ≃+ (Fin 2 → UnitAddCircle)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

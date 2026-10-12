@@ -32,6 +32,7 @@ dated reports remain historical evidence.
 22. [Checked square-lattice Poisson reciprocity and reciprocal-time bound](Jorgenson/FINITE_GAUSSIAN_POISSON_MILESTONE_20261012.md).
 23. [Checked actual Fourier heat reciprocal-time growth](Jorgenson/FLAT_TORUS_HEAT_GROWTH_MILESTONE_20261012.md).
 24. [Checked actual complex-period coordinate metric](Jorgenson/FLAT_TORUS_METRIC_COORDINATES_MILESTONE_20261012.md).
+25. [Checked actual complex-period lattice quotient](Jorgenson/FLAT_TORUS_COMPLEX_QUOTIENT_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -121,6 +122,11 @@ The actual complex-period coordinate map is now a proved continuous
 real-linear equivalence, and its Euclidean pullback supplies the explicit
 Gram matrix, determinant and inverse. Quotient and area identifications
 remain open.
+
+The continuous inverse-period coordinate map now has kernel exactly
+Z+(a+i*b)Z, is surjective onto (R/Z)^2, and yields the actual additive
+quotient equivalence. Topological, smooth and measure identification
+remain separate.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
