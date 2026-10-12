@@ -103,7 +103,7 @@ theorem exists_complexFibreEuler_smoothExterior_threeRealCircleTraces
   let hRj : Metric.closedBall (0 : ℂ) (Real.exp r) ⊆
       (complexFibreLineFrameChart C σ hSmooth O j).target :=
     (Metric.closedBall_subset_closedBall
-      (Real.exp_le_exp.mpr (hrs.trans hsb |>.trans hbc).le)).trans hCj
+      (Real.exp_le_exp.mpr ((hrs.trans hsb).trans hbc).le)).trans hCj
   obtain ⟨χ, F, _hSupp, hOne, _hReal, hProduct, hHarm⟩ :=
     complexFibreScalarDirichletEuler_exterior_realization
       C σ hSmooth P A j a r har hRj g hEuler
