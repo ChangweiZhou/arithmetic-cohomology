@@ -105,6 +105,20 @@ theorem cube_of_cofinal_horizontalPresentation (C : ProjectiveFlatRelativeCurve 
     convert hc using 1 <;> ac_rfl
   exact mul_right_cancel hc'
 
+/-- The structure line has a literal empty signed-horizontal-word
+presentation; this is the zero-cost anchor used in regressions. -/
+def horizontalPresentationUnit (C : ProjectiveFlatRelativeCurve K) :
+    HorizontalPresentation C (unitLine C) where
+  word := []
+  iso := Iso.refl _
+
+/-- A genuinely horizontally presented line automatically has a cofinal
+anchor. This uses the *actual* tensor-closure proof of presentations. -/
+def horizontalPresentationUnitAnchor (C : ProjectiveFlatRelativeCurve K)
+    (L : CurveLine C) (hL : HorizontalPresentation C L) :
+    HorizontalPresentation C (L.tensor C (unitLine C)) :=
+  horizontalPresentationTensor C hL (horizontalPresentationUnit C)
+
 /-- Actual relative Picard-class RR for the original L from a cofinal
 horizontal twist pair, via the two concrete CUBE instances. -/
 theorem relativeRR_of_cofinal_horizontalPresentation (C : LCIProjectiveFlatRelativeCurve K)
