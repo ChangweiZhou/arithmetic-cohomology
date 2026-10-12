@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ClosedImmersionKaehlerEpimorphism
+
+#check ArithCoh.Archimedean.kaehlerPullbackMap_unit_d
+#check ArithCoh.Archimedean.closedImmersionKaehlerProjection_surjective
+#check ArithCoh.Archimedean.closedImmersionKaehlerProjection_locallySurjective
+#check ArithCoh.Archimedean.closedImmersionKaehlerProjection_epi
+#print axioms ArithCoh.Archimedean.kaehlerPullbackMap_unit_d
+#print axioms ArithCoh.Archimedean.closedImmersionKaehlerProjection_surjective
+#print axioms ArithCoh.Archimedean.closedImmersionKaehlerProjection_locallySurjective
+#print axioms ArithCoh.Archimedean.closedImmersionKaehlerProjection_epi

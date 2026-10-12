@@ -1,0 +1,3188 @@
+{
+  "at": "2026-10-12T04:45:41.474191+00:00",
+  "source": "/workspace/shared/faltings-full-build-20261012T0226",
+  "destination": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+  "mode": "copied",
+  "configuration_sha256": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "donor_source_binding": "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/faltings03-reuse-binding.json",
+  "donor_source_binding_sha256": "71a1cfd33b15350c988f62c43aa88ad9a68eb3669629d6fab75de7fbe6713d70",
+  "external_dependencies": "identical pinned manifest and shared verified package trees",
+  "records": [
+    {
+      "module": "RequestProject.Archimedean.ActualAffineConormalSheaf",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.ActualAffineConormalSheaf": "5671fbfc0eaad287bf5f9d9c97e9796f529cff05d0f05a50c839edf68aefb898",
+        "RequestProject.Archimedean.AffineModuleSectionComparison": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+        "RequestProject.Archimedean.AffineQuasicoherentRestriction": "faff2724ecc81a4b67c071168261209173fae50c6b23ae0b4ad26422f4ac3249",
+        "RequestProject.ClosedImmersion.CoherenceDescent": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+        "RequestProject.ClosedImmersion.AffinePushforward": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+        "RequestProject.RelativeCanonical.AffinePullback": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+        "RequestProject.RelativeCanonical.ConormalSheaf": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ActualAffineConormalSheaf.ilean",
+          "sha256": "d3700f83373ef9e5088166bedb8932103a04e8381199c6d1321123defa342229"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ActualAffineConormalSheaf.ilean.hash",
+          "sha256": "630334e0689c243a27e54aae6cdeb119316f188245a610dc377d685ff6dd34e9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ActualAffineConormalSheaf.olean",
+          "sha256": "2acdf99c351f06eacf7234a4f9d186cf6e1816c4dec86201e5fd3e51152d0341"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ActualAffineConormalSheaf.olean.hash",
+          "sha256": "3f661bfe09a453709319363d0a0ec42e77e715e936d84363490f63076e1b1849"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ActualAffineConormalSheaf.trace",
+          "sha256": "2afa3ecc240e0fd7c4e0017dbd9735d21b61b20d22defc74bffa7648b9b15e86"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ActualAffineConormalSheaf.c",
+          "sha256": "b2d9a1d42719c7a4ee4e9ed4e8920e04cf5dcfe7ee6d55ce0525c9a6ec148637"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ActualAffineConormalSheaf.c.hash",
+          "sha256": "c19df32ebb83c2610d759a1ee54a80f7c57b6a1d6f49cc7f154f95b9b4949a50"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ActualAffineConormalSheaf.setup.json",
+          "sha256": "4406a833845de38671b30e12c7f4f72dcd80caa4f75ae2569bb28f20bc9dc396"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineBaseChangeChartTensor": "a5f437f8fb6517ef7c85bc7594c971ec029a6f357f4a2c92c4e8ffd9add2dc33",
+        "RequestProject.Reuse.AnthropicKaehlerModule": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+        "RequestProject.Reuse.AnthropicModuleExteriorPower": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineBaseChangeChartTensor.ilean",
+          "sha256": "c39906be019643cc723d52d92c23d2e1f6410dfcbef24b8a1b40c83d9be2f21f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineBaseChangeChartTensor.ilean.hash",
+          "sha256": "ba27e4734c1621ec79395a166ea6d9d23c57e299e9c973ad97534fb1bd9db35e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineBaseChangeChartTensor.olean",
+          "sha256": "59045fde4194c4187acf98321d736808db112b4e501932c3b9c32db06dcd3044"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineBaseChangeChartTensor.olean.hash",
+          "sha256": "5d7f11575a3e9155a0b3f7a6cb7cbe0b5ce735da855abd06f6e3c4bbcd79a993"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineBaseChangeChartTensor.trace",
+          "sha256": "76068d5a8f723e48bf6beeb8cb246c1cd63231cec92d1759b85196fd18718014"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineBaseChangeChartTensor.c",
+          "sha256": "53bdaffbc580c762a9133f3f07e741add6f742c49319272eade95f7e95823c64"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineBaseChangeChartTensor.c.hash",
+          "sha256": "bf3cb72b32ff745205b3d98cfd1ebdcb2ba6a796ecd03e33c966214a7950bc09"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineBaseChangeChartTensor.setup.json",
+          "sha256": "241f136bf0adcc795db38725d47e33365325c6b25c9684a5b00f41849b59b90b"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineChartCoordinate",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineChartCoordinate": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.ImplicitZeroSliceChart": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject.Archimedean.PolynomialComplementImplicit": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject.Archimedean.PolynomialJacobian": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject.Archimedean.PresentationComplement": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject.Archimedean.PolynomialZeroLocusChart": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject.Archimedean.PresentationPointHomeomorph": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ilean",
+          "sha256": "4095ca7a45bfee67304654d800748a6ac77df7504357f4fea5d0143dbddbfb5b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ilean.hash",
+          "sha256": "e49ced4f5ca7cea2a0487460fd82de8239919ef141f846222220e4a73ac26b45"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ir",
+          "sha256": "ca327625207fd7d40878425e0d157714c4733cb685b520120f430bb9e651f779"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.ir.hash",
+          "sha256": "7165e82c839822e335cab25e092091550e13ce150d537123acf94bb0106dcc02"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean",
+          "sha256": "31a7670d78e395d4fe9bd008014ad80eaada066489f181b445b21035a82a318e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.hash",
+          "sha256": "85fe30d5b4f6b8962ff410a565a54b0f8a2ca902fc7310f4c8d61d867e08e03c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.private",
+          "sha256": "084b06ba2ef465cb48905d5362e189f6a28613016f610c06d37c044de38dab1f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.private.hash",
+          "sha256": "51072a9d3bddedb8bf5a60bafd70b99be57224da259a661cbee645577ce4689a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.server",
+          "sha256": "1ab102540822afc2ff3b202b6e59dfa74528b6d95e02f1b84f795251fa80ddfb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.olean.server.hash",
+          "sha256": "4a994289a9785e5b59ae87f0d1861c4345aeeb4c710e4b38e17205911958e5be"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineChartCoordinate.trace",
+          "sha256": "30f88064e61f590181295f3de0a784d0bac2cccc515d5aa30fa9a7689f10efda"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineChartCoordinate.c",
+          "sha256": "72102c155a06eef3de9c5b0921438f24e614c9af21f932676db110c338b0d8b4"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineChartCoordinate.c.hash",
+          "sha256": "b9e6e63dbe1a9e9bdf9a4e998a29bc22f0a61764e32a9da013ae3882a676fca4"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineChartCoordinate.setup.json",
+          "sha256": "78344bebad404cf7fc07b529de821a9d346a8f08d4ca70808e2f4d6a826173d1"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ilean",
+          "sha256": "09b574d60899f05176b75583945e159792fa5d56690afe4f1abcc2b20068f1f3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ilean.hash",
+          "sha256": "00506c76b1b113bc182236bd133cb0d97adf34bbc0df3aa9186d05321ec490d5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ir",
+          "sha256": "55095037cf4b5a6925947427f808e27ba1bc150953d7a0b6baf38ff1419445f7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.ir.hash",
+          "sha256": "a2412fa316dd4e1e5c2973eb5060cc70c3217e83593fcd94d6b1a8b8452a770a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean",
+          "sha256": "1a6f939f2a7c1ab212f31e5ef06cc3bdd93d8578fed85252c37f991ca8340f85"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.hash",
+          "sha256": "3043623c9d5e6b1e54ca3b119cb8be7b5bca61454075a059b633f561e2c8e128"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.private",
+          "sha256": "85a762d250a06b4a88f93a766f77d1e7d924f073902f943fc448db563d9f4533"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.private.hash",
+          "sha256": "023d309deab508ad9c8ea1f8d22ed0eb93b9db759e2a091c105dd345c2480196"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.server",
+          "sha256": "3807b72328a3612586fdfa528d449fc5460dd7e43b9eef8414578123ca98a213"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.olean.server.hash",
+          "sha256": "548b6ef93a2842e128216c498518dec47ef3c23e1d2a447091009bffd73e1483"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineComplexPoint.trace",
+          "sha256": "1724294ba49030e3669f13fbbaca62f102f9c0d1fe0fe319892cdb293b92c694"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineComplexPoint.c",
+          "sha256": "69af1db196b6c3bbe13480d085cdd180329838f986e3dffc886d5404243bef3c"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineComplexPoint.c.hash",
+          "sha256": "0d3a9d951f687d3bee5d96b3ea7170a1f11e066ca36353a3b8f36a2650286927"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineComplexPoint.setup.json",
+          "sha256": "aa10a4c42e6f9b312171c5d105f5368c82c6e41227053170839f6bad48aa7e11"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineModuleSectionComparison",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineModuleSectionComparison": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineModuleSectionComparison.ilean",
+          "sha256": "fac318646331c802ca0caf8a163b15cff42dc8c509408af38f69b94be202facd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineModuleSectionComparison.ilean.hash",
+          "sha256": "031054f146d8553b661741b642315cfd886005c9f62a45133fe4bc60dee22202"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineModuleSectionComparison.olean",
+          "sha256": "13e9a84ebc961008fc144819c8813249c2f34e9649a45cf3678008a7895244e3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineModuleSectionComparison.olean.hash",
+          "sha256": "43c01b1cf3927b8575ca59b9c1c6ccfb1f4626e5ec0b76a264d14012472e1339"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineModuleSectionComparison.trace",
+          "sha256": "bc43bf9ef7fc7ba38fcc823d3c89ba178c3e21131e28b8150851e6cfa7815445"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineModuleSectionComparison.c",
+          "sha256": "d0801543523195e34294fa64a84955a808c0f94028f63bc367c7560e4f1193eb"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineModuleSectionComparison.c.hash",
+          "sha256": "1e9299c6c2978c0021777d6508302f68d08ac0a6342093461aaa27bc679600a7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineModuleSectionComparison.setup.json",
+          "sha256": "22a7f50e39b34239a76de996c383c9407f489e2f3a5a427514867deac258d7e3"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestriction",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffinePointRestriction": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ilean",
+          "sha256": "f4c4c1a251f9eab05aa073476681f8a780fb11eeea76ab98cfb2755cf6ed1a9e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ilean.hash",
+          "sha256": "9cd6ce5647a1009b2036571b1ba42bce6159cb9afa189e7db2796e6591ddc305"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ir",
+          "sha256": "9e982cd3207ff2cb1c4037eaa648bfe7a800b093c035015cd0a1bd653d221ab9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.ir.hash",
+          "sha256": "527205b963b2036cce6cb4cf8716cbe85734b9726022c8f5da3a6a511dcfcc28"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean",
+          "sha256": "c8dec0184e4f62fe1f3934f5fcc10a2d23a6e357405a59bf7fed014b0300673b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.hash",
+          "sha256": "a2fe8251e757b561b6bf3be7d39dcf5d28f6594eeddbd58df1e8bcc8e28b14b4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.private",
+          "sha256": "fd9884ba7b2c0fa66f20092c254e9858c33c3bc03afd551363d7c632e2f912ad"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.private.hash",
+          "sha256": "7115abed8a95272ba5834cb64cb79cf0e871d3f4fcdae2781bee26ed73257755"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.server",
+          "sha256": "e95d19aa57d5e15ed44bd68eb4a4c71d35f5ed6e2a0de633b517b50f32e9d2a4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.olean.server.hash",
+          "sha256": "1d43642bbc74029a399ef8109ca3794500a878a6d6adb40eccd2300f41f3be59"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffinePointRestriction.trace",
+          "sha256": "0e8fcf9ea644d05e3b208b9a4ca7843bdb712cc33309b0223ebfcd8d9f6e5dfe"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffinePointRestriction.c",
+          "sha256": "384c81e8efde5658578f84a4e4828502b2735a4763abfc62c072c055cc603acc"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffinePointRestriction.c.hash",
+          "sha256": "3e6b5172df6b92ecc06109908b546112491310ff52120e97db43bc785ebde54d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffinePointRestriction.setup.json",
+          "sha256": "77c0a39fd20ebd6a2e27cf5f988c0a1041f7d27b37a927efcfba33a0ff770479"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineQuasicoherentRestriction",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineQuasicoherentRestriction": "faff2724ecc81a4b67c071168261209173fae50c6b23ae0b4ad26422f4ac3249",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+        "RequestProject.ClosedImmersion.CoherenceDescent": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineQuasicoherentRestriction.ilean",
+          "sha256": "72921a8ad74c053acb2dcfb37d9f615ab6234ed6f26cdfa18a4583e8edb75bb5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineQuasicoherentRestriction.ilean.hash",
+          "sha256": "c1b3f195777953b7d62d21f95d71d63f0dd404211c805ebb98d41f6d49c8cc1e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineQuasicoherentRestriction.olean",
+          "sha256": "27576f59e7a4363796a3ec54c74289b1c37f6cb1243f91a5839a8818692dd797"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineQuasicoherentRestriction.olean.hash",
+          "sha256": "efd1e1749e89ac11ed82ef537d6975ccd140ce7f68af056a1e84e88fe2849c03"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineQuasicoherentRestriction.trace",
+          "sha256": "9f451d38491e8fa722f46fefc4c79615d0a45c32d4bb73f559714d176d73eca6"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineQuasicoherentRestriction.c",
+          "sha256": "f8072a8182d139ee3a7197ce47a20474075d0d38ecc25ea233ae8143026f3d05"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineQuasicoherentRestriction.c.hash",
+          "sha256": "a5f79b7fea50390fd2349192c0c21786c55760a777d2976211972ff1aad9f6d7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineQuasicoherentRestriction.setup.json",
+          "sha256": "cdd06c7f91d38870df4b71f7b994986f8b25d0bbc0b293e86dc5e2db3dfdc867"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemeChartRestriction",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineSchemeChartRestriction": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffinePointRestriction": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ilean",
+          "sha256": "fe97f8e5d46d8976cc187c8deb78a4d58855137a4fa1abb87d7094672aca232a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ilean.hash",
+          "sha256": "2508f04c32ca9c611a6cdf59cca93d0ec6635860788603334d2c7c0ce9123ab0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ir",
+          "sha256": "a396e80c00b97331b56bec1c21311d6103f9e65cbcab4e934472f38a74d7b092"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.ir.hash",
+          "sha256": "76287893501f451482cb33301bf997ab066c2cfec8bfa1a8921ddb34d433db3f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean",
+          "sha256": "ca285b1d33d4cf25eda1c46443bf6686d958a9e6ad4da278a9e6e11fa62f9861"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.hash",
+          "sha256": "927b70a3de9ee537a0185320f0cb8e4751d17ed6e4e5d856a6d20f2c8f735354"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.private",
+          "sha256": "b3cc8df04417f9e5fcecefbded739bb1b28f30e1007ae9d437ea3d3e8dc81f2c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.private.hash",
+          "sha256": "2fbf768c1ff06113f17e50bce712ade192482833fe502a825fc3ed8a7a2b35f1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.server",
+          "sha256": "5dd89e6fd2a7d7d388404dbfbf6b2ba2127ed01ac15ca20c8ea491ca66c463ee"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.olean.server.hash",
+          "sha256": "ee6d1a45f2afa1144d5247a8c1dca1bc9e2a3da43c299fb8e4dad58e9bf7d043"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemeChartRestriction.trace",
+          "sha256": "195183ff8cae66a0efed23b04763b198fff8dbc67a069600056d0bb0804c0980"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemeChartRestriction.c",
+          "sha256": "21e7e1acf04afbf79931fdc7ad2932e3d26b8077450bd5c0fb622824584055ea"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemeChartRestriction.c.hash",
+          "sha256": "5447b55e78cf5680bb3684fbd10f8f4981e091b8f36a8315db9a71d31bd76891"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemeChartRestriction.setup.json",
+          "sha256": "43e729bc2d8fb993985916b252c1210adc80c3a5ec608423c1b98b5653c7681c"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ilean",
+          "sha256": "ccd0c62f7446690ba1efdec13956937d67270983cb528704494e291d17cff0ea"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ilean.hash",
+          "sha256": "f5dab16fa8cfee488051b3a7a8e1c60bceaff96c40cdb8837d9a727cd802f2ec"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ir",
+          "sha256": "da94777994070d1043c2b726900a0cad41704e5c753b76524f8baf5c6e36970d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.ir.hash",
+          "sha256": "2d741031babfd3a2399715cd504e285259f6b8108e474b0c30c65f33408710e6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean",
+          "sha256": "dd6e119bb35142a61277024baa8410115c659778253b8994e14de438db12a606"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.hash",
+          "sha256": "585b2072c9590d87392cdee980daf4ea4e3552fc338f5614167fa2873618d440"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.private",
+          "sha256": "7e1fb37d33fff68d1c7d29651763ba583bc4726b439ca0d9506c2e19981f4695"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.private.hash",
+          "sha256": "5b93cf42dabf33c92f0cb6034f560d452e36a74fb0550461175ec144b3e5d021"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.server",
+          "sha256": "7d644eb0428fd733cdb4c2b7934cb2752ddbf1a4a20e966633d580400e822fb7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.olean.server.hash",
+          "sha256": "1657969cf975700f382cc2c4695291f6e0d1e420f92c741d5a93294c831a0b39"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSchemePoint.trace",
+          "sha256": "73fee8fd0d55ad131f6ade55a68ccdd3cada4dcedf5a57992f05560ee0399a06"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemePoint.c",
+          "sha256": "1d3a905e7808125fb4ce922da9a69e0033a023e80eb5e76c098a23c2daf4f590"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemePoint.c.hash",
+          "sha256": "8aae5148fb95ad721fc9f4882f5beaf3419e54c9a93ae8ca15353f7ce6e0041f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSchemePoint.setup.json",
+          "sha256": "b017e92bd129e47ce942a8da53f8c66eea0395ecf88421ee5390b590fe1af37b"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPresentation",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.AffineSectionPresentation": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.PresentationPointHomeomorph": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ilean",
+          "sha256": "0b071ffeda6d7a15ea0ae2b3c890ac651807040553a61066e4668828b8506aae"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ilean.hash",
+          "sha256": "5b7cd23b977b3d5e42905ee80e9bb3f4b119bfc81712b39fdfede8919c70b8be"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ir",
+          "sha256": "d215ef4094ca0a223c52f902a8c4b9f40d59957cc25ac75733d35dd9a1fc6abb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.ir.hash",
+          "sha256": "e7812e6604d4d7cfeeabf8af4153c385f6c85ab14e5342a6d716822128ee8346"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean",
+          "sha256": "e6d4f00f3762e526cf5fe04b068994aa4435f5826cd69ed5c8d280e1c6f00372"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.hash",
+          "sha256": "c60849675d296c928086e83d726e65ed8acfc9e12e3c5ecca2ae75cefd9d4e5c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.private",
+          "sha256": "01607afbaa25795bc012acb59922ff7dfb2e5bf294f586acdfc545857dc5c993"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.private.hash",
+          "sha256": "791fac6c8737d34b6ddefef66cb8f8694efd6ed904e53234167227cb7a8f1789"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.server",
+          "sha256": "63f312435f18024dc8261fb89d690b17d95458db46f07710c1dbcb7a308a9ed9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.olean.server.hash",
+          "sha256": "c6d7ec726801d81fc989ee1e579fc44de8e6ed2033b5c0126c826499c5702d65"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/AffineSectionPresentation.trace",
+          "sha256": "b637afe83add6137ed78f839eaa493f967f5104e7a730bb57ca6133338a593c0"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSectionPresentation.c",
+          "sha256": "b9d7d7e10a3de3cb585286479ebcf98cad563e10fafc483d95d598b38e477168"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSectionPresentation.c.hash",
+          "sha256": "552c3f6b9163364aa676bfd5a8e674007d534da89f812ed06de1f1e0d1801b03"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/AffineSectionPresentation.setup.json",
+          "sha256": "8ddf397c06bee56ff66459b51350fefdfe19c59916ce7230a556b77a6dc65900"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ImplicitZeroSliceChart",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.ImplicitZeroSliceChart": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.ilean",
+          "sha256": "9ff19e65b0b68f471637f70330e69fc9408e49d08fff51d7f84bb52c357c4d9f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.ilean.hash",
+          "sha256": "4ec1b2f3978c7f5b86b9d6b062c1a47733c399900cc952f1a24ac81564b13f45"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.ir",
+          "sha256": "f18829ffcd55247058587307b2a7325fbb165e569e08a87983bcf6852c6cae0a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.ir.hash",
+          "sha256": "1aca4fc972169dd1f96948485973a53a22d0c4adf21e7161b220cdb87cbc10fd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean",
+          "sha256": "b1dfdde739036db9e0075e29d9d75c8f8ee6022a326eaeed6a4b99bcabd892b9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean.hash",
+          "sha256": "81ed97fdcfeb1153b6f1da06be3b8ca977ae606f7f8bcc775c4446792006e0a4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean.private",
+          "sha256": "ee1d2d490248442194d8934a249f48da4f2ba6284efc88ca3e88ab6df82db9c0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean.private.hash",
+          "sha256": "ab628e7de764d764269ace61b5290918526325f93fbf0e6fedeb9c6d0cdd6d2b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean.server",
+          "sha256": "5864536dd46fa332b3ac4053eb8817fec7c843ae00a0f2aa1ae1ce4c9a278eb0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.olean.server.hash",
+          "sha256": "6b11666b0569351994867235ea13c962e746dd70f142134d492a7b2ffb729f0e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ImplicitZeroSliceChart.trace",
+          "sha256": "e006dbbaea6c657557e87d1343d3aad5e8ded4c9d046bbb8f004ba7f81620757"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ImplicitZeroSliceChart.c",
+          "sha256": "3ff473a0d1f6cd35f66b3f7b6540e604f775619f356e37d3a8d1326c9f318c80"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ImplicitZeroSliceChart.c.hash",
+          "sha256": "a182095641c84b8c99f96601993f3a4f07c191a392bd861bd48c4f67a53bf9bd"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ImplicitZeroSliceChart.setup.json",
+          "sha256": "8e0ad50ae67e4dbf592b9ce23d4431a79a6824d2c8ab561a77491aad53443be1"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialComplementImplicit",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PolynomialComplementImplicit": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject.Archimedean.PolynomialJacobian": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject.Archimedean.PresentationComplement": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.ilean",
+          "sha256": "3ab5a103698888898ad6b33eb15d558ac30c3a671d705c2da7372aa7cd998071"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.ilean.hash",
+          "sha256": "198c9f336b680f9d464d219f154c4c0edbdc015bc54dec3678c3112d1b0478cc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.ir",
+          "sha256": "86330ac18ec5ef8bba69d80106f95aedf3d19f287722c3b94819367870606dd0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.ir.hash",
+          "sha256": "b7d8cda18127bb390556ffbb9b3531958962ff6658f6299a1bf144d8061df995"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean",
+          "sha256": "c71b8737c3097aeb8d6eb3c6271b0750b05921584d1e6521ec3e9133944848c4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean.hash",
+          "sha256": "81aabbce3d5bf137bb2777a680ceaa8f5df2f72778768378259a3dc7758ac9c9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean.private",
+          "sha256": "324e577750001dc150b49558b7b7f1fce58165c6ba198d244754f73ee0ba561a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean.private.hash",
+          "sha256": "7ac2af308966ad9335c3572da063a6380b1f5abcf3044d45dca799b3e3fee04d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean.server",
+          "sha256": "142d2750c2cecf6c4fac9b73ad1d472d668727eb34cbb3d7cfb8fdac2c154542"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.olean.server.hash",
+          "sha256": "7bbe03c84b47008af9091a9381d6c78d96b0ae50313b24d2b19b16ab4ccc76ee"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialComplementImplicit.trace",
+          "sha256": "a331a4953d0b2f6907efd136a8af9f12911f2fd4b91a9eb858935643368c0cf5"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialComplementImplicit.c",
+          "sha256": "9b3f5cada05bd9f390f9354e400700b0fb527a50ae4446487169c67508766ebc"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialComplementImplicit.c.hash",
+          "sha256": "9355a80d76fa60147f556e318755a33adc979363da33142218ab90da0491ce11"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialComplementImplicit.setup.json",
+          "sha256": "43a38044e3d92947ded3d66f47f1bd9ab10127d967b9c02e4938df96aa4193e0"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialDerivative",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ilean",
+          "sha256": "6fa064f823fb1b3cf9389ac5998f6e7825dda48d704a8060a2d79a363afe68a6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ilean.hash",
+          "sha256": "e602e8c862229b7f9c6b8c3c602a799ea92360c8a75de86465cdb19919a666e4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ir",
+          "sha256": "d86bd320cd17e918c3003629c2b3cf419c8af3507246562deb8741ab86bc72e7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.ir.hash",
+          "sha256": "480271c4a65fcf6695f17846c0a82be08b7bdd6bbf1e186690f7eafcef2fec97"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean",
+          "sha256": "a2a5665e9da2720c13f18e27ed3d8eca1dd0b70ca2cd5d5bdd947266f10c45b1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.hash",
+          "sha256": "35ca1a727da30712b00468396ed0cf53a563cdf91eb58bd8cd5bb947f31949ae"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.private",
+          "sha256": "2feda468aa30aa7039e7dce2d41760389c2e159f9759a05516dbfe481aebb541"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.private.hash",
+          "sha256": "a118dc39b48dfb86d8c96ea2c712601b0fef948260ae1ed5480d4e776f517153"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.server",
+          "sha256": "3065a32469074344604a0ad082aa37d9fd4a574df4cdb31139a3273cc84ffebe"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.olean.server.hash",
+          "sha256": "7368e99081446ed40a35455588b6cebf929b627e07ae293d2f4687419d52bf19"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialDerivative.trace",
+          "sha256": "16f33bb448683b0360fcb5e96a023c282e573aa31ef9ba9a80581983758e3624"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialDerivative.c",
+          "sha256": "43fea385962112419c31a567ecf0076c67b96b04a64302135111c22ea0d9fc58"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialDerivative.c.hash",
+          "sha256": "7527d31b7fce0e4f3899bd777a696c3339d56b65ea238082f792f01ddce3515d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialDerivative.setup.json",
+          "sha256": "4baa2f8716e5d5ee609700b6c2bcccae1bed883c6fff1e100e06aaceaf083547"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialJacobian",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PolynomialJacobian": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ilean",
+          "sha256": "ac263becae1f7b6fc3042e5d7e4108373b7b25d5ade06bdfff2f2fa18889f48a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ilean.hash",
+          "sha256": "1c0bee177e871c4568a5dc96837dee5fb442490737a710bb0ef0ee1565110110"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ir",
+          "sha256": "0c5985bec44a55ff6119c75ae72b44bf01995d0e3e505db15faefdddb8500533"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.ir.hash",
+          "sha256": "343c68750f76476bd6e5728e33f67208911b775efef45aacee8a17305ec554e1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean",
+          "sha256": "21b012af7ba9cf275c47783573455123b7dea5343a0c879ff1931f9d8faed361"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.hash",
+          "sha256": "572e677b4beb00058ffb888849fbac511c4f0589892d9df242e721dde65baee0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.private",
+          "sha256": "dc5bbf144711c2bfa87711b69c11e00c9816b751c0c4af74155503ef4fac192f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.private.hash",
+          "sha256": "cce82d04657006666a564f6242a6ea7c100f88dd6d606e37a5123c31bfc3722d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.server",
+          "sha256": "123afe587d36b9f0e191105275d2ff170a85035d7843dc31a99b791e15a491ab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.olean.server.hash",
+          "sha256": "a2e5a16926d20525d558dfbb01c9355926942b8b6ebb212b93d85bbb91ceef4a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialJacobian.trace",
+          "sha256": "7cbf2147ca46d075da3c960de94aa09f7922b48f771726856728128a19f6ed66"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialJacobian.c",
+          "sha256": "f686aa537afb7b49c5cf04faf68e4f14b0a332a868e73100066401168453427b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialJacobian.c.hash",
+          "sha256": "bb9a3e2b27327475d35c813064dc021430577ded0c78e978bb5224348d42b7c2"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialJacobian.setup.json",
+          "sha256": "5661844981fa901b10b6f87c4c5156b8189a71ab402f7ddaee3a7abb967e59d4"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialZeroLocusChart",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PolynomialZeroLocusChart": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.ImplicitZeroSliceChart": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "RequestProject.Archimedean.PolynomialComplementImplicit": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject.Archimedean.PolynomialJacobian": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "RequestProject.Archimedean.PresentationComplement": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject.Archimedean.PresentationPointHomeomorph": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.ilean",
+          "sha256": "c5f9ce69cbab10f8182d0e4a82d7a082d5f03ff471b2ca5a0529b82b2bb10ae5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.ilean.hash",
+          "sha256": "023ac74e86639c9a2c48cd104a7039654c5958f797b3ceaa8d37932bd0d530bc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.ir",
+          "sha256": "ce42b14c73c255c0a107db91796c065ad473aceaa7b51cf3cc96d0e243843ca4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.ir.hash",
+          "sha256": "3705e01cd3ccb7ae79a019dd69f8e205cf545c60bd0a98f0150d0c06a4e5dec2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean",
+          "sha256": "7adf7f3cdc656c5d98d0312349d9d2a3ef8cb3c0f644023052ed2ead6c395a7b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean.hash",
+          "sha256": "6b6feb4953a1c5492f8a9085f8bef2173cea53eefb277f95ea3ecb33d8dc309e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean.private",
+          "sha256": "65f120e88ba2d80edc7812e0502cc1f9e1990205b442f7fc42e9d43bec6441de"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean.private.hash",
+          "sha256": "48eeefc53143766fadc80870e673049798256f28b63d653d711ae6ca949e64bd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean.server",
+          "sha256": "fff8bb7c441b13dd113b7d216f700c450c8c18fed49933741642b3232f409edb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.olean.server.hash",
+          "sha256": "bd28bd58fc4e07dff62569339a8824111c7c6e1980f5a4539c50f5c6602c630a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PolynomialZeroLocusChart.trace",
+          "sha256": "7e36a9d685fef19297cdccadb387369f436c411606370f893ffa0c2be2e265a8"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialZeroLocusChart.c",
+          "sha256": "d848b3eb9c3568bd48dc6e0ef9e069d987411191c05c77894e2e80559d6d34c3"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialZeroLocusChart.c.hash",
+          "sha256": "5846ac4d1bb42e8be1557a1c536029090faf6f1dc5bef164c3bfd2e6c1c533d1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PolynomialZeroLocusChart.setup.json",
+          "sha256": "9c24ad981596db5cf398b0ab50beb7cb151d3f384c016130e1703023cbf4ed05"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationComplement",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PresentationComplement": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "RequestProject.Archimedean.PolynomialDerivative": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "RequestProject.Archimedean.PolynomialJacobian": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.ilean",
+          "sha256": "7efb3dc06047231070cdec973accc19070f55f34a6b04506c5b96c4af45e69fa"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.ilean.hash",
+          "sha256": "954989033976de8dac7c0b366da37d8b40e54c62d5f0e16f0d740ace2d7e234e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.ir",
+          "sha256": "89960ba29149df34d39ef4ba25e3fffd756090353a981c1d44bcc8260fc3ffde"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.ir.hash",
+          "sha256": "b1dd1341f1c87b2d083257dceb1dde30ed3f78358ce6fbd23128293630b77c29"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean",
+          "sha256": "8a1be659f465595362df86d51080efe62dab569ca66818b2d2451b3be2528b76"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean.hash",
+          "sha256": "3410dbda9720a31db4f54a8a8496422b0e3e2d47ef74b690a8a9c4a9f161b8fe"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean.private",
+          "sha256": "7cdf9eaf4b667f485de88fc580130f0de3c85a5f63fef60e197df5b875e4f876"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean.private.hash",
+          "sha256": "1efda89122e03162f818254d7f68ba34414a7d00dadb14f129be5eae718f70e2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean.server",
+          "sha256": "c16615beba6d74da4ac33e9f0014d73b449715d50b97ab6fa2c5ba819e4728b0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.olean.server.hash",
+          "sha256": "e5fe6d692b61b83ce188b2addfb57916e8fc9d009308d6ec9d1b30d7b082a824"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationComplement.trace",
+          "sha256": "616ba74bd25c963348a626624c6badfba16e5c85c58d0043b0d22548061358dd"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationComplement.c",
+          "sha256": "ca900d3a772096f00ed06ed0b132d9c69b08c6d1eacbe2e681d5f10137e114cf"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationComplement.c.hash",
+          "sha256": "ca19529b7994f93199c3ff5615139900ff2be89abe1071977bea60e4a6b551e9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationComplement.setup.json",
+          "sha256": "6687747c0cebe7e87e9ed49f64abf004e183dd9e240a0befb0c6040ce68bf6ab"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointHomeomorph",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PresentationPointHomeomorph": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ilean",
+          "sha256": "bcffdaf46eeab8a8ee372f5de2cf3423c1b056b30537bb4b687167ef4f05334b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ilean.hash",
+          "sha256": "c7c8134d539c8c44ec4d29e65f99aaad23d6b2ab4e45db097e675ca6d4f417b4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ir",
+          "sha256": "9f70627544778d03d4afb080beb1575a109924ab6dceef47da8fed6c647d92cf"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.ir.hash",
+          "sha256": "a81dcd04a667fcc5094c2e604396fd46d923f8698683a555dcede54b027e7360"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean",
+          "sha256": "738cf5e80c657accbf8a6e3249dc566c2720f05ed1256562fcc158b49ce02953"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.hash",
+          "sha256": "c4a6e125b57fc08b5b93dec2a319963fca5f2c73420c7d5c1201686a02a4f6d0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.private",
+          "sha256": "4e640e5987a2f86807c5c164b42607745e5996819e21ae973be38b9de4467383"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.private.hash",
+          "sha256": "5dc5bf87a90282fcbb48264d177e29e331ea3b19c7bcbda995516e3ebc7f0724"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.server",
+          "sha256": "f57f76f68f737fea712a20f29afb8bf1d0912ba7fe419bbb448d9c2c160ea809"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.olean.server.hash",
+          "sha256": "2a7b6de9e55bcafe683cd2a15390b47378878df5cdcfa1b5d047b2f632bba9e0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PresentationPointHomeomorph.trace",
+          "sha256": "543dbc5dc45566001a6603425b9b5475c5d2ff0809339d6e7c8cfd4d83e1f4da"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationPointHomeomorph.c",
+          "sha256": "f240ef32ad4171bfaf054b75446220037dd0dee0ee369a04f9bfe76858e5760b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationPointHomeomorph.c.hash",
+          "sha256": "a358898daf3231965d2d84f9ee23c90a2a42b841366e99835cd0e5f326d2d2a1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PresentationPointHomeomorph.setup.json",
+          "sha256": "c693aa6f05f19c29c7574068d598b9972b26387068ff00eb984c066e8b0df13a"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquiv",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PrincipalAffinePointEquiv": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffinePointRestriction": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.SmoothAffinePointPresentation": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject.Archimedean.SmoothAffinePresentation": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ilean",
+          "sha256": "f0450d3d85f238738d8ddf0578fa6b3b46db3393cc1031f364f4cbc787a38a36"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ilean.hash",
+          "sha256": "874ea4c90d4dbc46f99acd39b29232efee62ba664bcb9a8648d00c31eba14cd5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ir",
+          "sha256": "2c98d5011b9845ed6198c536b8df7f799c5bde9f71aae9bb451377e73d857547"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.ir.hash",
+          "sha256": "0a0e57168a9dc861415c040401012d3a4776a16d7db93d6cce329e5bedd0e302"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean",
+          "sha256": "11b5f92cf6e6e2616edb94694d312532278c96cf9865aebc01173c5590b660f8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.hash",
+          "sha256": "17d3e156b9baafc345b602ca60a7aaff42887d30bda3cd2faf1f6b8cf432ad1f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.private",
+          "sha256": "3e15aa2700d0cb3081b3e97c13262aaa0dcbd51250f0f2c1358804c80ec30cf5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.private.hash",
+          "sha256": "eac522a92e0b74473e788a6969863576dc3f5692fadd76de65b844f934c8e30c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.server",
+          "sha256": "7e58a3a971ee12c434d8059f0c672b58eac7e29145007af7c63f0b99d8d58151"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.olean.server.hash",
+          "sha256": "2a13fe3338befbc1af4dbddbeb64c5b534467b1f643f167e8e215bef8f6ca975"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePointEquiv.trace",
+          "sha256": "580934e5571ff37590698a16ed88e597073e0a58983e2180b3f758b2a88621d7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePointEquiv.c",
+          "sha256": "cd02920f3ca1772e401c2f586f66afc8d1940b688753b4ac49250e4c2c3b822e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePointEquiv.c.hash",
+          "sha256": "5faa838437c3eef7578be742f0fbea7ad0ee33f3d581d3d01c2a7e6dcfd4986d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePointEquiv.setup.json",
+          "sha256": "9dc9ab453851dadca2a327893c43fa3304ad98f8ccbb067fa10116b9f6672814"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePoints",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PrincipalAffinePoints": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffinePointRestriction": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.PrincipalAffinePointEquiv": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject.Archimedean.SmoothAffinePointPresentation": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject.Archimedean.SmoothAffinePresentation": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ilean",
+          "sha256": "8cc9d54de32376d3ace2d372355cda3428f3de476832893f24d02f764e7ac6f1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ilean.hash",
+          "sha256": "2054b2886343abc8f2393f1c836f2015668750066239a5cea0479a3d5cc7fd11"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ir",
+          "sha256": "4cc418162741c3dd92f6282cc3d117036e5fa96ee5750f2f3edd5c16f336a0e4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.ir.hash",
+          "sha256": "852f69615d0fc26ef9acb1734d2eab9a1ce12d23fec189a38d93b923f92f92e0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean",
+          "sha256": "17be2779f251744e2abbdb20bb809e95c43c91ee442ec26c758087916408f38d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.hash",
+          "sha256": "64662be2d860b5d35fa88284039c1cdf18e21b25fa2240e14af9b3c06e3ec301"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.private",
+          "sha256": "66cbba9ec59c2d24dc80bccc55e6403ccab4b26f044e662824f2a085af040eb1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.private.hash",
+          "sha256": "e1c2865f9e0254aa8d3feb71128102ac9ed1fa67ab02bf656a556c105417b300"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.server",
+          "sha256": "5d162e80c9d0dff218aed8ae90dbc8d441ea121ce544a8d4ae1322a11dfbb837"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.olean.server.hash",
+          "sha256": "e5a5ff9e249daa14b27d2b4a6b5810b962b5c819a6169dbcba0c6f210e9de36b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalAffinePoints.trace",
+          "sha256": "e168e7471052f0afb64f1c3684dee4a607cf88284e5bc2f56c5b8eee303eedd9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePoints.c",
+          "sha256": "10523fa0af231a34c09b3f03a913b20d3aab2124e352bfcf9b11d88ba067f8d9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePoints.c.hash",
+          "sha256": "e016ad2d73a2e991edd03ce6b08a1494e40e970fdacf7d13ea80eb12ccfe0134"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalAffinePoints.setup.json",
+          "sha256": "a74785f1ba460be3f0ed65610b2c6488a61b2d52bb46508fc24a69837f2705c1"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalChartAnalytic",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.PrincipalChartAnalytic": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffinePointRestriction": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.AffineSchemeChartRestriction": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+        "RequestProject.Archimedean.PrincipalAffinePointEquiv": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+        "RequestProject.Archimedean.SmoothAffinePointPresentation": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject.Archimedean.SmoothAffinePresentation": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject.Archimedean.PrincipalAffinePoints": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ilean",
+          "sha256": "35b7292d6370fb1e2439a73d75695ac7d023c59b981d161300f71fa4f3670517"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ilean.hash",
+          "sha256": "5041ccb6901d7713ee37f64c6e56ae27faaf75fe2fb6524c67a2169781ddf182"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ir",
+          "sha256": "3be2cc0388aa6c8e90cebb671385221074e3ebabcb671e8cf865d5287804e921"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.ir.hash",
+          "sha256": "530ce8a24d520d57bed3c301bec69d4c27d01acae71c30b48ef24b84fbdc0459"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean",
+          "sha256": "95ceaa863c20d5479b81acf08f4f9ae0b81f0472a4e3748a5932afb50212ef7b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.hash",
+          "sha256": "24c1490edfc0b0dbc3280801cf5d7dd4859db12e0694f9ddeb9c8b3ee52c9038"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.private",
+          "sha256": "520c75cab4e7c3ccf6d7d10aedd9ba128cab275e04c1849119ba1ab3494c39e1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.private.hash",
+          "sha256": "3eca5dd5adf2788d0f0c3061858dae4e41461f2a06dd0b54666eec652fe372bd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.server",
+          "sha256": "679eb73ce9797d9161779c199479c45c36d3d488cc0cf721012107454d4d240b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.olean.server.hash",
+          "sha256": "8c1c01fbe1e68d7892ddb79e01630c40f537bbf8bcd4e0b4bc871038fd27b6b8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/PrincipalChartAnalytic.trace",
+          "sha256": "18863098cc831b925f0c39c127a510bbdc5caef950fb1595ba6c3b31e917b587"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalChartAnalytic.c",
+          "sha256": "1f1a4f043e2341a92d1de8fc8662d16dca4186c5d1bc66b4497f5f8117d15978"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalChartAnalytic.c.hash",
+          "sha256": "a88c1547e40348131ec07da3f623defac76a068ecb775ac2b36e667f83417962"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/PrincipalChartAnalytic.setup.json",
+          "sha256": "186d1466e9cc989066eb3bb04186e306e8d58493272a8d08646fe902814e1f45"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.RankOneCoordinateFrame",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.RankOneCoordinateFrame": "3e245c3b11e2c8ddff3917b66b2e4876e81089cf7a5dba85f45e7bf2ba40ef2f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.ilean",
+          "sha256": "0c84e3fc17486a1ea271574c5c8d56b9881d2a8eb3f62c501cf8dd0242eeb69f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.ilean.hash",
+          "sha256": "f8b0eeefd0d39405758c13c42a5e8328175b96e7d46e27dc24a02e336b712ad2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.ir",
+          "sha256": "29be110a4aba11c164848bae2187c78e9b642bd87079fb819c67d1b8e3fd5277"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.ir.hash",
+          "sha256": "84898b0307937f48507847d6a6a9de45e66efd0b344d751a99939a09a42429a1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean",
+          "sha256": "b8f89ab098d3cbd4e0901e2d4fd2a669d3fb2ea7db47a7a8c077bd564ceb8b35"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean.hash",
+          "sha256": "b7545a8af5237efba35d8b236d3f2883ce71e88c31ebdfa2e77d8eb0d6920a48"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean.private",
+          "sha256": "a1ab19393c9c93b66adffa8ab5850c742c0cdc4651667b17be6080d0224b8b39"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean.private.hash",
+          "sha256": "c44d23679010d05b10757baa9085e92685de1a9643847fcc19c178209b80ea67"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean.server",
+          "sha256": "0def5a56396da4bf359f8863cc927ba358f826a09300905b1753d8f2cae37957"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.olean.server.hash",
+          "sha256": "5443974c248604f0292b2e433f184e4122e2f22f8e47584d814341d43615b42f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/RankOneCoordinateFrame.trace",
+          "sha256": "eaab3c8ea7ec679c17e97f5f70bce19a34b1a1822723da808b9966511b64f910"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/RankOneCoordinateFrame.c",
+          "sha256": "d6c5049e97328e050887f45af1662f709f161af17b994c4e6a1cb7db42173f42"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/RankOneCoordinateFrame.c.hash",
+          "sha256": "c895acaf195e6551aeaea5e2cc0e367a61e9891a0a3487a17e396c67044df874"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/RankOneCoordinateFrame.setup.json",
+          "sha256": "90984fc0ad186acc1aadb396384e9b53a0c65429b13bfbec330c0ee5fa22556c"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePointPresentation",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.SmoothAffinePointPresentation": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+        "RequestProject.Archimedean.SmoothAffinePresentation": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.ilean",
+          "sha256": "b0121b4c9bb192873b0f2258f19c39915dc29256eae80ee0e6707cc116281322"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.ilean.hash",
+          "sha256": "85a1a3a049a2bbd717cf84f37df65cccf67e734dd3a2ae2ae6b3ed312ac21ac6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.ir",
+          "sha256": "92303f97ffad56ccac287ba7bbe8610549178a303486b5d8b384c1d43a32fa99"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.ir.hash",
+          "sha256": "3a656541a245e8ba9d887dd01b5e244952779e80965b8bb920c3cfb44f902ff9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean",
+          "sha256": "4c83084224dc55fa2535df0eed55f984c6724dc9fb4a0baa62d0ec46c8d7d47d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean.hash",
+          "sha256": "4724ce255846cc327c9214c2110a1d8913315c7b2ca70ac3c2b41f0188259de6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean.private",
+          "sha256": "c8c1dd73a9e7fd34de6cf72d535b42376b23c8202ba6282994efd3730a333808"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean.private.hash",
+          "sha256": "e8c83019b4bc0816044df8efdffda58975a71979b6677609e5e636d98af47dfe"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean.server",
+          "sha256": "e460a66a9092c2c4d5ed859eecfddbc7a298351d2d024118c00dcea4cfdd7421"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.olean.server.hash",
+          "sha256": "9356653048e21ed01089a26b94019b09121c4bea3f00bfddea020f202a498da0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePointPresentation.trace",
+          "sha256": "549f19c0ef9d5f1cf4f2611ab17efe140a361b7a09becd6716151dcb77efc65b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePointPresentation.c",
+          "sha256": "0cfd295fec3cdaf00b2119864ca74f83d60082cc5fd2c38c6f93939bc403791d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePointPresentation.c.hash",
+          "sha256": "86dbd80a4740be243fb71fafbbbe0adc9cf48275db7e59ca6d210d7c07c3210e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePointPresentation.setup.json",
+          "sha256": "fa4883b72aced6eb1e7941543605c3e82dc6c05a14dee7c4cc87cf1faedca383"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePresentation",
+      "source_closure_sha256": {
+        "RequestProject.Archimedean.SmoothAffinePresentation": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+        "RequestProject.Archimedean.AffineComplexPoint": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+        "RequestProject.Archimedean.AffineSchemePoint": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.ilean",
+          "sha256": "92bd29f18f61fb8f09db1158d497f1505f9f486189b856744c2c986a92a55594"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.ilean.hash",
+          "sha256": "7ed1f9473bbd5020d833edfe94600065981cb9407f951789c58176f30fe47db0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.ir",
+          "sha256": "f98748696d69eb4a03df7ad2963113f9882b32352fbda69de355166f3c049df8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.ir.hash",
+          "sha256": "4c0afaee66eb74ea4e404508549b449d8e725017e8aee9bbc5991aee377ffdac"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean",
+          "sha256": "d0af663719d2b44e0ca61453c5f9da5f193ff867a7f12e00e82a5ffe0ddfacb8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean.hash",
+          "sha256": "bb86f3a4e2e46b0713241e4fdacc5a0aa4531d2998ac42fc95c036e29abf4ce9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean.private",
+          "sha256": "50802c29e5660559b35781703f7dd22f9d70becffdf8d8b804e660a4a472f893"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean.private.hash",
+          "sha256": "c225d8dbc95d9a6ea95e3fd002b6d1b162f086fe26e360f12ec1ea8b86a4b58a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean.server",
+          "sha256": "90f3c6fea1fbd4d7b1d1c098c869a388e63c7377ee1a3ebfd3204bee16a51845"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.olean.server.hash",
+          "sha256": "c59c8ae27e6a7bc8fe384f05aeca57ddbb5f58b5d9958bb16aed7c5dfa625472"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/SmoothAffinePresentation.trace",
+          "sha256": "ea364419c7fec3a0d6ca7f66352aa8d94431e5dbd6b5b312396435f4350575a8"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePresentation.c",
+          "sha256": "a3913435f22f21a4b022e3f8b256d09d0fc46ec7f17a837084d2e780c1578730"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePresentation.c.hash",
+          "sha256": "b25fce1e89f7b0e7196a3a762288cf6d2cdaa3d9907daf301df146c41c70e8e7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/SmoothAffinePresentation.setup.json",
+          "sha256": "ad4c6461f259fb152a41fcd9abd9d5fc9e781aed55bc54f52d41b4b7d5d97c7d"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.ilean",
+          "sha256": "0a4a8ecd971d8a2e18317494181422c19a5841ddadf2c662f30ce2619deb36a5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.ilean.hash",
+          "sha256": "c6966953cefbee79e4aafb0be45d7fa5368b55b4dc19a59158234ae69a68ccf3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.ir",
+          "sha256": "ffb237b5de862dc923161d32cc793e2217054f694e7f6d59edfd5059e5724880"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.ir.hash",
+          "sha256": "e9daa58bffd53100182663f50a7fa8229657d08b3109d6f8869e7911d7f64c88"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean",
+          "sha256": "c65211f96d7e1c7dbc10b4b4088d37fdc332ac084d8957c0fb3ba1db5b6c2fb1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean.hash",
+          "sha256": "f2951ea2159e2a14740447169757bdb0c975f7743972411b6ee9074d945c5ea4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean.private",
+          "sha256": "b7ecc57f1ce2edee5b6c4305d723e10a6fd69544d9ebc7a8d48ad7b0e53ada3c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean.private.hash",
+          "sha256": "48197540b49e22b6b140ed1363e6fe6381c1c24561f0e719edcb3bf82a2ba8ad"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean.server",
+          "sha256": "3cc2d81340ea0088c0f3d85c46d22309caf6037ddf46bdacf2cec8c36002a30c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.olean.server.hash",
+          "sha256": "92343889a3737740b4a346c2bae13419c3a143870ba3e08343c6b371d57cb6a1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalization.trace",
+          "sha256": "fbe49c022ae73764efda0399ad84a7c096c82b45152758842072a082688b5726"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalization.c",
+          "sha256": "e743a812391dee5c1fd0ca9cbe8fda8681ca076e87b73aa55990f46fe546919f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalization.c.hash",
+          "sha256": "08967ce3a9cd9bdb8bf487aa9a6d8e0b6bf0bc44e990912d143ae3c110cdaf8e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalization.setup.json",
+          "sha256": "de73c7e0aea586bc68fea9e460801ffd046fae6ee0b944bf80d5c4c25dd16487"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ilean",
+          "sha256": "9795e5e121aa0d2d3ed85e3bdea19f2c019e2200d23320a034d39ead3a9a58ff"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ilean.hash",
+          "sha256": "0ef6560b129d08cdd231c8fb694a8203acf78f1c04154eda15b55af797c3517d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ir",
+          "sha256": "936e3f5f0279893558a387b47b54d89de3b3cd5b6bb7dc10ca15c5625337cc01"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.ir.hash",
+          "sha256": "870532bf23a783bb843b29c02132276f4e62fa1cd037c617b072c95002d1ee97"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean",
+          "sha256": "658e6806af7176a9558ddc379818edbd54af091bcf42f9fbfe745bc641358293"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.hash",
+          "sha256": "ea15fb3b1fa15cda4b6e4dacc33582f0dc7fda4fb4aa3952dea0c43e684f6329"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.private",
+          "sha256": "1e6fc64ff8ec5bbcae12cfa1a143155bbfa5ceb2cbbd181068b9e718c8ab46e5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.private.hash",
+          "sha256": "6559f01aaabfed3e735dfe47ab0152192b5133c35822caf3f7121c2475238d13"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.server",
+          "sha256": "0718328a5373400f1a25955f1535d0f6c7fb760f2d10d7d03a7159a8320cd7af"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.olean.server.hash",
+          "sha256": "6968e5db2a6dab2352c3e17ef689b71ab68fb055a85a4d7b59d6231ec7fa54af"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineLocalizing.trace",
+          "sha256": "077e875b6cd5e7b64234eec170e2b7f892850c4c05f747434fc548a99e4e26d2"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalizing.c",
+          "sha256": "b270e415084deab62f88e9ebdb19193d0522d5973bfb0c072987fc3c43b26887"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalizing.c.hash",
+          "sha256": "3fdcdeff25b07a605cd49c4b933670658bfcf7a1cf4bd51526f01c795d7fd09b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineLocalizing.setup.json",
+          "sha256": "dd8d628c9634cf8ab9a78157b91d66b825aca9ff19a20b511192f344f568e052"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePresentation",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.ilean",
+          "sha256": "5f6ac8c57fd449280b813980abdeb47f917a0f1531c0228d6f539d81c5b5c13e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.ilean.hash",
+          "sha256": "1d46668554431997b4a3d3f67842b2ada1690e7c5618cc95dbaeedd1a9b39329"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.ir",
+          "sha256": "3426937d2133d4e48527d8c674d83e6601f81230b888df4957b1e18d4112c2a5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.ir.hash",
+          "sha256": "90cb21534a7fe21ce53da4fff3f63d081627d6e7d5eabe24cff97c5d8d33ffd2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean",
+          "sha256": "cccacce291e61b9330e90d4e941882fcd2ed28a0281b26f32a94b15974f8f15b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean.hash",
+          "sha256": "b33d29a2980cab3056225807e0f4c7078ac38becae8a21fce32611841fce1128"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean.private",
+          "sha256": "4281b302e1b9f4a852ae8f6a392efe26c9ebf111a548743b42825fa1acf1b7ad"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean.private.hash",
+          "sha256": "9732cf736b1f260e0ea0921a93323ebf2ef574d744357f94984645b8b8e4c09c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean.server",
+          "sha256": "a1ccdc8615683592f9f5d660f388cd2addf033e0b61f8df4cca8c2b1318fee07"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.olean.server.hash",
+          "sha256": "fc3b82b45ff14cef6ce3feb3abb4b4423fca6004ee297fc6f21bad4e859a4ad4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePresentation.trace",
+          "sha256": "9ab46296e3940aed2b27a6d71a301c90ea3da692cf4d9eb06c0f0712c0496bd7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePresentation.c",
+          "sha256": "ef6b9350c3fa3794a250ce94cf9f1943fe253f07db7eece5caf68f9d0d6c25e5"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePresentation.c.hash",
+          "sha256": "c9f826aba841abefca83c7e3eaffaa349d0bdc9105ccb8a7fc3c27899b868ddd"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePresentation.setup.json",
+          "sha256": "f056d34642e1be072e1d48dfa472e808bf45c9c2553cffff7c768e25f5311de8"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.AffinePushforward": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.ilean",
+          "sha256": "14c9919d9486d11005aca0334017cb72b96fcf8a0e2cb6d9a52e6481e4c63c36"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.ilean.hash",
+          "sha256": "a9c2bb45214d7641fd097e9c8c29cd5bf515bf3561a5e1472433fd6557aacba0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.ir",
+          "sha256": "6cf177744c92ef41718cc69734997509f4f1cc4eabfcedf22e6efcc139c8c3d5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.ir.hash",
+          "sha256": "c885cbfea8b3bc8252157d8935372c25b53ed3187a912c9ab92c637d9e62f59e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean",
+          "sha256": "6acd6c91f641d67baf38e47e7161632036bbde48b46d2b08ebb80ff6e81e98f6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean.hash",
+          "sha256": "ec832216e857daa9bb3875125c923ea4c5d340cde3216ad7414887200825a6b8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean.private",
+          "sha256": "e8f2960bce19e1e1ad9903ed9e1768f988eb12734636f1ea0f81c8e2cd966d1f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean.private.hash",
+          "sha256": "6ce2ed8ea26f9757de33882cd21fc7dee1267c87005f341e6c69cf0a140f1e5f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean.server",
+          "sha256": "fdee6e7819ef47b6a0312be8a233ce0f56ff9aa1972b21cfae5e11e49978fb2b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.olean.server.hash",
+          "sha256": "e0f27aebc4a48152e8df47ea7d60ab1770c7b74729cf21bacf2eac1e24b30172"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffinePushforward.trace",
+          "sha256": "1f845690be24e897c4e7a36d8a62fb65bdc70213bef63e8738a1e91ff15969d1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePushforward.c",
+          "sha256": "9a8a96e4537ecaa8d71368e93f4ab4ac0ff054e061142eb60bb827092f5d31e8"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePushforward.c.hash",
+          "sha256": "e53719df2f8f0999a66709bec09a8d84e27c6235c59dc86400270f0c1732e010"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffinePushforward.setup.json",
+          "sha256": "575175621235a7bab6b7cc356c42520a73e1db833e2a609ac1f355dff5d5bb4c"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ilean",
+          "sha256": "11d146159c20a596542b489678537134f0637a16475c399310307109475898d9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ilean.hash",
+          "sha256": "e8abbac8f91f02108ed8ef3a0bac6ae3a323712ab56e73c2a5a3c022c18d993c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ir",
+          "sha256": "9a062f29fd134790aca339a9e4a475fd824a924777673827664a038b099de6a0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.ir.hash",
+          "sha256": "c4b5c079ba17ca16c8b9509867d28157a8aae939aea3450899e1c984af213b46"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean",
+          "sha256": "f80b213ab49a4214f6d7dda5f394d1e92bd008bf5318df1026a4426cdc6c19b0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.hash",
+          "sha256": "09d35da2bd2586814a181343448736872b1710f8ae8cd44654db2493f3988cc2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.private",
+          "sha256": "5d2495f0442c3855ff0e73def9513d2ba3f82859c9d927214b86b54ef4b170f9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.private.hash",
+          "sha256": "30a32038b1caa56c9787cf92795f7766831d93eabd78d714dac52752a5ab95ab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.server",
+          "sha256": "7594ac83f3b225a398b435e9550eedb1191f5166331b051427c7ac844bfeda17"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.olean.server.hash",
+          "sha256": "52efd4c63d58f8eda717d9a92afc28478e7b81b4b6b06cf6ccb5b7e2cb1ed99a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/AffineQuasicoherent.trace",
+          "sha256": "1542707868bb49344471f76acc7189fa26bd60e08dc923761301dc3d76b88c29"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineQuasicoherent.c",
+          "sha256": "2569247fab67f9ce8a2c87db7e28c6c696e6a99773816fa9075c6d65d932785f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineQuasicoherent.c.hash",
+          "sha256": "4b1bfa1b5615d252080b79698aadc1c729773b2638a3aecf64f9f5ee1be8a4bb"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/AffineQuasicoherent.setup.json",
+          "sha256": "a23da67a9a8ca107f4650d0b6b62e2383da20fa2f14be8485487d969866b3ff3"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.CoherenceDescent": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.ilean",
+          "sha256": "c5ff0be80fb62bbbc6c44a42dbafb19d704a988b1546860d4e74b58e65be8d3e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.ilean.hash",
+          "sha256": "f7bdd576d3cd96dcb270dad89d484345ade6dbbdbf3032ee9eed3382acfdabdc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.ir",
+          "sha256": "af0045d960b7c0c031af17a9cab3ffd73faef10bb91705650f42b0051753a4d0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.ir.hash",
+          "sha256": "1b1cfe761c6739428d8b3085a19299be171f4b3643db345c3367e097283aa311"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean",
+          "sha256": "360ba38eb1e799065b98315075c957a299ee26ac4925ae50b79a930111fa27eb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean.hash",
+          "sha256": "a87d6e73f05da4bbd3c60eab8a23b7a8ea280c86a1bc40f5c48ab49e888bd00a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean.private",
+          "sha256": "08c51b97cfb4f58c3553e5b51f3b05097de61d4f0b73adff6e4d4cae9cfbbec6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean.private.hash",
+          "sha256": "fa854d6a556155d37032b8e34115c62980d4e8d84de8ff3974ed23b5cc12672a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean.server",
+          "sha256": "eb5d6d79f4bb4d04bcb0445c41ce54489c12e9e9325e67b25fca4fc8501aa78a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.olean.server.hash",
+          "sha256": "b039d5fb70324456c4563db9eb4c126a145e8b380eb418604266a258d1d69e0a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/CoherenceDescent.trace",
+          "sha256": "65abc4f96ed3bd3dfb12ec86a0cef88d086435a0e7c892508a071fea91da953f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/CoherenceDescent.c",
+          "sha256": "6eb29a18b18c60fc7b4530c26b336e478a7da5179e909793cb1c1206c58bd638"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/CoherenceDescent.c.hash",
+          "sha256": "00e3b879b74b0579e1a7787d850496403fcf162254ba0a49f2d4fe496e9e268a"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/CoherenceDescent.setup.json",
+          "sha256": "0e3e9f2101a56f6e027a0ad3a9af44a5341d29e48bbc8b18a1e336e80131be86"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.ilean",
+          "sha256": "fc57d75db8ca8fe3ef9a7864a677d83183b9658ddb20cfee023e5098cc13706e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.ilean.hash",
+          "sha256": "d8ec7e25134d079944c72b339460e499805c69e021137855a779e2336ba68cf6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.ir",
+          "sha256": "5ec07b4228481c03643777da3188451b319225d4c3ae72fd007ebd11ecd49162"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.ir.hash",
+          "sha256": "d03c0f572f17cf6adf1bcbda758f7265325653d4cf534d721bf7ac45e538109f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean",
+          "sha256": "61cd2b38fcfb1170903f75d6c05b475c0cd56922790ad24aa711634f2663dc4a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean.hash",
+          "sha256": "f1e7db81e645288d5062578ef1242c4d2ba27de14535a38d673fc5de57f38211"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean.private",
+          "sha256": "c7c2de23d5809a7fa7ce9307a724202d30979c2bcac5a158bf911c098268b9c4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean.private.hash",
+          "sha256": "a916240dfc48f66361f29c53ac587ad875fef965fefba8dcc81ccfc627b92ea4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean.server",
+          "sha256": "d3d0ddf4ff9c2f97d600c1a723053cd06f29133f875b1a43a8161bc2ba9986ae"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.olean.server.hash",
+          "sha256": "d3e4cd2d69bba0c18096a15bc6a3cd74e49edba10857327cd4ad3259ee333440"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/FinitePresentation.trace",
+          "sha256": "6d92d0459680d94216ef13561bb8dc5a718967f4f28c03c31a34251af34ed6b1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/FinitePresentation.c",
+          "sha256": "8d2211815052214cbffb166f01cc0b5a5efa6101fb3dab06e216cb765c9d4ae7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/FinitePresentation.c.hash",
+          "sha256": "ccf94c6b9ea783a4e9fd353c6a4e91805e757beb5e9ba7231d1b42b99ce7bf02"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/FinitePresentation.setup.json",
+          "sha256": "71784b416c22b310a73453b367f780a7e2fb569c961552092de247425ef5d3ef"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "source_closure_sha256": {
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ilean",
+          "sha256": "380834eb4b804661f7cf29562e50b33dbb05baf9f33f405813fad2586a4866d2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ilean.hash",
+          "sha256": "f52a357f6ae10a45ff8ad67646ee835735dc375b9e6172f3fcb81cf053292d7b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir",
+          "sha256": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir.hash",
+          "sha256": "4f8ba5b1bd030a577ff4eeb9a66d4b0a9880b30364ad2375c5127b352000fece"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean",
+          "sha256": "20a9637934e41fd4e189b457cd52d419cf463089215e1cfb317634c2816a8413"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.hash",
+          "sha256": "b55eec0cdb36d69c54b7df25c636941e2d123437fb3a38ba2f604262520179ec"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private",
+          "sha256": "58219c94aa1d26ee46e9c1261ecd91eca4262728c801922632f4fdd62e5be378"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private.hash",
+          "sha256": "ee3d969328718c5d1dad32fb25e525618691fe58185732aa94726aa122271ba1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server",
+          "sha256": "e2a5d25a80062a9e3c3bcb19b211381a419592480264a30c1427de7ec952bb84"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server.hash",
+          "sha256": "26f9717843496cb294632afc8b37a0ed82cdffa67813e9301ca4dc93b2c32759"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.trace",
+          "sha256": "0f93d264bd9457dda25c602f566378963e75a2edc88cb0917f687cb99fd6fff9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/OpenRestriction.c",
+          "sha256": "df432c3c4685003b78187bffd3aaa9e384cfbac63cabd114fe10a9ea4cc76f0d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/OpenRestriction.c.hash",
+          "sha256": "e9e870b6fb6461fcace1ede4bca46c9f5d046faa505a11499d4345b6e871e6ea"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ClosedImmersion/OpenRestriction.setup.json",
+          "sha256": "aa091e2b3296a24a897981dd5b1c6f2ae7b4abc3cf76bc7e61c55d9ca56bf827"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "source_closure_sha256": {
+        "RequestProject.ProjectiveTwists.CoordinateFrame": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+        "RequestProject.ProjectiveTwists.LocalizedDegree": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.ilean",
+          "sha256": "12f68b7d3975c110b92c72708872dc6f233b94d35dc8c299cb9d488dbaec8392"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.ilean.hash",
+          "sha256": "2ff377a0b774086b68443791d9bf919e0a8d1d2c5095b452f0ee34fa4ff7e14c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.ir",
+          "sha256": "289d197e9a56055e082d92c457970fe195a2a3e005778cb581ea71edca8f7389"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.ir.hash",
+          "sha256": "fcb8001fa24ccf26aaeb5bf6b108ecc87a9090b04160d7dcb90f437f41624dcd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean",
+          "sha256": "a49fd0f3af34a555af3e6cd8ca539dfcf93a4381c10fc57b5e92a1bde4fdceab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean.hash",
+          "sha256": "41e48ff0d978f6e7573c26bee895751cefdc4fc9a23fdeaca08ae675c5e5065f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean.private",
+          "sha256": "4673de20ffd0b13ccf53d70772babf54ac4492167ac42aad19bb659c2a694c54"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean.private.hash",
+          "sha256": "36c5b974d09cf7c49f0f9a3d3588c450c38cbe3e6456fce9e1d7350b457e66f8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean.server",
+          "sha256": "db0a7fdf4266064c31377a609841c411e970ec0190b2e35dd44b40b8f122b068"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.olean.server.hash",
+          "sha256": "26419550df04c5b54b9d746d34bc65e73f08950803ddb332f33f54d3bc6ccf85"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateFrame.trace",
+          "sha256": "98ff458e4188e2e43fdc74e33dc2be22ed4e42b46737951fffae6066a6fa8289"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/CoordinateFrame.c",
+          "sha256": "ee68821a0be4c511a9dc335c98cc87b63b5b93b72abcbda48ef1ee23b7e582b6"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/CoordinateFrame.c.hash",
+          "sha256": "9614e051c5eb8e7c78116b42ffc0a2168bc603c54e6abf35861b9cedf7bc0edb"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/CoordinateFrame.setup.json",
+          "sha256": "a81bcef9a624dedeabcbd8ba1b20ed36f23b9b0e30c63d6dd3927b06fc72c3b0"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "source_closure_sha256": {
+        "RequestProject.ProjectiveTwists.IntersectionFrame": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+        "RequestProject.ProjectiveTwists.CoordinateFrame": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+        "RequestProject.ProjectiveTwists.LocalizedDegree": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.ilean",
+          "sha256": "5fb47a7536817ac13316fea8f24c726c39cc81589b0cecfcf22f07078f0e6f06"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.ilean.hash",
+          "sha256": "a2bc23119ab0182b289b8fda5f18f478e00edc3db12d441e8585bb7c3b900120"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.ir",
+          "sha256": "5cb9f6816cafce2e3b084d1267632bfa6bf38d1ea35f2132d5686626ec05b317"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.ir.hash",
+          "sha256": "55aaa3e3000d5a72e37dc5c5466a8234a0096379c6c13ae7991b13e513b258cb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean",
+          "sha256": "8ff0095afb9d6e7f24de887a59e1a799fee828639323ccbd0f63da3f7705b8c0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean.hash",
+          "sha256": "1a988691952a1a78c03cc85c253e8f7ed5ad610d82befcfe5ed420431dd2e4d9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean.private",
+          "sha256": "a4ccc2f41090234072cf0e9d741c4484f1dff0d16a30d4e948db0ef86cd6fceb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean.private.hash",
+          "sha256": "48776073e254de8b0c57f0e2f8fdb42b454445ecf50b818c13fef8c5fe04be04"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean.server",
+          "sha256": "a9c6564e58136c0404ffa0962faeae3bc27d8c971bb4818b34ff432a0e44b05b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.olean.server.hash",
+          "sha256": "42ae25679cb6781a1e7dd25189e445dbb3f2077c7d2c8e4d2aa856469cd06080"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/IntersectionFrame.trace",
+          "sha256": "0fdfbfe43f51b1710866ed425c8093901e39acb26dc9a68e734c72189e16b070"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/IntersectionFrame.c",
+          "sha256": "821b2ffce005cf845f373cab5c00bb76c6cdeb63c4b7499f284626730e4bb938"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/IntersectionFrame.c.hash",
+          "sha256": "a58ba47768290c44f7dee02cc6a5f66e65c46eeda62ecfa00abf5c5913e4c0a1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/IntersectionFrame.setup.json",
+          "sha256": "38154f4380c91bf99e5a0a75efbe1564b765bc1228f5d4d359a39631cc081762"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "source_closure_sha256": {
+        "RequestProject.ProjectiveTwists.LocalizationRestriction": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+        "RequestProject.ProjectiveTwists.LocalizedDegree": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.ilean",
+          "sha256": "fb201b680835faad63b6ab4d426143ff2db3d5206e839ea106723f6959d4fa94"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.ilean.hash",
+          "sha256": "1fc9c7835029b68a39c0bab8a42243fd553441012813b9a6815a4b0c9a2a92ce"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.ir",
+          "sha256": "18a1c809d25c2415f29f349db29b9f7d6dad4b3621cb441ac89a095d997c2be9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.ir.hash",
+          "sha256": "6cf1e7147ee0e8e8fe1a762287b23ca24ef03f95cebd0bf9734bc01a48558381"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean",
+          "sha256": "5dc6e1250ed49ff68f81a7bd3f78b65f0a18e40460a3cd5a677daab7308e505a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.hash",
+          "sha256": "77628a74ea9c4f382f29237ab3ea0cdef66dea31bd62d6bfa307110434950214"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.private",
+          "sha256": "b73a1b54568ecae54c1887fc14168cde55c4a7351e4331000af0c3c5dd872fab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.private.hash",
+          "sha256": "c06fd741ac456d7f43a0dbffec96325ac412730f8a9e389b8dde4f77a3c52ec4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.server",
+          "sha256": "d305e4a3f7f8709bcbfe437abb71f2b40e11f3b263481c81382450b2badde5b4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.server.hash",
+          "sha256": "486edf3de330c77ef3797f443f5cc3142ccbb869fca10971e0c7dd04d8773fb9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizationRestriction.trace",
+          "sha256": "27e6938f426f3c3453f703616a5cd5ccb9704443a8029596d60a35a3df90647b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizationRestriction.c",
+          "sha256": "83ddfd10f4710c80bdc270d7d0095eb02ed6ef97e0b8b6f6e235628301bb167c"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizationRestriction.c.hash",
+          "sha256": "e02b58509686d182ba9c479055381af6d925eee73e6d0fb30ed817b4af071039"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizationRestriction.setup.json",
+          "sha256": "fbd16dc7f84fb2b64254c6cdfb95c73600960fa688416f431e64b13f471f1bc2"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "source_closure_sha256": {
+        "RequestProject.ProjectiveTwists.LocalizedDegree": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.ilean",
+          "sha256": "92bb021469e1d6f73ac935c707b2f13ba56e5840c82d030afd5cc2107ba4182a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.ilean.hash",
+          "sha256": "052388334474d9e37979e188edf353cbeb62ac03ca6d86c15e6180e16045ef2f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.ir",
+          "sha256": "67af83e09c8e22b57cafbdf23050dadd970f5827b8806581a7d38680be5cca8f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.ir.hash",
+          "sha256": "80c047746c28744d701dfc2f11a6ae1019e09f3f6f5bb985bccdb43d166764ab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean",
+          "sha256": "9a3952c98c5c3bc8679b3bafffb7e5508ab4d313a5b22a7d7e306ae2c5c21cb5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean.hash",
+          "sha256": "a8745849590f8c9ea3be8b652046a3023613e3d1ffdbbaf546150bd6a82c18cd"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean.private",
+          "sha256": "228e82bf02fcb69901758c1624a0f5ecb508388e79abedf56626454324c82d1f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean.private.hash",
+          "sha256": "387d5636d7eb9cb6ac171462cb7bda30e5ae35633a860ff4e2697b5f1e0864c0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean.server",
+          "sha256": "a2ee6037b66c71e87b3bbe3b9c09b757b00cbcfdfe882c494ad97d923f7f20f9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.olean.server.hash",
+          "sha256": "54e6504ff27cdc4208831a880236dcefe7f3979cd626bb90fad402e639f89f5b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/ProjectiveTwists/LocalizedDegree.trace",
+          "sha256": "ad44e44afeb874a3004da00fe67e58b21005a13cfafff284fb925d961daf78e3"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizedDegree.c",
+          "sha256": "e42c3f3c56832ad932a1dc429107051b4b5fee8531219bb33ecffbbc8b7ff2e2"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizedDegree.c.hash",
+          "sha256": "1a9f7a42afe276c038a1d1dc937d5378d823d4d95d1726d326126f0e1b877435"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/ProjectiveTwists/LocalizedDegree.setup.json",
+          "sha256": "7e2426dd130fcb42327fa566fe6a6d089f433b7b57adc209ddf559244befcdda"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffinePullback",
+      "source_closure_sha256": {
+        "RequestProject.RelativeCanonical.AffinePullback": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+        "RequestProject.ClosedImmersion.AffineLocalization": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "RequestProject.ClosedImmersion.AffineLocalizing": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "RequestProject.ClosedImmersion.AffinePresentation": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "RequestProject.ClosedImmersion.FinitePresentation": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "RequestProject.ClosedImmersion.AffinePushforward": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "RequestProject.ClosedImmersion.OpenRestriction": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.ilean",
+          "sha256": "264d897f804461a61f38b614e5247c87bc277675184e207fcd911dc6af79fc43"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.ilean.hash",
+          "sha256": "e42ce5ca28be4113678ffa1265384288b6a6595b0bbe5a3ee7ef625720a850e0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.ir",
+          "sha256": "f1c2f077438b6c32cf8a0eb4e127a4a50decf025e2481f8dede826f036df1432"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.ir.hash",
+          "sha256": "a13ede11ff4af7b9aa42eeb21293325ea32385aa2f606b38c71386b8ac08e815"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean",
+          "sha256": "2c21780c9b65eafa721a8f9d8e6f675b7ace4b0c3d2f5839567161be39a57609"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean.hash",
+          "sha256": "1411f36480ba3df955a69e5236c038702a349f4b3c66d4d34a9a6a7705f41987"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean.private",
+          "sha256": "8103799e14d80c546a874d271ecc528df23c08a134a5c5314f57d415220dedc2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean.private.hash",
+          "sha256": "fc870cda7f6b0d53dd858f43b780d841b734fafcc2494ae538de80f0a81799da"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean.server",
+          "sha256": "afb5f0d3306b944eed1d81d83e760338e16aee5e7d2ba3d9f74ab6c1ff7ca441"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.olean.server.hash",
+          "sha256": "623f8c4f1b7821a21bc45d45831f8ab31de77ed51456c32ad0b90e53e5a20ad3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/AffinePullback.trace",
+          "sha256": "fc95314aa575cbeb10130ebc111ee93783ef5829e0b4505b3ec915de66797ac2"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/AffinePullback.c",
+          "sha256": "78971293baa26b7cb9adfcc5f01d236f9537e4c91049d3080f7b44cf518809e6"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/AffinePullback.c.hash",
+          "sha256": "4747e3454857864597b3741218993ae68c8567e2312bdfa60448af30a3328089"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/AffinePullback.setup.json",
+          "sha256": "2fe12cce6fc591712d5f2321c105b1627d8c3113d4c6ac0f1577a5625df0adad"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "source_closure_sha256": {
+        "RequestProject.RelativeCanonical.ConormalSheaf": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.ilean",
+          "sha256": "c5373a600e3c3c584653dba21a6211432afc1e6b20188c8e12f9954528fdf457"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.ilean.hash",
+          "sha256": "2306cb94a2f503d8bbda162248d120d57ae5d14c9c39dbe9c488302b173ef3b1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.ir",
+          "sha256": "e9567956da2b317bcca7bba4e5a7a6f023c77c8b7918a91b24ee67c893747435"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.ir.hash",
+          "sha256": "a5e47f984de059cc68ef7844aa03575e70c3abe7ef7e92897fe27575311b9f88"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean",
+          "sha256": "325902874693584870281cd7c153d8fde67de9e7a27df1f51a7c72572289af23"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean.hash",
+          "sha256": "59f85fdbaaf0d512fbc62bcd2f0285f4a2030b685bd2f9613fda4d0cd164d7ab"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean.private",
+          "sha256": "ee3f8b546942a3141114d3111a4e5fd04ffd26817aa4ec777fded39348616271"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean.private.hash",
+          "sha256": "2bca92ede2dc2db66cbd3ea91049a83c33fe64d76d40b779423d4bcb4d3672e0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean.server",
+          "sha256": "757ce9d0a5256ff282aa4042e1205dbbb562ac283f1b9be6fb05554dd69336e9"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.olean.server.hash",
+          "sha256": "0b1a96dd990fce54c2204d7eddacb714365176f450a72605c9c9623ea02d8601"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/ConormalSheaf.trace",
+          "sha256": "76aa4c1aa736cf2a4d8b23b76fe205f598c63c88b6649aaf11f264a332a62c26"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/ConormalSheaf.c",
+          "sha256": "a0f306e7bae18efa50b578b3d5c9ea30d263f9411ab6bfdb007348d01c2922d3"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/ConormalSheaf.c.hash",
+          "sha256": "0a1d1310276ba0fb310c21793af133fc76c740ba14ba005863856b0eb4018538"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/ConormalSheaf.setup.json",
+          "sha256": "af42446063d1c2ee5e6b0d41233e5ed58ad58690dda8fc0ea7c9b747333dd60e"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "source_closure_sha256": {
+        "RequestProject.RelativeCanonical.PullbackUnit": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ilean",
+          "sha256": "5c1229efb02aa6d35d77042584750c87a3b45b1a7ad6a11e5317f09fdb44013c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ilean.hash",
+          "sha256": "b864dcc76af8c4c657e93c8dc0447ad22152640e7ebe6f45a3bb865dd792ef86"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+          "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir.hash",
+          "sha256": "48ea623be5e1c88cabf04ffac2cefc82411076ad7892b907204c9bb5e3afef19"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+          "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.hash",
+          "sha256": "6313ba7c0a60caf639f8d4960fa03b6d430533755d2bb1c413ff3bbb8d15073b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+          "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private.hash",
+          "sha256": "f63e3de311e09ffc72b8b9f206118fd240f8b5082063c07e8e1d7b89a5502bee"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+          "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server.hash",
+          "sha256": "6550979f51a2ce8a4f5f9a7e6d0ef799be616e0f340d361135ad531d6b8c6e1b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.trace",
+          "sha256": "a04a8fbcbc2429ac8d25244f7e3c41aaf67e3ba3c18c299f72d1b8acefe201e4"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/PullbackUnit.c",
+          "sha256": "1354e292094de0144a3540386af9114a8b4d52348e20f913b1e69f7362468ee2"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/PullbackUnit.c.hash",
+          "sha256": "a0212003df8972ad0119d72f43e308057dd902f2fccbcce812f58a5e6e3f35a0"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/RelativeCanonical/PullbackUnit.setup.json",
+          "sha256": "56abe5fa44f80dced9cf6d44fc70d81542cf3e733f97ee9aa5f8969cddcc4a49"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicAffineSectionBases",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicAffineSectionBases": "b2c87311843db9d056ed5a6b6c21d979ea16183e6427e342a65421ec10a74b72"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.ilean",
+          "sha256": "672acdb018f49e0fd969b63ac0b8a2549b523204dc7cde6a26230b1e15a53c3c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.ilean.hash",
+          "sha256": "c5af866fdeed80bc67f012f833d2214e6fbd6c1537ec75aed9b3211ef5853412"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+          "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean.hash",
+          "sha256": "e43478587f460e81d35d660798d9e4c7edb339f758221bd7089ea819b6e62b6c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.trace",
+          "sha256": "f24405732f8c896b6c5733a82fb517edfef13f9a14bd6ceba5e254ba6d71240a"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicAffineSectionBases.c",
+          "sha256": "16461b48c7fb5c78329206f8d40137de20b714eff512de3f09b2d98ee9643c70"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicAffineSectionBases.c.hash",
+          "sha256": "f09f0e92354f4843cbad00a411dc16644d5906a59c748b4177f037dfdf2f1dce"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicAffineSectionBases.setup.json",
+          "sha256": "758a783b2088370f818474fc423dd6bc8194634464a4d9d5f4889298f5e273e4"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicKaehlerAffineSections",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicKaehlerAffineSections": "b81609d49b81597d6b8ef13ba3e0c755ebb68ab4f59501b30a3cf994974c8aea",
+        "RequestProject.Reuse.AnthropicKaehlerModule": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+        "RequestProject.Reuse.AnthropicModuleExteriorPower": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+        "RequestProject.Reuse.AnthropicModuleLocalizationGlue": "452fb65300923e1c65416e62a04d2564544b7e374308da56907414997e7761c7"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerAffineSections.ilean",
+          "sha256": "1624c110d0af2582b95edce83468fa58f4097566d7d46b4439077f83af789810"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerAffineSections.ilean.hash",
+          "sha256": "1134b32dafbe05e77258dd0cc3d6f3f8c43e68b4e032270ba702901fd9528d57"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerAffineSections.olean",
+          "sha256": "8025951aaef528e56a861b44b3a556e393df78a140e72eb7182e2994a9386e10"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerAffineSections.olean.hash",
+          "sha256": "7a1bc10817babb011f82b65e06094a0707e2a7d989fa04a9afa088529026aaeb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerAffineSections.trace",
+          "sha256": "2447a162c72319df6ad2974cebdd45a22f654b5f2006f2c8977ea98582ed8dd6"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerAffineSections.c",
+          "sha256": "e4376734bbcd54b899bc5cb01406bd696f61773fbfabe50584cf49a65886250c"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerAffineSections.c.hash",
+          "sha256": "629ffe3cb80d9c59e18a8199c70dd30b9fd93d95fff279379ab4934c51ddf53e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerAffineSections.setup.json",
+          "sha256": "7fc1346c4ec09a8b1ede12207a79299a7a81307871cacae74458ff4f583ceab6"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicKaehlerModule",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicKaehlerModule": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+        "RequestProject.Reuse.AnthropicModuleExteriorPower": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerModule.ilean",
+          "sha256": "90e0ca965b48cf4fa4c7d29546dfc877e9c8df5eca8cf8fc24ed470fcfa7f310"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerModule.ilean.hash",
+          "sha256": "c1e9c64aff0834eab9959dbf114b3455ee631db6d1000bc3fd3dc694dd39ac7a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerModule.olean",
+          "sha256": "5c45ad91dffc1480a925453edafe4b5247b7fbda06981ea5e027312ba534c8ea"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerModule.olean.hash",
+          "sha256": "1427899a7cc1187d3f57871153596cdc43aa44042ca151646ae668e116b90f5d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerModule.trace",
+          "sha256": "4c71d734a82004422b79d1f80345bda345403016de9093f4d4b65524971bb10e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerModule.c",
+          "sha256": "2f216aa71e66767aa9e19d1a0de0c34acefb3d0a85807599cba3882eed2f4c1b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerModule.c.hash",
+          "sha256": "c08ff99918c25a7876b8fb94e5042c4eadcdbb08dacfc02290ad69fcce2443d4"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerModule.setup.json",
+          "sha256": "66c66d1dcbe38fe3d9b69a9d35209e98b74b432d239792df9a4bbc03d647c792"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicKaehlerSmoothBasis",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicKaehlerSmoothBasis": "cd4e65a0e4e56540311f927e18c589d95d0207b9b68a9410b812c521a84ac4f5",
+        "RequestProject.Reuse.AnthropicKaehlerAffineSections": "b81609d49b81597d6b8ef13ba3e0c755ebb68ab4f59501b30a3cf994974c8aea",
+        "RequestProject.Reuse.AnthropicKaehlerModule": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+        "RequestProject.Reuse.AnthropicModuleExteriorPower": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+        "RequestProject.Reuse.AnthropicModuleLocalizationGlue": "452fb65300923e1c65416e62a04d2564544b7e374308da56907414997e7761c7"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.ilean",
+          "sha256": "9cef84ac9c0438bb2af89a346bb7b6631298d9c4b1fd460ed9bfa9587a3a22a4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.ilean.hash",
+          "sha256": "f5ab4b76c5d9a2e6c0bde5040b55087a62bdd1d04387e60fa875cac949506a4d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.olean",
+          "sha256": "36af30281f618c2a4664bbf05589c7eb22375eca29882f108048e4d983fcc86b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.olean.hash",
+          "sha256": "19bacfc2c91a6c1cc235e8e440cc10bc4cddbc722ef40c33d96d151069acd146"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.trace",
+          "sha256": "dfdc9c5fd626b695bbbf679e2c7e9b2d22dbfcfb4758c5f0707aea2b16d819e0"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.c",
+          "sha256": "46f3847cae59bdf48bf5fe4307b91569a0efd7130bf48eac23db6965e79c1f8e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.c.hash",
+          "sha256": "ca147073a9dad60b9b782e9214039d5213dcc4b6c883f9a283776012dc4b987b"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicKaehlerSmoothBasis.setup.json",
+          "sha256": "0d6dc74d81aa3f7c9a32cf2ee5aca6c68bfd6dd06e675391eae7a286b06a92bb"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleExteriorPower",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicModuleExteriorPower": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleExteriorPower.ilean",
+          "sha256": "3a27b549cd759946979d45ff34eb3907650bf7f4318c37ebe5a3fa9086262ab3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleExteriorPower.ilean.hash",
+          "sha256": "22515b619dcd5c39e510f46237c521f4bae2793912e24f8e5c89cbc2bad35763"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleExteriorPower.olean",
+          "sha256": "2a876c19a22f9daf12838437d90369ee098ceb6362539e5ed90382b15d88c065"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleExteriorPower.olean.hash",
+          "sha256": "3cf737dc71928faca26828ebd750f175e78d566eafd3fd710f58cff964808b59"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleExteriorPower.trace",
+          "sha256": "2298a47fda849d029fb576fb6475a71dd93fc2859804c3ef62cdffdc47f54418"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleExteriorPower.c",
+          "sha256": "1d5dc430ad0f576a45d47be89d7c9d66662c0892c04f718a32edcceaa3e4ec95"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleExteriorPower.c.hash",
+          "sha256": "d58ac1ca63f5c9918da758014bf52307d735e07ca9d316ae8f471dc2f67b7073"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleExteriorPower.setup.json",
+          "sha256": "f05ea503171427d38980afa093685c661cad103c50fc23c2733173e455e123dd"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleLocalizationGlue",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicModuleLocalizationGlue": "452fb65300923e1c65416e62a04d2564544b7e374308da56907414997e7761c7"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleLocalizationGlue.ilean",
+          "sha256": "2e5dcc32b2e84643a6beb62dc0b309dd4bb98e3893de6abfec10466afa8cb4dc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleLocalizationGlue.ilean.hash",
+          "sha256": "f6614b2de6d27d5aebce869109cf03bcdea191d5f272236924c43add836de9ce"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleLocalizationGlue.olean",
+          "sha256": "9603112dc73dc4e3a8e4fe1e1b5799f691ea1e00c77634f878c1e419505edbc2"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleLocalizationGlue.olean.hash",
+          "sha256": "450efdf33b5be9b4be7bdb23cea9b15ca5fed1ba6a729a8598f98974a562aca0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleLocalizationGlue.trace",
+          "sha256": "5ecf59fd4633d6937f9af6879ca3cb6a0efe44ed760c9c397124f554f6c9a7d1"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleLocalizationGlue.c",
+          "sha256": "d9eb53498b1c31660b8f6b9f574b4dc1b3acc7af3c7bd8369341dff9b2e290c9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleLocalizationGlue.c.hash",
+          "sha256": "ee57a79b9756df0ef0f65a913fec5772430c714ea9749dec09039fb7a9c23569"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicModuleLocalizationGlue.setup.json",
+          "sha256": "5de3e2f64f5fd0cb38198b0a434e70fe4ca6fdbcca4256b2cc4f3b6257e45d42"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+      "source_closure_sha256": {
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicPresheafExteriorPower.ilean",
+          "sha256": "133ca7da421bf03dc4c51835f6b45100edf28cd8402eee825a2966b8fa3a3ff1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicPresheafExteriorPower.ilean.hash",
+          "sha256": "71e254c7e077e9a2d68ef73fe90b7efeff1ee0c6fa1a22dcec79c3d524692115"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicPresheafExteriorPower.olean",
+          "sha256": "8ce6b4e83c8bcbd41a50b6d11943fcf5775d573e74ba6c28b6861fa8202011fb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicPresheafExteriorPower.olean.hash",
+          "sha256": "6a54d4d8ce7c5390bce5eb807aa083379bc6bdfcb76dc051ef4dbf68f447781e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Reuse/AnthropicPresheafExteriorPower.trace",
+          "sha256": "b099bf0cd909bdd143954216451f2400c1789b8583072222c1b5d2f70bedbee9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicPresheafExteriorPower.c",
+          "sha256": "e90db327e19eb82b224c15d9837f6debecf743910eb20cc448375c758923327a"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicPresheafExteriorPower.c.hash",
+          "sha256": "b824b6808e66fde70dc2252f905b87cd0d87fd1ed9937c6d9dce1b55a751f807"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Reuse/AnthropicPresheafExteriorPower.setup.json",
+          "sha256": "fb7db49b1ebda0ac3f37b93bf0cd5138d6c08da624b3d87116a1c93497c4dc35"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "source_closure_sha256": {
+        "RequestProject.Round4E.GradedPieces": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.ilean",
+          "sha256": "43beab4d86869ab08c6877347b6b7ef84331297c06c701be3f0042c0dab8ced4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.ilean.hash",
+          "sha256": "062ee0fd0f85a23be18e2a5a41f203c69d81b1710257e7391b6143f31c662cd6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.ir",
+          "sha256": "589cbb5eaa4b65a43f6603a9be30d6505ba90e6ced222981356f4a1905c2a378"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.ir.hash",
+          "sha256": "bb180484bcc69744674aa7b9c7e190ca5cd0088974d4b194731a4827a6b94b12"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean",
+          "sha256": "cb342e0df812443fb9c33328dca9860b50600f3a33348f14a68b73fd79d206c5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean.hash",
+          "sha256": "0fb5510c3c915f4786e982cba4662a66aee08e24cffb1bed817c1042c0c8469a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean.private",
+          "sha256": "61dae0b2e0a0f2e708b8a4858e53f22e0fc934800b991f088ced9f55666b9af8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean.private.hash",
+          "sha256": "45419d79fb3d4061d8df16803347f6322ff9e12ec6a76f50d497fcadaa5d925a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean.server",
+          "sha256": "70729281b4744a3cf351921820f954aa36558f05eb4910996d0e77ca978d4859"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.olean.server.hash",
+          "sha256": "ab09a31c650b74e0066b88dcecb58cb31e49ac013fb7eee154e29751c0d37af4"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/GradedPieces.trace",
+          "sha256": "14d45b48ec556f39771dac4e6e44af3d1f1d3621b2bb8aaf1c5d99d0f84f6aed"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/GradedPieces.c",
+          "sha256": "61e0c8b5e36ec897e627a532c3fbda08b924dbfe3350dbcaf9c9fad5f592d5d6"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/GradedPieces.c.hash",
+          "sha256": "45e870bb951bf0fa0dc5366aad645d0d50999bc6f1beb04e2e298e3a7666ef3d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/GradedPieces.setup.json",
+          "sha256": "c0b7a7e99ac70fc04aa18796b83d84d3f46ea09062fb87d80f680ae0b39d7073"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "source_closure_sha256": {
+        "RequestProject.Round4E.ProjectiveCurve": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+        "RequestProject.Round4E.GradedPieces": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+        "RequestProject.Round4E.ProjectiveSpaceCover": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.ilean",
+          "sha256": "f10e32e49d91ae526125575f331380c7c0b0e1fd282bb2c73394beb211dfcd3f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.ilean.hash",
+          "sha256": "5aeac384fa93fa59f99ba7e6e0e8c6a9330d0822894b45942e43fba2e370d2f0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.ir",
+          "sha256": "28a6ca23207c03b19e249916fe3efd04491e13850ac50f59ff8df2372313a5a7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.ir.hash",
+          "sha256": "b4e50e1122764ebfd5f9d70d3d97553af2ab68387a1175c2fba3def6d3b9028d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean",
+          "sha256": "afaff06f0e2526110115cd7be8901112538ade1046afc92468d28baa2b11c450"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean.hash",
+          "sha256": "8b2870e98fd73a8b3f072ea30141441ca83e0b59f3569aed5ede157f29dc1e01"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean.private",
+          "sha256": "9f057a0b3dd8d0ba73071219cbd6acdd3b5dcb7bb78105c80cff0074674d8fe3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean.private.hash",
+          "sha256": "d81149b573e7c29f4e84b19d1b09db51cfd9dbb8204f26b21d45bf82cecbe644"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean.server",
+          "sha256": "9c439ff3d77bd654dc41b006b5500dab33498608280d284feb0d9f194587362c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.olean.server.hash",
+          "sha256": "9284d8ba2125697a0b4019c70173a95b955d7fde6261a3142710110ad8b3b523"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveCurve.trace",
+          "sha256": "32e94330f8553aa90f34e86b304b9974990e8b96a75ddf9a3507ae1067aaeb4e"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveCurve.c",
+          "sha256": "76f275d415e2a78c0ac7928cec1a27cd0ab31b9acebab075a51c93900768a814"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveCurve.c.hash",
+          "sha256": "7b34fcb86b8272939e71409e1afcbee67232f87649a3abef3ae241761feabe09"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveCurve.setup.json",
+          "sha256": "9b94af93cce8655d6f353e1d6718b4e375444cc0ad137851519982bca481c21c"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "source_closure_sha256": {
+        "RequestProject.Round4E.ProjectiveSpaceCover": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+        "RequestProject.Round4E.GradedPieces": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.ilean",
+          "sha256": "4f2f50363321e2843cb2a89be53fbf6129a1b1e3e61ee4288aadf898603bf7d8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.ilean.hash",
+          "sha256": "2130b4df1f18d92ebf0a0f743f13246026866aef962bc4e9ad745dee27493fbc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.ir",
+          "sha256": "e7ec3f3d877e73015b957831613ad8a03fa65082b1694dc314537ddfe2266475"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.ir.hash",
+          "sha256": "7d3f1f4b74ad0bf57ba880b3a6b31ae3088b4ab02fe9623de856658e781ebb5c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean",
+          "sha256": "9d12af508d164cd69e67cfb688de26a4bf9b84947e7c8d16065e4aba759f5118"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean.hash",
+          "sha256": "43168ba666035dc15348ab0dfb2b53b7025db3f25aa2843739c6dd0db9aa22f0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean.private",
+          "sha256": "c96e2e98a67e03cdb6c96038c38b9885603b54c6c49025c8cb725a86f4e007fa"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean.private.hash",
+          "sha256": "f84a158973b1ca3fbdec32b44939a84c1df88a1ce35b8dc013be94650493aca7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean.server",
+          "sha256": "4ec900ec43bb362e8bd9d7baae568841685e90d3679068e570a76805ab0d998e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.olean.server.hash",
+          "sha256": "68d65a171c041b0511ad602fd0628e96f4bedc814cf79ca3c7bdfa64f45f64af"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Round4E/ProjectiveSpaceCover.trace",
+          "sha256": "5265569a37bfddf8bb8dc5962fd9b67ad70ded7cf2d666f936f06479f60c343f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveSpaceCover.c",
+          "sha256": "1915c0ed8273917c730cc8da087f9211063c519e66d7930b4a639f98ce84c356"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveSpaceCover.c.hash",
+          "sha256": "d76fe26b0aa32971716fff7438e187453a8dbb0a0d69660635fac1f21e40a076"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Round4E/ProjectiveSpaceCover.setup.json",
+          "sha256": "8f6ce1a6d0da2596d5b29f9ec146958dc9c9268b2f11fe497b2b5ab8c3f3904c"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Vasiu.KaehlerCoefficientChange",
+      "source_closure_sha256": {
+        "RequestProject.Vasiu.KaehlerCoefficientChange": "ddccef5a258e38de83fef6da0898c1c4734171a4bcce263a58319003b99ea3c0"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/KaehlerCoefficientChange.ilean",
+          "sha256": "5ce34275ac6d00b45c31ad42edd67ef89421253cd38c6a09cce1286d749ab013"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/KaehlerCoefficientChange.ilean.hash",
+          "sha256": "17d77fc935be10da878e94ab79e98651ced130d4a8922b7aa7c7955d12c561d7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/KaehlerCoefficientChange.olean",
+          "sha256": "ade7ea0057c28d441f7d5e96cdeb23fdb6ebeaca0ebe498e481f9bd8ab7032e5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/KaehlerCoefficientChange.olean.hash",
+          "sha256": "c3f04ca825af0a695b19090a9cf7d7275dec81171e608e541018240f05865c19"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/KaehlerCoefficientChange.trace",
+          "sha256": "3dc0dd45ddcf715b210a9ffe4a4f4e2ebb6ab9092ad1ef8ea0824196b881172d"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/KaehlerCoefficientChange.c",
+          "sha256": "49a0279ea21f58ef71b9ff2a998f6580fe81b628ee01d29784426f7a0d02e9cb"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/KaehlerCoefficientChange.c.hash",
+          "sha256": "15a7c382cf5a6d78e4126a2c74127c8b4f76057b92ad9f5ff6597b08d2bfa3c3"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/KaehlerCoefficientChange.setup.json",
+          "sha256": "eaaf32f21f577fa0639f4545f1d2aa485c30029f36accaf9d85bb8bbc33d1d12"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Vasiu.SheafIsoOfBasis",
+      "source_closure_sha256": {
+        "RequestProject.Vasiu.SheafIsoOfBasis": "8312f6243358dbbabc7eafd3b1bd3395a589dd7f2f3efd900463083afde08f3a"
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/SheafIsoOfBasis.ilean",
+          "sha256": "c58a27e3ed6a5949b29cfab9ec4a94f746be0efbab089a2fb7cdfa2bcdea8861"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/SheafIsoOfBasis.ilean.hash",
+          "sha256": "305e591d0873b52308263f5589c1519c2edb934d7963484b01e54613b05f4c5b"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/SheafIsoOfBasis.olean",
+          "sha256": "c53eba2405560545b95880fba2022202f20dbb1164be4638063b38217001dec0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/SheafIsoOfBasis.olean.hash",
+          "sha256": "10248ee8ed8e5ef534a99984bdee15dcf52644f48789b623e765be98c3b66494"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Vasiu/SheafIsoOfBasis.trace",
+          "sha256": "f6f9958e01114f254bdd33e9e483e57f45e6d77c51e7621211ec304deabd43ec"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/SheafIsoOfBasis.c",
+          "sha256": "14f903c5d1f90f1dcae7b929da2ded1984650e3602807a2bbd9110216410aac7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/SheafIsoOfBasis.c.hash",
+          "sha256": "974892e5f6e592cfce0d82abc8c0c3a8d6507b1fbc511c697ff03a30ec4309d9"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Vasiu/SheafIsoOfBasis.setup.json",
+          "sha256": "ed4627b3290a7114bfcf3dd4387e978e175880b72410287ea994976c982e2437"
+        }
+      ]
+    }
+  ],
+  "excluded": {
+    "RequestProject.Archimedean.AffineChartTransitions": "destination source differs or is absent",
+    "RequestProject.Archimedean.AffineChartTransitionsAudit": "destination source differs or is absent",
+    "RequestProject.Archimedean.AffineGeneratorPoint": "destination source differs or is absent",
+    "RequestProject.Archimedean.AffineKaehlerSheafBases": "destination source differs or is absent",
+    "RequestProject.Archimedean.AlgebraicFibres": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ChartCauchyKernel": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartCauchySquareBoundary": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartCompactTargetCutoff": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatFiniteDiskLocalization": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatFirstCoefficientTimeMoments": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatGaussianPolynomialIntegrability": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatLogMetricDerivative": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatLogarithmicMetricJets": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatMetricTaylor": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatNormalizedEndpointTime": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatPositiveMetricBounds": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatScalarExponentialTaylor": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatTimeConvolution": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartHeatWirtingerTrace": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartL2KernelColumnIntegral": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartSimpleParameterFactor": "destination source differs or is absent",
+    "RequestProject.Archimedean.ChartSmoothCompactLocalization": "destination source differs or is absent",
+    "RequestProject.Archimedean.ClosedRelationIntegralBound": "destination source differs or is absent",
+    "RequestProject.Archimedean.ComplexFibreAffinePoints": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibreChosenChart": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibreLocalChart": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibreRegularChart": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.ComplexFibreSmoothPresentation": "dependency RequestProject.Archimedean.AlgebraicFibres: dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Archimedean.HeatFiniteSupportL2ColumnIntegral": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatKernelMassSupConvolution": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatKernelSchurBound": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatKernelSeriesL1": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatStrongOperatorIntegral": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatTimeTriangle": "destination source differs or is absent",
+    "RequestProject.Archimedean.HeatVolterraRangeProjection": "destination source differs or is absent",
+    "RequestProject.Archimedean.HilbertBasisProductDiagonalSummability": "destination source differs or is absent",
+    "RequestProject.Archimedean.Imported.EllipticPDE.BanachFredholmAlternative": "destination source differs or is absent",
+    "RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange": "destination source differs or is absent",
+    "RequestProject.Archimedean.Imported.EllipticPDE.Mollifier": "destination source differs or is absent",
+    "RequestProject.Archimedean.Imported.EllipticPDE.PoincareInequality": "destination source differs or is absent",
+    "RequestProject.Archimedean.L2DiagonalOperator": "destination source differs or is absent",
+    "RequestProject.Archimedean.L2DominatedMeasurePullback": "destination source differs or is absent",
+    "RequestProject.Archimedean.L2WeightedMeasureMultiplier": "destination source differs or is absent",
+    "RequestProject.Archimedean.LinearPMapNonzeroEigenspaces": "destination source differs or is absent",
+    "RequestProject.Archimedean.LinearPMapUnitaryGraphComparison": "destination source differs or is absent",
+    "RequestProject.Archimedean.M5GagaRR": "destination source differs or is absent",
+    "RequestProject.Archimedean.OrthogonalFamilyHilbertBasis": "destination source differs or is absent",
+    "RequestProject.Archimedean.PointDerivationPrincipalKernel": "destination source differs or is absent",
+    "RequestProject.Archimedean.QuillenHeatZeta_Lemma1": "destination source differs or is absent",
+    "RequestProject.Archimedean.QuillenHeatZeta_Lemma3": "destination source differs or is absent",
+    "RequestProject.Archimedean.QuillenHeatZeta_Lemma5": "destination source differs or is absent",
+    "RequestProject.Archimedean.ScalarExtensionRankOne": "destination source differs or is absent",
+    "RequestProject.Archimedean.ScalarIntegratedHeatUniqueness": "destination source differs or is absent",
+    "RequestProject.Archimedean.SmoothAlgebraPointDetection": "destination source differs or is absent",
+    "RequestProject.Archimedean.TestFunctionDerivative": "destination source differs or is absent",
+    "RequestProject.Archimedean.WentworthConstants_Defs": "destination source differs or is absent",
+    "RequestProject.Archimedean.ZetaScalingLaw": "destination source differs or is absent",
+    "RequestProject.ClosedImmersion.CoherenceApiProbe": "destination source differs or is absent",
+    "RequestProject.ClosedImmersion.DerivedAdjunction": "destination source differs or is absent",
+    "RequestProject.ClosedImmersion.ExactPushforward": "destination source differs or is absent",
+    "RequestProject.DRR.CauchyBinet": "destination source differs or is absent",
+    "RequestProject.DRR.Lattice": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.ArakelovPrincipalProductFormula": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.CanonicalSquareNonnegativeReverse": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.ClosedPointResidueDegree": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaCoverDensity": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaDiagonalThetaPoisson": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaDirichletUnitRadius": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaDyadicSectionPartition": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaFixedClassLattice": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaGlobalPole": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaIdealClassResidue": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaRankOnePoleTest": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaRankTwoThetaFubini": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaUnitBalancedL2": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.FiniteFieldSquareCoverContrast": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.FormalArakelovDivisor": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.IrreducibleDivisorPoleReverse": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.P1NaiveVolumeRemark": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.QuadraticBadImageLocus": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.Theorem1ThetaCurvatureAlgebra": "destination source differs or is absent",
+    "RequestProject.Faltings.Calculus.TopologicalOpensFinal": "destination source differs or is absent",
+    "RequestProject.Faltings.CycleProjection": "destination source differs or is absent",
+    "RequestProject.Faltings.Degenerating.MetricDefectBridge_Defs": "destination source differs or is absent",
+    "RequestProject.Faltings.EdgeSubdivision": "destination source differs or is absent",
+    "RequestProject.Faltings.GreenInsertion": "destination source differs or is absent",
+    "RequestProject.Faltings.IntersectionMatrix": "destination source differs or is absent",
+    "RequestProject.Faltings.TentCorrection": "destination source differs or is absent",
+    "RequestProject.FiniteHermitian.CoordinateMetric": "destination source differs or is absent",
+    "RequestProject.FiniteHermitian.DeterminantLine": "destination source differs or is absent",
+    "RequestProject.FiniteHermitian.HarmonicDecomposition": "destination source differs or is absent",
+    "RequestProject.Geometry.TwoChartCharts": "receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Geometry.TwoChartGluing": "receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Geometry.TwoChartMorphisms": "dependency RequestProject.Geometry.TwoChartGluing: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.Main": "destination source differs or is absent",
+    "RequestProject.Moduli.ModuliProblem": "destination source differs or is absent",
+    "RequestProject.Mumford.CartierPowerFrame": "destination source differs or is absent",
+    "RequestProject.Mumford.DiagonalCotangent": "destination source differs or is absent",
+    "RequestProject.Mumford.FiniteNormSquare": "destination source differs or is absent",
+    "RequestProject.Mumford.GeometricExtensionQuasiIso": "destination source differs or is absent",
+    "RequestProject.Mumford.KProjectiveCocycleLift": "destination source differs or is absent",
+    "RequestProject.Mumford.ProductAffineCharts": "destination source differs or is absent",
+    "RequestProject.Mumford.RootDescent": "destination source differs or is absent",
+    "RequestProject.Mumford.SymmetricSquareChart": "destination source differs or is absent",
+    "RequestProject.Mumford.TensorUnipotence": "destination source differs or is absent",
+    "RequestProject.PNCohomology.CechSystem": "destination source differs or is absent",
+    "RequestProject.PNCohomology.ExtResolution": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.FiniteCechFiltration": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.GradedComplex": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.HomologyFiveLemma": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.MatrixPerfectness": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.ReversePairing": "destination source differs or is absent",
+    "RequestProject.PNSerreDuality.S3BDualColumnSign": "destination source differs or is absent",
+    "RequestProject.PNTwist.LocalizedDegree": "destination source differs or is absent",
+    "RequestProject.ProjectiveTwists.BasicSectionLocalization": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.ProjectiveTwists.CoordinateOverlap": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.ProjectiveTwists.CoordinateRatios": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.ProjectiveTwists.FiniteChartGluing": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.ProjectiveTwists.FiniteChartTrivial": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.ProjectiveTwists.PNTwist": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.RelativeCanonical.ConormalBaseChange": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.ConormalFinite": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.DeterminantLocalFrame": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.FreeSheafSections": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.GeometricComplexPointFibre": "receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.RelativeCanonical.HypersurfaceConormal": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.PullbackLocalFrames": "dependency RequestProject.Geometry.TwoChartCharts: receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.RelativeCanonical.PullbackUnitEndomorphism": "receipt is not bound to the admitted immutable source snapshot",
+    "RequestProject.RelativeCanonical.RegularRelations": "destination source differs or is absent",
+    "RequestProject.RelativeCanonical.SheafTensor": "destination source differs or is absent",
+    "RequestProject.Reuse.AnthropicAffineCompat": "destination source differs or is absent",
+    "RequestProject.Reuse.AnthropicKaehlerAffineRestriction": "destination source differs or is absent",
+    "RequestProject.Reuse.AnthropicRingFlatRank": "destination source differs or is absent",
+    "RequestProject.SerreLambda.AffineResolutionExt": "destination source differs or is absent",
+    "RequestProject.SerreLambda.CurveClosedComplement": "destination source differs or is absent",
+    "RequestProject.SerreLambda.FiniteSyzygyProjectivity": "destination source differs or is absent",
+    "RequestProject.SerreLambda.FlatReductionExactness": "destination source differs or is absent",
+    "RequestProject.SerreLambda.HomogeneousAvoidance": "destination source differs or is absent",
+    "RequestProject.SerreLambda.LinearEquivSandwich": "destination source differs or is absent",
+    "RequestProject.SerreLambda.PullbackUnitCoherence": "destination source differs or is absent",
+    "RequestProject.SerreLambda.QuotientExtScalars": "destination source differs or is absent",
+    "RequestProject.SerreLambda.S3BSerreTruncationCore": "destination source differs or is absent",
+    "RequestProject.TwistGeneration.FiniteDenominatorGluing": "destination source differs or is absent",
+    "RequestProject.TwistGeneration.KernelSplicing": "destination source differs or is absent",
+    "RequestProject.Vasiu.IdealSheafModules": "destination source differs or is absent",
+    "RequestProject.Vasiu.SplitAugmentationConormal": "destination source differs or is absent"
+  },
+  "validation": "Destination full Lake build remains required; no traces modified."
+}

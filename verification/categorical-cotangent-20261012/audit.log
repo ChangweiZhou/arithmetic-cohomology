@@ -1,0 +1,5 @@
+ArithCoh.Archimedean.commRingKaehlerMap_surjective.{u} {A B A' B' : CommRingCat} {f : A ⟶ B} {f' : A' ⟶ B'} {g : A ⟶ A'}
+  {g' : B ⟶ B'} (fac : CategoryTheory.CategoryStruct.comp g f' = CategoryTheory.CategoryStruct.comp f g')
+  (hg' : Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom g')) :
+  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (CommRingCat.KaehlerDifferential.map fac))
+'ArithCoh.Archimedean.commRingKaehlerMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
