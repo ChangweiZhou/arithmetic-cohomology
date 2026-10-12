@@ -1,0 +1,2 @@
+import RequestProject.Archimedean.ChartDbarClosedPairing
+#print axioms ArithCoh.Archimedean.chartDbarClosedGraph_exists_weak_directionals_pairing
