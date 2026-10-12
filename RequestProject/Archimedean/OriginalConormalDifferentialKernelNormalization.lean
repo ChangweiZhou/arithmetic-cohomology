@@ -94,4 +94,61 @@ theorem originalConormalDifferential_kernel_unit (U : Y.Opens)
   rw [originalConormalDifferential_unit_section]
   rw [originalRingKernelToIdealSection_value]
 
+/-- Restriction of an ORIGINAL ring-kernel equation to another original
+ambient open, defined through the genuine kernel SHEAF (which already has
+compatible restrictions). This avoids assuming a localization comparison. -/
+def originalRingKernelRestrict {U V : Y.Opens}
+    (f : V ⟶ U) (x : RingHom.ker (i.app U).hom) :
+    RingHom.ker (i.app V).hom :=
+  (originalIdealSectionsIso i V).hom
+    ((immersionIdealSheaf i).presheaf.map f.op
+      (originalRingKernelToIdealSection i U x))
+
+/-- The original ring-kernel restriction is EXACTLY restriction of the
+underlying original ambient section. No artificial identification of
+different chart kernels is used. -/
+theorem originalRingKernelRestrict_value {U V : Y.Opens}
+    (f : V ⟶ U) (x : RingHom.ker (i.app U).hom) :
+    (originalRingKernelRestrict i f x).1 =
+      Y.presheaf.map f.op x.1 := by
+  calc
+    (originalRingKernelRestrict i f x).1 =
+        originalImmersionIdealValue i V
+          ((immersionIdealSheaf i).presheaf.map f.op
+            (originalRingKernelToIdealSection i U x)) :=
+      originalIdealSectionsIso_value i V _
+    _ = Y.presheaf.map f.op
+        (originalImmersionIdealValue i U
+          (originalRingKernelToIdealSection i U x)) :=
+      (originalImmersionIdealValue_restrict i f
+        (originalRingKernelToIdealSection i U x)).symm
+    _ = Y.presheaf.map f.op x.1 := by
+      rw [originalRingKernelToIdealSection_value]
+
+/-- RESTRICTION NATURALITY of the actual original conormal differential,
+proved on the TRUE ring-kernel equation carriers. Both sides use the
+original sheaf's pullback/pushforward units, so the compatibility is
+valid even if an affine polynomial presentation has not been chosen.
+
+This supplies the geometric generator-level overlap equation required
+to compare the global conormal differential with the cotangent complex.
+The ambient tensor-Kähler comparison still has to be constructed. -/
+theorem originalIdealDifferential_kernel_restrict {U V : Y.Opens}
+    (f : V ⟶ U) (x : RingHom.ker (i.app U).hom) :
+    ((Scheme.Modules.pushforward i).obj
+      ((Scheme.Modules.pullback i).obj gY.kaehler)).presheaf.map f.op
+        (originalIdealDifferentialApp gY i U
+          (originalRingKernelToIdealSection i U x)) =
+      originalIdealDifferentialApp gY i V
+        (originalRingKernelToIdealSection i V
+          (originalRingKernelRestrict i f x)) := by
+  rw [originalIdealDifferentialApp_kernel, originalIdealDifferentialApp_kernel]
+  change ((Scheme.Modules.pushforward i).obj
+    ((Scheme.Modules.pullback i).obj gY.kaehler)).presheaf.map f.op
+      (originalConormalSectionDerivative gY i U x.1) =
+        originalConormalSectionDerivative gY i V
+          (originalRingKernelRestrict i f x).1
+  rw [originalConormalSectionDerivative_restrict gY i f x.1,
+    originalRingKernelRestrict_value]
+
 end ArithCoh.Archimedean
