@@ -174,7 +174,8 @@ theorem twoCapSewnScaledNormal_action
   rw [map_add, hBack]
   simp only [ContinuousLinearMap.add_apply,
     sewingSandwich, ContinuousLinearMap.comp_apply]
-  module
+  simp only [two_smul]
+  abel
 
 /-- The source-level sewn scaled normal correction is exactly
 the original two-cap bounded operator Q_sewn, including the
