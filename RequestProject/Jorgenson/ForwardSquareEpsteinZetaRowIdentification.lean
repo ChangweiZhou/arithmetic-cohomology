@@ -99,20 +99,23 @@ theorem originalSquareEpstein_continuumRows_eq_zeta (s : ℝ) (hs : 1 < s) :
   have hz := zeta_eq_tsum_one_div_nat_add_one_cpow
     (s := ((2 * s - 1 : ℝ) : ℂ))
     (by simpa only [Complex.ofReal_re] using hsZ)
+  have hpow :
+      ((∑' n : ℕ, ((n : ℝ) + 1) ^ (1 - 2 * s)) : ℂ) =
+        riemannZeta ((2 * s - 1 : ℝ) : ℂ) := by
+    rw [hz, Complex.ofReal_tsum]
+    apply tsum_congr
+    intro n
+    have hn : 0 ≤ (n : ℝ) + 1 := by positivity
+    rw [show 1 - 2 * s = -(2 * s - 1) by ring,
+      Real.rpow_neg hn]
+    simp only [Complex.ofReal_div, Complex.ofReal_one,
+      Complex.ofReal_cpow hn (2 * s - 1), Complex.ofReal_add,
+      Complex.ofReal_natCast, Complex.ofReal_ofNat,
+      Complex.ofReal_sub, Complex.ofReal_mul]
   have htwice (n : ℕ) := originalSquareEpstein_continuumTerm_eq_gamma s hs n
   simp_rw [htwice]
-  rw [tsum_mul_right, Complex.ofReal_mul, Complex.ofReal_tsum]
-  rw [hz]
-  congr 1
-  apply tsum_congr
-  intro n
-  have hn : 0 ≤ (n : ℝ) + 1 := by positivity
-  rw [show 1 - 2 * s = -(2 * s - 1) by ring,
-    Real.rpow_neg hn]
-  simp only [Complex.ofReal_div, Complex.ofReal_one,
-    Complex.ofReal_cpow hn (2 * s - 1), Complex.ofReal_add,
-    Complex.ofReal_natCast, Complex.ofReal_ofNat,
-    Complex.ofReal_sub, Complex.ofReal_mul]
+  rw [tsum_mul_right, Complex.ofReal_mul, hpow]
+  ring
 
 /-- MAIN REAL HALF-PLANE ENDPOINT. The literal original positive
 square-lattice series, independently constructed and proved summable,
