@@ -113,7 +113,7 @@ theorem OriginalCompactExteriorCap.mem_cutSet_iff_not_openDisk
       simpa only [Metric.mem_ball, dist_zero_right] using hSmall
     have hInverse := cap.originalChart.left_inv hSource
     apply hp
-    exact ⟨cap.originalChart p, hBall, hInverse⟩
+    exact ⟨cap.originalChart p, hBall, hInverse.symm⟩
 
 /-- These are ORIGINAL compact-fibre points, not copies
 of a standard annulus or a separately chosen boundary model. -/
