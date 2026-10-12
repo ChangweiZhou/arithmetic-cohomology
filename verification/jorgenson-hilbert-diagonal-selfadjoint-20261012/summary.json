@@ -1,0 +1,39 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T08:20:22.953129+00:00",
+  "baseline_commit": "311e9104f3716e4ea32da7c3c65d0bb9ff7f37bd",
+  "scope": "One independently checked new producer and its exact standalone audit; accepted predecessors unchanged.",
+  "checks": 2,
+  "axiom_reports": 2,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_adjoint_real",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_selfAdjoint"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_multiplier_self_adjoint": "passed",
+    "unit_multiplier_self_adjoint": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "identification of actual finite differential graph closure",
+    "complex-period geometric metric and measure normalization",
+    "Kronecker determinant evaluation and elliptic anchor"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

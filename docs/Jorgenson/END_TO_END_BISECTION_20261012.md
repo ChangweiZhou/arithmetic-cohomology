@@ -304,3 +304,13 @@ now proves the actual first and second partials and exact differential value
 of every finite wave combination. It supplies the required concrete
 finite-domain calculation; its quotient differential graph still needs
 to be identified with the closed diagonal graph.
+
+[Checked self-adjointness of the maximal real diagonal graph](HILBERT_DIAGONAL_SELFADJOINT_MILESTONE_20261012.md)
+The real diagonal graph is now proved self-adjoint from its actual adjoint
+relation and complete-basis expansions. This supplies the operator-theoretic
+input once the actual torus differential graph has been identified.
+
+[Checked actual quotient finite-polynomial differential values](FLAT_TORUS_DIFFERENTIAL_POLYNOMIAL_MILESTONE_20261012.md)
+The actual quotient finite-polynomial differential value is now constructed
+from real derivatives and proved continuous with the calculated coefficients.
+Closing the span of these actual input-output pairs remains the next gate.

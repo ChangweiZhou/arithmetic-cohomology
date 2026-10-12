@@ -25,6 +25,8 @@ dated reports remain historical evidence.
 15. [Checked quotient-torus Fourier basis bridge](Jorgenson/FLAT_TORUS_FOURIER_BASIS_MILESTONE_20261012.md).
 16. [Checked unbounded Hilbert diagonal graph and finite-mode core](Jorgenson/HILBERT_DIAGONAL_GRAPH_MILESTONE_20261012.md).
 17. [Checked literal finite trigonometric differential core](Jorgenson/FLAT_TORUS_TRIG_POLYNOMIAL_MILESTONE_20261012.md).
+18. [Checked self-adjointness of the maximal real diagonal graph](Jorgenson/HILBERT_DIAGONAL_SELFADJOINT_MILESTONE_20261012.md).
+19. [Checked actual quotient finite-polynomial differential values](Jorgenson/FLAT_TORUS_DIFFERENTIAL_POLYNOMIAL_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -82,6 +84,14 @@ The finite trigonometric polynomial producer passes eight standard-only
 reports and two examples. Actual finite sums are differentiated, and their
 literal coordinate differential values have the computed coefficients.
 Connecting their quotient graph to the closed graph remains the next step.
+
+The real diagonal graph is now proved self-adjoint from its actual adjoint
+relation and complete-basis expansions. This supplies the operator-theoretic
+input once the actual torus differential graph has been identified.
+
+The actual quotient finite-polynomial differential value is now constructed
+from real derivatives and proved continuous with the calculated coefficients.
+Closing the span of these actual input-output pairs remains the next gate.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
