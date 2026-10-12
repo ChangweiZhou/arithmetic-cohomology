@@ -51,7 +51,10 @@ theorem actualSquareKroneckerRemainder_one_eq_lambert :
             ((n + 1 : ℕ) * (1 - squareEtaNome ^ (n + 1)))) := by
     rw [actualRealRowResidual_one_eq_nome
       ((n : ℝ) + 1) (by positivity)]
-    rw [← kroneckerNome, kronecker_nome_positiveIndex]
+    have hq := kronecker_nome_positiveIndex n
+    change Real.exp (-2 * Real.pi * ((n : ℝ) + 1)) =
+      squareEtaNome ^ (n + 1) at hq
+    rw [hq]
     push_cast
     ring
   calc
