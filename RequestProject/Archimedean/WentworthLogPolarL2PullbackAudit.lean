@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthLogPolarL2Pullback
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_memLp_on_strip
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_sq_integral_le
