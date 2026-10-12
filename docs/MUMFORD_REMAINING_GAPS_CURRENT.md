@@ -7,7 +7,7 @@
 
 **This file is the living gap register. Update it in EVERY subsequent Mumford iteration.**
 
-**Latest checkpoint:** 2026-10-12, G1.7 local free/multiplication/source map staged; G1.8 fraction-field and generic H0 transport staged, integral determinant ideal equality remains open.
+**Latest checkpoint:** 2026-10-12, G1.7 local free/multiplication/positive-norm sources staged; G1.8 fraction-field, original generic H0 transport **and literal generator normalization** staged, but local/global integral determinant ideal equality remains open.
 Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological detailed history; this file is the concise CURRENT frontier. Mark a gap closed only after establishing the actual requested mathematical map with its intended normalization, and distinguish authored candidates from successful kernel validation.
 
 ## Gap table
@@ -21,7 +21,7 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 | G1.5 | Positive local norm `det(T) ⊗ det(P)^vee ≃ det(P) ⊗ det(B)^vee` | Local R-linear exterior/determinant-ideal maps authored | Kernel verification; ensure all basis, dual and frame naturality, including rank and scalar factors. |
 | G1.6 | Actual global original divisor modules B,P,T finite projective over O_K | Source candidates staged | Kernel verification; check original H0-to-chart projectivity and both genuine geometric multiplication/module actions. |
 | G1.7 | **Actual height-one localized geometry and local norm**: B_v,P_v,T_v finite free, true B_v-linear m_v, local positive S6 determinant ideal map | **New source candidates this iteration** | Kernel verification; verify local-algebra tensor/base change, `extendedInsertion` pure-tensor normalization and localization ring typeclass assumptions. |
-| **G1.8** | **Identify local generic determinant coordinates with localization of ORIGINAL global S6 Q1/Q2 lattice** | **PARTIAL SOURCE CANDIDATES — NEXT PRIORITY** | Original `O_K`-compatible `Frac(R_v) ≃ K`, generic tensor cancellation, and genuine original S6 omega/omega² H0-space comparisons are now authored. **Still prove the top-exterior determinant/basis transport and equality with localization of the GLOBAL ORIGINAL Q1/Q2 `IntegralDeterminantData.lattice`, including exact scalar/sign.** |
+| **G1.8** | **Identify local generic determinant coordinates with localization of ORIGINAL global S6 Q1/Q2 lattice** | **PARTIAL SOURCE CANDIDATES — NEXT PRIORITY** | Original `O_K`-compatible `Frac(R_v) ≃ K`, generic tensor cancellation, genuine original S6 omega/omega² H0-space comparisons **and the exact image of every original `1 ⊗ h` generator** are now authored. **Still prove the top-exterior determinant/basis transport and equality with localization of the GLOBAL ORIGINAL Q1/Q2 `IntegralDeterminantData.lattice`, including exact scalar/sign.** |
 | G1.9 | Independence and gluing of height-one positive norm maps | OPEN | Derive localization/change-of-atlas naturality as equality of the actual maps, including frame changes and refinement. Prove local maps glue globally with no ad hoc scalars and correct dual/evaluation signs. |
 | G1.10 | Original global line equivalence `Q2 ⊗ Q1^vee ≃ N_{E/S}(omega|E)` | OPEN | Construct an actual integral map as global descent of G1.8–9; mere equality of Picard classes/Steinitz classes is inadequate. |
 | G1.11 | Intrinsic global Deligne pairing and presentation independence | OPEN | Identify SAME normalized norm line with original Deligne pairing; prove independence of effective canonical divisor E, base change, and geometric transition choices. |
@@ -52,8 +52,11 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 - `RequestProject/Mumford/OriginalS6DivisorHeightOneGenericTensor.lean`
   - constructs the actual `O_K`-linear generic tensor cancellation from `Frac(R_v) ⊗_(R_v) (R_v ⊗_(O_K) M)` to `K ⊗_(O_K) M`, normalized on original generators;
   - specializes it to `omega` and `omega²` ORIGINAL S6 divisor H0 modules and composes with genuine `H0ToLocalAlgebraSections` to identify the local coefficient generic fibres with those exact original S6 generic H0 spaces (NOT yet equality of determinant ideals).
+- `RequestProject/Mumford/OriginalS6DivisorHeightOneH0Generators.lean`
+  - proves on each **literal original S6 omega and omega² quotient H0 generator** that local coefficient-field transport maps `1 ⊗ e_v(1 ⊗ h)` back to the **same** original `1 ⊗ h`, with no chosen scalar or H0 basis;
+  - does not yet prove the full span/local determinant ideal comparison.
 
-**Checkpoint commits:** `1eed2de6`, `98f4942c`, `4832041c`, `9479b3ad`, `decf0cd3`, `aeed8e2f`.  
+**Checkpoint commits:** `1eed2de6`, `98f4942c`, `4832041c`, `9479b3ad`, `decf0cd3`, `aeed8e2f`, `01f4c6b0`.  
 **Verification:** GitHub commits and source inspection only. No Lean kernel run, no axiom audit.
 
 ## Decision for the next iteration
@@ -77,15 +80,16 @@ See `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` (sections 1–10, with a
 
 ## Verification and gap movement in this iteration
 
-This iteration created five source modules and one focused correction:
+This iteration created six source modules and one focused correction:
 `OriginalS6DivisorHeightOneLocalModules`,
 `OriginalS6DivisorHeightOneMultiplication`,
 `OriginalS6DivisorHeightOnePositiveNorm`,
 `OriginalS6DivisorHeightOneFractionField`,
-`OriginalS6DivisorHeightOneGenericTensor` (source correction `9479b3ad`).
+`OriginalS6DivisorHeightOneGenericTensor`,
+`OriginalS6DivisorHeightOneH0Generators` (source correction `9479b3ad`).
 
-**Moved forward:** G1.7 (real local modules, aligned bases, localized original multiplication and local S6-style norm map), G1.8 (canonical original K/local fraction-field equivalence and actual omega/omega² S6 H0 generic tensor comparisons).
+**Moved forward:** G1.7 (real local modules, aligned bases, localized original multiplication and local S6-style norm map), G1.8 (canonical original K/local fraction-field equivalence, actual omega/omega² S6 H0 generic tensor comparisons and **literal original generator-normalization identities**).
 
-**Still BLOCKING Gate I:** the specific top-exterior and determinant-ideal coordinate comparison G1.8, local map/refinement coherence G1.9, global integral map G1.10, Deligne pairing/presentation independence G1.11.
+**Still BLOCKING Gate I:** the specific **top-exterior and determinant-ideal span equality under the original chosen generic bases** G1.8, local map/refinement coherence G1.9, global integral map G1.10, Deligne pairing/presentation independence G1.11.
 
 **No claimed proof closure:** G1.7/G1.8 modules are uncompiled source candidates; G1.8 is NOT complete. DRR/Mumford global G2/G3 remain untouched.
