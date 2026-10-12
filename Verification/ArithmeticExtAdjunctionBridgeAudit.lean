@@ -1,0 +1,21 @@
+import RequestProject.RelativeCanonical.ArithmeticExtAdjunctionBridge
+import RequestProject.Mumford.CriticalPathExtSerreLambda
+
+/-!
+Focused source-stage audit for original geometric Ext/normal/omega comparison
+and the induced trace-normalized INTEGRAL S4/S6 determinant transport.
+No Lean compilation or audit is executed by adding this file.
+-/
+
+#check @ArithCoh.RelativeCanonical.arithmeticConormalCoordinates_eq_extAtlas
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtNormalIso
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtTransition_equation_det
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtRefinedNormalIso_independent
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtConormalEvaluation
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtAdjunctionCommonChartIso
+#check @ArithCoh.Mumford.CriticalPath.originalTopExtUnitSerreLambdaEquiv
+
+#print axioms ArithCoh.RelativeCanonical.arithmeticOriginalTopExtNormalIso
+#print axioms ArithCoh.RelativeCanonical.arithmeticOriginalTopExtTransition_equation_det
+#print axioms ArithCoh.RelativeCanonical.arithmeticOriginalTopExtConormalEvaluation
+#print axioms ArithCoh.Mumford.CriticalPath.originalTopExtUnitSerreLambdaEquiv
