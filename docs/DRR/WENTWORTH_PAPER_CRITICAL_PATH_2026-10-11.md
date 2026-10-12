@@ -1,5 +1,7 @@
 # Wentworth: paper-level proof roadmap
 
+> Current navigation and verification status: [Wentworth status, 2026-10-12](WENTWORTH_STATUS_2026-10-12.md). The implementation-gate and baseline sections below are the historical roadmap at preparation time; the later checked exterior realization and subsequent source candidates are distinguished in that index.
+
 Updated 2026-10-11. The objective is the actual major theorems, not merely operator models or formulas conditional on bosonization. This roadmap distinguishes checked prerequisites from the remaining geometric and analytic theorems. It is not a claim that a main theorem is complete.
 
 ## Primary sources and targets
