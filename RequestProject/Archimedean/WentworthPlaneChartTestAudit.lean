@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthPlaneChartTest
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeChartTest_directional
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeChartTest_directional_one
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeChartTest_directional_I
