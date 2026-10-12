@@ -94,6 +94,6 @@ theorem actualRealRowKernel_one_integral_half (m : ℝ)
       (lt_of_lt_of_le zero_lt_one hm)
   rw [← integral_add_compl (s := Ioi 0) (by simp) hint,
       compl_Ioi, hneg] at hwhole
-  simpa only [two_mul] using hwhole.symm
+  simpa only [two_mul] using hwhole
 
 end ArithCoh.Jorgenson.ForwardKronecker
