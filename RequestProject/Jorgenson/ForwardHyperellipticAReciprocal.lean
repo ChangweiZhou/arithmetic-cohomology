@@ -3,7 +3,6 @@ module
 public import RequestProject.Jorgenson.ForwardHyperellipticAPeriods
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Nlinarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 

@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardBiellipticModuli
-public import Mathlib.Tactic.Omega
+public import Mathlib.Data.Int.DivMod
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
