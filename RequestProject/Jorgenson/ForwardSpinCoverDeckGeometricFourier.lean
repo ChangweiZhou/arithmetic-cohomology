@@ -182,7 +182,7 @@ theorem originalCoverDeckTorusL2_mFourier
 
 /-- Crucial geometric J09d Fourier-level endpoint: the actual
 complex-period quotient L² deck UNITARY (constructed by translation)
-has the precise +1/-1 Fourier basis eigenvalues of the old
+has the precise positive/negative Fourier basis eigenvalues of the old
 original spin-cover parity equivalence. -/
 theorem originalCoverDeckGeometricL2_fourier
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
