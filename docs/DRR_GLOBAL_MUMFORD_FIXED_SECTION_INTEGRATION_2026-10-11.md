@@ -255,3 +255,64 @@ proof-escape scans; 22 #print axioms requests were committed but have
 not run. The mathematical Euler identity and the projective overlap
 polynomial were independently verified by symbolic expansion.
 No GitHub Actions minutes were consumed.
+
+
+## Iteration 5: actual overlap algebra equivalence and equality of Hodge frames
+
+**Source milestones (NOT Lean-compiled):**
+- RequestProject/Mumford/WeierstrassOverlapLocalHom.lean
+- RequestProject/Mumford/WeierstrassOverlapAlgEquiv.lean
+- RequestProject/Mumford/WeierstrassOverlapKaehler.lean
+- RequestProject/Mumford/WeierstrassOverlapHodgeCompatibility.lean
+- RequestProject/Mumford/WeierstrassOverlapInfinityFrame.lean
+- Three focused *Audit.lean files for these milestones.
+
+Let A = R[x,y]/(F) be the actual Z chart and B = R[u,z]/(G)
+the actual Y chart of the SAME original Weierstrass plane cubic.
+The first module constructs actual R-algebra maps A -> B_z and
+B -> A_y from x->u/z, y->1/z and u->x/y, z->1/y. Well-definedness
+is derived from the original projective equation. The next module
+uses the localization universal property, original coordinate
+generators and unique extension to produce a REAL R-algebra
+equivalence A_y ≃ B_z; no equivalence or Mumford section input.
+
+The Kaehler module computes the ACTUAL derivative formulas
+  d(z^-1)=-z^-2 dz,
+  d(u/z)=z^-2(z du-u dz),
+and transports the original cotangent relation and Euler identity
+from B to B_z.
+
+Under the VISIBLE formal-smoothness assumption for the original
+affine curve A, smooth-plane adjunction supplies ω_Z and the
+original Jacobian Bezout coefficients. Mapping the two genuine
+Kähler differential identities into B_z gives the source endpoint
+
+  G_z * pullback(ω_Z) = du   in Ω[B_z/R].
+
+The final source localizes B_z at the actual G_z, T=(B_z)_{G_z},
+constructs η∞=G_z^-1 du in Ω[T/R], and derives
+
+  pullback(ω_Z)|_T = η∞
+
+as equality of ACTUAL Kähler elements in the same module.
+Nothing uses an arbitrary rational Mumford scalar or a Picard class
+identity; no cancellation by a possibly vanishing Jacobian J occurs.
+
+**Remaining, without redoing this algebra:**
+1. Identify T=(B_z)_{G_z} canonically with the localization
+   (B_{G_z})_z, and relate it to the separately constructed
+   infinityDerivativeOpen and its actual differential frame.
+2. Glue the two sections over the *proper* Weierstrass cubic and
+   establish its geometric global H0 differential line, base change,
+   and the identification with the original arithmetic S4/S6
+   determinant of cohomology.
+3. This is still genus one. The canonical general-genus Mumford
+   generic section, its integral node orders, and Quillen isometry
+   remain OPEN.
+
+**Verification classification:** source candidates with
+honest conditional hypotheses. No Lean/Lake toolchain is present
+in this runtime; no Lean kernel compilation or actual #print axioms
+run has occurred, and no GitHub Actions build was started.
+Static source checks and independent polynomial identities are
+not substitutes for kernel verification.
