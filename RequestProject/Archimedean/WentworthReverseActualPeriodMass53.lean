@@ -37,7 +37,7 @@ open Filter MeasureTheory
 /-- The genuine inverse-imaginary-period matrix for the plumbed
 genus-g surface, retained as one combined matrix until block extraction. -/
 def inverseImaginaryPeriod
-    {τ : Type*} (Omega : τ →
+    {gp gm : ℕ} {τ : Type*} (Omega : τ →
       Matrix (Fin gp ⊕ Fin gm) (Fin gp ⊕ Fin gm) ℂ)
     (t : τ) : Matrix (Fin gp ⊕ Fin gm) (Fin gp ⊕ Fin gm) ℝ :=
   ((Omega t).map Complex.im)⁻¹
@@ -85,7 +85,7 @@ theorem canonical_mass_from_complex_period_degeneration
     (hv : ∀ᵐ x ∂μ, ∀ i,
       Tendsto (fun t => v t x i) F (nhds 0))
     (hNorm : (∫ x,
-      realHermitianBlock (OmegaPlus.map Complex.im)⁻¹
+      realHermitianBlock ((OmegaPlus.map Complex.im)⁻¹)
         (u0 x) (u0 x) / (gp : ℝ) ∂μ) = 1)
     (U : ℝ) (hU : 0 ≤ U)
     (huBound : ∀ᶠ t in F, ∀ x, x ∈ S t → ∀ i, ‖u t x i‖ ≤ U)
