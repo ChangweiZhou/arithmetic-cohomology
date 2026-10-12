@@ -141,14 +141,14 @@ natural isomorphism is postulated. -/
 theorem complexFibreOriginalOrderedAffineFirstRestrictionSquare
     {U V : (complexFibreOriginalOrderedDoubleTotal C σ).affineOpens}
     (h : U ≤ V) :
-    (complexFibreOriginalOrderedAffineDoubleToFirst C σ V) ≫
-      (complexFibreOriginalOrderedAffineFirstQuotientRestriction C σ h) =
-    (complexFibreOriginalOrderedAffineDoubleQuotientRestriction C σ h) ≫
-      (complexFibreOriginalOrderedAffineDoubleToFirst C σ U) := by
+    (complexFibreOriginalOrderedAffineFirstQuotientRestriction C σ h).comp
+      (complexFibreOriginalOrderedAffineDoubleToFirst C σ V) =
+    (complexFibreOriginalOrderedAffineDoubleToFirst C σ U).comp
+      (complexFibreOriginalOrderedAffineDoubleQuotientRestriction C σ h) := by
   apply RingHom.ext
   intro q
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective q
-  simp only [RingHom.coe_comp, Function.comp_apply,
+  simp only [RingHom.comp_apply,
     complexFibreOriginalOrderedAffineDoubleToFirst,
     complexFibreOriginalOrderedAffineFirstQuotientRestriction,
     complexFibreOriginalOrderedAffineDoubleQuotientRestriction,
@@ -160,14 +160,14 @@ the same actual affine restrictions, including the diagonal. -/
 theorem complexFibreOriginalOrderedAffineSecondRestrictionSquare
     {U V : (complexFibreOriginalOrderedDoubleTotal C σ).affineOpens}
     (h : U ≤ V) :
-    (complexFibreOriginalOrderedAffineDoubleToSecond C σ V) ≫
-      (complexFibreOriginalOrderedAffineSecondQuotientRestriction C σ h) =
-    (complexFibreOriginalOrderedAffineDoubleQuotientRestriction C σ h) ≫
-      (complexFibreOriginalOrderedAffineDoubleToSecond C σ U) := by
+    (complexFibreOriginalOrderedAffineSecondQuotientRestriction C σ h).comp
+      (complexFibreOriginalOrderedAffineDoubleToSecond C σ V) =
+    (complexFibreOriginalOrderedAffineDoubleToSecond C σ U).comp
+      (complexFibreOriginalOrderedAffineDoubleQuotientRestriction C σ h) := by
   apply RingHom.ext
   intro q
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective q
-  simp only [RingHom.coe_comp, Function.comp_apply,
+  simp only [RingHom.comp_apply,
     complexFibreOriginalOrderedAffineDoubleToSecond,
     complexFibreOriginalOrderedAffineSecondQuotientRestriction,
     complexFibreOriginalOrderedAffineDoubleQuotientRestriction,
