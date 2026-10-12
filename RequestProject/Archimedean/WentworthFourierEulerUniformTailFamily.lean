@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Archimedean.WentworthFourierMinimizerUniformOuter
-public import RequestProject.Archimedean.WentworthEulerExteriorFourierTailParseval
+public import RequestProject.Archimedean.WentworthEulerExteriorThreeCircleTail
 public import RequestProject.Archimedean.WentworthDirichletEulerEnergyBound
 
 set_option autoImplicit false
@@ -18,7 +18,7 @@ independent original-surface producers:
 * one common L² norm bound on a FIXED outer physical circle c;
 * ANY intermediate harmonic cutoff a<r<s<b, with an actual globally
   smooth exterior F_(a,r,s) matching the SAME Euler minimizer g_a at
-  both s and c;
+  ALL THREE circles s, b, c;
 * a simultaneous finite-set Parseval bound on ALL unwanted modes at s,
   with right side (2/pi)(s-a) times the norm squared of the ORIGINAL
   FIXED smooth input's dbar derivative, NOT the chosen minimizer.
@@ -126,6 +126,10 @@ theorem exists_complexFibreFourierEuler_uniform_outer_and_tail_family
              complexFibreIntegratedRealCircleTraceAt
                C σ hSmooth P A j s hSj g) ∧
             (complexFibreSmoothScalarRealCircleTraceAt
+               C σ hSmooth j b hBj F =
+             complexFibreIntegratedRealCircleTraceAt
+               C σ hSmooth P A j b hBj g) ∧
+            (complexFibreSmoothScalarRealCircleTraceAt
                C σ hSmooth j c hCj F =
              complexFibreIntegratedRealCircleTraceAt
                C σ hSmooth P A j c hCj g) ∧
@@ -176,10 +180,10 @@ theorem exists_complexFibreFourierEuler_uniform_outer_and_tail_family
     dsimp only
     intro k hk hkm
     exact hTail k hk hkm
-  obtain ⟨F, hHarm, hSameS, hSameC, hParseval⟩ :=
-    exists_complexFibreEuler_exterior_FourierTail_finset_sq_le
-      C σ hSmooth P A j a r s c har hrs
-      (hsb.trans hbc) hCj g hEuler n hTailS
+  obtain ⟨F, hHarm, hSameS, hSameB, hSameC, hParseval⟩ :=
+    exists_complexFibreEuler_exterior_threeCircle_tail_finset_sq_le
+      C σ hSmooth P A j a r s b c har hrs
+      hsb hbc hCj g hEuler n hTailS
   have hDer : ‖D g‖ ≤ ‖D fG‖ :=
     complexFibreScalarDirichletEuler_derivative_norm_le
       C σ hSmooth P A j a fG g hVar hEuler
@@ -187,7 +191,7 @@ theorem exists_complexFibreFourierEuler_uniform_outer_and_tail_family
     (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr hDer
   have hFactor : 0 ≤ (2 * Real.pi)⁻¹ * ((s - a) * 4) := by
     positivity
-  refine ⟨F, hHarm, hSameS, hSameC, ?_, ?_⟩
+  refine ⟨F, hHarm, hSameS, hSameB, hSameC, ?_, ?_⟩
   · rw [hSameC]
     exact hOuter
   · intro B hOff
