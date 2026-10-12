@@ -126,7 +126,9 @@ theorem absD_tendsto_of_l2_tendsto_and_uniform_second
       _ = K * ‖(u k).val - v.val‖ := mul_comm _ _
   have hBoundZero : Tendsto
       (fun k : ℕ => K * ‖(u k).val - v.val‖) atTop (nhds 0) := by
-    have h := (tendsto_const_nhds (x := K)).mul hL2Norm
+    have hConst : Tendsto (fun _ : ℕ => K) atTop (nhds K) :=
+      tendsto_const_nhds
+    have h := hConst.mul hL2Norm
     simpa only [mul_zero] using h
   have hSq : Tendsto
       (fun k : ℕ => ‖absD (u k) - absD v‖ ^ 2) atTop (nhds 0) :=
