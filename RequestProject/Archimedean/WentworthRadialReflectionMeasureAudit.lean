@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthRadialReflectionMeasure
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialReflect_measurePreserving
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_radialReflect
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_radialOddTest
+#print axioms ArithCoh.Archimedean.WentworthCollar.dy_radialOddTest
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialReflect_restrict_measurePreserving
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_radialReflect_restrict
