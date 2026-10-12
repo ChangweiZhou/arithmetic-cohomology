@@ -195,3 +195,42 @@ These tools remove the need to invent a second geometric determinant formalism. 
 **Still truly missing in Mumford/DRR:** the NONTAUTOLOGICAL canonical exponent-13 generic Mumford comparison on the original determinant complexes, finite vertical orders for THAT SAME section, its global integral corrected isomorphism, and its precise Quillen/Deligne isometry and arithmetic-degree identity. The canonical divisor cross-effect alone does not give exponent-13; do not make that circular inference.
 
 **Verification boundary:** no newly written Lean proof in this section has been compiled or kernel checked at the user's explicit direction. Neither a source-level named theorem nor an absence of `sorry` is a certification receipt.
+
+
+## 10. 2026-10-12 iteration: positive *map-level* norm in the original local determinant ideals
+
+**Source commits:** `b299f2e9`, `82c2d86f`, `0ccfdff4`, `4a2ba54b`, `c2d13968`, `7e6359c3`.
+**Execution:** no Lean/Lake compilation, CI/Actions, or axiom audit. The new files are SOURCE CANDIDATES, not kernel certification receipts.
+
+### Material proof candidates authored (not just proposed arrows)
+
+1. `RequestProject/Mumford/LocalPositiveNormDeterminantIdeal.lean`
+   - Composes the true finite-local-algebra positive norm map `localOriginalPositiveNormRatio` (for genuine `m : P ⊗_B P ≃ₗ[B] T`) with three native `finiteExteriorDeterminantLattice` maps.
+   - Constructs an **R-linear equivalence of the actual determinant-IDEAL modules**, with correct dual directions,
+     `det_R(T) ⊗ det_R(P)^dual ≃ det_R(P) ⊗ det_R(B)^dual`, where `det_R(M) := detIdeal cM (canLattice R K M)`.
+   - Authors a proof of independence from all three auxiliary integral bases and the original finite B-algebra basis, holding the three ORIGINAL generic-fibre reference bases fixed; P's freeness over B follows from the pre-existing semilocal theorem.
+   - Unlike earlier `FiniteNormOriginalRatio`, the target and source are now in the original determinant IDEAL construction used to define the S6 data. **The base is still local.**
+
+2. `RequestProject/Mumford/LocalPositiveNormS6DeterminantData.lean`
+   - Specializes the actual local determinant-ideal map to the native `IntegralDeterminantData.ofBasis` lattices, using the **existing literal** `lattice_eq` fields. This is a real O-local linear equivalence, not a Picard equation, with basis independence inherited from the prior map.
+   - The finite-module assumptions are explicit and legitimate (derived for the actual original divisor modules by item 3), instead of relying on typeclass inference from invertibility alone.
+
+3. `RequestProject/Mumford/OriginalS6DivisorFiniteProjectiveNormModules.lean`
+   - For the **actual original** arithmetic relative Cartier divisor E, defines B = Γ(E,𝒪_E), P = Γ(E,ω|_E) in its original S6 chart coordinates, and T = Γ(E,ω²|_E) in the SAME frame atlas.
+   - Derives `Module.Finite (𝓞 K)` and `Module.Projective (𝓞 K)` for B, P, T using native finite-flat H0 and actual H0-to-chart equivalences; derives `Module.Invertible B P` and `Module.Invertible B T` via the genuine affine chart-frame producer.
+   - Retains `m : P ⊗_B P ≃ₗ[B] T` as the already constructed original chart multiplication; also derives finite-projectivity of the actual balanced tensor module using `m`, instead of assuming a global free basis.
+   - No false assertion that Dedekind-projective B/P/T are globally free.
+
+4. `RequestProject/Mumford/OriginalS6DivisorPositiveNormClass.lean`
+   - Specializes the pre-existing `curveNormLine_eq_normClass` to the SAME actual original S6 omega / omega-squared coefficient modules, checks `Det(T) Det(B) = Det(P)^2` using genuine chart multiplication, and compares with the intrinsic finite-flat norm class and native Steinitz classes.
+   - This verifies the POSITIVE sign of the **intrinsic norm class**; it deliberately does **not** substitute Picard equality for the still missing global map-level norm comparison.
+
+### Exact remaining Gate I work
+
+The remaining missing arrow is now the **global localization/descent of that particular local actual line map**:
+- at each height-one point of `Spec (𝓞 K)`, form the true local B/P/T coefficient modules by base change from the finite-projective global geometric modules, derive their local freeness, and construct their true localized multiplication map;
+- compare each local `IntegralDeterminantData` basis and `detIdeal` with the localization of the GLOBAL ORIGINAL S6 quotient data `originalOmegaQuotientChartData` (Q1) and `originalOmegaSquaredQuotientChartData` (Q2), retaining the exact generic scalar and sign;
+- prove local maps agree under original atlas changes **and on overlaps** using the existing `originalOmegaS6FrameChange_norm_hMult`, actual common refinement, and the native `localNormSquareAlongMultiplication_natural` (including the positive dual-cancellation mates);
+- descend these maps to a single functorial global integral equivalence `Q2 ⊗ Q1^dual ≃ N_{E/S}(omega|_E)`, and identify the right-hand line with the intrinsic geometrically defined norm-Deligne pairing. Prove choice independence for canonical-divisor presentations.
+
+None of the subsequent non-tautological global exponent-13 Mumford section, its original vertical/discriminant orders, or Quillen/Deligne metric normalization is closed by this iteration.
