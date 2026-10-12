@@ -29,3 +29,7 @@ A subsequent source-hash and dependency-closure scan admits the corrected finite
 ### Third checked checkpoint
 
 Published the finite theta Schur estimates and actual scalar circle radial-energy module after their focused checks passed on current sources, with matching Lake hashes, no direct `sorryAx`, and checked local dependency closure. The insertion module is withheld pending its final recursive axiom audit. The full repository build remains incomplete; this checkpoint does not establish DRR. Details: `DRR_CHECKED_SUBSET_2026-10-11_THIRD.json`.
+
+### Fourth checked checkpoint
+
+Published actual insertion scalar-defect results and the repaired smooth scalar real disk-energy bound after clean focused builds and six recursive axiom checks, all limited to the standard three axioms. Insertion has a narrowly scoped suggestion-index metadata exclusion for the explicitly audited tensor theorem; its kernel proof remains checked. The full build is still incomplete. Details: `DRR_CHECKED_SUBSET_2026-10-11_FOURTH.json`.
