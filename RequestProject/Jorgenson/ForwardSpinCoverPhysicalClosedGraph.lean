@@ -18,7 +18,7 @@ The original x/y/diagonal physical covering quotients, their
 normalized Euclidean cell area and literal homothety z->z/L_c
 were constructed in the preceding source.
 
-The BASE mathematical input is not an arbitrary spectral
+The coordinate-unitary graph transfer is the composition of the two\nindependently established original quotient period-coordinate maps.\nThe separate literal z->z/L homothety homeomorphism is constructed in\nForwardSpinCoverPhysicalHomothety.\n\nThe BASE mathematical input is not an arbitrary spectral
 diagonal model: the earlier Jorgenson source constructs the
 ACTUAL C² differential graph of the original complex-period
 reduced quotient and proves that its graph closure equals
@@ -116,7 +116,7 @@ def originalCoverPhysicalGraphPairHomeomorph
       (ForwardElliptic.originalCoverReducedB_pos c b hb).ne') ≃ₜ
     (OriginalCoverPhysicalL2 c a b hb ×
      OriginalCoverPhysicalL2 c a b hb) :=
-  let U := originalCoverHomothetyL2Equiv c a b hb
+  let U := originalCoverReducedToPhysicalL2Equiv c a b hb
   let K : ℂ := (originalCoverPhysicalLength c : ℂ)^2
   let hK : K ≠ 0 := originalCoverPhysicalLengthSquare_ne_zero c
   {
