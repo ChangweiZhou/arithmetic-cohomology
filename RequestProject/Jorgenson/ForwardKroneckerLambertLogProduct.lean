@@ -118,6 +118,7 @@ theorem kroneckerLogColumn_eq (q : ℝ) (hq0 : 0 < q)
     _ = r * (1 - r)⁻¹ / (k + 1 : ℕ) := by
       simp_rw [pow_succ]
       rw [tsum_mul_right, tsum_geometric_of_lt_one hr0 hr1]
+      ring
     _ = _ := by
       dsimp [r]
       simp only [div_eq_mul_inv, mul_inv_rev]
@@ -148,10 +149,11 @@ theorem kroneckerLambert_eq_negativeLogProduct
   calc
     _ = ∑' k : ℕ, ∑' m : ℕ, kroneckerLogDoubleTerm q m k :=
       hcolumns.symm
+    _ = ∑' p : ℕ × ℕ, kroneckerLogDoubleTerm q p.2 p.1 := by
+      exact (hs.prod_symm).tsum_prod.symm
     _ = ∑' p : ℕ × ℕ, kroneckerLogDoubleTerm q p.1 p.2 := by
-      rw [← hs.tsum_prod]
-      exact (Equiv.prodComm ℕ ℕ).tsum_eq
-        (fun p : ℕ × ℕ => kroneckerLogDoubleTerm q p.2 p.1) |>.symm
+      exact ((Equiv.prodComm ℕ ℕ).tsum_eq
+        (fun p : ℕ × ℕ => kroneckerLogDoubleTerm q p.2 p.1)).symm
     _ = ∑' m : ℕ, ∑' k : ℕ, kroneckerLogDoubleTerm q m k :=
       hs.tsum_prod
     _ = _ := hrows
