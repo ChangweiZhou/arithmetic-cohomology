@@ -1,7 +1,6 @@
 module
 
 public import RequestProject.Archimedean.ExtensionAffineConormal
-public import RequestProject.Archimedean.OriginalConormalDifferentialComplex
 public import RequestProject.Archimedean.SmoothPresentationCotangentSplitting
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
