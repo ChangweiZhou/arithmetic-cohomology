@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreOriginalOffPoleTrivialization
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOffPoleInclusion_bijective
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOffPoleTrivialization_toLinearMap

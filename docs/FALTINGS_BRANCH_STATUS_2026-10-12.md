@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original complex-fibre pole attachment
+
+The [original point and pole checkpoint](FALTINGS_ORIGINAL_POINT_POLE_2026-10-12.md) specializes the canonical off-pole inclusion equivalence to the actual arithmetic complex fibre. It also identifies the retained principal chart inverse at zero with the original pole and its evaluation kernel with the original ideal. Two producers and four ordinary standard-only reports pass. Global Green metric attachment remains the next proof step.
+
 ## Checked canonical off-pole fibre trivialization
 
 The [original off-pole inclusion checkpoint](FALTINGS_ORIGINAL_OFFPOLE_INCLUSION_2026-10-12.md) proves that the actual ideal inclusion is an isomorphism on every distinct original complex point fibre. The final theorem produces all local equations, frames and nonvanishing from the original section geometry. Three producers and six ordinary standard-only audit reports passed. The global Green denominator and pole-compatible smooth metric remain the next analytic attachment.
