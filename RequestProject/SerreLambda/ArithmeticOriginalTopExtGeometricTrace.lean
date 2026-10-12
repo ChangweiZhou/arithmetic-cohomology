@@ -110,6 +110,41 @@ theorem arithmeticOriginalTopExtGeometricModelInverse_isQuasiIso :
       (originalTopExtTraceSourceModel C L hL)
       (originalTopExtTraceOldTargetModel C L hL))
 
+/-- The ACTUAL original geometric trace, in the forward
+direction, on the independently built original Yoneda top-Ext
+finite model. First lift the inverse of the original sheaf
+comparison from the genuine top-Ext Čech complex back to
+the old S6 coefficient Čech complex, then apply the original
+geometric residue trace. No new analytic/abstract trace is
+introduced. -/
+def arithmeticOriginalTopExtGeometricModelTrace :
+    TwoTermHom (originalTopExtTraceNewTargetModel C L hL).d
+      (DRR.dualD (originalTopExtTraceSourceModel C L hL).d) :=
+  (arithmeticSerreGeometricModelTrace C L hL
+    (originalTopExtTraceSourceModel C L hL)
+    (originalTopExtTraceOldTargetModel C L hL)).comp
+      (modelComparisonAlong
+        (originalTopExtTraceNewTargetModel C L hL)
+        (originalTopExtTraceOldTargetModel C L hL)
+        (arithmeticOriginalTopExtSerreCechComparisonInverse C L hL))
+
+/-- The forward geometric S6 residue trace on the NEW actual
+top-Ext target remains a quasi-isomorphism of the entire
+finite-model complexes, including full H1 cokernel. It is
+the original S6 trace composed with the genuine inverse
+coefficient sheaf isomorphism at S4 model level. -/
+theorem arithmeticOriginalTopExtGeometricModelTrace_isQuasiIso :
+    IsQuasiIso (arithmeticOriginalTopExtGeometricModelTrace C L hL) :=
+  (arithmeticSerreGeometricModelTrace_isQuasiIso C L hL
+    (originalTopExtTraceSourceModel C L hL)
+    (originalTopExtTraceOldTargetModel C L hL)).comp
+      (modelComparisonAlong_isQuasiIso
+        (originalTopExtTraceNewTargetModel C L hL)
+        (originalTopExtTraceOldTargetModel C L hL)
+        (arithmeticOriginalTopExtSerreCechComparisonInverse C L hL)
+        (commonCechTruncationMap_isQuasiIso C.toProjectiveFlatRelativeCurve
+          (arithmeticOriginalTopExtSerreTargetIso C hL).symm))
+
 /-- The original geometric residue trace gives an INTEGRAL
 determinant comparison into the new ORIGINAL Yoneda top-Ext
 target, by the actual cone determinant of the composite
