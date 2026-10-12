@@ -144,7 +144,7 @@ theorem originalSquareEpstein_integralRows_summable (s : ℝ) (hs : 1 < s) :
       rw [← integral_add_compl (s := Ioi 0) (by simp) hInt,
         compl_Ioi, hneg]
       ring
-    rw [← hf] at hhalf
+    rw [hf] at hhalf
     exact (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).mpr hhalf
   have hhalf : Summable (fun n : ℕ =>
       ((n : ℝ) + 1) ^ (1 - 2 * s) *
