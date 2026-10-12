@@ -267,11 +267,53 @@ and Bott–Chern; D5 actual-map
 normalization constants; D6 original fixed-scalar Noether integration;
 D7 uncompiled/unaudited proof candidates and dependency reconciliation.
 
-## Current remaining-gap register (post Round 8)
+## Round 9: original geometric two-Cartier generators, no free CUBE data
+
+Commits `6b183fd`, `3f6aa90`. Source-only, no Lean compilation or
+kernel audit has been executed.
+
+- New `HorizontalCube/TwoDivisorPresentation.lean` constructs the actual
+  sheaf-level signed-word presentations of O(E) and O(-F) for two ORIGINAL
+  effective relative Cartier divisors E,F finite flat over the base.
+  Their tensor is the actual two-divisor line O(E-F), not a Picard-class
+  representative chosen after the fact.
+- `twoDivisor_cross` computes the **original** determinant cross-effect
+  against any N as `Norm_E(N) * Norm_F(N)^-1`, using the existing proved
+  finite-flat norm formula and the actual geometric sheaf tensor map.
+- Given an ACTUAL isomorphism `O(E-F) ≅ L`, the module constructs L's
+  signed horizontal presentation, proves this norm formula for L and
+  specializes genuine CUBE and relative Picard-class RR. The absolute
+  class identity consumes the separate Mumford input, as agreed.
+- The unresolved geometric producer is now quite concrete: produce E,F
+  and the sheaf isomorphism for every original invertible L. The two
+  divisors are not postulated as arbitrary abstract CUBE data: they are
+  actual finite-flat Cartier objects. The existence is **NOT PROVED**,
+  and it may fail in a candidate construction if sections have vertical
+  base components.
+- **Vertical-divisor warning:** a vertical effective Cartier divisor
+  has support that is a curve over a residue field, generally not finite
+  flat over O_K. Its quotient can have H¹, so the existing finite-flat
+  norm formula cannot simply be reused. One must use full supported
+  derived determinant of cohomology, with H¹ and torsion retained,
+  if a horizontal moving proof is unavailable.
+- Companion `TwoDivisorPresentationAudit.lean` contains 9 UNRUN axiom
+  print statements. Code is an UNVERIFIED source candidate.
+
+**Gap list at Round 9 end:**
+D1 prove universal geometric existence of E,F finite-flat Cartier with
+O(E-F) ≅ L for every L, or prove supported vertical CUBE retaining
+H¹; D2 canonical integral, *graded* determinant/Deligne pairing
+coherence and geometric base-change (existing fixed-horizontal insertions
+are proved); D3 original H0(omega L^-1) / GAGA / trace / lattice;
+D4 cohomological Quillen and Bott–Chern; D5 actual normalized constants;
+D6 original fixed-map Noether; D7 typechecking plus axiom and dependency
+certification all pending.
+
+## Current remaining-gap register (post Round 9)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
-| D1 | P0 | Prove genuine geometric horizontal generation/moving of EVERY original invertible L, including vertical components, or directly prove vertical CUBE; cofinal twists are EQUIVALENT to signed-horizontal presentation | signed-word inversion and cofinal converse (source candidates), not universal generation |
+| D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
 | D2 | P0 | Extend fixed-horizontal S6 insertion/pairing to globally canonical graded CUBE/VAR for every L, prove presentation/embedding independence and *geometric* curve base change | actual S6 maps, ordinary coherence and new fixed-map scalar-extension square (source candidate) |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
