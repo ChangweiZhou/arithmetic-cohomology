@@ -94,7 +94,7 @@ noncomputable def canonicalOmegaSquaredInsertion :
     (ArithCoh.Mumford.CriticalPath.dualizingLambdaLine C ⊗[𝓞 K]
       omegaSquaredDivisorQuotient C E) ≃ₗ[𝓞 K]
       omegaSquaredLambdaLine C :=
-  insertOmegaSquaredFromCanonicalDivisor C E hCanon
+  insertOmegaSquaredFromCanonicalDivisor C E
     (canonicalSquareTwistDownIso C E hCanon)
 
 /-- GENUINE DRR CP1 geometric producer from a single effective
