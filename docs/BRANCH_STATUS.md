@@ -5,6 +5,21 @@ Updated 2026-10-12 for `codex/mumford-branch`. Reviewed source snapshot:
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 12 source-only conormal continuation (third iteration)
+
+The latest work adds original geometric conormal/cotangent map-identification
+candidates, their affine cokernel, and a global right-exact sheaf assembly on
+the actual ambient affine cover. Two older archived drafts had **failed Lean
+elaboration** on giant equality transitivity; the replacements use narrow
+unit-section rewrites. They and the global assembly are **not compiled or
+audited**, by explicit instruction. See
+[the exact no-compile frontier](DRR_MUMFORD_NO_COMPILE_FRONTIER_2026-10-12.md).
+
+**No final DRR or Mumford theorem has been proved by these commits.**
+Global dualizing adjunction/presentation-independence, canonical generic
+Mumford section, finite-prime orders, native norm, and GAGA/Quillen
+metric identification are the remaining mathematical gates.
+
 ## Start here
 
 1. [Global fixed-section integration](DRR_GLOBAL_MUMFORD_FIXED_SECTION_INTEGRATION_2026-10-11.md), especially Iteration 7 for the latest Weierstrass dualizing-sheaf frontier.
