@@ -42,6 +42,22 @@ prerequisites and validated the three new analytic producers and their audit.
 Current checks use small import/declaration bisections and preserve passing
 artifacts; another full-scope run is not scheduled under that instruction.
 
+## Checked import cleanup
+
+The empty `Main` starter cleanup and two shared geometry import repairs are
+now reused from checked Faltings commits `5cccc448` and `03bcf3a5`. All 51
+sources in the geometry closure and all three build configurations match
+the successful donor binding exactly. The two geometry changes only replace
+the umbrella import with explicit dependencies; their mathematical lines
+are unchanged. The previously failing `FiniteChartGluing` passes in that
+matched donor closure, with 19 affected-source checks accepted. The exact
+source-reuse evidence is in
+`verification/jorgenson-import-cleanup-20261012/`.
+
+This checked reuse does not turn the earlier interrupted full-scope attempt
+into a passing full branch build. Narrow proof checks remain the current
+strategy.
+
 ## Current critical path
 
 1. Connect the checked arbitrary-genus one-node theta limit to the actual period family and its normalized metric, including the genuine polarization determinant factor. The series proof uses two applications of dominated convergence; quantitative tail or simultaneous multi-node machinery is unnecessary for the adjacent-genus recurrence.
