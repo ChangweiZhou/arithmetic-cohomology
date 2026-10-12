@@ -125,8 +125,9 @@ theorem squareCompletedMellin_realFinitePart_tendsto :
     originalSquareEpstein_firstKroneckerLimit
   have hG := squareMellinScale_real_tendsto_one
   have hD := squareMellinScale_realSlope_tendsto_one
-  have hsum := (hG.mul hE).add (tendsto_const_nhds.mul hD
-    (c := (Real.pi : ℂ)))
+  have hsum := (hG.mul hE).add
+    ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (Real.pi : ℂ))
+      (𝓝[>] (1 : ℝ)) (𝓝 (Real.pi : ℂ))).mul hD)
   have heq :
       (fun s : ℝ =>
         squareCompletedMellin (s : ℂ) - 1 / ((s : ℂ) - 1)) =ᶠ[
@@ -167,8 +168,7 @@ theorem squareCompletedFinitePart_eq_eta :
     squareCompletedFinitePart =
       (Real.eulerMascheroniConstant : ℂ) -
         Complex.log (4 * (Real.pi : ℂ)) -
-        4 * (Real.pi : ℂ)^0 *
-          ((Real.log ‖ModularForm.eta Complex.I‖ : ℝ) : ℂ) := by
+        4 * ((Real.log ‖ModularForm.eta Complex.I‖ : ℝ) : ℂ) := by
   have hfin : Tendsto (fun s : ℝ =>
       squareCompletedMellin (s : ℂ) - 1 / ((s : ℂ) - 1))
       (𝓝[>] (1 : ℝ)) (𝓝 squareCompletedFinitePart) := by
@@ -185,7 +185,7 @@ theorem squareCompletedFinitePart_eq_eta :
   rw [heq, squareMellinScale_one_eq_inv_pi, squareLogFourPi]
   have hpine : (Real.pi : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
-  simp only [originalSquareEpsteinLaurentConstant, pow_zero, one_mul]
+  simp only [originalSquareEpsteinLaurentConstant]
   push_cast
   field_simp [hpine]
   ring
