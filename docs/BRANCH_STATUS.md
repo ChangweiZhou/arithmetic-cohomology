@@ -46,6 +46,7 @@ dated reports remain historical evidence.
 36. [Checked actual C2 differential graph closure equality](Jorgenson/FLAT_TORUS_SMOOTH_CLOSURE_MILESTONE_20261012.md).
 37. [Checked actual Euclidean period-coordinate area transport](Jorgenson/FLAT_TORUS_AREA_COORDINATES_MILESTONE_20261012.md).
 38. [Checked actual unit-cell projection to Fourier Haar measure](Jorgenson/FLAT_TORUS_CELL_MEASURE_MILESTONE_20261012.md).
+39. [Checked actual normalized complex-period quotient area](Jorgenson/FLAT_TORUS_PERIOD_CELL_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -202,6 +203,11 @@ The actual Euclidean unit-cell quotient projection is now proved
 measure-preserving for precisely the probability-Haar measure used by
 the complete Fourier basis. The geometric normalization is constructed
 from the original quotient map.
+
+The actual normalized Euclidean period-cell measure now descends to the
+original complex-period quotient and is carried exactly to probability
+Haar by its constructed homeomorphism. This removes the measure
+identification premise; L2 and geometric differential transfer remain next.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

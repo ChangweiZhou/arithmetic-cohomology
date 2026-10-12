@@ -424,3 +424,9 @@ The actual Euclidean unit-cell quotient projection is now proved
 measure-preserving for precisely the probability-Haar measure used by
 the complete Fourier basis. The geometric normalization is constructed
 from the original quotient map.
+
+[Checked actual normalized complex-period quotient area](FLAT_TORUS_PERIOD_CELL_MILESTONE_20261012.md)
+The actual normalized Euclidean period-cell measure now descends to the
+original complex-period quotient and is carried exactly to probability
+Haar by its constructed homeomorphism. This removes the measure
+identification premise; L2 and geometric differential transfer remain next.

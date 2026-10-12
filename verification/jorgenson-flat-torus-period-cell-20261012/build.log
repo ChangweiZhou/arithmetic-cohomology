@@ -1,0 +1,28 @@
+⚠ [1851/1899] Replayed RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates
+warning: RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean:43:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean:48:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2491/2594] Replayed RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates
+warning: RequestProject/Jorgenson/ForwardFlatTorusAreaCoordinates.lean:31:27: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [flatPeriodCoordinatePi, flatPeriodCoordinate, flatPeriodRealMatrix,
+  ̵  ̵ ̵ ̵ ̵ ̵Matrix.toLin'_apply,
+  ̲ M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵  ̲ ̲ ̲ ̲dotProduct, Fin.sum_univ_two,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.mul_re, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2734/2736] Replayed RequestProject.Jorgenson.ForwardFlatTorusComplexQuotient
+warning: RequestProject/Jorgenson/ForwardFlatTorusComplexQuotient.lean:31:35: This simp argument is unused:
+  AddCircle.coe_add
+
+Hint: Omit it from the simp argument list.
+  simp [map_add,̵ ̵A̵d̵d̵C̵i̵r̵c̵l̵e̵.̵c̵o̵e̵_̵a̵d̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2736/2736] Built RequestProject.Jorgenson.ForwardFlatTorusPeriodCell (2.0s)
+Build completed successfully (2736 jobs).
