@@ -59,7 +59,7 @@ theorem integerGaussianTheta_inversion
     (t : ℝ) (ht : 0 < t) :
     integerGaussianTheta t =
       1 / t^(1/2 : ℝ) * integerGaussianTheta (1/t) := by
-  simpa only [integerGaussianTheta, div_eq_mul_inv, mul_assoc]
+  simpa only [integerGaussianTheta, div_eq_mul_inv, mul_assoc, one_mul]
     using Real.tsum_exp_neg_mul_int_sq ht
 
 /-- The actual product theta of a diagonal rank-n positive quadratic

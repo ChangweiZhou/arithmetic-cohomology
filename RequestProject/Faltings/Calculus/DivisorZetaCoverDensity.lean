@@ -128,7 +128,7 @@ theorem divisorSeries_density_zero_of_pole_and_bounded
   have hstrict : E s * (s - σ) < (ε * Z s) * (s - σ) := by
     nlinarith [hEprod, hZprod, hbound]
   have hratio : E s < ε * Z s :=
-    (mul_lt_mul_right hsp).mp hstrict
+    (mul_lt_mul_iff_of_pos_right hsp).mp hstrict
   exact ⟨div_nonneg hEnonneg hZpos.le,
     (div_lt_iff₀ hZpos).2 hratio⟩
 

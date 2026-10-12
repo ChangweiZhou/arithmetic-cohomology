@@ -1,4 +1,6 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -98,8 +100,7 @@ theorem greenTheta_pairDifference_doubleSum
           (a i - a j) * (b i - b j) =
             a i * b i + a j * b j -
               a i * b j - a j * b i := by ring
-      simp_rw [hex, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-      ring
+      simp_rw [hex, Finset.sum_sub_distrib, Finset.sum_add_distrib] <;> ring
     _ = 2 * (Fintype.card I : F) * (∑ i : I, a i * b i) -
           2 * (∑ i : I, a i) * (∑ j : I, b j) := by
       rw [hDiagonal, hDiagonalSwap, hCross, hCrossSwap]

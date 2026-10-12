@@ -30,6 +30,7 @@ remain separate Z07 obligations. Source WIP, not compiled.
 
 set_option autoImplicit false
 noncomputable section
+open scoped ENNReal
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
@@ -63,7 +64,7 @@ theorem rankTwoGaussianTheta_Fubini (t : ℝ) :
         ENNReal.ofReal (Real.exp (-Real.pi*t*(m:ℝ)^2)) *
           ENNReal.ofReal (Real.exp (-Real.pi*t*(n:ℝ)^2)) := by
       unfold rankTwoGaussianThetaENNReal
-      rw [ENNReal.tsum_prod]
+      rw [ENNReal.tsum_prod']
       apply tsum_congr
       intro m
       apply tsum_congr

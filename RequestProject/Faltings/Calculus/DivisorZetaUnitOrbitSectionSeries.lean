@@ -38,6 +38,7 @@ The code is not yet checked by the pinned Lean kernel.
 set_option autoImplicit false
 noncomputable section
 
+open NumberField
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type*} [Field K] [NumberField K]
@@ -104,7 +105,7 @@ theorem arithmeticSectionOrbit_weight_independent
     weight (arithmeticSectionOrbitRep
       (Quotient.mk'' f :
         arithmeticSectionUnitOrbits (K := K) (M := M))) = weight f := by
-  obtain ⟨u, hu⟩ := arithmeticSectionOrbitRep_related f
+  obtain ⟨u, hu⟩ := arithmeticSectionOrbitRep_related (K := K) f
   rw [hu]
   exact hInvariant u f
 

@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.Tower
 import Mathlib.LinearAlgebra.Dimension.Free
 

@@ -45,6 +45,7 @@ is concluded here. WIP, uncompiled.
 -/
 
 set_option autoImplicit false
+set_option maxHeartbeats 800000
 noncomputable section
 open Filter Topology
 open scoped Topology BigOperators
@@ -89,17 +90,19 @@ theorem fixedClass_green_residue_of_summable_Epstein_error
         (fun _ => abs_nonneg _) (hTermError s hs hsδ)
     calc
       |(∑' q, green s q) - (∑' q, epstein s q)| =
-          |∑' q : Orbit, green s q - epstein s q| := by
+          |∑' q : Orbit, (green s q - epstein s q)| := by
         rw [hg.tsum_sub he]
       _ ≤ ∑' q : Orbit, |green s q - epstein s q| := by
+        have hNorm : Summable (fun q : Orbit => ‖green s q - epstein s q‖) := by
+          simpa only [Real.norm_eq_abs] using hDifferenceNorm
         simpa only [Real.norm_eq_abs] using
-          (norm_tsum_le_tsum_norm hDifferenceNorm)
+          (norm_tsum_le_tsum_norm (f := fun q : Orbit => green s q - epstein s q) hNorm)
       _ ≤ C :=
         hDifferenceNorm.tsum_le_tsum
           (hTermError s hs hsδ) hMajorantSummable
   have hShift : Tendsto (fun s : ℝ => s - sigma)
       (𝓝[>] sigma) (𝓝 (0:ℝ)) := by
-    have h :=
+    have h : Tendsto (fun s : ℝ => s-sigma) (𝓝 sigma) (𝓝 (sigma-sigma)) :=
       ((tendsto_id : Tendsto (fun s : ℝ => s)
         (𝓝 sigma) (𝓝 sigma)).sub tendsto_const_nhds)
     simpa using h.mono_left nhdsWithin_le_nhds
@@ -174,7 +177,6 @@ theorem fixedClass_green_residue_of_scaled_Epstein_error
     · ext s
       rw [tsum_mul_left]
       ring
-    · ring
   have hScaledSummable : ∀ s, sigma < s →
       s < sigma + delta →
       Summable (green s) ∧

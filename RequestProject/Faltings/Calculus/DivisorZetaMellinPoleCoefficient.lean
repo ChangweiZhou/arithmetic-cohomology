@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic
 
 /-!
@@ -79,6 +80,8 @@ theorem epsteinMellinFactor_tendsto_of_pos
     (N : ℝ) (hN : 0 < N) :
     Tendsto epsteinMellinFactor
       (𝓝[>] N) (𝓝 (epsteinMellinFactor N)) := by
+  have hDiv : ContinuousAt (fun s : ℝ => s / 2) N :=
+    (continuous_id.div_const (2 : ℝ)).continuousAt
   have hNhalf : 0 < N/2 := by linarith
   have hNoPole : ∀ m : ℕ, N/2 ≠ -(m:ℝ) := by
     intro m h
@@ -86,11 +89,10 @@ theorem epsteinMellinFactor_tendsto_of_pos
     linarith
   have hGamma :
       ContinuousAt (fun s : ℝ => Real.Gamma (s/2)) N :=
-    (Real.differentiableAt_Gamma hNoPole).continuousAt.comp N
-      (by fun_prop)
+    (Real.differentiableAt_Gamma hNoPole).continuousAt.comp (f := fun s : ℝ => s / 2) hDiv
   have hPi :
-      ContinuousAt (fun s : ℝ => Real.pi^(s/2)) N := by
-    fun_prop
+      ContinuousAt (fun s : ℝ => Real.pi^(s/2)) N :=
+    (Real.continuous_const_rpow (ne_of_gt Real.pi_pos)).continuousAt.comp (f := fun s : ℝ => s / 2) hDiv
   have hFactor : ContinuousAt epsteinMellinFactor N := by
     unfold epsteinMellinFactor
     exact hPi.div hGamma
@@ -126,7 +128,7 @@ theorem epstein_positive_pole_of_theta_Mellin_expansion
     0 < 2*epsteinMellinFactor N/c := by
   have hShift : Tendsto (fun s : ℝ => s-N)
       (𝓝[>] N) (𝓝 (0:ℝ)) := by
-    have h := ((tendsto_id :
+    have h : Tendsto (fun s : ℝ => s-N) (𝓝[>] N) (𝓝 (N-N)) := ((tendsto_id :
       Tendsto (fun s : ℝ => s) (𝓝 N) (𝓝 N)).sub
         tendsto_const_nhds).mono_left nhdsWithin_le_nhds
     simpa using h
@@ -138,7 +140,7 @@ theorem epstein_positive_pole_of_theta_Mellin_expansion
         (2/c + (s-N)*regularTail s))
       (𝓝[>] N) (𝓝 (2*epsteinMellinFactor N/c)) := by
     have hFactor := epsteinMellinFactor_tendsto_of_pos N hN
-    have hh := hFactor.mul (tendsto_const_nhds.add hRegZero)
+    have hh := hFactor.mul ((tendsto_const_nhds : Tendsto (fun _ : ℝ => 2/c) (𝓝[>] N) (𝓝 (2/c))).add hRegZero)
     convert hh using 1 <;> ring
   have hLocal :
       (fun s : ℝ => (s-N)*Z s) =ᶠ[𝓝[>] N]
@@ -148,8 +150,7 @@ theorem epstein_positive_pole_of_theta_Mellin_expansion
       with s hs
     rw [hMellin s hs.1 hs.2]
     have hne : s-N ≠ 0 := ne_of_gt (sub_pos.mpr hs.1)
-    field_simp [ne_of_gt hc, hne]
-    ring
+    field_simp [ne_of_gt hc, hne] <;> ring
   exact ⟨hLimit.congr' hLocal.symm,
     epsteinMellin_residue_coefficient_pos N c hN hc⟩
 

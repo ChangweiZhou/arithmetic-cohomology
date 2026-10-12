@@ -1,0 +1,83 @@
+import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
+import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
+import RequestProject.Faltings.Calculus.DivisorZetaDyadicSectionPartition
+import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
+import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
+import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
+import RequestProject.Faltings.Calculus.DivisorZetaCoverDensity
+import RequestProject.Faltings.Calculus.ClosedPointResidueDegree
+import RequestProject.Faltings.Calculus.FiniteFieldSquareCoverContrast
+import RequestProject.Faltings.Calculus.IrreducibleDivisorPoleReverse
+import RequestProject.Faltings.Calculus.Theorem1ThetaCurvatureAlgebra
+import RequestProject.Faltings.Calculus.DivisorZetaIdealClassResidue
+import RequestProject.Faltings.Calculus.DivisorZetaDirichletUnitRadius
+import RequestProject.Faltings.Calculus.DivisorZetaUnitBalancedL2
+import RequestProject.Faltings.Calculus.DivisorZetaRankOnePoleTest
+import RequestProject.Faltings.Calculus.DivisorZetaDiagonalThetaPoisson
+import RequestProject.Faltings.Calculus.DivisorZetaRankTwoThetaFubini
+import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
+
+-- Declaration-free recursive axiom audit of the localized recovery repairs.
+#print axioms ArithCoh.Faltings.Calculus.gaussian_le_inverse_even_power
+#print axioms ArithCoh.Faltings.Calculus.class_gaussian_summable_on_discrete_ZLattice
+#print axioms ArithCoh.Faltings.Calculus.class_gaussian_envelope_summable
+#print axioms ArithCoh.Faltings.Calculus.haar_separated_finset_card_mul_bound
+#print axioms ArithCoh.Faltings.Calculus.haar_separated_finset_card_le_pow
+#print axioms ArithCoh.Faltings.Calculus.haar_dyadic_shell_card_le
+#print axioms ArithCoh.Faltings.Calculus.haar_dyadic_shell_card_le_maxrank
+#print axioms ArithCoh.Faltings.Calculus.existsUnique_dyadic_interval
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicIndex
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicIndex_spec
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicIndex_eq_iff
+#print axioms ArithCoh.Faltings.Calculus.integralSectionDyadicSigmaEquiv
+#print axioms ArithCoh.Faltings.Calculus.nonzero_integral_sections_tsum_eq_dyadic_shells
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbitRep
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbitRep_injective
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbitRep_related
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionOrbit_weight_independent
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionUnitOrbit_tsum_le_nonzero_sections
+#print axioms ArithCoh.Faltings.Calculus.arithmeticSectionUnitOrbit_expSeries_le
+#print axioms ArithCoh.Faltings.Calculus.epsteinMellinFactor
+#print axioms ArithCoh.Faltings.Calculus.epsteinMellin_residue_coefficient_pos
+#print axioms ArithCoh.Faltings.Calculus.epsteinMellinFactor_tendsto_of_pos
+#print axioms ArithCoh.Faltings.Calculus.epstein_positive_pole_of_theta_Mellin_expansion
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_green_residue_of_summable_Epstein_error
+#print axioms ArithCoh.Faltings.Calculus.fixedClass_green_residue_of_scaled_Epstein_error
+#print axioms ArithCoh.Faltings.Calculus.arithmeticDivisorBasePole
+#print axioms ArithCoh.Faltings.Calculus.arithmeticDivisorCoverPole
+#print axioms ArithCoh.Faltings.Calculus.arithmeticDivisorCoverPole_cross_strict
+#print axioms ArithCoh.Faltings.Calculus.arithmeticDivisorCoverPole_separated
+#print axioms ArithCoh.Faltings.Calculus.divisorSeries_density_zero_of_pole_and_bounded
+#print axioms ArithCoh.Faltings.Calculus.theorem9b_fixedResidueDegree_conditional
+#print axioms ArithCoh.Faltings.Calculus.closed_point_residue_degree_tower
+#print axioms ArithCoh.Faltings.Calculus.finite_field_square_cover_positive_point_fraction
+#print axioms ArithCoh.Faltings.Calculus.irreducible_series_positive_pole_of_factorization
+#print axioms ArithCoh.Faltings.Calculus.infinitely_many_irreducibles_of_positive_pole
+#print axioms ArithCoh.Faltings.Calculus.greenTheta_pairDifference_doubleSum
+#print axioms ArithCoh.Faltings.Calculus.greenTheta_diagonal_coefficient
+#print axioms ArithCoh.Faltings.Calculus.theorem1_theta_curvature_algebra
+#print axioms ArithCoh.Faltings.Calculus.idealClassNormCount
+#print axioms ArithCoh.Faltings.Calculus.idealClassDirichletZeta
+#print axioms ArithCoh.Faltings.Calculus.idealClassNormCount_sum_eq_bound
+#print axioms ArithCoh.Faltings.Calculus.idealClassResidue
+#print axioms ArithCoh.Faltings.Calculus.idealClassResidue_pos
+#print axioms ArithCoh.Faltings.Calculus.idealClassDirichletZeta_positive_residue
+#print axioms ArithCoh.Faltings.Calculus.numberField_unitLogLattice_covering
+#print axioms ArithCoh.Faltings.Calculus.numberField_unitLog_exists_balanced
+#print axioms ArithCoh.Faltings.Calculus.archimedeanL2_logMean_upper
+#print axioms ArithCoh.Faltings.Calculus.archimedeanL2_units_balanced_upper
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_positive_pole
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_residue
+#print axioms ArithCoh.Faltings.Calculus.rankOneArithmeticDivisorSeries_residue_pos
+#print axioms ArithCoh.Faltings.Calculus.integerGaussianTheta
+#print axioms ArithCoh.Faltings.Calculus.integerGaussianTheta_inversion
+#print axioms ArithCoh.Faltings.Calculus.diagonalGaussianTheta
+#print axioms ArithCoh.Faltings.Calculus.diagonalGaussianTheta_inversion
+#print axioms ArithCoh.Faltings.Calculus.cubicGaussianTheta
+#print axioms ArithCoh.Faltings.Calculus.cubicGaussianTheta_inversion
+#print axioms ArithCoh.Faltings.Calculus.integerGaussianThetaENNReal
+#print axioms ArithCoh.Faltings.Calculus.rankTwoGaussianThetaENNReal
+#print axioms ArithCoh.Faltings.Calculus.rankTwoGaussianTheta_Fubini
+#print axioms ArithCoh.Faltings.Calculus.full_lattice_unit_invariant_weight_diverges
+#print axioms ArithCoh.Faltings.Calculus.torsionFree_unit_orbit_injective

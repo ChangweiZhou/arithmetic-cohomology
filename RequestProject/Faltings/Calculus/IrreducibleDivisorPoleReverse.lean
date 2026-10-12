@@ -76,10 +76,8 @@ theorem irreducible_series_positive_pole_of_factorization
       (fun s => (s - sigma) * Z s / Zzero s -
           (s - sigma) * Zreducible s) := by
     filter_upwards [hZeroPositive, hDecomposition] with s hPos hFactor
-    dsimp
     rw [hFactor]
-    field_simp [ne_of_gt hPos]
-    ring
+    field_simp [ne_of_gt hPos] <;> ring
   exact ⟨hDifference.congr' hComparison.symm, div_pos hrho hzzero⟩
 
 /-- A positive residue at a finite pole is incompatible with a finite

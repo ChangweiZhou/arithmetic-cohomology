@@ -28,12 +28,12 @@ No arithmetic-divisor zeta or Green-section theorem is claimed here.
 -/
 
 set_option autoImplicit false
-noncomputable section
+@[expose] public noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-open NumberField NumberField.Units
-open scoped BigOperators
+open NumberField NumberField.Units NumberField.Units.dirichletUnitTheorem
+open scoped BigOperators Classical
 
 /-- An explicit covering radius for the real logarithmic space
 of the *actual* number-field unit lattice. The lattice point is
@@ -44,12 +44,12 @@ theorem numberField_unitLogLattice_covering
     ∃ y : unitLattice K,
       ‖x - (y : logSpace K)‖ ≤
         ∑ i : Fin (Units.rank K),
-          ‖((basisUnitLattice K).ofZLatticeBasis ℝ) i‖ := by
-  let b : Basis (Fin (Units.rank K)) ℝ (logSpace K) :=
-    (basisUnitLattice K).ofZLatticeBasis ℝ
+          ‖((basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K)) i‖ := by
+  let b : Module.Basis (Fin (Units.rank K)) ℝ (logSpace K) :=
+    (basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K)
   let w := ZSpan.floor b x
   have hw : (w : logSpace K) ∈ unitLattice K := by
-    rw [← (basisUnitLattice K).ofZLatticeBasis_span ℝ]
+    rw [← (basisUnitLattice K).ofZLatticeBasis_span ℝ (unitLattice K)]
     exact w.property
   refine ⟨⟨(w : logSpace K), hw⟩, ?_⟩
   simpa only [ZSpan.fract_apply] using ZSpan.norm_fract_le b x
@@ -65,13 +65,14 @@ theorem numberField_unitLog_exists_balanced
     ∃ u : (𝓞 K)ˣ,
       ‖x - logEmbedding K (Additive.ofMul u)‖ ≤
         ∑ i : Fin (Units.rank K),
-          ‖((basisUnitLattice K).ofZLatticeBasis ℝ) i‖ := by
+          ‖((basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K)) i‖ := by
   obtain ⟨y, hy⟩ := numberField_unitLogLattice_covering K x
   have hmem : (y : logSpace K) ∈
       Submodule.map (logEmbedding K).toIntLinearMap ⊤ := y.property
   obtain ⟨a, _, ha⟩ := hmem
   refine ⟨Additive.toMul a, ?_⟩
   change ‖x - logEmbedding K a‖ ≤ _
-  simpa only [ha] using hy
+  rw [← ha] at hy
+  exact hy
 
 end ArithCoh.Faltings.Calculus

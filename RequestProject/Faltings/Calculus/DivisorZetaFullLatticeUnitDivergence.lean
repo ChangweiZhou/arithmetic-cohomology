@@ -34,7 +34,7 @@ WIP pending narrow pinned Lean verification.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 

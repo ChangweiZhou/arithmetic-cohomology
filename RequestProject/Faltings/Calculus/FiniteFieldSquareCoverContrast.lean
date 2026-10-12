@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
@@ -30,7 +31,7 @@ closed-point density comparison (and number-field version) is formalized.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators Classical
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -64,7 +65,7 @@ private theorem square_fibre_at_most_two (y : F) :
       apply Finset.ext
       intro x
       simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-        Finset.not_mem_empty, iff_false]
+        Finset.notMem_empty, iff_false]
       intro hx
       exact hy ⟨x,hx⟩
     simp [hEmpty]

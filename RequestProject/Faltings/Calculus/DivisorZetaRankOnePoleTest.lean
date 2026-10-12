@@ -95,8 +95,7 @@ theorem rankOneArithmeticDivisorSeries_residue
   have hident (s : ℝ) :
       (s-1/r)*rankOneArithmeticDivisorSeries r s =
         ((s*r-1)*rankOneArithmeticDivisorSeries r s)/r := by
-    field_simp [ne_of_gt hr]
-    ring
+    field_simp [ne_of_gt hr] <;> ring
   simpa only [hident] using hdiv
 
 theorem rankOneArithmeticDivisorSeries_residue_pos

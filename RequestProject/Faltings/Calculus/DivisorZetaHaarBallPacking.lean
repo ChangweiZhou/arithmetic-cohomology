@@ -138,7 +138,7 @@ theorem haar_separated_finset_card_mul_bound
   have hcancel :
       (S.card : ℝ) * small ^ Module.finrank ℝ V ≤
         big ^ Module.finrank ℝ V :=
-    (mul_le_mul_right (by simpa only [unit] using hUnit)).mp htotal
+    (mul_le_mul_iff_of_pos_right (by simpa only [unit] using hUnit)).mp htotal
   simpa only [small, big] using hcancel
 
 /-- Explicit dimension-only cardinality, independent of the
@@ -196,7 +196,7 @@ theorem haar_dyadic_shell_card_le
   have hExp :
       ((2:ℝ)^j)^N =
         Real.exp ((j:ℝ)*(N:ℝ)*Real.log 2) := by
-    rw [pow_mul]
+    rw [← pow_mul]
     have hh : ((j:ℝ)*(N:ℝ))*Real.log 2 =
         ((j*N:ℕ):ℝ)*Real.log 2 := by push_cast; ring
     rw [hh, Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]

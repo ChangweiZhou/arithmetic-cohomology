@@ -35,7 +35,7 @@ actual NumberField.InfinitePlace K with its real/complex multiplicity.
 -/
 
 set_option autoImplicit false
-noncomputable section
+@[expose] public noncomputable section
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
@@ -76,8 +76,7 @@ theorem archimedeanL2_logMean_upper
         (∑ v : Place, epsilon v * (c v + d * B)) := hLocal
     _ = (∑ v : Place, epsilon v * c v) + k * (d * B) := hRewrite
     _ = ((∑ v : Place, epsilon v * c v) / k + d * B) * k := by
-      field_simp [ne_of_gt hk]
-      ring
+      field_simp [ne_of_gt hk] <;> ring
 
 /-- The balanced unit representative has globally controlled real
 Euclidean section norm. The balancing premise is genuinely the

@@ -32,6 +32,7 @@ nonzero SECTION partition. Source-level WIP: no pinned Lean typecheck.
 
 set_option autoImplicit false
 noncomputable section
+open scoped ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -68,7 +69,7 @@ theorem existsUnique_dyadic_interval
       pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hjk
     have hmul := mul_le_mul_of_nonneg_left hpow hm.le
     linarith [hUpper, hk.1]
-  exact Nat.le_antisymm hjle hkle
+  exact Nat.le_antisymm hkle hjle
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : Submodule ℤ V)
@@ -137,9 +138,9 @@ theorem nonzero_integral_sections_tsum_eq_dyadic_shells
         {z : {f : L // f ≠ 0} //
           integralSectionDyadicIndex L m hm hLower z = j}),
         weight (e.symm p) := by
-          simpa using (e.symm.tsum_eq weight)
+          simpa using (e.symm.tsum_eq weight).symm
     _ = _ := by
-      rw [ENNReal.tsum_sigma]
+      rw [ENNReal.tsum_sigma']
       rfl
 
 end ArithCoh.Faltings.Calculus

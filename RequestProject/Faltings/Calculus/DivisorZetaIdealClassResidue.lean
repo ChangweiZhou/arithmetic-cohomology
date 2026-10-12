@@ -78,7 +78,7 @@ theorem idealClassNormCount_sum_eq_bound
       intro I hI
       obtain ⟨x, hx, rfl⟩ := hI
       exact hx
-    · intro x y h
+    · intro x hx y hy h
       apply Subtype.ext
       apply Subtype.ext
       exact h
@@ -88,7 +88,7 @@ theorem idealClassNormCount_sum_eq_bound
       (f ⁻¹' (Finset.Icc 1 n : Set ℕ)) ≃
         {I : (Ideal (𝓞 K))⁰ //
           Ideal.absNorm (I : Ideal (𝓞 K)) ≤ n ∧
-          ClassGroup.mk0 I = C} where
+          ClassGroup.mk0 I = C} := {
     toFun x := ⟨x.val.val,
       ⟨(Finset.mem_Icc.mp x.property).2, x.val.property⟩⟩
     invFun x := ⟨⟨x.val, x.property.2⟩,
@@ -96,7 +96,7 @@ theorem idealClassNormCount_sum_eq_bound
         ⟨Ideal.absNorm_pos_of_nonZeroDivisors x.val,
           x.property.1⟩⟩
     left_inv := by intro x; rfl
-    right_inv := by intro x; rfl
+    right_inv := by intro x; rfl }
   calc
     (∑ k ∈ Finset.Icc 1 n, idealClassNormCount K C k) =
         Nat.card (f ⁻¹' (Finset.Icc 1 n : Set ℕ)) := by
@@ -108,8 +108,8 @@ theorem idealClassNormCount_sum_eq_bound
 (already obtained for fixed ideal classes by number-field
 geometry of numbers, including the unit fundamental cone). -/
 noncomputable def idealClassResidue : ℝ :=
-  (2 ^ NumberField.nrRealPlaces K *
-     (2 * Real.pi) ^ NumberField.nrComplexPlaces K *
+  (2 ^ NumberField.InfinitePlace.nrRealPlaces K *
+     (2 * Real.pi) ^ NumberField.InfinitePlace.nrComplexPlaces K *
        NumberField.Units.regulator K) /
     (NumberField.Units.torsionOrder K *
       Real.sqrt |NumberField.discr K|)
@@ -145,12 +145,13 @@ theorem idealClassDirichletZeta_positive_residue
         atTop (𝓝 (idealClassResidue K)) := by
     have hOrig := (NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop K C).comp
       tendsto_natCast_atTop_atTop
-    convert hOrig using 1
-    · ext n
-      rw [← Nat.cast_sum]
-      congr 1
-      exact idealClassNormCount_sum_eq_bound K C n
-    · rfl
+    have hsum (n : ℕ) :
+        (∑ k ∈ Finset.Icc 1 n, (idealClassNormCount K C k : ℝ)) =
+          (Nat.card {I : (Ideal (𝓞 K))⁰ //
+            Ideal.absNorm (I : Ideal (𝓞 K)) ≤ n ∧ ClassGroup.mk0 I = C} : ℝ) := by
+      exact_mod_cast idealClassNormCount_sum_eq_bound K C n
+    simp_rw [hsum]
+    simpa only [Function.comp_def, Nat.cast_le, idealClassResidue] using hOrig
   exact ⟨LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg
       (fun n => (idealClassNormCount K C n : ℝ))
       hCount hCoeffNonneg,

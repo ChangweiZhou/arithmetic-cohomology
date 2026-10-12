@@ -56,16 +56,14 @@ theorem gaussian_le_inverse_even_power
       _ = ((a/(n:ℝ))*x^2)^n := by
         congr 1
         dsimp [t]
-        field_simp [ne_of_gt hnreal]
-        ring
+        field_simp [ne_of_gt hnreal] <;> ring
       _ = _ := by
         rw [mul_pow, pow_mul]
   have hExpPower : (Real.exp t)^n = Real.exp (a*x^2) := by
     rw [← Real.exp_nat_mul]
     congr 1
     dsimp [t]
-    field_simp [ne_of_gt hnreal]
-    ring
+    field_simp [ne_of_gt hnreal] <;> ring
   have hMain : (a/(n:ℝ))^n * x^(2*n) ≤
       Real.exp (a*x^2) := by
     rw [← hTPower, ← hExpPower]
@@ -79,7 +77,7 @@ theorem gaussian_le_inverse_even_power
   have hBound : Real.exp (-a*x^2) *
       ((a/(n:ℝ))^n * x^(2*n)) ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_right hMain
-      (Real.exp_pos _).le
+      (Real.exp_pos (-a*x^2)).le
     rw [hExpCancel] at hh
     nlinarith [hh]
   have hDivide : Real.exp (-a*x^2) ≤
@@ -88,8 +86,7 @@ theorem gaussian_le_inverse_even_power
   have hIdentity :
       1/((a/(n:ℝ))^n * x^(2*n)) =
         ((n:ℝ)/a)^n * (x^(2*n))⁻¹ := by
-    field_simp [ne_of_gt ha, ne_of_gt hnreal, ne_of_gt hx]
-    ring
+    rw [one_div, mul_inv_rev, ← inv_pow (a/(n:ℝ)), inv_div, mul_comm]
   exact hDivide.trans_eq hIdentity
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -102,6 +99,7 @@ inverse-power summability on this lattice. -/
 theorem class_gaussian_summable_on_discrete_ZLattice
     (a : ℝ) (ha : 0 < a) :
     Summable (fun z : L => Real.exp (-a*‖z‖^2)) := by
+  classical
   let n : ℕ := Module.finrank ℤ L + 1
   have hn : 0 < n := by dsimp [n]; omega
   have hnreal : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
@@ -109,7 +107,7 @@ theorem class_gaussian_summable_on_discrete_ZLattice
   have hr : r < -(Module.finrank ℤ L : ℝ) := by
     dsimp [r,n]
     push_cast
-    linarith [Nat.cast_nonneg (Module.finrank ℤ L)]
+    linarith [show (0:ℝ) ≤ (Module.finrank ℤ L : ℝ) from Nat.cast_nonneg _]
   have hRpow : Summable (fun z : L => ‖z‖^r) :=
     ZLattice.summable_norm_rpow L r hr
   let C : ℝ := ((n:ℝ)/a)^n
@@ -139,7 +137,7 @@ theorem class_gaussian_summable_on_discrete_ZLattice
       have hRpowIdentity :
           (‖z‖^(2*n))⁻¹ = ‖z‖^r := by
         dsimp [r]
-        rw [← Real.rpow_natCast, ← Real.rpow_neg]
+        rw [← Real.rpow_natCast, ← Real.rpow_neg (norm_nonneg _)]
       simp only [if_neg hz, zero_add, C]
       rw [← hRpowIdentity]
       exact hb
@@ -157,7 +155,7 @@ theorem class_gaussian_envelope_summable
     Summable (fun E : L =>
       C * Real.exp (-N*alpha*‖E‖^2)) := by
   have ha : 0 < N*alpha := mul_pos hN halpha
-  exact (class_gaussian_summable_on_discrete_ZLattice L
+  simpa only [neg_mul] using (class_gaussian_summable_on_discrete_ZLattice L
     (N*alpha) ha).mul_left C
 
 end ArithCoh.Faltings.Calculus

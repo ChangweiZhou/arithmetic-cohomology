@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked build-repair update
+
+The [focused repair checkpoint](../verification/faltings-focused-repairs-20261012/README.md) checks 18 repaired Faltings calculation modules plus the empty starter cleanup, with 63 standard-only recursive reports. The full branch build remains pending at a protected Parshin resource failure. Uncompiled point-fibre work is excluded.
+
 ## Preserved work
 
 The latest recovered Faltings tip is [41684ee4](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/41684ee46bca3b441f17b3042e160a792a1caae4), dated 2026-10-11 20:36 UTC. It contains [611f4564](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/611f4564e6f6ae673b89d2c48393853d5c23716c) and 324 later commits. The latter checkpoint's seven files remain byte-identical. This preserves the other contributors' work; it does not certify the entire branch as built.
