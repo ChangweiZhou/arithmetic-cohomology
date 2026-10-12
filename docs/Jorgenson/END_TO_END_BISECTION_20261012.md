@@ -490,3 +490,6 @@ Positive inverse-power summability for p>1 is now derived from the genuine heat 
 
 [Checked actual square Mellin zeta regularization](SQUARE_ZETA_REGULARIZATION_MILESTONE_20261012.md)
 The square Mellin zeta regularization is now constructed explicitly, with value -1 at zero and complex differentiability away from1. Identification with the positive spectral Dirichlet series and its determinant evaluation remain separate checks.
+
+[Checked positive spectral Mellin Dirichlet identity](HEAT_MELLIN_DIRICHLET_MILESTONE_20261012.md)
+The positive heat Mellin transform now equals Gamma(s) times the absolutely convergent positive spectral Dirichlet series on Re(s)>1, with the summability and interchange hypotheses derived.
