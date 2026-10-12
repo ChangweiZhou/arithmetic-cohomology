@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthRadialBoundaryCutoffPairing
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_pairing_tendsto
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_pairing_tendsto_on_compact
