@@ -29,6 +29,8 @@ plumbing family or bosonization constant follows merely by importing.
 #print axioms ArithCoh.Archimedean.WentworthCollar.harmonicCollar_coeff_threeCircle_interpolation
 #print axioms ArithCoh.Archimedean.WentworthCollar.harmonicCollar_coeff_threeCircle_second_derivative_all
 #print axioms ArithCoh.Archimedean.exists_complexFibreEuler_exterior_FourierTail_finset_sq_le
+#print axioms ArithCoh.Archimedean.exists_complexFibreEuler_smoothExterior_threeRealCircleTraces
+#print axioms ArithCoh.Archimedean.exists_complexFibreEuler_exterior_threeCircle_tail_finset_sq_le
 #print axioms ArithCoh.Archimedean.exists_complexFibreFourierEuler_uniform_outer_and_tail_family
 
 end
