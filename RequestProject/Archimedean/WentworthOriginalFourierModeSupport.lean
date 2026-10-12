@@ -126,8 +126,10 @@ theorem exists_complexFibreDirichletFourierMinimizer_inner_mode_support
       C σ hSmooth P A j a b hab hBj L n
   refine ⟨g, hg, hEuler, hTrace, ?_⟩
   intro k hkn hkm
-  rw [hTrace, coeff_smul]
-  rw [Complex.real_smul, hSupport k hkn hkm]
+  rw [hTrace]
+  change coeff (((Real.exp (a - b) ^ n.natAbs : ℝ) : ℂ) •
+    modePartH L n) k = 0
+  rw [coeff_smul, hSupport k hkn hkm]
   simp
 
 /-- In particular, both genuine original global cosine and sine
