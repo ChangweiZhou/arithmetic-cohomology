@@ -32,7 +32,7 @@ sheaf; this does NOT yet compare different closed embeddings, produce
 the original geometric dualizing sheaf, or construct a Mumford section.
 
 Source candidate. Per user instruction, neither Lean compilation nor
-axiom inspection is run.
+transitive proof-dependency inspection is run.
 -/
 
 @[expose] public section
