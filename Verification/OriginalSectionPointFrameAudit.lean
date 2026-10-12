@@ -1,0 +1,13 @@
+import RequestProject.RelativeCanonical.SectionFrameRestrictionFormula
+import RequestProject.RelativeCanonical.GeometricComplexPointFrameEvaluation
+
+/-! Original section frames and their genuine point-fibre coefficient. No metric descent is asserted. -/
+#print axioms ArithCoh.RelativeCanonical.sectionFrameCoordinates
+#print axioms ArithCoh.RelativeCanonical.sectionFrameOverUnitIso
+#print axioms ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso
+#print axioms ArithCoh.RelativeCanonical.sectionFrameOverUnitIso_apply
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFrameTransition_eq_evaluation
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFrameEvaluation_ne_zero
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_change_evaluation
+
+#print axioms ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso_inv_apply

@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original section frames
+
+The [original section-frame checkpoint](FALTINGS_ORIGINAL_SECTION_FRAMES_2026-10-12.md) checks the actual all-subopen generating-section isomorphism, its literal restriction formula, and evaluation of the actual point-fibre transition. It has three producer checks and eight standard-only reports. Original Cartier specialization, common-refinement coherence, and global Green norm descent remain open. The source-backed upstream update includes the checked local finite-flat determinant norm square and narrower arithmetic-zeta producers, with their original geometric attachment gates retained.
+
 ## Checked original point-fibre evaluation
 
 The [new point-fibre checkpoint](FALTINGS_ORIGINAL_POINT_FIBRE_EVALUATION_2026-10-12.md) has four kernel-checked producer sources and twelve standard-only recursive reports. It constructs the actual sheaf-pullback fibre, same-open frame change, and literal original coefficient evaluation. Original Cartier frame attachment and global Green norm descent remain open.
