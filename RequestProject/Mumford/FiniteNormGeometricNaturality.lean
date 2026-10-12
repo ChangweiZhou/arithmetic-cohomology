@@ -107,7 +107,11 @@ theorem localNormSquareAlongMultiplication_natural
           (exteriorMapEquiv n (m.symm.restrictScalars R) x) =
         exteriorMapEquiv n (m'.symm.restrictScalars R)
           (exteriorMapEquiv n (w.restrictScalars R) x) := by
-    rw [← exteriorMapEquiv_trans, ← exteriorMapEquiv_trans, hRestrict]
+    change ((exteriorMapEquiv n (m.symm.restrictScalars R)).trans
+      (exteriorMapEquiv n ((TensorProduct.congr u v).restrictScalars R))) x =
+      ((exteriorMapEquiv n (w.restrictScalars R)).trans
+        (exteriorMapEquiv n (m'.symm.restrictScalars R))) x
+    rw [exteriorMapEquiv_trans, exteriorMapEquiv_trans, hRestrict]
   apply LinearEquiv.ext
   intro z
   induction z using TensorProduct.induction_on with
