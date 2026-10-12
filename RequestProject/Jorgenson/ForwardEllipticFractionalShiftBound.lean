@@ -55,7 +55,7 @@ fractional shift, with no factor 2 inserted into either half.
 When theta=0 these give one origin term plus two positive tails. -/
 def actualFractionalShiftedRow (r p θ : ℝ) : ℝ :=
   (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + θ)) +
-  (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + 1 - θ))
+  (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + (1 - θ)))
 
 /-- The row kernel is decreasing in x on the positive half-line.
 The center r is the ACTUAL transverse Fourier scale. -/
@@ -117,7 +117,7 @@ theorem actualFractionalShiftedRow_uniform_integral_bound
   let U : ℝ := ∑' n : ℕ, f (n : ℝ)
   let J : ℝ := ∫ x : ℝ in Ioi 0, f x
   let A : ℝ := ∑' n : ℕ, f ((n : ℝ) + θ)
-  let B : ℝ := ∑' n : ℕ, f ((n : ℝ) + 1 - θ)
+  let B : ℝ := ∑' n : ℕ, f ((n : ℝ) + (1 - θ))
   have ha : AntitoneOn f (Ici 0) := actualRow_halfAntitone r p hr hp
   have hi : IntegrableOn f (Ioi 0) :=
     (actualRealRowKernel_integrable r p hr hp).integrableOn
@@ -142,7 +142,7 @@ theorem actualFractionalShiftedRow_uniform_integral_bound
   change B ≤ U at hBU
   have hbound : |(A+B)-2*J| ≤ 2*f 0 := by
     apply abs_le.mpr
-    constructor <;> rw [hUT] at * <;> dsimp [A,B,T,U,J] at * <;> linarith
+    constructor <;> linarith
   simpa only [actualFractionalShiftedRow,
     f, actualRealRowKernel, zero_pow, add_zero] using hbound
 
@@ -187,8 +187,8 @@ theorem actualFractionalShiftedRow_uniform_power_majorant
             rfl
   calc
     _ ≤ 2*(1/r^2)^p := hbasic
-    _ ≤ 2*(1/r^2)^((3:ℝ)/4) := by
-      gcongr
+    _ ≤ 2*(1/r^2)^((3:ℝ)/4) :=
+      mul_le_mul_of_nonneg_left hpbound (by norm_num)
     _ = 2/r^((3:ℝ)/2) := by rw [hpow]; ring
 
 end ArithCoh.Jorgenson.ForwardElliptic
