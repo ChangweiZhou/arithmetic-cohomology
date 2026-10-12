@@ -199,6 +199,32 @@ on the arbitrary common-chart overlap, not just for the principal generator equa
 
 **Report:** [FALTINGS_BISECTION_ITERATION_2026-10-12_CARTIER_TENSOR_ATLAS.md](FALTINGS_BISECTION_ITERATION_2026-10-12_CARTIER_TENSOR_ATLAS.md). Direct source import paths, new-module dependency cycles, literal holes and delimiters were checked statically only; no Lean kernel or CI receipt, and no original 1984/2021 paper endpoint is marked complete. No new branch, no Parshin modifications.
 
+### Iteration 6 (2026-10-12): original double Cartier cocycle source closed; inclusion map now first gap
+
+The previously explicitly conditional original sheaf FRAME cocycle identity on true common Cartesian chart overlaps has now been proved as LEAN SOURCE (U), without an overlap premise. Newly built direct generating-section line coordinates normalize the actual frame 1 to the real Cartier equation; a generic theorem turns the true line transition into the equation g·res(t_p)=res(t_q) on arbitrary (including nonaffine) opens. Cancellability there comes from the actual ideal-module IsFrameOn and the monic inclusion into O_T, not from an unsupported flatness assertion on global section rings.
+
+Specializing to the original I1,I2 and ID=I1 I2 on T=X_C×B gives **g_ID=g_I1*g_I2** as a source theorem, INCLUDING diagonal multiplicity. The conditional actual tensor SHEAF isomorphisms and product-to-second-insertion-KERNEL sheaf isomorphisms now have source-level UNCONDITIONAL specializations, under the original smoothness already provided. No more caller-supplied cocycle equality.
+
+The original lineFrameGenerator of each of the THREE actual ideal module sheaves is further shown source-level to be its literal regularEquationSection; its image in O_T is exactly t1, t2 and t1*t2. The pinned Submodule.mulMap' takes those actual first/second generators to the original double generator with scalar **one**.
+
+The two true original short exact rows are compared via actual categorical COKERNEL uniqueness: the supported quotient i_*I(j1) ≅ (s2)_*s2^*I1 is source-constructed **conditional solely on the exact inclusion-MAP equality**, and this supported iso is transported to B using genuine d=i∘π and s2∘π=id_B, giving d_*I(j1) ≅ s2^*I1, and hence the evaluation kernel line, with the SAME explicit condition. The generally nonaffine π_* is not incorrectly asserted exact.
+
+**Live remaining ranking (iteration 6):**
+
+| ID | Producer | Source state |
+|---|---|---|
+| M2a-1 | TRUE categorical original Cartier cocycle g_ID=g_I1*g_I2 on all overlaps | **CLOSED at source level U**; no compiler check |
+| M2a-1b | Original actual global tensor ideal and product-to-insertion kernel SHEAF object isos | **CLOSED at source level U** |
+| **M2a-2** | **Equality of the two ACTUAL ID→I1 sheaf inclusion maps** after the global tensor/kernel iso | **OPEN — first missing mathematical map**; need to compare the chartTensorIso forward map with literal original multiplication, using coefficient-one normalized generators and actual all-open restrictions |
+| M2a-3 | TRUE supported incidence quotient sheaf iso | **C**, only M2a-2 |
+| M2b | TRUE B-line d_*I(j1) ≅ s2^*I1 and evaluation kernel | **C**, only M2a-2 |
+| M3 | Actual locally free rank-two finite d and relative Flat d / finrank=2 including nonreduced diagonal | **OPEN** |
+| M4+ | Sym² swap descent, original determinant/cohomology, Green metrics, theta, arithmetic RR, Noether, divisor-zeta; analytic 2021 degeneration | **OPEN**, unchanged |
+
+Detailed [iteration 6 log](FALTINGS_BISECTION_ITERATION_2026-10-12_COCYCLE_CLOSED.md).
+
+**Certification:** eight source files edited/added, no missing direct project import, no new import cycle, no literal source-level sorry/admit/axiom and balanced raw delimiters; **NO Lean/Lake/CI**, so U sources are NOT kernel-certified and the full original paper has NOT been formalized. The main next iteration is M2a-2, not another synthetic model or unrelated generic algebra lemma.
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
