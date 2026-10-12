@@ -179,4 +179,32 @@ theorem arithmeticOriginalTopExtRefinedNormalIso_independent
     j k hV hj hk
 
 
+/-- The actual original top-Ext FUNDAMENTAL-CLASS line evaluates
+canonically against the actual conormal determinant. This is the
+GLOBAL evaluation map from the existing S6 Yoneda-versus-normal
+comparison followed by the S5B inverse-determinant evaluation;
+the scalar is therefore fixed to the original coordinate-one
+normalization rather than selected freely. -/
+def arithmeticOriginalTopExtConormalEvaluation :
+    sheafTensor (arithmeticConormalDeterminant C)
+      (arithmeticOriginalTopExtDescent C) ≅
+    SheafOfModules.unit C.X.ringCatSheaf :=
+  sheafTensorIso (Iso.refl (arithmeticConormalDeterminant C))
+    (arithmeticOriginalTopExtNormalIso C) ≪≫
+      arithmeticConormalDeterminantEvaluation C
+
+/-- The inverse ordering of the SAME original determinant
+evaluation uses the already established normal-determinant
+cocycle convention, without changing the Yoneda sign. -/
+def arithmeticOriginalTopExtConormalEvaluationReverse :
+    sheafTensor (arithmeticOriginalTopExtDescent C)
+      (arithmeticConormalDeterminant C) ≅
+    SheafOfModules.unit C.X.ringCatSheaf :=
+  sheafTensorIso (arithmeticOriginalTopExtNormalIso C)
+    (Iso.refl (arithmeticConormalDeterminant C)) ≪≫
+      normalDeterminantEvaluationIso
+        (conormalCover C) (conormalCoordinates C)
+        C.regularImmersion.cover
+
+
 end ArithCoh.RelativeCanonical
