@@ -172,8 +172,11 @@ theorem OriginalBalancedCutPlumbing.plusCore_to_neck_analyticOnNhd
       exact old.map_source huOld
     have hMarked : u.val ∈
         pl.plus.originalChart.source := by
-      have h := pl.plus.originalChart.map_target w.property.2.1
-      simpa only [← congrArg Subtype.val hSame] using h
+      have hVal : u.val =
+          (pl.plusCutOfOuter w hwOuter).val :=
+        congrArg Subtype.val hSame
+      rw [hVal]
+      exact pl.plus.originalChart.map_target w.property.2.1
     have hInv : old.symm z = u.val := by
       rw [← hzOld]
       exact old.left_inv huOld
