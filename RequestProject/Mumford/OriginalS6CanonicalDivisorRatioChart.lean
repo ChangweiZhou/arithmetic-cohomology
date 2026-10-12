@@ -84,9 +84,7 @@ theorem originalChartRatio_target_lattice_eq
     (originalOmegaQuotientChartData C E a).lattice =
       (originalOmegaQuotientChartData C E b).lattice := by
   constructor
-  · rw [originalOmegaSquaredQuotientChartData_lattice,
-      originalOmegaSquaredQuotientChartData_lattice]
-  · rw [originalOmegaQuotientChartData_lattice,
-      originalOmegaQuotientChartData_lattice]
+  · simp only [originalOmegaSquaredQuotientChartData_lattice]
+  · simp only [originalOmegaQuotientChartData_lattice]
 
 end ArithCoh.Mumford.OriginalS6Divisor
