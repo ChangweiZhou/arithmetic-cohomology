@@ -1,7 +1,7 @@
 # Jorgenson branch status
 
 Updated 2026-10-12 for `jorgenson/branch`. Reviewed source snapshot:
-[`d0029300`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/d00293009c51c2b345f60b347809fcbefee7fffd).
+[`6504e078`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/6504e078a3965b8ad809fa7671128f17d0740c52).
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
@@ -13,6 +13,7 @@ dated reports remain historical evidence.
 4. [Proposition 2.2 inverse-polarization rate correction](Jorgenson/FORWARD_PROP22_INVERSE_RATE_REPAIR_20261011.md).
 5. [Metric conventions and source reading notes](STAGE1B_METRIC_REFERENCE_JORGENSON.md).
 6. [Checked all-integer-shear theta milestone and exact receipts](Jorgenson/INTEGER_SHEAR_KERNEL_MILESTONE_20261012.md).
+7. [Full-paper endpoint bisection and first missing producers](Jorgenson/END_TO_END_BISECTION_20261012.md).
 
 ## Evidence boundary
 
@@ -25,17 +26,29 @@ shifted outer-`tsum`/Fubini transport for every integral shear.
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
 Theorem 2.4, actual compact homology A-cycle action, or meeting of forward
-and reverse proofs is established. The broader branch build remains pending;
-Parshin sources and dependency closures reaching them are excluded by the
-user's current instruction.
+and reverse proofs is established. The first 2,300-root permitted build
+stopped on a memory allocation failure in `FiniteChartGluing` after 29 new
+compiler passes; it did not pass as a whole. Parshin sources and dependency
+closures reaching them remain excluded. The next one-node check stopped
+in an older Gaussian prerequisite before reaching the new candidates.
+Current checks use small import/declaration bisections and preserve passing
+artifacts; another full-scope run is not scheduled under that instruction.
 
 ## Current critical path
 
-1. Prove the actual compact-family homology and period/cycle comparison, including the A-cycle relation, integral symplectic shear and relevant theta-characteristic transport. Abstract coefficient equations are not those geometric producers.
-2. Use the checked absolutely summable full outer-series/Fubini transport for all integral shears. This analytic step is complete at the exact receipt above; the geometric identification in step 1 is still required.
-3. Connect these results to the actual family and its period asymptotic, then obtain focused pinned Lean compilation and transitive axiom receipts. Keep every genuinely geometric hypothesis visible.
-4. Formulate a corrected degeneration endpoint: a separating node with nonvanishing limiting theta constant has no log-log term; general nodal behavior depends on the diverging nonseparating rank and theta/characteristic data. The inverse-polarization correction is reciprocal-logarithmic `O(1/T)`, not `O(|tau|)`. These source corrections do not by themselves disprove Deligne's final constant formula.
-5. Extend the analytic estimates to the arbitrary-genus irreducible families used in Theorem 3.13, then supply the scalar/spin spectral comparisons, sphere determinant evaluation, and original metrized-line comparison. The explicit genus-two family alone cannot establish the paper's all-genus recurrence.
+1. Finish and check the arbitrary-transverse-genus, one-node theta limit. Two applications of dominated convergence suffice; quantitative tail or simultaneous multi-node machinery is unnecessary for the adjacent-genus recurrence. The three new producer candidates remain uncompiled.
+2. Produce the actual compact nonseparating family, integral homology/characteristic transport, normalized period comparison and its Schur/coefficient limits. Abstract coefficient identities do not supply this geometry. The explicit genus-two curve is an optional stepping stone, not the arbitrary-genus endpoint.
+3. Supply the matched actual scalar/spin determinant limits of Theorems 3.11/3.12 and the genuine elliptic anchor a(1)=0. The flat-torus spectrum and Kronecker-limit evaluation remain missing; a stored `a1_eq_zero` field does not prove them.
+4. Prove the sphere spectral evaluation in Theorem 6.3 and identify the actual composite Deligne metric defect. Reuse original Green/residue insertion and constructed zeta scaling with their remaining geometric hypotheses visible.
+5. Complete the original metric comparisons in Theorems 7.3/7.4 and the canonical isometry in Theorem 9.2. Full general-rank IC2 data is an additional paper endpoint beyond the rank-one DRR specialization.
+
+The checked all-integer-shear/Fubini identity remains reusable at its exact
+receipt, but it does not replace the arbitrary-genus or geometric producers.
+A separating node with nonvanishing limiting theta constant has no log-log
+term. The inverse-polarization remainder is reciprocal-logarithmic
+`O(1/T)`, not `O(|tau|)`. These corrections do not by themselves disprove
+Deligne's final constant formula. Section 9's convention/sign question
+remains provisional pending actual tensor/dual and norm normalization.
 
 ## Branch and historical-guide notes
 

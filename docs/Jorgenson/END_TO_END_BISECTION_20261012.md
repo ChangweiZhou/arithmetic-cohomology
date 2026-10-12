@@ -1,0 +1,257 @@
+# Jorgenson end-to-end dependency bisection
+
+## Pins and evidence classes
+
+- Jorgenson branch: `6504e078a3965b8ad809fa7671128f17d0740c52`.
+- Main mathematical boundary: `e182418fdeee90c39e0c5cd7981e7ca4bbab54b5`.
+  Nine relevant Deligne/DRR sources were fetched at this commit and their
+  Git blob hashes verified. They are unchanged from `d474142f`.
+- Main subsequently advanced to `7d194a4901b205e50ee0c08da6b1312d79a20ecd`;
+  the integration owner verified that its changes add a Green reciprocity
+  audit and receipt, without changing these mathematical endpoints.
+- Paper: supplied 2019 PDF, SHA256
+  `4d5994f70df575f0b87a0a04cc2d96c7d07e45d84e04a669f755dff925c9c9b4`.
+
+**Checked producer:** the branch's five-module integer-shear theta closure,
+with nine standard-only axiom reports and two regression examples. Its
+receipt is `verification/jorgenson-integer-shear-20261012/summary.json`.
+
+**Conditional consumer:** existing code proves algebra after explicit
+analytic/geometric premises. Such a consumer is not a producer of those
+premises, regardless of whether the implication itself has compiled.
+
+**Unvalidated candidate:** existing geometric/analytic drafts, or the three
+new finite-lattice/one-node candidates, without a matching accepted kernel receipt.
+
+**Missing mathematical producer:** no construction establishes the specified
+original-object input at the identified dependency cut. Adding a record
+field or an implication assuming it would not close the cut.
+
+## Theorem 3.13: the universal genus law
+
+Reverse path:
+
+```
+actual a(g) = (1-g) a(0)
+  <- adjacent-genus second differences + actual a(1)=0
+  <- matched irreducible one-node limits of the actual identity in Theorem 1.2
+  <- theta-norm limit + scalar determinant limit + spin determinant limit
+  <- actual normalized plumbing family, spectral operators and uniform estimates
+```
+
+Main `Archimedean/DeligneConstant_Lemma2.lean:20-48` contains
+`deligne_linear_of_diff`, the appropriate final algebraic consumer.
+The same file's `DegenerationInput:54-61` instead assumes the stronger
+all-node `diff_rel`, the elliptic value, and the sphere evaluation.
+`deligne_factorization:65-75` consumes those fields.
+
+**Minimal sufficient cut:** prove the one-node, adjacent-genus recurrence
+for every genus, then use `deligne_linear_of_diff` directly. Proving all
+simultaneous node counts is unnecessary for the final genus law. This is
+a smaller proof route, not a weaker final theorem.
+
+The first absent producers on its independent arms are:
+
+1. Actual compact nonseparating plumbing, integral homology basis,
+   A-normalized differentials, period comparison and spin-characteristic
+   transport, with the one-node period expansion of Proposition 2.2.
+2. The arbitrary-dimensional transverse theta L1 bound and resulting
+   one-node/log-norm limit for that family. The checked branch theorem
+   covers a special genus-two Humbert locus only. Other branch theta
+   perturbation/log-metric files remain unvalidated candidates.
+3. The matched scalar and spin relative determinant limits in Theorems
+   3.11 and 3.12. The spin arm needs the actual family parametrix, uniform
+   heat-trace bounds, and continuation/derivative convergence near zero;
+   the vanishing limiting spin H0 hypothesis and absence of collapsing
+   nonzero scalar eigenvalues must be established for the selected families.
+4. The independent elliptic computation of Theorem 8.2: the actual flat
+   torus spectrum/Kronecker limit, theta/eta normalization and small-eigenvalue
+   comparison in Proposition 8.1. Do not assume `a1_eq_zero` or derive it
+   circularly from the genus law being proved.
+5. Theorem 1.2 itself must identify the *actual* Deligne/Mumford metric
+   defect with the spectral/theta expression, including its residue and
+   Serre-duality factors. Pure scalar definitions of `jorgensonAg` do not
+   establish this original-object identification.
+
+The explicit curve `y²=(x²-t)(1-x²)(4-x²)` is optional development scaffolding.
+Its cut-integral and involution files currently prove algebra from scalar
+premises; they do not construct the compact homology comparison. Completing
+that single genus-two family would still leave the arbitrary-genus route.
+
+The paper's recurrence uses irreducible nonseparating limits. The known
+separating-node correction does not invalidate that restricted route.
+The inverse-polarization remainder remains `O(1/T)`, not `O(|tau|)`.
+
+## Theorem 6.3: the base constant
+
+Reverse path:
+
+```
+actual a(0) = -24 zeta_R'(-1) + 1 - 2 log 2 - 2 log(2*pi)
+  <- actual sphere spin/scalar comparison (Theorem 5.1) + scale laws
+  <- sphere scalar zeta derivative (Proposition 6.1)
+  <- actual spectrum n(n+1), multiplicity 2n+1, and analytic continuation
+```
+
+Main `DeligneConstant_Lemma1.lean:36-37` defines an expression in a free
+real `ζd`. Main `DeligneConstant_Lemma3.lean:22-31` stores the conclusions
+as `A0SpectralData.spectral_a0` and `remark6`; `a0_via_cAr` only rearranges
+them. These are conditional consumers, not the sphere computation.
+
+First missing producers are the identification of the actual anti-hyperbolic
+P1 operator with its spherical-harmonic spectral enumeration, the derivative
+at zero of the continued series `sum (2n+1)/(n(n+1))^s`, and the geometric
+spin/scalar determinant comparison including its residue norm. Identifying
+`ζd` with the actual Riemann-zeta derivative is also required.
+
+Reuse the existing constructed zeta continuation/determinant scaling
+machinery, especially `HeatConstructedZetaDeterminantScaling` and the
+original-fibre spectral determinant. It does not already provide the sphere
+enumeration or its special derivative value. P1 scheme/cohomology/residue
+modules are algebraic inputs, not the analytic spectral evaluation.
+
+## Theorems 7.3 and 7.4: Faltings versus Quillen
+
+Shortest shared reverse path:
+
+```
+delta + 8 log(2*pi) = -6 c + a(g)             [Theorem 7.3]
+  <- actual Q/theta, F/theta and F/Q metric relations
+actual h_F = h_Q - c - 2 log(2*pi)           [Theorem 7.4]
+  <- equality of curvature on Pic^(g-1) + one normalized fibre comparison
+  <- actual determinant metrics, theta/Abel-Jacobi identification,
+     residue insertion and Serre-duality norm normalizations
+```
+
+Main `DeligneConstant_Lemma3.lean:44-56` stores all three relations in
+`MetricRelations`. The corresponding actual-looking metric record is
+`DeligneConstantMetric_Lemma3.lean:34-46`, `QuillenFaltingsMetric`.
+`faltings_delta_identity` and `faltings_delta_metric` are conditional
+algebraic consumers. Neither constructs the metrics or their comparison.
+
+First missing producers: the global Faltings determinant metric with its
+canonical area and intrinsic residue normalization (paper Proposition 7.1),
+the determinant/theta line identification and Quillen curvature theorem
+(Theorem 7.2), and the one-fibre comparison accounting for both factors of
+2*pi. Once these are real geometric statements, the existing scalar
+consumer finishes Theorem 7.3; no new three-relation wrapper is needed.
+
+Main e182 contains the repaired original Green reciprocity and
+`Faltings.Calculus.originalGreen_fr_detInsertion_isometry`. This is useful
+genuine original-Green/frame input. Its source explicitly leaves open the
+canonical genus-g measure, intrinsic residue/tangent norm, theta descent,
+and identification of its frame transition with the independent actual
+`DRR.Divisor.arithmeticInsertion`. Reuse it with the Faltings owner rather
+than duplicate its Green construction or silently drop those obligations.
+
+## Theorem 9.2 and the DRR specialization
+
+Reverse path:
+
+```
+actual Deligne isomorphism is an RR-metric isometry
+  <- genuine Quillen defect formula for that map + fixed RR tensor/dual weights
+  <- actual determinant/pairing/IC2 metrics and canonical line isomorphism
+  <- universal genus law and base normalization, with conventions reconciled
+```
+
+Main `DeligneConstant_Lemma4.lean:41-50` stores the desired Quillen formula
+in `DeligneQuillenData.quillen_id`. `riemann_roch_exact_isometry` and
+`DeligneConstantMetric_Lemma2.deligne_exact_isometry_metric` are scalar
+consumers. They are not proofs about the original line map.
+
+For rank-one DRR, the precise existing cut is
+`DRR/ArithmeticDRRIsometry_Lemma2.lean:68-69`,
+`DeligneUniversalComparison I`. It asserts that the *composite*
+Quillen-to-Arakelov norm defect of `I.mu` equals `I.NC.a_g`. A producer
+must first realize `I` by the actual cohomological determinant, pairings,
+metrics and canonical map. `totalDefect_constants` still assumes this cut.
+`arithmeticDRR_exact_isometry` merely rescales by the observed defect and
+cannot replace the missing geometric comparison.
+
+Mandatory DRR constants are the actual universal composite defect, its
+chosen genus/base value, and the Faltings/normalization correction. The
+fibre-dependent Quillen/L2 anomaly alone must never be identified with a(g).
+The full paper additionally requires general-rank E and the IC2 line;
+the rank-one specialization alone does not finish Theorem 9.2.
+
+The literal 2019 displays in Section 9 and the negative-sign scalar
+`quillen_id` have an unresolved convention/sign mismatch. Keep it
+provisional until actual tensor/dual metrics, norm versus squared norm,
+the definition of a(g), and the line-map direction are aligned. Selecting
+a sign solely because the final ring identity closes is not a proof.
+
+## Smallest next proof and division of work
+
+Continue with a checked arbitrary-finite-lattice Gaussian product theorem,
+then derive shift-uniform absolute theta-slice bounds and one-normal-mode
+Fubini from an explicit coercive imaginary-part inequality. The three local
+candidate files remain uncompiled and are excluded from this publication.
+Their intended proofs derive convergence rather than assume it. Acceptance
+would remove the analytic dimensional restriction on the minimal one-node
+genus-law route; no such acceptance is claimed here.
+
+After that, the next bridge is positive-definite period-block coercivity
+and the actual normalized plumbing/characteristic comparison. Coordinate
+the geometric family with Wentworth rather than build two incompatible
+families. Reuse DRR's original operator/heat-zeta construction for the
+spectral arms, Faltings's original Green/residue/insertion route for
+Theorems 7.3/7.4, and Mumford's actual canonical line comparison for the
+final geometric isomorphism. None of these downstream original-object
+obligations is discharged by the newly checked theta identity.
+
+## Minimal one-node limit, refined 2026-10-12 03:57 UTC
+
+A second use of dominated convergence removes the need for a quantitative
+normal-tail theorem: a fixed positive Gaussian dominates all normal slices,
+each nonzero slice tends to zero as the Schur complement tends to infinity,
+and the zero slice converges from its coefficient limits. The candidate
+`ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_tendsto` implements this
+argument for arbitrary transverse genus, including zero. It assumes explicit
+coercivity of the actual exponential coefficients, a zero-mode shift equal
+to zero, and coefficientwise convergence of that mode; it does not assume
+theta convergence, absolute convergence, or the final genus recurrence.
+Its first focused check stopped in a legacy Gaussian prerequisite, before
+reaching the new producer. It remains uncompiled. The actual marked compact
+family, characteristic transport,
+period identification and nonvanishing limit remain indispensable.
+
+The genuine genus-one anchor is not already supplied by Mathlib's
+`DedekindEta`: that source supplies its product, nonvanishing and derivatives.
+The original paper's Section 8 still needs the small-twist eigenvalue
+asymptotic (Proposition 8.1), the theta derivative/discriminant identity,
+and the flat-torus spectral determinant evaluation by Kronecker's second
+limit formula. The algebra after those producers is elementary, but their
+absence cannot be filled by the assumed `a1_eq_zero` field.
+
+## Build boundary at publication
+
+The first explicit non-Parshin full-scope attempt admitted 2,300 roots.
+Twenty-nine new compiler invocations passed before `FiniteChartGluing`
+failed with `std::bad_alloc` under the 6,500 MiB cap; it was not a timeout
+or a reported mathematical proof error. This is not a successful full build.
+The next focused one-node attempt stopped in the older
+`ForwardThetaGaussian` prerequisite on a missing explicit pi import and
+a finite-product sum rewrite. Its three new producers were not reached.
+All candidate repairs remain outside this documentation-only publication.
+
+The current checking strategy is narrow import/declaration bisection, with
+passing artifacts preserved. No repeat full-scope run is scheduled while
+that strategy is in effect.
+
+## Pinned source references
+
+The source-byte receipt is
+[verification/jorgenson-gap-map-20261012/source-pins.json](../../verification/jorgenson-gap-map-20261012/source-pins.json).
+It distinguishes checked theorem evidence, local failed build diagnostics,
+and the still-uncompiled follow-on candidates.
+
+- [RequestProject/Archimedean/DeligneConstant_Lemma1.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma1.lean)
+- [RequestProject/Archimedean/DeligneConstant_Lemma2.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma2.lean)
+- [RequestProject/Archimedean/DeligneConstant_Lemma3.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma3.lean)
+- [RequestProject/Archimedean/DeligneConstant_Lemma4.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstant_Lemma4.lean)
+- [RequestProject/Archimedean/DeligneConstantMetric_Lemma2.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstantMetric_Lemma2.lean)
+- [RequestProject/Archimedean/DeligneConstantMetric_Lemma3.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/Archimedean/DeligneConstantMetric_Lemma3.lean)
+- [RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean)
+- [RequestProject/DRR/ArithmeticDRRIsometry_Lemma3.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma3.lean)
+- [RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean)
