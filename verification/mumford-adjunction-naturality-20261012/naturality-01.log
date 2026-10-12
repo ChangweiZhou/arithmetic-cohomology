@@ -1,0 +1,64 @@
+✔ [1754/1772] Built RequestProject.Archimedean.ConormalWedgeDescent (4.6s)
+✔ [1791/1797] Built RequestProject.Archimedean.AlternatingMatrixAction (3.3s)
+✔ [1792/1797] Built RequestProject.Archimedean.TopExteriorBasisCoordinate (3.7s)
+✔ [1793/1797] Built RequestProject.Archimedean.ConormalWedgeEquivalence (3.8s)
+✔ [1794/1797] Built RequestProject.Archimedean.ConormalWedgeBasisChange (3.5s)
+✔ [1795/1797] Built RequestProject.Archimedean.ConormalTensorAdjunction (4.3s)
+✔ [1796/1797] Built RequestProject.Archimedean.ConormalAdjunctionNormalization (3.2s)
+✖ [1797/1797] Building RequestProject.Archimedean.ConormalTensorAdjunctionNaturality (3.7s)
+trace: .> LEAN_PATH=/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/build/lib/lean:/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean /workspace/shared/proof-runtime-20261012T0224/bounded-toolchain/bin/lean /workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean -o /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.olean -i /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.ilean -c /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.c --setup /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.setup.json --json
+error: RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean:46:12: Unknown identifier `hN`
+error: RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean:56:49: Unknown identifier `hQ`
+error: RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean:38:47: unsolved goals
+R : Type u_1
+N : Type u_2
+M : Type u_3
+Q : Type u_4
+N' : Type u_5
+M' : Type u_6
+Q' : Type u_7
+inst✝¹² : CommRing R
+inst✝¹¹ : AddCommGroup N
+inst✝¹⁰ : Module R N
+inst✝⁹ : AddCommGroup M
+inst✝⁸ : Module R M
+inst✝⁷ : AddCommGroup Q
+inst✝⁶ : Module R Q
+inst✝⁵ : AddCommGroup N'
+inst✝⁴ : Module R N'
+inst✝³ : AddCommGroup M'
+inst✝² : Module R M'
+inst✝¹ : AddCommGroup Q'
+inst✝ : Module R Q'
+n : ℕ
+f : N →ₗ[R] M
+b : Module.Basis (Fin n) R N
+g : M →ₗ[R] Q
+hExact : Function.Exact ⇑f ⇑g
+hg : Function.Surjective ⇑g
+q : Module.Basis (Fin 1) R Q
+e : M ≃ₗ[R] N × Q
+hf : ∀ (x : N), e (f x) = (x, 0)
+he : ∀ (x : M), g x = (e x).2
+f' : N' →ₗ[R] M'
+g' : M' →ₗ[R] Q'
+hExact' : Function.Exact ⇑f' ⇑g'
+hg' : Function.Surjective ⇑g'
+q' : Module.Basis (Fin 1) R Q'
+e' : M' ≃ₗ[R] N' × Q'
+hf' : ∀ (x : N'), e' (f' x) = (x, 0)
+he' : ∀ (x : M'), g' x = (e' x).2
+uN : N ≃ₗ[R] N'
+uM : M ≃ₗ[R] M'
+uQ : Q ≃ₗ[R] Q'
+φ : Module.Dual R ↥(⋀[R]^n N)
+x : M
+hv : ⇑↑uM ∘ Fin.snoc (fun j => f (b j)) x = Fin.snoc (fun j => f' ((b.map uN) j)) (uM x)
+hb : (exteriorPower.map n ↑uN.symm) ((exteriorPower.ιMulti R n) ⇑(b.map uN)) = (exteriorPower.ιMulti R n) ⇑b
+⊢ φ ((exteriorPower.ιMulti R n) ⇑b) • g' (uM x) = φ ((exteriorPower.ιMulti R n) ⇑b) • uQ (g x)
+error: RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean:71:45: Unknown identifier `hN`
+error: RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean:71:48: Unknown identifier `hQ`
+error: Lean exited with code 1
+Some required targets logged failures:
+- RequestProject.Archimedean.ConormalTensorAdjunctionNaturality
+error: build failed

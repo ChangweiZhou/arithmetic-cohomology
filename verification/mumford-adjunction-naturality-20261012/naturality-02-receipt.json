@@ -1,0 +1,367 @@
+{
+  "status": "checked source and audited endpoints; not yet published",
+  "created_utc": "2026-10-12T03:58:47.063366+00:00",
+  "publisher": "/root/prove_mumford_isomorphism",
+  "branch": "codex/mumford-branch",
+  "producer": "RequestProject.Archimedean.ConormalTensorAdjunctionNaturality",
+  "audit": "Verification/ConormalTensorAdjunctionNaturalityAudit.lean",
+  "producer_session": 72233,
+  "audit_session": 91458,
+  "producer_exit": 0,
+  "audit_exit": 0,
+  "axiom_reports": 2,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "declarations": [
+    "ArithCoh.Archimedean.conormalTensorAdjunction_naturality_lift",
+    "ArithCoh.Archimedean.conormalTensorAdjunction_naturality_tmul"
+  ],
+  "claim": "Normalized conormal tensor adjunction commutes with isomorphisms of the actual exact sequences satisfying the two literal commuting squares.",
+  "remaining": "Does not identify original global omegaAdj with intrinsic Kahler differentials; global sheaf attachment, restriction/overlap gluing, dual-H0 and trace naturality remain.",
+  "scope": {
+    "RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean": {
+      "sha256": "657644c5557986172b6d33ebd58eec9cfd7fcaaf1ad8c3b7d398ecb87ba69fe5",
+      "mumford_status": "absent"
+    },
+    "RequestProject/Archimedean/ConormalAdjunctionNormalization.lean": {
+      "sha256": "4140dad6f799d2e4c6a0f574a66cd3057bbd72bd5c4ad735095114622f7038a2",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/ConormalTensorAdjunction.lean": {
+      "sha256": "113cbcc0ec67e0b80fe5deedae0a74252ad8262bbdfa24c4fdc44cf730ab7d3f",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/ConormalWedgeBasisChange.lean": {
+      "sha256": "494a21ceafb86adc92861d490e952d93d53b5c8846c9802172c6805685aea69c",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/ConormalWedgeEquivalence.lean": {
+      "sha256": "dcfa6e80eeeda2f13d79812f5dceff59457a6264d1375ec4f5a892a823b89299",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/ConormalWedgeDescent.lean": {
+      "sha256": "4ed2786e6c7c1f1afda3b0da1ba26b3c92fb74619d417db13b1c8ace01e27ed2",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/TopExteriorBasisCoordinate.lean": {
+      "sha256": "164a167c4f4d234c39c09459d8d828533fb7757b1f8d6f2f51b0f3a2c7b00c03",
+      "mumford_status": "equal"
+    },
+    "RequestProject/Archimedean/AlternatingMatrixAction.lean": {
+      "sha256": "e4a1faa7d08854a632fbb8a8c1417794de963c5e3307109392c897f82687014e",
+      "mumford_status": "equal"
+    },
+    "Verification/ConormalTensorAdjunctionNaturalityAudit.lean": {
+      "sha256": "32621a50a1595d094e777db22f6f2ad8e708474b8898f0ec2e6efc6ad086984c",
+      "mumford_status": "absent"
+    }
+  },
+  "accepted_checks": {
+    "RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean": {
+      "started_at_utc": "2026-10-12T03:57:39.853178+00:00",
+      "finished_at_utc": "2026-10-12T03:57:44.855985+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalTensorAdjunctionNaturality.lean": "657644c5557986172b6d33ebd58eec9cfd7fcaaf1ad8c3b7d398ecb87ba69fe5"
+      },
+      "source_unchanged": true,
+      "seconds": 5.003,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4799904,
+        "VmSize": 4799904,
+        "VmHWM": 2603840,
+        "VmRSS": 2603840
+      },
+      "peak_child_rss_kb": 2603388
+    },
+    "RequestProject/Archimedean/ConormalAdjunctionNormalization.lean": {
+      "started_at_utc": "2026-10-12T03:55:03.130544+00:00",
+      "finished_at_utc": "2026-10-12T03:55:06.180411+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalAdjunctionNormalization.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalAdjunctionNormalization.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalAdjunctionNormalization.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalAdjunctionNormalization.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalAdjunctionNormalization.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalAdjunctionNormalization.lean": "4140dad6f799d2e4c6a0f574a66cd3057bbd72bd5c4ad735095114622f7038a2"
+      },
+      "source_unchanged": true,
+      "seconds": 3.044,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4937948,
+        "VmSize": 4872448,
+        "VmHWM": 2561160,
+        "VmRSS": 2561160
+      },
+      "peak_child_rss_kb": 2571140
+    },
+    "RequestProject/Archimedean/ConormalTensorAdjunction.lean": {
+      "started_at_utc": "2026-10-12T03:54:58.843247+00:00",
+      "finished_at_utc": "2026-10-12T03:55:03.027300+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalTensorAdjunction.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunction.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalTensorAdjunction.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunction.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalTensorAdjunction.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalTensorAdjunction.lean": "113cbcc0ec67e0b80fe5deedae0a74252ad8262bbdfa24c4fdc44cf730ab7d3f"
+      },
+      "source_unchanged": true,
+      "seconds": 4.184,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4945768,
+        "VmSize": 4945768,
+        "VmHWM": 2603252,
+        "VmRSS": 2603252
+      },
+      "peak_child_rss_kb": 2607224
+    },
+    "RequestProject/Archimedean/ConormalWedgeBasisChange.lean": {
+      "started_at_utc": "2026-10-12T03:54:55.303236+00:00",
+      "finished_at_utc": "2026-10-12T03:54:58.732645+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeBasisChange.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeBasisChange.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeBasisChange.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeBasisChange.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeBasisChange.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeBasisChange.lean": "494a21ceafb86adc92861d490e952d93d53b5c8846c9802172c6805685aea69c"
+      },
+      "source_unchanged": true,
+      "seconds": 3.429,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4863472,
+        "VmSize": 4797972,
+        "VmHWM": 2576624,
+        "VmRSS": 2576624
+      },
+      "peak_child_rss_kb": 2588232
+    },
+    "RequestProject/Archimedean/ConormalWedgeEquivalence.lean": {
+      "started_at_utc": "2026-10-12T03:54:51.448352+00:00",
+      "finished_at_utc": "2026-10-12T03:54:55.180534+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeEquivalence.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeEquivalence.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeEquivalence.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeEquivalence.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeEquivalence.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeEquivalence.lean": "dcfa6e80eeeda2f13d79812f5dceff59457a6264d1375ec4f5a892a823b89299"
+      },
+      "source_unchanged": true,
+      "seconds": 3.732,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4723172,
+        "VmSize": 4723172,
+        "VmHWM": 2567172,
+        "VmRSS": 2567172
+      },
+      "peak_child_rss_kb": 2578944
+    },
+    "RequestProject/Archimedean/ConormalWedgeDescent.lean": {
+      "started_at_utc": "2026-10-12T03:54:39.868160+00:00",
+      "finished_at_utc": "2026-10-12T03:54:44.352277+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeDescent.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeDescent.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/ConormalWedgeDescent.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeDescent.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/ConormalWedgeDescent.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/ConormalWedgeDescent.lean": "4ed2786e6c7c1f1afda3b0da1ba26b3c92fb74619d417db13b1c8ace01e27ed2"
+      },
+      "source_unchanged": true,
+      "seconds": 4.484,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4769416,
+        "VmSize": 4769416,
+        "VmHWM": 2542980,
+        "VmRSS": 2542980
+      },
+      "peak_child_rss_kb": 2542628
+    },
+    "RequestProject/Archimedean/TopExteriorBasisCoordinate.lean": {
+      "started_at_utc": "2026-10-12T03:54:47.787979+00:00",
+      "finished_at_utc": "2026-10-12T03:54:51.354050+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/TopExteriorBasisCoordinate.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/TopExteriorBasisCoordinate.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/TopExteriorBasisCoordinate.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/TopExteriorBasisCoordinate.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/TopExteriorBasisCoordinate.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/TopExteriorBasisCoordinate.lean": "164a167c4f4d234c39c09459d8d828533fb7757b1f8d6f2f51b0f3a2c7b00c03"
+      },
+      "source_unchanged": true,
+      "seconds": 3.566,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 3982620,
+        "VmSize": 3982620,
+        "VmHWM": 1370664,
+        "VmRSS": 1370112
+      },
+      "peak_child_rss_kb": 1379044
+    },
+    "RequestProject/Archimedean/AlternatingMatrixAction.lean": {
+      "started_at_utc": "2026-10-12T03:54:44.514583+00:00",
+      "finished_at_utc": "2026-10-12T03:54:47.693885+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/AlternatingMatrixAction.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/AlternatingMatrixAction.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/AlternatingMatrixAction.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/AlternatingMatrixAction.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/AlternatingMatrixAction.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/AlternatingMatrixAction.lean": "e4a1faa7d08854a632fbb8a8c1417794de963c5e3307109392c897f82687014e"
+      },
+      "source_unchanged": true,
+      "seconds": 3.179,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4121796,
+        "VmSize": 4057324,
+        "VmHWM": 1377372,
+        "VmRSS": 1377372
+      },
+      "peak_child_rss_kb": 1377088
+    },
+    "Verification/ConormalTensorAdjunctionNaturalityAudit.lean": {
+      "started_at_utc": "2026-10-12T03:57:51.278044+00:00",
+      "finished_at_utc": "2026-10-12T03:57:54.254008+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/ConormalTensorAdjunctionNaturalityAudit.lean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/ConormalTensorAdjunctionNaturalityAudit.lean": "32621a50a1595d094e777db22f6f2ad8e708474b8898f0ec2e6efc6ad086984c"
+      },
+      "source_unchanged": true,
+      "seconds": 2.976,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4569820,
+        "VmSize": 4504284,
+        "VmHWM": 2528260,
+        "VmRSS": 2528260
+      },
+      "peak_child_rss_kb": 2529944
+    }
+  },
+  "logs": {
+    "build-logs/naturality-01.log": "27dc482aaf940330913ff60d4592aea5a8805c271245e3446d525b750fd530a3",
+    "build-logs/naturality-02.log": "2cce7f3d274ee898bb23022a8c58fe2f7f60d9ed10174e606822dae028a22db5",
+    "build-logs/naturality-02-audit.log": "8b6381296617dfe553048bc631633d185639594a65bddb2ce98868fba1c8a87b",
+    "build-logs/naturality-02-source-binding.json": "8a9dc653d76f868be4ef23c524d087686f06886ee6e8452c603d7542d3d23220"
+  }
+}
