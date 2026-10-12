@@ -1,0 +1,16 @@
+import RequestProject.SerreLambda.ArithmeticOriginalTopExtSerreDeterminant
+
+/-! Stage only: not executed. Original S6 trace, original smart
+Cech two-term inverse and geometric determinant transport. -/
+
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison_leftInverse
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison_rightInverse
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison_naturality
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreLambdaTransport_eq_CechDeterminant
+#check @ArithCoh.SerreLambda.SERRE_lambda_originalTopExt_eq_recomputed_geometric
+#check @ArithCoh.SerreLambda.SERRE_lambda_originalTopExt_eq_cover_family
+
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison_leftInverse
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechComparison_naturality
+#print axioms ArithCoh.SerreLambda.SERRE_lambda_originalTopExt_eq_recomputed_geometric
