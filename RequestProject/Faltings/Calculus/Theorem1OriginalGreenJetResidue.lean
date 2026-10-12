@@ -1,6 +1,6 @@
 import RequestProject.Archimedean.ComplexFibreOriginalLengthTwoBasis
 import RequestProject.Archimedean.ComplexFibreCartierGreenWeight
-import RequestProject.Archimedean.ComplexFibreOriginalPoleDatum
+import RequestProject.Archimedean.ComplexFibreOriginalGreenDualMetric
 import RequestProject.Faltings.Calculus.Theorem1OriginalGreenResidueCovariance
 
 /-!
