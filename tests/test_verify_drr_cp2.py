@@ -52,3 +52,31 @@ def test_bound_rejected():
         r=Path(temp);setup(r,'module\n')
         c=subprocess.run([sys.executable,SCRIPT,'--root',str(r),'--stage','RequestProject.Demo.Core','--timeout','301'],capture_output=True,text=True)
         assert c.returncode==2 and '300' in c.stderr
+
+def test_plane_family_dry_run():
+    """The new plane family must be ordered, and never report a Lean receipt."""
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        folder = root / 'RequestProject' / 'Mumford'
+        folder.mkdir(parents=True)
+        modules = (
+            'PrincipalConormalUnit',
+            'PrincipalConormalNormalDualUnit',
+            'PlaneEquationUnitAdjunction',
+            'PlanePresentationUnitComparison',
+            'PlaneSeparateAdjunctionTransport',
+            'PlaneSeparateAdjunctionTensor',
+            'PlaneSeparateAdjunctionTensorEquiv',
+        )
+        for name in modules:
+            (folder / (name + '.lean')).write_text('module\n')
+        (root / 'lean-toolchain').write_text('leanprover/lean4:v4.28.0\n')
+        (root / 'lake-manifest.json').write_text('{}')
+        done = subprocess.run(
+            [sys.executable, SCRIPT, '--root', str(root), '--family',
+             'plane', '--dry-run'], capture_output=True, text=True)
+        result = json.loads(done.stdout)
+        assert done.returncode == 0
+        assert result['phase'] == 'plan_only'
+        assert not result['passed'] and not result['kernel_verified']
+        assert [module.rsplit('.', 1)[-1] for module in result['stages']] == list(modules)

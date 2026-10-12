@@ -32,6 +32,16 @@ NODAL = [
     'RequestProject.Mumford.NodeMixedUnitSwap',
     'RequestProject.Mumford.NodeTwoUnitComposition',
 ]
+PLANE = [
+    'RequestProject.Mumford.PrincipalConormalUnit',
+    'RequestProject.Mumford.PrincipalConormalNormalDualUnit',
+    'RequestProject.Mumford.PlaneEquationUnitAdjunction',
+    'RequestProject.Mumford.PlanePresentationUnitComparison',
+    'RequestProject.Mumford.PlaneSeparateAdjunctionTransport',
+    'RequestProject.Mumford.PlaneSeparateAdjunctionTensor',
+    'RequestProject.Mumford.PlaneSeparateAdjunctionTensorEquiv',
+]
+
 TORSION = [
     'RequestProject.DRR.Noether.TorsionQuotientDeterminant',
     'RequestProject.DRR.Noether.TorsionNodeDeterminant',
@@ -146,7 +156,7 @@ def run(cmd: list[str], root: Path, log: Path, seconds: int) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
-    ap.add_argument('--family', choices=('nodal', 'torsion', 'both'), default='nodal')
+    ap.add_argument('--family', choices=('nodal', 'plane', 'torsion', 'both', 'all'), default='nodal')
     ap.add_argument('--stage', action='append', default=[], help='Explicit module(s) instead of a family')
     ap.add_argument('--timeout', type=int, default=300, help='Hard bound in seconds PER process (max 300)')
     ap.add_argument('--dry-run', action='store_true', help='Validate closure/plan, do NOT compile')
@@ -155,8 +165,14 @@ def main(argv: list[str] | None = None) -> int:
     if not 0 < args.timeout <= 300:
         ap.error('--timeout must be between 1 and 300 seconds')
     root = args.root.resolve()
-    stages = args.stage or (NODAL if args.family == 'nodal' else
-                            TORSION if args.family == 'torsion' else NODAL + TORSION)
+    family_stages = {
+        'nodal': NODAL,
+        'plane': PLANE,
+        'torsion': TORSION,
+        'both': NODAL + TORSION,
+        'all': NODAL + PLANE + TORSION,
+    }
+    stages = args.stage or family_stages[args.family]
     requested_audits = {
         m: AUDIT_OVERRIDE.get(m, m + 'Audit') for m in stages
     }

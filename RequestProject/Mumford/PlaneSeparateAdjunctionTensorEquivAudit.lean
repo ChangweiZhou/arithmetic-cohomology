@@ -1,0 +1,12 @@
+import RequestProject.Mumford.PlaneSeparateAdjunctionTensorEquiv
+
+/-! Focused #print axioms requests, NOT Lean kernel receipts until executed. -/
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransportInverse
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransportInverse_frame
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransport_inverse_right
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransport_inverse_left
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransportAddEquiv
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransportAddEquiv_smul
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransportInverse_smul
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.adjunctionTransport_inverse_all
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTensorEquiv.tensorTransport_eq_adjunction_conjugation
