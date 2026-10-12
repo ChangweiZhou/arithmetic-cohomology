@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardHyperellipticNodalGeometry
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Ring

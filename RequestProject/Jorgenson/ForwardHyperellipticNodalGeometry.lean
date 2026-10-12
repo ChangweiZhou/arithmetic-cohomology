@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
