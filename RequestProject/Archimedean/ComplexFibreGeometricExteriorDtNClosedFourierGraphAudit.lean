@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNClosedFourierGraph
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_graph_in_fourier_bounded
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_domain_mem_absD
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_action_eq_fourier_plus_bounded
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_absD_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_normal_norm_le_absD
