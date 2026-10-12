@@ -1,5 +1,13 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Current end-to-end gap map
+
+The [source-backed backward-bisected gap tree](FALTINGS_END_TO_END_GAP_TREE_2026-10-12.md) covers all nine major theorem targets, with RR first and separate Noether and arithmetic-divisor-zeta branches. It distinguishes proved narrower producers, conditional consumers, unvalidated candidates, and missing geometric mathematics. Its [source binding](../verification/faltings-end-to-end-gap-map-20261012/source-binding.json) records the exact source versions. It is a proof-boundary report, not a kernel acceptance receipt.
+
+The material correction is that Faltings constructs his determinant metric recursively from the original insertion maps and independent Green fibre norms, then proves coherence and theta descent. A later comparison to the spectral/Quillen norm is an additional DRR/Jorgenson objective. The immediate Faltings proof remains the actual point-fibre coefficient and norm descent.
+
+Main has advanced to a3bb75af; the map includes its checked Green/insertion, finite intersection-weight, node, and original H0 unit-orbit substeps. The two import-only repairs in TwoChartGluing and TwoChartCharts have passed 19 affected-source checks through the original principal Kähler basis; [the source-bound receipt](../verification/faltings-narrow-import-repair-20261012/receipt.json) records the exact limits and logs. The complete permitted branch scope has not passed. Parshin and dependent targets are excluded from the active effort. Current validation uses small producer checks and import bisection; no broad new build is scheduled. Historical sections below retain their original dates and scope.
+
 ## Checked build-repair update
 
 The [focused repair checkpoint](../verification/faltings-focused-repairs-20261012/README.md) checks 18 repaired Faltings calculation modules plus the empty starter cleanup, with 63 standard-only recursive reports. The full branch build remains pending at a protected Parshin resource failure. Uncompiled point-fibre work is excluded.
