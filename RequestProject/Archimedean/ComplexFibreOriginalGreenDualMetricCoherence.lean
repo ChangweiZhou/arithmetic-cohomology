@@ -106,8 +106,8 @@ theorem complexFibreOriginalGreenDualNorm_equation_independent
       complexFibreCartierGreenNormCoefficient C σ hSmooth P A hConnected
         q W i a hW r t₁ z /
         ‖cartierPointEquationEvaluation U y hp u‖ := by
-    simpa only [complexFibreCartierGreenNormCoefficient, R] using
-      (hEval ▸ hWeight)
+    rw [hEval]
+    simpa only [complexFibreCartierGreenNormCoefficient, R] using hWeight
   exact cartierGeometricPointDualNorm_change
     x.ker U t₁ t₂ ht₁ ht₂ h₁ h₂ y hp
     u hu
