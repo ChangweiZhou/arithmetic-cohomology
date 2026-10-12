@@ -137,13 +137,21 @@ theorem complexFibreOriginalLengthTwo_dslope_mul
   · have hs : E w s =
         E z s + (w-z) * dslope (fun x => E x s) z w := by
       have hh := sub_smul_dslope (fun x => E x s) z w
-      apply eq_add_of_sub_eq
-      simpa only [smul_eq_mul] using hh.symm
+      calc
+        E w s = (E w s - E z s) + E z s := by ring
+        _ = E z s + (w-z) * dslope (fun x => E x s) z w := by
+          rw [← show (w-z) * dslope (fun x => E x s) z w =
+            E w s - E z s from by simpa only [smul_eq_mul] using hh]
+          ring
     have ht : E w t =
         E z t + (w-z) * dslope (fun x => E x t) z w := by
       have hh := sub_smul_dslope (fun x => E x t) z w
-      apply eq_add_of_sub_eq
-      simpa only [smul_eq_mul] using hh.symm
+      calc
+        E w t = (E w t - E z t) + E z t := by ring
+        _ = E z t + (w-z) * dslope (fun x => E x t) z w := by
+          rw [← show (w-z) * dslope (fun x => E x t) z w =
+            E w t - E z t from by simpa only [smul_eq_mul] using hh]
+          ring
     rw [dslope_of_ne _ h, slope_def_field]
     change
       (E w (s*t) - E z (s*t)) / (w-z) =
