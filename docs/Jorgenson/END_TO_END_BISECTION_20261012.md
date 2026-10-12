@@ -203,8 +203,10 @@ computes the actual finite Schur-block determinant and supplies the normalized
 zero-argument logarithmic limit. Limiting positivity and geometric period
 identification remain explicit inputs.
 
-After that, the next bridge is positive-definite period-block coercivity
-and the actual normalized plumbing/characteristic comparison. Coordinate
+The subsequent [strict-positive coercivity producer](FINITE_POSITIVE_COERCIVITY_MILESTONE_20261012.md)
+uses compactness to construct the limiting block’s numeric coercivity constant.
+The next geometric bridge is positivity of the actual period block and the
+normalized plumbing/characteristic comparison. Coordinate
 the geometric family with Wentworth rather than build two incompatible
 families. Reuse DRR's original operator/heat-zeta construction for the
 spectral arms, Faltings's original Green/residue/insertion route for

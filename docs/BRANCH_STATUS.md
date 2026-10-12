@@ -18,6 +18,7 @@ dated reports remain historical evidence.
 8. [Checked arbitrary-genus one-node theta producer](Jorgenson/FINITE_THETA_ONE_NODE_KERNEL_MILESTONE_20261012.md).
 9. [Checked coercivity from convergent period blocks](Jorgenson/FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md).
 10. [Checked one-node theta polarization factor](Jorgenson/FINITE_THETA_POLARIZATION_MILESTONE_20261012.md).
+11. [Checked finite coercivity from strict positivity](Jorgenson/FINITE_POSITIVE_COERCIVITY_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -42,6 +43,11 @@ The finite-theta polarization producer also passes four standard-only
 reports and two examples. Its exact block determinant supplies the half-log
 normalizing factor for the zero-argument theta limit. Actual period-block
 identification and limiting positivity remain inputs.
+
+The strict-positive finite quadratic-form producer also passes one
+standard-only report and two examples. Compactness now supplies the numeric
+coercivity constant required by the convergent-period bridge; geometric
+strict positivity remains an explicit input.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
