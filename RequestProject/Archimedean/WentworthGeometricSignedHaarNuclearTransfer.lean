@@ -128,8 +128,14 @@ theorem complexFibreGeometricSignedHaarTransfer_linear_eps
   have h := signedHaarTransferComposed_linear_small_eps
     eps heps0 hepsHalf Eop
     (2 * ‖haarRealPartToE‖) hK hE
-  simpa only [complexFibreGeometricSignedHaarTransferTerm] using
-    h.trans_eq (by ring)
+  have hMass :
+      (∑' n : ℕ, ‖complexFibreGeometricSignedHaarTransferTerm
+        C σ hSmooth P A j a b hab hBj eps n‖) ≤
+      32 * (2 * ‖haarRealPartToE‖) * eps := by
+    simpa only [complexFibreGeometricSignedHaarTransferTerm] using h
+  calc
+    _ ≤ 32 * (2 * ‖haarRealPartToE‖) * eps := hMass
+    _ = 64 * ‖haarRealPartToE‖ * eps := by ring
 
 end ArithCoh.Archimedean
 end
