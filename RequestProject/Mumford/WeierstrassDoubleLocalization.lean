@@ -50,8 +50,16 @@ abbrev infinityZThenDerivative := infinityOverlapNeighborhood a
 at z*G_z by Away.mul', the second by Away.mul; no algebra map is
 a theorem premise or a choice in this definition. -/
 noncomputable def doubleLocalizationEquiv :
-    infinityZThenDerivative a ≃ₐ[B a] infinityDerivativeThenZ a :=
-  IsLocalization.algEquiv
+    infinityZThenDerivative a ≃ₐ[B a] infinityDerivativeThenZ a := by
+  letI : IsLocalization.Away
+      (infinityZ a * infinityPartialZ a) (infinityZThenDerivative a) :=
+    IsLocalization.Away.mul' (yOverlap a) (infinityZThenDerivative a)
+      (infinityZ a) (infinityPartialZ a)
+  letI : IsLocalization.Away
+      (infinityZ a * infinityPartialZ a) (infinityDerivativeThenZ a) :=
+    IsLocalization.Away.mul (Bq a) (infinityDerivativeThenZ a)
+      (infinityPartialZ a) (infinityZ a)
+  exact IsLocalization.algEquiv
     (Submonoid.powers (infinityZ a * infinityPartialZ a)) _ _
 
 /-- Identity on every original Y-chart element. -/
