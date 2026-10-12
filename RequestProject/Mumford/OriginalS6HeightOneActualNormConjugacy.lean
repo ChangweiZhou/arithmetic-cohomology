@@ -228,13 +228,34 @@ theorem originalS6HeightOnePositiveNorm_conjugacy :
   have hP := originalOmegaQ1LocalScalar_ne_zero v C E a
   have hT := originalOmegaSquaredQ2LocalScalar_ne_zero v C E a
   have hB := originalCartierBLocalScalar_ne_zero v C E a
+  have hdualP :
+      (detCoordinate bP).dualMap
+        (LinearMap.id : Module.Dual S S) =
+          (detCoordinate bP).toLinearMap := by
+    apply LinearMap.ext
+    intro x
+    rfl
+  have hdualB :
+      (detCoordinate bB).dualMap
+        (LinearMap.id : Module.Dual S S) =
+          (detCoordinate bB).toLinearMap := by
+    apply LinearMap.ext
+    intro x
+    rfl
+  have hSource :
+      positiveFrameTensor (detCoordinate bT) (detCoordinate bP) =
+        detVector bT ⊗ₜ[S] (detCoordinate bP).toLinearMap := by
+    simp [positiveFrameTensor, detCoordinate_symm_apply, hdualP]
+  have hTarget :
+      positiveFrameTensor (detCoordinate bP) (detCoordinate bB) =
+        detVector bP ⊗ₜ[S] (detCoordinate bB).toLinearMap := by
+    simp [positiveFrameTensor, detCoordinate_symm_apply, hdualB]
   have hGen :
       (originalOmegaLocalPositiveNormExterior C E a v)
         (positiveFrameTensor (detCoordinate bT) (detCoordinate bP)) =
       positiveFrameTensor (detCoordinate bP) (detCoordinate bB) := by
     have h := originalOmegaHeightOnePositiveNorm_generator C E a v
-    simpa only [positiveFrameTensor, detCoordinate_symm_apply,
-      one_smul, LinearEquiv.dualMap_apply] using h
+    simpa only [hSource, hTarget] using h
   have hPrincipal :=
     positiveMap_principalConjugacy
       (detCoordinate bT) (detCoordinate bP) (detCoordinate bB)
