@@ -249,7 +249,7 @@ from the genuine compact COMPLEX circle |z|=sqrt(||t||). -/
 theorem OriginalBalancedCutPlumbing.crossCapSeamGraph_compact :
     IsCompact pl.crossCapSeamGraph := by
   letI : CompactSpace pl.SeamCircle :=
-    pl.seamComplexCircle_compact.iff_compactSpace.mp
+    isCompact_iff_compactSpace.mp pl.seamComplexCircle_compact
   exact isCompact_range pl.seamPairOnCircle_continuous
 
 /-- MAIN CLOSED-SEWING prerequisite: the ACTUAL cross-cap
