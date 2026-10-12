@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Archimedean.WentworthTwoGeneratorGraphCore
 public import RequestProject.Archimedean.WentworthGeometricFourierCoreReduction
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Analysis.Normed.Operator.Prod
 
 set_option autoImplicit false
 
