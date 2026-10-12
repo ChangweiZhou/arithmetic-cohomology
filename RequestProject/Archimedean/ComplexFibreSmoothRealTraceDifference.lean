@@ -27,13 +27,10 @@ namespace ArithCoh.Archimedean
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
-local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance smoothRealTraceDifferenceTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
 
 /-- The original smooth real-part projection as a REAL-linear operator,
 not incorrectly as a complex-linear operator. -/
@@ -52,15 +49,15 @@ def complexFibreSmoothScalarRealProjectionLinear :
     funext p
     change ((((r : ℝ) • f.val p).re : ℝ) : ℂ) =
       (r : ℝ) • ((f.val p).re : ℂ)
-    simp only [Complex.smul_re, Complex.real_smul, Complex.ofReal_mul]
+    simp [Complex.real_smul, Complex.mul_re]
 
 /-- The actual smooth real circle-trace difference, retaining the original
 frame chart and the original probability-Haar circle Hilbert space.
 The map is real-linear, as required by the real-part projection. -/
 def complexFibreSmoothScalarRealCircleTraceDifference
-    (j : ComplexFibreLineFrameChartIndex C σ O) (b : ℝ)
+    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target)
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
     (a : ℝ) :
     complexFibreSmoothScalarSubmodule C σ hSmooth →ₗ[ℝ]
       WentworthCircle.H :=
@@ -82,23 +79,32 @@ theorem complexFibreRealCircleTraceDifferenceConstant_sq
     (a b : ℝ) (hab : a ≤ b) :
     complexFibreRealCircleTraceDifferenceConstant a b ^ 2 =
       (2 * Real.pi)⁻¹ * ((b - a) * 4) := by
-  exact Real.sq_sqrt (by positivity)
+  change Real.sqrt ((2 * Real.pi)⁻¹ * ((b - a) * 4)) ^ 2 = _
+  exact Real.sq_sqrt (mul_nonneg (by positivity)
+    (mul_nonneg (sub_nonneg.mpr hab) (by norm_num)))
 
 /-- The smooth real trace difference is bounded by the *actual*
 Dolbeault graph norm, using the exact original scalar graph identity.
 There are no scalar-density or trace compatibility hypotheses. -/
 theorem complexFibreSmoothScalarRealCircleTraceDifference_norm_le_graph
-    (j : ComplexFibreLineFrameChartIndex C σ O) (a b : ℝ)
+    (P : ComplexFibreFiniteFramePartition C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (a b : ℝ)
     (hab : a < b)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target)
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
     ‖complexFibreSmoothScalarRealCircleTraceDifference C σ hSmooth j b hBj a f‖ ≤
       complexFibreRealCircleTraceDifferenceConstant a b *
         ‖complexFibreScalarSmoothGraphCore C σ hSmooth P A f‖ := by
   let c : ℝ := (2 * Real.pi)⁻¹ * ((b - a) * 4)
   let k : ℝ := complexFibreRealCircleTraceDifferenceConstant a b
-  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hc : 0 ≤ c := by
+    dsimp only [c]
+    exact mul_nonneg (by positivity)
+      (mul_nonneg (sub_nonneg.mpr hab.le) (by norm_num))
   have hk : 0 ≤ k := complexFibreRealCircleTraceDifferenceConstant_nonneg a b
   have hk2 : k ^ 2 = c := by
     simpa only [k, c] using
@@ -108,7 +114,7 @@ theorem complexFibreSmoothScalarRealCircleTraceDifference_norm_le_graph
     rw [complexFibreScalarSmoothGraphCore_norm_sq C σ hSmooth P A f]
     exact le_add_of_nonneg_left
       (sq_nonneg ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖)
-  have hSmooth :=
+  have hTraceBound :=
     complexFibreSmoothScalar_realPart_circleTrace_difference_energy_le
       C σ hSmooth P A f j a b hab hBj
   have hsq :
@@ -120,7 +126,7 @@ theorem complexFibreSmoothScalarRealCircleTraceDifference_norm_le_graph
         (complexFibreSmoothScalarRealPart C σ hSmooth f)‖ ^ 2 ≤ _
     calc
       _ ≤ (2 * Real.pi)⁻¹ * ((b - a) *
-          (4 * complexFibreScalarDbarEnergy C σ hSmooth P f)) := hSmooth
+          (4 * complexFibreScalarDbarEnergy C σ hSmooth P f)) := hTraceBound
       _ = c * complexFibreScalarDbarEnergy C σ hSmooth P f := by
         dsimp [c]
         ring

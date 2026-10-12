@@ -26,32 +26,33 @@ namespace ArithCoh.Archimedean
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
-local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance uniformRealAreaTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
 
 /-- The weight m is chosen ONCE from actual geometric compactness;
 the resulting original coordinate-disk mass inequality holds for every
 smooth scalar f with exactly that same m. -/
 theorem exists_complexFibreUniformRealDiskAreaAnchor
-    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (P : ComplexFibreFiniteFramePartition C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
     (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
     ∃ m : ℝ, 0 < m ∧
       ∀ f : complexFibreSmoothScalarSubmodule C σ hSmooth,
         m * (∫ z in Metric.closedBall (0 : ℂ) (Real.exp b),
-          (f.val ((complexFibreLineFrameChart C σ hSmooth O j).symm z)).re ^ 2) ≤
+          (f.val ((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).symm z)).re ^ 2) ≤
           ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖ ^ 2 := by
   obtain ⟨m, hm, hweight⟩ :=
     complexFibreSmoothAreaDensity_closedDisk_pos_lower
       C σ hSmooth A j b hBj
   refine ⟨m, hm, ?_⟩
   intro f
-  let φ := complexFibreLineFrameChart C σ hSmooth O j
+  let φ := complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j
   let B := Metric.closedBall (0 : ℂ) (Real.exp b)
   have hφ : ContinuousOn φ.symm B := φ.symm.continuousOn.mono hBj
   have hscalar : ContinuousOn
@@ -76,24 +77,22 @@ theorem exists_complexFibreUniformRealDiskAreaAnchor
         (hweight z hz) (sq_nonneg _))
   have hglobal :
       (∫ p in φ.symm '' B, (f.val p).re ^ 2
-        ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A) ≤
+        ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) ≤
         ∫ p, (f.val p).re ^ 2
-          ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A := by
+          ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A := by
     have hInt := complexFibreSmoothScalar_realSq_global_integrable
       C σ hSmooth P A f
-    simpa only [setIntegral_univ] using
-      (setIntegral_mono_set hInt.integrableOn
-        (Eventually.of_forall (fun p => sq_nonneg ((f.val p).re)))
-        (Set.subset_univ (φ.symm '' B)).eventuallySubset)
+    exact setIntegral_le_integral (s := φ.symm '' B) hInt
+      (ae_of_all _ (fun p => sq_nonneg ((f.val p).re)))
   calc
     m * (∫ z in B, (f.val (φ.symm z)).re ^ 2) ≤
         ∫ z in B, A.weight j z * (f.val (φ.symm z)).re ^ 2 := hlocal
     _ = ∫ p in φ.symm '' B, (f.val p).re ^ 2
-          ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A :=
+          ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A :=
       (complexFibreSmoothScalar_realSq_compactChart_integral
         C σ hSmooth P A f j B (isCompact_closedBall _ _) hBj).symm
     _ ≤ ∫ p, (f.val p).re ^ 2
-          ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A := hglobal
+          ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A := hglobal
     _ ≤ ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖ ^ 2 :=
       complexFibreSmoothScalar_realSq_integral_le_areaL2_norm_sq
         C σ hSmooth P A f
@@ -102,10 +101,14 @@ theorem exists_complexFibreUniformRealDiskAreaAnchor
 coordinate disk to the actual real Cartesian annulus of each field.
 The positive m depends on P,A,j,b but NOT on f or the inner radii. -/
 theorem exists_complexFibreUniformRealAnnulusAreaAnchor
-    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (P : ComplexFibreFiniteFramePartition C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
     (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
     ∃ m : ℝ, 0 < m ∧
       ∀ (a c : ℝ), c ≤ b →
       ∀ f : complexFibreSmoothScalarSubmodule C σ hSmooth,
