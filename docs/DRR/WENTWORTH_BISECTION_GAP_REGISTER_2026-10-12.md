@@ -214,3 +214,28 @@ To claim the *actual physical* Wentworth Neumann jump, still prove all of:
 **Still OPEN:** Global physical-metric Dirichlet problem/normal identification with this constructed X_t, conformal boundary density and normal scaling; original jump determinant and 1/2 normalized limit (G2); BFK/disk gluing (G3); normalized Fay/period/Arakelov anomaly on SAME global family (G4); Faltings/delta and bosonization (G5). The explicitly constructed topological cut quotient cannot be substituted into any spectral/gluing identity without those geometric producers.
 
 **Certification caution:** All new files and all dependent G1B sources are source-level only; no Lean compilation or kernel/axiom audit. Do not infer acceptance from having no textual `sorry`. The next bisection stops at analytic neck chart/Hausdorff, NOT at a model determinant or recurrence.
+
+
+## 2026-10-12 latest iteration — G1C-2 Hausdorff, actual neck continuity and joint (t,z) collar
+
+**Permanent iteration-by-iteration status:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md). This section supersedes the preceding "first mathematical gap = Hausdorff" notes, but retains them as historical bisection checkpoints. All nine new modules are **UNCOMPILED SOURCE CANDIDATES**.
+
+**Bisection result:**
+
+1. `WentworthPlumbingOriginalClosedSeamGraph` constructs the original genuine cross-cap seam as a compact continuous image of the complex PHYSICAL sphere `|z|=sqrt(|t|)` through original marked chart inverses at `z` and `t/z`. The image is closed in the product of the two ORIGINAL compact cut curve carriers. No discontinuous real-argument lift is used to infer compactness.
+2. `WentworthPlumbingOriginalClosedEquivalence` derives the complete generated seam equivalence relation as the original preglued diagonal plus the positive-to-negative and negative-to-positive compact sphere graphs, hence CLOSED.
+3. `WentworthPlumbingOriginalGlobalHausdorff` proves a generic compact-Hausdorff closed-equivalence-quotient separation lemma explicitly: saturation of a closed subset is compact/closed under the relation's second projection; distinct compact equivalence classes descend disjoint open neighborhoods via the closed quotient projection. Applies it to the ACTUAL sewn compact original curve quotient, giving a source-level Hausdorff theorem, not a free instance.
+4. `WentworthPlumbingOriginalNeckInjective` proves the original `neckPoint` map injective through all four combinations of physical inner/outer sides and the proved no-cross-collapse seam law.
+5. `WentworthPlumbingOriginalNeckAnalyticOverlap` proves the ORIGINAL joint two-chart target domain open, containing the full balanced seam, with exact holomorphic nonvanishing reciprocal Jacobian `-t/z²`.
+6. `WentworthPlumbingOriginalExplicitNeckAnnulus` gives an explicit open annulus in the ORIGINAL target overlap, `|t|/exp(b_minus) < |z| < exp(b_plus)`, strictly containing `|z|=sqrt(|t|)`.
+7. `WentworthPlumbingOriginalNeckContinuous` proves continuity of the piecewise ORIGINAL quotient-valued neck map by closed inner/outer half-necks and the actual seam equality. Thus at source level, `neckPoint` is a CONTINUOUS INJECTION from a GENUINE OPEN subset of ℂ.
+8. `WentworthPlumbingOriginalEmbeddedSeam` proves the actual sewn seam is a CLOSED EMBEDDED physical complex circle; its image is exactly the intersection of the two original cut-surface images in the same quotient.
+9. `WentworthPlumbingOriginalJointHolomorphicNeck` constructs one fixed-pair **JOINT OPEN** parameter-coordinate domain `(t,z)` for all small noncentral original complex plumbing parameters, proves `z !=0`, jointly complex differentiable `(t,z) -> t/z`, and constructs the parameter-preserving map into the already defined dependent original sewn total point carrier.
+
+**Latest status G1C-2:** *PARTIALLY ADDRESSED*. Compact/Hausdorff quotient, exact embedded seam, open analytic reciprocal collar, and continuous injective `neckPoint` all now have source-level proof candidates. **FIRST STILL-MISSING ORIGINAL GEOMETRIC THEOREM:** `neckPoint` is open onto an open subset of the ACTUAL glued quotient with a continuous inverse, giving a true local homeomorphism; then transport the original plus/minus marked complex-curve holomorphic atlas to the sewn surface and prove all overlap transitions holomorphic. Neither openness of source nor continuous injectivity alone proves this.
+
+**Latest status G1C-3:** *PARTIALLY ADDRESSED*. True complex two-variable open neck with holomorphic `t/z` has a source candidate. The Sigma total point carrier still lacks a jointly varying topology, holomorphic structure, proper smooth morphism over the punctured t-disk, and stable nodal central fibre. The global family is NOT yet a constructed holomorphic smoothing.
+
+**Unchanged downstream open gates:** G1C-4 original global physical harmonic Dirichlet-to-Neumann trace and metric/normal comparison; G2 primed global jump determinant, trace ideal and actual normalized limit `1/2`; G3 BFK/disk gluing; G4 actual Fay/period/prime-form/Arakelov and exact anomaly coefficients; G5 original delta/Faltings and genus-one anchor to derive the genuine bosonization coefficient.
+
+**No Lean/lake compilation, CI, Actions, axiom audit, new branch or unrelated merge.** Only source candidates are committed. The immediate next iteration should attack the *original quotient neck map's OPEN IMAGE and continuous inverse*, then the full global holomorphic atlas; do not return to detached Fourier estimates or conditional determinant algebra.
