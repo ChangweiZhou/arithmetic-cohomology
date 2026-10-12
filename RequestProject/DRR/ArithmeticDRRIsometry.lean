@@ -7,6 +7,7 @@ public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma4
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma5
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma6
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma7
+public import RequestProject.DRR.IsometryDegreeBridgeCounterexample
 
 /-!
 # The correctly normalized arithmetic DRR isometry (assembly)
@@ -56,6 +57,15 @@ and states the dependency ledger.
 @[expose] public section
 
 namespace ArithCoh.DRR.Isometry
+
+/-- Explicitly quarantine the legacy degree bridge: it is impossible to
+instantiate because a fixed degree cannot vary with the scalar of an
+isomorphism of two identical metrized lines. This does not rule out the
+genuine fixed-scalar number-field theorem in Noether.Comparison. -/
+theorem no_legacy_universal_degree_bridge : ¬ Nonempty IsometryDegreeBridge := by
+  rintro ⟨B⟩
+  exact no_universal_isometryDegreeBridge B
+
 
 /-! ## The dependency ledger (auditor's accounting)
 
