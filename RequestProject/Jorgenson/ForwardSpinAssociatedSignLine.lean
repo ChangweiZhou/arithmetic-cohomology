@@ -255,9 +255,9 @@ theorem originalSpinAssociatedFiber_existsUnique
   · have hrep :
         originalSpinAssociatedClass c a b hb x (-p.2)=t := by
       rw [hDeck] at hp
-      rw [← originalSpinAssociatedClass_deck
+      rw [originalSpinAssociatedClass_deck
         c a b hb x (-p.2)] at hp
-      simpa using hp
+      simpa only [neg_neg] using hp
     refine ⟨-p.2,hrep,?_⟩
     intro v hv
     exact (originalSpinAssociatedClass_injective_at
