@@ -1,0 +1,28 @@
+name: DRR M2 self-adjoint square diagonal basis independence
+on:
+  push:
+    branches:
+      - codex/drr-branch
+    paths:
+      - 'RequestProject/Archimedean/HilbertBasisSelfAdjointSquareTrace.lean'
+      - 'RequestProject/Archimedean/HilbertBasisSelfAdjointSquareTraceAudit.lean'
+      - '.github/workflows/drr-m2-selfadjoint-square-trace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual self-adjoint square-summability transfer and basis trace independence
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Archimedean.HilbertBasisSelfAdjointSquareTraceAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

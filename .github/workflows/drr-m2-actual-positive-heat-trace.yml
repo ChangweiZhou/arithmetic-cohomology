@@ -1,0 +1,31 @@
+name: DRR M2 actual geometric positive heat trace
+on:
+  push:
+    branches:
+      - codex/drr-branch
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTrace.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingActualPositiveHeatTraceAudit.lean'
+      - '.github/workflows/drr-m2-actual-positive-heat-trace.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove geometric positive heat trace after exact harmonic zero-mode subtraction
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: 'RequestProject.Archimedean.ComplexFibreAreaScalingActualPositiveHeatTraceAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

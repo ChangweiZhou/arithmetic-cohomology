@@ -1,0 +1,10 @@
+import RequestProject.Mumford.NodeChartCotangentNaturality
+
+/-! CP2 nodal coordinate-induced residue comparison: focus the earliest source. -/
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.formCoefficientChange
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.nodeCotangentMap_unitChart
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.unitChart_preserves_nodeIdeal
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.residueFromCoordinateChange
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.residueFromCoordinateChange_mk
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.normalizedResidueChange
+#print axioms ArithCoh.Mumford.NodeChartCotangentNaturality.residueFromCoordinateChange_eq_normalized

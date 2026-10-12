@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.GagaLiteralSerreTrace
+
+open ArithCoh.Archimedean
+
+#check gagaActualSerreFunctional_eq_literalSerreIntegral
+#print axioms gagaActualSerreFunctional_eq_literalSerreIntegral

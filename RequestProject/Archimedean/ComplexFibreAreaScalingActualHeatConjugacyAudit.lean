@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreAreaScalingActualHeatConjugacy
+
+#check @ArithCoh.Archimedean.complexFibreAreaScaleInvEv_nonneg
+#check @ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_areaScale_eq_transported
+#check @ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_areaScale_conjugacy_apply
+
+#print axioms ArithCoh.Archimedean.complexFibreAreaScaleInvEv_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_areaScale_eq_transported
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedHeatNNReal_areaScale_conjugacy_apply

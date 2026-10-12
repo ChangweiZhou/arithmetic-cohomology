@@ -1,0 +1,43 @@
+name: DRR S4 actual Cech determinant bridge
+on:
+  push:
+    branches:
+      - codex/drr-branch
+    paths:
+      - 'RequestProject/DRR/MumfordS4Determinant.lean'
+      - 'RequestProject/DRR/MumfordS4ModuliModel.lean'
+      - 'RequestProject/DRR/MumfordS4ModelAudit.lean'
+      - '.github/workflows/drr-mumford-s4-model.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: drr-mumford-s4-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  s4-determinant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual S4 and moduli determinant adapters
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.DRR.MumfordS4ModelAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Reject proof escapes
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
+               RequestProject/DRR/MumfordS4Determinant.lean \
+               RequestProject/DRR/MumfordS4ModuliModel.lean; then
+            exit 1
+          fi
