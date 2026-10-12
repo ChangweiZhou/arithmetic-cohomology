@@ -320,3 +320,9 @@ The operator is now constructed from the closure of actual differentiated
 quotient-polynomial pairs. Its full Fourier-coordinate graph, closedness,
 dense domain and self-adjointness are proved. The full smooth-domain
 comparison, complex-period metric and area, and Kronecker determinant remain open.
+
+[Checked explicit elliptic coercivity and Fourier heat convergence](FLAT_TORUS_HEAT_SUMMABILITY_MILESTONE_20261012.md)
+An explicit sum-of-squares coercivity bound now controls the computed
+Fourier eigenvalues. The actual heat exponential series is summable at
+every positive time, by domination by the checked lattice Gaussian.
+The small-time coefficients and determinant evaluation remain open.

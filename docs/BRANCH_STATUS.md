@@ -28,6 +28,7 @@ dated reports remain historical evidence.
 18. [Checked self-adjointness of the maximal real diagonal graph](Jorgenson/HILBERT_DIAGONAL_SELFADJOINT_MILESTONE_20261012.md).
 19. [Checked actual quotient finite-polynomial differential values](Jorgenson/FLAT_TORUS_DIFFERENTIAL_POLYNOMIAL_MILESTONE_20261012.md).
 20. [Checked actual quotient differential graph closure](Jorgenson/FLAT_TORUS_CLOSED_LAPLACIAN_MILESTONE_20261012.md).
+21. [Checked explicit elliptic coercivity and Fourier heat convergence](Jorgenson/FLAT_TORUS_HEAT_SUMMABILITY_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -98,6 +99,11 @@ The operator is now constructed from the closure of actual differentiated
 quotient-polynomial pairs. Its full Fourier-coordinate graph, closedness,
 dense domain and self-adjointness are proved. The full smooth-domain
 comparison, complex-period metric and area, and Kronecker determinant remain open.
+
+An explicit sum-of-squares coercivity bound now controls the computed
+Fourier eigenvalues. The actual heat exponential series is summable at
+every positive time, by domination by the checked lattice Gaussian.
+The small-time coefficients and determinant evaluation remain open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
