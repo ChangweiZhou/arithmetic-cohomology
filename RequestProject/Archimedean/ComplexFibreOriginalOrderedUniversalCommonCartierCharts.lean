@@ -98,11 +98,14 @@ theorem complexFibreOriginalOrderedCommonCartierChart_exists
     complexFibreOriginalOrderedSecondIdeal_isInvertible C σ hSmooth x
   let V1 : X.affineOpens := X.affineBasicOpen a1
   let V2 : X.affineOpens := X.affineBasicOpen a2
-  obtain ⟨a, b, hab, hxa⟩ :=
-    exists_basicOpen_le_affine_inter V1.2 V2.2 x ⟨hx1, hx2⟩
-  let W : X.affineOpens := X.affineBasicOpen a
-  have hW1 : W.1 ≤ V1.1 := X.basicOpen_le a
-  have hW2 : W.1 ≤ V2.1 := hab.trans_le (X.basicOpen_le b)
+  -- Take ONE honest affine refinement of the intersection, rather than
+  -- incorrectly treating a principal open of V1 as contained in V2.
+  obtain ⟨Wopen, hWaff, hxW, hWin⟩ :=
+    exists_isAffineOpen_mem_and_subset
+      (show x ∈ V1.1 ⊓ V2.1 from ⟨hx1, hx2⟩)
+  let W : X.affineOpens := ⟨Wopen, hWaff⟩
+  have hW1 : W.1 ≤ V1.1 := hWin.trans inf_le_left
+  have hW2 : W.1 ≤ V2.1 := hWin.trans inf_le_right
   let ρ1 := (X.presheaf.map (homOfLE hW1).op).hom
   let ρ2 := (X.presheaf.map (homOfLE hW2).op).hom
   let u1 : Γ(X,W.1) := ρ1 t1
@@ -124,7 +127,19 @@ theorem complexFibreOriginalOrderedCommonCartierChart_exists
       Ideal.span_singleton_mul_span_singleton]
   have hProd : u1 * u2 ∈ nonZeroDivisors Γ(X,W.1) :=
     mul_mem hu1 hu2
-  exact ⟨U1, a, hxa, u1, u2, hu1, hu2, hF, hS, hD, hProd⟩
+  -- A bona fide affine open is a basic open of itself using the unit 1.
+  -- Thus the requested target shape is obtained without pretending
+  -- the previously constructed X.basicOpen a is a subset of BOTH charts.
+  have hBasic : X.basicOpen (1 : Γ(X,W.1)) = W.1 :=
+    X.basicOpen_one
+  have hAffineBasic :
+      X.affineBasicOpen (1 : Γ(X,W.1)) = W := by
+    apply Subtype.ext
+    exact hBasic
+  refine ⟨W, 1, ?_, ?_⟩
+  · simpa only [hBasic] using hxW
+  · rw [hBasic, hAffineBasic]
+    exact ⟨u1, u2, hu1, hu2, hF, hS, hD, hProd⟩
 
 /-- The ACTUAL product multiplication map on the common
 original chart produced at every point is bijective.
