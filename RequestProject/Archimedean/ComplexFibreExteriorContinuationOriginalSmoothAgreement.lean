@@ -84,8 +84,8 @@ theorem complexFibreExteriorContinuationFullRealEndomorphism_of_originalSmooth
     complexFibreSmoothScalarRealCircleTraceAt_cutoff_eq
       C σ hSmooth f₀ j a b hab hAj hBj
   have hReal : ∀ p, (f₀.val p).im = 0 :=
-    (mem_complexFibreRealHarmonicExteriorSpace
-      C σ hSmooth P A j a f₀).mp f.property |>.1
+    ((mem_complexFibreRealHarmonicExteriorSpace
+      C σ hSmooth P A j a f₀).mp f.property).1
   rw [complexFibreSmoothScalarRealPart_eq_self
       C σ hSmooth f₀ hReal] at hCut
   have hvInner :
