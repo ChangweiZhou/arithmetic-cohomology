@@ -1,0 +1,168 @@
+{
+  "session": 4191,
+  "terminal_exit": 0,
+  "terminal_at_utc": "2026-10-12T15:52:54.938258+00:00",
+  "actual_compiler_calls": 2,
+  "source_binding_sha256": "a773db06d2b9b15c4d6a46477cd8e42509ff6eb4d6dcd75186ee8cfef6e6cb98",
+  "compiler_invocations": [
+    {
+      "started_at_utc": "2026-10-12T15:52:35.138280+00:00",
+      "finished_at_utc": "2026-10-12T15:52:40.566532+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/TorsionPresentationCoordinate.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationCoordinate.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationCoordinate.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/TorsionPresentationCoordinate.lean": "0bd19f83af0ba40bb5865d8e3d857d9cc2a773c0912afab3636a299f4f15e313"
+      },
+      "source_unchanged": true,
+      "seconds": 5.428,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5490508,
+        "VmSize": 5490508,
+        "VmHWM": 2982260,
+        "VmRSS": 2982260
+      },
+      "peak_child_rss_kb": 2990900
+    },
+    {
+      "started_at_utc": "2026-10-12T15:52:44.972839+00:00",
+      "finished_at_utc": "2026-10-12T15:52:54.938258+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/TorsionPresentationCoordinateAudit.lean",
+        "--setup",
+        "build-logs/coordinate01/TorsionPresentationCoordinateAudit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/Verification/TorsionPresentationCoordinateAudit.lean": "e30fe3cff1cefbca60791e7b964e37db29f08307d10b69be5f5c9d1bab01e8bb"
+      },
+      "source_unchanged": true,
+      "seconds": 9.965,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5113680,
+        "VmSize": 5048156,
+        "VmHWM": 2958288,
+        "VmRSS": 2958288
+      },
+      "peak_child_rss_kb": 2958392
+    }
+  ],
+  "ordinary_audit_reports": [
+    {
+      "declaration": "ArithCoh.DRR.Noether.quotientPresentationCanonicalLatticeEquiv",
+      "axioms": [
+        "propext",
+        "  Classical.choice",
+        "  Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.quotientPresentationCoordinate_apply",
+      "axioms": [
+        "propext",
+        " Classical.choice",
+        " Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.quotientPresentationCoordinate_injective",
+      "axioms": [
+        "propext",
+        "  Classical.choice",
+        "  Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.quotientPresentationCoordinate_range",
+      "axioms": [
+        "propext",
+        " Classical.choice",
+        " Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Noether.quotientPresentationCoordinate_sectionOrd",
+      "axioms": [
+        "propext",
+        "  Classical.choice",
+        "  Quot.sound"
+      ]
+    }
+  ],
+  "audit_log_sha256": "1f832225cc17fb428c64d9f69fa225875ec897ecf83697eaf262a2f29f1839c3",
+  "producer_setup_sha256": "93d2b1aa1da7121a5f6b28c442c21bedf3a8bea9067fec3c48181f753042f05d",
+  "project_importArts": [
+    "RequestProject.DRR.Noether.TorsionPresentationLattice",
+    "RequestProject.Mumford.GenericLine",
+    "RequestProject.Mumford.RootDescent",
+    "RequestProject.SerreLambda.IntegralLambdaLine"
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.trace",
+      "sha256": "959b916c3fb83e43216011ac7d98a78f1573a2296304c2623ad816f8a75775f7"
+    },
+    {
+      "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.olean.hash",
+      "sha256": "808c6ba07065f97b32d6ef48c2ccb05fac424c1b3d35dece5ccb3718b846b9c6"
+    },
+    {
+      "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.ilean",
+      "sha256": "aa0e9ce5da77c040e0d73480747e8bf5716d9c087a09b89c2d2b48f69178355f"
+    },
+    {
+      "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.ilean.hash",
+      "sha256": "ffa408b9bb74ff5b22b7230667dbd0fc9f57876114947700e3f1419326e20e94"
+    },
+    {
+      "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationCoordinate.olean",
+      "sha256": "43ee8e73ee9a52ef2c27df62ffb34081a5bad87b41956e56e92f537585a60570"
+    },
+    {
+      "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationCoordinate.c.hash",
+      "sha256": "51f6d7b2e1fbf492c22eff25faf043bc9538cab71279b40524a0bdb1a96c0861"
+    },
+    {
+      "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationCoordinate.setup.json",
+      "sha256": "93d2b1aa1da7121a5f6b28c442c21bedf3a8bea9067fec3c48181f753042f05d"
+    },
+    {
+      "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationCoordinate.c",
+      "sha256": "b19b9c3380e941a9b0210ace022f7538e77e99f6209c2481d358beefe0b64a6e"
+    }
+  ],
+  "logs": {
+    "build-logs/coordinate01/TorsionPresentationCoordinate.log": "181c5757d687f3e63498c018bd3d277a124595abc59fc05d5dcc27853da06136",
+    "build-logs/coordinate01/TorsionPresentationCoordinateAudit.setup.log": "dc3113c5030abdeab283987a0326650c6def0765cf43b63bdd21497a28310ebf",
+    "build-logs/coordinate01/TorsionPresentationCoordinateAudit.log": "1f832225cc17fb428c64d9f69fa225875ec897ecf83697eaf262a2f29f1839c3",
+    "build-logs/coordinate01/TorsionPresentationCoordinateAudit.setup.json": "fc23fd5a305e0d5d89cad9d2f016fd9f18cc2bd5a49753051b611b9301643b96",
+    "build-logs/coordinate01/TorsionPresentationCoordinate.binding.txt": "2ddfce36945bdaf0b3841c115549ee1026082633fc56e530af8c75c9599de75e",
+    "build-logs/coordinate01/TorsionPresentationCoordinate.setup.json": "b6d295158b68813ba7161e5d3fd9262cb2f7d3d8879a19044ce78110d39ef886",
+    "build-logs/coordinate01/TorsionPresentationCoordinate.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build-logs/coordinate01/TorsionPresentationCoordinateAudit.binding.txt": "119bcbee363386cf8033bf3dff64808a7b0ac2476f144153441340d2e16e9235",
+    "build-logs/coordinate01/TorsionPresentationCoordinate.setup.log": "910d2c352972ab457fd861d8ea763f9685aa8e49097df2d9d9e3f474785fd77b",
+    "build-logs/coordinate01/TorsionPresentationCoordinateAudit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "accepted_predecessor_receipt_sha256": "0af1cb1f5d4c9ead5336663f1a3f85f4069c184d60fa46d1e80958f19271b698",
+  "actual_scope": "Original tensor/dual determinant coordinate with literal inverse-ideal image and canonical section order; no metric-degree or global gluing claim."
+}

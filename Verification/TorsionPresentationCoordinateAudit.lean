@@ -1,0 +1,7 @@
+import RequestProject.DRR.Noether.TorsionPresentationCoordinate
+
+#print axioms ArithCoh.DRR.Noether.quotientPresentationCanonicalLatticeEquiv
+#print axioms ArithCoh.DRR.Noether.quotientPresentationCoordinate_apply
+#print axioms ArithCoh.DRR.Noether.quotientPresentationCoordinate_injective
+#print axioms ArithCoh.DRR.Noether.quotientPresentationCoordinate_range
+#print axioms ArithCoh.DRR.Noether.quotientPresentationCoordinate_sectionOrd

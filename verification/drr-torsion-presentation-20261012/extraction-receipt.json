@@ -1,0 +1,445 @@
+{
+  "session": 45858,
+  "terminal_exit": 0,
+  "terminal_at_utc": "2026-10-12T15:45:34.206390+00:00",
+  "actual_compiler_calls": 4,
+  "all_sources_unchanged": true,
+  "sources": {
+    "RequestProject/Mumford/GenericLine.lean": "98e8132b7ec487f44792ab853ce01b8e660ab83334df92dc179b90aedb3d384b",
+    "RequestProject/Mumford/RootDescent.lean": "11f2006aeafc4d4db7daac3de2323bd2abca8e434c0789d2951aa30ad7fcfc84",
+    "RequestProject/SerreLambda/IntegralLambdaLine.lean": "1f90082afe0e216730839d727788725ab37b5c08f8b389fa1316da3cd96d0437",
+    "RequestProject/DRR/Noether/TorsionPresentationLattice.lean": "d525eabca41e0dbe7ab24980b7c99a2b646407491651287165d324192519aad3",
+    "Verification/TorsionPresentationLatticeAudit.lean": "09d1aa62da81a67b280ff665979e83b3fa206d9c4da9d383b1425be49c43413c"
+  },
+  "source_binding_sha256": "8c720417786d8064e53916f452323dd17e15e063e40f42424d7aecbd80131698",
+  "runner_binding_sha256": "76cd79cde472e3ac2eb5b215dac9e44c470354212973b06b5b601132970f0ddd",
+  "original_body_moves": [
+    {
+      "facade": "RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean",
+      "original_sha256": "9398164575124812cd66b677755fa9968a836e7547cc4f166ab61f257e51e865",
+      "candidate_sha256": "2d6d01aa61cb409f640c3a56c3fc478e55aa40bd2df9606927f1030248c6a9c0",
+      "moved_block_sha256": "06b2821111383167e9b9fb53046ffee2f28ec368c23196106844235d28c408a2",
+      "moved_block_bytes": 904,
+      "remaining_bytes_identical_except_added_import": true,
+      "facade_compiled": false
+    },
+    {
+      "facade": "RequestProject/DRR/Noether/TorsionIntegralDeterminantLine.lean",
+      "original_sha256": "5aaaa5de7bb203cfd131e88c96a5f2d3edd1bca8ad779d69622ce452da499781",
+      "candidate_sha256": "faf5b53e4958fd77edf59412716a8888019e18ede8e8fbd470cb024e91f41c5a",
+      "moved_block_sha256": "9e553ac3a3fb85a95b8185231bb5cffffa15fedb6a87946ef200d7f4d585b0aa",
+      "moved_block_bytes": 3918,
+      "remaining_bytes_identical_except_added_import": true,
+      "facade_compiled": false
+    }
+  ],
+  "accepted_reuse_receipt_sha256": "ecbd8c4ba217acc7bdc22fa7d786ef66987806145c2bfb18a324f2ece311ec51",
+  "compiler_invocations": [
+    {
+      "started_at_utc": "2026-10-12T15:44:40.821191+00:00",
+      "finished_at_utc": "2026-10-12T15:44:48.392688+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/SerreLambda/IntegralLambdaLine.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/SerreLambda/IntegralLambdaLine.lean": "1f90082afe0e216730839d727788725ab37b5c08f8b389fa1316da3cd96d0437"
+      },
+      "source_unchanged": true,
+      "seconds": 7.571,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4381464,
+        "VmSize": 4315964,
+        "VmHWM": 1479304,
+        "VmRSS": 1479304
+      },
+      "peak_child_rss_kb": 1487052
+    },
+    {
+      "started_at_utc": "2026-10-12T15:44:54.410275+00:00",
+      "finished_at_utc": "2026-10-12T15:45:03.791024+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/GenericLine.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/Mumford/GenericLine.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/GenericLine.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/Mumford/GenericLine.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/Mumford/GenericLine.lean": "98e8132b7ec487f44792ab853ce01b8e660ab83334df92dc179b90aedb3d384b"
+      },
+      "source_unchanged": true,
+      "seconds": 9.38,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4268616,
+        "VmSize": 4268616,
+        "VmHWM": 1517452,
+        "VmRSS": 1517452
+      },
+      "peak_child_rss_kb": 1517140
+    },
+    {
+      "started_at_utc": "2026-10-12T15:45:10.283448+00:00",
+      "finished_at_utc": "2026-10-12T15:45:16.588788+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/TorsionPresentationLattice.lean",
+        "-o",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.olean",
+        "-i",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.ilean",
+        "-c",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.c",
+        "--setup",
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/.lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/RequestProject/DRR/Noether/TorsionPresentationLattice.lean": "d525eabca41e0dbe7ab24980b7c99a2b646407491651287165d324192519aad3"
+      },
+      "source_unchanged": true,
+      "seconds": 6.305,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5555824,
+        "VmSize": 5490300,
+        "VmHWM": 2976156,
+        "VmRSS": 2976156
+      },
+      "peak_child_rss_kb": 2984816
+    },
+    {
+      "started_at_utc": "2026-10-12T15:45:21.860977+00:00",
+      "finished_at_utc": "2026-10-12T15:45:34.206390+00:00",
+      "cwd": "/workspace/shared/faltings-drr-torsion-integration-20261012T1527",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/TorsionPresentationLatticeAudit.lean",
+        "--setup",
+        "build-logs/extraction01/TorsionPresentationLatticeAudit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-drr-torsion-integration-20261012T1527/Verification/TorsionPresentationLatticeAudit.lean": "09d1aa62da81a67b280ff665979e83b3fa206d9c4da9d383b1425be49c43413c"
+      },
+      "source_unchanged": true,
+      "seconds": 12.345,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5121756,
+        "VmSize": 5121756,
+        "VmHWM": 2957128,
+        "VmRSS": 2957128
+      },
+      "peak_child_rss_kb": 2956760
+    }
+  ],
+  "proof_records": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralLambdaLine",
+      "source_sha256": "1f90082afe0e216730839d727788725ab37b5c08f8b389fa1316da3cd96d0437",
+      "setup": ".lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.setup.json",
+      "setup_sha256": "40d18d63b7e127a745fb3643cc3f15bfcfecdf4457b18b06ddbb4cc26fa5b412",
+      "project_importArts": [],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.ir",
+          "sha256": "452731ceb896bcf38988c4f09ce91ac0ba42e974f78a06e8b4a2c6650da99f5d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean.server.hash",
+          "sha256": "e30f9f4f1a98f4d6be7b966fb7bcb91de833ee6b8e808c4bf006b30eb5b26615"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.ir.hash",
+          "sha256": "77cebb2c16db7861dcbaed397d2293de4ed62aa12cac71e2db2aa3c2436db48d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.ilean.hash",
+          "sha256": "9c2f649b9b1c0745c408c64014670658be21332da969fe01c416f9ed6649a635"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean.server",
+          "sha256": "8f99fbcb2954235e04675a1a67dcd7f0f967b802d4e0cb56eba6990b4deb9260"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean",
+          "sha256": "9cf4577b620ade6c8e1c5ad8fad309b3ea7dcb737edd1c2ecada95b939558924"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.ilean",
+          "sha256": "f3c392761ce43b7847da3d79ee1037e6b29b4dacfafd3c2566bb294e0e71de64"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean.private.hash",
+          "sha256": "cb39dcbf7bba6f0f81e465b62be4d2f035b2851b9291e23a93a4655bfbd44b49"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean.hash",
+          "sha256": "f030a0456f5830c8245562254ad1c117cef20cf9a563963fae54c802dbcb5fad"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.trace",
+          "sha256": "926fe4dc398116472b7fc5afb618ba03db6abf051372e32e9f0c8012f48692d0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralLambdaLine.olean.private",
+          "sha256": "c061cd8cd53c985b34ccc882b810bb4281ca318591fcb794c7b7851c271b75e7"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.c.hash",
+          "sha256": "b5d4ef4d1635bbc066f58badb600bb2ee8d80bee0e4fb1cc7a4fb7b6fc1ea5a0"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.c",
+          "sha256": "3d82d83353eeebcb2e4ccc4bc9a0f6a237a6ab6cb934d1e15fe29f53d7532b93"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/SerreLambda/IntegralLambdaLine.setup.json",
+          "sha256": "40d18d63b7e127a745fb3643cc3f15bfcfecdf4457b18b06ddbb4cc26fa5b412"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.GenericLine",
+      "source_sha256": "98e8132b7ec487f44792ab853ce01b8e660ab83334df92dc179b90aedb3d384b",
+      "setup": ".lake/build/ir/RequestProject/Mumford/GenericLine.setup.json",
+      "setup_sha256": "9e113a792d4edf8401b8f03272fe6962b2ab015b3e464bc6de891af9e43052f5",
+      "project_importArts": [
+        "RequestProject.Mumford.RootDescent"
+      ],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean.private",
+          "sha256": "65ca5e9ed394e18efeb08738a9c2b03a67ea914ebbc96ebf6e8ce15d8903cfd0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.trace",
+          "sha256": "5d30ea36a9bc9c7ef578f2459e918af5733aa5206f0b39978796d18b9262ed13"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean",
+          "sha256": "8b3648fae99e0764602bd8327f49cfab04f41a5066ba12e5b62d0a6a790356b0"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean.hash",
+          "sha256": "00a02356ee3d561f09be01b83f7d110f46816bf1fda9abce4714d69e083c3f44"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.ir",
+          "sha256": "e4a805dfac78dd729dffa5d5da3311a96b950f072b8efeb5eeb589b679596127"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.ir.hash",
+          "sha256": "f13bafe045bb3a9a26b7693f85fd61eadb0a4f6ed2e39e8bff19aa9f8aeece76"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.ilean.hash",
+          "sha256": "5ade1be28a38a843f14625d4385f0c1bcdfbd7e4f088895cd18b7ceea2108da7"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean.server.hash",
+          "sha256": "9ef588ab533f295a82f4eee38283e5c19befc3ff901fafa21c7f926ccd67d3bf"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean.private.hash",
+          "sha256": "8b0c7c70efd6b2e580085496e2653e0350fc418f890a253cbe33daa9dc1f45f3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.olean.server",
+          "sha256": "ec5d8fb3deeb52494bf3fdd31dc70f899c402d8c7974bf45226b10a62642e26a"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Mumford/GenericLine.ilean",
+          "sha256": "bf538b7744613992bc316f493b1ae6524070d06f5f859f72bb07be028fcbd210"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/GenericLine.c",
+          "sha256": "3b2d7d90402d168e4e824a318ef3ab35239dffa6489817d9eedfd25bdf321448"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/GenericLine.c.hash",
+          "sha256": "e44d2fb7fb73c3452cdef0dbf5dfef3a635179957bc3bd09bbbe2550d20b4699"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Mumford/GenericLine.setup.json",
+          "sha256": "9e113a792d4edf8401b8f03272fe6962b2ab015b3e464bc6de891af9e43052f5"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Noether.TorsionPresentationLattice",
+      "source_sha256": "d525eabca41e0dbe7ab24980b7c99a2b646407491651287165d324192519aad3",
+      "setup": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.setup.json",
+      "setup_sha256": "54892a3ffc65be42c3baf0d86c3a8411b55db50cb7ce8e7e4c82288dd7d7af5f",
+      "project_importArts": [
+        "RequestProject.Mumford.GenericLine",
+        "RequestProject.Mumford.RootDescent",
+        "RequestProject.SerreLambda.IntegralLambdaLine"
+      ],
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.ilean",
+          "sha256": "8b6cf8ee622b7994c7320943d855e06a99818ef5ef87063aa673b79691cd7086"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.ilean.hash",
+          "sha256": "fccbdc9bc675c76d98a1733dbace6c7d6c22e6c54322fecf1dce4d0e5f4f96e3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.olean",
+          "sha256": "a384b33ed450d916e28f5cef3d8d986ec9411003df250ebcb3e1df6623dc92a3"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.trace",
+          "sha256": "028e0cc4887222c483fe15f95e519a8f58b6d325e94b6a7913cf394cac897c80"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/Noether/TorsionPresentationLattice.olean.hash",
+          "sha256": "2b9eb2940e38f544cc96c911e5f779484516edaba9f9eb9e3c228f67febff530"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.c.hash",
+          "sha256": "5cdda4a305d6e9924a375b8a327a33ebf5fdbc8f646b36fd45cbf17e28e35cdd"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.c",
+          "sha256": "1bbc1aba96f5ea6a31134e5046175a7569aad6f19d15e08a53af4d0b45df327f"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/DRR/Noether/TorsionPresentationLattice.setup.json",
+          "sha256": "54892a3ffc65be42c3baf0d86c3a8411b55db50cb7ce8e7e4c82288dd7d7af5f"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "source_sha256": "09d1aa62da81a67b280ff665979e83b3fa206d9c4da9d383b1425be49c43413c",
+    "log_sha256": "c88e4dfd4c92db119cbba8c8cc06582630d4d06ad9fc0082abfe27eac0324481",
+    "reports": [
+      {
+        "declaration": "ArithCoh.SerreLambda.inverseLatticeDual",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.SerreLambda.lambdaLatticeEquiv",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.quotientPresentationDetLineEquiv",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.quotientIdealUnit_val",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.quotientIdealUnit_inverse_val",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.torsionQuotientDetSectionOrd",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.torsionQuotientDetLattice_unit_change",
+        "axioms": [
+          "propext",
+          " Classical.choice",
+          " Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.DRR.Noether.torsionQuotientDetSectionOrd_unit_change",
+        "axioms": [
+          "propext",
+          "  Classical.choice",
+          "  Quot.sound"
+        ]
+      }
+    ]
+  },
+  "logs": {
+    "build-logs/extraction01/TorsionPresentationLatticeAudit.setup.json": "17bb8178559a9c1b788fd09a5e2d84f9393d349d34bd529a81e9fbd362c9c8fa",
+    "build-logs/extraction01/IntegralLambdaLine.setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-logs/extraction01/GenericLine.setup.json": "de196a31e0d530e5d49ee1749c628d9a2330b3437b9a26099b8ea58c32ab25f7",
+    "build-logs/extraction01/IntegralLambdaLine.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build-logs/extraction01/GenericLine.log": "79659b5051bb92b1e9133bb399051a3d73564b76ca77f5b5db22312b6d11aa48",
+    "build-logs/extraction01/GenericLine.binding.txt": "2b640d3f3238e9ffb1765fa36046765c59e2408c2a54708ed98c4689d04205ae",
+    "build-logs/extraction01/TorsionPresentationLattice.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build-logs/extraction01/TorsionPresentationLattice.log": "e67ed583279c5fdef59a9c830828a75c2a3e03fc6954b76db1aa9297424b5c75",
+    "build-logs/extraction01/TorsionPresentationLatticeAudit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build-logs/extraction01/TorsionPresentationLatticeAudit.setup.log": "910d2c352972ab457fd861d8ea763f9685aa8e49097df2d9d9e3f474785fd77b",
+    "build-logs/extraction01/IntegralLambdaLine.binding.txt": "2f22078d82e7e5f57ed236ac2072ee278930c9405d20d6864439636ea7094731",
+    "build-logs/extraction01/IntegralLambdaLine.log": "f08e4d6166180a17642196ef8eb38b8100f639c696fa99717d8ec06acd54243d",
+    "build-logs/extraction01/GenericLine.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build-logs/extraction01/TorsionPresentationLattice.binding.txt": "73a1df384d2f005d6f82ee6097b093ec089cd55e003fe6a441a7cb1d4913368a",
+    "build-logs/extraction01/GenericLine.setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-logs/extraction01/TorsionPresentationLatticeAudit.binding.txt": "484a28874f4f723dab8cb0fe14ad76a59eccfe4341504bd4b1ef2c0ae85b5b83",
+    "build-logs/extraction01/TorsionPresentationLattice.setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-logs/extraction01/TorsionPresentationLatticeAudit.log": "c88e4dfd4c92db119cbba8c8cc06582630d4d06ad9fc0082abfe27eac0324481",
+    "build-logs/extraction01/TorsionPresentationLattice.setup.json": "aa10fd5a7cd7f8fe669f61b130c89283e5c209d1f60f7619c1ddc6874b0d86ab",
+    "build-logs/extraction01/IntegralLambdaLine.setup.json": "92c57056da1c2214b37ae0a09e512991d5b4adddd14feaa149370012fa078a26"
+  },
+  "stop_marker_present": false,
+  "scope": "Two unchanged-body extractions, one retained prerequisite, eight-report ordinary audit; no facade validation, no whole-branch claim.",
+  "held_facades": {
+    "RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean": "Candidate import/block move is mechanically exact; missing retained prerequisites; not compiled.",
+    "RequestProject/DRR/Noether/TorsionIntegralDeterminantLine.lean": "Candidate import/block move is mechanically exact; finite-degree facade retains excluded Boundary dependency; not compiled."
+  }
+}

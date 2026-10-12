@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.IntegralDeterminantLineMaps
+public import RequestProject.SerreLambda.IntegralLambdaLine
 public import RequestProject.Arith.TwoTermQuasiIso
 public import RequestProject.DRR.LambdaClass
 public import Mathlib.LinearAlgebra.Basis.Fin
@@ -436,24 +437,6 @@ theorem cancelDeterminantProduct (I0 I1 J0 J1 : (Submodule R K)ˣ)
   exact congrArg Units.val hq
 
 variable [FaithfulSMul R K]
-
-/-- The canonical inverse-ideal/dual identification is induced by evaluation
-through multiplication. -/
-def inverseLatticeDual (I : (Submodule R K)ˣ) :
-    (I⁻¹ : (Submodule R K)ˣ) ≃ₗ[R] Module.Dual R I :=
-  Module.Invertible.linearEquivDual
-    ((TensorProduct.comm R (I⁻¹ : (Submodule R K)ˣ) I).trans (Submodule.tensorInvEquiv I))
-
-/-- The actual two-term determinant line, including the ordinary linear dual
-of the negative-degree determinant lattice. -/
-abbrev LambdaLine (I0 I1 : (Submodule R K)ˣ) := I0 ⊗[R] Module.Dual R I1
-
-/-- Multiplication and dual evaluation identify the tensor line with its
-fractional-lattice coordinates. -/
-def lambdaLatticeEquiv (I0 I1 : (Submodule R K)ˣ) :
-    LambdaLine I0 I1 ≃ₗ[R] (I0 * I1⁻¹ : (Submodule R K)ˣ) :=
-  (TensorProduct.congr (LinearEquiv.refl R I0) (inverseLatticeDual I1).symm).trans
-    (Submodule.tensorEquivMul I0 I1⁻¹)
 
 /-- Turn an explicitly computed cone determinant scalar into an integral
 map of the tensor determinant lines, using multiplication and cancellation. -/
