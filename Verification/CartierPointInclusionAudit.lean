@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.CartierPointInclusion
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusion
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointCoordinates_section
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusion_section
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusion_eq

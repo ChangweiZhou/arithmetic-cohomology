@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original ideal-inclusion evaluation
+
+The [original ideal-inclusion checkpoint](FALTINGS_ORIGINAL_IDEAL_INCLUSION_2026-10-12.md) constructs the canonical scalar functional on the actual point-pullback ideal fibre and derives its literal equation-times-coordinate formula. Its principal-chart specialization identifies the existing local norm with the intrinsic inclusion quotient away from the section's zero. Four producers and eleven standard-only reports passed. The original global Green denominator and global smooth metric remain to be attached before determinant insertion.
+
 ## Checked positive Hermitian structure at the original pole
 
 The [original pole-Hermitian checkpoint](FALTINGS_ORIGINAL_POLE_HERMITIAN_2026-10-12.md) identifies the actual evaluation kernel with the original point ideal and derives the nonzero derivative of its regular equation. It constructs a positive Hermitian structure on the genuine pulled-back ideal fibre, with norm exactly the previously proved equation-independent reciprocal-coefficient function. Four new producers, one import-only repair and ten standard-only reports passed. The global Green regular-part attachment, global metric descent and original determinant insertion remain open.
