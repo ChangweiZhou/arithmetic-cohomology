@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardSquareZetaRegularization
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.Tactic.Ring
 
 /-!
@@ -123,6 +123,36 @@ theorem squareRegularizedZeta_deriv_zero :
   have hd := h.deriv
   rw [squareRegularizationPrefactor_zero, squareZetaNumerator_zero] at hd
   rw [hd, squareCompletedMellin₀_zero_eq_finitePart]
+  ring
+
+
+/-- Explicit Euler-constant normalization: this uses Mathlib's genuine
+Gamma derivative at one, rather than introducing an independent constant. -/
+theorem squareRegularizedZeta_deriv_zero_euler :
+    deriv squareRegularizedZeta 0 =
+      squareCompletedFinitePart -
+      (Real.eulerMascheroniConstant : ℂ) +
+      Complex.log (4 * (Real.pi : ℂ)) := by
+  rw [squareRegularizedZeta_deriv_zero,
+    Complex.hasDerivAt_Gamma_one.deriv]
+  ring
+
+/-- Genuine analytic determinant *candidate* of the constructed square
+spectral continuation, not an assumed eta special value. The prior checked
+Dirichlet bridge identifies the defining continuation with the positive
+square Fourier spectrum on Re(s)>1. -/
+def squareZetaRegularizedDeterminant : ℂ :=
+  Complex.exp (-deriv squareRegularizedZeta 0)
+
+theorem squareZetaRegularizedDeterminant_eq_finitePart :
+    squareZetaRegularizedDeterminant =
+      Complex.exp
+        ((Real.eulerMascheroniConstant : ℂ) -
+          Complex.log (4 * (Real.pi : ℂ)) -
+          squareCompletedFinitePart) := by
+  rw [squareZetaRegularizedDeterminant,
+    squareRegularizedZeta_deriv_zero_euler]
+  congr 1
   ring
 
 end ArithCoh.Jorgenson.ForwardThetaGaussian
