@@ -73,19 +73,19 @@ noncomputable def originalOmegaFrames :
 variable (a : AffineCommonFrames (omegaLine C).sheaf (omegaLine C).sheaf)
 
 /-- Pull the SAME atlas back to the original finite-flat divisor. -/
-private abbrev originalDivisorOpens : a.ι → E.D.Opens :=
+abbrev originalDivisorOpens : a.ι → E.D.Opens :=
   fun i => E.ι ⁻¹ᵁ a.U i
 
 /-- The true cocycle of the original omega frame, pulled back along
 the original relative Cartier divisor immersion. -/
-private noncomputable abbrev originalOmegaCocycle :
+noncomputable abbrev originalOmegaCocycle :
     ChartCocycle (originalDivisorOpens C E a) :=
   pullbackCocycle E.ι (lineFrameCocycle a.U a.A)
 
 /-- The true product cocycle representing omega-squared on the
 same geometric atlas. It is a pullback of the ORIGINAL tensor cocycle,
 rather than an independently chosen line. -/
-private noncomputable abbrev originalOmegaSquaredCocycle :
+noncomputable abbrev originalOmegaSquaredCocycle :
     ChartCocycle (originalDivisorOpens C E a) :=
   pullbackCocycle E.ι
     (productChartCocycle (lineFrameCocycle a.U a.A)
