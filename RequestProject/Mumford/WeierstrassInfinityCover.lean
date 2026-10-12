@@ -48,18 +48,25 @@ def infinityEquationH : B a :=
     1 - algebraMap R (B a) a.a1 * infinityX a -
     algebraMap R (B a) a.a3 * infinityZ a
 
-/-- Write its actual partial G_z as -(1+a1*x)+z*Q. -/
-def infinityDerivativeQ : B a :=
-  algebraMap R (B a) a.a2 * infinityX a ^ 2 +
-    2 * algebraMap R (B a) a.a4 * infinityX a * infinityZ a +
-    3 * algebraMap R (B a) a.a6 * infinityZ a ^ 2 -
-    2 * algebraMap R (B a) a.a3 * infinityZ a
+/-- Split the original G_z into -(1+b)+z*Q, where
+b=a1*x-a2*x^2 includes the a2 term even at z=0. -/
+def infinityUnitSlope : B a :=
+  algebraMap R (B a) a.a1 * infinityX a -
+    algebraMap R (B a) a.a2 * infinityX a ^ 2
 
-/-- Elementary polynomial E=1-t+t^2 for t=a1*x, with
-(1+t)*E = 1+t^3 over any commutative ring. -/
+def infinityDerivativeQ : B a :=
+  2 * algebraMap R (B a) a.a4 * infinityX a +
+    3 * algebraMap R (B a) a.a6 * infinityZ a -
+    2 * algebraMap R (B a) a.a3
+
+/-- The universal cubic b^3 is x^3 times this explicit coefficient. -/
+def infinityCubicCorrection : B a :=
+  (algebraMap R (B a) a.a1 -
+    algebraMap R (B a) a.a2 * infinityX a) ^ 3
+
+/-- E=1-b+b^2, so (1+b)*E=1+b^3 over any commutative R. -/
 def infinityUnitPolynomial : B a :=
-  1 - algebraMap R (B a) a.a1 * infinityX a +
-    (algebraMap R (B a) a.a1) ^ 2 * infinityX a ^ 2
+  1 - infinityUnitSlope a + infinityUnitSlope a ^ 2
 
 /-- The original equation has value zero in its ACTUAL quotient. -/
 theorem infinityEquation_quotient_zero :
@@ -80,41 +87,42 @@ theorem infinityEquation_quotient_zero :
             ring
     _ = 0 := hG
 
-/-- The original Y-chart vertical partial in its actual quotient. -/
+/-- The original Y-chart partial, with its previously omitted a2*x^2
+term accounted for in the slope b. -/
 theorem infinityPartialZ_eq :
     infinityPartialZ a =
-      -(1 + algebraMap R (B a) a.a1 * infinityX a) +
+      -(1 + infinityUnitSlope a) +
         infinityZ a * infinityDerivativeQ a := by
   unfold infinityPartialZ
   change Ideal.Quotient.mk (Ideal.span {infinityEquation a})
     (pderiv (1 : Fin 2) (infinityEquation a)) = _
   rw [infinityEquation_pderiv_z]
-  simp [infinityX, infinityZ, infinityDerivativeQ, coordinate,
-    map_add, map_sub, map_mul, map_pow,
+  simp [infinityX, infinityZ, infinityUnitSlope, infinityDerivativeQ,
+    coordinate, map_add, map_sub, map_mul, map_pow,
     map_neg, map_one, map_ofNat, Ideal.Quotient.algebraMap_eq]
   ring
 
-/-- The intrinsic geometric cover certificate.
+/-- Verified integral polynomial identity in the ORIGINAL quotient:
 
-  (-G_z)*E + z*(a1^3*H + Q*E) = 1
+  (-G_z)*E + z*(C*H+Q*E) = 1,
 
-in the ACTUAL ring R[x,z]/(G), with H,Q,E defined above.
-No assumption that the total curve is smooth or reduced. -/
+where b=a1*x-a2*x^2, E=1-b+b^2, C=(a1-a2*x)^3.
+This holds even when R has zero divisors and the fiber is singular. -/
 theorem infinity_cover_bezout :
     -(infinityPartialZ a) * infinityUnitPolynomial a +
       infinityZ a *
-        ((algebraMap R (B a) a.a1) ^ 3 * infinityEquationH a +
+        (infinityCubicCorrection a * infinityEquationH a +
           infinityDerivativeQ a * infinityUnitPolynomial a) = 1 := by
   rw [infinityPartialZ_eq]
   have hpoly :
-      -(-(1 + algebraMap R (B a) a.a1 * infinityX a) +
+      -(-(1 + infinityUnitSlope a) +
           infinityZ a * infinityDerivativeQ a) * infinityUnitPolynomial a +
         infinityZ a *
-          ((algebraMap R (B a) a.a1) ^ 3 * infinityEquationH a +
+          (infinityCubicCorrection a * infinityEquationH a +
             infinityDerivativeQ a * infinityUnitPolynomial a) =
-        1 + (algebraMap R (B a) a.a1) ^ 3 *
+        1 + infinityCubicCorrection a *
           (infinityX a ^ 3 + infinityZ a * infinityEquationH a) := by
-    unfold infinityUnitPolynomial
+    unfold infinityUnitPolynomial infinityUnitSlope infinityCubicCorrection
     ring
   rw [hpoly, infinityEquation_quotient_zero, mul_zero, add_zero]
 
@@ -124,16 +132,16 @@ theorem infinity_cover_ideal :
     Ideal.span ({infinityZ a, infinityPartialZ a} : Set (B a)) = ⊤ := by
   apply Ideal.eq_top_iff_one.mpr
   apply Ideal.mem_span_pair.mpr
-  refine ⟨(algebraMap R (B a) a.a1) ^ 3 * infinityEquationH a +
+  refine ⟨infinityCubicCorrection a * infinityEquationH a +
       infinityDerivativeQ a * infinityUnitPolynomial a,
     -infinityUnitPolynomial a, ?_⟩
   calc
-    ((algebraMap R (B a) a.a1) ^ 3 * infinityEquationH a +
+    (infinityCubicCorrection a * infinityEquationH a +
         infinityDerivativeQ a * infinityUnitPolynomial a) * infinityZ a +
       -infinityUnitPolynomial a * infinityPartialZ a =
         -(infinityPartialZ a) * infinityUnitPolynomial a +
           infinityZ a *
-            ((algebraMap R (B a) a.a1) ^ 3 * infinityEquationH a +
+            (infinityCubicCorrection a * infinityEquationH a +
               infinityDerivativeQ a * infinityUnitPolynomial a) := by ring
     _ = 1 := infinity_cover_bezout a
 
