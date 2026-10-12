@@ -71,6 +71,42 @@ theorem arithmeticOriginalTopExtSerreCechComparison_isQuasiIso :
   commonCechTruncationMap_isQuasiIso C.toProjectiveFlatRelativeCurve
     (arithmeticOriginalTopExtSerreTargetIso C hL)
 
+/-- Naturality on the ACTUAL retained degree-zero/degree-one
+Čech chain maps. This is a commuting square of literal
+`TwoTermHom` objects, not only a generic determinant equality:
+the original Yoneda-Ext target comparison intertwines the two
+contravariant maps of coefficient SHEAVES before cohomology.
+
+Consequently the SAME original H0 and H1 classes, including the
+full cycle/boundary quotient, are transported coherently.
+The proof composes the existing functorial original Čech maps
+and uses the exact sheaf-level naturality established in the
+previous module; no new comparison-square premise is supplied. -/
+theorem arithmeticOriginalTopExtSerreCechComparison_naturality
+    {L' : C.X.Modules} (hL' : LocallyRankOne L')
+    (f : L ⟶ L') :
+    (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTargetMap C hL hL' f)).comp
+      (arithmeticOriginalTopExtSerreCechComparison C L' hL') =
+    (arithmeticOriginalTopExtSerreCechComparison C L hL).comp
+      (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+        (arithmeticSerreTargetMap C hL hL' f)) := by
+  calc
+    _ = commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+          ((arithmeticOriginalTopExtSerreTargetIso C hL').hom ≫
+            arithmeticOriginalTopExtSerreTargetMap C hL hL' f) :=
+      (commonCechTruncationMap_comp C.toProjectiveFlatRelativeCurve
+        (arithmeticOriginalTopExtSerreTargetIso C hL').hom
+        (arithmeticOriginalTopExtSerreTargetMap C hL hL' f)).symm
+    _ = commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+          (arithmeticSerreTargetMap C hL hL' f ≫
+            (arithmeticOriginalTopExtSerreTargetIso C hL).hom) := by
+      rw [arithmeticOriginalTopExtSerreTargetIso_naturality C hL hL' f]
+    _ = _ :=
+      commonCechTruncationMap_comp C.toProjectiveFlatRelativeCurve
+        (arithmeticSerreTargetMap C hL hL' f)
+        (arithmeticOriginalTopExtSerreTargetIso C hL).hom
+
 /-- Actual integral determinant transport of the original geometric
 S6 Serre coefficient line to the original top-Ext coefficient line.
 The map is induced by the original sheaf isomorphism, not by a chosen
