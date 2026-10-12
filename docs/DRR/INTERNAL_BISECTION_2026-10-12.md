@@ -258,8 +258,12 @@ D1 actual universal relative moving/primitive-section theorem sufficient
 to express *every* locally rank-one sheaf by finite-flat signed
 horizontal divisors, or genuinely separate vertical CUBE;
 D2 canonical graded integral CUBE/VAR, presentation-independent signs
-and **geometric** curve base change; D3 actual S4/S6↔analytic GAGA,
-trace and lattice; D4 true Quillen and Bott–Chern; D5 actual-map
+and **geometric** curve base change; D3 global identification of the already
+constructed complementary holomorphic section carrier with H0 of the
+original omegaAdj tensor L^-1, algebraic cup/residue trace naturality,
+H0 algebraization and integral S4/S6 determinant base-change (local
+cotangent/Jacobian frame transition is already constructed); D4 true Quillen
+and Bott–Chern; D5 actual-map
 normalization constants; D6 original fixed-scalar Noether integration;
 D7 uncompiled/unaudited proof candidates and dependency reconciliation.
 
@@ -269,7 +273,7 @@ D7 uncompiled/unaudited proof candidates and dependency reconciliation.
 |---|---|---|---|
 | D1 | P0 | Prove genuine geometric horizontal generation/moving of EVERY original invertible L, including vertical components, or directly prove vertical CUBE; cofinal twists are EQUIVALENT to signed-horizontal presentation | signed-word inversion and cofinal converse (source candidates), not universal generation |
 | D2 | P0 | Extend fixed-horizontal S6 insertion/pairing to globally canonical graded CUBE/VAR for every L, prove presentation/embedding independence and *geometric* curve base change | actual S6 maps, ordinary coherence and new fixed-map scalar-extension square (source candidate) |
-| D3 | P1 | Identify original determinant with holomorphic/Dolbeault H0/H1 and integral lattice, preserving trace and metric | conditional GAGA/Serre transpose and existing analytic cohomology |
+| D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
