@@ -125,4 +125,63 @@ theorem spinHalfPlaneWave_y_two_periodic
       ring
     _ = _ := by rw [halfSpinHolonomy_sq, one_mul]
 
+
+/-- For an arbitrary integer number of turns around the first
+primitive period, the true plane wave acquires the exact integer
+power of its spin character, including negative turns. -/
+theorem spinHalfPlaneWave_x_integer_holonomy
+    (ε δ : Bool) (m n : ℤ) (x y : ℝ) (k : ℤ) :
+    spinHalfPlaneWave ε δ m n (x + k) y =
+      (halfSpinHolonomy ε) ^ k *
+        spinHalfPlaneWave ε δ m n x y := by
+  unfold spinHalfPlaneWave
+  have he :
+      flatPlaneWave (spinHalfFrequencyX ε m)
+          (spinHalfFrequencyY δ n) (x + k) y =
+        flatPlaneWave (spinHalfFrequencyX ε m)
+          (spinHalfFrequencyY δ n) x y *
+          Complex.exp (k * flatFrequency (spinHalfFrequencyX ε m)) := by
+    unfold flatPlaneWave flatFrequency
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  rw [he, Complex.exp_int_mul,
+    spinHalfFrequency_exp_character ε m]
+  ring
+
+/-- Same integer-character law along the second generator. -/
+theorem spinHalfPlaneWave_y_integer_holonomy
+    (ε δ : Bool) (m n : ℤ) (x y : ℝ) (k : ℤ) :
+    spinHalfPlaneWave ε δ m n x (y + k) =
+      (halfSpinHolonomy δ) ^ k *
+        spinHalfPlaneWave ε δ m n x y := by
+  unfold spinHalfPlaneWave
+  have he :
+      flatPlaneWave (spinHalfFrequencyX ε m)
+          (spinHalfFrequencyY δ n) x (y + k) =
+        flatPlaneWave (spinHalfFrequencyX ε m)
+          (spinHalfFrequencyY δ n) x y *
+          Complex.exp (k * flatFrequency (spinHalfFrequencyY δ n)) := by
+    unfold flatPlaneWave flatFrequency
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  rw [he, Complex.exp_int_mul,
+    spinHalfFrequencyY_exp_character δ n]
+  ring
+
+/-- The original plane-wave character around ANY actual integer
+lattice path is the PRODUCT of the two fundamental holonomies. -/
+theorem spinHalfPlaneWave_lattice_holonomy
+    (ε δ : Bool) (m n : ℤ) (x y : ℝ) (k l : ℤ) :
+    spinHalfPlaneWave ε δ m n (x + k) (y + l) =
+      (halfSpinHolonomy ε) ^ k *
+        (halfSpinHolonomy δ) ^ l *
+        spinHalfPlaneWave ε δ m n x y := by
+  rw [spinHalfPlaneWave_x_integer_holonomy,
+      spinHalfPlaneWave_y_integer_holonomy]
+  ring
+
 end ArithCoh.Jorgenson.ForwardFlatTorus
