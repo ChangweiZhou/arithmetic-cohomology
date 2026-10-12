@@ -120,6 +120,31 @@ Further work directly on the same original universal double family (all **U** so
 
 Detailed source inventory: [FALTINGS_BISECTION_ITERATION_2026-10-12_QUOTIENT_GLUE.md](FALTINGS_BISECTION_ITERATION_2026-10-12_QUOTIENT_GLUE.md).
 
+### Iteration 3: global original Cartier ideals and split incidence evaluations (2026-10-12)
+
+**Seven new Lean sources, all U (uncompiled), committed to the same Faltings branch:**
+
+1. **Genuine invertible ideals:** OriginalOrderedUniversalInvertibleIdeal derives IsInvertible for both true tautological section ideal sheaves and their actual product, then constructs real locally rank-one module-sheaf frames on the original T. Unlike the earlier local equations, this handles ALL scheme points, including outside the support.
+2. **Genuine iterated sheaf exactness:** OriginalOrderedUniversalIteratedInsertion applies existing DRR sheaf insertion to the actual first/second ideal lines, producing full short exact sequences with true pullback/pushforward quotient supported on the other section; the receiving lines on B are locally rank one. Their kernels are not yet identified with the original product ideal sheaf.
+3. **Natural quotient restrictions:** OriginalOrderedUniversalProductQuotientRestriction builds semilinear original affine restriction maps on I1/(I1I2) and its reverse, from the actual sheaf ideal extension maps and Ideal.map_mul. No artificial coordinate transformation is assumed.
+4. **Original pushforward comparisons:** OriginalOrderedUniversalBasePushforward derives π_*s_i*F ≅ F and π_*i_*O_D ≅ d_*O_D from original scheme morphism identities. It does NOT claim arbitrary exactness of π_*.
+5. **True incidence:** OriginalOrderedUniversalIncidenceEvaluation proves the real lifts j1,j2:B→D closed immersions, exact sheaf insertion rows ON D, and original sheaf evaluation morphisms d_*O_D→O_B.
+6. **Split original evaluation:** OriginalOrderedUniversalSplitEvaluation constructs each evaluation directly from original structure-sheaf maps and proves O_B→d_*O_D→O_B is the identity. This is a true section property, NOT rank-two flatness.
+7. **Exact affine kernel:** OriginalOrderedUniversalAffineIncidenceKernel identifies ker(R/(I1I2)→R/I1) with the actual image of I1 modulo I1I2, and likewise in reverse, including the doubled diagonal.
+
+**NEW FIRST MISSING EDGE:** globalize the affine incidence kernel on actual sheaf restrictions, identifying the second-stage categorical kernel with the original product ideal and constructing an exact **supported** sheaf row on T, then push it along the actual finite maps to B:
+\[
+0\longrightarrow s_2^* I_1
+ \longrightarrow d_*\mathcal O_D
+ \longrightarrow\mathcal O_B
+ \longrightarrow0.
+\]
+The quotient morphism now has an actual geometric splitting. Once its *kernel* is shown to be the independently constructed invertible B-line, relative locally free rank two follows. Beware that the relative curve projection π:T→B is generally **nonaffine**, so simply pushing the previous iterated exact row containing I1 along π is unjustified; instead use the exact row of finite-supported sheaves.
+
+Detailed mathematical/source ledger: [FALTINGS_BISECTION_ITERATION_2026-10-12_INVERTIBLE_SHEAF.md](FALTINGS_BISECTION_ITERATION_2026-10-12_INVERTIBLE_SHEAF.md).
+
+**Evidence:** imports and explicit source holes checked statically; NO Lean/Lake/CI or kernel certification. No Faltings Theorem 1, 3 or other original paper-level endpoint is newly marked complete.
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
