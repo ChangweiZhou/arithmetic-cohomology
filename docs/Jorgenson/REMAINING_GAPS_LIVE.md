@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `3be9b02dbcc0cd84c900403d56191f79ed348668`
+**Latest audited source-edit head:** `e8e53250495219e8f46b0f7c2468721908c9c671`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Original x/y/diagonal covering scalar/spin eta spectral determinants; ACTUAL physical covering complex quotient and Euclidean L²; geometric deck-odd closed scalar operator; then associated flat spin line and actual Dolbeault/Dirac graph | **J09a–c and J09d0 PHYSICAL COVER/ODD CLOSED SCALAR SOURCE CANDIDATES; J09d2 SPIN BUNDLE/SECTIONS & DOLBEAULT STILL OPEN** | Iteration 5 adds ten original-object modules: genuine physical periods, quotient/Haar-L²/homothety, geometric deck Fourier eigensectors, original C² closure and self-adjoint scalar operator on physical cover, closed deck-odd restriction, original spin-plane-wave pullbacks. Missing exact geometric two-sheeted map/kernel and associated flat spin line equivariant L² sections, twisted Dolbeault/Dirac operator and Quillen frame. See `ITERATION_5_J09D_PHYSICAL_COVER_ODD_CLOSED_20261012.md` |
+| **J09** | Original x/y/diagonal true physical 2-sheet quotient; nontrivial deck, associated flat sign line with original base and exact one-dimensional fibres; set-theoretic sections ↔ geometric deck-odd functions; normalized and physical Euclidean L² norm transfer; original first-order Dolbeault Fourier symbol and zeta factor-four cancellation; finally CLOSED genuine spin line Dolbeault/Dirac operator and Quillen frame | **J09d2a–b SOURCE CANDIDATES CONSTRUCTED; J09d2c TOPOLOGICAL/SMOOTH SPIN BUNDLE ATLAS AND J09d3 CLOSED DOLBEAULT GRAPH OPEN** | Iteration 6: `ForwardSpinCoverExactDeckKernel`, `ForwardSpinCoverPhysicalExactTwoSheets`, `ForwardSpinAssociatedSignLine`, `ForwardSpinAssociatedSections` give genuine exact two-sheet physical complex quotient and associated sign-line descent. `ForwardSpinCoverPhysicalAreaPushforward`, `ForwardSpinAssociatedSectionL2Norm` give normalized Haar-area pushforward, unnormalized factor two, intrinsic sign fibre norm and section L² formula with explicit AEMeasurable premise. `ForwardSpinFlatDolbeaultOriginalSymbol`, `ForwardSpinDolbeaultSymbolZetaScaling` give 4|dbar symbol|²=scalar eigenvalue and zero-mode-free determinant scale cancellation. Remaining continuous/smooth bundle and measurable sections, CLOSED geometric dbar and adjoint, canonical Quillen frame. See `ITERATION_6_J09D2_EXACT_COVER_SIGN_LINE_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -132,7 +132,7 @@ These are source candidates and NOT a proof of the global Jorgenson
 Quillen/Faltings isometry. J10–J17 remain OPEN. Source-level acceptance
 does NOT mean Lean kernel certification.
 
-### Active mathematical path after iteration 5
+### Active mathematical path after iteration 5 (historical)
 
 The original covering raw eta determinants and all three spin FOURIER
 determinants remain source-level endpoints from iteration 4. Iteration 5
@@ -161,6 +161,56 @@ NOT the same as the constructed geometric deck-odd scalar operator.
 **No new Lean kernel/compilation receipt exists for these iteration-5
 sources.** Static syntax/comment balance and absence of source holes
 do not certify theorems.
+
+### Active mathematical path after iteration 6
+
+**New J09d2a source:** The ORIGINAL physical two-sheet covering
+map `C/Lambda_cover -> C/Lambda_base` is now constructed from true
+period coordinates, with exact nonidentity deck kernel, surjectivity
+and precisely two distinct lifts of EVERY base point.
+
+**New J09d2b source:** The genuine sign-associated total space
+`(X_cover × C)/(x,v)~(x+deck,-v)` projects to the ORIGINAL base
+complex-period quotient and has unique one-dimensional fibre
+coordinates once a cover lift is chosen. Actual set-theoretic
+sections are proved equivalent to honest deck-odd functions on the
+physical cover. The quotient associated fibre carries its
+independently descended Hermitian norm `|v|`.
+
+**New measure source:** The true physical 2:1 quotient sends
+normalized Euclidean period-cell area to normalized base area,
+and UNNORMALIZED Euclidean area pushes forward to TWICE base
+area. For associated sections with measurable squared fibre
+norm, the corresponding L² change-of-variables and physical
+factor-two formula are now SOURCE THEOREMS.
+
+**New first-order source:** The actual original Wirtinger
+operator has Fourier symbol
+`(pi/b)*((a*u-v)+i*b*u)`, with
+`lambda_scalar=4*|dbar symbol|²`. An independent
+Dirichlet series of that symbol is linked on Re(s)>1 to the
+original zero-mode-free spin heat zeta by `4^s`. Since the
+original twisted spin `Z(0)=0`, the factor FOUR does NOT
+change the nontrivial spin spectral determinant at zero.
+
+The first remaining genuine geometric cut is now
+**J09d2c — prove a topological two-sheet covering atlas,
+associated continuous/holomorphic sign line local
+trivializations and measurability of continuous/smooth
+section norms**. Exact set-theoretic two sheets do not
+by themselves prove local triviality.
+
+Next is **J09d3 — construct the actual CLOSED first-order
+spin Dolbeault/Dirac operator and its Hilbert adjoint on
+the associated line, prove the unitary L² graph comparison
+to the already constructed physical deck-odd closed scalar
+Laplacian, with factor FOUR**. A Fourier symbol/zeta
+comparison alone is not that original closed operator theorem.
+
+J09e/J10 canonical Quillen/Serre/zero-mode metric and
+J11–J17 compact/global geometry, spectral degeneration,
+genus zero and recurrence remain OPEN. No new Lean kernel
+or compilation receipts exist for iteration 6.
 
 ## Iteration history — append-only
 
@@ -378,25 +428,85 @@ do not certify theorems.
   the actual closed Dolbeault/Dirac operator comparison.
   J09e/J10 canonical Quillen metric and J11–J17 remain open.
 
+### Iteration 6 — 2026-10-12, current
+
+- Starting head `3f35937e44525ca91da321fb4f74c90e338f14c8`,
+  only the existing `jorgenson/branch`.
+- **J09d2a exact degree-two original-cover geometry:**
+  `ForwardSpinCoverExactDeckKernel.lean` derives explicit
+  kernel `{0,delta}` from Mathlib's true order-two AddCircle
+  torsion theorem, and derives surjectivity with real-circle
+  halving, including the nonrectangular diagonal shear.
+  `ForwardSpinCoverPhysicalExactTwoSheets.lean` descends this
+  to the GENUINE physical complex-cover and original base
+  complex-period quotients; proves `P([z])=[z]`, exact
+  nonzero deck kernel and two distinct points in every fibre.
+- **J09d2b ORIGINAL sign-associated line:**
+  `ForwardSpinAssociatedSignLine.lean` constructs the
+  quotient of the genuine physical cover product by its
+  explicitly proved deck-sign involution, the original-base
+  projection and unique complex fibre coordinate at any chosen
+  physical cover lift. `ForwardSpinAssociatedSections.lean`
+  constructs genuine set-theoretic sections and proves their
+  inverse equivalence with physical deck-odd functions;
+  no continuous bundle atlas is claimed.
+- **Actual Euclidean area and spin fibre norm:**
+  `ForwardSpinCoverPhysicalAreaPushforward.lean` derives
+  normalized Haar/area pushforward from continuous surjective
+  group homomorphism and proves UNNORMALIZED factor-two area.
+  `ForwardSpinAssociatedSectionL2Norm.lean` descends
+  `|v|` to the original associated line and proves the
+  normalized L² section/cover norm identity and factor-two
+  physical Euclidean area identity, under an explicitly
+  named AEMeasurable section-norm regularity premise.
+- **J09d3 first-order operator normalization:**
+  `ForwardSpinFlatDolbeaultOriginalSymbol.lean` differentiates
+  actual original half-spin plane waves by Wirtinger `dbar`,
+  proves `lambda_scalar=4*normSq(dbar symbol)`.
+  `ForwardSpinDolbeaultSymbolZetaScaling.lean` constructs
+  independent symbol-squared Dirichlet and proves its
+  `4^s` relation to original spin heat zeta on `Re(s)>1`.
+  Existing genuine `Z_spin(0)=0` yields SOURCE-level
+  identity of dbar-symbol vs twisted scalar determinants.
+  The CLOSED geometric first-order line operator and adjoint
+  are not yet constructed.
+- **Source-only audit:** 8 new Lean files, 84 source declarations,
+  no `sorry`, `admit`, new `axiom`, internal duplicate names,
+  unbalanced brackets or unterminated comments on static scan.
+  One geometric associated-fibre class rewrite orientation was
+  corrected by source edit on the ORIGINAL branch.
+  **No Lean/Lake compilation, tests, CI or Actions**; none
+  of these proof sources is newly kernel-certified.
+- Detailed handoff:
+  `ITERATION_6_J09D2_EXACT_COVER_SIGN_LINE_20261012.md`.
+- **First remaining gap J09d2c:** topological covering atlas,
+  associated flat complex line's continuous/holomorphic
+  local trivializations, section regularity and automatic
+  measurable Hermitian norm. Then J09d3 genuine closed
+  `dbar`/adjoint and L² graph identification; J09e/J10
+  canonical metric; J11–J17 compact/global work.
+
 ## Next-iteration protocol
 
-1. Fetch current `jorgenson/branch` and this append-only ledger,
-   examine concurrent work, remain on the original branch.
-2. Work on **J09d2**, first the geometric physical complex quotient
-   cover→base quotient map induced by inclusion of actual primitive
-   period sublattices, proving surjectivity and exact two-point
-   deck kernel. Reuse `ForwardSpinCoverPhysicalQuotient`,
-   `ForwardSpinCoverPhysicalBaseProjection` and
-   `ForwardSpinCoverPhysicalL2`; do not invent abstract
-   2-sheet hypotheses.
-3. Construct the original flat spin-associated line via deck sign,
-   equivariant continuous/smooth/L² sections and actual cover-to-base
-   norm factor. Identify the independent twisted first-order
-   Dolbeault/Dirac graph with the physical deck-odd closed
-   scalar Laplacian, tracking the factor convention.
-4. THEN pursue J09e/J10 canonical Quillen/Serre/zero-mode scale,
-   keeping J11–J17 separate until original compact geometric
-   and spectral producers progress.
-5. Append an entry on EVERY iteration and update the status table.
-   All new files are uncompiled proof candidates: do not run
-   Lean/Lake/tests/CI/Actions and do not claim kernel certification.
+1. Fetch `jorgenson/branch` and this ledger; stay on the original
+   branch and inspect concurrent changes before editing.
+2. Begin at **J09d2c**: use `ForwardSpinCoverPhysicalExactTwoSheets`,
+   `ForwardSpinAssociatedSignLine`,
+   `ForwardSpinAssociatedSections` and the TRUE original
+   physical-cover quotient topology. Prove explicit local inverse
+   branches of the x/y/diagonal degree-two covering and use them
+   for the sign-line topological/complex local trivializations.
+   Show continuous/smooth associated sections have AEMeasurable
+   fibre norm, closing the explicit J09d2b regularity premise.
+3. For **J09d3**, build the first-order geometric `dbar` acting on
+   true sign-associated smooth sections, Hilbert adjoint, closed
+   graph and the unitary comparison with the constructed
+   physical deck-odd closed scalar operator, retaining the factor
+   four between raw scalar and `dbar^*dbar`.
+   The symbol/zeta scaling is already staged: do NOT repeat it.
+4. Only then address canonical Quillen/Serre spin line norm
+   and genus-one `a(1)=0` (J09e/J10). J11–J17 remain
+   separate global-geometry/spectral work.
+5. Append an entry and update this table every round.
+   New sources are UNCOMPILED Lean candidates; no Lean/Lake,
+   tests, CI, Actions or new branches.
