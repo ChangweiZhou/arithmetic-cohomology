@@ -4,6 +4,7 @@ public import RequestProject.Archimedean.WentworthPlumbingOriginalNeckImageEquiv
 public import RequestProject.Archimedean.WentworthPlumbingOriginalNeckOpenSaturation
 public import RequestProject.Archimedean.WentworthPlumbingOriginalNeckAnalyticOverlap
 public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
 
 set_option autoImplicit false
 
@@ -144,65 +145,27 @@ theorem OriginalBalancedCutPlumbing.neckPoint_range_isOpen :
   letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
   exact pl.neckPoint_isOpenEmbedding.isOpen_range
 
-/-- On the source's actual complex topology and the target's
-actual quotient topology, the neckPoint homeomorphism onto
-its OPEN image has a CONTINUOUS inverse.
+/-- The exact ORIGINAL neck coordinate map is a homeomorphism
+onto its OPEN image in the global cut-and-sewn original-curve
+quotient, obtained directly from its proved open embedding.
 
-The inverse is therefore not introduced as an axiom,
-a freely selected reconstruction map, or a new chart with
-unverified coordinate transport. -/
-theorem OriginalBalancedCutPlumbing.neckPoint_has_continuous_inverse :
+The inverse is the actual inverse of the previously constructed
+original two-sided neckPoint, not a newly chosen chart map. -/
+noncomputable def OriginalBalancedCutPlumbing.neckPoint_homeomorph_range :
     letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
-    ∃ inv : {y : pl.CutGlued | y ∈ Set.range pl.neckPoint} →
-        pl.NeckCoordinate,
-      Continuous inv ∧
-      (∀ z : pl.NeckCoordinate,
-        inv ⟨pl.neckPoint z, ⟨z,rfl⟩⟩ = z) ∧
-      (∀ y : {y : pl.CutGlued | y ∈ Set.range pl.neckPoint},
-        pl.neckPoint (inv y) = y.val) := by
+    pl.NeckCoordinate ≃ₜ
+      {y : pl.CutGlued // y ∈ Set.range pl.neckPoint} := by
   letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
-  let f : pl.NeckCoordinate →
-      {y : pl.CutGlued | y ∈ Set.range pl.neckPoint} :=
-    fun z => ⟨pl.neckPoint z, ⟨z,rfl⟩⟩
-  have hBij : Function.Bijective f := by
-    constructor
-    · intro z w h
-      exact pl.neckPoint_injective (congrArg Subtype.val h)
-    · intro y
-      rcases y.property with ⟨z,hz⟩
-      refine ⟨z,?_⟩
-      apply Subtype.ext
-      exact hz
-  let inv := Function.invFun f
-  have hLeft : Function.LeftInverse inv f :=
-    Function.leftInverse_invFun hBij.1
-  have hRight : Function.RightInverse inv f :=
-    Function.rightInverse_invFun hBij.2
-  have hOpen : IsOpenMap f := by
-    intro U hU
-    have hImage : (Subtype.val : {y : pl.CutGlued |
-        y ∈ Set.range pl.neckPoint} → pl.CutGlued) '' (f '' U) =
-        pl.neckPoint '' U := by
-      ext y
-      simp only [Set.mem_image, Subtype.exists, exists_and_left,
-        f]
-    have hBase : IsOpen (pl.neckPoint '' U) :=
-      pl.neckPoint_isOpenMap U hU
-    exact (isOpen_induced_iff).mpr
-      ⟨pl.neckPoint '' U,hBase,by
-        ext y
-        constructor
-        · rintro ⟨z,hz,rfl⟩
-          exact ⟨z,hz,rfl⟩
-        · rintro ⟨z,hz,hzy⟩
-          exact ⟨z,hz,Subtype.ext hzy⟩⟩
-  have hInv : Continuous inv :=
-    (hBij.isOpenEmbedding_of_isOpenMap hOpen).toHomeomorph.continuous_symm
-  refine ⟨inv,hInv,?_,?_⟩
-  · intro z
-    exact hLeft z
-  · intro y
-    exact congrArg Subtype.val (hRight y)
+  exact pl.neckPoint_isOpenEmbedding.isEmbedding.toHomeomorph
+
+/-- The inverse of the actual ORIGINAL sewn neck map is
+continuous in the unchanged induced topology on its open
+range, with no separately postulated inverse continuity. -/
+theorem OriginalBalancedCutPlumbing.neckPoint_inverse_continuous :
+    letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
+    Continuous (pl.neckPoint_homeomorph_range.symm) := by
+  letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
+  exact pl.neckPoint_homeomorph_range.symm.continuous
 
 end ArithCoh.Archimedean.WentworthPlumbingSeam
 end
