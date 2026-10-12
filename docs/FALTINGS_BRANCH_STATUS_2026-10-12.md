@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked common-refinement coherence and literal Green covariance
+
+The [common-refinement and Green-change checkpoint](FALTINGS_COMMON_REFINEMENT_GREEN_CHANGE_2026-10-12.md) produces a common affine neighborhood for two actual Cartier frames, proves their original point-fibre transition is the same affine evaluator used analytically, and proves reciprocal covariance of the defined Green coefficients including the pole. Four new producers and ten standard-only reports passed. The next gate is their actual principal-chart attachment and frame-independent ideal-fibre norm, followed by the genuine dual O(p) fibre and original insertion coherence. Historical sections below retain their earlier scope.
+
 ## Checked original point-frame restriction
 
 The [point-frame restriction checkpoint](FALTINGS_ORIGINAL_POINT_FRAME_RESTRICTION_2026-10-12.md) proves that the actual adjunction-unit image of an original generating section has coordinate one and is invariant under restriction. Thus the original point-fibre coordinates agree on smaller neighborhoods. Five new producers, one exact shared unit-normalization input and eight standard-only reports are recorded. The original Cartier common-affine application and intrinsic Green norm descent remain the next local gates.

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ChartCartierGreenChange
+
+#print axioms ArithCoh.Archimedean.chartCartier_dslope_mul_of_zero
+#print axioms ArithCoh.Archimedean.chartCartierGreenNormCoefficient_change
+#print axioms ArithCoh.Archimedean.chartCartierGreenWeight_change
