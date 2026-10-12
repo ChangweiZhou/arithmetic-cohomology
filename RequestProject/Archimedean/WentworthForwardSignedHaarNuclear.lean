@@ -60,14 +60,16 @@ theorem signedTwoModeTransfer_norm_le (eps : ℝ)
       twoSidedTransferSymbolWeight eps n := by
   have hw : 0 ≤ transferAbsWeight eps n :=
     transferAbsWeight_nonneg eps heps0 heps1 n
+  have hmodeNorm (k : ℤ) : ‖mode k‖ = 1 :=
+    fourierBasis.orthonormal.norm_eq_one k
   have hp : ‖rankOne ℂ (mode (n.succ : ℤ))
       (mode (n.succ : ℤ))‖ = 1 := by
-    rw [norm_rankOne]
-    simp [mode]
+    rw [norm_rankOne, hmodeNorm]
+    simp
   have hm : ‖rankOne ℂ (mode (-(n.succ : ℤ)))
       (mode (-(n.succ : ℤ)))‖ = 1 := by
-    rw [norm_rankOne]
-    simp [mode]
+    rw [norm_rankOne, hmodeNorm]
+    simp
   have hsum : ‖signedTwoModeProjector n‖ ≤ 2 := by
     calc
       ‖signedTwoModeProjector n‖ ≤
