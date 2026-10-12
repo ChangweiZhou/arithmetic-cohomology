@@ -33,3 +33,7 @@ Published the finite theta Schur estimates and actual scalar circle radial-energ
 ### Fourth checked checkpoint
 
 Published actual insertion scalar-defect results and the repaired smooth scalar real disk-energy bound after clean focused builds and six recursive axiom checks, all limited to the standard three axioms. Insertion has a narrowly scoped suggestion-index metadata exclusion for the explicitly audited tensor theorem; its kernel proof remains checked. The full build is still incomplete. Details: `DRR_CHECKED_SUBSET_2026-10-11_FOURTH.json`.
+
+### Fifth checked checkpoint
+
+Published the actual canonical-section point evaluation and scalar area-anchor modules after clean focused builds and a shared-state recursive kernel audit of seven declarations. Explicit curve, partition and metric parameters remove hidden elaboration holes. The union of axioms is exactly the standard three. The full build remains incomplete. Details: `DRR_CHECKED_SUBSET_2026-10-11_FIFTH.json`.
