@@ -65,10 +65,17 @@ theorem originalGenusTwoAtlasOverlap_equation_iff (t x y : ℂ)
     (hx : x ≠ 0) :
     genusTwoEquation t x y = 0 ↔
       genusTwoInfinityEquation t (1 / x) (y / x ^ 3) = 0 := by
-  rw [← genusTwo_infinity_chart_transition t x y hx]
-  exact div_eq_zero_iff.mpr
-    (Or.inl (by
-      intro h
-      exact h))
+  constructor
+  · intro hcurve
+    exact genusTwo_infinity_chart_on_curve t x y hx hcurve
+  · intro hcurve
+    have hu : (1 / x : ℂ) ≠ 0 := one_div_ne_zero hx
+    have hback := genusTwo_affine_on_infinity_curve
+      t (1 / x) (y / x ^ 3) hu hcurve
+    have hinv := doubleCover_chart_inverse x y hx
+    have hid := congrArg
+      (fun p : ℂ × ℂ => genusTwoEquation t p.1 p.2) hinv
+    rw [hid] at hback
+    exact hback
   
 end ArithCoh.Jorgenson.ForwardHyperelliptic
