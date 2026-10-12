@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `f913b25a68e2dcc113ba2819184077bb0d957030`
+**Latest audited source-edit head:** `25748e425d76490747a3ba470e69b04e53865756`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -129,7 +129,12 @@ universal Jorgenson theorem.
   derivative at s=0, eta scalar determinant and global elliptic
   Quillen-frame normalization. J09–J17 remain.
 - **No compilation / kernel audit / Actions / new branch.**
-  All eight newly authored Lean files are **source candidates**.
+  All nine newly authored Lean files are **source candidates**.
+  A read-only static scan of these nine committed modules found
+  no Lean `sorry`, `admit`, or new axiom declaration; this is
+  NOT a compiler check or proof certification.
+  A stray `change ... at *` tactic in the new all-modulus
+  residual producer was removed by source-only inspection.
 
 ## Next-iteration protocol
 
