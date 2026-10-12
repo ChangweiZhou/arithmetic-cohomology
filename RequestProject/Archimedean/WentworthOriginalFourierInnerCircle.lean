@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreRealFourierSmoothScalar
 public import RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinear
+public import RequestProject.Archimedean.ComplexFibreSmoothCircleTraceCutoffIndependence
 public import RequestProject.Archimedean.WentworthDiskModePartTrace
 public import RequestProject.Archimedean.WentworthCircleTraceLinear
 
