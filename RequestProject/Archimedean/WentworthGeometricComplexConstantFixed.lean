@@ -130,10 +130,14 @@ theorem complexFibreExteriorContinuationFullComplexHaar_mode_zero
         C σ hSmooth P A j a b hab hBj)
       (complexFibreExteriorContinuationFullReal_coeff_zero_eq
         C σ hSmooth P A j a b hab hBj)
+  have hAmbient := congrArg
+    (fun z : realBoundarySubspace => (z : WentworthCircle.H)) hFix
+  change ((B ⟨mode 0, haar_mode_zero_real⟩ : realBoundarySubspace) :
+    WentworthCircle.H) = mode 0 at hAmbient
   rw [← complexFibreExteriorContinuationFullComplexHaar_on_real
       C σ hSmooth P A j a b hab hBj
-        ⟨mode 0, haar_mode_zero_real⟩] at hFix
-  exact congrArg Subtype.val hFix
+        ⟨mode 0, haar_mode_zero_real⟩] at hAmbient
+  exact hAmbient
 
 end ArithCoh.Archimedean
 end
