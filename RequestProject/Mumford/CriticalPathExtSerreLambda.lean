@@ -31,7 +31,7 @@ Grothendieck dualizing object, compute the generic Mumford section
 or its finite orders, or compare Quillen/Deligne norms.
 
 SOURCE CANDIDATE: intentionally no Lean compilation, Actions, or
-axiom audit.
+proof-dependency inspection.
 -/
 
 @[expose] public section
