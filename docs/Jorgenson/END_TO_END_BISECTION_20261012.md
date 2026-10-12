@@ -394,3 +394,15 @@ The actual analytic Fourier derivative branch and the accepted closed
 differential operator now pass a joint ordinary-import audit. Explicit
 instance names repair the integration collision without mathematical
 changes or modifications to the closed-operator predecessors.
+
+[Checked actual second-derivative differential graph inclusion](FLAT_TORUS_SMOOTH_GRAPH_MILESTONE_20261012.md)
+Actual continuous second-coordinate derivatives now produce the literal
+Laplacian, its derived Fourier multiplier, and membership of its actual
+L2 pair in the accepted closed graph. The derivative hypotheses are
+ordinary real HasDerivAt equations; no spectral comparison is assumed.
+
+[Checked genuine polynomial first and second derivative data](FLAT_TORUS_SMOOTH_POLYNOMIAL_MILESTONE_20261012.md)
+Actual finite quotient polynomials now construct all continuous first
+and second derivatives used by the coordinate Laplacian, and their
+resulting differential values equal the existing literal polynomial
+values. This supplies genuine smooth-domain approximation inputs.
