@@ -225,6 +225,14 @@ Detailed [iteration 6 log](FALTINGS_BISECTION_ITERATION_2026-10-12_COCYCLE_CLOSE
 
 **Certification:** eight source files edited/added, no missing direct project import, no new import cycle, no literal source-level sorry/admit/axiom and balanced raw delimiters; **NO Lean/Lake/CI**, so U sources are NOT kernel-certified and the full original paper has NOT been formalized. The main next iteration is M2a-2, not another synthetic model or unrelated generic algebra lemma.
 
+**Iteration 6 late refinement — the last genuine map equality is now chart-generator local.** The newly committed generic sheaf-map detector proves that two O_T-module morphisms agreeing on a proven chart generator on every open of a source-generating cover are globally equal (actual sheaf gluing and module naturality, not Picard classes). Its specialization to the original ID.toModules of the universal double and its true regular generator e_D(q) reduces M2a-2 to precisely the equality of the TWO actual inclusion maps on that one generator on each common Cartier chart:
+\[
+(\mathrm{nested}.f;\mathrm{idealImageIso})(e_D(q))
+ =
+(\mathrm{productKernelIso};\mathrm{insertion}.f)(e_D(q)).
+\]
+This **local value equality remains OPEN**. The preceding source already proves e_D(q) maps to t1_q*t2_q in O_T and actual Submodule.mulMap' sends first/second generators to that same product with coefficient 1. The final needed comparison is to unfold the real sheafified chartTensorIso versus the DRR multiplication's inclusion into I1, including the genuine ideal-image morphism. **The global-map detection from these values is source CLOSED U.** All M2a-3/M2b comparisons remain conditional C on the local value equality; M3 finite-flat rank two remains open. Source statics on 10 files passed import/hole/cycle/delimiter checks, but NO Lean/Lake/CI/certification was run.
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
