@@ -88,7 +88,8 @@ theorem complexFibreOriginalGreenPoleHermitian_norm
       complexFibreOriginalGreenPointCoefficient C σ hSmooth P A hConnected p 0 := by
   simpa only [complexFibreOriginalGreenPoleHermitian,
     complexFibreOriginalGreenPointCoefficient,
-    complexFibreCartierGreenNormCoefficient] using
+    complexFibreCartierGreenNormCoefficient,
+    complexFibreCartierGreen_chartPole_eq_zero C σ hSmooth p] using
       (complexFibreOriginalPoleHermitianFromCurve_norm C σ hSmooth p
         (complexFibreCartierGreenRegularPartInChart
           C σ hSmooth P A hConnected p) v)
