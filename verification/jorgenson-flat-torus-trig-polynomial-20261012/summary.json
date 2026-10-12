@@ -1,0 +1,45 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T07:51:02.529910+00:00",
+  "baseline_commit": "83a7f2ac3d534af6b3024ca124ccc5af00914aa7",
+  "scope": "One new producer and standalone audit over the exact accepted Fourier-mode predecessor.",
+  "checks": 8,
+  "axiom_reports": 8,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xx",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_yy",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xy",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_polynomial"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "empty_polynomial_zero_laplacian": "passed",
+    "single_frequency_coefficient_formula": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "identification with the complex-period quotient and its geometric metric",
+    "closed geometric operator/domain identification",
+    "Kronecker-limit determinant evaluation and normalization constant"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

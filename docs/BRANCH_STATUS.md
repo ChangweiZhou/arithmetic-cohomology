@@ -23,6 +23,8 @@ dated reports remain historical evidence.
 13. [Checked pure-imaginary theta nonvanishing](Jorgenson/FINITE_THETA_NONVANISHING_MILESTONE_20261012.md).
 14. [Checked literal flat-coordinate Fourier modes](Jorgenson/FLAT_TORUS_FOURIER_MODES_MILESTONE_20261012.md).
 15. [Checked quotient-torus Fourier basis bridge](Jorgenson/FLAT_TORUS_FOURIER_BASIS_MILESTONE_20261012.md).
+16. [Checked unbounded Hilbert diagonal graph and finite-mode core](Jorgenson/HILBERT_DIAGONAL_GRAPH_MILESTONE_20261012.md).
+17. [Checked literal finite trigonometric differential core](Jorgenson/FLAT_TORUS_TRIG_POLYNOMIAL_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -70,6 +72,16 @@ The quotient Fourier-basis bridge passes three standard-only reports and
 two examples. Actual (R/Z)^2 Fourier monomials pull back to the checked
 plane waves, and their L2 classes give a complete probability-Haar basis.
 Closed operator/domain and geometric normalization remain open.
+
+The unbounded diagonal graph producer passes seven standard-only reports.
+It constructs a closed densely defined operator and proves equality of its
+graph with the closure of finite eigenpair combinations. Identifying the
+actual torus differential graph remains a separate concrete obligation.
+
+The finite trigonometric polynomial producer passes eight standard-only
+reports and two examples. Actual finite sums are differentiated, and their
+literal coordinate differential values have the computed coefficients.
+Connecting their quotient graph to the closed graph remains the next step.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

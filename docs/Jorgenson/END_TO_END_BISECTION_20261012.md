@@ -292,3 +292,15 @@ now identifies actual quotient monomials and their complete probability-Haar
 L2 basis with those differential eigenmodes. Remaining gates include the
 closed differential graph/domain, geometric metric and measure identification,
 and the Kronecker determinant evaluation.
+
+The [unbounded Hilbert diagonal graph producer](HILBERT_DIAGONAL_GRAPH_MILESTONE_20261012.md)
+constructs the maximal coordinate graph and proves it is the closure of
+finite eigenpair combinations. The next connection must identify the graph
+of the actual finite trigonometric differential expression with that span;
+this result alone does not postulate a geometric spectral identification.
+
+The [finite trigonometric polynomial producer](FLAT_TORUS_TRIG_POLYNOMIAL_MILESTONE_20261012.md)
+now proves the actual first and second partials and exact differential value
+of every finite wave combination. It supplies the required concrete
+finite-domain calculation; its quotient differential graph still needs
+to be identified with the closed diagonal graph.
