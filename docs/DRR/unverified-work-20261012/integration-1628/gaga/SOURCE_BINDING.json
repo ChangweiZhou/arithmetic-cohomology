@@ -1,0 +1,1596 @@
+{
+  "prepared_utc": "2026-10-12T15:29:27.945251+00:00",
+  "status": "SOURCE CANDIDATE; uncompiled; no successful audit claimed",
+  "main_commit": "1daf1c6024ef2d7798601c6f4c74ba09e54fff33",
+  "main_materialization_base": "696e90fcfea074309fcc2b66461e6e5d6f2fae2f",
+  "drr_commit": "cbab15bcc60940f5456b262c7831a3857bdb9785",
+  "main_delta_policy": "All 23 paths added; no predecessor file changed",
+  "roots": [
+    "RequestProject.Archimedean.GagaIntegratedDeterminantTransport",
+    "RequestProject.Archimedean.GagaIntegratedDeterminantTransportAudit"
+  ],
+  "project_sources": {
+    "RequestProject.Archimedean.GagaIntegratedDeterminantTransport": {
+      "path": "RequestProject/Archimedean/GagaIntegratedDeterminantTransport.lean",
+      "sha256": "a37c701f1adff15031094cbc066768528f0db975a2cc540b158d1d1e94fd2b63",
+      "origin": "candidate"
+    },
+    "RequestProject.Archimedean.GagaDeterminantTransport": {
+      "path": "RequestProject/Archimedean/GagaDeterminantTransport.lean",
+      "sha256": "9e75773c389d364c5e50571e8e7be22a8f9b58ffb56fa8c595fcc598690d8642",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GagaSerreDualityBridge": {
+      "path": "RequestProject/Archimedean/GagaSerreDualityBridge.lean",
+      "sha256": "990deafab21c7b9077bb736d3d50c4f3ef8d7c1404274c5bfcdc9b0e31dd7f68",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GagaFiniteRankBridge": {
+      "path": "RequestProject/Archimedean/GagaFiniteRankBridge.lean",
+      "sha256": "60636137f9a20b6b92ec29d1d9dfc965c77d72c345142dde76de2c2fae296974",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GagaComparison": {
+      "path": "RequestProject/Archimedean/GagaComparison.lean",
+      "sha256": "707b212df21e9d1369597c47f0fcfe00aa63a509a416e8f041101a7b715d8bdc",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomology": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicAnalyticCohomology.lean",
+      "sha256": "668bb1319ffa7787f6a61f2fddea6a4585793ee07b5d236962c3538350177981",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicLineSheafEvaluation": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicLineSheafEvaluation.lean",
+      "sha256": "73e1b300d80fa0d724106d4b1655b750461855d42727c839803ef20fb263e250",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreOpenAlgebraicLineCoefficients": {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenAlgebraicLineCoefficients.lean",
+      "sha256": "29ae80a366b3386360eb9858b859ea9d82babdb4770e174d8790d07e71f42274",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicLineSections": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicLineSections.lean",
+      "sha256": "5ca0eb9f7c636dd37adb077e45d721c2d9ebc3ed7d6ab42ac502da375f296468",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicLineCoefficients": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicLineCoefficients.lean",
+      "sha256": "1398953d0ab029fda67b7c53c2b0d7b9a3e442b59971a8d094afb4c0fc25d176",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineFrameCoefficients": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean",
+      "sha256": "9ad96ec9bfe1383880ff02e6ba067f56c83b9df224d6b1aa3c856deca9173016",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePointLineTransitions": {
+      "path": "RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean",
+      "sha256": "3adfb19c58d65144844483ed94eff45dd87e040b226916937fc13e3e04f2ca2a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineFrameCharts": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean",
+      "sha256": "552ea7e417178024be612bdf097513cb3769f6f6a26402015b3ae4d3870b59f9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineTransitions": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineTransitions.lean",
+      "sha256": "bb67ce34497c3b0db9cc38a2f2f5aa2d428c5fd54ad33d098b987c024cdeffef",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartLineTransitions": {
+      "path": "RequestProject/Archimedean/ChartLineTransitions.lean",
+      "sha256": "86c2ace8af69fa6067779ef941f52a3e772f4e4f0c924843e4a41c042c5f5223",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.LineTransitionIdentities": {
+      "path": "RequestProject/RelativeCanonical/LineTransitionIdentities.lean",
+      "sha256": "b8e0ef692866d11da23828630af16177b0975fa42300e8d16377c5ba0e470876",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.LineCoordinates": {
+      "path": "RequestProject/RelativeCanonical/LineCoordinates.lean",
+      "sha256": "d6b7bdbaef84c11c8262511a6dff708871a5141bcc22cfffa440665a4e2d6fa2",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.ModuleRankFrames": {
+      "path": "RequestProject/RelativeCanonical/ModuleRankFrames.lean",
+      "sha256": "f57da235c415bbc9e40604bb5700d52070fa056483896337fe8b4a064b045757",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.FreeSheafSections": {
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ClosedImmersion.CoherenceDescent": {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ClosedImmersion.FinitePresentation": {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ClosedImmersion.OpenRestriction": {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Curves.FiniteAffineCover": {
+      "path": "RequestProject/Curves/FiniteAffineCover.lean",
+      "sha256": "36622718041da54ba03c739b12a49babbf97a958e3e91445afe389f072c751e9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Curves.FiniteCech": {
+      "path": "RequestProject/Curves/FiniteCech.lean",
+      "sha256": "34a6acb67e71bbdfbfbc236eb17f9ff09d18618bf7a0595812e6cae2367ddafb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Curves.H1Coker": {
+      "path": "RequestProject/Curves/H1Coker.lean",
+      "sha256": "39173d56a92b724d8e0876f523fc31c69c65c8492f355d5ce17dd26cafcbf372",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.H1Criterion": {
+      "path": "RequestProject/SheafCohomology/H1Criterion.lean",
+      "sha256": "9af575b6b31b06278f898eb522f1d5118ca3c7a99f91ad578faf31134e2e8ee0",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.H0Sections": {
+      "path": "RequestProject/SheafCohomology/H0Sections.lean",
+      "sha256": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.Flasque": {
+      "path": "RequestProject/SheafCohomology/Flasque.lean",
+      "sha256": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.CechCriterion": {
+      "path": "RequestProject/SheafCohomology/CechCriterion.lean",
+      "sha256": "ddaf9a3f8d36005c8a324340c993ca53cc9b423fdfb3591d83245689c921d220",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.H2Vanishing": {
+      "path": "RequestProject/SheafCohomology/H2Vanishing.lean",
+      "sha256": "b5f1714aa8f61de5f8df7225bc9de22f4a56de12d02c781a79885308b825cf77",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.SchemeCech": {
+      "path": "RequestProject/SheafCohomology/SchemeCech.lean",
+      "sha256": "ed67c8ae6343ed6cb575a7a1199f3e617f2ab16f2e7ad3221477f122a80ceea8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.AffineCech": {
+      "path": "RequestProject/SheafCohomology/AffineCech.lean",
+      "sha256": "c3b9355722e22443d939adf1b149c0982df18ae424238c99829926e4044ce22f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.TwoChartGluing": {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "29c65108a34b499dabf9563dba272c1bda666f8736d8453572434e93a2262ca1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.AffineCech2": {
+      "path": "RequestProject/SheafCohomology/AffineCech2.lean",
+      "sha256": "6153a6215616a690ef33542244af534f75af288b6aaa5758c63af89b5f7c1e8c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.P1SheafCohomology": {
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "sha256": "d85085a7453ba35f9a1d216c1e6cacd3978ca8e449b48e5d0f423ba596bd81f6",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.MayerVietorisSections": {
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "sha256": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.TwoOpenSections": {
+      "path": "RequestProject/SheafCohomology/TwoOpenSections.lean",
+      "sha256": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.MayerVietorisBridge": {
+      "path": "RequestProject/Geometry/MayerVietorisBridge.lean",
+      "sha256": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1ActualCech": {
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "sha256": "804d6a0e3af815b3b491abed0d73f6a83716f0f7ff38630fb5e5de79ff21da8d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1TwistSections": {
+      "path": "RequestProject/Geometry/P1TwistSections.lean",
+      "sha256": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1Twist": {
+      "path": "RequestProject/Geometry/P1Twist.lean",
+      "sha256": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1Charts": {
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "sha256": "102c612d788c488d26cb2c7a0ab304b1250ab8d3c4bd18e5d99a11f2f4d18404",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1Scheme": {
+      "path": "RequestProject/Geometry/P1Scheme.lean",
+      "sha256": "ea99faae9005fee91f6229f949bcf2005e9618e32990a84766bedc4b6b1626db",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.TwoChartCharts": {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "fb2890d0f9ff8ca4bec224360a25026a2d71e4a790ccd27a646e3032ef085237",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.TwoChartMorphisms": {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1Cech": {
+      "path": "RequestProject/Geometry/P1Cech.lean",
+      "sha256": "5e257c0a4da6c2ba182a76269c489565a58836dbec2a4fefa8b75d53666eac2a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Geometry.P1Laurent": {
+      "path": "RequestProject/Geometry/P1Laurent.lean",
+      "sha256": "b929bd09ebe2b3397ce98ee4915fc3cd9369edc47693a640cfaa9d98703be51d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.PullbackLocalFrames": {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "sha256": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.RelativeCanonical.PullbackUnit": {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.PNTwist": {
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.CoordinateOverlap": {
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.BasicSectionLocalization": {
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.CoordinateRatios": {
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Round4E.ProjectiveSpaceCover": {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Round4E.GradedPieces": {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.FiniteChartGluing": {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.LocalizationRestriction": {
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.LocalizedDegree": {
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.IntersectionFrame": {
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.CoordinateFrame": {
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.ProjectiveTwists.FiniteChartTrivial": {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PrincipalChartAnalytic": {
+      "path": "RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineSchemeChartRestriction": {
+      "path": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffinePointRestriction": {
+      "path": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineSchemePoint": {
+      "path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineComplexPoint": {
+      "path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PrincipalAffinePoints": {
+      "path": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PrincipalAffinePointEquiv": {
+      "path": "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.SmoothAffinePointPresentation": {
+      "path": "RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.SmoothAffinePresentation": {
+      "path": "RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreChosenChart": {
+      "path": "RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+      "sha256": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreRegularChart": {
+      "path": "RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLocalChart": {
+      "path": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothPresentation": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAffinePoints": {
+      "path": "RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AlgebraicFibres": {
+      "path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Round4E.ProjectiveCurve": {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineSectionPresentation": {
+      "path": "RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PresentationPointHomeomorph": {
+      "path": "RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PolynomialZeroLocusChart": {
+      "path": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PolynomialComplementImplicit": {
+      "path": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PresentationComplement": {
+      "path": "RequestProject/Archimedean/PresentationComplement.lean",
+      "sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PolynomialJacobian": {
+      "path": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.PolynomialDerivative": {
+      "path": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ImplicitZeroSliceChart": {
+      "path": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineChartCoordinate": {
+      "path": "RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGlobalTransitions": {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean",
+      "sha256": "a7abda7f8d9fff81fc0e0c15b3199484387f72b6424918f3ff8ad90560ecf548",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreChartedSpace": {
+      "path": "RequestProject/Archimedean/ComplexFibreChartedSpace.lean",
+      "sha256": "319db8714d998a2d5a597d985afcf42d21e536f33d433aaf96ccb6cc9b4970bc",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePointTopology": {
+      "path": "RequestProject/Archimedean/ComplexFibrePointTopology.lean",
+      "sha256": "00e7e37db2e8be993b1c7b0810e594f33ecfd88fbf1225e832732774628432f3",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GlobalPointAffineTopology": {
+      "path": "RequestProject/Archimedean/GlobalPointAffineTopology.lean",
+      "sha256": "a6395d5a5ce901ba609b6a72054ebb45f7a4b2f53d5b1a7d167e501798ffc8d4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.CommonPrincipalPoint": {
+      "path": "RequestProject/Archimedean/CommonPrincipalPoint.lean",
+      "sha256": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GlobalSchemePoint": {
+      "path": "RequestProject/Archimedean/GlobalSchemePoint.lean",
+      "sha256": "d602d9ba7ae7dc6af0aa2ab8b8b319f7058ce54c6d1afa6eda6885a429ef2a93",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.CommonPrincipalChartTransition": {
+      "path": "RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "sha256": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Projective.QcohAffineVanishing": {
+      "path": "RequestProject/Projective/QcohAffineVanishing.lean",
+      "sha256": "bc3be264a754ca71f501c16882c49dae278acc062eca28f23ad3906d88abfa4c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGlobalLineDbar": {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean",
+      "sha256": "488ee1a45c50cc5a9745db84e5b1fb365f55b019e45432cfe75127b39ee060cb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothLineDescent": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean",
+      "sha256": "a1b5f96e32ce500e97d26b3daba81f371bcc0b9435a9262b818b50802c167856",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartFrameDbarCovariance": {
+      "path": "RequestProject/Archimedean/ChartFrameDbarCovariance.lean",
+      "sha256": "d4fc428f63c89f207ef66cfb83b3a791994d87c2a2bf09a508f73769240ee4b7",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartComplementaryWirtingerCovariance": {
+      "path": "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean",
+      "sha256": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWirtingerCovariance": {
+      "path": "RequestProject/Archimedean/ChartWirtingerCovariance.lean",
+      "sha256": "0dd425da98f89ed8ac650c70b4f35c07123024cf031a4aad5ed2fab4a4449617",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartForms": {
+      "path": "RequestProject/Archimedean/ChartForms.lean",
+      "sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWirtinger": {
+      "path": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.TestFunctionDerivative": {
+      "path": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreOpenLineDescent": {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
+      "sha256": "165ec7b2bcbcbf65d562798dd2a6bd2633c3b4f0cbf9b73e4f808e2b28c263de",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAdditiveDolbeault": {
+      "path": "RequestProject/Archimedean/ComplexFibreAdditiveDolbeault.lean",
+      "sha256": "b2e3e0bf9d7778274f35cd6307634ec5f1c1f9455d009df6803ec2438df1fb2c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafExact": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafExact.lean",
+      "sha256": "0c50dacf7f001d2baba1ca0cabc88086c08e8702bfc5be58baa7bc7e6fdf44a9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf": {
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicLineSheaf.lean",
+      "sha256": "266ffe0db452eb0530f12ffd32385dd9da92aebd1a3ec356417f91ed58db0676",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreOpenLineDbar": {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
+      "sha256": "b9fbab8252158a2b22175b1c2e739ad05752ab63fe540f365d19b1fafe51ab78",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDbarKernel": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDbarKernel.lean",
+      "sha256": "0940534845f26a29bf35a0d2f5bbf4cdb71e99fd4f685bd93de1c4edb3e4f313",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarKernel": {
+      "path": "RequestProject/Archimedean/ChartDbarKernel.lean",
+      "sha256": "ae4f7ea0cd160c1673ce76ed25d14fa7ccb8e237f09df16dd97210566e12a427",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDescentSheaves": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
+      "sha256": "49f0432fd38b8757a4313f4a53594e9833f564a487b09b2355e6350c9f407190",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault": {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+      "sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartLocalDolbeaultSolvability": {
+      "path": "RequestProject/Archimedean/ChartLocalDolbeaultSolvability.lean",
+      "sha256": "3aaaa3ea7c6fe22f79dd1151f4b695189d3e0913f4484957d958ebd321842fe5",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyRightInverse": {
+      "path": "RequestProject/Archimedean/ChartCauchyRightInverse.lean",
+      "sha256": "492d75263095214797d2588326534b66493e0811b30bef54b57322ad11772bb4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyFundamentalIdentity": {
+      "path": "RequestProject/Archimedean/ChartCauchyFundamentalIdentity.lean",
+      "sha256": "297426a708cfb6f0f85e68af330406adbf8850719aa1bbf3208504ddf84bf2eb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyFundamental": {
+      "path": "RequestProject/Archimedean/ChartCauchyFundamental.lean",
+      "sha256": "2cb21b2663f12d24fe2c7449725110f73b03c7dd32b0c9b57d346be84fd771fb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyWirtinger": {
+      "path": "RequestProject/Archimedean/ChartCauchyWirtinger.lean",
+      "sha256": "de8ab993f6b38afb29a3324a9adffdc43718d0e5aadb2846f7cdf41f1d1e57aa",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyKernel": {
+      "path": "RequestProject/Archimedean/ChartCauchyKernel.lean",
+      "sha256": "098a7409951bfcf0faac69e220bfc32f0372e19addb75c2d946aceda396eb39d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchySquareBoundary": {
+      "path": "RequestProject/Archimedean/ChartCauchySquareBoundary.lean",
+      "sha256": "b57210e16da477d94a94312d39038cf3a0471a62943af53b59e64429a5fc1624",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyArea": {
+      "path": "RequestProject/Archimedean/ChartCauchyArea.lean",
+      "sha256": "9a27f3b6ea6992e1b705e08509be0d1ad04c07edd6652e1b5b0485636c5b80be",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyAnnulus": {
+      "path": "RequestProject/Archimedean/ChartCauchyAnnulus.lean",
+      "sha256": "78efdef5b0566ad77092867730619df5fa2ddc9db26b42d7e1e516f11fafe071",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchySquareLimit": {
+      "path": "RequestProject/Archimedean/ChartCauchySquareLimit.lean",
+      "sha256": "e32abece5a4262cecf449f8718bd956a4419b3661e728d70e2911daf7b94a256",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartSmoothCompactLocalization": {
+      "path": "RequestProject/Archimedean/ChartSmoothCompactLocalization.lean",
+      "sha256": "7c122f5df3ddc7323c6296cfbf52e17d69102a7945e69d2d4926ec3052043196",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.H1CokerAcyclic": {
+      "path": "RequestProject/SheafCohomology/H1CokerAcyclic.lean",
+      "sha256": "81eae3b282c7fd676c9a848394e074335476a4d9a7b68a113eb25132176ac315",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafLinearComparison": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafLinearComparison.lean",
+      "sha256": "5f0188cba1953b1d6353348bd5751ba763ee506a37e969fbbc47b481d8514799",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreHolomorphicLineCohomologyScalars": {
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicLineCohomologyScalars.lean",
+      "sha256": "48c8f912d0d8b34d04f57a3f54bc26b584fe7b400a16d23c4cad1fab9529e021",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothLineCechContraction": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineCechContraction.lean",
+      "sha256": "fcaa059e08f7db4175871c00bec2c501461bc1ca28b20b74ae1909208cdc6533",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothLineCechPrimitive": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineCechPrimitive.lean",
+      "sha256": "286f8f864a4d9f3618c5c3c2bfc800a5691a37155a85ec1327d6000a7b6c7519",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSupportedLineExtension": {
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedLineExtension.lean",
+      "sha256": "a2e50f14c99d14dea4ea1f6061a5fba5d8a8ee4dcf604aa8fd5f702e64454941",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothPartitions": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPartitions.lean",
+      "sha256": "1458736f439f8197313e9fde048f7548cbd9365f57b0fd1eeb95fe06113df4ac",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreHausdorff": {
+      "path": "RequestProject/Archimedean/ComplexFibreHausdorff.lean",
+      "sha256": "23df1466f33bc85304ff2d2d449be3946428e0aab6361e7e136d5b7e452bdd2d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GlobalPointHausdorff": {
+      "path": "RequestProject/Archimedean/GlobalPointHausdorff.lean",
+      "sha256": "7dc03b5dd3d2d36606a873a7a3f6caabc496a01290ab3e121a6b10e47c0fa555",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffinePointTensorTopology": {
+      "path": "RequestProject/Archimedean/AffinePointTensorTopology.lean",
+      "sha256": "6dd8379f97fc8b7cfada8747e6bde7efab2b43b3ad2699cf5c3abab65e4315a0",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreCompact": {
+      "path": "RequestProject/Archimedean/ComplexFibreCompact.lean",
+      "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreBoundedCoordinates": {
+      "path": "RequestProject/Archimedean/ComplexFibreBoundedCoordinates.lean",
+      "sha256": "0e71bda25737e43de6275ddc4cf3239ef187cade7090e9f52b16b8a56395172a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineGeneratorPoint": {
+      "path": "RequestProject/Archimedean/AffineGeneratorPoint.lean",
+      "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreChartSections": {
+      "path": "RequestProject/Archimedean/ComplexFibreChartSections.lean",
+      "sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreChartTensor": {
+      "path": "RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.OriginalCurveSectionGeneration": {
+      "path": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ProjectiveSectionGeneration": {
+      "path": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ProjectiveCoordinateGeneration": {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreCoordinateOverlaps": {
+      "path": "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean",
+      "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.TwistGeneration.CoordinateBasicOpen": {
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.CompactCechCriterion": {
+      "path": "RequestProject/SheafCohomology/CompactCechCriterion.lean",
+      "sha256": "47ea124588331f54ec287e5d465c37d3da3d9615f9114c88c69cf5d62b6c52c6",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.BaseLinear.CechNaturality": {
+      "path": "RequestProject/BaseLinear/CechNaturality.lean",
+      "sha256": "22ac535711b893ce08e259943fcb21723bba172d33bbb4fa3853673fceaa7b9f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.MayerVietorisNaturality": {
+      "path": "RequestProject/SheafCohomology/MayerVietorisNaturality.lean",
+      "sha256": "b6a84f0576f716be6fa5741fa2a1586552bc276a78399edb38def17500c35906",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafCohomology": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafCohomology.lean",
+      "sha256": "d87da0aa68e3b7069c3f0141db00b6d009a987a01b24b7e5bc660c8f88b85e22",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineDolbeaultCohomology": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultCohomology.lean",
+      "sha256": "3b146cd085154021c27280e15a6a9d5079ab3c0c4c26806be0f9ecb6b01d79b0",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGradedLineDolbeault": {
+      "path": "RequestProject/Archimedean/ComplexFibreGradedLineDolbeault.lean",
+      "sha256": "17309ff6c020454246ca00f8d8d271c9b374a6d92b93e6b2abec3b08c9c78ce7",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AntiComplexTwoFormVanishing": {
+      "path": "RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean",
+      "sha256": "518da32f12cc0d5df010db4f478e25e7c8da4b958631b839edda17195b114bd6",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.ContinuousPullback": {
+      "path": "RequestProject/SheafCohomology/ContinuousPullback.lean",
+      "sha256": "6972b3409c9ccaaa76fbd4ea6ed476a9fdc9f3f6b7f8876e98dd2975badd5a33",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.M5GagaOmega": {
+      "path": "RequestProject/Archimedean/M5GagaOmega.lean",
+      "sha256": "a3ddbeef5af81aaca61a186368c0fa559c9f311b796e598f43055aad9adfa3da",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticH0": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicAnalyticH0.lean",
+      "sha256": "9c304844f6bf1824ae1df4320aca9400041689c58ed656b3a8f0c4fde973cd2b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicLineEvaluationInjective": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicLineEvaluationInjective.lean",
+      "sha256": "c5ae6f7b9aa134c23aaece539c8f2c602040a27d19c373e2b6a34d10da064fb0",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.AffineSchemePointDetection": {
+      "path": "RequestProject/Archimedean/AffineSchemePointDetection.lean",
+      "sha256": "3ebae8fb4b1b6851c470e7821130fe2c2b6f0d3aa43af6324c7b5f8c97de3b24",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.SmoothAlgebraPointDetection": {
+      "path": "RequestProject/Archimedean/SmoothAlgebraPointDetection.lean",
+      "sha256": "e2f9d276260642fce450eb31514bef84f403c56a784bdcef18583c842a141f84",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.ContinuousPullbackNaturality": {
+      "path": "RequestProject/SheafCohomology/ContinuousPullbackNaturality.lean",
+      "sha256": "88ef62c4d903060a2fdf68d9162b333c670394ce1d8ec7e77674751ea997abf4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteHolomorphicH0": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteHolomorphicH0.lean",
+      "sha256": "c5d9e80c17e66998df357615fd02600e283f1d7dcd1ee297e5289bd68db8da09",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedGlobalFiniteKernel": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalFiniteKernel.lean",
+      "sha256": "3105b928a1c383fd04be7db40169feccb13f344415437a8c38bdec06bd49d746",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedGlobalClosedRange": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalClosedRange.lean",
+      "sha256": "b384257f3729b27cd55f8930ac7210775d67d516646c2ab09e7962540ec9b84a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedGlobalGraph": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalGraph.lean",
+      "sha256": "5e27190190e6ad13822e0d2f2db455b85f3141552730bdead5d0a50bdbb13f7a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFiniteEquivalence": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteEquivalence.lean",
+      "sha256": "d70c90737a5008f2c6cc8dbf291430c047cc6dfcc19842aa8dadb29e8e11076c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFiniteNorms": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteNorms.lean",
+      "sha256": "b6081dc4a073730e145545c390a75fc0a1609e9a3688130bb9f97f5bcff66f88",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineL2Completion": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Completion.lean",
+      "sha256": "e5a602e48d199159bb86d9c0e5122adf17617f410d1069918ef9e967aac9342a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedLinePairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLinePairing.lean",
+      "sha256": "9a51767eb9a2add794dcbf904338c6526a2c7239082bcb9ecd9a4478e5f037cd",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineEnergyDefinite": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyDefinite.lean",
+      "sha256": "291e10d234cf2cc00c13291a7126064fc5f37661725f7522d085be1d8554b005",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedLineEnergy": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLineEnergy.lean",
+      "sha256": "53310ed0ba12677b6e52d2d1aad7d5c4eb05c06fa9425e5c17886b49570d8a00",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineEnergyChangeVariables": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyChangeVariables.lean",
+      "sha256": "97c95197016097e4f611e473b989ed71570e7fca3af0047de3bb3ecda39194dc",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreChartJacobian": {
+      "path": "RequestProject/Archimedean/ComplexFibreChartJacobian.lean",
+      "sha256": "1b7668d2d18d8c7aa7d320621fd61498a92c5b891ce87c1887743891352e6914",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFrameCoordinateDerivatives": {
+      "path": "RequestProject/Archimedean/ComplexFibreFrameCoordinateDerivatives.lean",
+      "sha256": "1e08a99ce1109de4a8f1574ab6cf0f7d82d276c9788e71ea6843ddfa92d431bf",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothAreaDensity": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean",
+      "sha256": "1f92308264b63c967919a3d60e7314d04cce5c66cce6a55fa024f8bc1668d112",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothLineMetric": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineMetric.lean",
+      "sha256": "4d0c00cea6e7aa4621ca567300d0b5b6114c573b937839b0c6bed83ef749330d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteFramePartition": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFramePartition.lean",
+      "sha256": "146df5cf21863346c0106e36e7e0b8c187525b7f759403d7c58bb944528b5dc2",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreOriginalPatchEnergy": {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPatchEnergy.lean",
+      "sha256": "86af866ff58ae277ce00a79b5bf49552fb8b5842204986d3b08ab4f5d85ee583",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionEnergy": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionEnergy.lean",
+      "sha256": "016720e253f2581fe5e74d80e58493d98eb6abd84a6e006ccebaf5a8264851d1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionDbar": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+      "sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionCoefficientTest": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionCoefficientTest.lean",
+      "sha256": "5146fa9938aeef50de5b49b4d133cddb81add453ac2e84aefd2df74a89571ebc",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionChartSupport": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionChartSupport.lean",
+      "sha256": "8b55481544a67e8215fa5e02ce4635c0bed60aa60e81dff0f72fe837bce131e1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineMetricLocalBounds": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricLocalBounds.lean",
+      "sha256": "859da8e831e5911b69829f05e00aec36e160a078ceb504bfaa6895005c921c01",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartMetricEnergy": {
+      "path": "RequestProject/Archimedean/ChartMetricEnergy.lean",
+      "sha256": "f3d84a468cb93fd566d8b5c2d4ee626d5d4c628168cb0925b376406bb546f44c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCutoffEnergy": {
+      "path": "RequestProject/Archimedean/ChartCutoffEnergy.lean",
+      "sha256": "4dd019bd7e6b7551ad9c267d0dc7283232466b80c66b860745be463b99106972",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartRellich": {
+      "path": "RequestProject/Archimedean/ChartRellich.lean",
+      "sha256": "b60fcbdbec60a63ab8f91728220157ffc09be7a7e8615f62686063c31f991d76",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartL2": {
+      "path": "RequestProject/Archimedean/ChartL2.lean",
+      "sha256": "e07e10ee2278afdc8140579555bd4b9752ba73fa05c82f2476f6382167875df4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarTranslation": {
+      "path": "RequestProject/Archimedean/ChartDbarTranslation.lean",
+      "sha256": "8bc6c0962085dec2197bb7778800d89160303707adf6ab1e079e70a724455c2a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarEnergy": {
+      "path": "RequestProject/Archimedean/ChartDbarEnergy.lean",
+      "sha256": "0ff462ce85284595e363396e435e08629f84595d508216e1b7f6fd897d16d56a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartStokes": {
+      "path": "RequestProject/Archimedean/ChartStokes.lean",
+      "sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.LpTranslation": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "sha256": "dac6d3f15b5131cc6db4b619245f6a4b49ef6f36d9bf87369fb3432da7c98a4d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.PoincareInequality": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "sha256": "fc9d275497ce5998e3fddcb831a55d5678ff13e3e7f7a9a1ba10fe4ab8b859ea",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.FrechetKolmogorov": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/FrechetKolmogorov.lean",
+      "sha256": "7346c29a1ed4f6344a4d4b0557956a2357ca68fe63a346ff1c85194ea808343c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.Translation": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Translation.lean",
+      "sha256": "4f063d469329fab9d1c0d2c37b82130a618f0e1639252e1a4402212f31a43583",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartSupportedCoefficientTest": {
+      "path": "RequestProject/Archimedean/ChartSupportedCoefficientTest.lean",
+      "sha256": "5e571b3326d0fcb26d3f3086ac3fd13ec50517e1a96253b99978aaa2802c9f0a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarClosure": {
+      "path": "RequestProject/Archimedean/ChartDbarClosure.lean",
+      "sha256": "781bc863b5a3f2b76b05d7e89885855fd5d20907dacbbb56efb8ff726a1a768c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarAdjoint": {
+      "path": "RequestProject/Archimedean/ChartDbarAdjoint.lean",
+      "sha256": "b66e8f14f22457bddbca841ef23260dbcc1f4bec705e89248ec3d47f7e55b96e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteL2Coordinates": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteL2Coordinates.lean",
+      "sha256": "0a40988c14a5b34cd9c076e727f959ac75125509c810af57b74696a5b5f70f2c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteCoefficientReconstruction": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteCoefficientReconstruction.lean",
+      "sha256": "d856d389fd4c0a03b259e1f680abbbe0048b182d0756f768989d511a43fd1518",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteOverlapTransport": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteOverlapTransport.lean",
+      "sha256": "dbf3ce25cbf548c85bf5b83e3384fe16436c76621565b8474f1a51c001c5a9fb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteGlobalDbar": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteGlobalDbar.lean",
+      "sha256": "f83fa4ecf46e22af84bd5a871427028e5d827046dd0a7f5799075d1d039049a4",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionErrorBound": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionErrorBound.lean",
+      "sha256": "c7805716cbbf46b4ce92ee413bcbaed0b3e49de4d94056ed6657a922b571e156",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteLocalizedGraph": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteLocalizedGraph.lean",
+      "sha256": "183f1704cc6294eef2a07e2dfbcc47616e8d98f1e75d82423ef1da9175b285a1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartL2Support": {
+      "path": "RequestProject/Archimedean/ChartL2Support.lean",
+      "sha256": "a4f4033f07b91810d7a09b5ec4a92a6ceab4862aa340c08c557d6c96b3586352",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartClosedGraphRellich": {
+      "path": "RequestProject/Archimedean/ChartClosedGraphRellich.lean",
+      "sha256": "620e5ef389190f0a66ea3cd4d24d339a3b8b98372af7abbe269fcc794871744f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormEquivalence": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormEquivalence.lean",
+      "sha256": "90f9c86d50ec128d30c954b7f5acb98746c6f9b97a8a10f92f4f45dc4f32baca",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormNorms": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormNorms.lean",
+      "sha256": "91f8e4c956ac272d3e0c7cd19650f8deb69fdd2f151cc4ff4f96a07f8da90e95",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFiniteFormReconstruction": {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFormReconstruction.lean",
+      "sha256": "1183a7d369aa1e8d49fd5fabf447ff99178c7d904b41bc165d2c64f004dc39da",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibrePartitionFormTest": {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionFormTest.lean",
+      "sha256": "569bbf6cde3ef529f1d767e73110d1a843f0a4bb9f3266b345e3896986a7c618",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFormCompletion.lean",
+      "sha256": "7ed173a700394aeaad58f76c5673af19f56041f5b941f48c24f8af7b1da590d6",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineOneL2Hilbert": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Hilbert.lean",
+      "sha256": "c04c89aabf7bb75e1dddf98e7260e22d01d9dd30c947dc34a9c2f273ecfb92c0",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineOneL2Pairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Pairing.lean",
+      "sha256": "7ac7c3519f10dde1a32dcf7e8aa941bc160af0a7ed338db8e0d6ccfffc9bb9f5",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineL2Pairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Pairing.lean",
+      "sha256": "7619561caf1ed1f15ad09087409c725b20f4abe6aa6f4d5b8930620c509d8ec8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineMetricPairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricPairing.lean",
+      "sha256": "c18626cfa49380c333b4cfb4d2465462085388e21385f0f7a67cb38ea0f6d35d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.HilbertCompactGraphEstimate": {
+      "path": "RequestProject/Archimedean/HilbertCompactGraphEstimate.lean",
+      "sha256": "7157dda4c74cfe0192130a66e25931060499228ec3de52f65af925ecfc98f5bd",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/CompactClosedRange.lean",
+      "sha256": "2a00bbb8b6cd5a1579e7402645d9e0c85c0ab32328295edb85ab50f70f224c87",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.M5GagaRR": {
+      "path": "RequestProject/Archimedean/M5GagaRR.lean",
+      "sha256": "10eedce1546719e39a13a58ad15e41822841eda2d9e65a476f7cc69ba0efe3de",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.M5HodgeMetric": {
+      "path": "RequestProject/Archimedean/M5HodgeMetric.lean",
+      "sha256": "b50e516d70c9b22a8d3d75b69aa02e3cb5636ed675c77b2d2b251a86ecca0bf3",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Mumford.IntegralLinesOmegaSq": {
+      "path": "RequestProject/Mumford/IntegralLinesOmegaSq.lean",
+      "sha256": "09cc15707047cf6a60ae389e1008a65918884a28de0e71b296a2f9965c50c70f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Mumford.GenericLine": {
+      "path": "RequestProject/Mumford/GenericLine.lean",
+      "sha256": "98e8132b7ec487f44792ab853ce01b8e660ab83334df92dc179b90aedb3d384b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Mumford.RootDescent": {
+      "path": "RequestProject/Mumford/RootDescent.lean",
+      "sha256": "11f2006aeafc4d4db7daac3de2323bd2abca8e434c0789d2951aa30ad7fcfc84",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Mumford.GlobalMumford": {
+      "path": "RequestProject/Mumford/GlobalMumford.lean",
+      "sha256": "70369623e497e07645deec11ff26712e8cb3842ae77f981557e78bf14f113572",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.DRR.Lattice": {
+      "path": "RequestProject/DRR/Lattice.lean",
+      "sha256": "f9f2f2744f693cc269bc5afa63d923ca1b082508ed7a850a65a0cd6791e7e09f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicAnalyticCohomologyScalars": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicAnalyticCohomologyScalars.lean",
+      "sha256": "71ee596642a8a417fd05f0d5cffe4543c7427ef2c77a3efa97954deaffe40a0b",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAlgebraicLineSheafScalars": {
+      "path": "RequestProject/Archimedean/ComplexFibreAlgebraicLineSheafScalars.lean",
+      "sha256": "736db2d0dd585e2005367ebac091e7948c07399938abe5ebad10974fbb6158ae",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.SheafCohomology.ContinuousPullbackMapNaturality": {
+      "path": "RequestProject/SheafCohomology/ContinuousPullbackMapNaturality.lean",
+      "sha256": "f90c0fc56939976445a5b1336430fed508050ace94bc3171ce3637dffdbe41f9",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreDolbeaultFiniteH1": {
+      "path": "RequestProject/Archimedean/ComplexFibreDolbeaultFiniteH1.lean",
+      "sha256": "d399c8acb5f7cd96c0fbb4d6cc25f44016be2fe32d0bd1721ffdffe3c0d7a8bb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothWeakH1Equivalence": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothWeakH1Equivalence.lean",
+      "sha256": "5deb29deeeebe3180e1e7d64f1292c60556114bf01c90d855004a354f7c50165",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothWeakH1Map": {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothWeakH1Map.lean",
+      "sha256": "b353f05ab80a6da8fdd79895bc4a9ccb84dc6bb464cda81f56fde8d2bbd8413c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreWeakH1SmoothRepresentatives": {
+      "path": "RequestProject/Archimedean/ComplexFibreWeakH1SmoothRepresentatives.lean",
+      "sha256": "22cc6c71eac47f14a2322a90a6166e1b9041a4e3fc1feca78a7a3c71781c3e2e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedFiniteWeakH1": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteWeakH1.lean",
+      "sha256": "46fc8ce91c876c1b8e482592cae58ac69b62360d52fc1a9eec5b96258329b21e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOne": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicOne.lean",
+      "sha256": "c769ba125dd642bae364021fe66f72c6e2faff623f13d218ce93ad2ef658853e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedAdjointGraph": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointGraph.lean",
+      "sha256": "f23d9fc67c223ade1dd44ba927359d54b146d79398bb91219745a18be82e799f",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedWeakAdjoint": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakAdjoint.lean",
+      "sha256": "dcdf2ab399f87d90a33f7809b14f38bef6c5eb00e5625ea9b1ac4f3fdf625c29",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedWeakResolvent": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakResolvent.lean",
+      "sha256": "23cabc2fb06554f0281f043d8041c27cfccc6e6759b06686d476b24775088ef2",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedDbarOperator": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarOperator.lean",
+      "sha256": "a93dc3fef3b10a7a1c17b7e8cf26d85b84bc78fa9ca3cf33e2d091fcf21a6bdc",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedAdjointCompact": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointCompact.lean",
+      "sha256": "43482be9e424441ff260a9669a764ed0e2fd6e3e7f3fc7ad06774b76a0737382",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedAdjointLocalization": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointLocalization.lean",
+      "sha256": "ee74a440b0ed29db071adddc5dca45e7140a7d5aa334202260250c8711f46c63",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAdjointScalarCutoff": {
+      "path": "RequestProject/Archimedean/ComplexFibreAdjointScalarCutoff.lean",
+      "sha256": "da89663520ea67fb2fafb051f4eb81a1118ce9ae62e6423f697411f1e725eceb",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartL2CompactMultiplier": {
+      "path": "RequestProject/Archimedean/ChartL2CompactMultiplier.lean",
+      "sha256": "91aa96d7301bb5211ad48d0045004c08fedce1268a2e9210824ff59d7b6f699d",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGlobalChartTestPairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestPairing.lean",
+      "sha256": "b613081b6658040eae0a8d89839236864c28e1da0d7d2f6b380593aec646ae70",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGlobalChartTests": {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean",
+      "sha256": "17840e8cfb877ccb9f336f3804bf37fa6120a93acce7728d4f249a140727907a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreGlobalChartTestFormPairing": {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestFormPairing.lean",
+      "sha256": "71d314efda04ae39fa04c86a0a60d0be4b01c5b79b3e5bdafdac4acc90e520e3",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFormAdjointCutoff": {
+      "path": "RequestProject/Archimedean/ComplexFibreFormAdjointCutoff.lean",
+      "sha256": "4c6fe3f7625232a2ae272caf8bee3a7a441a7f93f14acce40c47a9cf3a996a9a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreFormCutoffBound": {
+      "path": "RequestProject/Archimedean/ComplexFibreFormCutoffBound.lean",
+      "sha256": "ff526a5f4dc1515e16d11d01cbba60e0cc3406f6bc9e13687c09c755e2b8e73a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeightedAdjointEnergy": {
+      "path": "RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean",
+      "sha256": "50ddf8795cb76b49374160fdd2bac36fffefbbc86559aab7aad114e405f45520",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeightedDbarAdjoint": {
+      "path": "RequestProject/Archimedean/ChartWeightedDbarAdjoint.lean",
+      "sha256": "e33d972450dd9a2f57cb04c62354a5921fa4478ebd1c8c80422d9712417f4cba",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDpartialEnergy": {
+      "path": "RequestProject/Archimedean/ChartDpartialEnergy.lean",
+      "sha256": "faa1e95a0a586c715a198114fd6b2c91621de6194bf6f3f3f631cddc34b0b41a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDpartialWeakCore": {
+      "path": "RequestProject/Archimedean/ChartDpartialWeakCore.lean",
+      "sha256": "2cf8ecd12e67cb082378c834e6fab4e03c6fc28cc838cff34735d251ab830675",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarWeakCommutation": {
+      "path": "RequestProject/Archimedean/ChartDbarWeakCommutation.lean",
+      "sha256": "19129a5463b8992b43ee2c8a1803bd5ec8168c25dff7840a226006d26f4863ee",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartDbarWeakCore": {
+      "path": "RequestProject/Archimedean/ChartDbarWeakCore.lean",
+      "sha256": "d3b81f3e8bae45ff5f2658ff4ed1a6226c44b7c9b69af98d1e0ca396aca31678",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.MollifierConvergence": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/MollifierConvergence.lean",
+      "sha256": "500d7400cc63b06ebf2f074bf96786b7dc80e7d557c1b3677f2549fbe17f2b84",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.Mollifier": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Mollifier.lean",
+      "sha256": "f04aa29e0af8ddefc614d6ba74b937834ec355b8886c380ff7ade7ac4531a205",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreAdjointMetricRecovery": {
+      "path": "RequestProject/Archimedean/ComplexFibreAdjointMetricRecovery.lean",
+      "sha256": "2c361147981ae139f6332afe6e3258ac8629dd485ebebe7e848bf67af98208a8",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.FiniteChartGraphRellich": {
+      "path": "RequestProject/Archimedean/FiniteChartGraphRellich.lean",
+      "sha256": "6792b2e7feaf1f32e9f7f3c7ba4024b38fc33646fb65bffccffa6ea53388ba39",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedDbarSmoothRegularity": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarSmoothRegularity.lean",
+      "sha256": "5d6c2690c247cd78432c5ad997d518394fdbddf9ce1ce98604ecded5e3b7609a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreDbarCutoffCancellation": {
+      "path": "RequestProject/Archimedean/ComplexFibreDbarCutoffCancellation.lean",
+      "sha256": "9e89d26b87ac68d67bad915fe5c63aa28a880ac9574e18caab1407bc56891164",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedDbarLocalization": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarLocalization.lean",
+      "sha256": "817e5cce2166a2096f33f8182a012640248a43f5cb78120c9edb187f1f66949e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineL2SmoothReconstruction": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2SmoothReconstruction.lean",
+      "sha256": "607c0a401d89d531e0f42143849bb0e4f2849e841cfcf8063dd2e45c1ccebc33",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreLineL2OverlapCompatibility": {
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2OverlapCompatibility.lean",
+      "sha256": "946c3e8d5316eb5b0ddb242d108a05a602f8ed59a66ef37615aac58e1d31f66a",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartSmoothRepresentativeGluing": {
+      "path": "RequestProject/Archimedean/ChartSmoothRepresentativeGluing.lean",
+      "sha256": "e4bc1c5ce022df6e7c1e15253a54eb2f5b746d4d3b0fbe11293296248c46c1c1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakDbarSmoothRegularity": {
+      "path": "RequestProject/Archimedean/ChartWeakDbarSmoothRegularity.lean",
+      "sha256": "4ca22a2652677d66b0b9528439ac8ca3eac8db93204f50492a2be5ea6088be25",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakWeylLemma": {
+      "path": "RequestProject/Archimedean/ChartWeakWeylLemma.lean",
+      "sha256": "84b6fc4ec818be1a2f3b79f3cb15804cd5ffc3f755a0e9f857b837f9f931b2fe",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakHolomorphicRepresentative": {
+      "path": "RequestProject/Archimedean/ChartWeakHolomorphicRepresentative.lean",
+      "sha256": "a2c443a64c4ff64d321eb9358aae0f0784377f5588ffb7f089b58f9671ed7f49",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakHolomorphicRegularity": {
+      "path": "RequestProject/Archimedean/ChartWeakHolomorphicRegularity.lean",
+      "sha256": "7797f54d6664bdacdf4e653e3983878165018d7c45567cd8f416030e7f6ab369",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartCauchyAnnulusKernel": {
+      "path": "RequestProject/Archimedean/ChartCauchyAnnulusKernel.lean",
+      "sha256": "3b2d2fc4b52c9d7d46d965f1ffd234a6ef374c69514137a50bdea0f21874cb98",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakDbarDivision": {
+      "path": "RequestProject/Archimedean/ChartWeakDbarDivision.lean",
+      "sha256": "8a200f70722d236d1cd1bbaaae260f20634062cefaeea9982713d9d6c6b346aa",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakDbarMultiplier": {
+      "path": "RequestProject/Archimedean/ChartWeakDbarMultiplier.lean",
+      "sha256": "10f67117f92a96a628cd0e5884ee86cbfc64783a18f27b8656b641bf9e16b53c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ChartWeakDbarPointwise": {
+      "path": "RequestProject/Archimedean/ChartWeakDbarPointwise.lean",
+      "sha256": "25fb89cde3b2d9551d2e9193f421a0d2e2ba0549b9e08716be55dd030e2af6be",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.FiniteHermitian.DeterminantMap": {
+      "path": "RequestProject/FiniteHermitian/DeterminantMap.lean",
+      "sha256": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.FiniteHermitian.DeterminantLine": {
+      "path": "RequestProject/FiniteHermitian/DeterminantLine.lean",
+      "sha256": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminant": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedCohomologyDeterminant.lean",
+      "sha256": "13aa160b92660b2b9afac56489139d3fb19d73535f7c48691de740b3eff6fe6c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedH0Metric": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH0Metric.lean",
+      "sha256": "09473371a48fb7e0763c4877129194b9fe2995c394430185c16fb147b52cbd96",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicKernel": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicKernel.lean",
+      "sha256": "b84b720a0054d7080213217f47e741712c04c761631af6eabe6128c352b55476",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedResolventSpectrum": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedResolventSpectrum.lean",
+      "sha256": "a701e52ec81b6b8d45f58dbc68e8eb54e76a24cc0d26b76efcfd064758061525",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.CompactSelfAdjointSpectrum": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/CompactSelfAdjointSpectrum.lean",
+      "sha256": "e0498e41acfb0b75cdfb95a97a1ec0e6179be109dac7e3a2b5d66d637c9fade1",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.BanachFredholmAlternative": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/BanachFredholmAlternative.lean",
+      "sha256": "1cec39dd6725b6e6d370a8fbf38c3c30f029224e3cff431f18fc0b76c94a1820",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.Imported.EllipticPDE.CompactFiniteDimension": {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean",
+      "sha256": "b108b85ecabf08973cd28cad7362eb101e5187e47688593b043afd73d3b1554c",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedH1Metric": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1Metric.lean",
+      "sha256": "081f1e570c459f07d03eaa9054fa28d6c23352beb8bcaacb15c424ab8abaaa0e",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOneMetric": {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicOneMetric.lean",
+      "sha256": "b3e4b9c8bb63bce30f309d7f24492e413311b52bbc93be978b494aa55b07ac58",
+      "origin": "main-1daf1c60-unchanged-from-696e90fc"
+    },
+    "RequestProject.Archimedean.GagaIntegratedDeterminantTransportAudit": {
+      "path": "RequestProject/Archimedean/GagaIntegratedDeterminantTransportAudit.lean",
+      "sha256": "fa69951f051872f38b25f9c30e4546af31e8a0296545a3ba546d05e80b1cc3e8",
+      "origin": "candidate"
+    }
+  },
+  "official_imports": [
+    "Lean.LibrarySuggestions.Basic",
+    "Mathlib",
+    "Mathlib.Algebra.Algebra.Hom",
+    "Mathlib.Algebra.Category.Grp.ZModuleEquivalence",
+    "Mathlib.Algebra.Category.ModuleCat.AB",
+    "Mathlib.Algebra.Category.ModuleCat.Abelian",
+    "Mathlib.Algebra.Category.ModuleCat.Basic",
+    "Mathlib.Algebra.Category.ModuleCat.Limits",
+    "Mathlib.Algebra.Category.ModuleCat.Products",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Free",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent",
+    "Mathlib.Algebra.Homology.DerivedCategory.Ext.Map",
+    "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+    "Mathlib.Algebra.Homology.HomologicalComplex",
+    "Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex",
+    "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+    "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+    "Mathlib.Algebra.Module.FinitePresentation",
+    "Mathlib.Algebra.Module.Lattice",
+    "Mathlib.Algebra.MvPolynomial.CommRing",
+    "Mathlib.Algebra.MvPolynomial.PDeriv",
+    "Mathlib.Algebra.Order.Ring.Star",
+    "Mathlib.AlgebraicGeometry.AffineScheme",
+    "Mathlib.AlgebraicGeometry.Fiber",
+    "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+    "Mathlib.AlgebraicGeometry.Modules.Tilde",
+    "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+    "Mathlib.AlgebraicGeometry.Morphisms.FiniteType",
+    "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+    "Mathlib.AlgebraicGeometry.Morphisms.Separated",
+    "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+    "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic",
+    "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper",
+    "Mathlib.AlgebraicGeometry.Pullbacks",
+    "Mathlib.AlgebraicGeometry.Restrict",
+    "Mathlib.AlgebraicGeometry.Scheme",
+    "Mathlib.Analysis.Analytic.ChangeOrigin",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Analysis.Analytic.Polynomial",
+    "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+    "Mathlib.Analysis.CStarAlgebra.Spectrum",
+    "Mathlib.Analysis.Calculus.BumpFunction.Convolution",
+    "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "Mathlib.Analysis.Calculus.FDeriv.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "Mathlib.Analysis.Calculus.ImplicitContDiff",
+    "Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Conformal",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Convolution",
+    "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+    "Mathlib.Analysis.Distribution.TestFunction",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Completion",
+    "Mathlib.Analysis.InnerProductSpace.Defs",
+    "Mathlib.Analysis.InnerProductSpace.LinearPMap",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Positive",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+    "Mathlib.Analysis.InnerProductSpace.Spectrum",
+    "Mathlib.Analysis.Normed.Group.Quotient",
+    "Mathlib.Analysis.Normed.Lp.SmoothApprox",
+    "Mathlib.Analysis.Normed.Module.Alternating.Basic",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.Normed.Module.RieszLemma",
+    "Mathlib.Analysis.Normed.Operator.Banach",
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+    "Mathlib.Analysis.Normed.Operator.Compact",
+    "Mathlib.Analysis.Normed.Operator.Extend",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+    "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf",
+    "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt",
+    "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products",
+    "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+    "Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting",
+    "Mathlib.CategoryTheory.Preadditive.AdditiveFunctor",
+    "Mathlib.CategoryTheory.Preadditive.Biproducts",
+    "Mathlib.CategoryTheory.Sites.Abelian",
+    "Mathlib.CategoryTheory.Sites.Limits",
+    "Mathlib.CategoryTheory.Sites.Over",
+    "Mathlib.CategoryTheory.Sites.Whiskering",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.Geometry.Manifold.ChartedSpace",
+    "Mathlib.Geometry.Manifold.PartitionOfUnity",
+    "Mathlib.LinearAlgebra.Determinant",
+    "Mathlib.LinearAlgebra.Dual.Defs",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.Eigenspace.Basic",
+    "Mathlib.LinearAlgebra.ExteriorPower.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+    "Mathlib.LinearAlgebra.PiTensorProduct.Basis",
+    "Mathlib.LinearAlgebra.TensorProduct.Basic",
+    "Mathlib.LinearAlgebra.TensorProduct.Map",
+    "Mathlib.Logic.Equiv.Set",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+    "Mathlib.MeasureTheory.Function.Holder",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+    "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+    "Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality",
+    "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+    "Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous",
+    "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+    "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Group.LIntegral",
+    "Mathlib.MeasureTheory.Group.Prod",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.MeanInequalities",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+    "Mathlib.MeasureTheory.Measure.Haar.Unique",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Complex",
+    "Mathlib.MeasureTheory.Measure.OpenPos",
+    "Mathlib.NumberTheory.NumberField.Basic",
+    "Mathlib.NumberTheory.NumberField.FractionalIdeal",
+    "Mathlib.RingTheory.Complex",
+    "Mathlib.RingTheory.DedekindDomain.Factorization",
+    "Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas",
+    "Mathlib.RingTheory.Extension.Presentation.Basic",
+    "Mathlib.RingTheory.Extension.Presentation.Submersive",
+    "Mathlib.RingTheory.Finiteness.Subalgebra",
+    "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations",
+    "Mathlib.RingTheory.Jacobson.Ring",
+    "Mathlib.RingTheory.Localization.Away.Basic",
+    "Mathlib.RingTheory.Localization.Integer",
+    "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+    "Mathlib.RingTheory.Nilpotent.Lemmas",
+    "Mathlib.RingTheory.PicardGroup",
+    "Mathlib.RingTheory.Smooth.Flat",
+    "Mathlib.RingTheory.TensorProduct.Maps",
+    "Mathlib.RingTheory.Unramified.Field",
+    "Mathlib.RingTheory.Unramified.LocalStructure",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.GroupWithZero",
+    "Mathlib.Topology.Algebra.Module.Basic",
+    "Mathlib.Topology.Algebra.Module.Equiv",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension",
+    "Mathlib.Topology.Algebra.Module.LinearPMap",
+    "Mathlib.Topology.Algebra.Module.StrongTopology",
+    "Mathlib.Topology.Algebra.MvPolynomial",
+    "Mathlib.Topology.Algebra.Support",
+    "Mathlib.Topology.Compactness.Compact",
+    "Mathlib.Topology.Constructions",
+    "Mathlib.Topology.DenseEmbedding",
+    "Mathlib.Topology.Homeomorph.Defs",
+    "Mathlib.Topology.Homeomorph.Lemmas",
+    "Mathlib.Topology.KrullDimension",
+    "Mathlib.Topology.MetricSpace.Bounded",
+    "Mathlib.Topology.OpenPartialHomeomorph.Composition",
+    "Mathlib.Topology.OpenPartialHomeomorph.Constructions",
+    "Mathlib.Topology.OpenPartialHomeomorph.Defs",
+    "Mathlib.Topology.OpenPartialHomeomorph.IsImage",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Topology.Sequences",
+    "Mathlib.Topology.Sheaves.Functors",
+    "Mathlib.Topology.Sheaves.LocallySurjective",
+    "Mathlib.Topology.Sheaves.Over",
+    "Mathlib.Topology.Sheaves.Presheaf",
+    "Mathlib.Topology.Sheaves.SheafCondition.Sites",
+    "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing"
+  ],
+  "missing_source_paths": [],
+  "checks": "No compiler launched: direct prerequisite artifact families absent in all permitted retained roots",
+  "scope": "Original algebraic GAGA to actual integrated cohomology determinant; rank/trace inputs remain explicit; no integral lattice or metric-isometry claim",
+  "guard": "Excluded module names checked before source reads"
+}
