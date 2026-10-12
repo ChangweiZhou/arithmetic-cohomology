@@ -34,7 +34,7 @@ set_option autoImplicit false
 noncomputable section
 
 open AlgebraicGeometry CategoryTheory NumberField
-open ArithCoh.Curves ArithCoh.RelativeCanonical
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open scoped TensorProduct
 
 namespace ArithCoh.DRR.Divisor
