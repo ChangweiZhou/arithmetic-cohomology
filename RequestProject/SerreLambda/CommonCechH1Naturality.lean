@@ -82,40 +82,16 @@ theorem commonCechAmbientH1_class_naturality
     H'map φ 1 (O.O ∅) (cechClass O pnSys_cov 0 c.1.1 _ _)
   exact h
 
-/-- The original Cech-to-Ext comparison COMMUTES with the genuine
-map on the entire original H1 quotient. The proof uses the
-SURJECTIVITY of the quotient map and the actual Cech class
-naturality on each original cocycle; it does not select generators
-of a torsion-free part or truncate away torsion. -/
-theorem commonCechAmbientH1_naturality
-    (hL : LocallyRankOne L) (hL' : LocallyRankOne L')
-    (x : TwoTermH1 (commonCechTruncation C L)) :
-    baseCechCohomologyEquiv
-      (baseAction (pnBase (𝓞 K) C.dimension)
-        ((Scheme.Modules.pushforward C.embedding).obj L'))
-      (pnSys (𝓞 K) C.dimension) pnSys_cov
-      (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L')) 0
-      ((commonCechTruncationMap C f).H1map x) =
-    commonCechAmbientCohomologyMap C f 1
-      (baseCechCohomologyEquiv
-        (baseAction (pnBase (𝓞 K) C.dimension)
-          ((Scheme.Modules.pushforward C.embedding).obj L))
-        (pnSys (𝓞 K) C.dimension) pnSys_cov
-        (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L)) 0 x) := by
-  haveI := arithmeticCurve_pushforward_isQuasicoherent_of_localFrames C L
-    (localFrames_of_locallyRankOne L hL)
-  haveI := arithmeticCurve_pushforward_isQuasicoherent_of_localFrames C L'
-    (localFrames_of_locallyRankOne L' hL')
-  obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  rw [TwoTermHom.H1map_mk,
-    baseCechCohomologyEquiv_mk, baseCechCohomologyEquiv_mk]
-  exact commonCechAmbientH1_class_naturality C f c
-
 /-- Missing S4 H1 endpoint: the accepted original Cech H1 comparison
 commutes with the NATIVE derived sheaf-cohomology morphism on the
 original arithmetic curve and actual `L -> L'`, including
 every torsion class. This is a statement about the ORIGINAL
-projective flat curve, not about a separately chosen trace pairing. -/
+projective flat curve, not about a separately chosen trace pairing.
+
+The quotient computation is kept as a LOCAL proof step, so the
+quasicoherence instances are derived from the supplied original
+locally rank-one sheaves, rather than becoming hidden assumptions
+in the theorem statement. -/
 theorem commonCechTruncationH1_naturality
     (hL : LocallyRankOne L) (hL' : LocallyRankOne L')
     (x : TwoTermH1 (commonCechTruncation C L)) :
@@ -127,21 +103,31 @@ theorem commonCechTruncationH1_naturality
     (localFrames_of_locallyRankOne L hL)
   haveI := arithmeticCurve_pushforward_isQuasicoherent_of_localFrames C L'
     (localFrames_of_locallyRankOne L' hL')
+  let ρ := baseAction (pnBase (𝓞 K) C.dimension)
+    ((Scheme.Modules.pushforward C.embedding).obj L)
+  let σ := baseAction (pnBase (𝓞 K) C.dimension)
+    ((Scheme.Modules.pushforward C.embedding).obj L')
+  let O := pnSys (𝓞 K) C.dimension
+  have hCech :
+      baseCechCohomologyEquiv σ O pnSys_cov
+        (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L')) 0
+        ((commonCechTruncationMap C f).H1map x) =
+      commonCechAmbientCohomologyMap C f 1
+        (baseCechCohomologyEquiv ρ O pnSys_cov
+          (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L)) 0 x) := by
+    obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+    rw [TwoTermHom.H1map_mk,
+      baseCechCohomologyEquiv_mk, baseCechCohomologyEquiv_mk]
+    exact commonCechAmbientH1_class_naturality C f c
   change arithmeticCurve_sheafH_linearEquiv C L' 1
-    (baseCechCohomologyEquiv
-      (baseAction (pnBase (𝓞 K) C.dimension)
-        ((Scheme.Modules.pushforward C.embedding).obj L'))
-      (pnSys (𝓞 K) C.dimension) pnSys_cov
+    (baseCechCohomologyEquiv σ O pnSys_cov
       (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L')) 0
       ((commonCechTruncationMap C f).H1map x)) =
     ArithCoh.TwistGeneration.cohomologyLinearMap (baseHom C.f) f 1
       (arithmeticCurve_sheafH_linearEquiv C L 1
-        (baseCechCohomologyEquiv
-          (baseAction (pnBase (𝓞 K) C.dimension)
-            ((Scheme.Modules.pushforward C.embedding).obj L))
-          (pnSys (𝓞 K) C.dimension) pnSys_cov
+        (baseCechCohomologyEquiv ρ O pnSys_cov
           (projective_acyclic ((Scheme.Modules.pushforward C.embedding).obj L)) 0 x))
-  rw [commonCechAmbientH1_naturality C f hL hL' x]
+  rw [hCech]
   exact arithmeticCurve_sheafH_linearEquiv_naturality C f 1 _
 
 end ArithCoh.SerreLambda
