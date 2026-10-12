@@ -1,0 +1,5 @@
+import RequestProject.Mumford.FiniteTensorExteriorBaseChange
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteTensorExteriorBaseChange
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteTensorExteriorBaseChange_tmul_wedge
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteTensorExteriorBaseChange_basis_independent

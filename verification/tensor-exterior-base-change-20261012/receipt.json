@@ -1,0 +1,92 @@
+{
+  "status": "Accepted actual tensor-exterior scalar extension",
+  "session": 31196,
+  "terminal_exit_code": 0,
+  "captured_at_utc": "2026-10-12T14:07:19.918304+00:00",
+  "source_sha256": {
+    "RequestProject/Mumford/FiniteTensorExteriorBaseChange.lean": "4ecb8c0bfe1ac05ef72a53a6d0162dddef21ec62f04da9770e4c8f0ec38e9a20",
+    "RequestProject/Mumford/FiniteTensorExteriorBaseChangeAudit.lean": "9905cab22af41f2b21946d9e1d873e7ecdf6022b839960315ba2137741a7af8b",
+    "RequestProject/Mumford/FiniteExteriorBaseChange.lean": "7eb3b364092e06834a9edabcd5e77d60fb232f76decc7fd2d61b42ba7396b274",
+    "RequestProject/Mumford/FiniteNormSquare.lean": "e5bc09e3ad2da4e2064ca023a87c70ebae1e9168ea0b39e479354a18ccdd162b"
+  },
+  "successful_source_invocations": [
+    {
+      "started_at_utc": "2026-10-12T14:03:58.123648+00:00",
+      "finished_at_utc": "2026-10-12T14:04:04.785384+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteTensorExteriorBaseChange.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteTensorExteriorBaseChange.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteTensorExteriorBaseChange.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteTensorExteriorBaseChange.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteTensorExteriorBaseChange.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteTensorExteriorBaseChange.lean": "4ecb8c0bfe1ac05ef72a53a6d0162dddef21ec62f04da9770e4c8f0ec38e9a20"
+      },
+      "source_unchanged": true,
+      "seconds": 6.662,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4402752,
+        "VmSize": 4337252,
+        "VmHWM": 1591060,
+        "VmRSS": 1591060
+      },
+      "peak_child_rss_kb": 1599412
+    },
+    {
+      "started_at_utc": "2026-10-12T14:04:09.835791+00:00",
+      "finished_at_utc": "2026-10-12T14:04:16.561191+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Mumford/FiniteTensorExteriorBaseChangeAudit.lean",
+        "--setup",
+        "verification/tensor-exterior-base-change-20261012/audit-01.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteTensorExteriorBaseChangeAudit.lean": "9905cab22af41f2b21946d9e1d873e7ecdf6022b839960315ba2137741a7af8b"
+      },
+      "source_unchanged": true,
+      "seconds": 6.725,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5040008,
+        "VmSize": 5040008,
+        "VmHWM": 2950784,
+        "VmRSS": 2950784
+      },
+      "peak_child_rss_kb": 2952508
+    }
+  ],
+  "own_header_setup_sha256": "efff1c05c6c1aaa1940c18c7b6df25e4dcfef85e60f1071bad4d8f598bbf7f1a",
+  "setup_protocol": "Genuine Lake --no-cache --no-build setup-file for the exact audit; full setup preserved locally and regenerate from source/header plus pinned configs",
+  "audit_reports": 3,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "evidence_sha256": {
+    "producer-01.log": "350101347e0b7f7c487cf676fb7b2f5909c3c071ae868b5e8874bf52a7ae9abe",
+    "producer-01.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "audit-01.log": "2aca06bad838585897c66f3fbabfbf62a4d37eec2c83dac0e0e4b66f8d2edf65",
+    "audit-01.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "audit-01.setup-summary.json": "c3114b1edfe26be180036ed674540af330e9508e7468e234216d3ce7bb3d7ec1",
+    "source-binding-01.json": "ad1da796bf5e30a78b265dc1b71422e96808981ff26b3aa7845c875ee2a954ac"
+  },
+  "remaining": "Actual full finite norm-square base-change diagram, global integral descent, original divisor H0 attachment and global Mumford section remain open"
+}
