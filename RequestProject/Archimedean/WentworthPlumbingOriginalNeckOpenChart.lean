@@ -88,6 +88,33 @@ noncomputable def OriginalBalancedCutPlumbing.originalNeckOpenChart :
       pl.neckPoint
   exact E.symm.trans (s.openPartialHomeomorphSubtypeCoe hs)
 
+/-- The genuine neck chart's source is EXACTLY the open
+image of the ORIGINAL neckPoint map on the sewn quotient.
+Thus every image point of the physical collar is genuinely
+covered by this chart, and no extra source is introduced. -/
+theorem OriginalBalancedCutPlumbing.originalNeckOpenChart_source_eq_range :
+    letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
+    pl.originalNeckOpenChart.source =
+      Set.range pl.neckPoint := by
+  letI : TopologicalSpace pl.CutGlued := pl.gluedTopology
+  letI : Nonempty pl.NeckCoordinate := pl.neckCoordinate_nonempty
+  let s : TopologicalSpace.Opens ℂ :=
+    ⟨pl.neckCoordinateSet, pl.neckCoordinateSet_isOpen⟩
+  have hs : Nonempty s :=
+    ⟨⟨(pl.neckAtSeam 0).val,(pl.neckAtSeam 0).property⟩⟩
+  let E : OpenPartialHomeomorph pl.NeckCoordinate pl.CutGlued :=
+    pl.neckPoint_isOpenEmbedding.toOpenPartialHomeomorph
+      pl.neckPoint
+  change (E.symm.trans
+    (s.openPartialHomeomorphSubtypeCoe hs)).source =
+      Set.range pl.neckPoint
+  rw [OpenPartialHomeomorph.trans_source,
+    OpenPartialHomeomorph.symm_source,
+    TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_source,
+    Set.preimage_univ, Set.inter_univ]
+  exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target
+    pl.neckPoint pl.neckPoint_isOpenEmbedding
+
 /-- The resulting ACTUAL original Riemann-surface neck chart
 has an open source directly in the ORIGINAL cut quotient,
 not just a domain open in an auxiliary annulus. -/
