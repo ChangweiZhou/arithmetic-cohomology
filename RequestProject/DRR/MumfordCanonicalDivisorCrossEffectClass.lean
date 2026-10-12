@@ -132,6 +132,8 @@ theorem omegaOmega_crossEffect_eq_quotientNormRatio :
       omegaSquaredQuotientClass C E *
         (omegaQuotientClass C E)⁻¹
   rw [h2, h1]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_inv]
   abel
 
 end ArithCoh.DRR.MumfordCanonicalDivisor
