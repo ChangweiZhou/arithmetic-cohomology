@@ -8,6 +8,46 @@ dated reports remain historical evidence.
 
 
 
+## October 12 original derived H1 and geometric Ext trace (seventh iteration)
+
+**No compilation, no new branch, no Actions run.** This source-only
+iteration continues the original S6 geometric Serre critical path.
+
+- `SerreLambda/CommonCechH1Naturality.lean` proves that the
+  original full S4 Cech H1 comparison is NATURAL for the actual
+  derived sheaf-cohomology morphism, using original Yoneda
+  `cechClass_map`. It retains torsion.
+- `SerreLambda/ArithmeticOriginalTopExtCohomology.lean` adds
+  the missing equality of the original top-Ext H1 equivalence
+  with the NATIVE `cohomologyLinearMap`.
+- `SerreLambda/ArithmeticOriginalTopExtDerivedH1Naturality.lean`
+  proves the full derived-H1 target square for coefficient maps,
+  not merely the Cech-kernel/cokernel square.
+- `SerreLambda/ArithmeticOriginalTopExtGeometricTrace.lean`
+  constructs the actual old S6 residue-trace inverse into
+  the new original top-Ext S4 finite model, together with the
+  forward geometric trace, actual model quasi-isomorphisms and
+  the integral cone-determinant equality with the SAME
+  old S6 trace map.
+- `SerreLambda/ArithmeticOriginalTopExtGeometricTraceHomotopy.lean`
+  constructs both finite-model coefficient comparison
+  homotopies and the original S6 geometric trace/inverse
+  homotopy after transport.
+
+**All new producers are UNCOMPILED PROOF CANDIDATES.**
+Three focused `Verification/*Audit.lean` files have been
+staged, NOT EXECUTED. Previously independent checked conormal
+receipts do not check these sources. See
+[the seventh-iteration report](MUMFORD_ORIGINAL_H1_AND_GEOMETRIC_EXT_TRACE_2026-10-12.md).
+
+**Remaining essential mathematics:** identify this SAME embedded
+dualizing/Serre trace with intrinsic Grothendieck duality
+independently of embedding; construct ONE canonical Mumford
+section on original S4/S6 determinant and native Deligne/norm
+lines, derive its finite-prime orders including lci corrections,
+and prove its GAGA/Quillen/Deligne metric isometry. No
+unconditional arithmetic DRR or global Mumford theorem yet.
+
 ## October 12 original top-Ext Serre for every coefficient L (sixth iteration)
 
 **Source-only, no Lean or new branch.** Extend the previous fixed-embedding
