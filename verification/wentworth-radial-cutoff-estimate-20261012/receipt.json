@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-12T04:54:05.211689+00:00",
+  "session": 78856,
+  "exit_code": 0,
+  "status": "Two exact cutoff checks passed; four standard-only reports",
+  "source_binding_sha256": "ec59092b292440b1b356539ccb0e2449382dc586e7d0be6b3d5f3527dd9aea8a",
+  "standard_only_reports": 4,
+  "records": [
+    {
+      "started_at_utc": "2026-10-12T04:52:51.372401+00:00",
+      "finished_at_utc": "2026-10-12T04:52:54.400070+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthRadialBoundaryCutoff.lean",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Archimedean/WentworthRadialBoundaryCutoff.olean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRadialBoundaryCutoff.lean": "325b73164864f2c19f3598785cf6b96d0dec995bfc60f1fb22e52967e8eb7844"
+      },
+      "source_unchanged": true,
+      "seconds": 3.027,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5556804,
+        "VmSize": 5556804,
+        "VmHWM": 1967988,
+        "VmRSS": 1967988
+      },
+      "peak_child_rss_kb": 1977940
+    },
+    {
+      "started_at_utc": "2026-10-12T04:52:55.504019+00:00",
+      "finished_at_utc": "2026-10-12T04:53:03.851207+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthRadialBoundaryCutoffAudit.lean",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Archimedean/WentworthRadialBoundaryCutoffAudit.olean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRadialBoundaryCutoffAudit.lean": "0c5fb7a7e0a08dcaed13f3e1477d40ab517a3502452d99e2970e269a34efae79"
+      },
+      "source_unchanged": true,
+      "seconds": 8.345,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5283388,
+        "VmSize": 5217852,
+        "VmHWM": 3249780,
+        "VmRSS": 3249780
+      },
+      "peak_child_rss_kb": 3259916
+    }
+  ],
+  "logs": {
+    "build-logs/cutoff-tests-0445/1-WentworthRadialBoundaryCutoff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-logs/cutoff-tests-0445/2-WentworthRadialBoundaryCutoffAudit.log": "f698adcaa6292b40ca0b83aab0dd290ae85ea8393f1dd90589ae1bd5cc46ce95"
+  },
+  "boundary": "Pointwise first-jet limit, variational weak reflection and actual original-surface domain remain separate."
+}
