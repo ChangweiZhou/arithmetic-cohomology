@@ -55,6 +55,47 @@ def normalReframe (f : A) (u : Aˣ)
     Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent :=
   residueUnitInv f u • φ
 
+/-- The ORIGINAL quotient residue unit, retained as a genuine element of
+the unit group rather than as a bare coefficient in the quotient. -/
+def residueUnitAsUnit (f : A) (u : Aˣ) : (DivisorRing f)ˣ :=
+  Units.map (algebraMap A (DivisorRing f)) u
+
+@[simp] theorem residueUnitAsUnit_coe (f : A) (u : Aˣ) :
+    (residueUnitAsUnit f u : DivisorRing f) = residueUnit f u := by
+  change algebraMap A (DivisorRing f) (u : A) =
+    Ideal.Quotient.mk (EquationIdeal f) (u : A)
+  rw [Ideal.Quotient.algebraMap_eq]
+
+@[simp] theorem residueUnitAsUnit_inv_coe (f : A) (u : Aˣ) :
+    (((residueUnitAsUnit f u)⁻¹ : (DivisorRing f)ˣ) : DivisorRing f) =
+      residueUnitInv f u := by
+  change algebraMap A (DivisorRing f) ((u⁻¹ : Aˣ) : A) =
+    Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)
+  rw [Ideal.Quotient.algebraMap_eq]
+
+/-- The ORIGINAL normal dual is transported by an actual linear equivalence:
+the inverse residue unit acts on every functional. This uses the Mathlib
+unit-action equivalence already used by checked PlaneResidueNaturality. -/
+def normalReframeEquiv (f : A) (u : Aˣ) :
+    Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent ≃ₗ[DivisorRing f]
+      Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent :=
+  LinearEquiv.smulOfUnit ((residueUnitAsUnit f u)⁻¹)
+
+@[simp] theorem normalReframeEquiv_apply (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalReframeEquiv f u φ = normalReframe f u φ := by
+  change (((residueUnitAsUnit f u)⁻¹ : (DivisorRing f)ˣ) : DivisorRing f) • φ =
+    residueUnitInv f u • φ
+  rw [residueUnitAsUnit_inv_coe]
+
+/-- This is a genuine inverse on the entire original normal-dual module,
+not merely cancellation after evaluation on a selected equation class. -/
+theorem normalReframeEquiv_inverse (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    (normalReframeEquiv f u).symm (normalReframe f u φ) = φ := by
+  rw [← normalReframeEquiv_apply]
+  exact (normalReframeEquiv f u).symm_apply_apply φ
+
 theorem normalUnitEvaluation_eq (f : A)
     (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
@@ -116,5 +157,16 @@ theorem normalReframe_cocycle (f : A)
   rw [← mul_assoc, ← map_mul]
   congr 1
   simp [mul_comm]
+
+/-- The two-unit cocycle holds as an equality of ACTUAL linear
+equivalences on the entire original normal dual, not only pointwise
+after applying one chosen normal-coordinate functional. -/
+theorem normalReframeEquiv_cocycle (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u v : Aˣ) :
+    normalReframeEquiv f (u * v) =
+      (normalReframeEquiv f v).trans (normalReframeEquiv f u) := by
+  ext φ
+  simpa only [LinearEquiv.trans_apply, normalReframeEquiv_apply] using
+    (normalReframe_cocycle f hf u v φ)
 
 end ArithCoh.Mumford.PrincipalConormalNormalDualUnit
