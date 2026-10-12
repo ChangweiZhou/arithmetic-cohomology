@@ -115,5 +115,25 @@ theorem collar49_minus_bound (t z h f g : ℂ) (H F G : ℝ)
     h f g H F G (by simpa using htz1) (by simpa using htz2)
     (by simpa using htone) hh hf hg
 
+
+/-- On the retained plumbing collar, the analytic argument
+z+t/z stays in a FIXED compact disk if the source coordinate z does.
+This allows a uniform bound on holomorphic germs f(t,z+t/z), g(t,z+t/z)
+from their analyticity on a single compact polydisk. -/
+theorem collar49_analytic_argument_compact
+    (t z : ℂ) (R : ℝ) (hz : 0 < ‖z‖)
+    (hR : ‖z‖ ≤ R) (htz : ‖t‖ ≤ ‖z‖ ^ 2) :
+    ‖t‖ ≤ R ^ 2 ∧ ‖z + t / z‖ ≤ 2 * R := by
+  have hRatio : ‖t / z‖ ≤ ‖z‖ := by
+    rw [norm_div]
+    exact (div_le_iff₀ hz).mpr (by simpa only [pow_two] using htz)
+  have hT : ‖t‖ ≤ R ^ 2 :=
+    htz.trans (pow_le_pow_left₀ (norm_nonneg z) hR 2)
+  refine ⟨hT, ?_⟩
+  calc
+    ‖z + t / z‖ ≤ ‖z‖ + ‖t / z‖ := norm_add_le _ _
+    _ ≤ ‖z‖ + ‖z‖ := add_le_add_left hRatio _
+    _ ≤ 2 * R := by linarith
+
 end ArithCoh.Archimedean.WentworthReverse
 end
