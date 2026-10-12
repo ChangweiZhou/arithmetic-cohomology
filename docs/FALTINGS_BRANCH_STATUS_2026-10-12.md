@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked canonical off-pole fibre trivialization
+
+The [original off-pole inclusion checkpoint](FALTINGS_ORIGINAL_OFFPOLE_INCLUSION_2026-10-12.md) proves that the actual ideal inclusion is an isomorphism on every distinct original complex point fibre. The final theorem produces all local equations, frames and nonvanishing from the original section geometry. Three producers and six ordinary standard-only audit reports passed. The global Green denominator and pole-compatible smooth metric remain the next analytic attachment.
+
 ## Checked original ideal-inclusion evaluation
 
 The [original ideal-inclusion checkpoint](FALTINGS_ORIGINAL_IDEAL_INCLUSION_2026-10-12.md) constructs the canonical scalar functional on the actual point-pullback ideal fibre and derives its literal equation-times-coordinate formula. Its principal-chart specialization identifies the existing local norm with the intrinsic inclusion quotient away from the section's zero. Four producers and eleven standard-only reports passed. The original global Green denominator and global smooth metric remain to be attached before determinant insertion.

@@ -1,0 +1,3 @@
+import RequestProject.RelativeCanonical.GeometricComplexSectionSupport
+#print axioms ArithCoh.RelativeCanonical.geometricComplexSection_eq_of_mem_range
+#print axioms ArithCoh.RelativeCanonical.geometricComplexSection_mem_kernel_support_iff

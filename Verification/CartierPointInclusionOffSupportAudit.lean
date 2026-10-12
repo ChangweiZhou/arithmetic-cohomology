@@ -1,0 +1,4 @@
+import RequestProject.RelativeCanonical.CartierPointInclusionOffSupport
+#print axioms ArithCoh.RelativeCanonical.cartierPointEquationEvaluation_ne_zero_off_support
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusion_bijective_off_support
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusionOffSupportEquiv
