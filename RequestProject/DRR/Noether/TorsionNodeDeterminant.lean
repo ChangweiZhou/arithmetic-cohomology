@@ -2,6 +2,7 @@ module
 
 public import RequestProject.DRR.Noether.TorsionQuotientDeterminant
 public import RequestProject.Mumford.NodeCotangentDefect
+public import Mathlib.NumberTheory.NumberField.Basic
 
 /-!
 # The determinant class of an actual cotangent cokernel at a node
@@ -19,6 +20,8 @@ one still needs sheaf/complex gluing and normalization of the generic
 Mumford section. The Picard class alone does not encode the finite
 arithmetic degree or the canonical rational trivialization.
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
