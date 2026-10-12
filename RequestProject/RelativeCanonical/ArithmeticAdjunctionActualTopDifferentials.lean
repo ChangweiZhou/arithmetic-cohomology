@@ -54,9 +54,8 @@ noncomputable def projectiveAmbientTopDifferentialsCanonicalIso
   have he :
       ArithCoh.Projective.PNTwist R N (-((N + 1 : ℕ) : ℤ)) =
         ArithCoh.Projective.omegaPN R N := by
-    apply congrArg
-    push_cast
-    ring
+    exact congrArg (ArithCoh.Projective.PNTwist R N)
+      (by simp only [Nat.cast_add, Nat.cast_one])
   exact h ≪≫ eqToIso he
 
 variable {K : Type} [Field K] [NumberField K]
