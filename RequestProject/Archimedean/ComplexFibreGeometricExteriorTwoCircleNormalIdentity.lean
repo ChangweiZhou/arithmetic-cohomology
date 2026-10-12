@@ -192,20 +192,47 @@ theorem complexFibreRealHarmonicExterior_actualNormal_twoCircle_coeff
     exact lt_of_le_of_ne (frequency_nonneg n) (Ne.symm hm0)
   have hs : 0 < Real.sinh (frequency n * (b-a)) :=
     Real.sinh_pos_iff.mpr (mul_pos hm (sub_pos.mpr hab))
-  have h := complexFibreRealHarmonicExterior_actualNormal_twoCircle_coeff_mul_sinh
-    C σ hSmooth P A j a b hab.le hAj hBj f n
-  apply (eq_div_iff (Complex.ofReal_ne_zero.mpr (ne_of_gt hs))).mpr at h
-  calc
-    _ = ((frequency n : ℂ) *
+  let lhs : ℂ :=
+      coeff (complexFibreSmoothExteriorScaledNormalAt
+        C σ hSmooth j a hAj
+        (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n -
+      (frequency n : ℂ) *
+        coeff (complexFibreSmoothScalarRealCircleTraceAt
+          C σ hSmooth j a hAj
+          (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n
+  let rhs : ℂ :=
+      (frequency n : ℂ) *
+        ((Real.exp (-(frequency n * (b-a))) : ℂ) *
+          coeff (complexFibreSmoothScalarRealCircleTraceAt
+            C σ hSmooth j a hAj
+            (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n -
+          coeff (complexFibreSmoothScalarRealCircleTraceAt
+            C σ hSmooth j b hBj
+            (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n)
+  have h : (Real.sinh (frequency n * (b-a)) : ℂ) * lhs = rhs :=
+    complexFibreRealHarmonicExterior_actualNormal_twoCircle_coeff_mul_sinh
+      C σ hSmooth P A j a b hab.le hAj hBj f n
+  have hne : (Real.sinh (frequency n * (b-a)) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (ne_of_gt hs)
+  have hDiv : lhs = rhs / (Real.sinh (frequency n * (b-a)) : ℂ) :=
+    (eq_div_iff hne).mpr (by
+      calc
+        _ = (Real.sinh (frequency n * (b-a)) : ℂ) * lhs :=
+          mul_comm _ _
+        _ = rhs := h)
+  change lhs =
+    (frequency n / Real.sinh (frequency n * (b-a)) : ℂ) *
       ((Real.exp (-(frequency n * (b-a))) : ℂ) *
         coeff (complexFibreSmoothScalarRealCircleTraceAt
           C σ hSmooth j a hAj
           (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n -
         coeff (complexFibreSmoothScalarRealCircleTraceAt
           C σ hSmooth j b hBj
-          (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n)) /
-        (Real.sinh (frequency n * (b-a)) : ℂ) := h
-    _ = _ := by ring
+          (f : complexFibreSmoothScalarSubmodule C σ hSmooth)) n)
+  rw [hDiv]
+  dsimp only [rhs]
+  push_cast
+  ring
 
 end ArithCoh.Archimedean
 end
