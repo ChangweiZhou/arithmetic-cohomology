@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-12T04:40:26.543502+00:00",
+  "session": 84787,
+  "exit_code": 0,
+  "status": "Three exact checks passed; four standard-only reports; local boundary-test prerequisite, not weak reflection or geometric core",
+  "source_binding_sha256": "5e188fffaeda403060d1957a10949b39c5fecbc27b45a517353e490c93623148",
+  "project_source_count": 13,
+  "standard_only_reports": 4,
+  "logs": {
+    "build-logs/odd-tests-0435/1-WentworthHarmonicRadialReflection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-logs/odd-tests-0435/2-WentworthRadialOddTests.log": "f97d76b7c0e8b9e45c9e2bec03ec58f935357663d36d122a02f4f73cd469e4c8",
+    "build-logs/odd-tests-0435/3-WentworthRadialOddTestsAudit.log": "410bd5f8d70ee1e74bd904f2d49fcdcddbd10424c4f5029a2a2ab6129cbda76d"
+  },
+  "records": [
+    {
+      "started_at_utc": "2026-10-12T04:39:17.046957+00:00",
+      "finished_at_utc": "2026-10-12T04:39:21.234257+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthHarmonicRadialReflection.lean",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Archimedean/WentworthHarmonicRadialReflection.olean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthHarmonicRadialReflection.lean": "d2250c24faff947503df1d347d55f75a8240d145b6d0cb1cf658e9941e313077"
+      },
+      "source_unchanged": true,
+      "seconds": 4.187,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5619184,
+        "VmSize": 5553672,
+        "VmHWM": 1970532,
+        "VmRSS": 1970532
+      },
+      "peak_child_rss_kb": 1980368
+    },
+    {
+      "started_at_utc": "2026-10-12T04:39:22.455235+00:00",
+      "finished_at_utc": "2026-10-12T04:39:25.282831+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthRadialOddTests.lean",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Archimedean/WentworthRadialOddTests.olean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRadialOddTests.lean": "5de6252fff2eb92ac0557c6067517402facecd35141c4c404a5c599da0183761"
+      },
+      "source_unchanged": true,
+      "seconds": 2.827,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5619384,
+        "VmSize": 5554904,
+        "VmHWM": 1959920,
+        "VmRSS": 1959920
+      },
+      "peak_child_rss_kb": 1959080
+    },
+    {
+      "started_at_utc": "2026-10-12T04:39:26.467646+00:00",
+      "finished_at_utc": "2026-10-12T04:39:34.214544+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthRadialOddTestsAudit.lean",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Archimedean/WentworthRadialOddTestsAudit.olean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRadialOddTestsAudit.lean": "694ec1cd89368b0eefa4a3dc88d80d63ae6f8c413e9e1820641d8e6ae1e60852"
+      },
+      "source_unchanged": true,
+      "seconds": 7.747,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5288608,
+        "VmSize": 5288608,
+        "VmHWM": 3246420,
+        "VmRSS": 3246420
+      },
+      "peak_child_rss_kb": 3255268
+    }
+  ],
+  "boundary": "Original weak reflection, chart attachment and H1 graph core remain unproved."
+}
