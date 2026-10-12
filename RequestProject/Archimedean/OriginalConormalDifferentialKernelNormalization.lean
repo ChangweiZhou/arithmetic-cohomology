@@ -59,7 +59,7 @@ theorem originalRingKernelToIdealSection_value (U : Y.Opens)
       (originalIdealSectionsIso i U).hom
         (originalRingKernelToIdealSection i U x) = x :=
     Iso.inv_hom_id_apply (originalIdealSectionsIso i U) x
-  exact (congrArg Subtype.val he).symm.trans hv
+  exact hv.symm.trans (congrArg Subtype.val he)
 
 /-- The actual original differential of the original ideal SHEAF section,
 viewed through the ORIGINAL ring kernel, is the universal Kähler
