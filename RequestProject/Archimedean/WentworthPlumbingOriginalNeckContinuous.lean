@@ -106,8 +106,7 @@ theorem OriginalBalancedCutPlumbing.neck_halves_cover :
   simp only [OriginalBalancedCutPlumbing.neckOuterHalf,
     OriginalBalancedCutPlumbing.neckInnerHalf,
     Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true]
-  exact le_total (Real.exp a) ‖z.val‖ |>.imp_right
-    (fun h => le_of_not_ge h)
+  exact le_total (Real.exp a) ‖z.val‖
 
 /-- At the balanced boundary the original neckPoint definition
 uses the PLUS side, but its value ALSO equals the actual original
