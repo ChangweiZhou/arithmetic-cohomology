@@ -145,4 +145,36 @@ theorem infinity_cover_ideal :
               infinityDerivativeQ a * infinityUnitPolynomial a) := by ring
     _ = 1 := infinity_cover_bezout a
 
+
+/-- Every ACTUAL prime of the original Y-chart B lies in D(z) or
+D(G_z). This upgrades the polynomial Bezout certificate to the
+topological covering condition used in the sheaf gluing step. -/
+theorem infinity_prime_in_z_or_derivative_open
+    (p : PrimeSpectrum (B a)) :
+    infinityZ a ∉ p.asIdeal ∨ infinityPartialZ a ∉ p.asIdeal := by
+  by_contra hn
+  push_neg at hn
+  have hsub : ({infinityZ a, infinityPartialZ a} : Set (B a)) ⊆ p.asIdeal := by
+    intro t ht
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht
+    rcases ht with rfl | rfl
+    · exact hn.1
+    · exact hn.2
+  have htop : (⊤ : Ideal (B a)) ≤ p.asIdeal := by
+    simpa only [← infinity_cover_ideal a] using
+      (Ideal.span_le.mpr hsub)
+  exact p.isPrime.ne_top (top_unique htop)
+
+/-- Exactly the two principal opens on the genuine affine scheme
+cover all its prime-spectrum points. No extra smoothness or
+flatness hypothesis enters. -/
+theorem infinity_principal_open_cover :
+    (PrimeSpectrum.zeroLocus ({infinityZ a} : Set (B a)))ᶜ ∪
+      (PrimeSpectrum.zeroLocus ({infinityPartialZ a} : Set (B a)))ᶜ =
+        Set.univ := by
+  ext p
+  rw [Set.mem_union, Set.mem_univ, iff_true]
+  simpa only [PrimeSpectrum.mem_compl_zeroLocus_iff_notMem] using
+    infinity_prime_in_z_or_derivative_open a p
+
 end ArithCoh.Mumford.WeierstrassChart
