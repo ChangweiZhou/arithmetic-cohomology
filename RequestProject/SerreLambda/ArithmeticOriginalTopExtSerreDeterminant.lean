@@ -1,0 +1,123 @@
+module
+
+public import RequestProject.SerreLambda.ArithmeticOriginalTopExtSerreTarget
+public import RequestProject.SerreLambda.ArithmeticSerreCanonical
+
+/-!
+# Actual S4/S6 geometric residue trace on the original top-Ext coefficient target
+
+The original S6 `SERRE_lambda C L hL` is an integral O_K-linear
+equivalence on the ORIGINAL two-term Čech determinant lines, with
+the chosen-embedding geometric trace and checked model-comparison
+machinery. The previous module constructs for EVERY original
+invertible coefficient sheaf `L` an actual coefficient-sheaf
+isomorphism:
+  (omegaAdj C) ⊗ L^{-1}
+       ≅
+  (originalTopExtDescent C ⊗ pullback O(-N-1)) ⊗ L^{-1}.
+
+We now APPLY the existing genuine determinant/cohomology map
+`arithmeticLambdaIsoMap` to this very sheaf isomorphism, on the
+project's original finite Čech model. Compose with the original
+geometric trace map. The result is an actual INTEGRAL equivalence
+`det Rf_*L ≃ det Rf_*(Ext-adjunction⊗L^{-1})`, for all L.
+
+This is stronger than the previous unit-only specialization:
+there are no free comparison scalars, no additional duality/trace
+hypothesis, no generic basis replacement and no Picard class
+substitution. The exact same S6 map is used, simply transported
+through the genuine original Yoneda Ext coefficient sheaf.
+
+Still open: the absolute intrinsic Grothendieck trace/embedding
+independence, the canonical general-genus Mumford section and orders,
+and actual metric comparison. Source candidate, not Lean-verified.
+-/
+
+@[expose] public section
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+
+namespace ArithCoh.SerreLambda
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K)
+  (L : C.X.Modules) (hL : LocallyRankOne L)
+
+/-- The actual S4/S6 arithmetic determinant line of cohomology of
+the ORIGINAL Ext-adjunction Serre coefficient sheaf (for arbitrary L). -/
+abbrev arithmeticOriginalTopExtSerreLambdaLine :=
+  arithmeticLambdaLine C
+    (arithmeticOriginalTopExtSerreTarget C hL)
+    (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
+
+/-- Actual integral determinant transport of the original geometric
+S6 Serre coefficient line to the original top-Ext coefficient line.
+The map is induced by the original sheaf isomorphism, not by a chosen
+generic-fibre determinant or a class equality. -/
+def arithmeticOriginalTopExtSerreLambdaTransport :
+    arithmeticLambdaLine C (arithmeticSerreTarget C L hL)
+      (arithmeticSerreTarget_locallyRankOne C L hL) ≃ₗ[𝓞 K]
+        arithmeticOriginalTopExtSerreLambdaLine C L hL :=
+  arithmeticLambdaIsoMap C
+    (arithmeticSerreTarget_locallyRankOne C L hL)
+    (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
+    (arithmeticOriginalTopExtSerreTargetIso C hL)
+
+/-- The real original geometric residue-trace Serre equivalence,
+followed by the actual original top-Ext SHEAF determinant map:
+  det Rf_* L  ≃ det Rf_* (ExtAdj ⊗ L^{-1}).
+
+The underlying source/target are exactly those of the original
+S4/S6 construction. Neither a unit scalar nor an abstract trace
+map is introduced. -/
+def SERRE_lambda_originalTopExt :
+    arithmeticLambdaLine C L hL ≃ₗ[𝓞 K]
+      arithmeticOriginalTopExtSerreLambdaLine C L hL :=
+  (SERRE_lambda C L hL).trans
+    (arithmeticOriginalTopExtSerreLambdaTransport C L hL)
+
+/-- The normalized original top-Ext Serre equivalence is LITERALLY
+the old S6 trace followed by its genuine geometric SHEAF transport. -/
+@[simp] theorem SERRE_lambda_originalTopExt_eq :
+    SERRE_lambda_originalTopExt C L hL =
+      (SERRE_lambda C L hL).trans
+        (arithmeticOriginalTopExtSerreLambdaTransport C L hL) := rfl
+
+/-- This map is a genuine BIJECTION OF INTEGRAL determinant modules
+over O_K; it does not require a further `hIntegral` hypothesis. -/
+theorem SERRE_lambda_originalTopExt_bijective :
+    Function.Bijective (SERRE_lambda_originalTopExt C L hL) :=
+  (SERRE_lambda_originalTopExt C L hL).bijective
+
+/-- The exact inverse on the original integral Hodge determinant:
+the new top-Ext carrier introduces no second normalization. -/
+@[simp] theorem SERRE_lambda_originalTopExt_symm_apply
+    (x : arithmeticLambdaLine C L hL) :
+    (SERRE_lambda_originalTopExt C L hL).symm
+      (SERRE_lambda_originalTopExt C L hL x) = x :=
+  (SERRE_lambda_originalTopExt C L hL).symm_apply_apply x
+
+/-- The same ORIGINAL S6 map is recovered by its independently
+recomputed geometric trace at the genuine original finite models.
+This is an equality of actual integral determinant equivalences,
+not an assertion about a new chosen abstract Serre pairing. -/
+theorem SERRE_lambda_originalTopExt_eq_recomputed_geometric :
+    SERRE_lambda_originalTopExt C L hL =
+      (arithmeticSerreLambdaGeometricOnModels C L hL
+        (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL)
+        (arithmeticSerreTargetFiniteModel C L hL)
+        (integralDeterminantData (𝓞 K) K
+          (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0)
+        (integralDeterminantData (𝓞 K) K
+          (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreTargetFiniteModel C L hL).P0)
+        (integralDeterminantData (𝓞 K) K
+          (arithmeticSerreTargetFiniteModel C L hL).P1)).trans
+        (arithmeticOriginalTopExtSerreLambdaTransport C L hL) := by
+  rw [SERRE_lambda_originalTopExt_eq,
+    SERRE_lambda_eq_recomputed_geometric]
+
+end ArithCoh.SerreLambda
