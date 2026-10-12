@@ -84,6 +84,29 @@ def arithmeticOriginalTopExtSerreLambdaTransport :
     (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
     (arithmeticOriginalTopExtSerreTargetIso C hL)
 
+/-- The integral target transport is literally the determinant
+of the explicit ORIGINAL Čech map between the two coefficient sheaves,
+not a second freely normalized equivalence of line lattices.
+
+All four determinant lattices and the map of their original two-term
+complexes are those of the actual S4 finite-projective models. -/
+theorem arithmeticOriginalTopExtSerreLambdaTransport_eq_CechDeterminant :
+    let M := commonCechFiniteModel C.toProjectiveFlatRelativeCurve
+      (arithmeticSerreTarget C L hL)
+      (arithmeticSerreTarget_locallyRankOne C L hL)
+    let N := commonCechFiniteModel C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTarget C hL)
+      (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
+    arithmeticOriginalTopExtSerreLambdaTransport C L hL =
+      modelDeterminantAlong M N
+        (integralDeterminantData (𝓞 K) K M.P0)
+        (integralDeterminantData (𝓞 K) K M.P1)
+        (integralDeterminantData (𝓞 K) K N.P0)
+        (integralDeterminantData (𝓞 K) K N.P1)
+        (arithmeticOriginalTopExtSerreCechComparison C L hL)
+        (arithmeticOriginalTopExtSerreCechComparison_isQuasiIso C L hL) := by
+  rfl
+
 /-- The real original geometric residue-trace Serre equivalence,
 followed by the actual original top-Ext SHEAF determinant map:
   det Rf_* L  ≃ det Rf_* (ExtAdj ⊗ L^{-1}).
