@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardSquareZetaRegularization
+
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareRegularizedZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareRegularizedZeta_eq_completed
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareRegularizedZeta_differentiableAt

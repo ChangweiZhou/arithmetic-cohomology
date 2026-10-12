@@ -1,0 +1,3 @@
+import RequestProject.Jorgenson.ForwardHeatPositiveDirichletSummability
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_inversePower_summable

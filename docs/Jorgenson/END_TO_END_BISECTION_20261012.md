@@ -484,3 +484,9 @@ The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-m
 
 [Checked actual square completed Mellin function](SQUARE_THETA_COMPLETED_MELLIN_MILESTONE_20261012.md)
 The actual square completed Mellin function now has an entire regular part, its functional equation, both residues and a proved finite-part limit. That finite part remains an actual integral to evaluate.
+
+[Checked positive spectral inverse-power summability](HEAT_POSITIVE_DIRICHLET_SUMMABILITY_MILESTONE_20261012.md)
+Positive inverse-power summability for p>1 is now derived from the genuine heat integral by finite-sum bounds. It is not supplied as an analytic hypothesis.
+
+[Checked actual square Mellin zeta regularization](SQUARE_ZETA_REGULARIZATION_MILESTONE_20261012.md)
+The square Mellin zeta regularization is now constructed explicitly, with value -1 at zero and complex differentiability away from1. Identification with the positive spectral Dirichlet series and its determinant evaluation remain separate checks.

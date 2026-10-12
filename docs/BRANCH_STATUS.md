@@ -65,6 +65,8 @@ dated reports remain historical evidence.
 55. [Checked actual square theta functional-equation data](Jorgenson/SQUARE_THETA_FE_PAIR_MILESTONE_20261012.md).
 56. [Checked narrow positive heat Mellin convergence](Jorgenson/HEAT_POSITIVE_MELLIN_CONVERGENCE_MILESTONE_20261012.md).
 57. [Checked actual square completed Mellin function](Jorgenson/SQUARE_THETA_COMPLETED_MELLIN_MILESTONE_20261012.md).
+58. [Checked positive spectral inverse-power summability](Jorgenson/HEAT_POSITIVE_DIRICHLET_SUMMABILITY_MILESTONE_20261012.md).
+59. [Checked actual square Mellin zeta regularization](Jorgenson/SQUARE_ZETA_REGULARIZATION_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -262,6 +264,10 @@ The actual square Gaussian theta sum now supplies the full analytic functional-e
 The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-module closure. Its small-time and large-time bounds are derived, while Dirichlet interchange remains a separate producer.
 
 The actual square completed Mellin function now has an entire regular part, its functional equation, both residues and a proved finite-part limit. That finite part remains an actual integral to evaluate.
+
+Positive inverse-power summability for p>1 is now derived from the genuine heat integral by finite-sum bounds. It is not supplied as an analytic hypothesis.
+
+The square Mellin zeta regularization is now constructed explicitly, with value -1 at zero and complex differentiability away from1. Identification with the positive spectral Dirichlet series and its determinant evaluation remain separate checks.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
