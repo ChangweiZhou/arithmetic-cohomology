@@ -16,6 +16,7 @@ dated reports remain historical evidence.
 6. [Checked all-integer-shear theta milestone and exact receipts](Jorgenson/INTEGER_SHEAR_KERNEL_MILESTONE_20261012.md).
 7. [Full-paper endpoint bisection and first missing producers](Jorgenson/END_TO_END_BISECTION_20261012.md).
 8. [Checked arbitrary-genus one-node theta producer](Jorgenson/FINITE_THETA_ONE_NODE_KERNEL_MILESTONE_20261012.md).
+9. [Checked coercivity from convergent period blocks](Jorgenson/FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -30,6 +31,11 @@ standard-only axiom reports and three regression examples. It constructs
 the actual Gaussian lattice bound, absolute theta/Fubini transport, and
 one-node unnormalized log-norm limit from explicit coefficient hypotheses.
 Its exact receipt supersedes candidate headers only for those six files.
+
+The new finite-period coercivity producer also passes three standard-only
+reports and two examples. Entrywise convergence to a fixed coercive block
+now produces the uniform family bound used by the one-node limit. The
+fixed limiting coercivity and actual geometric identification remain inputs.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

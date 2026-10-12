@@ -195,8 +195,11 @@ The arbitrary-finite-lattice Gaussian product, shift-uniform absolute theta
 slice bound, one-normal-mode Fubini and twice-dominated-convergence limit
 now pass in the six-module receipt linked above. Their proofs derive
 convergence rather than assume it, removing the former analytic dimensional
-restriction. The next small bridge is uniform coercivity from convergent
-positive period blocks and the actual polarization determinant factor.
+restriction. The subsequent [finite-period coercivity producer](FINITE_PERIOD_COERCIVITY_MILESTONE_20261012.md)
+also derives the eventual uniform bound from entrywise convergence to a
+fixed coercive block. The actual polarization determinant factor is the
+next analytic bridge; limiting positivity and geometric identification
+remain explicit inputs.
 
 After that, the next bridge is positive-definite period-block coercivity
 and the actual normalized plumbing/characteristic comparison. Coordinate
