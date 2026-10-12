@@ -169,7 +169,7 @@ Dolbeault/Dirac graph or the canonical Quillen norm.
 
 ## Source-only audit
 
-Seven new Lean modules, with 75 original-object source declarations
+Seven new Lean modules, with 65 original-object source declarations
 (the static declaration count, not a kernel-certified theorem count).
 A read-only scan found no new `sorry`, `admit`, or `axiom`
 declarations and no new declaration-name duplicates within these
