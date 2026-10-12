@@ -1,7 +1,7 @@
 # Mumford / DRR takeover: critical path and original-divisor finite-norm integration
 
 **Date:** 2026-10-12  
-**Working branch:** existing \`codex/mumford-branch\` in \`ChangweiZhou/arithmetic-cohomology\`.  
+**Working branch:** existing `codex/mumford-branch` in `ChangweiZhou/arithmetic-cohomology`.  
 **Execution constraint:** NO Lean compilation, Lake, CI/Actions run, or executed axiom audit.  
 **Verification status:** The new Lean declarations described below are **source candidates**, not kernel-checked. No new branch and no edits to the DRR or main branches.
 
@@ -28,37 +28,39 @@ The target arithmetic DRR further requires the original \(\lambda(L)\), Deligne 
 
 ## 2. What was actually reusable before the takeover
 
-1. \`Mumford.CriticalPathUnitSerre.unitSerreLambdaEquiv\` identifies original integral \(\lambda(\mathcal O_X)\) and \(\lambda(\omega)\) via the original S6 Serre trace.
-2. \`DRR.MumfordCanonicalDivisorRatio.originalCanonicalDivisorRatio\` constructs from ONE effective canonical Cartier divisor \((E,h_{\rm Canon})\) the genuine candidate integral line equivalence
+1. `Mumford.CriticalPathUnitSerre.unitSerreLambdaEquiv` identifies original integral \(\lambda(\mathcal O_X)\) and \(\lambda(\omega)\) via the original S6 Serre trace.
+2. `DRR.MumfordCanonicalDivisorRatio.originalCanonicalDivisorRatio` constructs from ONE effective canonical Cartier divisor \((E,h_{\rm Canon})\) the genuine candidate integral line equivalence
    \[
       \lambda(\mathcal O_X)\otimes\lambda(\omega^2)^\vee
         \;\simeq\; Q_2^\vee\otimes Q_1,\qquad
       Q_1=\det H^0(E,\omega|_E),\
       Q_2=\det H^0(E,\omega^2|_E).
    \]
-   The source uses the real nonacyclic S6 Cartier insertions, their full H1 and torsion, and the actual integral Serre map. \`MumfordCanonicalDivisorSquare\` derives \(\omega^2(-E)\simeq\omega\) from the same \(h_{\rm Canon}\). At Picard-class level the sign regression gives \([Q_2][Q_1]^{-1}\).
-3. \`DRR.Divisor.NormLineTensor.curveNormLine_tensor\` already knows global finite-flat norm **class** multiplicativity. \`DRR.Divisor.chartMulEquiv\` constructs actual finite-divisor chart **section multiplication**. \`Mumford.FiniteNormSquare.localFiniteNormSquare\` constructs a normalized local **determinant map**, independent of its algebra basis. These modules were previously unconnected at the needed original output-section level.
-4. \`Mumford.CriticalPathLocalGlobal.correctedMumfordTrivialization\` correctly constructs an integral trivialization CONDITIONAL ON \(\operatorname{ord}_v\mu=\delta_v\) for one pre-existing nonzero section. \`DRR.Noether.MumfordIntegralNodeDescent\` retains the original generic scalar and all finite and infinite defects. Neither manufactures the section nor proves its orders or isometry.
+   The source uses the real nonacyclic S6 Cartier insertions, their full H1 and torsion, and the actual integral Serre map. `MumfordCanonicalDivisorSquare` derives \(\omega^2(-E)\simeq\omega\) from the same \(h_{\rm Canon}\). At Picard-class level the sign regression gives \([Q_2][Q_1]^{-1}\).
+3. `DRR.Divisor.NormLineTensor.curveNormLine_tensor` already knows global finite-flat norm **class** multiplicativity. `DRR.Divisor.chartMulEquiv` constructs actual finite-divisor chart **section multiplication**. `Mumford.FiniteNormSquare.localFiniteNormSquare` constructs a normalized local **determinant map**, independent of its algebra basis. These modules were previously unconnected at the needed original output-section level.
+4. `Mumford.CriticalPathLocalGlobal.correctedMumfordTrivialization` correctly constructs an integral trivialization CONDITIONAL ON \(\operatorname{ord}_v\mu=\delta_v\) for one pre-existing nonzero section. `DRR.Noether.MumfordIntegralNodeDescent` retains the original generic scalar and all finite and infinite defects. Neither manufactures the section nor proves its orders or isometry.
 5. The original embedded conormal, top-Ext adjunction and H0/H1 Serre candidates have advanced substantially, but the current branch documents remaining independence from ambient embedding, intrinsic dualizing-complex/trace identification, and analytic/GAGA trace normalization. Treat all newly authored, uncompiled files honestly.
 
 ## 3. The new actual finite-divisor map-level work
 
-**A.** \`RequestProject/Mumford/FiniteNormGeometricMultiplication.lean\` provides:
+**A.** `RequestProject/Mumford/FiniteNormGeometricMultiplication.lean` provides:
 
-- \`localNormSquareAlongMultiplication\`: for a **finite algebra over a local ring**, invertible \(B\)-modules \(P,Q\), and an actual \(B\)-linear multiplication equivalence \(m:P\otimes_BQ\simeq T\),
+- `localNormSquareAlongMultiplication`: for a **finite algebra over a local ring**, invertible \(B\)-modules \(P,Q\), and an actual \(B\)-linear multiplication equivalence \(m:P\otimes_BQ\simeq T\),
   \[
     \det_R T\otimes_R\det_R B
       \;\xrightarrow{\sim}\;
     \det_R P\otimes_R\det_R Q.
   \]
   The map is literally exterior transport along \(m^{-1}\), then the existing normalized finite norm square. It is not an opaque determinant comparison.
-- \`localNormSquareAlongMultiplication_basis_independent\`: the **integral map** is unchanged when the \(R\)-basis of \(B\) changes.
-- \`localNormSquareAlongMultiplication_generator\`: the top wedge of the multiplication-transported original tensor frame goes to the tensor of input top wedges with coefficient **one**.
-- \`actualChartNormSquare\`: specializes \(m\) to the **actual** \`DRR.Divisor.chartMulEquiv\` on the affine divisor, using the genuinely multiplied cocycle \`productChartCocycle\`, and proves basis independence.
+- `localNormSquareAlongMultiplication_basis_independent`: the **integral map** is unchanged when the \(R\)-basis of \(B\) changes.
+- `localNormSquareAlongMultiplication_generator`: the top wedge of the multiplication-transported original tensor frame goes to the tensor of input top wedges with coefficient **one**.
+- `actualChartNormSquare`: specializes \(m\) to the **actual** `DRR.Divisor.chartMulEquiv` on the affine divisor, using the genuinely multiplied cocycle `productChartCocycle`, and proves basis independence.
 
-**B.** \`RequestProject/Mumford/FiniteNormGeometricNaturality.lean\` proves \`exteriorMapEquiv_trans\` and \`localNormSquareAlongMultiplication_natural\`. The latter states the commutative determinant diagram for a commutative diagram of the **underlying B-linear multiplication isomorphisms** \(m,m',u,v,w\). This is the exact overlap-coherence condition required when the original line-bundle presentations change; it does **not** assume the norm determinant diagram as data.
+**B.** `RequestProject/Mumford/FiniteNormGeometricNaturality.lean` proves `exteriorMapEquiv_trans` and `localNormSquareAlongMultiplication_natural`. The latter states the commutative determinant diagram for a commutative diagram of the **underlying B-linear multiplication isomorphisms** \(m,m',u,v,w\). This is the exact overlap-coherence condition required when the original line-bundle presentations change; it does **not** assume the norm determinant diagram as data.
 
-Narrow paired \`FiniteNormGeometricMultiplicationAudit.lean\` and \`FiniteNormGeometricNaturalityAudit.lean\` files contain unexecuted \`#check\`/\`#print axioms\` directives. They are NOT passing verification receipts.
+**C.** `RequestProject/Mumford/FiniteNormOriginalRatio.lean` performs the **categorical dual cancellation** of the local determinant square. Its `ratioFromNormSquare` uses only the actual square, tensor associativity/commutativity, the existing `PairingMaps.quotient`, and intrinsic evaluation of an invertible determinant line; it does not invent a norm map. `localOriginalPositiveNormRatio` specializes this to the local finite (B/R) and proves basis-independence. `actualChartPositiveNormRatio` specializes further to the original chart coefficient-module multiplication `chartMulEquiv`, constructing the POSITIVE local `Q2 ⊗ Q1^vee ≃ Q1 ⊗ (det B)^vee` map on actual affine divisor charts.
+
+Paired `FiniteNormGeometricMultiplicationAudit.lean`, `FiniteNormGeometricNaturalityAudit.lean`, and `FiniteNormOriginalRatioAudit.lean` files contain unexecuted `#check`/`#print axioms` directives. They are NOT passing verification receipts.
 
 **Why this is on the Mumford critical path:** On an actual canonical Cartier divisor let \(B=H^0(E,\mathcal O_E)\), \(P=H^0(E,\omega|_E)\) and \(T=H^0(E,\omega^2|_E)\). Geometric finite-flat multiplication gives \(P\otimes_B P\simeq T\). Hence locally
 \[
@@ -67,16 +69,16 @@ Narrow paired \`FiniteNormGeometricMultiplicationAudit.lean\` and \`FiniteNormGe
        Q_1\otimes(\det B)^\vee
        =N_{E/S}(\omega|_E).
 \]
-The new modules construct the **first integral equivalence on original chart-section modules** with normalization/naturality. The second displayed equivalence is a mathematical consequence AFTER categorical cancellation and global descent; it has **NOT** yet been attached to the original S6 \`omegaSquaredDivisorQuotient\` and \`omegaDivisorQuotient\` modules in Lean. Do not claim that full second map as proved.
+The new modules construct **both** displayed equivalences on **local original chart-section modules**, with normalization, functoriality under compatible multiplication maps, and auxiliary-basis independence. This is NOT YET a global isomorphism on the original S6 `omegaSquaredDivisorQuotient` and `omegaDivisorQuotient` modules. The needed H0/Čech determinant transport and Dedekind descent are still Gate I; do not claim a global map as proved.
 
 ## 4. Remaining shortest dependency path
 
 ### Gate I — ORIGINAL quotient-line norm, not a second formal dictionary
 
-- Take the original \`curveAcyclicQuotientData\` for \(\omega\) and \(\omega^2\) on the SAME geometric divisor \(E\). Use the existing \`H0LinearEquiv\`, finite Čech H0 comparison and \`curveInsertionQuotientData\` to identify the actual S6 integral quotient lattices with \(\det_R\Gamma(E,\omega)\) and \(\det_R\Gamma(E,\omega^2)\), including torsion-sensitive determinant conventions.
+- Take the original `curveAcyclicQuotientData` for \(\omega\) and \(\omega^2\) on the SAME geometric divisor \(E\). Use the existing `H0LinearEquiv`, finite Čech H0 comparison and `curveInsertionQuotientData` to identify the actual S6 integral quotient lattices with \(\det_R\Gamma(E,\omega)\) and \(\det_R\Gamma(E,\omega^2)\), including torsion-sensitive determinant conventions.
 - Localize the original finite-flat divisor algebra \(\Gamma(E,\mathcal O_E)\) at primes of \(\mathcal O_K\). Obtain local finite free algebra bases from finite flatness; apply the new actual-chart map and its naturality on overlaps, then descend to a **single global \(\mathcal O_K\)-linear norm isomorphism**. Prove independence of the finite frame and compatibility with base change.
 - Perform the normalized dual/evaluation cancellation to get **exactly**
-  \(Q_2\otimes Q_1^\vee\simeq N_{E/S}(\omega|_E)\), hence identify the existing original S6 \`originalCanonicalDivisorRatio\` with the inverse of the **intrinsic** Deligne pairing on that \(E\). The sign is positive in the \(Q_2/Q_1\) orientation, negative for its dual. Do not replace this map by the already known Picard-class equality.
+  \(Q_2\otimes Q_1^\vee\simeq N_{E/S}(\omega|_E)\), hence identify the existing original S6 `originalCanonicalDivisorRatio` with the inverse of the **intrinsic** Deligne pairing on that \(E\). The sign is positive in the \(Q_2/Q_1\) orientation, negative for its dual. Do not replace this map by the already known Picard-class equality.
 
 ### Gate II — the genuinely NONTAUTOLOGICAL Mumford-13 comparison
 
@@ -85,7 +87,7 @@ The canonical-divisor cross-effect (even after Gate I) proves a line-valued real
 ### Gate III — the SAME section's integral orders
 
 Use the actual nodal cotangent/dualizing calculations and the discriminant line of the original surface to prove
-\(\operatorname{ord}_v(\mu)=\delta_v\) for **the same** canonical generic section from Gate II at every finite prime. Treat thickness, residue field degrees, singular lci correction and cross-chart gluing. Only then invoke \`correctedMumfordTrivialization\` and the absolute \`RelativeRR\` horizontal iteration; remove no hidden torsion/2-primary assumptions.
+\(\operatorname{ord}_v(\mu)=\delta_v\) for **the same** canonical generic section from Gate II at every finite prime. Treat thickness, residue field degrees, singular lci correction and cross-chart gluing. Only then invoke `correctedMumfordTrivialization` and the absolute `RelativeRR` horizontal iteration; remove no hidden torsion/2-primary assumptions.
 
 ### Gate IV — the SAME map's metric and arithmetic-degree comparison
 
