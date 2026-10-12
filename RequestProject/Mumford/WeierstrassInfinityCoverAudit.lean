@@ -19,3 +19,6 @@ the declarations; creating this file does not count as verification.
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityPartialZ_eq
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinity_cover_bezout
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinity_cover_ideal
+
+#print axioms ArithCoh.Mumford.WeierstrassChart.infinity_prime_in_z_or_derivative_open
+#print axioms ArithCoh.Mumford.WeierstrassChart.infinity_principal_open_cover
