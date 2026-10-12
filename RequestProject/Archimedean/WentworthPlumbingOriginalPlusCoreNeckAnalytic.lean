@@ -144,18 +144,20 @@ theorem OriginalBalancedCutPlumbing.plusCoreNeck_overlap_witness
     exact hSewn.trans (pl.neckPoint_outer w hwOuter)
   exact ⟨u,w,huOld,hwOuter,hzOld,huPoint⟩
 
-/-- The actual sewn positive-core-to-neck transition is
-holomorphic on its FULL real source. It is not enough to
-show the original chosen-to-marked transition is analytic
-somewhere: the preceding overlap-witness theorem supplies
-the domain containment and SAME-GEOMETRY function equality
-required by AnalyticOnNhd.congr. -/
-theorem OriginalBalancedCutPlumbing.plusCore_to_neck_analyticOnNhd
+/-- The EXACT sewn positive original-core / genuine neck comparison
+on the WHOLE original transition source, retaining BOTH source
+containment in the original marked-coordinate transition and
+literal equality of the functions. This is used independently
+for the reverse-direction holomorphic transition. -/
+theorem OriginalBalancedCutPlumbing.plusCore_to_neck_originalComparison
     (p : {x : ComplexRationalPoint pl.plus.C σ //
       x ∈ pl.plus.originalExteriorOpen}) :
+    let old := complexFibreGlobalChartAt
+      pl.plus.C σ pl.plus.hSmooth p.val
+    let R := old.symm.trans pl.plus.originalChart
     let T := (pl.plusOriginalCoreChartAt p).symm.trans
       pl.originalNeckOpenChart
-    AnalyticOnNhd ℂ T T.source := by
+    T.source ⊆ R.source ∧ Set.EqOn T R T.source := by
   let old := complexFibreGlobalChartAt
     pl.plus.C σ pl.plus.hSmooth p.val
   let R : OpenPartialHomeomorph ℂ ℂ :=
@@ -191,6 +193,29 @@ theorem OriginalBalancedCutPlumbing.plusCore_to_neck_analyticOnNhd
     change T (old u.val) = R (old u.val) at hVal
     rw [hzOld] at hVal
     exact hVal
+  exact ⟨hSource,hEq⟩
+
+/-- The actual sewn positive-core-to-neck transition is
+holomorphic on its FULL real source. It is not enough to
+show the original chosen-to-marked transition is analytic
+somewhere: the preceding overlap-witness theorem supplies
+the domain containment and SAME-GEOMETRY function equality
+required by AnalyticOnNhd.congr. -/
+theorem OriginalBalancedCutPlumbing.plusCore_to_neck_analyticOnNhd
+    (p : {x : ComplexRationalPoint pl.plus.C σ //
+      x ∈ pl.plus.originalExteriorOpen}) :
+    let T := (pl.plusOriginalCoreChartAt p).symm.trans
+      pl.originalNeckOpenChart
+    AnalyticOnNhd ℂ T T.source := by
+  let old := complexFibreGlobalChartAt
+    pl.plus.C σ pl.plus.hSmooth p.val
+  let R : OpenPartialHomeomorph ℂ ℂ :=
+    old.symm.trans pl.plus.originalChart
+  let T : OpenPartialHomeomorph ℂ ℂ :=
+    (pl.plusOriginalCoreChartAt p).symm.trans
+      pl.originalNeckOpenChart
+  obtain ⟨hSource,hEq⟩ :=
+    pl.plusCore_to_neck_originalComparison p
   have hOriginal : AnalyticOnNhd ℂ R R.source :=
     pl.plus.originalChosen_to_marked_analyticOnNhd p.val
   exact AnalyticOnNhd.congr T.open_source
