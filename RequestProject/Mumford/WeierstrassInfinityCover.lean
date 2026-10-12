@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Mumford.WeierstrassDoubleLocalization
+public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
 /-!
 # CP1: the ORIGINAL infinity chart is covered by D(z) and D(G_z)
