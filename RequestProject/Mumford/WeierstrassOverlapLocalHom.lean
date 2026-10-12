@@ -164,7 +164,15 @@ theorem affineEquation_yOverlap_zero (a : WeierstrassChart R) :
   have hbase :
       (MvPolynomial.aeval ![yX a, yZ a]
         (infinityEquation a) : yOverlap a) = 0 := by
-    exact aeval_localization_zero (infinityEquation a) (infinityZ a)
+    have h := aeval_localization_zero (infinityEquation a) (infinityZ a)
+    have hcoords :
+        (fun i : Fin 2 =>
+          algebraMap (infinityAffineRing a) (yOverlap a)
+            (coordinate R (infinityEquation a) i)) =
+          ![yX a, yZ a] := by
+      funext i
+      fin_cases i <;> rfl
+    simpa only [hcoords] using h
   have hprod := projective_overlap_aeval a (yX a) (yZ a)
     (yZinv a) (yZ_mul_inv a)
   rw [hbase] at hprod
@@ -190,7 +198,15 @@ theorem infinityEquation_zOverlap_zero (a : WeierstrassChart R) :
   have hbase :
       (MvPolynomial.aeval ![zX a, zY a]
         (affineEquation a) : zOverlap a) = 0 := by
-    exact aeval_localization_zero (affineEquation a) (affineY a)
+    have h := aeval_localization_zero (affineEquation a) (affineY a)
+    have hcoords :
+        (fun i : Fin 2 =>
+          algebraMap (affineRing a) (zOverlap a)
+            (coordinate R (affineEquation a) i)) =
+          ![zX a, zY a] := by
+      funext i
+      fin_cases i <;> rfl
+    simpa only [hcoords] using h
   have hwu : zYinv a * zY a = 1 := by
     rw [mul_comm, zY_mul_inv]
   have hprod := projective_overlap_aeval a
