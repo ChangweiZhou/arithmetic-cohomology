@@ -38,6 +38,10 @@ Its checked bytes must not be treated as certification of newer files.
 - `ForwardKroneckerRowExpressionFinitePart.lean`: combines the
   independent zeta/Gamma and row/eta calculations into the limit
   of an explicitly defined analytic row expression.
+- `ForwardKroneckerGeneralContinuumScaling.lean`: constructs the
+  genuine continuum integral at arbitrary m>0 and p>1/2 by
+  coordinate scaling from the previously constructed Gamma-Gaussian
+  m=1 row; it also identifies the result with `rowGammaFactor/2`.
 
 None introduces `sorry`, a new `axiom`, a free-value metric record,
 or a theorem assuming the desired Kronecker constant. Their tactic
@@ -53,8 +57,9 @@ For m>=1, real s>1/2, set
     R_m(s)=sum_(n in Z) f_(m,s)(n)-C(s)*m^(1-2s)
     R(s)=2*sum_(m>=1) R_m(s).
 
-The actual real row sum/integral construction above proves the
-same R_m(s) after a Gamma-Gaussian scaling. The one-dimensional
+The new original-kernel scaling theorem supplies precisely this equality
+between the sum-minus-INTEGRAL source definition and the displayed
+Gamma-normalized R_m(s). The one-dimensional
 integral test gives, for s>=3/4,
 
     |R_m(s)| <= m^(-2s) <= m^(-3/2),
@@ -100,8 +105,9 @@ The mathematical identification to prove next is
 
 It requires the actual zero-mode-excluded double-lattice
 reindexing and justified interchange of absolutely convergent
-row sums; it must use the original spectral control/Dirichlet
-producer, not define `E_square` to be `B`. Once that genuine
+row sums; the row integral is now produced for general m,s.
+The remaining lattice comparison must use the original spectral
+control/Dirichlet producer, not define `E_square` to be `B`. Once that genuine
 identity is proved, the analytic continuation and normalization
 are already available from the checked original complex-torus
 Mellin producer; the corrected Kronecker/eta value will follow.
