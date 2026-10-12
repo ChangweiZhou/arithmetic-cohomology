@@ -163,11 +163,47 @@ universal bridge quarantined and contradiction directly recorded, while
 fixed-map numerical Noether still relies on the original D2–D5 geometry;
 D7 typecheck/CI/axiom audit still absent.
 
-## Current remaining-gap register (post Round 5)
+## Round 6: CUBE cancellation by two actual horizontal twist presentations
+
+Commits `292a688`, `57c20e4`, `bb10f08`.
+
+- `HorizontalCube/CofinalTwist.lean` proves (as an **uncompiled source
+  candidate**) first-slot cross-effect additivity for a genuine signed
+  horizontal word by induction on the original insertion and tensor
+  associator. Transport across the actual sheaf isomorphism proves this
+  for every horizontally presented H, not merely each one-step divisor.
+- For arbitrary original L, two geometric presentation witnesses
+  `hH : HorizontalPresentation H` and
+  `hLH : HorizontalPresentation (L tensor H)` imply **full CUBE for L**.
+  Cancellation uses actual Picard group equality, not an assumed cubicity
+  field. The pre-existing two-CUBE bisection then proves both relative and
+  (with external Mumford) absolute **Picard-class** RR for L.
+- The trivial unit horizontal word and tensor closure supply the literal
+  regression anchor for an already-horizontally-presented L.
+- Critical qualification: the existence of a horizontal twist pair for
+  *every* L is NOT proved. Algebraically the condition may amount to
+  horizontal generation (since signed horizontal words should also be
+  closed under inversion); it is a cleaner **geometric producer target**,
+  not a claim that non-horizontal line classes have been covered.
+  One must prove appropriate primitive/relative-ample section and
+  finite-flat Cartier-divisor hypotheses, or treat vertical components.
+- `CofinalTwistAudit.lean` contains six transitive axiom probes, unrun.
+  No Lean compilation or CI has occurred.
+
+**Gap list at Round 6 end:**
+D1 prove cofinal horizontal presentations for **every** original invertible L,
+or build genuine vertical CUBE directly (current proof only handles an
+existing cofinal pair); D2 global canonical graded line-map CUBE/VAR and
+geometric base-change; D3 real S4/S6↔Dolbeault GAGA and lattice; D4
+Quillen/Bott–Chern on the real cohomological determinant; D5 full constant
+orientation on the actual geometric map; D6 fixed-map arithmetic Noether
+integration without the invalid bridge; D7 unrun typecheck/CI/axiom audit.
+
+## Current remaining-gap register (post Round 6)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
-| D1 | P0 | Prove b(L,omega tensor L^-1)=b(L,omega)b(L,L^-1) and b(L,L tensor L^-1)=b(L,L)b(L,L^-1) on actual arbitrary locally rank-one sheaf | horizontal words, sign and tensor cases covered |
+| D1 | P0 | Prove for every original L an actual cofinal horizontal pair H, L⊗H (including primitive finite-flat sections), or construct vertical CUBE; then the two CUBE instances follow | existing word insertion and new cofinal-twist cancellation (source candidate) |
 | D2 | P0 | Extend existing genuine fixed-horizontal S6 insertion/pairing maps into globally canonical graded CUBE/VAR on every invertible L; establish geometric presentation/embedding independence and curve base change | Divisor.CurveInsertionMaps/Pairing already construct actual integral maps; PairingMaps/InsertionMaps prove portions of coherence |
 | D3 | P1 | Identify original determinant with holomorphic/Dolbeault H0/H1 and integral lattice, preserving trace and metric | conditional GAGA/Serre transpose and existing analytic cohomology |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
