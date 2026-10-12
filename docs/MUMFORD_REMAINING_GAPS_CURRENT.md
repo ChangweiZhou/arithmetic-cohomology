@@ -7,7 +7,7 @@
 
 **This file is the living gap register. Update it in EVERY subsequent Mumford iteration.**
 
-**Latest checkpoint:** 2026-10-12, G1.8 exact whole-canonical-lattice and determinant-ideal localization for the ACTUAL Cartier P'_v/T'_v authored with the original Q1/Q2 fixed generic bases (new files uncompiled). **Remaining G1.8 obstruction: semilinear comparison with the independently constructed local F_v-bases and equality of the normalized POSITIVE NORM MAP, not the determinant ideal alone.**
+**Latest checkpoint:** 2026-10-12, iteration H3 — explicit true-field semilinear determinant transport, original Cartier local B/P/T reference bases and nonzero scalars δB,δP,δT, exact principal generator formulas for localized original S6 Q1/Q2/B, and coefficient-one evaluation of the ACTUAL local positive-norm LINEAR map are authored as UNCOMPILED SOURCE CANDIDATES. Remaining G1.8: prove the actual exterior/dual semilinear conjugacy square equating that positive norm map in the fixed global K-ideal coordinates to δP²/(δT·δB).
 Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological detailed history; this file is the concise CURRENT frontier. Mark a gap closed only after establishing the actual requested mathematical map with its intended normalization, and distinguish authored candidates from successful kernel validation.
 
 ## Gap table
@@ -21,8 +21,8 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 | G1.5 | Positive local norm `det(T) ⊗ det(P)^vee ≃ det(P) ⊗ det(B)^vee` | Local R-linear exterior/determinant-ideal maps authored | Kernel verification; ensure all basis, dual and frame naturality, including rank and scalar factors. |
 | G1.6 | Actual global original divisor modules B,P,T finite projective over O_K | Source candidates staged | Kernel verification; check original H0-to-chart projectivity and both genuine geometric multiplication/module actions. |
 | G1.7 | **Actual height-one localized geometry and local norm**: B_v,P_v,T_v finite free, true B_v-linear m_v, local positive S6 determinant ideal map | **New source candidates this iteration** | Kernel verification; verify local-algebra tensor/base change, `extendedInsertion` pure-tensor normalization and localization ring typeclass assumptions. |
-| **G1.8** | **Identify actual local Cartier P'_v/T'_v determinant ideals with localized ORIGINAL S6 Q1/Q2 in fixed global K-bases** | **FULL-LATTICE & IDEAL EQUATIONS AUTHORED; NOT VERIFIED** | Newly authored `originalOmegaActualQ1DetIdeal_heightOne` and `originalOmegaSquaredActualQ2DetIdeal_heightOne` identify the determinant ideals of the true local coefficient canonical lattices with `span_(R_v) Q1` and `span_(R_v) Q2`, via a real R_v-linear generic tensor equivalence. **Still** reconcile these fixed K-bases with the auxiliary F_v-bases in `originalOmegaLocalS6PositiveNorm`, prove semilinear determinant-scalar cancellation and actual positive norm-map compatibility. All new declarations uncompiled. |
-| G1.9 | Independence and gluing of height-one positive norm maps | OPEN | **After exact G1.8 scalar/morphism comparison**, derive localization/change-of-atlas naturality as equality of the actual maps, including frame changes and refinement; glue globally with no ad hoc scalars and correct dual/evaluation signs. |
+| **G1.8** | **Normalize genuine height-one positive norm map in original global S6 Q1/Q2/B bases** | **SCALAR & GENERATOR DATA AUTHORED; MAP-CONJUGACY OPEN, NOT VERIFIED** | Newly constructed true Fv-to-K semilinear determinant transport, actual original local B/P/T K-bases, exact nonzero δB/δP/δT reference scalars with finite reindexing signs, `span_Rv(Q1)=span{δP}`, `span_Rv(Q2)=span{δT}`, `span_Rv(det B)=span{δB}`, and native positive norm LINEAR MAP evaluated on geometric determinant/dual-frame generators with coefficient 1. **Still prove the exterior/dual tensor diagram relating that actual local map to the original K-coordinate ratio, with scalar δP²/(δT·δB), then verify choice independence.** All these new declarations are uncompiled candidates. |
+| G1.9 | Independence and gluing of height-one positive norm maps | OPEN | After completing the G1.8 exterior/dual semilinear map-conjugacy square, prove actual local-map equality under atlas/frame changes, localization and common refinements, including coherent rank/index permutation signs. Descend over Spec(O_K) with no ad hoc scalars. |
 | G1.10 | Original global line equivalence `Q2 ⊗ Q1^vee ≃ N_{E/S}(omega|E)` | OPEN | Construct an actual integral map as global descent of G1.8–9; mere equality of Picard classes/Steinitz classes is inadequate. |
 | G1.11 | Intrinsic global Deligne pairing and presentation independence | OPEN | Identify SAME normalized norm line with original Deligne pairing; prove independence of effective canonical divisor E, base change, and geometric transition choices. |
 | **G2.1** | **Non-tautological generic Mumford exponent-13 isomorphism / section** | **OPEN** | Produce from original determinant complexes (not a placeholder line or formal Picard identity); prove functoriality and exact scalar normalization. |
@@ -61,17 +61,18 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 
 ## Decision for the next iteration
 
-Concentrate on the **remaining normalized local-positive-norm MAP portion of G1.8**, not another local determinant span proof. The actual P'_v/T'_v whole-lattice and original Q1/Q2 ideal equations now have source-level candidates. Reuse:
+**Concentrate exclusively on the remaining MAP-level G1.8 square.** Its input data are no longer to be hypothesized:
 
-- `originalOmegaActualLocalCoeffGeneric` and its omega² analogue from the new S-linear coefficient module; compare with earlier `originalOmegaLocalCoeffGenericToS6H0`;
-- `originalHeightOneFractionEquiv`, normalized on O_K;
-- `originalOmegaActualQ1DetIdeal_heightOne` / `originalOmegaSquaredActualQ2DetIdeal_heightOne` for the EXACT original canonical-module determinant-lattice transport;
-- `Mumford.DeterminantIdealScalarExtension.detIdeal_scalarExtension` and `FiniteExteriorDeterminantLattice` to compute actual determinant generators;
-- the global `originalOmegaQuotientChartData` and `originalOmegaSquaredQuotientChartData` **fixed original generic bases**, not auxiliary `Frac(R_v)` frames.
+- `originalOmegaHeightOnePositiveNorm_generator`: actual localized positive norm is coefficient 1 on original Cartier B/P/T determinant/dual-frame generators.
+- `originalOmegaQ1LocalIdeal_generator`, `originalOmegaSquaredQ2LocalIdeal_generator`, `originalCartierBLocalIdeal_generator`: exact local principal *ideals* in unchanged global S6 K-coordinates.
+- `originalOmegaQ1LocalScalar`, `originalOmegaSquaredQ2LocalScalar`, `originalCartierBLocalScalar`: original nonzero reference determinant scalars with explicit local-to-original field transport and index reindexing.
+- `originalOmegaLocalPositiveNormScalar_coordinate`: exact nonzero ratio δP²/(δT·δB), with the positive Q2/Q1 orientation.
+- `originalS6ActualLocalGenericKLinear`: the actual semilinear Fv-to-K equivalence promoted to a true K-linear map via the transported action; use it to build top-exterior and contravariant dual transports, not an arbitrary new norm map.
+- Existing native `FiniteExteriorBaseChangeNaturality` and `DRR.PairingMaps.quotient_naturality` should be reused for the final commuting diagram.
 
-**Next proof target:** show that the local original positive-norm map on the F_v-determinant line, when carried via the canonical R_v-algebra fraction-field equivalence and the actual generic P'_v/T'_v maps, is literally the positive `Q2 ⊗ Q1^vee → N(P)` map in the fixed original K-ideal coordinates. Derive and cancel the exact determinantScalar factors; do NOT replace this map equality by a Picard identity. Then tackle G1.9 actual-map descent.
+**Prove equality of ACTUAL linear maps**, on every element or on a verified generating set of the true invertible local lines, between the local `originalOmegaLocalPositiveNormExterior` and its original K-reference counterpart. A numerical scalar identity or equality in Picard group does NOT finish G1.8. Only after that, address G1.9 gluing, G1.10 global integral norm-line, G1.11 Deligne pairing, G2 Mumford-13, and G3 metrics.
 
-No new-source declaration is yet kernel-certified at the user's direction. Do **not** claim G1.10/Deligne/Mumford-13 completed in advance.
+Every newly authored theorem remains UNCOMPILED because the user prohibited Lean compilation; treat source declarations as candidates, not certified completions.
 
 ## Historical audit
 
@@ -111,3 +112,23 @@ This iteration created six source modules and one focused correction:
 
 **Last iteration GH commits:** `326e9235`, `b1850f98`, `d0062be6`, `36ce5258`, `b7ba8a10`, `0f509872`, `9817b382`, `3a5e4c1f`.  
 **Verification policy followed:** no Lean/Lake compilation, no GitHub Actions, no branch creation, no kernel or axiom audit. Source candidate status ONLY.
+
+
+## Changes in iteration 2026-10-12, checkpoint H3 — semilinear determinant and actual positive norm map
+
+**Source commits:** `3784368b`, `abb6e006`, `a2fb6f89`, `c11c7dc2`, `9bd6ccfa`, `b2c3a6ab`, `02ad065c`, `5912c726`; source-orientation fixes `95d0e17a`, `8528dd6f`. **No Lean, Lake, Actions, or axiom audit.**
+
+The 8 new Lean modules are:
+
+1. `OriginalS6SemilinearReferenceDeterminant.lean`: derives determinant transport across a genuine field ring equivalence using `Basis.mapCoeffs`, native `RingHom.map_det`, and exact `determinantScalar`; no Picard-equivalence shortcut.
+2. `OriginalS6HeightOneSemilinearGenericEquiv.lean`: proves semilinearity of the real height-one tensor/geometric H0 maps and constructs the corresponding honest K-linear equivalence after transporting the K-module action from Fv.
+3. `OriginalS6HeightOneReferenceBases.lean`: transports ACTUAL original Cartier Bv/Pv/Tv integral bases to fixed original S6 K-generic spaces via the above K-linear geometric map.
+4. `OriginalS6HeightOneNormReferenceScalars.lean`: defines nonzero δB,δP,δT from true local-to-original determinantScalar comparisons, explicitly reindexes the finite bases to retain signs, and derives positive norm factor δP²/(δTδB).
+5. `OriginalS6HeightOneNormalizedIdealGenerators.lean`: proves the actual localized canonical lattice in the transported integral basis has determinant ideal 1, and the original S6 local determinant ideal is the exact principal span of its normalized δ.
+6. `OriginalS6HeightOneActualReferenceGenerators.lean`: specializes exact principal span to ORIGINAL global Q1/Q2 and the actual finite-divisor B determinant, not arbitrary free test modules; records original positive source and P/B target line types.
+7. `FiniteNormPositiveRatioGenerator.lean`: upgrades native `localNormSquareAlongMultiplication_generator` to the constructed positive quotient/dual line `ratioFromNormSquare`. Evaluates it on the genuine top-wedge and dual functional generators, with coefficient 1.
+8. `OriginalS6HeightOneActualPositiveNormGenerator.lean`: specializes that generator identity to the SAME original Cartier Bv/Pv/Tv and actual Bv-linear omega² multiplication used in G1.8.
+
+**Status shift:** The exact K-reference scalar is now derived from genuine local geometry and the true local norm map's coefficient-one frame normalization is authored. **Remaining open substep:** prove naturality of the *actual* positive norm linear map under these semilinear/exterior/dual coordinate transports; the δ ratio formula alone is not this map-level theorem. After this, G1.9 gluing.
+
+**No kernel certification:** these are source-only candidates; the status row is deliberately not marked complete.
