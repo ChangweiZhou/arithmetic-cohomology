@@ -400,3 +400,93 @@ kernel typecheck or transitive axiom report was run, and no
 GitHub Actions minutes were used. Static source scans and the
 independent exact symbolic certificate do NOT substitute for
 Lean kernel verification.
+
+
+## Iteration 7: true dualizing sheaves on BOTH original Weierstrass charts
+
+**New source (Lean source candidates, NOT kernel verified):**
+- RequestProject/Mumford/WeierstrassInfinityDualizingSheaf.lean
+- RequestProject/Mumford/WeierstrassInfinityAdjunctionResidue.lean
+- RequestProject/Mumford/WeierstrassAffineDualizingSheaf.lean
+- RequestProject/Mumford/WeierstrassDualizingOverlapNormalization.lean
+- Corresponding four focused *Audit.lean files.
+
+**Crucial mathematical distinction.** Over singular Weierstrass
+fibres, Omega_{X/S} may contain torsion and is NOT the integral
+dualizing line needed for Mumford. We must glue the intrinsic
+adjunction sheaf, not assume Omega is globally invertible.
+
+The original infinity chart B=R[u,z]/(G), with G monic cubic in u
+over R[z], has a genuine regular principal conormal. The new
+source specializes the original PrincipalConormalFrame and
+RelativeCanonical.determinantFrame to construct
+
+  J_Y = det_B( B tensor_{R[u,z]} Omega_{R[u,z]/R})
+           tensor_B Hom_B((G)/(G)^2, B).
+
+A concrete B-linear equivalence J_Y ~= B (using the actual equation
+and ambient determinant coordinates) constructs the canonical
+adjunction generator of coordinate +1. Passing via the actual
+Mathlib tilde functor constructs an honest quasi-coherent sheaf
+on Spec B and its specific isomorphism to the structure sheaf.
+All this is independent of smoothness or characteristic 2/3.
+
+The original Z chart A=R[x,y]/(F) has the SAME direct construction:
+
+  J_Z = det_A( A tensor_{R[x,y]} Omega_{R[x,y]/R})
+           tensor_A Hom_A((F)/(F)^2, A).
+
+The original F is already monic and regular, without base
+domain/smoothness assumptions. The normalized conventional
+Weierstrass generator is the coordinate -1 on J_Z, because the
+original F was taken with the negative Weierstrass equation
+orientation F_y=-(2y+a1*x+a3). Its affine sheaf is likewise
+constructed by Mathlib tilde.
+
+The actual smooth-plane residue comparison maps
+
+  normalized J_Z generator -> dx/(2y+a1*x+a3),
+
+under the VISIBLE formally-smooth input for the original Z chart.
+Independently, the original PlaneChartAdjunction and the original
+conormal/exterior base-change construction map
+
+  J_Y generator |_D(G_z) -> du/G_z,
+
+on the genuine original derivative open D(G_z), without
+assuming global smoothness of the Y scheme. The preceding
+double-localization comparison and original Kähler identities
+then imply equality of the TWO actual normalized generator
+images in Omega[(B_{G_z})_z/R], on the common smooth open.
+
+**What is newly removed:** A global line-valued dualizing
+generator no longer depends on treating singular-fibre
+Kähler differentials as a line. The two independent original
+affine adjunction sheaves have been constructed, and their
+normalizations have been checked at the level of actual
+Kähler elements on the smooth overlap.
+
+**The precise remaining critical path:**
+1. Construct the actual projective two-chart SCHEME and its
+   open embeddings using the real Z/Y overlap algebra equivalence
+   (either the Proj graded quotient route or Mathlib Scheme.GlueData).
+2. Construct the actual overlap ISOMORPHISM OF THE TWO ADJUNCTION
+   SHEAVES from equation/conormal and ambient-wedge coordinate
+   transition. This MUST be verified integrally on any possibly
+   singular overlap, not inferred from a smooth dense open.
+   The candidate sign is already fixed by the independent
+   normalized residues; the canonical map itself remains open.
+3. Glue these actual sheaves along that map, obtain the
+   relative dualizing sheaf of the proper cubic, and construct
+   the original R-module of its global sections/Hodge line.
+4. Compare that Hodge line and generator to the ORIGINAL
+   S4/S6 determinant-of-cohomology maps, then tackle the
+   full geometric Mumford comparison beyond genus one.
+   Quillen metric normalization remains open.
+
+**Verification:** Source static checks and pinned API inspection
+only. There is no Lean/Lake executable in the working container;
+the #print axioms audit files have not run. No GitHub Actions
+minutes were consumed. These commits do NOT claim the frozen
+MUM-global theorem, a global sheaf on a proper curve, or
+kernel-verified proofs.
