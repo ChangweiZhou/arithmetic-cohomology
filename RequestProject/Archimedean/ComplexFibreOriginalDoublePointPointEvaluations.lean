@@ -89,8 +89,8 @@ theorem complexFibreOriginalDoublePoint_evalFirst_original :
   rw [AlgHom.comp_apply,
     complexFibreOriginalDoublePoint_evalFirst_apply]
   exact congrArg Prod.fst
-    (complexFibrePrincipalOriginalFirstJet_apply
-      C σ hSmooth p W i a hW r z hz s)
+    (complexFibreOriginalLengthTwoEvaluation_apply
+      C σ hSmooth p W i a hW r z w hz s)
 
 
 /-- The SECOND endpoint of the SAME ACTUAL original quadratic quotient
