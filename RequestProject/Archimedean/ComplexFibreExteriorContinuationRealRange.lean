@@ -156,5 +156,55 @@ theorem complexFibreExteriorContinuationFullRealEndomorphism_norm_le
   exact complexFibreExteriorContinuationFullRealL2_norm_le
     C σ hSmooth P A j a b hab hBj x
 
+/-- The original zero Fourier mode is preserved after extending the
+real-valued inverse-direction outer restriction to ALL real Haar L².
+In particular, the genuine mean-zero sector is invariant. The
+constant-mode normalization is not silently dropped in Proposition 3.5. -/
+theorem complexFibreExteriorContinuationFullReal_coeff_zero_eq
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (a b : ℝ) (hab : a ≤ b)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (x : E) :
+    coeff ((complexFibreExteriorContinuationFullRealEndomorphism
+      C σ hSmooth P A j a b hab hBj x : E) : HC) 0 =
+      coeff ((x : E) : HC) 0 := by
+  let D : Submodule ℝ HC :=
+    Submodule.map (LinearMap.fst ℝ HC HC)
+      (complexFibreExteriorContinuationGraph C σ hSmooth P A j a b hBj)
+  have hEq : D.topologicalClosure = E :=
+    complexFibreExteriorContinuation_innerDomain_closure_eq_realHaar
+      C σ hSmooth P A j a b hab hBj
+  have hSub : E ≤ D.topologicalClosure := by rw [hEq]
+  let i : E →ₗ[ℝ] D.topologicalClosure := Submodule.inclusion hSub
+  let iC : E →L[ℝ] D.topologicalClosure :=
+    i.mkContinuous 1 (by
+      intro z
+      change ‖(z : HC)‖ ≤ 1 * ‖z‖
+      simp)
+  have hMean :=
+    complexFibreExteriorContinuationClosure_coeff_zero_eq
+      C σ hSmooth P A j a b hBj hab (iC x)
+  have hVal : ((iC x : D.topologicalClosure) : HC) = (x : HC) := rfl
+  rw [hVal] at hMean
+  change coeff ((complexFibreExteriorContinuationClosure
+    C σ hSmooth P A j a b hBj hab) (iC x)) 0 =
+      coeff (x : HC) 0
+  exact hMean
+
+/-- Mean-zero real input has mean-zero real output under the genuine
+completed exterior outer restriction, with no assumed restriction
+formula on arbitrary complex boundary data. -/
+theorem complexFibreExteriorContinuationFullReal_mean_zero
+    (j : ComplexFibreLineFrameChartIndex C σ O)
+    (a b : ℝ) (hab : a ≤ b)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (x : E) (hx : coeff ((x : E) : HC) 0 = 0) :
+    coeff ((complexFibreExteriorContinuationFullRealEndomorphism
+      C σ hSmooth P A j a b hab hBj x : E) : HC) 0 = 0 := by
+  rw [complexFibreExteriorContinuationFullReal_coeff_zero_eq
+    C σ hSmooth P A j a b hab hBj x, hx]
+
 end ArithCoh.Archimedean
 end
