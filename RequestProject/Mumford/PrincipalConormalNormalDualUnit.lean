@@ -40,10 +40,7 @@ an equality after restriction of scalars to the ambient ring A. -/
 theorem unitEquationClass_quotient (f : A) (u : Aˣ) :
     (EquationIdeal f).toCotangent (unitEquationElement f u) =
       residueUnit f u • equationClass f := by
-  change (EquationIdeal f).toCotangent ((u : A) • equationElement f) = _
-  rw [← generatorMap_mk f (u : A)]
-  simp only [generatorMap, LinearMap.smulRight_apply, LinearMap.id_apply]
-  rfl
+  exact PrincipalConormalUnit.unitEquationClass_quotient f u
 
 /-- The actual normal functional evaluated on [u f], with no
 new normal-line type or chosen target isomorphism. -/

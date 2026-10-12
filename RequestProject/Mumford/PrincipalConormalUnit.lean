@@ -47,6 +47,19 @@ theorem unitEquationClass (f : A) (u : Aˣ) :
     (u : A) • (EquationIdeal f).toCotangent (equationElement f)
   exact map_smul (EquationIdeal f).toCotangent (u : A) (equationElement f)
 
+/-- The very same original cotangent class, now expressed using the
+ACTUAL quotient-ring scalar from A/(f). This follows from the already
+kernel-checked `PrincipalConormalFrame.generatorMap_mk`, not from a new
+chosen module isomorphism. -/
+theorem unitEquationClass_quotient (f : A) (u : Aˣ) :
+    (EquationIdeal f).toCotangent (unitEquationElement f u) =
+      (Ideal.Quotient.mk (EquationIdeal f) (u : A)) • equationClass f := by
+  calc
+    (EquationIdeal f).toCotangent (unitEquationElement f u) =
+        generatorMap f (Ideal.Quotient.mk (EquationIdeal f) (u : A)) :=
+      (generatorMap_mk f (u : A)).symm
+    _ = _ := rfl
+
 /-- The genuine unit-inverse action recovers the original conormal
 generator; no choice of rational or generic frame is needed. -/
 theorem unitEquationClass_cancel (f : A) (u : Aˣ) :
