@@ -25,3 +25,7 @@ The full passes exposed additional failures and were interrupted for repairs and
 ## Second checked checkpoint
 
 A subsequent source-hash and dependency-closure scan admits the corrected finite theta Gaussian identities. This module compiled with genuine Lean 4.28.0 (163 seconds), with current-source hash matching its successful trace and no direct `sorryAx` reference. Its finite factorization uses the explicit finite-product sum identities. The Schur module and pending metric-instance repairs remain excluded. The actual insertion module is also excluded: an apparently successful check had a native suggestion-metadata export panic, and its mitigation still needs a fresh check and axiom audit. This checkpoint does not certify a successful full repository build. Exact source hashes are recorded in `DRR_CHECKED_SUBSET_2026-10-11_SECOND.json`.
+
+### Third checked checkpoint
+
+Published the finite theta Schur estimates and actual scalar circle radial-energy module after their focused checks passed on current sources, with matching Lake hashes, no direct `sorryAx`, and checked local dependency closure. The insertion module is withheld pending its final recursive axiom audit. The full repository build remains incomplete; this checkpoint does not establish DRR. Details: `DRR_CHECKED_SUBSET_2026-10-11_THIRD.json`.
