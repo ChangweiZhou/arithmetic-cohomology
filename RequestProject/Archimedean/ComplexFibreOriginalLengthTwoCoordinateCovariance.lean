@@ -255,6 +255,6 @@ theorem complexFibreOriginalLengthTwoReparametrizedDet_at_diagonal
         C σ hSmooth p W i a hW r z hz y := by
   rw [complexFibreOriginalLengthTwoReparametrizedDet_eq,
     complexFibreOriginalTwoPointNormalizedDet_diagonal]
-  rfl
+  simp only [complexFibreOriginalSectionDSlope, dslope_same]
 
 end ArithCoh.Archimedean
