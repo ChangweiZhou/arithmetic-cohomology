@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreRealAreaL2NormAnchor
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_areaL2_norm_sq_integral
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realSq_integral_le_areaL2_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realSq_closedDisk_le_areaL2

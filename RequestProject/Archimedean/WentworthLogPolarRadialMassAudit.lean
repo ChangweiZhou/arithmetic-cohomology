@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthLogPolarRadialMass
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_weighted_sq_periodic
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_weighted_sq_full_period_eq_strip
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_weighted_sq_mass_eq_roundAnnulus
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_unweighted_sq_mass_bound

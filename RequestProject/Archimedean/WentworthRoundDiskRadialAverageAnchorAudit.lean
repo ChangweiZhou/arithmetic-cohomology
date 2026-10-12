@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthRoundDiskRadialAverageAnchor
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_norm_sq_eq_angular_sq_mass
+#print axioms ArithCoh.Archimedean.WentworthCollar.continuous_roundDiskTrace_norm_sq
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_inner_mono
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_roundAnnulus_energy_inner_mono
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_radial_average_energy_bound
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_radial_average_mass_bound
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_radial_mass_energy_anchor

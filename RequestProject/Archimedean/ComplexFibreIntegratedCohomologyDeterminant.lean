@@ -4,6 +4,31 @@ public import RequestProject.Archimedean.ComplexFibreIntegratedH0Metric
 public import RequestProject.Archimedean.ComplexFibreIntegratedH1Metric
 public import RequestProject.FiniteHermitian.DeterminantMap
 
+public import Lean.LibrarySuggestions.Basic
+
+-- Lean 4.28 suggestion-index export times out in this module.
+-- Exclude these explicit theorem names only from retrieval metadata;
+-- statements, proofs, and kernel checking remain unchanged.
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminant_finrank"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantNorm_nonneg"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantNorm_eq_zero"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantNorm_add_le"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantNorm_smul"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantNorm_basis_independent"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantEquivHarmonic_tmul"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm_any_basis"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantEquivHarmonic_norm"
+
+
 /-! The determinant line of the actual integrated finite H0 and H1.
 Its degree-zero metric is the A H pairing, and its degree-one metric is the
 actual weak quotient norm. Existing top-exterior/tensor-dual constructions

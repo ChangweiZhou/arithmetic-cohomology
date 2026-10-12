@@ -5,6 +5,39 @@ public import RequestProject.SerreLambda.ArithmeticSerreCoverGeometry
 public import RequestProject.SerreLambda.ArithmeticSerreModelRecovery
 public import RequestProject.SerreLambda.LineInverseEvaluationNaturality
 
+public import Lean.LibrarySuggestions.Basic
+
+-- Lean 4.28 suggestion-index export times out in this module.
+-- Exclude these explicit theorem names only from retrieval metadata;
+-- statements, proofs, and kernel checking remain unchanged.
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_eq_chosen"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_eq_model_family"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_eq_recomputed_geometric"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_eq_cover_family"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_models_geometric"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_models_source"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_models_target"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_models_naturality"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_covers_geometric"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_covers_source"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_covers_target"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_inverse_evaluation"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "SERRE_lambda_naturality"
+
+
 /-! Source draft of the final S6 assembly surface. `SERRE_lambda` is the
 actual chosen-embedding trace-induced integral line map, with its independently
 recomputed geometric, model, cover, and line-isomorphism identifications.

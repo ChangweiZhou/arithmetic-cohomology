@@ -3,6 +3,25 @@ module
 public import RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminant
 public import RequestProject.FiniteHermitian.CoordinateMetric
 
+public import Lean.LibrarySuggestions.Basic
+
+-- Lean 4.28 suggestion-index export times out in this module.
+-- Exclude these explicit theorem names only from retrieval metadata;
+-- statements, proofs, and kernel checking remain unchanged.
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminant_norm_eq"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminant_inner"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantCoordinateIsometry_toLinearEquiv"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedHarmonicDeterminant_norm_eq"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedHarmonicDeterminant_inner"
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "complexFibreIntegratedCohomologyDeterminantIsometryHarmonic_toLinearEquiv"
+
+
 /-! Bundle the accepted explicit determinant norm on its original exterior
 tensor/dual carrier. The inner product uses the same actual coordinate
 equivalence, so its norm is the already proved basis-independent norm.
