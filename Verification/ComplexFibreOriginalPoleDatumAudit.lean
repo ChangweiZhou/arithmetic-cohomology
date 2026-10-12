@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPoleDatum
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPoleDatum_nonempty
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPoleHermitianFromCurve
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPoleHermitianFromCurve_norm

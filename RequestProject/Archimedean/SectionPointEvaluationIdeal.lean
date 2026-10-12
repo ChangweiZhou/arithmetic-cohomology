@@ -1,5 +1,4 @@
-import RequestProject.Archimedean.AffinePointEvaluationKernel
-import RequestProject.Vasiu.FieldSectionPointPrime
+import RequestProject.Archimedean.CartierPointEvaluationKernel
 
 /-! Attach the actual analytic point-evaluation ideal to the original
 geometric section ideal, retaining the literal factorization of the point. -/
@@ -18,20 +17,7 @@ theorem affinePointEvaluation_ker_eq_sectionIdeal
     RingHom.ker (AffineSchemePoint.toAffineComplexPoint f U.2 r).toAlgHom.toRingHom =
       e.ker.ideal U := by
   letI := affineSectionAlgebra f U.1
-  have hx : e default ∈ U.1 := by
-    rw [← hr]
-    exact (r.val default).property
-  have hpre : e ⁻¹ᵁ U.1 = ⊤ := by
-    apply top_unique
-    intro x _
-    change e x ∈ U.1
-    simpa only [Subsingleton.elim x default] using hx
-  rw [toAffineComplexPoint_ker_eq_prime]
-  have hprime := VasiuICM.IdentityChart.sectionIdeal_eq_primeIdealOf e U
-    ⟨⊤, isAffineOpen_top _⟩ hpre default (by trivial)
-  rw [hprime]
-  apply congrArg (fun x => (U.2.primeIdealOf x).asIdeal)
-  apply Subtype.ext
-  exact congrArg (fun g : Spec (CommRingCat.of ℂ) ⟶ X => g default) hr
+  change RingHom.ker (affinePointSectionHom U.2 r.val).hom = e.ker.ideal U
+  rw [affinePointSectionHom_ker_eq_originalIdeal, hr]
 
 end ArithCoh.Archimedean

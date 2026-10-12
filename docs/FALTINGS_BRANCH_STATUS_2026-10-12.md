@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Constructed original pole Hermitian core
+
+The [constructed pole checkpoint](FALTINGS_CONSTRUCTED_ORIGINAL_POLE_2026-10-12.md) derives every local chart, equation and fibre-coordinate input from the original curve and point, and proves the literal norm formula on the original ideal fibre. Eight ordinary reports pass. The regular-part function is still explicit; actual global Green specialization and smooth metric descent remain next.
+
 ## Checked narrow cohomology inputs
 
 The [narrow prerequisite checkpoint](FALTINGS_NARROW_COHOMOLOGY_INPUTS_2026-10-12.md) repairs eight import headers with identical mathematical bodies. Seven existing cohomology endpoints pass an ordinary recursive audit in the narrow lineage. The remaining Green prerequisites continue in small explicit groups.

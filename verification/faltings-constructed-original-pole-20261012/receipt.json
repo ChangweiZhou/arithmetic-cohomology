@@ -1,0 +1,286 @@
+{
+  "schema": "faltings-constructed-original-pole-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "5a4774408e230340c424022cb9e14829e083bfc1",
+  "at": "2026-10-12T10:44:59.666616+00:00",
+  "source_checks": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.lean",
+      "sha256": "54ecddf1bb420ff9d673b1b94cdad85edd003edcb86629df045d88d456b0cbe8",
+      "setup_sha256": "20a49b92251381ce0969acb7ebc46347efefceb948544a2080225a2569a103e8",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:20:24.230205+00:00",
+        "finished_at_utc": "2026-10-12T10:20:30.475250+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreOriginalPoleHermitian.lean": "54ecddf1bb420ff9d673b1b94cdad85edd003edcb86629df045d88d456b0cbe8"
+        },
+        "source_unchanged": true,
+        "seconds": 6.243,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 6328724,
+          "VmSize": 6328724,
+          "VmHWM": 3812600,
+          "VmRSS": 3812600
+        },
+        "peak_child_rss_kb": 3812028
+      }
+    },
+    {
+      "path": "Verification/ComplexFibreOriginalPoleHermitianAudit.lean",
+      "sha256": "86eab5778f44b5a4bc380fdcdf9b937b9e16eb45ea7c96adb50bda285091c6f6",
+      "setup_sha256": "d4d78a87a7bf4af12e5024f4ed4c1becf61d37bb04a71304b475a2a57afa2f2a",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:25:27.082647+00:00",
+        "finished_at_utc": "2026-10-12T10:25:52.084741+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/ComplexFibreOriginalPoleHermitianAudit.lean",
+          "--setup",
+          "build-logs/actual-original-cartier-existence-20261012T1022-ComplexFibreOriginalPoleHermitianAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/Verification/ComplexFibreOriginalPoleHermitianAudit.lean": "86eab5778f44b5a4bc380fdcdf9b937b9e16eb45ea7c96adb50bda285091c6f6"
+        },
+        "source_unchanged": true,
+        "seconds": 25.002,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5885376,
+          "VmSize": 5885376,
+          "VmHWM": 3815672,
+          "VmRSS": 3815672
+        },
+        "peak_child_rss_kb": 3815448
+      }
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.lean",
+      "sha256": "46339f696f3a231b3b97c32e76bbde23125a999d16915b72d81f43b31e265f50",
+      "setup_sha256": "892791b7de2e208ea083acd1a0465bcfd57365a176deb14ed25de27966812701",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:41:27.489106+00:00",
+        "finished_at_utc": "2026-10-12T10:41:43.389677+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreOriginalPoleDatum.lean": "46339f696f3a231b3b97c32e76bbde23125a999d16915b72d81f43b31e265f50"
+        },
+        "source_unchanged": true,
+        "seconds": 15.9,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 6332032,
+          "VmSize": 6332032,
+          "VmHWM": 3853780,
+          "VmRSS": 3853780
+        },
+        "peak_child_rss_kb": 3853388
+      }
+    },
+    {
+      "path": "Verification/ComplexFibreOriginalPoleDatumAudit.lean",
+      "sha256": "adfdb145ce9900e1db47b3f2f776c5d3b8714f3d9c106eeff552d96a1f58d484",
+      "setup_sha256": "76bcae0d324118a8b820730f1cc023090a532840038a04a83db676bf0c009f7b",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:41:48.618882+00:00",
+        "finished_at_utc": "2026-10-12T10:42:07.529852+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/ComplexFibreOriginalPoleDatumAudit.lean",
+          "--setup",
+          "build-logs/actual-original-pole-datum-20261012T1041-ComplexFibreOriginalPoleDatumAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/Verification/ComplexFibreOriginalPoleDatumAudit.lean": "adfdb145ce9900e1db47b3f2f776c5d3b8714f3d9c106eeff552d96a1f58d484"
+        },
+        "source_unchanged": true,
+        "seconds": 18.911,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5954424,
+          "VmSize": 5888900,
+          "VmHWM": 3865188,
+          "VmRSS": 3865188
+        },
+        "peak_child_rss_kb": 3864908
+      }
+    },
+    {
+      "path": "RequestProject/Archimedean/SectionPointEvaluationIdeal.lean",
+      "sha256": "aee803f4e72795bcf14df7d2217e5aae4d97f370aaa1c7917c10fb9355f1023e",
+      "setup_sha256": "7bf9e77520f9cf1ffce3042cdbf11f756252b42a80a8ac3254838745bb4f804a",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:25:55.422986+00:00",
+        "finished_at_utc": "2026-10-12T10:25:58.751938+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/SectionPointEvaluationIdeal.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/SectionPointEvaluationIdeal.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/SectionPointEvaluationIdeal.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/SectionPointEvaluationIdeal.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/SectionPointEvaluationIdeal.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/SectionPointEvaluationIdeal.lean": "aee803f4e72795bcf14df7d2217e5aae4d97f370aaa1c7917c10fb9355f1023e"
+        },
+        "source_unchanged": true,
+        "seconds": 3.329,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5805372,
+          "VmSize": 5739848,
+          "VmHWM": 3316820,
+          "VmRSS": 3316820
+        },
+        "peak_child_rss_kb": 3322184
+      }
+    },
+    {
+      "path": "Verification/ComplexFibreOriginalCartierEquationAudit.lean",
+      "sha256": "f214eeb21252915bd0130530f7b5428b4668d3bbbe466abb7b1f1741595fc13f",
+      "setup_sha256": "97ace39485666381e1c7bc580d028d47a89f6698632f2e502e89d0997da73aed",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:26:11.140882+00:00",
+        "finished_at_utc": "2026-10-12T10:26:21.356582+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/ComplexFibreOriginalCartierEquationAudit.lean",
+          "--setup",
+          "build-logs/actual-original-cartier-existence-20261012T1022-ComplexFibreOriginalCartierEquationAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/Verification/ComplexFibreOriginalCartierEquationAudit.lean": "f214eeb21252915bd0130530f7b5428b4668d3bbbe466abb7b1f1741595fc13f"
+        },
+        "source_unchanged": true,
+        "seconds": 10.215,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5870528,
+          "VmSize": 5804992,
+          "VmHWM": 3767644,
+          "VmRSS": 3767644
+        },
+        "peak_child_rss_kb": 3769988
+      }
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCartierEquationExistence.lean",
+      "sha256": "abe4cf67682c0ed0b0914c3f735cf9d6eb46d1459367a60312a47ab2e57cbc62",
+      "setup_sha256": "a2131d6a0e546cf0c7624c06958e810bdff5530bebe680d3d72e68ef4e042979",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:26:02.340973+00:00",
+        "finished_at_utc": "2026-10-12T10:26:06.372999+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreCartierEquationExistence.lean": "abe4cf67682c0ed0b0914c3f735cf9d6eb46d1459367a60312a47ab2e57cbc62"
+        },
+        "source_unchanged": true,
+        "seconds": 4.031,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 6174532,
+          "VmSize": 6174532,
+          "VmHWM": 3730076,
+          "VmRSS": 3730076
+        },
+        "peak_child_rss_kb": 3729524
+      }
+    }
+  ],
+  "source_closure_count": 88,
+  "unchanged_dependencies_match_parent": true,
+  "ordinary_standard_only_reports": 8,
+  "local_geometric_data_produced_from_original_curve": true,
+  "regular_part_function_still_explicit": true,
+  "global_green_metric_descent_proved": false,
+  "original_insertion_coherence_proved": false,
+  "full_branch_build_passed": false,
+  "kernel_proof_repair": {
+    "path": "RequestProject/Archimedean/SectionPointEvaluationIdeal.lean",
+    "old_sha256": "657710efa1f77e9d85d425005d68075de7664202017875f012ff0205751b18ea",
+    "new_sha256": "aee803f4e72795bcf14df7d2217e5aae4d97f370aaa1c7917c10fb9355f1023e",
+    "theorem_statement_and_hypotheses_identical": true,
+    "old_project_imports": [
+      "AffinePointEvaluationKernel",
+      "FieldSectionPointPrime"
+    ],
+    "new_exact_project_import": "CartierPointEvaluationKernel",
+    "proof": "Definitional normalization, actual original kernel equality, literal point factorization rewrite."
+  },
+  "limits": {
+    "seconds_per_source": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  }
+}
