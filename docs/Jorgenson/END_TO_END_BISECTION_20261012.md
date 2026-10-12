@@ -469,3 +469,6 @@ The actual torus now supplies every spectral-control field, and the actual squar
 
 [Checked narrow heat-to-spectral-counting proof extraction](HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md)
 The existing generic heat-to-counting proofs now pass in a two-module closure with exact unchanged-body provenance. Finite bounded spectral intervals and the quantitative counting bound are derived from heat control.
+
+[Checked narrow positive spectral gap and heat decay](HEAT_SPECTRAL_GAP_MILESTONE_20261012.md)
+The narrow unchanged-body spectral-gap and exponential-decay producers now pass. The positive gap and whole positive-heat tail bound follow from spectral heat control, rather than additional spectral hypotheses.

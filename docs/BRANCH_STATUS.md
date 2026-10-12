@@ -60,6 +60,7 @@ dated reports remain historical evidence.
 50. [Checked narrow scalar heat and zeta interface extraction](Jorgenson/HEAT_ZETA_INTERFACE_MILESTONE_20261012.md).
 51. [Checked actual torus spectral control and square Mellin inputs](Jorgenson/FLAT_TORUS_ZETA_INPUTS_MILESTONE_20261012.md).
 52. [Checked narrow heat-to-spectral-counting proof extraction](Jorgenson/HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md).
+53. [Checked narrow positive spectral gap and heat decay](Jorgenson/HEAT_SPECTRAL_GAP_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -247,6 +248,8 @@ The generic scalar heat/zeta interface is now checked in a one-module closure, w
 The actual torus now supplies every spectral-control field, and the actual square Poisson expansion supplies the complete two-term Mellin input with constant coefficient zero and exact zero multiplicity one. The determinant anchor remains downstream.
 
 The existing generic heat-to-counting proofs now pass in a two-module closure with exact unchanged-body provenance. Finite bounded spectral intervals and the quantitative counting bound are derived from heat control.
+
+The narrow unchanged-body spectral-gap and exponential-decay producers now pass. The positive gap and whole positive-heat tail bound follow from spectral heat control, rather than additional spectral hypotheses.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
