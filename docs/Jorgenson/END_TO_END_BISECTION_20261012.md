@@ -286,3 +286,9 @@ Its thirteen standard-only reports and two examples do not identify the
 closed geometric Laplacian or evaluate its determinant. Quotient Fourier
 basis comparison and graph-domain closure are the next narrow gates toward
 the actual elliptic anchor.
+
+The [quotient Fourier-basis bridge](FLAT_TORUS_FOURIER_BASIS_MILESTONE_20261012.md)
+now identifies actual quotient monomials and their complete probability-Haar
+L2 basis with those differential eigenmodes. Remaining gates include the
+closed differential graph/domain, geometric metric and measure identification,
+and the Kronecker determinant evaluation.

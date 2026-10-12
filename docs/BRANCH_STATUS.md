@@ -22,6 +22,7 @@ dated reports remain historical evidence.
 12. [Checked positive determinant from strict positivity](Jorgenson/FINITE_POSITIVE_DETERMINANT_MILESTONE_20261012.md).
 13. [Checked pure-imaginary theta nonvanishing](Jorgenson/FINITE_THETA_NONVANISHING_MILESTONE_20261012.md).
 14. [Checked literal flat-coordinate Fourier modes](Jorgenson/FLAT_TORUS_FOURIER_MODES_MILESTONE_20261012.md).
+15. [Checked quotient-torus Fourier basis bridge](Jorgenson/FLAT_TORUS_FOURIER_BASIS_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -64,6 +65,11 @@ The flat-coordinate Fourier-mode producer passes thirteen standard-only
 reports and two examples. Literal first/second partial differentiation,
 integer periodicity and positive nonzero-mode eigenvalues are established.
 The quotient, geometric operator/domain and Kronecker determinant remain open.
+
+The quotient Fourier-basis bridge passes three standard-only reports and
+two examples. Actual (R/Z)^2 Fourier monomials pull back to the checked
+plane waves, and their L2 classes give a complete probability-Haar basis.
+Closed operator/domain and geometric normalization remain open.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

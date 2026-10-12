@@ -1,0 +1,40 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T07:38:56.515911+00:00",
+  "baseline_commit": "9c8190d8c55b7933760c8584a1ddb6596038a7bd",
+  "scope": "One new producer and standalone audit over the exact accepted Fourier-mode predecessor.",
+  "checks": 3,
+  "axiom_reports": 3,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_pullback",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_laplacian",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_complete_eigenmodes"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_quotient_mode_is_one": "passed",
+    "zero_quotient_mode_laplacian": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "identification with the complex-period quotient and its geometric metric",
+    "closed geometric operator/domain identification",
+    "Kronecker-limit determinant evaluation and normalization constant"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}
