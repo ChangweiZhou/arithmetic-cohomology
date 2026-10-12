@@ -11,7 +11,9 @@ the declarations; creating this file does not count as verification.
 -/
 
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityEquationH
+#print axioms ArithCoh.Mumford.WeierstrassChart.infinityUnitSlope
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityDerivativeQ
+#print axioms ArithCoh.Mumford.WeierstrassChart.infinityCubicCorrection
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityUnitPolynomial
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityEquation_quotient_zero
 #print axioms ArithCoh.Mumford.WeierstrassChart.infinityPartialZ_eq
