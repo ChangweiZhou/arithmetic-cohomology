@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `25748e425d76490747a3ba470e69b04e53865756`
+**Latest audited source-edit head:** `31ee43983ec582f6cfc0103236edb73f58328d72`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -41,8 +41,8 @@ proof certification. No new branch is allowed.
 | J05 | Genuine b-scaled Gamma-zeta pole and finite constant, keeping `pi/b` and `-log b` | **Source candidate constructed** (iteration 2) | `ForwardEllipticScaledGammaPole`; derives scaling derivative from actual real power and previous `ForwardKroneckerZetaPoleGamma` |
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
-| **J08** | Identify original general-period area-one completed theta Mellin with J07 Epstein Dirichlet on `Re(s)>1`, then derive derivative at zero and `b²*|eta(tau)|^4` raw scalar determinant | **OPEN MATHEMATICAL PRODUCER** | Reuse `ForwardEllipticAreaOneThetaMellin`, `ForwardSpinCoverOriginalDirichlet`; track `(4pi²/b²)^(-s)` and `Z(0)=-1` |
-| **J09** | Evaluate THREE genuinely twisted spin determinants via actual index-two cover scalar determinants and original closed twisted Dolbeault/Dirac graph | **PARTIAL source candidate / OPEN original-operator identification** | `ForwardSpinCoverDeterminantRatio`, `ForwardSpinCoverOriginalDirichlet` already give original Fourier ratio; J08 supplies missing eta values, but spin operator and zero-mode frame normalization require proof |
+| **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
+| **J09** | Evaluate all three twisted spin determinants via actual x/y/diagonal index-two cover scalar determinants, then identify original closed Dolbeault/Dirac spin graph and zero-mode/Quillen normalization | **LEADING REMAINING ELLIPTIC MATHEMATICAL CUT; PARTIAL SOURCE CANDIDATE** | `ForwardSpinCoverDeterminantRatio`, `ForwardSpinCoverOriginalDirichlet` give original heat/Fourier ratio. J08 scalar eta value is now SOURCE-level available. Missing each cover's correct primitive periods/scaling and canonical closed twisted spin operator/Quillen frame |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -52,7 +52,7 @@ proof certification. No new branch is allowed.
 | **J16** | Original genus-zero scalar/spin spectrum with correct spherical multiplicities, zeta derivatives and normalization | **OPEN mathematical producer** | Local spectrum candidate exists; free zeta-derivative constants are not acceptable producers |
 | **J17** | Genuine one-node genus recurrence, genus-zero/one anchors, Theorems 1.2/3.13/7.4/9.2 and DRR/Deligne–Mumford–Quillen endpoint | **OPEN downstream assembly** | Only after J10–J16 original-object inputs, not by promoting conditional records |
 
-### Mathematical order after iteration 2
+### Mathematical order after iteration 2 (historical)
 
 The leading remaining **elliptic** cut is now **J08: complex-s Mellin/Epstein continuation and genuine spectral determinant at zero**, not a generic
 uniform-shift lemma. This is a strict reverse-bisection result:
@@ -69,6 +69,30 @@ Original raw geometric scalar determinant (J08)
 The **global paper-level** path remains simultaneously blocked by
 J11–J16. The J07–J10 elliptic program cannot alone finish the
 universal Jorgenson theorem.
+
+### Active mathematical path after iteration 3
+
+The J07 original Kronecker source and J08 original RAW scalar determinant
+source now form a complete SOURCE-LEVEL candidate chain, but none of its
+new Lean proofs has been compiled or kernel-certified. The new leading
+elliptic mathematical cut is **J09**: original index-two cover period
+bases/scales, all three twisted determinant eta values, and identification
+with the genuine closed Dolbeault/Dirac spin graph and Quillen zero-mode
+convention.
+
+```
+J09 actual twisted operator / index-two covering determinant constants
+   <- J08 original arbitrary-tau RAW scalar determinant [source candidate]
+      <- original scalar spectral index + complex Epstein / area theta
+      <- true normalized Mellin finite part, analytic pole clearance
+      <- J07 first Kronecker limit [source candidate]
+   <- J09 genuine cover primitive period coordinates and index parity
+   <- J09 actual equivariant L2/spin closed-operator comparison
+```
+
+J10 (elliptic a(1)=0 canonical norm) and J11–J17 (compact family,
+plumbing, curvature, genus zero and global recurrence) remain open.
+A scalar determinant is NOT a global Quillen/Faltings isometry.
 
 ## Iteration history — append-only
 
@@ -136,22 +160,70 @@ universal Jorgenson theorem.
   A stray `change ... at *` tactic in the new all-modulus
   residual producer was removed by source-only inspection.
 
+### Iteration 3 — 2026-10-12, current
+
+- Start branch head: `659aa0622144e1e287281779f66235540e8fdaad`.
+- **J08 spectral index / Dirichlet:** 
+  `ForwardEllipticOriginalEpsteinSpectralIndex.lean` proves original
+  untwisted scalar positive-index equivalence with punctured Z²,
+  retaining the exact `(4*pi²/b²)^(-s)` raw eigenvalue scaling.
+  `ForwardEllipticOriginalComplexEpstein.lean` adds the actual
+  complex-s independent Epstein series, absolute convergence and
+  original scalar/area-one Mellin agreement on `Re(s)>1`.
+- **J08 actual normalized theta Mellin:**
+  `ForwardEllipticAreaOneMellinEpstein.lean` transports the RAW
+  positive scalar heat to the independently constructed area-one
+  theta via `u=(4*pi/b)*t` and identifies the actual Mellin scale
+  `(pi/b)^(-s)*Gamma(s)`.
+- **J08 finite part and derivative:**
+  `ForwardEllipticAreaOneMellinFinitePart.lean` and
+  `ForwardEllipticAreaOneMellinFinitePartEta.lean` use the genuine
+  original J07 first Kronecker constant and the Gamma derivative
+  to calculate `F_b(1)-1=gamma-log(4*pi)-log b-4log|eta(tau)|`.
+  `ForwardEllipticAreaOneZetaDerivative.lean` constructs the true
+  entire-Mellin area-one zeta, yielding
+  `Z_area(0)=-1` and `Z_area'(0)=-log b-4log|eta|`.
+- **J08 RAW-original analytic uniqueness:**
+  `ForwardEllipticPoleClearedContinuation.lean` constructs the
+  two independently holomorphic pole-cleared raw/area continuations,
+  proves equality from their original Fourier spectra on `Re(s)>1`
+  by the analytic identity theorem on connected `Re(s)>-1`,
+  and identifies the zetas near zero. No prescription of their
+  derivatives at zero is made.
+- **J08 raw endpoint:**
+  `ForwardEllipticRawScalarDeterminantEta.lean` uses this equality,
+  actual zero modes, and genuine Dedekind eta q-product positivity
+  to derive `Z_raw'(0)=-2log b-4log|eta|` and
+  `det' Delta_raw=b²*|eta(tau)|⁴`.
+- Created detailed audit:
+  `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md`.
+- **Source-only status:** Eight new original-object Lean modules are
+  committed, without `sorry`, `admit`, newly declared axioms, or
+  duplicate declaration names within this set on a read-only static
+  inspection. Import paths spot-checked against pinned Mathlib exist.
+  NONE has a new Lean kernel/axiom-audit receipt; actual elaboration
+  could expose source repairs.
+- **Leading remaining mathematical frontier: J09**, original cover
+  primitive periods/scale, twisted scalar/spin determinant and
+  closed Dolbeault/Dirac + Quillen normalization. J10–J17 remain open.
+- **No Lean/Lake compilation, tests, GitHub Actions or new branch.**
+
 ## Next-iteration protocol
 
-1. Fetch the current head and this ledger; look for concurrent changes
-   before editing. Never create a replacement branch.
-2. Continue from J08. Identify the ORIGINAL complex-s positive
-   Fourier spectral Dirichlet function from
-   `ForwardSpinCoverOriginalDirichlet` with the independently
-   defined general-period Epstein series on Re(s)>1, using the
-   EXACT eigenvalue scaling `(4*pi²/b²)^(-s)` and the
-   genuine original index-zero convention. Then derive the
-   completed theta Mellin finite part and zeta derivative at
-   zero to evaluate `det'(Delta_raw)=b²*|eta(tau)|⁴`.
-   Do not substitute the real-s first-limit statement for an
-   unproved holomorphic spectral determinant comparison.
-3. Once J07 is authored, *append another iteration entry* and update
-   this table, retaining status distinctions.
-4. If J07 is not reached, record the FIRST missing producer within
-   it, with precise source modules. Never count compilation artifacts
-   as mathematical gaps when compilation is intentionally forbidden.
+1. Fetch current head and THIS ledger first; examine concurrent
+   changes before writing. Work ONLY on `jorgenson/branch`.
+2. Begin at J09 by examining `ForwardSpinCoverParityIndex`,
+   `ForwardSpinCoverSpectralControl`,
+   `ForwardSpinCoverOriginalDirichlet`,
+   `ForwardSpinCoverDeterminantRatio`, and the J08 original RAW
+   scalar determinant source. Attach the actual x/y/diagonal
+   double-cover primitive lattice periods and spectral rescaling
+   to the independent scalar zetas, then derive the three genuine
+   spin eta determinant values, with correct scalar/spin zero modes.
+3. The original CLOSED twisted Dolbeault/Dirac graph and canonical
+   Quillen/Serre determinant frame are independent follow-on J09/J10
+   producers. Do not call an eta-valued Fourier ratio a canonical
+   Quillen isometry.
+4. Append iteration evidence and update status rows every round;
+   retain prior entries unchanged. Keep SOURCE vs historical
+   certified distinctions explicit. No Lean/Lake/CI/Actions.
