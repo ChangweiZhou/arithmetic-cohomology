@@ -361,3 +361,9 @@ The actual unit-square Fourier heat sum now has proved leading coefficient
 1/(4*pi), zero constant coefficient and explicit O(t) remainder. This
 supplies the actual two-term analytic expansion for that computed spectrum;
 geometric comparison and Kronecker determinant evaluation remain open.
+
+[Checked actual complex-period quotient homeomorphism](FLAT_TORUS_COMPLEX_HOMEOMORPH_MILESTONE_20261012.md)
+The literal complex-period quotient is now homeomorphic to the actual
+unit-torus Fourier carrier by the constructed coordinate map. Continuity
+and openness are proved through actual quotient maps; smooth and area
+normalization comparisons remain separate.

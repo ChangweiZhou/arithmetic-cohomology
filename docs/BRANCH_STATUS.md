@@ -35,6 +35,7 @@ dated reports remain historical evidence.
 25. [Checked actual complex-period lattice quotient](Jorgenson/FLAT_TORUS_COMPLEX_QUOTIENT_MILESTONE_20261012.md).
 26. [Checked actual square-Gaussian two-term expansion](Jorgenson/SQUARE_GAUSSIAN_EXPANSION_MILESTONE_20261012.md).
 27. [Checked actual unit-square Fourier heat expansion](Jorgenson/SQUARE_TORUS_HEAT_EXPANSION_MILESTONE_20261012.md).
+28. [Checked actual complex-period quotient homeomorphism](Jorgenson/FLAT_TORUS_COMPLEX_HOMEOMORPH_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -139,6 +140,11 @@ The actual unit-square Fourier heat sum now has proved leading coefficient
 1/(4*pi), zero constant coefficient and explicit O(t) remainder. This
 supplies the actual two-term analytic expansion for that computed spectrum;
 geometric comparison and Kronecker determinant evaluation remain open.
+
+The literal complex-period quotient is now homeomorphic to the actual
+unit-torus Fourier carrier by the constructed coordinate map. Continuity
+and openness are proved through actual quotient maps; smooth and area
+normalization comparisons remain separate.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
