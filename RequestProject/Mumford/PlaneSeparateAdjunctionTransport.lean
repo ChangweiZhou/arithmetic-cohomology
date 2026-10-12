@@ -128,7 +128,10 @@ theorem conormalTransport_equationClass
     (hF : F ∈ nonZeroDivisors (Ambient R)) :
     conormalTransport R F w hF
       (equationClass (G R F w)) = rescaledEquationClass R F w := by
-  apply (conormalFrame F hF).injective
+  -- The target equality is already in the cotangent (codomain), so
+  -- `conormalFrame.injective` is inapplicable: injectivity proves
+  -- equality of quotient-ring *inputs*.  Compare these conormal elements
+  -- directly using the original linear frame and its generator instead.
   rw [conormalTransport, rescaledEquationClass_eq]
   have hclass :
       (conormalFrame (G R F w) (rescaledRegular R F w hF)).symm
