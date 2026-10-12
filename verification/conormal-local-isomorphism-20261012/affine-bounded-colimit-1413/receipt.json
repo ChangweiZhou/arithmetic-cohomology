@@ -1,0 +1,151 @@
+{
+  "started_utc": "2026-10-12T14:20:36.447752+00:00",
+  "captured_utc": "2026-10-12T14:21:36.857068+00:00",
+  "results": [
+    {
+      "source": "Verification/SchemeModulesLocalIsomorphismAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/AffineConormalBounded1405.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    },
+    {
+      "source": "Verification/AffineProjectionBounded1405.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    },
+    {
+      "source": "RequestProject/Archimedean/SchemeModulesLocalColimit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T14:20:40.818548+00:00",
+      "finished_at_utc": "2026-10-12T14:20:47.870111+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/SchemeModulesLocalIsomorphismAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-bounded-colimit-1413/local-isomorphism-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/SchemeModulesLocalIsomorphismAudit.lean": "7cb19d236409a90974ddd062b4de405154925e1ee7631676f336a5f956c4a509"
+      },
+      "source_unchanged": true,
+      "seconds": 7.051,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5116412,
+        "VmSize": 5050876,
+        "VmHWM": 3005132,
+        "VmRSS": 3005132
+      },
+      "peak_child_rss_kb": 3007088
+    },
+    {
+      "started_at_utc": "2026-10-12T14:20:53.270335+00:00",
+      "finished_at_utc": "2026-10-12T14:21:09.562596+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineConormalBounded1405.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-bounded-colimit-1413/conormal-middle-diagnostic.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineConormalBounded1405.lean": "8510d46ea0babe52e86b4a639b111b4d3bb1ad82ba6d2b1420291d1b851e29c6"
+      },
+      "source_unchanged": true,
+      "seconds": 16.292,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5638700,
+        "VmSize": 5573188,
+        "VmHWM": 3339120,
+        "VmRSS": 3339120
+      },
+      "peak_child_rss_kb": 3338768
+    },
+    {
+      "started_at_utc": "2026-10-12T14:21:15.520950+00:00",
+      "finished_at_utc": "2026-10-12T14:21:26.392849+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineProjectionBounded1405.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-bounded-colimit-1413/projection-middle-diagnostic.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineProjectionBounded1405.lean": "65223c702dc7e60fa70b00f46f819d3ddd176b917887e673d9caba31ba74471b"
+      },
+      "source_unchanged": true,
+      "seconds": 10.872,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5786160,
+        "VmSize": 5720660,
+        "VmHWM": 3349588,
+        "VmRSS": 3349004
+      },
+      "peak_child_rss_kb": 3349588
+    },
+    {
+      "started_at_utc": "2026-10-12T14:21:32.841641+00:00",
+      "finished_at_utc": "2026-10-12T14:21:36.634423+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/SchemeModulesLocalColimit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/SchemeModulesLocalColimit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/SchemeModulesLocalColimit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/SchemeModulesLocalColimit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/SchemeModulesLocalColimit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/SchemeModulesLocalColimit.lean": "cad58fbbc589c1cee16d80d428f9bb59cae191704a74b370e93a08561a2bf6f3"
+      },
+      "source_unchanged": true,
+      "seconds": 3.792,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5493352,
+        "VmSize": 5493352,
+        "VmHWM": 3016840,
+        "VmRSS": 3016840
+      },
+      "peak_child_rss_kb": 3027404
+    }
+  ],
+  "conormal_probe_exit_zero": false,
+  "projection_probe_exit_zero": false,
+  "local_colimit_passed": true,
+  "ordinary_audit_passed": true
+}
