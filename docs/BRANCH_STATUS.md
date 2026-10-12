@@ -37,6 +37,8 @@ dated reports remain historical evidence.
 27. [Checked actual unit-square Fourier heat expansion](Jorgenson/SQUARE_TORUS_HEAT_EXPANSION_MILESTONE_20261012.md).
 28. [Checked actual complex-period quotient homeomorphism](Jorgenson/FLAT_TORUS_COMPLEX_HOMEOMORPH_MILESTONE_20261012.md).
 29. [Checked genuine circle derivative Fourier multipliers](Jorgenson/CIRCLE_FOURIER_DERIVATIVE_MILESTONE_20261012.md).
+30. [Checked actual torus Fourier Fubini identities](Jorgenson/FLAT_TORUS_FOURIER_FUBINI_MILESTONE_20261012.md).
+31. [Checked genuine torus partial derivative multipliers](Jorgenson/FLAT_TORUS_FOURIER_DERIVATIVES_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -151,6 +153,14 @@ Actual circle derivatives now have their proved first- and second-order
 Fourier multipliers by integration by parts, including zero frequency.
 This supplies an analytic bridge toward the full smooth-domain operator
 comparison, with two-dimensional and geometric gates still open.
+
+Both coordinate-order Fubini identities now hold for the actual
+probability-Haar torus Fourier coefficients. The actual measure-preserving
+product identification and compact integrability are proved.
+
+The exact Fourier multipliers for genuine first partial derivatives
+are now proved on both actual quotient-torus coordinates, with no
+spectral-identification premise and with zero frequency included.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

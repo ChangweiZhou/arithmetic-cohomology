@@ -1,0 +1,101 @@
+{
+  "audit": "Verification/JorgensonFlatTorusFourierFubiniAudit.lean",
+  "audit_sha256": "2c35eff3aa4015b92bf62462d631c8cf98e2e05fcb428c77f375b3ff4566e0d3",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header after its producer supplied normal artifacts and trace.",
+  "commands": "bash local-tools/run_flat_torus_fourier_fubini_attempt05.sh attempt05\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "7fdf8bee54eb87c7f653c3cbdb904ba4002d603a2a412594774a6cee19bf1b8c",
+  "setup_bytes": 1437521,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T10:22:25.239272+00:00",
+    "session": 38611,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean": true,
+      "Verification/JorgensonFlatTorusFourierFubiniAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 1,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFlatTorusFourierFubiniAudit.lean"
+    ],
+    "failed_sources": [],
+    "bundle_interval_start": "2026-10-12T10:21:42.974841+00:00",
+    "bundle_interval_end": "2026-10-12T10:21:55.699667+00:00",
+    "audit_exit": 0,
+    "producer_reused_from": "verification/flat-torus-fourier-fubini-20261012/attempt04",
+    "evidence_compiler_invocations": 2
+  },
+  "reused_actual_producer": {
+    "original_attempt": "verification/flat-torus-fourier-fubini-20261012/attempt04",
+    "actual_producer_row": {
+      "started_at_utc": "2026-10-12T10:13:37.786744+00:00",
+      "finished_at_utc": "2026-10-12T10:13:41.138679+00:00",
+      "cwd": "/workspace/shared/jorgenson-recovery-20261012T0222",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean",
+        "-o",
+        "/workspace/shared/jorgenson-recovery-20261012T0222/.lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean",
+        "-i",
+        "/workspace/shared/jorgenson-recovery-20261012T0222/.lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.ilean",
+        "-c",
+        "/workspace/shared/jorgenson-recovery-20261012T0222/.lake/build/ir/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.c",
+        "--setup",
+        "/workspace/shared/jorgenson-recovery-20261012T0222/.lake/build/ir/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean": "c2c889ac0aee658d0a4497f73d198ad830bb14fe08631c82b7fb23356785b8a5"
+      },
+      "source_unchanged": true,
+      "seconds": 3.352,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4247984,
+        "VmSize": 4247984,
+        "VmHWM": 1648988,
+        "VmRSS": 1647744
+      },
+      "peak_child_rss_kb": 1657248
+    },
+    "artifacts_and_evidence_sha256": {
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean.server.hash": "8d561f484d4ecdd3e5761db9685b4729349aa2d37ead32129a8496850c562a0e",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.trace": "8a55656ac129c491dbd5b882b45d1150aa4a6d98de883be951c22bde3b0a4760",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean": "eee0af2fb918988bb2a6901821d9b36a6c264d1e4cf5c2630851e3f6346f44f8",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.ir.hash": "8e3780177b9732a332c9c02792303ce9c5c7ad9463f30c3a19ea88fa775d841c",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean.hash": "7bd2c2edb61dd0b8ae8973ee487724e700106603cf9d149cf943b06a2657464e",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean.private": "ea82f217b8e2a1a755d629a113aa4f4d67bacc3eb5fd4ade57cf3e6d76f989f9",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean.server": "03d1f97717d60e674cd72c358f7d67b4f3dfc58165b36bf0a67d8f66e06124f6",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.ilean": "63c908c8af8db7a1e56665299fe877c162b05ca8682a3a662a2a06371a5d03db",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.ir": "66418ef75c308a871b39cb5c6b76e0784049d25ce659c7056804641b5c48f12d",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.ilean.hash": "5c51e90d0126c6f9f39c6bcf48ef1b878d85ad3c06843c2678de49d908fea0f4",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.olean.private.hash": "0efacd21db8df3bd0c77bf7ac900cb1021eaaf6758f33c0b89374e6c8ba45427",
+      "verification/flat-torus-fourier-fubini-20261012/attempt04/TERMINAL.json": "ad81b600c45d823c69d53ebdd5fc9b67af396fd539f0487b6d224ea30f0ae7ae",
+      "verification/flat-torus-fourier-fubini-20261012/attempt04/compiler-invocations.jsonl": "a1cdc18beebcae648b3008c4088054c275b8d178853ee95e2c7a59fa742ad990",
+      "verification/flat-torus-fourier-fubini-20261012/attempt04/build.log": "a11df495252d969a15f0e7439fd3b0bd7074209f8b8eeb56e58bb3a81766279e"
+    },
+    "rebuilt": false
+  },
+  "producer_no_build_preflight": {
+    "source_sha256": "c2c889ac0aee658d0a4497f73d198ad830bb14fe08631c82b7fb23356785b8a5",
+    "header_sha256": "a328535c4682be6827cacb751947dfc04061d2c6965ef925f3dfed58d74efe52",
+    "setup_sha256": "1d1b8fe77cc16aca6868dd678c65bf87ad9d239f457ea1da59297bd0584c28f9"
+  }
+}

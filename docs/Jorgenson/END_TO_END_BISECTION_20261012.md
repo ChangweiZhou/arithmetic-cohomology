@@ -373,3 +373,13 @@ Actual circle derivatives now have their proved first- and second-order
 Fourier multipliers by integration by parts, including zero frequency.
 This supplies an analytic bridge toward the full smooth-domain operator
 comparison, with two-dimensional and geometric gates still open.
+
+[Checked actual torus Fourier Fubini identities](FLAT_TORUS_FOURIER_FUBINI_MILESTONE_20261012.md)
+Both coordinate-order Fubini identities now hold for the actual
+probability-Haar torus Fourier coefficients. The actual measure-preserving
+product identification and compact integrability are proved.
+
+[Checked genuine torus partial derivative multipliers](FLAT_TORUS_FOURIER_DERIVATIVES_MILESTONE_20261012.md)
+The exact Fourier multipliers for genuine first partial derivatives
+are now proved on both actual quotient-torus coordinates, with no
+spectral-identification premise and with zero frequency included.
