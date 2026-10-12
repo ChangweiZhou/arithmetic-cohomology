@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.Jorgenson.ForwardBiellipticModuli
+public import Mathlib.Data.Complex.Basic
 public import Mathlib.Data.Int.DivMod
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
@@ -65,16 +65,22 @@ def parityLatticeEquiv : Sum (ℤ × ℤ) (ℤ × ℤ) ≃ (ℤ × ℤ) where
     | inl p =>
         rcases p with ⟨l, k⟩
         dsimp
-        split_ifs <;> omega
+        split_ifs with h
+        · apply congrArg Sum.inl
+          apply Prod.ext <;> omega
+        · omega
     | inr p =>
         rcases p with ⟨l, k⟩
         dsimp
-        split_ifs <;> omega
+        split_ifs with h
+        · omega
+        · apply congrArg Sum.inr
+          apply Prod.ext <;> omega
   right_inv := by
     intro p
     rcases p with ⟨m, n⟩
     dsimp
-    split_ifs <;> omega
+    split_ifs <;> dsimp <;> apply Prod.ext <;> omega
 
 theorem parityLatticeEquiv_even (l k : ℤ) :
     parityLatticeEquiv (Sum.inl (l,k)) = (l+k, 2*k) := rfl
@@ -83,3 +89,4 @@ theorem parityLatticeEquiv_odd (l k : ℤ) :
     parityLatticeEquiv (Sum.inr (l,k)) = (l+k+1, 2*k+1) := rfl
 
 end ArithCoh.Jorgenson.ForwardHumbert
+

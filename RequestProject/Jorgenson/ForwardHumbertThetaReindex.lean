@@ -74,13 +74,13 @@ theorem adaptedThetaTerm_even (B D : ℂ) (l k : ℤ) :
       oneThetaThreeTerm B l * oneThetaThreeTerm D k := by
   unfold adaptedThetaTerm oneThetaThreeTerm
   rw [adaptedThetaQuadratic_even, mul_add, Complex.exp_add]
-  ring
+  congr 1 <;> congr 1 <;> ring
 
 theorem adaptedThetaTerm_odd (B D : ℂ) (l k : ℤ) :
     adaptedThetaTerm B D (l+k+1, 2*k+1) =
       oneThetaTwoTerm B l * oneThetaTwoTerm D k := by
   unfold adaptedThetaTerm oneThetaTwoTerm
   rw [adaptedThetaQuadratic_odd, mul_add, Complex.exp_add]
-  ring
+  congr 1 <;> congr 1 <;> ring
 
 end ArithCoh.Jorgenson.ForwardHumbert

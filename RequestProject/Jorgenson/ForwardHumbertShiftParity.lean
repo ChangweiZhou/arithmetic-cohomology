@@ -1,6 +1,5 @@
 module
 
-public import RequestProject.Jorgenson.ForwardBiellipticSymplecticInvolution
 public import RequestProject.Jorgenson.ForwardHumbertThetaFactorization
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Algebra.Ring.Int.Parity
@@ -75,7 +74,8 @@ def halfIndexReflection : ℤ ≃ ℤ where
 theorem reflected_half_square (l : ℤ) :
     (((halfIndexReflection l : ℤ) : ℂ) + 1 / 2) ^ 2 =
       ((l : ℂ) + 1 / 2) ^ 2 := by
-  unfold halfIndexReflection
+  change (((-l - 1 : ℤ) : ℂ) + 1 / 2) ^ 2 =
+    ((l : ℂ) + 1 / 2) ^ 2
   push_cast
   ring
 
@@ -86,7 +86,7 @@ theorem tsum_zero_of_half_reflection (f : ℤ → ℂ)
     (∑' l : ℤ, f l) = 0 := by
   have he : (∑' l : ℤ, f l) =
       (∑' l : ℤ, f (halfIndexReflection l)) := by
-    exact (Equiv.tsum_eq halfIndexReflection).symm
+    exact (Equiv.tsum_eq halfIndexReflection f).symm
   have hh : (∑' l : ℤ, f l) = -(∑' l : ℤ, f l) := by
     calc
       _ = ∑' l : ℤ, f (halfIndexReflection l) := he
@@ -94,8 +94,10 @@ theorem tsum_zero_of_half_reflection (f : ℤ → ℂ)
       _ = -(∑' l : ℤ, f l) := tsum_neg
   have ht : (2 : ℂ) * (∑' l : ℤ, f l) = 0 := by
     have hs : (∑' l : ℤ, f l) + (∑' l : ℤ, f l) = 0 := by
-      rw [hh]
-      ring
+      calc
+        _ = -(∑' l : ℤ, f l) + (∑' l : ℤ, f l) :=
+          congrArg (fun z : ℂ => z + (∑' l : ℤ, f l)) hh
+        _ = 0 := neg_add_cancel _
     simpa only [two_mul] using hs
   exact (mul_eq_zero.mp ht).resolve_left (by norm_num)
 
@@ -144,3 +146,4 @@ theorem shiftedOddLayer_tsum_zero (B D : ℂ) (r j : ℤ) (hr : Odd r) :
     (fun l => shiftedOddLayer_reflection B D r j l hr)
 
 end ArithCoh.Jorgenson.ForwardHumbert
+

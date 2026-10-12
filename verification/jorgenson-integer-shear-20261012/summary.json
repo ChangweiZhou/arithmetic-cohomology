@@ -1,0 +1,67 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T03:22:27.266570+00:00",
+  "baseline_commit": "25568b92fd692cf30f9dfba79bff1ec5ed6825b3",
+  "scope": "Five project modules and the direct endpoint audit; not a full branch or paper proof.",
+  "project_module_count": 5,
+  "checks": 9,
+  "axiom_reports": 9,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "regressions": {
+    "negative_integer_shear_r_minus_three": "passed",
+    "zero_shear_equals_unshifted": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_unchanged_during_all_selected_invocations": true,
+  "protected_dependency_count": 0,
+  "full_scoped_branch_build": "pending; Parshin roots and protected dependency closures are excluded by user instruction",
+  "unproved_geometry": [
+    "actual compact-family A-cycle action",
+    "integral period/cycle comparison",
+    "theta-characteristic transport",
+    "actual-family period asymptotics",
+    "arbitrary-genus degeneration recurrence",
+    "spectral determinant comparisons",
+    "original metrized Deligne isometry"
+  ],
+  "earlier_attempts": [
+    {
+      "attempt": "01",
+      "exit_code": 1,
+      "cause": "Sum/Prod inverse equality decomposition"
+    },
+    {
+      "attempt": "02",
+      "exit_code": 1,
+      "cause": "conditional right-inverse match reduction"
+    },
+    {
+      "attempt": "03",
+      "exit_code": 1,
+      "cause": "reflection application reduction and one-sided sum cancellation",
+      "passed_modules": 3
+    },
+    {
+      "attempt": "04",
+      "build_exit_code": 0,
+      "audit_exit_code": 1,
+      "cause": "audit negative-parity decision"
+    },
+    {
+      "attempt": "05",
+      "audit_exit_code": 0
+    }
+  ],
+  "historical_source_headers": "Uncompiled/draft labels predating this receipt are superseded only for the exact five-source closure listed in source-manifest.json."
+}
