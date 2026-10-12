@@ -2,6 +2,7 @@ module
 
 public import RequestProject.SerreLambda.ArithmeticOriginalTopExtSerreDeterminant
 public import RequestProject.SerreLambda.CommonCechH0Naturality
+public import RequestProject.SerreLambda.CommonCechH1Naturality
 
 /-!
 # Actual original sheaf H0/H1 of the Yoneda-Ext Serre coefficient target
@@ -108,6 +109,33 @@ theorem arithmeticOriginalTopExtSerreSheafH0Equiv_eq_originalMap
         ((commonCechTruncationH0 C.toProjectiveFlatRelativeCurve
           (arithmeticSerreTarget C L hL)).symm x)) = _
   rw [commonCechTruncationH0_naturality]
+  rw [LinearEquiv.apply_symm_apply]
+
+
+/-- The NEW Ext/omegaAdj H1 equivalence agrees with the actual
+derived sheaf-cohomology map of the ORIGINAL geometric SHEAF
+isomorphism, including the complete torsion cokernel.
+
+Unlike the earlier standalone `H1` linear equivalence, this proves
+that the map is *the one induced by the original sheaf morphism*
+on all H1 classes. The proof uses the literal original Cech
+extension-class naturality, not a comparison-square hypothesis. -/
+theorem arithmeticOriginalTopExtSerreSheafH1Equiv_eq_originalMap
+    (x : HR (baseHom C.f) (arithmeticSerreTarget C L hL) 1) :
+    arithmeticOriginalTopExtSerreSheafH1Equiv C L hL x =
+      ArithCoh.TwistGeneration.cohomologyLinearMap (baseHom C.f)
+        (arithmeticOriginalTopExtSerreTargetIso C hL).hom 1 x := by
+  change commonCechTruncationH1 C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTarget C hL)
+      (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)
+      ((arithmeticOriginalTopExtSerreCechComparison C L hL).H1map
+        ((commonCechTruncationH1 C.toProjectiveFlatRelativeCurve
+          (arithmeticSerreTarget C L hL)
+          (arithmeticSerreTarget_locallyRankOne C L hL)).symm x)) = _
+  rw [commonCechTruncationH1_naturality C.toProjectiveFlatRelativeCurve
+    (arithmeticOriginalTopExtSerreTargetIso C hL).hom
+    (arithmeticSerreTarget_locallyRankOne C L hL)
+    (arithmeticOriginalTopExtSerreTarget_locallyRankOne C hL)]
   rw [LinearEquiv.apply_symm_apply]
 
 end ArithCoh.SerreLambda
