@@ -160,3 +160,38 @@ The previous same-cover coordinate equality was sharpened to an equality of the 
 The abstract and actual-model cohomological *refinement* comparison is no longer an unsupported premise **as source-level candidates**. Nevertheless, Gate I is **not finished**: prove naturality of the outer original-to-refinement **multiplication** maps (not only of the underlying sheaf changes), identify the actual R-linear normalized determinants of these native Cech quasi-isomorphisms with the ORIGINAL arithmetic S6 `Q1,Q2` determinant-line maps, pass through localization of finite projective B-module sections and the native local exterior-norm producer, then globalize to a functorial integral norm/Deligne-pairing equivalence. Direct equality of underlying integral lattice coordinates is not enough; graded determinant signs, torsion, base change and dependence on canonical divisor presentations remain important.
 
 Only after that can the genuinely NONTAUTOLOGICAL global Mumford-13 section, the SAME section's orders at the vertical bad fibres and its Quillen/Deligne norm comparison be claimed. None is claimed by this iteration.
+
+
+## 9. 2026-10-12 iteration: native original S6 atlas determinant recovered and specialized
+
+**Source commits:** `a882f682`, `c0a27225`, `7b870070`, `a2dcb2f2`, `91af37ec`. All NEW files are uncompiled source candidates; no Lean/Lake/Actions/axiom audit executed.
+
+### Important dependency correction
+
+The earlier gap ledger treated *general cross-cover integral determinant transport* as missing. That was inaccurate as a description of the **existing** repo. The following existing native declarations already construct it from the true `O_K`-linear geometric Cech restriction and integral cone determinant, with explicit signed/graded normalization:
+
+- `SerreLambda.curveCoverModelComparison`, `curveCoverModelDeterminant`, `curveCoverModelDeterminant_comp`, `curveCoverModelDeterminant_id` (`RequestProject/SerreLambda/CurveCoverModelComparison.lean`). These compare finite projective complexes on independently chosen affine covers and prove the actual line-map composition/identity by the geometric refinement homotopy.
+- `SerreLambda.coverToCommonCechModel`, `curveAnchorModelDeterminant_eq`, `coverToCommonCechModel_sourceDeterminant` and `coverToCommonCechModel_determinant` (`CurveCoverGeometricModels.lean`). These identify that cover comparison with the original chosen S4/S6 common-Cech determinant model (including the original signed alternating/ordered convention).
+- `SerreLambda.curveCoverModelLift` and `curveCoverModelLift_witness` (`CurveCoverModelLift.lean`). They construct a model on any target cover by **retaining P0, P1 and d literally**, while constructing the actual geometric augmentation by a projective lift.
+- `Curves.cechRefineR`, `cechRefineR_isQuasiIso` (`BaseLinear/SchemeAction.lean`). These provide the actual original-base-ring `O_K`-linear Cech refinement, not only the earlier `Z`-linear comparison.
+- `SerreLambda.quasicoherentCechRefineR_isQuasiIso` (`QuasicoherentCoverDeterminant.lean`) supplies refinement independence on original affine covers without assuming the omega sheaf has a chosen trivialization on the projective anchor cover.
+
+These tools remove the need to invent a second geometric determinant formalism. Do NOT confuse them with an already completed norm/Deligne pairing comparison or a Mumford isomorphism.
+
+### New original-family integration
+
+- `OriginalS6OmegaTwoAtlasOKRefinement.lean`: specializes the native `cechRefineR` to the two original omega atlases and their actual common intersection refinement, proves both map to the identical original `O_K`-linear Cech complex by genuine quasi-isomorphisms and recovers the old `Z` restrictions on the nose.
+- `OriginalS6CanonicalCoverDeterminant.lean`: constructs `originalS6AtlasDeterminant` from an arbitrary `O_K` finite projective Cech model to the original `arithmeticLambdaLine C L hL`, using the literal `curveAnchorOrderedModel` of the chosen S6 `commonCechFiniteModel`. `originalS6AtlasDeterminant_natural` is the existing three-cover determinant composition specialized to that original S6 line, and `originalS6AtlasDeterminant_eq_originalS4` attaches its scalar and grading to the native original S4 comparison. The same construction applies to `omega` and `omegaSquaredSheaf`.
+- `OriginalS6CanonicalCoverLift.lean`: lifts the original S6 chosen finite model to any genuine cover with P0/P1/d literally unchanged; authors `originalS6AtlasLiftDeterminant_eq_refl` deriving the identity determinant normalization from the native geometric lift witness and determinant composition.
+- `OriginalS6TwoCoverDeterminantIdentity.lean`: derives that the native cross-cover determinant comparison of those TWO retained original S6 models is the literal identity, for omega and omega² separately.
+- `OriginalS6MumfordRatioCoverTransport.lean`: uses the constructed atlas determinant maps, original integral `unitSerreLambdaEquiv`, and `originalCanonicalDivisorRatio C E hCanon` to construct a real original S6 canonical-divisor ratio on arbitrary finite-projective omega/omega² atlas models, landing in precisely the ORIGINAL `Q2^vee tensor Q1` quotient determinant line. This does not postulate a geometric norm map or Mumford section.
+
+### Updated critical frontier
+
+**Cross-cover S6 determinant comparison:** existing native theorem family supplies the full algebraic machinery; its specialization and exact identity normalization on the original omega/omega² lines have now been *authored as new source-level candidate adapters*. This is much narrower than previously recorded.
+
+**Still truly missing in Gate I:** (1) attach the local positive finite-norm exterior map over all height-one localizations to these original S6 quotient determinant-line maps as actual integral maps, not just equality of fractional ideals; (2) prove the real multiplication-naturality of outer refinement arrows on the original Cartier-divisor chart-section modules, including global cover comparison and base change; (3) descend to the intrinsic geometric norm-defined Deligne pairing and prove independence of the canonical divisor presentation and all 2-primary/integral signs.
+
+**Still truly missing in Mumford/DRR:** the NONTAUTOLOGICAL canonical exponent-13 generic Mumford comparison on the original determinant complexes, finite vertical orders for THAT SAME section, its global integral corrected isomorphism, and its precise Quillen/Deligne isometry and arithmetic-degree identity. The canonical divisor cross-effect alone does not give exponent-13; do not make that circular inference.
+
+**Verification boundary:** no newly written Lean proof in this section has been compiled or kernel checked at the user's explicit direction. Neither a source-level named theorem nor an absence of `sorry` is a certification receipt.
