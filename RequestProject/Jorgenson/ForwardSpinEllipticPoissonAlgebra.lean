@@ -123,8 +123,8 @@ theorem originalSpinPoisson_character_phase
         (halfTwist ε : ℂ)) +
       (l : ℂ) * (2 * (Real.pi : ℂ) * Complex.I *
         (halfTwist δ : ℂ)) := by ring
-  rw [he,Complex.exp_add,← Complex.exp_int_mul,
-      ← Complex.exp_int_mul,hε,hδ]
+  rw [he,Complex.exp_add,Complex.exp_int_mul,
+      Complex.exp_int_mul,hε,hδ]
 
 /-- The two one-dimensional Gaussian Jacobians are the exact
 Euclidean torus AREA factor b/(4*pi*t); no extra sqrt(b)
