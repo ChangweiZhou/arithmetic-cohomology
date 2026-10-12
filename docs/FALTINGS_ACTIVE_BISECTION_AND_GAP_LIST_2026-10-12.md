@@ -1,0 +1,243 @@
+# Faltings — active proof-dependency bisection, gap list, and first iteration
+
+**Date:** 2026-10-12 (New York). **Repository:** ChangweiZhou/arithmetic-cohomology.
+**Work branch:** \`codex/faltings-branch\` (existing; no new branch).
+**Starting pinned branch HEAD:** \`48478e57f2df0fb2d2733fb71c6aa9114a173ffa\`.
+**New work in this iteration:** \`ComplexFibreOriginalOrderedUniversalAffineFiltration.lean\`,
+\`ComplexFibreOriginalOrderedUniversalCartierFiltration.lean\`.
+**Compiler/CI:** Not run, by scope. Treat these two new Lean sources as **U**, not kernel-proved.
+**Papers:** *Calculus on Arithmetic Surfaces* (1984) and *Arakelov Geometry on
+Degenerating Curves* (2021). Neither is claimed completely formalized.
+
+## Classification and bisection rule
+
+- **P:** a narrowly specified proof producer with retained source-specific successful checks,
+  not a certificate of the whole project.
+- **U:** an explicit source candidate with no matching pinned Lean acceptance (including
+  all recently authored universal-double and current-iteration files).
+- **C:** a conditional consumer deriving a downstream theorem from clearly named
+  geometric/metric prerequisites.
+- **M:** the necessary original-geometric or analytic map/theorem is absent, rather
+  than a compiler issue.
+
+For each endpoint, split the proof along its *true* hypotheses until the first missing
+producer is reached. Algebra about arbitrary rings, numerical intersection tables, chosen
+scalars, or hypothetical exact diagrams is not promoted to paper-level geometry.
+
+## A. Active first critical path — 1984 Theorem 1(iii), then Theorem 3
+
+### Bisect A1: the relative universal two-point divisor
+
+**Constructed as U on the real original curve:**
+
+- \`ComplexFibreOriginalOrderedUniversalDoubleDivisor\`: the actual
+  \`B=X_C ×_{Spec(C)} X_C\`, \`T=X_C ×_{Spec(C)} B\`,
+  two tautological *closed* sections \`s1,s2:B→T\`, the sheaf ideal
+  \`I_D=ker(s1)ker(s2)\`, and the genuine subscheme \`D=V(I_D)→T\`.
+- \`ComplexFibreOriginalOrderedUniversalDoubleSections\`: both points lift as
+  actual \`B→D\` sections, including coincident points.
+- \`ComplexFibreOriginalOrderedUniversalDoubleProper\` and
+  \`...DoubleFinite\`: actual \`d:D→B\` is proper with at most two
+  topological points per fibre, hence finite (U).
+- \`ComplexFibreOriginalOrderedUniversalInsertion\`: real rank-one
+  sheaf insertion short exact sequences for \`s1\`, \`s2\` and \`D\` (U).
+- \`ComplexFibreOriginalDoublePointGlobalAffineComparison\` and
+  \`...GlobalSubschemeChart\`: genuine *fixed-pair* affine quadratic comparison,
+  not yet family-level base change (U).
+
+**First missing edge M-A1:** a proof that **the actual finite map
+\`d:D→B\` has \`d_* O_D\` locally free of rank two**, hence is finite flat
+of degree two. The topological two-point bound does not prove length or flatness,
+especially on the nonreduced diagonal.
+
+The minimally sufficient scheme-theoretic route is:
+
+1. Derive \`SmoothOfRelativeDimension 1\` for **the actual original complex
+   morphism** and its base change \`T→B\` from the project's genuine smoothness
+   hypothesis (currently not assumed in the universal-double file); then prove
+   that the two *genuine sections* cut relative effective Cartier divisors,
+   i.e. their ideal sheaves \`I1,I2\` are invertible and have regular
+   local Cartier generators, on a covering that respects \`T→B\`.
+2. The actual product \`I1 I2 ⊂ I1\` gives
+   \`0→I1/(I1 I2)→O_T/(I1 I2)→O_T/I1→0\`.
+   Prove sheaf-level compatibility with affine restrictions and identify
+   \`I1/(I1 I2) ≅ (s2)_*(s2^*I1)\`. **No disjointness is required.**
+3. Push forward to \`B\` along the already finite \`d\` and identify
+   \`d_*O_D\` as an extension of two invertible \`O_B\` modules.
+   Since the quotient is locally free rank one, split locally to obtain
+   rank two and flatness (including collision).
+4. Identify the fixed-pair base change with the existing
+   \`Q_{z,w}\` quadratic algebra and prove determinant transitions
+   for the \`(1,x)\` basis on intersecting real curve charts.
+5. Prove scheme-theoretic involution covariance of \`I1 I2\` under the
+   existing actual \`swap_B,swap_T\` and descend to the genuine symmetric square.
+   **Avoid** the invalid shortcut “two reduced points therefore rank two.”
+
+**This iteration closes a narrow mathematical predecessor, not M-A1:**
+
+- New \`ComplexFibreOriginalOrderedUniversalAffineFiltration\` specializes
+  \`DRR.InsertionMaps.SubmoduleFiltration.square\` to the **actual**
+  \`Γ(U,O_T)\` ideals of the two universal sections, for every genuine affine
+  open \`U⊂T\`. Both orders have the same original product kernel and
+  four exact module rows, including the real quotient
+  \`I1/(I1I2)→O_T/(I1I2)→O_T/I1\`.
+- New \`ComplexFibreOriginalOrderedUniversalCartierFiltration\` derives
+  \`t r ∈ (t)I2 ⇔ r∈I2\` by cancellation for an **actual locally assumed
+  regular Cartier equation** \`t\` for \`I1\`, and symmetrically for \`I2\`.
+  This is the local algebra behind the desired sheaf restriction line.
+- **Still missing:** production of such regular equations from the original
+  relative smoothness, actual sheaf/categorical quotient isomorphism on all
+  overlaps, and rank-two module descent to \`B\`. The affine rows are *over
+  \`O_T(U)\`*, **not** a proof of projectivity or flatness over \`O_B\`.
+
+### Bisect A2: actual Green O(p) metric and canonical area
+
+- **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
+  supplied positive smooth area; intrinsic original dual point fibres, canonical
+  section and overlap independence (source-bound receipts documented in
+  \`FALTINGS_BISECTED_FIRST_MISSING_PRODUCERS_2026-10-12.md\`).
+- **U:** original global regular-part and pole/off-pole pointwise norm
+  specializations, local Green-jet residue matching.
+- **M-A2a:** construct one *smooth Hermitian sheaf metric* on the genuine
+  complex \`O(p)\`, by gluing near-pole Cartier frames with the off-pole
+  canonical section, with smooth positive squared weights and uniqueness.
+  Pointwise Hermitian core structures alone are insufficient.
+- **M-A2b:** prove the supplied area equals Faltings's canonical
+  genus-normalized Bergman/Arakelov probability measure and identifies
+  the original \`ω\` differential/Hodge evaluation (genus assumptions
+  explicit). If obtaining Green via heat operators, also prove the genuine
+  scalar unit-sheaf Laplacian/core/zero-mode normalization; abstract heat
+  and a chosen area do not automatically give this.
+
+### Bisect A3: cohomology and insertion
+
+- **P narrower:** \`DRR.Divisor.arithmeticInsertion\` for actual finite-flat
+  horizontal *arithmetic* divisors; \`DRR.InsertionMaps.FiltrationTwoTerm\`
+  for supplied exact two-term filtration squares.
+- **U:** original point-jet/difference quotient, fixed-pair double scheme,
+  present universal sheaf sequences and affine product filtrations.
+- **M-A3:** transport the actual universal quotient to the genuine
+  original two-degree Čech/S6 determinant complexes, with **connecting
+  maps, H¹, torsion and graded signs**, and construct both geometric
+  filtration squares. Then compare the *complex* original insertion with
+  \`DRR.Divisor.arithmeticInsertion\` under honest arithmetic horizontal
+  base change. An arbitrary complex point does **not** automatically descend
+  to an integral arithmetic divisor.
+- **M-A3 metric:** identify the quotient determinant metric with the
+  original Green/jet residue metric; prove the actual map-level isometry.
+  A scalar recurrence is not the isometry.
+
+### Bisect A4: presentation-independence and theta
+
+- **M-A4:** adjacent-swap, collision, cancellation, and general divisor
+  presentation invariance of the actual original determinant norm; true
+  Abel–Jacobi / Picard-theta determinant-line comparison, curvature and
+  metrized descent. The already proved local shear has determinant one
+  but does not establish a global line isometry.
+- **Consequence:** Theorem 1(iii), its extension to Theorem 1(i),(ii),
+  uniqueness, and the horizontal increment of Theorem 3 stay open.
+
+### Bisect A5: arithmetic RR Theorem 3
+
+The \`NoetherToRRReverse.rr_of_three_local_insertion_rules_global\`
+consumer is **C**, not the theorem without its hypotheses.
+
+1. **Horizontal M:** above A3/A4, finite-flat arithmetic quotient norms,
+   residual adjunction and the original χ(H⁰)−χ(H¹) Haar/torsion interpretation.
+2. **Vertical M:** the original
+   \`originalHorizontalVertical_kernelBaseChangeCondition\`, equating the
+   actual original \`E_v\` stalk kernel to the image of the genuine vertical
+   surface ideal. Affine tensor kernel, global ideal-sheaf pullback identity,
+   one-sided inclusion and conditional Artinian length are already drafted
+   in \`ForwardVerticalTensorKernel\`,
+   \`ForwardVerticalIdealSheafBaseChange\`,
+   \`ForwardVerticalKernelInclusion\`,
+   \`ForwardVerticalFibreStalkArtinian\`. The missing reverse stalk
+   comparison needs the true localized pullback, **then** component
+   multiplicity/cohomology/finite-field adjunction.
+3. **Archimedean M:** determinant-norm scaling with the *original* infinite
+   intersection normalization and classical curve RR.
+4. **Generation M:** every original Arakelov divisor represented by genuine
+   horizontal, vertical, infinite moves **modulo actual principal
+   relations**, with norm/χ and pairing independence.
+
+**Theorem 3 does not require proving Noether first**; its
+base constant is \`χ(O_X)\`, which Noether subsequently evaluates.
+
+## B. Independent 1984 endpoints (not hidden under RR)
+
+| Endpoint | First absent original producer |
+|---|---|
+| Theorem 2 | actual large-degree unit-ball Haar volume and theta/Green smoothing estimates |
+| Theorem 4(a–b) | identify TRUE arithmetic fibre-component intersection matrix, multiplicities and radical with checked weighted graph algebra |
+| Theorem 4(c–d) | actual Jacobian/theta polarization, Néron–Tate metric-height comparison, Mordell–Weil and numerical signature |
+| Theorem 5 | original dualizing self-intersection positivity and effective-section/adjunction estimates |
+| Theorem 6 (Noether) | intrinsic relative duality/trace; ONE global Mumford section, finite orders of that SAME section, integral descent and normalized archimedean Quillen/δ isometry |
+| Theorem 7 | original elliptic Weierstrass/discriminant line, period η/δ and Green metric normalization |
+| Theorem 8 | original effective Cartier divisors modulo actual units ≅ integral H⁰ sections; original Green L² lattice and exact classwise positive pole with covariance |
+| Theorem 9 | true covering and projection geometry, bad-image dimension savings, reducible divisor and classwise Gaussian estimates |
+
+The \`codex/mumford-branch\` is the natural owner of the independent
+Mumford/Noether section and intrinsic trace. Do **not** duplicate its
+work in Faltings. Checked local nodes or formal line ledgers do not
+prove the global section.
+
+## C. Separate 2021 paper: Arakelov Geometry on Degenerating Curves
+
+\`RequestProject/Faltings\` has source-specific finite graph and
+normalization calculations: actual finite-graph Poisson inversion,
+Green symmetry, one-loop and separating-edge formulas, tent corrections,
+edge subdivision and positive-energy algebra. These are useful
+restricted producers; they do not imply degeneration of the
+*complex-geometric* Green or determinant objects.
+
+The backward bisection for the 2021 final degeneration/δ formulas is:
+
+1. **M-D1 first:** construct the genuine semistable analytic/plumbing family,
+   normalized node coordinates and metric annuli; identify its periods,
+   Hodge-residue normalization and plumbing parameter with **actual**
+   graph edge length \`s=-log|t|\` plus controlled error.
+2. **M-D2:** prove uniform analytic Arakelov Green asymptotic
+   \`G_t = graphGreen + local annular/tent corrections + bounded remainder\`
+   on the original moving surface, including collision/diagonal and
+   separating/nonseparating behavior. A discrete graph model is not this.
+3. **M-D3:** connect actual Quillen/determinant/δ invariants to the
+   plumbing asymptotics, control \`det Im Ω\` and boundary metrics with
+   precise constants. In the one-loop case, do not omit the term
+   \`-6 log det(Im Ω)\`; its growth may change the leading logarithm.
+4. **M-D4:** prove the general dual-graph aggregation, uniform error and
+   functoriality under changes of semistable model. Then specialize to
+   the 2021 final theorem (including cases beyond the two-vertex and
+   one-loop models).
+
+**Printed sign audit:** the source's displayed separating-edge
+off-diagonal graph Green sign was previously detected as inconsistent
+with the stated zero-average convention; the finite-graph model obtains
+the positive off-diagonal sign. Keep this as a tracked original-paper
+normalization check, **not** as a formalization gap that can be solved
+by changing the Poisson equations. See
+\`docs/FALTINGS_TWO_PAPERS_2026-10-10.md\`.
+
+## D. Iteration order and acceptance
+
+1. **Next exact proof:** smooth original complex base change
+   \`T→B\` → effective Cartier-regularity of the two actual sections.
+   Then upgrade the current affine cancellation to an honest
+   sheaf quotient \`I1/(I1I2) ≅ s2_*s2^*I1\`.
+2. Push the exact relative length-two quotient to \`B\`, prove local
+   split/rank two and identify determinant transitions. Keep
+   collision and the base-change square in each statement.
+3. Independently finish original smooth Green \`O(p)\` atlas and
+   canonical genus-normalized area (A2).
+4. Feed the true rank-two and metric producers into the
+   existing \`DRR.InsertionMaps\` complex filtration, then
+   theta/presentation descent.
+5. Only then assemble horizontal RR; separately prove vertical
+   stalk kernel/local adjunction and infinite-place increment.
+6. Keep Mumford/Noether, zeta and 2021 analytic degeneration as
+   independent bisection trees, not accidental implications of RR.
+
+**Current result:** two *source-only* new original-geometry specializations
+(the actual affine exact-row pair and Cartier cancellation). No end-to-end
+1984 or 2021 theorem has been reclassified as proved, and no compilation,
+workflow dispatch, new branch or Parshin modification has occurred.
