@@ -118,34 +118,10 @@ theorem originalSquareEpstein_integralRows_summable (s : ℝ) (hs : 1 < s) :
         actualRealRowKernel ((n : ℝ) + 1) s x) =
         ((n : ℝ) + 1) ^ (1 - 2 * s) *
           (rowGammaFactor s / 2) / 2 := by
-    have hf := actualRealRowKernel_integral_gammaFactor
+    have h := actualRealRowKernel_halfIntegral_gammaFactor
       ((n : ℝ) + 1) s (by positivity) (by linarith)
-    have heven : (fun x : ℝ =>
-        actualRealRowKernel ((n : ℝ) + 1) s x).Even := by
-      intro x
-      simp [actualRealRowKernel]
-    have hInt : Integrable
-        (actualRealRowKernel ((n : ℝ) + 1) s) :=
-      actualRealRowKernel_integrable ((n : ℝ) + 1) s
-        (by positivity) (by linarith)
-    have hhalf : 2 * (∫ x : ℝ in Ioi 0,
-        actualRealRowKernel ((n : ℝ) + 1) s x) =
-        ∫ x : ℝ, actualRealRowKernel ((n : ℝ) + 1) s x := by
-      have hneg : (∫ x : ℝ in Iic 0,
-          actualRealRowKernel ((n : ℝ) + 1) s x) =
-          ∫ x : ℝ in Ioi 0,
-            actualRealRowKernel ((n : ℝ) + 1) s x := by
-        calc
-          _ = ∫ x : ℝ in Ioi 0,
-                actualRealRowKernel ((n : ℝ) + 1) s (-x) := by
-              exact (integral_comp_neg_Ioi 0 _).symm
-          _ = _ := setIntegral_congr_fun measurableSet_Ioi
-            (fun x hx => heven x)
-      rw [← integral_add_compl (s := Ioi 0) (by simp) hInt,
-        compl_Ioi, hneg]
-      ring
-    rw [hf] at hhalf
-    exact (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).mpr hhalf
+    apply (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).2
+    nlinarith
   have hhalf : Summable (fun n : ℕ =>
       ((n : ℝ) + 1) ^ (1 - 2 * s) *
         (rowGammaFactor s / 2) / 2) := hfull.div_const 2
