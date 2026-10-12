@@ -1,6 +1,7 @@
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalCartierMultiplication
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalIteratedInsertion
 import RequestProject.DRR.Divisor.TwistTensor
+import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalClosedSectionIdealIso
 
 /-!
 # TRUE original universal insertion KERNEL as a genuine tensor SHEAF
@@ -68,13 +69,11 @@ noncomputable def complexFibreOriginalOrderedFirstThenSecond_kernelTensorIso
     sheafTensor
       (immersionIdealSheaf
         (complexFibreOriginalOrderedDoubleSectionSecond C σ))
-      (immersionIdealSheaf
-        (complexFibreOriginalOrderedDoubleSectionFirst C σ)) ≅
+      ((complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.toModules) ≅
     (complexFibreOriginalOrderedFirstThenSecondInsertion C σ).X₁ := by
   let s2 := complexFibreOriginalOrderedDoubleSectionSecond C σ
   let N : (complexFibreOriginalOrderedDoubleTotal C σ).Modules :=
-    immersionIdealSheaf
-      (complexFibreOriginalOrderedDoubleSectionFirst C σ)
+    (complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.toModules
   have hN : LocallyRankOne N :=
     complexFibreOriginalOrderedFirstIdeal_locallyRankOne C σ hSmooth
   exact twistDownIdealTensorIso s2 N hN
@@ -88,13 +87,11 @@ noncomputable def complexFibreOriginalOrderedSecondThenFirst_kernelTensorIso
     sheafTensor
       (immersionIdealSheaf
         (complexFibreOriginalOrderedDoubleSectionFirst C σ))
-      (immersionIdealSheaf
-        (complexFibreOriginalOrderedDoubleSectionSecond C σ)) ≅
+      ((complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.toModules) ≅
     (complexFibreOriginalOrderedSecondThenFirstInsertion C σ).X₁ := by
   let s1 := complexFibreOriginalOrderedDoubleSectionFirst C σ
   let N : (complexFibreOriginalOrderedDoubleTotal C σ).Modules :=
-    immersionIdealSheaf
-      (complexFibreOriginalOrderedDoubleSectionSecond C σ)
+    (complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.toModules
   have hN : LocallyRankOne N :=
     complexFibreOriginalOrderedSecondIdeal_locallyRankOne C σ hSmooth
   exact twistDownIdealTensorIso s1 N hN
@@ -110,7 +107,9 @@ theorem complexFibreOriginalOrderedFirstThenSecond_kernel_locallyRankOne
   exact locallyRankOne_of_iso
     (complexFibreOriginalOrderedFirstThenSecond_kernelTensorIso C σ hSmooth).symm
     (sheafTensor_locallyRankOne _ _
-      (complexFibreOriginalOrderedSecondIdeal_locallyRankOne C σ hSmooth)
+      (locallyRankOne_of_iso
+        (complexFibreOriginalOrderedSecondIdeal_moduleIso C σ)
+        (complexFibreOriginalOrderedSecondIdeal_locallyRankOne C σ hSmooth))
       (complexFibreOriginalOrderedFirstIdeal_locallyRankOne C σ hSmooth))
 
 /-- Symmetric genuine original reverse insertion kernel
@@ -122,7 +121,9 @@ theorem complexFibreOriginalOrderedSecondThenFirst_kernel_locallyRankOne
   exact locallyRankOne_of_iso
     (complexFibreOriginalOrderedSecondThenFirst_kernelTensorIso C σ hSmooth).symm
     (sheafTensor_locallyRankOne _ _
-      (complexFibreOriginalOrderedFirstIdeal_locallyRankOne C σ hSmooth)
+      (locallyRankOne_of_iso
+        (complexFibreOriginalOrderedFirstIdeal_moduleIso C σ)
+        (complexFibreOriginalOrderedFirstIdeal_locallyRankOne C σ hSmooth))
       (complexFibreOriginalOrderedSecondIdeal_locallyRankOne C σ hSmooth))
 
 end ArithCoh.Archimedean
