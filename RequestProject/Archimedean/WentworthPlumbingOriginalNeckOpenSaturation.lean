@@ -157,16 +157,19 @@ theorem OriginalBalancedCutPlumbing.neckSlice_seam_iff
       (pl.t.arg-theta) (Real.exp_pos a).le
     rw [h, norm_zero] at hNorm
     exact (ne_of_gt (Real.exp_pos a)) hNorm.symm
-  change (hp ∧
+  change
+    ((pl.plus.seamPoint theta).val ∈
+        pl.plus.originalChart.source ∧
       pl.plus.originalChart
         (pl.plus.seamPoint theta).val ∈ W) ↔
-    (hm ∧
+    ((pl.minus.seamPoint (pl.t.arg-theta)).val ∈
+        pl.minus.originalChart.source ∧
       pl.minus.originalChart
         (pl.minus.seamPoint (pl.t.arg-theta)).val ≠ 0 ∧
       pl.t / pl.minus.originalChart
         (pl.minus.seamPoint (pl.t.arg-theta)).val ∈ W)
   rw [pl.plus.seamPoint_chart, pl.minus.seamPoint_chart,
-    pl.plusCircle_eq_div theta]
+    ← pl.plusCircle_eq_div theta]
   simp only [hp, hm, hwNonzero, true_and]
 
 /-- Membership in the original PREGLUED open slice is invariant
