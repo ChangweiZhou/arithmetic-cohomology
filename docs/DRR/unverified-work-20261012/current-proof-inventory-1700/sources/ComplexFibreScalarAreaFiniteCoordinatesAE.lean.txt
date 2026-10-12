@@ -1,0 +1,102 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGlobalAreaPositiveChartAE
+public import RequestProject.Archimedean.ComplexFibreScalarAreaFiniteCoordinatesSmooth
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+set_option autoImplicit false
+
+/-! Literal representatives of the existing scalar-area/finite-coordinate
+comparison. Smooth approximation and two actual almost-everywhere convergent
+subsequences identify the original completed coordinate. No representative
+compatibility or local Sobolev premise is assumed. This is an uncompiled
+candidate until its original-geometry dependency slice has been checked. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace MeasureTheory Set Filter
+open ArithCoh.Curves
+open scoped Topology ENNReal
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance : MeasurableSpace (ComplexRationalPoint C σ) :=
+  borel (ComplexRationalPoint C σ)
+local instance : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
+local notation "H" => complexFibreCanonicalUnitMetric C σ hSmooth
+local notation "μ" => complexFibreGlobalAreaMeasure C σ hSmooth O P A
+local notation "e" => complexFibreUnitLineScalarAreaL2Equiv C σ hSmooth P A
+local notation "Co" => complexFibreLineL2FiniteCoordinates C σ hSmooth O P A H
+
+/-- The actual area-L² input has the expected literal finite chart
+coordinate wherever the genuine partition weight is positive. -/
+theorem complexFibreScalarAreaFiniteCoordinates_ae
+    (u : Lp ℂ 2 μ) (i : P.frames) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+      0 < P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) →
+      Co ((e).symm u) i z =
+        (P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) : ℂ) *
+          complexFibreCanonicalUnitCoefficient C σ hSmooth i.val z *
+          u ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) := by
+  let S := complexFibreSmoothScalarToAreaL2 C σ hSmooth P A
+  obtain ⟨s, hs, hlim⟩ := mem_closure_iff_seq_limit.mp
+    (complexFibreSmoothScalarToAreaL2_denseRange C σ hSmooth P A u)
+  choose f hf using hs
+  have hseq : s = fun n => S (f n) := funext (fun n => (hf n).symm)
+  rw [hseq] at hlim
+  obtain ⟨ns, hns, hpoint⟩ :=
+    (tendstoInMeasure_of_tendsto_Lp hlim).exists_seq_tendsto_ae
+  have hglobal : ∀ᵐ p ∂μ,
+      Tendsto (fun n => (f (ns n)).val p) atTop (𝓝 (u p)) := by
+    filter_upwards [hpoint, ae_all_iff.mpr (fun n =>
+      complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A (f n))]
+      with p hp heq
+    simpa only [S, heq] using hp
+  have hpull := complexFibreGlobalArea_ae_positive_chart
+    C σ hSmooth O P A i hglobal
+  have hcont : Continuous (fun v : Lp ℂ 2 μ => Co ((e).symm v) i) :=
+    (continuous_apply i).comp ((Co).continuous.comp (e).symm.continuous)
+  have hc := hcont.continuousAt.tendsto.comp (hlim.comp hns.tendsto_atTop)
+  obtain ⟨ks, hks, hcoord⟩ :=
+    (tendstoInMeasure_of_tendsto_Lp hc).exists_seq_tendsto_ae
+  have hform := ae_all_iff.mpr (fun n =>
+    complexFibreScalarAreaFiniteCoordinates_smooth_ae C σ hSmooth P A (f n) i)
+  filter_upwards [hpull, hcoord, hform] with z hz hc hzform
+  intro hzt hpos
+  have hu := (hz hzt hpos).comp hks.tendsto_atTop
+  let w : ℂ :=
+    (P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) : ℂ) *
+      complexFibreCanonicalUnitCoefficient C σ hSmooth i.val z
+  have hw : Tendsto
+      (fun n => w * (f (ns (ks n))).val
+        ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z)) atTop
+      (𝓝 (w * u ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z))) :=
+    tendsto_const_nhds.mul hu
+  apply tendsto_nhds_unique hc
+  convert hw using 1
+  funext n
+  exact hzform (ns (ks n)) hzt
+
+/-- The original scalar-area zero condition transports to the existing
+finite coordinate, on the same geometric set in a positive chart. -/
+theorem complexFibreScalarAreaFiniteCoordinates_zero_on_ae
+    (u : Lp ℂ 2 μ) (i : P.frames) (S : Set (ComplexRationalPoint C σ))
+    (hzero : ∀ᵐ p ∂μ, p ∈ S → u p = 0) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+      0 < P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) →
+      (complexFibreLineFrameChart C σ hSmooth O i.val).symm z ∈ S →
+      Co ((e).symm u) i z = 0 := by
+  have hz := complexFibreGlobalArea_ae_positive_chart C σ hSmooth O P A i hzero
+  filter_upwards [hz, complexFibreScalarAreaFiniteCoordinates_ae
+    C σ hSmooth P A u i] with z hz hc
+  intro hzt hpos hS
+  rw [hc hzt hpos, hz hzt hpos hS, mul_zero]
+
+end ArithCoh.Archimedean
+end
