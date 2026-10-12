@@ -105,7 +105,7 @@ theorem complexFibreActualExteriorBoundedFourierDefectReal_twoCircle
       Continuous (fun y : E =>
         beta * (gamma * coeff ((y : E) : HC) n -
                 coeff ((R y : E) : HC) n)) :=
-    continuous_const.mul (continuous_const.mul hId |>.sub hR)
+    continuous_const.mul ((continuous_const.mul hId).sub hR)
   have hClosed : IsClosed S := isClosed_eq hLeft hRight
   have hCore (v : (complexFibreActualExteriorRealDtNRealOperator
       C σ hSmooth P A j a hAj).domain) : (v : E) ∈ S := by
