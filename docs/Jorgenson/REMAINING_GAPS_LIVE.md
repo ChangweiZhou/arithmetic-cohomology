@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `31ee43983ec582f6cfc0103236edb73f58328d72`
+**Latest audited source-edit head:** `c9b10b724e234437865d0f03868bb7fed62234db`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Evaluate all three twisted spin determinants via actual x/y/diagonal index-two cover scalar determinants, then identify original closed Dolbeault/Dirac spin graph and zero-mode/Quillen normalization | **LEADING REMAINING ELLIPTIC MATHEMATICAL CUT; PARTIAL SOURCE CANDIDATE** | `ForwardSpinCoverDeterminantRatio`, `ForwardSpinCoverOriginalDirichlet` give original heat/Fourier ratio. J08 scalar eta value is now SOURCE-level available. Missing each cover's correct primitive periods/scaling and canonical closed twisted spin operator/Quillen frame |
+| **J09** | Genuine x/y/diagonal index-two original covering scalar determinants, all three twisted spin Fourier eta constants, then ORIGINAL closed spin Dolbeault/Laplacian graph and zero-mode/Quillen frame | **FOURIER/COVER SOURCE CANDIDATES CONSTRUCTED; J09d CLOSED GEOMETRIC OPERATOR STILL OPEN** | Iteration 4: `ForwardSpinCoverReducedPeriodSpectrum`, `ForwardSpinCoverReducedDirichlet`, `ForwardSpinCoverReducedPoleClear`, `ForwardSpinCoverRawScalarDeterminantEta`, `ForwardSpinCoverThreeTwistedEta` give exact cover spectral scaling, analytic continuation, eta constants. `ForwardSpinCoverDeckFourierCore` and `ForwardSpinCoverDeckGraphNorm` give deck eigensectors and weighted Fourier graph sums. Missing actual geometric-cover L² unitary, closed twisted spin operator and canonical Quillen/Serre frame; see `ITERATION_4_J09_SPIN_COVER_DECK_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -70,7 +70,7 @@ The **global paper-level** path remains simultaneously blocked by
 J11–J16. The J07–J10 elliptic program cannot alone finish the
 universal Jorgenson theorem.
 
-### Active mathematical path after iteration 3
+### Active mathematical path after iteration 3 (historical)
 
 The J07 original Kronecker source and J08 original RAW scalar determinant
 source now form a complete SOURCE-LEVEL candidate chain, but none of its
@@ -93,6 +93,44 @@ J09 actual twisted operator / index-two covering determinant constants
 J10 (elliptic a(1)=0 canonical norm) and J11–J17 (compact family,
 plumbing, curvature, genus zero and global recurrence) remain open.
 A scalar determinant is NOT a global Quillen/Faltings isometry.
+
+### Active mathematical path after iteration 4
+
+The J09 covering spectral and twisted FOURIER determinant endpoints
+now have seven explicit SOURCE-LEVEL producers, including the
+previously missing primitive-length metric factors and holomorphic
+cover/reduced-scalar zeta derivative transport. The new leading
+mathematical gap is **J09d: actual geometric L² unitary and CLOSED
+twisted Dolbeault/Laplacian operator comparison**.
+
+| J09 subcut | Precise status after iteration 4 |
+| --- | --- |
+| J09a primitive x/y/diagonal periods, cover-area and raw Fourier eigenvalue scale | SOURCE candidate constructed: `ReducedPeriodSpectrum` |
+| J09b original independently heat-defined cover zeta ↔ reduced raw scalar near zero, all three cover eta determinants and spin Fourier eta ratios | SOURCE candidate constructed: `ReducedDirichlet`, `ReducedPoleClear`, `RawScalarDeterminantEta`, `ThreeTwistedEta` |
+| J09c original deck involution, even/odd coefficient lifts, Fourier eigenoperator intertwining and weighted graph-domain `ell²` norm splitting | SOURCE candidate constructed: `DeckFourierCore`, `DeckGraphNorm` |
+| **J09d actual geometric quotient L² cover/unitary and anti-invariant CLOSED operator/flat spin-section graph** | **OPEN MATHEMATICAL PRODUCER**. Fourier coefficient core is not an L² quotient map |
+| **J09e canonical spin Quillen/Serre frame, scalar zero-mode norm, Dolbeault vs scalar Laplacian factor, all 2π constants** | **OPEN MATHEMATICAL PRODUCER**, leading into J10 `a(1)=0` |
+
+The actual ORIGINAL covering scalar determinants have target values
+
+```
+D_cover,x = b²*|eta(tau/2)|⁴
+D_cover,y = 4*b²*|eta(2*tau)|⁴
+D_cover,diagonal = b²*|eta((1+tau)/2)|⁴.
+```
+
+By the actual existing heat/zeta cover/base direct sum, the THREE
+nontrivial original FOURIER half-spin zeta determinant source values are
+
+```
+D_spin,x = |eta(tau/2)/eta(tau)|⁴
+D_spin,y = 4*|eta(2*tau)/eta(tau)|⁴
+D_spin,diagonal = |eta((1+tau)/2)/eta(tau)|⁴.
+```
+
+These are source candidates and NOT a proof of the global Jorgenson
+Quillen/Faltings isometry. J10–J17 remain OPEN. Source-level acceptance
+does NOT mean Lean kernel certification.
 
 ## Iteration history — append-only
 
@@ -208,22 +246,66 @@ A scalar determinant is NOT a global Quillen/Faltings isometry.
   closed Dolbeault/Dirac + Quillen normalization. J10–J17 remain open.
 - **No Lean/Lake compilation, tests, GitHub Actions or new branch.**
 
+### Iteration 4 — 2026-10-12, current
+
+- Start branch head: `ab564677410af64fbf9bb7bf00fe134a40b3d7dc`.
+- **J09a actual covering primitive geometry:** `ForwardSpinCoverReducedPeriodSpectrum.lean`
+  constructs the true cover reduced moduli `tau/2, 2*tau, (1+tau)/2`,
+  primitive real length squares `4,1,4`, area `2b`, and the
+  pointwise equality of original cover Fourier eigenvalues with
+  reduced original scalar raw eigenvalues divided by length square.
+- **J09b original analytic cover comparison:**
+  `ForwardSpinCoverReducedDirichlet.lean` proves the actual positive
+  cover/reduced scalar index equivalence and `Re(s)>1` zeta scale.
+  `ForwardSpinCoverReducedPoleClear.lean` gives a holomorphic
+  cover pole-clearer, identifies it with the genuinely old original
+  raw scalar pole-clearer by analytic uniqueness, and proves
+  equality of the independent zetas on a neighborhood of zero.
+  `ForwardSpinCoverRawScalarDeterminantEta.lean` derives each
+  genuine cover scalar eta determinant from `Z_cover(0)=-1`.
+  `ForwardSpinCoverThreeTwistedEta.lean` derives all three actual
+  shifted spin Fourier determinant eta ratios from the existing
+  cover/base spectral direct sum.
+- **J09c original deck graph producer:**
+  `ForwardSpinCoverDeckFourierCore.lean` constructs involutive
+  deck ±1 grading, even/odd lifts and eigenmultiplier intertwining.
+  `ForwardSpinCoverDeckGraphNorm.lean` splits actual
+  `(1+lambda²)|coefficient|²` summability domains and squared
+  Fourier graph norms into untwisted and twisted sectors.
+  This is weighted coefficient `ell²`, NOT YET a geometric
+  quotient L² isometry or a closed spin operator theorem.
+- **Static audit/repairs:** Seven new Lean modules and 65
+  declarations, no `sorry`, `admit`, or new axiom declarations
+  in read-only source inspection. Two textual repairs in the same
+  original branch: balanced seven cast parentheses in eta theorem
+  statements and avoided an accidental nested Lean comment opener.
+  Three exact mode-scaling identities were independently checked on
+  12 deterministic integer/real tuples with zero numerical error.
+  NONE of these checks is Lean compilation or kernel certification.
+- Created detailed handoff:
+  `ITERATION_4_J09_SPIN_COVER_DECK_20261012.md`.
+- **First remaining mathematical cut: J09d**, actual reduced
+  covering quotient L² unitary, deck anti-invariant Hilbert summand,
+  and CLOSED original flat spin Dolbeault/Laplacian graph. J09e/J10
+  require canonical Quillen and Serre norms. J11–J17 remain open.
+- **No Lean/Lake compilation, GitHub Actions/CI or new branch.**
+
 ## Next-iteration protocol
 
-1. Fetch current head and THIS ledger first; examine concurrent
-   changes before writing. Work ONLY on `jorgenson/branch`.
-2. Begin at J09 by examining `ForwardSpinCoverParityIndex`,
-   `ForwardSpinCoverSpectralControl`,
-   `ForwardSpinCoverOriginalDirichlet`,
-   `ForwardSpinCoverDeterminantRatio`, and the J08 original RAW
-   scalar determinant source. Attach the actual x/y/diagonal
-   double-cover primitive lattice periods and spectral rescaling
-   to the independent scalar zetas, then derive the three genuine
-   spin eta determinant values, with correct scalar/spin zero modes.
-3. The original CLOSED twisted Dolbeault/Dirac graph and canonical
-   Quillen/Serre determinant frame are independent follow-on J09/J10
-   producers. Do not call an eta-valued Fourier ratio a canonical
-   Quillen isometry.
-4. Append iteration evidence and update status rows every round;
-   retain prior entries unchanged. Keep SOURCE vs historical
-   certified distinctions explicit. No Lean/Lake/CI/Actions.
+1. Fetch current head and THIS ledger. Work only on
+   `jorgenson/branch`; examine concurrent branch updates first.
+2. Target J09d. Use the pre-existing geometric quotient/closed
+   scalar graph `ForwardFlatTorusComplexQuotient`,
+   `ForwardFlatTorusComplexClosed` and the new
+   `ForwardSpinCoverDeckFourierCore`/`DeckGraphNorm` modules.
+   Construct the TRUE L² cover-deck unitary and its anti-invariant
+   closed operator restriction, with correct Haar-to-Euclidean area
+   and primitive-length rescaling. Do not repeat eta calculations.
+3. Identify the actual twisted spin line section space and
+   Dolbeault/Dirac graph, including correct operator factor,
+   then the canonical spin/Serre/Quillen frame and genus-one
+   `a(1)=0` normalization (J09e/J10).
+4. Keep J11–J17 unchanged until original geometric/spectral
+   producer progress. Append a dated ledger entry in EVERY round;
+   distinguish all SOURCE CANDIDATES from genuinely kernel-checked
+   Lean theorems. Do not run Lean/Lake/CI/Actions.
