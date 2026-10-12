@@ -2,6 +2,8 @@ module
 
 public import RequestProject.Archimedean.WentworthForwardSignedHaarNuclear
 public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
@@ -100,6 +102,41 @@ theorem signedHaarTransferComposed_total_norm_le
       mul_le_mul_of_nonneg_left
         (twoSidedTransferSymbolWeight_tsum_bound eps heps0 heps1).2
         (norm_nonneg E)
+
+
+/-- Quantitative O(eps) on the entire half-radius range.
+The numerical 32 is uniform, and the only operator input
+is the bound on the actual harmonic continuation inverse. -/
+theorem signedHaarTransferComposed_linear_small_eps
+    (eps : ℝ) (heps0 : 0 ≤ eps) (hepsHalf : eps ≤ 1 / 2)
+    (E : H →L[ℂ] H) (K : ℝ) (hK : 0 ≤ K)
+    (hE : ‖E‖ ≤ K) :
+    (∑' n : ℕ, ‖signedHaarTransferComposed eps E n‖) ≤
+      32 * K * eps := by
+  have heps1 : eps < 1 := by linarith
+  have hhalf : (1 / 2 : ℝ) ≤ 1 - eps := by linarith
+  have hden : 0 < 1 - eps := by linarith
+  have hcube : (1 / 8 : ℝ) ≤ (1 - eps) ^ 3 := by
+    have hh := pow_le_pow_left₀
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) hhalf 3
+    norm_num at hh ⊢
+    exact hh
+  have hMul : (4 : ℝ) * eps ≤
+      (32 * eps) * (1 - eps) ^ 3 := by
+    have hh := mul_le_mul_of_nonneg_left hcube
+      (show (0 : ℝ) ≤ 32 * eps by positivity)
+    nlinarith
+  have hRatio : 4 * eps / (1 - eps) ^ 3 ≤ 32 * eps :=
+    (div_le_iff₀ (pow_pos hden 3)).mpr hMul
+  calc
+    (∑' n : ℕ, ‖signedHaarTransferComposed eps E n‖) ≤
+        ‖E‖ * (4 * eps / (1 - eps) ^ 3) :=
+      signedHaarTransferComposed_total_norm_le eps heps0 heps1 E
+    _ ≤ ‖E‖ * (32 * eps) :=
+      mul_le_mul_of_nonneg_left hRatio (norm_nonneg E)
+    _ ≤ K * (32 * eps) :=
+      mul_le_mul_of_nonneg_right hE (by positivity)
+    _ = 32 * K * eps := by ring
 
 end ArithCoh.Archimedean.WentworthForward
 end
