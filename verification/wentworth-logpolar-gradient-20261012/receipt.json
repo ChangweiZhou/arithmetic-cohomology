@@ -1,0 +1,87 @@
+{
+  "at_utc": "2026-10-12T08:50:19.354602+00:00",
+  "session": 56409,
+  "captured_exit": 0,
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/WentworthLogPolarGradientTransport.lean",
+      "source_sha256": "5ad04b00652d6f5c5d270f7f50040cabad911b959e7055a53090c9c7b65dcfb9",
+      "compiler": {
+        "started_at_utc": "2026-10-12T08:49:09.790549+00:00",
+        "finished_at_utc": "2026-10-12T08:49:14.324777+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarGradientTransport.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarGradientTransport.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarGradientTransport.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarGradientTransport.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarGradientTransport.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarGradientTransport.lean": "5ad04b00652d6f5c5d270f7f50040cabad911b959e7055a53090c9c7b65dcfb9"
+        },
+        "source_unchanged": true,
+        "seconds": 4.534,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4396012,
+          "VmSize": 4331540,
+          "VmHWM": 1668372,
+          "VmRSS": 1668372
+        },
+        "peak_child_rss_kb": 1668120
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-logpolar-gradient-20261012/logs/WentworthLogPolarGradientTransport.log",
+      "log_sha256": "c8401ca8413b6cca3688e02dc2a7f2a5bb31622a5f47a85209a7465868ac0e86"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthLogPolarGradientTransportAudit.lean",
+      "source_sha256": "fac5de7183b41ff3d46c19f52b1fd1903ad1640c4aafa0958119c8fb938be237",
+      "compiler": {
+        "started_at_utc": "2026-10-12T08:49:25.533642+00:00",
+        "finished_at_utc": "2026-10-12T08:49:38.841795+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/WentworthLogPolarGradientTransportAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/logpolar-gradient-0844/WentworthLogPolarGradientTransportAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarGradientTransportAudit.lean": "fac5de7183b41ff3d46c19f52b1fd1903ad1640c4aafa0958119c8fb938be237"
+        },
+        "source_unchanged": true,
+        "seconds": 13.308,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5297372,
+          "VmSize": 5231848,
+          "VmHWM": 3255824,
+          "VmRSS": 3255824
+        },
+        "peak_child_rss_kb": 3255644
+      },
+      "axiom_reports": 5,
+      "log": "verification/wentworth-logpolar-gradient-20261012/logs/WentworthLogPolarGradientTransportAudit.log",
+      "log_sha256": "d0a71662ae08deea6d67788c284727b14a115f4e6b74a1a9d531a86f19a3d74c"
+    }
+  ],
+  "source_count": 15,
+  "new_checked_sources": 2,
+  "standard_only_reports": 5,
+  "scope": "The literal logarithmic coordinate differential transports arbitrary L2 Cartesian gradient fields with exact energy identity",
+  "full_branch_acceptance": false
+}
