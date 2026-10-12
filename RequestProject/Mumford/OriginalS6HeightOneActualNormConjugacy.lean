@@ -270,7 +270,13 @@ theorem originalS6HeightOnePositiveNorm_conjugacy :
     originalPositiveNormS6SourceTransport,
     originalPositiveNormS6TargetTransport, LinearEquiv.trans_apply,
     LinearEquiv.symm_trans_apply]
-  exact LinearEquiv.congr_fun hPrincipal
+  have hAt := LinearEquiv.congr_fun hPrincipal
     ((originalQ2Q1ToPrincipal C E a v) z)
+  -- Both sides are transported BACK from the same principal
+  -- P/B line to the literal original localized S6 P/B ideal.
+  have hBack := congrArg
+    (fun y => (originalPOverBToPrincipal C E a v).symm y) hAt
+  simpa only [LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply,
+    LinearEquiv.symm_apply_apply] using hBack
 
 end ArithCoh.Mumford.OriginalS6Divisor
