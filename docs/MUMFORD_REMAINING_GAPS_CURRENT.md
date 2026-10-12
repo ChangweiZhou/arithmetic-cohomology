@@ -7,7 +7,7 @@
 
 **This file is the living gap register. Update it in EVERY subsequent Mumford iteration.**
 
-**Latest checkpoint:** 2026-10-12, iteration H3 — explicit true-field semilinear determinant transport, original Cartier local B/P/T reference bases and nonzero scalars δB,δP,δT, exact principal generator formulas for localized original S6 Q1/Q2/B, and coefficient-one evaluation of the ACTUAL local positive-norm LINEAR map are authored as UNCOMPILED SOURCE CANDIDATES. Remaining G1.8: prove the actual exterior/dual semilinear conjugacy square equating that positive norm map in the fixed global K-ideal coordinates to δP²/(δT·δB).
+**Latest checkpoint:** 2026-10-12, iteration H4 — the ACTUAL local positive norm LINEAR map has a complete source-level coordinate-conjugacy candidate from its genuine coefficient-one geometric generator; that candidate is specialized to the ORIGINAL S6 Q2/Q1 and P/B localized integral ideals via δT/δP/δB principal frames. Explicit original S6 normalized generator identity also authored. **G1.8 is SOURCE-COMPLETE AS A CANDIDATE, NOT KERNEL-CERTIFIED. G1.9 atlas/frame/localization naturality and global descent are the next mathematical obstruction.**
 Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological detailed history; this file is the concise CURRENT frontier. Mark a gap closed only after establishing the actual requested mathematical map with its intended normalization, and distinguish authored candidates from successful kernel validation.
 
 ## Gap table
@@ -21,8 +21,8 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 | G1.5 | Positive local norm `det(T) ⊗ det(P)^vee ≃ det(P) ⊗ det(B)^vee` | Local R-linear exterior/determinant-ideal maps authored | Kernel verification; ensure all basis, dual and frame naturality, including rank and scalar factors. |
 | G1.6 | Actual global original divisor modules B,P,T finite projective over O_K | Source candidates staged | Kernel verification; check original H0-to-chart projectivity and both genuine geometric multiplication/module actions. |
 | G1.7 | **Actual height-one localized geometry and local norm**: B_v,P_v,T_v finite free, true B_v-linear m_v, local positive S6 determinant ideal map | **New source candidates this iteration** | Kernel verification; verify local-algebra tensor/base change, `extendedInsertion` pure-tensor normalization and localization ring typeclass assumptions. |
-| **G1.8** | **Normalize genuine height-one positive norm map in original global S6 Q1/Q2/B bases** | **SCALAR & GENERATOR DATA AUTHORED; MAP-CONJUGACY OPEN, NOT VERIFIED** | Newly constructed true Fv-to-K semilinear determinant transport, actual original local B/P/T K-bases, exact nonzero δB/δP/δT reference scalars with finite reindexing signs, `span_Rv(Q1)=span{δP}`, `span_Rv(Q2)=span{δT}`, `span_Rv(det B)=span{δB}`, and native positive norm LINEAR MAP evaluated on geometric determinant/dual-frame generators with coefficient 1. **Still prove the exterior/dual tensor diagram relating that actual local map to the original K-coordinate ratio, with scalar δP²/(δT·δB), then verify choice independence.** All these new declarations are uncompiled candidates. |
-| G1.9 | Independence and gluing of height-one positive norm maps | OPEN | After completing the G1.8 exterior/dual semilinear map-conjugacy square, prove actual local-map equality under atlas/frame changes, localization and common refinements, including coherent rank/index permutation signs. Descend over Spec(O_K) with no ad hoc scalars. |
+| **G1.8** | **Actual positive norm linear map in unchanged original S6 Q2/Q1 and P/B local integral ideals** | **FULL MAP-CONJUGACY CANDIDATE AUTHORED — UNCOMPILED** | `positiveMap_coordinateConjugacy` upgrades the ACTUAL norm's geometric coefficient-one generator to equality of the ENTIRE Rv-linear map via cyclic `Rv ⊗ Dual Rv`; `positiveMap_principalConjugacy` transports the map to exact δT/δP/δB principal ideals; `originalS6HeightOnePositiveNormOnQuotients` is DEFINED BY conjugating the real `originalOmegaLocalPositiveNormExterior`, not by a scalar; `originalS6HeightOnePositiveNorm_conjugacy` proves equality to the principal norm map; `originalS6HeightOnePositiveNorm_generator` fixes the original Q2/Q1 and P/B elements. The exact K-coordinate factor remains ρv=δP²/(δT δB). **All new files are UNCOMPILED, requiring later kernel certification and verification of precise Lean APIs/signs.** |
+| **G1.9** | **Actual local-map atlas/frame independence, overlap compatibility and global gluing** | **OPEN — NEXT PRIORITY** | From the new ACTUAL original Q2/Q1 positive norm map, construct the Bv-linear morphisms induced by genuine original omega atlas changes, prove the multiplication squares after base change via `originalOmegaS6FrameChange_norm_hMult` and `localNormSquareAlongMultiplication_natural`, lift to exterior/dual and fixed original S6 delta coordinates, then prove cocycle and height-one/global descent as equality of integral maps. Do NOT infer gluing merely from basis independence or Picard-class equalities. |
 | G1.10 | Original global line equivalence `Q2 ⊗ Q1^vee ≃ N_{E/S}(omega|E)` | OPEN | Construct an actual integral map as global descent of G1.8–9; mere equality of Picard classes/Steinitz classes is inadequate. |
 | G1.11 | Intrinsic global Deligne pairing and presentation independence | OPEN | Identify SAME normalized norm line with original Deligne pairing; prove independence of effective canonical divisor E, base change, and geometric transition choices. |
 | **G2.1** | **Non-tautological generic Mumford exponent-13 isomorphism / section** | **OPEN** | Produce from original determinant complexes (not a placeholder line or formal Picard identity); prove functoriality and exact scalar normalization. |
@@ -61,18 +61,15 @@ Keep `docs/MUMFORD_TAKEOVER_CRITICAL_PATH_2026-10-12.md` as the chronological de
 
 ## Decision for the next iteration
 
-**Concentrate exclusively on the remaining MAP-level G1.8 square.** Its input data are no longer to be hypothesized:
+**G1.9 is the next actual mathematical frontier.** Do NOT build another principal-line formalism or simply repeat G1.8 scalar calculations.
 
-- `originalOmegaHeightOnePositiveNorm_generator`: actual localized positive norm is coefficient 1 on original Cartier B/P/T determinant/dual-frame generators.
-- `originalOmegaQ1LocalIdeal_generator`, `originalOmegaSquaredQ2LocalIdeal_generator`, `originalCartierBLocalIdeal_generator`: exact local principal *ideals* in unchanged global S6 K-coordinates.
-- `originalOmegaQ1LocalScalar`, `originalOmegaSquaredQ2LocalScalar`, `originalCartierBLocalScalar`: original nonzero reference determinant scalars with explicit local-to-original field transport and index reindexing.
-- `originalOmegaLocalPositiveNormScalar_coordinate`: exact nonzero ratio δP²/(δT·δB), with the positive Q2/Q1 orientation.
-- `originalS6ActualLocalGenericKLinear`: the actual semilinear Fv-to-K equivalence promoted to a true K-linear map via the transported action; use it to build top-exterior and contravariant dual transports, not an arbitrary new norm map.
-- Existing native `FiniteExteriorBaseChangeNaturality` and `DRR.PairingMaps.quotient_naturality` should be reused for the final commuting diagram.
+1. Use `originalS6HeightOnePositiveNormOnQuotients` (the map defined from the original geometric multiplication) and its genuine original source/target coordinate transports.
+2. For two independently chosen original affine omega atlases `a,b`, instantiate the real finite-divisor chart-section isomorphisms `originalOmegaS6FrameChange` / `originalOmegaSquaredS6FrameChange` on the ACTUAL localized Bv-modules; prove the same Bv-linear multiplication compatibility after base change. Reuse `originalOmegaS6FrameChange_norm_hMult` and `FiniteNormSquare.localNormSquareAlongMultiplication_natural`.
+3. Upgrade this to actual LOCAL exterior and contravariant dual line-map naturality, retaining `δT,δP,δB` and the original finite-index reindexing signs; require equality of actual maps, not class or rank.
+4. Prove common-refinement compatibility and independence of atlas and local frame, then construct the global integral Q2/Q1 norm equivalence (G1.10) by height-one descent.
+5. Beyond Gate I remain G1.11 geometric Deligne pairing and canonical divisor choice independence; G2 Mumford-13 and vertical/discriminant orders; G3 original Quillen/Deligne isometry and arithmetic-degree DRR identity.
 
-**Prove equality of ACTUAL linear maps**, on every element or on a verified generating set of the true invertible local lines, between the local `originalOmegaLocalPositiveNormExterior` and its original K-reference counterpart. A numerical scalar identity or equality in Picard group does NOT finish G1.8. Only after that, address G1.9 gluing, G1.10 global integral norm-line, G1.11 Deligne pairing, G2 Mumford-13, and G3 metrics.
-
-Every newly authored theorem remains UNCOMPILED because the user prohibited Lean compilation; treat source declarations as candidates, not certified completions.
+**All H4 modules remain UNCOMPILED SOURCE CANDIDATES by explicit user direction.** Keep the status honest until kernel verification is permitted.
 
 ## Historical audit
 
@@ -132,3 +129,21 @@ The 8 new Lean modules are:
 **Status shift:** The exact K-reference scalar is now derived from genuine local geometry and the true local norm map's coefficient-one frame normalization is authored. **Remaining open substep:** prove naturality of the *actual* positive norm linear map under these semilinear/exterior/dual coordinate transports; the δ ratio formula alone is not this map-level theorem. After this, G1.9 gluing.
 
 **No kernel certification:** these are source-only candidates; the status row is deliberately not marked complete.
+
+
+## Changes in iteration 2026-10-12, checkpoint H4 — G1.8 full integral positive norm map
+
+**Source commits:** `644885c5`, `b4ee7da2`, `b875bbad`, `1ca5670b`, `899fff33`, `169f11d2`, `b9a77e9c`, `37140880`.
+**Verification:** Source-only; no Lean/Lake compilation, Actions or axiom audit. New theorem statements have **NOT** been kernel-checked.
+
+**New modules:**
+
+- `FiniteNormPositiveCoordinateConjugacy.lean`: proves an R-linear endomorphism of `R ⊗_R (Dual_R R)` is determined by its actual `1 ⊗ id` generator; uses this to upgrade a genuine positive norm *generator identity* to equality of **whole positive line maps** in determinant and contravariant dual coordinates.
+- `FiniteNormPositiveGeometricConjugacy.lean`: applies that lemma to the actual constructed `localOriginalPositiveNormRatio b m`, using native `detCoordinate` of the real B/P/T multiplication frames and the existing exact `localOriginalPositiveNormRatio_generator`.
+- `FiniteNormPositivePrincipalConjugacy.lean`: constructs true `LinearEquiv.toSpanNonzeroSingleton` principal ideal frames for any nonzero δT,δP,δB and their forced dual transports; proves the **actual** positive map, conjugated to these principal ideals, equals the principal-coordinate normal form on **every element**.
+- `OriginalS6HeightOneActualNormConjugacy.lean`: instantiates these constructions with the same original curve C, finite Cartier E and true localized Bv/P'v/T'v geometric multiplication; uses exact old S6 Q2,Q1,B principal ideal equalities to build honest source/target integral line maps; defines `originalS6HeightOnePositiveNormOnQuotients` as a CONJUGATE OF THE ALREADY CONSTRUCTED GEOMETRIC POSITIVE NORM (not an arbitrary norm map), and authors `originalS6HeightOnePositiveNorm_conjugacy` to the normalized original-K-coordinate principal map.
+- `OriginalS6HeightOneActualNormGenerator.lean`: proves the principal norm sends its δT⊗δP-dual normalized generator to δP⊗δB-dual, and specializes to the same actual original local Q2/Q1 and P/B integral sections using the full map conjugacy.
+
+**Source-only repairs:** corrected an invalid element-level ext tactic in `FiniteNormPositiveCoordinateConjugacy`; made the original local geometric P/B dual frame identities explicit and inserted the necessary transport back along the P/B principal-to-original equivalence in the specialized map equality.
+
+**Mathematical frontier:** G1.8 has a map-level proof *candidate* spanning the actual original local positive norm and fixed original S6 quotient ideals. No claim of successful Lean elaboration or kernel acceptance; run no compilation under current user instruction. G1.9 is next and genuinely OPEN: prove the same local positive map is invariant under original affine atlas changes and height-one overlap/base-change and glue it as an ORIGINAL GLOBAL integral map. G1.10 and G1.11 (global norm/Deligne pairing and choice independence), G2 (true Mumford-13 and vertical orders), G3 (Quillen/Deligne isometry and arithmetic-degree identity) remain OPEN.
