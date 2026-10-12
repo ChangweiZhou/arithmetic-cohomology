@@ -151,4 +151,26 @@ theorem genusTwo_branch_implicit_regular (t x : ℂ)
   · exact h
   · exact False.elim (h (by ring))
 
+
+/-- The total family equation is EXACTLY linear in the smoothing parameter.
+The coefficient is the original elliptic normalization quartic. -/
+theorem genusTwo_family_parameter_linear (t x y : ℂ) :
+    genusTwoEquation t x y =
+      genusTwoEquation 0 x y + t * ellipticQuartic x := by
+  unfold genusTwoEquation genusTwoSextic
+  ring
+
+/-- The original smoothing parameter is transverse to the central node:
+the parameter partial derivative has value +4 there. The smoothing
+term in tangent coordinates is accordingly -4t, consistently with
+genusTwo_tangent_plumbing_identity. -/
+theorem genusTwo_family_parameter_derivative_at_node :
+    ellipticQuartic (0 : ℂ) = 4 :=
+  ellipticQuartic_at_zero
+
+theorem genusTwo_family_smooth_total_node_coefficient_ne_zero :
+    ellipticQuartic (0 : ℂ) ≠ 0 := by
+  rw [genusTwo_family_parameter_derivative_at_node]
+  norm_num
+
 end ArithCoh.Jorgenson.ForwardHyperelliptic
