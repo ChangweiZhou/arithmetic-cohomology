@@ -102,7 +102,7 @@ theorem originalUniversalDoubleEquation_restrict
       Ideal.span {((complexFibreOriginalOrderedDoubleTotal C σ).presheaf.map
         (homOfLE h).op).hom (p.t1 * p.t2)} := by
   rw [← (complexFibreOriginalOrderedDoubleIdeal C σ).map_ideal h,
-    p.doubleEq C σ, Ideal.map_span, Set.image_singleton]
+    OriginalUniversalCartierPairChart.doubleEq C σ p, Ideal.map_span, Set.image_singleton]
   rfl
 
 /-- On every genuine original affine overlap refinement
