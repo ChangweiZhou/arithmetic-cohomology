@@ -13,6 +13,6 @@ The audited endpoints use only the standard Lean axioms `propext`, `Classical.ch
 
 ## Publication and remaining work
 
-The newly checked proof additions and their supporting verification records are still queued for upload. Some prerequisite sources are already present in the repository. This status note does not replace the proofs or their evidence, and does not assert that the queued files have been published.
+The checked Lean proof additions and their ordinary Lean audit files summarized above are published with this note. Existing prerequisite sources are retained. At the user's request, the detailed source-bound verification records remain local and are not included in this source-only publication. This note summarizes those local checks; it does not replace their detailed evidence.
 
 The full canonical Mumford isomorphism and end-to-end arithmetic DRR are not yet certified complete. The determinant/adjunction attachment and the general-line-bundle finite-model and coherence steps remain open. The next supported-quotient cohomology attachment is still in progress.

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreOriginalConormalShortExact
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormalSequence
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormalSequence_shortExact

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientChart
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartTensorIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartPolynomialIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChart_isAffine
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChart_curve_preimage

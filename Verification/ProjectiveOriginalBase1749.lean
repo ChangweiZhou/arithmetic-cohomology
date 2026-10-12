@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis
+
+#print axioms ArithCoh.Projective.projectiveCoordinateFraction_exists_baseKaehlerBasis

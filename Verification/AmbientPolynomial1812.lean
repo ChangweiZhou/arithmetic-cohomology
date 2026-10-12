@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientPolynomial
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv_X

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreOriginalConormalMono
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormal_restrict_isSplitMono
+#print axioms ArithCoh.Archimedean.complexFibreOriginalConormal_mono

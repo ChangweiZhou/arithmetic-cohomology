@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.SplitCotangentBaseChange
+#print axioms ArithCoh.Archimedean.splitCotangentBaseChange_tmul
+#print axioms ArithCoh.Archimedean.splitCotangentBaseChange_injection
+#print axioms ArithCoh.Archimedean.splitCotangentBaseChange_quotient
+#print axioms ArithCoh.Archimedean.splitCotangentBaseChange_exact
+#print axioms ArithCoh.Archimedean.splitCotangentBaseChange_surjective

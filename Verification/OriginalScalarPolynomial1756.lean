@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv
+
+#print axioms ArithCoh.Projective.projectiveOriginalScalarPolynomialAlgEquiv
+#print axioms ArithCoh.Projective.projectiveOriginalScalarPolynomialAlgEquiv_X

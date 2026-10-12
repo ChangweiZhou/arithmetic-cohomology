@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.FiniteProjectivePrincipalTensorBasis
+#print axioms ArithCoh.Archimedean.finiteProjective_exists_principal_tensor_basis
+#print axioms ArithCoh.Archimedean.finiteProjective_rankOne_exists_common_principal_bases

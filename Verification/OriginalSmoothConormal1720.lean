@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreOriginalSmoothConormal
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPreimageSection_smooth
+#print axioms ArithCoh.Archimedean.complexFibreOriginalAffineConormal_retraction
+#print axioms ArithCoh.Archimedean.complexFibreOriginalAffineConormal_injective

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.AffineKaehlerCoordinateFrame
+#print axioms ArithCoh.Archimedean.exists_kaehlerCoordinateBasis_of_formallyEtale
+#print axioms ArithCoh.Archimedean.exists_affinePoint_principalKaehlerBasis
+#print axioms ArithCoh.Archimedean.exists_affinePoint_coordinateFrames

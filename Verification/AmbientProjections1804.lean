@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientProjections
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartTensorIso_hom_left
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartTensorIso_hom_right
