@@ -74,7 +74,9 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Constant pinning algebra after explicit DeligneUniversalComparison hypothesis", true)
   , ("Conditional Deligne factorization after composite geometric comparison", true)
   , ("Algebraic exactness after adjusting target by its observed defect (tautology)", true)
-  , ("Degree form / (N) shape (noether_shape_of_isometry)", true)
+  , ("Legacy (N) shape via impossible universal IsometryDegreeBridge", false)
+  , ("Fixed-scalar arithmetic Noether with both original defects (Noether.Comparison)", true)
+  , ("Node-weighted fixed-scalar assembly (source candidate; unchecked)", false)
   , ("δF as norm defect, decision A (m5DeltaF, defined)", true)
   , ("Modeled generator norm and algebraic anomaly = −logT", true)
   , ("Wentworth c_g/a(g)/a(0) defs + sum relation (WentworthConstants)", true)
@@ -100,6 +102,15 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Degree-detects-defect bridge (IsometryDegreeBridge)", false)
   ]
 
+
+/-- The old universal generator-scalar degree bridge is contradictory, as
+proved by `IsometryDegreeBridgeCounterexample.no_universal_isometryDegreeBridge`.
+Its conditional consequence must NOT be counted as a proved Noether theorem.
+The actual replacement is the fixed original scalar and integral lattice of
+`Noether.Comparison`; node specialization is recorded as uncompiled source. -/
+theorem drrIsometryLedger_noUniversalDegreeBridge :
+    ("Legacy (N) shape via impossible universal IsometryDegreeBridge", false) ∈
+      drrIsometryLedger := by decide
 
 /-- A source-level regression: the geometric Quillen metric is NOT
 constructed by the one-generator norm model. This verifies the ledger
