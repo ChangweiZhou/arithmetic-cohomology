@@ -137,3 +137,26 @@ The previous same-cover coordinate equality was sharpened to an equality of the 
 **Revised Gate I frontier:** The fixed-cover original frame-change `hMult` is now supplied as an explicit source-level theorem candidate; it is NOT YET a kernel-verified theorem. Need (i) cross-cover naturality using actual common refinements of the original `ω` sheaf, (ii) localization of the actual finite-flat divisor B and its actual quotient-section modules to finite free modules over height-one local bases, (iii) normalized identification of those local exterior determinant lines with the original global S6 integral determinant lattices `Q1,Q2`, and (iv) global sheaf/line descent to the intrinsic norm-defined Deligne pairing. Do not interpret a Picard class, fractional ideal equality or this fixed-cover section-level diagram as the global Mumford-13 isomorphism.
 
 **DRR frontier stays separate:** construct the non-tautological canonical Mumford-13 generic section from the original determinant complexes, prove its discriminant orders on ALL actual vertical fibres, obtain the global integral line isomorphism, and prove the original Quillen/Deligne metric normalization and arithmetic-degree identity.
+
+
+## 8. 2026-10-12 cross-cover step: genuine original omega common refinement and Cech models
+
+**Commits:** `04f0310b`, `372e9e83`, `597e47f2`, `93ac2c03`, `d6eced83`.
+**Execution:** NO Lean compilation, Lake, Actions, or executed axiom audit. These are source-level proof candidates, not new kernel verification receipts.
+
+### New nonduplicative geometric inputs
+
+- `OriginalOmegaTwoAtlasRefinement.lean`: from two arbitrary, potentially unrelated original finite affine omega atlases `a,b`, creates the actual common intersection cover `W_(i,j)=a.U_i ∩ b.U_j` and TWO true restricted omega-frame families. Cover equality follows from the two original covers, and affineness uses the project's existing `isAffineOpen_inf_of_isSeparated`—not a new axiom. It derives the forced original omega frame-gauge cocycle and its tensor-square counterpart on the mixed refinement.
+- `OriginalS6OmegaTwoAtlasNormNaturality.lean`: packages the two distinct ORIGINAL omega frame systems on this common cover in one true `AffineCommonFrames`; reuses the previously proved original S6 `B`-linear multiplication square and its correctly oriented `hMult` for the SAME original Cartier divisor. This is a refinement-level diagram, not by itself independence of the initial charts.
+- `OriginalS6OmegaTwoAtlasRefinementComparison.lean`: constructs actual original omega|E and omega²|E sheaf comparisons `chart(a) → chart(mixed_a) → chart(mixed_b) → chart(b)`, then proves BOTH equal the pre-existing direct original sheaf atlas comparisons. It also proves the unmodified original S6 quotient determinant lattices `Q1,Q2` are shared by the original/refined chart data. Equality of fractional lattices is not yet a normalized norm-map equality.
+
+### Existing native Cech tools explicitly reused
+
+- `OriginalS6OmegaTwoAtlasCechRefinement.lean`: uses `ClosedImmersion.arithmeticCurve_isSeparated` to derive affineness of the common refinement from the original projective embedding, constructs two actual `Curves.FiniteAffineCover` objects and their common cover, restricts the original omega frames, and uses the **existing** `Curves.cechRefine` and `cover_refine_isQuasiIso` to construct two actual original `omega` Cech quasi-isomorphisms to the SAME common complex.
+- `OriginalS6OmegaTwoAtlasCechModelTransport.lean`: applies the **existing** `Curves.GeomModel.refine` to each original finite-free Cech model; `arithCohomology_refine_independent` then gives their actual H0/H1/H2 comparison equivalences on the common refinement, without deleting the H1 torsion.
+
+### Critical gap now isolated
+
+The abstract and actual-model cohomological *refinement* comparison is no longer an unsupported premise **as source-level candidates**. Nevertheless, Gate I is **not finished**: prove naturality of the outer original-to-refinement **multiplication** maps (not only of the underlying sheaf changes), identify the actual R-linear normalized determinants of these native Cech quasi-isomorphisms with the ORIGINAL arithmetic S6 `Q1,Q2` determinant-line maps, pass through localization of finite projective B-module sections and the native local exterior-norm producer, then globalize to a functorial integral norm/Deligne-pairing equivalence. Direct equality of underlying integral lattice coordinates is not enough; graded determinant signs, torsion, base change and dependence on canonical divisor presentations remain important.
+
+Only after that can the genuinely NONTAUTOLOGICAL global Mumford-13 section, the SAME section's orders at the vertical bad fibres and its Quillen/Deligne norm comparison be claimed. None is claimed by this iteration.
