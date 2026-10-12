@@ -151,7 +151,7 @@ noncomputable def canonicalDivisorCrossEffect :
       (Module.Dual (𝓞 K) (omegaSquaredDivisorQuotient C E) ⊗[𝓞 K]
         omegaDivisorQuotient C E) :=
   ArithCoh.DRR.PairingMaps.crossEffect
-    (insertOmegaSquaredFromCanonicalDivisor C E hCanon hSquare)
+    (insertOmegaSquaredFromCanonicalDivisor C E hSquare)
     (insertOmegaFromCanonicalDivisor C E hCanon)
 
 /-- Evaluation of the ACTUAL inverse cross-effect on a decomposable
@@ -168,10 +168,10 @@ theorem canonicalDivisorCrossEffect_on_inserted_element
         (e ⊗ₜ[𝓞 K] insertOmegaFromCanonicalDivisor C E hCanon
           (d ⊗ₜ[𝓞 K] f))) =
     ArithCoh.DRR.PairingMaps.quotientDual
-      (insertOmegaSquaredFromCanonicalDivisor C E hCanon hSquare)
+      (insertOmegaSquaredFromCanonicalDivisor C E hSquare)
         (a ⊗ₜ[𝓞 K] b) ⊗ₜ[𝓞 K] (e d • f) :=
   crossEffect_tmul_insert
-    (insertOmegaSquaredFromCanonicalDivisor C E hCanon hSquare)
+    (insertOmegaSquaredFromCanonicalDivisor C E hSquare)
     (insertOmegaFromCanonicalDivisor C E hCanon) a b d e f
 
 /-- The ORIGINAL structure determinant is now present on both
