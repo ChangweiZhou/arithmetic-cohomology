@@ -475,3 +475,9 @@ The narrow unchanged-body spectral-gap and exponential-decay producers now pass.
 
 [Checked narrow regularized heat Mellin remainder](HEAT_MELLIN_REMAINDER_MILESTONE_20261012.md)
 The narrow regularized heat remainder now has a genuine convergent and holomorphic Mellin transform across zero, with all four audit reports checked. The actual square-torus spectral-zeta evaluation remains open.
+
+[Checked actual square theta functional-equation data](SQUARE_THETA_FE_PAIR_MILESTONE_20261012.md)
+The actual square Gaussian theta sum now supplies the full analytic functional-equation data: continuity, rapid decay, Poisson reciprocity and both computed constant terms. No determinant value is assumed.
+
+[Checked narrow positive heat Mellin convergence](HEAT_POSITIVE_MELLIN_CONVERGENCE_MILESTONE_20261012.md)
+The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-module closure. Its small-time and large-time bounds are derived, while Dirichlet interchange remains a separate producer.

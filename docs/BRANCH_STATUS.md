@@ -62,6 +62,8 @@ dated reports remain historical evidence.
 52. [Checked narrow heat-to-spectral-counting proof extraction](Jorgenson/HEAT_SPECTRAL_COUNTING_MILESTONE_20261012.md).
 53. [Checked narrow positive spectral gap and heat decay](Jorgenson/HEAT_SPECTRAL_GAP_MILESTONE_20261012.md).
 54. [Checked narrow regularized heat Mellin remainder](Jorgenson/HEAT_MELLIN_REMAINDER_MILESTONE_20261012.md).
+55. [Checked actual square theta functional-equation data](Jorgenson/SQUARE_THETA_FE_PAIR_MILESTONE_20261012.md).
+56. [Checked narrow positive heat Mellin convergence](Jorgenson/HEAT_POSITIVE_MELLIN_CONVERGENCE_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -253,6 +255,10 @@ The existing generic heat-to-counting proofs now pass in a two-module closure wi
 The narrow unchanged-body spectral-gap and exponential-decay producers now pass. The positive gap and whole positive-heat tail bound follow from spectral heat control, rather than additional spectral hypotheses.
 
 The narrow regularized heat remainder now has a genuine convergent and holomorphic Mellin transform across zero, with all four audit reports checked. The actual square-torus spectral-zeta evaluation remains open.
+
+The actual square Gaussian theta sum now supplies the full analytic functional-equation data: continuity, rapid decay, Poisson reciprocity and both computed constant terms. No determinant value is assumed.
+
+The positive heat trace now has a checked Mellin integral on Re(s)>1 in a five-module closure. Its small-time and large-time bounds are derived, while Dirichlet interchange remains a separate producer.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

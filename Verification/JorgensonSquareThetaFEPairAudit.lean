@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSquareThetaFEPair
+
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareThetaReal_continuousOn
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareThetaComplex_rapid_decay
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareThetaComplex_reciprocity
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareThetaFEPair
