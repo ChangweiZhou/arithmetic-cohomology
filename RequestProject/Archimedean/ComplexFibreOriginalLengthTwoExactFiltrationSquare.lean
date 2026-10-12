@@ -79,6 +79,8 @@ theorem complexFibreOriginalLengthTwoKernel_le_first
     complexFibreOriginalLengthTwoKernel C σ hSmooth p W i a hW r z w hz ≤
       complexFibreOriginalFirstPointKernel C σ hSmooth p W i a hW r z := by
   intro s hs
+  change complexFibreOriginalLengthTwoEvaluation
+    C σ hSmooth p W i a hW r z w hz s = (0,0) at hs
   have h := congrArg Prod.fst hs
   rw [complexFibreOriginalLengthTwoEvaluation_apply] at h
   exact h
