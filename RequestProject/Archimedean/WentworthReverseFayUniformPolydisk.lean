@@ -67,7 +67,9 @@ theorem fay_uniform_geometric_majorant
   have hx : ‖p.2‖ ≤ r := hp.2
   have hfrac : ‖p.2‖ / R ≤ r / R := by
     apply (div_le_div_iff₀ hR hR).mpr
-    nlinarith [hx]
+    have hprod : 0 ≤ (r - ‖p.2‖) * R :=
+      mul_nonneg (sub_nonneg.mpr hx) hR.le
+    nlinarith [hprod]
   calc
     ‖c n p.1 * p.2 ^ n‖ =
         ‖c n p.1‖ * ‖p.2‖ ^ n := by rw [norm_mul, norm_pow]
