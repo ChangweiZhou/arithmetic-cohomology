@@ -133,4 +133,43 @@ theorem spinHalfFourierHeat_upper_bound (a b t : ℝ)
       rw [heq]
       rfl
 
+
+/-- Nontrivial spin sectors have an actual positive heat-mass gap.
+For t>=1, the trace is bounded by the t=1 trace times
+exp(-(t-1)*coercivity/4), giving the correct large-time
+exponential decay necessary for the twisted Mellin integral. -/
+theorem spinHalfFourierHeat_largeTime
+    (a b t : ℝ) (hb : b ≠ 0) (ht : 1 ≤ t)
+    (ε δ : Bool) (htwist : ε = true ∨ δ = true) :
+    spinHalfFourierHeat a b ε δ t ≤
+      Real.exp (-(t-1)*(flatTorusCoercivity a b/4)) *
+        spinHalfFourierHeat a b ε δ 1 := by
+  have htpos : 0 < t := lt_of_lt_of_le zero_lt_one ht
+  have hsum := spinHalfFourierHeat_summable a b t hb htpos ε δ
+  have hsum1 := spinHalfFourierHeat_summable a b 1 hb
+    (by norm_num) ε δ
+  have hpoint (k : Fin 2 → ℤ) :
+      Real.exp (-t*spinHalfIndexEigenvalue a b ε δ k) ≤
+        Real.exp (-(t-1)*(flatTorusCoercivity a b/4)) *
+        Real.exp (-spinHalfIndexEigenvalue a b ε δ k) := by
+    have hg := spinHalfEigenvalue_nontrivial_gap a b hb
+      ε δ htwist (k 0) (k 1)
+    have hλ :
+        flatTorusCoercivity a b / 4 ≤
+          spinHalfIndexEigenvalue a b ε δ k := hg.2
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have hproduct := mul_le_mul_of_nonpos_left hλ
+      (neg_nonpos.mpr (sub_nonneg.mpr ht))
+    dsimp [spinHalfIndexEigenvalue] at *
+    nlinarith [hproduct]
+  unfold spinHalfFourierHeat
+  calc
+    _ ≤ ∑' k : Fin 2 → ℤ,
+        Real.exp (-(t-1)*(flatTorusCoercivity a b/4)) *
+          Real.exp (-spinHalfIndexEigenvalue a b ε δ k) :=
+      hsum.tsum_le_tsum hpoint
+        (hsum1.mul_left _)
+    _ = _ := by rw [tsum_mul_left]
+
 end ArithCoh.Jorgenson.ForwardFlatTorus
