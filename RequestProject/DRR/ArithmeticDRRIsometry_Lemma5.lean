@@ -4,12 +4,14 @@ public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma1
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma2
 
 /-!
-# DRR isometry — Lemma 5: degree form, the (N) shape (proved)
+# DRR isometry — Lemma 5: legacy degree interface (inconsistent premise)
 
 Taking Arakelov degrees of the L²→Arakelov leg gives the Noether-shaped
 identity 12·hF = W + Dthick + δF − 4g·log(2π) — the M6 (N)/(M) pattern at
-the general level. The bridge (degree detects defect) is the one named
-hypothesis; the rest is proved.
+the general level. WARNING: the universal bridge is inconsistent, since the same fixed-line
+pair may be represented by scalars 1 and 2 with different norm defects.
+The conditional consequence is vacuous and must not be used as geometric
+Noether; use the fixed-scalar number-field Noether.Comparison instead.
 -/
 
 @[expose] public section
