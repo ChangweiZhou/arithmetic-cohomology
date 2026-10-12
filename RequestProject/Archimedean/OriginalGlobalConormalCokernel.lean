@@ -99,8 +99,10 @@ noncomputable def originalGlobalConormalIsCokernel :
     (originalAffinePreimageMap i)
     (originalAffinePreimageMaps_cover i)
   intro U
-  change IsColimit (originalAffineConormalCofork
-    gY gX i hi U.1 U.2)
+  let R := Scheme.Modules.restrictFunctor (originalAffinePreimageMap i U)
+  apply (CokernelCofork.isColimitMapCoconeEquiv
+    (originalGlobalConormalCofork gY gX i hi) R).symm
+  change IsColimit (originalAffineConormalCofork gY gX i hi U.1 U.2)
   exact originalAffineConormalIsCokernel gY gX i hi U.1 U.2
 
 end ArithCoh.Archimedean
