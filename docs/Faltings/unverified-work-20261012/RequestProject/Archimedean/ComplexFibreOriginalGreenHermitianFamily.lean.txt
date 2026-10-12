@@ -1,0 +1,82 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPoleDatum
+import RequestProject.Archimedean.ComplexFibreOffPoleGreenHermitian
+import RequestProject.Archimedean.ComplexFibreCartierGreenWeight
+
+/-! The actual Green function and regular part define Hermitian structures
+on every original point fibre of the original Cartier ideal. All local data
+at the pole are produced from the curve. Smooth local agreement is a further
+theorem, not a premise or an assertion made by this pointwise family. -/
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance originalGreenHermitianPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
+/-- A pointwise Hermitian family on the actual ideal, using the constructed
+Green function and its regular part. Smoothness is not built into the type. -/
+def complexFibreOriginalGreenHermitianFamily
+    (p q : ComplexRationalPoint C σ) :
+    InnerProductSpace.Core ℂ (GeometricComplexPointFibre p.val.ker.toModules q.val) := by
+  classical
+  by_cases h : q = p
+  · subst q
+    exact complexFibreOriginalPoleHermitianFromCurve C σ hSmooth p
+      (complexFibreCartierGreenRegularPartInChart C σ hSmooth P A hConnected p)
+  · exact complexFibreOffPoleGreenHermitianCore C σ hSmooth P A hConnected p q h
+
+/-- The constructed family retains the exact intrinsic off-pole formula. -/
+theorem complexFibreOriginalGreenHermitianFamily_offPole_norm
+    (p q : ComplexRationalPoint C σ) (hne : q ≠ p)
+    (v : GeometricComplexPointFibre p.val.ker.toModules q.val) :
+    letI := complexFibreOriginalGreenHermitianFamily C σ hSmooth P A hConnected p q
+    letI : NormedAddCommGroup (GeometricComplexPointFibre p.val.ker.toModules q.val) :=
+      InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+    ‖v‖ = ‖cartierGeometricPointInclusion p.val.ker q.val v‖ /
+      complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q := by
+  classical
+  simp only [complexFibreOriginalGreenHermitianFamily, dif_neg hne]
+  exact complexFibreOffPoleGreenHermitianCore_norm C σ hSmooth P A hConnected p q hne v
+
+/-- At the original pole the family is the geometrically produced core,
+with the regular part of exactly the same global Green function. -/
+theorem complexFibreOriginalGreenHermitianFamily_pole
+    (p : ComplexRationalPoint C σ) :
+    complexFibreOriginalGreenHermitianFamily C σ hSmooth P A hConnected p p =
+      complexFibreOriginalPoleHermitianFromCurve C σ hSmooth p
+        (complexFibreCartierGreenRegularPartInChart C σ hSmooth P A hConnected p) := by
+  classical
+  simp only [complexFibreOriginalGreenHermitianFamily, dif_pos rfl]
+
+/-- The norm at the original pole is the literal regularized Cartier norm
+for the geometrically produced data and the same global Green regular part. -/
+theorem complexFibreOriginalGreenHermitianFamily_pole_norm
+    (p : ComplexRationalPoint C σ)
+    (v : GeometricComplexPointFibre p.val.ker.toModules p.val) :
+    let d := complexFibreOriginalPoleDatum C σ hSmooth p
+    let W := (complexFibre C σ).basicOpen d.a
+    let i := (complexFibre C σ).basicOpen_le d.a
+    letI := complexFibreOriginalGreenHermitianFamily C σ hSmooth P A hConnected p p
+    letI : NormedAddCommGroup (GeometricComplexPointFibre p.val.ker.toModules p.val) :=
+      InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+    ‖v‖ = ‖cartierGeometricPointCoordinates p.val.ker
+      (complexFibrePrincipalCartierOpen C σ hSmooth p W d.a rfl)
+      d.equation d.regular d.ideal_eq p.val
+      (complexFibreOriginalPole_principal_range C σ hSmooth p W i d.a rfl d.r d.zero_mem) v‖ /
+      chartCartierGreenNormCoefficient
+        (complexFibreCartierGreenRegularPartInChart C σ hSmooth P A hConnected p)
+        (dslope (fun z => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p
+          W i d.a rfl d.r z d.equation) 0) 0 := by
+  classical
+  simp only [complexFibreOriginalGreenHermitianFamily, dif_pos rfl]
+  exact complexFibreOriginalPoleHermitianFromCurve_norm C σ hSmooth p
+    (complexFibreCartierGreenRegularPartInChart C σ hSmooth P A hConnected p) v
+
+end ArithCoh.Archimedean

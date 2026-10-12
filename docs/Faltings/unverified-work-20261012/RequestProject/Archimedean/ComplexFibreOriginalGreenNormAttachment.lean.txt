@@ -1,0 +1,82 @@
+import RequestProject.Archimedean.ComplexFibreCartierGreenWeight
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierInclusion
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierPositivity
+
+/-! Attach the original global Green denominator to the original ideal-fibre
+norm on a punctured neighborhood of the pole. The actual principal inverse
+at the Green pole is identified with the original scheme-valued point. -/
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Filter
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+open scoped Topology
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance originalGreenAttachmentPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+local instance originalGreenAttachmentSectionAlgebra (W : (complexFibre C σ).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
+  affineSectionAlgebra (complexFibreMap C σ) W
+variable (p : ComplexRationalPoint C σ) (W : (complexFibre C σ).Opens)
+  (i : W ≤ (complexFibreChosenChart C σ hSmooth p).affineOpen)
+  (a : ComplexFibreChartSectionRing C σ hSmooth p)
+  (hW : W = (complexFibre C σ).basicOpen a)
+  (r : ComplexFibreAffinePoint C σ W)
+local notation "ξ" => complexFibreCutoffLogChartPole C σ hSmooth p
+local notation "ψ" => complexFibrePrincipalChart C σ hSmooth p W i a hW r
+local notation "E" => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p W i a hW r
+variable (hξ : ξ ∈ ψ.target)
+
+include hξ in
+/-- The point in the local ideal-fibre construction is the original pole. -/
+theorem complexFibrePrincipalCartierPoint_at_green_pole :
+    complexFibrePrincipalCartierPoint C σ hSmooth p W i a hW r ξ = p.val := by
+  exact congrArg (fun q : ComplexRationalPoint C σ => q.val)
+    (complexFibrePrincipalChart_symm_toGlobal_pole C σ hSmooth p W i a hW r hξ)
+
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+  (t : ComplexFibreOpenSectionRing C σ W)
+  (ht : t ∈ nonZeroDivisors (ComplexFibreOpenSectionRing C σ W))
+  (hI : p.val.ker.ideal (complexFibrePrincipalCartierOpen C σ hSmooth p W a hW) =
+    Ideal.span {t})
+local notation "R" => complexFibreCartierGreenRegularPartInChart C σ hSmooth P A hConnected p
+local notation "G" => complexFibreCartierGreenInPrincipalChart C σ hSmooth P A hConnected p W i a hW r
+
+include hξ in
+/-- The old local expression equals the intrinsic inclusion quotient using
+exactly the constructed global Green function, on a produced punctured
+neighborhood. Nonvanishing of the original equation is derived. -/
+theorem complexFibreOriginalGreenFrameNorm_eventually_eq_inclusion_quotient :
+    ∀ᶠ z in 𝓝[≠] ξ,
+      ∀ v : GeometricComplexPointFibre p.val.ker.toModules
+        (complexFibrePrincipalCartierPoint C σ hSmooth p W i a hW r z),
+      complexFibrePrincipalCartierFrameNorm C σ hSmooth p W i a hW r
+        p.val.ker t ht hI R ξ z v =
+      ‖cartierGeometricPointInclusion p.val.ker
+        (complexFibrePrincipalCartierPoint C σ hSmooth p W i a hW r z) v‖ / G z := by
+  have hker : RingHom.ker (E ξ).toRingHom = Ideal.span {t} := by
+    rw [complexFibrePrincipalCartierPoint_kernel,
+      complexFibrePrincipalCartierPoint_at_green_pole C σ hSmooth p W i a hW r hξ]
+    exact hI
+  obtain ⟨_, _, hfactor, hunit⟩ := complexFibrePrincipalChart_point_ideal_factor
+    C σ hSmooth p W i a hW r ξ hξ t hker
+  have he := complexFibreCartierGreen_section_eventuallyEq
+    C σ hSmooth P A hConnected p W i a hW r t hξ hker
+  filter_upwards [he.filter_mono nhdsWithin_le_nhds,
+    hunit.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with z hez huz hza
+  change z ≠ ξ at hza
+  have hne : E z t ≠ 0 := by
+    rw [hfactor]
+    exact mul_ne_zero (sub_ne_zero.mpr hza) huz
+  intro v
+  rw [complexFibrePrincipalCartierFrameNorm_eq_inclusion_ratio
+    C σ hSmooth p W i a hW r p.val.ker t ht hI z v R ξ hne]
+  exact congrArg (fun d : ℝ =>
+    ‖cartierGeometricPointInclusion p.val.ker
+      (complexFibrePrincipalCartierPoint C σ hSmooth p W i a hW r z) v‖ / d) hez.symm
+
+end ArithCoh.Archimedean

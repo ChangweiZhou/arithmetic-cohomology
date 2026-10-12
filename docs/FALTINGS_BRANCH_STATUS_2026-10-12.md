@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Finished-work reconciliation, 2026-10-12 14:05 UTC
+
+All 350 current successful source records have been compared with the branch. The remaining three checked source files are included with [exact evidence](../verification/faltings-finished-remainder-20261012/receipt.json): one body-identical finite-cover import repair and two unchanged published main inputs. The [full-paper gap map](FALTINGS_END_TO_END_GAP_TREE_2026-10-12.md) now records the checked original point-fibre, overlap and canonical-section results. Twenty unfinished sources are preserved separately as [inactive unverified snapshots](Faltings/unverified-work-20261012/README.md); none is part of the active Lean library. Full branch acceptance and the final paper theorems remain open.
+
 ## Checked original canonical divisor section
 
 The [canonical divisor section checkpoint](FALTINGS_ORIGINAL_CANONICAL_DUAL_2026-10-12.md) identifies the actual original O(D) point-fibre section with the original ideal inclusion and derives its literal Cartier coefficient. Six ordinary recursive reports pass. The Green weight and smooth metric descent remain separate proof steps.

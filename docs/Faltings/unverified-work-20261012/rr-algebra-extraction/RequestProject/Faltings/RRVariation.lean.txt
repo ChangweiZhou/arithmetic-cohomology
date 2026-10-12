@@ -1,0 +1,52 @@
+import RequestProject.Faltings.RRIntersectionAlgebra
+import RequestProject.Faltings.SharedGraph
+import Mathlib.Tactic
+
+/-!
+# Historical graph instance of the numerical RR identities
+
+The general identities now live in RRIntersectionAlgebra. The graph instance
+below is preserved verbatim. This historical compatibility module is excluded
+from the current authorized build scope together with its dependency.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace ArithCoh.Faltings
+
+section GraphInstance
+
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+
+/-- A genuine instance of the numerical intersection interface: the
+constructed negative Dirichlet form on the actual finite graph. -/
+def graphIntersection (src dst : E → V) (length : E → ℝ) :
+    AdditiveIntersection (V → ℝ) where
+  pair := verticalIntersection src dst length
+  add_right := by
+    intro a b c
+    simpa only [Pi.add_apply] using
+      verticalIntersection_add_right src dst length a b c
+  symm := verticalIntersection_symm src dst length
+
+/-- Finite-graph RR insertion is an instance of the general variation
+identity; all constants and the canonical vector remain visible. -/
+theorem graph_rr_variation (src dst : E → V) (length : E → ℝ)
+    (canonical d c : V → ℝ) (chiO : ℝ) :
+    rrQuadratic (graphIntersection src dst length) canonical chiO (d + c) -
+      rrQuadratic (graphIntersection src dst length) canonical chiO d =
+        verticalIntersection src dst length d c +
+          verticalIntersection src dst length c (c - canonical) / 2 :=
+  rrQuadratic_add (graphIntersection src dst length) canonical chiO d c
+
+/-- Equality in the graph Hodge index is exactly edgewise constancy,
+allowing the RR variation to be treated modulo whole-fibre shifts. -/
+theorem graph_intersection_kernel (src dst : E → V) (length : E → ℝ)
+    (hlength : ∀ e, 0 < length e) (c : V → ℝ) :
+    (graphIntersection src dst length).pair c c = 0 ↔
+      ∀ e, c (src e) = c (dst e) :=
+  verticalIntersection_eq_zero_iff src dst length hlength c
+
+end GraphInstance
+
+end ArithCoh.Faltings
