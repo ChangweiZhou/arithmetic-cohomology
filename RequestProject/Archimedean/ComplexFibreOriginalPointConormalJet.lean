@@ -121,7 +121,7 @@ theorem complexFibreOriginalPointConormalDerivative_kernel_iff_square
   have hj := complexFibrePrincipalOriginalFirstJet_kernel_iff_pointIdealSq
     C σ hSmooth p W i a hW r z hz t
       (s : ComplexFibreOpenSectionRing C σ W) hker
-  change complexFibrePrincipalOriginalPointConormalDerivative
+  change complexFibreOriginalPointConormalDerivative
     C σ hSmooth p W i a hW r z hz s = 0 ↔ _
 
   constructor
