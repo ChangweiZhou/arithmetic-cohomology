@@ -123,7 +123,7 @@ theorem OriginalBalancedCutPlumbing.outer_ne_inner
   rw [norm_div] at hMNorm
   have hT :
       ‖pl.t‖ = Real.exp a * ‖w.val‖ := by
-    exact (div_eq_iff (ne_of_gt hwPos)).mp hMNorm |>.symm
+    exact (div_eq_iff (ne_of_gt hwPos)).mp hMNorm
   have hSq :
       ‖pl.t‖ = (Real.exp a)^2 :=
     pl.norm_parameter_eq_cutRadius_sq
