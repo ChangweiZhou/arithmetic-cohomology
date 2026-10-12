@@ -1,0 +1,64 @@
+import RequestProject.Archimedean.ComplexFibreIntrinsicKaehlerTilde
+import RequestProject.Archimedean.ComplexFibreIntrinsicLocalAdjunction
+
+/-! The actual determinant module on a produced chart, bundled before
+the existence proof. Its tilde sheaf maps to the restricted original Kähler
+sheaf through the already constructed intrinsic linear adjunction. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField
+open scoped TensorProduct
+open ArithCoh.Curves
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+local instance intrinsicAdjunctionModelSectionAlgebra (i : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i) :=
+  affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
+
+ def complexFibreIntrinsicAdjunctionTilde
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i))
+    (r : Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)) (n : ℕ) :
+    (Spec (CommRingCat.of (Localization (Submonoid.powers r)))).Modules := by
+  let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  let T := Localization (Submonoid.powers r)
+  letI : Algebra A S :=
+    (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+  let P := complexFibreCoordinatePolynomialExtension C σ i
+  exact tilde (ModuleCat.of T
+    (Module.Dual T (ExteriorAlgebra.exteriorPower T n
+      (T ⊗[S] (S ⊗[A] P.Cotangent))) ⊗[T]
+      ExteriorAlgebra.exteriorPower T C.dimension
+        (T ⊗[S] (S ⊗[A] P.CotangentSpace))))
+
+ def complexFibreIntrinsicAdjunctionSheafOfLinear
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i))
+    (r : Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)) (n : ℕ) :
+    let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+    let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+    letI : Algebra A S :=
+      (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+    letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+    let T := Localization (Submonoid.powers r)
+    letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+    complexFibreIntrinsicAdjunctionType C σ i S T n →
+      (complexFibreIntrinsicAdjunctionTilde C σ i a r n ≅
+        (complexFibreMap C σ).kaehler.restrict
+          (complexFibreLocalAdjunctionChartMap C σ i a r)) := by
+  let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  letI : Algebra A S :=
+    (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+  letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+  let T := Localization (Submonoid.powers r)
+  letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+  dsimp only
+  intro J
+  exact (tilde.functor (CommRingCat.of T)).mapIso J.toModuleIso ≪≫
+    complexFibreIntrinsicKaehlerTildeIso C σ i a r
+
+end ArithCoh.Archimedean
