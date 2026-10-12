@@ -38,7 +38,7 @@ The word "actual" here means the sources reference the previously constructed OR
 
 ## Ranked remaining mathematical gaps (not build errors)
 
-### G1 — original PHYSICAL jump identity (first active frontier)
+### G1 — original PHYSICAL jump identity (local two-cap sewn interface drafted; global surface comparison remains)
 
 Goal: a theorem on the ORIGINAL neck/gluing boundary, not a free bounded multiplier:
 
@@ -134,10 +134,61 @@ Individual rank-one summands (two signs for each annulus term, two for each geom
 
 **G1A (one cap)** is now SOURCE-LEVEL CLOSED, contingent on source proof acceptance: real/complex physical scaled normal, original same-witness continuation, two-circle Wronskians, signed-Haar nuclear operator identity and unbounded H¹ graph equality.
 
-**G1B (two caps) remains mathematically OPEN**: construct actual separating plumbing (z w=t), define its boundary seam and orientation-reversing angular coordinate map on the original Haar spaces (with arclength/radius normalization), attach BOTH independent original compact-exterior harmonic DtN operators to the same seam, and prove the physical outward normal jump is their correctly conjugated sum, including the true one-dimensional zero/length sector. A mere algebraic sum of operators or abstract unitary sewing assumption does not close this gap.
+**G1B (two caps) WAS OPEN at the preceding checkpoint**: construct actual separating plumbing (z w=t), define its boundary seam and orientation-reversing angular coordinate map on the original Haar spaces (with arclength/radius normalization), attach BOTH independent original compact-exterior harmonic DtN operators to the same seam, and prove the physical outward normal jump is their correctly conjugated sum, including the true one-dimensional zero/length sector. A mere algebraic sum of operators or abstract unitary sewing assumption does not close this gap.
 
 **G2 remains OPEN:** build genuine trace/Schatten or relative-zeta determinant framework for the ORIGINAL two-cap jump (after G1B), prove norm-to-determinant convergence and the normalized actual limiting ratio 1/2; the model special-value arithmetic and nuclear mass witness alone do not establish this.
 
 **G3–G5 remain OPEN:** original BFK disk gluing, actual global separating plumbing/Fay/period/Arakelov anomalies and delta degeneration with genus-one anchor and normalization.
 
 Nothing in this iteration constructs the global original (z w=t) family, the actual two-cap jump or its determinant, the BFK formula, or the normalized bosonization theorem. All new modules are source-only and have NOT been compiled, kernel-elaborated or axiom-audited at user instruction. No new branch or CI job was created.
+
+
+## Iteration 2026-10-12 — genuine two-cap angular sewing and kernel (NEWER CHECKPOINT)
+
+**Current branch**: `codex/wentworth-branch`. **Status**: source-only, UNCOMPILED mathematical proof candidates. The earlier G1B paragraphs above are retained as historical checkpoints; this section supersedes them for the local seam, while the global surface comparison remains open.
+
+### Bisection result G1B-local — new mathematical producers
+
+The reverse Wentworth formalization already had the exact original local holomorphic coordinate overlap `z_plus*z_minus=t` and Jacobian `-t/z_plus²`. This iteration constructs the concrete balanced boundary and its ORIGINAL Hilbert-space sewing interface:
+
+- `WentworthPlumbingBalancedAngularSeam.lean`: at radius r, plus and minus boundary parametrizations `r exp(i theta)` and `r exp(i(phi-theta))`; their product is `r² exp(i phi)`. The angular map `theta -> phi-theta` is an involution on the actual AddCircle, reversing signed Fourier n to -n with phase `fourier n phi`.
+- `WentworthPlumbingParameterPolarSeam.lean`: makes r and phi the ACTUAL complex plumbing parameter's own `sqrt(norm t)` and `arg t`, uses the polar identity `norm(t)*exp(i*arg t)=t`, and proves the genuinely original coordinate inverse `t/z_plus` equals the opposite-angle balanced circle point for t nonzero. There is no free phase or t-dependent model substitution.
+- `WentworthPlumbingBalancedRadiusNormal.lean`: proves both circles have the SAME Euclidean radius, holomorphic Jacobian norm 1 at the balanced seam, and reversal of log radial derivative. This is LOCAL Euclidean geometry, not global Arakelov-metric equality.
+- `WentworthPlumbingHaarSewingIsometry.lean`: uses invariance of the TRUE angular probability Haar measure to define a complex linear isometry S_t on the original complete two-sided Haar L²; no arbitrary unitary is provided as an assumption.
+- `WentworthPlumbingSignedHaarGraphCovariance.lean` and `WentworthPlumbingHaarModeAndGraph.lean`: prove the genuine Fourier mode exchange `S_t e_n = e^{i n arg(t)} e_{-n}`, and full unbounded signed-Fourier H¹ covariance `|D| S_t = S_t |D|` using JOINT graph-core convergence (not L² density alone). The actual Haar sewing map squares to the identity and fixes the physical constant.
+- `WentworthPlumbingHaarSewingSandwich.lean` and `WentworthPlumbingHaarRankOneConjugation.lean`: construct `B -> S_t B S_t` as a norm-one complex-linear operator transform, commute it with norm-convergent operator series, and preserve each original Hilbert rank-one piece as `rankOne(S_t u, S_t†v)`. The second cap's original geometric continuation is NOT assumed Fourier diagonal.
+- `WentworthPlumbingTwoCapGeometricCorrection.lean`: identifies the two ORIGINAL independent compact-fibre bounded geometric corrections on one physical Haar boundary as `Q_plus+S_t Q_minus S_t`, with an explicit sum of original one-cap nuclear bounds.
+- `WentworthPlumbingTwoCapClosedDtN.lean`: packs two actual original compact exterior caps, their independent original closed unbounded DtN operators, and forms on the SAME full H¹ domain the SCALED sewn sum
+  `N_t,sewn^scaled f := Lambda_plus f + S_t Lambda_minus(S_t f)`.
+  A source-level theorem derives
+  `N_t,sewn^scaled = 2|D| + Q_plus + S_t Q_minus S_t`,
+  with no separately postulated unbounded sewing-domain equivalence.
+- `WentworthPlumbingTwoCapZeroAndLength.lean`: preserves the ORIGINAL harmonic constant as a common null vector; proves local Euclidean unscaled normal is `r^{-1} N_t,sewn^scaled`, and circular Euclidean arclength is `(2*pi*r)*Haar_probability` for `r=sqrt(norm t)`.
+- `WentworthPlumbingTwoCapEightRankOne.lean`: rewrites `Q_plus+S_t Q_minus S_t` as eight individual original signed Hilbert rank-one families (four on each compact exterior), the second transported through the TRUE sewing.
+- `WentworthPlumbingTwoCapOriginalSmoothWitness.lean`: takes original smooth real/imag harmonic exterior boundary/normal relation witnesses on BOTH actual compact exteriors, imposes only the actual complex-Haar boundary matching `f_minus=S_t f_plus`, and shows the already constructed sewn operator equals the sum of those SAME representatives' genuine outward scaled normals `n_plus+S_t n_minus`. This is a smooth harmonic-source PDE bridge, not merely an operator naming.
+- `WentworthPlumbingTwoCapMeanZeroCoercivity.lean`: uses the original complete signed Fourier gap `||f||<=|||D|f||` on the zero-mean H¹ sector to show `(2-M)||f||<=||N_t,sewn^scaled f||`, where `M` is the EXPLICIT two-cap rank-one mass budget; consequently mean-zero kernel is trivial when M<2.
+- `WentworthPlumbingTwoCapExactConstantKernel.lean`: subtracts the ORIGINAL Haar constant and combines the geometric harmonic-constant annihilation with the mean-zero gap, giving
+  `N_t,sewn^scaled f=0 iff f=coeff(f,0)*e_0`
+  under explicit `M<2`. This isolates the exact one-dimensional zero-frequency sector needed for a primed determinant, not its value.
+
+The proof of each new module remains a SOURCE-ONLY candidate. A GitHub read-back/static scan of all **15 new module files** succeeded. The scan found no literal `sorry`, `admit`, or `axiom` declarations. It DOES NOT establish elaboration, type correctness, completeness of imported assumptions, semantic soundness, or kernel certification. NO Lean/lake compilation or Actions job was run.
+
+### Revised FIRST unresolved mathematical boundary — G1C
+
+The complete local two-cap operator algebra and the source-preserving smooth-harmonic matching bridge now have explicit source-level modules. **The original compact separating plumbing smoothing family X_t itself has NOT been constructed in the repository and attached to them.**
+
+To claim the *actual physical* Wentworth Neumann jump, still prove all of:
+
+1. Geometrically construct the original compact smooth separating family `X_t` by plumbing the marked compact surfaces in actual complex-analytic charts for each small nonzero t, with the correct node limit and cover compatibility; show its cut surfaces are the original compact exteriors used by the two original DtN maps.
+2. Identify the actual globally harmonic Dirichlet solutions on the two cut pieces with the independent original compact-fibre harmonic representations, with boundary values matching by `z_minus=t/z_plus`. Prove a suitable H¹ graph-core/trace density statement for the **matched** original smooth witnesses (not just each cap individually).
+3. Compare the physical outward normals for the metric employed in W08's BFK/Polyakov–Alvarez argument to the local Euclidean scaled originals. The local Euclidean Jacobian norm=1 is NOT an identity of the global Arakelov/Quillen metrics. Retain the correct conformal factor, boundary length, zero-mode projection, and orientation in the physical jump formula.
+4. Only then identify the real **global physical jump** `N_t^physical` with the sewn two-cap model (up to its explicitly proved metric conjugation and scalar length factors). Do not silently rename the sewn model as the full physical jump.
+
+### Downstream G2–G5 remain mathematically open
+
+- **G2**: actual (global-physical) primed jump spectral determinant, mathematical Schatten-1/Fredholm or relative-zeta determinant realization, continuity at shrinking seam, and normalized physical limit 1/2. The model determinant arithmetic and rank-one nuclear presentation DO NOT prove determinant convergence.
+- **G3**: original BFK gluing on the actual global cut surface, precise shrinking Euclidean disk determinant/zeta constant, handling of metric and zero mode.
+- **G4**: normalized actual compact separating plumbing family (periods, Fay coefficients, prime form, canonical Arakelov metrics), exact physical Polyakov–Alvarez anomaly terms and integral normalization. The local reverse plumbing Jacobian is not the global analytic family.
+- **G5**: genuine Faltings/delta degeneration and same-normalization genus-one constant to discharge the conditional reverse bosonization recurrence.
+
+**Do not compile, create a new branch, re-prove old individual Fourier rank-one sums, or conflate a source-only sewn DtN candidate with the actual global physical Neumann jump.**
