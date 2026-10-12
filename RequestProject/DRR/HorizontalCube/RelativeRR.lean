@@ -166,12 +166,11 @@ theorem relativeRR_tensor_of_horizontalPresentation (C : LCIProjectiveFlatRelati
         (L.cross C.toProjectiveFlatRelativeCurve N) ^ 2 *
         L.cross C.toProjectiveFlatRelativeCurve L *
         (L.cross C.toProjectiveFlatRelativeCurve (omegaLine C))⁻¹ := by
-  rw [lambda_tensor, cross_symm C.toProjectiveFlatRelativeCurve N L]
-  simp only [mul_pow, inv_pow]
-  rw [relativeRR_of_horizontalPresentation C L hL]
-  apply Additive.ofMul.injective
-  simp only [ofMul_mul, ofMul_inv]
-  abel
+  exact relativeRR_tensor_of_two_cube_instances C N L
+    (cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL (omegaLine C) (L.inverse C.toProjectiveFlatRelativeCurve))
+    (cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL L (L.inverse C.toProjectiveFlatRelativeCurve))
 
 /-- All finite words, with any signs and any horizontal divisors, satisfy relative DRR. -/
 theorem relativeRR_word (C : LCIProjectiveFlatRelativeCurve K)
@@ -246,10 +245,11 @@ theorem absoluteRR_of_horizontalPresentation_of_mumford (C : LCIProjectiveFlatRe
     L.lambda C.toProjectiveFlatRelativeCurve ^ 12 = kappa * delta *
       (L.cross C.toProjectiveFlatRelativeCurve L *
         (L.cross C.toProjectiveFlatRelativeCurve (omegaLine C))⁻¹) ^ 6 := by
-  have h := relativeRR_of_horizontalPresentation C L hL
-  have h6 := congrArg (fun x : CommRing.Pic (𝓞 K) => x ^ 6) h
-  simp only [mul_pow, ← pow_mul, show (2 : ℕ) * 6 = 12 from rfl] at h6
-  rw [hmum] at h6
-  simpa only [mul_pow, mul_assoc] using h6
+  exact absoluteRR_of_two_cube_instances_of_mumford C L
+    (cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL (omegaLine C) (L.inverse C.toProjectiveFlatRelativeCurve))
+    (cube_of_horizontalPresentation C.toProjectiveFlatRelativeCurve
+      L hL L (L.inverse C.toProjectiveFlatRelativeCurve))
+    kappa delta hmum
 
 end ArithCoh.DRR.HorizontalCube
