@@ -1,0 +1,2 @@
+import RequestProject.Archimedean.WentworthChartLogPolarWeakPartials
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartDbarClosedGraph_logPullback_exists_weak_partials

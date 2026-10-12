@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthPlaneWeakGradientLimit
+#print axioms ArithCoh.Archimedean.WentworthCollar.smooth_plane_test_restricted_integration_by_parts
+#print axioms ArithCoh.Archimedean.WentworthCollar.plane_weak_directional_of_smooth_L2_limit
