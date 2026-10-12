@@ -33,9 +33,9 @@ variable {k : Type} [CommRing k] {X Y : Scheme}
   (i : X ⟶ Y) (hi : i ≫ gY = gX)
   [IsClosedImmersion i] (U : Y.Opens) (hU : IsAffineOpen U)
 
+set_option maxRecDepth 4096 in
 /-- The ORIGINAL geometric sheaf projection has the exact universal
 derivative formula on every actual ambient equation coordinate. -/
-set_option maxRecDepth 4096 in
 theorem originalAffineKaehlerProjectionModule_tmul_D (a : Γ(Y, U)) :
     letI := gY.sectionsAlgebra U
     letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
@@ -57,8 +57,9 @@ theorem originalAffineKaehlerProjectionModule_tmul_D (a : Γ(Y, U)) :
   let s := originalAffinePullbackUnitSection i U hU gY.kaehler
     (gY.kaehlerToSections U (KaehlerDifferential.D k Γ(Y, U) a))
   have hSquare : eΩ.hom ≫ T.map q = π ≫ eX.inv := by
+    dsimp only [T, q, eΩ, eX, π]
     rw [originalAffineKaehlerProjectionModule_map]
-    simp only [Category.assoc, Iso.hom_inv_id_assoc, Category.id_comp]
+    simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   have hv := congrArg (fun f => (Scheme.Modules.Hom.app f ⊤) s) hSquare
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hv
   have hu := originalClosedAffineCotangentSpaceIso_differential_unit_section
@@ -67,9 +68,11 @@ theorem originalAffineKaehlerProjectionModule_tmul_D (a : Γ(Y, U)) :
     (gY := gY) (gX := gX) (i := i)
     (hi := originalSameBaseKaehlerProjection_square gY gX i hi)
     (U := U) (hU := hU) a
-  dsimp only [AnthropicKaehlerPullback.OmegaPull.dK,
-    CommRingCat.KaehlerDifferential.d, CommRingCat.KaehlerDifferential.D,
-    ModuleCat.Derivation.d, ModuleCat.Derivation.mk] at hd
+  have hDY : AnthropicKaehlerPullback.OmegaPull.dK gY U a =
+      KaehlerDifferential.D k Γ(Y, U) a := rfl
+  have hDX : AnthropicKaehlerPullback.OmegaPull.dK gX (i ⁻¹ᵁ U) (i.app U a) =
+      KaehlerDifferential.D k Γ(X, i ⁻¹ᵁ U) (i.app U a) := rfl
+  rw [hDY, hDX] at hd
   have hmap : (homOfLE
       (show (hU.preimage i).fromSpec ''ᵁ ⊤ ≤ i ⁻¹ᵁ U by simp)) =
     eqToHom (show (hU.preimage i).fromSpec ''ᵁ ⊤ = i ⁻¹ᵁ U by simp) :=
@@ -79,6 +82,7 @@ theorem originalAffineKaehlerProjectionModule_tmul_D (a : Γ(Y, U)) :
     (gY := gX) (U := i ⁻¹ᵁ U) (hU := hU.preimage i) (i.app U a)
   change (T.map q).app ⊤ (eΩ.hom.app ⊤ s) =
     eX.inv.app ⊤ (π.app ⊤ s) at hv
+  change π.app ⊤ s = _ at hd
   rw [hu, hd, ha] at hv
   have hn := affineTilde_map_unit_section
     (B := Γ(X, i ⁻¹ᵁ U)) q
@@ -123,5 +127,6 @@ theorem originalAffineKaehlerProjectionModule_eq_toKaehler :
   simp only [Algebra.Extension.toKaehler,
     KaehlerDifferential.mapBaseChange_tmul,
     KaehlerDifferential.map_D, one_smul]
+  rfl
 
 end ArithCoh.Archimedean
