@@ -1,0 +1,2 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointSectionScalar
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointSection_smul

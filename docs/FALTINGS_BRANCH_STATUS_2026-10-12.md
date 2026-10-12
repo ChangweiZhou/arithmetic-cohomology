@@ -1,5 +1,9 @@
 # Faltings branch status and proof boundary — 2026-10-12
 
+## Checked original dual-sheaf point fibre
+
+The [original point-dual checkpoint](FALTINGS_ORIGINAL_POINT_DUAL_2026-10-12.md) constructs the comparison on the actual sheaf-pullback carriers and proves evaluation agreement on arbitrary original local sections. Five ordinary recursive reports pass. The canonical O(p) section and intrinsic Green norm attachment remain the next geometric steps.
+
 ## Checked original projective-line cohomology
 
 The [projective-line checkpoint](FALTINGS_P1_COHOMOLOGY_CLEANUP_2026-10-12.md) restores the existing actual sheaf/Čech comparisons with two import-only repairs. Four ordinary recursive axiom reports pass. The dependency bisection removed the earlier timeout without changing mathematical bodies or resource limits.
