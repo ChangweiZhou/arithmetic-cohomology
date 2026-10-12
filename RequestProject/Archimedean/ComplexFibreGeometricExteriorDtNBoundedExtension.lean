@@ -116,7 +116,7 @@ theorem complexFibreActualExteriorBoundedFourierDefect_ofCore
       C σ hSmooth P A j a hAj)
     ⟨2 / (b - a), by
       intro w
-      simpa only [Submodule.subtype_apply, Submodule.coe_norm] using
+      simpa only [Submodule.subtype_apply] using
         complexFibreActualExteriorDtNFourierDefect_norm_le_twoCircle
           C σ hSmooth P A j a b hab hAj hBj w⟩ v
 
@@ -141,7 +141,7 @@ theorem complexFibreActualExteriorBoundedFourierDefect_norm_le
     (2 / (b - a))
     (by
       intro w
-      simpa only [Submodule.subtype_apply, Submodule.coe_norm] using
+      simpa only [Submodule.subtype_apply] using
         complexFibreActualExteriorDtNFourierDefect_norm_le_twoCircle
           C σ hSmooth P A j a b hab hAj hBj w) v
 
