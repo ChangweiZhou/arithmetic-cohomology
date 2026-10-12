@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaIntegral
+
+/-! Narrow trust audit for the literal finite Borel area construction and its
+nonnegative/complex integration formulas. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreChartAreaInverse_aemeasurable
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_isFiniteMeasure
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_lintegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_univ
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_integrable
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_integral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_integral_complex

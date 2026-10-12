@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthCollarSmoothDomain
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodic_deriv
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_periodicTrace_eqOn
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_derivativeTrace_nonzero
+#print axioms ArithCoh.Archimedean.WentworthCircle.weighted_coeff_norm_le_derivative
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryTrace_mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormal_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_mem_absDDomain

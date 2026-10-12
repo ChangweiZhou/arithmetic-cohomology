@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.AffinePointEvaluationKernel
+#print axioms ArithCoh.Archimedean.affinePointSectionHom_ker_eq_prime
+#print axioms ArithCoh.Archimedean.toAffineComplexPoint_ker_eq_prime

@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthLongitudinalTraceLinear
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_add_smooth
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_real_smul_smooth
+#print axioms ArithCoh.Archimedean.WentworthCollar.longitudinalTrace_add_smooth
+#print axioms ArithCoh.Archimedean.WentworthCollar.longitudinalTrace_real_smul_smooth

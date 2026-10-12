@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ComplexFibreScalarAreaL2Equivalence
+
+/-! Declaration-free trust audit of genuine smooth scalar density and the
+full original unit-line completion/scalar Lp isometric equivalence. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToContinuousMap_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToAreaL2_eq_continuousToLp
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToAreaL2_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreUnitEnergyScalarAreaL2Isometry_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv_coe
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv_scalar
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv_surjective

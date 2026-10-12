@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreScalarCompactChartExtension
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension_germ
+#print axioms ArithCoh.Archimedean.exists_complexFibreScalarCompactChartExtension
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension_fderiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension_second_fderiv

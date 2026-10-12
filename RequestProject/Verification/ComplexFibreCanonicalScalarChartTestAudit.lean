@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalScalarChartTest
+
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest_in_chart
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest_zero_off_compact
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest_tsupport_subset
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest_tsupport_subset_source

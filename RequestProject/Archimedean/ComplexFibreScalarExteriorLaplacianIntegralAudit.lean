@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarExteriorLaplacianIntegral
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacian_integral_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_laplacian_integral_zero

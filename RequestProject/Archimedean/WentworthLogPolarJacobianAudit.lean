@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthLogPolarJacobian
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.hasFDerivAt_logPolar_explicit
+#print axioms ArithCoh.Archimedean.WentworthCollar.det_fderiv_logPolar
+#print axioms ArithCoh.Archimedean.WentworthCollar.det_fderiv_logPolar_pos
+#print axioms ArithCoh.Archimedean.WentworthCollar.energy_logPullback_eq_jacobian
+#print axioms ArithCoh.Archimedean.WentworthCollar.laplace_logPullback_eq_jacobian

@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreRealHarmonicExteriorSpace
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExteriorSpace
+#print axioms ArithCoh.Archimedean.mem_complexFibreRealHarmonicExteriorSpace

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthCircleTraceLinear
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_add
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_real_smul
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_add
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_real_smul

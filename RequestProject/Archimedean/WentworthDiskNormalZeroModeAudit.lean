@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthDiskNormalZeroMode
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_one_eq_mode_zero
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_coeff_zero_eq_integral_laplace
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskNormalTrace_mean_zero_of_integral_laplace_zero

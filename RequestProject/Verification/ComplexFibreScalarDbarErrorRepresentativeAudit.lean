@@ -1,0 +1,16 @@
+import RequestProject.Archimedean.ComplexFibreScalarDbarErrorRepresentative
+
+/-! Direct trust audit of completed finite transport and the literal scalar error. -/
+
+#print axioms ArithCoh.Archimedean.chartL2_finset_sum_representatives
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Sum
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Sum_apply
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Sum_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreFinitePartitionErrorExtension_eq_transportSum
+#print axioms ArithCoh.Archimedean.complexFibreLineL2DbarError_eq_transportSum
+#print axioms ArithCoh.Archimedean.complexFibreLineL2DbarError_eq_sum_transport
+#print axioms ArithCoh.Archimedean.complexFibreScalarPartitionErrorTransportTerm_on_compact
+#print axioms ArithCoh.Archimedean.complexFibreScalarPartitionDbarWeight_tsupport
+#print axioms ArithCoh.Archimedean.complexFibreScalarPartitionErrorTransport_sum
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport_scalar_ae
+#print axioms ArithCoh.Archimedean.complexFibreLineL2DbarError_scalar_ae

@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ChartWirtingerLaplacian
+
+/-! Direct recursive audit of the literal local differential normalization. -/
+
+#print axioms ArithCoh.Archimedean.fderiv_realDirectionalDerivative_apply
+#print axioms ArithCoh.Archimedean.localEuclideanLaplacian_eq_directional
+#print axioms ArithCoh.Archimedean.localDbar_fderiv_apply
+#print axioms ArithCoh.Archimedean.localDpartial_localDbar_eq_quarter_laplacian
+#print axioms ArithCoh.Archimedean.localDpartial_localDbar_eq_quarter_laplacian_on
+#print axioms ArithCoh.Archimedean.localDpartial_localDbar_faltings_normalization

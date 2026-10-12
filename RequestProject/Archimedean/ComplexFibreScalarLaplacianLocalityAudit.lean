@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarLaplacianLocality
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_laplacian_germ
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacian_zero_of_germ

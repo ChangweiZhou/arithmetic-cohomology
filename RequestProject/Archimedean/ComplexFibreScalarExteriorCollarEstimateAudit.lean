@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarExteriorCollarEstimate
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_coordinate_laplacian_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_logCollar_harmonic
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_circle_norm_outer_le_inner

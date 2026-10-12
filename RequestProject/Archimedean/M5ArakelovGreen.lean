@@ -6,21 +6,31 @@ public import RequestProject.Archimedean.AlgebraicFibres
 /-!
 # Arakelov Green data as named analytic input (M5)
 
-Packages the Arakelov Green function g(P,Q) on the compact Riemann surface
-X_σ(ℂ) as an explicit named input, with its defining properties:
-- symmetry: g(P,Q) = g(Q,P),
-- defining equation (weak form): g inverts the Arakelov Laplacian on
-  mean-zero functions, i.e. ∂∂̄_Q g(P,Q) = μ_Ar − δ_P as currents,
-- normalization: ∫ g(P,·) μ_Ar = 0.
+Packages an off-diagonal additive inverse-kernel input on X_σ(ℂ),
+with symmetry and zero mean against a supplied probability measure.
+The record does NOT encode the scalar Green PDE, its principal-symbol
+normalization, a logarithmic pole, or the canonical probability measure.
+Those identifications require independent analytic/geometric proofs.
 
-The full PDE construction from the Laplacian resolvent (Stage 1B) is future
-work; this records exactly what the metric constructions (Arakelov metric on
-ω, Deligne-pairing metric, δ_F) depend on. No Quillen metric is used
-(decision A).
+The M5 spectral constructor uses the positive inverse convention.
+Its conversion to Faltings's additive log is -g, its multiplicative factor
+is exp(-g), and the corresponding Jorgenson--Kramer additive expression
+is 2g. M5GreenConvention proves these algebraic conversion identities.
+They do not identify arbitrary spectral data with a geometric Green PDE.
 
-The Green function has a logarithmic singularity on the diagonal; it is
-defined here on ordered pairs of distinct ℂ-points and extended by zero on
-the diagonal for integration (a μ_Ar-null set).
+`vol` is the normalization measure. In a Faltings realization it must be
+identified with the canonical probability measure μ_can, which is distinct
+from the residual Arakelov area form μ_Ar. A chosen probability measure
+is not such an identification.
+
+`metric` is a separately supplied smooth coefficient metric. The record
+contains no theorem relating it to the Green kernel or a diagonal residue.
+
+The zero diagonal of m5GreenExtend is only an integration representative.
+It is neither the singular kernel's diagonal value nor its regular part.
+In particular exp(-m5GreenExtend P P)=1, whereas the multiplicative Green
+factor is extended by zero at P=P. These extensions cannot be interchanged
+in point evaluations or repeated-point insertion.
 -/
 
 @[expose] public noncomputable section
@@ -48,15 +58,12 @@ def m5GreenExtend
     (P Q : ComplexRationalPoint C σ) : ℝ :=
   if h : P ≠ Q then green ⟨(P, Q), h⟩ else 0
 
-/-- Arakelov Green data (named analytic input).
-
-The Green function g(P,Q), the Arakelov volume form μ_Ar (a probability
-measure), and the Hermitian metric on L induced by g (the Arakelov metric).
-The defining PDE ∂∂̄g = μ_Ar − δ_P is recorded here through its usable
-consequences (symmetry, zero mean); the full current-theoretic formulation
-is Stage 1B future work. -/
+/-- Symmetric zero-mean additive kernel data with a supplied probability
+measure and an independent coefficient metric. The legacy name is retained
+for compatibility; scalar PDE, canonical measure, pole normalization and
+metric compatibility are not fields of this record. -/
 structure M5ArakelovGreenData where
-  /-- The Arakelov volume form, as a probability measure on ℂ-points. -/
+  /-- The supplied normalization probability measure on ℂ-points. -/
   vol : MeasureTheory.Measure (ComplexRationalPoint C σ)
   [volFinite : MeasureTheory.IsFiniteMeasure vol]
   /-- Total mass one. -/
@@ -69,8 +76,8 @@ structure M5ArakelovGreenData where
   /-- Normalization: zero mean against the volume form. -/
   green_mean_zero : ∀ P : ComplexRationalPoint C σ,
     ∫ Q, m5GreenExtend C σ green P Q ∂vol = 0
-  /-- The Hermitian metric on L induced by the Green function
-  (the Arakelov metric). -/
+  /-- A separately supplied Hermitian coefficient metric on L; no
+  compatibility with the Green function is asserted by this field. -/
   metric : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L
 
 /-- The Green function is symmetric as an extended function off the diagonal. -/

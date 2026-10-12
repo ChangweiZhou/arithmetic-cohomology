@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinear
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_add
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_real_smul
+#print axioms ArithCoh.Archimedean.complexFibreScalarCircleTraceLinearMap

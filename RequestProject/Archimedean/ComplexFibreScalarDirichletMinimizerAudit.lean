@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletMinimizer
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletMinimizer_exists
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletMinimizer_smooth_exists

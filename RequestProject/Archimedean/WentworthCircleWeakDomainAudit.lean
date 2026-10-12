@@ -1,0 +1,16 @@
+import RequestProject.Archimedean.WentworthDiskWeakBoundary
+import RequestProject.Archimedean.WentworthCircleWeakIntegral
+#print axioms ArithCoh.Archimedean.WentworthCircle.WeakAngularDerivative.coeff
+#print axioms ArithCoh.Archimedean.WentworthCircle.weakAngularDerivative_iff_coeff
+#print axioms ArithCoh.Archimedean.WentworthCircle.WeakAngularDerivative.unique
+#print axioms ArithCoh.Archimedean.WentworthCircle.WeakAngularDerivative.mean_zero
+#print axioms ArithCoh.Archimedean.WentworthCircle.memℓp_signed_iff
+#print axioms ArithCoh.Archimedean.WentworthCircle.angularDerivative_isWeak
+#print axioms ArithCoh.Archimedean.WentworthCircle.WeakAngularDerivative.mem_absDDomain
+#print axioms ArithCoh.Archimedean.WentworthCircle.mem_absDDomain_iff_exists_weak
+#print axioms ArithCoh.Archimedean.WentworthCircle.angularDerivative_norm
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_weakDerivative_normal_norm
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_weakTangential_normal_norm
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.traceC_inner_L2
+#print axioms ArithCoh.Archimedean.WentworthCircle.weakAngularDerivative_iff_integral

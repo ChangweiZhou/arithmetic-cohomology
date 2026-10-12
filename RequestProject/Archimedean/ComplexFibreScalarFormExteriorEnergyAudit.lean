@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarFormExteriorEnergy
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_compact_integral
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_exterior_integral
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_exterior_nonneg

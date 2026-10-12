@@ -1,0 +1,23 @@
+import RequestProject.Archimedean.ComplexFibreScalarAreaLocalizationComparison
+
+/-! Direct recursive audit of actual cutoffs and original completed localization. -/
+
+#print axioms ArithCoh.Archimedean.weightedL2Mul_congr_ae
+#print axioms ArithCoh.Archimedean.weightedL2Mul_memLp
+#print axioms ArithCoh.Archimedean.weightedL2MulLinear
+#print axioms ArithCoh.Archimedean.weightedL2Mul_norm_sq_le
+#print axioms ArithCoh.Archimedean.weightedL2MulCLM
+#print axioms ArithCoh.Archimedean.complexFibreChartAreaMeasure_eq_withDensity
+#print axioms ArithCoh.Archimedean.exists_complexFibreScalarArea_patch_lower
+#print axioms ArithCoh.Archimedean.exists_complexFibreScalarAreaCutoff_bound
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_ae
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_ofSmooth_ae
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_support
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitCoefficient_continuousOn_partition
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitChartMultiplier
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaL2Equiv_symm_smooth
+#print axioms ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar_smooth
+#print axioms ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar
+#print axioms ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar_ae
+#print axioms ArithCoh.Archimedean.complexFibreAdjointScalarCutoff_scalar_ae

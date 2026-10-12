@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.ComplexFibreScalarUnitFormL2Equivalence
+
+/-! Declaration-free recursive audit of the independently defined literal
+scalar form pairing, its Hilbert completion, and genuine unit-form equivalence. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreSupportedScalarFormPairingDensity_integrable
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_unitForm
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_unitInner
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergySectionCore
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFormToL2_injective
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFormToL2_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFormToL2_inner
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv_dbar

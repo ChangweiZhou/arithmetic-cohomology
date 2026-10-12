@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthScalarCoordinateLaplacian
+#print axioms ArithCoh.Archimedean.localEuclideanLaplacian_eq_mathlib
+#print axioms ArithCoh.Archimedean.laplace_realPart_complexCoordinate
+#print axioms ArithCoh.Archimedean.laplace_realPart_complexCoordinate_eq_zero

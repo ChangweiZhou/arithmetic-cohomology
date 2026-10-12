@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthDiskMeanConservation
+#print axioms ArithCoh.Archimedean.WentworthCollar.boundaryTrace_coeff_zero
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_coeff_zero_eq_of_harmonic_annulus

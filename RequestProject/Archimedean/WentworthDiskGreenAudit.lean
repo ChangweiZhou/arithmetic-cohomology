@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.WentworthDiskGreen
+#print axioms ArithCoh.Archimedean.WentworthCollar.isCompact_roundDisk
+#print axioms ArithCoh.Archimedean.WentworthCollar.monotone_roundAnnulus_nat
+#print axioms ArithCoh.Archimedean.WentworthCollar.iUnion_roundAnnulus_nat_ae
+#print axioms ArithCoh.Archimedean.WentworthCollar.tendsto_integral_roundAnnulus_nat
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_green
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_harmonic_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDisk_harmonic_flux_nonneg
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.continuous_roundFlux
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundFlux_zero
+#print axioms ArithCoh.Archimedean.WentworthCollar.normalFlux_logPullback_eq_roundFlux
+#print axioms ArithCoh.Archimedean.WentworthCollar.tendsto_normalFlux_logPullback_atBot

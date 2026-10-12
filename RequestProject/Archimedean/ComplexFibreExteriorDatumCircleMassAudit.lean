@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreExteriorDatumCircleMass
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_circle_value
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskTrace_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_exterior_circleMass_outer_le_inner
+#print axioms ArithCoh.Archimedean.complexFibreExteriorDatum_circleMass_outer_le_inner

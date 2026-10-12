@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletVariation
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyInput
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyInput_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarDiskRestriction
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletVariations_isClosed
+#print axioms ArithCoh.Archimedean.mem_complexFibreScalarDirichletVariations_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletDerivative_isClosed_range

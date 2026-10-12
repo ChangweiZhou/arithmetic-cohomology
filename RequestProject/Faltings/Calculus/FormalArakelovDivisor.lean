@@ -1,6 +1,8 @@
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Data.Finsupp.Single
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Data.Finsupp.Single
+public import Mathlib.Data.Real.Basic
 
 /-!
 # Faltings (1984), §2: formal Arakelov divisors before intersection theory
@@ -27,7 +29,7 @@ metrics, principal divisors or intersection pairings.
 -/
 
 set_option autoImplicit false
-noncomputable section
+@[expose] public noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 

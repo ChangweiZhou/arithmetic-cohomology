@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreCartierEquationSimpleZero
+#print axioms ArithCoh.Archimedean.pointDerivation_ne_zero_on_principal_kernel
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChart_deriv_ne_zero_of_point_ideal
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChart_point_ideal_factor

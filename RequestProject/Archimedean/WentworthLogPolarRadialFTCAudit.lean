@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthLogPolarRadialFTC
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_fundamental
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_radial_anchored

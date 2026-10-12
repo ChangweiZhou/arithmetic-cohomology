@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaCompactChart
+#print axioms ArithCoh.Archimedean.complexFibreSupportedAreaIndicator_integrable
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_setIntegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_chart_setIntegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_compact_chart_integral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_closedDisk_integral

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreScalarRealDiskIntegrals
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_smooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDisk_bulk_integral
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDisk_energy_integral

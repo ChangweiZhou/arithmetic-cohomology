@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreScalarDirichletSmoothHarmonicity
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_coordinate_ae
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_smooth_coordinate_laplacian_zero

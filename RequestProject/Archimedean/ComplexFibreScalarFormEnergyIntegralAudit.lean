@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreScalarFormEnergyIntegral
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyCoefficient_smooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyCoefficient_transition
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_in_chart
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_integrable
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormEnergyDensity_integral

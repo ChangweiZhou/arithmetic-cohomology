@@ -1,0 +1,23 @@
+import RequestProject.Archimedean.ComplexFibreScalarRealMeanZeroCorrection
+
+/-! Direct recursive audit of all new producers and their actual normalized
+solution endpoint. Accepted inputs retain the four recorded publication holds. -/
+
+#print axioms ArithCoh.Archimedean.fderiv_realDirectionalDerivative_comp_clm
+#print axioms ArithCoh.Archimedean.localEuclideanLaplacian_comp_clm
+#print axioms ArithCoh.Archimedean.scalarRealProjection
+#print axioms ArithCoh.Archimedean.scalarRealProjection_apply
+#print axioms ArithCoh.Archimedean.localEuclideanLaplacian_realPart
+#print axioms ArithCoh.Archimedean.scalarRealProjection_ofReal_mul
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_apply
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_im
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_eq_self
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_ext_in_frame_charts
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacian_realPart
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_integral
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_integral_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToAreaL2_injective
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarLaplacian_eq_of_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_real_meanZero_correction
+#print axioms ArithCoh.Archimedean.complexFibreScalar_exists_real_smooth_meanZero_solution
