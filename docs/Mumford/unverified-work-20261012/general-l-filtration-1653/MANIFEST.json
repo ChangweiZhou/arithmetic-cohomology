@@ -1,0 +1,56 @@
+{
+  "status": "INACTIVE UNCOMPILED PRESERVATION ONLY",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/mumford-branch",
+  "reconciled_base_head": "a3c642940172b25486b5531a4c5532549dcf63ed",
+  "prepared_utc": "2026-10-12T16:53:54.077245+00:00",
+  "files": [
+    {
+      "source_path": "RequestProject/DRR/InsertionMaps/ChainMapImageFiltration.lean",
+      "path": "docs/Mumford/unverified-work-20261012/general-l-filtration-1653/ChainMapImageFiltration.lean.txt",
+      "sha256": "8800afe820bbaf3adebae7d91774196b74bae28634685ce06a8874bc0fd9197b",
+      "git_blob": "2bf83ce5e94248e6b6fb8aa0c334105e90b232d1",
+      "bytes": 6058,
+      "status": "UNCOMPILED draft; no successful proof check claimed",
+      "direct_imports": [
+        "RequestProject.DRR.InsertionMaps.SubcomplexFiltration"
+      ]
+    },
+    {
+      "source_path": "RequestProject/DRR/Divisor/CurveDoubleInsertionFiltration.lean",
+      "path": "docs/Mumford/unverified-work-20261012/general-l-filtration-1653/CurveDoubleInsertionFiltration.lean.txt",
+      "sha256": "d9c8561b39dde4547b9dc0548b342eaf2c54624a71b66708dbae21148c668d60",
+      "git_blob": "995e9731058bda2c1b45074257926bf2dc0f97b3",
+      "bytes": 5555,
+      "status": "UNCOMPILED draft; no successful proof check claimed",
+      "direct_imports": [
+        "RequestProject.DRR.Divisor.CurveInsertionSequence",
+        "RequestProject.DRR.InsertionMaps.ChainMapImageFiltration"
+      ]
+    },
+    {
+      "source_path": "GENERAL_L_FILTRATION_HANDOFF_20261012T1554.json",
+      "path": "docs/Mumford/unverified-work-20261012/general-l-filtration-1653/GENERAL_L_FILTRATION_HANDOFF_20261012T1554.json",
+      "sha256": "585d6e1c3a655879ddad8f9b4bd8763a25894b8a8f129e818eeb619fb82291af",
+      "git_blob": "20744cdaabcd35c1bd5e1b0197651db800696382",
+      "bytes": 4449,
+      "status": "Exact historical source-status and implementation-plan record; not a proof"
+    }
+  ],
+  "no_active_import_changes": true,
+  "no_compilation_performed_for_this_checkpoint": true,
+  "checked_geometric_boundary": "Original two-insertion sheaf cokernel filtration was separately published at fb382cd545bd7c031d7de5904f65f39113a71209. It is not duplicated in this payload.",
+  "exact_remaining_gate": "No accepted geometric two-step finite-model specialization or original determinant-map attachment yet. Global section exactness cannot be inferred from sheaf exactness without the geometric cohomology input.",
+  "next_actual_inputs": {
+    "geometry": "ProjectiveFlatRelativeCurve C; effective finite-flat Cartier divisors E,F; original module sheaf N with LocallyRankOne N.",
+    "small_sheaf": "twistDown E.\u03b9 (twistDown F.\u03b9 N)",
+    "middle_sheaf": "twistDown F.\u03b9 N",
+    "outer_sheaf": "N",
+    "first_ambient_row": "curveInsertionExact C E (twistDown F.\u03b9 N) (locallyRankOne_twistDown F.\u03b9 N F.cartier hN)",
+    "second_ambient_row": "curveInsertionExact C F N hN",
+    "starting_model": "M : FiniteProjectiveModel (ringOfIntegers K) (commonCechTruncation C (twistDown E.\u03b9 (twistDown F.\u03b9 N)))"
+  },
+  "build_boundary": "The 214-source missing Cech closure is not admitted or built. No generic iteration alone is to be called the geometric milestone.",
+  "historical_record": "The handoff is preserved byte-for-byte, including its earlier head and timestamp. The reconciliation head above is current for this checkpoint.",
+  "other_uncompiled_inventory": "Six newer norm-descent drafts were identified separately; they are not included in this exact Cech checkpoint and no acceptance is asserted for them."
+}

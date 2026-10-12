@@ -1,0 +1,139 @@
+module
+
+public import RequestProject.DRR.InsertionMaps.SubcomplexFiltration
+
+/-!
+# The actual image filtration of two composable two-term maps
+
+The original differentials make the two image pairs into nested subcomplexes.
+Their four quotient sequences and compatibility squares are constructed by the
+existing subcomplex quotient machinery. When the original maps are injective,
+the image complexes retain their original source terms by explicit equivalences.
+No exactness or determinant comparison is postulated for the quotient flag.
+Pending focused validation and the original Cartier insertion specialization.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace ArithCoh.DRR.InsertionMaps.ChainMapImageFiltration
+
+variable {R A0 A1 B0 B1 C0 C1 : Type*} [CommRing R]
+  [AddCommGroup A0] [Module R A0] [AddCommGroup A1] [Module R A1]
+  [AddCommGroup B0] [Module R B0] [AddCommGroup B1] [Module R B1]
+  [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1}
+  (f : TwoTermHom dA dB) (g : TwoTermHom dB dC)
+
+abbrev small0 : Submodule R C0 := LinearMap.range (g.comp f).f0
+abbrev small1 : Submodule R C1 := LinearMap.range (g.comp f).f1
+abbrev middle0 : Submodule R C0 := LinearMap.range g.f0
+abbrev middle1 : Submodule R C1 := LinearMap.range g.f1
+
+theorem small0_le_middle0 : small0 f g ≤ middle0 g := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨f.f0 x, rfl⟩
+
+theorem small1_le_middle1 : small1 f g ≤ middle1 g := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨f.f1 x, rfl⟩
+
+/-- Stability is derived from the composite of the two original maps. -/
+theorem small_stable : small0 f g ≤ (small1 f g).comap dC := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨dA x, ((g.comp f).comm_apply x).symm⟩
+
+/-- Stability is derived from the second original map. -/
+theorem middle_stable : middle0 g ≤ (middle1 g).comap dC := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨dB x, (g.comm_apply x).symm⟩
+
+abbrev smallDifferential :=
+  SubcomplexFiltration.smallDifferential dC (small0 f g) (small1 f g) (small_stable f g)
+abbrev middleDifferential :=
+  SubcomplexFiltration.middleDifferential dC (middle0 g) (middle1 g) (middle_stable g)
+abbrev innerDifferential :=
+  SubcomplexFiltration.innerQuotientDifferential dC
+    (small0 f g) (middle0 g) (small1 f g) (middle1 g)
+    (small_stable f g) (middle_stable g)
+abbrev outerDifferential :=
+  SubcomplexFiltration.outerQuotientDifferential dC
+    (middle0 g) (middle1 g) (middle_stable g)
+abbrev totalDifferential :=
+  SubcomplexFiltration.totalQuotientDifferential dC
+    (small0 f g) (small1 f g) (small_stable f g)
+
+/-- The original inner inclusion and its literal quotient. -/
+def innerSequence : ExactTwoTerm (smallDifferential f g) (middleDifferential g)
+    (innerDifferential f g) :=
+  SubcomplexFiltration.innerSequence dC
+    (small0 f g) (middle0 g) (small1 f g) (middle1 g)
+    (small0_le_middle0 f g) (small1_le_middle1 f g)
+    (small_stable f g) (middle_stable g)
+
+/-- The original middle image in the unchanged outer complex. -/
+def outerSequence : ExactTwoTerm (middleDifferential g) dC (outerDifferential g) :=
+  SubcomplexFiltration.middleSequence dC
+    (middle0 g) (middle1 g) (middle_stable g)
+
+/-- The image of the composite in the unchanged outer complex. -/
+def totalSequence : ExactTwoTerm (smallDifferential f g) dC (totalDifferential f g) :=
+  SubcomplexFiltration.totalSequence dC
+    (small0 f g) (small1 f g) (small_stable f g)
+
+/-- The actual extension between the three quotient complexes. -/
+def quotientSequence : ExactTwoTerm (innerDifferential f g) (totalDifferential f g)
+    (outerDifferential g) :=
+  SubcomplexFiltration.quotientSequence dC
+    (small0 f g) (middle0 g) (small1 f g) (middle1 g)
+    (small0_le_middle0 f g) (small1_le_middle1 f g)
+    (small_stable f g) (middle_stable g)
+
+/-- Both actual determinant-filtration squares are derived, in degree zero. -/
+theorem square0 : FiltrationSquare (innerSequence f g).row0 (outerSequence g).row0
+    (quotientSequence f g).row0 (totalSequence f g).row0 :=
+  SubcomplexFiltration.square0 dC
+    (small0 f g) (middle0 g) (small1 f g) (middle1 g)
+    (small0_le_middle0 f g) (small1_le_middle1 f g)
+    (small_stable f g) (middle_stable g)
+
+/-- And in degree one, before taking cohomology or discarding torsion. -/
+theorem square1 : FiltrationSquare (innerSequence f g).row1 (outerSequence g).row1
+    (quotientSequence f g).row1 (totalSequence f g).row1 :=
+  SubcomplexFiltration.square1 dC
+    (small0 f g) (middle0 g) (small1 f g) (middle1 g)
+    (small0_le_middle0 f g) (small1_le_middle1 f g)
+    (small_stable f g) (middle_stable g)
+
+/-- The actual middle terms are recovered from their images, without choosing bases. -/
+def middleEquiv0 (hg : Function.Injective g.f0) : B0 ≃ₗ[R] middle0 g :=
+  LinearEquiv.ofInjective g.f0 hg
+
+def middleEquiv1 (hg : Function.Injective g.f1) : B1 ≃ₗ[R] middle1 g :=
+  LinearEquiv.ofInjective g.f1 hg
+
+/-- The original differential agrees with the restricted image differential. -/
+theorem middleEquiv_differential (h0 : Function.Injective g.f0)
+    (h1 : Function.Injective g.f1) (x : B0) :
+    middleDifferential g (middleEquiv0 g h0 x) = middleEquiv1 g h1 (dB x) := by
+  apply Subtype.ext
+  exact g.comm_apply x
+
+/-- The actual small terms are recovered through the original composite. -/
+def smallEquiv0 (hf : Function.Injective f.f0) (hg : Function.Injective g.f0) :
+    A0 ≃ₗ[R] small0 f g :=
+  LinearEquiv.ofInjective (g.comp f).f0 (hg.comp hf)
+
+def smallEquiv1 (hf : Function.Injective f.f1) (hg : Function.Injective g.f1) :
+    A1 ≃ₗ[R] small1 f g :=
+  LinearEquiv.ofInjective (g.comp f).f1 (hg.comp hf)
+
+theorem smallEquiv_differential
+    (hf0 : Function.Injective f.f0) (hf1 : Function.Injective f.f1)
+    (hg0 : Function.Injective g.f0) (hg1 : Function.Injective g.f1) (x : A0) :
+    smallDifferential f g (smallEquiv0 f g hf0 hg0 x) =
+      smallEquiv1 f g hf1 hg1 (dA x) := by
+  apply Subtype.ext
+  exact (g.comp f).comm_apply x
+
+end ArithCoh.DRR.InsertionMaps.ChainMapImageFiltration
