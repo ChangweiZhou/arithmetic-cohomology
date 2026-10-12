@@ -145,6 +145,32 @@ Detailed mathematical/source ledger: [FALTINGS_BISECTION_ITERATION_2026-10-12_IN
 
 **Evidence:** imports and explicit source holes checked statically; NO Lean/Lake/CI or kernel certification. No Faltings Theorem 1, 3 or other original paper-level endpoint is newly marked complete.
 
+### Iteration 4 (2026-10-12): true global incidence-kernel and supported exactness
+
+**Eleven newly committed source-only Lean modules, all U (not compiler checked),** construct actual original scheme-level and O_T/O_B sheaf-level incidence comparisons for D=V(I1 I2) on original ordered B:
+
+- UniversalIncidenceKernelPushforward: actual d_* incidence ideal j1.ker is canonically the sheaf kernel of d_*O_D→O_B; also j2.
+- UniversalIncidenceKernelLinearEquiv, UniversalIncidenceIdealAffinePullback, UniversalAffineIncidenceImageEquiv: actual ideal-image and quotient-kernel comparisons; source-level original global identity (j_i.ker).map i=s_i.ker and affine quotient image identities over every true original affine U via the original surjective ring map O_T(U)→O_D(i⁻¹U).
+- UniversalEvaluationExact: actual base evaluation maps generate split short exact sequences on B, not merely scalar split formulas.
+- UniversalIncidenceSheafMap and UniversalIncidenceSheafMapCoordinates: genuine original global ideal-to-incidence O_T-module morphism with an all-open characterization using the true scheme restriction maps.
+- UniversalCompositeKernelEpi and UniversalIncidenceSheafEpi: use pinned Mathlib kernelCokernelCompSequence_exact for the genuine sheaf composite O_T→i_*O_D→i_*j_*O_B to deduce the canonical kernel map epi and identify it with the actual global incidence ideal map.
+- UniversalNestedIdealExact: global source-level original exact rows 0→I_D→I1→i_*I(j1)→0 and the reverse, with the left term equal to the ACTUAL original sheaf ideal PRODUCT.
+- UniversalSupportedIncidenceExact: apply existing closed immersion exact-pushforward to actual incidence sequences ON D, obtaining finite-supported source exact rows 0→i_*I(j1)→i_*O_D→s1_*O_B→0 and reverse, **not** by assuming the nonaffine π_* is exact.
+
+**First M-edge M2a (still unproved):** identify the ACTUAL supported incidence ideal with the other original tautological Cartier line:
+\[
+  i_*\mathcal I(j_1)\ \cong\ (s_2)_*(s_2^*\mathcal I_1).
+\]
+Inputs now include original affine I1/(I1I2)≅j1.ker, true restriction maps, true global nested ideal exactness, and original second-section insertion. The next concrete producer is sheaf-level multiplication of ORIGINAL invertible ideals I1⊗I2≅I_D, together with identification of the original iterated section-restriction kernel. Do not substitute an abstract free-rank fixture.
+
+**M2b:** push this supported line identification to the real ordered base B using section cancellation, deriving d_*I(j1)≅s2^*I1. The base evaluation map is source-level split/short exact already.
+
+**M3 remains open:** only THEN deduce local rank two and actual Flat d from finite geometry, including the nonreduced collision diagonal. Neither a finite morphism nor a split evaluation by itself proves this.
+
+Detailed record: [FALTINGS_BISECTION_ITERATION_2026-10-12_COMPOSITE_INCIDENCE_KERNEL.md](FALTINGS_BISECTION_ITERATION_2026-10-12_COMPOSITE_INCIDENCE_KERNEL.md).
+
+**Scope:** no Lean/Lake/CI run and no new branch. Eleven new source candidates are U, not kernel-certified; the remaining Faltings 1984 arithmetic/analytic and 2021 degeneration endpoints stay open.
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
