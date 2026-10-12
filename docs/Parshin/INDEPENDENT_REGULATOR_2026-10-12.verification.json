@@ -1,0 +1,380 @@
+{
+  "status": "PASSED",
+  "started_utc": "2026-10-12T22:19:32.640943+00:00",
+  "sources": {
+    "RequestProject/Parshin/IndependentRegulator/LocalLedger.lean": "b8b289423963338c6b87a1c75018118783872ee1240636e4ee396e0faf030f0b",
+    "RequestProject/Parshin/IndependentRegulator/PicardCalibration.lean": "f523f6de1eb08cb2a975e3e5c224df55f74aa69bb8544497b9935079fb454146",
+    "RequestProject/Parshin/IndependentRegulator/QuarticCalibration.lean": "a435b11e1c934e039c5e9670ddb8e0e648a1bbbe7f8e731478002ff34e730214",
+    "RequestProject/Parshin/IndependentRegulator/CianiCharacters.lean": "146c3d804731439ced526536a7e80972795951d119a6b007400a028affbeba14",
+    "RequestProject/Parshin/IndependentRegulator/TensorProjection.lean": "a77274d917f8160e85c996a71474734658502e719efd8623e381a4afd732538c",
+    "RequestProject/Parshin/IndependentRegulator/PicardSupport.lean": "d1e945f6156e59c9ea5ec08692200c516b803cbdb7ce274cc9d65bc84b5df028",
+    "RequestProject/Parshin/IndependentRegulator/PicardHeightNorm.lean": "0b52bc6761f2e1d9db364bd449ba05fa52cbb20289a16f4c45cbce453edad5e8",
+    "RequestProject/Parshin/IndependentRegulator.lean": "d27fa3cb2094a956fb60b2b2c66159743b8edcbac623acece2e88f9371fc3948",
+    "RequestProject/Parshin/IndependentRegulator/Audit.lean": "230ce4fa77c3bf0aec7652b2b1fa60af9c48c290b048fc76f2fc78898948f974"
+  },
+  "launcher": "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+  "launcher_sha256": "da74a5a6485f7c3c100449186d3851ddc2b963d259a8dc195048ffe047ab8316",
+  "output_directory": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x",
+  "config_hashes": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "checks": [
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.LocalLedger",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/LocalLedger.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/LocalLedger.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/LocalLedger.log",
+      "artifact_sha256": "c88734dd8afacb19a667c50c1f344d3abad49b3faf94a143f36dca4d020c6b47",
+      "reused": true,
+      "direct_import_fingerprints": {
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.PicardCalibration",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardCalibration.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardCalibration.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/PicardCalibration.log",
+      "artifact_sha256": "fe077bfcd861f459c174dd6ea84741bd1434a67bfd45dcc0326c421c0737dfbc",
+      "reused": true,
+      "direct_import_fingerprints": {
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.QuarticCalibration",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/QuarticCalibration.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/QuarticCalibration.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/QuarticCalibration.log",
+      "artifact_sha256": "e3ee48f28892200dc13ba75aa68433acfa153f5b5d07ffff1d070ec8a33c0f4f",
+      "reused": true,
+      "direct_import_fingerprints": {
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.CianiCharacters",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/CianiCharacters.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/CianiCharacters.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/CianiCharacters.log",
+      "artifact_sha256": "80be59b98a83a190d3a7f309f41ad746cb50de5eafc4f0ffb84652369e927ccc",
+      "reused": true,
+      "direct_import_fingerprints": {
+        "Mathlib.LinearAlgebra.ExteriorPower.Basis": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/ExteriorPower/Basis.olean": "64d832a401478ef48019025d8fa3853af41a31a639c418435637ceed7389a8e9",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/ExteriorPower/Basis.olean.private": "ffe16037dc658f582603a2e80845d265d9f67d442d7f02e4951374832238eb0b",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/ExteriorPower/Basis.olean.server": "e0d402cc4721404f3d78100fe45be8f589b991cc9b234c86a17072c1c7e5adf9"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorPower/Basis.lean",
+            "sha256": "b3f085f4bbdf25fc45be0c0392e43e1a13cbb6aaaf9c015667fdda756fbed9c0"
+          }
+        },
+        "Mathlib.LinearAlgebra.Finsupp.Supported": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Supported.olean": "58375f736848c83283af70cd10a1da3d06c041a2b0b061c8a8117fea35e22142",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Supported.olean.private": "0e01ff03d5b46f0f2d82b1474acf213f623bb6e71c81dd48b7f0728d9c184aa5",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Supported.olean.server": "45bee0556f0e7f7e3c0973e882150afba7484bbdb165d6b9a7f9beae36fcde2a"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/LinearAlgebra/Finsupp/Supported.lean",
+            "sha256": "3a93c3e2083225c78d0d2c88f8a7828d55dc34a66c190c276c4780d6019ea516"
+          }
+        },
+        "Mathlib.LinearAlgebra.Dimension.Finrank": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Finrank.olean": "6852e3f3a57521229c8e4fef8cc621ec788aa169e4a90c43eb3c0d0ac88e1eeb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Finrank.olean.private": "5d9da13f60b94a713a0b52233682cb3e0fc93f515aa746acc3e3c66b6e8c23f5",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Finrank.olean.server": "3b474af835b434b0112644fa27b84c1449a6524f8ae2e3e5a66b68c46e983954"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+            "sha256": "c029cb1b490f643f167e8e71ae589c4f543b82bfd6a4f5bc874f58406243f7e0"
+          }
+        },
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.TensorProjection",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/TensorProjection.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/TensorProjection.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/TensorProjection.log",
+      "artifact_sha256": "bb6f90f4abd1b7ca8a1d98621814c37a9ed4da0ebabb50edf1438830388369be",
+      "direct_import_fingerprints": {
+        "RequestProject.Parshin.IndependentRegulator.CianiCharacters": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/CianiCharacters.olean": "80be59b98a83a190d3a7f309f41ad746cb50de5eafc4f0ffb84652369e927ccc"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/CianiCharacters.lean",
+            "sha256": "146c3d804731439ced526536a7e80972795951d119a6b007400a028affbeba14"
+          }
+        },
+        "Mathlib.LinearAlgebra.TensorProduct.Basis": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/TensorProduct/Basis.olean": "5402f298cf54d4e3e431b6f205e62cabe1dc1879dda8eb175b13a258b22e8c48",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/TensorProduct/Basis.olean.private": "0335f3d5f043821cdd4c034702150a72fcecdde0a3998e996e44a83f7cb556d2",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/TensorProduct/Basis.olean.server": "1e15b67f1ad0e2c4f41b281f1aa64229ceaaa54025aa7dbb56ac63d6d2bac1b6"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/LinearAlgebra/TensorProduct/Basis.lean",
+            "sha256": "ce068c65f80addfbf4d9d9e2849249f0811ccf5d04119beca1b111455401edc5"
+          }
+        }
+      },
+      "reused": true
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.PicardSupport",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardSupport.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardSupport.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/PicardSupport.log",
+      "artifact_sha256": "3fd54146a917ca8f4635073ee5d218f1ee3de2468cb36c1bc039ac26290004a6",
+      "direct_import_fingerprints": {
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      },
+      "reused": true
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.PicardHeightNorm",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardHeightNorm.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardHeightNorm.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/PicardHeightNorm.log",
+      "artifact_sha256": "6166d36eb8085480f56d151ac84c1e0e1957e44e541164f3cbec9ed179649bb8",
+      "direct_import_fingerprints": {
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.private": "85f0176f1daf483eee4c07df6f564079a79d7116bc66977373a1532f6b7d4eb9",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.server": "233e7e67faaef015c75338e672e082a3a637fe9a9a966f5b888c6fa478236e4f"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+            "sha256": "d446ba8bf6115a0d57fc1765f5f6a53694fd99d2100f2f94bbd01fe1e3edcc8c"
+          }
+        },
+        "Mathlib.Tactic": {
+          "artifacts": {
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean": "4bb8baa0ce2c86a9bd6a2286abec210e81b484d0becb7f3e8ea0fac3d70f76bb",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.private": "423035d533c1f047f6aed3c940da7a4f26178af930e09c75900cf69df928993e",
+            "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean.server": "4b9b852889f0298ddc7a71d9a14d0acad1977c62815ae0571350a6724d786d53"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/.lake/packages/mathlib/Mathlib/Tactic.lean",
+            "sha256": "e0d5a7e24a663bc372688d5f70ea552adb33d19f05471da415e6171b6f215226"
+          }
+        }
+      },
+      "reused": true
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/IndependentRegulator.log",
+      "artifact_sha256": "f821c72d8ba21addf41421c582a2fc695b858f16778add8df4d876fb395e4041",
+      "direct_import_fingerprints": {
+        "RequestProject.Parshin.IndependentRegulator.LocalLedger": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/LocalLedger.olean": "c88734dd8afacb19a667c50c1f344d3abad49b3faf94a143f36dca4d020c6b47"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/LocalLedger.lean",
+            "sha256": "b8b289423963338c6b87a1c75018118783872ee1240636e4ee396e0faf030f0b"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.PicardCalibration": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardCalibration.olean": "fe077bfcd861f459c174dd6ea84741bd1434a67bfd45dcc0326c421c0737dfbc"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardCalibration.lean",
+            "sha256": "f523f6de1eb08cb2a975e3e5c224df55f74aa69bb8544497b9935079fb454146"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.QuarticCalibration": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/QuarticCalibration.olean": "e3ee48f28892200dc13ba75aa68433acfa153f5b5d07ffff1d070ec8a33c0f4f"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/QuarticCalibration.lean",
+            "sha256": "a435b11e1c934e039c5e9670ddb8e0e648a1bbbe7f8e731478002ff34e730214"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.CianiCharacters": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/CianiCharacters.olean": "80be59b98a83a190d3a7f309f41ad746cb50de5eafc4f0ffb84652369e927ccc"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/CianiCharacters.lean",
+            "sha256": "146c3d804731439ced526536a7e80972795951d119a6b007400a028affbeba14"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.TensorProjection": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/TensorProjection.olean": "bb6f90f4abd1b7ca8a1d98621814c37a9ed4da0ebabb50edf1438830388369be"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/TensorProjection.lean",
+            "sha256": "a77274d917f8160e85c996a71474734658502e719efd8623e381a4afd732538c"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.PicardSupport": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardSupport.olean": "3fd54146a917ca8f4635073ee5d218f1ee3de2468cb36c1bc039ac26290004a6"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardSupport.lean",
+            "sha256": "d1e945f6156e59c9ea5ec08692200c516b803cbdb7ce274cc9d65bc84b5df028"
+          }
+        },
+        "RequestProject.Parshin.IndependentRegulator.PicardHeightNorm": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/PicardHeightNorm.olean": "6166d36eb8085480f56d151ac84c1e0e1957e44e541164f3cbec9ed179649bb8"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/PicardHeightNorm.lean",
+            "sha256": "0b52bc6761f2e1d9db364bd449ba05fa52cbb20289a16f4c45cbce453edad5e8"
+          }
+        }
+      },
+      "reused": true
+    },
+    {
+      "module": "RequestProject.Parshin.IndependentRegulator.Audit",
+      "exit_code": 0,
+      "command": [
+        "/private/tmp/drr-whole-sweep-20261011/toolchain/bin/lean",
+        "-o",
+        "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator/Audit.olean",
+        "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator/Audit.lean"
+      ],
+      "log": "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/Audit.log",
+      "artifact_sha256": "7ec5081e2c48d25a37f30e64982c262c46289caabde65314940f36cae0704b26",
+      "direct_import_fingerprints": {
+        "RequestProject.Parshin.IndependentRegulator": {
+          "artifacts": {
+            "/var/folders/n8/84w45wzs4zxd68gw870w3tyr0000gn/T/independent-regulator-check-_8nx_59x/lib/RequestProject/Parshin/IndependentRegulator.olean": "f821c72d8ba21addf41421c582a2fc695b858f16778add8df4d876fb395e4041"
+          },
+          "source": {
+            "path": "/Users/pencilbard/Documents/arithmetic_cohomology/RequestProject/Parshin/IndependentRegulator.lean",
+            "sha256": "d27fa3cb2094a956fb60b2b2c66159743b8edcbac623acece2e88f9371fc3948"
+          }
+        },
+        "Lean.Util.CollectAxioms": {
+          "artifacts": {
+            "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/lib/lean/Lean/Util/CollectAxioms.olean": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+            "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/lib/lean/Lean/Util/CollectAxioms.olean.private": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32",
+            "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/lib/lean/Lean/Util/CollectAxioms.olean.server": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          },
+          "source": {
+            "path": "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/src/lean/Lean/Util/CollectAxioms.lean",
+            "sha256": "fe0ba1a33981c94719c9bd203227d1f300da8b2a70e2a2c67255071a0b60218b"
+          }
+        }
+      },
+      "reused": true
+    }
+  ],
+  "reused_from_started_utc": "2026-10-12T22:15:13.712415+00:00",
+  "audit_declarations": 118,
+  "recursive_axioms": "[propext, Quot.sound, Classical.choice]",
+  "finished_utc": "2026-10-12T22:19:32.669890+00:00",
+  "named_theorems": 44,
+  "verification_script_sha256": "ae4f6d2b1a44d391165f4aed5142324519b958f726e6fdb774c927c8cae74c62",
+  "dependency_fingerprint_scope": "Direct imported sources and .olean parts plus complete new-source manifest, compiler launcher and project configurations. Transitive upstream library sources are not exhaustively hashed."
+}
