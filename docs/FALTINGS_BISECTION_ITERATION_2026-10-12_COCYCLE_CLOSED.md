@@ -83,6 +83,26 @@ Proves that each ACTUAL original chart lineFrameGenerator equals the correspondi
 
 ## Static acceptance and limitations
 
-Eight new or modified source files were checked for existing direct RequestProject imports, absence of new import cycles, absence of literal sorry/admit/axiom, and balanced raw delimiters. This is NOT Lean elaboration, does not certify semantics/typechecking and does not establish the absence of imported axioms. No compiler/build/CI ran.
+Ten new or modified source files were checked for existing direct RequestProject imports, absence of new import cycles, absence of literal sorry/admit/axiom, and balanced raw delimiters. This is NOT Lean elaboration, does not certify semantics/typechecking and does not establish the absence of imported axioms. No compiler/build/CI ran.
 
 **Next target:** M2a-2, the actual map equality between the original nested ideal inclusion and the insertion-kernel inclusion after the newly proved sheaf iso; then release the conditional supported quotient and finite-base receiving-line theorems, and finally prove M3.
+
+
+## Further work inside iteration 6: global inclusion detection narrowed to a literal frame value
+
+After the cocycle/source closure, two additional actual source modules were committed:
+
+- **RequestProject/RelativeCanonical/GeneratingSectionMapDetection.lean** proves a general theorem of genuine O_X-module sheaf morphisms: if a proved open cover has a section generating the actual source module on every subopen, two sheaf maps agreeing on those generators agree on EVERY open. The proof uses original module linearity, presheaf restriction naturality, proven IsFrameOn coefficient surjectivity, and actual sheaf separatedness. No equality of isomorphism classes is substituted for equality of morphisms.
+- **RequestProject/Archimedean/ComplexFibreOriginalOrderedUniversalInclusionFrameDetection.lean** specializes this to the TRUE original double Cartier common atlas. Because the source has already proved that its actual chart generator maps into O_T as t1*t2, the sole remaining inclusion-map equality is reduced to comparing the values of the two ACTUAL maps on this ONE product Cartier generator on EACH genuine original chart. Reverse insertion is treated independently.
+
+Refined M2a-2 gap:
+\[
+\bigl(\mathrm{nested}.f\circ \mathrm{idealImageIso}\bigr)(e_D(q))
+ \overset{?}{=}
+\bigl(\mathrm{productKernelIso}\circ\mathrm{insertion}.f\bigr)(e_D(q)),
+\]
+where e_D(q) is the actual original double-ideal generating section on q, not an arbitrary surrogate basis. The new sheaf map detection theorem already proves that this chartwise equality would imply the entire global original inclusion map equation. The remaining proof must calculate the actual forward effect of chartTensorIso on the normalized generator, compare it with the genuine multiplication in DRR.Divisor.idealMulKernel_comp_ι, and identify the original nested inclusion after the closed-section image ideal comparison.
+
+This is a genuine NARROWER SOURCE FRONTIER than an arbitrary abstract gluing condition. The chartwise equation itself is still OPEN, so the supported quotient and evaluation line consumers remain C, and actual Flat d/rank two remain OPEN.
+
+**Final static evidence for iteration 6:** 10 new or edited source files checked, no missing direct project imports, no new-module import cycles, no literal declaration-level sorry/admit/axiom, balanced raw brackets. There has been NO Lean compilation, kernel verification, axiom report or GitHub Actions run. New source status remains U, conditional consumers remain C, and no complete Faltings paper theorem is marked proved.
