@@ -154,7 +154,7 @@ theorem OriginalBalancedCutPlumbing.plusCore_mem_image
     refine ⟨pl.minus.seamPoint
       (pl.t.arg-theta),?_⟩
     rw [hp,hTheta]
-    exact pl.inclPlus_seam_eq_inclMinus theta
+    exact (pl.inclPlus_seam_eq_inclMinus theta).symm
   have hExt :
       p.val ∈ pl.plus.originalExteriorOpen :=
     (pl.plus.cut_openExterior_iff_not_seam p).mpr hNotSeam
@@ -192,8 +192,7 @@ theorem OriginalBalancedCutPlumbing.minusExterior_range_eq_minusCore :
     have hNotSeam :=
       (pl.minus.cut_openExterior_iff_not_seam
         (pl.minus.openExteriorToCut q)).mp q.property
-    exact hNotSeam ⟨pl.t.arg-theta, by
-      simpa only [sub_sub_cancel_left] using hq⟩
+    exact hNotSeam ⟨pl.t.arg-theta,hq⟩
   · intro hy
     have hCut : y ∈ Set.range pl.inclPlus ∪
         Set.range pl.inclMinus := by
