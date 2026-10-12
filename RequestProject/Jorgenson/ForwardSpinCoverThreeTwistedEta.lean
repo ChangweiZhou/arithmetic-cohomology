@@ -48,7 +48,7 @@ theorem originalSpinZetaDeterminant_eq_coverEtaRatio
     originalSpinZetaDeterminant a b hb
         (spinCoverEpsilon c) (spinCoverDelta c)
         (spinCoverCharacter_nontrivial c) =
-      (((originalCoverLengthSquare c *
+      ((originalCoverLengthSquare c *
         (originalCoverReducedB c b)^2 *
         ‖ModularForm.eta
           (originalEllipticTau
@@ -70,7 +70,7 @@ theorem originalXSpinFourierDeterminant_eq_eta
       (spinCoverEpsilon SpinDoubleCoverKind.x)
       (spinCoverDelta SpinDoubleCoverKind.x)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.x) =
-      (((‖ModularForm.eta
+      ((‖ModularForm.eta
         (originalEllipticTau (a/2) (b/2))‖^4 /
         ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ) := by
   rw [originalSpinZetaDeterminant_eq_coverEtaRatio]
@@ -93,7 +93,7 @@ theorem originalYSpinFourierDeterminant_eq_eta
       (spinCoverEpsilon SpinDoubleCoverKind.y)
       (spinCoverDelta SpinDoubleCoverKind.y)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.y) =
-      (((4 * ‖ModularForm.eta
+      ((4 * ‖ModularForm.eta
         (originalEllipticTau (2*a) (2*b))‖^4 /
         ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ) := by
   rw [originalSpinZetaDeterminant_eq_coverEtaRatio]
@@ -117,7 +117,7 @@ theorem originalDiagonalSpinFourierDeterminant_eq_eta
       (spinCoverEpsilon SpinDoubleCoverKind.diagonal)
       (spinCoverDelta SpinDoubleCoverKind.diagonal)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.diagonal) =
-      (((‖ModularForm.eta
+      ((‖ModularForm.eta
         (originalEllipticTau ((a+1)/2) (b/2))‖^4 /
         ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ) := by
   rw [originalSpinZetaDeterminant_eq_coverEtaRatio]
@@ -140,21 +140,21 @@ theorem originalThreeSpinFourierDeterminants_eq_eta
       (spinCoverEpsilon SpinDoubleCoverKind.x)
       (spinCoverDelta SpinDoubleCoverKind.x)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.x) =
-       (((‖ModularForm.eta
+       ((‖ModularForm.eta
            (originalEllipticTau (a/2) (b/2))‖^4 /
          ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ)) ∧
     (originalSpinZetaDeterminant a b hb
       (spinCoverEpsilon SpinDoubleCoverKind.y)
       (spinCoverDelta SpinDoubleCoverKind.y)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.y) =
-       (((4 * ‖ModularForm.eta
+       ((4 * ‖ModularForm.eta
            (originalEllipticTau (2*a) (2*b))‖^4 /
          ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ)) ∧
     (originalSpinZetaDeterminant a b hb
       (spinCoverEpsilon SpinDoubleCoverKind.diagonal)
       (spinCoverDelta SpinDoubleCoverKind.diagonal)
       (spinCoverCharacter_nontrivial SpinDoubleCoverKind.diagonal) =
-       (((‖ModularForm.eta
+       ((‖ModularForm.eta
            (originalEllipticTau ((a+1)/2) (b/2))‖^4 /
          ‖ModularForm.eta (originalEllipticTau a b)‖^4 : ℝ) : ℂ)) := by
   exact ⟨originalXSpinFourierDeterminant_eq_eta a b hb,
