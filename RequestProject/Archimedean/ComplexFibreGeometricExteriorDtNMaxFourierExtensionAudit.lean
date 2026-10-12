@@ -11,5 +11,6 @@ set_option autoImplicit false
 #print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph_isClosed
 #print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_le_maxFourierGraph
 #print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_eq_maxFourierGraph_of_reverse
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph_outerRadius_independent
 
 end
