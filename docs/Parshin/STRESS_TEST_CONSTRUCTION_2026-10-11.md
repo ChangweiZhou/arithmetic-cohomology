@@ -1,5 +1,7 @@
 # Genus three stress test with an exact global power constructor
 
+**Execution update:** the [bounded four-chunk run](NORM_STRESS_EXECUTION_2026-10-11.txt) inspected 1,152 source profiles and 2,723,840 divisor pairs, producing zero algebraic seeds. This design did not achieve adequate stress in that run. The original design statement below is preserved as its specification.
+
 **11 October 2026. Design and future-use generator; no new stress campaign executed.** This replaces the construction priorities in the [previous refinement](STRESS_TEST_REFINEMENT_2026-10-11.md). The target remains
 \[
 W\le3(D_0+D_1+\delta_F)+3d_L+C.

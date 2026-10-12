@@ -7,9 +7,11 @@ stress scores, or admissions. Integer identities validate emitted seeds only.
 """
 
 import argparse
+from collections import Counter
 from fractions import Fraction
 from itertools import product
 import json
+import sys
 from math import gcd, isqrt, prod
 from pathlib import Path
 
@@ -150,21 +152,25 @@ def construct(seed, allocation_budget, divisor_budget, coefficient_bit_cap):
         return {"status": "divisor_budget_exhausted", "pairs_inspected": 0,
                 "seeds": [], "completeness_claim": False}
     UC, UD, UE, UF = chunks
-    checked, rows = 0, []
+    checked, rows, losses = 0, [], Counter()
     for C0, D0 in diagonal_pairs(divisors):
         if checked == allocation_budget:
             return {"status": "allocation_budget_exhausted",
                     "pairs_inspected": checked, "seeds": rows,
+                    "losses": dict(losses),
                     "completeness_claim": False}
         checked += 1
         if T0 % (C0*D0):
+            losses["coefficient_product_not_divisor"] += 1
             continue
         C, D = C0*UC**4, D0*UD**4
         E, F = C*C+D*D, C*C+9*D*D
         if E % UE**4 or F % UF**4:
+            losses["quadratic_chunk_divisibility"] += 1
             continue
         E0, F0 = E//UE**4, F//UF**4
         if C0*D0*E0*F0 != T0:
+            losses["coefficient_product_mismatch"] += 1
             continue
         # kappa=-1 in the declared real box; C,D have the same sign.
         pdelta, qdelta = sixth_parts(C, D)
@@ -172,16 +178,20 @@ def construct(seed, allocation_budget, divisor_budget, coefficient_bit_cap):
             raise ValueError("Allocation anti-invariant identity failed")
         numerator = r0*U**4 - pdelta
         if numerator <= 0 or numerator % s0:
+            losses["nonpositive_or_nonintegral_V_fourth"] += 1
             continue
         V = fourth_root(numerator//s0)
         if V is None or gcd(U, V) != 1 or not V <= U or U*U > 2*V*V:
+            losses["V_fourth_or_primitive_or_compact_gate"] += 1
             continue
         if remove_exceptional_part(gcd(U*V, s*Bnorm)) != 1:
+            losses["lost_primitive_contact"] += 1
             continue
         Pnorm = (s*V**4-r*U**4)**2 - 432*s*s*U**8
         if not Pnorm or Pnorm*common**2 != (C*C-3*D*D)**6:
             raise ValueError("Recovered curve norm identity failed")
         if remove_exceptional_part(gcd(Bnorm, Pnorm)) != 1:
+            losses["support_B_P_intersection"] += 1
             continue  # The initial atlas excludes the three-cusp corner.
         quartic = {
             "X4": -s*U**4, "X3Z": 8*s*U**4,
@@ -191,6 +201,7 @@ def construct(seed, allocation_budget, divisor_budget, coefficient_bit_cap):
         content = gcd(*quartic.values())
         primitive = {m: c//content for m, c in quartic.items()}
         if max(abs(c).bit_length() for c in primitive.values()) > coefficient_bit_cap:
+            losses["coefficient_bit_cap"] += 1
             continue
         rows.append({
             "status": "algebraic_seed_only",
@@ -204,11 +215,14 @@ def construct(seed, allocation_budget, divisor_budget, coefficient_bit_cap):
                         "actual_field", "metric_bounds", "intrinsic_height"]
         })
     return {"status": "finite_allocations_finished", "pairs_inspected": checked,
+            "losses": dict(losses),
             "seeds": rows, "completeness_claim": False,
             "scope": "supplied factor blocks and prescribed chunk allocation only"}
 
 
 def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(100000)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--construct", action="store_true",

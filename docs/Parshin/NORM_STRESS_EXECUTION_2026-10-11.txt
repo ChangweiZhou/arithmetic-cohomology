@@ -1,0 +1,116 @@
+EXECUTED FOUR-CHUNK NORM STRESS CONSTRUCTOR
+11 October 2026
+
+Result
+
+The new constructor was executed. It produced zero algebraic seeds and
+zero certified near-critical stress rows. It did not deliver the intended
+genus-three BMY stress in this bounded search.
+
+This is a partial construction campaign, not an exhaustive nonexistence
+proof or evidence for BMY. No stable, field or metric ledger was reached.
+No missing arithmetic constants were set to zero.
+
+Executed scope
+
+The execution uses scripts/design_genus3_norm_stress.py through the runner
+scripts/run_genus3_norm_stress.py. The generator's equations, primitive
+gates and admission requirements are unchanged. Diagnostic loss counters
+were added, as was support for large integer JSON output.
+
+All nine manifest coefficient bit caps were visited:
+ 64,128,256,512,1024,2048,4096,8192,16384.
+At each cap, exactly 128 primitive sources were inspected:
+ A=2^max(0,floor(cap/40)-4)+i, b=9A+1, 0<=i<128.
+Every source satisfies 1/10<=A/b<=1/9.
+
+One prescribed four-prime-power chunk profile was selected per source.
+The four distinct bases are primes at most 5000, certified by trial
+division. Chunk prime filters use exact Euler characters; the E and F
+bases are 1 modulo 4. The chunk exponents follow the declared logarithmic
+profile 1:1:2:2, at the conservative planned ratio ceiling 51/50:
+ log U/log s >=523/408.
+The rounded profile is not an observed arithmetic score.
+
+Source factors are stripped exactly. Remaining unfactored coprime blocks
+are retained and marked partial. The generator checks their full product
+against T0 and keeps its existing incomplete-search classification.
+There are 59 fully factored generator inputs and 648 partial ones.
+Each allocation loop retains the 4096 inspected-pair budget and 65536
+materialized-divisor cap. A 60-second per-scale wall cap was added; none
+was reached. The whole run took about 20.03 seconds on this host.
+
+Counts
+
+ Sources inspected                         1152
+ Generator calls                            707
+ Calls executing allocation pairs           665
+ Divisor-pair checks                    2723840
+ Algebraic seeds                              0
+ Certified stress rows                        0
+
+ Source-profile coefficient capacity loss   445
+ Divisor materialization budget loss          42
+ Allocation budget exhausted                 663
+ Supplied-block pair enumeration finished      2
+
+The 445 capacity exclusions apply to the selected chunk profile. They
+do not prove that every possible profile at the same bit cap is excluded.
+The exact preflight uses V^2<=U^2<=2V^2: the primitive Y4 coefficient is
+at least s*U^4/4, exceeding that profile's coefficient cap.
+
+ Pair rejected: C0*D0 does not divide T0 2084014
+ Pair rejected: quadratic chunk equations 639826
+
+None passed the two required chunk divisibilities simultaneously. Thus
+no pair reached the subsequent coefficient-product identity or fourth-
+power V filter. No candidate advanced to stable-lattice, wild reduction,
+whole field discriminant, period/metric or intrinsic-height admission.
+
+By coefficient bit cap
+
+ cap   sources  generator calls   pairs       seeds
+ 64       128          0               0        0
+ 128      128          0               0        0
+ 256      128          5           20480        0
+ 512      128         67          274432        0
+ 1024     128        123          495616        0
+ 2048     128        128          471040        0
+ 4096     128        128          495616        0
+ 8192     128        128          475136        0
+ 16384    128        128          491520        0
+
+Reproduction and checks
+
+Run from the repository root:
+ python3 scripts/run_genus3_norm_stress.py --output <run.json>
+
+The checked receipt is:
+ sources/norm_stress_execution_20261011/run.json
+It records every source, chunk, factor-block input, outcome, stage count,
+scale budget and SHA256 of the actual executed scripts and design manifest.
+Absolute timing fields may differ on replay.
+
+The first compatible input was also executed separately through the shipped
+--construct command, with the result exactly compared to the runner row:
+ sources/norm_stress_execution_20261011/first_input.json
+ sources/norm_stress_execution_20261011/first_result.json
+
+receipt_checks.json records independent checks of prime bases, residue
+filters, exact factor-block products, coprimality, counters, budgets and
+executed source hashes. These checks certify the recorded construction
+inputs and counts, not stable models or an arithmetic stress score.
+
+Interpretation
+
+This run tests a deterministic prefix of prescribed chunks and divisor
+allocations. It does not enumerate all primes, all chunk distributions,
+all coefficient allocations, or all rational points. Budget-exhausted
+searches and composite factor blocks cannot prove global infeasibility.
+
+The separate STRESS_REVERSE_OBSTRUCTION_2026-10-11.txt audit already explains
+fixed-source finiteness, an unconditional polynomial-stream obstruction,
+and a conditional abc obstruction. Those results were read as background;
+this run does not re-prove them. Its exact empirical conclusion is narrower:
+the shipped four-chunk constructor still yielded no usable stress seed.
+There is no achieved principal-band stress to report.

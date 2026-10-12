@@ -3,8 +3,8 @@
 The [genus-three construction protocol](STRESS_TEST_CONSTRUCTION_2026-10-11.md)
 uses simultaneous sixth-power norm identities and four moving prime chunks.
 It prices the nonseparating denominator nodes before setting the required
-contact-height scale. The manifest and generator support future execution;
-no new stress campaign or admitted near-critical sequence is claimed.
+contact-height scale. The [executed bounded search](NORM_STRESS_EXECUTION_2026-10-11.txt)
+produced zero algebraic seeds; no admitted near-critical sequence is claimed.
 
 The supplied iterations XXXVI and XXXVII are formalized in
 `RequestProject.Parshin.IterationThirtySix` and `IterationThirtySeven`.
