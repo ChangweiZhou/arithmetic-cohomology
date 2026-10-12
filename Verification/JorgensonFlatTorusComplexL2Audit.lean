@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexL2
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexQuotientHomeomorph_measurePreserving
+#print axioms flatComplexQuotientHomeomorph_measurePreserving
+#check flatComplexQuotientL2Equiv_coeFn
+#print axioms flatComplexQuotientL2Equiv_coeFn
+#check flatComplexQuotientL2Equiv_norm
+#print axioms flatComplexQuotientL2Equiv_norm

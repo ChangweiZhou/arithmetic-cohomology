@@ -47,6 +47,8 @@ dated reports remain historical evidence.
 37. [Checked actual Euclidean period-coordinate area transport](Jorgenson/FLAT_TORUS_AREA_COORDINATES_MILESTONE_20261012.md).
 38. [Checked actual unit-cell projection to Fourier Haar measure](Jorgenson/FLAT_TORUS_CELL_MEASURE_MILESTONE_20261012.md).
 39. [Checked actual normalized complex-period quotient area](Jorgenson/FLAT_TORUS_PERIOD_CELL_MILESTONE_20261012.md).
+40. [Checked genuine L2 measurable-equivalence unitary](Jorgenson/LP_MEASURE_EQUIV_MILESTONE_20261012.md).
+41. [Checked actual complex-period geometric L2 unitary](Jorgenson/FLAT_TORUS_COMPLEX_L2_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -208,6 +210,10 @@ The actual normalized Euclidean period-cell measure now descends to the
 original complex-period quotient and is carried exactly to probability
 Haar by its constructed homeomorphism. This removes the measure
 identification premise; L2 and geometric differential transfer remain next.
+
+A genuine L2 pullback unitary is now constructed from any proved measure-preserving measurable equivalence, with inverse and surjectivity derived on actual representatives.
+
+The actual normalized geometric-area L2 space on the original complex-period quotient is now unitarily identified with Fourier L2 by its constructed homeomorphism. Literal representatives and norm preservation are proved.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

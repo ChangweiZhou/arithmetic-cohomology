@@ -430,3 +430,9 @@ The actual normalized Euclidean period-cell measure now descends to the
 original complex-period quotient and is carried exactly to probability
 Haar by its constructed homeomorphism. This removes the measure
 identification premise; L2 and geometric differential transfer remain next.
+
+[Checked genuine L2 measurable-equivalence unitary](LP_MEASURE_EQUIV_MILESTONE_20261012.md)
+A genuine L2 pullback unitary is now constructed from any proved measure-preserving measurable equivalence, with inverse and surjectivity derived on actual representatives.
+
+[Checked actual complex-period geometric L2 unitary](FLAT_TORUS_COMPLEX_L2_MILESTONE_20261012.md)
+The actual normalized geometric-area L2 space on the original complex-period quotient is now unitarily identified with Fourier L2 by its constructed homeomorphism. Literal representatives and norm preservation are proved.
