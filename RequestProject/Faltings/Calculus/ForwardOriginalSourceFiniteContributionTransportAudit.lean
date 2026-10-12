@@ -1,0 +1,56 @@
+import RequestProject.Faltings.Calculus.ForwardOriginalSourceFiniteContributionTransport
+
+/-!
+NARROW pinned-Lean audit for the new ORIGINAL Faltings §2 surface
+intersection → true finite-fibre local-ring bridge.
+
+WARNING: these #check / #print axioms commands have NOT been
+executed. Their mere presence does not establish Lean elaboration,
+kernel acceptance, absence of inherited axioms, or numerical
+Faltings RR. Do not import this WIP file in the accepted umbrella.
+
+Pinned toolchain: Lean 4.28.0, Mathlib
+8f9d9cff6bd728b17a24e163c9402775d9e6a365.
+
+Run each job with its own ≤280s cap, in dependency order:
+
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalLengthQuotientTransport.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreLocalLength.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreResidue.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSurfaceFibreWeightedSum.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSourceFiniteContributionTransport.lean
+timeout 280s lake env lean RequestProject/Faltings/Calculus/ForwardOriginalSourceFiniteContributionTransportAudit.lean
+
+Do not run a root lake build or GitHub Actions; source-only
+drafts from older forward sweeps must be checked separately.
+-/
+
+#check ArithCoh.Faltings.Calculus.originalLength_eq_of_surjective_algebraMap
+#check ArithCoh.Faltings.Calculus.originalLength_quotient_eq_self
+#check ArithCoh.Faltings.Calculus.originalRingEquiv_selfLength_eq
+#check ArithCoh.Faltings.Calculus.originalLength_quotient_eq_ringEquivSelf
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_eq_fibreTensorLocalLength
+#check ArithCoh.Faltings.Calculus.originalResidueFieldMap_surjective_of_stalkMap_surjective
+#check ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeetingImmersion_isClosedImmersion
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivMeeting
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivFibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueCard_eq_fibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontal_verticalFibrePointEquiv
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_localWeightedTerm_eq_fibreTensorLocal
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_sourceSum_eq_fibreTensorLocalWeightedSum
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_fibreTensorLocalWeightedSum
+
+#print axioms ArithCoh.Faltings.Calculus.originalLength_eq_of_surjective_algebraMap
+#print axioms ArithCoh.Faltings.Calculus.originalLength_quotient_eq_self
+#print axioms ArithCoh.Faltings.Calculus.originalRingEquiv_selfLength_eq
+#print axioms ArithCoh.Faltings.Calculus.originalLength_quotient_eq_ringEquivSelf
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_eq_fibreTensorLocalLength
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivMeeting
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueEquivFibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidueCard_eq_fibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontal_verticalFibrePointEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localWeightedTerm_eq_fibreTensorLocal
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_sourceSum_eq_fibreTensorLocalWeightedSum
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_actualContribution_eq_fibreTensorLocalWeightedSum
