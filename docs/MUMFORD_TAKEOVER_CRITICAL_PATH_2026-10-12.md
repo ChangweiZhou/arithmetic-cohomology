@@ -98,3 +98,25 @@ Complete intrinsic Grothendieck duality/trace and embedding independence, origin
 The current changes discharge a real LOCAL determinant/coefficient-multiplication interface and its formal naturality **as source candidates**. They do not close Gates I–IV. They are intentionally in narrow, new imports, outside the broad DRR compilation graph. No new axiom, sorry, arbitrary Mumford isomorphism, standalone Picard assumption, or claimed norm metric was inserted.
 
 When permission to compile is eventually granted, run narrowly scoped source-bound kernel checks and ordinary recursive axiom audits **before** treating the new proof files as checked. Under the present instruction no such verification was attempted, and no Actions minutes were spent.
+
+
+## 6. 2026-10-12 iteration: original omega frame-square and divisor pullback
+
+**Source commits:** `afb355d6`, `1aa82406`, `7b2b5789`, `709da72d`, `a235f92a`, `091464a7`.
+All new Lean files are **uncompiled source candidates**, and no CI/Actions/axiom audit was executed.
+
+The new modules (kept narrow and outside the main DRR import graph) are:
+
+- `RequestProject/Mumford/OriginalOmegaFrameSquareCoherence.lean`: for two *actual* frame families A,B of the SAME original sheaf on one cover, derives
+  `gA_ij · u_j|ij = u_i|ij · gB_ij` from one genuine sheaf section, then derives the tensor-square equality and product of coordinates with factor `u_i²`.
+- `OriginalOmegaSameCoverNormCoherence.lean`: instantiates this on the two actual omega frames `a.A` and `a.B` of the original arithmetic curve, and derives the reciprocal unit coefficient from those two frames.
+- `OriginalOmegaFrameSectionTransport.lean`: constructs a real chart-section equivalence from the original `lineFrameIso` maps, with the exact coordinate law and its squared product.
+- `OriginalOmegaFrameGaugeGroupoid.lean`: proves identity, three-frame composition, inverse units and squared composition from the same genuine sheaf-frame maps.
+- `OriginalOmegaDivisorGaugePullback.lean`: uses `Scheme.Hom.app` and the existing `app_resO` to pull the original gauge, its cocycle, squares and inverse units to any geometric target.
+- `OriginalS6OmegaDivisorFrameSquare.lean`: specializes to the ACTUAL finite Cartier divisor `E`; swapping the same original omega atlas frames gives the square cocycle and product-coordinate law on original finite-divisor sections, while the original S6 `omegaDivisorQuotient` and `omegaSquaredDivisorQuotient` determinant lattices remain identical.
+
+**New precise partial result:** For one original finite frame atlas and its reversed frame presentation, multiplication of actual finite-divisor chart-section coordinates has the forced local scalar `u_i²`, and the square cocycle is the pullback of the original omega frame cocycle. This eliminates a *local normalization ambiguity* but does not by itself prove global descent.
+
+**Gate I remains open in three distinct ways.** (1) The local coordinate relation must be upgraded to the full `B`-linear commuting square between the *original* `originalOmegaChartMultiplication` maps and `originalOmegaAtlasSectionChange`/squared change, including two unrelated covers via a common refinement. (2) The local positive exterior norm ratio `FiniteNormOriginalRatio.localOriginalPositiveNormRatio` must be identified with original S6 Q2/Q1 **as integral line maps** on all localizations, using `FiniteExteriorDeterminantLattice` and descent; retaining equal fractional ideals is insufficient. (3) The resulting normalized global positive norm line must be proved to agree with the intrinsic Deligne pairing under the SAME original canonical Cartier divisor and shown independent of the divisor presentation. Only after that does the non-tautological Mumford-13 section / vertical order work become available.
+
+**Proof-integrity statement:** no complete global Mumford map, order formula for its canonical section, nor metric identity is claimed. New files were checked only for presence and absence of explicit `sorry`/`admit`/`axiom` declarations in the source, not by the Lean kernel.
