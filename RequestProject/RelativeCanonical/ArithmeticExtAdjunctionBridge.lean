@@ -130,4 +130,53 @@ def arithmeticOriginalTopExtAdjunctionCommonChartIso :
   arithmeticOriginalTopExtAdjunctionIso C ≪≫
     arithmeticAdjunctionCommonChartIso C
 
+/-- On EVERY common ambient affine refinement, the transition of the
+same original Yoneda top-Ext fundamental class is exactly the determinant
+of the ACTUAL equation-change matrix of C.regularImmersion, pulled back
+along the ORIGINAL closed embedding. This keeps the order and sign of
+the equation matrix fixed by the original S6 normalization. -/
+theorem arithmeticOriginalTopExtTransition_equation_det
+    (j k : C.regularImmersion.ι)
+    {V : (ArithCoh.Projective.space (𝓞 K) C.dimension).Opens}
+    (hV : IsAffineOpen V)
+    (hj : V ≤ C.regularImmersion.U j)
+    (hk : V ≤ C.regularImmersion.U k) :
+    resO (le_inf (C.embedding.preimage_mono hj)
+        (C.embedding.preimage_mono hk))
+      ((atlasExtCocycle C.regularImmersion).transition j k) =
+    (C.embedding.app V).hom
+      (atlasEquationMatrix C.regularImmersion j k hV hj hk).det := by
+  rw [atlasExtCocycle_eq_normal C.regularImmersion]
+  exact atlasNormalDeterminantCocycle_equation_matrix
+    C.regularImmersion j k hj hk
+      (atlasEquationMatrix C.regularImmersion j k hV hj hk)
+      (atlasEquationMatrix_spec C.regularImmersion j k hV hj hk)
+
+/-- The original top-Ext sheaf on a common affine source refinement
+identifies with the SAME original global normal-determinant line,
+using the actual restriction map from its original Yoneda model. -/
+def arithmeticOriginalTopExtRefinedNormalIso
+    (j : C.regularImmersion.ι)
+    {V : (ArithCoh.Projective.space (𝓞 K) C.dimension).Opens}
+    (hV : IsAffineOpen V) (h : V ≤ C.regularImmersion.U j) :
+    atlasRefinedExtSheaf C.regularImmersion V hV ≅
+      (arithmeticNormalDeterminant C).restrict (C.embedding ⁻¹ᵁ V).ι :=
+  atlasRefinedExtNormalLineIso C.regularImmersion j hV h
+
+/-- Two independent original equation charts define the SAME
+top-Ext/normal-line comparison after passage to a common original
+ambient affine refinement. This is actual morphism equality, not
+isomorphism of two arbitrary rank-one fibres. -/
+theorem arithmeticOriginalTopExtRefinedNormalIso_independent
+    (j k : C.regularImmersion.ι)
+    {V : (ArithCoh.Projective.space (𝓞 K) C.dimension).Opens}
+    (hV : IsAffineOpen V)
+    (hj : V ≤ C.regularImmersion.U j)
+    (hk : V ≤ C.regularImmersion.U k) :
+    arithmeticOriginalTopExtRefinedNormalIso C j hV hj =
+      arithmeticOriginalTopExtRefinedNormalIso C k hV hk :=
+  atlasRefinedExtNormalLineIso_independent C.regularImmersion
+    j k hV hj hk
+
+
 end ArithCoh.RelativeCanonical
