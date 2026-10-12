@@ -207,3 +207,30 @@ normalizations within floating point/truncation error.
 No compilation or new branch was performed. All modules
 are proof candidates, not silently promoted into the checked
 square-torus historical acceptance chain.
+
+## 6. Additional source-level attachment: authentic scalar/cover Dirichlet spectra
+
+A further module was committed after the initial report:
+
+  ForwardSpinCoverOriginalDirichlet.lean
+
+It proves the actual Mellin-to-Dirichlet bridge at Re(s)>1 using
+Mathlib's genuine cutoff-power and constant Mellin integrals,
+the already existing positive heat-mellin spectral theorem,
+and the true scalar/cover zero-mode count. In particular
+
+  Z_scalar(s) = sum_(lambda_scalar>0) lambda_scalar^(-s),
+  Z_cover(s) = sum_(lambda_cover>0) lambda_cover^(-s),
+
+with exactly the original independently constructed positive
+Fourier eigenvalues. The proof is a genuine analytic transfer
+lemma applied to CONSTRUCTED SpectralControl and
+TwoTermExpansion producers, rather than a new free
+'original zeta agrees with spectral series' structure field.
+
+Combining it with the prior cover Mellin and determinant modules,
+the index-two determinant ratio is connected, source-level,
+to the actual scalar and half-spin spectral Dirichlet functions.
+The arbitrary-tau scalar eta VALUE remains the next mathematical
+frontier; these files are all still uncompiled source candidates.
+
