@@ -96,7 +96,7 @@ theorem regularCartierMultiplyIdeal_surjective
     (Ideal.mem_span_singleton_mul).mp z.property
   refine ⟨⟨y, hy⟩, ?_⟩
   apply Subtype.ext
-  exact heq.symm
+  exact heq
 
 /-- Actual non-zero-divisor Cartier multiplication, viewed
 as a canonical isomorphism of modules over R. -/
@@ -127,12 +127,12 @@ noncomputable def regularCartierIdealProductFrameIso
     (t : R) (ht : t ∈ nonZeroDivisors R)
     (hI : I = Ideal.span {t}) :
     (I ⊗[R] J) ≃ₗ[R] (I * J) :=
-  (TensorProduct.congr
-    (VasiuICM.regularPrincipalIdealEquiv I ht hI).symm
-    (LinearEquiv.refl R J)).trans
-  (TensorProduct.lid R J) |>.trans
-  ((regularCartierMultiplyIdealEquiv R t J ht).trans
-    (LinearEquiv.ofEq _ _ (actualPrincipalIdeal_product_eq R I J t hI).symm))
+  ((TensorProduct.congr
+      (VasiuICM.regularPrincipalIdealEquiv I ht hI).symm
+      (LinearEquiv.refl R J)).trans
+      (TensorProduct.lid R J)).trans
+    ((regularCartierMultiplyIdealEquiv R t J ht).trans
+      (LinearEquiv.ofEq _ _ (actualPrincipalIdeal_product_eq R I J t hI).symm))
 
 /-- The local Cartier isomorphism has the SAME forward
 map as the pinned literal multiplication Submodule.mulMap'
@@ -151,8 +151,10 @@ theorem regularCartierIdealProductFrameIso_eq_mulMap
   have hx : ((e.symm x) : R) * t = (x : R) := by
     have h := congrArg (fun z : I => (z : R)) (e.apply_symm_apply x)
     simpa only [VasiuICM.regularPrincipalIdealEquiv_coe] using h
-  change ((e.symm x) * (y : R)) * t = (x : R) * (y : R)
-  rw [mul_right_comm, hx]
+  change t * ((e.symm x) * (y : R)) = (x : R) * (y : R)
+  calc
+    t * ((e.symm x) * (y : R)) = ((e.symm x) * t) * (y : R) := by ring
+    _ = (x : R) * (y : R) := by rw [hx]
 
 /-- The ACTUAL pinned Mathlib ideal multiplication map,
 not merely an alternate framed map, is bijective when
