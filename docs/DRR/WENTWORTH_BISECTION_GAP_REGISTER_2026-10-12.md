@@ -18,7 +18,7 @@ Split 2 of the upstream analytic inputs:
 
 Split 3 of jump arm:
 - **Domain**: original real closed DtN graph equals original Fourier |D|+Q_geom on real H¹: WentworthOriginalGeometricH1CoreClosed.lean, source-only.
-- **Complexification**: NEW source-level four-file development described below maps the ACTUAL closed real geometric graph to a complex-linear closed partial operator on the original Haar H, proves its full maximal signed H¹ domain, action |D|+Q_geom,C, and physical constant-kernel/zero-flux properties. This complexification still requires identification with a separately constructed original complex harmonic-source relation (do not conflate these).
+- **Complexification**: NEW source-level five-file development described below maps the ACTUAL closed real geometric graph to a complex-linear closed partial operator on the original Haar H, proves its full maximal signed H¹ domain, action |D|+Q_geom,C, and physical constant-kernel/zero-flux properties. This complexification still requires identification with a separately constructed original complex harmonic-source relation (do not conflate these).
 - **Transfer**: WentworthGeometricSignedHaarRankOneMass.lean constructs geometric complex-Haar rank-one terms with summable nuclear mass O(epsilon); WentworthGeometricSignedHaarTransferOperator.lean realizes their sum as a bounded operator. This is NOT the physical jump remainder until a geometric normal-trace identity identifies them.
 
 Split 4 of jump arm:
@@ -32,6 +32,7 @@ Split 4 of jump arm:
 2. `RequestProject/Archimedean/ComplexFibreGeometricExteriorDtNComplexGraphReverse.lean`: proves reverse inclusion via real/imag Fourier projection and the original real-H¹ Euler graph-core candidate; proves the complexified graph is closed.
 3. `RequestProject/Archimedean/ComplexFibreGeometricExteriorDtNComplexPartialOperator.lean`: realizes this same graph as a complex-linear unbounded `LinearPMap`, proves its domain is the full two-sided maximal Fourier H¹ domain, and proves exact action, density and closedness.
 4. `RequestProject/Archimedean/ComplexFibreGeometricExteriorDtNComplexZeroMode.lean`: transports the ORIGINAL geometric constant-harmonic graph into the complex operator, establishes that it kills the physical Haar constant and that every output has zero constant coefficient.
+5. `RequestProject/Archimedean/ComplexFibreGeometricExteriorDtNComplexSmoothWitness.lean`: starting with real and imaginary pairs in the ORIGINAL smooth harmonic exterior DtN relation (not in an invented complex graph), places their combined value/normal in the newly constructed closed complex DtN operator graph and proves uniqueness of its resulting normal. This is a one-way geometric smooth witness bridge, not yet a full physical complex PDE equivalence.
 
 The word "actual" here means the sources reference the previously constructed ORIGINAL compact-fibre real geometric DtN graph. It does NOT certify these source candidates by kernel evaluation, nor does it equate this constructed complexification with an as-yet unconstructed physical complex harmonic-source graph.
 
@@ -76,6 +77,6 @@ In parallel the remaining original family/formal BFK/disk/anomaly leaves constit
 
 ## Source-only / branch divergence notes
 
-- All four new files are UNCOMPILED proof candidates; do not report they are checked Lean theorems.
+- All five new files are UNCOMPILED proof candidates; do not report they are checked Lean theorems.
 - The branch diverges from `main` (79 commits behind, 575 ahead as of this iteration). No merge or branch creation was attempted. Reinspect main before integrating source files and do not overwrite unrelated project changes.
 - No literal compilation, GitHub Actions run, or axiom certification was initiated per instruction.
