@@ -1,0 +1,93 @@
+{
+  "at_utc": "2026-10-12T12:02:12.168556+00:00",
+  "parent": "66024f1f615f870e18c2ae2dac72ef8c74ae1377",
+  "captured_session": 68729,
+  "enclosing_turn_exit": 1,
+  "selected_checks_exit": [
+    0,
+    0
+  ],
+  "excluded_failed_source": "ChartDbarClosedCompactMultiplier.lean",
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ChartDbarClosedNegation.lean",
+      "source_sha256": "8310f636dbf68db0f9a1ea3015015c7830d0374e1b0863faa4a75e546dcc9afa",
+      "compiler": {
+        "started_at_utc": "2026-10-12T11:44:07.918547+00:00",
+        "finished_at_utc": "2026-10-12T11:44:12.153728+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedNegation.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/ChartDbarClosedNegation.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/ChartDbarClosedNegation.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/ChartDbarClosedNegation.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/ChartDbarClosedNegation.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedNegation.lean": "8310f636dbf68db0f9a1ea3015015c7830d0374e1b0863faa4a75e546dcc9afa"
+        },
+        "source_unchanged": true,
+        "seconds": 4.235,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4418832,
+          "VmSize": 4418832,
+          "VmHWM": 1710844,
+          "VmRSS": 1710844
+        },
+        "peak_child_rss_kb": 1710516
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-original-graph-negation-20261012/logs/ChartDbarClosedNegation.log",
+      "log_sha256": "3317605b605d920c553d17e6a6ef773faeb9913f34b9121b2098d823a7b92011"
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarClosedNegationAudit.lean",
+      "source_sha256": "d445fe180e7789270f4444bf98271fa02753e26ace6da9682368408a539576e2",
+      "compiler": {
+        "started_at_utc": "2026-10-12T11:44:22.739770+00:00",
+        "finished_at_utc": "2026-10-12T11:44:36.121012+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/ChartDbarClosedNegationAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/graph-localizations-1124/ChartDbarClosedNegationAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedNegationAudit.lean": "d445fe180e7789270f4444bf98271fa02753e26ace6da9682368408a539576e2"
+        },
+        "source_unchanged": true,
+        "seconds": 13.381,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5334796,
+          "VmSize": 5269272,
+          "VmHWM": 3283328,
+          "VmRSS": 3283328
+        },
+        "peak_child_rss_kb": 3283732
+      },
+      "axiom_reports": 5,
+      "log": "verification/wentworth-original-graph-negation-20261012/logs/ChartDbarClosedNegationAudit.log",
+      "log_sha256": "3557a64b7412378c92be825a0bce27f56949097c3b90ea1c8ba73eba610d332d"
+    }
+  ],
+  "source_count": 15,
+  "new_checked_sources": 2,
+  "standard_only_reports": 5,
+  "scope": "The actual independently closed chart dbar graph is invariant under original complex-plane negation with the literal derivative sign",
+  "full_branch_acceptance": false
+}
