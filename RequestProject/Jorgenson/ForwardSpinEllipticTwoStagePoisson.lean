@@ -282,8 +282,8 @@ theorem spinHalfFourierHeat_twoStagePoisson
         (∑' p : ℤ × ℤ,
           originalSpinPoissonDualKernel a b t ε δ p.1 p.2) := by
       rw [tsum_mul_left,← mul_assoc,
-        spinPoissonJacobian_complex_eq_area b t hb ht,
-        hDual.tsum_prod]
-      ring
+        spinPoissonJacobian_complex_eq_area b t hb ht]
+      congr 1
+      exact (hDual.tsum_comm).trans (hDual.tsum_prod).symm
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
