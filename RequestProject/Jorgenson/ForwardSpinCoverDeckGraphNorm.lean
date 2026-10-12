@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Positivity
 # ORIGINAL scalar/spin cover: exact weighted Fourier GRAPH-domain splitting
 
 The previous source constructs the true deck involution and its
-+1/-1 Fourier coefficient lifts, intertwined by the original
+positive/negative Fourier coefficient lifts, intertwined by the original
 covering Laplacian eigenvalue multiplier. To bridge from algebraic
 finite-frequency modes to CLOSED operators one also needs their
 weighted graph-norm domain.
