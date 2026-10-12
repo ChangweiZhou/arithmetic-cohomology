@@ -383,3 +383,14 @@ product identification and compact integrability are proved.
 The exact Fourier multipliers for genuine first partial derivatives
 are now proved on both actual quotient-torus coordinates, with no
 spectral-identification premise and with zero frequency included.
+
+[Checked uniquely named Fourier Haar instances](FLAT_TORUS_FOURIER_FUBINI_NAMES_MILESTONE_20261012.md)
+The Fubini Haar instances now have explicit unique names, preserving the
+proved identities while avoiding a public generated-name collision with
+the actual closed-operator branch.
+
+[Checked analytic and closed-operator joint import](FLAT_TORUS_ANALYTIC_CLOSED_IMPORT_MILESTONE_20261012.md)
+The actual analytic Fourier derivative branch and the accepted closed
+differential operator now pass a joint ordinary-import audit. Explicit
+instance names repair the integration collision without mathematical
+changes or modifications to the closed-operator predecessors.

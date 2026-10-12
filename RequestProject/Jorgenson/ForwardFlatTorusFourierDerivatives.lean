@@ -12,8 +12,8 @@ open MeasureTheory
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+local instance flatFourierDerivativesMeasureSpace : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance flatFourierDerivativesProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 theorem flatTorus_fourierCoeff_partial0 (f g : C(UnitAddTorus (Fin 2), ℂ))

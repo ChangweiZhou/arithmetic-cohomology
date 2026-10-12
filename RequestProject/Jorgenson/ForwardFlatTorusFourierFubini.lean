@@ -12,8 +12,8 @@ open MeasureTheory
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+local instance flatFourierFubiniMeasureSpace : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance flatFourierFubiniProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 /-- The first-coordinate slice of an actual continuous quotient function. -/
