@@ -2,7 +2,7 @@
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Working branch:** `codex/wentworth-branch`  
-**Last refreshed:** 2026-10-12 (America/New_York), second G1C iteration  
+**Last refreshed:** 2026-10-12 (America/New_York), third G1C iteration: neck open embedding and original global charted-space  
 **Primary objective:** formalize original Wentworth bosonization normalization from actual global Riemann surfaces, not merely the reverse conditional recurrence.
 
 ## Update convention for EVERY iteration
@@ -14,15 +14,15 @@
 5. Never equate a local cut-and-sewn quotient with a proper holomorphic smoothing family without an actual complex analytic atlas and t-dependence.
 6. Per current user instruction, no Lean compilation/CI/new branch. Reuse prior producers and commit on the EXISTING branch.
 
-## Current gap table after iteration 2026-10-12 / G1C-fixed-curve construction
+## Current remaining-gap table — latest iteration 2026-10-12, G1C-2 neck open embedding and charted space
 
 | ID | Substantive target | Current status | Exact next unsolved junction |
 |---|---|---|---|
 | G1A | Original one-cap real/complex exterior DtN on maximal H¹; exact two-circle physical normal and rank-one correction | **Source-candidate** | Kernel acceptance/axiom provenance remains untested at user's no-build instruction; full complex harmonic PDE converse is not asserted |
 | G1B | True angular sewing on Haar L², two-cap scaled DtN, zero/length accounting, rank-one correction and small-mass constant kernel | **Source-candidate** | Identify these with actual cut-surface physical harmonic boundary operators in a global analytic smoothing |
-| G1C-1 | Two FIXED original compact curves and charts; remove genuine disks for all small nonzero t; construct actual geometric quotient with no unintended point collapse and continuous scalar descent | **New source-candidates this iteration** | Show global quotient Hausdorff and give genuine complex analytic seam charts |
-| G1C-2 | Genuine complex plumbing neck topology and atlas on each X_t | **Partially addressed — NEW source-candidates for Hausdorff quotient, continuous injective neck, open analytic domain and embedded seam** | Prove neckPoint has OPEN image and continuous inverse; attach full original curve charts and prove holomorphic atlas compatibility |
-| G1C-3 | Proper holomorphic t-family and central node | **Partially addressed — NEW source-candidate joint open (t,z) neck and jointly holomorphic reciprocal transition** | Build total-space topology, sew unchanged original core atlases with joint neck, prove proper holomorphic family and stable nodal t=0 fibre |
+| G1C-1 | Two fixed original compact curves/charts, genuine disk cuts for small nonzero t, no-collapse quotient, scalar descent, compact/Hausdorff fibres | **Source-candidate; underlying fixed-t geometry assembled** | Kernel acceptance untested; proper analytic total-family construction remains G1C-3 |
+| G1C-2 | Genuine fixed-t sewn complex-curve neck and full topological atlas | **Source-candidate open neck embedding, true OpenPartialHomeomorph, lifted unchanged core charts and global ChartedSpace; NOT IsManifold** | **FIRST MATHEMATICAL LEAF:** prove every selected sewn chart transition analytically compatible, then build genuine complex IsManifold |
+| G1C-3 | Proper holomorphic t-family and stable central node | **Partially addressed: original fixed curves, t-indexed compact fibres and one joint open holomorphic (t,z) neck** | Give the full dependent total space a jointly compatible complex analytic topology and proper holomorphic projection; construct/study t=0 nodal fibre |
 | G1C-4 | Actual Dirichlet solutions and physical Neumann jump on cut X_t with conformal/Arakelov metric | **Mathematically open** | Global harmonic PDE trace/normal equivalence, matched H¹ graph core, physical outward normals/conformal factor and seam arclength; identify with two-cap sewn normal, not by definition |
 | G2 | Primed actual jump determinant and normalized limit 1/2 | **Mathematically open** | Schatten-1 or relative-zeta determinant framework for the ORIGINAL physical jump, convergence from the actual rank-one presentation and special-value normalization |
 | G3 | Original BFK gluing and shrinking disk zeta normalization | **Mathematically open** | Prove geometry-level BFK formula on the constructed actual family with right disk, length and zero-mode factors |
@@ -119,3 +119,53 @@ The predecessor had the genuine original fixed-curve cut quotient `X_t^cut` with
 ### Certification and repository policy
 
 All nine new modules are SOURCE-ONLY proof candidates and MAY contain elaboration/tactic errors because compilation was forbidden. The absence of `sorry`/`admit` or the existence of commits does not establish a verified Lean theorem. No new branches, CI, builds, or unrelated repository merges were performed. The detailed cross-project bisection register is updated in parallel.
+
+
+## Iteration 2026-10-12 — G1C-2 neck OPEN EMBEDDING and ORIGINAL global ChartedSpace
+
+**Starting GitHub head:** `fb1be2f05956eaba7ed1119e63b70a12cede62ab`  
+**Last mathematical source head before log refresh:** `036b1ddc0e29e09ce0a8e6bba2a3cc9012763d98`  
+**Mode:** source-only, no compilation, CI, branch creation or unrelated merges. All new theorems are candidate Lean sources and not kernel-verified.
+
+### Binary bisection at the previous first missing theorem
+
+The preceding iteration left the genuine original `neckPoint` continuous and injective on an OPEN complex coordinate domain, but its IMAGE was not known to be open in the sewn quotient. The present proof attack split this precise gap into:
+
+- **G1C-2B(i):** the actual original positive and negative cut-curve preimages of arbitrary open neck coordinate sets must be open and saturated under the ACTUAL seam relation;
+- **G1C-2B(ii):** the quotient of those saturated original chart slices must be EXACTLY the image of `neckPoint`;
+- **G1C-2B(iii):** derive actual open embedding and inverse chart, then attach unchanged original core charts and assemble a GLOBAL `ChartedSpace`, without equating that to an analytic manifold.
+
+### Actual new source producers (12 files)
+
+1. `WentworthPlumbingOriginalNeckOpenSaturation.lean`: constructs true plus/minus original cut-curve chart-open slices; shows genuine `z_+ z_- = t` seam membership is equivalent on the two representatives, proves saturation under the exact generated seam equivalence and proves their quotient images are OPEN in the original final quotient topology.
+2. `WentworthPlumbingOriginalNeckImageEquivalence.lean`: identifies the quotient of those original saturated chart slices EXACTLY with the original already constructed `neckPoint` image. Positive source uses `z=originalChart_+(p)`; negative uses `z=t/originalChart_-(q)` and the actual reciprocal involution, with the physical inner/outer radius inequalities proved.
+3. `WentworthPlumbingOriginalNeckOpenEmbedding.lean`: derives that `neckPoint` is an OPEN MAP from the ACTUAL complex neck subtype to the ACTUAL original cut-and-sewn quotient; combines the previous original continuous injection and open map into `IsOpenEmbedding` and obtains a genuine homeomorphism with continuous inverse on its OPEN image.
+4. `WentworthPlumbingOriginalNeckOpenChart.lean`: constructs the actual Mathlib `OpenPartialHomeomorph CutGlued ℂ` by composing the inverse of the newly proved neck open embedding with the genuine open coordinate subtype inclusion; identifies its source with the actual `neckPoint` range.
+5. `WentworthPlumbingOriginalOpenCoreNeckCover.lean`: shows each original closed cut point inclusion is a CLOSED EMBEDDING (original compact cut, Hausdorff quotient); proves the positive and negative surviving cores are OPEN, the two original cuts cover the quotient, their intersection is EXACTLY the embedded real physical seam, and **both original open cores plus the open neck chart cover ALL sewn points**.
+6. `WentworthPlumbingOriginalNeckCoreTransitions.lean`: on actual original sewn quotient points, identifies the neck chart with the unchanged marked positive chart (`z_+`) on the outer half, and with `t/z_-` on the minus half; proves exact nonzero holomorphic reciprocal derivative `-t/z_-²`.
+7. `WentworthPlumbingOriginalExteriorOpenCore.lean`: constructs the genuine ORIGINAL uncut complex-curve open exterior as complement of the image under its original marked inverse chart of the CLOSED physical disk, proves that disk image compact/closed using the repo's original complex-fibre compactness/Hausdorffness, and shows the open exterior lies in the cut while excluding the actual seam.
+8. `WentworthPlumbingOriginalExteriorCoreSeamCharacterization.lean`: proves exactly that a point of the ORIGINAL closed cut is outside the original exterior OPEN core iff it is on the genuine original marked physical seam, using the actual complex polar coordinate identity.
+9. `WentworthPlumbingOriginalExteriorOpenEmbeddings.lean`: proves the surviving positive and negative original compact-curve OPEN exteriors embed OPENLY into the ACTUAL sewn quotient, with images EXACTLY the previously proved open plus/minus global cores. Does not falsely treat a boundary-containing cut as open.
+10. `WentworthPlumbingOriginalLiftedCoreCharts.lean`: takes already constructed ORIGINAL chosen analytic charts in `ComplexFibreChartedSpace`, restricts them to the original exterior opens and lifts them through those actual open embeddings to genuine `OpenPartialHomeomorph CutGlued ℂ` charts. Proves the original point at which each chart is chosen lies in that lifted chart's source.
+11. `WentworthPlumbingOriginalGlobalChartedSpace.lean`: uses the just-proved OPEN three-way cover to choose one of these real original positive/negative core charts or the actual neck chart at EVERY sewn quotient point; constructs a GLOBAL `ChartedSpace ℂ CutGlued` with verified pointwise source coverage, without a free atlas input.
+12. `WentworthPlumbingOriginalCoreHolomorphicInputs.lean`: reuses existing accepted/source original full complex-fibre chosen-chart holomorphic transition theorem and derives arbitrary original chosen-core-to-marked-chart analytic inputs; records the actual negative original marked-chart-to-neck transition `t/w` is complex differentiable with nonzero original Jacobian.
+
+Targeted source-only repair commits in this iteration adjusted open-seam predicate elaboration, original open-set membership rewriting, the homeomorphism construction via the standard open-embedding API, original neck chart's range, original boundary inclusion orientation and actual original chosen-chart transition arguments.
+
+### Mathematical status at this iteration boundary
+
+- **G1C-2B(i–iii): SOURCE-CANDIDATE FILLED.** The exact old OPEN NECK IMAGE, open embedding and continuous inverse are now source-level theorem declarations on the ORIGINAL global sewn quotient. They use original saturated chart-open slices; NO invariance-of-domain assumption and NO abstract prescribed sewing homeomorphism.
+- **G1C-2C: SOURCE-CANDIDATE TOPOLOGICAL CHARTED SPACE.** The unchanged original compact-curve chosen charts are lifted through proved open surviving core embeddings; along with the physical reciprocal neck chart they cover every quotient point and define a genuine `ChartedSpace` candidate.
+- **G1C-2D: FIRST STILL MISSING MATHEMATICAL THEOREM.** Prove the complete set of complex-holomorphic transition identities among ALL selected original positive/negative chosen core charts and the actual sewn neck chart (including overlaps of lifted charts), establish the appropriate `IsManifold` compatibility structure rather than just a `ChartedSpace`. The original source already proves chosen-to-chosen analyticity, and the actual + identity / - reciprocal t/w transition is source-level available, but their universal composition and sheaf-level atlas compatibility on the sewn quotient have not yet been assembled.
+- **G1C-3: OPEN.** The one fixed-curve family has a jointly open `(t,z)` neck and holomorphic `t/z`, but its t-indexed Sigma point carrier is NOT yet a jointly topologized proper holomorphic smoothing, and its stable nodal central fibre at t=0 is not constructed.
+- **G1C-4: OPEN.** Identify the actual physical harmonic Dirichlet solutions/Neumann jump of the SAME resulting smoothed compact curve with the sewn compact-exterior operators, including the physical conformal metric and length factors and matched H¹ graph-core density.
+- **G2: OPEN.** Actual globally geometric primed Neumann jump determinant, Schatten/Fredholm or relative-zeta realization, determinant continuity and the normalized shrinking-seam limit `1/2`.
+- **G3: OPEN.** Original BFK gluing and shrinking disk determinant with zero-mode and length normalizations on this SAME original family.
+- **G4: OPEN.** Genuine family A-normalized holomorphic differentials, Fay/period matrices, Arakelov measure, prime form, and complete physical Polyakov–Alvarez anomaly.
+- **G5: OPEN.** Original Faltings/delta degeneration, genus-one constant and final unconditioned Wentworth bosonization normalization.
+
+### Verification limitations
+
+GitHub read-back confirmed all 12 new Lean source files are present. A STATIC text scan detected no literal `sorry`, `admit`, or `axiom` declarations in these newly authored files. This is **NOT** Lean elaboration, theorem-kernel verification, an axiom audit, or mathematical certification. Per user instruction neither local nor GitHub Actions compilation was performed. There were no new branches or merges.
+
+**Next exact first leaf:** GLOBAL HOLOMORPHIC `IsManifold` compatibility of the concrete sewn charted-space transition maps, followed by one proper holomorphic t-family and central node. The neck open-image gap should not be reproved from scratch, and Fourier model/zeta arithmetic should not be duplicated.
