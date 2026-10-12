@@ -309,12 +309,64 @@ D4 cohomological Quillen and Bott–Chern; D5 actual normalized constants;
 D6 original fixed-map Noether; D7 typechecking plus axiom and dependency
 certification all pending.
 
-## Current remaining-gap register (post Round 9)
+## Round 10: two original S6 insertions and their source-kernel exchange
+
+Commits:
+- `47224b0`: `Divisor/OrderedArithmeticInsertion.lean`;
+- `5db55de`: `Divisor/DoubleTwistCommutation.lean`;
+- `8ab93ff`: `Divisor/DoubleTwistDeterminantTransport.lean`;
+- `4d4dd79`, `f8cc2ee`: source-only transitive axiom audit files.
+
+Results (UNCOMPILED source candidates, not certified formal theorems):
+
+1. `arithmeticTwoStageInsertion` constructs the original two-stage
+   nonacyclic S6 determinant-line equivalence for genuine finite-flat
+   Cartier E and F on original N, using the exact nonacyclic
+   `arithmeticInsertion` maps. No H1 of N, N(-F), N(-F)(-E) is assumed
+   to vanish. `arithmeticTwoStageInsertion_tmul` records the exact
+   original value, not an arbitrary scalar.
+2. `arithmeticThreeStageInsertionLeft/Right` give both parenthesizations
+   for E,F,G; `arithmeticThreeStageInsertion_associator` specializes
+   the already-proved ordinary tensor reassociation to the exact three
+   geometric insertion maps, retaining their integral H1 carriers.
+3. `doubleTwistDownCommutes` constructs the genuine sheaf-level
+   isomorphism N(-F)(-E) ≅ N(-E)(-F), by tensoring the actual Cartier
+   ideal sheaves, applying the existing sheaf tensor commutor, and
+   transporting back through original kernel/tensor isomorphisms.
+   It is not a Picard-class equality standing in for a map.
+4. `arithmeticDoubleTwistLambdaEquiv` applies the existing
+   `SerreLambda.arithmeticLambdaIsoMap` to that SAME constructed
+   original sheaf isomorphism, producing an actual integral S6
+   determinant-line equivalence between the two twist orders.
+5. The exact remaining D2 **exchange square** is to identify
+   the supported quotient determinant factors for E then F versus
+   F then E, prove the canonical filtration comparison and original
+   Koszul signs, and establish equality of the two composite
+   insertion maps after applying that quotient comparison and the
+   constructed S6 source-determinant map. Ordered associativity is
+   *not* already commutativity of divisor insertion.
+6. The source files and `#print axioms` audit files have NOT been
+   compiled or executed. Some original import closures are large;
+   no new whole-repository certification is asserted.
+
+**Gap list at Round 10 end:**
+D1 original universal two-finite-flat-divisor moving theorem, or
+vertical supported determinant CUBE (retain H1); D2 finish the
+ordered-to-reversed two-divisor S6 insertion **exchange square**
+including quotient determinant filtration, Koszul signs, and
+independence from embedding/presentation, then the global line-level
+CUBE/VAR and geometric base change; D3 actual global dualizing
+H0/Serre trace/GAGA/integral lattice; D4 actual Quillen and
+Bott–Chern; D5 exact constants and original-map orientations;
+D6 numerical Noether from fixed original geometric comparison;
+D7 compilation and transitive axiom/source integration still open.
+
+## Current remaining-gap register (post Round 10)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Extend fixed-horizontal S6 insertion/pairing to globally canonical graded CUBE/VAR for every L, prove presentation/embedding independence and *geometric* curve base change | actual S6 maps, ordinary coherence and new fixed-map scalar-extension square (source candidate) |
+| D2 | P0 | Prove E/F insertion-order exchange square: identify supported quotient determinant filtrations and Koszul signs against new actual S6 double-twist Lambda equiv; then assemble globally canonical graded CUBE/VAR and geometric base change | two-/three-stage original S6 maps and original sheaf + S6 determinant exchange already sourced in Round 10 (uncompiled) |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
