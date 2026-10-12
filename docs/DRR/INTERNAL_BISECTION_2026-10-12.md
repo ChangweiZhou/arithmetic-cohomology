@@ -228,11 +228,46 @@ Serre trace, lattice; D4 true geometric Quillen/Bott–Chern; D5 original
 metric-map constants/conventions; D6 fixed-scalar Noether with original
 data; D7 new sources remain uncompiled/unaudited.
 
-## Current remaining-gap register (post Round 7)
+## Round 8: inverse horizontal words and exact cofinal converse
+
+Commits `803409f`, `ccb33b4`, `231fe7a`.
+
+- `HorizontalCube/InverseWord.lean` constructs the original *sheaf-level*
+  cancellation between each finite-flat signed horizontal Cartier step and
+  its opposite sign, using `downFactorIso`, `downUpIso`, and the actual
+  tensor commutor. A four-factor sheaf interchange glues those
+  cancellations to entire finite signed horizontal words.
+- `horizontalPresentationInverse` supplies a signed horizontal
+  presentation of the actual inverse sheaf of an already presented
+  original line, using `inverseLineIso` and inverse evaluation.
+  This is stronger than merely negating the Picard class.
+- `horizontalPresentationOfCofinal` proves the **converse** to Round 6:
+  actual horizontal presentations of H and L tensor H construct an actual
+  horizontal presentation of L by tensoring the given L tensor H word with
+  the sign-flipped H word and cancelling via original sheaf isomorphisms.
+- Therefore the Round 6 cofinal sufficient criterion is **not an extension
+  of the horizontal class**. Its remaining geometric content is precisely
+  to prove that every original L belongs to that class, for example via
+  genuine relatively ample primitive horizontal sections plus control of
+  vertical components. Do not count it as a solved arbitrary-L case.
+- `InverseWordAudit.lean` added, NOT run. No local or CI Lean compiler was
+  invoked. All source is unverified.
+
+**Gap list at Round 8 end:**
+D1 actual universal relative moving/primitive-section theorem sufficient
+to express *every* locally rank-one sheaf by finite-flat signed
+horizontal divisors, or genuinely separate vertical CUBE;
+D2 canonical graded integral CUBE/VAR, presentation-independent signs
+and **geometric** curve base change; D3 actual S4/S6↔analytic GAGA,
+trace and lattice; D4 true Quillen and Bott–Chern; D5 actual-map
+normalization constants; D6 original fixed-scalar Noether integration;
+D7 uncompiled/unaudited proof candidates and dependency reconciliation.
+
+## Current remaining-gap register (post Round 8)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
-| D1 | P0 | Prove for every original L an actual cofinal horizontal pair H, L⊗H (including primitive finite-flat sections), or construct vertical CUBE; then the two CUBE instances follow | existing word insertion and new cofinal-twist cancellation (source candidate) |
+| D1 | P0 | Prove genuine geometric horizontal generation/moving of EVERY original invertible L, including vertical components, or directly prove vertical CUBE; cofinal twists are EQUIVALENT to signed-horizontal presentation | signed-word inversion and cofinal converse (source candidates), not universal generation |
 | D2 | P0 | Extend fixed-horizontal S6 insertion/pairing to globally canonical graded CUBE/VAR for every L, prove presentation/embedding independence and *geometric* curve base change | actual S6 maps, ordinary coherence and new fixed-map scalar-extension square (source candidate) |
 | D3 | P1 | Identify original determinant with holomorphic/Dolbeault H0/H1 and integral lattice, preserving trace and metric | conditional GAGA/Serre transpose and existing analytic cohomology |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
