@@ -6,6 +6,46 @@ This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
 
+
+## October 12 original Yoneda Ext → arithmetic adjunction (fifth iteration)
+
+**Source-only continuation, no Lean compilation or new branch.**
+The original affine/global conormal cokernel is separately
+**kernel-checked** by receipts already on the branch; do not confuse
+those older checked bytes with this iteration's uncompiled changes.
+
+The current iteration added:
+- `RelativeCanonical/ArithmeticAdjunctionCommonCharts.lean`:
+  the original regular-equation and projective-coordinate opens form a
+  common *cover*; the already-existing `omegaAdj` has an actual
+  common-atlas sheaf isomorphism with the product of the original
+  normal/conormal and ambient projective canonical transition factors.
+- `RelativeCanonical/ArithmeticExtAdjunctionBridge.lean`:
+  specializes the existing real Yoneda Ext atlas descent and proven
+  Ext-vs-normal-determinant cocycle to the SAME original arithmetic
+  embedding; attaches the equation-change determinant, common-affine
+  refinement independence, and two true global Ext/conormal evaluations.
+- `RelativeCanonical/ArithmeticExtIntrinsicAdjunction.lean`:
+  combines original Yoneda Ext with the intrinsic conormal top exterior
+  and actual ambient projective top Kähler sheaf, as genuine sheaf
+  isomorphisms rather than symbolic line identities.
+- `Mumford/CriticalPathExtSerreLambda.lean`:
+  transports the original S4/S6 trace-induced `lambda(O)` integral
+  line equivalence into the new original top-Ext-based adjunction
+  determinant, without a fresh trace or scalar.
+
+These four source modules are NOT YET COMPILED/AUDITED; the three
+corresponding staged `Verification/Arithmetic*Audit.lean` files are
+unexecuted. See [the fifth-iteration exact handoff](MUMFORD_TOP_EXT_ARITHMETIC_ADJUNCTION_ITERATION_2026-10-12.md).
+
+**Critical remaining gaps:** intrinsic relative Grothendieck
+dualizing/trace comparison and embedding independence; ONE genuine
+canonical Mumford section of original native determinant/Deligne
+lines with SAME local finite-prime orders; and the same map's
+Serre/GAGA–Quillen/Deligne metric isometry and arithmetic-degree
+identity. Neither global Mumford nor full arithmetic DRR is claimed.
+
+
 ## October 12 intrinsic adjunction continuation (fourth iteration)
 
 **Now checked by separate exact-source receipts:** the original affine
