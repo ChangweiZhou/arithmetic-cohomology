@@ -199,12 +199,41 @@ Quillen/Bott–Chern on the real cohomological determinant; D5 full constant
 orientation on the actual geometric map; D6 fixed-map arithmetic Noether
 integration without the invalid bridge; D7 unrun typecheck/CI/axiom audit.
 
-## Current remaining-gap register (post Round 6)
+## Round 7: original S6 pairing map scalar extension, not abstract map algebra
+
+Commits `867986a`, `4865d06`.
+
+- `Divisor/CurveInsertionScalarExtension.lean` specializes the already
+  proved `PairingMaps.crossEffect_baseChange` to the TWO genuine insertion
+  maps `arithmeticInsertion C E N hN` and
+  `arithmeticInsertion C E O_X`. It states an equality of actual
+  determinant-line linear equivalences, not a Picard-class identity.
+- The map retains the original finite-flat horizontal quotient lattice,
+  its dual evaluation and the original S6 integral H0/H1 determinants. No
+  generator or arbitrary scalar is selected.
+- This removes a bounded D2 *scalar-extension naturality* subcase at a
+  fixed original curve/divisor, conditional only on the compilation of the
+  new specialized source.
+- **Crucial nonclaim:** the theorem does NOT identify `RΓ(X_S,L_S)` with
+  `S ⊗ RΓ(X,L)`; it is not cohomology-and-base-change for a geometric
+  curve and is not the canonical global graded CUBE.
+- `CurveInsertionScalarExtensionAudit.lean` contains an unrun axiom
+  print; both are uncompiled candidates.
+
+**Gap list at Round 7 end:**
+D1 cofinal presentation/moving theorem or non-horizontal CUBE; D2 original
+graded/global integral CUBE/VAR and the *geometric* base-change square
+(scalar-extension subcase source added); D3 genuine S6 analytic GAGA,
+Serre trace, lattice; D4 true geometric Quillen/Bott–Chern; D5 original
+metric-map constants/conventions; D6 fixed-scalar Noether with original
+data; D7 new sources remain uncompiled/unaudited.
+
+## Current remaining-gap register (post Round 7)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Prove for every original L an actual cofinal horizontal pair H, L⊗H (including primitive finite-flat sections), or construct vertical CUBE; then the two CUBE instances follow | existing word insertion and new cofinal-twist cancellation (source candidate) |
-| D2 | P0 | Extend existing genuine fixed-horizontal S6 insertion/pairing maps into globally canonical graded CUBE/VAR on every invertible L; establish geometric presentation/embedding independence and curve base change | Divisor.CurveInsertionMaps/Pairing already construct actual integral maps; PairingMaps/InsertionMaps prove portions of coherence |
+| D2 | P0 | Extend fixed-horizontal S6 insertion/pairing to globally canonical graded CUBE/VAR for every L, prove presentation/embedding independence and *geometric* curve base change | actual S6 maps, ordinary coherence and new fixed-map scalar-extension square (source candidate) |
 | D3 | P1 | Identify original determinant with holomorphic/Dolbeault H0/H1 and integral lattice, preserving trace and metric | conditional GAGA/Serre transpose and existing analytic cohomology |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
