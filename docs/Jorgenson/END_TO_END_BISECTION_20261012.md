@@ -454,3 +454,9 @@ The actual original-complex C2 differential graph now has exactly the proved geo
 
 [Checked actual geometric Fourier basis and spectral equations](FLAT_TORUS_COMPLEX_SPECTRUM_MILESTONE_20261012.md)
 The actual geometric L2 space now has its complete Fourier Hilbert basis, and the closure of the original-complex C2 differential graph is characterized by the computed eigenvalue equations.
+
+[Checked original-complex closed self-adjoint differential operator](FLAT_TORUS_COMPLEX_CLOSED_MILESTONE_20261012.md)
+The original-complex differential operator is now constructed from the actual C2 graph. Its exact graph, closedness, dense domain, Fourier representation and self-adjointness are proved on the actual normalized Euclidean quotient L2 space.
+
+[Checked actual scalar zeta removable formula at zero](RIEMANN_ZETA_ZERO_REGULARIZATION_MILESTONE_20261012.md)
+The actual Riemann zeta function now has a proved removable formula at zero and an explicit completed finite value. This is a scalar analytic prerequisite for the future Kronecker calculation, not yet the torus spectral zeta or determinant.

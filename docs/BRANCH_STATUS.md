@@ -55,6 +55,8 @@ dated reports remain historical evidence.
 45. [Checked inverse original-cover C2 derivative construction](Jorgenson/FLAT_TORUS_COMPLEX_C2_INVERSE_MILESTONE_20261012.md).
 46. [Checked actual original-complex C2 graph closure](Jorgenson/FLAT_TORUS_COMPLEX_GRAPH_MILESTONE_20261012.md).
 47. [Checked actual geometric Fourier basis and spectral equations](Jorgenson/FLAT_TORUS_COMPLEX_SPECTRUM_MILESTONE_20261012.md).
+48. [Checked original-complex closed self-adjoint differential operator](Jorgenson/FLAT_TORUS_COMPLEX_CLOSED_MILESTONE_20261012.md).
+49. [Checked actual scalar zeta removable formula at zero](Jorgenson/RIEMANN_ZETA_ZERO_REGULARIZATION_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -232,6 +234,10 @@ The reverse original-cover derivative construction now passes: actual torus C2 d
 The actual original-complex C2 differential graph now has exactly the proved geometric-unitary image of the coordinate closed operator graph as its closure. Both function and differential components use the actual normalized Euclidean quotient area.
 
 The actual geometric L2 space now has its complete Fourier Hilbert basis, and the closure of the original-complex C2 differential graph is characterized by the computed eigenvalue equations.
+
+The original-complex differential operator is now constructed from the actual C2 graph. Its exact graph, closedness, dense domain, Fourier representation and self-adjointness are proved on the actual normalized Euclidean quotient L2 space.
+
+The actual Riemann zeta function now has a proved removable formula at zero and an explicit completed finite value. This is a scalar analytic prerequisite for the future Kronecker calculation, not yet the torus spectral zeta or determinant.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
