@@ -276,3 +276,13 @@ supersedes its candidate status only for the six listed source hashes.
 - [RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean)
 - [RequestProject/DRR/ArithmeticDRRIsometry_Lemma3.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma3.lean)
 - [RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e182418fdeee90c39e0c5cd7981e7ca4bbab54b5/RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean)
+
+## Literal elliptic Fourier-mode progress
+
+The [flat-coordinate Fourier-mode producer](FLAT_TORUS_FOURIER_MODES_MILESTONE_20261012.md)
+proves the real partial derivatives, integer periodicity and explicit
+positive nonzero-frequency eigenvalues of the intended coordinate expression.
+Its thirteen standard-only reports and two examples do not identify the
+closed geometric Laplacian or evaluate its determinant. Quotient Fourier
+basis comparison and graph-domain closure are the next narrow gates toward
+the actual elliptic anchor.

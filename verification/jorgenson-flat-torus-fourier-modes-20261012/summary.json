@@ -1,0 +1,50 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T07:19:40.124950+00:00",
+  "baseline_commit": "966aa2c6995b97018a1f2ab2528d7e708d489696",
+  "scope": "One new producer with no project prerequisites and its standalone audit.",
+  "checks": 13,
+  "axiom_reports": 13,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xx",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_yy",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xy",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_x",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_y",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_planeWave",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_pos"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "constant_wave_laplacian_zero": "passed",
+    "square_torus_first_mode_eigenvalue": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "actual quotient descent and complete Fourier basis comparison",
+    "actual geometric metric and closed operator/domain identification",
+    "Kronecker-limit determinant evaluation and normalization constant"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}
