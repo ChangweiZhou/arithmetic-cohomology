@@ -40,6 +40,9 @@ variable {R : Type*} [CommRing R] (a : WeierstrassChart R)
 
 /-- Actual images of the Y-chart's vertical Jacobian data in its
 localization, not auxiliary formal chart coordinates. -/
+def yGx : yOverlap a :=
+  algebraMap (infinityAffineRing a) (yOverlap a) (infinityPartialX a)
+
 def yGz : yOverlap a :=
   algebraMap (infinityAffineRing a) (yOverlap a) (infinityPartialZ a)
 
@@ -99,9 +102,7 @@ theorem d_yX_over_yZ :
             abel
     _ = ((yZinv a) ^ 2 * yZ a) • dY a (yX a) -
           ((yZinv a) ^ 2 * yX a) • dY a (yZ a) := by
-            rw [hw2]
-            congr 1
-            ring
+            rw [hw2, mul_comm ((yZinv a) ^ 2) (yX a)]
     _ = (yZinv a) ^ 2 •
           (yZ a • dY a (yX a) -
             yX a • dY a (yZ a)) := by
@@ -120,6 +121,38 @@ theorem infinity_overlap_localized :
     (infinityOverlap_cleared_differential a)
   simpa only [map_smul, map_sub, KaehlerDifferential.map_D,
     map_mul, yGz, yJ, yX, yZ] using h
+
+/-- The original defining equation's Kähler relation after mapping
+from the genuine Y-chart quotient to its localization. -/
+theorem infinity_differential_localized :
+    yGx a • dY a (yX a) +
+      yGz a • dY a (yZ a) = 0 := by
+  have h := congrArg
+    (KaehlerDifferential.map R R (infinityAffineRing a) (yOverlap a))
+    (infinityDifferential_relation a)
+  simpa only [map_add, map_smul, KaehlerDifferential.map_D,
+    yGx, yGz, yX, yZ] using h
+
+/-- The other projective coordinate has derivative
+d(1/z) = -z⁻² dz. Applying the original cotangent equation removes
+dz and yields the positive horizontal Jacobian factor. -/
+theorem infinity_overlap_dy :
+    yGz a • dY a (yZinv a) =
+      ((yZinv a) ^ 2 * yGx a) • dY a (yX a) := by
+  have h : yGz a • dY a (yZ a) =
+      -(yGx a • dY a (yX a)) :=
+    eq_neg_of_add_eq_zero_left (infinity_differential_localized a)
+  rw [d_yZinv]
+  calc
+    yGz a • (-((yZinv a) ^ 2 • dY a (yZ a))) =
+        -((yZinv a) ^ 2 • (yGz a • dY a (yZ a))) := by
+          rw [smul_neg, smul_smul, smul_smul]
+          congr 1
+          ring
+    _ = -((yZinv a) ^ 2 • (-(yGx a • dY a (yX a)))) := by
+          rw [h]
+    _ = ((yZinv a) ^ 2 * yGx a) • dY a (yX a) := by
+          rw [smul_neg, neg_neg, smul_smul]
 
 /-- The target derivative of the *actual* projective overlap x=u/z,
 after clearing only G_z, becomes (J/z)*du. No division by the
