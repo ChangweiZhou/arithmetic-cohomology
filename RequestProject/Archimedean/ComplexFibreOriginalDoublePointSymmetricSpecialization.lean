@@ -94,8 +94,40 @@ Both components are actual constructed algebra homomorphisms. -/
 def complexFibreOriginalDoublePointSymmetricAlgHom :
     ComplexFibreOpenSectionRing C σ W →ₐ[ℂ]
       complexFibreOriginalSymmetricPointAlgebra z w :=
-  (complexFibreOriginalDoublePointAlgHom
-    C σ hSmooth p W i a hW r z w hz hw).comp
-      (AlgHom.id ℂ _)
+  (complexFibreOriginalDoublePointSymmetricEquiv z w).toAlgHom.comp
+    (complexFibreOriginalDoublePointAlgHom
+      C σ hSmooth p W i a hW r z w hz hw)
+
+
+/-- The original complex curve's ACTUAL affine regular section
+centered at its first point maps to θ-z in the existing symmetric
+quadratic convention. This proves the comparison against the
+genuine original section map, not only against two polynomial
+coordinate presentations. -/
+theorem complexFibreOriginalDoublePointSymmetric_centered :
+    complexFibreOriginalDoublePointSymmetricAlgHom
+      C σ hSmooth p W i a hW r z w hz hw
+      (complexFibreOriginalLengthTwoCenteredCoordinate
+        C σ hSmooth p W i a hW r z) =
+      (QuadraticAlgebra.omega :
+        complexFibreOriginalSymmetricPointAlgebra z w) -
+      algebraMap ℂ (complexFibreOriginalSymmetricPointAlgebra z w) z := by
+  let f := complexFibreOriginalDoublePointAlgHom
+    C σ hSmooth p W i a hW r z w hz hw
+  let e := complexFibreOriginalDoublePointSymmetricEquiv z w
+  have hcenter :=
+    complexFibreOriginalLengthTwoCenteredCoordinate_jet
+      C σ hSmooth p W i a hW r z w hz hw
+  have hvalue :
+      f (complexFibreOriginalLengthTwoCenteredCoordinate
+        C σ hSmooth p W i a hW r z) =
+        (QuadraticAlgebra.omega :
+          QuadraticAlgebra ℂ (0 : ℂ) (w-z)) := by
+    apply QuadraticAlgebra.ext
+    · exact congrArg Prod.fst hcenter
+    · exact congrArg Prod.snd hcenter
+  change e (f (complexFibreOriginalLengthTwoCenteredCoordinate
+    C σ hSmooth p W i a hW r z)) = _
+  rw [hvalue, complexFibreOriginalDoublePointSymmetricEquiv_omega]
 
 end ArithCoh.Archimedean
