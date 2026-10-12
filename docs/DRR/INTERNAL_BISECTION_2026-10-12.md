@@ -129,16 +129,50 @@ orientation on the same geometric map; D6 **legacy indicator repaired**, but
 all genuine original-line numerical Noether identifications still depend
 on D2/D3/D4; D7 unrun typechecking, CI and transitive axiom audits.
 
-## Current remaining-gap register (post Round 4)
+## Round 5: sharpen D2 from the genuine integral insertion producers; quarantine degree bridge
+
+Commits `3d6628c`, `cf84076`.
+
+- An additional source audit confirms that `Divisor.CurveInsertionMaps.arithmeticInsertion`
+  is **already** a concrete integral linear equivalence on original S6
+  determinant lines for each finite-flat horizontal divisor, retaining full
+  H1. `Divisor.CurveInsertionPairing.arithmeticNegativeInsertionCrossEffect`
+  constructs the actual fixed-embedding cross-effect map, not only its Pic
+  class.
+- `Divisor.CurveInsertionKernelCoherence` gives source-/target-model
+  coherence for that fixed geometry; `PairingMaps.InsertionCoherence` has
+  ordinary tensor composition, and `InsertionMaps.Tensor` retains graded
+  Koszul signs for the constructed finite-model tensor maps. Thus D2 must
+  **not** be described as absence of all integral insertion maps.
+- The **still open** D2 bridge is to assemble these existing original
+  divisor-map producers into a *canonical global line-level CUBE/VAR for
+  arbitrary invertible L*, retaining all graded symmetry, all choices of
+  geometric presentation/embedding, and the required curve base change.
+  Generic scalar extension of a supplied map is NOT the same as comparing
+  the actual determinant of the base-changed curve.
+- `ArithmeticDRRIsometry.no_legacy_universal_degree_bridge` explicitly
+  invokes the pre-existing constructive counterexample in the assembly;
+  the old Lemma5 file has a quarantine notice without signature changes.
+
+**Gap list at Round 5 end:**
+D1 non-horizontal/all-L two-CUBE geometry; D2 extend already genuine fixed
+horizontal insertion maps to global canonical graded CUBE/VAR with actual
+curve base change; D3 S4/S6↔Dolbeault GAGA, trace and lattice; D4 true Quillen
+and Bott–Chern; D5 original-map constants/metric orientation; D6 legacy
+universal bridge quarantined and contradiction directly recorded, while
+fixed-map numerical Noether still relies on the original D2–D5 geometry;
+D7 typecheck/CI/axiom audit still absent.
+
+## Current remaining-gap register (post Round 5)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Prove b(L,omega tensor L^-1)=b(L,omega)b(L,L^-1) and b(L,L tensor L^-1)=b(L,L)b(L,L^-1) on actual arbitrary locally rank-one sheaf | horizontal words, sign and tensor cases covered |
-| D2 | P0 | Construct canonical integral variation isomorphisms and coherence; class equalities are insufficient | S4/S6 module determinants, insertion, PairingMaps |
+| D2 | P0 | Extend existing genuine fixed-horizontal S6 insertion/pairing maps into globally canonical graded CUBE/VAR on every invertible L; establish geometric presentation/embedding independence and curve base change | Divisor.CurveInsertionMaps/Pairing already construct actual integral maps; PairingMaps/InsertionMaps prove portions of coherence |
 | D3 | P1 | Identify original determinant with holomorphic/Dolbeault H0/H1 and integral lattice, preserving trace and metric | conditional GAGA/Serre transpose and existing analytic cohomology |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
-| D6 | P1 | Retire all consumers of impossible scalar-universal degree map, route genuine Noether through a fixed original map | bool ledger corrected; existing Noether.Comparison |
+| D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
 **Next earliest mathematical producer:** CUBE at one new non-horizontal
