@@ -3,8 +3,12 @@
 **Date:** 2026-10-12 (New York). **Repository:** ChangweiZhou/arithmetic-cohomology.
 **Work branch:** \`codex/faltings-branch\` (existing; no new branch).
 **Starting pinned branch HEAD:** \`48478e57f2df0fb2d2733fb71c6aa9114a173ffa\`.
-**New work in this iteration:** \`ComplexFibreOriginalOrderedUniversalAffineFiltration.lean\`,
-\`ComplexFibreOriginalOrderedUniversalCartierFiltration.lean\`.
+**New work in this iteration:** five source modules:
+\`ComplexFibreOriginalOrderedUniversalAffineFiltration.lean\`,
+\`ComplexFibreOriginalOrderedUniversalCartierFiltration.lean\`,
+\`ComplexFibreOriginalOrderedUniversalSmoothFamily.lean\`,
+\`ComplexFibreOriginalOrderedUniversalSectionCartier.lean\`, and
+\`ComplexFibreOriginalOrderedUniversalLocalQuotient.lean\`.
 **Compiler/CI:** Not run, by scope. Treat these two new Lean sources as **U**, not kernel-proved.
 **Papers:** *Calculus on Arithmetic Surfaces* (1984) and *Arakelov Geometry on
 Degenerating Curves* (2021). Neither is claimed completely formalized.
@@ -52,12 +56,13 @@ especially on the nonreduced diagonal.
 
 The minimally sufficient scheme-theoretic route is:
 
-1. Derive \`SmoothOfRelativeDimension 1\` for **the actual original complex
-   morphism** and its base change \`T→B\` from the project's genuine smoothness
-   hypothesis (currently not assumed in the universal-double file); then prove
-   that the two *genuine sections* cut relative effective Cartier divisors,
-   i.e. their ideal sheaves \`I1,I2\` are invertible and have regular
-   local Cartier generators, on a covering that respects \`T→B\`.
+1. **Now sourced (U):** derive \`SmoothOfRelativeDimension 1\` for the
+   *actual* universal projection \`T→B\` from original generic-fibre smoothness
+   and base change; derive on any chosen affine neighborhood of either true
+   section point a refinement with a **produced regular Cartier generator**.
+   These are in \`...UniversalSmoothFamily\` and \`...UniversalSectionCartier\`.
+   **Still needed:** package the local equations into globally invertible
+   ideal sheaves, with all original restriction-transition data.
 2. The actual product \`I1 I2 ⊂ I1\` gives
    \`0→I1/(I1 I2)→O_T/(I1 I2)→O_T/I1→0\`.
    Prove sheaf-level compatibility with affine restrictions and identify
@@ -82,13 +87,24 @@ The minimally sufficient scheme-theoretic route is:
   four exact module rows, including the real quotient
   \`I1/(I1I2)→O_T/(I1I2)→O_T/I1\`.
 - New \`ComplexFibreOriginalOrderedUniversalCartierFiltration\` derives
-  \`t r ∈ (t)I2 ⇔ r∈I2\` by cancellation for an **actual locally assumed
-  regular Cartier equation** \`t\` for \`I1\`, and symmetrically for \`I2\`.
-  This is the local algebra behind the desired sheaf restriction line.
-- **Still missing:** production of such regular equations from the original
-  relative smoothness, actual sheaf/categorical quotient isomorphism on all
-  overlaps, and rank-two module descent to \`B\`. The affine rows are *over
-  \`O_T(U)\`*, **not** a proof of projectivity or flatness over \`O_B\`.
+  \`t r ∈ (t)I2 ⇔ r∈I2\` for a regular Cartier generator, and the
+  symmetric reverse-order result.
+- New \`ComplexFibreOriginalOrderedUniversalSmoothFamily\` proves on the
+  actual original relative total curve \`T→B\` (U) the dimension-one
+  smoothness inherited from the original generic curve.
+- New \`ComplexFibreOriginalOrderedUniversalSectionCartier\` applies the
+  existing **genuine smooth-section theorem** on \`T→B\` to produce
+  regular Cartier generators for both original tautological sections,
+  at every parameter point and inside every prescribed affine chart (U).
+- New \`ComplexFibreOriginalOrderedUniversalLocalQuotient\` composes the
+  latter with the product-ideal cancellation: at every true ordered pair,
+  on produced original principal charts, \`I1=(t)\` and
+  \`t r ∈ I1 I2 ⇔ r∈I2\`; similarly in reverse (U).
+- **Still missing:** the canonical *sheaf* quotient isomorphism, its
+  compatibility on chart overlaps, pushforward of the line extension to
+  \`B\`, and rank-two projectivity/flatness. Local regular generators
+  and exact rows over \`O_T(U)\` are **not** automatically a globally
+  finite-flat family over \`O_B\`.
 
 ### Bisect A2: actual Green O(p) metric and canonical area
 
@@ -220,10 +236,11 @@ by changing the Poisson equations. See
 
 ## D. Iteration order and acceptance
 
-1. **Next exact proof:** smooth original complex base change
-   \`T→B\` → effective Cartier-regularity of the two actual sections.
-   Then upgrade the current affine cancellation to an honest
-   sheaf quotient \`I1/(I1I2) ≅ s2_*s2^*I1\`.
+1. **Next exact proof:** upgrade the now produced regular Cartier
+   equations and local cancellation on the actual original relative
+   family to an honest invertible-ideal gluing and sheaf quotient
+   \`I1/(I1I2) ≅ s2_*s2^*I1\`. Derive its transition maps,
+   including on the diagonal, rather than postulating them.
 2. Push the exact relative length-two quotient to \`B\`, prove local
    split/rank two and identify determinant transitions. Keep
    collision and the base-change square in each statement.
@@ -237,7 +254,11 @@ by changing the Poisson equations. See
 6. Keep Mumford/Noether, zeta and 2021 analytic degeneration as
    independent bisection trees, not accidental implications of RR.
 
-**Current result:** two *source-only* new original-geometry specializations
-(the actual affine exact-row pair and Cartier cancellation). No end-to-end
-1984 or 2021 theorem has been reclassified as proved, and no compilation,
-workflow dispatch, new branch or Parshin modification has occurred.
+**Current result:** five *source-only* original-geometric modules: universal
+exact affine filtrations; principal regular Cartier cancellation; original
+relative smoothness; produced genuine Cartier equations for both universal
+sections; and produced local quotient cancellation with no supplied
+Cartier equation. The **first remaining geometric producer** is the global
+sheaf quotient/transition and subsequent finite-flat rank-two pushforward.
+No end-to-end 1984 or 2021 theorem has been reclassified as proved, and no
+compilation, workflow dispatch, new branch or Parshin modification has occurred.
