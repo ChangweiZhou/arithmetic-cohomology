@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.WentworthCircleAbsDPartialOperator
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_graph_eq
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_domain_eq
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_apply
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_denseDomain
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_isClosed
