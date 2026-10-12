@@ -3,7 +3,7 @@
 Date: 2026-10-12. Branch: `jorgenson/branch`.
 
 This note tracks **actual mathematical equations** against genuine Lean proof
-producers. Five narrow source candidates were added in this round, WITHOUT
+producers. Four narrow source candidates were added in this round, WITHOUT
 Lean compilation and WITHOUT creating a branch:
 
 * `ForwardSquareMellinDerivative.lean`: differentiates the actually
@@ -13,11 +13,6 @@ Lean compilation and WITHOUT creating a branch:
   obstruction and computes the exact local node smoothing equation.
 * `ForwardHyperellipticInfinityChart.lean`: provides the x-infinity patch,
   overlap equation and nonvanishing vertical Jacobian at its two points.
-* `ForwardSquareOperatorDirichletAgreement.lean`: joins the original square
-  operator positive spectrum to its Mellin/Dirichlet series and identifies
-  the regularized continuation on Re(s)>1. This source imports the narrow
-  `ForwardHeatPositiveMellinDirichlet` producer, which was independently
-  published on this branch while the current work was in progress.
 * `ForwardThetaMetricCurvaturePolarization.lean`: gives the mixed finite
   difference of the theta metric's genuine log-Gaussian quadratic potential.
   This computes a curvature coefficient, not the Quillen family index form.
@@ -129,13 +124,15 @@ F(1)-1 = EulerGamma - log(4*pi) - 4*log|eta(i)|.
 ```
 
 This is the missing Kronecker **producer**; making it a field in a
-record would not prove it. An explicit Dirichlet/Tonelli identification has since been added as
-`ForwardHeatPositiveMellinDirichlet` (independent concurrent producer);
-`ForwardSquareOperatorDirichletAgreement` specializes it to the *original*
-square geometric spectrum and the constructed regularized function on
-`Re(s)>1`. The latter new Lean source is uncompiled and has no
-accepted audit; therefore this spectral identification is now a
-**source-level candidate**, not yet a checked original-operator endpoint.
+record would not prove it. The independent Jorgenson integration producer
+`ForwardHeatPositiveMellinDirichlet` has proved the sum-integral exchange.
+The independent **checked** `ForwardSquareSpectralZetaDirichlet`
+now identifies this continuation with the original square complex-torus
+positive Fourier spectrum on `Re(s)>1`, with its exact normalizations;
+see `docs/Jorgenson/SQUARE_SPECTRAL_ZETA_DIRICHLET_MILESTONE_20261012.md`
+and the retained ordinary-import axiom audit. A redundant uncompiled
+square-identification file from this round was removed. The derivative
+calculation and **Kronecker/eta special-value evaluation remain separate**.
 
 Numerical cross-check (not formal proof):
 
@@ -277,8 +274,8 @@ zero-mode volume before identifying it with Jorgenson's `h_Q`.
 ## 4. Exact remaining critical path
 
 Spectral:
-`actual operator spectrum -> [source-level square Tonelli/Dirichlet bridge] ->
-[square Z_reg=Z_spectral on Re(s)>1; uncompiled] -> Kronecker finite part ->
+`actual operator spectrum -> [checked square Mellin/Dirichlet equality] ->
+[uncompiled candidate Z'_reg(0) via finite part] -> Kronecker finite part ->
 eta and Gamma constant -> original genus-one anchor`.
 
 Geometry:
