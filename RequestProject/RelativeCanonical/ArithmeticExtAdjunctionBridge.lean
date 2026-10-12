@@ -119,6 +119,15 @@ def arithmeticOriginalTopExtAdjunctionIso :
   sheafTensorIso (arithmeticOriginalTopExtNormalIso C)
     (Iso.refl (arithmeticAmbientCanonical C))
 
+/-- The original top-Ext adjunction is an actual invertible line
+sheaf over the original arithmetic curve. This follows from the
+CONSTRUCTED comparison with the pre-existing lci geometric
+adjunction line, rather than by assuming a rank-one Ext carrier. -/
+theorem arithmeticOriginalTopExtAdjunction_locallyRankOne :
+    LocallyRankOne (arithmeticOriginalTopExtAdjunction C) :=
+  locallyRankOne_of_iso (arithmeticOriginalTopExtAdjunctionIso C)
+    (omegaAdj_locallyRankOne C)
+
 /-- The ORIGINAL global Ext adjunction inherits the forced transition
 of the real common regular-equation/projective-coordinate atlas.
 Thus the genuinely constructed Yoneda fundamental-class determinant
