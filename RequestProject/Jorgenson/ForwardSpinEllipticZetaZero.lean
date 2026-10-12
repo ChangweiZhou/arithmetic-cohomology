@@ -75,7 +75,7 @@ theorem originalSpinMellinRemainder_differentiableAt
 s/Gamma(s+1) is the removable-at-zero normalization of 1/Gamma(s),
 and no zero-mode subtraction is needed for nontrivial characters. -/
 def originalSpinZeta (a b : ℝ) (hb : 0 < b)
-    (ε δ : Bool) (s : ℂ) : ℂ :=
+    (ε δ : Bool) (_htwist : ε = true ∨ δ = true) (s : ℂ) : ℂ :=
   s * (originalSpinMellinRemainder a b hb ε δ s +
     ((b/(4*Real.pi) : ℝ) : ℂ) / (s-1)) /
       Complex.Gamma (s+1)
@@ -84,16 +84,18 @@ def originalSpinZeta (a b : ℝ) (hb : 0 < b)
 zero value: it is exactly zero, since the constructed heat
 constant is 0 and the nontrivial spin sector has no zero mode. -/
 theorem originalSpinZeta_zero (a b : ℝ)
-    (hb : 0 < b) (ε δ : Bool) :
-    originalSpinZeta a b hb ε δ 0 = 0 := by
+    (hb : 0 < b) (ε δ : Bool)
+    (htwist : ε = true ∨ δ = true) :
+    originalSpinZeta a b hb ε δ htwist 0 = 0 := by
   simp [originalSpinZeta,Complex.Gamma_one]
 
 /-- The actual analytic zeta derivative at zero is the genuine
 renormalized original spin heat Mellin integral minus b/(4*pi).
 The sign of the heat subtraction and Gamma normalization are fixed. -/
 theorem originalSpinZeta_deriv_zero
-    (a b : ℝ) (hb : 0 < b) (ε δ : Bool) :
-    deriv (originalSpinZeta a b hb ε δ) 0 =
+    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+    (htwist : ε = true ∨ δ = true) :
+    deriv (originalSpinZeta a b hb ε δ htwist) 0 =
       originalSpinMellinRemainder a b hb ε δ 0 -
         ((b/(4*Real.pi) : ℝ) : ℂ) := by
   let H : ℂ → ℂ := fun s =>
@@ -116,7 +118,7 @@ theorem originalSpinZeta_deriv_zero
   have h := hnum.mul hinv.hasDerivAt
   have heq :
       (fun s : ℂ => s * H s * (Complex.Gamma (s+1))⁻¹) =
-        originalSpinZeta a b hb ε δ := by
+        originalSpinZeta a b hb ε δ htwist := by
     funext s
     simp [originalSpinZeta,H,div_eq_mul_inv]
   rw [heq] at h
@@ -128,17 +130,18 @@ theorem originalSpinZeta_deriv_zero
 /-- The actual nontrivial spin regularized determinant is obtained
 from the ORIGINAL computed zeta derivative, not assigned an eta value. -/
 def originalSpinZetaDeterminant (a b : ℝ) (hb : 0 < b)
-    (ε δ : Bool) : ℂ :=
-  Complex.exp (-deriv (originalSpinZeta a b hb ε δ) 0)
+    (ε δ : Bool) (htwist : ε = true ∨ δ = true) : ℂ :=
+  Complex.exp (-deriv (originalSpinZeta a b hb ε δ htwist) 0)
 
 theorem originalSpinZetaDeterminant_eq_heatMellin
-    (a b : ℝ) (hb : 0 < b) (ε δ : Bool) :
-    originalSpinZetaDeterminant a b hb ε δ =
+    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+    (htwist : ε = true ∨ δ = true) :
+    originalSpinZetaDeterminant a b hb ε δ htwist =
       Complex.exp (-
         originalSpinMellinRemainder a b hb ε δ 0 +
         ((b/(4*Real.pi) : ℝ) : ℂ)) := by
   rw [originalSpinZetaDeterminant,
-    originalSpinZeta_deriv_zero]
+    originalSpinZeta_deriv_zero a b hb ε δ htwist]
   congr 1
   ring
 
