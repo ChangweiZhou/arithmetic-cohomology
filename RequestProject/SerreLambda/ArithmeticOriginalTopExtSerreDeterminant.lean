@@ -71,6 +71,45 @@ theorem arithmeticOriginalTopExtSerreCechComparison_isQuasiIso :
   commonCechTruncationMap_isQuasiIso C.toProjectiveFlatRelativeCurve
     (arithmeticOriginalTopExtSerreTargetIso C hL)
 
+/-- The actual inverse map on the SAME retained S4 two-term
+Čech complex, induced by the inverse of the original sheaf-level
+Yoneda Ext comparison; it is not chosen independently on H0/H1. -/
+def arithmeticOriginalTopExtSerreCechComparisonInverse :=
+  commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+    (arithmeticOriginalTopExtSerreTargetIso C hL).inv
+
+/-- Strict LEFT INVERSE on the original coefficient Čech complex,
+including all actual degree-zero and degree-one terms and their
+differential. No homology/trace assumption. -/
+theorem arithmeticOriginalTopExtSerreCechComparison_leftInverse :
+    (arithmeticOriginalTopExtSerreCechComparisonInverse C L hL).comp
+      (arithmeticOriginalTopExtSerreCechComparison C L hL) =
+      TwoTermHom.id (commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (arithmeticSerreTarget C L hL)) := by
+  change (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTargetIso C hL).inv).comp
+    (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTargetIso C hL).hom) = _
+  rw [← commonCechTruncationMap_comp,
+    (arithmeticOriginalTopExtSerreTargetIso C hL).hom_inv_id,
+    commonCechTruncationMap_id]
+
+/-- Strict RIGHT INVERSE on the original top-Ext coefficient Čech
+complex. The pair of inverses gives a genuine chain-level
+isomorphism BEFORE passing to H0, H1 or integral determinants. -/
+theorem arithmeticOriginalTopExtSerreCechComparison_rightInverse :
+    (arithmeticOriginalTopExtSerreCechComparison C L hL).comp
+      (arithmeticOriginalTopExtSerreCechComparisonInverse C L hL) =
+      TwoTermHom.id (commonCechTruncation C.toProjectiveFlatRelativeCurve
+        (arithmeticOriginalTopExtSerreTarget C hL)) := by
+  change (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTargetIso C hL).hom).comp
+    (commonCechTruncationMap C.toProjectiveFlatRelativeCurve
+      (arithmeticOriginalTopExtSerreTargetIso C hL).inv) = _
+  rw [← commonCechTruncationMap_comp,
+    (arithmeticOriginalTopExtSerreTargetIso C hL).inv_hom_id,
+    commonCechTruncationMap_id]
+
 /-- Naturality on the ACTUAL retained degree-zero/degree-one
 Čech chain maps. This is a commuting square of literal
 `TwoTermHom` objects, not only a generic determinant equality:
