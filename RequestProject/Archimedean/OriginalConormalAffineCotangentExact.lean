@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ExtensionAffineConormal
 public import RequestProject.Archimedean.OriginalConormalDifferentialComplex
+public import RequestProject.Archimedean.SmoothPresentationCotangentSplitting
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
 /-!
@@ -113,5 +114,33 @@ theorem originalAffineKernelDifferential_projection_zero :
     rw [← (LinearMap.exact_iff).1 (originalAffineKernelDifferential_exact P)]
     exact ⟨x, rfl⟩
   exact LinearMap.mem_ker.mp hx
+
+/-- Smoothness of the original quotient and ambient presentation upgrades
+middle exactness to injectivity of the genuine conormal differential. The
+splitting used here is the one already produced by formal smoothness,
+NOT a supplied splitting or an assumed injectivity hypothesis. -/
+theorem originalAffineKernelDifferential_injective_of_smooth
+    [Algebra.FormallySmooth R P.Ring] [Algebra.FormallySmooth R A] :
+    Function.Injective (originalAffineKernelDifferential P) := by
+  intro x y hxy
+  apply P.cotangentEquiv.injective
+  change P.cotangentComplex (P.cotangentEquiv x) =
+    P.cotangentComplex (P.cotangentEquiv y) at hxy
+  have h := congrArg (smoothPresentationCotangentEquiv P) hxy
+  rw [smoothPresentationCotangentEquiv_cotangent,
+    smoothPresentationCotangentEquiv_cotangent] at h
+  exact congrArg Prod.fst h
+
+/-- Full short-exact affine cotangent sequence for an original smooth
+surjective presentation: injectivity at the conormal, exactness at
+ambient differentials, surjectivity onto the quotient differentials. -/
+theorem originalAffineKernelDifferential_shortExact_of_smooth
+    [Algebra.FormallySmooth R P.Ring] [Algebra.FormallySmooth R A] :
+    Function.Injective (originalAffineKernelDifferential P) ∧
+      Function.Exact (originalAffineKernelDifferential P) P.toKaehler ∧
+      Function.Surjective P.toKaehler :=
+  ⟨originalAffineKernelDifferential_injective_of_smooth P,
+    originalAffineKernelDifferential_exact P,
+    originalAffineKaehlerProjection_surjective P⟩
 
 end ArithCoh.Archimedean
