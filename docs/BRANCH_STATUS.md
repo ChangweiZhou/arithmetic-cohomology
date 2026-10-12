@@ -51,6 +51,7 @@ dated reports remain historical evidence.
 41. [Checked actual complex-period geometric L2 unitary](Jorgenson/FLAT_TORUS_COMPLEX_L2_MILESTONE_20261012.md).
 42. [Checked actual complex-cover C2 differential transfer](Jorgenson/FLAT_TORUS_COMPLEX_C2_MILESTONE_20261012.md).
 43. [Checked original continuous representatives and geometric area mass](Jorgenson/FLAT_TORUS_COMPLEX_L2_CONTINUOUS_MILESTONE_20261012.md).
+44. [Checked actual constant kernel and zero multiplicity](Jorgenson/FLAT_TORUS_ZERO_MODE_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -220,6 +221,8 @@ The actual normalized geometric-area L2 space on the original complex-period quo
 Ordinary first and second derivatives on the original complex covering plane now produce the actual coordinate C2 data, with a proved literal inverse-Gram Laplacian identity. The raw Euclidean metric and normalized L2 area are recorded separately.
 
 Actual compactness and total normalized geometric-area mass are proved for the complex quotient. Its unitary now identifies every original continuous function with its literal Fourier-coordinate L2 representative.
+
+The actual closed differential operator has precisely the constant kernel, and the complete computed spectral enumeration has zero multiplicity one.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified

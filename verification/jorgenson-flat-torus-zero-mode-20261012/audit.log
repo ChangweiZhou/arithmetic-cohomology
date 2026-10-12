@@ -1,0 +1,15 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFrequencyEigenvalue_zero_iff (a b : ℝ) (hb : b ≠ 0)
+  (k : FlatTorusFrequency) : flatTorusEigenvalue a b ↑(k 0) ↑(k 1) = 0 ↔ k = 0
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFrequencyEigenvalue_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff (a b : ℝ) (hb : b ≠ 0) (f : ↥FlatTorusL2) :
+  (f, 0) ∈ (flatTorusClosedLaplacian a b).graph ↔ ∃ c, f = c • UnitAddTorus.mFourierLp 2 0
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFrequency_zero_card (a b : ℝ) (hb : b ≠ 0) :
+  Nat.card { k // flatTorusEigenvalue a b ↑(k 0) ↑(k 1) = 0 } = 1
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFrequency_zero_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

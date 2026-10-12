@@ -442,3 +442,6 @@ Ordinary first and second derivatives on the original complex covering plane now
 
 [Checked original continuous representatives and geometric area mass](FLAT_TORUS_COMPLEX_L2_CONTINUOUS_MILESTONE_20261012.md)
 Actual compactness and total normalized geometric-area mass are proved for the complex quotient. Its unitary now identifies every original continuous function with its literal Fourier-coordinate L2 representative.
+
+[Checked actual constant kernel and zero multiplicity](FLAT_TORUS_ZERO_MODE_MILESTONE_20261012.md)
+The actual closed differential operator has precisely the constant kernel, and the complete computed spectral enumeration has zero multiplicity one.
