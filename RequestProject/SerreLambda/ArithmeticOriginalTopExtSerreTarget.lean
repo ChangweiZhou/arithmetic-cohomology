@@ -137,4 +137,61 @@ theorem arithmeticOriginalTopExtSerreTargetIso_pureSection
   rw [sheafTensorSection_map]
   rfl
 
+
+/-- The ORIGINAL three-factor geometric section, using the actually
+glued Yoneda top-Ext line, original projective canonical bundle, and
+inverse of the original coefficient line L. The parentheses are
+exactly those of the Ext-based Serre target; no new tensor model
+or set of basis vectors is introduced. -/
+def arithmeticOriginalTopExtSerreTripleSection
+    (W : C.X.Opens)
+    (x : Γ(arithmeticOriginalTopExtDescent C, W))
+    (y : Γ(arithmeticAmbientCanonical C, W))
+    (z : Γ(lineInverse L hL, W)) :
+    Γ(arithmeticOriginalTopExtSerreTarget C hL, W) :=
+  sheafTensorSection (arithmeticOriginalTopExtAdjunction C)
+    (lineInverse L hL) W
+    ((sheafTensorSection (arithmeticOriginalTopExtDescent C)
+      (arithmeticAmbientCanonical C) W
+        (x ⊗ₜ[Γ(C.X, W)] y)) ⊗ₜ[Γ(C.X, W)] z)
+
+/-- The normalized comparison sends the ACTUAL original Yoneda Ext
+generator (as identified with the original normal determinant) and
+its projective/line coefficient factors to the very same element of
+the newly constructed target. The two genuine sheaf-tensor
+functoriality formulas and the original Ext-normal inverse law
+determine the answer, leaving NO independent unit or sign. -/
+theorem arithmeticOriginalTopExtSerreTripleSection_normalization
+    (W : C.X.Opens)
+    (x : Γ(arithmeticOriginalTopExtDescent C, W))
+    (y : Γ(arithmeticAmbientCanonical C, W))
+    (z : Γ(lineInverse L hL, W)) :
+    (arithmeticOriginalTopExtSerreTargetIso C hL).hom.app W
+      (sheafTensorSection (omegaAdj C) (lineInverse L hL) W
+        ((sheafTensorSection (arithmeticNormalDeterminant C)
+          (arithmeticAmbientCanonical C) W
+            (((arithmeticOriginalTopExtNormalIso C).hom.app W x)
+              ⊗ₜ[Γ(C.X, W)] y)) ⊗ₜ[Γ(C.X, W)] z)) =
+      arithmeticOriginalTopExtSerreTripleSection C hL W x y z := by
+  rw [arithmeticOriginalTopExtSerreTargetIso_pureSection]
+  change sheafTensorSection (arithmeticOriginalTopExtAdjunction C)
+    (lineInverse L hL) W
+    (((sheafTensorMap (arithmeticOriginalTopExtNormalIso C).inv
+      (𝟙 (arithmeticAmbientCanonical C))).app W
+      (sheafTensorSection (arithmeticNormalDeterminant C)
+        (arithmeticAmbientCanonical C) W
+          (((arithmeticOriginalTopExtNormalIso C).hom.app W x)
+            ⊗ₜ[Γ(C.X, W)] y))) ⊗ₜ[Γ(C.X, W)] z) = _
+  rw [sheafTensorSection_map]
+  have hx : (arithmeticOriginalTopExtNormalIso C).inv.app W
+      ((arithmeticOriginalTopExtNormalIso C).hom.app W x) = x := by
+    have h := (arithmeticOriginalTopExtNormalIso C).hom_inv_id
+    have hc := congrArg (fun f : arithmeticOriginalTopExtDescent C ⟶
+      arithmeticOriginalTopExtDescent C => f.app W x) h
+    simpa only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
+      ConcreteCategory.comp_apply, ConcreteCategory.id_apply] using hc
+  rw [hx]
+  rfl
+
+
 end ArithCoh.SerreLambda
