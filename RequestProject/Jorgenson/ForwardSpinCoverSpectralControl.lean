@@ -39,7 +39,7 @@ open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-private def coverEigen (c : SpinDoubleCoverKind) (a b : ℝ)
+def spinDoubleCoverIndexEigenvalue (c : SpinDoubleCoverKind) (a b : ℝ)
     (p : ℤ × ℤ) : ℝ :=
   spinDoubleCoverEigenvalue c a b p.1 p.2
 
@@ -101,8 +101,8 @@ theorem spinDoubleCoverEigenvalue_zero_iff
 
 theorem spinDoubleCoverZeroIndex_card_one
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : b ≠ 0) :
-    Nat.card (ZeroIndex (coverEigen c a b)) = 1 := by
-  letI : Unique (ZeroIndex (coverEigen c a b)) :=
+    Nat.card (ZeroIndex (spinDoubleCoverIndexEigenvalue c a b)) = 1 := by
+  letI : Unique (ZeroIndex (spinDoubleCoverIndexEigenvalue c a b)) :=
     { default := ⟨(0,0),
         (spinDoubleCoverEigenvalue_zero_iff c a b hb (0,0)).mpr rfl⟩
       uniq := fun p => Subtype.ext
@@ -118,10 +118,10 @@ theorem spinDoubleCoverHeat_summable
     (c : SpinDoubleCoverKind) (a b t : ℝ)
     (hb : b ≠ 0) (ht : 0 < t) :
     Summable (fun p : ℤ × ℤ =>
-      Real.exp (-t * coverEigen c a b p)) := by
+      Real.exp (-t * spinDoubleCoverIndexEigenvalue c a b p)) := by
   let E := spinDoubleCoverParityEquiv c
   let f : ℤ × ℤ → ℝ := fun p =>
-    Real.exp (-t * coverEigen c a b p)
+    Real.exp (-t * spinDoubleCoverIndexEigenvalue c a b p)
   have he (p : ℤ × ℤ) :
       f (E (.inl p)) =
         Real.exp (-t * spinHalfEigenvalue a b false false p.1 p.2) := by
@@ -186,7 +186,7 @@ theorem spinDoubleCoverHeat_twoTerm
 Fourier eigenvalues and the actual two-term heat estimate. -/
 def spinDoubleCoverSpectralControl
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    SpectralControl (coverEigen c a b) where
+    SpectralControl (spinDoubleCoverIndexEigenvalue c a b) where
   eigenvalue_nonneg := fun p => by
     rcases p with ⟨r,n⟩
     cases c <;> exact flatTorusEigenvalue_nonneg a b _ _
@@ -217,7 +217,7 @@ ACTUAL scalar+spin heat identity and the two independently obtained
 original heat remainder bounds, not an assumed base-change formula. -/
 def spinDoubleCoverTwoTermExpansion
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    TwoTermExpansion (coverEigen c a b) where
+    TwoTermExpansion (spinDoubleCoverIndexEigenvalue c a b) where
   leading := 2*(b/(4*Real.pi))
   constantTerm := 0
   exponent := 1
