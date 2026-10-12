@@ -185,20 +185,7 @@ and generic reference basis comes from earlier geometric producers.
 The output type is inferred from the native
 `localPositiveNormS6Data` and therefore retains the original
 `IntegralDeterminantData.ofBasis` determinant ideal conventions. -/
-noncomputable def originalOmegaLocalS6PositiveNorm : 
-    let S := originalBaseAtPrime C E a v
-    let F := originalLocalFractionField C E a v
-    let Bv := originalBAtPrime C E a v
-    let Pv := originalPOverLocalB C E a v
-    let Tv := originalTOverLocalB C E a v
-    let bB := originalBAtPrime_genericBasis C E a v
-    let bP := originalPAtPrime_genericBasis C E a v
-    let bT := originalTAtPrime_genericBasis C E a v
-    (IntegralDeterminantData.ofBasis S F Tv bT).lattice ⊗[S]
-        Module.Dual S (IntegralDeterminantData.ofBasis S F Pv bP).lattice
-      ≃ₗ[S]
-    (IntegralDeterminantData.ofBasis S F Pv bP).lattice ⊗[S]
-        Module.Dual S (IntegralDeterminantData.ofBasis S F Bv bB).lattice := by
+noncomputable def originalOmegaLocalS6PositiveNorm := by
   haveI : Module.Finite (originalBaseAtPrime C E a v)
       (originalBAtPrime C E a v) :=
     originalBAtPrime_finite C E a v
