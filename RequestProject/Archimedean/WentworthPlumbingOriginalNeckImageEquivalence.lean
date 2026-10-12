@@ -158,7 +158,9 @@ theorem OriginalBalancedCutPlumbing.neckPoint_image_subset
         pl.plus.originalChart p.val = z.val :=
       pl.plusCutOfOuter_chart z hOuter
     refine ⟨Sum.inl p, ?_, ?_⟩
-    · exact ⟨hpSource, hpCoord ▸ hW⟩
+    · refine ⟨hpSource, ?_⟩
+      rw [hpCoord]
+      exact hW
     · exact (pl.neckPoint_outer z hOuter).symm
   · have hInner : ‖z.val‖ < Real.exp a :=
       lt_of_not_ge hOuter
