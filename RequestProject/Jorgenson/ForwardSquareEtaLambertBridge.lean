@@ -26,6 +26,7 @@ Lean source only; no compilation or kernel/audit run.
 namespace ArithCoh.Jorgenson.ForwardKronecker
 
 open Complex
+open scoped UpperHalfPlane BigOperators
 
 def squareEtaNome : ℝ := Real.exp (-2 * Real.pi)
 
@@ -86,11 +87,8 @@ theorem squareEta_log_norm_eq_log_product :
         ∑' n : ℕ, Real.log (1 - squareEtaNome ^ (n + 1)) := by
   have h := eta_log_norm_eq_log_product squareEtaPeriod
   rw [squareEtaPeriod_coe, squareEtaPeriod_im] at h
-  convert h using 1
-  · ring
-  · apply tsum_congr
-    intro n
-    rw [eta_factor_norm_square n]
+  simp_rw [eta_factor_norm_square] at h
+  simpa only [mul_one] using h
 
 /-- Actual square eta product/Lambert identity: this expression is
 computed from the modular eta function, not installed as an axiom. -/
@@ -103,8 +101,11 @@ theorem squareEta_log_norm_eq_lambert :
   rw [squareEta_log_norm_eq_log_product]
   have h := kroneckerLambert_eq_negativeLogProduct
     squareEtaNome squareEtaNome_pos squareEtaNome_lt_one
-  rw [← h]
-  simp only [tsum_neg]
+  have hlog :
+      (∑' n : ℕ, Real.log (1 - squareEtaNome ^ (n + 1))) =
+        -(∑' n : ℕ, -Real.log (1 - squareEtaNome ^ (n + 1))) := by
+    simp only [tsum_neg, neg_neg]
+  rw [hlog, ← h]
   ring
 
 end ArithCoh.Jorgenson.ForwardKronecker
