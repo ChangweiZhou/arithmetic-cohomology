@@ -114,7 +114,7 @@ theorem originalLocalReferenceScalar_det
   simpa only [originalLocalReferenceScalar, LinearEquiv.refl_apply]
     using (determinantScalar_mul_det
       (localReferenceReindex p b) p.basis
-      (LinearEquiv.refl K (K ⊗[R] M)) x).symm
+      (LinearEquiv.refl K (K ⊗[R] M)) x)
 
 variable {S : Type*}
   [CommRing S] [Algebra R S] [Algebra S K]
