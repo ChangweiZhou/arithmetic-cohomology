@@ -1,0 +1,16 @@
+import RequestProject.SerreLambda.ArithmeticOriginalTopExtCohomologyNaturality
+
+/-! Stage only: not executed. Independent original H0 kernel, H1 full
+cokernel, derived sheaf-cohomology transports and coefficient naturality. -/
+
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechH0Equiv
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechH1Equiv
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreSheafH0Equiv
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreSheafH1Equiv
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreSheafH0Equiv_eq_originalMap
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechH0Equiv_naturality
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechH1Equiv_naturality
+
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreSheafH0Equiv_eq_originalMap
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreSheafH1Equiv
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreCechH1Equiv_naturality
