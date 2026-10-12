@@ -460,3 +460,6 @@ The original-complex differential operator is now constructed from the actual C2
 
 [Checked actual scalar zeta removable formula at zero](RIEMANN_ZETA_ZERO_REGULARIZATION_MILESTONE_20261012.md)
 The actual Riemann zeta function now has a proved removable formula at zero and an explicit completed finite value. This is a scalar analytic prerequisite for the future Kronecker calculation, not yet the torus spectral zeta or determinant.
+
+[Checked narrow scalar heat and zeta interface extraction](HEAT_ZETA_INTERFACE_MILESTONE_20261012.md)
+The generic scalar heat/zeta interface is now checked in a one-module closure, with exact unchanged-proof-body provenance and no imports of the unrelated geometric frontier.

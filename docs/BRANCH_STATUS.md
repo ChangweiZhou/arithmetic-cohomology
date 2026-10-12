@@ -57,6 +57,7 @@ dated reports remain historical evidence.
 47. [Checked actual geometric Fourier basis and spectral equations](Jorgenson/FLAT_TORUS_COMPLEX_SPECTRUM_MILESTONE_20261012.md).
 48. [Checked original-complex closed self-adjoint differential operator](Jorgenson/FLAT_TORUS_COMPLEX_CLOSED_MILESTONE_20261012.md).
 49. [Checked actual scalar zeta removable formula at zero](Jorgenson/RIEMANN_ZETA_ZERO_REGULARIZATION_MILESTONE_20261012.md).
+50. [Checked narrow scalar heat and zeta interface extraction](Jorgenson/HEAT_ZETA_INTERFACE_MILESTONE_20261012.md).
 
 ## Evidence boundary
 
@@ -238,6 +239,8 @@ The actual geometric L2 space now has its complete Fourier Hilbert basis, and th
 The original-complex differential operator is now constructed from the actual C2 graph. Its exact graph, closedness, dense domain, Fourier representation and self-adjointness are proved on the actual normalized Euclidean quotient L2 space.
 
 The actual Riemann zeta function now has a proved removable formula at zero and an explicit completed finite value. This is a scalar analytic prerequisite for the future Kronecker calculation, not yet the torus spectral zeta or determinant.
+
+The generic scalar heat/zeta interface is now checked in a one-module closure, with exact unchanged-proof-body provenance and no imports of the unrelated geometric frontier.
 
 Other forward candidates retain their existing evidence status. Independent
 symbolic/numerical checks are not kernel receipts. No full Lean-certified
