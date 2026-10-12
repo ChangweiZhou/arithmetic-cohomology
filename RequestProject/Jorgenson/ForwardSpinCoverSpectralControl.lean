@@ -211,4 +211,28 @@ def spinDoubleCoverSpectralControl
       (2*(b/(4*Real.pi)+originalSpinHeatErrorConstant a b))/t
     nlinarith [hUpper,hsum]
 
+
+/-- The double-cover 2-term heat expansion is populated from the
+ACTUAL scalar+spin heat identity and the two independently obtained
+original heat remainder bounds, not an assumed base-change formula. -/
+def spinDoubleCoverTwoTermExpansion
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    TwoTermExpansion (coverEigen c a b) where
+  leading := 2*(b/(4*Real.pi))
+  constantTerm := 0
+  exponent := 1
+  exponent_pos := zero_lt_one
+  time := 1
+  time_pos := zero_lt_one
+  errorConstant := 2*originalSpinHeatErrorConstant a b
+  errorConstant_nonneg := by
+    exact mul_nonneg (by norm_num)
+      (originalSpinHeatErrorConstant_nonneg a b hb)
+  remainder := fun t ht ht1 => by
+    change |spinDoubleCoverHeat c a b t -
+      (2*(b/(4*Real.pi)))/t - 0| ≤
+      (2*originalSpinHeatErrorConstant a b)*t^(1 : ℝ)
+    simpa only [Real.rpow_one,sub_zero] using
+      spinDoubleCoverHeat_twoTerm c a b t hb ht ht1
+
 end ArithCoh.Jorgenson.ForwardFlatTorus
