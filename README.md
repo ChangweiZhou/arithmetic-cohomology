@@ -1,5 +1,13 @@
 # Arithmetic cohomology
 
+## Faltings branch status, 2026-10-12
+
+Start with the [Faltings status and proof-boundary index](docs/FALTINGS_BRANCH_STATUS_2026-10-12.md).
+It records the restored published history, the checked Riemann–Roch prerequisites,
+and the remaining original-metric and insertion gates. The earlier integration
+reports below are retained as historical evidence, not a full-build certificate
+for this branch.
+
 ## Second main integration, 2026-10-10
 
 New Wentworth, Faltings and full degree-one spectral work is integrated and

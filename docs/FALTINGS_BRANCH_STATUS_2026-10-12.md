@@ -1,0 +1,44 @@
+# Faltings branch status and proof boundary — 2026-10-12
+
+## Preserved work
+
+The latest recovered Faltings tip is [41684ee4](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/41684ee46bca3b441f17b3042e160a792a1caae4), dated 2026-10-11 20:36 UTC. It contains [611f4564](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/611f4564e6f6ae673b89d2c48393853d5c23716c) and 324 later commits. The latter checkpoint's seven files remain byte-identical. This preserves the other contributors' work; it does not certify the entire branch as built.
+
+The accepted local Cartier Green coefficient checkpoint constructs a regular equation and positive smooth coefficient on the original curve, including the pole and literal quotient limits. It has five focused checks and nineteen standard-only recursive reports on a pinned 337-source closure. See [its scope](FALTINGS_ORIGINAL_CARTIER_GREEN_WEIGHT_2026-10-11.md) and [receipt](../verification/faltings-original-cartier-green-weight-20261011/receipt.json).
+
+## Relation to current main
+
+At main e71506687a7308dfa7741d27ee2cf289c7e28631, 328 of those 337 sources are identical, four differ only by a final newline, and five are absent:
+- ComplexFibreCartierGreenWeight
+- ComplexFibreCartierGreenWeightExistence
+- its direct verification audit
+- ComplexFibreMultiplicativeGreen
+- ComplexFibreLogRegularPart
+
+The integration selected a checked subset; it was not a full branch merge. Its current-trace exclusions do not revoke the earlier source-bound local checks. They also do not establish compatibility with the new main tree. No proof body is overwritten or removed by this status update.
+
+## Navigation through the preserved work
+
+- [RR-first, source-cited major-theorem roadmap](FALTINGS_1984_RR_FIRST_CRITICAL_PATH_2026-10-11.md)
+- [Original Cartier-equation producer](FALTINGS_ORIGINAL_CARTIER_EQUATION_2026-10-11.md), [normalized Green potential](FALTINGS_NORMALIZED_GREEN_2026-10-11.md), and [Green reciprocity](FALTINGS_GREEN_RECIPROCITY_2026-10-11.md)
+- [Theorem 1 insertion proof work](FALTINGS_1984_THEOREM1_III_PROOF_2026-10-11.md) and [determinant/GAGA dependency analysis](FALTINGS_1984_2026-10-11_DETERMINANT_GAGA_LEVERAGE.md)
+- [Original vertical-fibre/tensor-kernel forward work](FALTINGS_1984_FORWARD_SWEEP_8_TENSOR_KERNEL_2026-10-11.md)
+- [Noether-to-RR reverse work](FALTINGS_1984_REVERSE_NOETHER_TO_RR_2026-10-11.md) and [arithmetic divisor-series work](FALTINGS_1984_REVERSE_S8_2026-10-11.md)
+
+These documents retain their own dates and proof qualifications; an index link is not a certification of every declaration they discuss.
+
+## Newly available prerequisites
+
+Main now includes [Theorem1ActualInsertionScalarDefect](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/0cab91194784eecb84522ce87549c6d5d3a5710f/RequestProject/Faltings/Calculus/Theorem1ActualInsertionScalarDefect.lean): scalar extension of the original arithmeticInsertion, literal pure-tensor compatibility, and the algebraic coordinate norm defect. It does not identify these coordinates with the separately defined analytic metric or prove that the Green/residue factor cancels the defect.
+
+[ComplexFibreOmegaH0PointEvaluation](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/e71506687a7308dfa7741d27ee2cf289c7e28631/RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean) supplies actual canonical-H0 evaluation and a nonnegative finite diagonal for a supplied orthonormal basis. The intrinsic differential pairing, canonical measure identification and nonvanishing gates remain explicit.
+
+## Next indispensable theorem step
+
+The first target remains Faltings, Calculus on arithmetic surfaces, Theorem 1(iii), pp. 395–397, followed by arithmetic Riemann–Roch (Theorem 3, p. 405). The next local gate is descent of the proved Cartier Green coefficient across actual ideal/dual frames to a frame-independent norm on the original point-pullback fibre. Then attach the genuine residue quotient and determinant insertion, reusing the new algebraic scalar-extension producer.
+
+The later Noether and divisor-Dirichlet-series goals remain as in the [source-cited roadmap](FALTINGS_1984_RR_FIRST_CRITICAL_PATH_2026-10-11.md). Spectral determinant zeta is a separate construction from the arithmetic divisor series of Theorems 8–9.
+
+## Recovery limitation
+
+Fifteen previously locally accepted but unpublished source/audit files in the point-fibre and frame-coherence work have not been recovered with their exact source bytes and check logs after the environment reset. They are not included or represented as newly checked by this update. The unfinished Green-point norm and further coherence candidates are also excluded. A compiler/runtime recovery and source-matched checks are required before resuming that unpublished work.
