@@ -95,4 +95,38 @@ theorem actualRealRowKernel_integral_gammaFactor (m p : ℝ)
   unfold rowGammaFactor
   ring
 
+/-- Literal evenness of the original reciprocal-quadratic row at
+EVERY exponent, not just at the special value p=1. -/
+theorem actualRealRowKernel_even (m p : ℝ) :
+    (fun x : ℝ => actualRealRowKernel m p x).Even := by
+  intro x
+  simp [actualRealRowKernel]
+
+/-- The actual positive half-line integral is exactly half of the
+previously constructed complete Gamma/Gaussian integral.
+The factor two is derived by splitting ℝ into its positive and
+negative half-lines, with evenness from the original kernel. -/
+theorem actualRealRowKernel_halfIntegral_gammaFactor (m p : ℝ)
+    (hm : 1 ≤ m) (hp : 1 / 2 < p) :
+    2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel m p x) =
+      m ^ (1 - 2 * p) * (rowGammaFactor p / 2) := by
+  have hfull := actualRealRowKernel_integral_gammaFactor m p
+    (lt_of_lt_of_le zero_lt_one hm) hp
+  have hint : Integrable (actualRealRowKernel m p) :=
+    actualRealRowKernel_integrable m p hm hp
+  have hneg : (∫ x : ℝ in Iic 0, actualRealRowKernel m p x) =
+      ∫ x : ℝ in Ioi 0, actualRealRowKernel m p x := by
+    calc
+      _ = ∫ x : ℝ in Ioi 0, actualRealRowKernel m p (-x) := by
+        exact (integral_comp_neg_Ioi 0 _).symm
+      _ = _ := setIntegral_congr_fun measurableSet_Ioi
+        (fun x hx => actualRealRowKernel_even m p x)
+  have heq : 2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel m p x) =
+      ∫ x : ℝ, actualRealRowKernel m p x := by
+    rw [← integral_add_compl (s := Ioi 0) (by simp) hint,
+      compl_Ioi, hneg]
+    ring
+  exact heq.trans hfull
+
+
 end ArithCoh.Jorgenson.ForwardKronecker
