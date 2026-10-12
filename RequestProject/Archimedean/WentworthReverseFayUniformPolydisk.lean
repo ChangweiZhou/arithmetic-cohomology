@@ -124,8 +124,8 @@ theorem fay_coefficient_sum_continuousOn_polydisk
         (fayClosedPolydisk δ r) := by
       apply (hCont n).comp continuous_fst.continuousOn
       intro p hp
-      change ‖p.1‖ ≤ δ at hp
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hp.1
+      have hfirst : ‖p.1‖ ≤ δ := hp.1
+      simpa only [Metric.mem_closedBall, dist_zero_right] using hfirst
     exact ha.mul ((continuous_snd.pow n).continuousOn)
   exact continuousOn_tsum hterm hsum hbound
 
