@@ -56,7 +56,7 @@ isManifold_of_contDiffOn with modelWithCornersSelf ℂ ℂ.
 
 **CERTIFICATION BOUNDARY:** This is a SOURCE-ONLY,
 UNCOMPILED candidate for `IsManifold`. No kernel elaboration,
-axiom audit, CI or Actions. The theorem is for each
+recursive assumption audit, CI or Actions. The theorem is for each
 nonzero parameter's actual original compact cut-and-sewn
 fibre; it is NOT a proper holomorphic family over t,
 does not construct the nodal central fibre, and does not
