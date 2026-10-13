@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreOriginalRealTraceFourierSpan
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import RequestProject.Archimedean.WentworthCircleRealSubspaceCore
 
 set_option autoImplicit false
 
@@ -26,18 +27,6 @@ two genuine real Fourier components.
 namespace ArithCoh.Archimedean.WentworthCircle
 
 open MeasureTheory
-
-/-- Actual real-part projection P of the complex Haar-L² circle
-space, expressed as a real continuous linear map. It has the
-pointwise meaning P f(θ) = ofReal (Re (f θ)) almost everywhere. -/
-def realPartH : H →L[ℝ] H :=
-  (Complex.ofRealCLM.comp Complex.reCLM).compLpL
-    2 AddCircle.haarAddCircle
-
-/-- Real-valued circle L² as the ACTUAL range of the pointwise real
-projection, rather than an invented new L² function space. -/
-def realBoundarySubspace : Submodule ℝ H :=
-  LinearMap.range realPartH.toLinearMap
 
 /-- Projection fixes every truly real-valued Fourier component. -/
 theorem realPartH_modePart (L : ℂ →L[ℝ] ℝ) (n : ℤ) :
