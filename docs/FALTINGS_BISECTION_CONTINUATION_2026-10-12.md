@@ -1269,3 +1269,61 @@ The equality is **U source-only** until Lean compilation/kernel checks. The next
 **Next bisection:** transport the nested original affine curve scheme map \`B_T→B_U\` to the actual quotient chart schemes using the *already proved* \`ρ_{TU}:S_U→S_T\` and pinned \`Spec.map\`. Prove that this quotient transition commutes with BOTH real source maps \`q_U,q_T\` as scheme morphisms, not merely at the level of coordinate ring equations. Only then investigate whether the transition \`Q_T→Q_U\` is an OPEN IMMERSION and supports effective quotient gluing.
 
 **Acceptance:** source directly committed to existing Faltings branch; no Lean/Lake/CI/kernel validation; all global 1984/2021 endpoints remain open.
+
+
+## Iteration 35 — genuine original nested quotient target transitions and scheme squares (U)
+
+**Starting HEAD:** \`24bd0ad70966aeffbf8463432ec1726d8c86222f\`.
+**Source commit:** \`913cb30083adf7cb0ab59117eaa419cdafe82778\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientTransition.lean\`.
+
+### Backward bisection and concrete amendment
+
+The first remaining S2b-D1 producer is the *scheme-level* compatibility between original nested product charts B_U⊂B_V and their actual invariant quotient targets Q_U=Spec S_U, Q_V=Spec S_V, where S_U=Γ(B_U)^τ_U and S_V=Γ(B_V)^τ_V. The preceding source had actual ring maps \`ρ_{UV}:S_V→S_U\` and their cocycles, but not the corresponding **geometric quotient transition**.
+
+The new source:
+1. Defines the ORIGINAL target scheme map \`t_{UV}:Q_U→Q_V\` from pinned \`Spec.map(ρ_{UV})\`, without postulating an abstract quotient transition.
+2. Proves the exact ring map equality
+\[
+   \rho_{UV}\circ(S_U\hookrightarrow A_U)
+   \quad\text{as categorical composition}\quad
+   S_V\longrightarrow S_U\longrightarrow A_U
+   \;=\;
+   S_V\hookrightarrow A_V\longrightarrow A_U,
+\]
+using the already constructed actual \`B_U→B_V\` structure-sheaf restriction and the true fixed-subalgebra map.
+3. Uses pinned \`Scheme.isoSpec_hom_naturality\` to upgrade that coefficient square to the literal **ORIGINAL SCHEME-morphism equation**
+\[
+  r_{UV}\circ q_V=q_U\circ t_{UV}
+\]
+in arrow-order notation \`r_UV≫q_V=q_U≫t_UV\`. Both q_U and q_V are the SAME actual finite quotient chart maps built in iteration 20, and r_UV is the SAME original product-chart restriction from iteration 21.
+4. Records the strict scheme-level triple transition \`t_{UV}≫t_{VW}=t_{UW}\`, induced from iteration-22 fixed-ring restriction cocycles, without choosing new overlap scalar data.
+
+This fills S2b-D1 **at U source level**. It does NOT prove \`t_{UV}\` is an open immersion, that its image is the quotient of a prescribed invariant open, or that these local Q_U glue into a separated scheme. Those are the mathematical frontier; a mere affine Spec ring map must not be counted as open immersion without proof.
+
+### Remaining gaps after iteration 35
+
+| ID | Exact first missing original mathematical producer | State |
+|---|---|---|
+| G-0 | Lean/kernel/axiom certification of iterations 9–35 and upstream original finite-flat D | U; not compiled |
+| S1c/S1d | Original common-affine B_U/W_U atlas and actual local finite q_U | U 17–20 |
+| S2a, S2b geometry | Original nested ring restriction and strict cocycle; affine arbitrary U,V intersection | U 21–23 |
+| S2b A–C2 | Actual fixed localization, invariant norm principal cover, restricted true local sheaf involution and fixed-localization equivalence | U 24–30 |
+| S2b-C3 | True cartesian basic-open original q_U restriction, target canonical \`D_S(n)≅Spec S[1/n]\` | U 31–32 |
+| S2b-C4 | Equality of the ACTUAL geometric original local quotient ring map with the original sheaf fixed-localization map, on all localized elements | U 33–34 |
+| **S2b-D1** | Actual nested original quotient target maps \`t_{UV}:Q_U→Q_V\`, exact commuting q/r/t square and true triple cocycles | **U iteration 35** |
+| **S2b-D2 openness** | **Prove the true \`t_{UV}\` is an open immersion with image the quotient of the actual original B_U⊂B_V, using the invariant-principal cover and pinned localization; prove its true quotient basic-open restriction and base-change properties.** | **M — first next leaf** |
+| S2b-D3 | Compare the two actual quotient target restrictions on every U∩V, construct compatible overlap isomorphisms and triple cocycles, then effective gluing | M |
+| S2c | Actual separated original \`Sym²(X_C)\` and geometric/categorical quotient property with correct diagonal ramification | M |
+| S3,S4 | Descend the original finite-flat D and Cartier ideal and universal effective degree-two divisor | M |
+| I1–I3 | True original sheaf/Čech/S6 H0/H1 insertion and determinant sign/norm coherence | M |
+| M1–M4 | Global original smooth O(p) Green metric, canonical Bergman/Hodge measure, theta/insertion descent | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Original Haar/effectiveness, Hodge/height/intersection positivity | M |
+| N1,N2 | Original Mumford/Noether and elliptic η/δ/Quillen comparison | M |
+| Z1–Z4 | Actual divisor↔H0/unit, Green class zeta pole and covering geometry | M |
+| D1–D3 | True original Faltings 2021 semistable plumbing and moving Green/period/δ | M |
+
+**Next bisection:** For the fixed-ring map \`ρ_{UV}:S_V→S_U\`, prove *locally on Q_V* that the image of \`Q_U\` is a union of genuine invariant-principal basic opens, and on each such open \`ρ_{UV}\` becomes an isomorphism of the appropriately localized source/target coordinate rings. Only then invoke the Mathlib local-to-global open-immersion criterion. In particular, use the genuine original swap-stable open W_U⊂B_V and actual invariant-principal finite-orbit avoidance, not a guessed single global denominator.
+
+**Acceptance:** existing branch, new source and separate gap list committed; no Lean/Lake/CI, kernel or axiom receipt; no paper-level Faltings completion claim.
