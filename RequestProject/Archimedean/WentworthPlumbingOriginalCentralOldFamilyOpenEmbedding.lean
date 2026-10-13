@@ -129,8 +129,7 @@ theorem OriginalFixedTwoCurvePlumbing.oldOpenSubset_localPreimage_isOpen
           (⟨zw.val,zw.property,ht⟩ :
             P.CentralNodeNoncentral) ∈ V := by
         exact hOld ▸ hx
-      exact ⟨(P.hW_iff W hV hEqW
-        ⟨zw.val,zw.property,ht⟩).mp hVmem,
+      exact ⟨(hW_iff ⟨zw.val,zw.property,ht⟩).mp hVmem,
         ⟨zw.property,ht⟩⟩
     · intro hRaw
       have hNZ : zw.val.1*zw.val.2 ≠ 0 := hRaw.2.2
@@ -190,7 +189,8 @@ theorem OriginalFixedTwoCurvePlumbing.oldIntoExtended_image_isOpen
         constructor
         · rintro ⟨x,hx,hEq⟩
           exact False.elim (Sum.inl_ne_inr hEq)
-        · exact False.elim ∘ Set.not_mem_empty
+        · intro h
+          exact (Set.not_mem_empty c h).elim
       rw [hEmpty]
       exact isOpen_empty
     · exact P.oldOpenSubset_localPreimage_isOpen U hU
