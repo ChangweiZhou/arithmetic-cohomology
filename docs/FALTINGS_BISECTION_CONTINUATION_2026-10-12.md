@@ -1382,3 +1382,62 @@ This completes the S2b-D2 *original source openness* prerequisite at U source le
 **Next bisection:** for each actual point of original nested source B_U, choose an invariant norm-basic open of B_V whose entire scheme open lies inside \`range(r_UV)\` using the iteration-27 finite-orbit construction. Use iteration-31 q-basic-open cartesian square and iteration-34 full ring-map normalization to compare the open restriction \`Q_U\` above that norm-open with \`Q_V\)'s actual principal basic open. Prove these restrictions are **isomorphisms of schemes** before invoking any local-global open-immersion criterion.
 
 **Acceptance:** changes on original existing branch only, no Lean/Lake/CI or kernel certificate; neither global Sym² nor Faltings paper endpoints is marked complete.
+
+
+## Iteration 37 — actual orbit-norm and source/quotient basic-open naturality under nested original charts (U)
+
+**Starting HEAD:** \`a0d39833a1525fb48e5ced8ec07eab7b802d1c0b\`.
+**Code commit:** \`3a93411e8d41d1cc4f3456a34738f6678a6b6ca5\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedNormNaturality.lean\`.
+
+### Backward bisection and source amendment
+
+S2b-D2 needs a genuine local proof of openness for t_UV:Q_U→Q_V, not an unsupported assertion that a map of invariant Spec rings is automatically an open immersion. The missing first DENOMINATOR-LEVEL leaf is **norm compatibility under the real original chart restriction**. For actual affine curve opens U⊆V, an original genuine section v∈A_V=Γ(B_V,O), let v_U=r_UV^*v∈A_U. The source proves:
+\[
+ \rho_{UV}\bigl(v\,\tau_V^*(v)\bigr)
+   =v_U\,\tau_U^*(v_U)
+   \quad\text{IN THE ACTUAL fixed ring }S_U=A_U^{\tau_U}.
+\]
+The proof uses the earlier ACTUAL original equivariant regular-section map and \`map_mul\` and checks equality in the true fixed *subalgebra*, not merely the underlying reduced curve points.
+
+It then attaches the exact same original denominator to BOTH genuine source and quotient target transition schemes:
+\[
+ \begin{aligned}
+ r_{UV}^{-1}D_{B_V}(N_{\tau_V}v)
+    &=D_{B_U}(N_{\tau_U}v_U),\\
+ t_{UV}^{-1}D_{Q_V}(N_{\tau_V}v)
+    &=D_{Q_U}(N_{\tau_U}v_U).
+ \end{aligned}
+\]
+These are equality of ORIGINAL ZARISKI scheme-opens, by pinned \`Scheme.preimage_basicOpen_top\` and \`SpecMap_preimage_basicOpen\`. They contain nilpotent-sheaf and nonclosed-point information because the equalities are defined on true schemes.
+
+This gives the exact local domain/codomain data required to form restricted transition maps, compare them with the normalized quotient norm-open maps of iterations 31–34, and prove an actual local isomorphism before any global openness claim. **The local isomorphism is still NOT proved in this iteration**.
+
+### Remaining gaps after iteration 37
+
+| ID | First absent original mathematical producer | State |
+|---|---|---|
+| G-0 | Lean/kernel/API/axiom audit of iteration 9–37 source and original double finite-flat geometry | U, no compilation |
+| S1c/S1d | Original affine B_U atlas, actual finite local q_U with true swap | U 17–20 |
+| S2a/S2b geometric | Real nested section restriction and cocycle, affine arbitrary curve intersections | U 21–23 |
+| S2b-A–C2 | Actual fixed localization, invariant-principal norm covers, restricted original scheme/sheaf equivariance | U 24–30 |
+| S2b-C3/C4 | Cartesian actual quotient norm-open, Spec localization normalization, full original geometric/sheaf map agreement | U 31–34 |
+| S2b-D1 | Actual nested quotient target t_UV and scheme-level q/r/t square, triple cocycle | U 35 |
+| S2b-D2 source | Actual original nested B_U→B_V open immersion and exact image in original product atlas | U 36 |
+| **S2b-D2 norm naturality** | Genuine \`ρ_UV(NτV v)=NτU(r_UV^*v)\` in actual invariant rings and matching source/target Zariski principal-open preimages | **U source iteration 37** |
+| **S2b-D2 local isomorphism** | **For a genuine invariant norm-basic open D(n)⊆image(r_UV), identify its original source restriction with B_V|D(n), prove the induced localized fixed-ring map is an isomorphism and derive the actual restricted t_UV quotient chart map is a scheme isomorphism** | **M — first next leaf** |
+| S2b-D2 global openness | Derive t_UV is an open immersion with precisely the quotient-open image of original B_U via invariant-principal open cover and local-to-global criterion | M |
+| S2b-D3 | Mixed U,V quotient overlap isomorphisms, strict triple cocycles and actual scheme/sheaf gluing | M |
+| S2c | Produce separated global original Sym² and quotient/coequalizer property including diagonal ramification | M |
+| S3/S4 | Original genuine finite-flat universal D, Cartier ideal and universal effective divisor descent | M |
+| I1–I3 | Original two-order sheaf/Čech/S6 H0/H1 insertions, determinants/signs/norms | M |
+| M1–M4 | Global smooth original Green O(p), normalized Bergman/Hodge area and theta/insertion | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1/H1 | Original Haar, Hodge/height, intersection and positivity | M |
+| N1,N2 | Original global Mumford/Noether, elliptic η/δ/Quillen constants | M |
+| Z1–Z4 | Original divisor↔H0/unit, Green class zeta pole/cover geometry | M |
+| D1–D3 | 2021 semistable plumbing, moving Green/period/δ | M |
+
+**Next bisection:** Form the real restricted source map \`B_U|D(r^*n)→B_V|D(n)\` and target map \`Q_U|D(ρn)→Q_V|D(n)\` via pinned open pullback maps, and prove the two localized q maps commute with these restrictions. Then establish **local isomorphism** under the *actual* containment D(n)⊆image(r_UV), using localization uniqueness and the original actual source-open isomorphism. Do not mark the quotient transition open until this is done.
+
+**Acceptance:** committed U source to original existing Faltings branch; no Lean/Lake/CI or proof/axiom certification.
