@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarRealPointwise
+import RequestProject.Archimedean.ComplexFibreScalarCompactChartExtension
+
+#print axioms ArithCoh.Archimedean.scalarRealProjection_apply
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_im
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealPart_eq_self
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealProjectionLinear
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension_germ
+#print axioms ArithCoh.Archimedean.complexFibreScalarCompactChartExtension_second_fderiv

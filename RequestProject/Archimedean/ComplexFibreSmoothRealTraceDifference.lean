@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibreScalarSmoothGraphCore
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealPointwise
 
 set_option autoImplicit false
 
@@ -31,25 +32,6 @@ local instance smoothRealTraceDifferenceTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
-
-/-- The original smooth real-part projection as a REAL-linear operator,
-not incorrectly as a complex-linear operator. -/
-def complexFibreSmoothScalarRealProjectionLinear :
-    complexFibreSmoothScalarSubmodule C σ hSmooth →ₗ[ℝ]
-      complexFibreSmoothScalarSubmodule C σ hSmooth where
-  toFun := complexFibreSmoothScalarRealPart C σ hSmooth
-  map_add' f g := by
-    apply Subtype.ext
-    funext p
-    change (((f.val p + g.val p).re : ℝ) : ℂ) =
-      ((f.val p).re : ℂ) + ((g.val p).re : ℂ)
-    rw [Complex.add_re, Complex.ofReal_add]
-  map_smul' r f := by
-    apply Subtype.ext
-    funext p
-    change ((((r : ℝ) • f.val p).re : ℝ) : ℂ) =
-      (r : ℝ) • ((f.val p).re : ℂ)
-    simp [Complex.real_smul, Complex.mul_re]
 
 /-- The actual smooth real circle-trace difference, retaining the original
 frame chart and the original probability-Haar circle Hilbert space.

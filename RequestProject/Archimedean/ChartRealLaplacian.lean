@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.ChartWirtingerLaplacian
+public import RequestProject.Archimedean.ChartScalarRealProjection
 
 /-!
 # Real-linear postcomposition of the actual Hessian trace
@@ -49,14 +50,6 @@ theorem localEuclideanLaplacian_comp_clm
     fderiv_realDirectionalDerivative_comp_clm L hf 1 1,
     fderiv_realDirectionalDerivative_comp_clm L hf Complex.I Complex.I]
   exact (map_add L _ _).symm
-
-/-- The actual real-part projection, with values still in the original
-complex scalar carrier. -/
-def scalarRealProjection : ℂ →L[ℝ] ℂ :=
-  Complex.ofRealCLM.comp Complex.reCLM
-
-@[simp] theorem scalarRealProjection_apply (z : ℂ) :
-    scalarRealProjection z = (z.re : ℂ) := rfl
 
 /-- The Hessian-trace Laplacian commutes with taking the real part. -/
 theorem localEuclideanLaplacian_realPart {f : ℂ → ℂ} {z : ℂ}
