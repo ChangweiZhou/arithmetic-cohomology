@@ -2883,3 +2883,58 @@ This yields a new global theorem \`complexFibreOriginalGlobalSymmetricQuotient_s
 **Next bisection:** prove global scheme-swap invariance with the true \`complexFibreOriginalOrderedPairSwap C σ\`, local original chart swap and \`complexFibreOriginalSymmetricOrderedChartSwap_natural\`, local q_U invariance and original j_U jointly covering the ACTUAL source. Use the pinned \`Scheme.Cover.hom_ext\` from the existing original affine open cover or \`Scheme.hom_ext_of_forall\` and do not infer the global coequalizer merely from invariance. Then bisect the coequalizer into local invariant sheaf exactness, compatibility of maps into arbitrary target schemes, and local-to-global gluing.
 
 **Acceptance:** source and ledger separately committed on existing \`codex/faltings-branch\`, no Lean/Lake/CI/kernel audit or new branch, Parshin unchanged.
+
+
+## Iteration 63 — original GLOBAL quotient map is invariant under the actual scheme factor swap (U)
+
+**Starting HEAD:** \`2dc47bc2dc2a813cad0bcd72db0202d4a4631464\`.
+**New source commit:** \`d1e7cdb984209113501153c165d3788fda176018\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalGlobalSymmetricSwap.lean\`.
+
+### Backward bisection and exact original-geometry amendment
+
+Iteration 61 constructs the SAME global original ordered-parameter morphism \`q:B=X_C×_ℂX_C→𝒬_glued\`, with exact original chart restriction \`j_U≫q=q_U≫ι_U\`. Iteration 62 proves q is surjective on all underlying scheme points. Neither suffices for a categorical **quotient of the actual swap**: the first essential predecessor is the REAL equality of scheme morphisms \`τ_B≫q=q\`, where \`τ_B\` is the original factor-exchange involution on B, not an action on a chosen abstract pair coordinate space.
+
+The new source derives this without assuming the quotient universal property:
+1. For every true affine U of the original complex curve, the original \`j_U:B_U=U×_ℂU→B\` and swaps \`τ_U,τ_B\` satisfy the genuine scheme equation \`τ_U≫j_U=j_U≫τ_B\` from \`complexFibreOriginalSymmetricOrderedChartSwap_natural\`.
+2. The SAME local original affine invariant map \`q_U:B_U→Q_U\` is already proven invariant as a *scheme morphism*: \`τ_U≫q_U=q_U\` from the actual fixed-ring inclusion.
+3. The exact global chart normalization \`j_U≫q=q_U≫ι_U\` transports these two equations to \`j_U≫(τ_B≫q)=j_U≫q\`. The source names this local lemma \`complexFibreOriginalGlobalSymmetricQuotient_chart_swap\`.
+4. The original scheme-open \`W_U\subseteq B\` is the image of j_U and the genuine iso \`B_U≅W_U.toScheme\` has been built in iteration 19. Its inverse transports the equality from \`j_U\` to the actual open restriction \`W_U.ι\`. The \(W_U\) cover **all points of the original B** by iteration 18.
+5. Pinned \`Scheme.hom_ext_of_forall\` uses these actual original open subscheme equations to conclude the global original **SCHEME-MORPHISM** identity
+\[
+\boxed{\quad
+ \mathrm{complexFibreOriginalOrderedPairSwap}\gg
+ \mathrm{complexFibreOriginalGlobalSymmetricQuotient}
+   = \mathrm{complexFibreOriginalGlobalSymmetricQuotient}.
+\quad}
+\]
+
+The new source uses the same original q and τ_B and includes the real nonreduced scheme structure. **It is U, uncompiled**, not a kernel-accepted theorem. It is global swap invariance, **not** yet the coequalizer/categorical quotient universal property.
+
+### Remaining gaps after iteration 63
+
+| ID | First remaining ORIGINAL producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration, kernel/axiom audit for all symmetric quotient source 9–63 and global gluing | U, not run |
+| J-0/I-0 | Narrow original first-jet and point-insertion cokernel filtration | Independently reported focused P for exact named endpoints only |
+| I-1 | True original product-ideal collision quotient, length-two jet kernel, H¹/Čech/S6, graded determinant signs/metric | M |
+| S1c/S1d | Genuine original affine pair atlas and local fixed-ring finite quotients | U 17–20 |
+| S2a–C4 | Actual original invariant restrictions, fixed localization and norm-principal Zariski open cover with exact sheaf ring map | U 21–34 |
+| S2b-D1–D3 | Original nested quotient open embeddings, local ring comparisons and arbitrary pair/triple image intersections | U 35–55 |
+| S2c source+target | Real original quotient/source indexed functors, locally directed Scheme colimits, original γ colimit-to-B isomorphism and actual global map q with exact q_U chart normalization | U 56–61 |
+| S2c q surjectivity | Global q surjective on all prime-spectrum points by actual local lying-over | U 62 |
+| **S2c global swap invariance** | Actual \`τ_B≫q=q\` as scheme morphisms by genuine original affine chart swaps and open-cover scheme-map extensionality | **U iteration 63** |
+| **S2c categorical quotient** | **Prove for EVERY scheme Y that morphisms \`B→Y\` invariant under the actual τ_B descend uniquely through the SAME global q, including local invariant-ring/coequalizer property and overlap compatibility.** | **M — first essential missing categorical quotient leaf** |
+| S2c local finiteness/proper/separated | Identify q pullbacks to target chart opens as actual finite q_U, derive local finiteness/finite global q and target separated/proper properties | M |
+| S2c diagonal | Original scheme-theoretic diagonal ramification/branch, jet/collision and universal length-two quotient comparison | M |
+| S3/S4 | Descend the TRUE finite-flat original universal double and its Cartier ideal to a universal degree-two effective divisor | M |
+| M1–M4 | Original global smooth positive Green O(p), normalized Bergman/Hodge area, theta/Picard/determinant metric isometry | M |
+| R1–R4 | Genuine arithmetic RR horizontal, vertical, infinity and principal relation/decomposition | M |
+| V1/H1 | Original Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic Quillen/eta/delta | M |
+| Z1–Z4 | True divisor/H⁰/unit arithmetic zeta class pole and covers | M |
+| D1–D3 | Faltings 2021 real semistable/plumbing moving Green/period/δ | M |
+
+**Next bisection:** prove the local *categorical quotient* property for the REAL original affine \`q_U:B_U→Spec Γ(B_U)^{τ_U}\` on maps into an arbitrary affine target \`Spec R\`, using true \`Scheme.isoSpec\` and equivariant maps \`f∘τ_U=f\` to factor uniquely through the inclusion of fixed rings. Then lift from affine targets to an arbitrary target scheme using the original invariant-principal quotient cover and the genuine local cartesian gluing comparisons. Treat the global universal property, existence of a descended universal Cartier double and original metric/Arakelov RR as separate M until proved.
+
+**Acceptance:** source+ledger committed separately on current Faltings branch, no Lean/Lake/CI, compiler, kernel or axiom audit. No invented global quotient property, no new branch, Parshin untouched.
