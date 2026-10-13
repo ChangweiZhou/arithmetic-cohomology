@@ -1057,3 +1057,12 @@ nonaffine scheme maps on the descended target
 affine cover (iteration 107).
 
 Status **U-108**, not Lean/kernel verified.
+
+
+## Live bisection rescan after iteration 108 — 2026-10-13, HEAD 65f4c78d
+
+**Full updated leaf list:** [FALTINGS_BISECTION_RESCAN_2026-10-13_POST_65F4.md](FALTINGS_BISECTION_RESCAN_2026-10-13_POST_65F4.md). This is the current reverse 5→4→3→2→1 ledger; the earlier iteration entries above are retained as historical states, not current completeness claims.
+
+Two new commits after e098d238: 1322b2d7 and 65f4c78d. Narrow checked-at-source producers for the actual E_v→E native stalk kernel and affine-neighborhood ideal-sheaf pullback have been added. Gap 5's first mathematical leaf is now the exact unproved **surface-to-horizontal germ/ideal image comparison** in `originalHorizontalVertical_stalkComapCompatibility`; the previous native E-fibre stalk and affine pullback facts are reusable and should not be re-proved.
+
+Gaps 4,3,2,1 have **no newer post-108 commits** and retain their source-level status. Explicit first missing leaves: (4) diagonal cotangent/adjunction norm and determinant insertion; (3) original schematic image ideal, Cartier and rank-two flatness; (2) genuine local scheme-map factorization into arbitrary affine target opens; (1) arbitrary-open structure-sheaf equalizer gluing. A full Faltings RR/Noether/zeta/covering-density proof is not yet obtained. No independent Lean or CI run was performed in this rescan.
