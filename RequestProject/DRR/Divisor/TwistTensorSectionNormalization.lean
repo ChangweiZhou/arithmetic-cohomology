@@ -1,5 +1,5 @@
-import RequestProject.DRR.Divisor.TwistTensor
-import RequestProject.SerreLambda.SheafTensorFrameCoordinates
+import RequestProject.DRR.Divisor.TwistTensorCore
+import RequestProject.SerreLambda.SheafTensorSectionCore
 
 /-!
 # Literal multiplication formula of the existing DRR ideal-tensor-to-kernel iso
@@ -58,8 +58,8 @@ theorem twistDownUnitIso_comp_inclusion :
   have he : u ≫ e = structureSheafMap ι := unit_app_unit_comp ι
   change ((kernelCompMono u e).symm ≪≫ kernelIsoOfEq he).hom ≫
     kernel.ι (structureSheafMap ι) = kernel.ι u
-  simp only [Iso.trans_hom, Category.assoc, kernelIsoOfEq_hom,
-    kernelCompMono_inv, kernel.lift_ι]
+  simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc,
+    kernelIsoOfEq_hom_comp_ι, kernelCompMono_inv, kernel.lift_ι]
 
 /-- Under the REAL sheafification adjunction, the
 DRR twistDownTensorIso is the original sectionwise
@@ -91,7 +91,8 @@ theorem twistDownTensorIso_section_mul
       (sheafTensorSection
         (twistDown ι (SheafOfModules.unit X.ringCatSheaf)) N W
         (a ⊗ₜ[Γ(X,W)] b)) =
-    (kernel.ι ((η ι).app (SheafOfModules.unit X.ringCatSheaf))).app W a • b := by
+    (show Γ(X,W) from
+      (kernel.ι ((η ι).app (SheafOfModules.unit X.ringCatSheaf))).app W a) • b := by
   have hAdj := sheafTensorSection_post (twistDownTensorIso ι N hN).hom
     W (a ⊗ₜ[Γ(X,W)] b)
   rw [twistDownTensorIso_homEquiv ι N hN] at hAdj
@@ -109,7 +110,7 @@ theorem twistDownTensorIso_section_mul
             (sheafTensorSection
               (twistDown ι (SheafOfModules.unit X.ringCatSheaf)) N W
                 (a ⊗ₜ[Γ(X,W)] b))) = _
-        rw [hAdj]
+        exact congrArg ((kernel.ι ((η ι).app N)).app W) hAdj
     _ = (idealMulPresheaf ι N).app (op W) (a ⊗ₜ[Γ(X,W)] b) := hComp
     _ = _ := idealMulPresheaf_tmul ι N W a b
 
@@ -126,21 +127,23 @@ theorem twistDownIdealTensorIso_section_mul
         kernel.ι ((η ι).app N)).app W)
       (sheafTensorSection (immersionIdealSheaf ι) N W
         (a ⊗ₜ[Γ(X,W)] b)) =
-    (immersionIdealInclusion ι).app W a • b := by
+    (show Γ(X,W) from (immersionIdealInclusion ι).app W a) • b := by
   let e := twistDownUnitIso ι
   have hMap := sheafTensorSection_map e.inv (𝟙 N) W a b
-  have h := twistDownTensorIso_section_mul ι N hN W (e.inv.app W a) b
-  change (((sheafTensorIso e.symm (Iso.refl N)).hom ≫
-      (twistDownTensorIso ι N hN).hom ≫ kernel.ι ((η ι).app N)).app W)
+  change (((twistDownTensorIso ι N hN).hom ≫ kernel.ι ((η ι).app N)).app W)
+    ((sheafTensorMap e.inv (𝟙 N)).app W
       (sheafTensorSection (immersionIdealSheaf ι) N W
-        (a ⊗ₜ[Γ(X,W)] b)) = _
-  rw [← Category.assoc, Scheme.Modules.Hom.comp_app, hMap]
-  rw [← Scheme.Modules.Hom.comp_app, h]
-  have he := twistDownUnitIso_comp_inclusion ι
+        (a ⊗ₜ[Γ(X,W)] b))) = _
+  rw [hMap]
+  change (((twistDownTensorIso ι N hN).hom ≫ kernel.ι ((η ι).app N)).app W)
+    (sheafTensorSection (twistDown ι (SheafOfModules.unit X.ringCatSheaf)) N W
+      (e.inv.app W a ⊗ₜ[Γ(X,W)] b)) = _
+  rw [twistDownTensorIso_section_mul ι N hN]
+  have he := congrArg (fun f => e.inv ≫ f) (twistDownUnitIso_comp_inclusion ι)
+  change e.inv ≫ (e.hom ≫ immersionIdealInclusion ι) =
+    e.inv ≫ kernel.ι ((η ι).app (SheafOfModules.unit X.ringCatSheaf)) at he
+  simp only [← Category.assoc, Iso.inv_hom_id, Category.id_comp] at he
   have ha := congrArg (fun f => f.app W a) he
-  change (immersionIdealInclusion ι).app W a =
-    (kernel.ι ((η ι).app (SheafOfModules.unit X.ringCatSheaf))).app W
-      (e.inv.app W a) at ha
-  simpa [Category.assoc] using congrArg (fun z : Γ(X,W) => z • b) ha.symm
+  exact congrArg (fun z : Γ(X,W) => z • b) ha.symm
 
 end ArithCoh.DRR.Divisor
