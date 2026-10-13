@@ -1,7 +1,9 @@
 module
 
-public import RequestProject.Mumford.OriginalS6HeightOneActualNormConjugacy
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Fixed original S6 determinant ideals: canonical fraction of a dual map
@@ -66,6 +68,6 @@ theorem originalDualFraction_rescale
     exact Algebra.smul_def c (d : K)
   unfold originalDualFraction
   rw [hn, hv]
-  field_simp [hc, hd]
+  field_simp [hc, hd] <;> ring
 
 end ArithCoh.Mumford.OriginalS6Divisor
