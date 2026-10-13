@@ -3140,16 +3140,81 @@ are independent and not counted as verification here.
   CI and whole-branch integration.
 
 
-## Current remaining-gap register (post Round 31)
+## Round 32: close independent F/E total-quotient determinant BASIS transport (source only)
+
+**Opening gap:** Round 31 source-wrote the original integral square-zero
+shear determinant-one theorem and actual equality of strict versus
+forced geometric E/F→F/E quotient determinant LINE maps, but only
+in a target basis TRANSPORTED along the forced original quotient
+equivalence. It explicitly left open comparison to the independently
+chosen original F/E `IntegralDeterminantData` basis/lattice.
+The supported exact-row determinant comparison, graded/Koszul
+quotient factor swap and BOTH PUBLISHED nonacyclic insertion maps
+also remained open.
+
+**New commits** on existing `codex/drr-branch`, without compilation:
+- `9c478dc160228f2dc8160cf487f4467e5ea97b9a`:
+  `Divisor/OriginalTwoOrderIndependentTargetDeterminant.lean`.
+  Defines `originalTwoOrderForcedToIndependentTargetDeterminant`
+  as the ACTUAL integral determinant-lattice map between the
+  forced transported F/E basis and separately chosen F/E basis,
+  using the true identity linear equivalence on the SAME F/E
+  quotient O_K-module and the preexisting
+  `integralDeterminantEquiv` with its canonical-lattice
+  compatibility. It does **not** identify independent bases by
+  definition or assume their change-of-basis scalar is one.
+  `originalTwoOrderStrictForcedIndependentDeterminant_agree`
+  composes the R31 equality with this genuine integral
+  target-basis comparison and gives equality of the strict
+  and forced total quotient determinant LINE maps into the
+  actual independently chosen original F/E datum.
+- `eada45708b45eeb491c586d904e04f92d0f0c9a3`:
+  `Divisor/OriginalTwoOrderIndependentTargetDeterminantAudit.lean`,
+  two `#print axioms` probes, both UNEXECUTED.
+
+**Boundaries:** The result is source-written and UNCOMPILED.
+This closes only the total-quotient TARGET BASIS reconciliation
+as a proposed Lean proof. No claim is made that the R31/R32
+proof chain elaborates or is kernel certified.
+It does **not** identify the original E/F and F/E
+finite-flat supported quotient row determinant maps or their
+graded quotient-factor Koszul sign. The two published
+`arithmeticTwoStageInsertion` maps are still not proved equal.
+
+**Remaining gap list after Round 32:**
+- **D1 / P0:** universal horizontal effective finite-flat
+  Cartier presentation or genuine vertical supported derived
+  CUBE preserving H0/H1 and torsion.
+- **D2 / P0:** attach R32 total-quotient determinant equality,
+  now normalized in independently chosen original F/E data,
+  to BOTH genuine finite-flat supported E/F and F/E
+  `rowDeterminantMap` filtrations; calculate the exact
+  graded/Koszul quotient-factor permutation using original
+  nonacyclic finite two-term extension models; use actual
+  original source and ambient model comparisons to prove
+  equality of the two PUBLISHED
+  `arithmeticTwoStageInsertion` maps. Then globally
+  canonical integral CUBE/VAR, independence and geometric
+  base change. Source verification remains deferred.
+- **D3 / P1:** original dualizing H0, genuine cup/residue
+  Serre trace, GAGA and integral determinant-lattice comparison.
+- **D4 / P1:** genuine Quillen norm and Bott–Chern anomaly.
+- **D5 / P1:** exact original-map constants, 2π and orientations.
+- **D6 / P1:** fixed-original-map numerical arithmetic Noether.
+- **D7 / P2:** Lean compilation, axiom certification and
+  full branch integration remain unperformed.
+
+
+## Current remaining-gap register (post Round 32)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Attach the NEW R31 square-zero scalar-one / ACTUAL original integral determinant-lattice identity and strict-vs-forced E/F→F/E equality to the INDEPENDENT original F/E target determinant data (genuine same-object basis/rank transport), then BOTH original supported E/F and F/E finite-flat short-exact row determinant maps and their exact graded/Koszul quotient-factor permutation. Retain nonacyclic extension blocks and actual model/source homotopies; prove equality of both published arithmeticTwoStageInsertion maps, global integral CUBE/VAR, genuine base change and embedding/presentation independence | Round 31: field square-zero det=1 via pinned rectangular Sylvester identity; actual original IntegralDeterminantData scalar=1 under base change; original concentrated S6 quotient determinant lattice preserved literally; actual integral shear determinant line map identity; strict/forced original two-order quotient scalars and lattice maps equal in genuine forced-transported target basis. ALL newly added Lean source UNCOMPILED; independent F/E basis and graded exchange still OPEN |
+| D2 | P0 | Attach now independent-F/E-target-normalized original total quotient determinant-line equality to BOTH actual E/F and F/E finite-flat supported row determinants, calculate exact graded/Koszul quotient-factor permutation in the genuine nonacyclic finite-projective two-stage models, and prove equality of both published arithmeticTwoStageInsertion maps; then canonical integral CUBE/VAR, presentation/embedding independence and geometric base change | Round 32: forced transported F/E determinant basis reconciled with independently chosen original F/E basis by a true identity-module integralDeterminantEquiv; strict/forced line-map equality transported to independent datum, source-only and UNCOMPILED |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** construct the original **INDEPENDENT F/E target determinant basis-change** between the forced-transported datum and `originalDoubleSupportedConcentratedDetData C F E`, using the genuine O_K-lattice-preserving identity and rank index reindexing. Apply the NEW strict=forced determinant-lattice theorem under that change of basis to compare both real original E/F and F/E finite-flat supported quotient row determinant maps, then compute the exact graded/Koszul supported-factor permutation and attach the existing actual source/model homotopies to BOTH published nonacyclic `arithmeticTwoStageInsertion` maps. NO Lean compilation, axiom execution or CI in R31.
+**Next bounded D2 producer:** build the two original supported finite-flat quotient ROW determinant comparison triangles against R32's independently normalized F/E total determinant line; compute the graded quotient-factor Koszul sign and attach those triangles to the original finite S6 two-stage insertion maps. The underlying total-quotient source/basis comparison is source-written, not kernel-certified. Do not assume arbitrary quotient bases agree; no Lean compilation or axioms performed.
