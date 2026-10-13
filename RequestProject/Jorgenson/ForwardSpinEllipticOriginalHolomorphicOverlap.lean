@@ -238,8 +238,12 @@ theorem originalEllipticOverlap_derivative_transfer
         originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ w) -
           period) := by
     filter_upwards [hev] with w hw
-    dsimp [period] at *
-    exact (sub_eq_iff_eq_add).mp hw |>.symm
+    change
+      originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ (φ w) =
+        originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ w) -
+          period
+    rw [← hw]
+    abel
   exact (h₁.sub_const period).congr_of_eventuallyEq hevent
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
