@@ -2216,3 +2216,58 @@ In particular the source candidate expresses range(t_UV) as the carrier of a gen
 - The separately reported focused-checked \`ComplexFibreOriginalPointInsertionFiltration\` and \`ComplexFibreOriginalFirstJetSurjection\` endpoints retain their narrow acceptance boundaries. Neither report checks the true product-ideal double-point sheaf comparison, H¹/derived model, graded determinant, original metric, arithmetic RR or Faltings 2021 family.
 
 **Next first proof leaf:** apply a correctly justified full-*target*-open gluing or local ringed-space criterion to the SAME \`t_{UV}:Q_U→Q_V\`. It already has source-level candidate global injectivity (iteration 49), an exact original Zariski-open image (iteration 50), and a family of whole-preimage scheme isomorphisms over target norm-principal basic opens covering its source (iteration 45 + iteration 48). Prove it maps EVERY source open to a target open and induces an iso on EVERY stalk; only then conclude \`IsOpenImmersion t_{UV}\`. After that construct genuine mixed U,V quotient overlaps through actual intersection T=U∩V and effective scheme/sheaf gluing. This must not be marked P until source-bound compilation/kernel checks.
+
+
+## Iteration 51 — genuine original nested invariant quotient transition is an OPEN IMMERSION (U)
+
+**Starting branch snapshot:** \`846b51e3ad0cd30fa66b573e8f54d5e92525a37a\` (other contributors have already published iterations 44–50).
+**Source commit:** \`0033dcdde8a1225f7e6ab6f87fb5e2878f02c2af\`.
+**New source module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedQuotientOpenImmersion.lean\`.
+
+### Backward bisection and concrete original-geometry amendment
+
+The first missing S2b-D2 leaf in iteration 50 was **full open immersion of the ORIGINAL nested quotient transition** \`t_{UV}:Q_U→Q_V\`, for U⊆V true original affine curve opens. The prior work correctly refused the invalid implication "source-locally isomorphic implies open immersion" because a many-sheeted étale cover is locally an isomorphism but not globally injective.
+
+The pinned Mathlib4 commit \`8f9d9cff6bd728b17a24e163c9402775d9e6a365\` includes
+\`IsOpenImmersion.of_forall_source_exists\` in \`Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion\` with hypotheses:
+- **global injectivity** of the map on its underlying scheme points;
+- every original source point belongs to the range of a **genuine open immersion** \`i:W→Q_U\` for which the full composite \`i≫t_{UV}\` is an open immersion.
+
+Earlier iterations supply EXACTLY these ingredients without new geometric assumptions:
+1. **Iteration 49** sources \`Function.Injective t_{UV}\` by using *entire target-principal-preimage isomorphisms*, not unrelated local charts.
+2. **Iteration 48** sources for every \`y∈Q_U\` an original global section v on B_V with the true swap-invariant norm \`n=Nτ_V(v)\`, with \`y∈t_{UV}^{-1}(D_{Q_V}(n))\` and \`D_{B_V}(n)⊆image(r_{UV})\`.
+3. **Iteration 37** proves the inverse image is the ACTUAL norm-basic open \`W_U=D_{Q_U}(ρn)\`.
+4. **Iteration 45** proves the restricted target quotient map \`t_n:W_U.toScheme→D_{Q_V}(n).toScheme\` is an **isomorphism of the true schemes**, under the SAME containment condition from step 2.
+5. **Iteration 38** proves the same morphism satisfies \`t_n≫D_{Q_V}(n).ι=W_U.ι≫t_{UV}\`. Hence the source-open composite \`W_U.ι≫t_{UV}\` is an actual open immersion because it equals the isomorphism \`t_n\` followed by the genuine target open immersion \`D_{Q_V}(n).ι\`.
+
+The new theorem
+\`complexFibreOriginalSymmetricQuotientTransition_isOpenImmersion\`
+applies the pinned local-to-global criterion to these concrete previously built original schemes. This supplies the FIRST source-level candidate of the genuine full \`IsOpenImmersion t_{UV}\`, not merely its open image or stalkwise partial data. Its result remains **U**, not independently elaborated or kernel-certified.
+
+### Remaining gaps after iteration 51
+
+| ID | First genuine unproved producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/standard-axiom audits for original symmetric quotient modules 9–51 and original universal D | U, not compiled |
+| J-0 | Original first-jet value/derivative and actual Cartier generator surjectivity | Reported focused-checked P, \`74942d88\` |
+| I-0 | Original complex-point cokernel filtration short exactness and two projections | Reported focused-checked P, \`b5e3d276\` |
+| I-1 | Product-ideal double-point sheaf, derived H¹/S6/Čech and determinant metric/graded signs | M |
+| S1c/S1d | Genuine original common-affine pair atlas and finite local q_U | U 17–20 |
+| S2a/S2b | Nested original invariant-ring maps/triples, affine overlaps, norm-principal localization and open covers | U 21–30 |
+| S2b-C3/C4 | Genuine cartesian q_U norm-open, target Spec localization, actual original geometric/sheaf ring-map agreement | U 31–34 |
+| S2b-D1 | True nested quotient target transition and triple q/r/t scheme squares | U 35 |
+| S2b-D2 | Norm localizations, original isomorphisms, fixed-ring sheaf comparison, global injectivity and exact open image | U 36–50 |
+| **S2b-D2 full openness** | TRUE original \`t_{UV}:Q_U→Q_V\` satisfies \`IsOpenImmersion\` by global injectivity + whole-preimage norm-open isomorphisms and pinned source-cover criterion | **U source iteration 51** |
+| **S2b-D3 overlap identification** | **For arbitrary affine original U,V, T=U∩V affine; identify literal open image of Q_T→Q_U and Q_T→Q_V, construct genuine overlap scheme \`Q_U ×_{?} Q_V\` / transition isomorphisms and verify triple maps on actual scheme opens.** | **M — next first mathematical leaf** |
+| S2c | Actual effective gluing to separated global \`Sym²(X_ℂ)\`, quotient universal/coequalizer property and branch diagonal ramification | M |
+| S3/S4 | True universal finite-flat ordered double D and Cartier ideal descend to Sym² with universal effective degree-two property | M |
+| M1–M4 | Original global smooth Green O(p), Bergman/Hodge area and theta/metric insertion comparison | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Actual Haar/height/Hodge/vertical intersection/positivity | M |
+| N1/N2 | Original global Mumford/Noether and elliptic Quillen/eta/delta | M |
+| Z1–Z4 | Genuine divisor/H⁰/unit zeta and class pole/cover geometry | M |
+| D1–D3 | Faltings 2021 genuine moving semistable plumbing/Green/period/δ | M |
+
+**Next bisection:** construct the ACTUAL original open intersection chart T=U∩V (previous iteration 23), and its two true open immersions \`Q_T→Q_U\`, \`Q_T→Q_V\` (iteration 51). Prove both scheme transition maps inherit the earlier triple cocycles and that the original ordered-product inclusions agree on overlaps. Then assemble the true overlap isomorphisms and full descent data without inventing a pre-existing global Sym² as a target.
+
+**Acceptance:** source and separate gap register committed on existing branch, no Lean/Lake/CI/compiler/kernel/axiom run for this new result. The historical checked first-jet/insertion/Cartier checkpoints retain their separately reported narrow scope.
