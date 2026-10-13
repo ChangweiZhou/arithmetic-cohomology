@@ -88,7 +88,7 @@ Thus the source proves **the independently constructed physical odd closed opera
 
 `ForwardSpinAssociatedClosedDolbeaultAdjoint.lean` transfers that independent physical odd density across the original measured sign-section unitary `U_c`, proving the associated-section closed operator has dense domain.
 
-Only after proving this density does it construct its genuine maximal unbounded Hilbert adjoint using Mathlib's **existing** `LinearPMap.adjoint`. The adjoint domain is characterized by boundedness/continuity of the functional
+Before calling Mathlib's **existing** `LinearPMap.adjoint`, it also supplies an explicit `CompleteSpace` instance for the ORIGINAL associated-sign section L² submodule, derived from its previously proved closedness inside the complete measured `Lp` space. Only after the density and completeness prerequisites does it construct the genuine maximal unbounded Hilbert adjoint. The adjoint domain is characterized by boundedness/continuity of the functional
 
 ```
   x ↦ inner_ℂ(y, D x)
@@ -146,7 +146,7 @@ These are constructed from the true original covering sheets, previously proved 
 5. `ForwardSpinAssociatedDolbeaultAdjointModes.lean`
 6. `ForwardSpinAssociatedLocalCoefficientSections.lean`
 
-**Static source-only audit:** 36 declaration candidates, no `sorry`, `admit`, new `axiom`, duplicate names inside the six files, unbalanced brackets/strings or unterminated comments. All seven distinct Mathlib imports exist at pinned `v4.28.0`. Minor text-source corrections replaced an unnecessarily named adjoint-domain theorem application by definitional equality, and replaced fragile inner-product rewriting with explicit genuine-unitary calc chains. NO Lean/Lake compilation, no proof elaboration, no CI/Actions/tests.
+**Static source-only audit:** 37 declaration candidates, no `sorry`, `admit`, new `axiom`, duplicate names inside the six files, unbalanced brackets/strings or unterminated comments. All seven distinct Mathlib imports exist at pinned `v4.28.0`. Minor text-source corrections replaced an unnecessarily named adjoint-domain theorem application by definitional equality, and replaced fragile inner-product rewriting with explicit genuine-unitary calc chains. NO Lean/Lake compilation, no proof elaboration, no CI/Actions/tests.
 
 ## Exact remaining gaps after Iteration 13
 
