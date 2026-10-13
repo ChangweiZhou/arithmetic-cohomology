@@ -79,7 +79,7 @@ theorem originalChartSwapIso_eq_canonical (hU : (⨆ i, U i) = ⊤) :
   let rev := chartTensorIso (g := h) (g' := g)
     (g'' := productChartCocycle g h)
     (fun _ _ => mul_comm _ _) hU
-  apply (rev.hom.app W).injective
+  apply (ConcreteCategory.bijective_of_isIso (rev.hom.app W)).1
   calc
     rev.hom.app W
         ((originalChartSwapIso g h hU).hom.app W
