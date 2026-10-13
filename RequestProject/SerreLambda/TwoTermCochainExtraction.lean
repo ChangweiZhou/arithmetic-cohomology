@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.SerreLambda.TwoTermCochainMaps
+public import RequestProject.SerreLambda.TwoTermCochainMapsCore
 
 /-! Recover the existing kernel/cokernel interface from an actual map of the
 original two-term complexes. The degree-one quotient retains all torsion. -/
@@ -64,3 +64,4 @@ theorem twoTermHomOfCochainMap_isQuasiIso
   simpa only [twoTermCochainMap_extract] using hf
 
 end ArithCoh.SerreLambda
+
