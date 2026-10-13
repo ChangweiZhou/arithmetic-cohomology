@@ -148,8 +148,14 @@ theorem originalTwoOrderForcedConnecting_naturality
     _ = G'.connecting
           ((originalDoubleQuotientCechSwap C E F N hN).H0map
             (inc.H0map (θ.H0map x))) := by
-          rw [← LinearMap.congr_fun hinc (θ.H0map x),
-            ← LinearMap.congr_fun hθ x]
+          congr 1
+          calc
+            inc'.H0map (θ'.H0map (T.H0map x)) =
+              inc'.H0map (S.H0map (θ.H0map x)) :=
+                congrArg inc'.H0map (LinearMap.congr_fun hθ x)
+            _ = (originalDoubleQuotientCechSwap C E F N hN).H0map
+                  (inc.H0map (θ.H0map x)) :=
+                LinearMap.congr_fun hinc (θ.H0map x)
     _ = (originalTwoOrderKernelS6Map C E F N hN).H1map
           (G.connecting (inc.H0map (θ.H0map x))) := by
           exact LinearMap.congr_fun hgeo (inc.H0map (θ.H0map x))
