@@ -1576,16 +1576,236 @@ Do not infer D2 completeness from these source-only declarations.
   transitive kernel/axiom audits and certify whole-branch
   imports/CI when no-compilation constraint is lifted.
 
-## Current remaining-gap register (post Round 22)
+## Round 23: ACTUAL graded S6 exact rows, source-image 3x3 diamond and finite-quotient determinant normalization
+
+**Opening bisection / gaps inherited from Round 22**
+
+- D2-P0 remained blocked AFTER genuine sheaf/derived H0 work at the full
+  **nonacyclic original S6 two-term** level. The existing
+  `originalSupportedH0DeterminantExchange` was ONLY the exact
+  geometric H0 quotient-row exchange: it was NOT proved compatible
+  with original `arithmeticTwoStageInsertion` or the degree-one
+  extension blocks/Koszul sign.
+- The genuine original sheaf `ShortExact`s alone did not yet
+  imply exactness of the raw S6 Cech degree-one cycle rows.
+- The common total quotient `Q_{E,F}(N)` did not yet have a
+  chosen actual finite-projective original S6 model; this sheaf
+  is NOT generally an invertible `N`, and the ordinary
+  `commonCechFiniteModel` requiring `LocallyRankOne`
+  cannot be applied to it.
+- Raw original S6 ambient Cech cochains need not be
+  finite projective over O_K, so directly feeding their
+  submodules into `canonicalInsertionMap_filtration`
+  with arbitrary finite determinant frames would be INVALID.
+
+**Committed source candidates — all on existing `codex/drr-branch`; no Lean compilation or CI**
+
+1. `3f891f25a2d742876ab33eb023695191c1fe49a8`
+   `Divisor/OriginalDoubleSupportedS6Exact.lean`.
+   Constructs BOTH ACTUAL `ExactTwoTerm` original ambient
+   supported quotient complexes
+   `Q_E(N(-F)) → Q_total → Q_F(N)` and
+   `Q_F(N(-E)) → Q_total → Q_E(N)` with
+   the LITERAL SAME total quotient middle complex. It uses
+   `ProjectiveCech.smartExact`, checks quasicoherence
+   of the initial original finite-flat supported sheaf by
+   `curveInsertionQuotient_isQuasicoherent`, and uses
+   E/F original supported H² vanishing and
+   `arithmeticCurve_sheafH_linearEquiv`. The named
+   injection/projection theorems identify BOTH degree-zero
+   and degree-one source maps with the ORIGINAL
+   `commonCechTruncationMap` of actual supported sheaf maps.
+2. `800fa8a7e68bbdfce473c4273cf316631040aa55`
+   `Divisor/OriginalDoubleSupportedS6H1.lean`.
+   New generic `exactTwoTerm_middleH1_subsingleton`
+   proves by a degree-one element chase that H1 of an
+   ACTUAL `ExactTwoTerm` middle complex vanishes when
+   both end H1s vanish, preserving any integral torsion
+   until the end hypotheses force its disappearance.
+   Applies it to BOTH original supported S6 exact rows
+   using the PREEXISTING finite-flat quotient
+   `curveInsertionQuotientH1_subsingleton`. Importantly,
+   it does NOT infer S6 H1 from a falsely available
+   locally-rank-one structure on `Q_total`.
+3. `6b0162f73d9393a202e22259053b6c008253e84d`
+   `Divisor/OriginalDoubleSupportedS6FiniteModel.lean`.
+   Builds `exists_originalDoubleSupportedS6FiniteModel`
+   from original finite-projective total S6 H0, Dedekind
+   torsion-freeness of that projective H0, and actual
+   zero total S6 H1, by the ALREADY CONSTRUCTED
+   `exists_finiteProjectiveModel`.
+   Chooses the SAME true S6 finite-projective model for
+   both E/F and F/E quotient paths.
+4. `3c7ed386ce04c8f4b1a3e350ba5e4d88418b9572`
+   `Divisor/OriginalDoubleSupportedS6ModelDeterminant.lean`.
+   Uses the EXISTING
+   `AcyclicModel.modelToH0` normalized integral
+   two-term CONE determinant comparison (including its
+   degree-one normalization) to attach the genuine
+   total S6 finite model to the SAME global geometric
+   `originalDoubleSupportedH0DetData` lattice.
+   `originalDoubleSupportedS6ModelToH0_modelChange`
+   consumes the preexisting normalized
+   `AcyclicModel.modelToH0_modelChange`. BOTH actual
+   supported H0 determinant-row routes are then
+   attached to the SAME total S6 determinant target,
+   with a literal integral triangle. This is the
+   TOTAL SUPPORTED quotient cone normalization, not
+   the full nonacyclic ambient N insertion equality.
+5. `134dcea79d00da6efc459cbdc5fc85fbdb4be160`
+   `Divisor/OriginalDoubleS6ImageDiamond.lean`.
+   Defines J0/J1 as the ACTUAL images of original
+   double-kernel S6 inclusion into N, and B0/B1,
+   D0/D1 as the genuine original F and E single-kernel
+   S6 images. General image stability of an ACTUAL
+   `TwoTermHom` under the original differential is
+   proved, then the original Round-19 S6 source
+   exchange is used to prove both original flags
+   `J ≤ B` and `J ≤ D` in EACH of the two degrees.
+   This does not assume those submodules are finite
+   projective over O_K.
+6. `48363064145d3bdd63cfce239a1c880b9ae698e7`
+   `Divisor/OriginalDoubleS6ImageFiltrations.lean`.
+   Feeds those SPECIFIC original image flags/stable
+   differentials into the existing PROVED
+   `SubcomplexFiltration`, producing source candidates
+   for BOTH genuine 3x3 `FiltrationSquare`s
+   (`originalS6FlagF_square0/square1` and
+   `originalS6FlagE_square0/square1`).
+   Degree-one original Cech cycle modules are retained.
+   The raw original Cech terms are generally not
+   finite projective; this is source geometry, not
+   an illicit application of finite determinant functors.
+7. `823e9e96d91c70f31c980acfe4fabe909b8693d4`
+   `Divisor/OriginalSupportedKoszulRank.lean`.
+   The TRUE exact geometric H0 rows imply both
+   `rank Q_E(N(-F)) + rank Q_F(N) = rank Q_total`
+   and the reversed rank identity through the SAME
+   middle determinant. Uses the genuine
+   `rowRankEquality` after original projective-quotient
+   splitting, then proves that the published
+   `ExtensionModel.compatibleInsertion_coordinate`
+   degree-one factors combine to
+   `(-1)^(r * rank Q_total)` for a COMMON degree-one
+   finite-model rank r in E/F OR F/E order.
+   This is explicitly only the common-compatible-model
+   degree-one SIGN LEDGER, not the remaining quotient
+   permutation or proof that the two separately chosen
+   original S6 models have that common rank.
+8. `3538ec402dd372f06201959c5962d37cb8d17e93`
+   `Divisor/OriginalDoubleKernelTotalS6Exact.lean`.
+   Constructs the THIRD actual original sheaf/S6 short
+   exact sequence
+   `N(-F)(-E) → N → Q_{E,F}(N)`:
+   geometric mono is already proved by the original
+   two Cartier injections; exactness is the true
+   `ShortComplex.exact_cokernel`, and ambient
+   `ProjectiveCech.smartExact` follows because this
+   actual double-kernel LINE SHEAF is quasicoherent
+   and has H²=0.
+   The `ExactTwoTerm` inclusion and quotient are
+   identified with the ORIGINAL published
+   `originalOrderedCechInjection` and
+   `originalDoubleQuotientCechProjection`, not new maps.
+9. `240862b345409a6735aeb21dde9bd0cd3d749ffd`
+   `Divisor/OriginalDoubleS6ImageQuotientComparison.lean`,
+   with source-only orientation repair
+   `afd8725661e27037b9e3ef4f107153ad29b5c869`.
+   Constructs generic
+   `ExactRow.imageQuotientEquiv` from the genuine
+   `range i = ker q` and Mathlib's pinned
+   `LinearMap.quotKerEquivOfSurjective`.
+   The two exact row equivalences form a TRUE
+   two-term `ExactTwoTerm.imageQuotientChainMap`;
+   termwise bijectivity gives a genuine quasi-iso,
+   including the whole original degree-one cokernel.
+   Specializes to the actual original N modulo
+   its F, E or double-kernel S6 image, identifying
+   all three raw quotient complexes with the true
+   `restrictQuot F.ι N`,
+   `restrictQuot E.ι N` and
+   `Q_{E,F}(N)` original S6 complexes.
+10. `2d052e894c0daceae385c7494edcaafa2f1ada80`
+    `Divisor/OriginalDoubleS6GradedDiagramAudit.lean`
+    supplies focused unrun `#print axioms` for this
+    complete source chain, and DOES NOT certify it.
+
+**Concurrent branch note:** another commit
+`2e6281f88bf09` modified scoped DRR degree-interface
+sources outside this D2 stream during Round 23. It is
+independent and was NOT counted as proof of D6
+or of the original Quillen/Noether fixed-map identity.
+
+**Crucial STOP line:** A genuine 3x3 ORIGINAL S6 IMAGE
+DIAGRAM and the complete E/F TOTAL quotient source/exact
+sequences are now written as Lean source. The total quotient
+has a finite-projective S6 model and a normalized
+model-to-geometric-H0 determinant comparison.
+It would be FALSE to say that `canonicalInsertionMap_filtration`
+can already be applied directly to all RAW Cech image
+submodules: those raw modules are generally
+NOT finite projective and may not have finite-dimensional
+generic fibres, and the existing published two-stage
+`arithmeticInsertion` maps are on chosen finite
+projective models with genuine extension blocks.
+A compatible strictified finite-projective 3x3 model,
+natural augmentation/comparison to ALL original S6 maps,
+and the actual quotient-permutation graded sign are
+STILL required. The generic Koszul rank identity
+proved here does NOT subsume those requirements.
+
+**Remaining gaps, end of Round 23:**
+
+- **D1 / P0:** no universal original horizontal finite-flat
+  effective Cartier two-divisor moving/presentation for
+  EVERY invertible L, nor a true vertical derived
+  supported CUBE with H¹/torsion.
+- **D2 / P0:** strictify the ACTUAL three original
+  S6 `ExactTwoTerm` sequences and both genuine
+  image-subcomplex 3x3 filtration squares onto a
+  COMPATIBLE diagram of finite-projective two-term
+  models, preserving the original degree-one/extension
+  classes. Identify the induced signed
+  `canonicalInsertionMap_filtration` with BOTH
+  independently normalized original
+  `arithmeticTwoStageInsertion` maps via genuine
+  model homotopies and the already proved source
+  change comparisons. Prove the remaining
+  quotient-factor Koszul permutation and actual
+  integral equality, then original globally canonical
+  graded CUBE/VAR, embedding/presentation independence
+  and geometric curve base change.
+  The new exact S6 quotient diagrams, quotient finite
+  model, degreewise image flags, quotient-image
+  comparison and compatible-model degree-one rank
+  correction are source-only / UNCOMPILED.
+- **D3 / P1:** original global geometric dualizing
+  H0, algebraic cup/residue Serre trace, genuine
+  GAGA and integral S6 determinant-lattice comparison.
+- **D4 / P1:** actual cohomological Quillen norms
+  and Bott–Chern anomaly.
+- **D5 / P1:** exact original-map constant, 2π
+  factors, orientation and Faltings/Deligne/
+  Jorgenson/Wentworth normalizations.
+- **D6 / P1:** derive fixed-original-map numerical
+  arithmetic Noether identity, avoiding the
+  impossible general isometry-degree bridge;
+  independent scoped-interface changes are not closure.
+- **D7 / P2:** user-requested NO compilation persists;
+  ALL current-round Lean source candidates are
+  untypechecked and transitive axiom probes/CI
+  unexecuted. Source/API defects may remain.
+
+## Current remaining-gap register (post Round 23)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Transport the new ACTUAL integral supported-H0 quotient determinant exchange through the ORIGINAL nonacyclic S6 finite-projective insertion maps, including full degree-one/extension blocks and Koszul sign; prove E/F vs F/E original two-stage arithmeticInsertion equality, canonical graded integral CUBE/VAR, model/embedding independence and geometric curve base change | Round 22: original global O_K exact H0 rows, H1(Q_total)=0, finite-projective H0(Q_total), SAME total S6 H0 determinant lattice, actual integral quotient H0 exchange; ALL are UNCOMPILED source candidates, not full graded insertion comparison |
+| D2 | P0 | Strictify the original 3x3 S6 image-subcomplex filtrations and three geometric ExactTwoTerm sequences to a COMPATIBLE finite-projective diagram; identify their determinant/graded quotient-permutation Koszul map with BOTH original nonacyclic arithmeticTwoStageInsertion maps via true model homotopies, then canonical integral CUBE/VAR, embedding/presentation independence and genuine geometric base change | Round 23: original E/F supported + total-kernel S6 exact two-term rows, S6 H1=0, common finite-projective total quotient model and normalized degree-one cone comparison, actual S6 degreewise image flags/filtration squares and quotient-of-images complex equivalences, compatible-model degree-one rank sign; all uncompiled source candidates |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** construct a compatible graded S6 insertion/quotient-filtration square for the original TWO nonacyclic `arithmeticTwoStageInsertion` maps, using the Round-22 actual global supported H0 rows and quotient determinant exchange. Identify degree-one/extension-cone blocks, determine the Koszul sign, and prove original integral map equality; original H0-only determinant exchange is not this full graded comparison. All source-only results remain uncompiled/unverified. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
+**Next bounded D2 producer:** construct a compatible FINITE-PROJECTIVE 3x3 two-term model of the already sourced true geometric S6 image diamond. The original raw Cech terms are not assumed finite projective. Compare its determinant filtration maps and quotient graded permutation (with exact Koszul sign) to BOTH independently constructed nonacyclic \`arithmeticTwoStageInsertion\` maps through their actual S6 model augmentations/homotopies; typecheck/axiom probes remain unrun by user instruction. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
