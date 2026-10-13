@@ -159,3 +159,39 @@ This subregister refines the M entries above, without reclassifying already sour
 ### Static source acceptance check
 
 The three new source candidates contain **25 named declarations** (11+9+5); all their direct \`RequestProject.*\` imports exist at the inspected branch head, and no literal top-level \`sorry\`, \`admit\`, or \`axiom\` appears in those three files. Pinned Mathlib definitions for \`Scheme.IdealSheafData.map\`, \`subschemeMap\`, isomorphism/ideal transport and \`IsPullback.of_horiz_isIso\` were inspected. This is **not** proof elaboration, a global import graph/build check, a successful axiom audit, or a certification that all 25 statements are correct Lean proofs. Do not overread it.
+
+
+## Iteration 12 — affine invariant quadratic integrality, not global Sym² (U)
+
+**Starting branch head:** \`e6ece2f01accdb34ad10f8dfa4a263473cc4a469\`.
+**Code commits:** \`43db78572c0f93ebb5242babc0fd1b8d326b9955\`, API correction \`41baa266696285767acdcb97556fd50876d513bf\`.
+**New Lean source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricInvariantQuadratic.lean\`.
+
+### Backward bisection
+
+**Target S1:** A true affine invariant quotient over an original scheme-theoretic pair chart.
+First leaf is intrinsic: for an arbitrary original *invariant affine* coordinate algebra \`A\` and an involutive \`k\`-algebra automorphism \`τ\`, construct the **actual fixed subalgebra** \`S=A^τ\`, the trace/norm elements \`t_x=x+τx\`, \`n_x=xτx\`, and prove that each \`x\` obeys \`x²-t_x x+n_x=0\` with \`t_x,n_x∈S\`. The new source constructs precisely these data, an explicit monic quadratic polynomial and an actual \`Spec A→Spec S\` morphism. Pinned Mathlib's \`IsIntegralHom.SpecMap_iff\` plus \`algebraMap_isIntegral_iff\` supply the genuine scheme-integrality bridge. In particular, this is **not** an unjustified claim that the arbitrary original curve chart is a polynomial ring, or that finite group invariants automatically give a rank-two free module.
+
+### Remaining gaps after iteration 12
+
+| ID | Precise unresolved obligation | State |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom receipts for iteration 12 and all prior source-only geometry | U; **unvalidated** |
+| G-1 | Actual D involution, diagonal fixedness, cartesian equivariance from iterations 9–11 | U; no kernel receipt |
+| S1a | Fixed-subalgebra quadratic equation and \`Spec A→Spec(A^τ)\` integral morphism for ANY supplied genuine invariant affine algebra | **U source candidate added**, iteration 12 |
+| **S1b** | Produce actual \`τ_B\`-stable affine opens on \`B=X×X\`, construct their TRUE \`Γ(B,U)\` involution, and instantiate S1a | **M; next first leaf** |
+| S1c | Prove those true invariant affine opens cover B near all original pairs, including off-diagonal; retain arbitrary genus | M |
+| S1d | Identify original invariant rings on all such opens with true local quotients; prove affine coordinate overlap descent and finite-type/finite quotient | M |
+| S2 | Glue \`Spec Γ(B,U)^{τ_B}\` to a global scheme representing \`Sym² X\`, and build actual \`B→Sym² X\` | M |
+| S3–S4 | Descend true original finite-flat D and its Cartier ideal and prove universality as relative effective divisor | M |
+| I1–I3 | Actual sheaf filtration squares, Čech/S6 derived H0/H1 and determinant signs, base change and quotient norms | M |
+| M1–M4 | Original smooth Green metric, canonical Bergman area, metric insertion and theta/Picard descent | M |
+| R1–R4 | Horizontal, vertical, infinity and principal generators required for original arithmetic RR | M |
+| V1,H1 | Theorem 2 Haar smoothing, original surface intersection and theta–height, Theorems 4–5 | M |
+| N1–N2 | Original global Noether/Mumford section and elliptic/discriminant/Quillen normalization | M; coordinate with separate branches |
+| Z1–Z4 | Original effective divisor ↔ H0/unit geometry, Green-weighted lattice, pole, covering image/lift | M |
+| D1–D3 | Faltings 2021 semistable family and uniform Green/period/δ degeneration | M |
+
+**Important obstruction:** Taking invariants of \`Γ(B,O_B)\` alone does NOT construct \`Sym²(X)\`; for connected projective \`X/ℂ\`, these global functions may be only constants. True swap-STABLE affine chart neighborhoods, their quotient maps and their gluing are indispensable. Reuse \`RequestProject/Mumford/SymmetricSquareChart\`, \`...AffineCover\`, \`...IntegralSheaf\`, and \`...IntegralTransitions\` for the verified **polynomial affine-line model**, but do not silently identify them with real genus-g curve charts.
+
+**Acceptance:** Lean source and API correction committed to existing branch; no compilation, CI, axiom reports or mathematical completion claim. First original-curve geometric leaf S1b remains open.
