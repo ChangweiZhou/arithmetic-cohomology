@@ -401,3 +401,21 @@ the source-local true map is unit normalized, and the original basis conversion 
 (and the right/b and squared-omega analogues). The required maps all exist as native original sheaf morphisms; this is not a supplied abstract norm-line map. Prove equality by testing actual local `chartUnitFrame` through `pullbackChartAdj`/`pullbackChartIso` and the native frame-image theorems, then use the real H7 outer multiplication squares to establish the original INTRINSIC atlas multiplication naturality `mu_a=mu_b`, true B_v positive norm naturality and fixed S6 integral coordinate compatibility. Only then attempt G1.10 global gluing and G1.11 canonical Deligne/presentation comparison.
 
 **Remaining:** G1.9 is PARTIAL; G1.10/G1.11 and G2/G3 still open, with NO kernel certification of H8. No compilation/Lake/GitHub Actions/axiom audit/new branch.
+
+
+## 18. 2026-10-12 H8B — original Cartier f^# section coordinates commute with real outer refinement
+
+**Current living frontier:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md` (H8B); update it every subsequent iteration. This historical note distinguishes the original Cartier scheme map from the still-missing native sheaf-adjunction comparison.
+
+**New source-only original mathematical work:**
+- `RequestProject/Mumford/OriginalS6ChartPullbackRefinementNaturality.lean`, commit `2dd70efa`: constructs the ACTUAL chart-section pullback on every original open W from the true ring homomorphism `f.app`; proves its overlap cocycle from `app_resO` and `map_mul`; proves the exact original-square equality of section coordinates `refine_Y(f^#s)=f^#(refine_X(s))` for EVERY original compatible s.
+- `RequestProject/Mumford/OriginalS6CartierPullbackRefinementCoordinates.lean`, commit `c57cda1e`: instantiates that native equation for the ORIGINAL arithmetic curve C, its actual finite-flat Cartier divisor E and both independently chosen omega atlases a,b. Proves FOUR explicit left/right E.ι^# squares for omega and its squared product cocycle on all original opens W; no artificial chart scalar or Picard comparison is introduced.
+
+**Specific remaining G1.9 source theorem:** For the ORIGINAL chart section s (not an arbitrary free module), prove the concrete equality
+```
+ (pullbackChartAdj f g hU).app W s
+     = chartPullbackCoordinates f U g W s
+```
+by unfolding the native `pullbackChartAdj` as `chartMap` on genuine pulled-back `chartUnitFrame` images, using `chartMapSection_restrict` and native chart restriction normalization. This equality on all W, combined with H8B, gives true `pullbackChartIso` sheaf-refinement naturality and thus identifies the H7 concrete section restriction with the canonical original Cartier atlas sheaf change. Only THEN use the H6 conditional original positive norm consumer, the existing true B_v multiplication and S6 original δ reference coordinate conjugacy to prove G1.9 and global height-one norm descent (G1.10).
+
+**Unchanged mathematical gaps:** G1.9 native adjunction/frame comparison, local norm atlas equality and gluing; G1.10 integral global norm; G1.11 intrinsic Deligne and divisor choice; G2 Mumford-13 section/vertical orders; G3 Quillen/Deligne metric/arithmetic-degree. All new H8B declarations are uncompiled proof CANDIDATES. NO Lean/Lake compilation, CI/Actions, axiom audit or new branch.
