@@ -723,3 +723,38 @@ targets and the descended rank-two Cartier divisor.
 
 All iteration 94–98 source amendments U, not compiled
 or kernel accepted.
+
+
+## Iteration 99 — gap 5, native scheme-stalk arithmetic consumer
+
+New concurrent branch commit `c2771e5b` supplies the genuine
+general affine closed-immersion native stalk-kernel lemma, and
+its independent axiom-audit source. Reuse this exact lemma rather
+than recreate the earlier localized-section calculation.
+
+New `OriginalHorizontalVerticalStalkKernelBridge.lean`
+specializes it to the ACTUAL finite-place E_v→E
+of the original finite-flat horizontal Cartier divisor
+E⊂C.X. For every genuine scheme point z∈E_v it identifies
+
+  ker(O_(E,jz)→O_(E_v,z))
+    = image(ker(Γ(E)→Γ(E_v))→O_(E,jz)).
+
+The original `originalVerticalFibreSection_kernel`
+evaluates the global kernel from the base residue-prime
+ideal. Combining with the preexisting
+`originalHorizontalVertical_meetingFibreKer_eq_verticalComap`
+shows this is the germ extension of the TRUE surface
+vertical ideal `I_v` pulled back along the actual
+horizontal immersion E.ι, not merely a numerical model.
+
+**Still M:** identify the related quotient inside the
+surface local ring, evaluate residue-weighted Artinian
+lengths and establish the vertical arithmetic RR
+Euler increment. Also M: all remaining global RR,
+Noether, zeta, and degeneration theorems.
+
+**Acceptance:** U-99 (source only), no Lean build/kernel
+check. The general new lemma is also not kernel-accepted
+in this run: the added `#print axioms` file is not an
+executed verification receipt.
