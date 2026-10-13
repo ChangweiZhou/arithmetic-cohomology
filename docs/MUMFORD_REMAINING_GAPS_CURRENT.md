@@ -1,5 +1,10 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked original determinant-map input
+
+The unchanged `SerreLambda/IntegralDeterminantLineMaps` producer and its new ordinary eight-endpoint audit passed. The actual integral determinant map retains generator normalization, exact composition and basis-change scalars. See [the validation note](MUMFORD_INTEGRAL_DETERMINANT_MAPS_2026-10-13.md). The independently supplied coefficient map and its integral lattice-image equality remain hypotheses to be produced by the original geometry; the H4 squares and global Mumford are still open. This checked input is now reusable by the semilinear field-transport and DRR two-term determinant slices.
+
+
 ## 2026-10-13 checked actual exterior-frame scalar update
 
 The original top-exterior frame coefficient, its scalar extension, and its compatible field transport now have focused kernel checks and three ordinary standard-axiom reports. The ring-level determinant expression is repaired to the genuine basis determinant. Two extracted cores and their audit are checked; the two old import-preserving facades are explicitly uncompiled. See [the scalar integration note](MUMFORD_EXTERIOR_FRAME_SCALAR_2026-10-13.md).

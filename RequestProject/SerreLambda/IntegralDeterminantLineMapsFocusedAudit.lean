@@ -1,0 +1,10 @@
+import RequestProject.SerreLambda.IntegralDeterminantLineMaps
+
+#print axioms ArithCoh.SerreLambda.determinantScalar_mul_det
+#print axioms ArithCoh.SerreLambda.determinantScalar_ne_zero
+#print axioms ArithCoh.SerreLambda.determinantScalar_trans
+#print axioms ArithCoh.SerreLambda.detIdeal_map_normalized
+#print axioms ArithCoh.SerreLambda.integralDeterminantEquiv_generator
+#print axioms ArithCoh.SerreLambda.integralDeterminantEquiv_trans
+#print axioms ArithCoh.SerreLambda.integralDeterminantBasisChange_apply
+#print axioms ArithCoh.SerreLambda.integralDeterminantBasisChange_trans
