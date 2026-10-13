@@ -1,5 +1,9 @@
 ## 2026-10-13: checked attachment to the original DRR omega carrier
 
+## Two-omega receiving boundary correction (2026-10-13)
+
+The original two-omega comparison and its native H0 square passed in their ordinary Lean closure. Receiving review found that six compatibility facades published with that milestone retain `module` headers and publicly import non-`module` cores, which Lean 4.28 rejects. Those facades are known incompatible in their current state. DRR adoption is held for a separately validated module-header and visibility repair; the ordinary proof acceptance is retained. The affected producer set inside the same 98-source closure is 17 files, with no additional already-module descendants in that closure. See [the precise milestone status](MUMFORD_ORIGINAL_TWO_OMEGA_COMPARISON_2026-10-13.md).
+
 The genuine isomorphism `OriginalConormal.Comparison.originalOmegaAdjIso` now connects the checked conormal-frame construction to the original `RelativeCanonical.omegaAdj` used by DRR's `omegaLine`. Both use the same original immersion, regular cover, codimension and ambient canonical pullback. The inverse-determinant gauge is derived from their actual mixed frame matrix; its chart multiplier and native H0/section naturality are proved. No chart equality, comparison scalar or omega isomorphism is supplied.
 
 Three narrow producers and eight ordinary axiom reports passed. The original public names/imports are integrated atomically through seven explicitly uncompiled compatibility facades; the required affine-section donor is reused unchanged.
