@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.DRR.Divisor.DoubleTwistCommutation
+public import RequestProject.DRR.Divisor.TwistTensor
 public import RequestProject.RelativeCanonical.SheafTensor
 
 /-!
