@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardKroneckerActualRowDomination
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms actualRealRowKernel_nonneg
+#print axioms actualRealRowKernel_antitone
+#print axioms actualRealRowKernel_integrable
+#print axioms actualRealRowKernel_summable
+#print axioms actualMonotoneRowResidual_bound
+#print axioms actualRealRowResidual_bound
