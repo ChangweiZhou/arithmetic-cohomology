@@ -1,8 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardFlatTorusSpinOriginalHolonomy
-public import RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadratic
-public import Mathlib.Tactic.Omega
+public import Lean.Elab.Tactic.Omega
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
 
@@ -31,7 +30,7 @@ They reduce the future actual twisted determinant evaluation to a
 spectral direct-sum identity plus the arbitrary-tau UNTWISTED
 elliptic determinant (and its metric/area scaling).
 
-No Lean compilation, CI, or new branch. Source candidate.
+The formulas retain the original index-two sublattices and metric frequencies.
 -/
 
 @[expose] public noncomputable section
@@ -70,6 +69,7 @@ theorem xSpinCover_odd (a b : ℝ) (m n : ℤ) :
       spinHalfEigenvalue a b true false m n := by
   unfold xSpinCoverEigenvalue spinHalfEigenvalue
     spinHalfFrequencyX spinHalfFrequencyY halfTwist
+  simp only [ite_true, ite_false]
   push_cast
   ring
 
@@ -86,6 +86,7 @@ theorem ySpinCover_odd (a b : ℝ) (m n : ℤ) :
       spinHalfEigenvalue a b false true m n := by
   unfold ySpinCoverEigenvalue spinHalfEigenvalue
     spinHalfFrequencyX spinHalfFrequencyY halfTwist
+  simp only [ite_true, ite_false]
   push_cast
   ring
 
@@ -110,6 +111,7 @@ theorem diagonalSpinCover_odd (a b : ℝ) (m n : ℤ) :
       spinHalfEigenvalue a b true true m n := by
   unfold diagonalSpinCoverEigenvalue spinHalfEigenvalue
     spinHalfFrequencyX spinHalfFrequencyY halfTwist
+  simp only [ite_true, ite_false]
   push_cast
   ring
 
@@ -132,9 +134,11 @@ theorem spinCoverModulus_im_pos (tau : ℂ) (hb : 0 < tau.im) :
     0 < (xSpinCoverModulus tau).im ∧
     0 < (ySpinCoverModulus tau).im ∧
     0 < (diagonalSpinCoverModulus tau).im := by
-  simp only [xSpinCoverModulus,ySpinCoverModulus,
-    diagonalSpinCoverModulus,Complex.div_im,Complex.add_im,
-    Complex.mul_im]
-  constructor <;> positivity
+  have h2 : (0 : ℝ) < 2 := by norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [xSpinCoverModulus, Complex.div_ofNat_im] using div_pos hb h2
+  · simpa [ySpinCoverModulus, Complex.mul_im] using mul_pos h2 hb
+  · simpa [diagonalSpinCoverModulus, Complex.div_ofNat_im,
+      Complex.add_im] using div_pos hb h2
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
