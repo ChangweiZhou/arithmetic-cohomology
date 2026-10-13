@@ -1019,3 +1019,41 @@ compatible gluing. Gap 1 supplies the remaining
 sheaf-theoretic interface.
 
 Status **U-107**; no Lean/kernel verification.
+
+
+## Iteration 108 — gap 1: full actual geometric Γ-equalizer on EVERY fixed principal
+
+The genuine q_U-induced localized regular-section map
+`φ_s:S_U[1/s]→Γ(D_{B_U}(s),O)` had already been
+constructed/identified with the fixed sheaf ring
+via iterations 83 and 88; previous naturality
+proofs 93/98 show compatible source restrictions.
+What remained implicit was the exact **equalizer
+UNIVERSAL PROPERTY** for the GEOMETRIC map itself.
+
+New source
+`ComplexFibreOriginalSymmetricFixedPrincipalEqualizer.lean`
+states and derives, for every actual original invariant
+principal denominator s:
+  (i) `τ_s(φ_s(x))=φ_s(x)` for every localized section x;
+  (ii) for EVERY original regular function ℓ on D_B(s)
+       satisfying `τ_s(ℓ)=ℓ`, there exists a
+       UNIQUE x∈S[1/s] with `φ_s(x)=ℓ`.
+
+The proof uses the previously derived canonical
+`S[1/s]≃Γ(D_B(s))^{τ_s}`, including its actual
+geometric `φ_s` comparison; existence is from the
+inverse equivalence, uniqueness its injectivity.
+No final categorical quotient is presumed, nor
+a supplied equality of arbitrary sheaves.
+
+This is the **principal basis sheaf-equalizer
+producer** needed for arbitrary-open gluing.
+Next M: use the actual global chart overlap
+`Q_{U∩V}≅Q_U×_Q Q_V` (iteration 102)
+and full-fraction restriction naturality (93/98)
+to glue a global sheaf equalizer and hence local
+nonaffine scheme maps on the descended target
+affine cover (iteration 107).
+
+Status **U-108**, not Lean/kernel verified.
