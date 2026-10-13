@@ -607,21 +607,103 @@ exact constants and original-map orientation; D6 fixed-map
 arithmetic Noether numerical assembly; D7 typecheck/
 axiom audits/dependency integration outstanding.
 
-## Current remaining-gap register (post Round 14)
+## Round 15: original Cartier ideal multiplication commutes on the actual sheafified triple tensor
+
+Commit series:
+- `0251e88aba8d85ba3118febb8b1946a3704250ba`: new
+  `Divisor/OriginalDoubleIdealMultiplication.lean`;
+- `fc1dc70b3a8facc0d4798ba968b800ec30ec1a10`: actual
+  sheafified equality with original coefficient sheaf target;
+- `aaef367e4da7f0214dfcbe41d3f3dc4e90ff8978`: source-only
+  audit;
+- `ec037cbb7afc9495cf69a2aa6f08afdb4541ca47`:
+  prove involutivity of the genuine tensor-factor swap;
+- `8850c996babdbf478b10a38e3f05ce07d9419545`:
+  add involutive-swap axiom probe, UNRUN.
+
+Actual original mathematical producer:
+
+1. The repository's `Divisor.TwistTensor.idealMulPresheaf` is
+   the original morphism induced by multiplication of the
+   **original** Cartier ideal sections with the **original**
+   coefficient-sheaf section. Its target and domain are genuine
+   presheaves of modules over the fixed `X.presheaf`.
+2. `originalIdealPresheafSwap` is an independently constructed
+   presheaf isomorphism built on every actual open from
+   `TensorProduct.comm`. The naturality proof explicitly
+   respects the ORIGINAL restriction maps; its square equals
+   its inverse (`originalIdealPresheafSwap_symm`).
+   This avoids silently identifying chart-frame commutors
+   with canonical tensor symmetries.
+3. `originalDoubleIdealAction` composes actual F and E
+   multiplication in the genuine triple presheaf
+   `(I_E ⊗ I_F) ⊗ N`. The competing
+   `originalDoubleIdealActionSwapped` swaps the first
+   two ORIGINAL ideals, then composes E and F in opposite
+   order. `originalDoubleIdealAction_pure` proves equality
+   on EVERY original open and original triple pure tensor
+   by the intrinsic commutativity of `Γ(X,W)` acting on
+   `Γ(N,W)`. The `originalDoubleIdealAction_exchange`
+   proof extends it to equality of whole presheaf maps,
+   not merely equal values on an invented free basis.
+4. `originalDoubleIdealActionSheaf_exchange` passes the
+   same specific two maps through genuine sheafification
+   and the counit to the UNCHANGED original module
+   sheaf N. It is an equality of source-sheaf morphisms,
+   not a Picard-class identity and does not choose a
+   scalar. Its source is expressly the sheafification of
+   the **original raw triple tensor presheaf**; it is
+   NOT assumed to be definitionally equal to either of
+   the two iterated sheafTensor objects.
+5. **Precisely remaining global double-kernel square:**
+   identify the frame-built
+   `HorizontalIteration.tensorCommLineIso` and
+   `tensorAssocLineIso` used inside
+   `doubleTwistDownCommutes` with the canonical
+   multiplicative tensor symmetry and associativity,
+   then prove that transporting the two iterated
+   `twistDownTensorIso` maps through these coherences
+   gives the original two kernel-inclusion composites
+   of `originalOrderedSheafInjection`.
+   The multiplication equality itself is now supplied
+   as source, but the kernel/sheafification comparison
+   is NOT done by this round.
+6. Also still open: original supported quotient determinant
+   filtration in global S6 models, graded/Koszul
+   insertion exchange, canonicity/embedding/base change,
+   and the independent D1 moving/vertical problem.
+7. NO Lean compilation or executed kernel/axiom audit.
+   These new Lean declarations are **unverified source
+   candidates**. Pinned `mathlib4` SHA is
+   `8f9d9cff6bd728b17a24e163c9402775d9e6a365`;
+   no newer Mathlib API is assumed in the committed file.
+
+**Gap list at Round 15 end:**
+D1 prove arbitrary-original-L horizontal moving/generation
+or vertical supported CUBE with its H1; D2 identify the original
+frame-built double-kernel interchange with canonical
+multiplication/braiding, derive the sheaf inclusion square
+from the new actual sheafified multiplication equality,
+then realize the quotient filtration in ORIGINAL S6 H0/H1,
+finish signed actual insertion exchange, embedding/presentation
+coherence, global integral CUBE/VAR and geometric base change;
+D3 global actual dualizing H0, algebraic trace, GAGA
+and integral determinant lattice; D4 cohomological Quillen
+metric and Bott–Chern anomaly; D5 original-map constant
+and 2π/Deligne orientation; D6 Noether arithmetic degree
+for the same fixed integral geometric map; D7 unrun Lean
+typecheck and transitive axiom/branch import audit.
+
+## Current remaining-gap register (post Round 15)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Prove doubleTwistDownCommutes respects the TWO original kernel inclusions as sheaf morphisms; globalize the affine (IJ)N quotient product to the ORIGINAL finite-flat S6 supported models; then prove signed actual two-stage insertion exchange, graded CUBE/VAR, embedding independence and geometric base change | Round 14: original double S6 map = composite of genuine injections, H0 support zero, and original affine coefficient ideal inclusion square; all new source candidates uncompiled |
+| D2 | P0 | Bridge the frame-built tensor commutor/associator in doubleTwistDownCommutes to the CANONICAL original sheafified double-ideal multiplication equality, thereby prove actual sheaf injection-square; then identify original S6 supported quotients and graded/Koszul exchange, canonical integral CUBE/VAR and geometric base change | Round 15 original double presheaf multiplication equality, involutive tensor swap and sheafified equality to unchanged coefficient N; uncompiled source candidates, not global kernel coherence |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next earliest mathematical producer:** CUBE at one new non-horizontal
-generator (e.g. vertical divisor), followed by a moving/presentation theorem
-sufficient to cover the entire original Picard group. A moving theorem must be
-proved for this arithmetic curve, not added as an unrestricted assumption.
-In parallel, begin the original canonical determinant-line and Deligne pairing
-maps with rigorous signs; class identities are not interchangeable with these.
+**Next bounded D2 producer:** prove the frame-constructed sheaf tensor commutor and associator used by `doubleTwistDownCommutes` respect the original multiplication `idealMulKernel`; use the now sourced equality of the two original sheafified multiplication maps to discharge `originalOrderedCech_exchange_of_originalSheafSquare`. Then attach the original S6 quotient filtration and graded insertion sign. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
