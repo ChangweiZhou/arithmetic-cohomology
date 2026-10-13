@@ -360,3 +360,18 @@ the source-local true map is unit normalized, and the original basis conversion 
 **Verification limitation:** source-only commits use `[skip ci]`. Absence of explicit `sorry` does not establish successful elaboration or formal proof.
 
 **H6 focused source correction (`384ac646`):** repaired redundant unused-atlas arguments when invoking the localized intrinsic multiplication factor theorem. This was source inspection only; no kernel check and no change to remaining geometric G1.9 obstruction.
+
+
+## 16. 2026-10-12 H7 — actual omega outer chart restriction/multiplication on the original Cartier divisor
+
+**Authoritative current ledger:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`, H7. Update the living ledger on EVERY subsequent Mumford iteration; this document records chronological proof attempts.
+
+**New source candidates (existing Mumford branch; NO compilation):**
+
+- `OriginalS6ChartRefinementMultiplication.lean` (`9c0847c6`, `dead8d7d`): constructs a concrete Γ(X,⊤)-linear restriction map between genuine compatible chart-section modules under a specified refinement `V_j ≤ U_(τj)` with *literal* cocycle transition restrictions; proves on all original section elements that `res(s*t)=res(s)*res(t)` and proves strict functoriality through successive cover refinements. This is a section-level theorem, not a norm-map identification.
+- `OriginalS6ChartRefinementCocycle.lean` (`919c21db`): proves those cocycle transition restrictions for actual original omega line frames using `lineTransition_res`, extends the proof along a genuine Cartier immersion via `app_resO`, and specializes to the actual left/right pairwise common refinement of two different original omega atlases, for BOTH omega and omega². The latter uses the genuine original product-cocycle identity.
+- `OriginalS6OuterChartMultiplication.lean` (`add99147`): instantiates those original restricted cocycles as four actual Cartier chart-section maps, then proves real `B=Γ(E,𝒪_E)`-linear section-multiplication squares for the left and right outer *restriction* maps using `originalOmegaChartMultiplication_tmul` and `TensorProduct.ext'`. These are stronger than class identities and involve true chart sections on the actual original Cartier E.
+
+**Remaining G1.9 blocker:** identify each of these freshly constructed literal refinement/restriction section maps with the *canonical* original intrinsic sheaf atlas-change equivalences used in H6 (`originalOmegaAtlasSectionChange`, squared analogue), via actual `lineFrameIso`/ `pullbackChartIso` naturality and actual chart tensor multiplication. In the middle identify framed-gauge inverse or derive all intrinsic multiplications `μ_a` from one intrinsic tensor map. These are not consequences of the new restriction-level squares without the comparison. Only then transfer to the actual localized B_v positive norm and the fixed S6 Q1/Q2 ideal coordinates, prove norm atlas naturality/cocycle, and descend to global G1.10. G1.11, G2 and G3 remain open.
+
+**Certification:** All H7 declarations are uncompiled source candidates. NO Lean compilation, Lake, CI/Actions, or axiom audit, and no new GitHub branch. The user requested source-only progress, not a green build.
