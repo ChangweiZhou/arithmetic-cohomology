@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `d94d7ec994779fd4460741055f54b6a32e9b0140`
+**Latest audited source-edit head:** `93152ad62b536be7964fc62a482c1d7183dcb336`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Original x/y/diagonal physical double cover and genuine spin sign-associated line; true Euclidean area, deck-odd closed cover scalar Laplacian, 3 spin Fourier eta determinants; ORIGINAL topological local sign-line homeomorphisms, Mathlib bundle trivializations and flat ±1 coordinate changes; then ACTUAL closed spin dbar/adjoint and canonical Quillen frame | **J09d2c4 LOCAL FRAME INVERSE-CONTINUITY AND MATHLIB BUNDLE-TRIVIALIZATION SOURCE CANDIDATES CONSTRUCTED IN ITERATION 8; J09d2c5 GLOBAL DEPENDENT FiberBundle/VectorBundle + HOLOMORPHIC SECTIONS OPEN; J09d3b CLOSED dbar/ADJOINT GRAPH OPEN** | Iteration 8 adds 7 original-object modules: `ForwardSpinAssociatedOpenQuotient`, `FirstSheetOpen`, `LocalHomeomorph`, `BundleTrivialization`, `FiberModule`, `BundleCoordChange` and `DolbeaultGluing`. Source candidates prove open sign quotient from exact deck-orbit saturation, true open physical first-sheet embedding, genuine homeomorphism `U×ℂ≃E_sign|U`, actual Mathlib `Bundle.Trivialization ℂ π`, original 1-dimensional complex fibres and coordinate changes equal independently derived unitary flat ±1 signs; local original Wirtinger dbar glues under those signs. Remaining: global dependent bundle topology/instances, smooth/holomorphic sections and closed geometric dbar/adjoint compared to physical deck-odd closed scalar graph, then canonical Quillen/Serre metric. See `ITERATION_8_J09D2C4_LOCAL_HOMEOMORPHISM_20261012.md` |
+| **J09** | Original three spin Fourier eta constants; actual complex physical x/y/diagonal double-cover and sign-associated line; dependent global Mathlib complex topological VectorBundle and continuous sections; geometric physical deck-odd CLOSED first-order Fourier dbar spectral operator; finally prove holomorphic/smooth spin sections, true closed geometric dbar/adjoint and canonical Quillen frame | **J09d2c5 DEPENDENT FiberBundle/VectorBundle AND J09d3a CLOSED PHYSICAL ODD FIRST-ORDER FOURIER SOURCES CONSTRUCTED — UNCOMPILED; J09d2c6 HOLOMORPHIC MANIFOLD/SMOOTH SECTIONS AND J09d3b GEOMETRIC dbar/ADJOINT GRAPH OPEN** | Iteration 9: nine new original-object modules for sign quotient↔dependent `Bundle.TotalSpace` homeomorphism, original fibre embeddings, true global `FiberBundle`, arbitrary-cover-lift complex linearity, first-sheet linear charts, continuous ±1 operator-valued transitions, global `VectorBundle`, genuine continuous dependent sections/L² norms, holomorphic local sign gluing, physical cover first-order Wirtinger symbol with 4‖σ‖²=λ and closed finite-mode Fourier graph restricted to actual geometric deck-odd L². Missing true original complex torus holomorphic atlas and C¹/W¹,² associated sections, closure graph equality to physical odd spectral dbar, actual Hilbert adjoint, scalar Laplacian relation, Quillen/Serre metric and a(1). See `ITERATION_9_J09D2C5_VECTORBUNDLE_ODD_DBAR_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -270,7 +270,7 @@ and recurrence: all remain mathematically OPEN.
 declarations are uncompiled source candidates. A lexical scan and
 pinned-Mathlib import existence checks are NOT Lean kernel receipts.
 
-### Active mathematical path after iteration 8
+### Active mathematical path after iteration 8 (historical)
 
 **J09d2c4 LOCAL INVERSE CONTINUITY — NEW SOURCE CANDIDATE:**
 The ACTUAL original associated sign class map
@@ -340,6 +340,100 @@ global Quillen/Faltings, genus zero and recurrence remain OPEN.
 iteration 8 are UNCOMPILED source candidates. Lexical,
 declaration and pinned import-file checks do NOT establish
 proof elaboration, tactics or kernel acceptance.
+
+### Active mathematical path after iteration 9
+
+**J09d2c5a/b — NEW ORIGINAL SOURCE CANDIDATES:**
+The original associated geometric line total
+`E_c=(X_cover,c×ℂ)/(x,v)~(x+deck,-v)` is explicitly
+homeomorphic to the dependent
+`Bundle.TotalSpace ℂ (fun y : B => E_c,y)` over the
+ACTUAL original elliptic base `B=ℂ/(ℤ+τℤ)`, using the
+genuine independent quotient topology. Each true
+one-dimensional geometric complex fibre inclusion is
+`IsInducing`. The old Bool-covering local homeomorphisms
+transfer to true dependent `Bundle.Trivialization ℂ`
+charts and a source-level global Mathlib `FiberBundle`
+instance. Each original physical lift supplies a COMPLEX
+LINEAR fibre coordinate, because any two choices differ
+only by the genuinely proved deck sign `-1`. The
+transported dependent local frames are source-level
+complex-linear, with continuous operator-valued
+coordinate changes `z↦g_ij(z)·id_ℂ` and locally
+constant unitary `g_ij∈{+1,-1}`. The actual
+Mathlib `VectorBundle ℂ ℂ E` instance has been
+written in SOURCE, not kernel certified.
+
+**J09d2c5c — NEW CONTINUOUS/LOCAL HOLOMORPHIC SOURCE:**
+Genuine original quotient-sign continuous sections
+and dependent vector-bundle continuous sections
+are equivalent via the true dependent total-space
+homeomorphism; the intrinsic original Hermitian fibre
+norm is continuous. Thus the existing physical/base
+Euclidean-area L² formulas apply to these continuous
+sections without independent measurable norm assumptions.
+The actual original locally constant ±1 transition
+is holomorphic along ANY continuous local complex
+parameter, and `Differentiable ℂ f ↔
+Differentiable ℂ(g_ij*f)` is source-level proven.
+This does not install a TRUE global holomorphic
+charted-space structure on the original quotient.
+
+**J09d3a — NEW CLOSED ORIGINAL PHYSICAL FOURIER OPERATOR SOURCE:**
+From the true original Euclidean covering length
+`L_c∈{2,1,2}` and independently derived Wirtinger
+symbol `sigma_dbar`, define
+`sigma_phys,c(k)=sigma_dbar(tau_reduced,c;k)/L_c`.
+Its squared Hermitian norm is exactly
+`4*normSq(sigma_phys,c(k))=lambda_cover,c(k)`.
+The independent original physical-cover complete
+Fourier Hilbert basis and general diagonal graph
+finite-core theorem produce a source-level closed
+densely-defined first-order Fourier partial operator
+on REAL physical cover L². The physical deck unitary
+commutes with its graph, giving a genuinely CLOSED
+FIRST-ORDER FOURIER partial operator restricted to
+the REAL geometric deck-odd L² subspace. This is NOT
+a theorem that its graph equals the C¹ geometric
+spin-line Dolbeault graph, nor a Hilbert-adjoint theorem.
+
+**FIRST REMAINING ORIGINAL GEOMETRIC GAP J09d2c6 — OPEN:**
+Construct the original complex torus `B=ℂ/(ℤ+τℤ)`
+as a genuine holomorphic charted complex manifold,
+the actual sign-associated flat line as a holomorphic
+complex vector bundle over those charts, and its
+C¹/C²/smooth and Sobolev W¹,² spin-associated
+section spaces. Locally constant transitions
+preserving holomorphicity are not a globally
+instantiated holomorphic bundle or section sheaf.
+
+**FIRST REMAINING ORIGINAL ANALYTIC GAP J09d3b — OPEN:**
+Construct the genuine geometric local Wirtinger
+`dbar` acting on original associated smooth
+sections, prove equality of its C¹/weak derivative
+graph closure with the newly constructed
+CLOSED physical deck-odd first-order Fourier
+graph under the actual cover/base L² unitary,
+including factor of TWO in unnormalized area.
+Then construct the HILBERT ADJOINT and show
+`4*dbar* dbar` identifies with the already
+constructed old physical scalar odd-cover
+Laplacian graph. The Fourier symbol equality
+alone does not supply this geometric/adjoint
+operator theorem.
+
+J09e/J10 original canonical Quillen/Serre
+determinant line and genus-one `a(1)=0`,
+J11–J14 actual compact genus-two plumbing and
+spectral asymptotics and J15–J17 global
+curvature/Faltings/genus-zero/recurrence remain OPEN.
+
+**Certification:** Nine new modules/59 source
+declarations, no new Lean kernel receipts. A static
+audit of source delimiters/declaration names and
+pinned Mathlib import file existence does not
+prove successful Lean elaboration. No Lean/Lake,
+tests, CI or GitHub Actions run.
 
 ## Iteration history — append-only
 
@@ -754,39 +848,137 @@ proof elaboration, tactics or kernel acceptance.
 - **NO Lean/Lake compilation, tests, CI/Actions or
   new branches; proof sources remain uncompiled.**
 
+### Iteration 9 — 2026-10-12, current
+
+- Started at original Jorgenson head
+  `cf9c500feae01e14bce6f22a8d7b3ab753bfb4b0`.
+  Worked ONLY on `jorgenson/branch`, with no
+  branch creation, Lean/Lake, tests or GitHub Actions/CI.
+- **Actual original dependent total and FiberBundle:**
+  `ForwardSpinAssociatedDependentTotal.lean`
+  proves the set equivalence and transported-topology
+  HOMEOMORPHISM of genuine sign-associated total
+  `E_sign` and the `Bundle.TotalSpace ℂ` of
+  its ACTUAL geometric fibres, correct projection
+  and topological fibre inclusions.
+  `ForwardSpinAssociatedDependentFiberBundle.lean`
+  transports old ORIGINAL local sign frames into
+  actual dependent `Bundle.Trivialization ℂ`
+  and constructs a Mathlib `FiberBundle` instance
+  source from true covering charts and fibre embeddings.
+- **Original complex fibrewise linearity and global
+  VectorBundle:**
+  `ForwardSpinAssociatedFiberLinearity.lean`
+  compares ANY original physical covering lift with
+  the globally chosen lift using exact two-sheet
+  deck parity; proves the change is id or
+  complex-linear `-id`, and produces explicit
+  associated fibre `LinearEquiv ℂ`.
+  `ForwardSpinAssociatedDependentChartLinearity.lean`
+  identifies the genuine dependent chart coordinate
+  with the inverse of the true physical local
+  first-sheet linear equivalence, and sources
+  `Trivialization.IsLinear ℂ`.
+  `ForwardSpinAssociatedDependentVectorBundle.lean`
+  identifies true operator-valued coordinate
+  changes with continuous original unitary
+  sign multiplication `g_ij·id_ℂ` and
+  assembles a global `VectorBundle ℂ ℂ`
+  instance candidate over actual original base.
+- **Continuous/holomorphic coefficient producers:**
+  `ForwardSpinAssociatedDependentSections.lean`
+  equivalences actual original continuous sign
+  quotient sections and dependent continuous
+  bundle sections by the real total-space
+  homeomorphism, with intrinsically continuous
+  physical Hermitian fibre squared norm.
+  `ForwardSpinAssociatedHolomorphicTransitions.lean`
+  proves the actual locally constant physical
+  sign changes remain complex differentiable
+  along arbitrary continuous local complex
+  parameterizations, and preserve holomorphicity
+  of local complex coefficient functions
+  in BOTH directions. Full complex manifold
+  and holomorphic bundle still OPEN.
+- **Genuine physical-cover CLOSED first-order Fourier cut:**
+  `ForwardSpinCoverPhysicalDolbeaultFourier.lean`
+  derives real physical Wirtinger multiplier
+  `sigma_phys=sigma_dbar(tau_reduced)/L_c`,
+  proves `4*normSq(sigma_phys)=lambda_cover`,
+  and constructs a source-level closed densely
+  defined Fourier partial operator on the
+  actual original physical-cover L² via the
+  pre-existing independent Hilbert basis and
+  finite core closure.
+  `ForwardSpinCoverPhysicalOddDolbeaultFourier.lean`
+  proves its graph invariant under ACTUAL
+  physical-cover deck translation and constructs
+  a closed first-order FOURIER spectral
+  partial operator on genuine geometric
+  deck-odd L². This has NOT been identified
+  with the original associated line C¹
+  geometric `dbar` graph nor its adjoint.
+- **Static audit/repair:** 9 new Lean source
+  modules with 59 declarations. Found no
+  new `sorry`, `admit`, `axiom`, duplicate
+  new declaration names, unbalanced source
+  brackets or unclosed comments. Repaired
+  a nonexistent `Mathlib.LinearAlgebra.Basic`
+  import without compiling. All remaining
+  pinned `v4.28.0` Mathlib import files
+  exist; this is NOT proof/elaboration checking.
+- Detailed report:
+  `ITERATION_9_J09D2C5_VECTORBUNDLE_ODD_DBAR_20261012.md`.
+- **Leading remaining mathematical gaps:**
+  J09d2c6 actual original elliptic COMPLEX
+  manifold/holomorphic associated spin-line
+  atlas and C¹/Sobolev section model;
+  J09d3b true geometric Dolbeault C¹
+  graph closure and Hilbert adjoint vs
+  newly constructed closed odd Fourier
+  spectral graph, factor FOUR.
+  J09e/J10 original canonical Quillen frame
+  and J11–J17 compact/global results OPEN.
+- **NO Lean/Lake compilation, CI, tests or
+  Actions; UNCOMPILED proof source only.**
+
 ## Next-iteration protocol
 
-1. Fetch current existing `jorgenson/branch` and THIS
-   cumulative ledger; inspect any concurrent changes
-   before editing. No new branches, Lean/Lake/tests/CI.
-2. **J09d2c5 is the first true geometric cut.**
-   Use `ForwardSpinAssociatedFiberModule` and the
-   actual sign local `Bundle.Trivialization ℂ π`
-   from `ForwardSpinAssociatedBundleTrivialization`
-   and `ForwardSpinAssociatedBundleCoordChange`.
-   Construct a homeomorphism between the genuine sign
-   quotient total and the dependent `Bundle.TotalSpace`
-   of `OriginalSpinAssociatedFiber`, transport the
-   true original quotient topology, prove fibre
-   complex-linearity of local charts, then actually
-   instantiate `FiberBundle` and `VectorBundle`
-   with the unitary locally constant ±1 transition atlas.
-   Next produce true holomorphic/cont-diff associated
-   local-section charts on the original elliptic base.
-3. **J09d3b is next analytic cut.** Build actual
-   closed first-order spin `dbar` and its Hilbert
-   adjoint on those genuine associated section L²
-   spaces. Prove graph-equivalence to the independently
-   constructed closed physical double-cover deck-odd
-   scalar Laplacian, tracking the original factor FOUR
-   and the physical/base area factor TWO. Reuse the
-   source-level local transition dbar gluing and
-   first-order Fourier symbol; do NOT redo eta rows.
-4. Retain explicit OPEN status for J09e/J10 canonical
-   Quillen/Serre frame and elliptic `a(1)=0`,
-   and J11–J17 compact degeneration, spectral
-   asymptotics, global curvature/metric and recurrence.
-5. **Append the updated gap log in EVERY iteration.**
-   Distinguish UNCOMPILED source candidates from
-   genuine Lean kernel certificates. Never run
-   Lean/Lake/CI/Actions without user authorization.
+1. Fetch existing current `jorgenson/branch`
+   and THIS cumulative append-only gap log.
+   Check concurrent edits, do not create branches
+   and do not run Lean/Lake/tests/CI/Actions.
+2. **First geometric cut J09d2c6:** equip the
+   ORIGINAL complex-period quotient
+   `ℂ/(ℤ+τℤ)` with its true local complex
+   holomorphic covering charts. Build compatible
+   holomorphic sections of the actual dependent
+   sign-associated `VectorBundle` using the
+   independently proved locally constant unitary
+   ±1 transition cocycle. Construct C¹/C² and
+   Sobolev W¹,² section carriers, not merely
+   local holomorphic coefficient equivalences.
+3. **First analytic cut J09d3b:** construct
+   the actual first-order Wirtinger `dbar`
+   graph on genuine associated smooth sections.
+   Prove its closure equals the physical-cover
+   geometric deck-odd CLOSED Fourier operator
+   from `ForwardSpinCoverPhysicalOddDolbeaultFourier`
+   via the original cover/base L² map, tracking
+   the factor-TWO physical area. Construct its
+   Hilbert adjoint and show `4*dbar^*dbar`
+   matches the old actual physical-cover
+   odd scalar Laplacian. Do not mistake a
+   Fourier multiplier spectral identity for
+   the actual differential-domain comparison.
+4. Proceed to canonical Quillen/Serre spin
+   frame and genus-one `a(1)=0` only once
+   true closed geometric operator and norm
+   comparisons are proved. Keep J11–J17
+   compact plumbing/global spectral and
+   recurrence gaps distinct.
+5. Append source commit list, bisection
+   frontier and ALL remaining gaps on EVERY
+   iteration. Label all newly drafted files
+   UNCOMPILED source candidates until a
+   genuine Lean kernel receipt exists.
