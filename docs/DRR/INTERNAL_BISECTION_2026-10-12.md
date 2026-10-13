@@ -2642,16 +2642,180 @@ UNEXECUTED.
   transitive axioms, imports, CI, integration once
   compilation is allowed.
 
-## Current remaining-gap register (post Round 27)
+## Round 28: bisect two-order θ corrections into original quotient symmetry, finite H0 naturality, and exact H1 connecting obstruction
+
+**Starting critical-path gap after Round 27.** The old source constructed
+the *single-order* true integral geometric total-quotient correction
+automorphism
+`theta_EF : H0_S6(Q_EF) ≃ₗ[O_K] H0_S6(Q_EF)` and its determinant-line
+scalar `s_geo(E,F) / s_split(E,F)`. The same definitions with E,F
+reversed give an INDEPENDENT theta_FE and Q_FE. The original
+cokernel E/F↔F/E order swap, and independent finite ambient
+model comparisons, had not been tied to these two correction
+automorphisms. A naive cancellation of
+`H0(N)→H0(Q_EF)` would be INVALID when the original
+double kernel has nonzero H1. Thus R27 did NOT prove
+relative θ conjugacy on all Q, the quotient-factor
+Koszul permutation or equality of the two published
+`arithmeticTwoStageInsertion` maps. D1 moving/vertical
+support and D3–D7 remained independently open.
+
+**R28 bisected D2 into exact mathematical leaves:**
+
+| Leaf | Prior status | R28 outcome (SOURCE ONLY, UNCOMPILED) |
+|---|---|---|
+| D2.28a — geometric total cokernel order map | H0 integrality and true quotient-source normalization not attached in a single producer | **Written:** genuine `Q_EF≅Q_FE` fixed-S6 H0 linear equivalence and concentrated quotient chain map, both over O_K |
+| D2.28b — ambient H0 naturality | E/F vs F/E finite projective quotient diagram over the *geometric* cokernel order map missing | **Written:** actual original finite-model H0 naturality using geometric S6 augmentation homotopies and quotient-cycle inclusion |
+| D2.28c — θ relation | Two independent integral corrections θ_EF, θ_FE not related | **Written ON REAL AMBIENT H0 IMAGE:** `swap ∘ θ_EF ∘ qsplit_EF = θ_FE ∘ qsplit_FE ∘ u`, with the actual original two-order finite ambient comparison u |
+| D2.28d — forced chosen-coordinate map | No canonical correction-aware O_K coordinate transition E/F→F/E | **Written:** `θ_EF ≫ geometric_swap ≫ θ_FE⁻¹` as an integral equivalence, with its strict finite ambient H0-square |
+| D2.28e — cancellation obstruction | Possible invalid assumption H0(N)→H0(Q_EF) surjective | **Written:** precise `range(H0(B)→H0(Q)) = ker(δ:H0(Q)→H1(A))` from PINNED SnakeLemma, specializing to original finite two-Cartier sequence |
+| D2.28f — reverse symmetry | Independently constructed reverse total cokernel swap not compared with forward inverse | **Written:** original geometric sheaf S6/H0 swaps are involutions by epic cokernel universality; corresponding forced chosen-coordinate transitions are exact reverse inverses |
+| D2.28g — extend across H1 obstruction | OPEN | Build degreewise integral filtered/model comparison (or an exact chain homotopy) on all quotient coordinates, not just image of ambient H0; preserve actual connecting/extension class and torsion |
+| D2.28h — true signed determinant permutation | OPEN | Compute determinant of the real forced quotient transition relative to both original E/F and F/E supported row determinant maps and the full graded/Koszul factor permutation |
+| D2.28i — original published insertion equality | OPEN | Use the actual source swap, both individual-order published normalizations and the signed quotient transition to prove the full ORIGINAL two-order `arithmeticTwoStageInsertion` equality |
+| D2.28j — global integral CUBE/VAR | OPEN | Finish original presentation and embedding independence, universal D1 moving or vertical supported derived extension and genuine curve geometric base change |
+
+**Source commits made on the EXISTING `codex/drr-branch` this round
+(NO Lean compilation, new branch, axiom execution or CI):**
+
+- `6ef6c3f7250684bbb0973f6ed208781e71b1307c`:
+  `Divisor/OriginalDoubleQuotientOrderH0.lean`.
+  Produces the actual original `Q_EF→Q_FE` O_K-linear
+  H0 equivalence from `commonCechTruncationMap_isQuasiIso`,
+  the true original `N→Q` H0 projection square, and the
+  concentration-to-S6 augmentation identity for the SAME
+  genuine geometric cokernel swap.
+- `dfdcb6736da5bfa812d544fe87ac8f756dcb300e`,
+  static source repair `c2bae1af1334797292b3c7c041fae83deb6094d2`:
+  `Divisor/OriginalTwoOrderGeometricTotalH0.lean`.
+  Proves in source the actual E/F→F/E original total quotient
+  H0 square for two independently chosen finite projective
+  ambient models. The proof works by chasing original S6
+  quotient augmentations and the REAL original
+  `projectiveModel_comparison_spec` homotopy, then
+  cancelling the *injective* genuine quotient-cycle
+  inclusion on H0. It does NOT falsely claim equality of
+  arbitrary degree-zero finite model maps.
+- `abc8f950ee01c419482f2cec6dd4bbcd43d1ae9c`:
+  `Divisor/OriginalTwoOrderThetaIntertwining.lean`.
+  Turns the R27 ACTUAL integral chain homotopy
+  `q_geo ≃ θ∘qsplit` into a genuine H0 map equality
+  for each order, then combines with the preceding
+  original geometric order square to obtain
+  `swap∘θ_EF∘qsplit_EF = θ_FE∘qsplit_FE∘u`
+  on ALL integral H0 cycles of the nonacyclic
+  finite-projective original N model. NO theta is
+  assumed to be identity or a field-only scalar.
+- `1e07afcfed2c1b63396efc40bd16f54036589a29`:
+  `Divisor/OriginalTwoOrderSplitQuotientTransition.lean`.
+  Constructs the honest O_K-linear equivalence
+  `transition_EF→FE = θ_EF ≫ original_Qswap ≫ θ_FE.symm`.
+  Its defining comparison with theta and the true
+  order swap is an identity of COMPLETE original
+  total-quotient H0 modules. The finite ambient H0
+  square, however, is proved on its TRUE image, not
+  extrapolated by a nonexistent surjectivity.
+- `71047b544c507fc46dfb0cffff60c4118919cb78`,
+  static import repair `62e555b003125b486dc54125876ed165276615ea`:
+  `Divisor/OriginalFiniteTotalH0ConnectingObstruction.lean`.
+  Specializes the PINNED genuine
+  `SnakeLemma.exact_δ'_right` to the project's ACTUAL
+  `ExactTwoTerm` original S6 filtration:
+  `range(H0 ambient→H0 total quotient) = ker(connecting)`.
+  This preserves H1 of the original double kernel and
+  its integral torsion. It makes the missing
+  surjectivity a PRECISE connecting-class obstruction,
+  not a vague potential problem. One cannot cancel
+  qsplit_H0 globally unless that boundary vanishes.
+- `2c21ca5f445f19e42c75a1fd235ab51a0bbd4f08`:
+  `Divisor/OriginalDoubleQuotientOrderInvolution.lean`.
+  The two independent geometric cokernel order maps
+  preserve the same epi projection N→Q. Cokernel
+  universality therefore forces their composition
+  to be identity on the original SHEAVES, then on
+  the true S6 two-term complexes including degree one,
+  then on the genuine integral H0 quotient modules.
+  This avoids assuming separate tensor-frame
+  involutivity of the source-line comparison.
+- `09111c624a854ee31c9b0eb3ee21714535f59fab`:
+  `Divisor/OriginalTwoOrderSplitTransitionInvolution.lean`.
+  Uses that GEOMETRIC involution to prove the
+  forced E/F→F/E chosen-quotient transition and its
+  independently constructed reverse are actual inverse
+  O_K-linear equivalences, with no θ=1 assumption.
+- `31fe0189f9b3d469cc7bb1fc26d0e03d047da140`:
+  `Divisor/OriginalTwoOrderQuotientBisectionAudit.lean`,
+  26 focused `#print axioms` probes, all UNEXECUTED.
+
+**Critical math stop line.** A global relation between θ_EF and θ_FE
+CANNOT be inferred merely from their equality after
+precomposition with `H0(N)→H0(Q_EF)`. The original Snake exact
+sequence shows that map's image is the kernel of the genuine
+connecting `δ:H0(Q_EF)→H1(N(-F)(-E))`; δ can be nonzero
+for an ORIGINAL nonacyclic arithmetic line bundle.
+The forced integral quotient-coordinate transition is now
+CONSTRUCTED and proved to intertwine the two orders on the
+actual ambient H0 image and to be reversible. But extending
+its compatibility to ALL degree-zero quotient coordinates
+and calculating its signed determinant remains a REAL open
+D2 geometric/extension-class proof obligation.
+The new source does NOT prove canonical CUBE/VAR or the
+two original published nonacyclic insertion maps equal.
+
+**Verification boundary.** All R28 declarations are committed
+UNCOMPILED SOURCE CANDIDATES. The focused 26-probe audit is
+not executed. No Lean kernel certification, builds or CI,
+and no assertion that `sorry`-free files typecheck.
+Concurrent unrelated narrow checked cores are not
+certification of these R28 leaves.
+
+**Remaining D1–D7 gaps at END of Round 28:**
+
+- **D1 / P0:** universal original finite-flat two-Cartier
+  horizontal moving/presentation for arbitrary L, or
+  genuine vertical integral derived supported CUBE
+  retaining the original H0/H1/torsion.
+- **D2 / P0:** extend the NEW forced reversible integral
+  `transition_EF→FE` beyond the ambient H0-image into an
+  actual compatible original finite-projective
+  DEGREEWISE filtered quotient comparison respecting
+  the genuine `δ:H0(Q)→H1(double kernel)` and both
+  nonacyclic extension/off-diagonal blocks. The original
+  geometric total cokernel order-swap and its involution,
+  the theta intertwinement on true ambient H0 and exact
+  Snake obstruction are now SOURCE-WRITTEN, not compiled.
+  Compute the integral determinant of the forced
+  transition against the TWO original supported
+  row determinants, including the true quotient-factor
+  Koszul permutation; deduce the full signed equality
+  of the TWO PUBLISHED `arithmeticTwoStageInsertion`
+  maps after original source/ambient order swaps.
+  Then canonical integral CUBE/VAR, presentation/
+  embedding independence and geometric curve base change.
+- **D3 / P1:** original global geometric dualizing
+  H0, residue/cup Serre trace, genuine GAGA and
+  integral original S4/S6 determinant lattice.
+- **D4 / P1:** genuine original Quillen determinant
+  norm and Bott–Chern metric anomaly.
+- **D5 / P1:** Deligne/Faltings/Jorgenson/Wentworth
+  constants, orientation, sign and 2π on same map.
+- **D6 / P1:** fixed-original-map arithmetic Noether
+  numerical identity, excluding invalid universal
+  isometry-degree bridge.
+- **D7 / P2:** compilation/repair of current-source
+  declarations, transitive axiom printing, full-branch
+  imports, CI and integration once user permits.
+
+## Current remaining-gap register (post Round 28)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Relate TRUE original geometric-versus-chosen quotient O_K-automorphisms theta_EF and theta_FE under the actual double-kernel and total-cokernel order swaps; compute relative supported determinant-line scalar and the graded quotient-factor Koszul permutation, then prove the signed equality of BOTH published nonacyclic arithmeticTwoStageInsertion maps and finish canonical integral CUBE/VAR, presentation/embedding independence and geometric curve base change | Round 27: strict staged/direct finite kernel square by relative chain-homotopy correction; q_geometric homotopic to theta∘q_split with theta an ACTUAL integral total-H0 automorphism; transported finite-projective geometric 3×3 and FULL one-order Koszul determinant theorem; explicit supported row determinant correction and nonzero scalar ratio; ALL source UNCOMPILED |
+| D2 | P0 | Extend the now FORCED reversible theta_EF→theta_FE quotient-coordinate transition to a genuine degreewise finite-projective filtered comparison across the exact connecting-class H1 obstruction; calculate its determinant relative to both actual original supported quotient row lines and the graded/Koszul permutation, then prove TWO published nonacyclic arithmeticTwoStageInsertion order equality, canonical integral CUBE/VAR, model/presentation/embedding independence and genuine curve base change | Round 28: actual geometric Q_EF↔Q_FE integral H0/S6 swap and involution; original finite ambient quotient order naturality on H0; forced reversible theta-corrected chosen quotient transition; exact range(H0 ambient→Q)=ker(Snake δ→H1 double kernel) obstruction. All source UNCOMPILED |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** prove an explicit TWO-ORDER compatibility theorem for the genuine R27 integral correction automorphisms theta_EF and theta_FE, over the original source swap and total geometric cokernel swap. Compute the corresponding relative determinant-line scalar on actual finite-flat supported quotient lattices and the exact graded Koszul permutation, then integrate the two R27 geometric-corrected 3×3 determinant filtrations with the previously sourced per-order published arithmeticTwoStageInsertion comparison. Do NOT assume theta=1 or infer the two-order result from one-order filtration coherence. All recent sources remain uncompiled and unverified.
+**Next bounded D2 producer:** construct an original FINITE-PROJECTIVE two-order quotient comparison whose induced H0 map is the forced R28 transition and whose actual chain homotopy respects the genuine nonzero Snake connecting δ into H1(double kernel). Determine the induced full integral supported-row determinant scalar under the geometric Q_EF↔Q_FE isomorphism and the quotient-factor graded Koszul permutation, then compare BOTH published arithmeticTwoStageInsertion maps. Do NOT globally cancel H0(N)→H0(Q) or assume δ=0. No compilation or axiom audit executed this round.
