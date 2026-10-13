@@ -1151,3 +1151,55 @@ This is the target-normalization leaf of S2b-C3 **U source-closed**. The constru
 **Next iteration:** prove agreement of the local quotient ring-map \`S[1/n]→Γ(D_{B_U}(n))\` induced by the actual scheme morphism with the invariant algebra map from iteration 30. The open-normalization map, the restricted original q_U and \`IsLocalization.algEquiv\` all have **specific choices and orientations**; one must prove they are the same. Do not equate them merely because both are canonical in prose.
 
 **Acceptance:** existing Faltings branch only; no Lean/Lake/CI, kernel or axiom validation. Neither the global quotient nor Faltings 1984/2021 endpoints has been certified.
+
+
+## Iteration 33 — actual localized quotient ring map agrees with original invariant coefficients (U)
+
+**Starting HEAD:** \`9a7287065d3b0e692c5f4f893d58e0c1b33c4b19\`.
+**Source commit:** \`5c690d89f478cde97d376a549664dcda78fc6008\`.
+**New source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNormalizedRingMap.lean\`.
+
+### First-half bisection of the source/sheaf normalization equality
+
+After iteration 32, two independent maps from the same ACTUAL original localized invariant ring to the ACTUAL original localized section ring had to be identified:
+- the ring hom induced from the real geometry \`g:O=D_{B_U}(n).toScheme→Spec(S[1/n])\`, where \`g\` is built via the true q_U pullback square and pinned \`basicOpenIsoSpecAway\`;
+- the ring hom from the true original invariant sheaf comparison \`S[1/n]≅Γ(O,\mathcal O_O)^{τ_O}\` of iteration 30, followed by the inclusion into \`Γ(O,\mathcal O_O)\`.
+
+The first missing *leaf* is the equality of these maps **on S itself**, before applying localization uniqueness. This iteration constructs the real geometric \`S[1/n]→Γ(O,\mathcal O_O)\` from the actual \`ΓSpecIso\` inverse and \`g.appTop\` and proves its precise S-coefficient normalization.
+
+1. The actual original finite quotient q_U is \`B_U.isoSpec.hom≫Spec.map(S↪A_U)\`. Pinned \`Scheme.ΓSpecIso_inv_naturality\` and \`Scheme.toSpecΓ_appTop\` prove that its induced map on sections from S is *literally* the original invariant subalgebra inclusion \`S↪A_U\`.
+2. Iteration 32 already proves \`g≫Spec.map(S→S[1/n])=O.ι≫q_U\` as an **equality of schemes**. Applying the true \`appTop\` on sheaves and \`ΓSpecIso_inv_naturality\` gives, for every original invariant section \`s∈S\`,
+\[
+  g_{\Gamma}\bigl(s/1\bigr)=(O.\iota)^*(s)\in\Gamma(O,\mathcal O_O),
+\]
+where \`g_Γ\` is the ring map from the SAME original \`g\`.
+3. The source creates \`complexFibreOriginalSymmetricNormAwayActualRingMap\` and the elementwise \`..._onInvariant\` statement, maintaining these exact objects and maps without substituting a synthetic fixed-ring model.
+
+**Still missing:** full equality of the two **localization ring homomorphisms**. The correct next step is pinned \`IsLocalization.ringHom_ext (Submonoid.powers n)\`, using this iteration's equality on S and the fact that the iteration-30 \`AlgEquiv\` is an S-algebra equivalence. That final comparison is a separate leaf, not inferred from the above coefficient calculation.
+
+### Remaining gaps after iteration 33
+
+| ID | Exact first unresolved producer | State |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom verification for sources 9–33, especially dependent fixed localization and ΓSpec naturality | U, uncompiled |
+| S1c,S1d | Original affine common-neighborhood scheme product and true finite local q_U | U 17–20 |
+| S2a | Nested original invariant ring restrictions and triple cocycle | U 21–22 |
+| S2b geometry | Affine arbitrary original overlaps with genuine product-chart identification | U 23 |
+| S2b-A–C2 | Fixed localization, invariant orbit basic-cover, restricted original swap, local Γ fixed-ring comparison | U 24–30 |
+| S2b-C3 | Actual original quotient norm-open pullback and normalized \`D_S(n)≅Spec S[1/n]\` with true morphism | U 31–32 |
+| **S2b-C4 coefficient** | Equality of the ACTUAL geometry-induced map \`S[1/n]→Γ(O)\` with original sheaf restriction on every \`s∈S\` | **U iteration 33** |
+| **S2b-C4 full map** | **Prove \`g_Γ = inclusion ∘ originalFixedLocalizationEquiv\` on all of \`S[1/n]\`, using actual source S coefficient agreement and localization uniqueness** | **M — next first leaf** |
+| S2b-D | Original quotient sheaf descent on arbitrary W_U∩W_V, localization/refinement compatibility and triple cocycles | M |
+| S2c | Global separated \`Sym² X_C\`, genuine geometric quotient and diagonal branch normalization | M |
+| S3,S4 | Descend true original finite-flat D and Cartier ideal, prove universal effective degree-two family | M |
+| I1–I3 | Original determinant insertion: genuine sheaf/Cech/S6 H⁰/H¹, connecting maps, signs and arithmetic metric | M |
+| M1–M4 | Global original smooth Green O(p), Bergman/Hodge area, theta/insertion isometry | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1,H1 | Original Haar and height/Hodge/vertical intersection/positivity endpoints | M |
+| N1,N2 | Original same-section global Mumford/Noether, elliptic δ/eta/Quillen | M |
+| Z1–Z4 | Actual divisor↔H⁰/unit lattice, Green zeta pole and cover geometry | M |
+| D1–D3 | Faltings 2021 semistable original plumbing, moving Green/period/δ | M |
+
+**Next iteration 34:** build the literal composite \`S[1/n]→Γ(O)^{τ_O}→Γ(O)\` using iteration 30's \`AlgEquiv\`, prove its value on \`s/1\` by \`AlgEquiv.commutes\`, and finish equality with \`g_Γ\` using the pinned \`IsLocalization.ringHom_ext\`. Then proceed to original U,V quotient overlap gluing.
+
+**Acceptance:** all source committed to existing Faltings branch, no Lean/Lake/CI/kernel/axiom proof acceptance.
