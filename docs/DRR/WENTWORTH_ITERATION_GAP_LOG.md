@@ -2,7 +2,7 @@
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Working branch:** `codex/wentworth-branch`  
-**Last refreshed:** 2026-10-12 (America/New_York), sixth G1C iteration: full relative noncentral holomorphic atlas, original two-variable projection and central marked-node point quotient  
+**Last refreshed:** 2026-10-12 (America/New_York), seventh G1C iteration: original zw=t central analytic local model, old-neck and original marked-axis attachments, one extended topology  
 **Primary objective:** formalize original Wentworth bosonization normalization from actual global Riemann surfaces, not merely the reverse conditional recurrence.
 
 ## Update convention for EVERY iteration
@@ -14,7 +14,7 @@
 5. Never equate a local cut-and-sewn quotient with a proper holomorphic smoothing family without an actual complex analytic atlas and t-dependence.
 6. Per current user instruction, no Lean compilation/CI/new branch. Reuse prior producers and commit on the EXISTING branch.
 
-## Current remaining-gap table — latest iteration 2026-10-12, noncentral relative holomorphic atlas and t=0 node carrier
+## Current remaining-gap table — latest iteration 2026-10-12, local central node gluing through t=0
 
 | ID | Substantive target | Current status | Exact next unsolved junction |
 |---|---|---|---|
@@ -24,9 +24,11 @@
 | G1C-2 | Fixed-t sewn complex-analytic curve | **SOURCE-CANDIDATE: nine holomorphic chart-transition cases and constructed `IsManifold (modelWithCornersSelf ℂ ℂ) ω`, uncompiled** | Kernel acceptance pending by instruction; total-family holomorphic atlas remains G1C-3 |
 | G1C-3B | Noncentral joint original-curve family over punctured t-disk | **SOURCE-CANDIDATE: full original ℂ² ChartedSpace, nine real jointly analytic chart transition cases, IsManifold C^ω, and holomorphic parameter projection in every selected chart** | No Lean elaboration/kernel acceptance by instruction; still need compare each prior fixed-t complex fibre topology with the new total-space fibre topology |
 | G1C-3C | Topological properness over punctured t-disk | **SOURCE-CANDIDATE compact-preimage theorem from fixed compact original curves and closed moving cuts** | Proper HOLOMORPHIC morphism certification requires actual accepted total-space atlas and source correctness; does not include t=0 |
-| G1C-3D | Central t=0 fibre original point topology | **NEW SOURCE-CANDIDATE full original two-curve marked-point Quot, exact one-node noncollapse, compact Hausdorff central point topology** | Construct ℂ-analytic nodal germ `zw=0`, singular local ring, true normalization maps and link to the same total smoothing |
-| G1C-3E | Proper/flat analytic extension across t=0 | **MATHEMATICALLY OPEN — FIRST geometric leaf** | Construct one jointly analytic total space over an unpunctured disk with local model `zw=t`, prove total→base flat/proper, identify central nodal model and compatibility with all noncentral original charted fibres |
-| G1C-3F | Old fibre topology/complex structure equals induced total-fibre structure | **MATHEMATICALLY OPEN** | Prove embedding/homeomorphism of each original compact sewn fibre inside the assembled total family and compatibility of the two complex atlases |
+| G1C-3D1 | Original central t=0 point set/topology and the local analytic equation | **SOURCE-CANDIDATES:** exact marked-point central Quot, open local Ω⊂ℂ² with t=zw, special fibre two axes intersecting once, Mumford ℂ[t,x,y]/(xy−t) reused | Full analytic structure-sheaf stalk ℂ{z,w}/(zw), algebraic/analytic base-change and actual node identification are NOT yet certified |
+| G1C-3D2 | Compare local noncentral zw=t with the EXISTING original sewn family and original central marked curves | **SOURCE-CANDIDATES:** (z,w)↔(t=zw,z) homeomorphism on nonzero region, old joint-neck open embedding, two original marked-axis branch maps with unique common node | Need whole extended local topology to be an open embedding and glue analytic charts across t=0 |
+| G1C-3E1 | ONE unpunctured t-family carrier, topology and continuous parameter map | **SOURCE-CANDIDATE:** extended old ⊕ central carrier and final gluing topology from original old sewn total, original central Quot and local zw=t; central local map injective, continuous and has OPEN OVERALL IMAGE | **FIRST REMAINING TOPOLOGICAL LEAF:** images of ARBITRARY open subsets of local Ω must be open in the extended final topology, yielding a continuous inverse / IsOpenEmbedding; overall open range alone is insufficient |
+| G1C-3E2 | Analytic and proper flat extension across t=0 | **MATHEMATICALLY OPEN** | Prove the entire local node chart topologically embedded, transport original marked-core analytic coordinate changes, give complex manifold/analytic-space structure across node with π=zw and correct singular central local ring, prove properness/flatness across t=0 |
+| G1C-3F | Old fixed-t analytic fibre equals induced total-fibre structure | **MATHEMATICALLY OPEN** | Prove topology/homeomorphism of each old compact sewn fibre with the induced t-fibre and agreement of complex atlases |
 | G1C-4 | Actual Dirichlet solutions and physical Neumann jump on cut X_t with conformal/Arakelov metric | **Mathematically open** | Global harmonic PDE trace/normal equivalence, matched H¹ graph core, physical outward normals/conformal factor and seam arclength; identify with two-cap sewn normal, not by definition |
 | G2 | Primed actual jump determinant and normalized limit 1/2 | **Mathematically open** | Schatten-1 or relative-zeta determinant framework for the ORIGINAL physical jump, convergence from the actual rank-one presentation and special-value normalization |
 | G3 | Original BFK gluing and shrinking disk zeta normalization | **Mathematically open** | Prove geometry-level BFK formula on the constructed actual family with right disk, length and zero-mode factors |
@@ -342,3 +344,54 @@ Targeted edits in the two mixed whole-source analytic modules expose their exact
 All **18 new source files were read back from GitHub** on the existing branch. Static source inspection detected **zero literal declaration lines beginning `sorry`, `admit`, or `axiom`** in the 18 new files. This does NOT establish Lean elaboration, imported dependency correctness, proof kernel acceptance or recursive axiom provenance; such claims would violate the user's no-compilation instruction. The new `IsManifold`, holomorphic projection and compact central point carrier are **UNCOMPILED PROOF CANDIDATES ONLY**. No local or GitHub CI build/Actions, branch creation, new axioms or unrelated merges were performed.
 
 **Next iteration:** work backward from an actual central stable nodal LOCAL ANALYTIC/scheme model with `zw=t` across `t=0`; establish compatibility with the real ORIGINAL marked/projective compact curve charts and the previously source-built noncentral total-space atlas. Keep the fibre-induced topology/complex atlas comparison in the gap list, then advance global harmonic/metric/DtN identification, not detached model zeta calculations.
+
+
+## Seventh G1C iteration — 2026-10-12: attach the actual analytic central model zw=t to the old Wentworth family
+
+**Starting existing branch HEAD:** `525b9e27a11cf97300f46903e99c6df0cd5f465f`.  
+**Latest source HEAD before log append:** `4846b7650bae028c34135e544a05507a0a997cd6`.  
+**Policy:** no new branch; no Lean/lake compilation, GitHub CI/Actions, theorem-kernel check or recursive axiom audit. Each new theorem remains an **UNCOMPILED SOURCE CANDIDATE** (static text alone does not establish successful elaboration). No detached Fourier or duplicate Mumford node algebra was produced.
+
+### Bisection performed
+
+The previous round had (i) one complete SOURCE-LEVEL complex 2-dimensional noncentral family over `D*=\{0}`, with original relative plus/minus core and joint neck charts, (ii) topological compact-preimage properness on D*, and (iii) the central ORIGINAL two-full-curve marked-point Quot, without any analytic node. The first missing mathematical theorem was an analytic local model `zw=t` linked to BOTH original objects.
+
+The present round split that into:
+
+- **A. Local 2D analytic smoothing and central axes.** Use the SAME original marked coordinate cutoffs to construct the OPEN complex two-dimensional region `Ω={(z,w): |z|<exp(b_plus), |w|<exp(b_minus), |zw|<exp(2a0)}` with actual original projection `t=zw`. The parameter is jointly complex-analytic in both complex variables. `t=0` means EXACTLY `z=0 ∨ w=0`, with intersection only `(0,0)`. The TOTAL region itself is open in ℂ²; the singularity is in its CENTRAL FIBRE, not in the ambient two-dimensional complex total surface.
+- **B. Exact nonzero interface to the real old sewn family.** The noncentral portion `Ω^×` is in literal one-to-one correspondence with the OLD `JointNeckCoordinate` via `(z,w)↦(t=zw,z)` and inverse `(t,z)↦(z,t/z)`. Both are jointly continuous, with a HOMEOMORPHISM on the same original strict marked-chart radius domain; composing with the old original `jointNeckPoint` yields an ACTUAL open embedding into the already constructed ORIGINAL noncentral total sewn projective-curve quotient. The original local parameter stays `t=zw`; the old real joint chart returns EXACTLY `(zw,z)`, not an independently specified chart.
+- **C. Exact t=0 interface to real original central Quot.** Each local axis attaches through the PRE-EXISTING original plus/minus marked inverse chart to its corresponding FULL original projective curve; the old original marked-center coordinate is proved zero. Both maps are injective and their central Quot images meet IFF both complex coordinates are zero—exactly at the SAME original marked-node point, not a new abstract node.
+- **D. ONE unpunctured point carrier, topology and parameter.** Construct `ExtendedPoints = OldNoncentralTotal ⊕ OriginalCentralPoints` and one explicit local gluing function on `Ω`, using (B) off zero and (C) at zero. The complex parameter of EVERY glued local point is literally `zw`. Give the extended carrier a FINAL topology from the REAL topological sum of the old original noncentral family, original compact central Quot, and the local analytic node Ω, via their genuine gluing maps. This avoids the mathematically WRONG disjoint-sum topology where noncentral points could not approach the node. The three gluing maps and the extended parameter projection have source-level CONTINUITY results.
+- **E. Original local node map noncollapse and OPEN OVERALL IMAGE.** The central zero branch union maps injectively to the true central Quot; away from t=0 the local attachment reduces to the already proved old joint neck injectivity. The full `Ω→ExtendedPoints` attachment is therefore SOURCE-LEVEL INJECTIVE. Prove the two ORIGINAL marked coordinate disks are OPEN in their old compact projective curves; their saturated union is OPEN in the ACTUAL central Quot (both old marked centers lie in both disks). The entire local Ω image has preimages under the new final topology equal to (a) the OPEN old original joint neck, (b) the OPEN central two-marked-disk neighborhood, and (c) all of Ω. Thus the total Ω image itself is OPEN. **This does not yet prove that images of ARBITRARY smaller open subsets of Ω are open, so an open EMBEDDING and continuous inverse are not claimed.**
+- **F. Reuse original Mumford node algebra.** Existing `RequestProject/Mumford/NodeCotangentDefect.lean` already constructs `NodeRing R π = R[x,y]/(xy−π)`. Specialize to `R=Polynomial ℂ`, `π=Polynomial.X` to prove `x*y=t`, regularity of t and of the node coordinate regular sequence. The t=0 model is precisely the existing `NodeRing ℂ 0` with `xy=0`. This is an **algebraic model identification**, NOT YET a global sheaf or a proof the completed analytic local ring equals convergent `ℂ{z,w}/(zw)`; no second duplicate node algebra is invented.
+
+### New Lean source modules (10) committed to the EXISTING Wentworth branch
+
+All under `RequestProject/Archimedean/`:
+
+1. `WentworthPlumbingOriginalCentralNodeAnalyticLocal.lean` — open analytic Ω, t=zw complex analytic, central two-axes union with singleton intersection; reused Mumford node zero relation.
+2. `WentworthPlumbingOriginalCentralNodeNoncentralComparison.lean` — strict original radius-inequality proof of actual `Ω^× ≃ₜ JointNeckCoordinate` via `(zw,z)↔(z,t/z)`, continuous both ways and jointly analytic forward map.
+3. `WentworthPlumbingOriginalCentralAxesMarkedAttachment.lean` — original full plus/minus marked inverse-chart axis maps to the SAME central compact original Quot; center maps to zero; both branch injective, only common image central marked point.
+4. `WentworthPlumbingOriginalCentralNoncentralOldFamily.lean` — actual `Ω^×` OPEN EMBEDDING to the ALREADY BUILT old noncentral sewn total family, same old neck image and literal original `t=zw` parameter and old chart identity.
+5. `WentworthPlumbingOriginalCentralExtendedCarrier.lean` — one extended real total point carrier and actual piecewise `Ω→ExtendedPoints` attachment (old family off zero, original marked Quot on both axes), with parameter `zw` in all cases.
+6. `WentworthPlumbingOriginalCentralExtendedTopology.lean` — new single final gluing topology of the old original punctured family, central marked Quot and local complex Ω, with continuous real gluing inclusions/local map and parameter continuous across zero.
+7. `WentworthPlumbingOriginalCentralExtendedLocalInjective.lean` — injectivity of the zero local two-axis branch attachment and entire local model including t=0, preserving original parameter and prior noncentral geometric injectivity.
+8. `WentworthPlumbingOriginalCentralMarkedNeighborhoodOpen.lean` — actual two original marked open disks' union is open in the true central Quot, using exact central-equivalence saturation; contains the genuine central original marked point.
+9. `WentworthPlumbingOriginalCentralLocalImageOpen.lean` — entire Ω image is open in extended final total topology by explicit open preimages in the three REAL original summands: old neck, central marked disks, local all.
+10. `WentworthPlumbingOriginalCentralNodeMumfordAlgebraBridge.lean` — reuse already-checked/source `ArithCoh.Mumford.NodeRing` at `Polynomial ℂ, Polynomial.X`; original x*y=t, base t nonzerodivisor, original regular sequence; central x*y=0.
+
+Two focused source edits corrected the noncomputable extended raw gluing map and original central marked image equality orientations; one edit removed a malformed simplification assignment. **GitHub read-back of all 10 new modules succeeded; static scan found no literal declaration lines starting `sorry`, `admit` or `axiom`. That does NOT certify elaboration, mathematical validity of every tactic, import dependencies, or the Lean kernel.**
+
+### Remaining gaps after seventh iteration (ordered; KEEP current)
+
+1. **G1C-3E1 (FIRST remaining leaf):** Prove `centralLocalIntoExtended` is an **OPEN MAP ON ARBITRARY OPEN SUBSETS OF Ω**, not just a continuous injective map with globally open range. Necessary: for each local open `U⊂Ω`, show (i) its nonzero part has open original-neck image under the already proved old Ω^×↔jointNeck homeomorphism; (ii) its t=0 two-axis restrictions map to OPEN local neighborhoods in the ORIGINAL central marked Quot with node-saturated membership; and (iii) the local component preimage equals U by injectivity. Then `IsOpenEmbedding` and an actual continuous inverse/partial chart on the extended family follow.
+2. **G1C-3E2:** Produce a SINGLE genuine holomorphic atlas/analytic structure sheaf on the unpunctured extended original projective curve family. The original old-core ℂ² relative chosen charts and the new local node Ω must jointly cover and agree on ALL real overlaps, with actual old original marked coordinate changes. State and prove appropriate complex manifold/analytic-space structure, the local singular central analytic ring `ℂ{z,w}/(zw)`, and comparison with the reused Mumford algebraic presentation. An open topological local model alone is NOT the full analytic degeneration.
+3. **G1C-3E3:** Prove properness across t=0 (the old family has compact-preimage properness only over D*), relative flatness and nodal semistability, including any stability/genus hypotheses required to call the actual old marked central fibre stable.
+4. **G1C-3F:** Prove each old fixed-t compact sewn quotient analytic structure equals its induced fibre topology/relative analytic atlas from the extended family, not just continuity of inclusions.
+5. **G1C-4:** ORIGINAL metric-dependent global harmonic Dirichlet solutions and physical two-cap Neumann jump identification with boundary H¹ graph/core and actual Arakelov normal factors.
+6. **G2:** actual physical primed jump determinant and normalized t→0 factor 1/2 (relative trace ideal/zeta).
+7. **G3:** original genuine BFK disk/gluing determinant with metric/length/zero-mode constants.
+8. **G4:** global original Fay/period/prime-form/Arakelov and Polyakov–Alvarez anomaly on the SAME degenerating family.
+9. **G5:** genuine Faltings delta/genus-one anchor and final original bosonization coefficient without conditional geometry.
+
+**Next bisection:** original t=0 TWO-AXIS neighborhood local openness for ARBITRARY U⊂Ω, then derive the full original `zw=t` open local chart (not just an open total range). Keep source-only/kernelless status explicit; no false claim that the nodal analytic family or its metrics are certified.
