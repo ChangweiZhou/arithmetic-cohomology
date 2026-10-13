@@ -452,3 +452,32 @@ local-length result can then be applied.
 
 **Status:** source U (no Lean/kernel receipt); arithmetic RR,
 Noether, class-zeta and degeneration major endpoints remain M.
+
+
+## Iteration 90 — reverse gap 4: actual reciprocal off-pole Green-fibre isometry
+
+The original complex curve provides the genuine *different*
+dual Cartier fibres `O(p)|q` and `O(q)|p` for p≠q,
+with actual canonical sections and intrinsic complex-linear
+coordinates. The new source
+`ComplexFibreOriginalGreenSwapFibreIsometry.lean` defines
+a canonical linear equivalence by matching these TWO real
+Cartier coordinates, proves that it sends the true
+canonical section on the first fibre to that on the
+second, and derives its **norm isometry on every vector**
+from iteration 85's uniqueness formula and the already
+proved *original global Green reciprocity* `G(p,q)=G(q,p)`.
+
+The essential mathematical gain is two-point OFF-DIAGONAL
+isometric reciprocity on the actual original O(p) fibres,
+not simply equality of numerical Green factors. No
+independently assumed scalar frame or spectral norm enters.
+
+**First remaining gap-4 leaf:** extend across coincident
+points using the original Cartier two-jet/adjunction
+data, then match the true two-term determinant insertion
+map and its successive-order interchange. Global smooth
+Hermitian atlas/theta and canonical Bergman normalization
+remain open independently.
+
+Status U-90, not Lean/kernel compiled.
