@@ -309,3 +309,45 @@ The predecessor left original diagonal coverage unresolved. For EACH actual affi
 **Further bisection for S1c(off-diagonal):** Original smooth projective geometrically integral complex curve admits a common affine open for a finite set of closed points under appropriate projectivity assumptions, e.g. complement of a positive effective Cartier divisor avoiding those points. Formal proof requires the original projective ample-section point-avoidance lemma (possibly after a power), the open being affine, and actual induced cover of all B-points, including non-closed scheme points. Do not assume two disjoint nonempty Zariski opens on an irreducible curve: such opens generally intersect. The alternative is a genuinely affine invariant chart orbit construction, with mixed pairs explicitly included. No theorem is claimed without that original geometry.
 
 **Acceptance:** iteration 15 code committed, no compiler, CI, new branch, Parshin edits, or axiom certificates.
+
+
+## Iteration 16 — finite invariant quotient for original affine U×U (U)
+
+**Starting branch HEAD:** \`7f3ac38c6115e4ea6eb9d3aaa6bb1cd728abaed1\`.
+**Source commit:** \`4b903a5e95bb1819e3c4fc120799b7dcac4a5b70\`.
+**Lean source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricChartFiniteQuotient.lean\`.
+
+### Backward bisection and amendment
+
+The iteration-14 invariant chart map was only known as an **integral** morphism at source. A global symmetric-square quotient requires genuine *finite* coordinate maps. This iteration separates finite type from integrality and composes them:
+
+1. **Original geometry:** For a real affine open \`U\` of the original smooth complex fibre, its genuine square \`B_U=U×_ℂU\` is affine. Original smoothness gives local finite type of the curve, hence of the pulled-back chart and its structure morphism \`B_U→Spec ℂ\`. The existing \`affineSection_finitePresentation\` producer then yields finite type of the actual coordinate ring \`A_U=Γ(B_U,O)\` over ℂ.
+2. **Actual invariant algebra:** For its true algebra involution \`τ_U\`, define \`S_U=A_U^{τ_U}\` and reuse the EXPLICIT quadratic integrality equation from iteration 12. Since ℂ maps into \`S_U\`, finite type of \`A_U\` over ℂ implies finite type over \`S_U\` by the pinned restriction-of-scalars theorem.
+3. **Ring/scheme finiteness:** Pinned Mathlib \`Algebra.IsIntegral.finite\` derives \`Module.Finite S_U A_U\`; \`IsFinite.SpecMap_iff\` then gives a genuine **finite Spec-map** on the true original U×U chart.
+
+This is a source-level finite quotient *candidate*. It is NOT a free rank-two quotient (generally false for arbitrary involutive affine rings), does NOT prove the necessary cover of all original pair points, and does NOT glue the quotient to \`Sym²X\`. It is NOT interchangeable with the finite-flat universal double \`D→B\`.
+
+### Remaining gaps after iteration 16
+
+| ID | First remaining producer | Status |
+|---|---|---|
+| G-0 | Pinned Lean elaboration, standard-axiom receipts and mathlib API checks for all iterations 9–16 | U; unvalidated |
+| **S1a** | Monic quadratic integrality of actual chart invariants | U source, iteration 12 |
+| **S1b** | Original affine \`U×_ℂU\`, scheme swap, coordinate algebra action and chart map | U source, iterations 13–14 |
+| **S1c-diagonal** | Original diagonal factorization \`Δ_U≫j_U=i_U≫Δ_X\`, and literal involution-fixedness | U source, iteration 15 |
+| **S1d-finite** | Finite-type original \`A_U/ℂ\` and \`Module.Finite(A_U^{τ_U},A_U)\`, finite Spec quotient | **U source, iteration 16** |
+| **S1c-offdiagonal** | Prove every original ordered pair lies in a swap-stable affine chart, e.g. common affine neighborhood from genuine original projective geometry | **M — next geometric bottleneck** |
+| S1d-geometry | Identify \`B_U≅Spec A_U\`, prove actual quotient-local diagram and characteristic-zero diagonal ramification/quotient universality | M |
+| S2 | Prove true original invariant-ring restrictions, mixed-chart overlap gluing and global representable \`Sym²X\` | M |
+| S3,S4 | Effective finite-flat Cartier double-divisor descent to Sym² and universal degree-two property | M |
+| I1,I2,I3 | Original cohomological insertion squares, true H⁰/H¹/Čech connecting maps, determinants/signs and Green norm | M |
+| M1,M2,M3,M4 | Smooth original O(p) Green metric, canonical Bergman area and theta/Abel–Jacobi/isometry comparisons | M |
+| R1,R2,R3,R4 | Original arithmetic RR horizontal, vertical, infinite, principal generation and normalization | M |
+| V1,H1 | True original section volume, Hodge index and height positivity | M |
+| N1,N2 | Same-section global Mumford, Noether, elliptic Quillen/eta/delta | M; owned by dedicated branches |
+| Z1,Z2,Z3,Z4 | Actual effective divisor H0/unit identification, weighted arithmetic zeta pole, reducibles, cover lift | M |
+| D1,D2,D3 | Genuine Faltings 2021 semistable family and Green/period/δ asymptotics | M |
+
+**Most urgent S1c-offdiagonal leaf:** produce the required original curve common-affine-neighborhood/finite-section avoidance theorem, or replace the diagonal-chart strategy by an explicit original involution-stable affine orbit cover. Even after a covering is built, S1d-geometry and S2 remain genuinely separate.
+
+**Acceptance:** code commit to original Faltings branch, source-only, NO Lean compilation/CI/axiom checks and no false statement that global \`Sym²X\` or Faltings RR has been completed.
