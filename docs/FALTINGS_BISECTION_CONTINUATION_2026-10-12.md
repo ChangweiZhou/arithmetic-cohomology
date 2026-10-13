@@ -195,3 +195,42 @@ First leaf is intrinsic: for an arbitrary original *invariant affine* coordinate
 **Important obstruction:** Taking invariants of \`Γ(B,O_B)\` alone does NOT construct \`Sym²(X)\`; for connected projective \`X/ℂ\`, these global functions may be only constants. True swap-STABLE affine chart neighborhoods, their quotient maps and their gluing are indispensable. Reuse \`RequestProject/Mumford/SymmetricSquareChart\`, \`...AffineCover\`, \`...IntegralSheaf\`, and \`...IntegralTransitions\` for the verified **polynomial affine-line model**, but do not silently identify them with real genus-g curve charts.
 
 **Acceptance:** Lean source and API correction committed to existing branch; no compilation, CI, axiom reports or mathematical completion claim. First original-curve geometric leaf S1b remains open.
+
+
+## Iteration 13 — genuine original affine-open Cartesian square and order-swap (U)
+
+**Starting branch head:** \`c0b5d89aeb9df849568241f61d8e6fbc394091f2\`.
+**Lean source commit:** \`cf80a7d8dea9c9ee107a8862c00cdada211ee64a\`.
+**Source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricChartGeometry.lean\`.
+
+### Backward bisection
+
+Original quotient construction demands chartwise Zariski geometry, not merely polynomial invariants. Given an ACTUAL affine open \`U\` of the original complex curve \`X\`, the new source constructs:
+- \`U.toScheme→X→Spec ℂ\` as genuine original scheme morphisms;
+- \`B_U:=U×_{Spec ℂ}U\`, with its actual maps to \`B=X×X\`;
+- the genuine factor-exchange map \`τ_U:B_U→B_U\`, proves \`τ_U²=id\`;
+- a scheme-level equality \`τ_U≫j_U=j_U≫τ_B\`, proved by the two true projection equations.
+
+This is a needed specialization of the earlier global B involution, without identifying an arbitrary original curve affine open with \`Spec ℂ[x]\`. Neither affine coordinate ring action nor invariant quotient chart has yet been attached.
+
+### Remaining gaps after iteration 13
+
+| ID | Precise next mathematical producer | Status |
+|---|---|---|
+| G-0 | Lean/kernel confirmation of all iteration 9–13 candidates | U; unchecked |
+| S1a | Involutive fixed-subalgebra and monic quadratic integrality / affine Spec map | U, iteration 12 |
+| **S1b(i)** | Actual \`B_U=U×U\`, chart map \`j_U:B_U→B\`, genuine \`τ_U\`, equivariance square | **U source added, iteration 13** |
+| **S1b(ii)** | **Prove B_U affine, construct its actual global ring involution from \`τ_U.appTop\`, verify algebra-over-ℂ and \`τ^2=id\`** | **M; first next leaf** |
+| S1b(iii) | Apply fixed-ring integrality to \`Γ(B_U,O)\`; make true \`Spec Γ(B_U)→Spec Γ(B_U)^{τ}\` quotient candidate and prove comparison with B_U via its affine isomorphism | M |
+| S1c | Show suitable original \`U×U\` chart neighborhoods jointly cover ALL \`B=X×X\`, including off-diagonal pairs; may require nontrivial curve point-avoidance/ample-divisor argument | M |
+| S1d,S2 | True quotient overlap restrictions, finite type, invariant-ring gluing, global \`Sym² X\` and geometric quotient | M |
+| S3–S4 | Descend actual original finite-flat D and Cartier ideal and prove universal effective degree-two divisor | M |
+| I1–I3 | Exact original insertion squares and Čech/S6/H0-H1 determinant/norm comparison | M |
+| M1–M4 | Smooth original Green O(p) sheaf metric, canonical Bergman area, map-level norm isometry and theta/Picard descent | M |
+| R1–R4 | Horizontal/vertical/infinite/principal original arithmetic RR generation and equality | M |
+| V1,H1 | Original volume/effectivity, true height/intersection comparisons | M |
+| N1–N2 | Global Noether/Mumford and elliptic/Quillen normalization (separate branch interfaces) | M |
+| Z1–Z4 | Original divisor/unit/H0 lattice, fixed-class pole and covering geometry | M |
+| D1–D3 | True semistable analytic/plumbing family, period and Green/δ asymptotics for 2021 paper | M |
+
+**Acceptance:** committed to \`codex/faltings-branch\` only. No Lean/Lake/CI/kernel. This iteration constructs scheme-level chart geometry, not yet a representative invariant affine quotient or a global symmetric square.
