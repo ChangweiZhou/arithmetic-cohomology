@@ -115,6 +115,21 @@ theorem originalSpinAssociatedClosedDolbeaultOperator_dense_domain
     (closure_mono hDomain) hMapped
   rwa [U.apply_symm_apply] at hTarget
 
+/-- The ACTUAL sign-associated section L² is a COMPLETE HILBERT
+space: it is a previously proved CLOSED submodule of the
+independently constructed original two-sheet Euclidean-area Lp.
+This instance is essential for invoking the genuine maximal
+Hilbert adjoint, and is not inferred from the closedness of
+an arbitrary graph. -/
+noncomputable instance originalSpinAssociatedBorelSectionL2_completeSpace
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    CompleteSpace (originalSpinAssociatedBorelSectionL2 c a b hb) := by
+  letI : IsClosed
+      (originalSpinAssociatedBorelSectionL2 c a b hb :
+        Set (Lp ℂ 2 (originalSpinBorelTwoSheetMeasure c a b hb))) :=
+    originalSpinAssociatedBorelSectionL2_isClosed c a b hb
+  infer_instance
+
 /-- The ORIGINAL sign-associated first-order Hilbert adjoint,
 NOT an assumed complex-conjugate Fourier multiplier. Mathlib
 constructs its true maximal domain from the boundedness
