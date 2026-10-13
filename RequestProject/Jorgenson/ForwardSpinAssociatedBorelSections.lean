@@ -47,6 +47,9 @@ factor TWO for unnormalized original physical Euclidean area.
 
 This is not yet a Hilbert section space or an isometric equivalence
 of almost-everywhere classes; those are later nontrivial producers.
+In contrast to infinite-sheet or lower-dimensional selections,
+the Borel section of THIS finite two-sheet cover has one HALF of
+physical normalized area, a fact requiring its own measure proof.
 No Lean/Lake/tests/CI/Actions or new branch.
 All declarations are UNCOMPILED proof source candidates.
 -/
