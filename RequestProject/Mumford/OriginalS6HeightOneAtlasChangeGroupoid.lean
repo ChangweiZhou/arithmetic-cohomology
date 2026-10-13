@@ -110,7 +110,7 @@ than working only with its exterior determinant or Picard class. -/
       (s ⊗ₜ[Γ(E.D, ⊤)] p) =
       s ⊗ₜ[Γ(E.D, ⊤)]
         (originalOmegaAtlasSectionChange C E a b p) := by
-  exact LinearEquiv.baseChange_tmul _ _ _ _ _ _ _
+  rfl
 
 /-- Same pure-tensor formula for the original S6 omega²|E
 coefficient section module. -/
@@ -121,7 +121,7 @@ coefficient section module. -/
       (s ⊗ₜ[Γ(E.D, ⊤)] t) =
       s ⊗ₜ[Γ(E.D, ⊤)]
         (originalOmegaSquaredAtlasSectionChange C E a b t) := by
-  exact LinearEquiv.baseChange_tmul _ _ _ _ _ _ _
+  rfl
 
 /-- The global original omega chart SECTION comparisons form
 the same three-atlas cocycle as the actual original sheaf
