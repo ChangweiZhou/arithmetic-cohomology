@@ -73,10 +73,8 @@ theorem positiveFrameTensor_transport
   unfold positiveFrameTensor
   simp only [TensorProduct.congr_tmul]
   congr 1
-  · apply u.injective
-    simp only [LinearEquiv.apply_symm_apply,
-      LinearEquiv.symm_trans_apply,
-      LinearEquiv.symm_apply_apply]
+  · change u (eX.symm 1) = u (eX.symm 1)
+    rfl
   · apply LinearMap.ext
     intro y
     rfl
