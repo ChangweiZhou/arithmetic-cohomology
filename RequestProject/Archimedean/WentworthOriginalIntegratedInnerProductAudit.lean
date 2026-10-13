@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedLinePairing
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedDbarEnergy_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_eq_zero_iff
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_smul
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedLinePairing_self
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedLineInnerProductCore
