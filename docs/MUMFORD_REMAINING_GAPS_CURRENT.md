@@ -1,5 +1,11 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked fixed-ideal component maps
+
+The actual frame/principal-span/fixed-submodule composite is now constructed and its full linear-equivalence naturality is proved. The native top-exterior specialization uses the genuine basis determinant, with no supplied transport-square equality. Both producers and the ordinary four-endpoint audit passed. See [the component-map note](MUMFORD_FIXED_IDEAL_COMPONENT_2026-10-13.md).
+
+Next: assemble the tensor and inverse-dual component maps with the exact H4 source/target definitions, and verify the original curve H0/reference-generator inputs. Their original-geometric instantiation, global integral descent, canonical Mumford section/orders and metric DRR are still open. This is an algebraic map construction on actual modules, not a certification of the uncompiled curve-specific candidates.
+
 ## 2026-10-13 checked semilinear fixed-scalar bridge
 
 The three narrow semilinear determinant/exterior cores and their five-endpoint ordinary audit now pass. They preserve actual bases, coefficient-field transport, native scalar extension and the independent commuting module-map square. See [the checked bridge note](MUMFORD_SEMILINEAR_FIXED_SCALAR_2026-10-13.md). The three old import-preserving facades remain explicitly uncompiled.
