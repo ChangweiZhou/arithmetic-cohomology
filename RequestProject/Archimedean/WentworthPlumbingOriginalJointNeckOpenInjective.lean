@@ -143,7 +143,7 @@ theorem OriginalFixedTwoCurvePlumbing.jointNeckPoint_injective :
           P.TotalPoints) =
       ⟨τ,pl.neckPoint
         ⟨w,P.jointNeck_mem_fibre ⟨(t,w),hy⟩⟩⟩ := heq
-    exact (Sigma.mk.inj_iff.mp hSigma).2 rfl
+    exact sigma_mk_injective hSigma
   have hz : z = w :=
     congrArg Subtype.val (pl.neckPoint_injective hzw)
   apply Subtype.ext
