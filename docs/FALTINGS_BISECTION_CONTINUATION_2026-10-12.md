@@ -613,3 +613,56 @@ This is the **nested-inclusion** 1-cocycle only. Arbitrary original U,V overlaps
 **Next bisection:** Starting from a pair of genuine curve affine opens U,V, the original W_U∩W_V is itself the product-chart locus for \`U∩V\`, but **U∩V is not automatically one of the chosen affine opens without separatedness**. Use the actual original separated curve (properness) and pinned affine-intersection results. Then prove that the original scheme restrictions induce the correct invariant-ring sheaf gluing on this overlap; a map \`ρ_{UV}\` alone is insufficient. Keep mixed-pair neighborhoods and diagonal behavior explicit.
 
 **Acceptance:** code committed to original branch, no Lean/Lake/CI or theorem-axiom checks; no full 1984 or 2021 theorem marked proved.
+
+
+## Iteration 23 — every real original pair-chart intersection is an affine original product chart (U)
+
+**Starting branch HEAD:** \`484a4f8f65ea60d4120990622076adb12b4d7816\`.
+**Source commit:** \`0601270b46ebedacdd19938bd598d30e870f93c6\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairAffineOverlap.lean\`.
+
+### Backward bisection and concrete source amendment
+
+At iteration 22 we had restriction cocycles only for *nested* original affine curve charts. Actual quotient gluing must compare arbitrary opens U,V in the existing original pair cover. The new source resolves the geometric part **without postulating that U∩V is affine**:
+
+1. The real original complex fibre \`X_C→Spec ℂ\` is proper by base change of the original projective arithmetic curve. Hence it is separated, and its terminal morphism \`X_C→Spec ℤ\` is separated. The true diagonal is a closed immersion, hence an affine morphism.
+2. The pinned Mathlib \`IsAffineOpen.inf\` for an affine diagonal therefore proves the ORIGINAL curve open \`U∩V\` is affine whenever U,V are original affine opens. Package this true intersection as \`complexFibreOriginalAffineOpen_inf\` with canonical inclusions to both.
+3. Prove the actual **scheme-open equality on the original B**, not just rational-point equality:
+   \[
+      W_U\cap W_V =
+      W_{U\cap V},\quad
+      W_U=pr_1^{-1}(U)\cap pr_2^{-1}(U).
+   \]
+   This follows from the two true B projections.
+4. Via the iteration-19 ORIGINAL product-chart identification, this yields the actual scheme isomorphism
+   \[
+     (U\cap V)\times_{\mathbf C}(U\cap V)
+       \cong (W_U\cap W_V).toScheme,
+   \]
+   and proves every W_U∩W_V itself affine.
+
+Thus arbitrary original chart **geometry** reduces to the already drafted nested restriction maps for \`U∩V⊆U,V\`. This does NOT prove the crucial quotient-ring-localization square; invariant functions on the actual overlap may need a nontrivial comparison with localization of the global invariant rings, even though the scheme overlap is affine.
+
+### Remaining gaps after iteration 23
+
+| ID | First absent original producer | Status |
+|---|---|---|
+| G-0 | Lean/kernel elaboration and axiom certificates for iteration 9–23 source chain and inherited original finite-flat double divisor | U; not checked |
+| S1c | Any two original curve scheme points in common affine; real W_U affine open cover and original B_U≅W_U | U source 17–19 |
+| S1d | True original finite q_U with actual swap invariance | U source 20 |
+| S2a | Original nested invariant-ring restriction ρ_UV and strict triple/identity cocycle | U source 21–22 |
+| **S2b actual geometric overlaps** | Show U∩V affine using original separatedness, \`W_U∩W_V=W_{U∩V}\` and real affine product-chart iso | **U source candidate iteration 23** |
+| **S2b invariant-localization** | **For \`T=U∩V\`, compare \`A_U^{τ_U}→A_T^{τ_T}←A_V^{τ_V}\` with the actual geometric quotient-open restriction; prove equivariant principal localization, restriction equivalence, triple gluing and correctly handle diagonal stabilizers.** | **M; first remaining quotient gap** |
+| S2c global | Assemble true original global separated quotient \`Sym² X_C\`, prove quotient property and correct branch diagonal | M |
+| S3,S4 | Descend true finite-flat original D, Cartier ideal and universal degree-two family from B to Sym² | M |
+| I1–I3 | Actual two-stage sheaf/derived Cech S6 H0/H1, connecting maps, determinants/graded signs, arithmetic norm isometry | M |
+| M1–M4 | Global original Green smooth Hermitian line metric, canonical Bergman measure, Green/jet insertion isometry and theta descent | M |
+| R1–R4 | Genuine original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Original volume, theta-height, intersection matrix, effectivity and positivity | M |
+| N1,N2 | Original same-section Mumford/Noether and elliptic Quillen/delta/eta normalization | M |
+| Z1–Z4 | True original divisor↔H0/unit, weighted Green series/pole and real cover/density geometry | M |
+| D1–D3 | True 2021 semistable plumbing, moving Green/period and δ asymptotics | M |
+
+**Next mathematical leaf:** invariant **localization and sheaf gluing** on original overlap T. First prove algebraic lemma for a truly swap-invariant localization by elements of the fixed ring (\`(A^τ)[s^{-1}]≅(A[s^{-1}])^τ\`) with its exact source action; this part is valid without inverting 2. Then attach the actual original W_U∩W_V restrictions using a *produced* invariant principal cover; not every affine overlap is itself principal. Do not confuse abstract module/sheaf cocycles with the represented global Sym² quotient.
+
+**Acceptance:** source committed to existing branch, no Lean compilation, CI or theorem axiom inspection; original global Faltings endpoints are not marked proved.
