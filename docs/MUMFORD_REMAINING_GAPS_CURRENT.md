@@ -1,3 +1,9 @@
+## 2026-10-13: actual arithmetic conormal evaluations checked
+
+The actual determinant and normal-determinant lines now evaluate to the structure-module unit in both tensor orders. DeterminantDualityCore retains the original normalized chart-multiplication definitions; OriginalArithmeticConormalEvaluation specializes them to the genuine arithmetic conormal frames. Both producers and four ordinary standard-axiom reports passed on the first check, with no supplied evaluation or comparison equation.
+
+The original DeterminantDuality compatibility facade preserves prior imports and moved definitions but remains UNCOMPILED. Ambient canonical-line attachment and intrinsic exterior/adjunction identification remain next, followed by the trace, fixed-reference S6 lattice and canonical Mumford section/orders/descent obligations. See MUMFORD_ACTUAL_CONORMAL_EVALUATION_2026-10-13.md.
+
 ## 2026-10-13: actual arithmetic conormal determinant lines checked
 
 RankFrameTransitionsCore and DeterminantCocycleCore now certify the original actual frame matrices and determinant/inverse-determinant cocycles. OriginalArithmeticConormalDeterminantLines applies them to the proved frames of the literal global arithmetic conormal. The two globally assembled lines are locally rank one, and their actual transition functions cancel. All three producers and seven ordinary standard-axiom reports passed on the first check.
