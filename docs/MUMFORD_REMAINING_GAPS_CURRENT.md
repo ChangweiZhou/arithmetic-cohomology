@@ -1,3 +1,22 @@
+## 2026-10-13 iteration 2: source-level unconditional original local S6 norm atlas equality
+
+**Read the full source map and updated reverse gap table:** [MUMFORD_REVERSE_BISECTION_ITERATION2_2026-10-13.md](MUMFORD_REVERSE_BISECTION_ITERATION2_2026-10-13.md).
+
+This iteration authored a concrete theorem-backward chain on **the literal original S6 Q2/Q1 and P/B determinant fractional-ideal tensor lines**:
+
+1. `OriginalS6CanonicalTensorFraction`: whole `R`-linear tensor-dual evaluation `I ⊗ Dual(J) → K`, with generator-independence proved from genuine principal-span membership.
+2. `OriginalS6ActualTensorFractionAtlas`: construct both original S6 source and target K-evaluations and prove full Rv-linear atlas independence of those evaluation maps (not merely scalar equality).
+3. `OriginalS6PositiveNormWholeKCoordinate`: a real normalized-generator identity for an integral positive norm determines its **whole-map** K-coordinate ratio; this reuses the native cyclic tensor-dual generator theorem.
+4. `OriginalS6ActualPositiveFrameNormalization`: attach original G1.8 **actual geometric finite-flat norm** to the genuine fixed original Q2, Q1 and Cartier-B ideal frames via the existing original principal-map conjugacy.
+5. `OriginalS6ActualPositiveNormKCoordinate`: derive `ev_target(Norm_v,a z)=rho_v(a)*ev_source(z)` for **all** original source tensors, with `rho_v=deltaP²/(deltaT deltaB)` in fixed original S6 K-reference coordinates.
+6. `OriginalS6ActualPositiveNormAtlasIndependence`: prove target evaluation injectivity from the true principal ideal frame and fraction-field injection; combine actual map-level K-coordinate, H13 `rho_v(a)=rho_v(b)` and evaluation atlas independence to author `originalS6HeightOnePositiveNorm_allAtlases`. **No `hSource`/`hTarget` premises.**
+
+**STATUS: all six modules remain SOURCE candidates, not kernel verified.** Static source inspections found balanced raw delimiters and no explicit `sorry`, `admit` or new `axiom` declaration. No Lean/Lake/CI/Axiom-audit executed; the previous branch's historical uncompiled H11–H13 dependencies still need checking. This is not a proof certification.
+
+**NEXT BISECTION:** the now narrower G1.10 obligation is **cross-prime** original generic-norm coherence: the local K-ratio `rho_v` has only been shown independent of omega *atlas at fixed v*, not independent of height-one prime `v`. Construct the single original generic K-linear finite-flat norm, identify each localized restriction with it, and glue a global original O_K-line isomorphism. Then G1.11 actual intrinsic Deligne pairing/divisor-choice independence, intrinsic lci cotangent determinant and embedding independence, one canonical Mumford-13 section and vertical orders, and original GAGA/Quillen/Noether comparison remain open.
+
+---
+
 ## 2026-10-13 takeover reverse-bisection: original S6 map normal form (source only)
 
 See [the full five-gate theorem-backward audit and current L1-L8 leaf register](MUMFORD_REVERSE_BISECTION_2026-10-13.md).
