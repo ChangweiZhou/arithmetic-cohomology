@@ -151,16 +151,24 @@ theorem originalSpinAssociatedOddHilbertMode_closedGraph_coefficient
           (U.symm g) := by
     change inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p))
       g = _
-    conv_lhs => rhs; rw [← U.apply_symm_apply g]
-    exact U.inner_map_map _ _
+    calc
+      inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p)) g =
+          inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p))
+            (U (U.symm g)) := by rw [U.apply_symm_apply]
+      _ = inner ℂ (originalSpinPhysicalOddFourierBasis c a b hb p)
+            (U.symm g) := U.inner_map_map _ _
   have hF :
       inner ℂ (originalSpinAssociatedOddHilbertMode c a b hb p) f =
         inner ℂ (originalSpinPhysicalOddFourierBasis c a b hb p)
           (U.symm f) := by
     change inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p))
       f = _
-    conv_lhs => rhs; rw [← U.apply_symm_apply f]
-    exact U.inner_map_map _ _
+    calc
+      inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p)) f =
+          inner ℂ (U (originalSpinPhysicalOddFourierBasis c a b hb p))
+            (U (U.symm f)) := by rw [U.apply_symm_apply]
+      _ = inner ℂ (originalSpinPhysicalOddFourierBasis c a b hb p)
+            (U.symm f) := U.inner_map_map _ _
   rw [hG,hF]
   exact hBasis
 
