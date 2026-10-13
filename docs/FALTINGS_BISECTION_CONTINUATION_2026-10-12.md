@@ -81,3 +81,43 @@ No equality was inferred from the two reduced complex points. This is a source-l
 **Next bisection:** For G-2, distinguish the symmetric-square quotient of the parameter scheme (not yet constructed), descent of the equivariant finite-flat double family, and matching the descended family to the actual universal effective Cartier divisor. In particular, characteristic zero of ℂ permits finite-group invariant theory locally, but proof of local invariant rings and gluing to a scheme quotient cannot be replaced by a scalar symmetric expression. Existing \`D\` swap and its diagonal identity provide only the covariance prerequisites.
 
 **Acceptance:** New Lean file committed to the existing \`codex/faltings-branch\`; neither this file nor the preceding swap-descent proof was compiled. All new source remains U.
+
+
+## Iteration 11 — cartesian original relative swap (U)
+
+**Starting branch head:** \`d48794a730a6937bd94d2625d0e0f6238f15cd18\`.
+**Lean source commit:** \`401f8458605cd3c823ac73d882f0f5239ecdd038\`.
+**New proof candidate:** \`RequestProject/Archimedean/ComplexFibreOriginalOrderedUniversalDoubleSwapCartesian.lean\`.
+
+### Backward bisection and repair
+
+The preceding rounds supplied (as source U) an actual \`τ_D:D→D\` over \`τ_B:B→B\`, with \`τ_D²=id\`, and its scheme-theoretic diagonal restriction. The next obstruction for descending the real original finite family is a **cartesian transport square**, not mere equality of its two pointwise fibres.
+
+1. Upgrade the original D-swap to \`IsIso τ_D\` using its *proved involution*, similarly \`IsIso τ_B\`. These are TRUE original morphisms, not a family of abstract vector-space linear equivalences.
+2. Use the independently pinned \`IsPullback.of_horiz_isIso\` with the original \`τ_D≫d=d≫τ_B\` to produce the cartesian square \`(τ_D,d,d,τ_B)\`.
+3. Obtain the canonical scheme isomorphism \`D ≅ D×_{B,τ_B}B\`, verify BOTH true projections equal \`τ_D\` and \`d\` respectively. This captures the original nonreduced collision via genuine scheme base change.
+
+These are useful *equivariant descent input data* but do **not** construct \`Sym² X_ℂ\` or prove descent effective. All statuses remain source-only U.
+
+### Remaining gaps after iteration 11
+
+| ID | Remaining first producer / dependency | State |
+|---|---|---|
+| G-0 | Elaborate/kernel-check newly drafted universal double, finite-flat, swap, diagonal and cartesian transport (including pinned API correctness and axiom inspection) | U; **unvalidated** |
+| G-1 | Diagonal scheme-theoretic swap fixed on actual nonreduced \`D_Δ\` | U source candidate, iteration 10 |
+| G-2a | Cartier original equivariant transport \`D ≅ D×_{B,τ_B}B\`, both projections and involutive 1-cocycle | **U source candidate, iteration 11**; true descent still open |
+| **G-2b** | **Construct original scheme \`Sym²(X_ℂ)\`** with actual geometric quotient morphism \`q:B→Sym²(X_ℂ)\` and affine-local invariant ring identifications on true original curve charts, including ramified diagonal | **M; next first missing geometric producer** |
+| G-2c | Descend original actual finite-flat double family, both Cartier divisor ideal and incidence quotient along \`q\`; verify local ↔ global gluing | M, follows quotient geometry + equivariance |
+| G-3 | Original coherent 2-point \`H⁰/H¹\` determinant filtration, exact connecting maps and Koszul/graded signs incl first jets | M |
+| G-4 | Global smooth positive original Green \`O(p)\` sheaf-metric atlas, especially distinct-chart pole gluing | M |
+| G-5 | Original genus-normalized Bergman/Arakelov area, Hodge identification | M |
+| G-6 | Original Green/jet determinant isometry, adjacent-swap and full theta/Picard curvature descent | M |
+| G-7 | True horizontal/vertical/infinite/principal arithmetic RR attachment | M |
+| G-8 | Original paper Theorems 2/4/5: Haar, theta-height, surface component geometry | M |
+| G-9 | Original Noether/Mumford, elliptic delta/eta global normalizations (distinct branches) | M |
+| G-10 | Actual global arithmetic-divisor/section/unit lattice and class pole; covering lift/projection for T8/T9 | M |
+| G-11 | Original 2021 semistable/plumbing family and moving-surface Green/delta estimates | M |
+
+**Next iteration leaf for G-2b:** identify a real original affine curve coordinate neighborhood stable under factor swap, construct the affine invariant subalgebra of \`Γ(U×U,O)\`, prove its symmetric-coordinate presentation, produce the true \`Spec\` quotient charts and restriction gluing, and only then obtain the original \`q:B→Sym²(X)\`. Local symmetric-polynomial algebra without original scheme charts and gluing is insufficient.
+
+**Acceptance:** third new code module committed to original branch; pinned categorical lemma inspected as source, but no Lean/Lake/CI/axiom check. No original Faltings theorem reclassified as proved.
