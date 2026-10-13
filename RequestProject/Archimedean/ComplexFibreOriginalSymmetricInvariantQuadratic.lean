@@ -147,7 +147,7 @@ theorem originalInvolutiveAffineQuotientMap_isIntegral
     IsIntegralHom (originalInvolutiveAffineQuotientMap τ) := by
   letI : Algebra (originalInvolutiveFixedSubalgebra τ) A := inferInstance
   have h := originalInvolutiveFixedSubalgebra_isIntegral τ hτ
-  apply IsIntegralHom.spec
-  exact h
+  rw [IsIntegralHom.SpecMap_iff]
+  exact algebraMap_isIntegral_iff.mpr h
 
 end ArithCoh.Archimedean
