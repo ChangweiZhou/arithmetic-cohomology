@@ -231,3 +231,37 @@ Noether/zeta/2021, gap 4 global Green metric/theta, gap 3 genuine
 rank-two Cartier descent, gap 2 target multi-chart descent.
 
 **Validation:** source-only U; Lean/Lake/kernel were not run.
+
+
+## Iteration 83 — gap 1 bisection refinement: canonical fixed-principal Γ equivalence
+
+The iteration-82 actual fixed-principal localization `IsLocalization.Away s T`
+is now promoted to the **canonical algebra equivalence**
+`Localization.Away s ≃ₐ[S] Γ(D_A(s),O)^(τ|D_A(s))` on the
+SAME original sheaf, for EVERY original fixed s∈S=Γ(B_U,O)^τ.
+The original source involution, restriction map and ℂ scalar
+structure are retained: `ComplexFibreOriginalSymmetricFixedPrincipalSheafEquiv.lean`
+builds the actual equiv via the pinned `IsLocalization.algEquiv`,
+its full regular-section ring hom, and the literal original
+restriction equation on all invariant coefficients.
+
+This supplies an exact true-original local fixed-ring sheaf
+equalizer on ALL affine-chart principal opens; not just on a
+finite chosen orbit-norm cover. The homogeneous coefficient
+normalization is derived from `AlgEquiv.commutes`, not added
+as a compatibility axiom. A final ring hom extensionality
+statement rules out independent rescalings on the localized
+coefficient ring.
+
+**First remaining sheaf gap:** compare the very same canonical
+map with the *geometric* restriction
+`(q_U∣D(s)).appTop` as a morphism of the original quotient
+principal-ring sheaf, then prove naturality for all inclusions
+and common refinements across distinct original quotient charts.
+Only after the sheaf maps glue can gap 2's full nonaffine
+scheme quotient be completed.
+
+All five user-requested priorities have now been traversed
+in exact order 5→4→3→2→1, with two extra bisections on gap 1.
+The endpoint and acceptance boundaries for 5,4,3,2 remain
+as recorded. This is source U, not a kernel-verified completion.
