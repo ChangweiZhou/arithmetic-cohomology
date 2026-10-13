@@ -247,7 +247,7 @@ theorem originalOmegaLocalPositiveNormScalar_atlasChange :
   have hcb := originalCartierBAtlasChangeScalar_ne_zero v C E a b
   unfold originalOmegaLocalPositiveNormScalar
   rw [hp, ht, hb]
-  exact positiveNormRatio_change v C E a b
+  exact positiveNormRatio_change
     (originalOmegaQ1LocalScalar v C E b)
     (originalOmegaSquaredQ2LocalScalar v C E b)
     (originalCartierBLocalScalar v C E b)
