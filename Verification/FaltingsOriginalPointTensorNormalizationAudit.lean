@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPointTensorNormalization
+
+#print axioms ArithCoh.Archimedean.originalClosedImmersion_idealTensor_section_mul
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionKernelTensorIso_section_mul
+#print axioms ArithCoh.Archimedean.complexFibreOriginalTwistedPointInsertionKernelTensorIso_section_mul
