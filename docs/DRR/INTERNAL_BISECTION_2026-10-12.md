@@ -1018,16 +1018,138 @@ D6 P1 original fixed-map numerical arithmetic Noether;
 D7 P2 unrun typechecking, transitive axioms and full
 branch integration.
 
-## Current remaining-gap register (post Round 18)
+## Round 19: original threefold sheaf associator through the real S6 source exchange
+
+All changes are on the SAME pre-existing `codex/drr-branch`; NO Lean
+compilation, kernel verification, CI or axiom printing was run.
+Every new theorem is an **UNCOMPILED SOURCE CANDIDATE**, and may need
+mechanical Lean API/elaboration repairs before the conclusion is certified.
+
+**Committed source sequence** (each step uses actual original objects):
+- `a15faf8813`, `a2e37ea109`:
+  `Divisor/ChartTensorTripleAssociator.lean` constructs the two genuine
+  nested chartTensor sheaf paths to one product-cocycle chart line,
+  and proves their original nested-pure-section normalization,
+  using the already written triple chart multiplication identity.
+- `dbc53198e4`:
+  `Divisor/FramedTensorTripleAssociator.lean` transports both actual
+  chart paths through arbitrary original line-bundle frame
+  isomorphisms and gives the nested-pure normalization for the
+  resulting actual frame associator.
+- `fd29fa7ee3`:
+  `Divisor/OriginalTensorAssociatorNormalization.lean` specializes
+  those frame computations to the EXACT common-frame choices
+  in the PRE-EXISTING `HorizontalIteration.tensorAssocLineIso`.
+  The proposed `tensorAssocLineIso_section` says that its genuine
+  module-sheaf morphism sends
+  `(x⊗y)⊗z` to `x⊗(y⊗z)` under the TWO
+  original sheafification units.
+- `926e326cae`:
+  `Divisor/OriginalNestedTensorSwap.lean` combines that
+  original frame-built associator with the Round-18 matched
+  canonical/frame commutor to construct the ACTUAL
+  `F⊗(G⊗H) ≅ G⊗(F⊗H)` sheaf iso. It proves the precise
+  nested pure-section law
+  `x⊗(y⊗z) ↦ y⊗(x⊗z)`.
+- `d935d27796`:
+  `Divisor/OriginalDoubleKernelPureExchange.lean` forms the
+  actual nested Cartier ideal multiplication sheaf maps and
+  proves `a⋅(b⋅n)=b⋅(a⋅n)` on EVERY original nested pure
+  section using true `idealMulPresheaf` multiplication.
+- `6c6fc58711`:
+  `Divisor/NestedTensorLocalSections.lean` derives from the
+  ALREADY-PROVED
+  `sheafTensorSection_surjective_on_frame` that every
+  original section of `G⊗H` is **locally** representable by
+  a sectionwise tensor after restriction to a common rank-one
+  frame. It does **NOT** assert the generally FALSE
+  global surjectivity `Γ(G)⊗Γ(H)→Γ(G⊗H)`.
+- `588ff6a49a`:
+  `Divisor/SheafTensorSectionRestriction.lean` states the
+  genuine section restriction square for the original
+  sheafification unit (from naturality of that same
+  adjunction unit) and for original O-module sheaf maps.
+- `e7cd5fe0b3`:
+  `Divisor/NestedSheafTensorHomExt.lean` upgrades the
+  nested-pure test to a true ORIGINAL SHEAF-MORPHISM
+  extensionality theorem for locally rank-one inner factors,
+  using local tensor-section surjectivity and
+  `TopCat.Sheaf.eq_of_locally_eq'` to glue the pointwise-open
+  equalities. No false global tensor-section hypothesis.
+- `0c4137a9a8`:
+  `Divisor/NestedIdealActionSheafExchange.lean` applies
+  that sheaf locality theorem to the earlier exact
+  original two-Cartier multiplication law, yielding an
+  equality of the ENTIRE nested ideal-action sheaf
+  morphisms under the matched intrinsic swap.
+- `4c47968515`:
+  `Divisor/OriginalDoubleKernelExchange.lean` constructs
+  `originalDoubleKernelTensorIso`, the two unchanged
+  original `twistDownTensorIso` maps, and uses Round 17's
+  `originalOrderedSheafInjection_doubleTensorAction`
+  plus new nested-action exchange to derive:
+  `originalDoubleKernelSheafInsertion_exchange`,
+  an equality of the TWO original geometric Cartier
+  kernel-inclusion composites (with the normalized swap);
+  and `originalDoubleKernelS6Cech_exchange`, the precise
+  exchange equality for the unchanged ORIGINAL S6
+  `commonCechTruncation` chain maps, via the existing
+  `originalOrderedCech_exchange_of_originalSheafSquare`
+  and Round-18 equality of the old and normalized swaps.
+- `e8207760dc`: new
+  `OriginalDoubleKernelExchangeAudit.lean`, 18 named
+  `#print axioms` commands, ALL **UNEXECUTED**.
+
+**Crucial bisection conclusion (not full D2 completion):**
+the original double-Cartier kernel SHEAF and original S6 SOURCE CHAIN
+exchange now have an end-to-end proposed source proof through
+actual tensor/ideal multiplication and correct sheaf gluing,
+with NO freely assumed CUBE, DRR or H¹-acyclicity.
+This does **NOT** give an isomorphism of the two supported-quotient
+INTEGRAL DETERMINANT LINES, the graded/Koszul scalar/sign,
+or equality of the TWO ORIGINAL `arithmeticTwoStageInsertion`
+integral linear equivalences. Source-only proofs are not
+certified until Lean typechecks and audits their dependencies.
+
+**Gap list at Round 19 end:**
+- **D1 P0**: actual universal moving/primitive-section theorem giving
+  finite-flat horizontal `E,F` with `O(E-F)≅L` for EVERY original
+  invertible `L`, or a genuinely supported VERTICAL derived
+  determinant CUBE retaining H¹ and torsion.
+- **D2 P0**: realize the true two-Cartier supported-quotient
+  filtration in the ORIGINAL global finite-flat H⁰/S6 models
+  (no assumption of arbitrary affine R-finiteness); construct the
+  corresponding two integral quotient determinant comparison maps,
+  prove Koszul sign, and establish equality of the actual
+  `arithmeticTwoStageInsertion E F` and `F E`
+  after the source chain square. Then upgrade to
+  canonical globally graded integral CUBE/VAR for arbitrary L,
+  presentation/embedding independence, and GENUINE geometric
+  curve base-change. The new source sheaf/S6 exchange is
+  **UNCOMPILED**, not accepted certification.
+- **D3 P1**: genuine global original H⁰(omegaAdj⊗L⁻¹),
+  algebraic cup/residue trace, H⁰ GAGA and ORIGINAL S6
+  integral determinant-lattice comparison.
+- **D4 P1**: true cohomological Quillen determinant norms and
+  Bott–Chern anomaly on the same actual geometric map.
+- **D5 P1**: normalized original map constants, signs,
+  2π factors and Deligne/Faltings/Jorgenson/Wentworth comparisons.
+- **D6 P1**: fixed-original-comparison scalar Noether arithmetic
+  degree, without the impossible universal isometry degree bridge.
+- **D7 P2**: typecheck/repair all new sources, run transitive
+  axiom probes, whole-branch dependency and CI certification
+  (user-requested NO compilation maintained this round).
+
+## Current remaining-gap register (post Round 19)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Normalize the original FRAME-BASED THREE-FACTOR tensorAssocLineIso against the sheafification unit; combine it with newly compared canonical/frame commutor and original nested action to prove the full double-kernel sheaf inclusion exchange, then supported global S6 quotient/Koszul signed insertion, graded integral CUBE/VAR, embedding independence and geometric base change | Round 18 real chart swap and triple chart associativity, exact frame/canonical commutor comparison and original double-twist integral Lambda transport agreement; source UNCOMPILED |
+| D2 | P0 | Instantiate the ACTUAL double-Cartier supported quotient determinant filtration inside the unchanged global finite-flat S6 H0/lattice models; establish quotient determinant comparison, graded Koszul signs and equality of original two-stage arithmeticInsertion maps, then global canonical integral CUBE/VAR, embedding/presentation independence and genuine curve base change | Round 19 source-only frame associator, local tensor-sheaf Hom extensionality, full original double-kernel sheaf-inclusion and S6 CHAIN-MAP exchange written, UNCOMPILED and not a completed determinant exchange |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** prove the frame-constructed sheaf tensor commutor and associator used by `doubleTwistDownCommutes` respect the original multiplication `idealMulKernel`; use the now sourced equality of the two original sheafified multiplication maps to discharge `originalOrderedCech_exchange_of_originalSheafSquare`. Then attach the original S6 quotient filtration and graded insertion sign. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
+**Next bounded D2 producer:** identify the two ORIGINAL global finite-flat supported quotient S6 H0 determinant models with the double Cartier quotient filtrations, preserving H¹ of ambient/kernel and original integral lattices. Produce the actual signed determinant exchange and prove the E/F vs F/E two-stage `arithmeticInsertion` square. The preceding source chain should first undergo non-compiling static API review; no kernel acceptance can be inferred without the user-requested deferred Lean compilation. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
