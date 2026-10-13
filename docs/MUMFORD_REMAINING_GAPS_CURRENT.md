@@ -187,3 +187,6 @@ The 8 new Lean modules are:
 **Status change:** Original arbitrary-atlas intrinsic section comparisons and source/target exterior/dual atlas transport coherence are AUTHORED; the G1.9 outer norm naturality proof is an EXACT CONDITIONAL CONSUMER. The still-open mathematical source theorem is the actual sheaf-tensor multiplication naturality `μ_a=μ_b` across different atlases. The same-cover framed-gauge identification may remain an independent comparison audit but no longer needs to be assumed if the intrinsic equality is proved directly.
 
 **No falsely closed gates:** G1.9 is still OPEN. G1.10, G1.11, G2 and G3 remain OPEN. G1.8 has only an uncompiled full source-level map candidate.
+
+
+**H6 source-only consistency correction:** `384ac646` fixes application arity in `OriginalS6HeightOneIntrinsicMultiplicationLocalization.lean` after Lean's unused atlas parameter is omitted from the declaration. No compilation or kernel certification; the mathematical gap `μ_a=μ_b` remains open.
