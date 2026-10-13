@@ -1,7 +1,4 @@
-import RequestProject.SerreLambda.SheafTensorFrameCoordinates
-import RequestProject.SerreLambda.LineInverseNaturality
-import RequestProject.RelativeCanonical.ChartTensor
-import RequestProject.RelativeCanonical.LineRepresentation
+import RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore
 
 /-!
 # The genuine CHARTED tensor-line isomorphism has multiplier ONE on frame generators
@@ -86,6 +83,9 @@ theorem framedTensorToLineIso_coordinate
           (lineFrameIso U B hU).inv).app W
           (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y))))) = _
   rw [sheafTensorSection_map, chartTensorIso_section]
+  change (D i).e W hW ((lineFrameMap U D hU).app W
+    (chartSecMul hprod ((lineFrameIso U A hU).inv.app W x)
+      ((lineFrameIso U B hU).inv.app W y))) = _
   rw [lineFrameMap_coordinates]
   simp only [chartSections_apply, chartSecMul_apply, map_mul]
   change chartSections (lineFrameCocycle U A) i hW
