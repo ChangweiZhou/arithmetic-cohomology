@@ -4,7 +4,7 @@ public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Tactic.Ring
 
-/-! Actual Mathlib Dedekind eta logarithmic product at a genuine upper-half-plane period; uncompiled source candidate. Absolute summability and
+/-! Actual Mathlib Dedekind eta logarithmic product at a genuine upper-half-plane period. Absolute summability and
 nonvanishing are produced from the existing q-product, so no logarithmic
 identity or product normalization is assumed. -/
 
@@ -32,6 +32,7 @@ theorem eta_norm_eq_exp_log_product (z : ℍ) :
     ← Real.rexp_tsum_eq_tprod hp (eta_log_norm_terms_summable z),
     Periodic.norm_qParam, ← Real.exp_add]
   congr 1
+  rw [UpperHalfPlane.coe_im]
   ring
 
 theorem eta_log_norm_eq_log_product (z : ℍ) :
