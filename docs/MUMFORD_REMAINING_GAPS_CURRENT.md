@@ -1,3 +1,9 @@
+## 2026-10-13: original arithmetic conormal exterior coordinates checked
+
+The actual global conormal frames now have normalized top-exterior coordinates: their ordered wedge maps to one, and the original determinant cocycle is exactly the exterior-coordinate change on every common open. The existing ExteriorFrameTransition proof, exact-body ConormalExteriorFramesCore and actual arithmetic specialization passed, together with six ordinary standard-axiom reports.
+
+The import-preserving ConormalExteriorFrames facade remains UNCOMPILED. The next precise boundary is the genuine presheaf restriction and sheafification comparison with the same global determinant line, followed by unit-coordinate normalization and same-sheaf atlas coherence. Different-embedding/intrinsic dualizing identification, fixed-reference S6 transport, canonical Mumford section/orders and descent remain open. See MUMFORD_ACTUAL_CONORMAL_EXTERIOR_COORDINATES_2026-10-13.md.
+
 ## 2026-10-13: actual ambient canonical pullback and adjunction candidate checked
 
 ProjectiveCanonicalLineCore derives local frames of the original canonical projective twist from its genuine coordinate charts. OriginalArithmeticAdjunctionLine pulls that same twist back along the arithmetic curve's actual embedding and combines it with the checked actual normal determinant line. The resulting global embedded adjunction candidate is locally rank one. Both producers and five ordinary standard-axiom reports passed on the first check; no target frame or invertibility assumption is supplied.
