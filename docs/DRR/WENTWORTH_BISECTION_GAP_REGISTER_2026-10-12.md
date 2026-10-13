@@ -881,3 +881,66 @@ All eight were read back from the SAME branch; static source scan found zero lit
 9. **G5 — OPEN:** actual Faltings delta/genus-one anchor and unconditioned bosonization normalization.
 
 **Mathematical accounting:** the previous first gap `Continuous P.fullRawSewing` is **SOURCE-CANDIDATE FILLED** and its one-premise compact-preimage reduction is now an **UNCONDITIONAL SOURCE-CANDIDATE**. Neither can be described as kernel-certified because user prohibits Lean/lake compilation. Next mathematics is global T2/closed moving physical equivalence graph; do not redo raw compactness, already sourced two-variable atlas, old Haar multiplier, or the Mumford polynomial node algebra.
+
+
+## LATEST — thirteenth G1C bisection (2026-10-12): original full physical seam kernel + genuine quotient + global T2
+
+**Authoritative updated per-iteration gap list:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md), thirteenth G1C iteration. Starting head `487b57aae5252ac17c3b56a33d027a2de9504bd0`; last mathematical source head before logs `d220624aa6031495f9a3295659ff631f27e91194`. FOURTEEN new source-only original geometry Lean modules committed on existing `codex/wentworth-branch`, with a few targeted corrections, all `[skip ci]`. No Lean/lake compilation, GitHub Actions, axiom audit or branch creation. Static direct GitHub read-back confirmed all 14 modules and zero literal `sorry`/`admit`/`axiom` declaration lines. **Every theorem is an UNCOMPILED SOURCE CANDIDATE, not kernel-verified.**
+
+### Bisection of the preceding FIRST mathematical gap
+
+The prior twelfth round had the true original full-disk complex relative atlas, locally holomorphic t=zw projection, actual continuous SURJECTIVE physical moving-cut raw→sewn map, and source-level unconditional compact inverse images for all compact original parameter sets including t=0. But the corrected sewn target's **global Hausdorffness** was NOT a consequence of those results: a continuous quotient of compact Hausdorff raw slices can still fail T2.
+
+This round split global T2 into three logically independent checks, each now populated with a source-level mathematical theorem candidate:
+
+**(1) Exact FULL original physical equivalence and its CLOSED graph.** Reuse the previously source-built fixed-t `CutGlued` theorem `inclPlus_eq_inclMinus_iff`: same-component original curve points do not collapse; opposite components are identified only on the balanced physical reciprocal seam. At t=0 the old central `Quot` identifies EXACTLY the two unchanged original marked centers. Construct a SINGLE full-disk complex seam coordinate space
+```
+(t,z,w): t∈D,  ||z||=||w||=sqrt(||t||),  z*w=t.
+```
+It is CLOSED in the jointly varying complex coordinate product, and its restriction above any compact parameter set K is a CLOSED subset of `K×closedBall(0,R0)^2`, hence COMPACT. The old original marked inverse charts map it continuously into the SAME allowed two-original-curve raw carrier. At t=0 its only point is (z,w)=(0,0); at t!=0 it exactly parameterizes both ends of the actual old matched seam. The old angular-pair classification provides the CONVERSE that every opposite-component equal `fullRawSewing` class comes from one of these physical complex triples. The ENTIRE full physical sewing kernel is therefore exactly the diagonal plus BOTH oriented compact seam images. Its restriction over compact K is COMPACT and CLOSED in the raw Hausdorff product. Distinct raw parameter pairs are automatically outside the kernel; for same-parameter pairs, local compact base neighborhoods allow the compact-base closedness to be promoted to **GLOBAL `fullRawSewingKernel_isClosed`** without an invalid infinite-union argument.
+
+**(2) Physical quotient topology equals the CORRECTED five-source sewn topology.** A closed raw relation does NOT imply target Hausdorffness if the target was given a different coarser topology. The corrected sewn family uses the old noncentral Quot, original central Quot, node Ω, and TWO original full-disk curve cores. The old and central quotient and both unchanged curve-core sources have the necessary exact open-preimage comparisons. The nontrivial NODE Ω case is handled by the two CLOSED physical halves `Ω_plus={|w|≤|z|}`, `Ω_minus={|z|≤|w|}`: together they cover Ω, including its original central axes; each has a continuous original raw section given by `(t=zw,oldPlusMarkedChart.symm z)` or `(t=zw,oldMinusMarkedChart.symm w)`, and the physical full sewing of each equals the corrected Ω node attachment point even at zero. If a target subset V has an OPEN full raw sewing preimage, then its node-chart preimage is OPEN on BOTH closed sectors, and by the finite CLOSED cover test OPEN on Ω. All FIVE corrected source preimages are therefore OPEN, giving
+```
+IsOpen V  ↔  IsOpen (fullRawSewing⁻¹ V)
+```
+and `fullRawSewing_isQuotientMap`. This does NOT assume a continuous global node raw section (which would be inappropriate along the physical seam).
+
+**(3) CLOSED physical quotient and global T2.** For any CLOSED raw A and compact parameter K, its sewing saturation over K is the SECOND projection of the COMPACT kernel over K intersected with the CLOSED original first-coordinate requirement `x∈A`. It is therefore COMPACT/CLOSED in the actual original RAW Hausdorff carrier. Use local compact complex-parameter neighborhoods to promote this to GLOBAL CLOSED saturation, not an incorrect infinite union of closed sets. The proven physical quotient-topology equality then makes the literal `fullRawSewing` a CLOSED quotient map.
+
+Each real original sewn equivalence class is CLOSED because the complete physical kernel graph is globally closed. It is COMPACT because physical sewing preserves the exact complex parameter, so each class lies in an ORIGINAL compact raw single-t fibre; being closed inside that compact original fibre, it is compact. For two distinct sewn total-space points, their raw preimage classes are disjoint compact subsets of the Hausdorff original raw carrier. Use `SeparatedNhds.of_isCompact_isCompact` to obtain disjoint open RAW neighborhoods, then the complement images under the CLOSED quotient map give disjoint OPEN neighborhoods in the actual corrected sewn family. This is the SOURCE-CANDIDATE global theorem
+`originalExtendedTotal_t2Space_repaired : T2Space P.ExtendedPoints`
+for the SAME original t-varying two-projective-curve sewing and original marked central Quot. No direct T2 assumption on the target was used.
+
+### Exact fourteen new modules
+
+All under `RequestProject/Archimedean/`:
+
+1. `WentworthPlumbingOriginalFullDiskSeamCoordinatesCompact.lean`
+2. `WentworthPlumbingOriginalFullDiskSeamRawGraphCompact.lean`
+3. `WentworthPlumbingOriginalFullDiskSeamRawPairSameSewing.lean`
+4. `WentworthPlumbingOriginalFullDiskSewingNoncollapse.lean`
+5. `WentworthPlumbingOriginalFullDiskSeamConverseNonzero.lean`
+6. `WentworthPlumbingOriginalFullDiskSewingKernelExact.lean`
+7. `WentworthPlumbingOriginalFullDiskSewingKernelCompactClosed.lean`
+8. `WentworthPlumbingOriginalFullDiskNodeClosedSectorRawSections.lean`
+9. `WentworthPlumbingOriginalFullDiskNodeSectorRawSameSewing.lean`
+10. `WentworthPlumbingOriginalFullDiskNodeQuotientOpenTest.lean`
+11. `WentworthPlumbingOriginalFullDiskSewingQuotientTopology.lean`
+12. `WentworthPlumbingOriginalFullDiskSewingKernelGloballyClosed.lean`
+13. `WentworthPlumbingOriginalFullDiskSewingClosedMap.lean`
+14. `WentworthPlumbingOriginalFullDiskExtendedHausdorff.lean`
+
+All 14 read back from GitHub; no literal `sorry`, `admit` or `axiom` declarations on new source lines. Two source-only corrections addressed the balanced circle nonnegativity API guess (`Real.sqrt_nonneg` now used) and the proper dependent `Sigma` quotient equality extraction in old fixed-t same-side noncollapse. **NO compilation/kernel certification**, and these source candidates may contain tactic or dependency errors.
+
+### UPDATED ordered remaining gaps after thirteenth iteration
+
+1. **G1C-3D3 — FIRST MATHEMATICAL OPEN LEAF:** actual ORIGINAL central analytic local RING / sheaf identification with convergent `ℂ{z,w}/(zw)` and normalization by the two unchanged old projective marked curves. The corrected global original total `IsManifold ℂ²`, holomorphic parameter, T2/Hausdorff and compact parameter inverse-image statements are now SOURCE CANDIDATES, but none automatically gives this singular central-fibre analytic stalk. Distinguish polynomial Mumford `NodeRing ℂ 0 = ℂ[x,y]/(xy)` from the actual convergent analytic germ. Build the local analytic structure sheaf of the zero locus of t in the exact Ω chart and the multiplication ideal; prove its stalk is `ℂ{z,w}/(zw)`, with the normalization map matching the unchanged original plus/minus marked inverse charts.
+2. **G1C-3E3b — OPEN:** analytic relative flatness/semistability and proper **HOLOMORPHIC morphism**, relative smoothness outside the central node, and any original genus/stability assumptions. Do not simply relabel compact-preimage+T2 as a certified proper flat analytic morphism.
+3. **G1C-3F — OPEN:** exact identity of old separately constructed fixed-t projective-curve `CutGlued` topology/analytic charts with fibres induced from the corrected full analytic family. Source-level old/family maps exist but the induced analytic isomorphism is not complete.
+4. **G1C-4 — OPEN:** original physical full Arakelov/global harmonic Dirichlet extension and signed normal/H¹ trace boundary geometry on the actual sewn compact curves.
+5. **G2 — OPEN:** real original primed jump determinant, relative trace/zeta/Fredholm and normalized factor 1/2.
+6. **G3 — OPEN:** actual original BFK/disk determinant with precise zero mode, metric, length and normalization.
+7. **G4 — OPEN:** original Fay/period/prime-form/Arakelov and Polyakov–Alvarez anomaly on SAME proper relative family.
+8. **G5 — OPEN:** real Faltings delta, genus-one normalization and full unconditioned Wentworth bosonization coefficient.
+
+**NEXT first mathematical bisection:** Convergent analytic local ring of the corrected original central node, with actual original marked curve normalization, not the detached Mumford polynomial node ring. The induced fixed-t analytic fibre comparison G1C-3F is an independent viable follow-on. Do not reproduce the completed source-level full-disk raw compactness, closed equivalence or quotient topology. All results remain UNCOMPILED Lean SOURCE CANDIDATES; no false kernel-certification claims.
