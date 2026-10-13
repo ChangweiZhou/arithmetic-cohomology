@@ -139,4 +139,40 @@ theorem originalDoubleIdealAction_exchange :
   intro e f s
   exact originalDoubleIdealAction_pure ι κ N W.unop e f s
 
+/-- The constructed two-ideal multiplication, on an ACTUAL
+sheafification of the original triple presheaf, followed by the genuine
+counit to the unchanged coefficient SHEAF N.
+This source sheaf is explicitly displayed instead of claiming without
+proof that iterated sheafTensor is definitionally associative. -/
+def originalDoubleIdealActionSheaf :
+    (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).obj
+      (PresheafOfModules.Monoidal.tensorObj (R := X.presheaf)
+        (PresheafOfModules.Monoidal.tensorObj (R := X.presheaf)
+          (originalCartierIdeal ι).val (originalCartierIdeal κ).val) N.val) ⟶ N :=
+  (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).map
+      (originalDoubleIdealAction ι κ N) ≫
+    (ArithCoh.RelativeCanonical.sheafifyUnderlyingIso N).hom
+
+/-- Its exchange counterpart on the identical ORIGINAL sheafified
+triple-tensor carrier. -/
+def originalDoubleIdealActionSwappedSheaf :
+    (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).obj
+      (PresheafOfModules.Monoidal.tensorObj (R := X.presheaf)
+        (PresheafOfModules.Monoidal.tensorObj (R := X.presheaf)
+          (originalCartierIdeal ι).val (originalCartierIdeal κ).val) N.val) ⟶ N :=
+  (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).map
+      (originalDoubleIdealActionSwapped ι κ N) ≫
+    (ArithCoh.RelativeCanonical.sheafifyUnderlyingIso N).hom
+
+/-- Honest equality of the two maps of ORIGINAL module sheaves.
+The target is N itself; equality follows by sheafifying the
+independently checked original multiplication square. This does
+NOT assert the separate isomorphism of the source with the original
+double Cartier KERNEL or its full exact-sequence filtration. -/
+theorem originalDoubleIdealActionSheaf_exchange :
+    originalDoubleIdealActionSheaf ι κ N =
+      originalDoubleIdealActionSwappedSheaf ι κ N := by
+  unfold originalDoubleIdealActionSheaf originalDoubleIdealActionSwappedSheaf
+  rw [originalDoubleIdealAction_exchange ι κ N]
+
 end ArithCoh.DRR.Divisor
