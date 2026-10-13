@@ -82,7 +82,12 @@ def OriginalFixedTwoCurvePlumbing.fullAdmissible
 and is genuinely OPEN in the original complex topology. -/
 theorem OriginalFixedTwoCurvePlumbing.fullAdmissible_isOpen :
     IsOpen {t : ℂ | P.fullAdmissible t} := by
-  change IsOpen (Metric.ball (0 : ℂ) ((Real.exp a0)^2))
+  have hEq : {t : ℂ | P.fullAdmissible t} =
+      Metric.ball (0 : ℂ) ((Real.exp a0)^2) := by
+    ext t
+    simp only [OriginalFixedTwoCurvePlumbing.fullAdmissible,
+      Set.mem_setOf_eq, Metric.mem_ball, dist_zero_right]
+  rw [hEq]
   exact Metric.isOpen_ball
 
 /-- Actual complex base points t, including the central
