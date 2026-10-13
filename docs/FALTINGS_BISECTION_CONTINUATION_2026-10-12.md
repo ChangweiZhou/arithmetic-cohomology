@@ -2545,3 +2545,58 @@ A final lemma transports iteration 51 to show **all arrows of this actual scheme
 **Next bisection:** use the pinned \`Functor.IsLocallyDirected.cond\` definition and actual iteration-55 source-based image intersection. For original affine U,V→W, let T=U∩V; if \`t_{UW}(x)=t_{VW}(y)\`, iteration 55 shows the common point is in \`image(t_{TW})\`, giving z∈Q_T. The previous strict nested transition cocycles and **global injectivity** of \`t_{UW},t_{VW}\` show its images in Q_U,Q_V are exactly x,y. This supplies the formal locally-directed instance. Then apply \`Scheme.IsLocallyDirected.isColimit\`/generic Scheme colimit API and avoid postulating the global quotient property before proving the actual q compatibility.
 
 **Acceptance:** source and gap ledger separately committed directly to current Faltings branch, no new branch, no Parshin edits, no Lean/Lake/CI/kernel check.
+
+
+## Iteration 57 — ACTUAL locally-directed symmetric quotient atlas and constructed global scheme colimit (U)
+
+**Starting HEAD:** \`9b04d84212eb529d417ffce9442c47266f511ee3\`.
+**Source commit:** \`1148b82b8ce0937092f8203a81c8dede1b614f3f\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricGluedScheme.lean\`.
+
+### Backward bisection and source amendment
+
+At iteration 56 the original quotient chart assignment U↦Q_U was constructed as a genuine Scheme functor \`Q\`, with every original nested transition map an open immersion, but no actual glued scheme existed. The critical missing hypothesis of Mathlib's locally directed colimit is not an arbitrary triple algebra identity: for original affines U,V⊆W and *two actual points* x∈Q_U,y∈Q_V with \`t_{UW}(x)=t_{VW}(y)\`, there must be a real point z of a common lower chart Q_T mapping to both.
+
+The new source proves precisely this for \`(Q ⋙ Scheme.forget).IsLocallyDirected\`, taking the ACTUAL original curve affine \`T=U∩V\`:
+1. The iteration-55 exact quotient Zariski image intersection in Q_W ensures the common image point lies in \`image(t_{TW})\`, giving z∈Q_T by a genuine scheme point lift.
+2. The source-proved STRICT nested quotient cocycles \`t_{TW}=t_{UW}∘t_{TU}=t_{VW}∘t_{TV}\` (iteration 35) transport this z to both paths.
+3. The source-proved **global injectivity** of actual t_UW,t_VW (iteration 49), not a false source-local-isomorphism shortcut, forces \`t_{TU}(z)=x\`, \`t_{TV}(z)=y\`.
+4. This supplies the literal \`Functor.IsLocallyDirected.cond\` witness with actual original affine T, the genuine inclusion arrows T→U,T→V and the actual original quotient point z.
+
+The pinned \`Mathlib.AlgebraicGeometry.Gluing\` directly constructs colimits of such diagrams: \`Scheme.IsLocallyDirected.isColimit\`, \`IsLocallyDirected.openCover\`, and the canonical open-immersion instances \`colimit.ι\`. The new source forms the **CONCRETE SCHEME**
+\[
+    \mathcal Q_{\mathrm{glued}}
+       := \operatorname{colim}_{U\subseteq X_{\mathbf C},\,U\ \mathrm{affine}}
+              \operatorname{Spec}\Gamma(U\times_{\mathbf C}U,\mathcal O)^{\tau_U}
+\]
+and defines each actual chart \`Q_U→𝒬_glued\` as the canonical colimit cocone arrow. It proves each such chart is a true **open immersion** and that these images jointly cover all underlying points of the new scheme. No supposed global Sym² representability or group quotient axiom is inserted into the construction.
+
+**Critical acceptance boundary:** this is **U, uncompiled**. Existence of a scheme colimit with these chart maps is not yet the mathematical identification of \`𝒬_glued\` as the original genuine \`Sym² X_C\`: the actual global ordered-product quotient \`B=X_C×_ℂX_C→𝒬_glued\` and its categorical universal property, proper/separated structure, exact collision/branch diagonal, universal Cartier double divisor descent, determinant insertion and Green/Arakelov RR remain independent missing producers.
+
+### Remaining gaps after iteration 57
+
+| ID | First remaining original proof producer | State |
+|---|---|---|
+| G-0 | Source-bound Lean elaboration/kernel/axiom proof certification of original symmetric quotient chain 9–57 and new diagram/colimit | U, not run |
+| J-0/I-0 | Narrow original Cartier first-jet and point insertion-filtration exactness | Reported checked P only for exact named endpoints |
+| I-1 | True product-ideal length-two double fibre/H¹/Cech/S6 insertion, determinant sign/metric | M |
+| S1c/S1d | Original affine common-neighborhood pair atlas and actual finite q_U | U 17–20 |
+| S2a/S2b | Actual nested quotient invariant-ring maps, proper norm-basic localizations and chart coverings | U 21–30 |
+| S2b-C3/C4 | Cartesian original principal quotient charts and true localized geometric/sheaf ring-map normalization | U 31–34 |
+| S2b-D1/D2 | Genuine nested quotient transitions, local target iso, global injectivity/open range and full open immersion | U 35–51 |
+| S2b-D3 | Pairwise overlap scheme isos, strict triple common refinement, exact saturated quotient image intersections | U 52–55 |
+| S2c indexed functor | TRUE original affine-open Scheme quotient diagram with identity and strict nested transitions | U 56 |
+| **S2c scheme gluing** | TRUE \`IsLocallyDirected\` for original quotient functor and **actual Scheme colimit with open-immersion charts and joint cover** | **U source iteration 57** |
+| **S2c global ordered quotient map** | **Construct the *original* \`B=X_C×_ℂX_C→𝒬_glued\` from local actual q_U on the true source open cover W_U, prove independence on actual W_U∩W_V via the nested q/r/t squares and glued colimit cocycle.** | **M — next first leaf** |
+| S2c universal quotient | Prove categorical quotient/coequalizer property, properness and separatedness, original diagonal ramification/collision | M |
+| S3/S4 | Descend actual original finite-flat ordered double and Cartier ideal to universal effective divisor | M |
+| M1–M4 | Global original smooth Green O(p), Bergman/Hodge area and metric/theta insertion | M |
+| R1–R4 | Actual arithmetic RR horizontal/vertical/infinite/principal increments | M |
+| V1/H1 | Original Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Mumford/Noether/Quillen/eta/delta comparisons | M |
+| Z1–Z4 | Actual divisor/H⁰-unit zeta, class pole and coverings | M |
+| D1–D3 | Faltings 2021 true semistable/plumbing moving Green/period/δ | M |
+
+**Next bisection:** construct a second TRUE functor \`B(U)=U×_ℂU\` with actual nested original pair-chart open immersions, together with the natural transformation \`q:B→Q\` whose squares were already proved in iteration 35. Then use the original ordered-pair atlas \`W_U⊆B\` of iterations 17–19 and the same locally directed colimit machinery to identify \`colimit BDiagram≅B\` and derive the actual global morphism to \`𝒬_glued\`. Prove the map restricts to exactly \`q_U\` on every original affine source chart; do not infer universality or separateness from its mere existence.
+
+**Acceptance:** new source and separate gap note committed on existing \`codex/faltings-branch\`; no Lean/Lake/CI/kernel check, no Parshin edit or new branch.
