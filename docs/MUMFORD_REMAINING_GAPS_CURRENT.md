@@ -1,3 +1,7 @@
+## 2026-10-13: actual same-atlas Cartier square checked
+
+The original line N and actual tensor square N⊗N now use the same produced atlas, with squared transitions derived and the native Cartier H0/intrinsic section square proved. The producer and ordinary audit4 passed first try. Original frame-change normalization, omega/reference specialization and H4/global norm descent remain. See `MUMFORD_SAME_ATLAS_CARTIER_SQUARE_2026-10-13.md`.
+
 ## 2026-10-13: original tensor chart checked
 
 The genuine `chartTensorIso` is now checked from actual section multiplication and local frame bijectivity, and tensor local rank one is derived from the two actual line bundles. Three exact-body cores and ordinary audit5 passed first try. Three compatibility facades remain uncompiled. The same-atlas square Cartier H0 presentation and original omega/reference/H4 attachment remain next. See `MUMFORD_ORIGINAL_TENSOR_CHART_2026-10-13.md`.
