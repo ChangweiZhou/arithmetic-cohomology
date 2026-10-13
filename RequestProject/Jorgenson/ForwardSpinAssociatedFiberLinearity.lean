@@ -3,7 +3,6 @@ module
 public import RequestProject.Jorgenson.ForwardSpinAssociatedDependentFiberBundle
 public import RequestProject.Jorgenson.ForwardSpinAssociatedFiberModule
 public import Mathlib.Algebra.Module.TransferInstance
-public import Mathlib.LinearAlgebra.Basic
 public import Mathlib.Tactic.Ring
 
 /-!
