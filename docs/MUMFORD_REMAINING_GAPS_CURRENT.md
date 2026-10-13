@@ -1,3 +1,7 @@
+## 2026-10-13: original Cartier H0 chart constructed from geometry
+
+The original C,E,N and `LocallyRankOne N` now produce the finite affine atlas, literal pullback chart isomorphism and native H0 coordinate map. Its intrinsic section square is proved; no chart-comparison input remains. The new producer and ordinary audit4 passed first try. Tensor/squared-line chart normalization and fixed-reference determinant attachments remain next; global Mumford and full DRR remain open. See `MUMFORD_CONSTRUCTED_CARTIER_H0_2026-10-13.md`.
+
 ## 2026-10-13: actual finite affine frames checked
 
 Natural section coordinates now follow from genuine rank-one restriction frames, and the original `affineCommonFrames` produces a finite affine common cover from LocallyRankOne on a quasi-compact scheme. Three producers and five ordinary standard-axiom reports passed; five atomic compatibility facades remain uncompiled. This removes the extra coordinate-frame input before the original Cartier H0 presentation. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_AFFINE_FRAMES_2026-10-13.md`.

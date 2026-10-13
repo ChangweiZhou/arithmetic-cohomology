@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalCartierLineH0Presentation
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLineAffineFrames
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierLineChartIso
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalConstructedCartierH0Coordinates
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalConstructedCartierH0Coordinates_eq_intrinsic
