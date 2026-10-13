@@ -606,3 +606,27 @@ and obtain the real H×V local intersection length.
 
 Status **U**, not Lean compiled. Final RR/Noether/zeta/2021
 endpoints remain **M**.
+
+
+## Iteration 95 — gap 4 reverse: involutive and unique original Green swap
+
+The previous actual off-diagonal O(p)|q→O(q)|p linear
+isometry (iteration 90) needed the group-action coherence
+required by order-independence of point insertions.
+`ComplexFibreOriginalGreenSwapCoherence.lean`
+proves (U source) that the canonical map at (q,p)
+is literally the inverse of the map at (p,q).
+It also proves the **uniqueness** of any linear map
+between these actual original dual Cartier fibres
+that takes the global canonical O(p) section at q
+to the corresponding global canonical O(q)
+section at p, using the actual fibre spanning lemma.
+
+This excludes an arbitrary unit/phase ambiguity in
+the off-diagonal swap action. The genuine universal
+double swap on the diagonal is already the identity
+as a SCHEME (existing original DoubleDiagonalSwap),
+but matching its nonreduced jet/residue determinant
+metric with this off-diagonal family still remains
+M, as do full Green atlas and theta descent.
+No new independent norm definition. Not compiled.
