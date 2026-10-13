@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `198ba37e250f02930f3e42a446120fabfe384f99`
+**Latest audited source-edit head:** `b849b03ea9840b2fdefe7500de13b6cbdb1ce68f`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -901,7 +901,7 @@ one-node recurrence and final Jorgenson/DRR
 bosonization/isometry.
 
 **Certification:** Six newly authored Lean modules
-with 36 declarations this iteration.
+with 37 declarations this iteration.
 No `sorry`/`admit`/new `axiom`, duplicate
 qualified declaration names, unmatched brackets
 or unclosed comments in a lexical audit; all
@@ -1727,6 +1727,10 @@ ALL new results are UNCOMPILED source candidates.
   Proves SOURCE statements for its actual
   domain bounded pairing criterion, exact
   full Hilbert Green identity and closedness.
+  The actual associated-sign L² is explicitly
+  supplied with a `CompleteSpace` instance
+  derived from closedness in measured `Lp`,
+  a necessary input to Mathlib's adjoint.
 - `ForwardSpinAssociatedDolbeaultAdjointModes.lean`:
   uses the true ORIGINAL physical geometric
   odd Fourier C² modes, their independent
@@ -1749,7 +1753,7 @@ ALL new results are UNCOMPILED source candidates.
   arbitrary original global L² sections
   are smooth or holomorphic.
 - **Source-only audit:** Six new Lean files,
-  36 new declarations; zero explicit
+  37 new declarations; zero explicit
   `sorry`, `admit`, new `axiom`,
   duplicate fully qualified declaration
   names, unbalanced brackets or unclosed
