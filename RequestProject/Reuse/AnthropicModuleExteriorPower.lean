@@ -5,9 +5,13 @@ at 6e837e75355538c7f80bab5b956861e86c4eacc2; blob 7b27ea33b176eb2fb41789c6636758
 Modified 2026-10-09: narrowed imports to the selected local source closure.
 See Anthropic/{LICENSE,NOTICE,UPSTREAM_ATTRIBUTION.md}.
 -/
-import RequestProject.Reuse.AnthropicPresheafExteriorPower
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+module
+
+public import RequestProject.Reuse.AnthropicPresheafExteriorPower
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+
+@[expose] public section
 
 set_option autoImplicit false
 
