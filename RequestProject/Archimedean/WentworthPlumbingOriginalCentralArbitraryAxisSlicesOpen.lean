@@ -198,13 +198,14 @@ theorem OriginalFixedTwoCurvePlumbing.centralOriginalAxisQuotSlice_plus_iff
       p ∈ P.centralPlusOriginalSlice W := by
   constructor
   · rintro (⟨q,hq,hEq⟩ | ⟨q,hq,hEq⟩)
-    · exact (P.centralPlus_injective hEq).symm ▸ hq
+    · have hqp : q = p := P.centralPlus_injective hEq
+      simpa only [hqp] using hq
     · obtain ⟨hp,hqm⟩ :=
         (P.central_cross_iff p q).mp hEq.symm
       rw [hp]
       exact (P.centralPlus_center_slice_iff W hSub).mpr
         ((P.centralMinus_center_slice_iff W hSub).mp
-          (hqm.symm ▸ hq))
+          (by simpa only [hqm] using hq))
   · intro hp
     exact Or.inl ⟨p,hp,rfl⟩
 
@@ -218,12 +219,13 @@ theorem OriginalFixedTwoCurvePlumbing.centralOriginalAxisQuotSlice_minus_iff
   constructor
   · rintro (⟨p,hp,hEq⟩ | ⟨r,hr,hEq⟩)
     · obtain ⟨hpp,hqq⟩ :=
-        (P.central_cross_iff p q).mp hEq.symm
+        (P.central_cross_iff p q).mp hEq
       rw [hqq]
       exact (P.centralMinus_center_slice_iff W hSub).mpr
         ((P.centralPlus_center_slice_iff W hSub).mp
-          (hpp.symm ▸ hp))
-    · exact (P.centralMinus_injective hEq).symm ▸ hr
+          (by simpa only [hpp] using hp))
+    · have hrq : r = q := P.centralMinus_injective hEq
+      simpa only [hrq] using hr
   · intro hq
     exact Or.inr ⟨q,hq,rfl⟩
 
