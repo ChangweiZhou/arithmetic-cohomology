@@ -1,7 +1,8 @@
 module
 
-public import RequestProject.Jorgenson.ForwardSpinCoverOriginalDirichlet
-public import RequestProject.Jorgenson.ForwardEllipticRawScalarDeterminantEta
+public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
+public import RequestProject.Jorgenson.ForwardEllipticPeriodCore
+
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
@@ -31,8 +32,7 @@ where L^2=4,1,4 for x,y,diagonal. This source proves that equality
 for EVERY original signed integer Fourier frequency (not merely
 the zero mode), and confirms physical covering area = 2*b.
 
-NO Lean/Lake compilation, tests, CI or new branch.
-Uncompiled source-level original-object producer.
+The original reduced period, area and eigenvalue identities are retained.
 -/
 
 @[expose] public noncomputable section

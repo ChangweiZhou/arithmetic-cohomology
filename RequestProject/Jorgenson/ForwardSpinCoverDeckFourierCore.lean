@@ -1,7 +1,7 @@
 module
 
-public import RequestProject.Jorgenson.ForwardSpinCoverThreeTwistedEta
-public import RequestProject.Jorgenson.ForwardSpinCoverHeatDirectSum
+public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
+
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FinCases
 
@@ -25,8 +25,7 @@ indices. The remaining frontier is to extend the core maps to
 genuine unitary L2 maps, construct/identify the closed twisted
 Dolbeault/Laplacian graph, and compare the canonical Quillen frame.
 
-This module explicitly does NOT claim a completed L2 or
-Quillen line identification. No Lean/Lake/CI. Uncompiled source.
+This module does not claim a completed geometric L2 or Quillen line identification.
 -/
 
 @[expose] public noncomputable section

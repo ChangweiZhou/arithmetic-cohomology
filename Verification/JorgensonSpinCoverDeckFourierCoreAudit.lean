@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinCoverDeckFourierCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDeckAction_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverScalarCoeffLift_deck_even
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverSpinCoeffLift_deck_odd
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverCoeff_even_add_odd
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverScalarLift_intertwines
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverSpinLift_intertwines
