@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+
 public import RequestProject.SheafCohomology.MayerVietorisSections
 
 /-!
@@ -26,39 +28,6 @@ namespace ArithCoh.SheafCoh
 
 open CategoryTheory Opposite TopologicalSpace GrothendieckTopology Abelian
 
-section General
-
-variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
-  [HasSheafify J AddCommGrpCat.{v}] [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
-
-/-- The map on sheaf cohomology induced by a morphism of sheaves. -/
-def H'map {F G : Sheaf J AddCommGrpCat.{v}} (ψ : F ⟶ G) (q : ℕ) (W : C) :
-    F.H' q W →+ G.H' q W where
-  toFun x := x.comp (Ext.mk₀ ψ) (add_zero q)
-  map_zero' := Ext.zero_comp _ _ _ _ _
-  map_add' _ _ := Ext.add_comp _ _ _ _
-
-lemma H'map_apply {F G : Sheaf J AddCommGrpCat.{v}} (ψ : F ⟶ G) (q : ℕ) (W : C) (x : F.H' q W) :
-    H'map ψ q W x = x.comp (Ext.mk₀ ψ) (add_zero q) := rfl
-
-lemma H'map_comp {F G K : Sheaf J AddCommGrpCat.{v}} (ψ : F ⟶ G) (φ : G ⟶ K) (q : ℕ) (W : C)
-    (x : F.H' q W) : H'map (ψ ≫ φ) q W x = H'map φ q W (H'map ψ q W x) := by
-  simp only [H'map_apply]
-  rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
-
-lemma H'map_id (F : Sheaf J AddCommGrpCat.{v}) (q : ℕ) (W : C) (x : F.H' q W) :
-    H'map (𝟙 F) q W x = x :=
-  Ext.comp_mk₀_id x
-
-lemma H'map_add {F G : Sheaf J AddCommGrpCat.{v}} (ψ φ : F ⟶ G) (q : ℕ) (W : C) (x : F.H' q W) :
-    H'map (ψ + φ) q W x = H'map ψ q W x + H'map φ q W x := by
-  simp only [H'map_apply, Ext.mk₀_add, Ext.comp_add]
-
-lemma H'map_zero (F G : Sheaf J AddCommGrpCat.{v}) (q : ℕ) (W : C) (x : F.H' q W) :
-    H'map (0 : F ⟶ G) q W x = 0 := by
-  simp only [H'map_apply, Ext.mk₀_zero, Ext.comp_zero]
-
-end General
 
 variable {X : TopCat.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 

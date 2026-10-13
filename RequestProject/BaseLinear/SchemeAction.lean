@@ -1,6 +1,9 @@
 module
 
+public import RequestProject.BaseLinear.SectionRingScalarCore
+
 public import RequestProject.BaseLinear.SheafAction
+public import RequestProject.BaseLinear.SchemeActionCore
 public import RequestProject.Curves.Refinement
 
 /-!
@@ -68,68 +71,10 @@ open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Limits ArithCoh.
 
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
 
-/-! ### The structure map -/
+/-! The original base-ring action and derived-cohomology carrier are re-exported from
+`SchemeActionCore`; the remaining Čech declarations below are unchanged. -/
 
-/-- **The ring map `R → Γ(X, 𝒪_X)` of a scheme over `Spec R`.** -/
-def baseHom (f : X ⟶ Spec (CommRingCat.of R)) : R →+* Γ(X, ⊤) :=
-  f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
-
-variable (φ : R →+* Γ(X, ⊤))
-
-/-- The image `φ(r)|_W ∈ Γ(W, 𝒪_X)`. -/
-def baseSec (W : X.Opens) (r : R) : Γ(X, W) := resO le_top (φ r)
-
-lemma resO_baseSec {W W' : X.Opens} (h : W' ≤ W) (r : R) :
-    resO h (baseSec φ W r) = baseSec φ W' r := by
-  simp [baseSec]
-
-/-- `r ↦ φ(r)|_W` is a ring map. -/
-def baseSecHom (W : X.Opens) : R →+* Γ(X, W) := (resO le_top).comp φ
-
-lemma baseSecHom_apply (W : X.Opens) (r : R) : baseSecHom φ W r = baseSec φ W r := rfl
-
-variable (L : X.Modules)
-
-/-- Multiplication by `φ(r)|_W` on `Γ(W, L)`. -/
-def baseSmulSec (r : R) (W : X.Opens) : Γ(L, W) →+ Γ(L, W) :=
-  DistribSMul.toAddMonoidHom _ (baseSec φ W r)
-
-/-- **The base-ring action on `L`**: `r` acts by the sheaf endomorphism "multiplication by
-`φ(r)`". -/
-def baseAct (r : R) : modAb L ⟶ modAb L :=
-  ⟨{ app := fun W => AddCommGrpCat.ofHom (baseSmulSec φ L r W.unop)
-     naturality := fun W W' i => by
-       ext s
-       have h := Scheme.Modules.map_smul L i.unop (baseSec φ W.unop r) s
-       rw [resO_map, resO_baseSec] at h
-       exact h.symm }⟩
-
-lemma baseAct_app (r : R) (W : X.Opens) (s : Γ(L, W)) :
-    (baseAct φ L r).val.app (op W) s = baseSec φ W r • s := rfl
-
-/-- **`baseAction φ L`**: the `R`-action on the abelian sheaf underlying `L` by multiplication with
-the images of `r` in `Γ(𝒪_X)`. -/
-def baseAction : SheafRAction R (modAb L) where
-  act := baseAct φ L
-  act_one := by
-    apply Sheaf.hom_ext; ext W s
-    refine (baseAct_app φ L 1 W.unop s).trans ?_
-    rw [← baseSecHom_apply, map_one, one_smul]
-    rfl
-  act_mul r s := by
-    apply Sheaf.hom_ext; ext W x
-    refine (baseAct_app φ L (r * s) W.unop x).trans ?_
-    rw [← baseSecHom_apply, map_mul, mul_smul]
-    rfl
-  act_add r s := by
-    apply Sheaf.hom_ext; ext W x
-    refine (baseAct_app φ L (r + s) W.unop x).trans ?_
-    rw [← baseSecHom_apply, map_add, add_smul]
-    rfl
-
-/-- **`H^j(X, L)` as an `R`-module**: Mathlib's derived-functor cohomology `(modAb L).H' j ⊤`
-with `r` acting through the sheaf endomorphism `baseAct φ L r`. -/
-abbrev HR (j : ℕ) : Type u := RH.{u, u} (baseAction φ L) j ⊤
+variable (φ : R →+* Γ(X, ⊤)) (L : X.Modules)
 
 /-! ### The `R`-linear Čech complex of `L` -/
 
@@ -167,15 +112,6 @@ theorem cechComplexR_H0_sheaf_apply (x : TwoTermH0 (cechComplexR φ L 𝔘)) :
 /-! ### The coordinate complex is `R`-linear -/
 
 section Coordinates
-
-/-- `Γ(W, 𝒪_X)` as an `R`-module through `φ`. -/
-def ΓR (_φ : R →+* Γ(X, ⊤)) (W : X.Opens) : Type u := Γ(X, W)
-
-instance (W : X.Opens) : CommRing (ΓR φ W) := inferInstanceAs (CommRing Γ(X, W))
-instance (W : X.Opens) : Algebra R (ΓR φ W) := (baseSecHom φ W).toAlgebra
-
-lemma ΓR_smul_def {W : X.Opens} (r : R) (a : ΓR φ W) :
-    r • a = (@HMul.hMul _ _ _ instHMul (baseSec φ W r) a : Γ(X, W)) := rfl
 
 variable {κ : Type u} (W : κ → X.Opens)
 

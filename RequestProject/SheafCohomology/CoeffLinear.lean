@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+
 public import RequestProject.SheafCohomology.P1TwistCoeff
 
 /-!
@@ -99,30 +101,6 @@ def coeffAction : SheafRAction R (coeffSheaf ρ N) where
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-variable {ρ} in
-/-- **`R`-module structure on `H^q(W, A)` from a `SheafRAction`**: `r` acts through
-`H'map (ρ.act r)`. -/
-def SheafRAction.h'Module (ρ : SheafRAction R A) (q : ℕ) (W : Opens X) :
-    Module R (A.H' q W : AddCommGrpCat.{u}) where
-  smul r x := H'map (ρ.act r) q W x
-  one_smul x := by
-    change H'map (ρ.act 1) q W x = x
-    rw [ρ.act_one]
-    exact H'map_id _ _ _ x
-  mul_smul r s x := by
-    change H'map (ρ.act (r * s)) q W x = H'map (ρ.act r) q W (H'map (ρ.act s) q W x)
-    rw [ρ.act_mul]
-    exact H'map_comp _ _ _ _ _
-  smul_zero _ := map_zero _
-  smul_add _ _ _ := map_add _ _ _
-  add_smul r s x := by
-    change H'map (ρ.act (r + s)) q W x = H'map (ρ.act r) q W x + H'map (ρ.act s) q W x
-    rw [ρ.act_add]
-    exact H'map_add _ _ _ _ _
-  zero_smul x := by
-    change H'map (ρ.act 0) q W x = 0
-    rw [ρ.act_zero]
-    exact H'map_zero _ _ _ _ _
 
 end ArithCoh.SheafCoh
 
