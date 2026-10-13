@@ -4,7 +4,7 @@ public import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricL2
 public import RequestProject.Jorgenson.ForwardFlatTorusComplexQuotient
 public import RequestProject.Jorgenson.ForwardFlatTorusComplexHomeomorph
 public import RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates
-public import Mathlib.Topology.Algebra.Group.ContinuousDiv
+public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
@@ -43,7 +43,7 @@ This is topological/Euclidean PERIOD geometry; normalized physical
 area and L² closed-operator transport are next steps. No metric
 isometry is postulated in this module.
 
-No Lean/Lake compilation or CI; uncompiled source-level candidate.
+The original physical lattice and deck displacement are retained explicitly.
 -/
 
 @[expose] public noncomputable section
@@ -131,8 +131,8 @@ theorem originalCoverPhysicalPeriodLattice_mem_iff
   let L := originalCoverPhysicalLength c
   have hL : (L : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (originalCoverPhysicalLength_pos c).ne'
-  change flatComplexCoordinatesHom A B hB (z/(L : ℂ)) = 0 ↔ _
-  rw [← (flatComplexPeriodLattice_mem_iff A B hB (z/(L : ℂ)))]
+  change z/(L : ℂ) ∈ flatComplexPeriodLattice A B hB ↔ _
+  rw [flatComplexPeriodLattice_mem_iff]
   constructor
   · rintro ⟨m,n,hmn⟩
     refine ⟨m,n,?_⟩
@@ -147,7 +147,8 @@ theorem originalCoverPhysicalPeriodLattice_mem_iff
     refine ⟨m,n,?_⟩
     rw [originalCoverPhysicalSecondPeriod_eq_reduced] at hmn
     rw [hmn]
-    field_simp [hL]
+    apply (div_eq_iff hL).mpr
+    dsimp only [A, B, L, ForwardElliptic.originalEllipticTau]
     ring
 
 /-- The TRUE original covering plane coordinate map is continuous,
@@ -205,14 +206,13 @@ theorem originalCoverPhysicalCoordinatesHom_isOpenMap
   let e : ℂ ≃ₜ ℂ := Homeomorph.mulLeft₀ L⁻¹ (inv_ne_zero hL)
   have heq : (fun z : ℂ => z/L) = e := by
     funext z
-    simp only [e,Homeomorph.mulLeft₀_apply,div_eq_mul_inv,mul_comm]
+    simp only [e,Homeomorph.coe_mulLeft₀,div_eq_mul_inv,mul_comm]
   change IsOpenMap
-    (fun z : ℂ =>
-      flatComplexCoordinatesHom
+    ((flatComplexCoordinatesHom
         (ForwardElliptic.originalCoverReducedA c a)
         (ForwardElliptic.originalCoverReducedB c b)
-        (ForwardElliptic.originalCoverReducedB_pos c b hb).ne'
-          (z/L))
+        (ForwardElliptic.originalCoverReducedB_pos c b hb).ne') ∘
+          (fun z : ℂ => z/L))
   rw [heq]
   exact (flatComplexCoordinatesHom_isOpenMap _ _ _).comp e.isOpenMap
 
@@ -268,17 +268,26 @@ theorem originalCoverPhysicalDeckCoordinate_eq_halfTurn
     originalCoverPhysicalCoordinatesHom c a b hb
       (originalCoverPhysicalDeckDisplacement c a b) =
         originalCoverDeckHalfTurn c := by
+  have hcoord (A B : ℝ) (hB : B ≠ 0) (z : ℂ) :
+      flatComplexCoordinatesHom A B hB z =
+        ![((z.re - A * z.im / B : ℝ) : UnitAddCircle),
+          ((z.im / B : ℝ) : UnitAddCircle)] := rfl
+  have hfirst : a - (2*a)*b/(2*b) = 0 := by
+    field_simp [hb.ne'] <;> ring
+  have hsecond : b/(2*b) = (1/2 : ℝ) := by
+    field_simp [hb.ne'] <;> ring
+  change flatComplexCoordinatesHom
+    (ForwardElliptic.originalCoverReducedA c a)
+    (ForwardElliptic.originalCoverReducedB c b) _
+    (originalCoverPhysicalDeckDisplacement c a b /
+      (originalCoverPhysicalLength c : ℂ)) = _
+  rw [hcoord]
   cases c <;>
-    simp [originalCoverPhysicalCoordinatesHom,
-      originalCoverPhysicalDeckDisplacement,
-      originalCoverPhysicalLength,
-      ForwardElliptic.originalCoverReducedA,
-      ForwardElliptic.originalCoverReducedB,
-      originalCoverDeckHalfTurn,
-      flatComplexCoordinatesHom,
-      flatPeriodCoordinateEquiv,
-      ForwardElliptic.originalEllipticTau] <;>
-        field_simp [hb.ne'] <;> ring
+    simp [originalCoverPhysicalDeckDisplacement,
+      originalCoverPhysicalLength, ForwardElliptic.originalCoverReducedA,
+      ForwardElliptic.originalCoverReducedB, originalCoverDeckHalfTurn,
+      ForwardElliptic.originalEllipticTau, Complex.mul_re, Complex.mul_im,
+      hfirst, hsecond]
 
 /-- The physical deck displacement has order two MODULO the
 true original physical cover period lattice. -/
