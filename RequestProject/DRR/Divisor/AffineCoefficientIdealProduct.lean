@@ -113,6 +113,40 @@ def coefficientIdealProductRowRight (I J : Ideal S) :
     (coefficientIdealBase R S P J)
     (coefficientIdealProduct_le_right R S P I J)
 
+/-- The actual projection to P/IP is the original quotient map on
+each section, not a map created from a determinant class. -/
+@[simp] theorem coefficientIdealProductRowLeft_projection_mk
+    (I J : Ideal S) (x : P) :
+    (coefficientIdealProductRowLeft R S P I J).q
+      ((coefficientIdealProductBase R S P I J).mkQ x) =
+        (coefficientIdealBase R S P I).mkQ x := rfl
+
+/-- Likewise the original restriction quotient P/JP. -/
+@[simp] theorem coefficientIdealProductRowRight_projection_mk
+    (I J : Ideal S) (x : P) :
+    (coefficientIdealProductRowRight R S P I J).q
+      ((coefficientIdealProductBase R S P I J).mkQ x) =
+        (coefficientIdealBase R S P J).mkQ x := rfl
+
+/-- The subquotient inclusion is literally the original coefficient
+section inclusion IP -> P, modulo (IJ)P. -/
+@[simp] theorem coefficientIdealProductRowLeft_injection_mk
+    (I J : Ideal S) (x : coefficientIdealBase R S P I) :
+    (coefficientIdealProductRowLeft R S P I J).i
+      ((SubmoduleFiltration.inside
+          (coefficientIdealProductBase R S P I J)
+          (coefficientIdealBase R S P I)).mkQ x) =
+        (coefficientIdealProductBase R S P I J).mkQ (x : P) := rfl
+
+/-- The second subquotient inclusion retains the original section of JP. -/
+@[simp] theorem coefficientIdealProductRowRight_injection_mk
+    (I J : Ideal S) (x : coefficientIdealBase R S P J) :
+    (coefficientIdealProductRowRight R S P I J).i
+      ((SubmoduleFiltration.inside
+          (coefficientIdealProductBase R S P I J)
+          (coefficientIdealBase R S P J)).mkQ x) =
+        (coefficientIdealProductBase R S P I J).mkQ (x : P) := rfl
+
 variable {K : Type*} [Field K] [Algebra R K] [FaithfulSMul R K]
 
 /-- ORIGINAL coefficient module P, two true Cartier ideal actions,
