@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Round4E.ProjectiveCurve
-public import RequestProject.RelativeCanonical.PullbackLocalFrames
+public import RequestProject.RelativeCanonical.PullbackLocalFramesCore
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 public import Mathlib.Data.Complex.Basic
