@@ -879,3 +879,50 @@ Each \`D(n)\` is a true stable affine basic open and an actual localization of t
 **Next bisection S2b-C1:** use pinned \`IsOpenImmersion.lift\` and the equality \`τ_U^{-1}D(n)=D(n)\` to construct the restriction of the *existing* original \`τ_U\` as a true automorphism of \`D(n).toScheme\`, then derive action equivariance on the ACTUAL sheaf restriction map. In particular, do not replace \`Γ(B_U,D(n))\` by an abstract ring and declare an involution without its original scheme action.
 
 **Acceptance:** source U committed to existing branch. No Lean/Lake/CI/kernel validation; quotient gluing and all paper-level Faltings endpoints remain open.
+
+
+## Iteration 28 — restricted TRUE original scheme involution and exact sheaf ring action (U)
+
+**Starting head:** \`2510c5f6480b124b0903a885657721a00fe90fe3\`.
+**Source commit:** \`a93f0897075eacecda3c212f01575f102a8006c3\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricRestrictedSwap.lean\`.
+
+### Backward bisection and real original-source repair
+
+S2b-C1 needs more than the ring-theoretic assertion "there exists an involution after localization": the ORIGINAL curve's true sheaf restriction map must be equivariant for that exact involution. Iteration 28 proves the following source-level chain:
+
+1. For a genuine scheme endomorphism \`τ:X→X\` and an actual stable scheme open \`O\` with \`τ⁻¹O=O\`, the image of the real morphism \`O.ι≫τ\` lies in the range of the original open immersion \`O.ι\`. Pinned \`IsOpenImmersion.lift\` gives the unique *scheme morphism* \`τ_O:O.toScheme→O.toScheme\`, with \`τ_O≫O.ι=O.ι≫τ\`.
+2. For an ORIGINAL involution \`τ²=id\`, cancel the actual monomorphism \`O.ι\` to prove \`τ_O²=id\` on the full scheme, including nilpotents.
+3. Apply literal contravariant \`Scheme.Hom.comp_appTop\` to the original commutative square: for ALL actual original sections \`a∈Γ(X,⊤)\`,
+\[
+       (O.ι)^*(τ^*a)=τ_O^*((O.ι)^*a).
+\]
+4. Specialize to \`X=B_U=U×_{\mathbf C}U\` and the actual original norm-principal \`O=D(N_\tau(a))\` from iteration 25. Since \`τ_U^{-1}O=O\` was already sourced, this constructs a TRUE restricted original scheme swap \`τ_{U,O}\` and an exact sheaf-ring equivariance equation on \`Γ(B_U,O)\`.
+
+This is S2b-C1 source-closed. It does not yet construct a compatible \`ℂ\`-algebra equivalence on the actual localized section ring, nor instantiate the generic fixed-localization algebra comparison to yield the canonical quotient-open sheaf comparison. Those are the next narrow mathematical leaves.
+
+### Remaining gaps after iteration 28
+
+| ID | Actual first missing producer | State |
+|---|---|---|
+| G-0 | Compiler/kernel/axiom receipts for iterations 9–28 and original universal finite-flat D | U; not compiled |
+| S1c/S1d | Original U×U cover, affine ring, actual local finite q_U | U 17–20 |
+| S2a/S2b-geometry | Original nested invariant restriction/cocycle, arbitrary affine overlap | U 21–23 |
+| S2b-A | Generic equivariant fixed localization away from true invariant denominator | U 24 |
+| S2b-B | Original invariant norm principal open, two-ideal orbit avoidance, full invariant-principal Zariski cover | U 25–27 |
+| **S2b-C1** | Actual scheme involution restricted to D(n) and its exact \`Γ\` sheaf pullback/restriction equivariance | **U source iteration 28** |
+| **S2b-C2** | **Derive the exact ℂ-algebra involution on \`Γ(B_U,D(n))\` from \`τ_{U,O}\`; install original section restriction as algebra map and pinned \`IsLocalization.Away\`, then instantiate iteration-24 localization theorem.** | **M; next first leaf** |
+| S2b-C3 | Identify corresponding quotient chart basic opens \`Spec(A_U^τ)[n^{-1}]\` and prove actual original geometric pullback/restriction square | M |
+| S2b-D/S2c | Full original quotient-sheaf equalizer/descent across W_U∩W_V, effective gluing to separated Sym², quotient property and ramified diagonal | M |
+| S3/S4 | True finite-flat original universal double D descends with its Cartier ideal and universal effective degree-two property | M |
+| I1–I3 | Actual original sheaf insertions, derived Cech/S6 H⁰/H¹ connecting maps, determinant signs/metric isometry | M |
+| M1–M4 | Global original Green O(p) smooth Hermitian metric, canonical Bergman/Hodge measure, theta/insertion comparison | M |
+| R1–R4 | Original arithmetic RR horizontal/vertical/infinite/principal | M |
+| V1/H1 | Actual Haar/effectiveness/Hodge/theta-height/vertical intersection positivity | M |
+| N1/N2 | Original global Mumford/Noether same section, elliptic η/δ/Quillen constants | M |
+| Z1–Z4 | Original divisor/H⁰/unit lattice and zeta class pole/cover geometry | M |
+| D1–D3 | True Faltings 2021 semistable plumbing, moving Green/period/δ asymptotics | M |
+
+**Next iteration 29:** rely on the actual original \`τ_{U,O}.appTop\` (now constructed) and \`τ_U≫f_B=f_B\` to prove scalar compatibility for the localized ℂ-algebra, then the real sheaf restriction map \`Γ(B_U,⊤)→Γ(B_U,O)\` commutes with both involutions. The pinned \`isLocalization_away_of_isAffine\` and iteration-24 invariant-localization theorem should then produce canonical exact \`A_U^{τ_U}[n^{-1}]≅Γ(B_U,O)^{τ_{U,O}}\`. Do not count this comparison as discharged merely because the generic theorem exists.
+
+**Acceptance:** source committed to existing branch; NO Lean/Lake/CI, theorem elaboration or kernel/axiom verification. No Faltings paper-level theorem is marked complete.
