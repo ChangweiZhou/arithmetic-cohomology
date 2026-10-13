@@ -1,9 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalCommonCartierCharts
-import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleCartierTransitions
-import RequestProject.RelativeCanonical.LineRepresentation
-import RequestProject.RelativeCanonical.SectionFrameIso
+import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalCommonCartierChartCore
 import RequestProject.RelativeCanonical.GeneratingCartierTransition
-import RequestProject.Vasiu.IdealSheafModuleFrames
+import RequestProject.RelativeCanonical.SectionFrameIso
 
 /-!
 # Genuine common CARTIER SHEAF ATLAS of the original universal double divisor
@@ -96,7 +93,7 @@ theorem originalUniversalCartierAtlas_covers
   let W := (complexFibreOriginalOrderedDoubleTotal C σ).affineBasicOpen a
   let q : OriginalUniversalCartierPairChart C σ :=
     ⟨W, t1, t2, ht1, ht2, h1, h2⟩
-  exact Opens.mem_iSup.mpr ⟨q, hx⟩
+  exact TopologicalSpace.Opens.mem_iSup.mpr ⟨q, hx⟩
 
 /-- Genuine actual first ideal sheaf frame on this chart. -/
 noncomputable def originalUniversalCartierFirstFrameIso

@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalCommonCartierAtlas
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOrderedAffineDouble_eq_mul
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOrderedCommonCartierChart_exists
+#print axioms ArithCoh.Archimedean.originalUniversalCartierAtlas_covers
+#print axioms ArithCoh.Archimedean.originalUniversalCartierFirstFrameIso
+#print axioms ArithCoh.Archimedean.originalUniversalCartierSecondFrameIso
+#print axioms ArithCoh.Archimedean.originalUniversalCartierDoubleFrameIso
+#print axioms ArithCoh.Archimedean.originalUniversalCartierFirstTrivialOn
+#print axioms ArithCoh.Archimedean.originalUniversalCartierDoubleTrivialOn
