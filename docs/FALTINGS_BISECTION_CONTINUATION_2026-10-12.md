@@ -679,3 +679,52 @@ The exact current original-symmetric subtree added during iterations 17–23 con
 - matching Lean block-comment open/close markers, and all seven sources end at the expected namespace boundary.
 
 **This is ONLY a lexical/import static audit.** It does not prove the 56 declarations parse or elaborate, does not verify Mathlib lemma application/tactic success, and does not establish kernel/axiom certification. It also does not audit all 7,438 tracked branch-tree entries. At this source-only boundary, G-0 remains open; S2b invariant-localization/gluing remains the first missing quotient producer.
+
+
+## Iteration 24 — genuine involution-fixed localization at invariant denominators (U)
+
+**Starting branch HEAD:** \`5385a5a448365ab38e9428cf6071b43f7da74924\`.
+**Source commit:** \`8772aaf7b357e06ec5c3a9aae1e80780575b6897\`.
+**New Lean source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricInvariantLocalization.lean\`.
+
+### Backward bisection and amendment
+
+**Endpoint:** compatibility of the original quotient charts with restrictions to swap-stable Zariski opens. Split this into (A) *algebraic fixed localization at a genuinely invariant denominator*, (B) producing a sufficiently large true original invariant-principal cover, (C) attaching local algebras to the actual geometric restriction, and (D) gluing.
+
+Iteration 24 attacks **A without a quotient assumption**. Let \`A→B\` be a genuine \`IsLocalization.Away s B\` ring extension, and let \`τ_A,τ_B\` be actual \`k\`-algebra automorphisms commuting with the map, with \`τ_A(s)=s\`. Denote actual fixed *subalgebras* \`S=A^{τ_A}\`, \`T=B^{τ_B}\`. New source constructs the literal \`S→T\` and proves the exact pinned \`IsLocalization.Away (s:S) T\` predicate:
+
+1. An inverse to the localized image of the fixed s is itself fixed, because the automorphism fixes s and a unit inverse is unique. Thus s is a unit in T.
+2. For a fixed localized fraction t, choose an actual denominator-cleared representative \`t s^n=a\` via \`IsLocalization.Away.surj\`. Equivariance gives equality of \`a\` and \`τ_A(a)\` after localization; \`IsLocalization.Away.exists_of_eq\` provides a further \`s^m\) making the numerator \`s^m a\` literally fixed. Hence every fixed fraction comes from localization of S.
+3. Equality of fixed numerators after localization obeys the same power-clearance criterion because the witness equality is an equality in the original A ring, not the reduced fibre.
+4. \`IsLocalization.Away.mk\` therefore gives the actual universal localization, and \`IsLocalization.algEquiv\` yields
+\[
+    \operatorname{Localization.Away}(s:S)\ \simeq_{S}\ T.
+\]
+
+**No division by two, no domain or reducedness assumption** is used in this algebraic step. This is a substantive *general algebraic candidate* rather than an invented symmetric-polynomial chart. It does **not** supply the geometric covering by original invariant denominators and does **not** certify Lean elaboration.
+
+### Remaining gaps after iteration 24
+
+| ID | First missing producer | Status |
+|---|---|---|
+| G-0 | Pinned Lean elaboration/kernel/axiom audit for iterations 9–24 and upstream original flat double | U, unvalidated |
+| S1c | Original common-affine neighborhood, pair-open cover and \`B_U≅W_U\` | U source 17–19 |
+| S1d | Original finite invariant q_U and true swap action | U source 20 |
+| S2a | Nested original affine restriction, original equivariance and triple cocycles | U source 21–22 |
+| S2b geometry | Original affine overlap \`W_U∩W_V=W_{U∩V}\` and restriction product-chart iso | U source 23 |
+| **S2b-A** | Algebraic invariant localization for a TRUE equivariant \`IsLocalization.Away s\` with s fixed, including \`(A^τ)[s^{-1}]≅(A[s^{-1}])^τ\` | **U source added iteration 24** |
+| **S2b-B** | **Produce actual swap-invariant principal affine neighborhoods/refinements of the full original product-chart overlap** \`W_U∩W_V\`, with denominators in the original fixed ring (not arbitrary noninvariant denominators) | **M — first next leaf** |
+| S2b-C | Identify those localized invariant charts with genuine original structure-sheaf restriction maps under \`B_T→B_U\`; establish restriction comparison and triple cocycles | M |
+| S2c | Glue represented original local quotients to actual \`Sym² X_C\`; verify categorical/geometric quotient and full diagonal ramification | M |
+| S3–S4 | Descend true original finite-flat D, Cartier ideal, universal effective degree-two divisor | M |
+| I1–I3 | Original determinant insertion H⁰/H¹/S6 squares and signs/base change/norm | M |
+| M1–M4 | Global smooth original Green O(p), Bergman area and metric insertion/theta descent | M |
+| R1–R4 | Actual horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1,H1 | True Haar, Hodge/height and component intersection/effectivity/positivity | M |
+| N1,N2 | Same original Mumford section/Noether and elliptic η/δ/Quillen constants | M |
+| Z1–Z4 | Original divisor/H0-unit lattice, arithmetic class zeta pole and covering geometry | M |
+| D1–D3 | Genuine semistable 2021 family and moving Green/period/δ asymptotics | M |
+
+**Next iteration:** use the already constructed \`τ_U\` and actual coordinate ring \`A_U\` to prove that a norm-like invariant \`h\cdot τ_U(h)\` yields a principal open stable under the ORIGINAL swap; show the corresponding sheaf restriction is an actual localization on affine \`B_U\`. The cover of arbitrary invariant opens will still require a finite-orbit avoidance argument and is not automatic. Do not assert effectivity of the global quotient until the actual principal-cover and gluing comparison are produced.
+
+**Acceptance:** new source committed to existing branch only, no Lean/Lake/CI/kernel or axiom proof receipt.
