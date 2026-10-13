@@ -1800,3 +1800,67 @@ This is a source-level producer of the **specific nested quotient localization m
 **Next bisection:** use a GENERAL localization-map uniqueness lemma for two \`S_V[1/n_V]→T_U\` homomorphisms which coincide on S_V. Apply it to (1) the original nested localized quotient restriction followed by \`e_U\), and (2) \`e_V\` followed by the true restricted source fixed Γ-ring map. Iteration 42 proves the equality on coefficients and iteration 43 gives the exact canonical localization map. After equality on all elements, use iteration 41's conditional bijective fixed Γ map to deduce localized quotient ring bijectivity. Do not claim target isomorphism until the actual scheme comparison is attached.
 
 **Acceptance:** U source committed to original Faltings branch, no new branch, no Parshin work, no Lean/Lake/CI/kernel certification.
+
+
+## Iteration 44 — full original nested invariant localization/sheaf comparison and conditional ring bijection (U)
+
+**Starting HEAD:** \`49e267c23a9785f6eca13171afccbb359c2e6893\`.
+**Source commit:** \`255b110b7ae3e04b5310e965467008af45998e72\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedLocalizedAgreement.lean\`.
+
+### Backward bisection and actual amendment
+
+Iteration 43 constructs the LITERAL original nested quotient localization ring hom
+\[
+  \rho_{UV,n}:S_V[1/n_V]\to S_U[1/n_U],
+  \qquad
+  n_V=N_{\tau_V}(v),\quad n_U=N_{\tau_U}(r_{UV}^*v).
+\]
+Iteration 42 supplies the unlocalized original fixed-\(\Gamma\) sheaf square
+\[
+     m\circ \beta_V=\beta_U\circ \rho_{UV}
+     \quad \text{in } \operatorname{AlgHom}_{\mathbf C}(S_V,T_U),
+\]
+where \(\beta_i:S_i\to T_i=\Gamma(O_i)^{\tau_i|O_i}\) is the actual structure-sheaf restriction and m is induced from the true original restricted scheme map \(r_n:O_U\to O_V\). Iteration 30 independently constructed the canonical original \(S_i\)-algebra equivalences \(e_i:S_i[1/n_i]\simeq T_i\).
+
+**The first missing full normalized localized square is now sourced:**
+1. \`complexFibreOriginalSymmetricNestedNormFixedSheafTransport\` builds the ACTUAL ring map \(e_U^{-1}\circ m\circ e_V:S_V[1/n_V]\to S_U[1/n_U]\), preserving the same original \(\Gamma\) maps and original restricted scheme involutions.
+2. \`complexFibreOriginalSymmetricNestedNormAwayMap_agrees_fixedSheaf\` proves
+\[
+  \boxed{\rho_{UV,n}=e_U^{-1}\circ m\circ e_V}
+\]
+by applying pinned \`IsLocalization.ringHom_ext (Submonoid.powers n_V)\`. The necessary equality on each \(s/1\) follows from the EXACT original unlocalized fixed sheaf square (iteration 42), the true norm localization coefficient equation (iteration 43) and \`e_i.commutes\`. The proof is not based on generic rhetoric that the maps are "canonical"; it checks the same original coefficient and uses the universal localization uniqueness.
+3. Under iteration-39's original \`O_V=D_{B_V}(n_V)\subset \operatorname{range}(r_{UV})\`, the actual restricted original source scheme map \(r_n\) is an isomorphism, hence iteration 41 gives the genuine equivariant fixed \(\Gamma\) equivalence \(m:T_V\simeq T_U\). The new conditional \`...NestedNormAwayMap_bijective\` deduces bijectivity of \(\rho_{UV,n}\), by composition with the *same* original \(e_V,e_U\).
+
+**Status U — uncompiled.** This is a source-level ring-bijection producer for S2b-D2, not yet an identification of the **specific scheme morphism** \`t_n:D_{Q_U}(n_U)\to D_{Q_V}(n_V)\` with \`Spec(\rho_{UV,n})\` under the pinned \`basicOpenIsoSpecAway\`. That map naturality square and the resulting \`IsIso t_n\` are the next critical mathematical producer, not automatic at this stage. In addition the full open immersion of \(t_{UV}\) still needs its local cover argument.
+
+### Remaining gaps after iteration 44
+
+| ID | First unresolved producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certification of sources 9–44; new dependent instance/coherence steps remain unchecked | U |
+| J-0 | Actual first-jet affine Cartier generator and value/derivative surjectivity | Narrow reported checked, 74942d88 |
+| I-0 | Original-point cokernel short exact filtration and two projection identities | Narrow reported checked, b5e3d276 |
+| I-1 | Actual product-ideal geometric length-two cokernel, original H¹/finite derived model, graded determinant/norm | M |
+| S1c/S1d | Genuine original pair atlas, finite local quotient q_U and swap | U 17–20 |
+| S2a/S2b | Original invariant ring restriction and affine-norm covering, canonical fixed-ring localization | U 21–30 |
+| S2b-C3/C4 | Cartesianness and normalizations of local q_U norm-basic open and original sheaf restricted ring maps | U 31–34 |
+| S2b-D1 | Actual original nested quotient t_UV and q/r/t triple squares | U 35 |
+| S2b-D2 source | Original r_UV open immersion, norm opens, restricted source iso and equivariant Γ fixed equivalence | U 36–41 |
+| S2b-D2 nested β | Exact original nested fixed sheaf square | U 42 |
+| S2b-D2 nested localization | True norm-localization ring map and coefficient agreement | U 43 |
+| **S2b-D2 full normalized square** | **Original nested \(\rho_{UV,n}=e_U^{-1}me_V\) on ALL localized elements** and bijectivity under true source image containment | **U iteration 44** |
+| **S2b-D2 scheme iso** | **Identify the ACTUAL target transition \(t_n\) under canonical \(D(n)\simeq \operatorname{Spec}(S[1/n])\) with \(\operatorname{Spec}(\rho_{UV,n})\), then deduce real \`IsIso t_n\` under original image containment.** | **M — next first leaf** |
+| S2b-D2 global openness | Original t_UV is an open immersion with correct quotient image | M |
+| S2b-D3/S2c | Mixed original affine-chart quotient overlap isos/triples, global separated Sym² and diagonal ramification | M |
+| S3/S4 | Descend actual original finite-flat double D with Cartier ideal to universal degree-two divisor | M |
+| M1–M4 | Global original smooth Green O(p), canonical Bergman/Hodge area, theta/metric insertion | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1/H1 | Original Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic η/δ/Quillen | M |
+| Z1–Z4 | True divisor/H0-unit zeta/lattice pole/cover | M |
+| D1–D3 | Faltings 2021 moving semistable curve/plumbing Green/period/δ | M |
+
+**Next bisection:** use the pinned \`basicOpenIsoSpecAway\` and the \`originalSchemePullbackOpenMap_fac\` for \`t_{UV}\` to prove the normalized scheme transition is the actual \`Spec.map\` of the SAME original \(\rho_{UV,n}\). Compare its section map after applying \`Scheme.ΓSpecIso_inv_naturality\`, and use \`IsLocalization.ringHom_ext\` if needed. Only then use the actual conditional bijection to certify scheme-level local isomorphism and work toward global quotient openness.
+
+**Acceptance:** source committed to existing Faltings branch; no Lean/Lake/CI/kernel or axiom check in this iteration, no Parshin edits.
