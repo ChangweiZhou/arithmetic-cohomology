@@ -234,3 +234,43 @@ This is a needed specialization of the earlier global B involution, without iden
 | D1–D3 | True semistable analytic/plumbing family, period and Green/δ asymptotics for 2021 paper | M |
 
 **Acceptance:** committed to \`codex/faltings-branch\` only. No Lean/Lake/CI/kernel. This iteration constructs scheme-level chart geometry, not yet a representative invariant affine quotient or a global symmetric square.
+
+
+## Iteration 14 — original U×U affine, scalar swap, and integral quotient chart (U)
+
+**Starting branch head:** \`94ef02c2fe239121515c48c8e880438a763aade2\`.
+**Source commits:** \`ed71fd2d3fe065e453ab3d49afd4f4819fb2a2bf\` and narrower proof edit \`06a06fe333a92d9863a02c60c257a84fa74938d6\`.
+**New Lean module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricChartAffineInvariants.lean\`.
+
+### Bisection and source-level amendment
+
+This connects the preceding real original \`B_U=U×_ℂ U\` chart to the **actual affine coordinate ring**, rather than quietly treating \`Γ(U×U,O)\` as a polynomial ring. Pinned Mathlib has an affine-fibre-product instance; the original \`U\` is already an affine open. The source derives \`IsAffine B_U\`. The original scheme swap \`τ_U\` yields a true automorphism of \`A_U=Γ(B_U,⊤)\` via \`τ_U.appTop\`, with involutivity inherited from \`τ_U²=id\`. The actual structure map \`B_U→Spec ℂ\` provides \`affineSectionAlgebra\`; preservation of that structure morphism derives ℂ-linear \`AlgEquiv\`. Applying the iteration-12 fixed-subalgebra result yields a TRUE Spec-ring integral quotient candidate
+\[
+\operatorname{Spec}(A_U)\longrightarrow\operatorname{Spec}(A_U^{\tau_U}).
+\]
+The construction still needs \`B_U≅Spec A_U\` wired into the quotient square, finite-type/finite-map proofs, actual parameter-cover existence and gluing. The module is **U**, not kernel checked.
+
+### Remaining gaps after iteration 14
+
+| ID | Exact remaining original mathematical producer | State |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom audit of iteration 9–14 source chain (especially original line gluing and affine-ring involution) | U; unchecked |
+| S1a | Generic involutive fixed-ring quadratic integrality and scheme Spec map | U, iteration 12 |
+| S1b(i) | Original chart \`U×_ℂU→X×_ℂX\` and scheme swap equivariance | U, iteration 13 |
+| **S1b(ii)** | Actual \`IsAffine B_U\`, \`Γ(B_U,O)\` ring involution preserving ℂ and integral invariant Spec morphism | **U source candidate, iteration 14** |
+| **S1c(diagonal)** | Make the ORIGINAL diagonal map \`Δ:X→X×X\` factor through these genuine U×U charts and prove local swap fixedness | **M; next small leaf** |
+| **S1c(off-diagonal)** | Show these original U×U affine chart images cover ALL pairs (p,q) (common-affine-neighborhood/ample divisor avoidance), or supply an independent orbit-stable affine cover | M, nontrivial geometry |
+| S1d | Compare actual \`B_U≅Spec Γ(B_U,O)\` with local invariant quotient morphism and show \`Spec(A_U)→Spec(A_U^τ)\` is finite, with correct diagonal ramification | M |
+| S2 | Original invariant-ring restriction on overlaps and mixed charts; scheme gluing to true global Sym² | M |
+| S3–S4 | Descend original D finite-flat/Cartier and prove degree-two universal effective divisor | M |
+| I1–I3 | True original 2-stage exact-sheaf/derived Čech H⁰,H¹/determinant-norm comparison | M |
+| M1–M4 | Global smooth original Green O(p), Bergman/ω, insertion metric, theta/Abel–Jacobi descent | M |
+| R1–R4 | Original horizontal, vertical, infinite and principal Arakelov RR increments and generation | M |
+| V1,H1 | Faltings Theorems 2/4/5 original Haar, height, intersection, positivity inputs | M |
+| N1–N2 | Global Mumford/Noether section and elliptic/Quillen constants via other branches | M |
+| Z1–Z4 | Actual effective divisor/unit quotient, Green H0 lattice class poles, cover bad images/lifts | M |
+| D1–D3 | Original semistable 2021 plumbing/period/Green/δ asymptotics | M |
+
+**Critical caution:** Integrality of the affine fixed-ring extension is not yet finiteness, finite flatness, or geometric quotient representability. The original universal finite-flat \`D→B\` and the prospective quotient \`B→Sym² X\` are distinct morphisms. The identity \`τ_D=id\` on the nonreduced diagonal is necessary equivariant data, but not effective descent alone.
+
+**Acceptance:** two source commits on existing branch. No new branch, compiler, CI, or axiom inspection.
