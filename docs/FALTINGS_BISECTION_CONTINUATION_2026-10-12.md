@@ -3048,3 +3048,52 @@ The **local actual q_U scheme factorization and uniqueness** are still NOT const
 **Next iteration:** the ring map \`φ_f:R→A_U\` has been shown fixed. Apply iteration-64's actual ring lift \`R→S_U\`, define the ORIGINAL quotient target scheme map as \`Spec.map\`, and prove the factorization \`q_U≫bar f=f\` by the *same* original affine ΓSpec reconstruction. Prove uniqueness using the faithfulness \`Spec.homEquiv\` and injectivity of the literal subalgebra inclusion; do not assume q_U is an epi merely from topological surjectivity.
 
 **Acceptance:** new source and separate gap note on current existing Faltings branch, no Lean/Lake/CI/kernel or axiom proof receipt, no new branch or Parshin edits.
+
+
+## Iteration 66 — actual original local q_U factors invariant morphisms to arbitrary affine targets (U)
+
+**Starting head:** \`2c9b0c6f690a5d1c85d2b103a7ed9e4f174ab49c\`.
+**New source commit:** \`110c397d2c5e4ce876fc0648e10ba77c05ac0048\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricLocalAffineFactor.lean\`.
+
+### Bisection and source amendment
+
+After iteration 65's ACTUAL Γ–Spec reconstruction of arbitrary \`f:B_U→Spec R\`, the exact \`R→A_U\` coefficient map is fixed by the original scheme involution when \`τ_U≫f=f\`. Iteration 64 then supplies the *literal* fixed-subalgebra ring lift \`ψ:R→S_U=A_U^{τ_U}\`. The remaining first local geometric producer is the **same real original** finite quotient chart \`q_U:B_U→Spec S_U\`, not an unrelated symmetric polynomial model.
+
+Iteration 66:
+1. Defines \`complexFibreOriginalSymmetricLocalAffineTargetFactor\`, a real scheme morphism \`\bar f:Q_U=Spec S_U→Spec R\` induced by \`Spec.map\` of the exact ring lift \`ψ\`. Its target R is an **arbitrary commutative ring**, not required to be a ℂ-algebra.
+2. Uses the existing actual original \`q_U=B_U.isoSpec.hom≫Spec.map(S_U↪A_U)\` and the strict \`R→S_U→A_U = φ_f:R→A_U\` ring equality from iteration 64.
+3. Via the pinned contravariance of \`Spec.map\` and the iteration-65 Γ–Spec reconstruction, proves the **whole original SCHEME-MORPHISM** factorization
+\[
+\boxed{q_U\gg\bar f=f:B_U\to\operatorname{Spec}R.}
+\]
+The actual affine source, true original sheaf map, nilpotent ring carriers and genuine τ_U action are retained. No categorical quotient was *assumed* for the construction.
+
+**Important:** at iteration 66 the factor's **existence** is source-produced but strict **uniqueness among arbitrary scheme maps Q_U→Spec R** still needs a separate proof. No global categorical quotient of B→𝒬_glued or arbitrary Y is asserted. All new Lean remains U, uncompiled.
+
+### Remaining gaps after iteration 66
+
+| ID | First missing producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom/CI certification of symmetric quotient sources 9–66 and true finite-flat double | U, unchecked |
+| J-0/I-0 | First-jet surjectivity and original point insertion short exactness plus projections | Reported narrow checked P from independent receipts |
+| I-1 | Original product-ideal length-two double and collision, H¹/S6/Čech determinant/metric insertion | M |
+| S1c–S2b | Original B_U source affine pair cover, local finite q_U, invariant norm localization and mixed overlap/triple | U 17–55 |
+| S2c diagrams/global q | Actual B/Q functors and colimits, real global q with local chart normalization, surjectivity/swap invariance | U 56–63 |
+| S2c affine equalizer/ΓSpec | Factor arbitrary ring map through A_U^τ; reconstruct actual affine-target f from original Γ and prove its coefficients fixed | U 64–65 |
+| **S2c local affine factor existence** | Construct true original \`Q_U→Spec R\` satisfying \`q_U≫\bar f=f\` for arbitrary invariant \`B_U→Spec R\` | **U iteration 66** |
+| **S2c local affine uniqueness** | **Given ANY two scheme morphisms \`g,h:Q_U→Spec R\` with \`q_U≫g=q_U≫h\`, prove \`g=h\` from the literal original fixed-subring inclusion, affine ΓSpec equivalence and faithful Spec.** | **M — next first leaf** |
+| S2c global affine factor | Glue original local affine target factors along t_UV and all actual scheme open overlaps to a morphism \`𝒬_glued→Spec R\`, proving equality with f after the original global q | M |
+| S2c arbitrary target | Construct and uniquely glue factors of swap-invariant \`B→Y\` for any target scheme Y, without assuming Y affine or separated | M |
+| S2c finite/separated/diagonal | Prove q local cartesian/finite, global q finite/proper, quotient target separated and correct original branch/collision | M |
+| S3/S4 | Descend real original finite-flat universal degree-two D and Cartier ideal, recover universal effective divisor | M |
+| M1–M4 | Global original smooth Green O(p), normalized Bergman/Hodge area, theta/insertion metric comparison | M |
+| R1–R4 | Genuine original horizontal/vertical/infinity/principal arithmetic RR and divisors | M |
+| V1/H1 | Haar/height/Hodge/intersection/positivity | M |
+| N1/N2 | Mumford/Noether/elliptic η,δ,Quillen | M |
+| Z1–Z4 | Original divisor/H⁰-unit zeta lattice and class-pole geometry | M |
+| D1–D3 | Faltings 2021 semistable/plumbing moving Green/period/δ | M |
+
+**Next bisection:** derive local uniqueness by reducing arbitrary \`g:Spec S_U→Spec R\` to \`Spec.map ψ\` via pinned \`Spec.map_surjective\`. From \`q_U≫g=f\` and the true \`B_U.isoSpec\`, use \`Spec.map_inj\` to compare coefficient maps after the literal injection \`S_U→A_U\`. Then invoke iteration-64 strict uniqueness of ring lift. Separately, use original cocone/universal diagram to make the local factorizations a compatible family on original nested U⊆V, before gluing globally.
+
+**Acceptance:** source and updated gap ledger committed on existing original Faltings branch. No Lean/Lake/CI/kernel/axiom proof receipt or new branch; Parshin untouched.
