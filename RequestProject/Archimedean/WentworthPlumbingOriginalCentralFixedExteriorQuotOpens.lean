@@ -66,7 +66,8 @@ theorem OriginalFixedTwoCurvePlumbing.plus_marked_not_fixedExterior :
     refine ⟨0,?_,P.originalPlusMarked_symm_zero.symm⟩
     change ‖(0 : ℂ)‖ ≤ Real.exp a0
     simpa using (Real.exp_pos a0).le
-  exact hDisk
+  change ¬ ¬ (_ ∈ _)
+  exact not_not_intro hDisk
 
 /-- Identical original negative marked-center exclusion
 from the unchanged negative old curve's initial fixed exterior. -/
@@ -76,7 +77,8 @@ theorem OriginalFixedTwoCurvePlumbing.minus_marked_not_fixedExterior :
     refine ⟨0,?_,P.originalMinusMarked_symm_zero.symm⟩
     change ‖(0 : ℂ)‖ ≤ Real.exp a0
     simpa using (Real.exp_pos a0).le
-  exact hDisk
+  change ¬ ¬ (_ ∈ _)
+  exact not_not_intro hDisk
 
 /-- A positive ORIGINAL central fixed exterior point is
 not equal in the true old marked Quot to ANY old negative
