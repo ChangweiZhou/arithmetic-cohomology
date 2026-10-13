@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalBaseProjection
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalBasePlane_factor
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverToBaseTorusHom_deck_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPulledBackScalarWave_eq_evenCoverWave
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPulledBackSpinWave_eq_oddCoverWave

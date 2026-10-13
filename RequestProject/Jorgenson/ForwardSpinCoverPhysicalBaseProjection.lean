@@ -112,7 +112,9 @@ nonidentity physical-cover deck translation lies in its kernel. -/
 theorem originalCoverToBaseTorusHom_deck_in_kernel
     (c : SpinDoubleCoverKind) :
     originalCoverToBaseTorusHom c (originalCoverDeckHalfTurn c) = 0 := by
-  have ht := originalCoverHalfCircle_add_self
+  have ht : (((1/2 : ℝ) : UnitAddCircle) + ((1/2 : ℝ) : UnitAddCircle)) = 0 :=
+    congrFun (originalCoverDeckHalfTurn_add_self .x) 0
+  simp only [one_div] at ht
   ext i
   cases c <;> fin_cases i <;>
     simp [originalCoverToBaseTorusHom,
