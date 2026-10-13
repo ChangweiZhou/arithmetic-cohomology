@@ -917,3 +917,41 @@ pullback ideal / germ map compatibility is M.
 
 Source U-104, not compiled; RR, Noether, divisor
 zeta and degeneration remain M.
+
+
+## Iteration 105 — gap 4: close the original analytic simple-zero and diagonal jet-limit leaf
+
+The prior iteration 103 only established
+`G(p,z)/|t(z)|=H_p(z)` on the locus where t(z)≠0,
+without proving that the original produced Cartier
+equation t vanishes ONLY at p sufficiently nearby.
+
+The existing **actual** original complex-curve Kähler
+evaluation/simple-parameter producer
+`complexFibrePrincipalChart_point_ideal_factor`
+already proves from `ker(eval_p)=(t)`:
+`t(z)=z u(z)`, with u analytic at 0 and
+`u(0)=deriv(t)(0)≠0`. This is NOT an abstract
+affine-line fixture; it is the genuine original
+Cartier equation from `ComplexFibreOriginalPoleDatum`.
+Iteration 105 in
+`ComplexFibreOriginalGreenDiagonalJetLimit.lean`
+instantiates this producer using the original point-ideal
+kernel equality; combines it with the constructed
+`G(p,z)=|t(z)|H_p(z)` on a real open neighborhood;
+and shrinks to a **single punctured neighborhood**
+where t(z)≠0 for z≠0 and
+`G(p,z)/|z|=|u(z)|H_p(z)`.
+It then proves the actual first-order limit
+`lim_{z→0,z≠0} G(p,z)/|z|=
+ |deriv(t)(0)|H_p(0)>0`,
+with the same independent positive smooth
+normalized Green regular-part coefficient.
+
+This **closes the analytic isolated simple zero/diagonal
+ratio leaf** at source level. Still M: identify its
+derivative-weight coefficient with the actual
+cotangent/Hodge adjunction metric, then determinant
+insertion, theta and Quillen normalization.
+
+Status **U-105** (not Lean compiled/kernel checked).
