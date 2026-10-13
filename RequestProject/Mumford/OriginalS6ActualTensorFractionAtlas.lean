@@ -59,18 +59,18 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 /-- The SAME original S6 Q1 fractional determinant ideal at v,
 independent of any omega trivialization. -/
-private abbrev originalQ1Ideal :=
+abbrev originalQ1Ideal :=
   Submodule.span (S v)
     ((omegaDivisorQuotient C E : Submodule (𝓞 K) K) : Set K)
 
 /-- The SAME original S6 Q2 ideal at v. -/
-private abbrev originalQ2Ideal :=
+abbrev originalQ2Ideal :=
   Submodule.span (S v)
     ((omegaSquaredDivisorQuotient C E : Submodule (𝓞 K) K) : Set K)
 
 /-- The original finite Cartier algebra's integral determinant
 ideal in the SAME fixed number field K. -/
-private abbrev originalBIdeal :=
+abbrev originalBIdeal :=
   Submodule.span (S v)
     (((originalCartierBGlobalDetData C E).lattice :
         Submodule (𝓞 K) K) : Set K)
