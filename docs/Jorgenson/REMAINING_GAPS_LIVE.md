@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `e8e53250495219e8f46b0f7c2468721908c9c671`
+**Latest audited source-edit head:** `1ee8960f38da46557771e64949f07eae9ced154e`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Original x/y/diagonal true physical 2-sheet quotient; nontrivial deck, associated flat sign line with original base and exact one-dimensional fibres; set-theoretic sections ↔ geometric deck-odd functions; normalized and physical Euclidean L² norm transfer; original first-order Dolbeault Fourier symbol and zeta factor-four cancellation; finally CLOSED genuine spin line Dolbeault/Dirac operator and Quillen frame | **J09d2a–b SOURCE CANDIDATES CONSTRUCTED; J09d2c TOPOLOGICAL/SMOOTH SPIN BUNDLE ATLAS AND J09d3 CLOSED DOLBEAULT GRAPH OPEN** | Iteration 6: `ForwardSpinCoverExactDeckKernel`, `ForwardSpinCoverPhysicalExactTwoSheets`, `ForwardSpinAssociatedSignLine`, `ForwardSpinAssociatedSections` give genuine exact two-sheet physical complex quotient and associated sign-line descent. `ForwardSpinCoverPhysicalAreaPushforward`, `ForwardSpinAssociatedSectionL2Norm` give normalized Haar-area pushforward, unnormalized factor two, intrinsic sign fibre norm and section L² formula with explicit AEMeasurable premise. `ForwardSpinFlatDolbeaultOriginalSymbol`, `ForwardSpinDolbeaultSymbolZetaScaling` give 4|dbar symbol|²=scalar eigenvalue and zero-mode-free determinant scale cancellation. Remaining continuous/smooth bundle and measurable sections, CLOSED geometric dbar and adjoint, canonical Quillen frame. See `ITERATION_6_J09D2_EXACT_COVER_SIGN_LINE_20261012.md` |
+| **J09** | Genuine original x/y/diagonal covering scalar and spin eta determinants, exact physical two-sheet complex quotient, topological covering charts, true sign-associated complex quotient/continuous sections and flat unitary transition cocycle, then actual closed geometric twisted spin Dolbeault/Dirac operator and canonical Quillen frame | **J09d2c TOPOLOGICAL COVER, CONTINUOUS LOCAL FRAMES, FLAT ±1 ČECH TRANSITIONS SOURCE CANDIDATES CONSTRUCTED; FULL LOCAL INVERSE/HOLomorphic BUNDLE AND J09d3 CLOSED DOLBEAULT GRAPH REMAIN OPEN** | Iteration 7 adds eight `ForwardSpin*` modules: original `IsCoveringMap` from compact-to-Hausdorff quotient + discrete 2-point deck kernel, explicit `Bool` local covering trivializations, canonical associated quotient topology with continuous projection/Hermitian norm and continuous sections, automatic L² measurability/norm transfer, continuous fibrewise-bijective local frames, clopen ±1 overlap signs with Čech cocycle, unitary norm and zero transition derivatives. Missing source-level HOMEOMORPHIC INVERSE of local sign-line frames, Mathlib topological/holomorphic VectorBundle, smooth sections, actual CLOSED dbar/adjoint and Quillen frame; see `ITERATION_7_J09D2C_TOPOLOGICAL_SIGN_LINE_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -162,7 +162,7 @@ NOT the same as the constructed geometric deck-odd scalar operator.
 sources.** Static syntax/comment balance and absence of source holes
 do not certify theorems.
 
-### Active mathematical path after iteration 6
+### Active mathematical path after iteration 6 (historical)
 
 **New J09d2a source:** The ORIGINAL physical two-sheet covering
 map `C/Lambda_cover -> C/Lambda_base` is now constructed from true
@@ -211,6 +211,64 @@ J09e/J10 canonical Quillen/Serre/zero-mode metric and
 J11–J17 compact/global geometry, spectral degeneration,
 genus zero and recurrence remain OPEN. No new Lean kernel
 or compilation receipts exist for iteration 6.
+
+### Active mathematical path after iteration 7
+
+**J09d2c1 — NEW SOURCE:** The ORIGINAL physical x/y/diagonal
+complex-period quotient maps are genuine topological TWO-SHEET
+coverings in source: their continuous surjective compact-to-Hausdorff
+maps are quotient maps, and the exact two-element deck kernel is
+discrete. Mathlib's general quotient-covering theorem gives actual
+`IsCoveringMap` and evenly-covered local neighborhoods. An explicit
+homeomorphism of each old physical fibre with `Bool` produces
+literal `Bundle.Trivialization Bool P_c` on an open neighborhood of
+EACH original complex-base point.
+
+**J09d2c2 — NEW SOURCE:** The ORIGINAL sign-associated quotient has
+canonical quotient topology, continuous projection and continuous
+Hermitian fibre norm. Continuous deck-odd functions on the actual
+physical cover descend to true continuous sections. The old
+AEMeasurable base-norm premise is now derived for these sections
+by the quotient universal property, making their normalized and
+unnormalized factor-TWO physical L² norm identities unconditional.
+
+**J09d2c3 — NEW SOURCE:** The original Bool two-sheet charts supply
+CONTINUOUS sign-associated local frame maps `U×C -> E_c` that are
+bijective on EACH actual original complex fibre. Their overlap
+transitions are independently constructed, locally constant
+unitary complex signs `g_ij∈{1,-1}`; the genuine three-way
+Čech cocycle `g_ij*g_jk=g_ik` is proved from uniqueness of original
+fibre coordinates, NOT imposed. The transitions have zero
+complex derivative along any continuous complex parameterization.
+
+**FIRST REMAINING CUT J09d2c4 — OPEN:** Although those local
+associated sign-line frame maps are continuous and fibrewise
+bijective, their INVERSE CONTINUITY as maps from the local
+associated total-space restriction has **not** yet been proved.
+Construct inverse coordinates using each REAL Bool covering chart:
+`[x,v] -> (P(x),(-1)^(sheet(x))*v)` on `P⁻¹U`, show invariance
+under `(x,v)~(x+deck,-v)`, then descend continuously through
+the restricted ORIGINAL quotient map. Only then package the
+Mathlib `FiberBundle`/`VectorBundle`/holomorphic atlas and
+genuine C¹/C² smooth associated-section space.
+
+**J09d3 — OPEN:** Build the actual geometric first-order
+`dbar`/adjoint on those genuine smooth sections, identify its
+C²/closed graph under the actual geometric L² unitary with
+the independently constructed physical deck-odd closed scalar
+operator, and retain `4*|sigma_dbar|²=lambda_scalar`. The
+nontrivial `Z_spin(0)=0` spectral scaling is source-level already
+constructed, but is NOT yet a closed-geometric-operator proof.
+
+**J09e/J10** canonical Quillen/Serre determinant-line frame,
+zero modes, normalization and genus-one `a(1)=0`; **J11–J17**
+compact genus-two geometry, marked periods, degenerating
+spin/scalar spectra, global Quillen/Faltings metrics, genus zero
+and recurrence: all remain mathematically OPEN.
+
+**Certification distinction:** Eight new modules/69 source
+declarations are uncompiled source candidates. A lexical scan and
+pinned-Mathlib import existence checks are NOT Lean kernel receipts.
 
 ## Iteration history — append-only
 
@@ -486,27 +544,99 @@ or compilation receipts exist for iteration 6.
   `dbar`/adjoint and L² graph identification; J09e/J10
   canonical metric; J11–J17 compact/global work.
 
+### Iteration 7 — 2026-10-12, current
+
+- Started at original Jorgenson head
+  `12f0a72d0f44513c626427a33516d341927a1eb0`.
+  Worked ONLY on `jorgenson/branch`; no branch creation or merges.
+- **Genuine physical topological double-covering:** New
+  `ForwardSpinCoverPhysicalCoveringAtlas.lean` derives the
+  ORIGINAL quotient-map and discrete two-point deck kernel
+  hypotheses from existing physical complex-period source,
+  then proves `IsAddQuotientCoveringMap`/`IsCoveringMap`
+  by Mathlib's actual covering theorem; exposes local
+  evenly covered original base neighborhoods.
+- **Actual two local covering sheets:** New
+  `ForwardSpinCoverPhysicalTwoSheetCharts.lean` derives
+  an EXACT original fibre `≃ Bool`, upgrades it to a
+  homeomorphism via genuine discreteness and constructs
+  `Bundle.Trivialization Bool` over an open neighborhood
+  of every base point.
+- **Genuine continuous original sign line and sections:**
+  `ForwardSpinAssociatedTopologicalLine.lean` gives
+  canonical quotient topology on the ACTUAL associated
+  geometric sign-line total, continuous original base
+  projection/Hermitian fibre norm and continuous descent
+  of original deck-odd physical-cover functions. Every
+  continuous associated section has continuous squared norm.
+  `ForwardSpinAssociatedContinuousNorm.lean` separately
+  discharges the prior J09d2a/b section-norm AEMeasurability
+  condition directly by physical cover quotient topology,
+  yielding no-premise normalized and factor-two physical
+  Euclidean area L² identities for continuous odd functions.
+- **TRUE flat local frame/transition producers:**
+  `ForwardSpinAssociatedLocalFrames.lean` constructs actual
+  continuous local covering sheets, genuine associated
+  continuous local frames and unique complex coordinates
+  on every original fibre, with deck-sign frame comparisons.
+  `ForwardSpinAssociatedFlatTransitions.lean` proves
+  the same-sheet and deck-difference overlap loci are
+  complementary CLOPEN sets and produces CONTINUOUS
+  (locally constant) sign-valued transition functions.
+  `ForwardSpinAssociatedFlatCocycle.lean` derives
+  `g_ij*g_jk=g_ik` on all physical triple overlaps
+  from actual associated geometric frame uniqueness.
+  `ForwardSpinAssociatedUnitaryFlatTransition.lean`
+  proves those original signs preserve the Hermitian
+  norm, are locally constant and have ZERO complex
+  derivative along continuous complex chart parameters.
+- **Source-only audit:** Eight new original-object Lean
+  modules containing 69 declarations; a static read-only
+  lexical check found no `sorry`, `admit`, new `axiom`,
+  new duplicate declarations, unbalanced delimiters
+  or unterminated comments. One nonexistent pinned
+  Mathlib import was removed; actual remaining imports
+  were checked for file existence against pinned Mathlib.
+  NONE of this certifies proof elaboration or tactic success.
+- Created detailed report:
+  `ITERATION_7_J09D2C_TOPOLOGICAL_SIGN_LINE_20261012.md`.
+- **First mathematically unproduced cut J09d2c4:**
+  prove inverse continuity of the true associated-line
+  local frame maps and package a full locally trivial
+  topological/holomorphic complex sign line. THEN
+  J09d3 actual closed `dbar`/adjoint graph and
+  J09e/J10 canonical Quillen/Serre normalization.
+  J11–J17 remain open.
+- **NO Lean/Lake compilation, tests, GitHub Actions, CI
+  or new branch. All new proofs are source candidates.**
+
 ## Next-iteration protocol
 
-1. Fetch `jorgenson/branch` and this ledger; stay on the original
-   branch and inspect concurrent changes before editing.
-2. Begin at **J09d2c**: use `ForwardSpinCoverPhysicalExactTwoSheets`,
-   `ForwardSpinAssociatedSignLine`,
-   `ForwardSpinAssociatedSections` and the TRUE original
-   physical-cover quotient topology. Prove explicit local inverse
-   branches of the x/y/diagonal degree-two covering and use them
-   for the sign-line topological/complex local trivializations.
-   Show continuous/smooth associated sections have AEMeasurable
-   fibre norm, closing the explicit J09d2b regularity premise.
-3. For **J09d3**, build the first-order geometric `dbar` acting on
-   true sign-associated smooth sections, Hilbert adjoint, closed
-   graph and the unitary comparison with the constructed
-   physical deck-odd closed scalar operator, retaining the factor
-   four between raw scalar and `dbar^*dbar`.
-   The symbol/zeta scaling is already staged: do NOT repeat it.
-4. Only then address canonical Quillen/Serre spin line norm
-   and genus-one `a(1)=0` (J09e/J10). J11–J17 remain
-   separate global-geometry/spectral work.
-5. Append an entry and update this table every round.
-   New sources are UNCOMPILED Lean candidates; no Lean/Lake,
-   tests, CI, Actions or new branches.
+1. Fetch current `jorgenson/branch` head and this
+   cumulative ledger. Do not open a new branch or start CI.
+2. Work first on **J09d2c4**: take the actual
+   `ForwardSpinCoverPhysicalTwoSheetCharts` Bool covering
+   trivialization and `ForwardSpinAssociatedLocalFrames`
+   over an original open base `U`. Build the inverse to
+   `(z,v)↦[sheet_false(z),v]` on the associated total-space
+   inverse image of `U`. On physical representatives
+   `(x,w)` the complex coordinate is `w` for false sheet
+   and `-w` for true sheet. Prove deck-sign invariance,
+   continuity on the true restricted quotient and hence
+   a HOMEOMORPHISM `E_c|U ≃ₜ U×ℂ`, not merely a
+   continuous fibrewise bijection. Then package
+   `FiberBundle`/`VectorBundle` and smooth/holomorphic
+   compatible charts using the already locally constant
+   unitary ±1 Čech transitions.
+3. Only afterwards tackle **J09d3**: independent actual
+   `dbar` on smooth associated sections, Hilbert adjoint,
+   closed graph and equality with geometric deck-odd
+   scalar-cover Laplacian (tracking the factor FOUR).
+   Avoid repeating the original Fourier eta calculations.
+4. Keep J09e/J10 Quillen/Serre frame and elliptic
+   `a(1)=0`, J11–J17 compact degeneration and global
+   recurrence separate. Continue to append EVERY iteration
+   without erasing prior reports.
+5. NO Lean/Lake/CI/Actions/tests. Label each newly written
+   theorem as an UNCOMPILED SOURCE CANDIDATE, never as
+   a kernel-checked theorem without a receipt.
