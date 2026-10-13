@@ -1,5 +1,12 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked support-H¹ update
+
+The original insertion cokernel now has a checked H¹-vanishing theorem for genuine locally rank-one coefficients on affine closed support, including support finite over an affine base. Quasicoherence, localization and vanishing are derived from the actual frames. Three producers and two ordinary audits passed with seven standard-axiom reports. See [the checked integration note](MUMFORD_SUPPORTED_QUOTIENT_H1_2026-10-13.md).
+
+The two import-preserving compatibility facades are explicitly uncompiled. The finite-model two-step filtration, finite-projective H⁰ and determinant coherence remain open. The historical source-only policy and H13 candidate status below continue to describe the incoming norm/trace work; they do not describe these new focused kernel checks. The next norm cut is the three individual frame-to-fixed-ideal naturality maps and their tensor/inverse-dual assembly into both H4 transport squares. The H13 ring-level determinant bridge first needs its Field-versus-CommRing API repaired and validated. Global Mumford and DRR are not complete.
+
+
 **Last updated:** 2026-10-12 (America/New_York)  
 **Branch:** `codex/mumford-branch`  
 **Execution policy:** source-only iteration; no Lean compilation, Lake build, GitHub Actions, or new branch.  
