@@ -781,3 +781,47 @@ The module does not assert an arbitrary original overlap is covered by such inva
 **Next bisection S2b-B2:** inspect Mathlib's ordinary affine \`Spec\` finite-prime-avoidance and basic-open neighborhood lemmas, rather than repeating the already proved *homogeneous* projective avoidance. If no suitable pinned producer exists, prove from actual ideal \`I(Z)=\{f:D(f)⊆O\}\` and finite prime avoidance to separate the entire two-point orbit. Distinguish the Zariski topology on the scheme from the analytic topology of complex rational points.
 
 **Acceptance:** new Lean source committed to existing branch; no compiler, CI, axiom report or proof acceptance. Original global quotient is not claimed complete.
+
+
+## Iteration 26 — actual fixed norm from TWO-ideal avoidance (U)
+
+**Starting head:** \`607b1767385662cff2db9c928a8a1ba442467303\`.
+**Source commit:** \`7efbcb578527b1df74538af80a4bb1fd9acd3a7d\`.
+**New source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricFiniteOrbitAvoidance.lean\`.
+
+### Backward bisection and amendment
+
+The missing S2b-B2 source was not simply the algebraic norm: one must select a numerator whose **entire transposition orbit** stays nonvanishing at the point. The new *general* algebraic producer avoids any field-cardinality or reducedness assumption. For any actual involution τ of a commutative k-algebra A, a τ-stable ideal J and a prime P such that J⊈P:
+1. Let Q=τ^{-1}P. Since J is τ-stable and τ²=id, J⊈Q as well.
+2. Apply pinned **\`Ideal.subset_union\`**: if every element of J lay in P∪Q then J would lie in P or Q. Consequently choose an actual a∈J outside both ideals.
+3. Its literal \`n=a⋅τ(a)\` is τ-fixed and stays in J because a∈J. Since P is prime and neither a nor τ(a) is in P, \`n∉P\`.
+4. Package n as an element of the actual original fixed \`Subalgebra\`; the source theorem \`originalInvolutiveStableIdeal_exists_fixedNorm\` retains both \`n∈J\` and \`n∉P\`.
+
+This is the two-orbit prime-avoidance mathematical producer for the needed invariant principal cover. Unlike the homogeneous projective avoidance from iteration 17, this is *ordinary ring-ideal* avoidance on actual affine coordinate rings. No inverse of 2 or assumption that the prime P itself is swap-stable.
+
+### Remaining gaps after iteration 26
+
+| ID | First missing producer | Status |
+|---|---|---|
+| G-0 | Lean kernel/axiom verification of all current U sources, including original D finite-flat | U; no compilation |
+| S1c/S1d | Actual original affine product cover and genuine local finite invariant quotient q_U | U source 17–20 |
+| S2a | Nested original equivariant restrictions and strict triple cocycle | U source 21–22 |
+| S2b geometry | Original arbitrary affine intersections and overlap source chart | U source 23 |
+| S2b-A | Actual algebraic fixed localization at a true invariant denominator | U source 24 |
+| S2b-B1 | Actual original norm-stable principal open and genuine sheaf localization | U source 25 |
+| **S2b-B2 algebra** | Two-ideal avoidance to construct a genuine n∈A^τ∩J outside any P with J⊈P, even when P and τ^{-1}P are distinct | **U source, iteration 26** |
+| **S2b-B2 geometry** | **For an arbitrary actual swap-stable open O⊆B_U**, construct its ideal J(O) of functions whose basic opens lie in O; prove it is τ-stable, not contained in the prime of any p∈O, and apply the new norm avoidance. Obtain a true original invariant-principal cover of O | **M — first next leaf** |
+| S2b-C | Restricted original scheme involution on each invariant basic open, equivariant genuine sheaf ring localization and comparison with the fixed-algebra localization theorem | M |
+| S2b-D/S2c | Effective original invariant-ring sheaf gluing on all W_U overlaps; representable global Sym², quotient and diagonal ramification | M |
+| S3,S4 | Genuine universal finite-flat D and original Cartier ideal descend, universal degree-two divisor | M |
+| I1–I3 | Original determinant insertion sheaf/S6/Čech H0/H1/sign/norm comparison | M |
+| M1–M4 | Smooth original Green O(p), Bergman/Hodge measure and theta/Picard metric descent | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1,H1 | Original Haar/effectiveness, Hodge/height and component geometry | M |
+| N1,N2 | Same-section original Mumford/Noether and elliptic δ/η/Quillen normalizations | M |
+| Z1–Z4 | Original divisor/H0/unit zeta geometry, fixed-class pole, Gaussian estimates, cover maps | M |
+| D1–D3 | True 2021 semistable plumbing, moving Green/period/δ | M |
+
+**Next iteration 27:** form the actual ideal of sections supported away from the closed complement of a genuine stable open \`O\` using \`Scheme.basicOpen\`; pinned \`Scheme.basicOpen_add_le\`, \`basicOpen_mul\`, \`IsAffineOpen.exists_basicOpen_le\`, and \`Scheme.map_PrimeSpectrum_basicOpen_of_affine\` should establish all needed hypotheses. Attach the real original coordinate swap and prove \`O=⨆\{D(n):n∈A^τ,\,D(n)⊆O\}\`, not merely a pointwise orbit condition. Global quotient sheaf gluing remains independent.
+
+**Acceptance:** committed U source to existing branch. No Lean/Lake/CI or kernel/axiom proof claim.
