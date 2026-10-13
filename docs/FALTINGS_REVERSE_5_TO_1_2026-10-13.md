@@ -758,3 +758,38 @@ Noether, zeta, and degeneration theorems.
 check. The general new lemma is also not kernel-accepted
 in this run: the added `#print axioms` file is not an
 executed verification receipt.
+
+
+## Iteration 100 — gap 3: the ACTUAL schematic universal incidence is FINITE over Q
+
+The genuine original schematic incidence image
+`Z=(ker(h:D₂→X_ℂ×Q)).subscheme` was constructed
+in iteration 96, with point-surjective map e:D₂→Z.
+It was still unknown whether Z→Q is finite, even as a
+source-level theorem. The new
+`ComplexFibreOriginalSymmetricIncidenceFinite.lean`
+proves the true map `p_Z:Z→Q` is PROPER (closed
+immersion followed by the base change of the proper
+complex original curve). It proves e is invariant under
+the actual transposition by cancelling the closed
+immersion Z↪X×Q, and that both original sections
+are exchanged after applying e.
+
+For any y=q(b) in Q, an actual z∈Z over y lifts to
+w∈D₂. The original ordered D₂-support theorem places
+w on one of the two tautological sections above b'=d(w).
+The true global prime-spectrum quotient orbit theorem
+gives b'=b or b'=τ_B b. The e/section-swap laws reduce
+both cases to `e(s₁ b)` or `e(s₂ b)`.
+Thus **every genuine Z→Q fibre is finite**, even at
+the nonreduced collision. Pinned proper + locally
+quasi-finite ⇒ finite gives the ACTUAL `IsFinite p_Z`.
+
+**Still missing:** ideal is EFFECTIVE CARTIER on T_Q
+and finite FLAT locally free rank two over Q.
+Two support points do NOT imply relative rank two at
+collision. Must analyze the actual invariant local
+algebra, diagonal jets and image ideal, then descend
+the insertion determinant sequence.
+
+Acceptance **U-100** source only, no Lean/kernel check.
