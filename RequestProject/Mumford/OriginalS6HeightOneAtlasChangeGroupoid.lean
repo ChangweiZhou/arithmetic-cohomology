@@ -53,6 +53,21 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
+/-- The native global-section linear equivalence takes a genuine
+composition of original module-sheaf isomorphisms to the exact
+composition of their section maps. This is the project-native
+`Scheme.Modules.Hom.comp_app`, not a class-level comparison. -/
+private theorem originalAppLinearEquiv_comp
+    {X : Scheme.{0}} {F G H : X.Modules}
+    (f : F ≅ G) (g : G ≅ H) (W : X.Opens) :
+    (appLinearEquiv f W).trans (appLinearEquiv g W) =
+      appLinearEquiv (f ≪≫ g) W := by
+  apply LinearEquiv.ext
+  intro x
+  change (f.hom.app W ≫ g.hom.app W) x =
+    (f.hom ≫ g.hom).app W x
+  rw [Scheme.Modules.Hom.comp_app]
+
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K)
   (E : RelEffCartierDivisor C.f)
@@ -119,7 +134,8 @@ theorem originalOmegaAtlasSectionChange_trans
   apply LinearEquiv.ext
   intro x
   simp [originalOmegaAtlasSectionChange,
-    originalOmegaAtlasSheafChange, Category.assoc]
+    originalAppLinearEquiv_comp, originalOmegaAtlasSheafChange,
+    Category.assoc, LinearEquiv.trans_assoc]
 
 /-- The SAME genuine triple-chart section cocycle for
 omega², not merely the tensor-square class in Pic(B). -/
@@ -131,7 +147,8 @@ theorem originalOmegaSquaredAtlasSectionChange_trans
   apply LinearEquiv.ext
   intro x
   simp [originalOmegaSquaredAtlasSectionChange,
-    originalOmegaSquaredAtlasSheafChange, Category.assoc]
+    originalAppLinearEquiv_comp, originalOmegaSquaredAtlasSheafChange,
+    Category.assoc, LinearEquiv.trans_assoc]
 
 /-- The REAL original B_v-localized omega comparison is a
 three-atlas groupoid: changes from a to b and b to c
