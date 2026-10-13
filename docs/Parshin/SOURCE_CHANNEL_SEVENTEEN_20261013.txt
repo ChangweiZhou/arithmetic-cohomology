@@ -1,0 +1,126 @@
+Source cycle channel and completion of denominator certificates — 2026-10-13
+
+Source boundary
+This package formalizes the new note's algebra and the conditional passage from
+actual geometric interfaces to a nonzero source channel. It includes the new
+151-check archive found in Downloads at the user's direction. It builds on the
+previous verified Parshin head 770fadc07643333fe84dda13309c629a9a5a9c4d.
+No full repository build, exact value of c, target cycle identification, completed
+BMY score, or new reconstruction-field census is claimed.
+
+Source symmetry
+SourceSymmetry verifies the homogeneous source quarter-turn, the parameter
+covariance and invariance of eta, the genus-two sextic transformation, its
+ordinate scaling, the explicit RM intertwining matrix, the ordered-Prym sign
+coordinate map and determinant, and quadratic-net parameter covariance.
+The first and second sections' opposite coordinate covariances are checked
+against the existing explicit definitions. The quartic-to-Weierstrass quotient
+equation is proved by an explicit polynomial remainder certificate.
+These are coordinate/equation certificates. Identifying them with the actual
+allowable-Prym maps and their divisor pullbacks requires the functorial geometric
+construction cited in the note; equality of sextics alone does not provide it.
+
+Conditional source cycle theorem
+CycleConsequence proves that the actual covariance interfaces, a rational span
+Q=aR1+bR2, and nonzero second section force b=0. Its separate odd-shadow argument
+proves nonvanishing of rationalization when a cleared integral representative
+has only two-primary kernel torsion and its reduction survives all powers of two.
+source_channel_from_shadow composes those two proofs. It does not assume generic
+nonvanishing, does not choose c from a finite congruence, and assumes no height
+bound. Normalization cancellation (1/64)*16*4=1 is checked exactly. The displayed
+height substitution is formal algebra; the canonical-height comparison theorem
+it uses is a separate geometric input.
+
+Frobenius shadow and the actual elliptic group
+FiniteShadow kernel-enumerates the 42 affine and two infinity source points over
+F43, projects them by the literal quotient map, and sums their images by the
+finite-coordinate elliptic law. The sum is S1=(10,31). It verifies the infinity
+point T=(4,33), the scalar multiples, and 4S1=(17,11).
+ShadowGroupBridge proves that this coordinate addition algorithm agrees with
+Mathlib's actual Weierstrass group law. The coordinate map is injective and
+commutes with nsmul. S1 is constructed as an actual nonsingular point on
+E:y^2=x^3+9x. In that actual group, addOrderOf(4*S1)=11 and every power of two
+preserves its nonvanishing. This avoids treating a coordinate recurrence as an
+unproved group structure.
+source_channel_from_concrete_shadow yields existence of c in Q, c!=0, and
+Q=cR1 once the actual cleared cycle's specialization is identified with a
+power-of-two multiple of that shadow and the descent/torsion, section span and
+covariance interfaces are supplied. Sign can be tracked by negating the
+specialization map; no coefficient is inferred from the congruence.
+
+FrobeniusAlgebra checks the characteristic-polynomial implication
+(F+43/F)^2=2, ordinary coefficient, point-count arithmetic, Cartier square and
+its equality with the displayed RM differential, as well as the finite source
+parameter/kappa relations and exclusions. Counts over F43^2 and irreducibility
+of the quartic are reproduced by the supplied exact checker. Tate's endomorphism
+theorem, Rosati-fixed algebra, Frobenius/Poincare line interpretation, and the
+actual cycle reduction identity remain named geometric inputs. Equality of
+Cartier/differential matrices is not used to assert equality of endomorphisms
+in positive characteristic.
+
+All four formerly exceptional rows at 17
+SeventeenResidue constructs the genuine quadratic FIELD
+  F = QuadraticAlgebra (ZMod 17) 3 0,
+using the kernel-proved nonsquareness of 3 over F17. The four branch quartics
+are represented in F[X]. Explicit extended-Euclidean witnesses prove each
+quartic separable and coprime to its conic projection polynomial; all degrees
+are four. The conic diagonal coefficients and normalized scalar norms are
+nonzero. Thus these checks are over F17^2, not only its prime subfield.
+SeventeenJets works over the genuine quadratic RING over Z/289Z, without
+assuming it is a field. For each actual first arithmetic jet, Lean proves
+  H2^2 - 4*a*H4 = 17*branch.
+The coefficient jets are derived from the archived HSS formula by a reviewed
+checker instrumented only to emit its intermediate coefficients in a temporary
+copy. Lean checks all four displayed identities independently; its field
+separability certificates concern their actual reduced branch quartics.
+
+DenominatorCompletion verifies normalized weight 8/24=1/3, contact/different
+weight 1/6, the raw-order corrections 7-6=1 and -13-(-14)=1, and
+  H_selected - (9/4)d_selected = -(5/24)log(17).
+With the actual smooth weighted stable models as geometric input, these four
+places have D0'=D1'=0, and the full 17 nodal coefficient is 7/12. The selected
+boundary subtotal retains its prior exact negative sign. The existing different
+is not charged a second time.
+Proper smooth weighted models, adjunction/canonical lattice identification and
+Petri thickness, and normalized-place interpretation are not constructed by
+these equation certificates. The note gives those arguments at paper level.
+This update supplies certificates for all four former exceptional rows; it does
+not leave their residue-field tests unresolved. Fixed 2/3 models, other places
+and rigorous archimedean bounds remain outside this denominator computation.
+
+Verification
+Using Python with SymPy, run:
+  python scripts/generate_source_shadow_certificates.py
+  python scripts/generate_source_seventeen_certificates.py
+  python scripts/generate_source_seventeen_jets.py
+  python scripts/verify_source_channel_seventeen.py
+The focused runner compiles the eight implementation modules, umbrella and
+kernel audit, checks the source manifest, reruns check_front.py and check17.py
+in a temporary copy, and requires both generated JSON outputs to be byte-identical
+to the preserved archive. No sorry, custom axioms or native_decide are allowed
+by the kernel audit. Only propext, Classical.choice and Quot.sound are permitted.
+See the adjacent verification JSON and focused transcript for exact counts,
+source hashes, commands and exit codes.
+
+Named geometric obligations, not substituted desired conclusions
+1. Actual allowable-Prym/Richelot realizations and functoriality of their maps,
+   symmetric divisor pullbacks, two-primary ambiguities and source twist descent.
+2. The rank-two source section span over Q(z,k), not a larger reconstruction field.
+3. Tate/Rosati identification and the symmetric Poincare-line pushforward formula,
+   together identifying the actual cleared extraction with the computed odd shadow.
+4. Constant-curve torsion/descent and good specialization, justifying the
+   two-primary kernel interface for rationalization of the actual source group.
+5. Proper stable weighted models and their canonical/Petri lattice interpretation.
+6. Canonical-height comparison, exact normalization c and the actual target-cycle
+   comparison. Nothing here identifies the remaining rank-eight component.
+
+Sources
+Ritzenthaler–Romagny, Theorem 1 and Sections 2–3:
+  https://arxiv.org/html/1612.07033
+Tate, Endomorphisms of Abelian Varieties over Finite Fields:
+  https://eudml.org/doc/141848
+Laga–Shnidman, Section 2.2 (methodological precedent, not application of its
+Picard-family height theorem to this family):
+  https://arxiv.org/html/2312.12965v2
+The supplied note, checker inputs/results and source hashes are preserved in
+sources/source_channel_seventeen_20261013.

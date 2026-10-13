@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "exact_checks": 29,
+  "checks": [
+    "literal quadratic factorization of R",
+    "ascending coefficient determinant",
+    "Richelot correspondence sign",
+    "actual Richelot dual sextic",
+    "global curve isomorphism polynomial identity",
+    "Mobius determinant",
+    "differential numerator square",
+    "differential numerator trace",
+    "explicit isomorphism pullback matrix",
+    "endomorphism matrix is inverse pullback",
+    "real multiplication square two",
+    "real multiplication trace zero",
+    "real multiplication determinant minus two",
+    "theta pullback norm form",
+    "actual source specialization excludes z",
+    "actual source specialization excludes z+16",
+    "actual source specialization excludes z-4",
+    "actual source specialization excludes z\u00b2+144",
+    "actual source specialization excludes z\u00b2-48",
+    "conjugation exchanges the last two quadratics",
+    "dual sextic independent of r",
+    "Richelot incidence is invariant as a zero locus",
+    "Richelot ordinate correspondence is Galois invariant",
+    "source sextic discriminant",
+    "norm of the endomorphism defining square class",
+    "actual row cusp identity",
+    "endomorphism field norm has nontrivial rational square class two",
+    "Rosati divisor intersection numerical normalization",
+    "sign Galois conjugation of endomorphism differential"
+  ],
+  "source": "B_z: W\u00b2=v*((z-4)x+8)*(4x+z+4)*R_z(x)",
+  "Richelot_quadratics": [
+    "(x*(z - 4) + 8)*(4*x + z + 4)",
+    "(-2*r + x**2*(z + 16) + x*(4*r + 4*z - 16) + 40)/(z + 16)",
+    "(2*r + x**2*(z + 16) + x*(-4*r + 4*z - 16) + 40)/(z + 16)"
+  ],
+  "determinant": "4*r*(z**2 + 144)/(z + 16)",
+  "dual_normalized_sextic": "(x + 1)*(2*x - 4)*(x**4*z**3 - 16*x**4*z**2 + 144*x**4*z - 256*x**4 + 32*x**3*z**2 + 512*x**3 + 48*x**2*z**2 + 768*x**2 - 64*x*z**2 - 1024*x - 4*z**3 - 64*z**2 - 576*z - 1024)/(z + 16)",
+  "Mobius_matrix": [
+    [
+      "2*z",
+      "2*z + 24"
+    ],
+    [
+      "z - 12",
+      "-2*z"
+    ]
+  ],
+  "isomorphism_square": "432*(z**2 - 48)**3",
+  "endomorphism_differential": "-N/t, t\u00b2=3(z\u00b2-48), N=[[-2z,z-12],[2z+24,2z]]",
+  "geometric_consequences_not_machine_proved": [
+    "Richelot degree-four polarized isogeny",
+    "trace pullback via correspondence",
+    "endomorphism e\u00b2=[2] and e\u2020=e",
+    "primitive rational NS divisor D=( (1+e)^*Theta -3Theta )/2, Theta.D=0,D\u00b2=-4"
+  ],
+  "not_computed": [
+    "elliptic point Q_D on source or replacement",
+    "regulator height",
+    "independent global height upper bound"
+  ]
+}
