@@ -1,3 +1,14 @@
+## 2026-10-13 takeover reverse-bisection: original S6 map normal form (source only)
+
+See [the full five-gate theorem-backward audit and current L1-L8 leaf register](MUMFORD_REVERSE_BISECTION_2026-10-13.md).
+
+- Reverse proof order: **5** same-map Quillen/Deligne isometry and Noether degree -> **4** literal GAGA/Serre trace/determinant comparison -> **3** one canonical generic Mumford section with its own orders -> **2** original global finite-flat norm/Deligne choice independence -> **1** original localized S6 map naturality and intrinsic dualizing/embedding comparison.
+- New actual H13 consumer `OriginalS6AtlasReferenceDefectClosure.lean`, commit `246335c`: the original K-reference atlas defect `cP²/(cT*cB)` is exactly 1, derived from the native geometric quadratic law and real nonvanishing, NOT from an assumed norm map. Also relates existing normalized scalar `rho` to this exact defect. SOURCE only.
+- New leaf `OriginalS6CanonicalDualFraction.lean`, commits `fecfdd41`, `7f50715d`: dual functional fraction `f(d)/d` is independent of scaling the true original fractional-line generator by a base scalar with nonzero image in K. Narrow-import SOURCE only.
+- **Still open**: construct canonical injective K-evaluations on the original Q2/Q1 and P/B tensor-dual ideal lines; prove the genuine original normalized positive norm has the `rho_v` multiplication formula on ALL inputs. H13's `rho_v(a)=rho_v(b)` could then give unconditional full R_v map atlas-independence without individually assuming H11 `hSource` and `hTarget`. Equality of scalars alone is NOT full-map equality.
+- Following gates remain: gluing to intrinsic global norm and Deligne choice independence, integral lci derived adjunction/embedding independence, generic Mumford-13 and vertical orders, actual algebraic/analytic Serre GAGA/Quillen comparison and Noether degree. Checked original two-omega narrow producers do not close these.
+- **Integrity**: no Lean/Lake/CI/axiom audit in this iteration; source files are uncompiled candidates. Full receiving facades are not certified. No claims of completed Mumford or DRR.
+
 ## 2026-10-13: checked attachment to the original DRR omega carrier
 
 ## Two-omega module compatibility repaired (2026-10-13)
