@@ -1276,16 +1276,152 @@ not automatically R-finite on arbitrary affine restrictions.
   sources, transitive `#print axioms`, and branch
   integration/dependency certification, all deferred.
 
-## Current remaining-gap register (post Round 20)
+## Round 21: BOTH original global finite-flat supported filtrations are genuine ShortExact diagrams
+
+**Opening gap status before this iteration:** D1 (universal moving or vertical
+CUBE), D2 (the ACTUAL two E/F global supported SHEAF filtrations from
+Round 20 were only complexes with zero composite, not yet proven
+short exact; hence no canonical H0 exact rows or determinant
+exchange), D3 (Serre/GAGA), D4 (Quillen/Bott–Chern), D5
+(constants), D6 (Noether), D7 (all new source uncompiled).
+
+**New source commits on the SAME existing `codex/drr-branch`,
+without running Lean compilation:**
+
+- `8154da7c4a6b6cef890a544908ead81a52ad7424` — creates
+  `Divisor/OriginalDoubleSupportedShortExact.lean`.
+- `48b68973a3ab84e346bae37914216af699d281a7` —
+  repairs the literal original cokernel isomorphism square
+  in that file by inverse cancellation.
+- `bdd8f2fef9eea89c608514023c99360787d2390a` —
+  creates `Divisor/OriginalDoubleSupportedBothShortExact.lean`.
+- `0d375686f078d73c321239046ff37416e3d71e6a` —
+  creates `Divisor/OriginalDoubleSupportedH0Transport.lean`.
+- `0a96bc4c2e22e13bcb6407d0e333c40d958f7feb` —
+  creates `Divisor/OriginalDoubleSupportedShortExactAudit.lean`,
+  17 targeted transitive `#print axioms` probes, ALL UNEXECUTED.
+
+**Mathematical work written as UNCOMPILED Lean proof candidates:**
+
+1. The old Round-20 original maps were
+   `Q_E(N(-F)) → Q_{E,F}(N) → Q_F(N)` with
+   zero composite. **Zero composite alone does NOT prove exactness.**
+   We therefore use the PINNED actual
+   `kernelCokernelCompSequence_exact` at the exact
+   original inclusion pair `N(-F)(-E)→N(-F)→N`.
+   The resulting canonical 3-term cokernel sequence
+   `coker(f)→coker(fg)→coker(g)` is exact.
+2. To prove the first arrow is MONO, not assume it,
+   `originalDoubleRawCokernel_mono` constructs the
+   specific pullback square of the ORIGINAL inclusion
+   `f : N(-F)(-E)→N(-F)` over the genuine monomorphism
+   `g : N(-F)→N`. It applies
+   `IsPullback.of_vert_isIso_mono` and PINNED
+   `Abelian.mono_cokernel_map_of_isPullback`.
+   The last map is EPI by the genuine
+   kernel-cokernel sequence endpoint instance.
+   `originalDoubleRawCokernel_shortExact` packages
+   this genuine raw cokernel triple as `ShortExact`.
+3. The ALREADY CONSTRUCTED original one-step Cartier
+   `ShortExact` sequences identify
+   `coker(f) ≅ restrictQuot E.ι (twistDown F.ι N)`
+   and
+   `coker(g) ≅ restrictQuot F.ι N`
+   by uniqueness of the cokernel, with explicit
+   original restriction-map normalizations.
+   `originalDoubleSupportedShortComplexIso` is an
+   isomorphism of entire original short-complex DIAGRAMS,
+   not unrelated object isomorphisms.
+   `originalDoubleSupportedShortExact` transports raw
+   `ShortExact` across that isomorphism, producing
+   an explicit SOURCE CANDIDATE for the true sheaf-level
+   sequence
+   `0→Q_E(N(-F))→Q_{E,F}(N)→Q_F(N)→0`.
+4. The other order `F,E` is independently short
+   exact by interchanging E,F. Its middle sheaf is
+   `Q_{F,E}(N)`; the EXISTING original
+   `originalDoubleSupportedQuotientSwap` identifies
+   it with the literal original
+   `Q_{E,F}(N)`.
+   `originalDoubleSupportedOtherShortComplexIso`
+   transports the entire second diagram, preserving
+   the two genuine supported endpoint maps.
+   `originalDoubleSupportedOtherShortExact`
+   is the proposed second genuine original sheaf
+   short-exact row
+   `0→Q_F(N(-E))→Q_{E,F}(N)→Q_E(N)→0`.
+   Thus the two rows have the SAME actual middle
+   original module sheaf; no abstract class or
+   arbitrary comparison scalar has been supplied.
+5. `OriginalDoubleSupportedH0Transport.lean`
+   identifies ALL FOUR original supported inclusion/
+   projection morphisms on `H0` with their native
+   `commonCechTruncation` S6 degree-zero cycle
+   maps, via the previously established
+   `commonCechTruncationH0_naturality`. No new finite
+   model is invented. This is the real interface
+   needed for passing from the two sheaf-level
+   short-exact filtrations to integral S6 determinants.
+6. **Precise remaining D2 producer:** convert the two
+   original sheaf `ShortExact` rows to actual
+   cohomology long exact sequences; use
+   finite-flat support `H^q=0` for q>0 to
+   prove exactness of the two GLOBAL H0 rows,
+   `H¹(Q_{E,F})=0`, finite/projective
+   `H0(Q_{E,F})`, and construct its ACTUAL
+   integral determinant data. Then compare the TWO
+   genuine determinant filtrations with their graded
+   Koszul sign and show the ORIGINAL
+   `arithmeticTwoStageInsertion E F` and `F E`
+   maps agree after the sheaf/S6 source swap.
+   The earlier generic `commonQuotientExchange` is
+   NOT a substitute for this geometric/S6 attachment.
+7. **Verification boundary:** all newly committed proofs
+   are SOURCE CANDIDATES and may need Lean API repairs.
+   Neither compilation, transitive `#print axioms`,
+   whole-branch integration nor CI was run.
+   DO NOT count the actual supported ShortExact rows
+   as kernel-certified until those checks are performed.
+
+**Remaining gap list at Round 21 end:**
+
+- **D1 / P0:** prove genuine universal horizontal
+  two-finite-flat-Cartier moving/presentation for
+  arbitrary original L, or derived vertical supported
+  CUBE preserving H¹/torsion; no free existence assumption.
+- **D2 / P0:** promote both original global supported
+  SHEAF `ShortExact` candidates to proved cohomological
+  short exact H0 rows; establish total-quotient
+  H¹=0, finite/projective H0, and original S6
+  integral determinant data; then derive graded/Koszul
+  quotient exchange, original two-stage insertion-map
+  equality, globally canonical graded integral CUBE/VAR,
+  presentation/embedding independence and actual curve
+  geometric base change. The two SHEAF-level rows and four
+  H0 naturality maps now have explicit uncompiled sources.
+- **D3 / P1:** original geometric global dualizing H0,
+  residue/cup Serre trace, H0 GAGA and full integral S6
+  determinant-lattice comparison.
+- **D4 / P1:** cohomological Quillen determinant norm
+  and Bott–Chern metric anomaly.
+- **D5 / P1:** 2π, signs, orientations and original
+  Faltings/Deligne/Jorgenson/Wentworth normalization.
+- **D6 / P1:** numerical arithmetic Noether degree for
+  the SAME fixed original geometric integral map.
+- **D7 / P2:** source typechecking, transitive
+  kernel/axiom audits, CI and whole-branch integration,
+  still deferred by no-compilation instruction.
+
+## Current remaining-gap register (post Round 21)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Prove explicitly the original global supported-filtration ShortExact theorem and resulting finite/projective H0 of Q_total; attach ORIGINAL S6 integral determinant data and compare the two E/F filtration lattices with Koszul signs, then equality of genuine two-stage arithmeticInsertion maps, canonical graded integral CUBE/VAR and geometric base change | Round 20 actual common sheaf cokernel, E/F swap, both original supported sheaf and S6 quotient filtrations, pinned kernel-cokernel exact sequence and single-support cokernel identifications; all new sources UNCOMPILED |
+| D2 | P0 | From the two original sheaf ShortExact sources, derive genuine exact global H0 rows, H1(Q_total)=0 and finite-projective H0(Q_total), instantiate its ORIGINAL S6 integral determinant lattice and prove graded Koszul E/F quotient exchange and original two-stage insertion equality; then canonical integral CUBE/VAR and geometric base change | Round 21 derives BOTH original supported global sheaf ShortExact diagrams with one literal Q_total middle and four unchanged original S6 H0 naturality maps; ALL new Lean proofs uncompiled and uncertified |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** upgrade the actual common global sheaf filtration to a named ShortExact diagram; prove the total quotient H0 finite projective and H1=0 from the TWO original finite-flat supports (without any false affine restriction finiteness), then transport that determinant onto BOTH original S6 finite projective support models with the Koszul sign. The source-only Round 20 files remain unverified until later Lean typechecking. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
+**Next bounded D2 producer:** apply the original cohomological long exact sequence to EACH true supported-sheaf ShortExact; finite-flat higher-cohomology vanishing should produce both exact H0 rows and vanishing of H1(Q_total). Then construct finite-projective H0 and the SAME original integral S6 determinant lattice, before any graded/Koszul order-exchange claim. The entire Round-21 source chain remains uncompiled and unverified. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
