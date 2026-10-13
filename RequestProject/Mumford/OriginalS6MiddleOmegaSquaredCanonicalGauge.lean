@@ -83,7 +83,7 @@ theorem originalOmegaSquaredMiddleGauge_eq_atlasSheaf :
       (productChartCocycle
         (lineFrameCocycle a.U a.A)
         (lineFrameCocycle a.U a.A))
-      (originalSquaredMiddleGauge C E a)
+      (originalSquaredMiddleGauge C a)
       (frameGauge_square_cocycle a.U a.A a.B) =
     (originalOmegaSquaredAtlasSheafChange C E
       (swapOriginalOmegaFrames C a) a).hom := by
@@ -98,7 +98,7 @@ theorem originalOmegaSquaredMiddleGauge_eq_atlasSheaf :
   let qA := originalCurveOmegaSquaredChartIso C a
   let gaugeX := originalFrameSquareGaugeSheafHom a.U a.A a.B
   let gaugeE := pulledOriginalChartGaugeSheafHom E.ι
-    gB gA (originalSquaredMiddleGauge C E a)
+    gB gA (originalSquaredMiddleGauge C a)
     (frameGauge_square_cocycle a.U a.A a.B)
   have hCurve :
       qB.inv ≫ qA.hom = gaugeX := by
@@ -113,7 +113,7 @@ theorem originalOmegaSquaredMiddleGauge_eq_atlasSheaf :
       ψB.hom ≫ gaugeE =
       (Scheme.Modules.pullback E.ι).map gaugeX ≫ ψA.hom :=
     pullbackChartIso_gauge_natural E.ι gB gA
-      (originalSquaredMiddleGauge C E a)
+      (originalSquaredMiddleGauge C a)
       (frameGauge_square_cocycle a.U a.A a.B) a.cover
   have hOriginal :
       (originalOmegaSquaredAtlasSheafChange C E
@@ -149,7 +149,7 @@ theorem originalOmegaSquaredMiddlePulledGauge_global
         (lineFrameCocycle a.U a.B))
       (productChartCocycle (lineFrameCocycle a.U a.A)
         (lineFrameCocycle a.U a.A))
-      (originalSquaredMiddleGauge C E a)
+      (originalSquaredMiddleGauge C a)
       (frameGauge_square_cocycle a.U a.A a.B)).app ⊤ s =
         originalOmegaSquaredS6FrameChange C E a s := by
   apply ChartSec.ext'
@@ -189,7 +189,7 @@ theorem originalOmegaSquaredMiddleFrameChange_eq_atlasSections :
         (lineFrameCocycle a.U a.B))
       (productChartCocycle (lineFrameCocycle a.U a.A)
         (lineFrameCocycle a.U a.A))
-      (originalSquaredMiddleGauge C E a)
+      (originalSquaredMiddleGauge C a)
       (frameGauge_square_cocycle a.U a.A a.B)).app ⊤ s =
     originalOmegaSquaredAtlasSectionChange C E
       (swapOriginalOmegaFrames C a) a s at h
