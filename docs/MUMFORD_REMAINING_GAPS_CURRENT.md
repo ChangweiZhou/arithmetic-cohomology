@@ -1,3 +1,7 @@
+## 2026-10-13: actual pullback chart isomorphism checked
+
+The original `pullbackChartIso` and its actual inverse equations now pass via three exact-body cores, with four ordinary standard-axiom reports. This constructs the genuine geometric comparison for a chart line under an arbitrary scheme morphism. Three atomic compatibility facades remain uncompiled. The actual line-frame cocycle representation and omega/omega-squared specialization are next; global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_PULLBACK_CHART_2026-10-13.md`.
+
 ## 2026-10-13: original Cartier H0 chart map checked
 
 The native H0-to-chart map on the original finite-flat Cartier divisor is now proved equal to its intrinsic section comparison for a genuine sheaf chart. Chart-change composition and H0 factorization are checked too, with five ordinary standard-axiom reports. The original curve/divisor record cores passed; five atomic compatibility facades remain uncompiled. Actual omega/omega-squared chart construction, reference coordinates and the original fixed-ideal H4 squares are the next attachments. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_CARTIER_H0_CHART_2026-10-13.md`.
