@@ -2496,3 +2496,52 @@ This is the first direct SOURCE-LEVEL theorem proving that the overlap of two or
 **Next bisection:** use Mathlib's \`AlgebraicGeometry.Gluing\` locally directed open-immersion functor machinery, with the ACTUAL index category of original affine opens. The order structure is inclusion of opens; the existing nested quotient transition \`t_{UV}\` already has identity/triple compatibility (iteration 35) and \`IsOpenImmersion\` (iteration 51). The newly proved image-intersection \`t_{TW}.opensRange=t_{UW}.opensRange∩t_{VW}.opensRange\` is the decisive local-directedness predecessor. Construct a genuine functor Q and a matching original ordered-pair diagram B with natural q; do not call the colimit \`Sym²\` or assert separatedness/quotient universality until their actual proof gates are met.
 
 **Acceptance:** source and gap ledger committed separately on existing Faltings branch, no Lean/Lake/CI/parser/kernel audit. Parshin untouched.
+
+
+## Iteration 56 — genuine original affine-opens-indexed symmetric quotient Scheme functor (U)
+
+**Starting HEAD:** \`949af85a81c425cb846ead5282180811453f886b\`.
+**Source commit:** \`521362e7e8b83b013830717e3d1bedc0eed0c25b\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientDiagram.lean\`.
+
+### Bisection and concrete functorial source amendment
+
+The iteration-55 genuine image-intersection calculation provides the local geometric ingredient for gluing the actual original quotient charts, but a scheme colimit cannot be formed without specifying a **functor**, including identity and composition of all actual original nested maps. This iteration produces the missing object.
+
+For the true category of *original complex-curve affine opens* \`(complexFibre C σ).affineOpens\` (morphisms are actual inclusions), define
+\[
+   Q(U)=\operatorname{Spec}\Gamma(U\times_{\mathbf C}U,\mathcal O)^{\tau_U},
+\quad
+   Q(U\subseteq V)=t_{UV}:Q_U\to Q_V
+\]
+using EXACTLY the earlier original sheaf invariant rings and scheme maps. The module first proves the **identity producer**: on original ordered pair schemes, \`B_U→B_U\` induced by the identity inclusion is the actual identity, using both original pullback projections and pinned \`Scheme.homOfLE_rfl\`. It descends this same identity to the original literal fixed section subalgebra \`S_U\`, then via the pinned \`Spec.map_inj\` to \`t_{UU}=id_{Q_U}\` as an actual scheme morphism. Composition comes from the previous strict original fixed-ring restriction triple theorem, not an assumed presheaf equivalence. These define the REAL original
+\`complexFibreOriginalSymmetricQuotientDiagram : (complexFibre C σ).affineOpens ⥤ Scheme\`.
+A final lemma transports iteration 51 to show **all arrows of this actual scheme diagram are open immersions**. This does NOT automatically provide a colimit or verify local directedness.
+
+### Remaining gaps after iteration 56
+
+| ID | First missing original geometric producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certificates for all symmetric quotient source candidates 9–56, including source functor | U, not compiled |
+| J-0/I-0 | Exact first-jet and point-insertion-filtration narrow checked reports | Reported P for named endpoints only |
+| I-1 | Actual double point product-ideal cokernel/length-two kernel, H¹/Cech/S6 and determinant/metric | M |
+| S1c/S1d | Original affine pair atlas and finite q_U | U 17–20 |
+| S2a/S2b | Original invariant restriction/cocycle, exact fixed localization and norm principal Zariski covers | U 21–30 |
+| S2b-C3/C4 | Original cartesian norm quotient and normalized geometric/sheaf ring map | U 31–34 |
+| S2b-D1/D2 | Original nested quotient local iso, global injectivity/image and full open immersion | U 35–51 |
+| S2b-D3 | Arbitrary pair overlap, strict triple refinement, exact image saturation and quotient image intersection | U 52–55 |
+| **S2c indexed functor** | TRUE scheme functor indexed by original affine curve opens, with real original Q_U, transition maps, identity/strict cocycle and arrowwise open immersions | **U iteration 56** |
+| **S2c locally directed** | **Prove \`(Q ⋙ Scheme.forget).IsLocallyDirected\`: given Q_U,Q_V points with equal images in common Q_W, construct a point in Q_(U∩V) mapping to both, using the iteration-55 exact image intersection and injectivity of the true nested transition maps.** | **M — first next leaf** |
+| S2c colimit | Construct genuine \`colimit Q : Scheme\`, canonical original affine chart open immersions and cover using pinned \`Scheme.IsLocallyDirected\` | M |
+| S2c separated/quotient/diagonal | Original proper/separated quotient, categorical quotient map B→colimit, original branch diagonal/collision | M |
+| S3/S4 | Descend original universal finite-flat double and Cartier ideal to global degree-two effective divisor | M |
+| M1–M4 | Global smooth original Green O(p), Bergman/Hodge area, theta/determinant insertion | M |
+| R1–R4 | Original arithmetic RR horizontal/vertical/infinity/principal increments | M |
+| V1/H1 | Original Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Original Mumford/Noether, elliptic Quillen/η/δ comparison | M |
+| Z1–Z4 | Original divisor/H⁰/unit arithmetic zeta and class pole/covering | M |
+| D1–D3 | Faltings 2021 genuine moving semistable family/Green/period/δ | M |
+
+**Next bisection:** use the pinned \`Functor.IsLocallyDirected.cond\` definition and actual iteration-55 source-based image intersection. For original affine U,V→W, let T=U∩V; if \`t_{UW}(x)=t_{VW}(y)\`, iteration 55 shows the common point is in \`image(t_{TW})\`, giving z∈Q_T. The previous strict nested transition cocycles and **global injectivity** of \`t_{UW},t_{VW}\` show its images in Q_U,Q_V are exactly x,y. This supplies the formal locally-directed instance. Then apply \`Scheme.IsLocallyDirected.isColimit\`/generic Scheme colimit API and avoid postulating the global quotient property before proving the actual q compatibility.
+
+**Acceptance:** source and gap ledger separately committed directly to current Faltings branch, no new branch, no Parshin edits, no Lean/Lake/CI/kernel check.
