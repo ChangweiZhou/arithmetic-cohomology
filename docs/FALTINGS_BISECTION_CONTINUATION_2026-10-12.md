@@ -926,3 +926,49 @@ This is S2b-C1 source-closed. It does not yet construct a compatible \`ℂ\`-alg
 **Next iteration 29:** rely on the actual original \`τ_{U,O}.appTop\` (now constructed) and \`τ_U≫f_B=f_B\` to prove scalar compatibility for the localized ℂ-algebra, then the real sheaf restriction map \`Γ(B_U,⊤)→Γ(B_U,O)\` commutes with both involutions. The pinned \`isLocalization_away_of_isAffine\` and iteration-24 invariant-localization theorem should then produce canonical exact \`A_U^{τ_U}[n^{-1}]≅Γ(B_U,O)^{τ_{U,O}}\`. Do not count this comparison as discharged merely because the generic theorem exists.
 
 **Acceptance:** source committed to existing branch; NO Lean/Lake/CI, theorem elaboration or kernel/axiom verification. No Faltings paper-level theorem is marked complete.
+
+
+## Iteration 29 — true localized original ℂ-algebra involution and equivariant restriction (U)
+
+**Starting branch HEAD:** \`e0cabadd011124004c2a438442cb4d699d546c9d\`.
+**New source commit:** \`dafe61262f1455a2e7a02773bca6cbff6192580a\`.
+**New Lean module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricLocalizedAlgebraSwap.lean\`.
+
+### Bisection and source amendment
+
+The preceding true \`τ_{U,O}:O.toScheme→O.toScheme\` was a **scheme** involution with exact equivariance of ring maps, but the iteration-24 fixed-algebra localization theorem requires actual **ℂ-algebra involutions** on both source and target. The new source explicitly constructs that original local attachment:
+
+1. For original invariant norm open \`O=D(Nτ(a))⊆B_U\`, define the *actual* \`O.toScheme→Spec ℂ\` by the original open inclusion \`O.ι\` and the already constructed original \`B_U→Spec ℂ\`.
+2. From \`τ_{U,O}≫O.ι=O.ι≫τ_U\` and \`τ_U≫f_B=f_B\`, deduce the restricted scheme swap also lies **over Spec ℂ**.
+3. Construct the true local section ℂ-algebra \`Γ(O,⊤)\` from that actual structure morphism, not by stipulating a field action on an abstract localization.
+4. Use the involution \`τ_{U,O}²=id\` to construct \`IsIso\`, its true bijective \`appTop\` ring map and an actual \`ℂ\`-algebra equivalence \`τ_{U,O}^*:Γ(O,⊤)≃ₐ[ℂ]Γ(O,⊤)\`. Scalar compatibility follows from original \`Spec ℂ\` base commutativity.
+5. Construct the ORIGINAL sheaf restriction as \`affineSectionPullbackAlgHom\`, which retains the same ℂ scalar maps. Apply iteration 28's original \`appTop\` square to prove its equivariance as an equality of *ℂ*-algebra maps on every original regular section.
+
+This source drafts the **ℂ-algebra structure and equivariance** input for the next universal fixed localization bridge; it does not yet prove that the exact pair of scalar/algebra structures matches the pinned \`IsLocalization.Away\` algebra instance, nor produce the resulting quotient invariant sheaf equivalence.
+
+### Remaining gaps after iteration 29
+
+| ID | First missing producer | State |
+|---|---|---|
+| G-0 | Focused Lean kernel/axiom certification of iterations 9–29, upstream original D finite-flat and original base-change | U; unvalidated |
+| S1c/S1d | Genuine original finite local q_U and affine product cover | U 17–20 |
+| S2a/S2b geom | Nested original fixed ring restrictions and cocycles; affine arbitrary overlaps | U 21–23 |
+| S2b-A | Universal fixed ring localization for actual equivariant \`IsLocalization.Away\` | U 24 |
+| S2b-B | Original invariant norm basic opens, full invariant-principal cover via actual point ideals | U 25–27 |
+| S2b-C1 | Original restricted scheme involution, true sheaf restriction ring equivariance | U 28 |
+| **S2b-C2 algebra** | Original \`ℂ\`-algebra of local sections, actual local \`AlgEquiv\`, exact equivariant \`Γ(B_U,⊤)→Γ(O,⊤)\` algebra map | **U source added iteration 29** |
+| **S2b-C2 localization** | **Install the original \`Algebra Γ(B_U,⊤) Γ(O,⊤)\` via genuine section restriction and the \`IsScalarTower ℂ\` coherence, identify exact \`IsLocalization.Away Nτ(a)\` instance; apply iteration-24 generic theorem to derive \`(A_U^{τ_U})[Nτ(a)^{-1}]≅Γ(O,⊤)^{τ_{U,O}}\`** | **M — first next leaf** |
+| S2b-C3/D | Identify true quotient \`Spec(A_U^{τ_U})\` principal open and its pulled-back original scheme restriction, prove overlap/triple comparison and structure sheaf gluing | M |
+| S2c | Real separated global Sym² scheme, categorical quotient property and diagonal ramification | M |
+| S3/S4 | Original finite-flat universal double D descends with Cartier ideal and universal effective divisor | M |
+| I1–I3 | Original determinant insertion sheaf/Cech/S6 H⁰/H¹ exactness, connecting maps/signs/norm isometry | M |
+| M1–M4 | Original smooth global Green O(p), canonical area, insertion isometry and theta/Picard descent | M |
+| R1–R4 | Original arithmetic RR horizontal/vertical/infinity/principal | M |
+| V1/H1 | Original Haar/effectivity/Hodge/height/component-intersection positivity | M |
+| N1/N2 | Genuine global Mumford/Noether same-section and elliptic eta/δ/Quillen normalizations | M |
+| Z1–Z4 | Actual original divisors↔H⁰/unit, class lattice Green zeta/pole, cover geometry | M |
+| D1–D3 | Original 2021 semistable plumbing, true moving Green/period/δ | M |
+
+**Next iteration 30:** connect the exact true original sheaf \`appTop\` restriction map to its finite localization at the actual fixed norm. Derive the required scalar-tower coherence from the same \`Spec ℂ\` commuting square (do not pass it as an artificial new field), then instantiate the generic fixed-localization result with the literal restricted original \`τ_{U,O}\` automorphism from this iteration.
+
+**Acceptance:** code committed directly to original branch; no Lean/Lake/CI, theorem elaboration or axiom check. All proposed proofs remain U.
