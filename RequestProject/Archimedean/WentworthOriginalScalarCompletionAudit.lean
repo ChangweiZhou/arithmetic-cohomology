@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing
+import RequestProject.Archimedean.ComplexFibreLineL2Completion
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitCoreEquiv
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedLinePairing_scalar
+#print axioms ArithCoh.Archimedean.complexFibreLineL2Embedding_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreLineL2Embedding_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreLineL2Embedding_inner
+#print axioms ArithCoh.Archimedean.complexFibreLineL2CompleteSpace
