@@ -793,3 +793,30 @@ algebra, diagonal jets and image ideal, then descend
 the insertion determinant sequence.
 
 Acceptance **U-100** source only, no Lean/kernel check.
+
+
+## Iteration 101 — gap 2: UNIQUE nonaffine target-open descent and overlap compatibility
+
+New `ComplexFibreOriginalNonaffineTargetOpenLattice.lean`
+proves that the original q:B→Q's inverse-image map on
+Zariski opens is INJECTIVE, by genuine q-surjectivity
+on all scheme points. Combined with the earlier
+`targetOpen_descends` theorem this yields unique,
+not merely existential, W⊆Q such that
+`q⁻¹(W)=f⁻¹(V)` for every original swap-invariant
+f:B→Y and EVERY open V of an arbitrary target scheme.
+It also proves the resulting descended-open assignment
+preserves intersections and inclusions. These are
+the precise Zariski-domain coherence laws required
+to patch local affine-target factors into a global
+map to nonaffine Y.
+
+The still-missing part is NOT choosing W or establishing
+its overlaps: it is building genuine ringed-space maps
+on those unique W and checking the fixed structure-sheaf
+equalizer/naturality (gap 1). A finite surjective
+topological quotient is not automatically a
+categorical scheme quotient.
+
+**Status:** U-101, uncompiled; local factor and
+sheaf descent remain M.
