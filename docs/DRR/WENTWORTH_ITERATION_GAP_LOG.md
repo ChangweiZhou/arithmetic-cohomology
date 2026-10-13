@@ -442,7 +442,7 @@ After (1)-(4), the first remaining leaf is no longer the node chart itself but i
 6. `WentworthPlumbingOriginalCentralExtendedCoreNodeCover.lean` — exhaustive actual three-region cover of the entire real original unpunctured extended family by those two original full-disk core maps plus Ω node local image.
 7. `WentworthPlumbingOriginalCentralOldFamilyOpenEmbedding.lean` — original real sewn D* total as OPEN subset of extended topology; arbitrary old open U preimages checked in three original summands.
 8. `WentworthPlumbingOriginalCentralOldAtlasLift.lean` — LIFT previously established original D* relative charted-space charts into extended total space by real open embedding; all old-to-old chart transitions unchanged and jointly analytic.
-9. `WentworthPlumbingOriginalCentralOldNeckAnalyticOverlap.lean` — WHOLE-source actual new-node ↔ old-lifted-ne ck chart comparisons, `(z,w)↦(zw,z)` and `(t,z)↦(z,t/z)`, both jointly analytic on original physical overlap.
+9. `WentworthPlumbingOriginalCentralOldNeckAnalyticOverlap.lean` — WHOLE-source actual new-node ↔ old-lifted-neck chart comparisons, `(z,w)↦(zw,z)` and `(t,z)↦(z,t/z)`, both jointly analytic on original physical overlap.
 
 Targeted source-only repairs adjusted central marked quotient image witness orientation, explicit original open chart target calculation, local nonzero coordinate set membership and old sewn neck equality transport. No Lean compilation was used to validate any of these corrections.
 
