@@ -4,7 +4,6 @@ public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalTwoSheetCharts
 public import RequestProject.Jorgenson.ForwardSpinAssociatedTopologicalLine
 public import Mathlib.Topology.FiberBundle.Trivialization
 public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.ContinuousMap.Operations
 public import Mathlib.Tactic.FunProp
 
 /-!
