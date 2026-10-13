@@ -2411,16 +2411,247 @@ defects. The 28 new axiom probes remain unrun.
   imports, CI and whole branch integration
   when compilation is permitted.
 
-## Current remaining-gap register (post Round 26)
+## Round 27: TRUE integral geometric-vs-split total quotient automorphism and normalized graded 3×3
+
+**Opening gap register at R26 frontier.** D2 had an ACTUAL finite-projective
+E/F 3×3 exact two-term model and the full graded
+`originalFiniteStageCanonicalGradedFiltration`, but its original TOTAL
+quotient arrow was obtained from a CHOSEN integral splitting of the
+supported H0 exact row. The independent R25 geometric quotient
+`originalFiniteTotalQuotientProjection` was sourced through the
+actual original N→Q_EF sheaf map and a projective-model homotopy.
+It was mathematically INVALID to infer that these two quotient
+projections are equal/homotopic solely from their H0 restrictions:
+the original ambient H1 and off-diagonal extension blocks may be
+nonzero. The required reconciliation, the E/F-vs-F/E graded
+quotient-factor permutation, published two-order insertion equality,
+global CUBE/VAR, D1 and D3–D7 remained OPEN.
+
+**New original source commits, ALL on `codex/drr-branch` with NO
+Lean compilation, axiom execution or CI:**
+
+- `2ac54313b814cf4cb97d301bbbd285a4bdaf0494` —
+  `Divisor/OriginalTwoStageStrictKernelComparison.lean`;
+- `f87f8d4e7cae111fea8e29ff4af12e7f9cfe18c4` —
+  `Divisor/OriginalTwoStageStrictTotalQuotient.lean`;
+- `7d299a7cb270665b3a8763804e41cb6fec1ef6bd`,
+  with static source repairs `b948d0d19502157bcf6a701e280d9b0377c6328a`
+  and `d07d6736155242b209bc6b2750a2a021d2340635` —
+  `Divisor/OriginalTwoStageIntegralQuotientDefectEquiv.lean`;
+- `b8775aaeba90ff33f44631e97983e37706b6ef60` —
+  `Divisor/OriginalFiniteGeometricQuotientFiltration.lean`;
+- `68ca2fa12f6abd6b05fe783bba450edbbb0e69b0` —
+  `Divisor/OriginalFiniteGeometricGradedDeterminant.lean`;
+- `9d40c52e595795e324b069c798c64bad264d33c1`,
+  with coordinate theorem `a5964f5dbda84112ae26070af5247a159f39fc74` —
+  `Divisor/OriginalFiniteGeometricDeterminantDefect.lean`;
+- `db4fd20ecb02ed4d6b33b3b215f81dbc24476ce2` —
+  `Divisor/OriginalFiniteGeometricQuotientDefectAudit.lean`,
+  36 named `#print axioms` probes, ALL UNEXECUTED.
+
+**New noncircular mathematical producers written as UNCOMPILED Lean source:**
+
+1. **Homotopy STRICTIFICATION over the ORIGINAL kernel.**
+   The generic `TwoTermHom.strictifyByHomotopy` changes a
+   true integral two-term comparison `u:T→D` by an ACTUAL
+   homotopy `h:T¹→D⁰`:
+   `u_strict⁰=u⁰-h∘d_T`,
+   `u_strict¹=u¹-d_D∘h`.
+   `strictifyByHomotopy_homotopy` proves the real chain
+   homotopy. The new generic
+   `strictifyByHomotopy_kernel` shows that when the ORIGINAL
+   finite kernel inclusion is IDENTITY in degree one, the
+   R24 relative kernel homotopy makes the source kernel
+   square STRICTLY commute after this correction.
+   `originalTwoStageToTotalStrictFiniteComparison_kernelSquare`
+   specializes to the TRUE R24 double-Cartier
+   E/F staged/direct finite models. The corrected comparison
+   remains a genuine H0/H1 quasi-isomorphism including torsion,
+   since it is homotopic to the old original model comparison.
+2. **The REAL original geometric quotient map factors through
+   the R26 chosen split with a FORCED correction.**
+   Postcompose this strictified comparison with the PREEXISTING
+   `originalDirectFiniteTotalQuotientProjection`. The resulting
+   `originalTwoStageStrictTotalProjection` is integrally
+   CHAIN-HOMOTOPIC to R25's separately constructed true
+   `originalFiniteTotalQuotientProjection`, retains the
+   nonacyclic original degree-one model, and annihilates
+   the original finite double-kernel inclusion STRICTLY.
+   Using the already proved ORIGINAL finite exact
+   total-quotient row and its integral section,
+   `originalTwoStageTotalQuotientDefect` constructs an
+   O_K-linear endomorphism θ of the LITERAL original
+   `H0_S6(Q_EF(N))`, with the exact FULL finite-degree-zero
+   equation
+   `q_strict = θ ∘ q_split`.
+   `originalTwoStageGeometricVsSplitTotalProjection`
+   records the ACTUAL integral chain homotopy
+   `q_geometric ≃ θ ∘ q_split`.
+   THIS IS NOT THE FALSE assertion `q_geometric=q_split`.
+3. **θ is a genuine INTEGRAL AUTOMORPHISM, not a rational
+   unit or arbitrary Picard equivalence.**
+   New generic
+   `TwoTermHom.bijective_f0_of_quasiIso_and_bijective_f1`
+   proves from the COMPLETE integral H0/H1 quasi-isomorphism
+   that bijectivity in degree one forces bijectivity in
+   degree zero, by an element chase using both the
+   original kernel and original full cokernel.
+   For the ACTUAL R27 strict model comparison, degree one
+   is LITERALLY identity by the strict original double-kernel
+   square; its degree-zero map is therefore bijective
+   over O_K. Its actual kernel-preserving property and the
+   original total quotient short exact row then prove
+   θ injective and surjective over O_K.
+   `originalTwoStageTotalQuotientDefectEquiv` is the resulting
+   genuine original integral `LinearEquiv`; its value is
+   NOT assumed to be identity, and its determinant is
+   NOT set to 1.
+4. **The full finite-projective graded 3×3 can be transported
+   to the TRUE corrected geometric quotient.**
+   Generic
+   `ExactRow.transportQuotient` and
+   `ExactRow.transportMiddle` prove actual exactness after
+   transporting the total quotient arrow by θ and conjugating
+   BOTH supported quotient arrows by the SAME θ.
+   `FiltrationSquare.transportTotalQuotient` proves all
+   three map equalities continue to hold. The new
+   `originalFiniteStageGeometricTotalExact` is an ACTUAL
+   finite-projective exact two-term row whose quotient
+   morphism is LITERALLY the homotopy-corrected original
+   geometric total quotient projection, while its original
+   degree-one differential, extension block and kernel
+   injection are UNCHANGED.
+   `originalFiniteStageGeometricSupportedExact`
+   is the necessarily transported supported quotient row.
+   The original E/F four-row 3×3 still has BOTH
+   `originalFiniteStageGeometricFiltrationSquare0/1`.
+   Changing the total quotient arrow WITHOUT conjugating
+   the supported row would be an invalid shortcut.
+5. **Full GRADED integral determinant coherence for this
+   corrected E/F filtration.**
+   `originalFiniteGeometricCanonicalGradedFiltration`
+   instantiates the repository's already proved
+   `canonicalInsertionMap_filtration` at the NEW actual
+   corrected finite-projective 3×3 rows and both
+   filtration squares. The resulting equality of
+   two-term integral insertion determinant maps contains
+   the full inverse degree-one determinant, unchanged
+   nonacyclic off-diagonal block and Koszul sign. This
+   is a ONE-ORDER geometric-corrected graded comparison,
+   NOT equality of the E/F and F/E published maps.
+6. **EXPLICIT integral determinant-line correction / scalar.**
+   The original chosen E/F supported short exact H0 row
+   and its θ-transported true corrected row have the
+   SAME actual original three finite-projective modules
+   and original total quotient determinant lattice.
+   `originalFiniteGeometricSupportedDeterminantDefect`
+   is the ACTUAL automorphism of that original
+   determinant lattice obtained as the RATIO of the
+   two real `rowDeterminantMap` equivalences.
+   Its integral triangle is an exact equality of O_K-linear
+   maps; the preexisting row determinant construction is
+   section-independent, so no new independent scalar is
+   chosen. `originalFiniteGeometricSupportedDefectScalar`
+   is the explicit nonzero field-coordinate ratio
+   `rowScalar(corrected) / rowScalar(split)`.
+   `originalFiniteGeometricSupportedDefect_coordinate`
+   gives the pointwise action of the ACTUAL determinant-line
+   automorphism as this concrete ratio times the original
+   integral lattice element. The ratio is nonzero and
+   corresponds to an integral line automorphism, but
+   **NO equality to 1 or predetermined Koszul sign
+   has been proved**.
+
+**Concurrent branch note.** A separate mid-round commit
+`59bf6cc6906ba` extracted and reportedly narrowly checked
+the original exact-row SPLIT core. This is independent and
+does NOT certify any newly written Round-27 geometric
+quotient/graded determinant modules. It is not counted as
+D2 closure.
+
+**STOP LINE / precise residual mathematics:**
+
+- The forced integral correction θ_EF between the
+  independently constructed original geometric total
+  quotient and the chosen-split E/F projective model is
+  now CONSTRUCTED, proved (as source) to be an integral
+  automorphism, and its ACTUAL determinant-line scalar
+  is explicitly isolated. But it need not be identity.
+- Repeat/compare with θ_FE for the opposite original
+  F/E finite tower and transport the REAL original
+  total cokernel order-change `Q_EF ≅ Q_FE`;
+  identify the geometric compatibility of their
+  quotient-correction determinants on the SAME original
+  supported factor lattices.
+- Compute the actual ORIGINAL E/F↔F/E
+  **quotient-factor graded permutation/Koszul sign**
+  on the two finite-projective 3×3 diagrams. The
+  R23 compatible-degree-one rank ledger and the
+  one-order R27 graded filtration theorem do NOT
+  discharge this two-order comparison by themselves.
+- Then prove the original
+  `arithmeticTwoStageInsertion(E,F) =
+  arithmeticTwoStageInsertion(F,E)`
+  after the REAL double-kernel source isomorphism
+  and the real signed quotient-factor identification
+  (this equation is schematic until original source
+  tensor factor transports are included).
+- Universal original finite-flat moving or vertical
+  derived support, canonical global graded integral
+  CUBE/VAR, presentation/embedding independence and
+  genuine geometric curve base change remain OPEN.
+  D3–D6 analytic/trace/metric/constants/Noether remain OPEN.
+
+**Certification boundary:** No Round-27 Lean typechecking,
+compilation, `#print axioms` execution or CI was performed.
+All new source theorems are UNVERIFIED proof candidates
+which may need mechanical API/elaboration repairs.
+An explicit proof term without `sorry` is not kernel
+certification. The focused 36-probe audit file is
+UNEXECUTED.
+
+**Remaining gap register, END of ROUND 27:**
+
+- **D1 / P0:** actual universal horizontal finite-flat
+  two-Cartier presentation for EVERY original invertible L,
+  or true vertical integral supported derived CUBE
+  preserving H0/H1/torsion.
+- **D2 / P0:** relate the REAL integral geometric-versus-
+  chosen-split total quotient correction automorphisms
+  θ_EF and θ_FE under the genuine original double-kernel
+  and total-cokernel order swaps; compute the relative
+  determinant-line scalar(s), supported quotient-factor
+  graded Koszul permutation and TWO-ORDER equality of the
+  original published nonacyclic
+  `arithmeticTwoStageInsertion` maps. The R27 corrected
+  one-order finite-projective graded 3×3 theorem and
+  explicit correction scalar are now source-written,
+  NOT compiled. Then original integral canonical
+  CUBE/VAR, presentation/embedding independence and
+  genuine curve geometric base change.
+- **D3 / P1:** global original dualizing H0, Serre
+  cup/residue trace, genuine H0 GAGA and full original
+  integral S4/S6 determinant lattice comparison.
+- **D4 / P1:** true original cohomological Quillen
+  determinant norm and Bott–Chern anomaly.
+- **D5 / P1:** exact Deligne/Faltings/Jorgenson/
+  Wentworth 2π, orientation and constants on same map.
+- **D6 / P1:** original fixed-map arithmetic Noether
+  numerical degree, NOT the invalid isometry-degree bridge.
+- **D7 / P2:** complete new-source typechecking,
+  transitive axioms, imports, CI, integration once
+  compilation is allowed.
+
+## Current remaining-gap register (post Round 27)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Compare the R26 ORIGINAL chosen-split finite total quotient with the independent R25 geometric finite total-quotient projection by genuine extension-block-compatible homotopy; transport the now-written finite-projective graded 3x3 filtration along original E/F↔F/E source and total cokernel swaps, prove quotient-factor Koszul permutation and equality of BOTH published nonacyclic arithmeticTwoStageInsertion maps, then canonical integral CUBE/VAR, model/embedding independence and geometric base change | Round 26: genuine geometric E/F and F/E supported H0 splittings, strict finite-stage total quotient ExactTwoTerm, four actual finite-projective 3x3 rows and BOTH filtration squares, full graded canonicalInsertionMap_filtration instantiated in one order, exact original supported-H0 leg comparisons; ALL new source UNCOMPILED and no two-order signed exchange yet |
+| D2 | P0 | Relate TRUE original geometric-versus-chosen quotient O_K-automorphisms theta_EF and theta_FE under the actual double-kernel and total-cokernel order swaps; compute relative supported determinant-line scalar and the graded quotient-factor Koszul permutation, then prove the signed equality of BOTH published nonacyclic arithmeticTwoStageInsertion maps and finish canonical integral CUBE/VAR, presentation/embedding independence and geometric curve base change | Round 27: strict staged/direct finite kernel square by relative chain-homotopy correction; q_geometric homotopic to theta∘q_split with theta an ACTUAL integral total-H0 automorphism; transported finite-projective geometric 3×3 and FULL one-order Koszul determinant theorem; explicit supported row determinant correction and nonzero scalar ratio; ALL source UNCOMPILED |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** prove that the R26 CHOSEN-split finite-stage total quotient map is genuinely compatible (up to integral two-term homotopy) with the R25 ORIGINAL GEOMETRIC finite total quotient map, retaining the nonacyclic extension block; compare the two R26 finite graded 3x3 filtrations under the true E/F↔F/E source and total quotient swaps, compute the exact supported quotient-factor Koszul permutation, then obtain equality of both PUBLISHED nonacyclic arithmeticTwoStageInsertion maps. Chosen H0 splittings or per-order filtration signs alone are insufficient. No Lean build/axiom execution this round.
+**Next bounded D2 producer:** prove an explicit TWO-ORDER compatibility theorem for the genuine R27 integral correction automorphisms theta_EF and theta_FE, over the original source swap and total geometric cokernel swap. Compute the corresponding relative determinant-line scalar on actual finite-flat supported quotient lattices and the exact graded Koszul permutation, then integrate the two R27 geometric-corrected 3×3 determinant filtrations with the previously sourced per-order published arithmeticTwoStageInsertion comparison. Do NOT assume theta=1 or infer the two-order result from one-order filtration coherence. All recent sources remain uncompiled and unverified.
