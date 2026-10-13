@@ -445,3 +445,44 @@ It proves the original open membership iff both genuine projection points belong
 | D1–D3 | Faltings 2021 genuine plumbing family, moving Green and normalized δ asymptotics | M |
 
 **Acceptance:** code committed to existing \`codex/faltings-branch\`. No Lean/Lake/CI or axiom audit. The next iteration should finish the original \`W_U↔B_U\` affine chart identification, preferably by using Mathlib's open-immersion base-change/image formulas instead of inventing set-theoretic fibre-point lifts.
+
+
+## Iteration 19 — exact original U×U chart equals actual affine target open W_U (U)
+
+**Starting head:** \`454487bded118a1ac1ba714a8df347157488242a\`.
+**New code commit:** \`fa4fc5b3faa79dd88152b00262591c75bce63259\`.
+**Source module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairChartIdentification.lean\`.
+
+### Bisected missing map and amendment
+
+The previous iteration proved \`⨆_U W_U=⊤\` but left unproved that these loci are the SAME scheme charts as the actual \`B_U=U×_ℂU\` finite-invariant coordinate charts. That difference is crucial: an open cover alone cannot be used for quotient descent unless the chart scheme agrees.
+
+This source adds the pinned **\`Scheme.pullback_map_isOpenImmersion\`** (Mathlib \`AlgebraicGeometry.Pullbacks\`) step for the ACTUAL original map \`j_U:B_U→B\`: rewrite the previous original \`pullback.lift\` as \`pullback.map(i_U,i_U,id_{Specℂ})\`, obtaining true open immersion. Then:
+1. Use its TWO real projections to prove \`range(j_U)⊆W_U\`.
+2. For the reverse inclusion, restrict \`pr₁,pr₂\` to the ACTUAL original W_U. Their scheme images lie in U, so the pinned \`IsOpenImmersion.lift\` gives actual scheme morphisms \`W_U.toScheme→U.toScheme\`, with the exact factorization equations.
+3. Their equality over \`Spec ℂ\` produces a genuine \`W_U.toScheme→B_U\` using \`pullback.lift\`. Verify its composition with j_U is EXACTLY the original W_U open inclusion by TWO scheme projection equalities.
+4. Therefore \`range(j_U)=W_U\`, and the pinned \`IsOpenImmersion.isoOfRangeEq\` constructs the actual **scheme isomorphism** \`B_U≅W_U.toScheme\`. Since B_U is affine, the original W_U is actually an **affine open** of B.
+
+This is a precise source-level bridge. It does not silently use set-theoretic lift points to stand for scheme morphisms. It also does not yet produce an actual map from the quotient chart \`Spec A_U^{τ_U}\` to a global Sym² scheme, because that global scheme has not been constructed.
+
+### Remaining gaps after iteration 19
+
+| ID | First missing producer | State |
+|---|---|---|
+| G-0 | Kernel elaboration, import/axiom audit of iterations 9–19 including base-change/categorical map equivalence | U; unchecked |
+| **S1c** | Original common affine neighborhoods and **true affine** \`W_U⊆B\` scheme-open cover, with \`W_U≅B_U=U×_ℂU\` | **U source candidate completed across iterations 17–19**; not certified |
+| **S1d quotient atlas map** | Transfer the actual \`Spec Γ(B_U)→Spec(Γ(B_U)^{τ_U})\` along \`B_U≅Spec Γ(B_U)\`, exhibit q_U:B_U→Q_U and the exact \`τ_U\`-invariance, including original diagonal normalization | **M — first next leaf** |
+| **S2 actual quotient overlap** | Construct canonical invariant-ring maps for U⊆V and mixed intersections, prove localized quotient structure sheaf glues across W_U∩W_V, including triple cocycles | M |
+| S2 global | Form true original scheme \`Sym²(X_C)\`, identify q:B→Sym², prove separated/geometric quotient and diagonal ramification | M |
+| S3,S4 | Descend the original real finite-flat universal D/B and Cartier ideal; prove effective universal double divisor on Sym², including collisions | M |
+| I1,I2,I3 | Exact original sheaf filtrations, derived H¹/connecting maps, Koszul determinant signs and genuine arithmetic insertion isometry | M |
+| M1,M2,M3,M4 | Smooth global normalized original Green O(p) metric, Bergman/Hodge measure, Green/jet insertion and theta/Picard descent | M |
+| R1,R2,R3,R4 | Original arithmetic RR horizontal, vertical, infinity, principal-divisor generation | M |
+| V1,H1 | Actual Haar/height/intersection/positivity endpoints | M |
+| N1,N2 | Global Mumford same-section finite orders, elliptic eta/Quillen delta normalized comparison | M |
+| Z1,Z2,Z3,Z4 | Original arithmetic divisor/unit correspondence, actual weighted H0 lattice zeta/class pole/cover geometry | M |
+| D1,D2,D3 | 2021 genuine moving semistable family, uniform Arakelov Green and δ/period terms | M |
+
+**Next iteration 20:** finish the original affine quotient chart map and its exact swap invariance, then bisect S2 restriction/gluing. Treat \`A_U^{τ_U}\` as the ACTUAL invariant algebra, not as \`ℂ[s,p]\` unless a genuine original coordinate chart provides that identification.
+
+**Acceptance:** source committed only to existing Faltings branch, no Lean/Lake/CI or kernel proof receipt.
