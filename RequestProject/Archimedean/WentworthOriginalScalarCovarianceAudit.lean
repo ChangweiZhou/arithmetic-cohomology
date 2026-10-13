@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_hasDerivAt
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_localDbarForm
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_overlap
+#print axioms ArithCoh.Archimedean.complexFibreScalarInChart_localDbar_contDiffOn
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarForm_smooth_overlap
