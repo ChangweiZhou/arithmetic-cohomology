@@ -2838,3 +2838,48 @@ where j_U is the ORIGINAL source open immersion, q_U the SAME actual finite affi
 **Next bisection:** source-level global swap invariance and surjectivity are immediate local-to-global predecessors. For swap invariance use original \`complexFibreOriginalOrderedPairSwap\`, \`complexFibreOriginalSymmetricOrderedChartSwap\`, the already sourced \`j_U\` swap square and local q_U invariance. Use the original actual j_U jointly covering scheme B to conclude the true global q is invariant. For surjectivity use the target quotient colimit chart point cover (iteration 57), actual affine q_U surjectivity (iteration 46), and exact q global chart restriction from this iteration. Do not infer coequalizer/universality from these alone.
 
 **Acceptance:** source+separate gap note committed to the current existing Faltings branch; no Lean/Lake/CI, no kernel/axiom validation, no new branch, Parshin untouched.
+
+
+## Iteration 62 — actual GLOBAL original quotient map is surjective on all scheme points (U)
+
+**Starting HEAD:** \`0e4ce8e1e4d932534d6aad40a60db90c050f7281\`.
+**Source commit:** \`dee991ab2dad13af9596b3c320f5040e178599c6\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalGlobalSymmetricSurjective.lean\`.
+
+### Backward bisection and source amendment
+
+The previous iteration produced the genuine original global morphism \`q:B=X_C×_ℂX_C→𝒬_glued\` with the exact source-chart equation \`j_U≫q=q_U≫ι_U\` for EVERY original affine U. A categorical quotient cannot be obtained merely from this construction; first q must be shown surjective on **all scheme points**, not merely the selected complex-rational pairs or a dense subset.
+
+Iteration 62 proves precisely this via actual local and global producers:
+1. Iteration 57 supplies the genuine target scheme colimit cover: for any \`y∈𝒬_glued\`, choose an actual affine U and z∈Q_U such that its real chart open immersion sends z to y.
+2. The original actual local map \`q_U:B_U→Q_U\` is surjective by iteration 46's true *integral fixed-ring inclusion and lying-over*, so choose b∈B_U with q_U(b)=z.
+3. Apply the SAME original scheme-morphism identity of iteration 61 \`j_U≫q=q_U≫ι_U\` at this genuine b, obtaining \`q(j_U b)=ι_U(q_U b)=ι_U(z)=y\`.
+
+This yields a new global theorem \`complexFibreOriginalGlobalSymmetricQuotient_surjective\`: the original q is surjective on ALL underlying scheme points, without a closed-point density shortcut, invented quotient-fibre classification, or a global categorical quotient assumption. This source is U and has **not** been elaborated/kernel checked.
+
+### Remaining gaps after iteration 62
+
+| ID | First unresolved producer | Status |
+|---|---|---|
+| G-0 | Elaborate/kernel/axiom-check new symmetric quotient sources 9–62 including both colimits, global q and surjectivity | U, unchecked |
+| J-0/I-0 | Narrow original first-jet and short-exact point insertion cokernel filtration | Independently reported focused-checked P, limited to named endpoints |
+| I-1 | Original product-ideal length-two collision quotient/H¹/Čech/S6/determinant and metric | M |
+| S1c/S1d | Original common affine pair atlas and finite local q_U | U 17–20 |
+| S2a/S2b-C4 | Actual invariant affine atlas, nested restriction, true fixed norm-principal localization and original sheaf map | U 21–34 |
+| S2b-D1–D3 | Genuine nested quotient target map, local iso/open immersion, true pair/triple image overlaps | U 35–55 |
+| S2c diagram/glued schemes | True original quotient/source functors, locally directed colimits, γ source iso and global q chart equality | U 56–61 |
+| **S2c global surjectivity** | Genuine original \`q:B→𝒬_glued\` surjective on every underlying scheme point by real local lying-over and colimit cover | **U iteration 62** |
+| **S2c global swap invariance** | **Prove \`τ_B≫q=q\` for the SAME original q via original \`j_U\` cover, scheme swap naturality and local q_U invariance.** | **M — first next leaf** |
+| S2c categorical quotient | Prove actual coequalizer/universal categorical quotient of the global scheme under the real involution, with genuine quotient fibres and sheaf equalizer | M |
+| S2c finite/separated/diagonal | Prove global q finite/proper and target separated; compute original collision/ramified diagonal and correct length-two branch normalization | M |
+| S3/S4 | Descend actual universal finite-flat ordered double and Cartier ideal to a universal effective degree-two divisor on glued quotient | M |
+| M1–M4 | Global smooth original Green O(p), genus-normalized Bergman/Hodge area and theta/metric determinant insertion | M |
+| R1–R4 | True arithmetic RR horizontal/vertical/infinite/principal increments and principal decomposition | M |
+| V1/H1 | Original Haar/height/Hodge/vertical intersection positivity | M |
+| N1/N2 | Mumford/Noether and elliptic eta/delta/Quillen | M |
+| Z1–Z4 | Original divisor/H⁰/unit class zeta pole and cover geometry | M |
+| D1–D3 | Faltings 2021 semistable plumbing/Green/period/delta | M |
+
+**Next bisection:** prove global scheme-swap invariance with the true \`complexFibreOriginalOrderedPairSwap C σ\`, local original chart swap and \`complexFibreOriginalSymmetricOrderedChartSwap_natural\`, local q_U invariance and original j_U jointly covering the ACTUAL source. Use the pinned \`Scheme.Cover.hom_ext\` from the existing original affine open cover or \`Scheme.hom_ext_of_forall\` and do not infer the global coequalizer merely from invariance. Then bisect the coequalizer into local invariant sheaf exactness, compatibility of maps into arbitrary target schemes, and local-to-global gluing.
+
+**Acceptance:** source and ledger separately committed on existing \`codex/faltings-branch\`, no Lean/Lake/CI/kernel audit or new branch, Parshin unchanged.
