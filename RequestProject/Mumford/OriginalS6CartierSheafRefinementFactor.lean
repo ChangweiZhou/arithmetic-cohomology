@@ -3,6 +3,7 @@ module
 public import RequestProject.Mumford.OriginalS6LineFrameRefinementSheafIdentity
 public import RequestProject.Mumford.OriginalS6CurveOmegaRefinementGauge
 public import RequestProject.Mumford.OriginalS6CanonicalDivisorNormInput
+public import RequestProject.Mumford.OriginalS6DivisorAtlasChanges
 
 /-!
 # G1.9 — original Cartier sheaf atlas change factors through TRUE curve refinement
