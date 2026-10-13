@@ -1,3 +1,7 @@
+## 2026-10-13: actual embedding-ideal quasicoherence checked
+
+ClosedImmersionPushforwardQuasicoherentCore now proves quasicoherence of the literal immersionIdealSheaf for any original closed immersion. Its unit, actual direct-image and kernel QC inputs are derived. The original RestrictionPushforward and AffineBaseChange sources and the new consumer passed, with five standard-only ordinary audit reports. No finite-atlas, Noetherian or desired-ideal-QC premise is supplied. This closes the ideal-coherence input; arithmetic conormal/omega frames, unrelated-cover comparisons, integral fixed-reference descent and global Mumford/DRR remain open.
+
 ## 2026-10-13: actual kernel quasicoherence checked
 
 RestrictionKernelsCore, AffineKernelPresentationCore and KernelQuasicoherentCore now derive quasicoherence of the literal categorical kernel from genuine quasicoherence of its source and target. The six ordinary audit endpoints use standard axioms only. The three import-preserving compatibility facades, including the original finite-presentation tails, remain uncompiled. Actual closed-immersion pushforward/embedding-ideal quasicoherence and arithmetic conormal/omega frames are the next separate geometric inputs. This checkpoint does not close the remaining global Mumford, integral descent or DRR obligations.
