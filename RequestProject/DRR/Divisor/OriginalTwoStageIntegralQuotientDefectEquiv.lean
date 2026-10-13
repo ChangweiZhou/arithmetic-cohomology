@@ -108,7 +108,7 @@ theorem TwoTermHom.bijective_f0_of_quasiIso_and_bijective_f1
       hf.2.1 (by simpa only [map_zero] using hq)
     obtain ⟨x, hx⟩ := (Submodule.Quotient.mk_eq_zero _).mp hz
     have hdy : dB (y - f.f0 x) = 0 := by
-      rw [map_sub, f.comm_apply, hx, hb, sub_self]
+      rw [map_sub, ← f.comm_apply, hx, hb, sub_self]
     let z : TwoTermH0 dB := ⟨y-f.f0 x, by
       change dB (y-f.f0 x) = 0
       exact hdy⟩
