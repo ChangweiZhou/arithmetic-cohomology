@@ -1441,3 +1441,63 @@ This gives the exact local domain/codomain data required to form restricted tran
 **Next bisection:** Form the real restricted source map \`B_U|D(r^*n)→B_V|D(n)\` and target map \`Q_U|D(ρn)→Q_V|D(n)\` via pinned open pullback maps, and prove the two localized q maps commute with these restrictions. Then establish **local isomorphism** under the *actual* containment D(n)⊆image(r_UV), using localization uniqueness and the original actual source-open isomorphism. Do not mark the quotient transition open until this is done.
 
 **Acceptance:** committed U source to original existing Faltings branch; no Lean/Lake/CI or proof/axiom certification.
+
+
+## Iteration 38 — actual restricted original nested source and quotient norm-square maps (U)
+
+**Starting HEAD:** \`0a2c93538afc58b6ec140abcdf4a769a3b5539ce\`.
+**Code commit:** \`bb35a0c143dde5cea1b6aefdfb9e484e3ac06252\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedNormSquares.lean\`.
+
+### Bisection and concrete source amendment
+
+At iteration 37, both original r_UV and quotient t_UV had true Zariski norm-principal inverse image equations, but these **did not themselves construct morphisms of their restricted open subschemes** or a localized commuting quotient square. Iteration 38 fills precisely this missing scheme-level bridge.
+
+For actual U⊆V original affine curve opens, v∈Γ(B_V), v_U=r_UV^*v and n_V=vτ_V(v), n_U=v_Uτ_U(v_U):
+1. Use the pinned \`IsOpenImmersion.lift\` through the generic original \`originalSchemePullbackOpenMap\`, with iteration-37 literal source open equality, to construct the ACTUAL original scheme map
+\[
+ r_n:D_{B_U}(n_U).toScheme\longrightarrow D_{B_V}(n_V).toScheme.
+\]
+2. The same construction, using the iteration-37 TRUE invariant quotient target open equality, gives the actual target map
+\[
+ t_n:D_{Q_U}(n_U).toScheme\longrightarrow D_{Q_V}(n_V).toScheme.
+\]
+3. The source \`r_n\` is shown to remain an **open immersion**, using the actual \`r_UV\` open immersion, its basic-open source restriction and pinned \`IsOpenImmersion.of_comp\`.
+4. Finally, use the original q/r/t scheme square from iteration 35, the original basic-open quotient map factorization from iteration 31, and both literal scheme-open lift equations to prove the fully restricted original commuting square
+\[
+  r_n\gg(q_V|D_{B_V}(n_V))
+   = (q_U|D_{B_U}(n_U))\gg t_n
+\]
+**as equality of scheme morphisms**. The proof cancels the genuine open immersion \`D_{Q_V}(n_V).ι\`, so it is stronger than comparison on reduced points or an equality of K₀ classes.
+
+This is an original map/overlap *normalization* bridge only. It is still source U, no compilation. It does **not** prove the target t_n is a scheme isomorphism, nor that the full t_UV is an open immersion. The latter needs the local invariant restriction/isomorphism argument on norm-principal neighborhoods whose actual open subsets lie inside the range of r_UV.
+
+### Remaining gaps after iteration 38
+
+| ID | Exact first missing original mathematical producer | State |
+|---|---|---|
+| G-0 | Lean/kernel/API/axiom proof certification for iterations 9–38 and upstream true D finite-flat claims | U; no build |
+| S1c/S1d | True original affine B_U cover and finite local q_U | U 17–20 |
+| S2a/S2b geometric | Original nested invariant-ring restrictions/cocycles and affine U,V intersections | U 21–23 |
+| S2b A–C2 | Actual fixed localization, original stable norm-basic cover and original sheaf fixed-ring comparison | U 24–30 |
+| S2b-C3/C4 | Cartesian original q_U norm-open, Spec localization normalization, full localized ring-map equality | U 31–34 |
+| S2b-D1 | Original nested quotient transition t_UV and strict q/r/t, triple squares | U 35 |
+| S2b-D2 source | Original r_UV open immersion with exact pair-image | U 36 |
+| S2b-D2 denominators | Exact actual norm restriction and source/quotient basic-open inverse images | U 37 |
+| **S2b-D2 restricted squares** | Actual r_n/t_n restricted norm-open scheme maps, source r_n open immersion and exact restricted q/r/t commuting square | **U iteration 38** |
+| **S2b-D2 local iso** | **If a genuine invariant norm-basic source open D_BV(n) lies in range(r_UV), prove the corresponding restricted quotient t_n is an isomorphism, by true localized invariant Γ-ring comparison and original restricted source iso** | **M — next first mathematical leaf** |
+| S2b-D2 global open | Prove the full quotient transition t_UV is open immersion with its correct quotient-open image using invariant principal cover and local-to-global | M |
+| S2b-D3 | Actual mixed original U,V quotient overlap isomorphisms/triples and effective gluing | M |
+| S2c | Global original separated Sym² scheme, quotient universal property, diagonal ramification | M |
+| S3/S4 | Descend actual finite-flat original universal D and its Cartier ideal, effective degree-two universal divisor | M |
+| I1–I3 | Original two-order sheaf/Cech/S6 H⁰/H¹ insertions, determinant signs/norm coherence | M |
+| M1–M4 | Global original smooth Green O(p), Bergman area, theta/insertion metric comparison | M |
+| R1–R4 | True original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1/H1 | Original Haar, Hodge/height, component intersection, effectivity positivity | M |
+| N1/N2 | Genuine original Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original divisor↔H⁰/unit, Green lattice class pole and cover pushforward | M |
+| D1–D3 | Faltings 2021 actual semistable/plumbing family and moving Green/period/δ | M |
+
+**Next leaf:** prove the genuine inverse original scheme map \`D_{B_V}(n)→B_U\` from containment \`D_{B_V}(n)⊆range(r_UV)\`, identify its action on section rings with the original \`B_V→B_U\` restriction over the norm principal, and use the already constructed fixed-localization comparison to show \`Q_U|D(ρn)→Q_V|D(n)\` is an actual **scheme iso**. Do not treat source r_n openness or a cartesian square alone as implying target t_n is an isomorphism.
+
+**Acceptance:** new source and updated ledger committed on original Faltings branch, no Lean/Lake/CI or kernel certification.
