@@ -1972,3 +1972,55 @@ This is **U uncompiled**, not a verified branch-wide prime-lifting receipt. The 
 **Next iteration:** prove the original stable-image identity \`τ_V ⁻¹ᵁ (r_UV.opensRange)=r_UV.opensRange\` from original involution and actual equivariance, not from pointwise pair notation. Then use iteration-27 invariant-principal cover to obtain original n∈A_V^τV and norm-basic D(n)⊂O around ANY real source image point. Finally descend this cover via q_U lying over, the real q/r/t square and existing norm-open equalities to Q_U.
 
 **Acceptance:** source committed to same branch, no new branch, Parshin edits, Lean/Lake/CI/kernel or axiom certificate.
+
+
+## Iteration 47 — original nested source-image swap stability and NORM-WITNESSED invariant basic neighborhoods (U)
+
+**Starting HEAD:** \`93be8514262fd91eb627050533f54adcc5e7d323\`.
+**Source commit:** \`14d10438fc08bb05f0470276d17a214d1cf60ffe\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNormCoverWitness.lean\`.
+
+### Bisection, concrete mathematical producer and correction of the covering constraint
+
+At iteration 46, the actual original local invariant quotient \`q_U:B_U→Q_U\` is source-proved surjective on all scheme points by integral lying-over. Its planned application needed a cover of the actual original source image \`O=range(r_UV)⊆B_V\` by principal opens D(n) with n in the fixed subalgebra. **However:** iteration 45's normalized target local-isomorphism theorem expects \`n=N_{\tau_V}(v)=v\,\tau_V(v)\` with an actual original *section witness* v. The previous generic stable-open cover of iteration 27 returns merely some fixed n, not necessarily a proof-relevant witness of that form. The two are not interchangeable for the current Lean critical path.
+
+Iteration 47 repairs this precise gap by producing norm-WITNESSED opens, not another abstract quotient cover:
+1. For true original nested U⊆V, the original r_UV:B_U→B_V is an actual open immersion, and its image \`r_UV.opensRange\` is a genuine Zariski open. From the real equivariance \`r_UV≫τ_V=τ_U≫r_UV\` and \`τ_V²=id\`, the new \`complexFibreOriginalSymmetricNestedChartRange_swap_fixed\` proves the **literal scheme-open equality** \`τ_V ⁻¹ᵁ O=O\`, not only invariance of complex-rational-point support.
+2. Strengthen the prior two-ideal avoidance producer to \`originalInvolutiveStableIdeal_exists_normWitness\`: for a true τ-stable ideal J not contained in a prime P, explicitly choose a∈J avoiding both P and τ^{-1}P. Its actual orbit product aτ(a) lies in J and outside P. The result returns a itself, the necessary witness.
+3. For any ACTUAL scheme point p in any stable open O⊆B_V, take the literal ideal \`J(O)={a∈Γ(B_V):D(a)⊆O}\` from iteration 27. Use true affine prime detection, the new witnessed prime avoidance and the already constructed actual norm-open to produce a real section v∈Γ(B_V) with
+\[
+ p\in D_{B_V}(N_{\tau_V}(v))\subseteq O.
+\]
+This keeps the same explicit norm section accepted by iteration 45's source-conditional quotient chart iso and avoids conflating arbitrary fixed elements with pure orbit products. No genus-zero/synthetic polynomial model or reduced-point assumption is made.
+
+**Status U:** this is an uncompiled source candidate; it prepares the exact witness needed to cover the quotient Q_U in the next iteration, not itself a proof of global quotient openness.
+
+### Remaining gaps after iteration 47
+
+| ID | Exact first missing original producer | Status |
+|---|---|---|
+| G-0 | Lean/kernel/API/axiom checks of the full original symmetric-quotient source chain through 47 | U; unchecked |
+| J-0 | Original first-jet Cartier value/derivative surjectivity | Narrow reported checked P, 74942d88 |
+| I-0 | Original-point cokernel short exact filtration and original projection equations | Narrow reported checked P, b5e3d276 |
+| I-1 | Actual product-ideal length-two quotient comparison, H¹/derived insertion and determinant/sign/norm | M |
+| S1c–S2b | Original pair atlas, finite local q_U, invariant restrictions and localization | U 17–30 |
+| S2b-C3/C4 | Cartesian target norm opens, Spec normalization and geometric/sheaf map equality | U 31–34 |
+| S2b-D1 | True nested quotient transitions and q/r/t triples | U 35 |
+| S2b-D2 | Source and quotient norm opens, source iso, fixed Γ transport, normalized ring bijection and target local scheme iso | U 36–45 |
+| S2b-D2 quotient lift | Local q_U surjectivity by actual integral injective invariant ring inclusion | U 46 |
+| **S2b-D2 norm cover witness** | Source-image swap stability plus true original v with p∈D_BV(Nτ(v))⊆O for every p∈stable O | **U iteration 47** |
+| **S2b-D2 quotient target cover** | **Use q_U surjectivity, original scheme q/r/t square and norm witness theorem to show inverse images of Q_V norm basic opens D_QV(Nτ(v)) with D_BV(Nτ(v))⊆range(r_UV) cover *all* Q_U.** | **M — next first leaf** |
+| S2b-D2 full t_UV openness | Use target norm cover and local iso to prove real IsOpenImmersion t_UV | M |
+| S2b-D3 | Mixed actual U,V quotient overlaps and triple cocycles, effective gluing | M |
+| S2c | Global separated original Sym², quotient property and diagonal ramification | M |
+| S3/S4 | Descend true original finite-flat universal double D and Cartier divisor | M |
+| M1–M4 | Original global smooth Green O(p), canonical Bergman/Hodge area, theta/insertion isometry | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Haar/height/Hodge/intersection/effectivity/positivity | M |
+| N1/N2 | Original global Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original divisor/H⁰/unit lattice, Green zeta class pole/covers | M |
+| D1–D3 | Faltings 2021 semistable/plumbing family, moving Green/period/δ | M |
+
+**Next bisection:** define the indexed family of actual quotient open subsets \`t_UV ⁻¹ᵁ D_QV(NτV(v))\`, restricting to v for which the *original* D_BV(NτV(v))⊆range(r_UV). To prove their \`iSup=⊤\` on Q_U, lift every target point y via q_U surjectivity to x∈B_U, apply the original norm-witness theorem at r_UV(x), and transfer membership from the source D_BV(NτV(v)) through the literal q/r/t scheme square and the iteration-31 q-basic-open preimage equality. Then apply local isomorphism of the specific restricted t_n from iteration 45 and pinned Zariski-local source criterion to prove full t_UV openness.
+
+**Acceptance:** source + separate gap entry committed on the existing Faltings branch, no Lean/Lake/CI or kernel proof receipt, no Parshin work.
