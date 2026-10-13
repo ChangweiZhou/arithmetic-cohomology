@@ -103,3 +103,8 @@ All three new source files are retained on the Faltings branch and have ordinary
 **Cross-branch note:** Current branch tips are `codex/drr-branch b08795ab...`, `codex/mumford-branch 38fc7f93...`, `jorgenson/branch d9cd5abd...`, `codex/wentworth-branch 0555fd02...`; their fresh determinant, Mumford and analytic developments are potential donors only. They were not merged into this Faltings snapshot or audited as Faltings endpoints.
 
 **Recommended next narrow execution:** First finish 5.V.5, since the needed affine neighborhood lemmas now have repository-reported checks. In parallel validate 1.2–1.4 with small Lean imports before globalizing; source-only follow-on theorems must not be promoted merely because they state the target identity. The full paper still has several separate major terminal gaps.
+
+
+## 2026-10-13 donor-first correction — main/DRR overlap
+
+See [FALTINGS_INFRA_REUSE_AUDIT_2026-10-13.md](FALTINGS_INFRA_REUSE_AUDIT_2026-10-13.md) for exact declarations and branch versions. The old bisection frontier listed multiple generic Cartier double-ideal, determinant/exact-row and residue-weight subtasks as if they needed reimplementation. **These should be transferred/adapted from main/DRR, not reproved.** The remaining problem is the interface to original Faltings objects, the currently uncompiled donor source, and the genuine geometric descent. The former 140-iteration forecast is not evidence-based after deduplication.
