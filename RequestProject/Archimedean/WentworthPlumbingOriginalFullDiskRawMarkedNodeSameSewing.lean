@@ -237,8 +237,6 @@ theorem OriginalFixedTwoCurvePlumbing.fullMinusRawNode_sameSewn_nonzero
     (P.centralNodeNoncentral_both_ne_zero zwn).1
   have hMinusCoord : tz.val.1 / tz.val.2 =
       P.minus.originalChart x.val.2 := by
-    change (x.val.1.val /
-      P.minus.originalChart x.val.2) = _ at *
     change x.val.1.val / (x.val.1.val /
       P.minus.originalChart x.val.2) =
       P.minus.originalChart x.val.2
