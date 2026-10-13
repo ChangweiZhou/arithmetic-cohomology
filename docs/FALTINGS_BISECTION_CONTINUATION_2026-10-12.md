@@ -1026,3 +1026,16 @@ This is a *source-level construction of the exact original quotient chart's inva
 **Next iteration 31:** derive the actual original **cartesian quotient principal-open square** from the iteration-30 ring equivalence and the pinned affine \`pullbackSpecIso\` / localization base-change facts. On the original overlap \`W_U∩W_V\`, refine both sides by the genuine invariant principal covers and prove their scheme maps agree on intersections before gluing. Do not infer the global quotient merely from the local invariant localization formula.
 
 **Acceptance:** code committed to existing original branch only; no Lean/Lake/CI, kernel or standard-axiom certification. The 1984 and 2021 Faltings endpoints remain unproved.
+
+
+### Post-iteration-30 static source audit (NOT proof certification)
+
+At the exact iteration-30 branch snapshot \`53e7f5e1ed1fc6aa5412cccf185c8ef7e4789d89\`, the seven newly added original-symmetric modules (iterations 24–30) comprise **39 named Lean declarations**, distributed 3 / 7 / 3 / 5 / 8 / 9 / 4 by module in filename order. A source-bound static scan confirmed:
+- all direct \`RequestProject.*\` import targets are present on this branch;
+- none of the seven new modules forms a direct import cycle within the new subtree;
+- no explicit declaration-level \`sorry\`, \`admit\`, or \`axiom\` appears in them;
+- block-comment delimiters balance and all seven namespace closures are present.
+
+These statements provide only **static source hygiene**. No parser, elaborator, tactic interpreter, Lean kernel, Lake build, \`#print axioms\` or CI job has run. In particular, the exact Mathlib version, definitional equalities at original \`Γ\`-restriction instances, and dependent \`letI\` elaborations in iteration 30 are **unverified**. The module \`ComplexFibreOriginalSymmetricOriginalFixedLocalization.lean\` is a proof candidate, not an accepted integration checkpoint.
+
+**Full remaining mathematical frontier unchanged since iteration 30:** prove the cartesian original quotient-principal-open square, then original quotient-chart overlaps/gluing and ramification, followed by descent of the true universal degree-two divisor. Independently original determinant insertion, Green metric, arithmetic RR, Noether, divisor zeta and Faltings 2021 moving-family analysis remain open. The cumulative tables at the end of every iteration above remain the authoritative historical gap ledger; none is silently reclassified as certified P by this static audit.
