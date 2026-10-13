@@ -287,17 +287,21 @@ theorem originalSpinPhysicalOddPairProjection_full_basis
   | inl p =>
       have hfreq : originalSpinPhysicalEvenFourierIndex c p = k := by
         funext i
-        fin_cases i <;>
-          simpa [originalSpinPhysicalEvenFourierIndex] using
+        fin_cases i
+        · simpa [originalSpinPhysicalEvenFourierIndex] using
             congrArg (fun q : ℤ × ℤ => q.1) hq
+        · simpa [originalSpinPhysicalEvenFourierIndex] using
+            congrArg (fun q : ℤ × ℤ => q.2) hq
       rw [← hfreq,originalSpinPhysicalOddPairProjection_even]
       exact Submodule.zero_mem _
   | inr p =>
       have hfreq : originalSpinPhysicalOddFourierIndex c p = k := by
         funext i
-        fin_cases i <;>
-          simpa [originalSpinPhysicalOddFourierIndex] using
+        fin_cases i
+        · simpa [originalSpinPhysicalOddFourierIndex] using
             congrArg (fun q : ℤ × ℤ => q.1) hq
+        · simpa [originalSpinPhysicalOddFourierIndex] using
+            congrArg (fun q : ℤ × ℤ => q.2) hq
       rw [← hfreq,originalSpinPhysicalOddPairProjection_odd]
       exact Submodule.subset_span ⟨p,rfl⟩
 
