@@ -59,6 +59,7 @@ theorem originalCoverPhysicalPeriodCoordinatePi_surjective
   obtain ⟨v,hv⟩ :=
     (flatPeriodCoordinatePiHomeomorph A B hB).surjective (z/(L:ℂ))
   refine ⟨v,?_⟩
+  change flatPeriodCoordinatePi A B v = z/(L:ℂ) at hv
   change (L : ℂ)*flatPeriodCoordinatePi A B v = z
   rw [hv,mul_div_cancel₀ _ hL]
 
@@ -94,8 +95,7 @@ theorem originalCoverPhysical_baseCoordinates_eq
           funext i <;> fin_cases i <;>
           simp [w,originalCoverToBaseTorusHom,
             originalCoverBaseRealX,originalCoverBaseRealY,
-            flatUnitProjection,AddCircle.coe_add,AddCircle.coe_nsmul,
-            nsmul_eq_mul]
+            flatUnitProjection,AddCircle.coe_add,two_nsmul,two_mul]
     _ = flatComplexCoordinatesHom a b hb.ne'
           (flatPeriodCoordinatePi a b w) :=
         (flatComplexCoordinates_period_map a b hb.ne' w).symm
@@ -129,6 +129,11 @@ theorem originalCoverPhysicalToBaseHom_mk
       (QuotientAddGroup.mk z :
         ℂ ⧸ flatComplexPeriodLattice a b hb.ne') := by
   apply (flatComplexQuotientEquiv a b hb.ne').injective
+  change (flatComplexQuotientEquiv a b hb.ne')
+    ((flatComplexQuotientEquiv a b hb.ne').symm
+      (originalCoverToBaseTorusHom c
+        (originalCoverPhysicalQuotientEquiv c a b hb (QuotientAddGroup.mk z)))) = _
+  rw [AddEquiv.apply_symm_apply]
   change originalCoverToBaseTorusHom c
       (originalCoverPhysicalCoordinatesHom c a b hb z) =
     flatComplexCoordinatesHom a b hb.ne' z
@@ -148,8 +153,8 @@ theorem originalCoverPhysicalToBaseHom_surjective
   obtain ⟨x,hx⟩ := E.surjective q
   refine ⟨x,?_⟩
   apply B.injective
-  change originalCoverToBaseTorusHom c (E x)=B z
-  rw [hx,hq]
+  change B (B.symm (originalCoverToBaseTorusHom c (E x))) = B z
+  rw [B.apply_symm_apply,hx,hq]
 
 /-- This is the TRUE NONZERO deck point in the ORIGINAL physical
 complex-period quotient: the original spatial period 1 (x/diagonal)
@@ -180,8 +185,8 @@ theorem originalCoverPhysicalDeckPoint_two_nsmul
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     (2:ℕ) • originalCoverPhysicalDeckPoint c a b hb = 0 := by
   apply (originalCoverPhysicalQuotientEquiv c a b hb).injective
-  rw [map_nsmul,originalCoverPhysicalDeckPoint_coordinates]
-  exact originalCoverDeckHalfTurn_add_self c
+  rw [map_nsmul,originalCoverPhysicalDeckPoint_coordinates,map_zero]
+  simpa only [two_nsmul] using originalCoverDeckHalfTurn_add_self c
 
 /-- The kernel of the ORIGINAL physical complex-to-complex
 covering map has EXACTLY two distinct elements, not merely the
@@ -205,8 +210,8 @@ theorem originalCoverPhysicalToBaseHom_kernel_exact
     · left
       exact E.injective (by simpa using h)
     · right
-      exact E.injective (by
-        simpa only [originalCoverPhysicalDeckPoint_coordinates] using h)
+      exact E.injective
+        (h.trans (originalCoverPhysicalDeckPoint_coordinates c a b hb).symm)
   · rintro (rfl | h)
     · left; exact map_zero E
     · right
@@ -230,7 +235,7 @@ theorem originalCoverPhysicalToBaseHom_fibre_exact
   constructor
   · rintro (h | h)
     · exact Or.inl (sub_eq_zero.mp h)
-    · exact Or.inr ((sub_eq_iff_eq_add).mp h)
+    · exact Or.inr (by simpa only [add_comm] using (sub_eq_iff_eq_add).mp h)
   · rintro (rfl | h)
     · left; exact sub_self _
     · right
@@ -255,9 +260,9 @@ theorem originalCoverPhysicalToBaseHom_two_sheets
     rw [← hx]
     exact originalCoverPhysicalToBaseHom_fibre_exact c a b hb z x
   · intro h
-    have hd : originalCoverPhysicalDeckPoint c a b hb = 0 :=
-      (add_left_cancel (show x+originalCoverPhysicalDeckPoint c a b hb=x by
-        simpa only [eq_comm] using h)).symm
+    have hd : originalCoverPhysicalDeckPoint c a b hb = 0 := by
+      apply add_left_cancel (a := x)
+      simpa only [add_zero] using h.symm
     exact originalCoverPhysicalDeckPoint_ne_zero c a b hb hd
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
