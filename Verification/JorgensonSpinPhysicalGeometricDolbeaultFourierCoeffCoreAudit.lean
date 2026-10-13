@@ -1,0 +1,4 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalGeometricDolbeaultFourierCoeffCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.OriginalSpinPhysicalC2Data.reducedDolbeault_of_physical
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalGeometricC2Dolbeault_fourierCoeff
