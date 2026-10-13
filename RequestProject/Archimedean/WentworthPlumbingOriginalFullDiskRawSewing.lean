@@ -48,7 +48,7 @@ Only then can the previously proved compact FULL raw preimages
 descend to compact sewn preimages and properness.
 
 SOURCE ONLY; no Lean/lake compilation, GitHub CI/Actions,
-axiom audit, or new branch.
+assumption-provenance audit, or new branch.
 -/
 
 @[expose] public noncomputable section
