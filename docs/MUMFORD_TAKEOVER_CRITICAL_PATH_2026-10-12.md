@@ -316,3 +316,23 @@ the source-local true map is unit normalized, and the original basis conversion 
 **NEXT MISSING G1.9:** Change-of-atlas and height-one descent of the same norm map. Derive actual localized B_v multiplication-natural squares for two genuine different original omega frame atlases, use the native `localNormSquareAlongMultiplication_natural`, prove the induced positive quotient/dual map commutes under original sheaf changes (including frame/permutation scalars), descend the now defined exact integral local Q2/Q1 map over the original Dedekind base, identify it with the intrinsic geometric norm-Deligne line, and prove canonical divisor presentation independence. Then tackle the non-tautological Mumford-13 section and its vertical orders and metric/arithmetic-degree comparison.
 
 **Execution:** No Lean compilation, no Lake, no GitHub Actions, no axiom audit; all commits include `[skip ci]`; no new branch was created.
+
+
+## 15. 2026-10-12 G1.9 true localized mixed-refinement norm naturality
+
+**Living CURRENT frontier:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`, H5; the living file is updated EACH iteration. This historical ledger is cumulative but not a replacement for tracking unresolved gaps.
+
+**Existing branch:** `codex/mumford-branch`. No Lean compilation, Lake, CI/Actions, new branch, or axiom audit.
+
+**New uncompiled source candidates and mathematical endpoints:**
+
+- `OriginalS6HeightOneMultiplicationNaturality.lean` (`e3aadc94`): proves a generic scalar extension lemma for a *genuinely commuting* original B-linear multiplication square using `DRR.PairingMaps.extendedInsertion_tmul` on actual tensors; instantiates that lemma on original dualizing Cartier P,T and true height-one B_v; then instantiates at the real common pairwise intersection cover of two unrelated original affine omega atlases. It is not a postulated hMult or Picard equality.
+- `OriginalS6HeightOneNormSquareNaturality.lean` (`f0ff96e7`): derives native inverse hMult from the previous FORWARD original B_v multiplication square, then invokes existing `FiniteNormSquare.localNormSquareAlongMultiplication_natural` on actual locally free Cartier coefficient modules to derive equality of whole exterior determinant maps, including two-atlas mixed refinement.
+- `FiniteNormPositiveRatioNaturality.lean` (`d10a39bf`, small correction `8d2be878`): proves a positive tensor/dual quotient naturality lemma from the true norm square. The calculation retains the contravariant omega factor `u.symm.dualMap` and original finite-algebra determinant inverse, and upgrades a correct generator identity to a WHOLE integral R-linear map equality using `tensorDualSelf_linearMap_ext`.
+- `OriginalS6HeightOnePositiveNormNaturality.lean` (`ad09bc11`): instantiates this positive quotient-line naturality on the original geometric B_v/P'_v/T'_v frames and original omega multiplication, including for the two genuinely distinct omega atlases on their mixed common refinement.
+- `OriginalS6HeightOneAtlasChangeGroupoid.lean` (`0b9225ff`, corrections `989dbbc4`, `b54a77e1`): builds original B_v-linear *arbitrary-atlas* omega and omega² change arrows via base change of the actual original geometric sheaf-section isomorphisms, exact pure-tensor formulas and candidate triple-atlas cocycles. The section cocycle proof is explicitly based on `Scheme.Modules.Hom.comp_app` and the native `LinearEquiv.baseChange_trans`.
+- `OriginalS6HeightOneAtlasRefinementFactorization.lean` (`a0f65a82`): applies those true local section maps to factor the change of an arbitrary original atlas a→b through the actual intersection frames m, swapped frames m', and the outer arrows a→m and m'→b, simultaneously for omega and omega².
+
+**What remains truly open in G1.9:** (i) identify the genuine middle sheaf-defined change m→m' with the inverse of the genuine frame-gauge B_v map m'→m used by the prior positive norm square; (ii) prove the **outer** a→m and m'→b actual multiplication diagrams on the original sheaf charts, not merely equality of the underlying original S6 Q1/Q2 determinant ideals; (iii) assemble all positive quotient/dual maps through the three arrows as equality of the SAME original S6 local Q2/Q1 norm, with its fixed δ_T/δ_P/δ_B reference factors and no covert sign; (iv) prove triple-overlap coherence and global descent to an actual integral line equivalence over `O_K`. Then G1.10 global norm line; G1.11 Deligne/presentation; G2 non-tautological Mumford-13 and vertical orders; G3 Quillen metric/DRR arithmetic degree.
+
+**Verification boundary:** No new theorem in this iteration is Lean kernel certified; all results above are source-level proof candidates. The user instructed no compilation.
