@@ -854,3 +854,35 @@ then attach the nonaffine scheme-map gluing consumer
 in gap 2. No final quotient theorem is presumed.
 
 **Acceptance:** U-102, uncompiled Lean source.
+
+
+## Iteration 103 — gap 4: actual smooth positive diagonal Green regularization
+
+The true original global Green/Cartier factorization
+`G(p,z)=|t(z)|H_p(z)` was constructed near the
+original pole p. New source
+`ComplexFibreOriginalGreenDiagonalRegularizedQuotient.lean`
+records the EXACT quotient
+`G(p,z)/|t(z)| = H_p(z)` on the original
+Cartier-equation nonvanishing locus, with the
+same already proved C-infinity, strictly positive
+coefficient H_p on a true open neighborhood of the
+diagonal. Continuity yields
+`Tendsto H_p (𝓝[≠]0) (𝓝(H_p 0))` and the
+existing independent pole uniqueness lemma excludes
+a different smooth scalar continuation.
+
+This isolates the diagonal metric's real residue
+coefficient from the constructed normalized global
+Green function; no scalar chart or new Hermitian
+metric has been supplied as a premise.
+
+**Remaining:** prove that the ORIGINAL Cartier
+equation's only nearby zero is the true pole,
+identify the value H_p(0) with the precise actual
+cotangent/jet norm on the nonreduced diagonal,
+and transport it through determinant insertion and
+theta/Quillen normalization. A positive C-infinity
+scalar is not itself the full global Hermitian atlas.
+
+Source **U-103**, no Lean/kernel check.
