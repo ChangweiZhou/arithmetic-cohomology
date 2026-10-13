@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.ClosedImmersion.ProjectiveSpaceNoetherianCore
 public import RequestProject.ClosedImmersion.ChartModules
 public import RequestProject.Round4E.ProjectiveCurve
 public import Mathlib.AlgebraicGeometry.Noetherian
@@ -15,11 +16,7 @@ namespace ArithCoh.ClosedImmersion
 open ArithCoh.Curves ArithCoh.Projective
 variable (R : Type) [CommRing R] (N : ℕ)
 
-/-- The already constructed projective space is locally Noetherian over a Noetherian base. -/
-theorem projectiveSpace_isLocallyNoetherian [IsNoetherianRing R] :
-    IsLocallyNoetherian (space R N) := by
-  haveI := structureMap_isProper R N
-  exact LocallyOfFiniteType.isLocallyNoetherian (structureMap R N)
+/-! Projective-space local Noetherianity is re-exported from its checked core. -/
 
 variable {R N} {X : Scheme} (i : X ⟶ space R N) [IsClosedImmersion i]
   (L : X.Modules)
