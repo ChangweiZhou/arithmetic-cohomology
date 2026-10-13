@@ -316,3 +316,36 @@ square/theta descent.
 
 **Status:** U-85 source candidate. No new metric existence or
 curvature theorem has been claimed; no Lean/kernel check.
+
+
+## Iteration 86 — reverse gap 3: actual ℂ-base and symmetric relative incidence
+
+The preceding iteration 80 constructed merely `D₂→Q`; this
+was not sufficient even to STATE the universal divisor as a
+closed subscheme of the original relative curve over Q.
+
+New source `ComplexFibreOriginalSymmetricRelativeTotal.lean`
+uses the genuine original global affine-target quotient property to
+descend the ordered parameter's REAL structure map `B→Spec ℂ`
+to a scheme morphism `Q→Spec ℂ`, with exact original
+`q≫β_Q=β_B` normalization. Therefore the original relative
+total scheme `X_ℂ×_(Spec ℂ)Q` is now concretely defined.
+
+By the real pullback universal property the new source constructs
+`X_ℂ×B→X_ℂ×Q`, identity on the original curve coordinate
+and q on the ordered parameter. The original total-space
+swap leaves this map invariant as an equality of scheme maps.
+Composing the true original `D₂↪X_ℂ×B` produces an ACTUAL
+scheme incidence map `D₂→X_ℂ×Q`, whose invariance under
+the exact original doubled-subscheme swap is proved.
+Its Q-coordinate is proved to equal the iteration-80 map.
+
+**First remaining gap-3 leaf:** form the actual finite-group
+quotient of `D₂` (or descend its ideal) within this
+explicit original relative total, identify its pullback with
+the original nonreduced product-ideal double, prove the
+resulting ideal invertible and its family finite-flat
+of degree two. No invalid generic-rank-four→rank-two inference
+is made here.
+
+**Status:** U-86 source candidate; no Lean/kernel verification.
