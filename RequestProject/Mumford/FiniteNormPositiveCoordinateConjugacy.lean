@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.FiniteNormPrincipalCoordinatesCore
+
 public import RequestProject.Mumford.FiniteNormPositiveRatioGenerator
 public import Mathlib.RingTheory.PicardGroup
 
@@ -114,21 +116,6 @@ variable {R X Y Z : Type*} [CommRing R]
   [AddCommGroup X] [Module R X]
   [AddCommGroup Y] [Module R Y]
   [AddCommGroup Z] [Module R Z]
-
-/-- The local positive-ratio source in its genuine
-determinant and CONTRAVARIANT dual coordinates. -/
-noncomputable def positiveSourceCoordinates
-    (eX : X ≃ₗ[R] R) (eY : Y ≃ₗ[R] R) :
-    (X ⊗[R] Module.Dual R Y) ≃ₗ[R]
-      (R ⊗[R] Module.Dual R R) :=
-  TensorProduct.congr eX eY.symm.dualMap
-
-/-- The positive-ratio target in the same reference tensor line. -/
-noncomputable def positiveTargetCoordinates
-    (eY : Y ≃ₗ[R] R) (eZ : Z ≃ₗ[R] R) :
-    (Y ⊗[R] Module.Dual R Z) ≃ₗ[R]
-      (R ⊗[R] Module.Dual R R) :=
-  TensorProduct.congr eY eZ.symm.dualMap
 
 /-- The actual coordinate tensor from a true frame and its dual:
 the dual is pulled back from the identity functional through

@@ -1,5 +1,11 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked positive tensor/inverse-dual transport assembly
+
+Both exact positive source/target composites now factor through the actual fixed-ideal component maps, and their full naturality squares follow from the individual generator transitions. The original coordinate definitions, the assembly producer and the ordinary four-endpoint audit passed. See [the transport note](MUMFORD_POSITIVE_FIXED_TRANSPORT_2026-10-13.md). The two import-preserving broad facades remain uncompiled.
+
+The actual original-curve H4 specialization is drafted without new square premises, but its H0/reference-generator chain remains uncompiled. The next validation cut is the genuine small-Ext/scalar-action foundation and original native H0/section comparison. No original curve atlas-independence or global norm/Mumford/DRR completion is certified by this algebraic step.
+
 ## 2026-10-13 checked fixed-ideal component maps
 
 The actual frame/principal-span/fixed-submodule composite is now constructed and its full linear-equivalence naturality is proved. The native top-exterior specialization uses the genuine basis determinant, with no supplied transport-square equality. Both producers and the ordinary four-endpoint audit passed. See [the component-map note](MUMFORD_FIXED_IDEAL_COMPONENT_2026-10-13.md).
