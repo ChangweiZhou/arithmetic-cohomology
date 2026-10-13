@@ -2600,3 +2600,52 @@ and defines each actual chart \`Q_U→𝒬_glued\` as the canonical colimit coco
 **Next bisection:** construct a second TRUE functor \`B(U)=U×_ℂU\` with actual nested original pair-chart open immersions, together with the natural transformation \`q:B→Q\` whose squares were already proved in iteration 35. Then use the original ordered-pair atlas \`W_U⊆B\` of iterations 17–19 and the same locally directed colimit machinery to identify \`colimit BDiagram≅B\` and derive the actual global morphism to \`𝒬_glued\`. Prove the map restricts to exactly \`q_U\` on every original affine source chart; do not infer universality or separateness from its mere existence.
 
 **Acceptance:** new source and separate gap note committed on existing \`codex/faltings-branch\`; no Lean/Lake/CI/kernel check, no Parshin edit or new branch.
+
+
+## Iteration 58 — original ordered-product Scheme diagram, natural quotient maps and actual ambient source cocone (U)
+
+**Starting HEAD:** \`99d13355bd203def03a5016de9b20956282e2581\`.
+**New source commit:** \`5432ab75188ebb1c85aa3adac663b01ce2a2d274\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricOrderedQuotientDiagram.lean\`.
+
+### Backward bisection and source amendment
+
+A genuine global scheme \`𝒬_glued=colimit Q\` from iteration 57 is not YET a quotient of the original ordered parameter scheme \`B=X_C×_ℂ X_C\). The missing **global source attachment** must use the SAME original \`B_U=U×_ℂU\`, \`q_U:B_U→Q_U\`, original ambient embeddings \`j_U:B_U→B\` and original nested restrictions \`r_UV:B_U→B_V\`, not a new diagram of abstract pairs.
+
+This iteration constructs exactly these original diagram objects:
+
+1. \`complexFibreOriginalOrderedPairDiagram : X_C.affineOpens ⥤ Scheme\` with \`obj U=B_U\` and \`map(U⊆V)=r_UV\`. Its identity proof is the real ordered pullback-morphism identity of iteration 56; its composition proof is the strict nested ORIGINAL scheme restriction law of iteration 22.
+2. An explicit instance of \`IsOpenImmersion\` for every source diagram arrow, reusing iteration 36's genuine original source map theorem.
+3. The **actual natural transformation** \`complexFibreOriginalOrderedQuotientNatTrans : BDiagram⟶QDiagram\` with components the TRUE original local finite invariant quotients \`q_U\`, whose naturality is EXACTLY the original scheme equation \`r_UV≫q_V=q_U≫t_UV\` sourced in iteration 35. This produces global compatibility data before any colimit.
+4. The **actual ambient B cocone** \`complexFibreOriginalOrderedPairCocone\`, with component \`j_U:B_U→B\` and literal naturality \`r_UV≫j_V=j_U\` sourced in iteration 36. Each such j_U is a true scheme open immersion from iteration 19.
+
+This is a concrete candidate for the necessary global map precursor; it does not yet assert that the source cocone is colimiting or that \`B\` is isomorphic to the source diagram colimit. Without that universal property, a natural transformation to Q alone does NOT produce a scheme map \`B→𝒬_glued\`. The next proof is precisely to certify the source cocone is colimiting using the REAL original cover by the j_U images, not to invent a global quotient map.
+
+### Remaining gaps after iteration 58
+
+| ID | First missing original producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certification of original quotient source modules 9–58 | U |
+| J-0/I-0 | Narrow original first jet and point insertion short exact cokernel-filtration checked reports | Reported P only for named endpoints |
+| I-1 | True original product-ideal length-two quotient/H¹/Čech/S6/determinant and metric | M |
+| S1c/S1d | Original affine pair cover and actual local finite q_U | U 17–20 |
+| S2a/S2b | Original nested invariant restriction, fixed localization, norm-basic stable open covers | U 21–30 |
+| S2b-C3/C4 | Original cartesian basic quotient and exact localized sheaf ring comparison | U 31–34 |
+| S2b-D1/D2 | Original quotient nested maps, local/global iso and true full open immersion | U 35–51 |
+| S2b-D3 | Pair/triple genuine overlap isomorphisms and quotient image saturation/intersections | U 52–55 |
+| S2c quotient diagram/glued scheme | Original scheme functor \`Q\`, locally directed diagram and literal colimit with open chart cover | U 56–57 |
+| **S2c ordered diagram** | Original \`B\` source diagram, actual nested q natural transformation, ambient source j cocone | **U source iteration 58** |
+| **S2c source colimit identification** | **Show \`B\` is the actual colimit of BDiagram, by its genuine original j_U affine open cover and exact original B_U∩B_V source images; obtain canonical scheme isomorphism \`colimit BDiagram≅B\`.** | **M — next first leaf** |
+| S2c global quotient morphism | Form actual \`B→𝒬_glued\` using source-colimit inverse + colimit of the SAME q natural transformation; prove its exact restriction to original q_U | M |
+| S2c universal/diagonal | Prove global quotient universal property, separatedness and diagonal ramification/collision | M |
+| S3/S4 | Descend genuine universal finite-flat ordered double and its Cartier ideal; recover universal degree-two divisor | M |
+| M1–M4 | Smooth normalized global original Green O(p), Bergman/theta/insertion metrics | M |
+| R1–R4 | True original arithmetic RR horizontal, vertical, infinity and principal classes | M |
+| V1/H1 | Haar/height/Hodge/vertical intersection positivity | M |
+| N1/N2 | Original Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Genuine divisor/H⁰/unit arithmetic zeta poles and covers | M |
+| D1–D3 | Original 2021 semistable family/plumbing/moving Green/period/δ | M |
+
+**Next bisection:** prove \`(BDiagram ⋙ Scheme.forget).IsLocallyDirected\` using the original source-image intersection lemma of iteration 55 and TRUE source injectivity. Then use pinned \`Scheme.IsLocallyDirected.isColimit\` to construct the source diagram colimit. Prove the induced map \`colimit BDiagram→B\` is an isomorphism from the actual covering by j_U, via the source cocone/universal property or a locally directed open-cover comparison. Then the original global q is the resulting map induced by the original source-to-quotient natural transformation.
+
+**Acceptance:** source and separate updated gap list committed to existing Faltings branch, no Lean/Lake/CI/kernel verification or Parshin edits.
