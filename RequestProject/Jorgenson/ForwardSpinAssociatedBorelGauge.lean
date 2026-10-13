@@ -48,12 +48,15 @@ section. From the exact deck kernel the sign
 is BOREL, has modulus one, and obeys chi_c(x+delta)=-chi_c(x).
 
 This is the indispensable geometric Borel-gauge input for actual
-measurable sections, with no choice on null covering sheets and
+measurable sections, with no ungrounded measurable choice and
 no target Quillen/Hilbert value installed by definition.
 
-DO NOT evaluate arbitrary L2 classes at the chosen sigma_c sheet:
-sigma_c(B) has covering-area measure zero. A later Hilbert-space
-equivalence must be proved on almost-everywhere classes instead.
+CRITICAL MEASURE FACT: a measurable selector of a TWO-SHEET finite
+cover occupies ONE HALF, not zero, of the normalized covering area.
+Evaluation of arbitrary L2 representatives along sigma_c is legitimate
+only AFTER proving that this selector has the correct measure class,
+and proving well-definedness modulo almost-everywhere equality.
+A later geometric L2 equivalence must supply those proofs.
 
 No Lean/Lake builds, tests, CI/Actions or new branch.
 All source declarations are UNCOMPILED proof candidates.
