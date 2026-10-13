@@ -481,3 +481,36 @@ Hermitian atlas/theta and canonical Bergman normalization
 remain open independently.
 
 Status U-90, not Lean/kernel compiled.
+
+
+## Iteration 91 — reverse gap 3: actual original relative-total Cartesian descent square
+
+The original candidate quotient `q:B=X_ℂ×X_ℂ→Q`,
+its genuine ℂ-structure morphism, and the actual
+relative-total map `t:X_ℂ×B→X_ℂ×Q` existed in
+iteration 86. The new
+`ComplexFibreOriginalSymmetricTotalCartesian.lean`
+proves the ENTIRE relative-total square over q is a
+scheme-theoretic pullback, retaining nonreduced
+original diagonal structure. It uses the original
+two pullback universal properties, the established
+q/base normalization and pinned `IsPullback.of_right`.
+
+Consequently the map t is FINITE, using the original
+finite q and genuine stability under base change.
+No flatness (which does not follow from finiteness)
+or effective ideal descent is assumed.
+
+This is a geometric prerequisite for descending the
+actual product Cartier ideal from T_B to T_Q.
+
+**Next M leaf gap 3:** produce original scheme-theoretic
+ideal descent for the product tautological ideal on
+this square, compare its true invariant algebra and
+nilpotent diagonal on quotient charts, then establish
+invertibility and finite-flat rank two over Q.
+The distinction between original generic rank-four
+D₂→Q and the desired rank-two descended divisor
+remains explicit.
+
+**Status:** U-91, no Lean/kernel acceptance.
