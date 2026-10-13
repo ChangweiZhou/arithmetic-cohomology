@@ -1,3 +1,9 @@
+## 2026-10-13: actual conormal unit normalization and same-sheaf atlas coherence
+
+Checked `OriginalConormalIntrinsicNormalization` and `OriginalConormalIntrinsicAtlasCoherence` now prove the coefficient-one local generator equation through the actual sheafification unit, and literal identity/composition/inverse laws for atlas changes of the same original conormal sheaf. The arithmetic maps specialize to `conormalCover`, `conormalCoordinates` and `arithmeticConormalDeterminant`; no target normalization or comparison square is supplied. Three producers and the ordinary nine-report audit passed across the retained narrow checks, with only standard Lean axioms.
+
+The next existing geometric input is the actual projective top-Kähler-to-`O(-N-1)` comparison. Its protected-free coordinate-differential/Jacobian/orientation leaves are prepared for separate checks. Intrinsic relative dualizing identification and different-embedding independence remain open, as do global Mumford canonical-section/orders/descent and the analytic GAGA premises. See `MUMFORD_ACTUAL_CONORMAL_NORMALIZATION_2026-10-13.md`.
+
 ## 2026-10-13: actual arithmetic conormal intrinsic exterior comparison checked
 
 The sheafified top exterior power of the original arithmetic conormal sheaf is now canonically identified with its actual global determinant line. Original frame restrictions and the literal determinant cocycle supply the map; no comparison isomorphism or normalization equation is assumed. Four original coordinate/sheafification producers and the actual arithmetic consumer are accepted. The foundation and final ordinary audits contain fifteen standard-axiom reports.
