@@ -92,7 +92,7 @@ theorem complexFibreOriginalSymmetricOrderedChartRestrict_comp :
       _ = complexFibreOriginalSymmetricOrderedChartFirst C σ U ≫
           complexFibreOriginalSymmetricChartCurveRestrict C σ
             (hUV.trans hVW) := by
-            rw [← Category.assoc]
+            rw [Category.assoc]
             exact congrArg (fun f =>
               complexFibreOriginalSymmetricOrderedChartFirst C σ U ≫ f)
               (Scheme.homOfLE_homOfLE (complexFibre C σ) hUV hVW)
@@ -113,7 +113,7 @@ theorem complexFibreOriginalSymmetricOrderedChartRestrict_comp :
       _ = complexFibreOriginalSymmetricOrderedChartSecond C σ U ≫
           complexFibreOriginalSymmetricChartCurveRestrict C σ
             (hUV.trans hVW) := by
-            rw [← Category.assoc]
+            rw [Category.assoc]
             exact congrArg (fun f =>
               complexFibreOriginalSymmetricOrderedChartSecond C σ U ≫ f)
               (Scheme.homOfLE_homOfLE (complexFibre C σ) hUV hVW)
