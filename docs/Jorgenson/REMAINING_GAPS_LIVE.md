@@ -1830,3 +1830,14 @@ ALL new results are UNCOMPILED source candidates.
    remaining-gap list; retain prior history.
    Uncompiled sources are NOT Lean kernel
    certificates.
+
+
+## Checked maximal-domain bridge — 2026-10-13
+
+The bounded verification frontier has advanced beyond the historical source-only iterations above. Exact eta logarithmic product is checked at `3097c42e`; the actual reciprocal-quadratic cotangent row is checked at `1a879a5e`. These are separate leaf results, not a certificate for the full scalar determinant chain.
+
+`ForwardHilbertDiagonalAdjointSquare` now proves the maximal complex diagonal Hilbert-adjoint graph and the **full adjoint-product graph**. In the reverse domain inclusion it constructs the intermediate Hilbert vector using the coordinate estimate `‖μᵢxᵢ‖² ≤ ‖xᵢ‖² + ‖zᵢ‖²` when `zᵢ = conjugate(μᵢ) μᵢ xᵢ`. Thus it does not assume that a first-order domain is mapped wholesale into the adjoint domain. A second endpoint applies the result to an independently constructed closed operator from its complete Hilbert basis, actual eigenpairs and full graph coefficient equations. All five ordinary audit reports passed with standard axioms only, under unchanged 180-second/6500-MiB limits; the existing checked diagonal-graph prerequisite was reused.
+
+**J09d3b3b2b: general complete-basis analytic step checked; original geometric specialization still OPEN.** The existing `originalSpinPhysicalOddFourierBasis` is a vector family, not yet a bundled complete `HilbertBasis`. Next, either prove its orthonormal completeness from the genuine odd projection/graph core and transport it through the measured sign-section unitary, or descend the full physical-basis graph theorem to the odd subspace. Then apply the new full-domain theorem to the original operator and identify the independently closed scalar graph with the literal factor `4`. No such specialization, scalar rescaling or zero-mode normalization is asserted by the general theorem.
+
+**J09d3b3b1c/J09d2c6b, J09e/J10 and J11–J17 remain OPEN:** intrinsic holomorphic/smooth/Sobolev spin-line domain identification, canonical Serre/Quillen frame and genus-one normalization, compact marked degeneration, spectral asymptotics and global comparison. All other incoming source candidates retain their prior uncompiled status. See `DIAGONAL_ADJOINT_SQUARE_CHECKED_20261013.md`; detailed verification metadata remains local.

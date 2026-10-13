@@ -1,6 +1,6 @@
 # Checked reciprocal-quadratic row — 2026-10-13
 
-`ForwardKroneckerRationalRow.quadraticRow_hasSum` now passes Lean 4.28.0 / Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. For every real `m > 0`, it evaluates the convergent complex series with terms `1 / (m² + (n+1)²)` as
+`ArithCoh.Jorgenson.ForwardKronecker.quadraticRow_hasSum` in `ForwardKroneckerRationalRow.lean` now passes Lean 4.28.0 / Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. For every real `m > 0`, it evaluates the convergent complex series with terms `1 / (m² + (n+1)²)` as
 `π/(2m) · (1+exp(-2πm))/(1-exp(-2πm)) - 1/(2m²)`.
 The proof uses the actual cotangent Mittag-Leffler series; no row value is assumed. The repair adds `sub_eq_add_neg` to the existing quadratic-factorization simplification. Statements and imports are unchanged.
 
