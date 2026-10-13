@@ -152,7 +152,8 @@ theorem OriginalFixedTwoCurvePlumbing.centralMarkedNodeNeighborhood_plus_iff
       p ∈ P.centralPlusMarkedDisk := by
   constructor
   · rintro (⟨q,hq,hEq⟩ | ⟨q,hq,hEq⟩)
-    · exact (P.centralPlus_injective hEq).symm ▸ hq
+    · have hqp : q = p := P.centralPlus_injective hEq
+      simpa only [hqp] using hq
     · have hCross :=
         (P.central_cross_iff p q).mp hEq.symm
       rw [hCross.1]
@@ -170,10 +171,11 @@ theorem OriginalFixedTwoCurvePlumbing.centralMarkedNodeNeighborhood_minus_iff
   constructor
   · rintro (⟨p,hp,hEq⟩ | ⟨p,hp,hEq⟩)
     · have hCross :=
-        (P.central_cross_iff p q).mp hEq.symm
+        (P.central_cross_iff p q).mp hEq
       rw [hCross.2]
       exact P.centralMinus_center_in_disk
-    · exact (P.centralMinus_injective hEq).symm ▸ hp
+    · have hpq : p = q := P.centralMinus_injective hEq
+      simpa only [hpq] using hp
   · intro hq
     exact Or.inr ⟨q,hq,rfl⟩
 
