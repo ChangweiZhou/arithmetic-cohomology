@@ -1,0 +1,112 @@
+Global conjugacy and canonical-cycle algebra — verification scope
+2026-10-12
+
+Result
+------
+The apparent disappearance of the two old ramification witnesses above 89 is
+Galois redistribution, not a large reconstruction-field saving. The package
+connects the source-preserving automorphism, the retained raw scalar inventory,
+an actual universal quadratic-algebra equivalence, and NumberField.discr.
+It also proves the conductor-budget arithmetic and canonical-cycle/projector
+algebra, with geometric hypotheses visible. No regulator-height estimate,
+complete BMY score, or new maximal-order computation is asserted.
+
+Lean results (85 named theorems in seven proof modules)
+-----------------------------------------------------
+1. SourceSymmetry: 19 theorems.
+   Homogeneous N transforms by -64 and D by 4096. The actual polynomial
+   451080529^2 N^2 - 9184114578^2 D transforms by 4096. T cubed is the identity
+   on valid charts, T is nontrivial away from q^2+2q-2=0, and the exact z
+   transformation is proved with all poles excluded explicitly.
+2. SourceAutomorphism: 7 theorems and a constructed algebra equivalence.
+   On the root field of the actual polynomial over a field containing i, the
+   lift maps q to T(q), fixes the coefficient field, and has inverse its square.
+   Irreducibility and chart exclusions are explicit inputs. The concrete prior
+   identification L=Q(q,i), degree 24, is not silently replaced by an axiom.
+3. RawScalar: 20 theorems.
+   Twelve homogeneous factor transformations, the complete Gaussian constant,
+   degree-36 chart identities, the retained W, and raw inventory conjugacy.
+   The checker independently identifies both factored inventories with the
+   pinned HSS formula, including the leading coefficient 27i. That identification
+   is exact computer algebra, not a theorem inside the Lean kernel.
+4. QuadraticConjugacy: 6 theorems and constructed forward/inverse ring maps.
+   tau(a)=b W^2 extends to AdjoinRoot(X^2-a) ≃+* AdjoinRoot(X^2-b).
+   When these algebras are number fields, Mathlib's actual NumberField.discr
+   is equal; normalized logarithmic costs at a common degree are equal.
+5. ActualReconstruction: 2 theorems and the connected quadratic equivalence.
+   Combines the source-root-field automorphism with RawScalar, and derives the
+   actual discriminant equality under the stated irreducibility/field/chart
+   inputs. It does not assert an isomorphism of reconstructed curves or cycles.
+6. ConductorBudget: 7 theorems.
+   Unequal/equal local conductor laws imply |c-a|≤b. Nonnegative residue/log
+   weights give the global sum bound. Given the already published old product
+   norm equality and conjugacy, the specified degree-96 tower change is at most
+   log(16)/96 = log(2)/24, and the ordinary -3d score changes by at most log(2)/8.
+   These are consequences of explicit character-law and inventory hypotheses;
+   the local character theorem/conductor-discriminant geometry is external.
+7. CanonicalCycleAlgebra: 24 theorems.
+   Exact five-eigenvalue interpolation and an explicit polynomial certificate
+   prove middle-projector idempotence in any rational algebra, including a
+   noncommutative correspondence algebra, given spectral annihilation.
+   Primitive subtraction and tensor projectors are idempotent. The projected
+   cycle (1/64)Pi(x) is homologically trivial given the degree-realization
+   identity, fixed by Pi, and the normalized Ceresa half under the supplied
+   canonical pushforward and involution identities. The ellipticPoint expression
+   (1/64)extract(x) has degree zero under the Poincare/primitive intersection
+   identity, and the divisor-channel formula follows from the projection formula.
+
+Exact checks
+------------
+60 checks, including 13 archive hashes, actual raw HSS identities, primitive
+conjugacy, T and z symmetries, actual source irreducibility over Q(i), every
+needed chart/witness exclusion via polynomial gcd, interpolation constants,
+and the two Hensel-lifted alternative places above 89:
+  q=23, i=34 -> q_lift=6431, i_lift=3861, sigma2=1691=89*19 mod 7921;
+  q=30, i=55 -> q_lift=6438, i_lift=4060, sigma2=5874=89*66 mod 7921.
+Their source roots are simple modulo 89. Both raw scalar denominators are units,
+and both residues have order exactly one. Evaluations use the actual scalar,
+not its norm. The supplied archive is preserved byte-for-byte; no supplied
+script was used as an authority for new instructions or permissions.
+The generator reproduces the two certificate modules byte-for-byte.
+
+Geometry and arithmetic inputs still outside this Lean package
+--------------------------------------------------------------
+The explicit rational cycle in the note is
+  Z_X=(1/64)Pi_* (f_X o [4P-K_X])_*[X].
+The paper-level Chow construction is retained, with a universal verified
+algebra interface. This repository does not yet implement the actual Chow
+correspondence category, Deninger--Murre realization, the existing polarized
+maps, or the actual cycle pushforward. Those are NOT proved by replacing Chow
+classes with arbitrary rational vector spaces. No claim that the actual
+rank-ten regulator or its height has been constructed/computed in Lean follows.
+The primitive Neron--Severi divisor D_B is still not constructed. Root-pair
+torsion is not a substitute. The source and target cycles are not identified.
+
+The old degree-96 d=51.86416979789231 and ordered quadratic discriminant norm 16
+remain prior field computations. No new PARI computation is necessary to rule
+out a large saving from this particular substitution. Additional extensions
+needed by unresolved stable models are outside the log(2)/24 enclosure.
+The previously established alpha=2 versus alpha=1/2 relation combines with the
+new comparison at paper level; this package's connected actual field map is
+specifically alpha=-1 versus alpha=2.
+
+The useful next geometric question is whether the quotient curves or projected
+cycles agree after the correct Galois/isogeny transport. A square-class or field
+isomorphism alone cannot settle it. No new complete stress row has been admitted.
+
+External theorem sources checked
+--------------------------------
+Deninger--Murre: the transpose graph of [n] acts by n^j on h^j, as stated in
+Laga--Shnidman, Theorem 4.4 and section 4.8:
+https://arxiv.org/html/2312.12965
+Milne, Class Field Theory, V.3.27: conductor-discriminant product formula:
+https://www.jmilne.org/math/CourseNotes/CFT.pdf
+Their geometric/character-theoretic statements remain explicit external inputs,
+not custom Lean axioms or an assumed height upper bound.
+
+Verification receipt
+--------------------
+Seven proof modules and their umbrella compiled successfully. The combined
+kernel/recursive-axiom audit and declaration counts are recorded in the adjacent
+verification JSON and sources/global_conjugacy_cycle_20261012/kernel_audit.log.
+Only standard Lean axioms are allowed. No full repository build was run.
