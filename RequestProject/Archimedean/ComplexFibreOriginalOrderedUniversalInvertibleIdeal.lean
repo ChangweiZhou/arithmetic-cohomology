@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.SmoothSectionIdealFrames
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalSmoothFamily
 import RequestProject.Reuse.AnthropicSectionCartier
 import RequestProject.Vasiu.IdealSheafModuleFrames
@@ -44,37 +45,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves
 
 namespace ArithCoh.Archimedean
-
-/-- The original smooth relative-dimension-one SECTION theorem proves
-global invertibility of the actual *ideal sheaf* of that section.
-The regular local equation exists at every point, not merely on
-the section's support. -/
-theorem smoothCurveSection_idealIsInvertible
-    {X B : Scheme.{0}} (π : X ⟶ B)
-    [IsSeparated π] [SmoothOfRelativeDimension 1 π]
-    (s : B ⟶ X) (hs : s ≫ π = 𝟙 B) :
-    (s.ker).IsInvertible := by
-  intro x
-  exact section_local_equation π s hs x
-
-/-- Every invertible ideal in the ACTUAL original scheme's
-IdealSheafData sense defines a genuinely locally rank-one
-module sheaf. The basis on ALL subopens is derived from
-VasiuICM's regular-equation frame proof, not assumed. -/
-theorem invertibleIdeal_toModules_locallyRankOne
-    {X : Scheme.{0}} (I : X.IdealSheafData)
-    (hI : I.IsInvertible) :
-    LocallyRankOne I.toModules := by
-  intro x
-  obtain ⟨U, a, hxa, t, ht, hCartier⟩ := hI x
-  let W : X.affineOpens := X.affineBasicOpen a
-  let s : Γ(I.toModules, W.1) :=
-    I.regularEquationSection W t hCartier
-  have hs : Scheme.Modules.IsFrameOn s W.1 :=
-    I.isFrameOn_regularEquationSection W ht hCartier
-  exact ⟨W.1, hxa,
-    ⟨ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso
-      I.toModules W.1 s hs⟩⟩
 
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
