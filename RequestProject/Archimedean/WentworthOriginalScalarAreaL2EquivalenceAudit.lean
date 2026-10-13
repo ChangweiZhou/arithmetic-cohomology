@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarAreaL2Equivalence
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToAreaL2_inner
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarToAreaL2_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreUnitEnergyScalarAreaL2Isometry_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv_scalar
+#print axioms ArithCoh.Archimedean.complexFibreUnitLineScalarAreaL2Equiv_surjective
