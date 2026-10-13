@@ -124,10 +124,8 @@ theorem originalFiniteTotalQuotientOrder_H0_naturality
   apply originalTotalQuotientCycleInclusion_H0_injective C F E N
   calc
     iFE.H0map (sc.H0map (qEF.H0map x)) =
-      s.H0map (iEF.H0map (qEF.H0map x)) :=
-        LinearMap.congr_fun hInc (qEF.H0map x)
-        |>.trans (by
-          simp only [LinearMap.comp_apply])
+      s.H0map (iEF.H0map (qEF.H0map x)) := by
+        exact LinearMap.congr_fun hInc (qEF.H0map x)
     _ = s.H0map (πEF.H0map (T.toC.H0map x)) := by
       rw [show iEF.H0map (qEF.H0map x) =
         πEF.H0map (T.toC.H0map x) from LinearMap.congr_fun hEF x]
