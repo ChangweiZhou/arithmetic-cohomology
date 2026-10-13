@@ -1,8 +1,7 @@
 module
 
-public import RequestProject.Jorgenson.ForwardSpinIntegerParitySummation
 public import RequestProject.Jorgenson.ForwardSpinEllipticIndexTwoCovers
-public import Mathlib.Tactic.Omega
+public import Lean.Elab.Tactic.Omega
 public import Mathlib.Tactic.Ring
 
 /-!
@@ -23,7 +22,7 @@ This finishes the integer combinatorics needed for actual
 cover heat/zeta direct sums. Summability and the series identities
 are proved separately from the actual elliptic Gaussian estimates.
 
-No new branch, Lean/Lake compilation or CI. Source-level candidate.
+The bijections retain all signed integer frequencies and the diagonal shear.
 -/
 
 @[expose] public noncomputable section
@@ -55,17 +54,11 @@ def xSpinCoverParityEquiv :
       simp [hmod,hdiv]
   right_inv := by
     rintro ⟨r,n⟩
-    by_cases h : r%2=0
-    · change (if r%2=0 then
-        (2*(r/2),n) else (2*(r/2)+1,n)) = (r,n)
-      simp only [h,if_true]
-      congr 1
-      omega
-    · change (if r%2=0 then
-        (2*(r/2),n) else (2*(r/2)+1,n)) = (r,n)
-      simp only [h,if_false]
-      congr 1
-      omega
+    by_cases h : r % 2 = 0
+    · simp only [h, if_true]
+      apply Prod.ext <;> omega
+    · simp only [h, if_false]
+      apply Prod.ext <;> omega
 
 /-- Cover (1,2*tau), with frequencies (m,r/2). -/
 def ySpinCoverParityEquiv :
@@ -92,17 +85,11 @@ def ySpinCoverParityEquiv :
       simp [hmod,hdiv]
   right_inv := by
     rintro ⟨m,r⟩
-    by_cases h : r%2=0
-    · change (if r%2=0 then
-        (m,2*(r/2)) else (m,2*(r/2)+1)) = (m,r)
-      simp only [h,if_true]
-      congr 1
-      omega
-    · change (if r%2=0 then
-        (m,2*(r/2)) else (m,2*(r/2)+1)) = (m,r)
-      simp only [h,if_false]
-      congr 1
-      omega
+    by_cases h : r % 2 = 0
+    · simp only [h, if_true]
+      apply Prod.ext <;> omega
+    · simp only [h, if_false]
+      apply Prod.ext <;> omega
 
 /-- Cover (2,1+tau); even (r,n)=(2m,m+n_base),
 odd (r,n)=(2m+1,m+n_spin+1).
@@ -130,19 +117,13 @@ def diagonalSpinCoverParityEquiv :
         Sum.inr (m,n)
       have hmod : (2*m+1)%2≠0 := by omega
       have hdiv : (2*m+1)/2=m := by omega
-      simp [hmod,hdiv]
+      simp [hmod,hdiv] <;> omega
   right_inv := by
     rintro ⟨r,v⟩
-    by_cases h : r%2=0
-    · change (if r%2=0 then
-        (2*(r/2),r/2+(v-r/2)) else
-        (2*(r/2)+1,r/2+(v-r/2-1)+1)) = (r,v)
-      simp only [h,if_true]
+    by_cases h : r % 2 = 0
+    · simp only [h, if_true]
       apply Prod.ext <;> omega
-    · change (if r%2=0 then
-        (2*(r/2),r/2+(v-r/2)) else
-        (2*(r/2)+1,r/2+(v-r/2-1)+1)) = (r,v)
-      simp only [h,if_false]
+    · simp only [h, if_false]
       apply Prod.ext <;> omega
 
 /-- All THREE correct modes agree on the entire EVEN cover
