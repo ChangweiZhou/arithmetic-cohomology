@@ -140,7 +140,7 @@ theorem originalOmegaLeftCartierPullbackChart_square :
         (lineFrameCocycle a.U a.A) a.cover).hom ≫
       originalOmegaLeftCartierRefinementSheaf C E a b =
     (Scheme.Modules.pullback E.ι).map
-      (originalOmegaLeftCurveRefinementSheaf C E a b) ≫
+      (originalOmegaLeftCurveRefinementSheaf C a b) ≫
       (pullbackChartIso E.ι
         (lineFrameCocycle (twoAtlasOpens C a b)
           (twoAtlasLeftFrames C a b))
@@ -162,7 +162,7 @@ theorem originalOmegaRightCartierPullbackChart_square :
         (lineFrameCocycle b.U b.A) b.cover).hom ≫
       originalOmegaRightCartierRefinementSheaf C E a b =
     (Scheme.Modules.pullback E.ι).map
-      (originalOmegaRightCurveRefinementSheaf C E a b) ≫
+      (originalOmegaRightCurveRefinementSheaf C a b) ≫
       (pullbackChartIso E.ι
         (lineFrameCocycle (twoAtlasOpens C a b)
           (twoAtlasRightFrames C a b))
