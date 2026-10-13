@@ -1,3 +1,5 @@
+> **Integration update, 2026-10-13:** concurrent branch commit [`aff579f3`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/aff579f3ba411fb686bb34001c2e7c506737ef8d) landed after the initial baseline and before this iteration's first source commit. It extracts and reports focused Lean/axiom certification of the original fixed-index `OriginalS6ReferenceCoordinatesCore`. That is a **checked algebraic donor** for H13 and is NOT duplicated by the six new original norm files. The broad receiving modules and this iteration's G1.9 endpoint are **not thereby checked**. A narrow, **unexecuted** consumer `Verification/MumfordOriginalS6LocalNormAtlasAudit.lean` was committed for the new endpoint; no claimed receipt.
+
 # Mumford reverse bisection — iteration 2 (2026-10-13)
 
 Working branch: `codex/mumford-branch` in `ChangweiZhou/arithmetic-cohomology`. Start head `7cc55fc640b8d684bcc9ef23466d0a2c6959b127`.
