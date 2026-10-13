@@ -3312,3 +3312,57 @@ Use pinned \`IsOpenImmersion.isPullback\` and image/open equalities, not simply 
 **Next iteration:** use the EXACT original source scheme j_U with already proved \`range(j_U)=W_U\`, the target open immersion ι_U and iteration-70 equality \`q^{-1}(ι_U.opensRange)=W_U\`. The original commuting j/q square and \`IsOpenImmersion.isPullback\` should construct the actual CARTESIAN square, then apply the local criteria for finiteness, finite presentation as appropriate. Keep global categorical quotient and universal double descent open.
 
 **Acceptance:** source and updated gap table committed on the original existing \`codex/faltings-branch\`, no new branch, Parshin unchanged, no Lean compilation.
+
+
+## Iteration 71 — TRUE original global q is cartesian over EVERY glued quotient affine chart (U)
+
+**Starting head:** \`4127ffd58f5f1fbe6fd8b06be91c119952cc267f\`.
+**Source commit:** \`3c3648b4e104df261f1c487ddbedbb64e240591e\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalGlobalSymmetricChartCartesian.lean\`.
+
+### Backward bisection and concrete original-scheme amendment
+
+Iteration 70 provides the original saturated open-image equality \`q⁻¹(ι_U(Q_U))=W_U\` on the actual ordered-pair scheme B. It must now be promoted to genuine **cartesianness** of the SAME q with the SAME original chart q_U, because later finite morphism descent, sheaf restrictions and universal Cartier D comparisons cannot be deduced solely from the underlying set-theoretic image.
+
+This iteration:
+1. Uses the previously checked-at-source equality \`range(j_U)=W_U\` and actual \`IsOpenImmersion j_U\` to identify the original source **SCHEME OPEN** \`j_U.opensRange=W_U\`, not just equality on complex-valued rational pairs.
+2. Combines this with iteration 70's exact \`q⁻¹(i_U.opensRange)=W_U\`, proving \`q⁻¹(i_U.opensRange)=j_U.opensRange\` AS AN OPEN equality of the SAME original B.
+3. The existing iteration-61 chart factorization \`j_U≫q=q_U≫i_U\` is an equality of actual **scheme morphisms**, not a pointwise relation.
+4. Invokes pinned \`IsOpenImmersion.isPullback\` with these TWO original open immersions j_U and i_U and the exact scheme commuting/open-range equations to produce
+\[
+\boxed{\begin{CD}
+ B_U @>{q_U}>> Q_U\\
+ @V{j_U}VV @VV{i_U}V\\
+ B @>{q}>> {\mathcal Q}_{\rm glued}
+\end{CD}\quad\text{is CARTESIAN in schemes.}}
+\]
+In particular the local base change includes the true original nilpotent structure and structure sheaf, rather than a bijection of topological points.
+
+This is a **source-level U candidate**. It has NOT passed Lean compilation/kernel/axiom certification. The global q finite/local structural theorem and arbitrary-target categorical quotient remain separate unsolved mathematical producers, as do original universal double divisor descent, diagonal branch/collision and Faltings metrics/RR.
+
+### Remaining gaps after iteration 71
+
+| ID | Exact first missing original producer | Status |
+|---|---|---|
+| G-0 | Lean parser/elaboration/kernel/axiom check of all symmetric quotient 9–71, including locally directed colimits/cartesian q | U, unchecked |
+| J-0/I-0 | True first-jet and narrow original point cokernel filtration with two projection squares | Independently reported checked P only for named endpoints |
+| I-1 | Original product-ideal collision quotient/length-two H¹/Čech/S6/determinant/metric comparison | M |
+| S1c–S2b | Genuine original affine pair source cover, fixed quotient q_U and invariant norm overlap/gluing | U 17–55 |
+| S2c original glued global | Original source/target colimit schemes, global q, true q surjectivity, swap invariance | U 56–63 |
+| S2c global affine quotient | Actual fixed-ring equalizer, real local ΓSpec factorization/uniqueness, cocone and global affine-target quotient universal property | U 64–69 |
+| S2c chart open saturation | Actual global q preimage of quotient chart i_U range is original W_U source open | U 70 |
+| **S2c chart cartesian** | EXACT original scheme q_U/j_U/i_U/q square is cartesian via pinned open immersion base-change property | **U iteration 71** |
+| **S2c q GLOBAL finite** | **Use the true cartesian squares and original local q_U IsFinite to prove the SAME global q is a finite morphism using the true quotient affine open chart cover and IsZariskiLocalAtTarget.** | **M — next mathematical leaf** |
+| S2c arbitrary-target categorical | Prove global quotient universality for arbitrary nonaffine scheme Y, using descent of saturated target-affine open preimages | M |
+| S2c target proper/separated and diagonal | Derive true target proper/separated, branch/collision ramification and length-two jet structure | M |
+| S3/S4 | Descend true original universal finite-flat double divisor D and Cartier ideal | M |
+| M1–M4 | Actual positive smooth Green O(p), canonical normalized Bergman/Hodge area, theta/insertion norm | M |
+| R1–R4 | Horizontal/vertical/infinite/principal original arithmetic RR and divisor decomposition | M |
+| V1/H1 | Haar/height/Hodge/component intersection/effectivity | M |
+| N1/N2 | Mumford/Noether same-section and elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original arithmetic effective divisor/H⁰-unit class zeta pole | M |
+| D1–D3 | Faltings 2021 moving semistable/plumbing Green, period and δ | M |
+
+**Next iteration:** use pinned IsFinite Zariski-local-on-target instance and the true quotient target open cover \`i_U:Q_U→𝒬_glued\`. On each target restriction \`q ∣_ i_U.opensRange\`, identify the corresponding actual original source/target restriction schemes with B_U,Q_U via the **cartesian square** just sourced; transfer finite q_U using stability under isomorphisms/pullbacks; apply \`IsZariskiLocalAtTarget.of_iSup_eq_top\`. Do not infer q finite merely from its surjectivity.
+
+**Acceptance:** source and updated gap list committed on same existing Faltings branch, no Lean/Lake/CI or axiom certification; Parshin unchanged.
