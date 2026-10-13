@@ -423,3 +423,51 @@ All 10 new source files were read back from the same EXISTING branch, totaling 8
 **Certification boundary:** All G1C-3B/C conclusions are mathematical LEAN SOURCE CANDIDATES ONLY and have NOT been type-checked, compiled, kernel-elaborated, or axiom-audited. The presence of `theorem` declarations or absence of `sorry` does not certify the result. Existing original-curve source dependencies are likewise not recertified here.
 
 **Next bisection:** construct actual original PLUS/MINUS total-family holomorphic core charts from the fixed compact curves and prove full relative atlas compatibility before attempting to state `proper holomorphic family`. Always append to the permanent iteration log AND refresh this register.
+
+
+## LATEST — sixth G1C bisection checkpoint 2026-10-12: full original noncentral analytic family and topological central node
+
+**Canonical per-iteration gap log:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md). This checkpoint supersedes the prior "FIRST mathematical gap = original fixed-core relative charts"; that is now source-level addressed in the existing branch.
+
+**Branch:** `codex/wentworth-branch`. **Starting HEAD:** `f4f5021bcb319ee0d0fa9a0fe87770c68087c889`. **Most recent mathematics HEAD:** `0d3079db713b8eb4019c564332b67868632df57d`. All the new source is UNCOMPILED.
+
+### Actual dependency bisection completed in this iteration
+
+**A. Original fixed exterior core chart arm.** Rather than attempting a fragile variable-radius analytic family of original core surfaces, use the unchanged fixed original exterior `C_± \ closedMarkedDisk(R0)`, with `R0=exp(a0)`. For every admissible real original noncentral t, `sqrt(||t||)<R0`, so every fixed exterior point survives in its original smaller cut; the genuine sewing equivalence classes on these exteriors are SINGLETONS, because all physical balanced seam points lie in the initial marked closed disk. Consequently the products `D*×fixedOriginalExterior_±` admit genuine open saturated prequotient images and **OPEN EMBEDDINGS into the SAME parameter-dependent ORIGINAL sewn total quotient**.
+
+**B. Exhaustiveness / atlas coverage arm.** Every original moving-cut point outside the fixed exterior lies in the original initial marked closed disk, and its retained coordinate has `sqrt(||t||)≤|z|≤R0`. The actual geometric inequalities put it in the previously constructed jointly open original neck `|t|/exp(b_minus)<|z|<exp(b_plus)`, with negative curve coordinate transformed by the TRUE holomorphic reciprocal `z=t/w_minus`. This proves a real **open three-way cover** of the ENTIRE original noncentral total space by fixed plus core, fixed minus core and joint neck.
+
+**C. Two-complex-dimensional chosen-chart arm.** Multiply the previously constructed original compact complex-fibre chosen holomorphic chart of each fixed exterior point with the ACTUAL complex t coordinate, obtaining `(t,p)↦(t,chosenOriginalChart(p))`. Lift this product open partial homeomorphism through the independently proved real original fixed-core open embedding. Both signs yield source-containing REAL `OpenPartialHomeomorph TotalPoints (ℂ×ℂ)` charts. Together with the already constructed true `jointNeckOpenChartAt`, they produce a globally source-covering `ChartedSpace (ℂ×ℂ) TotalPoints` without a free atlas assumption.
+
+**D. Full relative holomorphic transition arm.** Every actual source-chart pair is one of NINE ordered cases, source-level discharged:
+- plus→plus / minus→minus: original chosen-to-chosen analytic transition `F(u)` times identity in t, using genuine product partial homeomorphism and old complex-fibre theorem;
+- plus→minus / minus→plus: EMPTY source, since the original t-INDEPENDENT fixed exterior images are disjoint under true sewing;
+- plus→neck / minus→neck: prove equality of actual original sewn points forces the correct physical outer/inner half and original marked coordinate `z=z_+` or `z=t/w_-`, and extract witnesses from EVERY point in the WHOLE lifted partial-homeomorphism transition source, not just selected annulus examples. The transition is the genuine jointly analytic `(t,u)↦(t,F_+(u))` or `(t,u)↦(t,t/F_-(u))` on that entire source;
+- neck→plus / neck→minus: use real source containment and full EqOn of the original chosen/marked plus transition, and an ACTUAL `OpenPartialHomeomorph ℂ² ℂ²` for `(t,z)↦(t,t/z)` in the negative case. Exact inverse laws transport analyticity back to the genuine sewn chart inverse; no holomorphic inverse is postulated;
+- neck→neck: both anchors of the true original joint neck are only nonempty-source witnesses for the SAME partial homeomorphism; self transition = complex identity.
+
+The source-level endpoint `WentworthPlumbingOriginalJointGlobalIsManifold.lean` follows the repository's existing `ComplexFibreIsManifold.lean` pattern and constructs an **UNCOMPILED candidate `IsManifold (modelWithCornersSelf ℂ (ℂ×ℂ)) ω`** for the actual complex TWO-dimensional noncentral total sewn family.
+
+**E. Holomorphic parameter arm.** The exact ORIGINAL total family projection to t equals the FIRST complex coordinate in every selected two-variable original core and real reciprocal neck chart; `WentworthPlumbingOriginalJointProjectionHolomorphic.lean` sources joint analyticity of the parameter projection on the TRUE full local chart targets. Previous point-set compact-preimage properness over the punctured disk remains in `WentworthPlumbingOriginalPuncturedFamilyProper.lean`; this is not yet a central extension.
+
+**F. Genuine first central point-carrier arm.** `WentworthPlumbingOriginalCentralMarkedNodeTopology.lean` constructs the `t=0` underlying point space as the primitive quotient of the disjoint union of both FULL old projective complex-curve point spaces, identifying only their EXISTING marked coordinate centers `P.plus.j.center` and `P.minus.j.center`. The generated equivalence is exactly equality-or-the-unique-original-cross-point pair. It proves source-level noncollapse of each entire old curve, no unintended cross-identifications, and compact Hausdorff topology using a closed diagonal plus TWO marked singleton pairs. **This is only the central underlying topological node carrier, not a singular analytic/scheme curve.**
+
+### New source modules, exact paths
+
+All under `RequestProject/Archimedean/`:
+
+`WentworthPlumbingOriginalJointFixedCoreSource.lean`; `WentworthPlumbingOriginalJointFixedCoreOpenSlices.lean`; `WentworthPlumbingOriginalJointFixedCoreSaturation.lean`; `WentworthPlumbingOriginalJointFixedCoreOpenEmbeddings.lean`; `WentworthPlumbingOriginalJointFixedCoreCharts.lean`; `WentworthPlumbingOriginalJointFixedCoreNeckCover.lean`; `WentworthPlumbingOriginalJointGlobalChartedSpace.lean`; `WentworthPlumbingOriginalJointFixedCoreAnalyticTransitions.lean`; `WentworthPlumbingOriginalJointOppositeCoreDisjoint.lean`; `WentworthPlumbingOriginalJointMixedCoreNeckCoordinates.lean`; `WentworthPlumbingOriginalJointMixedAnalyticFormulas.lean`; `WentworthPlumbingOriginalJointPlusCoreNeckAnalytic.lean`; `WentworthPlumbingOriginalJointMinusCoreNeckAnalytic.lean`; `WentworthPlumbingOriginalJointReciprocalPartial.lean`; `WentworthPlumbingOriginalJointMixedInverseAnalytic.lean`; `WentworthPlumbingOriginalJointGlobalIsManifold.lean`; `WentworthPlumbingOriginalJointProjectionHolomorphic.lean`; `WentworthPlumbingOriginalCentralMarkedNodeTopology.lean`.
+
+The explicit complete per-file proof descriptions, original geometric input links, and certification boundaries are in [the permanent iteration log](WENTWORTH_ITERATION_GAP_LOG.md). All 18 source files were read back from the working GitHub branch; static declaration-line scan found zero literal `sorry`, `admit` or `axiom` declarations. **No compilation, kernel checking, axiom audit, CI/Actions, new branch or unrelated merge occurred.**
+
+### CURRENT FIRST OPEN LEAF AFTER SIXTH BISECTION
+
+**G1C-3D2 — actual central ANALYTIC NODAL EXTENSION `zw=t` across t=0.** The noncentral two-dimensional complex analytic total family over D* is SOURCE-CANDIDATE filled, and its compact-preimage point-set properness on D* is SOURCE-CANDIDATE. The separately constructed t=0 CENTRAL point quotient is SOURCE-CANDIDATE compact Hausdorff.
+
+**STILL OPEN:** Construct ONE honest total complex-analytic/scheme space over the UNPUNCTURED disk with analytic local model `{(z,w,t): zw=t}`, glue its two branches to the unchanged ORIGINAL marked compact curves, show its t!=0 restriction matches the already source-built original noncentral open chart family, and identify its exact t=0 singular local ring `ℂ{z,w}/(zw)`, original normalization maps and marked node. Prove relative flatness/smoothness for t!=0, topological/analytic properness across t=0 and any stability/genus conditions actually required. A topological node obtained by Quot is NOT yet an analytic node and does not imply the required degeneration.
+
+**G1C-3F — still OPEN independently:** show the old individually constructed fixed-t compact sewn complex surface topology and full analytic atlas agree with the fibre structures induced by the newly built noncentral t-total `ChartedSpace ℂ²`; continuous fibre inclusions alone are insufficient.
+
+**Analytic descendants still OPEN:** G1C-4 physical original harmonic Dirichlet and full metric-specific normal/jump comparison; G2 original primed jump zeta determinant & normalized limit 1/2; G3 BFK/disk exact zeta gluing; G4 global true Fay/period/Arakelov & anomaly; G5 genuine Faltings/delta/genus-one anchor and unconditioned original bosonization coefficient.
+
+**Next iteration should attack the real central `zw=t` analytic node/local ring and its original marked-chart gluing, not redo noncentral Fourier, quotient openness, or abstract source-only atlas assembly.** The entire status remains SOURCE-CANDIDATE pending Lean kernel elaboration, expressly forbidden for the present user workflow.
