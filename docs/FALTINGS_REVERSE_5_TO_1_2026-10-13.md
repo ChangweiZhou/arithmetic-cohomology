@@ -688,3 +688,38 @@ facts do not imply the ringed-space categorical
 property. Gap 1 cross-chart localized sheaf
 naturality supplies the missing interface.
 Status U-97, no compiler/kernel check.
+
+
+## Iteration 98 — gap 1: cross-original-chart fixed principal Γ naturality
+
+The missing prior boundary was **not** additional
+same-chart principal localization (iteration 93 already
+handles that), but restriction between different original
+complex-curve affine opens U⊆V. The existing nested
+quotient atlas had previously dealt with orbit-norm
+denominators Nτ(a), while iterations 82–88 constructed
+the genuine geometrically normalized Γ map on every
+fixed principal s∈S_V=Γ(B_V)^τ_V.
+
+`ComplexFibreOriginalSymmetricFixedCrossChartNaturality.lean`
+now constructs the actual ρ:S_V→S_U, derives the equality
+of its underlying original Γ restrictions, proves
+r⁻¹D_BV(s)=D_BU(ρ s), and constructs the canonical
+localized ring hom ρ_s:S_V[1/s]→S_U[1/ρ s].
+Using the TRUE restricted original scheme map and its
+Γ naturality, the source proves the entire square
+`r_s.appTop ∘ φ_V,s = φ_U,ρs ∘ ρ_s`
+for ALL localized fractions by pinned
+`IsLocalization.ringHom_ext`. No separate cross-chart
+normalization or final quotient coequalizer is a premise.
+
+This is a nontrivial cross-original-affine-chart
+presheaf-level producer. Still M: glue the resulting
+principal equalizers over arbitrary opens of the
+colimit Q, including overlaps of unrelated U,V
+via their genuine common refinements; construct
+local map and cancellation for arbitrary nonaffine
+targets and the descended rank-two Cartier divisor.
+
+All iteration 94–98 source amendments U, not compiled
+or kernel accepted.
