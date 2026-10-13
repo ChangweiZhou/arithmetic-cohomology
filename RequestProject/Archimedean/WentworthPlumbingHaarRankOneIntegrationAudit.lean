@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthPlumbingHaarRankOneConjugationCore
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingHaarCLM_opNorm_le_one
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingSandwich_norm_le
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingSandwich_tsum
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingSandwich_rankOne
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingSandwich_rankOne_mass_bound
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewingSandwich_rankOneSeries
