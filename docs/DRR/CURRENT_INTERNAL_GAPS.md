@@ -1,23 +1,23 @@
-# DRR Internal Gap Register — Current (Round 29)
+# DRR Internal Gap Register — Current (Round 30)
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Existing working branch:** `codex/drr-branch`  
-**Last iteration:** Round **29**, October 13, 2026.  
+**Last iteration:** Round **30**, October 13, 2026.  
 **Trust status:** NO Lean compilation, executed `#print axioms`,
 kernel verification, or CI this round. All newly authored
-Round-29 declarations are **UNVERIFIED source-level proof
+Round-30 declarations are **UNVERIFIED source-level proof
 candidates**, even when they contain no `sorry`.
 
 See the [cumulative D1–D7 bisection log](INTERNAL_BISECTION_2026-10-12.md):
 it records the starting gaps, committed repairs, and ENDING
-gap list **on each iteration**, now through Round 29.
+gap list **on each iteration**, now through Round 30.
 
 ## Remaining D1–D7 register
 
 | Gap | Severity | Concrete missing proof producer |
 |---|---|---|
 | **D1** | **P0** | Original universal horizontal two-effective-finite-flat-Cartier moving/presentation for every line L, or a true integral vertical supported derived CUBE preserving H0/H1 and torsion. |
-| **D2** | **P0** | Compute (or prove zero) the NEW explicit original O_K-linear connecting-image obstruction Ω_EF:im(δ_EF)→H0(Q_FE), where δ_EF is the ACTUAL nonacyclic Snake boundary into H1(original double kernel). The torsion part of im δ is now SOURCE-PROVED irrelevant; only NON-TORSION contributions remain. Identify the resulting full strict finite quotient comparison with both real original supported E/F and F/E 3×3 determinant filtrations, calculate the genuine quotient-factor graded Koszul sign, and derive equality of the TWO published nonacyclic `arithmeticTwoStageInsertion` maps. Complete integral canonical CUBE/VAR, presentation/embedding independence, genuine geometric curve base-change. |
+| **D2** | **P0** | Formalize the **determinant-one** identity for the ACTUAL Round-30 square-zero integral quotient shear `S` on the original finite-projective supported H0 module over 𝓞 K; transport its determinant equivalence through BOTH original E/F and F/E supported exact rows and compute the remaining quotient-factor **graded/Koszul permutation**. Deduce the equality of both PUBLISHED nonacyclic `arithmeticTwoStageInsertion` maps after the actual original kernel/quotient source swaps. Complete global integral CUBE/VAR, presentation/embedding independence and geometric curve base change. **It is NOT necessary to prove Ω_EF=0 to establish determinant equality** because `S²=0` and det(id+S)=1 mathematically over the integral domain. |
 | **D3** | P1 | Actual original global dualizing H0, geometric Serre residue/cup trace, H0 GAGA and original S4/S6 integral determinant lattice comparisons. |
 | **D4** | P1 | Genuine original cohomological Quillen determinant norm and Bott–Chern metric anomaly. |
 | **D5** | P1 | Same-map Faltings/Deligne/Jorgenson/Wentworth 2π factors, signs and orientation. |
@@ -268,37 +268,105 @@ permutation. It does NOT prove full DRR or the two
 published insertion maps equal. All recent files
 are uncompiled source candidates.
 
+## NEW Round 30: complete connecting naturality and a square-zero quotient shear
+
+**This materially revises the D2 critical path.** The previous
+Round 29 frontier was to compute/annihilate the possibly
+non-torsion map
+`Ω_EF:im(δ_EF)→H0(Q_FE)`. That goal is **not**
+necessary for the original determinant-line order comparison.
+The actual discrepancy is a SQUARE-ZERO shear, even when
+Ω is nonzero.
+
+| R30 leaf | Actual original-source construction | Status |
+|---|---|---|
+| **30a** Original geometric Snake map | The REAL E/F→F/E double-kernel sheaf/S6 source interchange and the genuine total-cokernel swap satisfy complete integral Snake boundary naturality, including nonzero H1 | Source-written, uncompiled |
+| **30b** Staged/direct finite-to-geometric boundary | The original staged finite connecting map, after its genuine theta_EF correction, maps to the exact original geometric S6 connecting map under the finite kernel H1 augmentation | Source-written, uncompiled |
+| **30c** Finite double-kernel H1 order swap | The previously sourced original finite kernel-model comparison is natural on full H1 relative to the original double-twist sheaf swap | Source-written, uncompiled |
+| **30d** Forced theta quotient boundary | The forced original integral `theta_EF ≫ Qswap ≫ theta_FE.symm` transition preserves the FULL original Snake connecting class on every total quotient H0 class, without cancelling the ambient H0 map | Source-written, uncompiled |
+| **30e** Residual map target | Both strict and forced quotient transitions have the SAME induced connecting map, so the real Ω_EF has image in the **reverse** Snake kernel `ker δ_FE=im(H0 ambient→H0 Q_FE)` | Source-written, uncompiled |
+| **30f** Original integral square-zero shear | `S=forced.symm ∘ (strict−forced)` maps into `ker δ_EF`, vanishes on `ker δ_EF`, and thus satisfies **`S²=0`** on the ACTUAL full original quotient H0 | Source-written, uncompiled |
+| **30g** Genuine quotient invertibility | The strict finite quotient transition is exactly `forced ∘ (id+S)`; `id+S` is an integral equivalence with inverse `id−S`. Ω need not vanish | Source-written, uncompiled |
+| **30h** Determinant-one shear | For finite-projective modules over the domain 𝓞 K, square-zero S has **det(id+S)=1**. [Mathematical proof](ROUND30_SQUARE_ZERO_DETERMINANT_NOTE.md): extend to number field and use a basis adapted to `im S⊆ker S`. | Mathematical proof recorded; actual Lean integral determinant-line theorem **OPEN** |
+| **30i** Full published two-order determinant identity | Attach the determinant-one shear to BOTH original supported E/F/F/E determinant rows, compute the remaining graded/Koszul quotient permutation, and deduce equality of BOTH published `arithmeticTwoStageInsertion` maps | **OPEN** |
+| **30j** Full geometric DRR/CUBE | Universal moving or vertical derived support, model/embedding/presentation independence, geometric base change and D3–D6 analytic/numerical comparisons | **OPEN** |
+
+The mathematically essential new equations are
+
+\[
+\delta_{F,E}\circ T_{\mathrm{strict}}
+ =
+\delta_{F,E}\circ T_{\mathrm{forced}},
+\qquad
+S=T_{\mathrm{forced}}^{-1}
+  \circ(T_{\mathrm{strict}}-T_{\mathrm{forced}}),
+\qquad S^2=0.
+\]
+
+Consequently,
+
+\[
+T_{\mathrm{strict}}
+=T_{\mathrm{forced}}(1+S),
+\qquad (1+S)^{-1}=1-S,
+\qquad \det_{\mathcal O_K}(1+S)=1
+\]
+
+where the last identity is **ordinary mathematics
+documented but not yet Lean-certified** in the actual
+`IntegralDeterminantData` / `LambdaLine` APIs.
+
+**Files:** `OriginalGeometricDoubleKernelConnectingNaturality.lean`,
+`OriginalFiniteGeometricConnectingComparison.lean`,
+`OriginalForcedQuotientConnectingNaturality.lean`,
+`OriginalTwoOrderConnectingReverseKernelDefect.lean`,
+`OriginalTwoOrderSquareZeroQuotientShear.lean`,
+`OriginalTwoOrderIntegralQuotientShearEquiv.lean`.
+The focused `OriginalTwoOrderSquareZeroShearAudit.lean`
+contains **22 UNEXECUTED axiom probes**.
+
+**Remaining D2 stop line:** The source-written square-zero
+shear/integral quotient isomorphism is not a Lean-checked
+determinant-line theorem. The geometric *relative*
+supported-row determinant transport, exact quotient-factor
+graded/Koszul permutation and published original
+two-order insertion equality remain real open
+formalization problems. Neither Ω=0 nor H1=0 is claimed.
+
 ## Exact bounded next D2 iteration
 
-1. Compute/annihilate `Ω_EF : im δ_EF→H0(Q_FE)`
-   on the actual NON-TORSION image of the integral
-   Snake connecting class. Use the original finite
-   E/F and F/E off-diagonal extension blocks and the
-   genuinely strict R29 kernel/quotient chain squares.
-   Do not cancel the original H0 ambient projection
-   or assume H1 of the original double kernel vanishes.
-2. If `Ω_EF=0` is obtained, identify the full original
-   strict quotient transition with the R28 forced
-   theta/geometric quotient order-swap on every
-   finite-projective quotient class. If Ω is nonzero,
-   retain its explicit determinant contribution.
-3. Compute the integral determinant of that transition
-   RELATIVE TO BOTH original finite-flat supported
-   quotient row determinant maps, including the
-   precise graded/Koszul permutation of the two
-   original nonacyclic insertion towers.
-4. Use the R24 real source-model swap and the per-order
-   `originalTwoStageFiniteInsertion_eq_published`
-   to derive full E/F-vs-F/E equality of the TWO
-   original published `arithmeticTwoStageInsertion`
-   maps. Then tackle canonical integral CUBE/VAR,
-   moving/vertical support D1 and actual geometric
-   curve base change. D3–D6 remain separate.
+1. Formalize the **integral determinant-one lemma**
+   for the ACTUAL original R30 square-zero quotient
+   shear `S` on finite-projective H0(Q_EF), in the
+   repository's existing determinant-line functor.
+   An ordinary mathematical proof is recorded in
+   [Round 30 determinant note](ROUND30_SQUARE_ZERO_DETERMINANT_NOTE.md).
+   Avoid assuming the finite-projective module is globally
+   free; use fraction-field base change and injectivity
+   of 𝓞 K→K or local determinant theory.
+2. Attach this determinant-one comparison to both
+   genuine E/F and F/E geometrically corrected
+   finite-projective 3×3 supported rows. Compute the
+   actual signed **quotient-factor permutation**,
+   including the nonacyclic degree-one/Koszul convention.
+   Source-level Ω=0 is NOT a prerequisite for this
+   determinant identity.
+3. Transport the final signed comparison through the
+   original double-kernel source swap and the R24
+   per-order `originalTwoStageFiniteInsertion_eq_published`
+   maps, proving equality of the TWO original
+   published nonacyclic `arithmeticTwoStageInsertion` maps.
+4. Complete canonical integral CUBE/VAR, genuine
+   geometric base change, presentation/embedding
+   independence and D1 universal moving/vertical
+   derived support. D3–D6 remain independent.
 
 ## D7 verification
 
-NO Lean compilation, CI or actual `#print axioms`
-was executed in Round 29. The 22 new probe commands
-are UNRUN. No recent theorem, including the generic
-Snake-naturality proof, may be treated as Lean
-kernel-certified until full typechecking.
+NO Lean compilation, executed `#print axioms`,
+or CI was performed in Round 30. Its 22
+targeted audit probes are UNRUN. New R30
+proofs are committed but **UNCOMPILED SOURCE
+CANDIDATES**, regardless of whether they contain
+explicit `sorry`. The mathematical
+determinant-one note is not kernel certification.
