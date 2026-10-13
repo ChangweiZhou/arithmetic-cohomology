@@ -1,0 +1,13 @@
+import RequestProject.SerreLambda.IntegralDeterminantAlgebraCore
+
+#print axioms ArithCoh.SerreLambda.determinantScalar_upperShear
+#print axioms ArithCoh.SerreLambda.determinantScalar_lowerShear
+#print axioms ArithCoh.SerreLambda.determinantScalar_reindex
+#print axioms ArithCoh.SerreLambda.genericProdEquiv_upperShear
+#print axioms ArithCoh.SerreLambda.genericProdEquiv_lattices
+#print axioms ArithCoh.SerreLambda.detIdeal_reindex
+#print axioms ArithCoh.SerreLambda.scalarLatticeEquiv_apply
+#print axioms ArithCoh.SerreLambda.cancelDeterminantProduct
+#print axioms ArithCoh.SerreLambda.lambdaTransportFromScalar_coordinate
+#print axioms ArithCoh.SerreLambda.lambdaTransportFromScalar_one
+#print axioms ArithCoh.SerreLambda.IntegralDeterminantData.ofBasis
