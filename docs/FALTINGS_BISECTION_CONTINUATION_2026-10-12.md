@@ -3366,3 +3366,56 @@ This is a **source-level U candidate**. It has NOT passed Lean compilation/kerne
 **Next iteration:** use pinned IsFinite Zariski-local-on-target instance and the true quotient target open cover \`i_U:Q_U→𝒬_glued\`. On each target restriction \`q ∣_ i_U.opensRange\`, identify the corresponding actual original source/target restriction schemes with B_U,Q_U via the **cartesian square** just sourced; transfer finite q_U using stability under isomorphisms/pullbacks; apply \`IsZariskiLocalAtTarget.of_iSup_eq_top\`. Do not infer q finite merely from its surjectivity.
 
 **Acceptance:** source and updated gap list committed on same existing Faltings branch, no Lean/Lake/CI or axiom certification; Parshin unchanged.
+
+
+## Iteration 72 — SAME global original q is FINITE via actual cartesian local quotient charts (U)
+
+**Starting head:** \`48e73ae53706aa0996aeed581260e6018de6fa9f\`.
+**Source commit:** \`6d0573d826ac48ae46fd43a8eb97c6aa6d75a95d\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalGlobalSymmetricFinite.lean\`.
+
+### Backward bisection and original geometry amendment
+
+Iteration 71 constructs an ACTUAL cartesian square of the original global q:B→𝒬_glued along each quotient colimit chart i_U:Q_U→𝒬_glued, identifying its source with the SAME original affine product B_U. Merely knowing local q_U is finite without constructing this identification is **insufficient** to conclude q finite, because q might have extra components above some target open.
+
+This iteration adds the exact finite-morphism transfer:
+1. The previously sourced original quotient chart open immersions i_U jointly cover **all scheme points** of 𝒬_glued. The source proves the literal Zariski-open equality \`⨆_U i_U.opensRange=⊤\` via the pinned locally directed quotient colimit \`Scheme.IsLocallyDirected.ι_jointly_surjective\`.
+2. For each original affine U, let \`W=i_U.opensRange\`. From iteration 70/71 the SAME global q has \`q⁻¹W=j_U.opensRange\` as actual scheme opens, and \`j_U≫q=q_U≫i_U\` AS SCHEME MORPHISMS. Construct the true source scheme iso \`eX:B_U≅(q⁻¹W).toScheme\` via \`IsOpenImmersion.isoOfRangeEq\` of actual j_U and the open inclusion; construct the target iso \`eY:Q_U≅W.toScheme\` via the pinned \`i_U.isoOpensRange\`.
+3. Prove the **ARROW** isomorphism \`Arrow.mk q_U ≅ Arrow.mk (q∣_W)\` by checking \`eX.hom≫(q∣_W)=q_U≫eY.hom\` after cancelling the genuine target open immersion W.ι and using the exact original global q chart equation. This is stronger than a diagram of underlying point sets.
+4. Reuse the genuine original **local** \`IsFinite q_U\` producer from iteration 20 under the SAME smoothness hypothesis \`hSmooth:SmoothOfRelativeDimension 1 (genericFibreMap C)\`. Transfer finiteness through the actual arrow isomorphism using pinned \`MorphismProperty.arrow_mk_iso_iff @IsFinite\`.
+5. Apply pinned \`IsZariskiLocalAtTarget.of_iSup_eq_top (P:=@IsFinite)\` to the quotient chart open cover \`⨆_U i_U.opensRange=⊤\`. This yields an actual source-level theorem
+\[
+\boxed{\operatorname{IsFinite}
+  \bigl(q:B=X_{\mathbf C}\times_{\mathbf C}X_{\mathbf C}
+       \to{\mathcal Q}_{\rm glued}\bigr)}
+\]
+for the SAME original global q and the explicitly stated original smoothness hypothesis.
+
+This is a genuine proposed **finite global morphism**, not a shortcut from surjectivity. It remains U (uncompiled); no Lean kernel or axiom acceptance is asserted. Target separatedness/properness requires further genuine geometric work, and global quotient universality into arbitrary nonaffine schemes remains a separate mathematical question.
+
+### Remaining gaps after iteration 72
+
+| ID | Exact first remaining producer | State |
+|---|---|---|
+| G-0 | Lean/parser/elaboration/kernel/axiom certification of all original symmetric q sources 9–72, notably global colimit/cartesian/local q finite | U, no check |
+| J-0/I-0 | Original point first-jet and original two-point short exact insertion filtration | Independent narrow source-bound P only |
+| I-1 | Original product-ideal collision/length-two H¹, Čech/S6 derived, graded determinant/metric | M |
+| S1c–S2b | Original ordered-pair affine atlas, real finite q_U, nested/localized invariant quotient open transitions and overlaps | U 17–55 |
+| S2c global q | Actual scheme colimits, global q, chart normalization, surjectivity and swap invariance | U 56–63 |
+| S2c affine universal | Genuine fixed-ring equalizer, local and global affine-target factor uniqueness | U 64–69 |
+| S2c chart saturation/cartesian | Actual q⁻¹ target chart open W_U and true q_U/j_U/i_U/q cartesian square | U 70–71 |
+| **S2c GLOBAL finiteness** | True q finite via target-open chart cover and local IsFinite q_U transfer across actual arrow isomorphisms | **U iteration 72** |
+| **S2c arbitrary-target categorical quotient** | **Extend unique factorization to all schemes Y, not just affine targets. Show preimages of affine target opens are saturated under actual q; descend these to target quotient opens with correct scheme structure, then glue local factors using the genuine effective target open cover.** | **M — first next categorical leaf** |
+| S2c target separated/proper | Establish original target separatedness/properness and true relative properness of q where needed; this does not follow from q finite and B proper without correct base geometry | M |
+| S2c original diagonal/branch | Derive scheme-theoretic ramified diagonal and length-two collision/jet fibre comparison | M |
+| S3/S4 | Descend the ACTUAL finite-flat original universal double and Cartier ideal into an effective universal degree-two divisor on the symmetric target | M |
+| M1–M4 | Global smooth Green O(p), normalized Bergman/Hodge area, theta and metric insertion | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR and principal generation | M |
+| V1/H1 | Haar/height/Hodge/intersection/positivity endpoints | M |
+| N1/N2 | Global Mumford/Noether/elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original effective divisor/H⁰-unit zeta class pole and covers | M |
+| D1–D3 | Faltings 2021 real semistable/plumbing Green/period/δ | M |
+
+**Next bisection:** two separable frontiers. **Categorical:** for an arbitrary scheme target Y, pullback any affine target open V⊆Y along a τ_B-invariant f:B→Y and prove it is a saturated original q-open; then construct the corresponding quotient open and show f descends there by the true affine-target factorization. Glue these local maps, certify uniqueness. **Geometry:** derive separatedness/properness and the actual original diagonal ramification/length-two universal Cartier divisor using the now source-constructed finite q. Neither frontier is solved merely by global affine-target universality plus finite q.
+
+**Acceptance:** source+updated gap list committed to the existing Faltings branch, no Lean/Lake/CI/parser/kernel/axiom receipt, no new branch, Parshin unchanged.
