@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardRiemannZetaDerivativeZero
+
+open ArithCoh.Jorgenson.ForwardRiemannZetaScalar
+
+#print axioms hasDerivAt_gammaReal_two
+#print axioms log_four_pi_add_log_pi
+#print axioms hasDerivAt_riemannZeta_zero
