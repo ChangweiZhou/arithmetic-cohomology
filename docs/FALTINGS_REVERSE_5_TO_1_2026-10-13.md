@@ -349,3 +349,39 @@ of degree two. No invalid generic-rank-four→rank-two inference
 is made here.
 
 **Status:** U-86 source candidate; no Lean/kernel verification.
+
+
+## Iteration 87 — reverse gap 2: full SCHEME gluing from minimal original local producers
+
+Previously the nonaffine argument ended at a continuous
+`Q→Y` and an actual scheme-factor case when f(B)
+lay in one affine open of Y. The true original quotient
+`Q=colimit_U Spec Γ(B_U)^τ` already has a source-level
+scheme colimit with strict nested transition maps.
+
+New source `ComplexFibreOriginalSymmetricNonaffineCocone.lean`
+takes ONLY the precise local-on-target scheme-morphism
+producers for arbitrary target Y, on each original chart:
+`g_U:Q_U→Y`, `q_U≫g_U=j_U≫f`, and left-cancellation
+`q_U≫a=q_U≫b ⇒ a=b` for maps from Q_U to Y.
+It then DERIVES the nested-chart cocycle
+`t_UV≫g_V=g_U` by the ORIGINAL scheme q/r/t square
+and the original source restriction. Thus the local
+factors form an actual cocone of the preexisting
+quotient scheme diagram, not a stipulated compatibility
+system. The colimit.desc yields an actual `Q→Y` scheme map.
+The same original ordered chart cover proves its full
+scheme factorization `q≫g=f`; colimit.hom_ext and local
+cancellation prove uniqueness.
+
+**Status: C/U-87, conditional genuine mathematical gluing
+consumer.** It does NOT take the final nonaffine coequalizer
+or target transition cocycle as a premise. But the
+genuine local factors and local nonaffine cancellation
+remain M and cannot be inferred from surjectivity alone.
+This is the exact first missing gap-2 interface to feed
+the gap-1 arbitrary-open sheaf descent.
+
+Gap 5 original vertical local length/RR etc M; gap 4
+full smooth point metric/determinant/theta M; gap 3
+universal Cartier descended scheme M.
