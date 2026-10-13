@@ -93,7 +93,7 @@ abbrev OriginalFixedTwoCurvePlumbing.ExtendedRaw :=
 /-- The three REAL original geometric carriers map to
 ONE extended space by the OLD inclusions and the ACTUAL
 coordinate-local node attachment constructed earlier. -/
-def OriginalFixedTwoCurvePlumbing.extendedRawProjection :
+noncomputable def OriginalFixedTwoCurvePlumbing.extendedRawProjection :
     P.ExtendedRaw → P.ExtendedPoints
   | .inl x => P.oldIntoExtended x
   | .inr (.inl x) => P.centralIntoExtended x
