@@ -139,7 +139,7 @@ theorem originalSpinAssociatedHilbertAdjoint_mem_domain_iff
       Continuous
         ((innerₛₗ ℂ y).comp
           (originalSpinAssociatedClosedDolbeaultOperator c a b hb).toFun) :=
-  LinearPMap.mem_adjoint_domain_iff _ _
+  Iff.rfl
 
 /-- GENUINE first-order ORIGINAL spin-line GREEN/ADJOINT
 identity on the proper unbounded domains. It follows
