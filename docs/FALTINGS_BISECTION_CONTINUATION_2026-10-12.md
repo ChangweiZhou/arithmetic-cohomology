@@ -3419,3 +3419,17 @@ This is a genuine proposed **finite global morphism**, not a shortcut from surje
 **Next bisection:** two separable frontiers. **Categorical:** for an arbitrary scheme target Y, pullback any affine target open V⊆Y along a τ_B-invariant f:B→Y and prove it is a saturated original q-open; then construct the corresponding quotient open and show f descends there by the true affine-target factorization. Glue these local maps, certify uniqueness. **Geometry:** derive separatedness/properness and the actual original diagonal ramification/length-two universal Cartier divisor using the now source-constructed finite q. Neither frontier is solved merely by global affine-target universality plus finite q.
 
 **Acceptance:** source+updated gap list committed to the existing Faltings branch, no Lean/Lake/CI/parser/kernel/axiom receipt, no new branch, Parshin unchanged.
+
+
+### Post-iteration-72 static source audit and current acceptance boundary
+
+**Audited HEAD before this note:** \`07b9a776dc3108d871308b9f5f3b02a75a78650d\`; branch tree **7,588 tracked entries**. The nine new original-symmetric/ordered quotient Lean files authored in iterations **64–72** contain **29 named theorem/definition declarations** (4,4,2,2,5,5,1,3,3 by iteration). Repository source/tree inspection confirms:
+- all their direct \`RequestProject.*\` imports resolve to extant current-branch files;
+- no import cycles among those nine new modules;
+- no literal declaration-level \`sorry\`, \`admit\` or \`axiom\` in any of the nine;
+- balanced Lean block-comment delimiters, and all nine close the expected namespace;
+- the cumulative bisection ledger has **uninterrupted separate entries 9–72**, including a remaining-gap table for each of iterations 64–72.
+
+**This is strictly a static/import/lexical audit.** No Lean parser, elaborator, tactic interpreter, Lake build, Lean kernel, \`#print axioms\`, CI or source-bound acceptance check was performed for iterations 64–72, and their 29 declarations remain U source candidates. The new global affine categorical factor and global finite q are *not certified theorems*; the source-level arguments depend on earlier uncompiled original scheme colimit and saturation modules. Do not propagate this status to the separately reported narrow checked first-jet/insertion producers.
+
+**First missing geometric/categorical frontier:** arbitrary (nonaffine) target scheme quotient universality for the SAME q:B→𝒬_glued, requiring saturated target-open descent and sheaf gluing. Independently, separatedness/properness of 𝒬_glued, actual original diagonal/collision ramification and descent of the genuine finite-flat universal Cartier double remain M. No source in iterations 64–72 claims to have completed Faltings's 1984 RR, global metric construction, or 2021 degeneration formulae.
