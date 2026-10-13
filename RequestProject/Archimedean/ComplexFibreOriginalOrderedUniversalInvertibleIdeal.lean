@@ -1,5 +1,6 @@
 import RequestProject.Archimedean.SmoothSectionIdealFrames
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalSmoothFamily
+import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleProper
 import RequestProject.Reuse.AnthropicSectionCartier
 import RequestProject.Vasiu.IdealSheafModuleFrames
 import RequestProject.RelativeCanonical.SectionFrameIso
@@ -42,7 +43,7 @@ noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
-open ArithCoh.Curves
+open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Archimedean
 

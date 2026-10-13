@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleSections
+import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleDivisor
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
