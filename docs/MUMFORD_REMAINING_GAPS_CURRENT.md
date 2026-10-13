@@ -1,3 +1,7 @@
+## 2026-10-13: original forced frame gauge checked
+
+The gauge from two actual frames of one sheaf now has a proved overlap and tensor-square law. The genuine intrinsic chart-section map is identified with that forced coefficient, including its squared product action. Two producers and ordinary audit4 passed after local elaboration repairs; two compatibility facades remain uncompiled. Whole-sheaf, pullback and squared-map naturality are next. See `MUMFORD_ORIGINAL_FRAME_GAUGE_2026-10-13.md`.
+
 ## 2026-10-13: actual same-atlas Cartier square checked
 
 The original line N and actual tensor square N⊗N now use the same produced atlas, with squared transitions derived and the native Cartier H0/intrinsic section square proved. The producer and ordinary audit4 passed first try. Original frame-change normalization, omega/reference specialization and H4/global norm descent remain. See `MUMFORD_SAME_ATLAS_CARTIER_SQUARE_2026-10-13.md`.
