@@ -351,3 +351,55 @@ This is a source-level finite quotient *candidate*. It is NOT a free rank-two qu
 **Most urgent S1c-offdiagonal leaf:** produce the required original curve common-affine-neighborhood/finite-section avoidance theorem, or replace the diagonal-chart strategy by an explicit original involution-stable affine orbit cover. Even after a covering is built, S1d-geometry and S2 remain genuinely separate.
 
 **Acceptance:** code commit to original Faltings branch, source-only, NO Lean compilation/CI/axiom checks and no false statement that global \`Sym²X\` or Faltings RR has been completed.
+
+
+## Iteration 17 — original two-point common affine via existing homogeneous Proj avoidance (U)
+
+**Starting branch HEAD:** \`66f669cdce26a0398ad443b6b9f7957a724cccdc\`.
+**Source commits:** \`04028673139c2fd64f9eabf870bbed2e2318d991\`, binder correction \`45eedb20b19e6d786a89c64656ade84047fed6b9\`.
+**New original-geometry module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricCommonAffine.lean\`.
+
+### Bisection result and exact source amendment
+
+The S1c "common affine open containing both arbitrary original curve points" gap is **source-closed U**, without a new embedding theorem. Key discovery: the existing \`RequestProject.SerreLambda.HomogeneousAvoidance.finite_subset_Proj_basicAffine\` (the reusable *finite homogeneous prime avoidance* result) already produces a homogeneous basic affine open of an ACTUAL projective spectrum containing any finite set of scheme points — including non-closed points.
+
+The *actual original* complex fibre \`complexFibre C σ\` maps AFFINELY into the ORIGINAL ARITHMETIC projective spectrum, via
+
+\[
+ X_{\mathbf C}\xrightarrow{\ \mathrm{complexFibreι}\ } C.X
+    \xrightarrow{\ C.embedding\ } \mathbb{P}^{C.dimension}_{\mathcal O_K}.
+\]
+
+The base map \`Spec ℂ→Spec(𝓞 K)\` is affine (map between affine schemes); the first arrow is its **actual base change**, hence affine; the second arrow is a **closed immersion**, hence affine. No false assertion that \`X_C→C.X\` is itself a closed immersion or that a complex-projective-space base-change iso has been proved.
+
+New source declarations:
+- \`commonAffineOfAffineMapToProj\`: given a real affine morphism \`Y→Proj 𝒜\` and any two scheme points of Y, pull back the EXISTING projective homogeneous common affine open;
+- \`complexFibreOriginalToArithmetic_isAffineHom\`: derive affineness from actual original base-change square;
+- \`complexFibreOriginalToArithmeticProjective_isAffineHom\`: compose with the true original closed projective embedding;
+- \`complexFibreOriginalTwoPoints_commonAffine\`: actual any-two-point common affine neighborhood of the original complex fibre;
+- \`complexFibreOriginalOrderedPair_commonAffineProjections\`: apply it to BOTH genuine projections of EVERY scheme point of B=X_C×X_C.
+
+No \`SmoothOfRelativeDimension\`, algebraic closedness of ℂ, or closed-point condition is needed for the **common-affine-neighborhood lemma itself**. It is an original scheme-geometric producer, not an artificial polynomial chart. This is a new useful source candidate, **not an elaborated Lean proof**.
+
+### Remaining gaps after iteration 17
+
+| ID | Actual first missing mathematical producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration, proof kernel + axiom audits for iterations 9–17 and inherited universal finite-flat/determinant sources | U, not run |
+| **S1c common affine** | Original any-two-point common affine opens, including arbitrary non-closed points, and actual B projections | **U source-closed in iteration 17** |
+| **S1c chart-cover edge** | Prove that the actual \`j_U:(U×_ℂU)→B\` is an open immersion **and** has underlying image exactly the pairs whose two original projections belong to U; conclude the j_U images cover *all* B | **M — next first leaf** |
+| S1d affine quotient normalization | Identify actual \`B_U≅Spec Γ(B_U,⊤)\` and resulting genuine scheme quotient map, with correct original chart structure | M |
+| S1d stabilizers/ramification | Compare the true fixed-ring quotient and the local original jet/quadratic diagonal; prove diagonal ramification instead of inferring from set-theoretic two-point support | M |
+| S2 chart-overlap glue | Prove overlap maps of true invariant rings, produce the global separated scheme \`Sym² X\` and real quotient \`B→Sym² X\` | M |
+| S3–S4 descent | Descend genuine finite-flat degree-two original universal double \`D→B\`, line/Cartier ideal and universal property to Sym² | M |
+| I1–I3 insertion | Original two-order sheaf/Cech/S6 two-term exact filtration squares; H¹, connecting maps, graded signs; actual insertion norm/base-change | M |
+| M1–M4 metric | Original global smooth Hermitian O(p) Green atlas, canonical Bergman area and genus, Green/jet isometry, theta/Picard descent | M |
+| R1–R4 RR | Horizontal/vertical/infinite/principal arithmetic RR genuine geometry, residue/adjunction/volume | M |
+| V1,H1 | Original Haar-volume/effectiveness, Néron–Tate/theta, component intersections, Hodge index/positivity | M |
+| N1–N2 | Original global Mumford/Noether section and normalized elliptic/Quillen terms, reuse dedicated branches | M |
+| Z1–Z4 | Original divisor↔section/unit, class Green L² lattice zeta, positive pole, actual covers and projection formula | M |
+| D1–D3 | Original 2021 moving semistable analytic family and period/Green/δ asymptotics | M |
+
+**Next iteration 18:** prove the original scheme-level \`U×U→X×X\` open immersion via base change/composition of true \`U→X\` immersions, then the *exact open image formula*. Use the source-closed projection common-affine theorem to deduce \`⨆_U image(j_U)=⊤\`; do not mistake pairwise projection membership for the already-proved existence of a chart-lift point. Work only in the original branch; do not alter Parshin or reprove homogeneous prime avoidance.
+
+**Acceptance:** committed uncompiled source candidate. No Lean/Lake/CI or kernel claim.
