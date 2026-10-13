@@ -190,9 +190,9 @@ theorem originalTwoOrderStrictFiniteTotalConnecting_naturality
   have hh := originalTwoOrderStrictAmbientFiniteComparison_kernelSquare
     C E F N hN
   have hi0 : b.f0 ∘ₗ EF.row0.i = FE.row0.i ∘ₗ a.f0 := by
-    exact congrArg (fun f : TwoTermHom EF.dA FE.dB => f.f0) hh
+    exact congrArg (fun f => f.f0) hh
   have hi1 : b.f1 ∘ₗ EF.row1.i = FE.row1.i ∘ₗ a.f1 := by
-    exact congrArg (fun f : TwoTermHom EF.dA FE.dB => f.f1) hh
+    exact congrArg (fun f => f.f1) hh
   have hq0 : FE.row0.q ∘ₗ b.f0 = c.f0 ∘ₗ EF.row0.q := by
     exact (originalTwoOrderStrictSplitQuotientMap_square C E F N hN).symm
   exact EF.connecting_natural_of_strict_squares FE a b c hi0 hq0 hi1
