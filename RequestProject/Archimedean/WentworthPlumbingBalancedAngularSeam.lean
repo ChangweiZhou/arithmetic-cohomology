@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.WentworthReversePlumbingTransition49
 public import RequestProject.Archimedean.WentworthCircleFourier
+public import RequestProject.Archimedean.WentworthPlumbingBalancedAngularCore
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Tactic.Ring
 
@@ -41,111 +42,6 @@ SOURCE ONLY: no Lean/lake compilation or recursive axiom audit.
 namespace ArithCoh.Archimedean.WentworthPlumbingSeam
 
 open ArithCoh.Archimedean.WentworthCircle
-
-/-- Literal positively oriented circle coordinate in the
-original complex plumbing chart at Euclidean radius r. -/
-def circlePoint (r theta : ℝ) : ℂ :=
-  (r : ℂ) * Complex.exp (Complex.I * (theta : ℂ))
-
-/-- The original local complex plumbing parameter represented
-in the balanced radius and angular phase coordinates. -/
-def phasePlumbingParameter (r phi : ℝ) : ℂ :=
-  ((r^2 : ℝ) : ℂ) * Complex.exp (Complex.I * (phi : ℂ))
-
-/-- For the original equation z_plus*z_minus=t, the balanced
-seam has opposite angular orientations, with a phase shift. -/
-theorem circlePoint_plumbing_product
-    (r phi theta : ℝ) :
-    circlePoint r theta * circlePoint r (phi-theta) =
-      phasePlumbingParameter r phi := by
-  unfold circlePoint phasePlumbingParameter
-  have hPhase :
-      Complex.I * (theta : ℂ) +
-        Complex.I * ((phi-theta : ℝ) : ℂ) =
-        Complex.I * (phi : ℂ) := by
-    push_cast
-    ring
-  calc
-    ((r : ℂ) * Complex.exp (Complex.I * (theta : ℂ))) *
-        ((r : ℂ) * Complex.exp (Complex.I * ((phi-theta : ℝ) : ℂ))) =
-      (((r^2 : ℝ) : ℂ) *
-        (Complex.exp (Complex.I * (theta : ℂ)) *
-         Complex.exp (Complex.I * ((phi-theta : ℝ) : ℂ)))) := by
-      push_cast
-      ring
-    _ = ((r^2 : ℝ) : ℂ) *
-        Complex.exp (Complex.I * (phi : ℂ)) := by
-      rw [← Complex.exp_add, hPhase]
-
-/-- The original noncentral plumbing coordinate exchange.
-It is NOT separately declared to be a global surface map. -/
-def plumbingExchange (t z : ℂ) : ℂ := t / z
-
-/-- The source plumbing product equation holds IDENTICALLY, not
-up to a local-order term or an asymptotic equivalence. -/
-theorem plumbingExchange_product (t z : ℂ) (hz : z ≠ 0) :
-    z * plumbingExchange t z = t := by
-  dsimp [plumbingExchange]
-  exact mul_div_cancel₀ t hz
-
-/-- On the noncentral original plumbing overlap, changing
-coordinates TWICE recovers the original coordinate. -/
-theorem plumbingExchange_involutive
-    (t z : ℂ) (ht : t ≠ 0) (hz : z ≠ 0) :
-    plumbingExchange t (plumbingExchange t z) = z := by
-  dsimp [plumbingExchange]
-  field_simp [ht, hz]
-
-/-- The true angular identification on the ORIGINAL geometric
-circle Angle = R/(2pi Z), not an independent two-sided index model. -/
-def angleExchange (phi theta : Angle) : Angle :=
-  phi - theta
-
-/-- Balanced sewing reverses its angular orientation but is an
-involution: phi-(phi-theta)=theta on the actual AddCircle. -/
-theorem angleExchange_involutive
-    (phi theta : Angle) :
-    angleExchange phi (angleExchange phi theta) = theta := by
-  unfold angleExchange
-  abel
-
-/-- The angular difference reverses its sign under the actual
-complex plumbing involution. -/
-theorem angleExchange_difference
-    (phi theta eta : Angle) :
-    angleExchange phi theta - angleExchange phi eta =
-      eta - theta := by
-  unfold angleExchange
-  abel
-
-/-- EXACT action of the true seam angular reversal on one
-actual Mathlib Fourier character, including all n<0 and n=0.
-The phase is the original plumbing phase, NOT an arbitrary
-diagonal multiplier. -/
-theorem fourier_plumbing_angle_reversal
-    (phi theta : ℝ) (n : ℤ) :
-    fourier n (((phi-theta : ℝ) : Angle)) =
-      fourier n (phi : Angle) *
-        fourier (-n) (theta : Angle) := by
-  simp only [fourier_coe_apply]
-  rw [← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-/-- EXACT original coordinate reversal on EVERY finite Fourier
-polynomial.  These trigonometric polynomials are the dense
-generator set of the previously constructed full Haar-L² circle. -/
-theorem finiteFourier_plumbing_pullback
-    (phi theta : ℝ) (s : Finset ℤ) (c : ℤ → ℂ) :
-    (∑ n ∈ s, c n * fourier n (((phi-theta : ℝ) : Angle))) =
-      ∑ n ∈ s,
-        (c n * fourier n (phi : Angle)) *
-          fourier (-n) (theta : Angle) := by
-  apply Finset.sum_congr rfl
-  intro n hn
-  rw [fourier_plumbing_angle_reversal]
-  ring
 
 /-- Signed Fourier frequency is invariant under the EXACT
 plumbing orientation reversal, including zero frequency. -/

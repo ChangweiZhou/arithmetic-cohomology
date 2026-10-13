@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthPlumbingHaarSewingIsometryCore
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.circlePoint_plumbing_product
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.plumbingExchange_involutive
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchange_involutive
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchange_measurePreserving
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaarIsometry_norm
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.fourier_angleExchange
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaarIsometry_isometric
