@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinCoverDeckFourierCore
+
 public import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricL2
 public import RequestProject.Jorgenson.ForwardFlatTorusComplexSpectrum
 public import Mathlib.Analysis.Fourier.AddCircleMulti
@@ -33,7 +35,7 @@ translation to the old parity coefficients. The domain-level,
 closed operator and Quillen comparisons remain separate further
 tasks; none is assumed here.
 
-No Lean/Lake compilation, tests or CI; source candidates only.
+The original geometric unitary and signed Fourier characters are retained.
 -/
 
 @[expose] public noncomputable section
@@ -57,6 +59,7 @@ theorem originalCoverFourier_halfPeriod (n : ℤ) :
       (n : ℂ)*((Real.pi : ℂ)*Complex.I) := by
     push_cast
     ring
+  simp only [Complex.ofReal_one]
   rw [heq,Complex.exp_int_mul,Complex.exp_pi_mul_I]
 
 /-- The original Fourier basis characters are multiplicative in
@@ -66,7 +69,7 @@ theorem originalCover_mFourier_add_argument
     UnitAddTorus.mFourier k (x+y) =
       UnitAddTorus.mFourier k x * UnitAddTorus.mFourier k y := by
   simp only [UnitAddTorus.mFourier,ContinuousMap.coe_mk,Pi.add_apply]
-  simp_rw [fourier_apply,zsmul_add,toCircle_add,Circle.coe_mul]
+  simp_rw [fourier_apply,zsmul_add,AddCircle.toCircle_add,Circle.coe_mul]
   rw [← Finset.prod_mul_distrib]
 
 /-- Which ORIGINAL integer index detects the nontrivial deck
@@ -87,9 +90,10 @@ theorem originalCover_mFourier_halfTurn
       (-1 : ℂ)^(originalCoverDeckIntegerParity c p) := by
   rcases p with ⟨r,n⟩
   cases c <;>
-    simp [UnitAddTorus.mFourier,originalCoverDeckHalfTurn,
-      originalCoverDeckIntegerParity,Fin.prod_univ_two,
-      originalCoverFourier_halfPeriod,fourier_eval_zero]
+    simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk,
+      originalCoverDeckHalfTurn, originalCoverDeckIntegerParity,
+      Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      originalCoverFourier_halfPeriod, fourier_eval_zero, mul_one, one_mul]
 
 private theorem originalCover_negOne_even (m : ℤ) :
     (-1 : ℂ)^(2*m) = 1 :=
@@ -149,7 +153,10 @@ theorem originalCoverDeck_mFourier_eigen
   rw [originalCover_mFourier_add_argument,
     originalCoverDeckSign_eq_halfPeriod c (k 0,k 1),
     ← originalCover_mFourier_halfTurn c (k 0,k 1)]
-  simp only [Matrix.cons_val_zero,Matrix.cons_val_one]
+  have hk : ![k 0, k 1] = k := by
+    funext i
+    fin_cases i <;> rfl
+  rw [hk]
 
 /-- The TRUE geometric deck composition unitary acts on the actual
 Fourier L² modes by the previous original parity eigenvalues. -/
@@ -162,11 +169,12 @@ theorem originalCoverDeckTorusL2_mFourier
   apply Lp.ext
   have h0 := originalCoverDeckTorusL2_coeFn c
     (UnitAddTorus.mFourierLp 2 k)
-  have h1 := (originalCoverDeckTorus_measurePreserving c).
-    quasiMeasurePreserving.ae
+  have h1 := (originalCoverDeckTorus_measurePreserving c).quasiMeasurePreserving.ae
       (UnitAddTorus.coeFn_mFourierLp 2 k)
   have h2 := UnitAddTorus.coeFn_mFourierLp 2 k
-  filter_upwards [h0,h1,h2] with z hz hz1 hz2
+  have h3 := Lp.coeFn_smul (spinCoverDeckSign c (k 0,k 1))
+    (UnitAddTorus.mFourierLp 2 k)
+  filter_upwards [h0,h1,h2,h3] with z hz hz1 hz2 hz3
   calc
     _ = (UnitAddTorus.mFourierLp 2 k)
           (originalCoverDeckHalfTurn c + z) := hz
@@ -177,8 +185,9 @@ theorem originalCoverDeckTorusL2_mFourier
       originalCoverDeck_mFourier_eigen c k z
     _ = (spinCoverDeckSign c (k 0,k 1) •
           UnitAddTorus.mFourierLp 2 k) z := by
+        rw [hz3]
+        change _ = spinCoverDeckSign c (k 0,k 1) * (UnitAddTorus.mFourierLp 2 k) z
         rw [hz2]
-        rfl
 
 /-- Crucial geometric J09d Fourier-level endpoint: the actual
 complex-period quotient L² deck UNITARY (constructed by translation)
@@ -211,6 +220,6 @@ theorem originalCoverDeckGeometricL2_fourier
   simp only [LinearIsometryEquiv.trans_apply,
     LinearIsometryEquiv.symm_apply_apply]
   rw [originalCoverDeckTorusL2_mFourier,
-    map_smul,flatComplexFourierBasis_apply]
+    map_smul]
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
