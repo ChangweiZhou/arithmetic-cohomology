@@ -658,3 +658,33 @@ local invariant algebra/image ideal comparison
 along original quotient charts, including the
 diagonal nilpotents, to discharge those obligations.
 Status U, not compiled.
+
+
+## Iteration 97 — gap 2: restricted original scheme swap and q_W orbit fibres
+
+For ANY original invariant morphism f:B→Y with
+nonaffine target Y and genuine target affine open V,
+the source open O=f⁻¹V is ACTUALLY swap invariant.
+`ComplexFibreOriginalNonaffineRestrictedSwap.lean`
+constructs the real scheme restriction τ_O, proves
+τ_O²=id and the literal O.ι/τ_B commutative square.
+For the existing descended original W⊆Q with q⁻¹W=O,
+the finite surjective restricted q_W:O→W is shown
+swap invariant as a **scheme-morphism equality**.
+
+The module also proves on ALL original points of O
+(including generic and nonclosed points)
+`q_W(x)=q_W(y) ⇒ x=y or x=τ_O(y)`, using the
+original global point-orbit theorem and the
+actual open immersion O.ι. This is a genuine
+source-open geometric producer, not a conditional
+abstract target quotient assertion.
+
+**First remaining gap 2:** prove the invariant
+structure-sheaf equalizer for each restricted W
+and construct the local scheme maps to V using
+that equalizer. The unconditional topology/orbit
+facts do not imply the ringed-space categorical
+property. Gap 1 cross-chart localized sheaf
+naturality supplies the missing interface.
+Status U-97, no compiler/kernel check.
