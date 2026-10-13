@@ -103,6 +103,46 @@ theorem originalOrderedCechInsertionH0
           (curveInsertionExact C E (twistDown F.ι N) hNF)).H0map x)) = _
   exact hF.trans (congrArg (acyclicInsertionInjection F N) hE)
 
+/-- The first actual quotient restriction vanishes on the original
+double kernel. This is the genuine exactness of the ORIGINAL E
+insertion, including its finite-flat geometric support H0. -/
+theorem originalOrderedCechFirstRestriction_zero
+    (C : ProjectiveFlatRelativeCurve K)
+    (E F : RelEffCartierDivisor C.f)
+    (N : C.X.Modules) (hN : LocallyRankOne N)
+    (x : TwoTermH0
+      (commonCechTruncation C (twistDown E.ι (twistDown F.ι N)))) :
+    curveInsertionQuotientH0 C E (twistDown F.ι N)
+      ((ExtensionModel.ambientProjection
+        (curveInsertionExact C E (twistDown F.ι N)
+          (locallyRankOne_twistDown F.ι N F.cartier hN))).H0map
+        ((ExtensionModel.ambientInjection
+          (curveInsertionExact C E (twistDown F.ι N)
+            (locallyRankOne_twistDown F.ι N F.cartier hN))).H0map x)) = 0 := by
+  let hNF : LocallyRankOne (twistDown F.ι N) :=
+    locallyRankOne_twistDown F.ι N F.cartier hN
+  rw [curveInsertionH0_projection C E (twistDown F.ι N) hNF]
+  rw [curveInsertionH0_injection C E (twistDown F.ι N) hNF]
+  exact (acyclicInsertionRestriction_exact E (twistDown F.ι N) hNF).apply_apply_eq_zero _
+
+/-- After both genuine inclusions, the original restriction to the
+LAST divisor F vanishes on the true H0 of the double Cartier kernel.
+This is the source-level quotient-filtration zero square, and does not
+assume H1 vanishing for the kernel or original coefficient N. -/
+theorem originalOrderedCechLastRestriction_zero
+    (C : ProjectiveFlatRelativeCurve K)
+    (E F : RelEffCartierDivisor C.f)
+    (N : C.X.Modules) (hN : LocallyRankOne N)
+    (x : TwoTermH0
+      (commonCechTruncation C (twistDown E.ι (twistDown F.ι N)))) :
+    curveInsertionQuotientH0 C F N
+      ((ExtensionModel.ambientProjection
+        (curveInsertionExact C F N hN)).H0map
+        ((originalOrderedCechInjection C E F N).H0map x)) = 0 := by
+  rw [curveInsertionH0_projection C F N hN]
+  rw [originalOrderedCechInsertionH0 C E F N hN]
+  exact (acyclicInsertionRestriction_exact F N hN).apply_apply_eq_zero _
+
 /-- One SPECIFIC original-sheaf multiplication square implies
 commutativity of the two actual original S6 Čech chain maps.
 The sole premise is an equation between the already constructed
