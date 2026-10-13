@@ -1741,3 +1741,62 @@ This is a source-level necessary original normalization square, **not yet the fu
 **Next bisection:** prove that the exact original fixed \`β\` sheaf-localization maps commute with \`Localization.awayMap\` after inversion of the same invariant orbit norms, using the generic uniqueness of maps out of \`S_V[1/n_V]\`. Under iteration 41's source-image hypothesis the localized restriction becomes bijective; only then identify the actual t_n scheme map. Do not mistake the reported narrow insertion checks for completion of global insertion RR.
 
 **Acceptance:** committed to existing Faltings branch, no new branch or Parshin edits, no Lean/Lake/CI run for iteration 42.
+
+
+## Iteration 43 — true original nested orbit-norm localization map and invariant coefficient normalization (U)
+
+**Starting HEAD:** \`370433f4e570f6658bd6e895b97a35c13fa7f3f6\`.
+**Source commit:** \`73979bd49d877feff7b7a5d962a001826a03fabd\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedAwayMap.lean\`.
+
+### Backward bisection and actual amendment
+
+Iteration 42 constructs the naturality square between the *unlocalized* actual original invariant coordinate algebras S_V→S_U and the *localized sheaf fixed rings* T_V→T_U, for any genuine original nested affine opens U⊆V. The next missing object is the localized restriction itself, with its EXACT denominator dictated by the original chart.
+
+For the true original invariant norm \`n_V=N_{τ_V}(v)∈S_V\`, the existing iteration-37 equality provides the actual norm \`n_U=N_{τ_U}(r_{UV}^*v)=ρ_{UV}(n_V)∈S_U\`. The new source constructs
+\[
+ \rho_{UV,n}:
+   \operatorname{Localization.Away}(n_V:S_V)
+       \longrightarrow
+   \operatorname{Localization.Away}(n_U:S_U)
+\]
+using the pinned \`Localization.awayMap\` of the ACTUAL earlier \`ρ_{UV}:S_V→S_U\`. Its target is transported by the **already proved** norm equality, rather than choosing a synthetic second denominator.
+
+The coefficient normalization theorem \`complexFibreOriginalSymmetricNestedNormAwayMap_coefficients\` proves
+\[
+ \rho_{UV,n}(s/1)=\rho_{UV}(s)/1
+\]
+for every actual invariant section s∈S_V. Its proof uses the pinned \`IsLocalization.map_comp\` and the literal original fixed-ring restriction. The statement retains all nilpotents, nonclosed points and actual C-algebra structure from the original B_U,B_V sheaf rings.
+
+This is a source-level producer of the **specific nested quotient localization map**, but it does not yet show the *same* map corresponds to the original source-side localized Γ restriction after applying both iteration-30 fixed-localization equivalences. The missing next equality will be proved using the iteration-42 β square and \`IsLocalization.ringHom_ext\`. No target t_n isomorphism is asserted here.
+
+### Remaining gaps after iteration 43
+
+| ID | First missing mathematical producer | Status |
+|---|---|---|
+| G-0 | Elaborate, kernel/axiom-check original symmetric-square sources 9–43; no current source-bound receipt | U |
+| J-0 | Original Cartier-generator first-jet surjectivity, commit 74942d88 | Reported focused checked P |
+| I-0 | Actual original complex-point cokernel short exact filtration and two projection squares, commit b5e3d276 | Reported focused checked P |
+| I-1 | Product-ideal double-point quotient identification, H¹/cohomology, determinant and norm insertion | M |
+| S1c/S1d | Actual original pair cover and finite invariant q_U | U 17–20 |
+| S2a/S2b | Original invariant restriction/cocycle, genuine fixed localization and stable affine norm-basic cover | U 21–30 |
+| S2b-C3/C4 | Cartesianness of actual q_U principal norm-open, normalized Spec quotient and exact fixed-sheaf ring-map agreement | U 31–34 |
+| S2b-D1 | Nested quotient scheme transition t_UV, true triple q/r/t squares | U 35 |
+| S2b-D2 | Actual source and quotient norm opens, localized squares, conditional original source iso and equivariant local Γ fixed equivalence | U 36–41 |
+| S2b-D2 β naturality | Actual original fixed section restriction square \`ρ_n β_V=β_U ρ_{UV}\` | U 42 |
+| **S2b-D2 localized ρ** | Correct original \`S_V[1/n_V]→S_U[1/n_U]\` from same original norm and coefficient map, with \`ρ_n(s/1)=ρ(s)/1\` | **U iteration 43** |
+| **S2b-D2 full localized square** | **Prove original \`e_U∘ρ_{UV,n}=ρ_{n,\Gamma}∘e_V\` on all localized elements, where e_i are the canonical original \`S_i[1/n_i]≅Γ(O_i)^{τ_i}\` from iteration 30** | **M, next first leaf** |
+| S2b-D2 target iso | Under original image containment, derive t_n actual scheme iso from full normalized fixed-ring comparison | M |
+| S2b-D2 global open | Prove t_UV is open immersion; identify its exact original quotient-open image | M |
+| S2b-D3/S2c | Original arbitrary U,V quotient overlap/triple gluing; global separated Sym², quotient universality and diagonal ramification | M |
+| S3/S4 | Descend original finite-flat universal double, Cartier ideal, universal effective divisor | M |
+| M1–M4 | Original global Green O(p), Bergman/Hodge area and theta/insertion isometry | M |
+| R1–R4 | Original arithmetic RR horizontal, vertical, infinite, principal | M |
+| V1/H1 | True Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic eta/δ/Quillen | M |
+| Z1–Z4 | Original divisor↔H⁰/unit zeta, class pole and covers | M |
+| D1–D3 | Faltings 2021 moving semistable plumbing/Green/period/δ | M |
+
+**Next bisection:** use a GENERAL localization-map uniqueness lemma for two \`S_V[1/n_V]→T_U\` homomorphisms which coincide on S_V. Apply it to (1) the original nested localized quotient restriction followed by \`e_U\), and (2) \`e_V\` followed by the true restricted source fixed Γ-ring map. Iteration 42 proves the equality on coefficients and iteration 43 gives the exact canonical localization map. After equality on all elements, use iteration 41's conditional bijective fixed Γ map to deduce localized quotient ring bijectivity. Do not claim target isomorphism until the actual scheme comparison is attached.
+
+**Acceptance:** U source committed to original Faltings branch, no new branch, no Parshin work, no Lean/Lake/CI/kernel certification.
