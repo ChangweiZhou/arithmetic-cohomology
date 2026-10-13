@@ -113,8 +113,9 @@ theorem originalSpinAssociatedClassMap_preimage_image
   · rintro (hp | hp)
     · exact ⟨p,hp,rfl⟩
     · refine ⟨originalSpinAssociatedFlip c a b hb p,hp,?_⟩
-      exact (originalSpinAssociatedClassMap_eq_iff
-        c a b hb _ _).mpr (Or.inr rfl) |>.symm
+      exact ((originalSpinAssociatedClassMap_eq_iff c a b hb
+        p (originalSpinAssociatedFlip c a b hb p)).mpr
+          (Or.inr rfl)).symm
 
 /-- MAIN J09d2c4 quotient-open theorem: class images of all
 genuine open physical-cover/fibre sets are OPEN in the
