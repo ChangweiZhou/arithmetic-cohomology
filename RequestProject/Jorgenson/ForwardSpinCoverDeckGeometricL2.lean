@@ -1,6 +1,5 @@
 module
 
-public import RequestProject.Jorgenson.ForwardSpinCoverDeckGraphNorm
 public import RequestProject.Jorgenson.ForwardFlatTorusComplexL2
 public import RequestProject.Jorgenson.ForwardFlatTorusComplexHomeomorph
 public import RequestProject.Jorgenson.ForwardSpinCoverReducedPeriodSpectrum
@@ -45,7 +44,7 @@ No declaration in this module asserts that a Fourier coefficient
 model IS the closed spin Dolbeault operator. That comparison and its
 canonical Quillen frame remain open.
 
-UNCOMPILED SOURCE-LEVEL CANDIDATE. No Lean/Lake/CI.
+The quotient map and unitary below are constructed from the actual period geometry.
 -/
 
 @[expose] public noncomputable section
@@ -70,18 +69,12 @@ def originalCoverDeckHalfTurn (c : SpinDoubleCoverKind) :
 private theorem originalCoverHalfCircle_add_self :
     (((1/2 : ℝ) : UnitAddCircle) +
       ((1/2 : ℝ) : UnitAddCircle)) = 0 := by
-  have h1 : ((1 : ℝ) : UnitAddCircle) = 0 :=
-    (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr
-      ⟨1, by norm_num⟩
   calc
-    (((1/2 : ℝ) : UnitAddCircle) +
-        ((1/2 : ℝ) : UnitAddCircle)) =
-      (((1/2 : ℝ) + (1/2 : ℝ)) : UnitAddCircle) := by
-        rw [AddCircle.coe_add]
-    _ = ((1 : ℝ) : UnitAddCircle) := by
-          congr 1
-          ring
-    _ = 0 := h1
+    (((1/2 : ℝ) : UnitAddCircle) + ((1/2 : ℝ) : UnitAddCircle)) =
+        (((1/2 + 1/2 : ℝ)) : UnitAddCircle) := rfl
+    _ = ((1 : ℝ) : UnitAddCircle) :=
+      congrArg (fun x : ℝ => (x : UnitAddCircle)) (by norm_num)
+    _ = 0 := AddCircle.coe_period (1 : ℝ)
 
 /-- Every original index-two cover deck move has order two; the
 integer parity involution is therefore a TRUE geometric deck action. -/
@@ -89,9 +82,10 @@ theorem originalCoverDeckHalfTurn_add_self
     (c : SpinDoubleCoverKind) :
     originalCoverDeckHalfTurn c + originalCoverDeckHalfTurn c = 0 := by
   funext i
-  cases c <;> fin_cases i <;>
-    simp [originalCoverDeckHalfTurn,
-      originalCoverHalfCircle_add_self]
+  cases c <;> fin_cases i
+  all_goals first
+    | exact originalCoverHalfCircle_add_self
+    | exact add_zero (0 : UnitAddCircle)
 
 /-- A homeomorphism of the actual reduced geometric cover,
 defined by addition of its genuine half-primitive-period deck move
@@ -130,9 +124,10 @@ theorem originalCoverDeckQuotient_involutive
     (ForwardElliptic.originalCoverReducedB c b)
     (ForwardElliptic.originalCoverReducedB_pos c b hb).ne'
   apply E.injective
-  change originalCoverDeckHalfTurn c +
-      (originalCoverDeckHalfTurn c + E z) = E z
-  rw [← add_assoc,originalCoverDeckHalfTurn_add_self,zero_add]
+  change E (E.symm (originalCoverDeckHalfTurn c +
+      E (E.symm (originalCoverDeckHalfTurn c + E z)))) = E z
+  rw [E.apply_symm_apply, E.apply_symm_apply,
+    ← add_assoc, originalCoverDeckHalfTurn_add_self, zero_add]
 
 /-- The genuinely existing Haar probability volume is invariant
 under the ACTUAL half-primitive deck translation on the
@@ -142,8 +137,12 @@ theorem originalCoverDeckTorus_measurePreserving
     MeasurePreserving
       (MeasurableEquiv.addLeft (originalCoverDeckHalfTurn c))
       (volume : Measure (UnitAddTorus (Fin 2)))
-      (volume : Measure (UnitAddTorus (Fin 2))) :=
-  measurePreserving_add_left volume (originalCoverDeckHalfTurn c)
+      (volume : Measure (UnitAddTorus (Fin 2))) := by
+  change MeasurePreserving (fun x i => originalCoverDeckHalfTurn c i + x i)
+    (Measure.pi (fun _ : Fin 2 => AddCircle.haarAddCircle))
+    (Measure.pi (fun _ : Fin 2 => AddCircle.haarAddCircle))
+  exact measurePreserving_pi _ _ (fun i =>
+    measurePreserving_add_left AddCircle.haarAddCircle (originalCoverDeckHalfTurn c i))
 
 /-- The deck translation induces a true L² unitary on the
 Fourier torus via its proved measure-preserving equivalence. -/

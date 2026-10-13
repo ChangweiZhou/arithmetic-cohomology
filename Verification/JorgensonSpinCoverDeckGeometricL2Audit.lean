@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricL2
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckHalfTurn_add_self
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckQuotient_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckTorus_measurePreserving
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckTorusL2_coeFn
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckGeometricL2_norm
