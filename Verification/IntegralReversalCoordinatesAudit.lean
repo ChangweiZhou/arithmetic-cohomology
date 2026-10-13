@@ -1,0 +1,11 @@
+import RequestProject.SerreLambda.IntegralDualLatticeCoordinatesCore
+
+#print axioms ArithCoh.DRR.dualD_apply_apply
+#print axioms ArithCoh.DRR.lambdaClass_dual
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_tmul
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_zero
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_rankOneAcyclic
+#print axioms ArithCoh.SerreLambda.integralDualBaseChange_dualD
+#print axioms ArithCoh.SerreLambda.inverseLatticeDual_coordinate
+#print axioms ArithCoh.SerreLambda.inverseLatticeDual_symm_bidual_coordinate
+#print axioms ArithCoh.SerreLambda.lambdaReversalDualRaw_coordinate
