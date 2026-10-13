@@ -375,3 +375,29 @@ the source-local true map is unit normalized, and the original basis conversion 
 **Remaining G1.9 blocker:** identify each of these freshly constructed literal refinement/restriction section maps with the *canonical* original intrinsic sheaf atlas-change equivalences used in H6 (`originalOmegaAtlasSectionChange`, squared analogue), via actual `lineFrameIso`/ `pullbackChartIso` naturality and actual chart tensor multiplication. In the middle identify framed-gauge inverse or derive all intrinsic multiplications `μ_a` from one intrinsic tensor map. These are not consequences of the new restriction-level squares without the comparison. Only then transfer to the actual localized B_v positive norm and the fixed S6 Q1/Q2 ideal coordinates, prove norm atlas naturality/cocycle, and descend to global G1.10. G1.11, G2 and G3 remain open.
 
 **Certification:** All H7 declarations are uncompiled source candidates. NO Lean compilation, Lake, CI/Actions, or axiom audit, and no new GitHub branch. The user requested source-only progress, not a green build.
+
+
+## 17. 2026-10-12 H8 — native sheaf refinement maps, original-curve gauge and Cartier pullback factorization
+
+**Current authoritative log:** `docs/MUMFORD_REMAINING_GAPS_CURRENT.md`, checkpoint H8. Subsequent work MUST update this CURRENT ledger as well as this historical record.
+
+**Pushed uncompiled source candidates to the SAME original Mumford branch:**
+
+- `OriginalS6LineFrameRefinementComparison.lean` (`d3e9ab89`): for an original line sheaf F and genuine original frames A restricted from U to V, proves the concrete componentwise global chart-refinement map equals the original intrinsic lineFrameIso comparison, not an arbitrary line map. Derives bijectivity of the actual refinement and builds its R-linear equivalence.
+- `OriginalS6CurveOmegaRefinementGauge.lean` (`b2298430`): specializes to the real original omega sheaf on the arithmetic curve C with two unrelated finite affine atlases a,b. Identifies each original a→left/b→right refinement with the SAME intrinsic sheaf on C, proves the true middle left→right change is the inverse of the native original frame gauge, and authors the full original-curve a→left→right→b section-change factorization.
+- `OriginalS6ChartRefinementSheafMap.lean` (`98d11a18`): extends the previous concrete chart restriction formula to ALL opens W, proves compatibility with sheaf restrictions, constructs a real `Scheme.Modules` morphism, and proves its top section component literally equals the original H7 restriction map. This repairs the logical insufficiency of considering only global section maps when the next consumer is the actual sheaf pullback functor.
+- `OriginalS6LineFrameRefinementSheafIdentity.lean` (`53e267db`): proves the genuine sheaf morphism agrees with `lineFrameIso(U,A).hom ≫ lineFrameIso(V,A|V).inv` on EVERY open, and transports that equality through the native `Scheme.Modules.pullback` functor.
+- `OriginalS6CartierSheafRefinementFactor.lean` (`88764c12`, focused source repair `3af14de6`): factors the ACTUAL original S6 Cartesian divisor omega atlas sheaf iso into `pullbackChartIso(a)^-1`, the pullback of the original-curve intrinsic frame comparison, and `pullbackChartIso(b)`; expands the original curve map into two TRUE refinement sheaf maps plus native middle gauge. The source repair removes an unused E parameter from source references and avoids relying on a possibly unsupported `Functor.mapIso_comp` simplification name.
+
+**Precise remaining geometric obstacle (G1.9):** Prove native `pullbackChartIso` NATURALITY under the H8 concrete refinement morphism. The condition is an equality of real sheaf maps, on original Cartier E:
+
+```
+ E^* Chart_C(a)       -- E^*(rho(a,left)) -->       E^* Chart_C(left)
+    | pullbackChartIso(a)                            | pullbackChartIso(left)
+    v                                                v
+ Chart_E(a|E)           -- rho(a|E,left|E) -->       Chart_E(left|E)
+```
+
+(and the right/b and squared-omega analogues). The required maps all exist as native original sheaf morphisms; this is not a supplied abstract norm-line map. Prove equality by testing actual local `chartUnitFrame` through `pullbackChartAdj`/`pullbackChartIso` and the native frame-image theorems, then use the real H7 outer multiplication squares to establish the original INTRINSIC atlas multiplication naturality `mu_a=mu_b`, true B_v positive norm naturality and fixed S6 integral coordinate compatibility. Only then attempt G1.10 global gluing and G1.11 canonical Deligne/presentation comparison.
+
+**Remaining:** G1.9 is PARTIAL; G1.10/G1.11 and G2/G3 still open, with NO kernel certification of H8. No compilation/Lake/GitHub Actions/axiom audit/new branch.
