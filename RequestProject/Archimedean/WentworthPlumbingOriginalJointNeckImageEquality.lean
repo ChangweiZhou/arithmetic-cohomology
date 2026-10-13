@@ -148,7 +148,7 @@ theorem OriginalFixedTwoCurvePlumbing.jointRawSewing_image_subset_neckPoint
       (⟨t,Quot.mk pl.seamRelation u⟩ : P.TotalPoints)
   rw [P.jointNeckPoint_fibre t z.val hJoint]
   exact congrArg (fun v : pl.CutGlued =>
-    (⟨t,v⟩ : P.TotalPoints)) hvalue.symm
+    (⟨t,v⟩ : P.TotalPoints)) hvalue
 
 /-- MAIN actual ORIGINAL parameter-dependent neck image
 identity, derived from fixed original complex curves,
