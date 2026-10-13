@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.BaseLinear.FrameZeroCoordinatesCore
+
 public import RequestProject.BaseLinear.SectionRingScalarCore
 public import RequestProject.BaseLinear.SchemeCechComplexCore
 
@@ -85,8 +87,6 @@ section Coordinates
 
 variable {κ : Type u} (W : κ → X.Opens)
 
-/-- Coordinate `0`-cochains as an `R`-module. -/
-abbrev RCoord0 : Type u := ∀ i, ΓR φ (W i)
 /-- Coordinate `1`-cochains as an `R`-module. -/
 abbrev RCoord1 : Type u := ∀ i j, ΓR φ (W i ⊓ W j)
 /-- Coordinate `2`-cochains as an `R`-module. -/
@@ -146,16 +146,6 @@ abbrev trivializedCechComplexR (A : ∀ i, ModuleTrivialOn L (W i)) :
 theorem trivializedCechComplexR_coe (A : ∀ i, ModuleTrivialOn L (W i)) (f : RCoord0 φ W) :
     ((trivializedCechComplexR φ A f : RCoord1 φ W) : CoordC1 W) =
       (TrivializedLineBundleCechComplex A f : CoordC1 W) := rfl
-
-/-- The local frames identify the actual `0`-cochains of `L` with coordinate cochains,
-`R`-linearly. -/
-def frameC0R (A : ∀ i, ModuleTrivialOn L (W i)) : RC0 (baseAction φ L) W ≃ₗ[R] RCoord0 φ W :=
-  { frameC0 A with
-    map_smul' := fun r b => by
-      ext i
-      change (A i).e (W i) le_rfl ((baseAct φ L r).val.app (op (W i)) (b i)) =
-        baseSec φ (W i) r * (A i).e (W i) le_rfl (b i)
-      rw [baseAct_app, LinearEquiv.map_smul, smul_eq_mul] }
 
 /-- The local frames identify the actual `1`-cochains with coordinate cochains, `R`-linearly. -/
 def frameC1R (A : ∀ i, ModuleTrivialOn L (W i)) : RC1 (baseAction φ L) W ≃ₗ[R] RCoord1 φ W :=
