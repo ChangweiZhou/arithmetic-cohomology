@@ -1625,3 +1625,56 @@ The report's valid scope is the original value/derivative first-jet map, constan
 **Next bisection:** prove the actual \`r_n.appTop\` is a bijective ℂ-algebra map when the same source-image-containment condition holds; combine the iteration-40 scheme-swap equivariance with the existing true localized \`ℂ\`-algebra actions to restrict it to fixed subalgebras. Only after this is attached to the iteration-30 and iteration-34 localization-map normalization should \`t_n\` be claimed a local quotient isomorphism.
 
 **Acceptance:** source and ledger on existing \`codex/faltings-branch\`; source-only U. Independently reported checked first-jet endpoint J-0 recorded accurately and confined to its genuine scope; all other mathematical gaps preserved.
+
+
+## Iteration 41 — true original localized Γ-algebra equivalence and equivariant fixed-ring transport (U)
+
+**Starting HEAD:** \`36ded793d6742365d2da49d5f0215a5891d2d196\` (includes the already-ancestral focused first-jet commit \`74942d88\`).
+**Source commit:** \`46c465fac304cda4aa317c9a4fd25adf551b2475\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedFixedEquiv.lean\`.
+
+### Backward bisection and actual source amendment
+
+The first missing S2b-D2 leaf after iteration 40 was to upgrade the **original restricted norm-source isomorphism** to a genuine equivalence on the original localized invariant regular-section rings. This requires simultaneous compatibility with the original base \`Spec ℂ\`, the actual sheaf \`Γ\` pullback and the actual scheme factor involutions; merely asserting two invariant rings have the same dimension is insufficient.
+
+The new source:
+1. Proves a generic \`originalInvolutiveFixedSubalgebra_equiv\`: an actual equivariant \`k\`-algebra equivalence \`φ:A≃ₐ[k]B\` induces an equivalence \`A^{τ_A}≃ₐ[k]B^{τ_B}\`, with the inverse constructed from \`φ.symm\` and verified fixed using the **true intertwining** equation. No reducedness, characteristic-zero or 2-invertibility assumption.
+2. Proves the actual original restricted scheme map \`r_n:O_U→O_V\` is **over the same Spec ℂ** as the original B_U and B_V. The proof uses the original \`O_U.ι\`, \`O_V.ι\`, the literal \`r_n≫O_V.ι=O_U.ι≫r_UV\` equation and original \`r_UV\` base compatibility.
+3. Forms the true localized sheaf section restriction as an actual ℂ-algebra homomorphism \`Γ(O_V,⊤)→ₐ[ℂ]Γ(O_U,⊤)\` using preexisting \`affineSectionPullbackAlgHom\` and **not** an unrelated abstract localization.
+4. Uses the iteration-40 *original scheme-swap equivariance* to prove this same section algebra map intertwines the two **actual localized** ℂ-algebra involutions.
+5. Under iteration-39's **exact original image-containment** hypothesis, the real scheme map \`r_n\` is an isomorphism, so its actual \`appTop\` is bijective. Pinned \`AlgEquiv.ofBijective\` converts this literal original section-ring map to a ℂ-algebra equivalence; apply the generic fixed-subalgebra equivalence to obtain the source-level candidate
+\[
+ \Gamma(O_V,\mathcal O)^{\tau_{V,n}}\ \simeq_{\mathbf C}\
+ \Gamma(O_U,\mathcal O)^{\tau_{U,n}}.
+\]
+
+**Boundary:** this constructs an equivariant equivalence on the source-side **original localized sheaf fixed subalgebras**; it does not yet prove that the *specific quotient target transition* \`t_n:Q_U|D(n_U)→Q_V|D(n_V)\` is the scheme map corresponding to that equivalence. That further compatibility must be proved using the original normalized fixed-localization maps of iterations 30/34 and the actual ring map of the nested quotient t_UV. All new declarations remain **U**, uncompiled.
+
+### Remaining gaps after iteration 41
+
+| ID | Actual first unresolved producer | State |
+|---|---|---|
+| G-0 | Lean/parser/elaborator/kernel/axiom validation of all new symmetric-quotient candidates 9–41 | U; not run |
+| J-0 | Original first-jet value and derivative map under actual evaluation kernel Cartier-generator condition, four axioms-audited endpoints in commit 74942d88 | Reported checked (no independent rerun in this iteration) |
+| J-1 | Original square-ideal jet kernel, length-two quotient, collision comparison to actual universal divisor | M |
+| S1c/S1d | Genuine original affine curve-pair atlas and local finite invariant quotient q_U | U 17–20 |
+| S2a/S2b | Actual nested invariant-ring restriction, triple cocycle, original affine overlaps and true norm-basic localization | U 21–30 |
+| S2b-C3/C4 | Original cartesian q_U norm-open, target Spec localization and exact local geometric/sheaftheoretic ring-map equality | U 31–34 |
+| S2b-D1 | Original quotient target transitions with commuting q/r/t scheme square and cocycle | U 35 |
+| S2b-D2 | Original source and quotient norm restriction, scheme isomorphism r_n under image containment, original restricted scheme-swap equivariance | U 36–40 |
+| **S2b-D2 fixed Γ-equivalence** | Actual ℂ-algebra and involution-equivariant \`r_n.appTop\` isomorphism, resulting equivalence of the original localized *fixed* structure-sheaf rings | **U iteration 41** |
+| **S2b-D2 target transition iso** | **Identify the literal normalized invariant-ring map induced by \`t_n\` with this same fixed Γ-equivalence, then prove \`t_n\` is an isomorphism of schemes.** | **M — first next leaf** |
+| S2b-D2 global open | Show full t_UV is an open immersion with exact original quotient-open image | M |
+| S2b-D3/S2c | Original mixed U,V quotient overlap isos, triple descent and separated global Sym²; diagonal ramification | M |
+| S3/S4 | True original finite-flat universal degree-two D and Cartier ideal descent / universal divisor | M |
+| I1–I3 | Original sheaf and Čech/S6 insertion exactness, H⁰/H¹, determinants, signs, norms | M |
+| M1–M4 | Smooth global original Green O(p), Bergman measure, theta/Picard and metric insertion | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Original Haar/height/Hodge/vertical intersection positivity | M |
+| N1/N2 | Original global Mumford/Noether section and elliptic η/δ/Quillen comparisons | M |
+| Z1–Z4 | Actual divisor/H0-unit zeta lattice class pole and covering geometry | M |
+| D1–D3 | Faltings 2021 real semistable family and moving Green/period/δ asymptotics | M |
+
+**Next bisection:** use iterations 32–34 to identify each target quotient norm-basic chart with its exact true invariant sheaf localization. Under the iteration-41 source Γ equivalence, prove the resulting map on localized *invariant coefficients* is precisely \`ρ_{UV}\` and then equality on every localized element by \`IsLocalization.ringHom_ext\`. Only then derive the actual \`t_n\` scheme iso and begin open-immersion/gluing. No compile performed here.
+
+**Acceptance:** directly committed on existing \`codex/faltings-branch\`, without new branch or Parshin edits. No Lean/Lake/CI or kernel certification of iteration-41 source.
