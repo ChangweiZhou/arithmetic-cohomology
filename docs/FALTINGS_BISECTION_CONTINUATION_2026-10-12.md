@@ -486,3 +486,48 @@ This is a precise source-level bridge. It does not silently use set-theoretic li
 **Next iteration 20:** finish the original affine quotient chart map and its exact swap invariance, then bisect S2 restriction/gluing. Treat \`A_U^{τ_U}\` as the ACTUAL invariant algebra, not as \`ℂ[s,p]\` unless a genuine original coordinate chart provides that identification.
 
 **Acceptance:** source committed only to existing Faltings branch, no Lean/Lake/CI or kernel proof receipt.
+
+
+## Iteration 20 — genuine original finite invariant quotient morphism q_U and swap invariance (U)
+
+**Starting head:** \`4786bc69561494f64e40f457978832bcf4c31301\`.
+**New source commit:** \`b8504ab0dda17ebf4ebd8159fb3ae1cabfba2563\`.
+**Source module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairQuotientChart.lean\`.
+
+### Backward bisection, repair and nonclaims
+
+Earlier iterations supplied the *true original* \`B_U=U×_ℂU\`, its exact identification with an actual **affine** open \`W_U⊆B\`, and the finite map of the actual \`Γ(B_U,O)\` ring to its involution-fixed subalgebra \`S_U\`. They had not yet constructed the geometric scheme morphism with the true source \`B_U\`.
+
+This iteration forms
+\[
+ q_U:B_U\xrightarrow{\mathrm{isoSpec}}
+ \operatorname{Spec}\Gamma(B_U,\mathcal O)
+ \xrightarrow{\operatorname{Spec}(S_U\hookrightarrow A_U)}
+ \operatorname{Spec}S_U.
+\]
+The original \`IsFinite\` morphism proof follows from the existing finite affine invariant ring and composition with a *genuine scheme isomorphism*. The key additional compatibility is that the ORIGINAL geometric involution \`τ_U:B_U→B_U\` acts trivially on its own fixed subalgebra, at the true \`appTop\` ring-map level; \`Scheme.isoSpec_hom_naturality\` transports this to the actual equality \`τ_U≫q_U=q_U\` **as scheme morphisms**.
+
+This constructs a useful original **finite invariant quotient chart candidate** and map-level order invariance. It is NOT YET a proved categorical/geometric quotient of this action (coequalizer/universal property remains missing), nor a global Sym². Its ramified diagonal relative to true first-jet scheme and mixed-chart gluing also remain open. All new code is U, uncompiled.
+
+### Remaining gaps after iteration 20
+
+| ID | First missing original mathematical producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom audits of new and inherited U sources, particularly \`SymmetricPairChartIdentification\` and \`PairQuotientChart\` | U, unchecked |
+| S1c | Genuine original common affine, affine chart identification \`W_U≅B_U\`, and original B affine open cover | U source candidates, iterations 17–19 |
+| **S1d chart quotient** | Original finite scheme map \`q_U:B_U→Spec A_U^{τ_U}\`, literal \`τ_U≫q_U=q_U\` from actual sheaf ring action | **U source candidate, iteration 20** |
+| **S2a restriction** | For actual original opens U⊆V, compare \`A_V→A_U\` with the two true swaps and restrict it to their invariant algebras; prove functoriality for U⊆V⊆W | **M — next missing algebraic leaf** |
+| **S2b localization** | Show the restricted invariant algebras produce the correct quotient open charts on \`W_U∩W_V\` and mixed swap orbits, with exact module-sheaf restriction equivalence | M |
+| S2c actual gluing | Construct true global original \`Sym²(X_C)\`, quotient morphism, geometric categorical quotient property and normalization on diagonal | M |
+| S3,S4 | Descend genuine original degree-two finite-flat D and Cartier ideal, recover universal effective degree-two divisor incl collision | M |
+| I1–I3 | Actual insertion sheaf squares, S6/Čech H¹, connecting maps, Koszul signs and isometry | M |
+| M1–M4 | Smooth original global Green O(p), canonical Bergman area, Green/jet determinant norm and theta/Picard descent | M |
+| R1–R4 | Horizontal/vertical/infinite/principal-divisor genuine arithmetic RR | M |
+| V1,H1 | Original Haar/effectiveness/height/intersection positivity results | M |
+| N1–N2 | Original global Mumford/Noether and elliptic/Quillen/eta/delta normalizations, reuse existing separate branches | M |
+| Z1–Z4 | Original divisor ↔ H0/unit lattice, class residue/positive pole, uniform tails and real cover geometry | M |
+| D1–D3 | Faltings 2021 genuine moving semistable/plumbing geometry, uniform Green and δ | M |
+
+**Next source leaf S2a:** use actual original \`U.ι→V.ι\` restriction schemes and equivariant \`B_U→B_V\`, induce ring restriction \`Γ(B_V)→Γ(B_U)\` and prove it commutes with literal \`τ_V.appTop\`, \`τ_U.appTop\`. Only then restrict to \`A^τ\). Full invariant-localization and scheme-gluing claims cannot be made merely from the existence of this ring map.
+
+**Acceptance:** code committed to original existing Faltings branch, no Lean/Lake/CI/axiom report, no new branch. Neither Faltings 1984 RR nor the 2021 degeneration paper is marked complete.
