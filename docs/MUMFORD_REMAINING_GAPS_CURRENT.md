@@ -1,3 +1,7 @@
+# Checked update: original native pullback gauge
+
+The genuine native pullbackChartIso now commutes with the forced original frame-gauge sheaf map. The actual pulled coefficient/cocycle and squared whole-section multiplication square also passed, with six ordinary standard-only reports. Three compatibility facades remain uncompiled. Next are the intrinsic squared-sheaf comparison and actual arithmetic omega frames, followed by unrelated-cover and fixed-reference descent. See [the checked scope](MUMFORD_ORIGINAL_NATIVE_GAUGE_PULLBACK_2026-10-13.md).
+
 # Checked update: original whole-sheaf frame gauge
 
 The actual chart-gauge sheaf morphism and its literal chart-frame coefficient are checked. It is proved equal to the intrinsic frame-change map through the same original module sheaf. Two narrow producers and an ordinary four-report audit passed; the two import-preserving compatibility facades remain uncompiled. Native pullback-chart naturality, the squared sheaf comparison and global fixed-reference descent remain the next map-level boundaries. See [the checked scope](MUMFORD_ORIGINAL_WHOLE_SHEAF_GAUGE_2026-10-13.md).
