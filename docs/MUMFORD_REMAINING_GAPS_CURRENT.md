@@ -1,5 +1,11 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked semilinear fixed-scalar bridge
+
+The three narrow semilinear determinant/exterior cores and their five-endpoint ordinary audit now pass. They preserve actual bases, coefficient-field transport, native scalar extension and the independent commuting module-map square. See [the checked bridge note](MUMFORD_SEMILINEAR_FIXED_SCALAR_2026-10-13.md). The three old import-preserving facades remain explicitly uncompiled.
+
+This closes the algebraic H12-B scalar bridge conditional on genuine coefficient-map coherence. It does not certify the original curve H0/reference-generator chain. Next: construct the actual frame/principal-span/fixed-ideal component maps and prove their naturality; verify the native original H0 and scalar-restriction prerequisites; then assemble the original H4 tensor/inverse-dual squares. Global norm descent, canonical Mumford section/orders, scalar normalization and full DRR remain open. Earlier source-only descriptions below are historical and continue to apply to the unchecked original geometry.
+
 ## 2026-10-13 checked original determinant-map input
 
 The unchanged `SerreLambda/IntegralDeterminantLineMaps` producer and its new ordinary eight-endpoint audit passed. The actual integral determinant map retains generator normalization, exact composition and basis-change scalars. See [the validation note](MUMFORD_INTEGRAL_DETERMINANT_MAPS_2026-10-13.md). The independently supplied coefficient map and its integral lattice-image equality remain hypotheses to be produced by the original geometry; the H4 squares and global Mumford are still open. This checked input is now reusable by the semilinear field-transport and DRR two-term determinant slices.
