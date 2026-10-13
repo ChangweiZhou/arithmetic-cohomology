@@ -111,9 +111,8 @@ theorem complexFibreOriginalSymmetricOrderedChartRingSwap_involutive
   have hh : (τ ≫ τ).appTop.hom a = a := by
     rw [complexFibreOriginalSymmetricOrderedChartSwap_involutive]
     simp
-  simpa only [complexFibreOriginalSymmetricOrderedChartRingSwap,
-    RingEquiv.ofBijective_apply, Scheme.Hom.comp_appTop,
-    CommRingCat.comp_apply] using hh
+  change τ.appTop.hom (τ.appTop.hom a) = a
+  simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using hh
 
 /-- The ACTUAL induced section-ring swap is an ℂ-ALGEBRA
 automorphism; its scalar covariance follows from the original
@@ -137,6 +136,8 @@ noncomputable def complexFibreOriginalSymmetricOrderedChartAlgSwap :
       ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv ≫ f.appTop) ≫ τ.appTop =
         (Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv ≫ f.appTop
     rw [Category.assoc, ← Scheme.Hom.comp_appTop, hbase]
+  change τ.appTop.hom ((affineSectionScalarMap f ⊤).hom c) =
+    (affineSectionScalarMap f ⊤).hom c
   exact congrArg (fun g : CommRingCat.of ℂ ⟶
       Γ(complexFibreOriginalSymmetricOrderedChart C σ U, ⊤) =>
         g.hom c) hscalar
