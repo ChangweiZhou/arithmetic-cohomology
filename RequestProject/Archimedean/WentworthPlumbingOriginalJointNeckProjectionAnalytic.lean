@@ -82,12 +82,12 @@ theorem OriginalFixedTwoCurvePlumbing.parameter_in_jointNeckChart
   obtain ⟨tz,hVal⟩ := hSource
   have hCoord : tz.val = w := by
     have hRight := E.right_inv hw
-    rw [← hVal,P.jointNeckOpenChartAt_apply] at hRight
-    exact hRight.symm
+    rw [hVal,P.jointNeckOpenChartAt_apply] at hRight
+    exact hRight
   calc
     P.parameterProjection (E.symm w) =
         P.parameterProjection (P.jointNeckPoint tz) := by
-          rw [← hVal]
+          rw [hVal]
     _ = tz.val.1 := P.jointNeckPoint_over_parameter tz
     _ = w.1 := congrArg Prod.fst hCoord
 
@@ -115,7 +115,7 @@ theorem OriginalFixedTwoCurvePlumbing.parameter_in_jointNeckChart_analyticOnNhd
   have hAnalytic :
       AnalyticOnNhd ℂ (fun w : ℂ × ℂ => w.1) E.target :=
     analyticOnNhd_fst
-  exact AnalyticOnNhd.congr E.open_target hAnalytic hEq.symm
+  exact AnalyticOnNhd.congr E.open_target hAnalytic hEq
 
 /-- The ACTUAL holomorphic two-variable original separating
 plumbing coordinate exchange, retaining the same
