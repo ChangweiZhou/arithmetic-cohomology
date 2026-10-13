@@ -3097,3 +3097,56 @@ The actual affine source, true original sheaf map, nilpotent ring carriers and g
 **Next bisection:** derive local uniqueness by reducing arbitrary \`g:Spec S_U→Spec R\` to \`Spec.map ψ\` via pinned \`Spec.map_surjective\`. From \`q_U≫g=f\` and the true \`B_U.isoSpec\`, use \`Spec.map_inj\` to compare coefficient maps after the literal injection \`S_U→A_U\`. Then invoke iteration-64 strict uniqueness of ring lift. Separately, use original cocone/universal diagram to make the local factorizations a compatible family on original nested U⊆V, before gluing globally.
 
 **Acceptance:** source and updated gap ledger committed on existing original Faltings branch. No Lean/Lake/CI/kernel/axiom proof receipt or new branch; Parshin untouched.
+
+
+## Iteration 67 — actual original local q_U satisfies unique affine-target quotient factorization (U)
+
+**Starting iteration-66 ledger head:** \`5e98b4d2fdaddc307082229174851b53432b2a4d\`.
+**New source commit:** \`b5745a9af0d186318b7b98f0ec0271ddf88e84be\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricLocalAffineUniversal.lean\`.
+
+### Backward bisection and exact original amendment
+
+The iteration-66 genuine original affine scheme factor map \`Q_U=Spec S_U→Spec R\` exists for every \`f:B_U→Spec R\` invariant under the ACTUAL original scheme swap, but without uniqueness one cannot claim any categorical quotient property. Moreover **scheme-point surjectivity alone is not a legitimate substitute for scheme morphism cancellation**.
+
+Iteration 67 proves the missing affine-target uniqueness by actual invariant ring geometry:
+1. For **arbitrary** morphisms \`g,h:Q_U=Spec S_U→Spec R\` with \`q_U≫g=q_U≫h\`, use pinned \`Spec.preimage\` and \`Spec.map_preimage\` to write \`g=Spec.map ψ_g\` and \`h=Spec.map ψ_h\`, where \`ψ_g,ψ_h:R→S_U\`.
+2. The *same* original \`q_U=B_U.isoSpec.hom≫Spec.map(inc)\` has the literal invariant ring inclusion \`inc:S_U↪A_U=Γ(B_U,⊤)\`. Cancel the actual **scheme isomorphism** \`B_U.isoSpec\` and apply pinned \`Spec.map_inj\`, obtaining the exact coefficient equality \`ψ_g≫inc=ψ_h≫inc\`.
+3. Injectivity of the true invariant subalgebra subtype inclusion implies \`ψ_g=ψ_h\`; by faithfulness of Spec, \`g=h\` AS WHOLE SCHEME MORPHISMS. No reducedness or rational-point condition is used.
+4. Combine this \`complexFibreOriginalSymmetricLocalAffineTarget_cancel\` with iteration 66's actual original factorization to prove \`complexFibreOriginalSymmetricLocalAffineTarget_existsUnique\`:
+\[
+   \forall R\ {\rm commutative},\;
+   \forall f:B_U\to\operatorname{Spec}R,\;
+   \tau_U\gg f=f
+   \quad\Longrightarrow\quad
+   \exists!\bar f:Q_U\to\operatorname{Spec}R,\quad
+   q_U\gg\bar f=f.
+\]
+This is the **real local affine-target categorical quotient property** as an uncompiled Lean candidate U, not the global quotient and not the arbitrary nonaffine target theorem.
+
+### Remaining gaps after iteration 67
+
+| ID | Exact first missing mathematical producer | Status |
+|---|---|---|
+| G-0 | Parser/elaboration/kernel/axiom certification for original symmetric quotient sources 9–67, especially local ΓSpec and colimit | U, no build |
+| J-0/I-0 | Original first-jet and complex-point cokernel filtration | Narrow P as independently reported; downstream remains M |
+| I-1 | Original product-ideal length-two quotient and collision, H¹/Čech/S6, determinant and metrics | M |
+| S1c–S2b | True original affine source/quotient atlas, invariant principal localizations and overlap/triple scheme structure | U 17–55 |
+| S2c source/target | Original source/quotient diagram colimits, global q, actual q chart equations, q surjective and swap invariant | U 56–63 |
+| S2c local ring/coefficients | Genuine fixed-ring equalizer and actual affine target ΓSpec ring map invariant under scheme swap | U 64–65 |
+| S2c affine factor existence | True original q_U factorization \`q_U≫bar f=f\` for invariant \`f:B_U→Spec R\` | U 66 |
+| **S2c local affine factor uniqueness** | Cancellation of q_U against arbitrary affine target morphisms, combined with existence to give unique factorization | **U iteration 67** |
+| **S2c global affine target** | **For \`f:B→Spec R\` invariant under the TRUE original global τ_B, construct compatible local \`f_U:Q_U→Spec R\` by the iteration-67 unique local factors and show they form an actual cocone on the ORIGINAL quotient diagram. Use its *genuine* colimit to construct \`bar f:𝒬_glued→Spec R\` with \`q≫bar f=f\`; prove uniqueness on target affine charts.** | **M — next first leaf** |
+| S2c arbitrary Y | Extend categorical factorization and uniqueness to every target scheme Y; manage nonaffine target open preimages and descent | M |
+| S2c finite/separated/diagonal | Establish actual cartesian local q pullbacks, finite/global proper, target separated and correct original diagonal ramification/length-two collision | M |
+| S3/S4 | Descend true original universal finite-flat degree-two divisor D and Cartier line/ideal | M |
+| M1–M4 | Global original smooth Green O(p), normalized Bergman/Hodge area, theta/determinant insertion | M |
+| R1–R4 | Genuine original arithmetic RR horizontal, vertical, infinity and principal relations/decomposition | M |
+| V1/H1 | Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Mumford/Noether and elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original divisor/H⁰-unit class zeta and cover pole | M |
+| D1–D3 | Faltings 2021 moving semistable/plumbing Green/period/δ | M |
+
+**Next bisection:** for any true global affine-target \`f:B→Spec R\` satisfying \`τ_B≫f=f\`, restrict it to each original \`j_U:B_U→B\`, show this is fixed by \`τ_U\` via the checked original j_U swap square, and obtain the **unique** \`Q_U→Spec R\` factor from iteration 67. Use the actual original nested \`r_UV, t_UV\` q/r/t square and the affine-target cancellation of q_U to prove local factors are natural. Then invoke pinned colimit.desc. Do not assume the local universal factors agree without proof, and do not generalize to arbitrary Y before this cocone is built.
+
+**Acceptance:** source and updated gap ledger pushed to existing Faltings branch; no Lean/Lake/CI/parser/kernel/axiom receipt, no new branch, Parshin unchanged.
