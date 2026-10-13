@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarUnitFormL2Equivalence
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFormToL2_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFormToL2_inner
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormToUnitL2_norm
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv_ofSmooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormL2Equiv_dbar
