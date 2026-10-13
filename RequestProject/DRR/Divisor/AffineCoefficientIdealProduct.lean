@@ -147,6 +147,42 @@ section inclusion IP -> P, modulo (IJ)P. -/
           (coefficientIdealBase R S P J)).mkQ x) =
         (coefficientIdealProductBase R S P I J).mkQ (x : P) := rfl
 
+/-- The actual R-linear composite inclusion through I*P:
+(IJ)*P -> I*P -> P. It uses the already constructed product
+inclusion and the original submodule embedding. -/
+def coefficientProductInclusionThroughLeft (I J : Ideal S) :
+    coefficientIdealProductBase R S P I J →ₗ[R] P :=
+  (coefficientIdealBase R S P I).subtype ∘ₗ
+    Submodule.inclusion (coefficientIdealProduct_le_left R S P I J)
+
+/-- The actual R-linear composite inclusion through J*P. -/
+def coefficientProductInclusionThroughRight (I J : Ideal S) :
+    coefficientIdealProductBase R S P I J →ₗ[R] P :=
+  (coefficientIdealBase R S P J).subtype ∘ₗ
+    Submodule.inclusion (coefficientIdealProduct_le_right R S P I J)
+
+/-- The two *geometric coefficient* inclusion paths into P are STRICTLY
+the same map: both send an original product-ideal section to itself.
+This is the local multiplication square that the global original sheaf
+double-insertion square must transport to the actual Čech/S6 model.
+No CUBE equation, arbitrary comparison, or determinant class is used. -/
+theorem coefficientProductInclusions_commute (I J : Ideal S) :
+    coefficientProductInclusionThroughLeft R S P I J =
+      coefficientProductInclusionThroughRight R S P I J := by
+  apply LinearMap.ext
+  intro x
+  rfl
+
+/-- Both sides of the original local multiplication square literally
+are the product-ideal section, in any coefficient module P. -/
+@[simp] theorem coefficientProductInclusionThroughLeft_apply
+    (I J : Ideal S) (x : coefficientIdealProductBase R S P I J) :
+    coefficientProductInclusionThroughLeft R S P I J x = (x : P) := rfl
+
+@[simp] theorem coefficientProductInclusionThroughRight_apply
+    (I J : Ideal S) (x : coefficientIdealProductBase R S P I J) :
+    coefficientProductInclusionThroughRight R S P I J x = (x : P) := rfl
+
 variable {K : Type*} [Field K] [Algebra R K] [FaithfulSMul R K]
 
 /-- ORIGINAL coefficient module P, two true Cartier ideal actions,
