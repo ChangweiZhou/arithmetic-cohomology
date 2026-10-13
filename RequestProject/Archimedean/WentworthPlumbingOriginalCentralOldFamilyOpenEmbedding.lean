@@ -128,7 +128,10 @@ theorem OriginalFixedTwoCurvePlumbing.oldOpenSubset_localPreimage_isOpen
       have hVmem :
           (⟨zw.val,zw.property,ht⟩ :
             P.CentralNodeNoncentral) ∈ V := by
-        exact hOld ▸ hx
+        change P.centralNoncentralIntoOld
+          ⟨zw.val,zw.property,ht⟩ ∈ U
+        rw [hOld]
+        exact hx
       exact ⟨(hW_iff ⟨zw.val,zw.property,ht⟩).mp hVmem,
         ⟨zw.property,ht⟩⟩
     · intro hRaw
