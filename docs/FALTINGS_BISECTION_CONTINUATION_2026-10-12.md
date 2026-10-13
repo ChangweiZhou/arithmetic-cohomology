@@ -1203,3 +1203,69 @@ where \`g_Γ\` is the ring map from the SAME original \`g\`.
 **Next iteration 34:** build the literal composite \`S[1/n]→Γ(O)^{τ_O}→Γ(O)\` using iteration 30's \`AlgEquiv\`, prove its value on \`s/1\` by \`AlgEquiv.commutes\`, and finish equality with \`g_Γ\` using the pinned \`IsLocalization.ringHom_ext\`. Then proceed to original U,V quotient overlap gluing.
 
 **Acceptance:** all source committed to existing Faltings branch, no Lean/Lake/CI/kernel/axiom proof acceptance.
+
+
+## Iteration 34 — full agreement of actual geometric quotient localization with original sheaf fixed-localization (U)
+
+**Starting HEAD:** \`1ee135c82160a88207df500bb56f431ce4678c0c\`.
+**Source commit:** \`f32dab5ba618409e12c3324f4114249feb90e98f\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNormalizedLocalizationAgreement.lean\`.
+
+### Backward bisection and source amendment
+
+The first remaining S2b-C4 leaf was equality of TWO actually constructed maps from the same original invariant localization to the same actual original regular-section ring:
+\[
+ \underbrace{\phi_{\mathrm{geom}}}_{\substack{\text{actual original scheme}\\
+            g:D_{B_U}(n)\to\operatorname{Spec}S[1/n]}}
+ :
+ S[1/n]\to L=\Gamma(D_{B_U}(n),\mathcal O),
+\]
+versus
+\[
+ \underbrace{\phi_{\mathrm{fixed}}}_{\substack{\text{actual sheaf localization}\\
+             S[1/n]\xrightarrow{\sim}L^{\tau_O}\hookrightarrow L}}
+ :
+ S[1/n]\to L.
+\]
+Both had been named and derived, but claiming they coincide simply because they are "canonical" would leave a material map-level mathematical hole.
+
+**Iteration 34 produces this equality at the real ring-homomorphism level.** The new source:
+1. Forms \`complexFibreOriginalSymmetricNormAwayFixedSheafRingMap\` as the ACTUAL original section fixed-subalgebra inclusion following the iteration-30 S-algebra equivalence, retaining the real original \`O.ι.appTop\` restriction and local scheme swap \`τ_O\`.
+2. Proves \`...FixedSheafRingMap_onInvariant\` from the literal \`AlgEquiv.commutes\` and the exact original equivariant sheaf map: \`φ_fixed(s/1) = O.ι.appTop(s)\`, for every \`s∈S\`.
+3. The previous iteration 33 already proved the *same* equality for \`φ_geom\`, using actual \`q_U\` sheaf coefficients and the normalized scheme map from iteration 32.
+4. Apply pinned \`IsLocalization.ringHom_ext (Submonoid.powers n)\` to these two original ring homomorphisms; the equality on S yields
+\[
+   \phi_{\mathrm{geom}}=\phi_{\mathrm{fixed}}
+      : S[1/n]\longrightarrow \Gamma(D_{B_U}(n),\mathcal O).
+\]
+This is a **full ring-map normalization statement**, not only an isomorphism of abstract source and target rings. The genuine original geometric morphism and local invariant-sheaf equivalence are thereby compared at the same source objects.
+
+The equality is **U source-only** until Lean compilation/kernel checks. The next mathematical work is DIFFERENT original affine U,V chart overlap descent; equality within each U's localized principal subchart does not imply the global quotient can be glued without further overlap maps/cocycles.
+
+### Remaining gaps after iteration 34
+
+| ID | Exact remaining original producer | State |
+|---|---|---|
+| G-0 | Lean elaboration, kernel and axiom receipts for iterations 9–34 (especially dependent ΓSpec naturality/localization) plus original finite-flat double D | U, not compiled |
+| S1c/S1d | Genuine original W_U≅U×U cover, finite local q_U and original scheme swap | U 17–20 |
+| S2a/S2b geometry | Real original nested invariant ring restrictions/triple cocycle and affine pair intersections | U 21–23 |
+| S2b-A–C2 | Genuine equivariant localization, orbit-norm basic covers, original local swap/sheaf invariant comparison | U 24–30 |
+| S2b-C3 | Cartesian q_U norm-principal square and exact target Spec-localization normalization | U 31–32 |
+| S2b-C4 base | Equality of actual localized geometric coefficient map with real original restriction on all S | U 33 |
+| **S2b-C4 full normalization** | Actual localized original q_U geometric ring map equals inclusion of iteration-30 genuine fixed sheaf localization for every element of S[1/n] | **U source added iteration 34** |
+| **S2b-D1** | **For arbitrary original U,V, with T=U∩V affine, prove the two original quotient chart target restrictions \`Q_T→Q_U\`, \`Q_T→Q_V\` are the actual scheme maps dual to the nested original invariant-ring restrictions; establish commuting squares with \`B_T→B_U,B_V\`** | **M — first next mathematical leaf** |
+| S2b-D2 | Prove that these quotient target transition morphisms are open immersions with correct ranges on actual mixed overlap orbits, via the invariant-principal cover/localization and finite-orbit avoidance | M |
+| S2b-D3 | Prove triple quotient-overlap cocycles and effective gluing of the actual original fixed-ring structure sheaves | M |
+| S2c | Construct global separated original Sym²(X_C), geometric/categorical quotient and diagonal ramification | M |
+| S3,S4 | Descend actual original finite-flat universal D and Cartier ideal, prove universal effective degree-two divisor | M |
+| I1–I3 | Original two-stage exact sheaf/Čech/S6 H0/H1 determinant/sign/norm diagrams | M |
+| M1–M4 | Global original smooth Green metric, canonical Bergman area and theta/insertion comparison | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Original Haar/effectiveness/Hodge-height/component intersections/positivity | M |
+| N1,N2 | Original global Mumford/Noether and elliptic η/δ/Quillen normalizations | M |
+| Z1–Z4 | Real original divisor/H0-unit lattice class pole and covering geometry | M |
+| D1–D3 | Original 2021 genuine semistable plumbing family and uniform moving Green/period/δ | M |
+
+**Next bisection:** transport the nested original affine curve scheme map \`B_T→B_U\` to the actual quotient chart schemes using the *already proved* \`ρ_{TU}:S_U→S_T\` and pinned \`Spec.map\`. Prove that this quotient transition commutes with BOTH real source maps \`q_U,q_T\` as scheme morphisms, not merely at the level of coordinate ring equations. Only then investigate whether the transition \`Q_T→Q_U\` is an OPEN IMMERSION and supports effective quotient gluing.
+
+**Acceptance:** source directly committed to existing Faltings branch; no Lean/Lake/CI/kernel validation; all global 1984/2021 endpoints remain open.
