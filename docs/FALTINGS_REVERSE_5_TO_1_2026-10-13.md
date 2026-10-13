@@ -265,3 +265,26 @@ All five user-requested priorities have now been traversed
 in exact order 5→4→3→2→1, with two extra bisections on gap 1.
 The endpoint and acceptance boundaries for 5,4,3,2 remain
 as recorded. This is source U, not a kernel-verified completion.
+
+
+## Iteration 84 — reverse gap 5: original vertical ideal directly from the base prime
+
+**Leaf closed at source:** `OriginalVerticalIdealFromBase.lean` gives the
+actual identity `I(X_v/X) = I(Spec κ(v)/Spec O_K).comap C.f` and
+the exact restriction `I_v.comap E.ι = I_base.comap (E.ι ≫ C.f)`.
+It independently identifies the true meeting fibre immersion kernel
+with that same pulled-back base ideal. These are **sheaf equalities**,
+not hypothetical intersection-length coefficients; they reuse pinned
+closed-immersion kernel/base-change and `IdealSheafData.comap_comp`.
+
+**First missing leaf:** prove the stalk localization comparison
+`ker(O_(E,e)→O_(E_v,z)) = image(I_v(x)→O_(E,e))` using the genuine
+affine ring-pushout quotient of iteration 78 and actual stalk germs.
+Then use the existing Artinian finite-length producer to obtain the
+H×V finite contribution and original vertical Euler increment.
+
+**Gap 5 status:** U-84 for the direct original sheaf producer; M for
+the stalk/kernel, actual RR, Noether, zeta and 2021 endpoints.
+
+**Acceptance:** no compiler, kernel, or axiom audit. Original
+mathematical hypotheses and surface maps unchanged; no `sorry`.
