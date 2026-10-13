@@ -1,3 +1,9 @@
+## 2026-10-13: original projective coordinate differentials and signs
+
+Three unchanged existing producers are now checked: `ProjectiveCoordinateDifferentials`, `ProjectiveRatioJacobianDeterminant`, and `ProjectiveComplementOrientation`. They derive the actual two-chart ratio/differential formulas, Jacobian determinant, and complementary-coordinate orientation. All three local checks and the ordinary six-report audit passed; no comparison or sign premise was supplied. See `MUMFORD_ORIGINAL_PROJECTIVE_DIFFERENTIALS_2026-10-13.md`.
+
+The next protected-free existing step is the literal naturally ordered differential matrix and its action. Actual sheaf bases and the full ambient top-differential isomorphism still require their own checked joins. The paused coefficient-change source was not traversed; any replacement must use the same original maps and separately qualified permitted inputs.
+
 ## 2026-10-13: actual conormal unit normalization and same-sheaf atlas coherence
 
 Checked `OriginalConormalIntrinsicNormalization` and `OriginalConormalIntrinsicAtlasCoherence` now prove the coefficient-one local generator equation through the actual sheafification unit, and literal identity/composition/inverse laws for atlas changes of the same original conormal sheaf. The arithmetic maps specialize to `conormalCover`, `conormalCoordinates` and `arithmeticConormalDeterminant`; no target normalization or comparison square is supplied. Three producers and the ordinary nine-report audit passed across the retained narrow checks, with only standard Lean axioms.

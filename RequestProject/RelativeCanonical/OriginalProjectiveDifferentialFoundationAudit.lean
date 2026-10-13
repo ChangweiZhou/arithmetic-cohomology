@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ProjectiveCoordinateDifferentials
+import RequestProject.Archimedean.ProjectiveRatioJacobianDeterminant
+import RequestProject.Archimedean.ProjectiveComplementOrientation
+
+#print axioms ArithCoh.Projective.coordinateSection_comp_twoCharts
+#print axioms ArithCoh.Projective.coordinateSection_derivation_transition
+#print axioms ArithCoh.Projective.coordinateSection_kaehler_transition
+#print axioms ArithCoh.Projective.projectiveRatioJacobian_det
+#print axioms ArithCoh.Projective.projectiveComplementPermutationMatrix_det
+#print axioms ArithCoh.Projective.projectiveComplementSwapMatrix_det
