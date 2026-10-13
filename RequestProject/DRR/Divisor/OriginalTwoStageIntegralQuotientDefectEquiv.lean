@@ -103,7 +103,7 @@ theorem TwoTermHom.bijective_f0_of_quasiIso_and_bijective_f1
         TwoTermH1 dA) = 0 := by
       rw [TwoTermHom.H1map_mk]
       apply (Submodule.Quotient.mk_eq_zero _).mpr
-      exact ⟨y, hb⟩
+      exact ⟨y, hb.symm⟩
     have hz : (Submodule.Quotient.mk b : TwoTermH1 dA) = 0 :=
       hf.2.1 (by simpa only [map_zero] using hq)
     obtain ⟨x, hx⟩ := (Submodule.Quotient.mk_eq_zero _).mp hz
