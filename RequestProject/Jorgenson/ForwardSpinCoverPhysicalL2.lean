@@ -44,7 +44,7 @@ Remaining separate cuts: original physical C²/closed Laplace graph,
 the anti-invariant spin-section operator, and canonical Quillen
 metric/zero-mode normalization.
 
-No Lean/Lake compilation or CI. Uncompiled source proof candidates.
+The original physical measure and deck maps are constructed explicitly below.
 -/
 
 @[expose] public noncomputable section
@@ -177,8 +177,7 @@ theorem originalCoverPhysicalQuotient_measurePreserving
       (originalCoverPhysicalQuotientHomeomorph c a b hb)
       (originalCoverPhysicalQuotientArea c a b hb)
       (volume : Measure (UnitAddTorus (Fin 2))) :=
-  ⟨(originalCoverPhysicalQuotientHomeomorph c a b hb).
-      continuous.measurable,
+  ⟨(originalCoverPhysicalQuotientHomeomorph c a b hb).continuous.measurable,
     originalCoverPhysicalQuotientHomeomorph_map_area c a b hb⟩
 
 /-- Original PHYSICAL complex-cover L² is unitarily identified
@@ -231,6 +230,9 @@ theorem originalCoverPhysicalDeckHomeomorph_mk
   let e := originalCoverPhysicalQuotientHomeomorph c a b hb
   apply e.injective
   have hdeck := originalCoverPhysicalDeckCoordinate_eq_halfTurn c a b hb
+  change e (e.symm (originalCoverDeckHalfTurn c + e (QuotientAddGroup.mk z))) =
+    e (QuotientAddGroup.mk (z+originalCoverPhysicalDeckDisplacement c a b))
+  rw [e.apply_symm_apply]
   change originalCoverDeckHalfTurn c +
       originalCoverPhysicalCoordinatesHom c a b hb z =
     originalCoverPhysicalCoordinatesHom c a b hb
@@ -247,9 +249,10 @@ theorem originalCoverPhysicalDeckHomeomorph_involutive
       (originalCoverPhysicalDeckHomeomorph c a b hb z) = z := by
   let e := originalCoverPhysicalQuotientHomeomorph c a b hb
   apply e.injective
-  change originalCoverDeckHalfTurn c +
-      (originalCoverDeckHalfTurn c + e z) = e z
-  rw [← add_assoc,originalCoverDeckHalfTurn_add_self,zero_add]
+  change e (e.symm (originalCoverDeckHalfTurn c +
+      e (e.symm (originalCoverDeckHalfTurn c + e z)))) = e z
+  rw [e.apply_symm_apply, e.apply_symm_apply,
+    ← add_assoc, originalCoverDeckHalfTurn_add_self, zero_add]
 
 /-- THE ORIGINAL PHYSICAL COVER deck unitary on its genuine
 Euclidean-period quotient L² measure. The map is constructed from
