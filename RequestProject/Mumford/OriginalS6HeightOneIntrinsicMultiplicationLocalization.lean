@@ -154,8 +154,8 @@ theorem originalHeightOneOuterMultiplication_of_intrinsic_eq
       (originalOmegaLocalizedMultiplication C E b v) := by
   rw [originalOmegaHeightOneAtlasChange_eq_intrinsic C E a b v,
       originalOmegaSquaredHeightOneAtlasChange_eq_intrinsic C E a b v]
-  have ha := originalHeightOneIntrinsicOmegaMultiplication_factor C E a b v
-  have hb := originalHeightOneIntrinsicOmegaMultiplication_factor C E b a v
+  have ha := originalHeightOneIntrinsicOmegaMultiplication_factor C E a v
+  have hb := originalHeightOneIntrinsicOmegaMultiplication_factor C E b v
   exact intrinsicMultiplicationOfChart_square_of_eq
     (originalHeightOneIntrinsicOmegaChartEquiv C E a v)
     (originalHeightOneIntrinsicOmegaSquaredChartEquiv C E a v)
@@ -186,7 +186,7 @@ theorem originalHeightOneIntrinsicMultiplication_eq_of_outer
     (originalHeightOneIntrinsicOmegaSquaredChartEquiv C E b v)
     (originalOmegaLocalizedMultiplication C E a v)
     (originalOmegaLocalizedMultiplication C E b v) h
-  simpa only [originalHeightOneIntrinsicOmegaMultiplication_factor C E a b v,
-    originalHeightOneIntrinsicOmegaMultiplication_factor C E b a v] using h'
+  simpa only [originalHeightOneIntrinsicOmegaMultiplication_factor C E a v,
+    originalHeightOneIntrinsicOmegaMultiplication_factor C E b v] using h'
 
 end ArithCoh.Mumford.OriginalS6Divisor
