@@ -1,0 +1,9 @@
+import RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore
+
+#print axioms ArithCoh.SerreLambda.chartTensorIso_homEquiv
+#print axioms ArithCoh.SerreLambda.chartTensorIso_section
+#print axioms ArithCoh.SerreLambda.tensorLineFrameIso
+#print axioms ArithCoh.SerreLambda.tensorLineCoordinate
+#print axioms ArithCoh.SerreLambda.tensorLineCoordinate_tmul
+#print axioms ArithCoh.SerreLambda.sheafTensorSection_surjective_on_frame
+#print axioms ArithCoh.SerreLambda.lineFrameIso_inv_coordinates
