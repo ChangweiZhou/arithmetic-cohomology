@@ -1,0 +1,11 @@
+import RequestProject.SerreLambda.IntegralSerreDeterminantNaturalityCore
+
+#print axioms ArithCoh.SerreLambda.determinantScalar_fin_reversedDualProd_mul
+#print axioms ArithCoh.SerreLambda.genericDifferentialRank_quasiIso
+#print axioms ArithCoh.SerreLambda.dualCone_normalization_sign
+#print axioms ArithCoh.SerreLambda.integralDualBasis_finProdBasis_map
+#print axioms ArithCoh.SerreLambda.integralConeScalar_dual_normalized_mul
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_coordinate
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_naturality_with_sections
+#print axioms ArithCoh.SerreLambda.integralDualDeterminant_naturality
+#print axioms ArithCoh.SerreLambda.integralSerreDeterminant_naturality
