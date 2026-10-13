@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreScalarCompactChartExtension
 public import RequestProject.Archimedean.WentworthScalarCoordinateEnergy
+public import RequestProject.Archimedean.ComplexFibreScalarRealDiskPointwise
 
 set_option autoImplicit false
 
@@ -19,36 +20,6 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance scalarRealChartExtensionTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
-
-/-- The real part of the constructed compact coordinate extension. -/
-def complexFibreScalarRealChartExtension
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ O) (B : Set ℂ) (hB : IsCompact B)
-    (hBj : B ⊆ (complexFibreLineFrameChart C σ hSmooth O j).target) : ℂ → ℝ :=
-  Complex.reCLM ∘ complexFibreScalarCompactChartExtension C σ hSmooth f j B hB hBj
-
-theorem complexFibreScalarRealChartExtension_smooth
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ O) (B : Set ℂ) (hB : IsCompact B)
-    (hBj : B ⊆ (complexFibreLineFrameChart C σ hSmooth O j).target) :
-    ContDiff ℝ ∞ (complexFibreScalarRealChartExtension C σ hSmooth f j B hB hBj) :=
-  Complex.reCLM.contDiff.comp
-    (complexFibreScalarCompactChartExtension C σ hSmooth f j B hB hBj).contDiff
-
-/-- The real-valued premise is on the original geometric scalar itself. -/
-theorem complexFibreScalarRealChartExtension_germ
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (hf : ∀ p, (f.val p).im = 0)
-    (j : ComplexFibreLineFrameChartIndex C σ O) (B : Set ℂ) (hB : IsCompact B)
-    (hBj : B ⊆ (complexFibreLineFrameChart C σ hSmooth O j).target) :
-    (fun z => (complexFibreScalarRealChartExtension C σ hSmooth f j B hB hBj z : ℂ))
-      =ᶠ[𝓝ˢ B] complexFibreScalarInChart C σ hSmooth f.val j.center := by
-  filter_upwards [complexFibreScalarCompactChartExtension_germ C σ hSmooth f j B hB hBj]
-    with z hz
-  change ((complexFibreScalarCompactChartExtension C σ hSmooth f j B hB hBj z).re : ℂ) = _
-  rw [hz]
-  apply Complex.ext
-  · rfl
-  · simp only [Complex.ofReal_im, complexFibreScalarInChart, Function.comp_apply, hf]
 
 theorem complexFibreScalarRealChartExtension_dbar
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (hf : ∀ p, (f.val p).im = 0)

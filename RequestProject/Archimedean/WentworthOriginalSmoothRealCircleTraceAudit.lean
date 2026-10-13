@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreSmoothRealCircleTraceCore
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealChartExtension_germ
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_smooth
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_circle_value
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskTrace_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreScalarCircleTraceLinearMap
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceAt
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_congr_values
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_congr_circle_values

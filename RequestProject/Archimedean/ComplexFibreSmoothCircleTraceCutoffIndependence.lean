@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreIntegratedRealSingleTrace
 public import RequestProject.Archimedean.ComplexFibreScalarCircleMass
+public import RequestProject.Archimedean.ComplexFibreSmoothRealCircleTraceCore
 
 set_option autoImplicit false
 
@@ -23,46 +24,6 @@ individual traces T_a,T_b with the completed difference D_{a,b}.
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
 open ArithCoh.Curves
 open scoped ContDiff Topology
-
-namespace ArithCoh.Archimedean.WentworthCircle
-
-/-- Equality of actual underlying periodic real values gives equality
-of the corresponding genuine Haar-L² circle traces, regardless of
-proof witnesses for regularity and periodicity. -/
-theorem periodicTrace_congr_values
-    (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g)
-    (hp : Function.Periodic f (2 * Real.pi))
-    (hq : Function.Periodic g (2 * Real.pi))
-    (hfg : ∀ θ, f θ = g θ) :
-    periodicTrace f hf hp = periodicTrace g hg hq := by
-  have he : f = g := funext hfg
-  subst g
-  rfl
-
-end ArithCoh.Archimedean.WentworthCircle
-
-namespace ArithCoh.Archimedean.WentworthCollar
-
-open WentworthCircle
-
-/-- Literal equality of the original smooth Cartesian fields at one
-physical circle implies equality of their actual Haar-L² circle traces. -/
-theorem roundDiskTrace_congr_circle_values
-    (u v : Plane → ℝ) (hu : ContDiff ℝ 2 u)
-    (hv : ContDiff ℝ 2 v) (t : ℝ)
-    (h : ∀ θ, logPullback u (t, θ) = logPullback v (t, θ)) :
-    roundDiskTrace u hu t = roundDiskTrace v hv t := by
-  change periodicTrace (fun θ => logPullback u (t, θ))
-      ((contDiff_logPullback hu).continuous.comp
-        (continuous_const.prodMk continuous_id))
-      (logPullback_periodic u t) =
-    periodicTrace (fun θ => logPullback v (t, θ))
-      ((contDiff_logPullback hv).continuous.comp
-        (continuous_const.prodMk continuous_id))
-      (logPullback_periodic v t)
-  exact periodicTrace_congr_values _ _ _ _ _ _ h
-
-end ArithCoh.Archimedean.WentworthCollar
 
 namespace ArithCoh.Archimedean
 

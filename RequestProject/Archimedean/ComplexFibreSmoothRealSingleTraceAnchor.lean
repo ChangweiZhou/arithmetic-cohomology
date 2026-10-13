@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.ComplexFibreUniformRealAreaAnchor
 public import RequestProject.Archimedean.ComplexFibreSmoothRealTraceDifference
 public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceEnergyBound
+public import RequestProject.Archimedean.ComplexFibreSmoothRealCircleTraceCore
 
 set_option autoImplicit false
 
@@ -41,18 +42,6 @@ local instance smoothRealSingleTraceTopology :
 
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
-
-/-- An original smooth real circle trace, not a trace difference.
-The real-projection map is only REAL-linear as required. -/
-def complexFibreSmoothScalarRealCircleTraceAt
-    (j : ComplexFibreLineFrameChartIndex C σ O)
-    (b : ℝ)
-    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target) :
-    complexFibreSmoothScalarSubmodule C σ hSmooth →ₗ[ℝ]
-      WentworthCircle.H :=
-  (complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj b).comp
-    (complexFibreSmoothScalarRealProjectionLinear C σ hSmooth)
 
 /-- The actual original real smooth circle trace has a bound against
 the full original scalar graph norm with a constant depending only on
