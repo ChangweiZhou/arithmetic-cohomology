@@ -972,3 +972,57 @@ This source drafts the **ℂ-algebra structure and equivariance** input for the 
 **Next iteration 30:** connect the exact true original sheaf \`appTop\` restriction map to its finite localization at the actual fixed norm. Derive the required scalar-tower coherence from the same \`Spec ℂ\` commuting square (do not pass it as an artificial new field), then instantiate the generic fixed-localization result with the literal restricted original \`τ_{U,O}\` automorphism from this iteration.
 
 **Acceptance:** code committed directly to original branch; no Lean/Lake/CI, theorem elaboration or axiom check. All proposed proofs remain U.
+
+
+## Iteration 30 — actual original invariant quotient sheaf localization comparison (U)
+
+**Starting HEAD:** \`3f37eb3517587988db11326f9bbce1fe00daa1ca\`.
+**New source commit:** \`8bda4f640a08be1c1a87544ea305b0465c6fc3f6\`.
+**Lean module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricOriginalFixedLocalization.lean\`.
+
+### Bisection, actual source integration and precise boundary
+
+The earlier iterations had a correct *generic candidate* \`(A^τ)[s^{-1}]≅(B^σ)\` whenever \`A→B\` was an equivariant localization, and independently had the genuine localized original \`Γ\` ring, its scheme involution and its scalar action. **The missing edge was not mathematics of generic fractions but the SAME true original algebra map.**
+
+The new source connects these specific originals, with no free replacement of the original curve's sheaf:
+
+1. Retain \`A_U=Γ(B_U,⊤)\`, \`L=Γ(D(n).toScheme,⊤)\`, the ACTUAL ring map \`O.ι.appTop.hom:A_U→L\` and \`n=Nτ(a)∈A_U^τ\`. The source defines \`Algebra A_U L\` from the EXACT original sheaf restriction map.
+2. The original geometric \`Spec ℂ\` square and the pinned \`affineSectionScalarMap_pullback\` prove the exact \`IsScalarTower ℂ A_U L\` instance. This avoids an independently stipulated scalar action.
+3. Pinned \`isLocalization_away_of_isAffine\` is applied to \`O=D(n)\` on the **actual affine original B_U**. The result is genuine \`IsLocalization.Away (n:A_U) L\`, with the real source section map, not an artificial localization ring.
+4. The iteration-29 actual restricted \`ℂ\`-algebra involution and exact equivariance supply \`τ_L((O.ι)^*b)=(O.ι)^*(τ_U b)\` for every original b.
+5. Instantiate the iteration-24 universal fixed-localization theorem to obtain the actual original \`S=A_U^{τ_U}\`, \`T=L^{τ_L}\` and the canonical S-algebra equivalence:
+\[
+      \bigl(A_U^{\tau_U}\bigr)[n^{-1}]
+       \;\simeq_{A_U^{\tau_U}}\;
+      \Gamma(D(n).toScheme,\mathcal O)^{\tau_L}.
+\]
+
+This is a *source-level construction of the exact original quotient chart's invariant-localization interface*. It is still **U, not elaborated or axiom checked**. In particular, it does **not** yet establish that the resulting \`Spec S[n^{-1}]\` is the image of the original invariant open in a global quotient: the geometric cartesian square and gluing across \`W_U∩W_V\` remain open. Nor does it provide genuine diagonal branch normalization or universal descent of the finite-flat double divisor.
+
+### Remaining gaps after iteration 30
+
+| ID | Exact unresolved producer | State |
+|---|---|---|
+| G-0 | **Lean/kernel/axiom validation** of current source-only chain, particularly general fixed localization and original scalar tower | U, no compiler run |
+| S1c/S1d | Original common-affine product cover and finite local q_U with genuine swap | U 17–20 |
+| S2a | Original nested fixed ring restrictions and triple functoriality | U 21–22 |
+| S2b-geometry | Original arbitrary affine overlap and true pair scheme chart | U 23 |
+| S2b-A | Generic invariant localization at an actual fixed denominator | U 24 |
+| S2b-B | Genuine original norm-principal affine opens, orbit prime avoidance and their full invariant cover | U 25–27 |
+| S2b-C1 | Actual restricted original scheme involution and sheaf ring equivariance | U 28 |
+| S2b-C2 scalar | Local original ℂ-algebra involution and exact equivariant ℂ-algebra restriction | U 29 |
+| **S2b-C2 invariant sheaf** | Original sheaf scalar tower and canonical \`(A_U^τ)[n^{-1}]≅Γ(D(n))^{τ}\` with the ACTUAL original scheme restriction map | **U source added iteration 30** |
+| **S2b-C3 geometric** | **Construct actual quotient basic-open morphism \`Spec S[n^{-1}]→Spec S\`, prove the square with original \`D(n).toScheme→B_U\` is Cartesian and the swap-stable principal image has the quotient-open universal property** | **M — first next leaf** |
+| S2b-D/S2c | Glue actual invariant quotient schemes and their structure sheaves across arbitrary original W_U∩W_V, prove separatedness, quotient universal property and diagonal ramification | M |
+| S3/S4 | Effectively descend original finite-flat D and Cartier ideal, prove universal effective degree-two divisor | M |
+| I1–I3 | Original two-order insertion sheaf/Cech/S6 H⁰/H¹, determinant sign/norm and arithmetic base-change | M |
+| M1–M4 | Global original Green smooth Hermitian O(p), canonical Bergman/Hodge area, theta/Picard metric descent | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1/H1 | Original Haar/effectivity/Hodge/height/component intersection positivity | M |
+| N1/N2 | Same original global Mumford/Noether, normalized elliptic η/δ/Quillen via separate branches | M |
+| Z1–Z4 | Original divisor↔H0/unit and lattice zeta class pole, cover geometry | M |
+| D1–D3 | True Faltings 2021 semistable/plumbing family, moving Green and period/δ | M |
+
+**Next iteration 31:** derive the actual original **cartesian quotient principal-open square** from the iteration-30 ring equivalence and the pinned affine \`pullbackSpecIso\` / localization base-change facts. On the original overlap \`W_U∩W_V\`, refine both sides by the genuine invariant principal covers and prove their scheme maps agree on intersections before gluing. Do not infer the global quotient merely from the local invariant localization formula.
+
+**Acceptance:** code committed to existing original branch only; no Lean/Lake/CI, kernel or standard-axiom certification. The 1984 and 2021 Faltings endpoints remain unproved.
