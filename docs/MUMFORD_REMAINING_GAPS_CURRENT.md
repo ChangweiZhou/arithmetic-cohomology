@@ -1,3 +1,11 @@
+## 2026-10-13: checked attachment to the original DRR omega carrier
+
+The genuine isomorphism `OriginalConormal.Comparison.originalOmegaAdjIso` now connects the checked conormal-frame construction to the original `RelativeCanonical.omegaAdj` used by DRR's `omegaLine`. Both use the same original immersion, regular cover, codimension and ambient canonical pullback. The inverse-determinant gauge is derived from their actual mixed frame matrix; its chart multiplier and native H0/section naturality are proved. No chart equality, comparison scalar or omega isomorphism is supplied.
+
+Three narrow producers and eight ordinary axiom reports passed. The original public names/imports are integrated atomically through seven explicitly uncompiled compatibility facades; the required affine-section donor is reused unchanged.
+
+The theorem-backward review still separates this attachment from intrinsic relative duality and embedding independence, a globally coherent canonical Mumford section and its vertical orders, the fixed-ideal transport squares and global norm/Deligne presentation independence. Historical source-matched geometric finiteness/Serre and normalized Green results are donor-integration work, not automatically missing mathematical constructions. Matching the same final arithmetic map and its metric remains to be established.
+
 ## 2026-10-13: original naturally ordered projective Jacobian
 
 The existing `ProjectiveCoordinateDifferentialMatrix`, `ProjectiveComplementPermutationAction` and `ProjectiveOrderedDifferentialMatrix` are now checked unchanged. Their literal coordinate matrix acts on the actual universal differentials, and its naturally ordered determinant has the required sign and inverse-coordinate exponent. Three producer checks and the ordinary seven-report audit passed with standard Lean axioms. See `MUMFORD_ORIGINAL_ORDERED_PROJECTIVE_JACOBIAN_2026-10-13.md`.

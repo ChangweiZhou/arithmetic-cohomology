@@ -1,5 +1,6 @@
 module
 public import RequestProject.RelativeCanonical.ArithmeticDeterminantLines
+public import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
 public import RequestProject.RelativeCanonical.TensorLocalFrames
 public import RequestProject.RelativeCanonical.DeterminantDuality
 
@@ -11,10 +12,8 @@ open AlgebraicGeometry CategoryTheory NumberField
 namespace ArithCoh.RelativeCanonical
 variable {K : Type} [Field K] [NumberField K]
 
-theorem omegaAdj_locallyRankOne (C : LCIProjectiveFlatRelativeCurve K) :
-    LocallyRankOne (omegaAdj C) :=
-  sheafTensor_locallyRankOne _ _ (arithmeticNormalDeterminant_locallyRankOne C)
-    (arithmeticAmbientCanonical_locallyRankOne C)
+/-! The original local-rank-one theorem moves to the narrow core; this broad
+compatibility facade and its remaining evaluation declaration are uncompiled. -/
 
 def arithmeticConormalDeterminantEvaluation (C : LCIProjectiveFlatRelativeCurve K) :
     sheafTensor (arithmeticConormalDeterminant C) (arithmeticNormalDeterminant C) ≅
