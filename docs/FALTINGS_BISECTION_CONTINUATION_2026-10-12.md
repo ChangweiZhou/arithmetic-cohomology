@@ -43,3 +43,41 @@ No extra "swap-invariance" hypothesis, synthetic algebra, scalar determinant, or
 **Priority rule:** G-1 (true diagonal scheme, not its reduced points), then G-2/G-3 for original insertion. Independently G-4/G-5 remain prerequisites for metric. Do not present the 1984/2021 theorems as finished.
 
 **Acceptance:** code file added to existing branch. Static source audit only; no Lean, Lake, CI, \`#print axioms\` or theorem elaboration.
+
+
+## Iteration 10 — diagonal thickened fibre: scheme swap acts as identity (U)
+
+**Starting branch head:** \`62daa7c447c7bf61ed7290504afded90e9e777c4\`.
+**Lean source commit:** \`211878d88307f7d1099286016e66899e171f15c3\`.
+**New proof candidate:** \`RequestProject/Archimedean/ComplexFibreOriginalOrderedUniversalDoubleDiagonalSwap.lean\`.
+
+### Backward bisection and repair
+
+1. The previous candidate constructs the original scheme involution \`τ_D:D→D\` over factor swap \`τ_B:B→B\`.
+2. Restrict to the *actual scheme-theoretic diagonal* \`Δ:X_ℂ→B\`; the original \`τ_B∘Δ=Δ\` follows from the two real projections.
+3. Form the genuine fibre product \`D_Δ := D ×_B X_ℂ\`, so all diagonal nilpotents remain present. The original T-swap is identity on \`D_Δ→T\`: its complex-curve coordinate is fixed and its B coordinate factors through Δ.
+4. Since \`D↪T\` is a true closed immersion, it is monic; cancel it to deduce that \`τ_D\` is identity on the actual \`D_Δ→D\` morphism.
+5. Construct the induced \`τ_{D_Δ}\` by the genuine pullback universal property and prove \`τ_{D_Δ}=id\` using both pullback projections.
+
+No equality was inferred from the two reduced complex points. This is a source-level *mathematical subclaim*; no Lean check or inference of Sym² representability was performed.
+
+### Remaining gaps after iteration 10
+
+| ID | Remaining first producer / dependency | State |
+|---|---|---|
+| G-0 | Compile, elaborate and kernel-check all recently drafted universal double sheaf / flatness / swap theorems, with exact imports and axiom audit | U; **unvalidated** |
+| **G-1** | Diagonal thickened-fibre invariance \`τ_{D_Δ}=id\` of the original D swap | **U source candidate added in iteration 10; no Lean receipt** |
+| **G-2** | Actual quotient \`q:B→Sym²(X_ℂ)\` of the original swap as a scheme, proof of existence and required quotient/base-change/descent properties for \`D\`, including diagonal ramification | **M; first next geometric frontier** |
+| G-3 | Construct actual two-stage Čech/S6 cohomology filtration squares, connecting morphisms, H¹ and graded determinant signs on original \`D\`, with first-jet collision | M; not solved by involution |
+| G-4 | Glue the normalized Green \`O(p)\) point-fibre norms across arbitrary genuine Cartier charts into a global positive smooth Hermitian sheaf metric | M; original geometric leaf |
+| G-5 | Prove the normalized canonical/Bergman area and Hodge evaluation for the genuine complex curve | M |
+| G-6 | Prove map-level insertion norm isometry, adjacent-swap/presentation invariance, and actual theta/Picard metrized descent | M |
+| G-7 | Finish genuine horizontal/vertical/infinity/principal generators and global arithmetic RR | M |
+| G-8 | Original Haar/theta/height and true component-intersection input for Theorems 2,4,5 | M |
+| G-9 | Original global Mumford/Noether and elliptic exact delta/eta constants (reuse separate dedicated branches) | M |
+| G-10 | Original effective divisors ↔ sections/units, Green weighted H0 class series, positive pole and cover-lift geometry for Theorems 8,9 | M |
+| G-11 | Original 2021 semistable analytic family, period plumbing, uniform Green/Quillen delta asymptotics | M |
+
+**Next bisection:** For G-2, distinguish the symmetric-square quotient of the parameter scheme (not yet constructed), descent of the equivariant finite-flat double family, and matching the descended family to the actual universal effective Cartier divisor. In particular, characteristic zero of ℂ permits finite-group invariant theory locally, but proof of local invariant rings and gluing to a scheme quotient cannot be replaced by a scalar symmetric expression. Existing \`D\` swap and its diagonal identity provide only the covariance prerequisites.
+
+**Acceptance:** New Lean file committed to the existing \`codex/faltings-branch\`; neither this file nor the preceding swap-descent proof was compiled. All new source remains U.
