@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Jorgenson.ForwardFlatTorusFourierModes
 public import RequestProject.Jorgenson.ForwardFlatTorusHeatSummability
-public import Mathlib.Tactic.Omega
+public import Lean.Elab.Tactic.Omega
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
@@ -32,7 +32,7 @@ NOT yet construct the global spin bundle on a plumbed compact
 genus-two surface, nor give the spectral determinant or Quillen
 constant of the elliptic flat line.
 
-No Lean compilation, new branch or CI run.
+This module supplies the differentiated half-spin modes and their spectral gap.
 -/
 
 @[expose] public noncomputable section

@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSpinHalfSpectrum
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfPlaneWave_eigenfunction
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero
