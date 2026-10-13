@@ -585,3 +585,24 @@ affine-target Γ factorization to discharge the
 iteration-87 nonaffine colimit consumer.
 
 **Status:** U-93 uncompiled candidate, no kernel receipt.
+
+
+## Iteration 94 — gap 5 backward leaf: actual original prime-local E_v→E kernel
+
+`OriginalVerticalFibreAtPrimeKernel.lean` proves (source U) that
+the true geometric closed immersion `E_v→E` induces a surjection
+`g:Γ(E,O)→Γ(E_v,O)` and that for each actual fibre prime z the
+corresponding ring hom `g_(p,z):Γ(E,O)_p→Γ(E_v,O)_z` is surjective.
+Using pinned `Submonoid.map_comap_eq_of_surjective` and
+`IsLocalization.ker_map`, it proves
+`ker g_(p,z)=(ker g) Γ(E,O)_p` and identifies `ker g`
+with the earlier actual extended base-prime ideal.
+
+Unlike iteration 89, the target is now the true prime-local
+ring of the geometric fibre, not an unspecified image-localization.
+Remaining: transport to actual sheaf stalks via `Spec.stalkIso`,
+identify the surface vertical ideal under `E.ι`,
+and obtain the real H×V local intersection length.
+
+Status **U**, not Lean compiled. Final RR/Noether/zeta/2021
+endpoints remain **M**.
