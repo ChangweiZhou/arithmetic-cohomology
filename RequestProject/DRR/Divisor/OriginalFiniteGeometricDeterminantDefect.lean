@@ -154,4 +154,56 @@ theorem originalFiniteGeometricSupportedDefectScalar_ne_zero
     (rowScalar_ne_zero _ _ _ _ _)
     (rowScalar_ne_zero _ _ _ _ _)
 
+/-- EXACT coordinate formula for the ACTUAL original integral
+supported-quotient determinant defect: it acts by the ratio of
+the two real exact-row determinant scalars on every element of
+the original total quotient determinant lattice.
+
+This formula follows from the two PREEXISTING
+`rowDeterminantMap_coordinate` results and the
+inverse of the actual original split-row equivalence.
+It identifies a specific nonzero geometric correction,
+not a freely stipulated comparison scalar. -/
+theorem originalFiniteGeometricSupportedDefect_coordinate
+    (C : ProjectiveFlatRelativeCurve K)
+    (E F : RelEffCartierDivisor C.f)
+    (N : C.X.Modules) (hN : LocallyRankOne N)
+    (x : (originalDoubleSupportedS6H0DetData C E F N hN).lattice) :
+    ((originalFiniteGeometricSupportedDeterminantDefect
+      C E F N hN x) : K) =
+      originalFiniteGeometricSupportedDefectScalar C E F N hN * (x : K) := by
+  haveI := curveInsertionQuotientH0_projective C F N hN
+  let c := curveInsertionQuotientData C E (twistDown F.ι N)
+      (locallyRankOne_twistDown F.ι N F.cartier hN)
+  let q := originalDoubleSupportedS6H0DetData C E F N hN
+  let e := curveInsertionQuotientData C F N hN
+  let U := (originalFiniteStageSupportedExact C E F N hN).row0
+  let V := (originalFiniteStageGeometricSupportedExact C E F N hN).row0
+  let α := originalFiniteSplitSupportedDeterminant C E F N hN
+  let β := originalFiniteGeometricSupportedDeterminant C E F N hN
+  let z := α.symm x
+  have h_old := rowDeterminantMap_coordinate c q e U U.chooseSection z
+  have h_new := rowDeterminantMap_coordinate c q e V V.chooseSection z
+  change (α z : K) =
+    rowScalar c q e U U.chooseSection *
+      (Submodule.tensorEquivMul c.lattice e.lattice z : K) at h_old
+  change (β z : K) =
+    rowScalar c q e V V.chooseSection *
+      (Submodule.tensorEquivMul c.lattice e.lattice z : K) at h_new
+  rw [α.apply_symm_apply] at h_old
+  have hs : rowScalar c q e U U.chooseSection ≠ 0 :=
+    rowScalar_ne_zero c q e U U.chooseSection
+  calc
+    ((originalFiniteGeometricSupportedDeterminantDefect
+      C E F N hN x) : K) = (β z : K) := rfl
+    _ = rowScalar c q e V V.chooseSection *
+        (Submodule.tensorEquivMul c.lattice e.lattice z : K) := h_new
+    _ = (rowScalar c q e V V.chooseSection /
+          rowScalar c q e U U.chooseSection) * (x : K) := by
+          rw [h_old]
+          field_simp [hs]
+          ring
+    _ = originalFiniteGeometricSupportedDefectScalar
+        C E F N hN * (x : K) := rfl
+
 end ArithCoh.DRR.Divisor
