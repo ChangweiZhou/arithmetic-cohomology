@@ -4,6 +4,7 @@ public import RequestProject.DRR.Divisor.PositiveTwist
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.Localization.BaseChange
+public import RequestProject.DRR.Divisor.H0LinearSectionsCore
 
 /-!
 # Global sections of chart line bundles on an affine scheme
@@ -272,22 +273,6 @@ end Mul
 section Invertible
 
 open scoped TensorProduct
-
-/-- An isomorphism of module sheaves is a linear equivalence on sections. -/
-def appLinearEquiv {X : Scheme.{0}} {M N : X.Modules} (φ : M ≅ N) (W : X.Opens) :
-    Γ(M, W) ≃ₗ[Γ(X, W)] Γ(N, W) where
-  toFun := φ.hom.app W
-  invFun := φ.inv.app W
-  map_add' := map_add _
-  map_smul' := Scheme.Modules.Hom.app_smul φ.hom
-  left_inv x := by
-    change (φ.hom.app W ≫ φ.inv.app W) x = x
-    rw [← Scheme.Modules.Hom.comp_app, φ.hom_inv_id]
-    rfl
-  right_inv x := by
-    change (φ.inv.app W ≫ φ.hom.app W) x = x
-    rw [← Scheme.Modules.Hom.comp_app, φ.inv_hom_id]
-    rfl
 
 lemma chartCocycle_ext {g g' : ChartCocycle V}
     (h : ∀ i j, g.transition i j = g'.transition i j) : g = g' := by
