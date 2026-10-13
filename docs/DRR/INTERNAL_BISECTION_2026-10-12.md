@@ -1412,6 +1412,17 @@ without running Lean compilation:**
   kernel/axiom audits, CI and whole-branch integration,
   still deferred by no-compilation instruction.
 
+**Round 21 source-only audit amendment:** commit
+`5a77b32aeb25ba97b73b8112fdb68720f314a1f2` corrects the
+ORIENTATION of the second comparison square in
+`originalDoubleSupportedShortComplexIso`:
+`target.g = raw.g ≫ outerIso.hom`.
+The equality is proved in the symmetric orientation after
+precomposition by the genuine epi
+`cokernel.π (originalOrderedSheafInjection ...)`.
+This is a static source repair, not Lean typechecking;
+D7 remains OPEN and no ShortExact proof is kernel-certified.
+
 ## Current remaining-gap register (post Round 21)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
