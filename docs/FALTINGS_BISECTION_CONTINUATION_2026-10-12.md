@@ -1039,3 +1039,59 @@ At the exact iteration-30 branch snapshot \`53e7f5e1ed1fc6aa5412cccf185c8ef7e478
 These statements provide only **static source hygiene**. No parser, elaborator, tactic interpreter, Lean kernel, Lake build, \`#print axioms\` or CI job has run. In particular, the exact Mathlib version, definitional equalities at original \`Γ\`-restriction instances, and dependent \`letI\` elaborations in iteration 30 are **unverified**. The module \`ComplexFibreOriginalSymmetricOriginalFixedLocalization.lean\` is a proof candidate, not an accepted integration checkpoint.
 
 **Full remaining mathematical frontier unchanged since iteration 30:** prove the cartesian original quotient-principal-open square, then original quotient-chart overlaps/gluing and ramification, followed by descent of the true universal degree-two divisor. Independently original determinant insertion, Green metric, arithmetic RR, Noether, divisor zeta and Faltings 2021 moving-family analysis remain open. The cumulative tables at the end of every iteration above remain the authoritative historical gap ledger; none is silently reclassified as certified P by this static audit.
+
+
+## Iteration 31 — true ORIGINAL cartesian quotient-principal-open square (U)
+
+**Starting HEAD:** \`3e17ab209842b028cef9103644e50ccbe9d19175\`.
+**Source commit:** \`d0d6831ca4c033d128f0713aa48661d5ac59199b\`.
+**New Lean module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientBasicPullback.lean\`.
+
+### Backward bisection and amendment
+
+The previous boundary S2b-C3 asked that the *genuine original* finite scheme chart
+\[
+  q_U:B_U=U\times_{\mathbf C}U\to Q_U=\operatorname{Spec}(A_U^{\tau_U})
+\]
+pull the actual basic open \`D_{Q_U}(n)\` back to the previously constructed true original norm-open \`D_{B_U}(n)\`. Here \`n=a\,\tau_U^* a\in A_U^{\tau_U}\`, with \`A_U=\Gamma(B_U,\mathcal O)\` the **actual** original coordinate ring, not a polynomial fixture.
+
+This iteration constructs the following source-level producers:
+
+1. A generic exact original *open pullback* scheme map \`originalSchemePullbackOpenMap f W V hV\` for a genuine scheme map f:X→Y and literal equality \`f^{-1}W=V\`, using pinned \`IsOpenImmersion.lift\`.
+2. Its true scheme-morphism equation and CARTESIAN square \`originalSchemePullbackOpenMap_isPullback\` derived from pinned \`IsOpenImmersion.isPullback\` and the actual open ranges, not a topological-only assertion.
+3. For original \`B_U\`, define \`complexFibreOriginalSymmetricQuotientNormBasicOpen\` from the ACTUAL element \`n\` in the fixed ring. Use true source \`q_U=B_U.isoSpec.hom≫Spec.map(S_U↪A_U)\`, pinned \`SpecMap_preimage_basicOpen\` and \`Scheme.map_PrimeSpectrum_basicOpen_of_affine\` to derive
+\[
+  q_U^{-1}D_{Q_U}(n) = D_{B_U}(n)
+\]
+as equality of the original scheme Zariski opens.
+4. Construct \`complexFibreOriginalSymmetricRestrictedQuotientNormMap\` on the actual open subschemes and prove its commuting and \`IsPullback\` squares. Consequently the claimed finite quotient basic-open restriction really is the *same* original geometric source as the iteration-30 invariant-localized section ring.
+
+**Important:** The cartesian square is only a source-level proof candidate (U). The module does not construct an intrinsic \`Spec S[n^{-1}]\` model for the **target open** or prove the quotient sheaf glues between DIFFERENT original curve affine opens.
+
+### Remaining gaps after iteration 31
+
+| ID | First missing original mathematical producer | State |
+|---|---|---|
+| G-0 | Kernel/elaboration/API/axiom receipts for all iteration 9–31 source and original finite-flat D | **U, no compilation** |
+| S1c,S1d | True original affine B_U/W_U and finite q_U, original scheme swap | U source 17–20 |
+| S2a | Actual nested original invariant-ring restrictions and triple identity/cocycle | U source 21–22 |
+| S2b geometry | Original arbitrary affine pair overlap and true product restriction | U source 23 |
+| S2b-A | General involutive fixed-ring localization | U source 24 |
+| S2b-B | Original norm principal opens, finite-orbit prime avoidance, invariant-principal open cover | U source 25–27 |
+| S2b-C1–C2 | Restricted original scheme and ℂ-algebra involution, actual sheaf-localized invariant ring equivalence | U source 28–30 |
+| **S2b-C3 cartesian** | Original q_U^{-1}D_{Q_U}(n)=D_{B_U}(n), explicit restricted scheme map and true cartesian square | **U source added iteration 31** |
+| **S2b-C3 target** | **Identify the actual target-open scheme D_{Q_U}(n).toScheme with \`Spec (Localization.Away n)\`, canonically and with the true quotient inclusion map; compare this identification with iteration 30's fixed-localized sheaf ring** | **M — next first missing leaf** |
+| S2b-D | Original invariant quotient restriction on arbitrary W_U∩W_V and correct triple coherence, gluing quotient structure sheaves | M |
+| S2c | Produce genuine global separated Sym²(X_C), quotient universality and diagonal ramification | M |
+| S3,S4 | Descend actual finite-flat original double D and Cartier line/ideal to the symmetric square, prove universal effective divisor | M |
+| I1–I3 | True original two-order determinant insertion, sheaf/Čech/S6 H⁰/H¹, connecting maps, signs, arithmetic norms | M |
+| M1–M4 | Global smooth original Green O(p), canonical Bergman/Hodge area, theta/metric descent | M |
+| R1–R4 | Horizontal/vertical/infinite/principal original arithmetic RR | M |
+| V1,H1 | Original Haar/effectiveness/height/intersection/Hodge positivity | M |
+| N1,N2 | Same original global Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Actual divisor↔H⁰/unit lattice, Green class zeta pole, covers | M |
+| D1–D3 | Faltings 2021 semistable plumbing family, moving Green/period/δ | M |
+
+**Next bisection:** the target \`Q_U=Spec S_U\` is an actual affine scheme, so pinned \`IsAffineOpen.isoSpec\`, \`isLocalization_away_of_isAffine\` and \`Spec (Localization.Away n)\` can identify its basic open intrinsically. Keep normalization of that identification, the actual target inclusion, and the origin of the original localized invariant ring explicit. Do NOT infer the global quotient or descent of universal D from this local cartesian calculation.
+
+**Acceptance:** code and ledger committed directly to existing Faltings branch. NO Lean/Lake/CI or axiom checks.
