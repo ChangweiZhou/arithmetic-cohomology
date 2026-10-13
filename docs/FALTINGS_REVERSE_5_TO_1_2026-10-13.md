@@ -955,3 +955,34 @@ cotangent/Hodge adjunction metric, then determinant
 insertion, theta and Quillen normalization.
 
 Status **U-105** (not Lean compiled/kernel checked).
+
+
+## Iteration 106 — gap 3: exact geometric symmetric incidence fibres + finite surjective
+
+The original global schematic incidence map `Z→Q` is
+proved finite at source in iteration 100. That earlier
+proof showed every fibre over q(b) is CONTAINED in the
+two first/second tautological-section images, but did
+not prove the reverse containment.
+
+The new `ComplexFibreOriginalSymmetricIncidenceExactFibre.lean`
+uses the REAL ordered sections' exact quotient-parameter
+equations (iteration 80) and the true schematic incidence
+image map's parameter equation (iteration 100) to show BOTH
+tautological points lie over the same original q(b).
+It upgrades the earlier containment to the literal
+**exact point-fibre equality**
+`(Z→Q)⁻¹({q(b)})={e(s₁b),e(s₂b)}`
+for ALL b, including the nonreduced diagonal. It
+also derives SURJECTIVITY of Z→Q from original q
+surjectivity, hence Z→Q is FINITE and SURJECTIVE.
+
+**Important boundary:** the fibre equality concerns
+underlying topological scheme points; a doubled diagonal
+point counts as one underlying point, while its scheme
+length may be two. Rank-two finite FLATNESS and effective
+Cartier invertibility remain M. Their first missing
+producer is still the true invariant local quotient
+algebra/image ideal comparison at and off the diagonal.
+
+Status **U-106** source, not compiled.
