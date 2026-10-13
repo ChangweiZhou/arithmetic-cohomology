@@ -403,3 +403,45 @@ No \`SmoothOfRelativeDimension\`, algebraic closedness of ℂ, or closed-point c
 **Next iteration 18:** prove the original scheme-level \`U×U→X×X\` open immersion via base change/composition of true \`U→X\` immersions, then the *exact open image formula*. Use the source-closed projection common-affine theorem to deduce \`⨆_U image(j_U)=⊤\`; do not mistake pairwise projection membership for the already-proved existence of a chart-lift point. Work only in the original branch; do not alter Parshin or reprove homogeneous prime avoidance.
 
 **Acceptance:** committed uncompiled source candidate. No Lean/Lake/CI or kernel claim.
+
+
+## Iteration 18 — unconditional ORIGINAL ordered-pair open cover (U)
+
+**Starting head:** \`b0dea57a37e5433327f5caffb99039633350d65d\`.
+**New code commit:** \`3ad3d804181db1c7c2b3a7d04043b9cc56960a8e\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairOpenCover.lean\`.
+
+### Bisected leaf and actual amendment
+
+S1c must distinguish two statements that were previously conflated:
+(1) for every scheme point of original B its two projection points belong to *some* common affine curve U (iteration 17), versus (2) the true *scheme-open loci* on B defined by that condition form a cover. This iteration constructs for EVERY actual affine U of the original complex fibre
+
+\[
+ W_U := (\operatorname{pr}_1)^{-1}(U)\cap(\operatorname{pr}_2)^{-1}(U)
+ \subset B=X_{\mathbf C}\times_{\mathbf C}X_{\mathbf C}.
+\]
+
+It proves the original open membership iff both genuine projection points belong to U, proves \`∀b:B,∃U,b∈W_U\`, and derives the literal original Zariski open equality \`⨆_U W_U=⊤\`. It constructs an actual \`B.OpenCover\` with those opens. This is a source-level original geometry theorem; its proof uses prior homogeneous prime avoidance via iteration 17, not another unproved projective avoidance claim.
+
+**Caution:** \`W_U\` is now an actual open cover candidate source, but this source does **not** yet construct an isomorphism between \`W_U.toScheme\` and the separately constructed original affine \`B_U=U×_ℂU\`, and has not proved each \`W_U\` is affine. That is the first missing next leaf. Do not claim quotient gluing before this bridge.
+
+### Remaining gaps after iteration 18
+
+| ID | Exact remaining first producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom audits for all uncompiled source, especially S1c and inherited finite-flat D | U; no current receipt |
+| **S1c-common-affine** | Arbitrary original two-point common affine neighborhood via real projective affine morphism | U source, iteration 17 |
+| **S1c-open-cover** | Original \`W_U=pr₁⁻¹(U)∩pr₂⁻¹(U)\` and genuine \`⨆_U W_U=⊤\`; actual B.OpenCover | **U source, iteration 18** |
+| **S1c-chart-identification** | Prove \`j_U:B_U=U×_ℂU→B\` open immersion and \`range(j_U)=W_U\`; derive \`B_U≅(W_U).toScheme\`, affineness of W_U | **M, next exact leaf** |
+| S1d-original-affine-quotient | Transport the actual local invariant \`Spec A_U→Spec(A_U^τ)\` back along true \`B_U≅Spec A_U\`; identify the swap action and diagonal ramification | M |
+| S2-descent | Glue genuine local invariant quotient charts with all mixed-chart and restriction overlaps to \`Sym² X\`; construct the actual global quotient map | M |
+| S3–S4 | Effective descent of the true finite-flat D, Cartier ideal and universality of degree-two divisor | M |
+| I1–I3 | Real original sheaf two-order insertion squares, S6/Cech H¹ and determinant signs/isometry | M |
+| M1–M4 | Smooth original O(p) Green metric, canonical Bergman area, Green/jet insertion and theta/Picard isometry | M |
+| R1–R4 | Horizontal/vertical/infinite/principal original arithmetic RR | M |
+| V1,H1 | Original volume, Hodge/height, numerical positivity Theorems 2,4,5 | M |
+| N1–N2 | Same original global Mumford section, node orders and elliptic δ/η/Quillen via dedicated streams | M |
+| Z1–Z4 | Real original effective divisors/H0-unit lattice, Green-weighted pole, class estimates, covers/lifts | M |
+| D1–D3 | Faltings 2021 genuine plumbing family, moving Green and normalized δ asymptotics | M |
+
+**Acceptance:** code committed to existing \`codex/faltings-branch\`. No Lean/Lake/CI or axiom audit. The next iteration should finish the original \`W_U↔B_U\` affine chart identification, preferably by using Mathlib's open-immersion base-change/image formulas instead of inventing set-theoretic fibre-point lifts.
