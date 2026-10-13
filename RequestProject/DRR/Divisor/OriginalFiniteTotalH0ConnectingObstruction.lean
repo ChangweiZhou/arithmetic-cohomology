@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.DRR.Divisor.OriginalTwoOrderSplitQuotientTransition
+public import RequestProject.DRR.Divisor.OriginalFiniteGeometricQuotientFiltration
 public import RequestProject.DRR.InsertionMaps.Connecting
 public import Mathlib.Algebra.Module.SnakeLemma
 
