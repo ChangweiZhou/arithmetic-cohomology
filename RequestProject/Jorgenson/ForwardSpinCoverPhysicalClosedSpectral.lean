@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalClosedGraph
 public import RequestProject.Jorgenson.ForwardSpinCoverReducedPeriodSpectrum
-public import RequestProject.Jorgenson.ForwardHilbertDiagonal
+public import RequestProject.Jorgenson.ForwardHilbertDiagonalSelfAdjoint
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
@@ -32,7 +32,7 @@ scalar Laplacian on each of the three ORIGINAL PHYSICAL 2:1 covers.
 The canonical spin-section and twisted Dolbeault/Dirac operator
 remain separate J09d/J09e tasks.
 
-No Lean compilation/Lake/CI. Source-level proof candidates only.
+The independently constructed original physical carriers and scalar differential graph are retained.
 -/
 
 @[expose] public noncomputable section
@@ -111,10 +111,16 @@ theorem originalCoverPhysicalClosedGraph_mem_iff
         K * (spinDoubleCoverIndexEigenvalue c a b (k 0,k 1) : ℂ) := by
     have heq := ForwardElliptic.originalCoverIndexEigenvalue_eq_reducedRaw_div
       c a b hb (k 0,k 1)
-    rw [originalCoverPhysicalLengthSquare_eq_existing c] at *
-    push_cast at *
-    field_simp [hK] at *
-    ring
+    have hlen : (ForwardElliptic.originalCoverLengthSquare c : ℂ) = K := by
+      dsimp only [K]
+      exact_mod_cast (originalCoverPhysicalLengthSquare_eq_existing c).symm
+    have heqC := congrArg (fun x : ℝ => (x : ℂ)) heq
+    push_cast at heqC
+    rw [hlen] at heqC
+    change (spinDoubleCoverIndexEigenvalue c a b (k 0,k 1) : ℂ) =
+      (flatTorusEigenvalue A B (k 0) (k 1) : ℂ) / K at heqC
+    rw [heqC]
+    field_simp [hK] <;> ring
   have hgeom :
       (f,g) ∈ originalCoverPhysicalClosedGraph c a b hb ↔
         ∀ k : FlatTorusFrequency,
@@ -123,25 +129,20 @@ theorem originalCoverPhysicalClosedGraph_mem_iff
               inner ℂ (originalCoverPhysicalFourierBasis c a b hb k) f := by
     unfold originalCoverPhysicalClosedGraph
     rw [originalCoverPhysicalC2Graph_closure,
-      ← flatComplexClosedLaplacian_graph,
-      Equiv.image_eq_preimage_symm]
+      flatComplexClosedLaplacian_graph,
+      Homeomorph.image_eq_preimage_symm]
     change (U.symm f,K • U.symm g) ∈
       closure (flatComplexC2Graph A B hB) ↔ _
     rw [flatComplexC2Graph_closure_mem]
-    simp only [inner_smul_right,map_smul,
+    simpa only [A, B, hB, U, inner_smul_right, map_smul,
       originalCoverPhysicalFourierBasis_inner_reduced]
-    rfl
   rw [hgeom]
   constructor
   · intro h k
     have hk := h k
     rw [hscale k] at hk
     apply mul_left_cancel₀ hK
-    calc
-      K * inner ℂ (originalCoverPhysicalFourierBasis c a b hb k) g =
-        K * ((spinDoubleCoverIndexEigenvalue c a b (k 0,k 1) : ℂ) *
-          inner ℂ (originalCoverPhysicalFourierBasis c a b hb k) f) := by
-            simpa only [mul_assoc] using hk
+    simpa only [mul_assoc] using hk
   · intro h k
     rw [hscale k,h k]
     ring
@@ -165,8 +166,7 @@ the genuine covering diagonal graph, as in the old original-complex
 scalar C² theorem, but now on the REAL physical 2-sheet cover. -/
 theorem originalCoverPhysicalC2_span_closure
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    (Submodule.span ℂ (originalCoverPhysicalC2Graph c a b hb)).
-      topologicalClosure =
+    (Submodule.span ℂ (originalCoverPhysicalC2Graph c a b hb)).topologicalClosure =
       diagonalGraph (originalCoverPhysicalFourierBasis c a b hb)
         (fun k : FlatTorusFrequency =>
           (spinDoubleCoverIndexEigenvalue c a b (k 0,k 1) : ℂ)) := by
@@ -190,8 +190,7 @@ def originalCoverPhysicalClosedLaplacian
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     OriginalCoverPhysicalL2 c a b hb →ₗ.[ℂ]
       OriginalCoverPhysicalL2 c a b hb :=
-  (Submodule.span ℂ (originalCoverPhysicalC2Graph c a b hb)).
-    topologicalClosure.toLinearPMap
+  (Submodule.span ℂ (originalCoverPhysicalC2Graph c a b hb)).topologicalClosure.toLinearPMap
 
 /-- The actual closed differential covering operator has the
 independently derived ORIGINAL scalar cover Fourier eigenvalues. -/
