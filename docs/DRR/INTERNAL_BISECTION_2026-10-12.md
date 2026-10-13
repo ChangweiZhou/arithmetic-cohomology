@@ -414,12 +414,66 @@ cohomological determinant; D5 exact constants/orientation on original
 map; D6 fixed original comparison for numerical Noether; D7 proof
 compilation, axiom and full branch integration.
 
-## Current remaining-gap register (post Round 11)
+## Round 12: actual affine ideal product, two quotient flags, and a finiteness obstruction
+
+Source commits:
+- `ef39a3ff944b18ce8f09a7c49c64d2190ad19115`: original ring-ideal producer;
+- `38376377f1dcb3535625061ca7217cf871b6c145`: transitive axiom audit source, UNRUN;
+- `b5b88352a6f562792a3505c7d469d2d6a3650907`: correct local-finiteness warning;
+- `f1e1626129bd8f78e1d113c6494e2ac0c775aadb`: explicit inverse-map proof
+  repair in the generic double-filtration source.
+
+New source `Divisor/AffineIdealProductFiltration.lean` specializes the
+generic Round 11 construction to ACTUAL ideals I,J in an R-algebra S
+(the original surface's local affine ring), with the honest product I*J:
+
+1. `affineIdealProduct_le_left/right` derive the two *original*
+   submodule inclusions `IJ ≤ I` and `IJ ≤ J` over arithmetic base
+   R using ring-ideal multiplication; no exactness premise is assumed.
+2. `affineIdealProductRowLeft/Right` construct genuine exact R-linear
+   quotient rows `0 → I/(IJ) → S/(IJ) → S/I → 0` and similarly J,
+   via the repo's already-proved `SubmoduleFiltration.quotientRow`.
+3. `affineIdealProductDetExchange` constructs the integral determinant
+   exchange from both original quotient rows, using the same actual
+   determinant of S/(IJ) and supplied genuine integral determinant
+   models. Its triangle proof is a consequence of Round 11, not a
+   separate exchange hypothesis.
+4. **Critical arithmetic-base nuance:** `S/I` and `S/J` are
+   generally **not projective over S**, so the needed projectivity is
+   correctly stated over the base R. Even R-finiteness/projectivity
+   is **NOT automatic on an arbitrary affine restriction** of a
+   globally finite-flat divisor: over R=Z take S=Z[t] and divisor
+   V(t)≅Spec Z; on the open D(p), the corresponding quotient is
+   Z[1/p], NOT finite as a Z-module. Thus global finite-flatness
+   cannot discharge the local determinant data/projectivity required
+   by this affine chart lemma. A support-containing finite chart or
+   original global pushforward/Čech/S6 descent must be constructed.
+5. The actual map to the full geometric DRR quotient factors still
+   needs the original sheaf ideal-product comparison, Čech model
+   identification for B/A and C/A, trace/sign coherence, and the
+   full two-stage E/F S6 insertion exchange square. No premature
+   theorem completion is claimed.
+6. NO Lean compilation, CI, or axiom audit was executed. Source
+   correctness and transitive axioms remain to be certified.
+
+**Gap list at Round 12 end:**
+D1 arbitrary-line horizontal moving or genuine vertical supported
+CUBE; D2 original sheaf product and support Čech/S6 comparison to
+the concrete ideal-product quotient exchange, with crucial
+affine-restriction nonfiniteness, graded Koszul sign, model/embedding
+independence, full two-stage E/F exchange and global line-level
+CUBE/VAR plus geometric base change; D3 genuine dualizing H0,
+algebraic residue trace/GAGA/integral lattice; D4 original Quillen
+and Bott–Chern metric; D5 exact original-map constants/orientation;
+D6 fixed-map numerical arithmetic Noether; D7 unrun Lean typechecking,
+transitive axioms and full-branch integration.
+
+## Current remaining-gap register (post Round 12)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Geometrically instantiate the common quotient J=I_E I_F N and its B,C subquotients in the original S6 support models; prove two-stage E/F insertion exchange and Koszul sign, then global graded CUBE/VAR and geometric base change | Round 10 original double-twist Lambda map; Round 11 constructed two-filtration determinant exchange, triangle/cocycle (uncompiled) |
+| D2 | P0 | Identify the affine IJ-product quotient flags with actual original Cartier ideal sheaf/Čech/S6 supported models (avoid local R-nonfiniteness); prove two-stage exchange, Koszul sign and embedding coherence; then global line-level VAR and geometric base change | Rounds 10–12 original S6 source equivalence, common-quotient determinant exchange and concrete affine ideal-product rows (all new sources uncompiled) |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
