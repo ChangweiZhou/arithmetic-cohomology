@@ -1,3 +1,7 @@
+## 2026-10-13: original regular-sequence conormal basis checked
+
+RegularRelations, ConormalBasis and RegularSequenceBridge passed unchanged, together with four standard-only ordinary audit reports. This validates the actual equation-class basis of the conormal module and the exact bridge from Mathlib weak regularity. The list/regular-atlas/global arithmetic frame attachment remains the next geometric step; no freeness or basis conclusion is supplied as a premise.
+
 ## 2026-10-13: actual embedding-ideal quasicoherence checked
 
 ClosedImmersionPushforwardQuasicoherentCore now proves quasicoherence of the literal immersionIdealSheaf for any original closed immersion. Its unit, actual direct-image and kernel QC inputs are derived. The original RestrictionPushforward and AffineBaseChange sources and the new consumer passed, with five standard-only ordinary audit reports. No finite-atlas, Noetherian or desired-ideal-QC premise is supplied. This closes the ideal-coherence input; arithmetic conormal/omega frames, unrelated-cover comparisons, integral fixed-reference descent and global Mumford/DRR remain open.
