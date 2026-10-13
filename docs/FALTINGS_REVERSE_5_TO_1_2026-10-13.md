@@ -986,3 +986,36 @@ producer is still the true invariant local quotient
 algebra/image ideal comparison at and off the diagonal.
 
 Status **U-106** source, not compiled.
+
+
+## Iteration 107 — gap 2: descend a COMPLETE arbitrary target affine cover
+
+The earlier nonaffine target-open theory showed only
+that EACH open V⊆Y admits a UNIQUE W⊆Q with
+`q⁻¹W=f⁻¹V`; it had not shown that the
+resulting family from a target affine COVER
+actually covers Q.
+
+New `ComplexFibreOriginalNonaffineAffineCoverDescent.lean`
+takes ANY target scheme Y and actual covering
+family of target affine opens V_i. For every original
+swap-invariant `f:B→Y`, it chooses the unique
+genuine descended W_i, proves their exact original
+preimage equations and
+**`⨆_i W_i=⊤`** using genuine q:B→Q
+surjectivity (not a chosen compatible cover).
+It also establishes
+`q⁻¹(W_i∩W_j)=f⁻¹(V_i∩V_j)`,
+so all original target affine intersections have
+the SAME descended domains in Q.
+
+This closes the target-cover EXISTENCE/OVERLAP
+gate for arbitrary nonaffine scheme targets at
+topological/scheme-open level, not the SCHEME
+categorical quotient theorem. Still M: original
+local ringed-space maps W_i→V_i, their structural
+invariant-regular-section comparison and
+compatible gluing. Gap 1 supplies the remaining
+sheaf-theoretic interface.
+
+Status **U-107**; no Lean/kernel verification.
