@@ -2,6 +2,7 @@ module
 
 public import RequestProject.DRR.Divisor.PullbackChart
 public import RequestProject.DRR.Divisor.H0LinearSectionsCore
+public import RequestProject.DRR.Divisor.AffineCommonFramesCore
 public import RequestProject.DRR.Divisor.AffineChartSections
 public import RequestProject.DRR.Divisor.NormMultiplicative
 public import RequestProject.ClosedImmersion.ProjectivePushforward
@@ -49,50 +50,7 @@ attribute [local instance] RestrictScalars.moduleOrig
 
 namespace ArithCoh.DRR.Divisor
 
-section Frames
-
-variable {X : Scheme.{0}}
-
-/-- **Finite affine common frames** for two line bundles. -/
-structure AffineCommonFrames (F G : X.Modules) where
-  /-- The finite index type. -/
-  ι : Type
-  [fintype : Fintype ι]
-  /-- The affine cover. -/
-  U : ι → X.Opens
-  affine : ∀ i, IsAffineOpen (U i)
-  cover : (⨆ i, U i) = ⊤
-  /-- Frames of `F`. -/
-  A : ∀ i, ModuleTrivialOn F (U i)
-  /-- Frames of `G`. -/
-  B : ∀ i, ModuleTrivialOn G (U i)
-
-/-- On a quasi-compact scheme, two line bundles have finite affine common frames. -/
-def affineCommonFrames [CompactSpace X] (F G : X.Modules) (hF : LocallyRankOne F)
-    (hG : LocallyRankOne G) : AffineCommonFrames F G :=
-  let c := commonFrames F G hF hG
-  have h : ∀ x : X, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ c.U x := fun x => by
-    obtain ⟨W, hW, hxW, hWU⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (c.mem x)
-    exact ⟨W, hW, hxW, hWU⟩
-  let W : X → X.Opens := fun x => (h x).choose
-  have hW : ∀ x, IsAffineOpen (W x) ∧ x ∈ W x ∧ W x ≤ c.U x := fun x => (h x).choose_spec
-  have hfin := isCompact_univ.elim_finite_subcover (fun x => (W x : Set X)) (fun x => (W x).2)
-    (fun x _ => Set.mem_iUnion.mpr ⟨x, (hW x).2.1⟩)
-  let t : Finset X := hfin.choose
-  have ht : (Set.univ : Set X) ⊆ ⋃ x ∈ t, (W x : Set X) := hfin.choose_spec
-  { ι := t
-    fintype := inferInstance
-    U := fun x => W x.1
-    affine := fun x => (hW x.1).1
-    cover := by
-      apply top_unique
-      intro y _
-      obtain ⟨x, hx, hyx⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ y))
-      exact Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hyx⟩
-    A := fun x => (c.A x.1).mono (hW x.1).2.2
-    B := fun x => (c.B x.1).mono (hW x.1).2.2 }
-
-end Frames
+/-! Finite affine common frames are re-exported from `AffineCommonFramesCore`. -/
 
 /-! The original H0/sections and scalar-restriction equivalences are re-exported
 unchanged from `H0LinearSectionsCore`. -/

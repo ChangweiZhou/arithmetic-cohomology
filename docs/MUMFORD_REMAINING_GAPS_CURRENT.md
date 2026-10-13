@@ -1,3 +1,7 @@
+## 2026-10-13: actual finite affine frames checked
+
+Natural section coordinates now follow from genuine rank-one restriction frames, and the original `affineCommonFrames` produces a finite affine common cover from LocallyRankOne on a quasi-compact scheme. Three producers and five ordinary standard-axiom reports passed; five atomic compatibility facades remain uncompiled. This removes the extra coordinate-frame input before the original Cartier H0 presentation. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_AFFINE_FRAMES_2026-10-13.md`.
+
 ## 2026-10-13: original line-frame representation checked
 
 The original `lineFrameIso` and its literal coordinate equation now pass, deriving the chart comparison from the same sheaf's actual sectionwise frames and cover. Three cores and five ordinary standard-axiom reports are checked; five compatibility facades remain uncompiled. Deriving the finite affine frames from LocallyRankOne and specializing the original omega/square maps remain next. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_LINE_FRAME_2026-10-13.md`.
