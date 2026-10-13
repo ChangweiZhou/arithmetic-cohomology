@@ -3,7 +3,8 @@
 **Date:** 2026-10-12, America/New_York  
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Existing original branch only:** `jorgenson/branch`  
-**Starting branch head:** `e7e73695cb05b48be0c25ca52fa4ae72cd935db5`  
+**Starting branch head:** `e7e73695cb05b48be0c25ca52fa4ae72cd935db5`
+**Audited final Lean source-edit head:** `b849b03ea9840b2fdefe7500de13b6cbdb1ce68f`  
 **Execution constraints:** NO Lean/Lake compilation, tests, GitHub Actions/CI or new branches.
 
 **Important certification distinction:** Each added Lean declaration is an **UNCOMPILED SOURCE-LEVEL CANDIDATE**. A static lexical audit and pinned Mathlib import checks do not establish elaboration, tactic termination, types or Lean kernel correctness. Do NOT describe the theorems below as certified without later user-authorized compilation.
