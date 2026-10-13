@@ -273,4 +273,43 @@ theorem originalOmegaLocalPositiveNormScalar_atlasIndependent_of_square
         (originalCartierBAtlasChangeScalar_ne_zero v C E a b)),
       mul_one]
 
+
+/-- **EXACT remaining original-S6 normalization obstruction.**
+The positive norm K-reference scalar is atlas-independent
+IF AND ONLY IF the concrete determinant transitions of the
+actual original local omega, omega² and finite Cartier
+algebra frames satisfy
+
+    cP(a,b)^2 = cT(a,b) * cB(a,b).
+
+This is a genuine field equality, not an equality of
+principal ideals modulo units. No norm naturality is used
+to prove the equivalence; it follows from the preceding
+explicit determinantScalar calculation and nonvanishing. -/
+theorem originalOmegaLocalPositiveNormScalar_atlasIndependent_iff_square :
+    (originalOmegaLocalPositiveNormScalar v C E a =
+        originalOmegaLocalPositiveNormScalar v C E b) ↔
+      (originalOmegaQ1AtlasChangeScalar v C E a b)^2 =
+        originalOmegaSquaredQ2AtlasChangeScalar v C E a b *
+          originalCartierBAtlasChangeScalar v C E a b := by
+  rw [originalOmegaLocalPositiveNormScalar_atlasChange v C E a b]
+  have hNorm := originalOmegaLocalPositiveNormScalar_ne_zero v C E b
+  have hDen : originalOmegaSquaredQ2AtlasChangeScalar v C E a b *
+      originalCartierBAtlasChangeScalar v C E a b ≠ 0 :=
+    mul_ne_zero
+      (originalOmegaSquaredQ2AtlasChangeScalar_ne_zero v C E a b)
+      (originalCartierBAtlasChangeScalar_ne_zero v C E a b)
+  constructor
+  · intro h
+    have hFrac :
+        (originalOmegaQ1AtlasChangeScalar v C E a b)^2 /
+          (originalOmegaSquaredQ2AtlasChangeScalar v C E a b *
+            originalCartierBAtlasChangeScalar v C E a b) = 1 := by
+      apply mul_left_cancel₀ hNorm
+      simpa only [mul_one] using h
+    have hProd := (div_eq_iff hDen).mp hFrac
+    simpa only [one_mul] using hProd
+  · intro h
+    rw [h, div_self hDen, mul_one]
+
 end ArithCoh.Mumford.OriginalS6Divisor
