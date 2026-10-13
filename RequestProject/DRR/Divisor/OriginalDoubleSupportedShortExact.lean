@@ -186,8 +186,14 @@ noncomputable def originalDoubleSupportedShortComplexIso
       rw [← Category.assoc,
         Iso.hom_inv_id, Category.id_comp, Category.comp_id])
     (by
-      -- Check commutativity on the original canonical epi
-      -- N -> coker(N(-F)(-E) -> N).
+      -- The second ShortComplex comparison square has orientation
+      -- target.g = raw.g >> outerIso.hom. Prove its SYMMETRIC form
+      -- after precomposition by the true epic canonical quotient.
+      change
+        originalDoubleSupportedQuotientToLast C E F N =
+          (originalDoubleRawCokernelShortComplex C E F N).g ≫
+            (originalOuterCokernelIsoSupport C E F N hN).hom
+      symm
       apply (cancel_epi
         (cokernel.π (originalOrderedSheafInjection C E F N))).1
       calc
