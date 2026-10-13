@@ -529,12 +529,90 @@ D5 exact normalization constants and sign on the same original map;
 D6 fixed-map arithmetic Noether; D7 source typecheck, axiom audit and
 full branch import/integration still unverified.
 
-## Current remaining-gap register (post Round 13)
+## Round 14: actual two-divisor S6 chain-map naturality and original coefficient inclusion square
+
+Commits:
+- `794826919dda503c70283526c4e2c39f9eaace12` — new
+  `Divisor/DoubleInsertionCechNaturality.lean`;
+- `3c7bbde8af750755da08145bfd6d1e3b60cd26af` — both
+  original H0 supported-restriction zero consequences;
+- `d1bed19c1ffe6773d761a8d68cacc0a1c6a68457` —
+  actual two-path ideal-product coefficient inclusion commutativity;
+- `10ddfcb700b210f9b6e3b377e1228b532447590f` —
+  unrun focused transitive axiom probes.
+
+1. `originalOrderedSheafInjection` is literally the composite
+   of the TWO ORIGINAL Cartier kernel sheaf inclusions
+   `N(-F)(-E) → N(-F) → N`, not a new comparison
+   object or an abstract equality of Picard classes.
+2. `originalOrderedCechInjection` maps that same geometric
+   morphism into the unchanged two-term Čech smart truncations.
+   `originalOrderedCechInjection_eq_twoStage` derives
+   equality with the two geometric `curveInsertionExact`
+   ambient injections using the existing established
+   `commonCechTruncationMap_comp` and both original exact
+   sequence map-identification theorems. In particular
+   the original H1 cycle and torsion-carrying cokernel
+   are not replaced by a fresh finite-dimensional model.
+3. `originalOrderedCechInsertionH0` identifies the
+   composite source H0 map with the composite of the
+   original geometric cohomological inclusions.
+   `originalOrderedCechFirstRestriction_zero`
+   and `originalOrderedCechLastRestriction_zero`
+   derive the two support-quotient annihilations from
+   the EXISTING `acyclicInsertionRestriction_exact`;
+   no acyclicity of N, N(-F) or N(-F)(-E) is assumed.
+4. On the affine coefficient side, the two maps
+   `(IJ)P → IP → P` and `(IJ)P → JP → P` are
+   now constructed as ORIGINAL submodule inclusions.
+   `coefficientProductInclusions_commute` proves
+   strict equality on actual coefficient sections
+   for every S-module P; this uses neither a chosen
+   free generator of P nor any determinant assumption.
+5. A precise bisection frontier is exposed by
+   `originalOrderedCech_exchange_of_originalSheafSquare`:
+   if the ONE CONCRETE diagram of the two original
+   sheaf injection composites commutes under the
+   already constructed `doubleTwistDownCommutes`,
+   then the two actual S6 chain maps commute as
+   well. The sheaf equality itself is NOT yet proved;
+   local ideal inclusion commutativity needs comparison
+   to the actual global kernel/pushforward morphisms.
+6. Separately still needed: identify the two original
+   supported quotient finite-flat S6 H0 determinants
+   with the global ideal-product filtration, establish
+   the correct determinant/Koszul sign of exchange,
+   and prove equality of the corresponding
+   `arithmeticTwoStageInsertion` maps. Ordinary
+   chain-map commutativity is not the graded determinant
+   exchange and is not a proof of global CUBE/VAR.
+7. All four changes are UNCOMPILED Lean source
+   candidates; the `#print axioms` source was NOT run.
+   No D2 completion, H1 vanishing or analytic isometry
+   is asserted.
+
+**Gap list at Round 14 end:**
+D1 universal horizontal two-Cartier moving/generation or genuine
+vertical supported CUBE; D2 prove the ONE geometric original
+double-kernel sheaf-inclusion square from the constructed
+multiplication/tensor maps, identify both quotient filtrations
+with the original finite-flat global S6 supported modules
+without false affine finiteness, prove graded Koszul exchange
+for actual two-stage insertions, then embedding/presentation
+independence, global canonical integral CUBE/VAR and genuine
+geometric base change; D3 global dualizing coefficient H0,
+algebraic cup/residue trace, GAGA and S6 lattice; D4 actual
+Quillen/Bott–Chern on the cohomological determinant; D5
+exact constants and original-map orientation; D6 fixed-map
+arithmetic Noether numerical assembly; D7 typecheck/
+axiom audits/dependency integration outstanding.
+
+## Current remaining-gap register (post Round 14)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Globalize the actual (IJ)N⊆IN,JN coefficient-product quotient maps to original Cartier sheaf sequences and finite-flat S6 pushforward (affine restrictions may be R-nonfinite); prove graded two-stage insertion exchange and canonical integral VAR, model/embedding independence and geometric base change | Rounds 10–13 original S6 source maps, determinant quotient exchange, affine product for arbitrary coefficient module + four original-section maps (uncompiled) |
+| D2 | P0 | Prove doubleTwistDownCommutes respects the TWO original kernel inclusions as sheaf morphisms; globalize the affine (IJ)N quotient product to the ORIGINAL finite-flat S6 supported models; then prove signed actual two-stage insertion exchange, graded CUBE/VAR, embedding independence and geometric base change | Round 14: original double S6 map = composite of genuine injections, H0 support zero, and original affine coefficient ideal inclusion square; all new source candidates uncompiled |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
