@@ -1,23 +1,23 @@
-# DRR Internal Gap Register — Current (Round 30)
+# DRR Internal Gap Register — Current (Round 31)
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Existing working branch:** `codex/drr-branch`  
-**Last iteration:** Round **30**, October 13, 2026.  
+**Last iteration:** Round **31**, October 13, 2026.  
 **Trust status:** NO Lean compilation, executed `#print axioms`,
 kernel verification, or CI this round. All newly authored
-Round-30 declarations are **UNVERIFIED source-level proof
+Round-31 declarations are **UNVERIFIED source-level proof
 candidates**, even when they contain no `sorry`.
 
 See the [cumulative D1–D7 bisection log](INTERNAL_BISECTION_2026-10-12.md):
 it records the starting gaps, committed repairs, and ENDING
-gap list **on each iteration**, now through Round 30.
+gap list **on each iteration**, now through Round 31.
 
 ## Remaining D1–D7 register
 
 | Gap | Severity | Concrete missing proof producer |
 |---|---|---|
 | **D1** | **P0** | Original universal horizontal two-effective-finite-flat-Cartier moving/presentation for every line L, or a true integral vertical supported derived CUBE preserving H0/H1 and torsion. |
-| **D2** | **P0** | Formalize the **determinant-one** identity for the ACTUAL Round-30 square-zero integral quotient shear `S` on the original finite-projective supported H0 module over 𝓞 K; transport its determinant equivalence through BOTH original E/F and F/E supported exact rows and compute the remaining quotient-factor **graded/Koszul permutation**. Deduce the equality of both PUBLISHED nonacyclic `arithmeticTwoStageInsertion` maps after the actual original kernel/quotient source swaps. Complete global integral CUBE/VAR, presentation/embedding independence and geometric curve base change. **It is NOT necessary to prove Ω_EF=0 to establish determinant equality** because `S²=0` and det(id+S)=1 mathematically over the integral domain. |
+| **D2** | **P0** | Compare the new R31 strict-versus-forced original O_K-linear quotient determinant-lattice equality (determinant-one square-zero shear) with the INDEPENDENT original F/E total quotient determinant data by its genuine basis/rank transport; then attach BOTH original finite-flat E/F and F/E supported row determinants, compute the exact two-order graded/Koszul permutation retaining the nonacyclic extension blocks, and prove equality of the TWO original published `arithmeticTwoStageInsertion` maps under actual double-kernel/cokernel source swaps. Complete canonical integral CUBE/VAR, presentation/embedding independence and real curve base change. **The square-zero shear scalar/lattice identity is source-written, UNCOMPILED**; Ω=0 is NOT a required determinant premise. |
 | **D3** | P1 | Actual original global dualizing H0, geometric Serre residue/cup trace, H0 GAGA and original S4/S6 integral determinant lattice comparisons. |
 | **D4** | P1 | Genuine original cohomological Quillen determinant norm and Bott–Chern metric anomaly. |
 | **D5** | P1 | Same-map Faltings/Deligne/Jorgenson/Wentworth 2π factors, signs and orientation. |
@@ -333,40 +333,80 @@ graded/Koszul permutation and published original
 two-order insertion equality remain real open
 formalization problems. Neither Ω=0 nor H1=0 is claimed.
 
+## NEW Round 31: original integral square-zero determinant lattice and quotient order transport
+
+**This iteration source-writes the exact determinant-one
+formalization leaf**. The R30 scalar-one result had been
+an ordinary mathematical proof, not a Lean declaration.
+R31 now commits Lean source candidates for the field
+Sylvester identity, the O_K→K generic-fibre bridge,
+the actual ORIGINAL `IntegralDeterminantData` scalar
+and genuine integral determinant-lattice morphism.
+
+| Leaf | Actual source endpoint | Status |
+|---|---|---|
+| **31a** Field square-zero determinant | `squareZero_det_one_add`: factor `s` through its TRUE field image; apply pinned `Matrix.det_one_add_mul_comm` to show `det(1+s)=1`. No false diagonalizability | SOURCE-WRITTEN, uncompiled |
+| **31b** Generic fibre of real O_K shear | `baseChange_squareZero`, `baseChangeEquiv_one_add_shear`: verify the true Steinitz base-change map of the original integral equivalence is the field shear `id+s_K` | SOURCE-WRITTEN, uncompiled |
+| **31c** Determinant in original data | `determinantScalar_one_add_squareZero`: prove scalar 1 in the **SAME** `IntegralDeterminantData.basis` already used by DRR, without an integral free basis | SOURCE-WRITTEN, uncompiled |
+| **31d** Original supported total H0 datum | Canonical equivalence from concentrated quotient H0 to genuine S6 H0; `IntegralDeterminantData.pullback` retains the **LITERAL original determinant lattice** | SOURCE-WRITTEN, uncompiled |
+| **31e** Original integral shear determinant | `originalTwoOrderSquareZeroDeterminantScalar_one`, `originalTwoOrderSquareZeroDeterminantLatticeMap_refl`: the R30 shear's **ACTUAL integral lattice map** is identity, not merely equal in Picard classes | SOURCE-WRITTEN, uncompiled |
+| **31f** Strict-versus-forced quotient determinant | Use the actual forced original geometric/theta quotient map to transport the target generic basis and lattice; `determinantScalar_trans` shows strict and forced scalars agree (both 1) and `originalTwoOrderStrictForcedDeterminantLattice_agree` gives equality of genuine O_K-linear lattice maps | SOURCE-WRITTEN, uncompiled |
+| **31g** Independently chosen F/E target datum | Compare the forced-transported F/E determinant basis with the separately produced `originalDoubleSupportedConcentratedDetData C F E`, including exact rank casts and nontrivial basis normalization | **OPEN** |
+| **31h** Supported exact row graded comparison | Attach the same strict/forced total quotient lattice transport to BOTH original supported finite-flat E/F and F/E `rowDeterminantMap`s; prove true graded/Koszul quotient permutation with original H1 extension models | **OPEN** |
+| **31i** Published two-order insertion exchange | Original `arithmeticTwoStageInsertion(E,F)` versus `(F,E)` equality under actual original source/cokernel order swaps | **OPEN** |
+| **31j** Global DRR/CUBE | Integral CUBE/VAR, independent original moving or vertical support, model/embedding/presentation independence, genuine curve base change, D3–D6 inputs | **OPEN** |
+
+New source files:
+`SerreLambda/SquareZeroDeterminantCore.lean`,
+`SerreLambda/SquareZeroIntegralDeterminantScalar.lean`,
+`DRR/Divisor/OriginalTwoOrderSquareZeroDeterminantLattice.lean`,
+`DRR/Divisor/OriginalTwoOrderStrictForcedDeterminantScalar.lean`,
+`DRR/Divisor/OriginalTwoOrderStrictForcedDeterminantLattice.lean`.
+
+The accompanying `OriginalTwoOrderSquareZeroDeterminantAudit.lean`
+contains **17 UNRUN `#print axioms` probes**.
+No Lean compilation or typechecking occurred.
+
+**Important scope:** The original strict and forced quotient
+LINE maps now agree as uncompiled source candidates in
+the real forced-transported target determinant coordinates.
+The separately chosen F/E determinant datum and the
+complete supported-factor graded insertion exchange are
+NOT being silently identified with those coordinates.
+These remain independent D2 leaf proofs.
+
 ## Exact bounded next D2 iteration
 
-1. Formalize the **integral determinant-one lemma**
-   for the ACTUAL original R30 square-zero quotient
-   shear `S` on finite-projective H0(Q_EF), in the
-   repository's existing determinant-line functor.
-   An ordinary mathematical proof is recorded in
-   [Round 30 determinant note](ROUND30_SQUARE_ZERO_DETERMINANT_NOTE.md).
-   Avoid assuming the finite-projective module is globally
-   free; use fraction-field base change and injectivity
-   of 𝓞 K→K or local determinant theory.
-2. Attach this determinant-one comparison to both
-   genuine E/F and F/E geometrically corrected
-   finite-projective 3×3 supported rows. Compute the
-   actual signed **quotient-factor permutation**,
-   including the nonacyclic degree-one/Koszul convention.
-   Source-level Ω=0 is NOT a prerequisite for this
-   determinant identity.
-3. Transport the final signed comparison through the
-   original double-kernel source swap and the R24
+1. Build the ACTUAL same-object F/E basis comparison
+   between `originalTwoOrderForcedTargetDetData`
+   and the independent
+   `originalDoubleSupportedConcentratedDetData C F E`.
+   Prove its necessary rank equality and `Fin`
+   reindexing, then its `integralDeterminantEquiv`
+   on the original O_K determinant lattice.
+   Do not assume the separately chosen bases are equal.
+2. Transport R31's genuine strict-versus-forced
+   determinant-lattice equality through this F/E basis
+   comparison. Attach the resulting order-change map
+   to BOTH original E/F and F/E finite-flat supported
+   short-exact row determinant maps.
+3. Compute the actual supported quotient-factor
+   **graded/Koszul permutation**, retaining original
+   nonacyclic degree-one extension blocks and
+   actual R24 source/ambient model comparison homotopies.
+4. Use those maps and the previously sourced
    per-order `originalTwoStageFiniteInsertion_eq_published`
-   maps, proving equality of the TWO original
-   published nonacyclic `arithmeticTwoStageInsertion` maps.
-4. Complete canonical integral CUBE/VAR, genuine
-   geometric base change, presentation/embedding
-   independence and D1 universal moving/vertical
-   derived support. D3–D6 remain independent.
+   to derive the equality of TWO original published
+   nonacyclic `arithmeticTwoStageInsertion` maps,
+   then integral CUBE/VAR, presentation independence,
+   base change and D1 moving/vertical derived support.
+   D3–D6 are separate unresolved obligations.
 
 ## D7 verification
 
-NO Lean compilation, executed `#print axioms`,
-or CI was performed in Round 30. Its 22
-targeted audit probes are UNRUN. New R30
-proofs are committed but **UNCOMPILED SOURCE
-CANDIDATES**, regardless of whether they contain
-explicit `sorry`. The mathematical
-determinant-one note is not kernel certification.
+No Lean compilation, executed `#print axioms`,
+CI or whole-branch build was performed in Round 31.
+The 17 new probes are UNRUN and all R31
+declarations remain uncompiled source candidates.
+They may require API/elaboration repairs before
+they count as kernel-certified formalization.
