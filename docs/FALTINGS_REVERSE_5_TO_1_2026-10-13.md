@@ -288,3 +288,31 @@ the stalk/kernel, actual RR, Noether, zeta and 2021 endpoints.
 
 **Acceptance:** no compiler, kernel, or axiom audit. Original
 mathematical hypotheses and surface maps unchanged; no `sorry`.
+
+
+## Iteration 85 — reverse gap 4: intrinsic O(p) off-pole Green norm is unique
+
+The original dual ideal fibre `O(p)|_q` is a genuine sheaf-pullback
+line for every original complex point q ≠ p. The previously constructed
+`sectionCartierDualOffPoleCoordinate` takes the **actual canonical
+section** to 1. The new module
+`ComplexFibreOriginalGreenDualNormUniqueness.lean` proves that
+every original dual fibre vector v is its intrinsic coordinate times
+that same canonical section. Thus any scalar-homogeneous candidate
+norm N satisfying `N(s_p(q))=G(p,q)` necessarily obeys
+`N(v)=|coordinate(v)| G(p,q)` for **ALL** vectors.
+
+This removes any possibility of an independent off-pole metric
+normalization while retaining the genuine original global Green
+function and original O(p) sheaf. The pole value itself is constrained
+by iteration 79's punctured-continuation uniqueness.
+
+**First missing gap-4 leaf:** show the smooth pole Cartier
+coefficient and intrinsic off-pole family form a genuine global
+smooth Hermitian metric on the original line sheaf under arbitrary
+chart transitions. Then attach Faltings's actual canonical
+Bergman/Hodge form and the original arithmetic determinant insertion
+square/theta descent.
+
+**Status:** U-85 source candidate. No new metric existence or
+curvature theorem has been claimed; no Lean/kernel check.
