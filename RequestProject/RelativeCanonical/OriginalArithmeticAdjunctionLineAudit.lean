@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.OriginalArithmeticAdjunctionLine
+
+#print axioms ArithCoh.Projective.omegaPN
+#print axioms ArithCoh.RelativeCanonical.pnTwist_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticAmbientCanonical
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticAmbientCanonical_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalConormal.omegaAdj_locallyRankOne

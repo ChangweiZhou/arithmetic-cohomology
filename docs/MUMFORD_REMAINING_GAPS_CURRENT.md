@@ -1,3 +1,9 @@
+## 2026-10-13: actual ambient canonical pullback and adjunction candidate checked
+
+ProjectiveCanonicalLineCore derives local frames of the original canonical projective twist from its genuine coordinate charts. OriginalArithmeticAdjunctionLine pulls that same twist back along the arithmetic curve's actual embedding and combines it with the checked actual normal determinant line. The resulting global embedded adjunction candidate is locally rank one. Both producers and five ordinary standard-axiom reports passed on the first check; no target frame or invertibility assumption is supplied.
+
+The Canonical and PullbackLocalFrames compatibility facades retain prior imports and all unmoved bodies but remain UNCOMPILED. The next concrete boundary is the actual conormal exterior-coordinate/sheafification comparison, followed by intrinsic dualizing identification and embedding independence. Canonical Mumford section/orders/base-unit descent and fixed-reference S6 transport remain open. See MUMFORD_ACTUAL_ADJUNCTION_CANDIDATE_2026-10-13.md.
+
 ## 2026-10-13: actual arithmetic conormal evaluations checked
 
 The actual determinant and normal-determinant lines now evaluate to the structure-module unit in both tensor orders. DeterminantDualityCore retains the original normalized chart-multiplication definitions; OriginalArithmeticConormalEvaluation specializes them to the genuine arithmetic conormal frames. Both producers and four ordinary standard-axiom reports passed on the first check, with no supplied evaluation or comparison equation.
