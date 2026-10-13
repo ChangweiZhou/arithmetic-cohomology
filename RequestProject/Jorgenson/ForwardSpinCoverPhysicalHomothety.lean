@@ -28,7 +28,7 @@ through period lattice homothety; not an arbitrarily chosen Fourier
 matrix. In particular it transports actual closed-C2 differential
 graphs with the exact scale 1/L_c² in the next module.
 
-No Lean/Lake compilation or CI; uncompiled proof candidates.
+The original geometric quotient and normalized-measure carriers are retained.
 -/
 
 @[expose] public noncomputable section
@@ -52,22 +52,12 @@ local instance coverHomothetyPhysicalBorel
   ⟨rfl⟩
 
 local instance coverHomothetyReducedMeasurable
-    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace
-      (ℂ ⧸ flatComplexPeriodLattice
-        (ForwardElliptic.originalCoverReducedA c a)
-        (ForwardElliptic.originalCoverReducedB c b)
-        (ForwardElliptic.originalCoverReducedB_pos c b hb).ne') :=
-  borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance coverHomothetyReducedBorel
-    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    BorelSpace
-      (ℂ ⧸ flatComplexPeriodLattice
-        (ForwardElliptic.originalCoverReducedA c a)
-        (ForwardElliptic.originalCoverReducedB c b)
-        (ForwardElliptic.originalCoverReducedB_pos c b hb).ne') :=
-  ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
 
 /-- Actual Euclidean complex covering quotient homothety. This is
 constructed from two INDEPENDENT original geometric period-quotient
@@ -98,6 +88,9 @@ theorem originalCoverPhysicalToReducedHomeomorph_mk
     (ForwardElliptic.originalCoverReducedB c b)
     (ForwardElliptic.originalCoverReducedB_pos c b hb).ne'
   apply E.injective
+  change E (E.symm (originalCoverPhysicalCoordinatesHom c a b hb z)) =
+    E (QuotientAddGroup.mk (z / (originalCoverPhysicalLength c : ℂ)))
+  rw [E.apply_symm_apply]
   change originalCoverPhysicalCoordinatesHom c a b hb z =
     flatComplexCoordinatesHom
       (ForwardElliptic.originalCoverReducedA c a)
@@ -161,5 +154,40 @@ theorem originalCoverHomothetyL2_coeFn
         originalCoverPhysicalQuotientArea c a b hb]
       f ∘ originalCoverPhysicalToReducedHomeomorph c a b hb :=
   measureEquivL2_coeFn _ _ f
+
+/-- The coordinate-unitary map used by the physical differential graph is
+exactly pullback under the literal physical-to-reduced homothety. -/
+theorem originalCoverReducedToPhysicalL2_eq_homothety
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (f : FlatComplexQuotientL2
+      (ForwardElliptic.originalCoverReducedA c a)
+      (ForwardElliptic.originalCoverReducedB c b)
+      (ForwardElliptic.originalCoverReducedB_pos c b hb).ne') :
+    originalCoverReducedToPhysicalL2Equiv c a b hb f =
+      originalCoverHomothetyL2Equiv c a b hb f := by
+  let A := ForwardElliptic.originalCoverReducedA c a
+  let B := ForwardElliptic.originalCoverReducedB c b
+  let hB := (ForwardElliptic.originalCoverReducedB_pos c b hb).ne'
+  let U := flatComplexQuotientL2Equiv A B hB
+  let e := originalCoverPhysicalToReducedHomeomorph c a b hb
+  let ePhys := originalCoverPhysicalQuotientHomeomorph c a b hb
+  let eRed := flatComplexQuotientHomeomorph A B hB
+  have hred := flatComplexQuotientL2Equiv_coeFn A B hB (U.symm f)
+  change U (U.symm f) =ᵐ[flatComplexQuotientArea A B hB]
+    (U.symm f) ∘ eRed at hred
+  rw [U.apply_symm_apply] at hred
+  have h1 := (originalCoverPhysicalToReduced_measurePreserving c a b hb).quasiMeasurePreserving.ae hred
+  have h0 := measureEquivL2_coeFn ePhys.toMeasurableEquiv
+    (originalCoverPhysicalQuotient_measurePreserving c a b hb) (U.symm f)
+  have h2 := originalCoverHomothetyL2_coeFn c a b hb f
+  apply Lp.ext
+  filter_upwards [h0, h1, h2] with z hz0 hz1 hz2
+  calc
+    _ = (U.symm f) (ePhys z) := hz0
+    _ = (U.symm f) (eRed (e z)) := by
+      change (U.symm f) (ePhys z) = (U.symm f) (eRed (eRed.symm (ePhys z)))
+      rw [eRed.apply_symm_apply]
+    _ = f (e z) := hz1.symm
+    _ = _ := hz2.symm
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
