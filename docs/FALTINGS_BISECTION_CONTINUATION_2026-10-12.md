@@ -2094,3 +2094,52 @@ This is not merely a finite or generic-point cover; it covers all original quoti
 **Next bisection:** inspect pinned Mathlib \`IsOpenImmersion\` local source criterion (or its morphism-property-local variant) and use the **specific original** \`t_UV\` with its actual preimages of the invariant norm-basic opens, together with iteration 45's conditional \`IsIso\` theorem. Avoid proving a disjointness assumption on U,V: the original curve is irreducible and overlaps are genuine. After global openness is sourced, derive mixed Q_U/Q_V overlap gluing through the already constructed original affine intersection T=U∩V and strict quotient transition cocycles.
 
 **Acceptance:** source+ledger committed on same branch, no new branch, Parshin edits or Lean/Lake/CI/kernel certification.
+
+
+## Iteration 49 — global injectivity of original quotient t_UV using FULL target-open preimage isomorphisms (U)
+
+**Starting HEAD:** \`505d203d838cf45623cbd86189e409f5bf4deddc\`.
+**Source commit:** \`30ee3c740b790ea5a439b59ede3701136b25b4a2\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedQuotientInjective.lean\`.
+
+### Critical conceptual correction and actual mathematical producer
+
+**Important correction to earlier roadmap wording:** A scheme morphism being a *local isomorphism on a cover of its SOURCE* does NOT imply open immersion: a nontrivial multi-sheeted étale covering is a counterexample. It would therefore be a mathematical error to apply source-Zariski-local closure of open immersions directly to iteration 48's cover. Mathlib correctly distinguishes \`IsLocalIso\` from \`IsOpenImmersion\`. The actual original norm-cover constructed here is stronger: it covers Q_U by the **FULL inverse images of target opens** \`t_{UV}^{-1}D_{Q_V}(N_\tau(v))\`, and on each entire preimage the SAME restricted target transition is an isomorphism onto the corresponding whole target basic open (iteration 45). This forces GLOBAL injectivity and rules out multiple sheets.
+
+Iteration 49 supplies that missing global separation:
+1. For actual quotient points y₁,y₂∈Q_U with t_UV(y₁)=t_UV(y₂), choose the explicit original norm witness v for y₁ supplied by iteration 48, satisfying D_BV(Nτ(v))⊆the actual source chart image. Both y₁ and y₂ therefore lie in the SAME full target-open preimage \`t_UV^{-1}D_QV(Nτ(v))\`.
+2. Identify this actual open with the original \`D_QU(Nτ(r_{UV}^*v))\` by the iteration-37 literal preimage equality, and instantiate exactly the same \`t_n\` from iteration 38.
+3. Iteration 45's original image-containment theorem gives an ACTUAL **scheme isomorphism** t_n on this entire preimage. Its underlying map is injective. Compose with the literal target open immersion and use the restricted original scheme map's factorization to conclude y₁=y₂.
+4. \`complexFibreOriginalSymmetricQuotientTransition_injective\` is a source-level proof of the global underlying map injectivity of the same original \`t_UV:Q_U→Q_V\`. It is **not merely local injectivity**, and makes no assertion that local iso alone suffices.
+
+**Status U, not compiled or kernel-checked.** The remaining global target open-immersion step must additionally produce openness of t_UV's underlying topological map and its stalk isomorphisms (or a correctly justified full-*target*-open localization/gluing criterion), and combine them with this proven candidate injectivity. The exact original family of preimage-isomorphism target opens should give these properties; do not assume an arbitrary source-open cover suffices.
+
+### Remaining gaps after iteration 49
+
+| ID | Exact first unresolved producer | Status |
+|---|---|---|
+| G-0 | Lean/kernel/axiom validation for original symmetric quotient sources 9–49 and all unchanged upstream dependencies | U |
+| J-0 | Original first-jet value/derivative Cartier surjection | Narrow reported checked P, 74942d88 |
+| I-0 | Actual original two-point cokernel filtration and projection identities | Narrow reported checked P, b5e3d276 |
+| I-1 | Original product-ideal quotient identification, H¹/S6, determinant signs/norm comparison | M |
+| S1c/S1d | Original affine product atlas and local finite invariant quotient | U 17–20 |
+| S2a/S2b | Original nested invariant restriction and affine norm-localization cover | U 21–30 |
+| S2b-C3/C4 | Cartesian original quotient principal-open and normalized ring-map attachment | U 31–34 |
+| S2b-D1 | Original nested scheme quotient transitions and cocycles | U 35 |
+| S2b-D2 local | Actual original source norm iso, equivariant localized fixed-ring comparison and target localized scheme iso | U 36–45 |
+| S2b-D2 quotient covering | q_U integral lying over, stable norm witnesses and full-preimage quotient source cover by target norm basic opens | U 46–48 |
+| **S2b-D2 global injective** | Injectivity of same original t_UV on ALL underlying scheme points from full-preimage local isomorphisms, ruling out multiple sheets | **U iteration 49** |
+| **S2b-D2 global open immersion** | **Show t_UV maps open sets to opens and all original stalk maps are isomorphisms, using the full-preimage target norm-basic iso family; combine with global injectivity to prove \`IsOpenImmersion t_UV\`.** | **M — first next leaf** |
+| S2b-D3 | Mixed U,V quotient transition overlap isos and strict cocycles; effective scheme/sheaf gluing | M |
+| S2c | Original separated global Sym²(X_C), quotient categorical property and diagonal ramification | M |
+| S3/S4 | Descend actual original degree-two finite-flat D and Cartier ideal to universal divisor | M |
+| M1–M4 | Original global smooth Green O(p), canonical Bergman/Hodge measure, theta/metric insertion | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Haar/height/Hodge/component intersection positivity | M |
+| N1/N2 | Actual Mumford/Noether global section, elliptic η/δ/Quillen constants | M |
+| Z1–Z4 | Original divisor/H⁰/unit lattice, Green class pole and cover geometry | M |
+| D1–D3 | Faltings 2021 semistable/plumbing original moving Green, period and δ | M |
+
+**Next bisection:** use a correct local full-target-open statement: whenever \`f:X→Y\` has a family W_i⊆Y with \`⨆f^{-1}W_i=⊤\` and the ACTUAL restrictions \`f∣_W_i:f^{-1}W_i→W_i\` are isomorphisms, then f is an open immersion into the union of the W_i. Prove that statement directly from the scheme topology and stalk maps (or pinned effective target-open gluing) and attach it to the iteration-48 indexed norm cover and iteration-45 exact local iso. In particular, avoid the false inference \`IsLocalIso f ⇒ IsOpenImmersion f\` without global injectivity and topological openness.
+
+**Acceptance:** source+ledger committed to the same existing Faltings branch. No Lean/Lake/CI/kernel checks; no Parshin edits.
