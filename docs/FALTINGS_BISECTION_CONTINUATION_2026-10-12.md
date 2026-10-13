@@ -825,3 +825,57 @@ This is the two-orbit prime-avoidance mathematical producer for the needed invar
 **Next iteration 27:** form the actual ideal of sections supported away from the closed complement of a genuine stable open \`O\` using \`Scheme.basicOpen\`; pinned \`Scheme.basicOpen_add_le\`, \`basicOpen_mul\`, \`IsAffineOpen.exists_basicOpen_le\`, and \`Scheme.map_PrimeSpectrum_basicOpen_of_affine\` should establish all needed hypotheses. Attach the real original coordinate swap and prove \`O=⨆\{D(n):n∈A^τ,\,D(n)⊆O\}\`, not merely a pointwise orbit condition. Global quotient sheaf gluing remains independent.
 
 **Acceptance:** committed U source to existing branch. No Lean/Lake/CI or kernel/axiom proof claim.
+
+
+## Iteration 27 — full TRUE invariant-principal Zariski cover of arbitrary original swap-stable open (U)
+
+**Starting head:** \`08589d05cc718e8bd42d1d3eb5fa636af657960f\`.
+**Source commit:** \`ff8a2e4b7dc339add2cc28c414c0f67397453a00\`.
+**New source module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricInvariantOpenCover.lean\`.
+
+### Backward bisection and source-level repair
+
+The previous general-algebra orbit avoidance needed the ACTUAL original geometric ideal and the bridge from arbitrary original scheme points to their affine prime ideals. The new source constructs all missing leaves in one localized theorem chain:
+
+1. For any scheme X and actual open O, define the literal IDEAL
+\[
+ J_X(O):=\{a\in\Gamma(X,\mathcal O_X):D(a)\subseteq O\}.
+\]
+Pinned \`Scheme.basicOpen_zero\`, \`basicOpen_add_le\`, \`basicOpen_mul\` prove zero/additive/ideal-multiplication closure. This is not an assumed ideal nor a hand-selected finite polynomial subspace.
+2. On the genuine original \`B_U=U×_{\mathbf C}U\`, with actual scheme swap \`τ_U\`, prove \`τ_U^*J(O)\subseteq J(O)\` when \`τ_U^{-1}(O)=O\`, directly from the original section pullback and true \`Scheme.preimage_basicOpen_top\`.
+3. For EVERY **underlying scheme point** \`p∈O\` (not just complex rational points), pinned \`IsAffineOpen.exists_basicOpen_le\` supplies a TRUE regular section \`a∈J(O)\` nonvanishing at p. Transfer membership via pinned \`Scheme.map_PrimeSpectrum_basicOpen_of_affine\` into the actual prime \`P_p=(B_U.isoSpec.hom p).asIdeal\`, proving \`J(O)⊈P_p\`.
+4. Invoke the generic two-ideal finite-orbit avoidance of iteration 26 to obtain an ACTUAL invariant \`n∈A_U^{τ_U}\`, \`n∈J(O)\`, \`n∉P_p\`, thus \`p∈D(n)⊆O\`.
+5. Take the Zariski union to obtain the literal ORIGINAL SCHEME-OPEN EQUALITY
+\[
+  O=\bigcup_{\substack{n\in A_U^{\tau_U}\\D(n)\subseteq O}}D(n).
+\]
+Each \`D(n)\` is a true stable affine basic open and an actual localization of the original coordinate algebra by iteration 25. This proves the **geometric invariant-principal covering property at source level**. It does **not** by itself identify invariant sheaf localizations: the additional restricted-swap action and comparison with iteration 24 remain to be attached.
+
+### Remaining gaps after iteration 27
+
+| ID | First absent original producer | State |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certification of iterations 9–27 source and original finite-flat D | U; unchecked |
+| S1c/S1d | True original common-affine W_U≅U×U cover and real local finite q_U | U 17–20 |
+| S2a | Real equivariant nested invariant-ring restrictions and strict triple cocycle | U 21–22 |
+| S2b geometry | Original separated-curve affine intersection W_U∩W_V and its genuine product chart iso | U 23 |
+| S2b-A | General universal invariant localization away from an actual fixed denominator | U 24 |
+| S2b-B1 | Genuine original norm-principal affine open and original sheaf localizations | U 25 |
+| S2b-B2 algebra | Two-ideal prime avoidance yields actual invariant norm in any τ-stable ideal | U 26 |
+| **S2b-B2 geometry** | \`J_X(O)\` ideal, equivariance, prime detection of any point and ACTUAL invariant-principal cover of every original swap-stable open O⊆B_U | **U source added iteration 27** |
+| **S2b-C1** | **Construct the true restricted scheme swap on \`D(n).toScheme\` for invariant n and prove its action on original localized \`Γ(B_U,D(n))\` intertwines the original global \`τ_U^*\`** | **M — next first leaf** |
+| S2b-C2 | Attach iteration-24 fixed localization to that actual restricted source, yielding canonical localization of the *original quotient chart ring* and compare true quotient-open restrictions | M |
+| S2b-D | Gluing of the actual quotient schemes and their structure sheaves across arbitrary W_U overlaps and triple cocycles | M |
+| S2c | Genuine separated \`Sym² X_C\`, quotient/coequalizer property and diagonal ramification | M |
+| S3/S4 | Descend true original finite-flat D and Cartier ideal, prove universal degree-two divisor and insertion geometry | M |
+| I1–I3 | Real original insertion sheaf / Cech S6 H⁰/H¹ exact squares, connecting maps, determinants and metric isometry | M |
+| M1–M4 | Global original smooth Green O(p), canonical Bergman area, metric insertion and theta descent | M |
+| R1–R4 | Original arithmetic RR horizontal, vertical, infinite and principal generation | M |
+| V1/H1 | Original Haar volume, Néron–Tate/theta, Hodge and component-intersection positivity | M |
+| N1/N2 | True original same-section Mumford/Noether, elliptic Quillen δ/eta comparison | M |
+| Z1–Z4 | Original effective divisor ↔ H⁰/unit, weighted class lattice pole, cover pushforwards | M |
+| D1–D3 | Faltings 2021 actual semistable plumbing, moving Green, period and δ normalization | M |
+
+**Next bisection S2b-C1:** use pinned \`IsOpenImmersion.lift\` and the equality \`τ_U^{-1}D(n)=D(n)\` to construct the restriction of the *existing* original \`τ_U\` as a true automorphism of \`D(n).toScheme\`, then derive action equivariance on the ACTUAL sheaf restriction map. In particular, do not replace \`Γ(B_U,D(n))\` by an abstract ring and declare an involution without its original scheme action.
+
+**Acceptance:** source U committed to existing branch. No Lean/Lake/CI/kernel validation; quotient gluing and all paper-level Faltings endpoints remain open.
