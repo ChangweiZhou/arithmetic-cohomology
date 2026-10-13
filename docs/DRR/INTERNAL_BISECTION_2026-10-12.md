@@ -468,12 +468,73 @@ and Bott–Chern metric; D5 exact original-map constants/orientation;
 D6 fixed-map numerical arithmetic Noether; D7 unrun Lean typechecking,
 transitive axioms and full-branch integration.
 
-## Current remaining-gap register (post Round 12)
+## Round 13: genuine affine ideal product on any coefficient module
+
+Commits:
+- `a90522b7ecf498a942243be87753829e65059894`:
+  `Divisor/AffineCoefficientIdealProduct.lean` created;
+- `34c5a992e6470f2b9ae59adabfad711981ec9206`:
+  four explicit original-section quotient injection/projection formulas;
+- `f8acbf2803c47f9329bfec9b47ede525220fb150`:
+  focused transitive axiom probes, NOT executed.
+
+Specific mathematical increment:
+
+1. Round 12 treated only ideals I,J inside the affine chart
+   ring S (i.e. the structure sheaf). The original DRR variation
+   instead involves an arbitrary invertible coefficient sheaf N.
+   `coefficientIdealBase` works over ANY S-module P, hence
+   includes the genuine rank-one projective module of sections
+   of N on an affine trivializing piece **without choosing a free
+   generator**.
+2. Using Mathlib's actual ideal-action associativity and inclusion,
+   `coefficientIdealProduct_le_left/right` prove `(IJ)P ≤ IP`
+   and `(IJ)P ≤ JP` as R-submodules; the original quotient
+   rows
+   `0 → IP/(IJ)P → P/(IJ)P → P/IP → 0` and
+   `0 → JP/(IJ)P → P/(IJ)P → P/JP → 0`
+   are built by `SubmoduleFiltration.quotientRow`, not assumed
+   exact.
+3. Four sectionwise theorem candidates prove that BOTH quotient
+   projections and BOTH subquotient injections are literally the
+   original maps induced by `P` and its ideal multiples,
+   rather than unrelated determinant-module morphisms.
+4. `coefficientIdealProductDetExchange` specializes the genuine
+   integral `commonQuotientExchange` to these two coefficient
+   quotient flags; its triangle identifies both routes through
+   the SAME determinant of `P/(IJ)P`.
+5. The important remaining geometric step is still to take these
+   local algebraic maps to the ORIGINAL global
+   `twistDown` / `restrictQuot` sheaf maps, push forward to
+   the full curve and identify with the *unchanged*
+   `commonCechTruncation` / S6 supported H0 determinant
+   **without improperly assuming local R-finiteness**.
+   After that, compare the actual two ordered S6 insertions,
+   including Koszul sign, in one common global model.
+6. NO Lean compilation, CI, or axiom printing was performed;
+   all three commits are source-only candidates. This round does
+   not assert D1 universal moving or global D2.
+
+**Gap list at Round 13 end:**
+D1 universal geometric finite-flat moving/presentation for every L
+or true vertical supported CUBE; D2 globalize coefficient-ideal
+product quotient maps to original Cartier sheaf sequences and S6
+global finite-flat pushforward, avoiding the false affine-finiteness
+premise; then prove determinant exchange with exact graded sign,
+presentation/embedding independence, full canonical integral CUBE/VAR
+and geometric base change; D3 identify original H0 of dualizing
+coefficient, residue trace, GAGA and integral S6 lattice;
+D4 original cohomological Quillen/Bott–Chern anomaly;
+D5 exact normalization constants and sign on the same original map;
+D6 fixed-map arithmetic Noether; D7 source typecheck, axiom audit and
+full branch import/integration still unverified.
+
+## Current remaining-gap register (post Round 13)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Identify the affine IJ-product quotient flags with actual original Cartier ideal sheaf/Čech/S6 supported models (avoid local R-nonfiniteness); prove two-stage exchange, Koszul sign and embedding coherence; then global line-level VAR and geometric base change | Rounds 10–12 original S6 source equivalence, common-quotient determinant exchange and concrete affine ideal-product rows (all new sources uncompiled) |
+| D2 | P0 | Globalize the actual (IJ)N⊆IN,JN coefficient-product quotient maps to original Cartier sheaf sequences and finite-flat S6 pushforward (affine restrictions may be R-nonfinite); prove graded two-stage insertion exchange and canonical integral VAR, model/embedding independence and geometric base change | Rounds 10–13 original S6 source maps, determinant quotient exchange, affine product for arbitrary coefficient module + four original-section maps (uncompiled) |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
