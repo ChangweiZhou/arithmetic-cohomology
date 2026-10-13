@@ -514,3 +514,35 @@ D₂→Q and the desired rank-two descended divisor
 remains explicit.
 
 **Status:** U-91, no Lean/kernel acceptance.
+
+
+## Iteration 92 — reverse gap 2: genuine finite surjective quotient on target-affine opens
+
+For any original involution-invariant SCHEME morphism
+`f:B→Y`, arbitrary target scheme Y, and genuine target
+affine open `V⊆Y`, iteration 76 constructed the original
+quotient open `W⊆Q` with `q⁻¹W=f⁻¹V`.
+The new `ComplexFibreOriginalNonaffineRestrictedQuotient.lean`
+constructs the exact original restriction
+`q_W : (f⁻¹V).toScheme → W.toScheme` using the
+existing original open-immersion lift. It proves the
+scheme-theoretic CARTESIAN square with original q,
+deduces `IsFinite q_W` by finite base change, derives
+its TRUE surjectivity from the existing global q, and
+deduces that q_W is a topological quotient. No finite
+or surjectivity hypothesis on the restricted map is added.
+
+This is a concrete local geometric producer for the
+missing nonaffine scheme categorical quotient, not
+a claim that topological quotient maps have automatic
+invariant-sheaf descent. In particular target W need
+not be affine, and the true regular-section equalizer
+on its original principal cover remains M.
+
+**Next gap-2 leaf:** construct and compare actual
+invariant Γ maps on a basis of W, then factor the
+restricted f:B|O→V (affine) via q_W. Verify local
+scheme-map existence and cancellation and feed
+iteration 87's already proved (conditional) colimit cocone.
+
+**Status:** source U-92. No Lean/kernel acceptance.
