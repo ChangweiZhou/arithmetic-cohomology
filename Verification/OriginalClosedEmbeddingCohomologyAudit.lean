@@ -1,0 +1,6 @@
+import RequestProject.ClosedImmersion.ClosedEmbeddingCohomologyCore
+#print axioms ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic
+#print axioms ArithCoh.ClosedImmersion.sectionsCorepresentable
+#print axioms ArithCoh.ClosedImmersion.pullbackFreeYonedaIso
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality
