@@ -33,7 +33,7 @@ def absDGraphSubmodule : Submodule ℂ (H × H) where
     change ∀ n : ℤ, coeff (0 : H) n =
       (frequency n : ℂ) * coeff (0 : H) n
     intro n
-    simp
+    simp only [coeff_zero, mul_zero]
   add_mem' := by
     intro p q hp hq
     change ∀ n : ℤ, coeff p.2 n =
@@ -63,7 +63,7 @@ theorem absDGraphSubmodule_vertical_zero
   change coeff p.2 n = coeff (0 : H) n
   change ∀ m : ℤ, coeff p.2 m =
     (frequency m : ℂ) * coeff p.1 m at hp
-  rw [hp n, h0, coeff_zero, mul_zero, coeff_zero]
+  rw [hp n, h0, coeff_zero, mul_zero]
 
 /-- The genuine maximal two-sided Haar |D| as a partial operator. -/
 def absDPartial : H →ₗ.[ℂ] H :=

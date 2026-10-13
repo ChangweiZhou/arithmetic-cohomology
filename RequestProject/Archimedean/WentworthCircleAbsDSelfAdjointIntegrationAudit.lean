@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthCircleAbsDSelfAdjoint
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_graph_eq
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_domain_eq
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_apply
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_denseDomain
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_isClosed
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_formalSelfAdjoint
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_isSelfAdjoint
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_adjoint_eq

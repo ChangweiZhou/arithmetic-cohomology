@@ -1,0 +1,11 @@
+# Checked actual signed-Haar self-adjoint operator — 2026-10-13
+
+The original maximal Fourier |D| now passes its full Mathlib `LinearPMap` graph/domain/action/closedness and self-adjointness checks. The sources were inspected at `3007713db7065c6bdd4c54f1f85266055e5ab52d`. The only repair is two zero-coefficient simplifier normalizations in `WentworthCircleAbsDPartialOperator`; theorem statements, imports and actual carriers are unchanged. `WentworthCircleAbsDSelfAdjoint` passed unchanged.
+
+The checked endpoints in `ArithCoh.Archimedean.WentworthCircle` are `absDPartial_graph_eq`, `absDPartial_domain_eq`, `absDPartial_apply`, `absDPartial_denseDomain`, `absDPartial_isClosed`, `absDPartial_formalSelfAdjoint`, `absDPartial_isSelfAdjoint` and `absDPartial_adjoint_eq`. They concern the original probability-Haar complex L² circle, both integer-frequency orientations, and the exact maximal weighted domain. Equality with the Hilbert adjoint includes the domain, not merely formal symmetry.
+
+The successful producer checks took 3.130 and 3.232 seconds; their own ordinary audit took 17.981 seconds. All eight recursive reports use only `propext`, `Classical.choice` and `Quot.sound`. Five retained project families were reused, with no prerequisite builds. Limits remained 180 seconds/source, 6500 MiB virtual memory and one thread. Detailed metadata and the earlier failed proof attempt remain local.
+
+## Current integration boundary
+
+The external plumbing additions at `bf8d18464fef7ee0b5e4674c633eb8ce838b5535` now include source-level joint sewing continuity, compact parameter preimages, exact physical sewing kernel, quotient-topology comparison and global `originalExtendedTotal_t2Space_repaired`. Those larger chains remain uncompiled in this review. Thus Hausdorffness has an incoming proof candidate; the first stated geometric gaps are the actual central analytic sheaf/stalk and normalization, analytic flatness and fixed-fibre atlas comparison. The actual geometric DtN/nuclear source still needs its Schatten/Fredholm, determinant gluing and normalization integration. This circle self-adjointness check alone supplies none of those geometric identifications, and no full-branch acceptance is claimed.
