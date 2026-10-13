@@ -426,3 +426,29 @@ of iteration 87 can then be produced, yielding gap 2.
 **Acceptance:** U-88 source; no Lean/Lake/kernel receipt;
 no assertion that full Faltings or nonaffine quotient
 is now kernel-accepted.
+
+
+## Iteration 89 — reverse gap 5: exact localization of original vertical-fibre kernel
+
+The source now applies the PINNED mathematical theorem
+`IsLocalization.ker_map` to the **actual** section map
+`g:Γ(E.D,O)→Γ(E_v,O)` of the genuine finite-horizontal/vertical
+scheme fibre. For any original prime q of Γ(E.D), write
+`M=q.primeCompl`, `T=g(M)`. The new module
+`OriginalVerticalFibreLocalizedKernel.lean` proves
+`ker(M⁻¹g)=M⁻¹ ker(g)`, in literal ideal-map notation, and
+replaces `ker(g)` by the already constructed original
+Dedekind residue-prime ideal. No extra local kernel equation
+or intersection length is assumed.
+
+This is the first genuine algebraic LOCALIZATION bridge
+after the global Γ-kernel and arbitrary-affine-open
+results (iterations 78/84). The remaining original
+geometric leaf is to identify the corresponding localized
+source/target with the actual stalks of E and E_v at
+a meeting point, then transport the true vertical
+surface-stalk ideal through E.ι. The existing Artinian
+local-length result can then be applied.
+
+**Status:** source U (no Lean/kernel receipt); arithmetic RR,
+Noether, class-zeta and degeneration major endpoints remain M.
