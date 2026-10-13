@@ -111,10 +111,10 @@ noncomputable def OriginalFixedTwoCurvePlumbing.physicalSeamOfAngle
   let w := circlePoint (balancedRadius t.val) (t.val.arg-theta)
   have hz : ‖z‖ = balancedRadius t.val := by
     simp only [z]
-    exact circlePoint_norm _ _ (balancedRadius_nonneg _)
+    exact circlePoint_norm _ _ (Real.sqrt_nonneg _)
   have hw : ‖w‖ = balancedRadius t.val := by
     simp only [w]
-    exact circlePoint_norm _ _ (balancedRadius_nonneg _)
+    exact circlePoint_norm _ _ (Real.sqrt_nonneg _)
   have hprod : z*w=t.val := by
     exact balanced_circlePoint_product_eq t.val theta
   exact ⟨(P.noncentralToFull t,(z,w)),⟨hz,hw,hprod⟩⟩
