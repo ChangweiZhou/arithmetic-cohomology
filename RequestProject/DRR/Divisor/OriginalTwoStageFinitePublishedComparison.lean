@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.PairingMaps.InsertionCompositionCore
 public import RequestProject.DRR.Divisor.OriginalTwoStageFiniteInsertionDeterminant
 public import RequestProject.DRR.Divisor.OrderedArithmeticInsertion
 
@@ -60,54 +61,7 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 open ArithCoh.SerreLambda ArithCoh.DRR.InsertionMaps
 open scoped TensorProduct
 
-namespace ArithCoh.DRR.PairingMaps
 
-variable {R : Type*} [CommRing R]
-  {A B B' C D E E' : Type*}
-  [AddCommGroup A] [Module R A]
-  [AddCommGroup B] [Module R B]
-  [AddCommGroup B'] [Module R B']
-  [AddCommGroup C] [Module R C]
-  [AddCommGroup D] [Module R D]
-  [AddCommGroup E] [Module R E]
-  [AddCommGroup E'] [Module R E']
-
-/-- EXACT two-stage insertion MODEL-CHANGE cancellation:
-one intermediate model is transported forward in the first
-insertion and backwards in the second, so its comparison
-vanishes in the full two-stage map on original tensor products.
-The final normalized comparison remains. -/
-theorem composeInsertion_modelsChange
-    (i : A ⊗[R] C ≃ₗ[R] B)
-    (j : B ⊗[R] D ≃ₗ[R] E)
-    (i' : A ⊗[R] C ≃ₗ[R] B')
-    (j' : B' ⊗[R] D ≃ₗ[R] E')
-    (β : B ≃ₗ[R] B') (γ : E ≃ₗ[R] E')
-    (hi : i.trans β = i')
-    (hj : j.trans γ =
-      (β.rTensor D).trans j') :
-    (composeInsertion i j).trans γ = composeInsertion i' j' := by
-  apply LinearEquiv.toLinearMap_injective
-  apply TensorProduct.ext'
-  intro a z
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      simp only [map_zero, TensorProduct.tmul_zero]
-  | add c d hc hd =>
-      simpa only [map_add, TensorProduct.tmul_add] using
-        congrArg₂ (· + ·) hc hd
-  | tmul c d =>
-      have h1 := LinearEquiv.congr_fun hi (a ⊗ₜ[R] c)
-      have h2 := LinearEquiv.congr_fun hj
-        (i (a ⊗ₜ[R] c) ⊗ₜ[R] d)
-      change β (i (a ⊗ₜ[R] c)) = i' (a ⊗ₜ[R] c) at h1
-      change γ (j (i (a ⊗ₜ[R] c) ⊗ₜ[R] d)) =
-        j' (β (i (a ⊗ₜ[R] c)) ⊗ₜ[R] d) at h2
-      change γ (j (i (a ⊗ₜ[R] c) ⊗ₜ[R] d)) =
-        j' (i' (a ⊗ₜ[R] c) ⊗ₜ[R] d)
-      rw [h2, h1]
-
-end ArithCoh.DRR.PairingMaps
 
 namespace ArithCoh.DRR.Divisor
 

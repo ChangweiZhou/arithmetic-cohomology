@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.PairingMaps.InsertionCompositionCore
 public import RequestProject.DRR.PairingMaps.Evaluation
 
 /-!
@@ -25,16 +26,6 @@ variable {R : Type*} [CommRing R]
   [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D]
   [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F]
   [AddCommGroup G] [Module R G]
-
-/-- Insert first `C`, then `D`, retaining both actual insertion maps. -/
-def composeInsertion (i : A ⊗[R] C ≃ₗ[R] B) (j : B ⊗[R] D ≃ₗ[R] E) :
-    A ⊗[R] (C ⊗[R] D) ≃ₗ[R] E :=
-  (TensorProduct.assoc R A C D).symm.trans ((i.rTensor D).trans j)
-
-@[simp] theorem composeInsertion_tmul (i : A ⊗[R] C ≃ₗ[R] B)
-    (j : B ⊗[R] D ≃ₗ[R] E) (a : A) (c : C) (d : D) :
-    composeInsertion i j (a ⊗ₜ[R] (c ⊗ₜ[R] d)) = j (i (a ⊗ₜ[R] c) ⊗ₜ[R] d) := by
-  rfl
 
 /-- Positive cancellation by undoing the second insertion and then
 cancelling the first, retaining the actual intermediate target `B`. -/
@@ -115,31 +106,6 @@ theorem quotientDual_compose [Module.Invertible R E] [Module.Invertible R D]
   intro c d
   simp only [LinearEquiv.coe_toLinearMap, quotientDual_tmul_apply,
     iteratedQuotientDual_tmul_apply, composeInsertion_tmul]
-
-/-- The actual composite insertion is associative through the displayed
-tensor reassociation. Signs already inside the insertions are retained. -/
-theorem composeInsertion_assoc (i : A ⊗[R] C ≃ₗ[R] B)
-    (j : B ⊗[R] D ≃ₗ[R] E) (k : E ⊗[R] F ≃ₗ[R] G) :
-    composeInsertion (composeInsertion i j) k =
-      (TensorProduct.congr (LinearEquiv.refl R A) (TensorProduct.assoc R C D F)).trans
-        (composeInsertion i (composeInsertion j k)) := by
-  apply LinearEquiv.toLinearMap_injective
-  apply TensorProduct.ext'
-  intro a z
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero, TensorProduct.tmul_zero]
-  | add x y hx hy =>
-    simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
-  | tmul x f =>
-    induction x using TensorProduct.induction_on with
-    | zero => simp only [TensorProduct.zero_tmul, TensorProduct.tmul_zero, map_zero]
-    | add x y hx hy =>
-      simpa only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add]
-        using congrArg₂ (· + ·) hx hy
-    | tmul c d =>
-      simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
-        TensorProduct.congr_tmul, LinearEquiv.refl_apply, TensorProduct.assoc_tmul,
-        composeInsertion_tmul]
 
 variable {H I J : Type*}
   [AddCommGroup H] [Module R H] [AddCommGroup I] [Module R I]
