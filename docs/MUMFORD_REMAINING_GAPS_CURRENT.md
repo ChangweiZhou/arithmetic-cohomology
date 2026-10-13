@@ -1,3 +1,7 @@
+# Checked update: original whole-sheaf frame gauge
+
+The actual chart-gauge sheaf morphism and its literal chart-frame coefficient are checked. It is proved equal to the intrinsic frame-change map through the same original module sheaf. Two narrow producers and an ordinary four-report audit passed; the two import-preserving compatibility facades remain uncompiled. Native pullback-chart naturality, the squared sheaf comparison and global fixed-reference descent remain the next map-level boundaries. See [the checked scope](MUMFORD_ORIGINAL_WHOLE_SHEAF_GAUGE_2026-10-13.md).
+
 ## 2026-10-13: original forced frame gauge checked
 
 The gauge from two actual frames of one sheaf now has a proved overlap and tensor-square law. The genuine intrinsic chart-section map is identified with that forced coefficient, including its squared product action. Two producers and ordinary audit4 passed after local elaboration repairs; two compatibility facades remain uncompiled. Whole-sheaf, pullback and squared-map naturality are next. See `MUMFORD_ORIGINAL_FRAME_GAUGE_2026-10-13.md`.
