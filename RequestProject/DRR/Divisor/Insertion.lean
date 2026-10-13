@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.Divisor.InsertionKernel
 public import RequestProject.DRR.Divisor.ClosedUnitEpi
 public import RequestProject.DRR.Divisor.SheafLambdaExact
 public import RequestProject.TwistGeneration.KernelLinearSequences
@@ -46,19 +47,6 @@ namespace ArithCoh.DRR.Divisor
 section Sequence
 
 variable {X D : Scheme.{u}} (ι : D ⟶ X)
-
-/-- **`N(-D)`**: the kernel of the restriction map `N ⟶ ι_* ι^* N`. -/
-abbrev twistDown (N : X.Modules) : X.Modules :=
-  kernel ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app N)
-
-/-- The quotient `ι_* ι^* N`, supported on `D`. -/
-abbrev restrictQuot (N : X.Modules) : X.Modules :=
-  (Scheme.Modules.pushforward ι).obj ((Scheme.Modules.pullback ι).obj N)
-
-/-- **The insertion sequence** `0 ⟶ N(-D) ⟶ N ⟶ ι_* ι^* N ⟶ 0`: the actual kernel sequence of
-the unit of the pullback/pushforward adjunction. -/
-abbrev insertionSequence (N : X.Modules) : ShortComplex X.Modules :=
-  ShortComplex.kernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app N)
 
 /-- **The insertion sequence is short exact** for a closed immersion and a module locally
 isomorphic to `𝒪_X`. -/
