@@ -1095,3 +1095,59 @@ as equality of the original scheme Zariski opens.
 **Next bisection:** the target \`Q_U=Spec S_U\` is an actual affine scheme, so pinned \`IsAffineOpen.isoSpec\`, \`isLocalization_away_of_isAffine\` and \`Spec (Localization.Away n)\` can identify its basic open intrinsically. Keep normalization of that identification, the actual target inclusion, and the origin of the original localized invariant ring explicit. Do NOT infer the global quotient or descent of universal D from this local cartesian calculation.
 
 **Acceptance:** code and ledger committed directly to existing Faltings branch. NO Lean/Lake/CI or axiom checks.
+
+
+## Iteration 32 — normalize the ACTUAL quotient norm basic open as Spec of the fixed-ring localization (U)
+
+**Starting HEAD:** \`bbb47b008b1765e4299fd1304bae8ffbbfef3263\`.
+**Source commit:** \`b63827e040bcc5c3ea293cd0c7fdd51372ab5c7c\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientAwayNormalization.lean\`.
+
+### Bisection result and concrete amendment
+
+Iteration 31 obtained the genuinely original cartesian square q_U⁻¹D_S(n)=D_{B_U}(n). The first missing next producer was not a new abstract quotient but the EXACT NORMALIZATION of the target principal open over \`Spec S\`, S=A_U^{τ_U}, n=aτ_U(a). The pinned Mathlib version already supplies \`basicOpenIsoSpecAway n\` in \`AlgebraicGeometry.Restrict\`, a scheme isomorphism
+\[
+ \operatorname{Spec}(S)|_{D_S(n)}\;\xrightarrow{\sim}\;
+ \operatorname{Spec}(\operatorname{Localization.Away}(n:S)).
+\]
+
+The new source specializes this isomorphism to the true original involution-fixed coordinate subalgebra S and proves the crucial *actual morphism over the original quotient target*:
+\[
+  \bigl(\mathrm{basicOpenIsoSpecAway}(n)\bigr)_{\rm hom}
+  \,\circ\,\operatorname{Spec}\bigl(S\to S[1/n]\bigr)
+   \;=\; D_S(n).\iota.
+\]
+The last equality is sourced from the pinned \`IsOpenImmersion.isoOfRangeEq_hom_fac\`; it does not merely assert that the two morphisms have the same set-theoretic image. This allows the new true original source map
+\[
+   D_{B_U}(n).toScheme
+     \to \operatorname{Spec}(S[1/n])
+\]
+to be formed by composing iteration 31's *actual* restricted quotient map with the target basic-open scheme iso, and its map to \`Spec S\` is proved equal to the restriction of the ORIGINAL \`q_U:B_U→Spec S\`.
+
+This is the target-normalization leaf of S2b-C3 **U source-closed**. The construction reuses pinned Mathlib rather than creating synthetic affine polynomial coordinates or a second unrelated localization.
+
+### Remaining gaps after iteration 32
+
+| ID | First unresolved producer | State |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom receipts for all iterations 9–32 and inherited original finite-flat D | U; no build |
+| S1c/S1d | Original affine common-neighborhood/product atlas and finite local q_U | U 17–20 |
+| S2a/S2b geom | True nested invariant restriction/cocycles, original affine pair intersections | U 21–23 |
+| S2b A–C2 | Fixed localization, stable norm open, finite orbit avoidance, exact original Γ(O) invariant localization | U 24–30 |
+| S2b-C3 cartesian | Actual original q_U⁻¹D_S(n)=D_{B_U}(n), restricted scheme cartesian square | U 31 |
+| **S2b-C3 normalized target** | Same original D_S(n) is canonically \`Spec(Localization.Away n)\` with its EXACT map to Spec S; original restricted quotient maps to it | **U iteration 32** |
+| **S2b-C4 comparison** | **Identify the ring map of the new normalized original quotient restriction with the actual invariant sheaf-localization \`(A_U^τ)[n^{-1}]≅Γ(D_{B_U}(n))^{τ}\` from iteration 30, with the correct direction, identities and commutative ring-map square** | **M — next first missing leaf** |
+| S2b-D | On overlapping original U,V, identify quotient-open restrictions over W_U∩W_V, prove mixed-chart cocycle and effective sheaf gluing | M |
+| S2c | Produce separated actual global symmetric-square scheme, quotient coequalizer/universality, branch diagonal normalization | M |
+| S3,S4 | Descend the original finite-flat double and its Cartier line/ideal, prove universal degree-two divisor | M |
+| I1–I3 | Original sheaf/Cech/S6 insertion H⁰/H¹, exact squares, connecting maps, determinant sign/norm | M |
+| M1–M4 | Smooth global original Green metric, normalized Bergman/Hodge area and theta/insertion comparison | M |
+| R1–R4 | True original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Haar/height/vertical intersection/Hodge/effectivity endpoints | M |
+| N1,N2 | Original global Mumford/Noether and elliptic η/δ/Quillen comparison | M |
+| Z1–Z4 | Genuine divisor/H⁰/unit lattice, Green class zeta/pole/cover geometry | M |
+| D1–D3 | 2021 actual semistable plumbing, moving Green, period and δ asymptotics | M |
+
+**Next iteration:** prove agreement of the local quotient ring-map \`S[1/n]→Γ(D_{B_U}(n))\` induced by the actual scheme morphism with the invariant algebra map from iteration 30. The open-normalization map, the restricted original q_U and \`IsLocalization.algEquiv\` all have **specific choices and orientations**; one must prove they are the same. Do not equate them merely because both are canonical in prose.
+
+**Acceptance:** existing Faltings branch only; no Lean/Lake/CI, kernel or axiom validation. Neither the global quotient nor Faltings 1984/2021 endpoints has been certified.
