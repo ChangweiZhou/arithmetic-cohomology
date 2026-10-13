@@ -3150,3 +3150,49 @@ This is the **real local affine-target categorical quotient property** as an unc
 **Next bisection:** for any true global affine-target \`f:B→Spec R\` satisfying \`τ_B≫f=f\`, restrict it to each original \`j_U:B_U→B\`, show this is fixed by \`τ_U\` via the checked original j_U swap square, and obtain the **unique** \`Q_U→Spec R\` factor from iteration 67. Use the actual original nested \`r_UV, t_UV\` q/r/t square and the affine-target cancellation of q_U to prove local factors are natural. Then invoke pinned colimit.desc. Do not assume the local universal factors agree without proof, and do not generalize to arbitrary Y before this cocone is built.
 
 **Acceptance:** source and updated gap ledger pushed to existing Faltings branch; no Lean/Lake/CI/parser/kernel/axiom receipt, no new branch, Parshin unchanged.
+
+
+## Iteration 68 — invariant original GLOBAL affine-target morphism yields an ACTUAL quotient-chart cocone (U)
+
+**Starting head:** \`4fdcf4921ef22aca3820b675a02dc6f50b3bf4ef\`.
+**New source commit:** \`d117d6af1d3b6fabab54bc6e8e7536545653b5ac\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricGlobalAffineCocone.lean\`.
+
+### Bisection and actual mathematical amendment
+
+The current global symmetric candidate \`q:B=X_C×_ℂX_C→𝒬_glued\` was produced from the colimit of the ACTUAL original q_U charts (iterations 56–63). Iteration 67 proves the narrow local affine-target universal property of each \`q_U:B_U→Q_U\`. A global affine-target quotient theorem **does not follow until the local factors satisfy the exact true transition cocycle**; this is the next missing leaf.
+
+For an arbitrary commutative ring R and a genuine **global** scheme morphism \`f:B→Spec R\` satisfying \`τ_B≫f=f\` for the same actual original global swap:
+1. Restrict along every actual original open immersion \`j_U:B_U→B\`, \`f_U=j_U≫f\`. The original genuine scheme-swap naturality \`τ_U≫j_U=j_U≫τ_B\` proves the full scheme equation \`τ_U≫f_U=f_U\`.
+2. Use iteration-67 actual local quotient universality to construct \`\bar f_U:Q_U→Spec R\` and its literal factorization \`q_U≫\bar f_U=j_U≫f\`.
+3. For every original inclusion U⊆V, prove \`t_{UV}≫\bar f_V=\bar f_U\` AS A GENUINE SCHEME-MORPHISM equation, not merely on complex points: precompose both sides with the SAME q_U, use the actual q/r/t commuting square from iteration 35, original source nested \`r_{UV}≫j_V=j_U\`, and invoke the **iteration-67 affine-target cancellation** of q_U.
+4. Package these actual local factors as \`complexFibreOriginalSymmetricGlobalAffineTargetCocone\` on the SAME quotient scheme diagram \`Q: (X_C.affineOpens)⥤Scheme\`, suitable for its genuine colimit.
+
+The source constructs a **real cocone candidate** (U, not compiled). The next separate missing leaf is applying \`colimit.desc\` and proving it produces an actual GLOBAL morphism \`\bar f:𝒬_glued→Spec R\` satisfying \`q≫\bar f=f\`, followed by uniqueness using the true jointly-surjective quotient chart open cover and scheme-map locality. None of that is claimed already by the cocone source.
+
+### Remaining gaps after iteration 68
+
+| ID | First remaining actual producer | Status |
+|---|---|---|
+| G-0 | Lean/kernel/axiom certification for symmetric quotient sources 9–68 including local ΓSpec/colimit | U, unchecked |
+| J-0/I-0 | Real first-jet and narrow original insertion cokernel filtration | Independently reported focused checked P only for named endpoints |
+| I-1 | Actual double product-ideal quotient, collision length-two/H¹/Čech/determinant/metric | M |
+| S1c–S2b | Real original pair open atlas, finite local q_U, true invariant principal and overlap gluing | U 17–55 |
+| S2c original diagrams/global | Two original scheme colimits, real global q and q surjective/swap invariant | U 56–63 |
+| S2c local affine universal | Ring fixed equalizer, genuine ΓSpec affine map, exact local factor and uniqueness | U 64–67 |
+| **S2c global affine chart cocone** | Strictly natural \`Q_U→Spec R\` factor family of the SAME global original swap-invariant f:B→Spec R | **U iteration 68** |
+| **S2c global affine factor existence** | **Form \`bar f := colimit.desc(Q, originalAffineTargetCocone)\` on the SAME current glued quotient scheme and prove \`q≫bar f=f\` via original source affine j_U cover, exact global q chart equation, and cocone colimit.** | **M — first next leaf** |
+| S2c global affine uniqueness | Prove a factor Q_glued→Spec R is unique by restriction to each actual open quotient chart and local q_U cancellation | M |
+| S2c arbitrary nonaffine Y | Prove categorical quotient factorization/uniqueness for invariant B→Y into any scheme Y with genuine target open descent | M |
+| S2c finite/proper/diagonal | True global q local cartesian/finite properties, target proper/separated and ramified diagonal/collision | M |
+| S3/S4 | Descend genuine original finite-flat double D, Cartier ideal and universal degree-two divisor | M |
+| M1–M4 | Global positive smooth original Green O(p), canonical Bergman/Hodge area, theta/insertion metric isometry | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR plus global decomposition | M |
+| V1/H1 | Original Haar/height/Hodge/vertical intersection positivity | M |
+| N1/N2 | Global Mumford/Noether and elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original effective divisor/H⁰-unit class zeta and cover pole | M |
+| D1–D3 | Faltings 2021 moving semistable/plumbing Green/period/δ | M |
+
+**Next iteration:** use the pinned colimit universal property of the **same** \`complexFibreOriginalSymmetricQuotientDiagram\` and the strict cocone just constructed to define \`bar f\`. Prove \`j_U≫(q≫bar f)=j_U≫f\` on every original affine source chart, then use genuine \`W_U\` open-cover scheme map extensionality; separately prove uniqueness by colimit chart extensionality. Do NOT assert arbitrary-target categorical quotient without these checks.
+
+**Acceptance:** source and gap ledger separately committed to the existing Faltings branch; no Lean/Lake/CI, kernel/axiom certification, no new branch, Parshin untouched.
