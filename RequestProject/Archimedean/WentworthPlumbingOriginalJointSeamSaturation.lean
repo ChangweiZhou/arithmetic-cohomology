@@ -93,7 +93,7 @@ theorem OriginalFixedTwoCurvePlumbing.totalSewing_same_fibre_quotient
       (⟨t,Quot.mk (P.fibreData t.val t.property).seamRelation u⟩ :
           P.TotalPoints) =
       ⟨t,Quot.mk (P.fibreData t.val t.property).seamRelation v⟩ := h
-  exact (Sigma.mk.inj_iff.mp hSigma).2 rfl
+  exact sigma_mk_injective hSigma
 
 /-- Every original joint moving-cut neck slice is
 SATURATED UNDER ALL genuine parameter-dependent original
