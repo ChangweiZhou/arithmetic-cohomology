@@ -1,3 +1,9 @@
+## 2026-10-13: actual arithmetic conormal intrinsic exterior comparison checked
+
+The sheafified top exterior power of the original arithmetic conormal sheaf is now canonically identified with its actual global determinant line. Original frame restrictions and the literal determinant cocycle supply the map; no comparison isomorphism or normalization equation is assumed. Four original coordinate/sheafification producers and the actual arithmetic consumer are accepted. The foundation and final ordinary audits contain fifteen standard-axiom reports.
+
+The next narrow boundary is the explicit sheafification-unit coordinate and coefficient-one generator formula, followed by same-sheaf atlas identity/composition laws. Different-embedding independence, intrinsic relative dualizing identification, fixed-reference S6 transport and canonical Mumford section/orders/descent remain open. The historical candidate warning in the retained source header is superseded by this checked revision's status. See MUMFORD_ACTUAL_CONORMAL_INTRINSIC_EXTERIOR_2026-10-13.md.
+
 ## 2026-10-13: original arithmetic conormal exterior coordinates checked
 
 The actual global conormal frames now have normalized top-exterior coordinates: their ordered wedge maps to one, and the original determinant cocycle is exactly the exterior-coordinate change on every common open. The existing ExteriorFrameTransition proof, exact-body ConormalExteriorFramesCore and actual arithmetic specialization passed, together with six ordinary standard-axiom reports.

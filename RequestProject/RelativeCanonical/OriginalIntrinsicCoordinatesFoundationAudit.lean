@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.TopExteriorBasisNaturality
+import RequestProject.Archimedean.PresheafChartLocalBijection
+import RequestProject.Archimedean.ChartCoordinateComparison
+
+#print axioms ArithCoh.Archimedean.topExteriorBasisCoordinate_naturality
+#print axioms ArithCoh.Archimedean.presheafChart_isLocallyInjective
+#print axioms ArithCoh.Archimedean.presheafChart_isLocallySurjective
+#print axioms ArithCoh.Archimedean.presheafChart_sheafification_isIso
+#print axioms ArithCoh.Geom.chartCoordinateComparison_chart
+#print axioms ArithCoh.Geom.chartCoordinateComparison_bijective
+#print axioms ArithCoh.Geom.chartCoordinateComparisonHom
