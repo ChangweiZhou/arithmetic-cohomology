@@ -1,0 +1,10 @@
+import RequestProject.SerreLambda.TwoTermGeometricHomotopy
+
+#print axioms ArithCoh.SerreLambda.finiteModelShiftedDualTwoTermIso
+#print axioms ArithCoh.SerreLambda.twoTermMapOfExtension_quasiIso
+#print axioms ArithCoh.SerreLambda.twoTermHomotopyOfCochainHomotopy
+#print axioms ArithCoh.SerreLambda.twoTermMapOfExtension_homotopy
+#print axioms ArithCoh.SerreLambda.twoTermCochainMap_comp
+#print axioms ArithCoh.SerreLambda.twoTermCochainHomotopy
+#print axioms ArithCoh.SerreLambda.twoTermMapOfExtension_comp
+#print axioms ArithCoh.SerreLambda.twoTermMapOfExtension_extend
