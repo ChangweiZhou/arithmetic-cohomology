@@ -77,14 +77,15 @@ theorem originalRestrictedIntrinsicChartEquiv_change
     (rsLinearEquiv R Γ(Y, ⊤) Γ(M, ⊤)).trans
       ((appLinearEquiv (f.symm ≪≫ g) ⊤).trans
         (rsLinearEquiv R Γ(Y, ⊤) Γ(N, ⊤)).symm) := by
+  -- The restriction-of-scalars linear equivalences have
+  -- literal identity underlying functions. Only the two
+  -- original sheaf maps remain after erasing their wrappers.
   apply LinearEquiv.ext
   intro x
-  have h := originalAppLinearEquiv_intrinsic_change f g ⊤
-  simp only [originalRestrictedIntrinsicChartEquiv,
-    LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply,
-    LinearEquiv.symm_apply_symm, LinearEquiv.symm_apply_apply,
-    LinearEquiv.apply_symm_apply] at *
-  exact LinearEquiv.congr_fun h _
+  change g.hom.app ⊤ (f.inv.app ⊤ x) =
+    ((f.symm ≪≫ g).hom.app ⊤) x
+  rw [Scheme.Modules.Hom.comp_app]
+  rfl
 
 end AbstractIntrinsicSectionComparison
 
