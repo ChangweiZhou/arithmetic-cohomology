@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarChartDatum
+
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartTest_apply_self
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarChartDatum
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarChartDatum_apply

@@ -56,9 +56,9 @@ def complexFibreSmoothScalarChartDatumTest
       B (isCompact_closedBall _ _) hBj
   chartSupportedCoefficientTest ψ ψ.contDiff ψ.hasCompactSupport ψ.tsupport_subset
     (fun z => complexFibreCanonicalUnitCoefficient C σ hSmooth j z * u z)
-    (((complexFibreCanonicalUnitCoefficient_analyticOnNhd
+    ((((complexFibreCanonicalUnitCoefficient_analyticOnNhd
       C σ hSmooth j).contDiffOn_of_completeSpace (n := ∞)).restrict_scalars ℝ).mul
-      hu.contDiffOn
+      hu.contDiffOn)
 
 /-- The previous ORIGINAL global chart-test construction converts
 the compact coefficient into a smooth scalar on the entire geometric
@@ -112,8 +112,7 @@ theorem complexFibreSmoothScalarChartDatum_apply
       (complexFibreGlobalChartTest C σ hSmooth O j τ).val
         j ⟨z, hzt, mem_univ _⟩ =
         complexFibreCanonicalUnitCoefficient C σ hSmooth j z * u z := by
-    rw [complexFibreGlobalChartTest_apply_self]
-    exact htest
+    exact (complexFibreGlobalChartTest_apply_self C σ hSmooth O j τ z hzt).trans htest
   have hcoeff :
       complexFibreCanonicalUnitCoefficient C σ hSmooth j z *
         f.val ((complexFibreLineFrameChart C σ hSmooth O j).symm z) =
@@ -121,7 +120,7 @@ theorem complexFibreSmoothScalarChartDatum_apply
     have hs :=
       complexFibreScalarOpenUnitCore_coefficient
         C σ hSmooth f j z hzt
-    rw [hcore] at hs
+    rw [hcore, complexFibreOriginalLineCoefficient, dif_pos hzt] at hs
     change (complexFibreGlobalChartTest C σ hSmooth O j τ).val
       j ⟨z, hzt, mem_univ _⟩ =
       complexFibreCanonicalUnitCoefficient C σ hSmooth j z *
