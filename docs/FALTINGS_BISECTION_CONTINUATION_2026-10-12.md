@@ -121,3 +121,41 @@ These are useful *equivariant descent input data* but do **not** construct \`Sym
 **Next iteration leaf for G-2b:** identify a real original affine curve coordinate neighborhood stable under factor swap, construct the affine invariant subalgebra of \`Γ(U×U,O)\`, prove its symmetric-coordinate presentation, produce the true \`Spec\` quotient charts and restriction gluing, and only then obtain the original \`q:B→Sym²(X)\`. Local symmetric-polynomial algebra without original scheme charts and gluing is insufficient.
 
 **Acceptance:** third new code module committed to original branch; pinned categorical lemma inspected as source, but no Lean/Lake/CI/axiom check. No original Faltings theorem reclassified as proved.
+
+
+## Leaf-node register after iteration 11 — exact first absent producers
+
+This subregister refines the M entries above, without reclassifying already source-drafted sheaf identities as original-paper conclusions. The identifier at right names the smallest demonstrable mathematical bridge, not a compiler error. An **M** entry is not discharged by the existence of a conditional numerical theorem.
+
+| Leaf | Exact missing original producer | Available upstream code / reuse |
+|---|---|---|
+| **S1** | Construct the actual algebraic quotient \`B→Sym² X_ℂ\` with diagonal quotient chart and complete opens/affine restrictions | \`Mumford.SymmetricSquareChart.invariantEquiv\` identifies **abstract affine-line polynomial** invariants; \`...DoubleSwapCartesian\` supplies true original equivariant geometry (U). The required original-curve quotient is not given |
+| **S2** | Prove gluing for invariant algebras across original overlap and mixed-chart swap orbits \`U×V ↔ V×U\` | \`...OriginalLengthTwoCoordinateCocycle\` has true local derivative transition formulas, but no invariant structure-sheaf gluing |
+| **S3** | Descend the actual \`D⊂T\` Cartier ideal and finite-flat map from B to Sym²X, with full scheme-theoretic collision data | \`...UniversalFiniteFlatDegreeTwo\`, \`...DoubleSwapDescent\`, \`...DoubleDiagonalSwap\` and \`...DoubleSwapCartesian\` remain U |
+| **S4** | Identify descended family with *universal effective Cartier degree-two divisor*, not only a family of length-two fibres | Original relative double ideal and local \`...DoublePointSymmetricSpecialization\` are upstream U |
+| **I1** | Build genuine two-order insertion filtration **squares of sheaf exact sequences** on the actual original relative curve, including collision | \`...UniversalInclusionCoherenceClosed\` / \`...UniversalSupportedIncidenceExact\` are U; conditional \`DRR.InsertionMaps.FiltrationTwoTerm\` doesn't construct the square |
+| **I2** | Apply true derived \`Rπ_*\` / the original Čech/S6 finite two-term model to both insertion squares; retain \`H¹\`, boundary homomorphisms and torsion | Reuse current S6 models; do not suppress higher cohomology |
+| **I3** | Identify graded determinant isomorphisms, Koszul signs and actual relative quotient line on both orders; prove base-change for genuine arithmetic horizontal divisors | \`DRR.Divisor.arithmeticInsertion\` and generic determinant-filtration identities are conditional upstream |
+| **M1** | Produce globally compatible smooth positive original O(p) Hermitian sheaf metric from pole/off-pole norms, proving distinct-neighborhood overlaps | \`ComplexFibreOriginalGreenDualSmoothEquationOverlap\`, \`...GreenPoleOffPoleAgreement\`, and \`...GreenDualPointwiseMetric\` are pointwise/local source ingredients |
+| **M2** | Identify \`ω\` H0 evaluation with actual relative differential cotangent frames; genus positivity and \`(i/2)\int ω∧\bar η\`, yielding canonical Bergman area | \`Theorem1CanonicalBergmanEvaluation\` is narrower U; arbitrary prescribed smooth \`A\` is not canonical |
+| **M3** | Prove original quotient determinant norm is precisely Green/jet residue metric through collision | \`Theorem1OriginalGreenJetResidue\`, \`...GreenFrameInsertion\`, local source; canonical arithmetic map is not identified |
+| **M4** | Prove adjacent swap, cancellation and general divisor-presentation independence; then global theta/Picard curvature and isometric descent | Reciprocity and scalar recurrence do not imply map-level line isometry |
+| **R1** | Original horizontal finite-flat arithmetic divisor insertion, Haar/covolume torsion comparison and residual adjunction | Existing arithmetic insertion and S6 machinery are reusable, not assembled on original Faltings metric |
+| **R2** | Prove \`originalHorizontalVertical_kernelBaseChangeCondition\` for true vertical surface-ideal stalk and true horizontal fibre kernel, both inclusion directions | \`ForwardVerticalTensorKernel\`, \`ForwardVerticalIdealSheafBaseChange\`, \`ForwardVerticalStalkQuotientComparison\` are upstream candidates; missing reverse local identification |
+| **R3** | True component multiplicity, finite-field curve RR, component adjunction, intersection-weighted length sums | \`ForwardResidueFieldDegree\` and transverse Cartier calculations are narrower existing inputs |
+| **R4** | Original infinity norm/Euler scaling with Faltings's infinite intersection convention; generation of all original Arakelov divisors modulo principal relations | \`NoetherToRRReverse\` remains a conditional consumer |
+| **V1** | Original Theorem 2 L2 unit-ball Haar volume and two-scale Green/theta smoothing, then small-energy asymptotic | \`Section3VolumeReverse\` is a conditional epsilon-estimate consumer |
+| **H1** | True arithmetic vertical fibre intersection form/radical and original theta–Néron–Tate metric relation; effectiveness and canonical self-intersection positivity | Graph linear algebra / \`RRToHodgeReverse\` are not original surface geometry |
+| **N1** | ONE global canonical Mumford section, its finite-place orders on SAME section and integral descent | Independent \`codex/mumford-branch\`, original node-local cotangent computations reusable |
+| **N2** | Actual Quillen/delta/eta normalization and elliptic discriminant divisor/metric on Faltings's original genus-one family | Coordinate with separate Jorgenson/Wentworth and DRR, not a scalar formula alone |
+| **Z1** | Genuine original effective Cartier divisors modulo original unit group ↔ nonzero H0 lattice sections (including excluded components), class-by-class | \`DivisorZetaGeometricH0UnitOrbit\` supplies H0/unit action only |
+| **Z2** | Original archimedean H0 Green-weighted norm and covariance, non-diagonal lattice theta–Poisson/covolume and fixed-class positive pole with exact residue | Reuse \`DivisorZetaActualUnitEpstein\`, \`...LatticeMellin\`; rank-one ideal-class zeta is not sufficient |
+| **Z3** | True global arithmetic class-decomposition and uniform coercive Gaussian class bound; negligible reducible divisors | \`DivisorZetaGlobalPoleFromPacking\` is C, needs inputs |
+| **Z4** | Original cover image locus, height/projection formula, divisor lifts, bad-locus dimension saving and all residue degrees | \`DivisorZetaBadImageDensity\`, \`...CoverPushforward\` are conditional |
+| **D1** | Original 2021 semistable plumbing curve family with normalized analytic coordinates, edge-length/period matrix relation | Finite graph Poisson/spectral identities do not construct moving complex geometry |
+| **D2** | Uniform actual Green \`G_t\` asymptotics across annuli, separating/nonseparating nodes and moving diagonals, bounded error | Original graph/tent identities alone are finite models |
+| **D3** | Quillen/δ determinant plumbing with correct \`−6 log det Im Ω\` contribution, including constants and model-change functoriality | Must not drop period-determinant term in one-loop cases |
+
+### Static source acceptance check
+
+The three new source candidates contain **25 named declarations** (11+9+5); all their direct \`RequestProject.*\` imports exist at the inspected branch head, and no literal top-level \`sorry\`, \`admit\`, or \`axiom\` appears in those three files. Pinned Mathlib definitions for \`Scheme.IdealSheafData.map\`, \`subschemeMap\`, isomorphism/ideal transport and \`IsPullback.of_horiz_isIso\` were inspected. This is **not** proof elaboration, a global import graph/build check, a successful axiom audit, or a certification that all 25 statements are correct Lean proofs. Do not overread it.
