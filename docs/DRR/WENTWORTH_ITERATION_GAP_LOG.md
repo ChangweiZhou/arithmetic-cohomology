@@ -2,7 +2,7 @@
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Working branch:** `codex/wentworth-branch`  
-**Last refreshed:** 2026-10-12 (America/New_York), tenth G1C iteration: source-candidate complete repaired global complex ℂ² atlas, jointly holomorphic t=zw projection, closed compact original central fibre  
+**Last refreshed:** 2026-10-12 (America/New_York), eleventh G1C iteration: full-disk CLOSED original moving-cut raw source, arbitrary compact-base raw preimages, exact SURJECTIVE sewing map, uniform reciprocal node continuity on wedge  
 **Primary objective:** formalize original Wentworth bosonization normalization from actual global Riemann surfaces, not merely the reverse conditional recurrence.
 
 ## Update convention for EVERY iteration
@@ -14,7 +14,7 @@
 5. Never equate a local cut-and-sewn quotient with a proper holomorphic smoothing family without an actual complex analytic atlas and t-dependence.
 6. Per current user instruction, no Lean compilation/CI/new branch. Reuse prior producers and commit on the EXISTING branch.
 
-## Current remaining-gap table — latest iteration 2026-10-12, complete source-level corrected global analytic atlas and central compactness
+## Current remaining-gap table — latest iteration 2026-10-12, full-disk original raw compactness and isolated shrinking-seam continuity
 
 | ID | Substantive target | Current status | Exact next unsolved junction |
 |---|---|---|---|
@@ -32,7 +32,11 @@
 | G1C-3E2b | BOTH unchanged original full-disk curve-core open charts | **SOURCE-CANDIDATE FILLED (prior round):** true old plus/minus full-disk core `IsOpenEmbedding` in corrected topology; chosen original `(t,u)` relative charts through t=0, both real anchor-source covers | Transition compatibility with the node has now been sourced in G1C-3E2c; no kernel certification |
 | G1C-3E2c | Full corrected global complex two-dimensional total atlas and holomorphic parameter | **TENTH-ROUND SOURCE-CANDIDATE FILLED:** one globally covering original `ChartedSpace ℂ²`; old plus/plus and minus/minus analytic, opposite cores empty; BOTH core→node and BOTH node→core two-variable analytic transitions on entire TRUE sewn partial-source domains; node self analytic; source-level `IsManifold (modelWithCornersSelf ℂ ℂ²) ω`; `extendedParameter` holomorphic in EVERY selected chart with t on cores, t=zw at node | Not a proof of proper/flat holomorphic morphism or node analytic stalk; all original 17 Lean modules uncompiled |
 | G1C-3D3 | Central analytic local stalk and ORIGINAL two-branch normalization | **MATHEMATICALLY OPEN** | Identify actual convergent analytic germs at original node with `ℂ{z,w}/(zw)`; compare to already reused Mumford polynomial `NodeRing`; prove original marked curve normalization maps analytically |
-| G1C-3E3a | Total-family Hausdorffness and global properness across t=0 | **FIRST STILL MATHEMATICALLY OPEN:** source candidate central fibre is EXACT original full-curve Quot, CLOSED and COMPACT in corrected topology; all full-disk t values have actual sewn points; punctured-family compact preimage previously source-proved | Prove corrected TOTAL SPACE T2 and COMPACT preimages of every compact parameter set which approaches/includes t=0, not merely compact individual fibres or D* properness |
+| G1C-3E3a-R1 | ONE full-disk original moving-cut RAW carrier and compact parameter preimages INCLUDING zero | **ELEVENTH ROUND SOURCE-CANDIDATE FILLED:** raw allowed set is CLOSED in fixed `FullParameter × (OriginalPlusCurve ⊕ OriginalMinusCurve)`; raw t=0 fibre exactly BOTH UNCUT original curves; nonzero raw fibres exactly old physical cutSet; `fullRaw_compact_over D` for EVERY compact D in full disk | This is compactness of raw prequotient, NOT of the corrected sewn total until original `fullRawSewing` is jointly continuous |
+| G1C-3E3a-R2 | Exact physical full-disk RAW→SEWN comparison | **ELEVENTH ROUND SOURCE-CANDIDATE PARTIALLY FILLED:** literal `fullRawSewing` constructed on the same old original points; parameter preserved; compatible with true old nonzero `totalSewingProjection` and old central marked Quot; SURJECTIVE. Old raw ≃ open full raw nonzero stratum, central raw ≃ two full original curves; sewing separately continuous on each stratum | **FIRST REMAINING THEOREM:** `Continuous P.fullRawSewing` across t=0 in `extendedTotalTopologyWithCores` at the shrinking ORIGINAL physical marked seam; two stratum-wise continuity results do NOT suffice |
+| G1C-3E3a-R3 | Uniform real original node reciprocal estimate and continuity | **ELEVENTH ROUND SOURCE-CANDIDATE FILLED:** on each original physically retained marked cut, `‖t‖≤‖z‖²`, `‖t/z‖≤‖z‖` (likewise w); if marked coordinate vanishes then t=0; `originalRawExtendedReciprocal` agrees with true reciprocal and is `ContinuousOn` ENTIRE wedge, including filter-level node limit at (0,0) | Pull this map back through the actual old marked charts on the original RAW curve sources, show its local Ω coordinates equal the true physical sewn map; handle other original fixed-core neighborhoods, then deduce global RAW→SEWN continuity |
+| G1C-3E3a-R4 | Full sewn compact-preimage properness over t=0 | **EXACT CONDITIONAL SOURCE-CANDIDATE:** full sewn parameter inverse image = image of compact full raw inverse image under actual SURJECTIVE physical sewing. `fullProjection_compactPreimage_of_continuousRaw` has ONE explicit premise: continuity of THIS `fullRawSewing` | Discharge physical joint continuity from G1C-3E3a-R2/R3. Do NOT claim properness from this conditional endpoint |
+| G1C-3E3a-R5 | Global corrected extended total-space Hausdorffness | **MATHEMATICALLY OPEN** | Prove T2 separation of the actual five-source quotient beyond individual compact Hausdorff fibres; compare original closed physical seam equivalence or find global Hausdorff chart/separation criterion. This is independent of raw compactness |
 | G1C-3E3b | Relative analytic flatness, ordinary node and semistability | **MATHEMATICALLY OPEN** | Prove `zw=t` local flatness on actual analytic structure sheaf, smooth relative map off central node, and any stability/genus criteria for two original components |
 | G1C-3F | Old fixed-t analytic fibre equals induced total-fibre structure | **MATHEMATICALLY OPEN** | Prove topology/homeomorphism of each old compact sewn fibre with the induced t-fibre and agreement of complex atlases |
 | G1C-4 | Actual Dirichlet solutions and physical Neumann jump on cut X_t with conformal/Arakelov metric | **Mathematically open** | Global harmonic PDE trace/normal equivalence, matched H¹ graph core, physical outward normals/conformal factor and seam arclength; identify with two-cap sewn normal, not by definition |
@@ -651,3 +655,93 @@ All 17 `.lean` files were READ BACK directly from the EXISTING GitHub branch; st
 **Next bisection:** Construct the globally compact original FULL-disk varying-cut RAW carrier (t=0 uses TWO UNCUT original compact curves), and prove continuity of its image in the corrected five-source family through the real central node/core neighborhoods. Start from the same fixed original projective compact curves, never a detached abstract local annulus or freely supplied proper map.
 
 **No-compilation rule remains active.** All source-candidate statuses remain explicitly distinct from proof kernel verification.
+
+
+## Eleventh G1C iteration — 2026-10-12: ONE compact original full-disk raw family; exact physical sewing and reciprocal node limit
+
+**Starting existing original Wentworth branch HEAD:** `63df47ef2b6f64066088d4ca4bea180c3c908f46`.  
+**Latest mathematical/source correction head before writing permanent logs:** `b6a1d4a8dd8bf996b12984b65396f94867784108`.  
+**Execution:** NINE new original Lean source modules committed to the SAME `codex/wentworth-branch`, no new branch, no Lean/lake compilation or GitHub Actions/CI, no recursive axiom audit. All NINE new modules read back directly from GitHub. Static declaration-line scan found ZERO literal `sorry`, `admit`, or `axiom` (one false-positive occurrence in a comment was corrected). Every mathematical statement remains an **UNCOMPILED SOURCE CANDIDATE**, potentially containing Lean elaboration/API errors.
+
+### Critical-path bisection at the starting gap
+
+The previous tenth round had a SOURCE-CANDIDATE global two-complex-dimensional total atlas in the CORRECTED five-source original topology; a source-level holomorphic original parameter (t on unchanged original curve cores and zw on the node); and the complete original central t=0 marked Quot fibre CLOSED and COMPACT. Nevertheless the global compact-preimage assertion over parameter sets approaching zero did NOT follow from the old properness over D* or central compactness.
+
+**Construct ONE GENUINE original full-disk RAW family first, not a family of isolated compact fibres:**
+
+Use the exact unchanged two original smooth projective complex-fibre curves and the actual open full complex base `P.FullParameter`. In the fixed ambient original point product `D × (C_plus⊕C_minus)`, the deleted positive/negative old marked inner disks at any parameter t, INCLUDING ZERO, are characterized by
+```
+p ∈ originalMarkedChart.source
+‖originalMarkedChart(p)‖ < balancedRadius t = sqrt(‖t‖).
+```
+The old existing general `movingDeleted_isOpen` theorem works without `t≠0`: the balanced radius is jointly continuous through zero, and the original marked chart is continuous on its true old projective curve source. Both original deleted disk subsets are therefore OPEN in the SAME fixed full ambient product; their complement `P.fullAllowedFixed` is CLOSED. Define `P.FullRawPoints` as its exact subtype, with induced topology. At t=0, balanced radius is ZERO and no original point can satisfy the strict deleted norm inequality, so BOTH FULL old original projective compact curves appear uncut. At t≠0, the full raw allowed condition is proved precisely equivalent to the earlier physical `(P.fibreData t ht).plus/minus.cutSet`, preserving the same moving seam circle and unchanged curve points. The raw source `P.FullRawPoints` is CLOSED EMBEDDED in that fixed full parameter×two-original-compact-curve ambient.
+
+**Raw compactness for compact base K IN FULL disk, including t=0:** The two original projective complex-fibre point spaces have independently source-proved `CompactSpace`; their actual disjoint sum is compact. For any `IsCompact D` subset of the full parameter disk, `D × (OriginalPlusCurve⊕OriginalMinusCurve)` is COMPACT. Its inverse image along the above CLOSED EMBEDDING is COMPACT, giving the literal theorem candidate `P.fullRaw_compact_over D`. This is the first substantive full-disk compact-preimage source, not inferred from separate compact fibres.
+
+### Actual physical original raw-to-sewn comparison
+
+Construct `P.fullRawSewing : P.FullRawPoints → P.ExtendedPoints` using:
+- **t≠0:** the PREVIOUS genuine original physically balanced `(P.fibreData t ht).CutGlued` class of the SAME allowed original projective curve point at the SAME t;
+- **t=0:** the pre-existing primitive marked-point `P.CentralPoints` quotient of the SAME original full projective complex curves.
+
+The map preserves the exact ORIGINAL complex smoothing parameter, literally restricts to the already source-built `P.totalSewingProjection` on the nonzero raw family, and to the old original two-curve central `Quot.mk` at zero. Both source carriers are covered and this full raw physical map is SURJECTIVE. This is a genuine physical seam map, NOT an abstract compact source selected to infer properness.
+
+**Stratum bisection:** The old nonzero original moving-cut raw total space `P.TotalPreglued` is source-level HOMEOMORPHIC to the OPEN nonzero subset of `P.FullRawPoints`; both directions are explicitly the same original fixed complex point and t, continuous in the fixed ambient joint topology. The full raw sewing map is therefore CONTINUOUS on that entire open t≠0 stratum, through the old true continuous sewing quotient and repaired old open family inclusion. The closed t=0 raw stratum is separately HOMEOMORPHIC to the disjoint sum of BOTH FULL old original compact curves; sewing on it is exactly the old primitive marked Quot map followed by repaired central inclusion, so it is separately CONTINUOUS. **But these two statements alone DO NOT PROVE continuity at zero:** the central stratum is closed, the punctured stratum open but not closed, and seam circles approach the old marked node.
+
+### The new quantitative shrinking-seam continuity theorem
+
+The actual raw physical moving-cut inequality on BOTH original curves is precisely
+```
+r(t) = sqrt(‖t‖) ≤ ‖z‖  or ≤ ‖w‖
+   ⇒ ‖t‖ ≤ ‖z‖² or ≤ ‖w‖².
+```
+When the marked coordinate is nonzero, the same point also satisfies `‖t/z‖ ≤ ‖z‖` or `‖t/w‖ ≤ ‖w‖`. If z or w is zero, the original raw cut inequality FORCES t=0.
+
+Define the original physical retained wedge in ℂ²,
+`W={(t,z):‖t‖≤‖z‖²}`, and extend the actual complex reciprocal by
+`R(t,z)=t/z` for z≠0 and `R(t,0)=0`. It obeys the ORIGINAL plumbing identity `z*R(t,z)=t` throughout W. Uniformly `‖R(t,z)‖≤‖z‖`. As `(t,z)→(0,0)` within W, the original coordinate z→0, so squeeze plus the norm convergence criterion gives the actual FILTER-LEVEL theorem `ContinuousWithinAt R W (0,0)`. For z≠0, it agrees in an OPEN neighborhood with genuine ordinary complex division, so the source subsequently proves `ContinuousOn R W` throughout the ENTIRE physical wedge. These are the exact missing uniform t/z limits (and by substitution t/w on the negative curve), not heuristic radial convergence and not an isolated spectral-model annulus.
+
+### EXACT conditional full sewn properness endpoint (one real remaining premise)
+
+The full sewing map is already SURJECTIVE and parameter-preserving. Thus for ANY D⊂FullParameter,
+```
+{ y:ExtendedPoints | extendedParameter(y) ∈ val(D) }
+  = fullRawSewing '' {x:FullRawPoints | x.val.1 ∈ D}.
+```
+Every RHS raw domain is COMPACT whenever D is COMPACT, by the actual full raw closed moving-cut construction. The precise theorem
+`fullProjection_compactPreimage_of_continuousRaw`
+derives compact preimages for all compact complex-plane subsets of the FULL admissible disk, INCLUDING subsets containing t=0, from ONE explicit premise `Continuous P.fullRawSewing`. **That premise is NOT YET PROVED globally; therefore no unconditional original sewn properness is claimed.** The gap is reduced to transport of the proven WEDGE reciprocal continuity through the ACTUAL original raw marked charts and checked core/node open relative charts, to yield continuous physical sewing across the shrinking seam.
+
+### Actual new source modules (9) in dependency order
+
+All under `RequestProject/Archimedean/`:
+
+1. `WentworthPlumbingOriginalFullDiskRawClosedCompact.lean` — original full parameter×two fixed old curves, moving forbidden disk opens, allowed FULL raw CLOSED embedding, compact raw inverse images over arbitrary FULL base compact sets including zero.
+2. `WentworthPlumbingOriginalFullDiskRawFibreComparison.lean` — exact nonzero full-raw allowed iff old physically moving `cutSet` (both signs), and central t=0 full raw fibre equals BOTH COMPLETE uncut original curves.
+3. `WentworthPlumbingOriginalFullDiskRawSewing.lean` — literal parameter-preserving original full RAW→corrected sewn map, old nonzero quotient comparison, central marked Quot comparison and SURJECTIVITY.
+4. `WentworthPlumbingOriginalFullDiskRawNoncentralHomeomorph.lean` — old raw family homeomorphic to OPEN full raw nonzero stratum and full physical sewing CONTINUOUS there, using the same actual original fixed ambient topology.
+5. `WentworthPlumbingOriginalFullDiskRawCentralHomeomorph.lean` — central full raw stratum homeomorphic to unchanged two-full-old-curve sum, physical sewing separately CONTINUOUS there, central stratum CLOSED in raw total.
+6. `WentworthPlumbingOriginalFullDiskRawReciprocalBound.lean` — true positive and negative raw cut quadratic inequalities `‖t‖≤‖z‖²`, `‖t/z‖≤‖z‖` and marked center zero ⇒ t=0.
+7. `WentworthPlumbingOriginalFullDiskRawReciprocalNodeLimit.lean` — exact physical wedge, extended complex reciprocal, product equation, uniform bound, filter-level `ContinuousWithinAt` at the genuine central node.
+8. `WentworthPlumbingOriginalFullDiskRawReciprocalContinuousOn.lean` — entire physically retained wedge `ContinuousOn` using the central filter limit and ordinary analytic division away from denominator zero.
+9. `WentworthPlumbingOriginalFullDiskPropernessReduction.lean` — exact raw-image equality for each complete sewn parameter preimage, compact-full-subtype lift and `fullProjection_compactPreimage_of_continuousRaw` with ONE explicitly OPEN genuine raw physical sewing continuity premise.
+
+**Source-level certification audit:** all NINE files READ BACK from the same existing branch, zero actual proof declarations `sorry`, `admit` or `axiom`; no Lean/lake compilation, CI/Actions, axiom provenance check or new Git branch. An incidental proof-hole scanner match in a documentation sentence was corrected by a small `[skip ci]` commit. No statement has been kernel-certified.
+
+### CURRENT ordered mathematical gaps after eleventh iteration
+
+1. **G1C-3E3a-R2 — FIRST OPEN: JOINT continuity of exact `P.fullRawSewing` at shrinking t=0 seam on BOTH original projective curve marked charts, in corrected five-source topology.** Its restrictions to open t≠0 and closed t=0 source strata are source-level continuous and the difficult local scalar reciprocal is now `ContinuousOn` on the exact raw retained wedge. Construct true raw ORIGINAL plus/minus marked-chart neighborhoods, map the retained raw points to the corrected Ω coordinate region by `(z,R(t,z))` and `(R(t,w),w)`, prove these jointly continuous by actual old marked chart maps and new physical wedge continuity, prove their attachment equal the SAME physical raw sewing map. Ordinary old fixed-curve exterior/core regions must use their corrected t-continuous full-disk original maps. Then derive GLOBAL `Continuous P.fullRawSewing` by original raw open cover. No abstract continuity hypothesis may substitute at this stage.
+2. **G1C-3E3a-R4 — CONDITIONAL, open until (1):** compact preimages for every compact set in the full complex parameter disk, including t=0, follow formally via `fullProjection_compactPreimage_of_continuousRaw` ONCE the physical continuity in (1) is established. The RAW compactness itself is source-candidate filled.
+3. **G1C-3E3a-R5 — OPEN independently:** corrected extended TOTAL T2/Hausdorffness, not merely the compact Hausdorff original central quotient or each old compact fibre; may require closed global physical sewing relation or actual chart separation.
+4. **G1C-3D3 — OPEN:** original central convergent analytic local-ring sheaf isomorphism `ℂ{z,w}/(zw)` and genuine analytic normalization maps of the TWO unchanged old marked compact curves. Mumford's imported `NodeRing` supplies algebraic polynomial structure only.
+5. **G1C-3E3b — OPEN:** analytic flatness and semistability, relative regularity off node, appropriate stability/genus hypotheses.
+6. **G1C-3F — OPEN:** old separately constructed fixed-t original sewn compact curves' topological and complex-analytic structures agree EXACTLY with induced fibres of the corrected full extended family.
+7. **G1C-4 — OPEN:** physical global original Arakelov harmonic Dirichlet solution, matched H¹ boundary trace/normal and signed Neumann jump of the actual sewn compact curves.
+8. **G2 — OPEN:** actual original primed jump spectral determinant, relative zeta/Fredholm, limiting normalized 1/2.
+9. **G3 — OPEN:** original BFK/disk determinant gluing with physical zero-mode/length and normalization factors.
+10. **G4 — OPEN:** original Fay/period/prime-form/Arakelov forms and Polyakov–Alvarez anomaly on the SAME global extended family.
+11. **G5 — OPEN:** Faltings delta, genus-one anchor and unconditional bosonization coefficient.
+
+**NEXT iteration:** establish true old marked-coordinate raw-to-node chart continuity and the SAME original sewn point comparison under the physical cut wedge, using the new globally uniform reciprocal limit. Prove actual total physical raw sewing continuity, then discharge properness via the exact compact raw preimage theorem; continue to Hausdorffness afterward. DO NOT redo noncentral atlas construction, local Fourier calculations, or the imported Mumford polynomial node algebra.
+
+**No-compilation certification boundary remains absolute:** all results are uncompiled Lean source candidates; the gap list tracks mathematics, not falsely asserted kernel acceptance.
