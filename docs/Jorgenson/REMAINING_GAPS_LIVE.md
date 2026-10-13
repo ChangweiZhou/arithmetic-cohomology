@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `b55fbc349950f7a430b71a4f24b6ecac7bc66608`
+**Latest audited source-edit head:** `eff852b37d3f010f9ed662991ec12165cb9eb16b`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Original elliptic complex-period charts and real physical x/y/diagonal covering spin sign-line; genuine physical Euclidean L², geometric C² Wirtinger dbar and actual odd C² Fourier graph-closure comparison; then original base spin associated-section Hilbert L²/adjoint and canonical Quillen frame | **J09d3b2 PHYSICAL-COVER RAW GEOMETRIC ODD C² FIRST-ORDER GRAPH-CLOSURE EQUALITY NEW UNCOMPILED SOURCE CANDIDATE; J09d3b3a GENUINE BASE ASSOCIATED-LINE SECTION L² UNITARY AND J09d3b3b HILBERT ADJOINT OPEN; J09d2c6b COMPLEX MANIFOLD/HOLOMORPHIC SECTION ATLAS OPEN** | Iteration 11: seven new modules `ForwardSpinPhysicalGeometricDolbeaultL2`, `GeometricPolynomialC2`, `OddGeometricModeCore`, `OddGraphProjection`, `OddGeometricSpanClosure`, `GeometricC2Linearity`, `OddGeometricC2Closure`. From true physical Euclidean normalized area, prove continuous function Fourier coefficient = independently constructed physical Hilbert inner product; actual geometric C² dbar pairs in closed physical first-order graph; every original odd x/y/diagonal Fourier basis mode has genuine geometric C² derivatives/output; continuous physical deck projection transports full finite Fourier graph core to actual odd modes; genuine C² derivative data are complex linear, removing span and obtaining source theorem `closure(raw geometric odd C² dbar graph)=closed physical odd Fourier graph`. Remaining genuinely associated base spin section Hilbert L² unitary/area factor two, true closed associated dbar Hilbert adjoint and 4*dbar* dbar scalar relation, holomorphic manifold/section sheaf, Quillen metric. See `ITERATION_11_J09D3B2_GEOMETRIC_ODD_C2_GRAPH_CLOSURE_20261012.md`. |
+| **J09** | Three original nontrivial elliptic spin determinants, exact physical x/y/diagonal double covers, genuine associated sign line, physical Euclidean C² odd dbar graph and measurable original-base spin-section Hilbert L²; next actual geometric closed associated-line dbar/adjoint and canonical Quillen/Serre norm | **J09d3b3a ORIGINAL BOREL SIGN-LINE MEASURABLE SECTION HILBERT L² UNITARY SOURCE-CANDIDATES CONSTRUCTED IN ITERATION 12; J09d3b3b ACTUAL CLOSED ASSOCIATED dbar GRAPH, HILBERT ADJOINT AND 4*dbar* dbar SCALAR IDENTIFICATION OPEN; J09d2c6b HOLOMORPHIC/SOBOLEV ATLAS OPEN** | Iteration 12 adds eight genuine original-object Borel/L² modules: explicit Borel covering lift by measurable AddCircle Ico representatives for x/y/diagonal including shear; original Borel ±1 deck sign; genuine measurable associated-line sections and pointwise equivariant functions with original Hermitian norm; prove selected sheet has exactly HALF of original physical normalized Euclidean area and selector pushforward σ_*μ_B=2 μ_cover|S; construct actual measurable two-sheet B×Bool↔physical complex-cover equivalence with independent Euclidean-area L² unitary; closed sign-odd Hilbert section submodule and Borel representative for EVERY a.e. class by oddification; AE intertwiner and final original-existing physical odd Hilbert L² ≃ associated measured original sign-section L². UNCOMPILED source candidates; no Lean/Lake/CI. See `ITERATION_12_J09D3B3A_BOREL_SIGN_SECTION_HILBERT_L2_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -535,7 +535,7 @@ declarations, zero compiler/kernel receipts this round.
 Lexical completeness and pinned Mathlib import-file
 checks DO NOT establish theorem elaboration.
 
-### Active mathematical path after iteration 11
+### Active mathematical path after iteration 11 (historical)
 
 **J09d3b2 — NEW UNCOMPILED SOURCE CANDIDATE FOR THE COMPLETE
 PHYSICAL-COVER RAW GEOMETRIC C² GRAPH-CLOSURE COMPARISON.**
@@ -662,6 +662,119 @@ unbalanced block comments/brackets. All
 nine distinct new Mathlib imports exist at
 pinned `v4.28.0`. None is a Lean build
 or proof-elaboration receipt.
+
+### Active mathematical path after iteration 12
+
+**J09d3b3a — NEW UNCOMPILED ORIGINAL BOREL SIGN-LINE HILBERT L² SOURCE CANDIDATES.**
+The ORIGINAL genuine x/y/diagonal physical complex double covering
+`π_c:X_c→B=ℂ/(ℤ+τℤ)` is equipped with an EXPLICIT BOREL right
+inverse `σ_c:B→X_c`, using Mathlib's true measurable
+`AddCircle.measurableEquivIco` representative and halving.
+The three original primitive-period matrix cases retain the
+diagonal shear `u↦half(u-v)`. The true Borel deck character
+`χ_c(x)∈{+1,-1}` is measurable, unitary and changes sign
+under the ACTUAL original nontrivial physical deck translation.
+
+The ACTUAL original associated sign line
+`E_c=(X_c×ℂ)/((x,v)∼(Deck x,-v))` has measurable
+gauge sections `s_g(y)=[σ_c(y),g(y)]`, projecting to
+the true original elliptic base, with the independently
+constructed fibre norm `‖s_g(y)‖=‖g(y)‖`. Pointwise
+measurable equivariant cover functions are
+`f_g(x)=χ_c(x)g(π_c(x))`, with a genuinely
+source-proved two-sided Borel coefficient correspondence.
+
+**Correct finite-cover measure disintegration:** the BOREL
+selected covering sheet `S=σ_c(B)` has exactly **HALF** the
+normalized physical Euclidean covering area, NOT measure
+zero. The true original physical deck homeomorphism is
+area-preserving, exchanges `S` and `Sᶜ`, and preserves
+the original base projection. Hence, for every measurable
+original elliptic base set A,
+```
+  2 μ_cover(S ∩ π_c⁻¹(A)) = μ_base(A),
+  μ_cover(S)=1/2,
+  (σ_c)_* μ_base = 2 (μ_cover restricted to S).
+```
+These are original Euclidean-area measure source theorems,
+not prescribed spectral/Quillen normalizations.
+
+The actual BOREL measurable equivalence
+`Φ_c:B×Bool ≃ᵐ X_c` lists the TWO genuine original
+physical covering points over every original base point.
+It receives the measure induced from independently
+constructed normalized physical Euclidean area. The
+original physical L² Hilbert space is linked by
+Mathlib's measure-equivalence complex-linear isometry
+to L² of that original Borel two-sheet space.
+Boolean sheet-flip is measure-preserving by genuine
+physical deck conjugacy. Its -1 eigenspace is a
+CLOSED COMPLEX HILBERT SUBMODULE of L²(B×Bool):
+the measurable original associated-sign section L²
+carrier, not a Fourier placeholder.
+
+Every associated-line signed L² equivalence class admits
+an ACTUAL BOREL section representative: oddify an
+arbitrary canonical measurable L² representative by
+`(f(y,flag)-f(y,!flag))/2`, prove AE equality to f
+and exact pointwise oddness, then take the real measurable
+gauge coefficient at false and descend to
+`s_f(y)=[σ_c(y),g_f(y)]`. Original Hermitian fibre
+norm integrated against independently ORIGINAL BASE
+normalized Euclidean area equals the paired geometric
+L² norm. The unnormalized physical cover/base integral
+retains the genuine factor TWO.
+
+**Actual ORIGINAL previous odd Hilbert space compatibility:**
+The new direct physical complex-cover deck composition L²
+unitary is shown AE-equal to the OLD separately constructed
+original physical deck unitary built via the true physical
+period Fourier-torus homeomorphism. As a result, source
+code constructs the concrete complex-linear isometry
+```
+originalCoverPhysicalOddL2 c a b hb ≃ₗᵢ[ℂ]
+  originalSpinAssociatedBorelSectionL2 c a b hb .
+```
+This is NOT a new freely stipulated spectral unitary; it
+is built from the original two-sheet Borel measure geometry,
+deck intertwining, and the old physical Euclidean Hilbert space.
+**All Lean source remains UNCOMPILED, not kernel certified.**
+
+**FIRST REMAINING ANALYTIC CUT J09d3b3b1 — OPEN:** transport
+the actual original physical-cover RAW geometric C²
+deck-odd closed first-order Wirtinger graph from Iteration 11
+through THIS specific associated sign-section Hilbert unitary;
+identify the transported closed graph as the genuine geometric
+spin-associated Dolbeault operator on locally differentiable,
+Sobolev and smooth sections, not merely a relabelled Fourier
+operator. The original complex-manifold and spin-section
+smooth/holomorphic domain are also required.
+
+**NEXT ANALYTIC CUT J09d3b3b2 — OPEN:** construct the true
+Hilbert adjoint `dbar*` and compare the graph of
+`4 dbar* dbar` with the PREVIOUSLY independently closed
+scalar odd physical-cover Laplacian, tracking both primitive
+metric/Kähler factors and physical/base Euclidean area.
+Zero modes and determinant-line normalization remain distinct.
+
+**GEOMETRIC J09d2c6b — OPEN:** global actual original elliptic
+quotient Mathlib `ChartedSpace`/`IsManifold`, holomorphic
+associated sign line and genuine C¹/C²/W¹,² spin-section carriers.
+
+**J09e/J10 — OPEN:** canonical original spin cohomology,
+Serre duality, determinant frame/Quillen metric, genus-one a(1)=0.
+**J11–J14 — OPEN:** original proper compact genus-two degeneration,
+symplectic periods, theta characteristic and matched scalar/spin
+plumbing zeta/heat asymptotics.
+**J15–J17 — OPEN:** global Quillen/Faltings metric/curvature,
+genus-zero determinant and final one-node recurrence/isometry.
+
+**Static source audit:** eight new Lean modules, 128 declarations,
+no explicit `sorry`, `admit`, new `axiom`, duplicate
+declaration names, unbalanced brackets/comments. Two nonexistent
+pinned Mathlib imports removed; remaining 12 distinct Mathlib
+imports exist at v4.28.0. **No Lean/Lake compilation, tests, CI
+or Actions; no kernel/elaboration verification.**
 
 ## Iteration history — append-only
 
@@ -1347,52 +1460,132 @@ or proof-elaboration receipt.
   Every new result is an UNCOMPILED
   source-level proof candidate.
 
+### Iteration 12 — 2026-10-12, current
+
+- Started at original branch `jorgenson/branch` head
+  `ab51a5c6da382020592490d883406abe255d4a51`.
+  No new branch, Lean/Lake, tests, CI or Actions.
+- **True Borel physical double-cover gauge:** staged
+  `ForwardSpinAssociatedBorelGauge.lean`, with
+  Mathlib's genuine measurable AddCircle half-open interval
+  representative, measured half-map, EXPLICIT right inverse
+  of all x/y/diagonal original complex covering maps
+  including sheared diagonal, and measurable original physical
+  deck sign ±1 with exact anti-invariance.
+- **Measurable ACTUAL original line sections:**
+  `ForwardSpinAssociatedBorelSections.lean` builds
+  `s_g(y)=[σ_c(y),g(y)]` in the literal original associated
+  quotient E_c, proves Borel measurability, original
+  base projection and intrinsic fibre norm, constructs
+  pointwise measurable odd cover functions
+  `χ_c(x)g(π_c x)`, proves their two-way gauge
+  Borel correspondence and original normalized/unnormalized
+  Euclidean-area norm-square integrals.
+- **Finite covering area and selector correction:**
+  `ForwardSpinAssociatedBorelHalfArea.lean` proves
+  the TRUE geometric physical deck homeomorphism equals
+  original complex quotient translation and preserves
+  the separately constructed original normalized Euclidean
+  area, exchanges two selected Borel physical sheets,
+  and establishes `2μ_X(S∩π⁻¹(A))=μ_B(A)`,
+  `μ_X(S)=1/2`, `σ_*μ_B=2μ_X|S`.
+  Important correction: finite-cover Borel selector is
+  HALF the area, NOT measure zero.
+- **ACTUAL geometrical Borel measured covering equivalence:**
+  `ForwardSpinAssociatedBorelTwoSheetL2.lean` explicitly
+  constructs `Φ_c:B×Bool≃ᵐX_c`, its measurable inverse,
+  original Euclidean area pulled back to genuine two-sheet
+  measured space, `MeasurePreserving` and a real
+  Mathlib `Lp` complex-linear isometry. Source-only
+  repair separated the underlying SET equivalence from
+  the measurable equivalence to avoid circular self-reference.
+- **Associated sign-line measurable L² Hilbert carrier:**
+  `ForwardSpinAssociatedBorelSectionL2.lean` proves
+  genuine Boolean deck flip is area preserving,
+  defines its actual complex L² unitary, constructs the
+  CLOSED sign-odd L² submodule of real Borel two-sheet
+  functions as true measurable associated-line section
+  Hilbert space, and proves its measure's original
+  elliptic base marginal equals physical-normalized
+  base Euclidean area.
+- **Exact geometric Hilbert/unitary intertwining:**
+  `ForwardSpinAssociatedBorelL2Unitary.lean` proves
+  direct physical complex-cover deck composition L²
+  intertwines under real Borel two-sheet measured unitary
+  with genuine Boolean sheet flip and constructs a surjective
+  complex-linear isometry between direct physical odd L²
+  and associated-sign measurable-section L².
+  `ForwardSpinAssociatedOriginalDeckL2Comparison.lean`
+  independently checks this new direct physical deck
+  equals the OLD existing geometric physical deck L²
+  unitary through actual Euclidean period Fourier coordinates
+  on a.e. representatives. It therefore gives final source
+  `originalCoverPhysicalOddL2 ≃ₗᵢ[ℂ]
+    originalSpinAssociatedBorelSectionL2`,
+  not an invented isometry premise.
+- **ACTUAL Borel geometric section representative for EACH
+  sign L² class:** `ForwardSpinAssociatedBorelL2Representatives.lean`
+  constructs `oddify(f)(y,b)=(f(y,b)-f(y,!b))/2`,
+  proves it is measurable, exactly pointwise odd and AE equal
+  to f, derives a Borel original-base coefficient and actual
+  sign-associated section in the TRUE geometric quotient
+  with correct Hermitian norm integral equal to paired L².
+- **Static-only audit:** 8 NEW Lean modules/128 declarations,
+  no explicit `sorry`, `admit`, new `axiom`, duplicate
+  qualified names or unclosed delimiters. Removed two
+  nonexistent pinned Mathlib imports and corrected an earlier
+  misconception about selector area. All remaining 12 distinct
+  imported Mathlib v4.28.0 paths verified to exist;
+  NOT a Lean elaboration or kernel proof check.
+- Detailed report:
+  `ITERATION_12_J09D3B3A_BOREL_SIGN_SECTION_HILBERT_L2_20261012.md`.
+- **Remaining J09d3b3b1:** truly geometric associated-sign
+  smooth/C² closed first-order dbar graph in newly proved
+  sign-section Hilbert L²; transport old physical raw C²
+  graph and compare its local Sobolev/domain definition.
+  **J09d3b3b2:** genuine Hilbert adjoint and
+  `4 dbar* dbar` vs independent original scalar odd graph,
+  including area/Kähler normalization. **J09d2c6b:**
+  original elliptic complex/holomorphic manifold line and
+  C¹/C²/W¹,² associated sections. J09e/J10 Quillen/Serre
+  a(1)=0 and J11–J17 compact/global results remain OPEN.
+- **NO Lean/Lake compilation, tests or CI/Actions.
+  Every new source theorem remains UNCOMPILED.**
+
 ## Next-iteration protocol
 
-1. Fetch the current existing `jorgenson/branch`
-   and THIS cumulative append-only ledger;
-   check possible concurrent edits, create
-   NO new branch. NO Lean/Lake/tests/CI/Actions.
-2. **First J09d3b3a:** construct an actual
-   measurable Hermitian `L²` Hilbert section
-   space for the previously constructed
-   ORIGINAL sign-associated bundle
-   `OriginalSpinAssociatedFiber` over
-   `B=ℂ/(ℤ+τℤ)`. Its norm must be the
-   independently descended `|[x,v]|=|v|`,
-   integrated against the genuine original
-   Euclidean period-area measure. Build the
-   explicit isometric/unitary correspondence
-   with ORIGINAL physical-cover anti-invariant
-   `L²`, using the already established true
-   2-sheet covering quotient map, exact deck
-   fibres, Haar pushforward and physical
-   unnormalized factor TWO. Account for
-   measurable section representatives and
-   almost-everywhere quotient compatibility;
-   prior continuous-section comparison alone
-   does NOT finish this.
-3. **Then J09d3b3b:** transport the
-   independently constructed ACTUAL
-   geometric physical odd C² closed dbar
-   graph (Iter. 11 source theorem) to
-   the TRUE spin-associated section Hilbert
-   space under the proved unitary, construct
-   its Hilbert adjoint and show
-   `4*dbar* dbar` equals the old
-   independently constructed original
-   physical odd scalar closed Laplacian,
-   including original Euclidean metrics.
-4. **In parallel J09d2c6b:** package the
-   original elliptic local complex disk
-   quotient charts as a real Mathlib
-   holomorphic manifold atlas and use
-   the original locally constant unitary
-   ±1 cocycle to build holomorphic sign-line
-   section sheaves and Sobolev W¹,² domains.
-5. Keep J09e/J10 canonical Quillen/Serre
-   and a(1)=0, J11–J17 compact/global
-   results explicitly OPEN. Append exact
-   statuses and linked source commits after
-   EVERY iteration. All uncompiled sources
-   stay labelled NOT KERNEL CERTIFIED.
+1. Fetch the current existing `jorgenson/branch` and this
+   cumulative APPEND-ONLY remaining-gap ledger. Check
+   concurrent edits. Do NOT start Lean/Lake/tests/CI/Actions
+   or create/merge any branch.
+2. **FIRST J09d3b3b1**: use the actual geometric measured
+   `originalSpinAssociatedSectionL2EquivOriginalPhysicalOdd`
+   from Iteration12 together with Iteration11 source theorem
+   `originalSpinPhysicalOddGeometricC2Graph_closure_eq_closedFourier`.
+   Transport BOTH components of the REAL physical covering
+   geometric C² first-order dbar graph into the actual
+   original associated sign-line Hilbert L². Construct a
+   truly locally defined spin-line C¹/C²/Sobolev dbar graph
+   using the independent original sign-line/complex-chart
+   geometry, then prove its closed operator graph agrees
+   under THAT independently measured section Hilbert unitary.
+   Do not merely define geometric dbar as the desired Fourier
+   operator or identify domains from multiplier equality.
+3. **NEXT J09d3b3b2:** construct a true Hilbert adjoint of
+   the actual closed spin-line dbar, and prove graph
+   `4*dbar* dbar =` independently old physical closed
+   odd scalar Laplacian via the genuine section Hilbert
+   unitary, tracking normalized vs unnormalized original
+   Euclidean-area factor TWO, original metric/Kähler factor
+   FOUR, and spectral zero modes.
+4. **PARALLEL J09d2c6b:** package original complex quotient
+   disk charts and literal lattice-translation holomorphic
+   transition proofs into a global original Mathlib complex
+   `ChartedSpace`/`IsManifold`. Build holomorphic sign
+   associated line and actual C¹/C²/W¹,² section domain.
+   Then handle canonical Quillen/Serre J09e/J10, elliptic
+   a(1)=0 and distinct J11–J17 compact/global gaps.
+5. APPEND new source work and precise remaining gaps to
+   this ledger EVERY iteration, retaining previous entries.
+   Clearly label all uncompiled Lean sources as NOT
+   kernel certified.
