@@ -3,9 +3,9 @@ module
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalBaseProjection
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalL2
 public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Data.Int.Parity
+public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Omega
+public import Lean.Elab.Tactic.Omega
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
 
@@ -63,9 +63,8 @@ theorem originalUnitAddCircle_double_zero_iff (z : UnitAddCircle) :
       convert hz.symm using 1 <;> norm_num
   · rintro (rfl | rfl)
     · simp
-    · change (((1/2 : ℝ) : UnitAddCircle) +
-        ((1/2 : ℝ) : UnitAddCircle)) = 0
-      exact originalCoverHalfCircle_add_self
+    · rw [two_nsmul]
+      exact congrFun (originalCoverDeckHalfTurn_add_self .x) 0
 
 theorem originalUnitAddCircle_half_ne_zero :
     (((1/2 : ℝ) : UnitAddCircle)) ≠ 0 := by
@@ -102,7 +101,7 @@ theorem originalCoverToBaseTorusHom_kernel_exact
       z = 0 ∨ z = originalCoverDeckHalfTurn c := by
   cases c with
   | x =>
-      change ![2 • z 0,z 1] = ![0,0] ↔
+      change ![2 • z 0,z 1] = (0 : UnitAddTorus (Fin 2)) ↔
         z=0 ∨ z = ![((1/2:ℝ):UnitAddCircle),0]
       constructor
       · intro h
@@ -113,9 +112,9 @@ theorem originalCoverToBaseTorusHom_kernel_exact
         · right; funext i; fin_cases i <;> simp [hh,h1]
       · rintro (rfl | rfl)
         · simp
-        · simp [originalCoverToBaseTorusHom_deck_in_kernel]
+        · exact originalCoverToBaseTorusHom_deck_in_kernel .x
   | y =>
-      change ![z 0,2 • z 1] = ![0,0] ↔
+      change ![z 0,2 • z 1] = (0 : UnitAddTorus (Fin 2)) ↔
         z=0 ∨ z = ![0,((1/2:ℝ):UnitAddCircle)]
       constructor
       · intro h
@@ -126,9 +125,9 @@ theorem originalCoverToBaseTorusHom_kernel_exact
         · right; funext i; fin_cases i <;> simp [hh,h0]
       · rintro (rfl | rfl)
         · simp
-        · simp [originalCoverToBaseTorusHom_deck_in_kernel]
+        · exact originalCoverToBaseTorusHom_deck_in_kernel .y
   | diagonal =>
-      change ![2 • z 0+z 1,z 1] = ![0,0] ↔
+      change ![2 • z 0+z 1,z 1] = (0 : UnitAddTorus (Fin 2)) ↔
         z=0 ∨ z = ![((1/2:ℝ):UnitAddCircle),0]
       constructor
       · intro h
@@ -140,7 +139,7 @@ theorem originalCoverToBaseTorusHom_kernel_exact
         · right; funext i; fin_cases i <;> simp [hh,h1]
       · rintro (rfl | rfl)
         · simp
-        · simp [originalCoverToBaseTorusHom_deck_in_kernel]
+        · exact originalCoverToBaseTorusHom_deck_in_kernel .diagonal
 
 /-- The doubling map on the original circumference-one circle
 is onto, constructed via an ACTUAL real representative and half. -/
@@ -149,8 +148,10 @@ theorem originalUnitAddCircle_double_surjective :
   intro z
   obtain ⟨x,rfl⟩ := QuotientAddGroup.mk_surjective z
   refine ⟨((x/2 : ℝ) : UnitAddCircle),?_⟩
+  change (2 : ℕ) • ((x/2 : ℝ) : UnitAddCircle) = (x : UnitAddCircle)
   rw [← AddCircle.coe_nsmul]
   congr 1
+  simp only [nsmul_eq_mul]
   ring
 
 /-- Every actual base point has an original covering preimage.
@@ -201,7 +202,7 @@ theorem originalCoverToBaseTorusHom_fibre_exact
   constructor
   · rintro (h | h)
     · exact Or.inl (sub_eq_zero.mp h)
-    · exact Or.inr ((sub_eq_iff_eq_add).mp h)
+    · exact Or.inr (by simpa only [add_comm] using (sub_eq_iff_eq_add).mp h)
   · rintro (rfl | h)
     · left; exact sub_self _
     · right
