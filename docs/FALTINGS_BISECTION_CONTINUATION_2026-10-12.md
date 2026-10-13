@@ -1864,3 +1864,60 @@ by applying pinned \`IsLocalization.ringHom_ext (Submonoid.powers n_V)\`. The ne
 **Next bisection:** use the pinned \`basicOpenIsoSpecAway\` and the \`originalSchemePullbackOpenMap_fac\` for \`t_{UV}\` to prove the normalized scheme transition is the actual \`Spec.map\` of the SAME original \(\rho_{UV,n}\). Compare its section map after applying \`Scheme.ΓSpecIso_inv_naturality\`, and use \`IsLocalization.ringHom_ext\` if needed. Only then use the actual conditional bijection to certify scheme-level local isomorphism and work toward global quotient openness.
 
 **Acceptance:** source committed to existing Faltings branch; no Lean/Lake/CI/kernel or axiom check in this iteration, no Parshin edits.
+
+
+## Iteration 45 — actual original normalized quotient target transition is a SCHEME isomorphism locally (U)
+
+**Starting HEAD:** \`4a50cfc870dea45d59ae52883a5c60102df01da9\`.
+**Source commit:** \`6c03198c6b4266634a996f5167a646bd0c658bfb\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedTargetIso.lean\`.
+
+### Backward bisection and concrete source amendment
+
+The first missing S2b-D2 producer is **not** abstract bijectivity of the fixed invariant rings, but a scheme-level proof that the specific quotient transition
+\[
+ t_n:\operatorname{Spec}(S_U)|_{D(n_U)}
+      \longrightarrow \operatorname{Spec}(S_V)|_{D(n_V)}
+\]
+from the original \`t_{UV}:Q_U→Q_V\` is an **isomorphism** whenever the real original \`D_{B_V}(n_V)\` is contained in the genuine image of \`B_U→B_V\`.
+
+The pinned Mathlib \`SpecMapRestrictBasicOpenIso\` (\`Mathlib.AlgebraicGeometry.AffineScheme\`, for the pinned version) identifies the literal restriction of \`Spec.map f\`, with \`f:S_V→S_U\`, to the actual target basic open \`D(n_V)\` with \`Spec.map(Localization.awayMap f n_V)\`. This avoids any invented quotient atlas, any unproved statement that the original basic-open source/target morphisms are the same, and any reimplementation of the localization comparison.
+
+This iteration constructs:
+
+1. \`complexFibreOriginalSymmetricNestedNormQuotientMap_eq_restrict\`: the SPECIFIC source-defined \`t_n\` from iteration 38 equals the genuine \`t_{UV} ∣_ D_{Q_V}(n_V)\` after the canonical original source-open \`Scheme.isoOfEq\` of the previously proved preimage equality. The proof cancels the actual target basic-open immersion using the literal source map's factorization and pinned \`morphismRestrict_ι\`.
+2. \`complexFibreOriginalSymmetricNestedNormQuotientMap_isIso\`: uses the true fixed-ring localized bijection from iteration 44 to install \`IsIso (CommRingCat.ofHom (Localization.awayMap f n_V))\`, hence \`IsIso\` on its actual Spec scheme map; then transfers \`IsIso\` through \`SpecMapRestrictBasicOpenIso\` and the original \`Scheme.isoOfEq\`. This is a source-level derivation of the REAL quotient target localized scheme isomorphism, not a pointwise argument.
+
+**Exact premise:** \`D_{B_V}(n_V) ≤ opensRange(r_{UV})\` on the genuine original pair schemes. This is the original scheme-image condition from iterations 39–41 and NOT an artificial condition on a chosen polynomial invariant quotient model.
+
+**Status U, NOT checked:** this is new source only and was not parsed, elaborated, compiled, kernel checked or subjected to \`#print axioms\`. The major next producer is upgrading this family of conditional norm-basic **local target isomorphisms** into a genuine full quotient transition open immersion with the exact quotient image. The local theorem does not by itself prove the required target cover/surjectivity of the original integral quotient.
+
+### Remaining gaps after iteration 45
+
+| ID | First missing original mathematical producer | Status |
+|---|---|---|
+| G-0 | Focused Lean elaboration/kernel/axiom certification for all original symmetric quotient sources 9–45, particularly the new dependent localization/open-source comparisons | U; no build |
+| J-0 | Original first-jet surjectivity for actual Cartier point, commit 74942d88 | Narrow reported checked P |
+| I-0 | Original-point double insertion cokernel short exact row and projection identities, b5e3d276 | Narrow reported checked P |
+| I-1 | Genuine product-ideal double quotient comparison, H¹ cohomology attachment, graded determinant signs and metric | M |
+| S1c/S1d | Original affine U×U product cover and actual finite local quotient q_U | U 17–20 |
+| S2a/S2b | Nested original invariant restrictions, affine intersections, stable norm-principal cover and fixed-ring localizations | U 21–30 |
+| S2b-C3/C4 | Cartesian original q_U norm-open; normalized Spec-localization and original Γ/sheaf ring-map identities | U 31–34 |
+| S2b-D1 | Actual original quotient target t_UV and strict q/r/t triple squares | U 35 |
+| S2b-D2 (source) | Real nested source r_UV is open immersion and norm-open source iso under exact containment; equivariant sheaf fixed-ring iso | U 36–41 |
+| S2b-D2 (normalized local ring) | True β naturality, norm-localization map and its identity with actual Γ fixed transport; conditional ring bijection | U 42–44 |
+| **S2b-D2 (target local iso)** | **The specific restricted quotient transition \`t_n\` is an actual scheme iso under original source image containment, via the pinned \`SpecMapRestrictBasicOpenIso\`.** | **U source added iteration 45** |
+| **S2b-D2 global target openness** | **Prove that the original quotient \`q_U\` has the necessary prime-level image-lifting/surjectivity; cover all Q_U by inverse images of genuine invariant norm-basic opens \`D_QV(n)\` lying inside the image of original B_U; use the iteration-45 local iso and Mathlib local open-immersion criterion to deduce \`IsOpenImmersion t_UV\`.** | **M — first next leaf** |
+| S2b-D3 | Mixed U,V quotient overlap isos and triple cocycles, actual effective scheme/sheaf gluing | M |
+| S2c | Global separated original \`Sym² X_C\`, genuine quotient universal property and diagonal ramification | M |
+| S3,S4 | Descend original universal finite-flat double D with true Cartier ideal and effective degree-two universal divisor | M |
+| M1–M4 | Actual original smooth Green O(p), normalized Bergman/Hodge measure and insertion/theta metric | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Haar/height/Hodge/component intersection positivity | M |
+| N1/N2 | Original Mumford/Noether global section and elliptic η/δ/Quillen constants | M |
+| Z1–Z4 | Actual original divisor/H⁰/unit, arithmetic Green/zeta class pole and covers | M |
+| D1–D3 | Faltings 2021 semistable/plumbing family, moving Green, period and δ | M |
+
+**Next bisection:** prove exact original \`q_U:B_U→Spec S_U\` surjectivity/going-up (via its true integral fixed-subalgebra embedding and pinned lying-over theorem), then lift arbitrary target scheme points into B_U; use the original invariant-principal finite-orbit cover of the stable open \`range(r_{UV})⊆B_V\` to produce local target norm-basic opens lying inside it. Their preimages cover Q_U; iteration 45 shows the quotient transition is an isomorphism on each such open. Only then infer global target open immersion and proceed to mixed overlap gluing.
+
+**Acceptance:** source committed to existing Faltings branch without new branch, Parshin edits, Lean/Lake/CI or kernel proof receipt.
