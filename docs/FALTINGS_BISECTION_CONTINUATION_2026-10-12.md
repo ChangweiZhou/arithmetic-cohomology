@@ -2947,3 +2947,48 @@ At branch snapshot \`49191feb23d381e9cbfceaf70b87e55b6b37f8b5\`, the thirteen ne
 **This is ONLY a static/lexical audit**, not a successful parser, elaborator, tactic, Lean kernel, \`#print axioms\`, Lake or CI receipt. In particular the actual \`Scheme\` functor, locally-directedness instances, colimit comparisons, global q map and global swap invariance of iterations 56–63 are all **U source candidates**, notwithstanding their mathematical intent. The separate original first-jet and insertion-filtration focused-check reports remain P only for their explicitly named checked endpoints.
 
 **Highest-priority remaining original geometric gap:** establish categorical quotient/coequalizer **universality of the same actual q:B→𝒬_glued** for its true scheme involution τ_B. Prove the local invariant map factoring property (first for genuine target affine scheme), show morphisms compatible with actual mixed quotient overlap restrictions, and glue to arbitrary target scheme. In parallel the global target proper/separated and q finite/cartesian local structure must be checked before identifying the scheme intrinsically as Sym²; branch diagonal/collision and actual Cartier universal double descent remain separate. The full Faltings 1984 RR and 2021 degeneration results are **not** completed by this local-to-global quotient work.
+
+
+## Iteration 64 — actual invariant coordinate ring has an affine equalizer factorization (U)
+
+**Rescan starting HEAD:** \`43700db62217d231610b4c3a428dd069001838eb\`; the branch already contains distinct contributor work through iteration 63.
+**New source commit:** \`0f7ea00ed3d4b12ac562986b5f1d33dc438240f6\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricAffineRingEqualizer.lean\`.
+
+### Bisection and mathematical amendment
+
+The original B=X_C×_ℂX_C and its colimit-glued invariant target \`𝒬_glued\` now have a candidate **global** source morphism q, its actual scheme swap invariance and surjectivity (U, iterations 61–63). A surjective invariant morphism **is not necessarily a categorical quotient**. The first missing leaf is exact factorization of invariant morphisms into each **genuine affine target**.
+
+Iteration 64 introduces a reusable algebraic equalizer producer working for ANY source commutative ring R (not merely a ℂ-algebra) and the actual fixed subalgebra S=A^τ for a k-algebra involution τ on a commutative ring A:
+1. If φ:R→A is a *ring homomorphism* satisfying τ(φ(r))=φ(r) for ALL r∈R, explicitly construct \`originalInvolutiveFixedSubalgebra_ringLift τ φ hφ:R→S\` using the ACTUAL fixed subtype, preserving one/zero/add/mul.
+2. Prove the literal original inclusion \`S→A\` composed with that lift equals φ as ring maps, not only on points.
+3. Prove strict uniqueness of this factorization from injectivity of the actual subtype inclusion.
+4. Prove the exact necessary and sufficient condition \`(∃ψ:R→S, incl∘ψ=φ) ↔ τ∘φ=φ\`.
+
+This is a TRUE universal ring-equalizer statement, including nilpotent elements and no division by two, and is the first essential local categorical quotient input. Importantly it does NOT yet identify the actual source affine scheme q_U or prove a global categorical quotient; both remain separate producers. This is uncompiled Lean source candidate U, not P.
+
+### Remaining gaps after iteration 64
+
+| ID | Exact first remaining producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/API/axiom audit for iteration 9–64 symmetric quotient chain and original double divisor | U, not run |
+| J-0/I-0 | Original first-jet surjectivity and real point insertion short-exact filtration and projections | Independently reported narrowly checked P |
+| I-1 | Product-ideal length-two identification, H¹/Čech/S6 derived and graded determinant/metric comparisons | M |
+| S1c–S2b | True original B_U affine atlas, finite fixed-ring q_U, nested equivariant restriction/localization, triple overlaps | U 17–55 |
+| S2c original diagrams/colimits | Actual source+quotient scheme diagrams, local-open colimits, global q chart normalization, q surjective and globally swap invariant | U 56–63 |
+| **S2c local ring equalizer** | Factor arbitrary ring maps φ:R→A_U fixed by actual swap uniquely through \`S_U=A_U^τ\` | **U iteration 64** |
+| **S2c local affine scheme factor** | **For an ACTUAL invariant scheme morphism \`f:B_U→Spec R\`, prove that its literal \`ΓSpecIso\`/f.appTop map R→Γ(B_U) is fixed; construct and uniquely characterize the original scheme factor \`Q_U=Spec S_U→Spec R\` through the SAME actual q_U** | **M — next leaf** |
+| S2c global affine-target factor | Use original local affine scheme lifts, exact transitions/overlap restrictions and source/quotient diagram colimit to factor an arbitrary invariant original global B→Spec R through the SAME global q | M |
+| S2c general Y factor | Extend to an arbitrary scheme target Y with genuine local target-affine descent and uniqueness | M |
+| S2c finite/proper/separated | Prove local cartesian pullbacks of global q and finiteness, separated/proper glued target and original scheme diagonal ramification | M |
+| S3/S4 | Descend the genuine finite-flat ordered universal double D and actual Cartier ideal to a universal effective degree-two divisor | M |
+| M1–M4 | Original global smooth Green O(p), genus-normalized Bergman/Hodge area, theta/Picard/determinant metric isometry | M |
+| R1–R4 | Horizontal, vertical, infinite, principal original arithmetic RR and decomposition | M |
+| V1/H1 | Actual Haar/height/Hodge/intersection/positivity | M |
+| N1/N2 | Mumford/Noether global same-section and elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original arithmetic effective divisor/H⁰-unit class zeta and cover pole | M |
+| D1–D3 | 2021 actual semistable/plumbing moving Green, periods and δ | M |
+
+**Next iteration:** attach the new universal ring lift to the actual original local \`q_U:B_U→Spec Γ(B_U)^τ\` and any genuine target affine scheme \`Spec R\`, using pinned \`Scheme.isoSpec\`, \`Scheme.ΓSpecIso_inv_naturality\`, and original \`τ_U.appTop\` to produce **scheme factorization and uniqueness**. Then separately use diagram colimit compatibility for the global affine-target universal property. Do not mark the global quotient categorical before those producers are proved.
+
+**Acceptance:** new source and separate updated gap table directly committed to the existing Faltings branch; NO Lean/Lake/CI/compiler/kernel/axiom certification, no new branch, no Parshin edits.
