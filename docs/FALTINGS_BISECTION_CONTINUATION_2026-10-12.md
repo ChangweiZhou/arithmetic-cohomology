@@ -2992,3 +2992,59 @@ This is a TRUE universal ring-equalizer statement, including nilpotent elements 
 **Next iteration:** attach the new universal ring lift to the actual original local \`q_U:B_U→Spec Γ(B_U)^τ\` and any genuine target affine scheme \`Spec R\`, using pinned \`Scheme.isoSpec\`, \`Scheme.ΓSpecIso_inv_naturality\`, and original \`τ_U.appTop\` to produce **scheme factorization and uniqueness**. Then separately use diagram colimit compatibility for the global affine-target universal property. Do not mark the global quotient categorical before those producers are proved.
 
 **Acceptance:** new source and separate updated gap table directly committed to the existing Faltings branch; NO Lean/Lake/CI/compiler/kernel/axiom certification, no new branch, no Parshin edits.
+
+
+## Iteration 65 — true original affine-target ΓSpec coefficients and fixedness under original scheme swap (U)
+
+**Starting branch after iteration 64 ledger:** \`3534cca090cd11f1cda7636eb968eb0e3c27518c\`.
+**New source commit:** \`ad8dd577252c5b82ee67acff086e734929ecc22c\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricAffineTargetCoefficients.lean\`.
+
+### Backward bisection and source amendment
+
+Iteration 64 constructed the ring-level fixed-subalgebra equalizer for ANY commutative source ring R. To deduce a *scheme-level* categorical quotient of the same original affine product chart, we must attach arbitrary geometric maps \`f:B_U=U×_ℂU→Spec R\` to the ORIGINAL affine Γ(B_U) coordinate ring, **without** treating the Γ–Spec equivalence as a definitional equality and without requiring a ℂ-algebra on R.
+
+The new source:
+1. Proves a generic affine-scheme Γ–Spec reconstruction
+\[
+  B.isoSpec.hom \gg
+    \operatorname{Spec}\bigl((\GammaSpecIso_R)^{-1}\gg f.appTop\bigr)
+    = f
+\]
+for ANY affine scheme B and any target \`Spec R\`, using actual \`Scheme.toSpecΓ_naturality\`, pinned \`Spec.map_comp\` and the \`toSpecΓ_SpecMap_ΓSpecIso_inv\` triangle identity.
+2. Constructs the genuine original coefficient ring map \`complexFibreOriginalSymmetricAffineTargetRingMap C σ U f:R→Γ(B_U,⊤)\` from \`(ΓSpecIso R).inv≫f.appTop\`, with no synthetic affine model and no arbitrary choice of scalar field on R.
+3. Proves that if \`τ_U≫f=f\` is an equality of ORIGINAL scheme morphisms for the true original factor-swap \`τ_U:B_U→B_U\`, then **every** original coefficient is fixed:
+\[
+    \tau_U^*(\phi_f(r))=\phi_f(r)\quad(\forall r\in R),
+\]
+applying the actual original \`appTop\` contravariance to the SAME scheme morphism f and identifying it with the previously constructed original \`Γ(B_U)\` ℂ-algebra involution. No reduced-point evaluation or closed-point restriction is used.
+4. Packages this all-coefficients criterion for the next unique factorization through \`S_U=Γ(B_U)^{τ_U}\`.
+
+The **local actual q_U scheme factorization and uniqueness** are still NOT constructed. Nor is the global q or arbitrary target descent a categorical quotient. This is U uncompiled source only.
+
+### Remaining gaps after iteration 65
+
+| ID | Exact remaining original producer | Status |
+|---|---|---|
+| G-0 | Lean/parser/elaboration/kernel/axiom certification for symmetric quotient iterations 9–65, especially ΓSpec naturality/colimit maps | U; no build |
+| J-0/I-0 | Original narrow first-jet and original complex-point short-exact cokernel insertion filtration | Independently reported checked P |
+| I-1 | Original product-ideal double-point quotient/collision; H¹/Čech/S6, determinant signs/metric | M |
+| S1c–S2b | Original ordered pair affine scheme cover, fixed-ring q_U, invariant localization/overlap diagrams | U 17–55 |
+| S2c global q | Original source and quotient scheme colimits, actual global q, surjectivity and scheme-swap invariance | U 56–63 |
+| S2c affine ring equalizer | Unique ring factorization of invariant R→A_U through actual A_U^τ | U 64 |
+| **S2c affine scheme coefficients** | Actual ΓSpec reconstruction of f:B_U→Spec R from φ_f:R→A_U and τ_U-invariance of coefficients | **U iteration 65** |
+| **S2c local affine q_U universal** | **Construct an ACTUAL scheme map \`bar f:Q_U=Spec S_U→Spec R\`, prove \`q_U≫bar f=f\` and uniqueness among all such maps, directly from original φ_f factorization and the ΓSpec/Spec fully faithful equivalence.** | **M — next first leaf** |
+| S2c global affine q universal | Glue these local affine factorizations through genuine quotient transition cocycles/diagram colimit and original q normalization for f:B→Spec R | M |
+| S2c general Y | General categorical quotient universality for actual B→Y invariant under τ_B, for arbitrary target schemes Y | M |
+| S2c structural/ramification | Local q cartesian/finite criteria, global q finite, target separated/proper, original diagonal branch/collision scheme | M |
+| S3/S4 | Descend true original finite-flat universal double and Cartier ideal to universal effective degree-two divisor | M |
+| M1–M4 | Original global smooth Green O(p), normalized canonical Bergman/Hodge measure, theta/insertion metric | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR plus divisor decomposition | M |
+| V1/H1 | Haar/height/Hodge/vertical intersection/positivity | M |
+| N1/N2 | Global Mumford/Noether and elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original effective divisor/H⁰-unit class zeta pole and covers | M |
+| D1–D3 | Faltings 2021 moving semistable/plumbing Green/period/δ | M |
+
+**Next iteration:** the ring map \`φ_f:R→A_U\` has been shown fixed. Apply iteration-64's actual ring lift \`R→S_U\`, define the ORIGINAL quotient target scheme map as \`Spec.map\`, and prove the factorization \`q_U≫bar f=f\` by the *same* original affine ΓSpec reconstruction. Prove uniqueness using the faithfulness \`Spec.homEquiv\` and injectivity of the literal subalgebra inclusion; do not assume q_U is an epi merely from topological surjectivity.
+
+**Acceptance:** new source and separate gap note on current existing Faltings branch, no Lean/Lake/CI/kernel or axiom proof receipt, no new branch or Parshin edits.
