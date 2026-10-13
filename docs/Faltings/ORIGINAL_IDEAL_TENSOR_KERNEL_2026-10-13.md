@@ -1,0 +1,9 @@
+# Original ideal tensor-to-kernel comparison
+
+The actual multiplication-induced `ArithCoh.DRR.Divisor.twistDownIdealTensorIso` is now checked: for an actual scheme map `i` and a locally rank-one module sheaf `N`, it identifies the genuine sheaf tensor `I(i) ⊗ N` with the actual adjunction-unit kernel `twistDown i N`. The tensor is formed by sheafification. Neither a chosen product-ideal comparison nor exactness of a replacement model is assumed.
+
+Three narrow producers preserve the original mathematical declaration bodies from `NormLine` and `TwistTensor`: `TwistUnitIdealCore`, `TwistTensorFrameCore`, and `TwistTensorCore`. The check also covers the original scalar/frame lemma, the literal presheaf multiplication/inclusion equation `idealMulKernel_comp_ι`, and the proof that sheafified multiplication is an isomorphism. Five ordinary reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Thirteen project sources suffice, using retained predecessor artifacts and no prerequisite rebuild.
+
+The checked Mumford `LocalIsomorphismCore` is reused with its precise earlier repair: two redundant topology-membership rewrites were removed; all other declaration bytes match the original Faltings source. Its original acceptance is pinned by Mumford `c3d4081f48e7d5d8a9078c4d582708846d34a013`.
+
+The three compatibility facades are integrated atomically with all original imports and remaining declarations preserved. They are explicitly uncompiled. In particular, the later `locallyRankOne_twistDown` theorem remains unchanged in the original `TwistTensor` facade; it is not part of this new check. No universal product-kernel specialization, insertion-order determinant identity, or final Faltings theorem is certified here. Those actual-map consumers can now reuse the checked multiplication map instead of rebuilding tensor infrastructure. Detailed source/artifact/compiler receipts stay local.
