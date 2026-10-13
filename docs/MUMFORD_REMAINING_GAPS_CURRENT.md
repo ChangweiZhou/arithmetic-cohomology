@@ -1,3 +1,9 @@
+## 2026-10-13: original global arithmetic conormal frames checked
+
+OriginalGlobalConormalFrames now derives genuine local free frames of the literal global conormal for the original LCI arithmetic embedding. The map uses the actual embedding kernel, canonical affine restriction/pullback comparisons and the original quotient coordinate map. Ideal quasicoherence is derived by the checked closed-immersion theorem. The regular equations supply the conormal basis; no additional frame, rank or quasicoherence conclusion is assumed.
+
+The two original affine comparison producers and the new arithmetic consumer passed, with seven ordinary standard-axiom reports. The geometric regular-immersion inputs remain explicit. Next are actual determinant/normal-line assembly and their adjunction and intrinsic canonical-line comparisons, followed by trace normalization, fixed-reference S6 lattice transport and global Mumford section/orders/descent. See MUMFORD_ORIGINAL_GLOBAL_CONORMAL_FRAMES_2026-10-13.md. Existing broad facade limitations are unchanged.
+
 ## 2026-10-13: actual regular-equation chart conormal frames checked
 
 The original ListConormalBasis, RegularImmersionConormalChartsCore and ConormalChartFrameCore pass with an ordinary four-report standard-axiom audit. The chart conormal basis and free-sheaf frame are constructed from the actual weakly regular generating equations and the original quotient coordinate map. Only a missing checked PullbackUnit import was needed; mathematical bodies and geometric hypotheses are preserved.
