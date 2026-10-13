@@ -100,7 +100,7 @@ theorem ExactTwoTerm.image_stable (E : ExactTwoTerm dA dB dC) :
     LinearMap.range E.row0.i ≤
       (LinearMap.range E.row1.i).comap dB := by
   rintro _ ⟨a, rfl⟩
-  exact ⟨dA a, (LinearMap.congr_fun E.square_i a).symm⟩
+  exact ⟨dA a, LinearMap.congr_fun E.square_i a⟩
 
 /-- Original quotient-of-image DIFFERENTIAL, not an arbitrary
 cohomology quotient differential or chosen model. -/
