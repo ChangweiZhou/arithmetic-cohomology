@@ -358,3 +358,5 @@ the source-local true map is unit normalized, and the original basis conversion 
 **Independent follow-through still required:** compare original positive line-map atlas transport with the fixed ORIGINAL S6 δB/δP/δT determinant ideal coordinates, including finite permutation signs and actual triple overlaps; descend actual height-one local maps to the global `Q2⊗Q1^dual` norm line; identify the intrinsic Deligne pairing and canonical divisor presentation independence. Mumford-13 and its actual vertical orders, Quillen/Deligne metric and arithmetic-degree DRR endpoint remain OPEN.
 
 **Verification limitation:** source-only commits use `[skip ci]`. Absence of explicit `sorry` does not establish successful elaboration or formal proof.
+
+**H6 focused source correction (`384ac646`):** repaired redundant unused-atlas arguments when invoking the localized intrinsic multiplication factor theorem. This was source inspection only; no kernel check and no change to remaining geometric G1.9 obstruction.
