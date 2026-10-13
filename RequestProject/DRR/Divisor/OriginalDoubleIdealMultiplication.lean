@@ -79,6 +79,20 @@ def originalIdealPresheafSwap :
       simp only [PresheafOfModules.Monoidal.tensorObj_map_tmul]
       rfl)
 
+/-- The original ideal-presheaf swap is genuinely involutive:
+swapping twice returns the original triple tensor factor ordering.
+This uses the actual symmetric `TensorProduct.comm`, not a chart
+frame or an arbitrary line-bundle isomorphism. -/
+theorem originalIdealPresheafSwap_symm :
+    (originalIdealPresheafSwap ι κ).symm =
+      originalIdealPresheafSwap κ ι := by
+  apply Iso.ext
+  apply PresheafOfModules.hom_ext
+  intro W
+  apply ModuleCat.MonoidalCategory.tensor_ext
+  intro e f
+  rfl
+
 /-- The actual geometric E-after-F action on the original coefficient
 module sheaf, before sheafification. The two maps are the EXISTING
 `idealMulPresheaf` for E and for F, with the original associator. -/
