@@ -2331,3 +2331,56 @@ as **actual original scheme-morphism equalities**. These are explicit pairwise q
 **Next bisection:** for three actual original curve affines U,V,W, let R=(U∩V)∩W, also affine by separatedness. Build source-level strict restriction maps \`Q_R→Q_T\` for T=U∩V, U∩W and V∩W, and compare their composites to Q_U,Q_V,Q_W by the already proved STRICT nested transition cocycle. Use these to verify the real pairwise overlap maps satisfy the triple cocycle on the original Q_R open image. Then assemble an effective Scheme.glueData with the real source/target open immersions.
 
 **Acceptance:** source+separate gap ledger committed on same existing branch, no Lean/Lake/CI/kernel proof check, no Parshin edits.
+
+
+## Iteration 53 — strict original common triple-affine quotient transition coherence (U)
+
+**Starting HEAD:** \`4b0734b3261b5740ff7f7eb8b103cc8954a31312\`.
+**New source commit:** \`fed9adc1ea196a742b1f0f9dfc4cb9362a200a86\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientTripleRefinement.lean\`.
+
+### Backward bisection and actual amendment
+
+The iteration-52 pairwise quotient comparison \`Q_{U∩V}≅image(Q_{U∩V}→Q_U)\` and likewise for Q_V does **not** establish a global cocycle among *three different* original affine U,V,W. The first missing predecessor is a **SINGLE REAL ORIGINAL COMMON REFINEMENT**
+\[
+  R=(U\cap V)\cap W
+\]
+(which is affine by the true separatedness of the original complex curve) and exact agreement of all six genuine nested quotient transition paths:
+\[
+\begin{aligned}
+Q_R&\to Q_{U\cap V}\to Q_U,&Q_R&\to Q_{U\cap W}\to Q_U,\\
+Q_R&\to Q_{U\cap V}\to Q_V,&Q_R&\to Q_{V\cap W}\to Q_V,\\
+Q_R&\to Q_{U\cap W}\to Q_W,&Q_R&\to Q_{V\cap W}\to Q_W .
+\end{aligned}
+\]
+The new source constructs R explicitly as the true original affine intersection, gives actual inclusions R⊆U∩V, R⊆U∩W, R⊆V∩W and R⊆U,V,W, then proves six **scheme-morphism equalities** identifying the corresponding composites with the direct true \`Q_R→Q_U,Q_V,Q_W\`. Each proof invokes the already built strict original nested quotient transition \`complexFibreOriginalSymmetricQuotientTransition_comp\` (iteration 35) on actual schemes and actual invariant section rings, not a stipulated gluing parameter or abstract fibrewise point identification.
+
+This is a substantial **common-refinement triple coherence** producer. The still-missing final \`GlueData'.cocycle\` must identify the *restricted overlap domains of the three quotient schemes* and the compositions of the pairwise \`isoOpensRange\` transition isomorphisms. Those domains have not been claimed equal merely because all six source maps agree after restriction to Q_R. The source remains U, uncompiled.
+
+### Remaining gaps after iteration 53
+
+| ID | First original mathematical producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certification of the symmetric quotient source chain 9–53 | U |
+| J-0, I-0 | Narrow original first-jet and point insertion cokernel filtration | Reported checked P only for exact endpoints |
+| I-1 | True product-ideal collision/length-two quotient, derived H¹/S6/Čech and determinant/metric insertion | M |
+| S1c/S1d | Real original common-affine product atlas and finite q_U | U 17–20 |
+| S2a/S2b | Original nested invariant restriction, affine intersections and norm-stable sheaf localizations | U 21–30 |
+| S2b-C3/C4 | Original q_U cartesian norm-open and exact sheaf/local geometric ring-map agreement | U 31–34 |
+| S2b-D1/D2 | Genuine nested quotient transition, localized isomorphisms, global injectivity/open image and **full open immersion** | U 35–51 |
+| S2b-D3 pair | Actual quotient overlap opens and scheme comparison via Q_(U∩V), original ordered source squares | U 52 |
+| **S2b-D3 triple refinement** | All six original Q_R→Q_T→Q_{U,V,W} paths agree as genuine scheme morphisms | **U iteration 53** |
+| **S2b-D3 triple overlap** | **Show the *domains* of the three pairwise transition isomorphisms restrict to the same original Q_R open images, and the resulting literal transition maps satisfy identity, inversion and triple cocycle on that actual scheme open.** | **M — first next leaf** |
+| S2c effective scheme gluing | Assemble actual scheme \`Sym² X_C\` with true target quotient maps and separatedness | M |
+| S2c quotient universal/diagonal | Prove categorical quotient universality, original diagonal ramification and correct universal divisor collision scheme | M |
+| S3/S4 | Descend original finite-flat double D and Cartier ideal, prove universal effective degree-two divisor | M |
+| M1–M4 | Original global smooth Green O(p), normalized Bergman and metric/theta insertion descent | M |
+| R1–R4 | True arithmetic RR horizontal/vertical/infinity/principal increments | M |
+| V1/H1 | Original Haar/height/Hodge/component intersection/positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic η/δ/Quillen comparison | M |
+| Z1–Z4 | Original divisor/H⁰/unit zeta and class pole/cover geometry | M |
+| D1–D3 | Faltings 2021 semistable family moving Green/period/δ | M |
+
+**Next bisection:** begin with pinned Mathlib \`AlgebraicGeometry.Gluing\` /\`Scheme.GlueData\` definitions, not an ad hoc equality of pullbacks. Identify the exact pairwise open overlaps \`Q_T→Q_U,Q_V\`, prove the inverse and identity transitions and the triple cocycle after restriction to the actual common triple Q_R. Then feed them to the genuine scheme gluing constructor. Global separatedness and universal quotient properties remain separate obligations.
+
+**Acceptance:** source+gap update committed on existing Faltings branch only. No Lean/Lake/CI/kernel proof check; no new branch or Parshin edits.
