@@ -363,12 +363,63 @@ Bott–Chern; D5 exact constants and original-map orientations;
 D6 numerical Noether from fixed original geometric comparison;
 D7 compilation and transitive axiom/source integration still open.
 
-## Current remaining-gap register (post Round 10)
+## Round 11: two exact quotient filtrations, integral determinant exchange
+
+Source commits: `91903220334e6f7be25451e42211f8135e1c29fc`,
+`bd2ad2ea8b5bca7e81e8f5d8e31fc56a388f345a`.
+No Lean compilation, axiom execution or CI. These are SOURCE CANDIDATES.
+
+Bisection target: the quotient-side E/F interchange from Round 10.
+
+- The already existing `InsertionMaps.SubmoduleFiltration.quotientRow`
+  constructs the genuine exact sequence `0 → B/J → M/J → M/B → 0`
+  from any actual inclusion `J ≤ B`. Likewise `J ≤ C` gives the
+  competing exact sequence `0 → C/J → M/J → M/C → 0`. They have the
+  SAME literal middle quotient `M/J` and use the original inclusion,
+  quotient and projection maps, not an assumed comparison.
+- New `Divisor/DoubleQuotientFiltration.lean` applies the existing
+  `rowDeterminantMap` (and its proved section-independence) to each of
+  these exact rows. Its constructed `commonQuotientExchange` is an
+  integral R-linear equivalence
+  `Det(B/J) ⊗ Det(M/B) ≃ Det(C/J) ⊗ Det(M/C)`
+  relative to the same specified integral determinant frames.
+  It is not inferred from equal Picard classes or a chosen scalar.
+- `commonQuotientExchange_triangle` records equality of the two
+  original routes to the common determinant. Inverse and three-way
+  cocycle candidates express strict compatibility when a third
+  filtration is inserted. No independent exchange equation is a
+  hypothesis.
+- Precisely remaining: identify in the actual arithmetic curve
+  `M=N`, `J=I_E I_F N`, `B=I_F N`, `C=I_E N` locally and globally;
+  prove the inclusions and the resulting quotient/S6 finite-model
+  isomorphisms, including H0 and H1 and any intersections. Then compare
+  the actual `arithmeticTwoStageInsertion E F` and `F E` via
+  `arithmeticDoubleTwistLambdaEquiv` and this particular quotient
+  filtration exchange, with the geometric Koszul sign.
+- Required data such as projectivity of each external quotient and
+  original determinant frames are not arbitrarily supplied geometry:
+  they must be instantiated by the existing finite-flat support and
+  S6 original-model producers. The new generic lemma does NOT do that.
+- The source is an uncompiled candidate and may require mechanical
+  proof/API repairs. It does not certify full geometric DRR.
+
+**Gap list at Round 11 end:**
+D1 original finite-flat divisor moving/generation for all L, or true
+vertical supported CUBE; D2 specialize constructed common-quotient
+determinant exchange to the TWO ORIGINAL E/F supported quotient
+filtrations and S6, prove two-stage insertion exchange including
+Koszul signs; then global graded CUBE/VAR and geometric base change;
+D3 original dualizing H0/trace + GAGA/S6 lattice; D4 Quillen/BC on
+cohomological determinant; D5 exact constants/orientation on original
+map; D6 fixed original comparison for numerical Noether; D7 proof
+compilation, axiom and full branch integration.
+
+## Current remaining-gap register (post Round 11)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Prove E/F insertion-order exchange square: identify supported quotient determinant filtrations and Koszul signs against new actual S6 double-twist Lambda equiv; then assemble globally canonical graded CUBE/VAR and geometric base change | two-/three-stage original S6 maps and original sheaf + S6 determinant exchange already sourced in Round 10 (uncompiled) |
+| D2 | P0 | Geometrically instantiate the common quotient J=I_E I_F N and its B,C subquotients in the original S6 support models; prove two-stage E/F insertion exchange and Koszul sign, then global graded CUBE/VAR and geometric base change | Round 10 original double-twist Lambda map; Round 11 constructed two-filtration determinant exchange, triangle/cocycle (uncompiled) |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
