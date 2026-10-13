@@ -1678,3 +1678,66 @@ The new source:
 **Next bisection:** use iterations 32–34 to identify each target quotient norm-basic chart with its exact true invariant sheaf localization. Under the iteration-41 source Γ equivalence, prove the resulting map on localized *invariant coefficients* is precisely \`ρ_{UV}\` and then equality on every localized element by \`IsLocalization.ringHom_ext\`. Only then derive the actual \`t_n\` scheme iso and begin open-immersion/gluing. No compile performed here.
 
 **Acceptance:** directly committed on existing \`codex/faltings-branch\`, without new branch or Parshin edits. No Lean/Lake/CI or kernel certification of iteration-41 source.
+
+
+## Iteration 42 — original nested invariant sheaf restriction square, with independently checked insertion update (U)
+
+**Starting Faltings HEAD:** \`b5e3d276e40cbb31a5e026230c6fe97e72eb80c3\`, a concurrent original-point-insertion contribution after iteration 41.
+**New source commit:** \`3a6967faa5f66a63de97a8408e122bcd392850cd\`.
+**Source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedFixedNaturality.lean\`.
+
+### Exact rescan update
+
+The concurrent \`b5e3d276\` includes \`RequestProject/Archimedean/ComplexFibreOriginalPointInsertionFiltration.lean\`, \`RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean\`, support extraction \`InsertionKernel.lean\`, \`Verification/FaltingsOriginalPointInsertionFiltrationAudit.lean\`, and \`docs/Faltings/POINT_INSERTION_REUSE_2026-10-13.md\`. That source-bound report records **focused Lean 4.28 check** for the three original-point specialized endpoints, with the ordinary standard axioms, using the actual original \`Spec ℂ\`-valued points and original pulled-back coefficient sheaf:
+- original point-insertion cokernel filtration *short exactness* including coincident points;
+- first original cokernel projection identity;
+- second original cokernel projection identity.
+
+**Status: reported checked narrow P** for these exact three endpoints; no independent Lean rerun in this iteration. The report explicitly excludes identifying the total cokernel with the true product-ideal length-two original divisor, any H¹/cohomology/finite-model comparison, graded determinant signs, and full metric RR. These remain M/U as appropriate. No duplicate insertion proof was authored in this iteration.
+
+### Bisection and source amendment S2b-D2
+
+At iteration 41, a conditional actual original *source* norm-open isomorphism \`r_n:O_U≅O_V\` produced an equivariant ℂ-algebra equivalence on the localized fixed *sheaf* regular-function rings \`T_V≅T_U\`, where \`T_U=Γ(O_U,\mathcal O)^{τ_{U,n}}\`. But the existing quotient scheme transition \`t_n\` is dual to the nested invariant coefficients \`ρ_{UV}:S_V→S_U\`, not automatically to the produced \`T_V→T_U\`. The necessary missing producer is the **same original sheaf restriction naturality square**:
+\[
+\begin{CD}
+S_V @>{\rho_{UV}}>> S_U\\
+@V{\beta_V}VV @VV{\beta_U}V\\
+T_V @>{\rho_n}>> T_U .
+\end{CD}
+\quad
+S_i=\Gamma(B_i)^{τ_i},\quad
+T_i=\Gamma(O_i)^{τ_i|O_i}.
+\]
+Iteration 42 constructs \`complexFibreOriginalSymmetricNormFixedRestriction\` and \`complexFibreOriginalSymmetricNestedNormFixedRestriction\` as **actual ℂ-algebra maps on the existing original sheaf fixed subalgebras**, using the literal original \`O.ι.appTop\` and \`r_n.appTop\` and the already proved real scheme-swap equivariance. It proves \`ρ_n ∘ β_V = β_U ∘ ρ_{UV}\` by applying the Γ functor to the ORIGINAL open commuting square \`r_n≫O_V.ι=O_U.ι≫r_{UV}\`, then restricting through the true fixed subalgebras. All nilpotent terms remain in the same carriers; no freely selected section coordinates are used.
+
+This is a source-level necessary original normalization square, **not yet the full equality of quotient-localization ring maps**. The next producer transports it via the previously constructed canonical localization equivalences \`S_i[1/n_i]≅T_i\` and proves equality of ring homomorphisms on *all localized elements* using pinned \`IsLocalization.ringHom_ext\`.
+
+### Remaining gaps after iteration 42
+
+| ID | Exact first remaining producer | Status |
+|---|---|---|
+| G-0 | Lean/parser/elaborator/kernel/axiom validation of symmetric-quotient source 9–42 and inherited true D | U; uncompiled |
+| J-0 | Original first-jet value/derivative surjectivity under actual Cartier generator, audit commit \`74942d88\` | Reported checked P, limited |
+| I-0 | Original-point cokernel filtration short exactness and two projection squares, including coincident points; commit \`b5e3d276\` | **Reported focused checked P** |
+| I-1 | Identify total original insertion cokernel with the actual product-ideal degree-two divisor, prove its H¹/Čech/S6 attachment, determinant sign and metric insertion | M |
+| S1c/S1d | Original affine pair atlas and genuine local finite q_U | U 17–20 |
+| S2a/S2b geometry | Nested invariant restrictions/cocycles, original affine overlaps and true fixed principal localization | U 21–30 |
+| S2b-C3/C4 | Original cartesian norm square, target normalized localization and geometric/sheaf agreement | U 31–34 |
+| S2b-D1 | Real quotient scheme transition t_UV and triple q/r/t equations | U 35 |
+| S2b-D2 source | Original source open immersion, norm squares, conditional restricted source iso and equivariant fixed Γ-equivalence | U 36–41 |
+| **S2b-D2 β naturality** | Actual original invariant restriction square \`ρ_n ∘ β_V=β_U ∘ ρ_{UV}\` on TRUE sheaf fixed subalgebras | **U source iteration 42** |
+| **S2b-D2 localized map naturality** | **The two canonical original \`S_V[1/n_V]→S_U[1/n_U]\` maps agree: the one from \`Localization.awayMap ρ\`, and the one obtained by transporting the real \`T_V→T_U\` restriction through both fixed-localization equivalences.** | **M — next leaf** |
+| S2b-D2 target iso | Under source containment, deduce the actual \`t_n\` is a genuine scheme iso | M |
+| S2b-D2 global open | Prove \`t_{UV}\` open immersion and its exact quotient-open image | M |
+| S2b-D3/S2c | Genuine mixed original U,V quotient overlap isomorphisms/triples; separated global Sym² and diagonal ramification | M |
+| S3/S4 | Descend the original finite-flat universal degree-two D and Cartier ideal | M |
+| M1–M4 | Actual original global smooth Green O(p), Bergman measure and theta/insertion metric comparison | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Haar/height/Hodge/component intersection/positivity | M |
+| N1/N2 | Original global Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original divisor/H⁰/unit zeta and class poles/covers | M |
+| D1–D3 | Faltings 2021 true semistable plumbing and moving Green/period/δ | M |
+
+**Next bisection:** prove that the exact original fixed \`β\` sheaf-localization maps commute with \`Localization.awayMap\` after inversion of the same invariant orbit norms, using the generic uniqueness of maps out of \`S_V[1/n_V]\`. Under iteration 41's source-image hypothesis the localized restriction becomes bijective; only then identify the actual t_n scheme map. Do not mistake the reported narrow insertion checks for completion of global insertion RR.
+
+**Acceptance:** committed to existing Faltings branch, no new branch or Parshin edits, no Lean/Lake/CI run for iteration 42.
