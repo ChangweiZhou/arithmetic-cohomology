@@ -3196,3 +3196,55 @@ The source constructs a **real cocone candidate** (U, not compiled). The next se
 **Next iteration:** use the pinned colimit universal property of the **same** \`complexFibreOriginalSymmetricQuotientDiagram\` and the strict cocone just constructed to define \`bar f\`. Prove \`j_U≫(q≫bar f)=j_U≫f\` on every original affine source chart, then use genuine \`W_U\` open-cover scheme map extensionality; separately prove uniqueness by colimit chart extensionality. Do NOT assert arbitrary-target categorical quotient without these checks.
 
 **Acceptance:** source and gap ledger separately committed to the existing Faltings branch; no Lean/Lake/CI, kernel/axiom certification, no new branch, Parshin untouched.
+
+
+## Iteration 69 — SAME original global q uniquely factors every invariant morphism into an AFFINE target (U)
+
+**Starting head:** \`a8884c14b7b06416555820d3a87a0272e00af1d4\`.
+**New source commit:** \`49a0ccbfce48a222b9241ed35a0f0635418ee7dc\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricGlobalAffineUniversal.lean\`.
+
+### Backward bisection and substantive geometric amendment
+
+The iteration-68 actual quotient-chart cocone contains **strictly natural local affine-target factors** for any f:B→Spec R invariant under the SAME original global scheme swap τ_B, where B=X_C×_ℂX_C. It is not sufficient simply to state that a colimit exists; both the global arrow and its equality with f after the original q must be proved.
+
+The new source makes the original *global affine-target* quotient factorization precise:
+
+1. **Construct the actual global factor:** \`complexFibreOriginalSymmetricGlobalAffineTargetFactor C σ f hf := colimit.desc(QDiagram, originalAffineTargetCocone)\`, a morphism \`\bar f:𝒬_glued→Spec R\`. The domain is exactly the existing colimit-glued original invariant quotient scheme of iteration 57, not a replacement abstract quotient.
+2. **Normalize on the actual quotient charts:** pinned \`colimit.ι_desc\` proves the whole scheme equation \`ι_U≫bar f=bar f_U\`, where each \`bar f_U\` is the same actual local factor from iterations 66–68.
+3. **Prove the SAME global q factorization:** use original \`j_U≫q=q_U≫ι_U\` (iteration 61), the actual \`q_U≫bar f_U=j_U≫f\` (iteration 68), and the true original Zariski open cover \`W_U=image(j_U)\` (iterations 18–19). Each original \`j_U\` has the same actual scheme iso \`B_U≅W_U.toScheme\`; pinned \`Scheme.hom_ext_of_forall\` therefore yields
+\[
+     q\gg\bar f=f:B\to\operatorname{Spec}R
+\]
+as an equality of entire SCHEME morphisms, not merely closed-point equality.
+4. **Prove uniqueness:** if g,h:𝒬_glued→Spec R satisfy q≫g=q≫h, restrict through EVERY actual quotient colimit chart ι_U, use \`j_U≫q=q_U≫ι_U\` and iteration-67 **local affine-target cancellation** of q_U, then invoke pinned \`colimit.hom_ext\` to obtain \`g=h\`.
+5. Package existence and uniqueness into the genuine **GLOBAL AFFINE-TARGET** statement: for ANY commutative ring R and swap-invariant original f:B→Spec R there exists a unique \`\bar f:𝒬_glued→Spec R\` with q≫bar f=f.
+
+This is a new substantial source-level original categorical quotient result **FOR AFFINE TARGET SCHEMES ONLY** (U, uncompiled). It does NOT prove universal factorization into an arbitrary possibly nonaffine Y, target properness/separatedness, diagonal branch/collision, or descent of original universal Cartier double. These are separate next producers; do not relabel the full intrinsic Sym² or Faltings 1984/2021 as proved.
+
+### Remaining gaps after iteration 69
+
+| ID | First missing original producer | Status |
+|---|---|---|
+| G-0 | Lean/parser/elaboration/kernel/axiom certification for iterations 9–69 and original universal D | U, no source-bound check |
+| J-0/I-0 | Original Cartier first-jet surjectivity and true point insertion short exactness/projections | Narrow independently reported checked P |
+| I-1 | True original product-ideal collision quotient/length-two jet, H¹/Čech/S6 determinant signs and metric insertion | M |
+| S1c–S2b | Actual original affine ordered product atlas, finite local fixed-ring q_U, invariant-principal overlaps, mixed/triple gluings | U 17–55 |
+| S2c actual global candidate | Original source and quotient scheme diagram colimits, global q chart normalization, scheme swap invariance and surjectivity | U 56–63 |
+| S2c local categorical | Ring fixed equalizer, real ΓSpec affine coefficients, local q_U affine factor existence/uniqueness | U 64–67 |
+| S2c global cocone | Actual original global f:B→Spec R invariant under τ_B gives a strict natural family of Q_U→Spec R factors | U 68 |
+| **S2c global AFFINE categorical** | Exact unique factorization of invariant original \`f:B→Spec R\` through SAME global q using original source cover and quotient colimit charts | **U iteration 69** |
+| **S2c arbitrary-target categorical** | **For arbitrary scheme Y (not necessarily affine/separated), prove a swap-invariant morphism f:B→Y uniquely descends through q. First show inverse images of affine target opens yield saturated original opens and descend to opens in Q_glued using the finite group quotient; construct local affine-target factors and glue compatibly.** | **M — first next major mathematical gap** |
+| S2c local q/cartesian/finite | Show genuine q pullback along Q_U chart is q_U, hence global q finite; prove target separated/proper | M |
+| S2c diagonal | Compute true branch divisor along original diagonal, collision jets and normalized length-two universal family | M |
+| S3/S4 | Descend actual original finite-flat universal double D and its Cartier ideal, universal effective degree-two divisor | M |
+| M1–M4 | Global smooth positive original Green O(p), genus-normalized Bergman/Hodge measure and theta/insertion isometry | M |
+| R1–R4 | Actual original arithmetic RR horizontal/vertical/infinity/principal increments and decomposition | M |
+| V1/H1 | Actual Haar/height/Hodge/vertical intersection positivity | M |
+| N1/N2 | Original global Mumford/Noether and elliptic eta/delta/Quillen | M |
+| Z1–Z4 | Original effective divisor/H⁰-unit class zeta pole and covers | M |
+| D1–D3 | Faltings 2021 true moving semistable/plumbing Green/period/δ | M |
+
+**Next bisection:** to obtain the full categorical quotient in SCHEMES for arbitrary target Y, avoid the invalid shortcut "every invariant f locally lands in one target affine open." A stable finite-orbit source affine chart need not map into a single affine target without justified affineness/separatedness. Instead use the **true finite integral local maps q_U**, genuine original invariant-principal affine covers and the preimage descent of target affine opens to produce open subquotients. Show f maps each saturated original open into its specified target affine open, get unique local factors, prove their overlap agreements, and glue. Also separately audit global finiteness/cartesian local structure, essential for the saturation mechanism.
+
+**Acceptance:** code and gap ledger committed on existing \`codex/faltings-branch\`, no Lean/Lake/CI/compiler/kernel/axiom check, no new branch, Parshin untouched.
