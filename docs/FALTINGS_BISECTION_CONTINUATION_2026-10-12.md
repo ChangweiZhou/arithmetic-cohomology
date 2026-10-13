@@ -2143,3 +2143,64 @@ Iteration 49 supplies that missing global separation:
 **Next bisection:** use a correct local full-target-open statement: whenever \`f:X→Y\` has a family W_i⊆Y with \`⨆f^{-1}W_i=⊤\` and the ACTUAL restrictions \`f∣_W_i:f^{-1}W_i→W_i\` are isomorphisms, then f is an open immersion into the union of the W_i. Prove that statement directly from the scheme topology and stalk maps (or pinned effective target-open gluing) and attach it to the iteration-48 indexed norm cover and iteration-45 exact local iso. In particular, avoid the false inference \`IsLocalIso f ⇒ IsOpenImmersion f\` without global injectivity and topological openness.
 
 **Acceptance:** source+ledger committed to the same existing Faltings branch. No Lean/Lake/CI/kernel checks; no Parshin edits.
+
+
+## Iteration 50 — ORIGINAL nested quotient transition has an EXACT Zariski-open image (U)
+
+**Starting HEAD:** \`37f2317d11a95532f600364c42bf571c92772290\`.
+**Source commit:** \`819f7043ab9930929f8d0a7e5ed5134cf9d7b679\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedQuotientOpenImage.lean\`.
+
+### Backward bisection and direct original geometric amendment
+
+Iteration 49 source-proves the genuine quotient transition t_UV:Q_U→Q_V injective on underlying scheme points using full-preimage norm-open ISOMORPHISMS, ruling out the multivalued-sheet obstruction. The next global property is that **its literal image in Q_V is a Zariski open**, not simply that its inverse-image norm opens cover Q_U.
+
+Let O=range(r_UV)⊆B_V be the ACTUAL original nested ordered-product source image. Iterations 46–47 provide the true original quotient q_V:B_V→Q_V *surjective on all scheme points* by integral lying-over and the real norm-witnessed source-open cover of O. This iteration exploits these original mathematical producers to prove the IMAGE, without relying on an unwarranted local-on-source open-immersion theorem.
+
+1. Fix an ACTUAL original regular section v∈Γ(B_V,O) for which the true original D_BV(NτV(v))⊆O. For any point y∈D_QV(NτV(v)) in the ACTUAL quotient Spec S_V, use the original q_V lying-over theorem to lift it to x∈B_V. The genuine q_V norm-basic preimage equality forces x∈D_BV(NτV(v))⊆O, so it lifts through the original r_UV to z∈B_U. The literal original q/r/t commuting square gives t_UV(q_U z)=q_V(r_UV z)=y. Hence the **entire target quotient basic open** lies in range(t_UV), not merely some subset of source values.
+2. Define the actual Zariski open in Q_V as
+\[
+ \mathcal W_{UV}:=\bigvee_{\substack{v\in\Gamma(B_V,\mathcal O)\\
+       D_{B_V}(N_{\tau_V}(v))\subseteq O}}
+       D_{Q_V}(N_{\tau_V}(v)).
+\]
+Every member lies in the TRUE image range(t_UV) by step 1.
+3. Conversely, for any y=t_UV(x) with x∈Q_U, iteration 48's genuine quotient norm-witness theorem furnishes some v satisfying the ORIGINAL source-image condition with t_UV(x)∈D_QV(NτV(v)). Thus y∈\(\mathcal W_{UV}\).
+4. The source-level theorem \`complexFibreOriginalSymmetricQuotientTransition_range_eq_open\` concludes the exact underlying SCHEME-POINT IMAGE
+\[
+       \boxed{\operatorname{range}(t_{UV})=\mathcal W_{UV}.}
+\]
+In particular the source candidate expresses range(t_UV) as the carrier of a genuine Zariski open, not an arbitrary image subset. The proof uses true original scheme maps, all prime points, and the actual algebra of invariant functions, not set-theoretic complex-point approximations.
+
+**Validation U only.** This does not automatically certify \`IsOpenImmersion t_UV\`: source-level injectivity and Zariski-openness of the TOTAL image are still weaker than an open embedding of **every source open**, and the original stalk maps must be compared. However the strong full-target-preimage norm-basic isomorphisms of iteration 45 supply the local equivalences that should establish both openness of the map and the local ringed-space comparison. Finish that correctly; do not assert the mathematically false implication \`IsLocalIso→IsOpenImmersion\`.
+
+### Remaining gaps after iteration 50
+
+| ID | Exact remaining original producer | State |
+|---|---|---|
+| G-0 | No source-bound Lean/kernel/axiom certification for any iteration 9–50 symmetric quotient code; inherited dependencies also require check | U |
+| J-0 | First-jet original Cartier generator surjectivity, commit 74942d88 | Narrow reported checked P |
+| I-0 | Original complex point double insertion cokernel short exactness/projection squares, b5e3d276 | Narrow reported checked P |
+| I-1 | Genuine geometric product-ideal double-point quotient, original H¹/derived insertion and determinant sign/norm | M |
+| S1c/S1d | Actual original affine pair atlas and local finite invariant q_U | U 17–20 |
+| S2a/S2b | True fixed ring restrictions and cocycles, stable affine norm-basic cover and original localization | U 21–30 |
+| S2b-C3/C4 | Original cartesian q_U norm-open, target Spec-normalization and Γ-sheaf normalized ring-map equality | U 31–34 |
+| S2b-D1 | Real nested quotient target transition and exact q/r/t squares | U 35 |
+| S2b-D2 local | Genuine original norm-source iso and equivariant fixed-ring normalized target local scheme iso | U 36–45 |
+| S2b-D2 cover | True local q_U lying over and norm witnesses; target inverse-image cover | U 46–48 |
+| S2b-D2 global injectivity | Actual t_UV globally injective on all scheme points by full target-preimage isos | U 49 |
+| **S2b-D2 global image open** | Actual image range(t_UV) equals the genuine target Zariski open \(\mathcal W_{UV}\) composed of norm-principal opens satisfying the original source containment | **U iteration 50** |
+| **S2b-D2 full open immersion** | **Prove t_UV is OPEN ON ALL source opens, not just its whole image, and has original stalk maps isomorphisms; combine with injectivity and the exact image open to obtain real \`IsOpenImmersion t_UV\` using the full target-preimage local isos.** | **M — first remaining leaf** |
+| S2b-D3 | Mixed actual original U,V quotient overlap isomorphisms/triple descent and effective gluing | M |
+| S2c | Global separated original Sym²(X_C), categorical/geometric quotient and true diagonal ramification | M |
+| S3/S4 | Descend actual original finite-flat universal D with Cartier ideal/effective divisor | M |
+| M1–M4 | Original smooth global Green O(p), genus-normalized Bergman area, theta/metric insertion | M |
+| R1–R4 | True original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Genuine Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Same-section Mumford/Noether and elliptic eta/δ/Quillen constants | M |
+| Z1–Z4 | Actual divisor/H⁰/unit, class zeta pole and covers | M |
+| D1–D3 | Original 2021 semistable plumbing, moving Green/period/δ | M |
+
+**Next bisection:** use the *entire full-target-preimage* norm principal atlas rather than mere source-local isomorphisms: show t_UV is an open map because each original source open's image is the union of its open images inside the individual target norm-basic opens via the actual isomorphism t_n. At every source point, compare the TRUE original stalk map t_UV.stalkMap with that of t_n (which is an iso) using pinned restriction/relative-stalk naturality. Combine openness, global injectivity (iteration 49) and stalk-isomorphism to prove the original t_UV open immersion. Only then glue mixed U,V quotient chart overlaps.
+
+**Acceptance:** source+separate gap note committed on existing branch; no new branch, Parshin edits, Lean/Lake/CI/kernel acceptance.
