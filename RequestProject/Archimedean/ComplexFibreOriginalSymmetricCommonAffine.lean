@@ -49,7 +49,7 @@ finite prime avoidance: any affine morphism to a genuine projective
 spectrum has a common affine neighborhood for ANY two points of
 its source. The source need not itself be projective. -/
 theorem commonAffineOfAffineMapToProj
-    {R σ A : Type*} [CommRing R] [SetLike σ A]
+    {A σ : Type*} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A]
     (𝒜 : ℕ → σ) [GradedRing 𝒜]
     {Y : Scheme} (f : Y ⟶ Proj 𝒜)
