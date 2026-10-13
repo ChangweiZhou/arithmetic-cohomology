@@ -162,8 +162,10 @@ theorem OriginalFixedTwoCurvePlumbing.oldPlusRaw_noCollapse
           (P.oldRawIntoFullRaw ⟨t,Sum.inl q⟩)) :
     p = q := by
   rw [P.fullRawSewing_old,P.fullRawSewing_old] at h
-  exact (P.fibreData t.val t.property).inclPlus_injective
-    (Sum.inl.inj h)
+  have hOld : (P.fibreData t.val t.property).inclPlus p =
+      (P.fibreData t.val t.property).inclPlus q :=
+    sigma_mk_injective (Sum.inl.inj h)
+  exact (P.fibreData t.val t.property).inclPlus_injective hOld
 
 theorem OriginalFixedTwoCurvePlumbing.oldMinusRaw_noCollapse
     (t : P.Parameter)
@@ -175,8 +177,10 @@ theorem OriginalFixedTwoCurvePlumbing.oldMinusRaw_noCollapse
           (P.oldRawIntoFullRaw ⟨t,Sum.inr q⟩)) :
     p = q := by
   rw [P.fullRawSewing_old,P.fullRawSewing_old] at h
-  exact (P.fibreData t.val t.property).inclMinus_injective
-    (Sum.inl.inj h)
+  have hOld : (P.fibreData t.val t.property).inclMinus p =
+      (P.fibreData t.val t.property).inclMinus q :=
+    sigma_mk_injective (Sum.inl.inj h)
+  exact (P.fibreData t.val t.property).inclMinus_injective hOld
 
 end ArithCoh.Archimedean.WentworthPlumbingSeam
 end
