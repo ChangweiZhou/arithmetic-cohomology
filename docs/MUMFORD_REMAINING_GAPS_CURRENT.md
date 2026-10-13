@@ -1,3 +1,7 @@
+## 2026-10-13: actual kernel quasicoherence checked
+
+RestrictionKernelsCore, AffineKernelPresentationCore and KernelQuasicoherentCore now derive quasicoherence of the literal categorical kernel from genuine quasicoherence of its source and target. The six ordinary audit endpoints use standard axioms only. The three import-preserving compatibility facades, including the original finite-presentation tails, remain uncompiled. Actual closed-immersion pushforward/embedding-ideal quasicoherence and arithmetic conormal/omega frames are the next separate geometric inputs. This checkpoint does not close the remaining global Mumford, integral descent or DRR obligations.
+
 # Checked update: intrinsic squared-sheaf frame gauge
 
 The actual squared gauge is now proved equal to the intrinsic tensor-sheaf presentation through the same original line sheaf. Its genuine presheaf multiplication square and native sheafification naturality are discharged. Two narrow producers and seven ordinary standard-only reports passed; four compatibility facades remain uncompiled. The arithmetic omega frame, unrelated-cover and integral descent boundaries remain. See [the checked scope](MUMFORD_ORIGINAL_SQUARED_SHEAF_GAUGE_2026-10-13.md).

@@ -1,0 +1,8 @@
+import RequestProject.TwistGeneration.KernelQuasicoherentCore
+
+#print axioms ArithCoh.TwistGeneration.restrict_preservesFiniteLimits
+#print axioms ArithCoh.TwistGeneration.restrictKernelIso
+#print axioms ArithCoh.TwistGeneration.affineKernelPresentation
+#print axioms ArithCoh.TwistGeneration.presentationOverOfAffineRestriction
+#print axioms ArithCoh.TwistGeneration.kernelAffineOverPresentation
+#print axioms ArithCoh.TwistGeneration.kernel_isQuasicoherent

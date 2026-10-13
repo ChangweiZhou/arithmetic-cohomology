@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.TwistGeneration.AffineKernels
+public import RequestProject.TwistGeneration.AffineKernelPresentationCore
 
 /-! Chosen actual presentations of affine kernels, finite over a Noetherian base. -/
 @[expose] public section
@@ -13,12 +14,7 @@ variable {R : CommRingCat.{u}}
 local instance : HasWeakSheafify (_root_.Opens.grothendieckTopology (Spec R))
     AddCommGrpCat.{u} := HasSheafify.isRightAdjoint
 
-/-- An actual affine kernel has a genuine global presentation obtained from its module kernel. -/
-def affineKernelPresentation {M N : (Spec R).Modules}
-    [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N) :
-    SheafOfModules.Presentation.{u} (kernel f) :=
-  SheafOfModules.Presentation.of_isIso.{u, u, u} (affineKernelIso f).hom
-    (presentationTilde _ Set.univ (by simp) _ (Submodule.span_eq _))
+/-! Original kernel quasicoherence declarations re-exported from the narrow core. -/
 
 /-- An actual finite presentation of the affine kernel is chosen from the Noetherian
 module-kernel theorem, then transported by the canonical kernel comparison. -/
