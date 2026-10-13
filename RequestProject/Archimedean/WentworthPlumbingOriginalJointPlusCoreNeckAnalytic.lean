@@ -183,11 +183,23 @@ on the second coordinate, with unchanged complex t.
 The source and function equality have been independently
 proved by original geometric sewn-point witnesses; the
 claim is not an assumption of relative holomorphicity. -/
-theorem OriginalFixedTwoCurvePlumbing.plusRelative_to_neck_analytic
+/-- Exact source inclusion and function agreement of the TRUE original
+relative plus chosen-core to sewn joint-neck chart transition
+with the independently defined original marked-coordinate
+complex analytic two-variable function. This proof relies
+on SAME-POINT original quotient witnesses for EVERY point
+of the full genuine transition source, and will be reused
+to derive the REVERSE transition analyticity, not asserted
+as an extra compatibility hypothesis. -/
+theorem OriginalFixedTwoCurvePlumbing.plusRelative_to_neck_comparison
     (anchor : P.FixedPlusCore) (base : P.JointNeckCoordinate) :
+    let old := complexFibreGlobalChartAt
+      P.plus.C σ P.plus.hSmooth anchor.2.val
+    let F := old.symm.trans P.plus.originalChart
     let T := (P.fixedPlusRelativeChartAt anchor).symm.trans
       (P.jointNeckOpenChartAt base)
-    AnalyticOnNhd ℂ T T.source := by
+    T.source ⊆ {w : ℂ × ℂ | w.2 ∈ F.source} ∧
+      Set.EqOn T (fun w : ℂ × ℂ => (w.1,F w.2)) T.source := by
   let old := complexFibreGlobalChartAt
     P.plus.C σ P.plus.hSmooth anchor.2.val
   let F : OpenPartialHomeomorph ℂ ℂ :=
@@ -224,6 +236,24 @@ theorem OriginalFixedTwoCurvePlumbing.plusRelative_to_neck_analytic
       rw [hInv]
     change N (E.symm w) = (w.1,F w.2)
     rw [hVal,hZ,hwVal,hFval]
+  exact ⟨hSub,hEq⟩
+
+theorem OriginalFixedTwoCurvePlumbing.plusRelative_to_neck_analytic
+    (anchor : P.FixedPlusCore) (base : P.JointNeckCoordinate) :
+    let T := (P.fixedPlusRelativeChartAt anchor).symm.trans
+      (P.jointNeckOpenChartAt base)
+    AnalyticOnNhd ℂ T T.source := by
+  let old := complexFibreGlobalChartAt
+    P.plus.C σ P.plus.hSmooth anchor.2.val
+  let F : OpenPartialHomeomorph ℂ ℂ :=
+    old.symm.trans P.plus.originalChart
+  let E := P.fixedPlusRelativeChartAt anchor
+  let N := P.jointNeckOpenChartAt base
+  let T : OpenPartialHomeomorph (ℂ × ℂ) (ℂ × ℂ) :=
+    E.symm.trans N
+  let S : Set (ℂ × ℂ) := {w | w.2 ∈ F.source}
+  obtain ⟨hSub,hEq⟩ :=
+    P.plusRelative_to_neck_comparison anchor base
   have hOriginal :
       AnalyticOnNhd ℂ (fun w : ℂ × ℂ => (w.1,F w.2)) S :=
     P.plusChosen_jointNeckFormula_analytic anchor.2.val
