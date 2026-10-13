@@ -3,7 +3,6 @@ module
 public import RequestProject.Jorgenson.ForwardSpinAssociatedBorelSections
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalL2
 public import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricL2
-public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.Tactic.FinCases
