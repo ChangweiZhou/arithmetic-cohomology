@@ -271,6 +271,35 @@ for the TRUE d, including original nonreduced collision. Transport actual source
 
 **Full iteration report:** [FALTINGS_BISECTION_ITERATION_2026-10-12_INCLUSION_RANK_TWO.md](FALTINGS_BISECTION_ITERATION_2026-10-12_INCLUSION_RANK_TWO.md).
 
+### Iteration 8 (2026-10-12): original finite-flat rank TWO at SOURCE level; next factor-swap descent
+
+**Existing branch codex/faltings-branch only. No Lean compilation/CI. Source status U, not kernel certification.**
+
+The previous iteration produced true original d_*O_D≅(s2^*I1)⊞O_B as a sheaf splitting and proved LocallyRankOne(s2^*I1), but did not prove scheme flatness. This iteration supplies THREE new real-geometry source modules:
+
+1. **ComplexFibreOriginalOrderedUniversalAffineSectionRankTwo.lean**: evaluate the ACTUAL sheaf biproduct on the true base opens using pinned categorical preservation of biproducts; obtain a genuine R-linear equivalence Γ(D,d^-1 U)≃ Γ(s2^*I1,U)×Γ(B,U), and on all opens U within an actual Cartier line-frame chart W, a genuine R-linear equivalence Γ(D,d^-1U)≃ R×R, where R=Γ(B,U) acts via the TRUE d.app U structure map.
+2. **ComplexFibreOriginalOrderedUniversalFiniteAffineFlatCriterion.lean**: use actual affine preimages of a finite map and pinned RingHom.Flat, Module.Flat.of_linearEquiv, HasRingHomProperty.iff_of_isAffine, and IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict. This yields scheme Flat f from a true affine cover where the actual coordinate algebra is free of rank two.
+3. **ComplexFibreOriginalOrderedUniversalFiniteFlatDegreeTwo.lean**: around EVERY real b∈B choose the independently produced original s2^*I1 frame W, refine it by a genuine affine open U⊆W, apply (1) and (2), and combine with already produced actual IsFinite d. The output is SOURCE-level true original IsFinite d ∧ Flat d, plus the original rank TWO affine algebra neighborhood property, including the nonreduced collision diagonal. No artificial quadratic-algebra proxy or reduced-points assumption.
+
+**M3b FINITE-FLAT ORIGINAL DEGREE TWO is now SOURCE CLOSED U** (NOT elaborated, built, or checked).
+
+| Gap | New active status | First downstream dependency |
+|---|---|---|
+| M2a (Cartier tensor / true product inclusion / supported quotient) | SOURCE CLOSED U | Later Lean elaboration |
+| M2b (actual d_* incidence/evaluation receiving line) | SOURCE CLOSED U | Later Lean elaboration |
+| M3a (actual rank-two sheaf frame) | SOURCE CLOSED U | Later Lean elaboration |
+| **M3b (actual finite-flat d:D→B, affine coordinate rank exactly TWO)** | **SOURCE CLOSED U, iteration 8** | Later Lean elaboration |
+| **M4a (actual ordered swap descends to D and commutes with d)** | **OPEN / FIRST CRITICAL PATH** | Prove original ideal product I1I2 invariant under actual involution of T, then construct D involution via subscheme functoriality |
+| M4b (Sym²/unordered quotient and descent) | OPEN | M4a |
+| M4c (original H0/H1 determinant filtration, connecting maps and graded signs) | OPEN | M4b plus intrinsic determinant comparisons |
+| A2/A3 (true normalized Green, Bergman area, theta/Deligne metric) | OPEN | Global smooth analytic metric attachment |
+| A5/B (vertical RR, adjunction, Noether/Mumford/Quillen, divisor-zeta) | OPEN | Original global arithmetic geometry inputs |
+| 2021 semistable plumbing and analytic degeneration | OPEN | Original geometric families and analytic uniform estimates |
+
+**Full iteration report:** [FALTINGS_BISECTION_ITERATION_2026-10-12_FINITE_FLAT_RANK_TWO.md](FALTINGS_BISECTION_ITERATION_2026-10-12_FINITE_FLAT_RANK_TWO.md).
+
+**Static audit only:** all three new module imports exist, no literal sorry/admit/axiom, raw delimiters balanced, and no new source import cycle. Eleven source declarations. No Lean/Lake/CI/kernel receipts and no original paper-level theorem declared fully formalized.
+
 ### Bisect A2: actual Green O(p) metric and canonical area
 
 - **P narrow:** scalar Green reciprocity/positive Cartier coefficients for a
