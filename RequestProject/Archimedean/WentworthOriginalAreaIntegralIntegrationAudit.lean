@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaSetIntegral
+import RequestProject.Archimedean.ComplexFibreGlobalAreaPositive
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_integrable
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_integral_complex
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_setIntegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_univ_pos_lt_top
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_real_univ_pos_of_nonempty
