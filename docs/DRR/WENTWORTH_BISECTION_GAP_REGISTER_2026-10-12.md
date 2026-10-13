@@ -664,3 +664,108 @@ All fifteen new files were READ BACK from current GitHub branch. A static scan f
 11. **G5:** Actual Faltings delta, genus-one reference and unconditioned bosonization coefficient.
 
 **Bisection diagnosis:** The honest next leaf is NOT yet a new global theorem stating proper holomorphic smoothing. It is the genuine original annulus-to-fixed-core **OPEN MAP** on the true two-variable coordinates, followed by re-derivation of the node open chart IN THE CORRECTED TOPOLOGY. No compilation remains an explicit user instruction; source-candidate statuses cannot be called Lean certification.
+
+
+## LATEST — tenth G1C bisection checkpoint (2026-10-12): FULL corrected original t=0 analytic atlas; first frontier global properness
+
+**Chronological source audit and per-iteration gap list:** [WENTWORTH_ITERATION_GAP_LOG.md](WENTWORTH_ITERATION_GAP_LOG.md), tenth G1C entry. All previous conclusions referring to the LEGACY three-source `extendedTotalTopology` remain HISTORICAL and cannot be substituted into the corrected family. This tenth iteration uses ONLY the repaired five-source `extendedTotalTopologyWithCores` for global node, old noncentral, and both old full-disk curve-core charts.
+
+**Existing original branch:** `codex/wentworth-branch`. **Starting HEAD:** `bd3626a7a5a1eba5c4a73d0d61e85e2e620539cc`. **Source milestone HEAD before permanent-log commits:** `c91c9b7dca7541725613ed67dbcddce65fb03409`. No new branch, CI/Actions, Lean/lake compilation, or axiom audit. All statements below are UNCOMPILED Lean SOURCE CANDIDATES, not elaborated kernel theorems.
+
+### Actual two-sided source bisection completed
+
+**A. NODE versus FULL original projective curve products at t=0.** Prior mathematics constructed node-to-plus/minus coordinate maps on open original annuli `Ω_plus={|z|>exp(a0)}`, `Ω_minus={|w|>exp(a0)}`, and proved they represent the SAME actual original sewn extended-family points for all t, including the marked central original full-curve quotient. But continuous original node→core maps alone did NOT imply images of arbitrary node-open sets are open in the two ORIGINAL full-disk core sources.
+
+This round proves the EXACT original old-core image domains independently:
+```
+plus overlap image:
+  old p∈originalPlusMarkedChart.source,
+  |originalPlusMarkedChart(p)|<exp(b_plus),
+  |t|<|originalPlusMarkedChart(p)| exp(b_minus).
+
+minus overlap image:
+  old q∈originalMinusMarkedChart.source,
+  |originalMinusMarkedChart(q)|<exp(b_minus),
+  |t|<|originalMinusMarkedChart(q)| exp(b_plus).
+```
+These are OPEN subsets of the real products of the FULL complex parameter disk and the unchanged old compact projective original curve open exteriors. Openness is obtained by the original marked chart's `ContinuousOn` on its REAL open source, not by treating that partial chart as continuous outside its domain. The old fixed exterior excludes |z|≤R0 or |w|≤R0, so both denominators remain nonzero. Source-defined genuine inverse coordinate maps
+`(t,p)↦(oldPlusMarkedChart(p),t/oldPlusMarkedChart(p))` and
+`(t,q)↦(t/oldMinusMarkedChart(q),oldMinusMarkedChart(q))`
+are JOINTLY continuous, including at t=0. They inverse the real old node annular coordinate maps in BOTH directions by the old marked chart inverse laws and exact complex division identity. Therefore BOTH original annular maps are homeomorphisms onto these REAL OPEN original full-core image subsets, and have `IsOpenEmbedding` SOURCE-CANDIDATE proofs.
+
+**B. GENUINE corrected node local chart.** For an arbitrary open U⊂Ω, its image in the actual original five-source corrected family has open preimages in ALL five geometric gluing inputs:
+- old original D* sewn family: actual old joint-neck open embedding on U∩{zw≠0};
+- old central marked Quot: the real original marked-axis open slice image of U, previously proved saturated at the two original marked centers;
+- node Ω itself: exactly U by original actual attachment injection;
+- full positive original projective compact curve exterior product: OPEN annular image of U∩Ω_plus under the TRUE positive homeomorphism above;
+- full negative original projective curve exterior product: OPEN annular image of U∩Ω_minus under the TRUE negative homeomorphism.
+The corrected five-source final topology therefore yields an actual SOURCE-CANDIDATE `centralLocalIntoExtended_isOpenEmbedding_repaired`, not a transfer from the prior three-source theorem. It produces the genuine NEW repaired `centralExtendedNodeOpenChart_repaired : OpenPartialHomeomorph ExtendedPoints (ℂ×ℂ)` with exact old original central node at (0,0) and exact complex parameter t=zw on the WHOLE chart target, jointly complex analytic.
+
+**C. GENUINE corrected old noncentral D* family.** For any old noncentral-family open U, its preimage in each new full-disk original positive/negative core product is EXACTLY the OPEN nonzero-t restriction of the unchanged old fixed-core inverse image of U. The two relative core→old restrictions are jointly continuous; their source domain {t≠0} is truly open in the full complex disk. These TWO new preimage checks, together with the three old ones, produce `oldIntoExtended_isOpenEmbedding_repaired`. Only now may the original old noncentral relative analytic chosen atlas and both original joint-neck ↔ central node transition maps be lifted into the CORRECTED unpunctured family topology. The whole old-to-old relative analytic atlas and both old-neck/zw-node holomorphic comparisons are SOURCE-CANDIDATE revalidated.
+
+**D. ORIGINAL full corrected global analytic ChartedSpace and complex manifold.** The real old original plus/minus full-disk fixed exterior open embeddings were independently completed in the previous ninth round and their chosen old complex-curve charts lifted into the CORRECTED topology. This tenth round inherits same-sign analytic chosen-to-chosen chart transitions from the OLD original smooth projective complex curve atlas times identity t; opposite-sign fixed-core chart overlap is EMPTY under the true old physical noncollapse; node self transition is identity.
+
+For the FOUR mixed REAL original node↔chosen-core directions, the source explicitly extracts an ACTUAL old curve point and node coordinate on EVERY full relative partial-homeomorphism transition source, using the earlier necessary-and-sufficient ORIGINAL old quotient overlap `|z|>R0` or `|w|>R0`. It then proves the ACTUAL chosen-core→node transitions are:
+```
+(t,u) -> (F_plus(u), t/F_plus(u)),
+(t,u) -> (t/F_minus(u), F_minus(u)),
+```
+where F_± are the pre-existing holomorphic old chosen-to-marked partial charts and the denominator nonzero is derived from old real original exterior geometry.
+
+Reverse analytic comparison is not asserted from mere homeomorphism continuity. For an arbitrary REAL open partial homeomorphism T with the complete original source/value equality, the true inverse laws produce the ACTUAL inverse formulas:
+```
+(z,w) -> (z*w, F_plus.symm(z)),
+(z,w) -> (z*w, F_minus.symm(w)).
+```
+The original F_±.symm are ALREADY proved holomorphic in the old compact projective complex curve source; multiplication zw is jointly complex analytic. Hence both reverse transitions are analytically regular on the ENTIRE actual source, including t=0.
+
+A source-selected globally covering `originalExtendedChartedSpace_repaired` is built from EXACTLY the three physical relative chart families. All NINE ordered chart-pair cases then produce `originalExtendedRelativeChartFamily_analytic_repaired` and an uncompiled `IsManifold (modelWithCornersSelf ℂ (ℂ×ℂ)) ω P.ExtendedPoints` for the FULL corrected original unpunctured total-space point carrier. Crucially, this is NOT merely a relative family of separately smooth fixed-t compact curves: it is one source-level ℂ² analytic atlas simultaneously including t=0 and the true old node.
+
+**E. Original relative parameter holomorphic on the entire corrected family.** In both full-disk old original chosen-core relative charts, the ACTUAL family projection is the FIRST complex coordinate t, proved from literal open embedding/product-chart inverse laws. In the new corrected central node chart it is the COMPLEX PRODUCT `z*w`. The source classifies every selected global chart by one of these three types and proves `AnalyticOnNhd ℂ` of the actual original extended parameter in EVERY chosen chart. This does not yet certify flatness, properness or the existence of a sheaf of convergent analytic functions in Lean.
+
+**F. Separate first properness prerequisites.** Original central fibre:
+```
+{y:ExtendedPoints | extendedParameter(y)=0}
+     = range(centralIntoExtended)
+```
+literally equals the previous actual two-FULL-old-projective-curve marked-node quotient. That original central Quot was independently proved compact from the two old compact projective complex curve point topologies. The corrected central inclusion is continuous, so the full t=0 fibre is COMPACT. Because the same corrected extended complex parameter is continuous and {0} closed in ℂ, that fibre is also CLOSED in the corrected total space. The family is also surjective onto every allowed original full-disk parameter: actual old physical sewn points for t!=0, the original marked node for zero.
+
+This is NOT global properness: compact preimages over parameter sets approaching t=0 and the total-space Hausdorff axiom remain unproved.
+
+### EXACT NEW source files (17, all RequestProject/Archimedean)
+
+1. `WentworthPlumbingOriginalCentralNodePlusCoreOverlapHomeomorph.lean`
+2. `WentworthPlumbingOriginalCentralNodeMinusCoreOverlapHomeomorph.lean`
+3. `WentworthPlumbingOriginalCentralNodeOpenEmbeddingRepaired.lean`
+4. `WentworthPlumbingOriginalCentralNodeOpenChartRepaired.lean`
+5. `WentworthPlumbingOriginalCentralOldFamilyCoreTestsRepaired.lean`
+6. `WentworthPlumbingOriginalCentralOldFamilyOpenEmbeddingRepaired.lean`
+7. `WentworthPlumbingOriginalCentralOldAtlasLiftRepaired.lean`
+8. `WentworthPlumbingOriginalCentralOldNeckAnalyticOverlapRepaired.lean`
+9. `WentworthPlumbingOriginalCentralFullCoreSameSideAnalyticRepaired.lean`
+10. `WentworthPlumbingOriginalCentralFullCoreOppositeAnalyticRepaired.lean`
+11. `WentworthPlumbingOriginalCentralExtendedGlobalChartedSpaceRepaired.lean`
+12. `WentworthPlumbingOriginalCentralFullCoreNodeTransitionWitnessesRepaired.lean`
+13. `WentworthPlumbingOriginalCentralFullCoreToNodeAnalyticRepaired.lean`
+14. `WentworthPlumbingOriginalCentralNodeToFullCoreAnalyticRepaired.lean`
+15. `WentworthPlumbingOriginalCentralExtendedGlobalIsManifoldRepaired.lean`
+16. `WentworthPlumbingOriginalCentralExtendedProjectionHolomorphicRepaired.lean`
+17. `WentworthPlumbingOriginalCentralCompactClosedFibreRepaired.lean`
+
+All 17 files were read back from the SAME GitHub branch; no literal declaration lines beginning `sorry`, `admit` or `axiom` were detected in new source. This is ONLY source availability and a static proof-hole scan, not Lean elaboration or axiom analysis. The user expressly prohibited compilation.
+
+### Ordered remaining mathematical gaps — UPDATED for next iteration
+
+1. **G1C-3E3a — FIRST OPEN: global Hausdorffness + compact-preimage properness across zero.** The corrected full original t-family has source-level analytic ℂ² charts and holomorphic projection; its ENTIRE old central t=0 fibre is CLOSED and COMPACT. Old nonzero parameter compact-preimage properness was sourced in a previous round. **This does not imply global properness across zero.** Construct a ONE-FULL-DISK original moving-cut raw carrier over all t (uncut original full projective curves at 0, physical balanced cuts for t≠0) as a CLOSED subset of fixed `D×(C_plus⊔C_minus)`, deduce raw compactness over arbitrary compact D-parameter sets, and prove the actual raw-to-extended sewn map CONTINUOUS across zero in the genuine corrected node/core topology (not merely separately at each t). This continuous surjective proper-source comparison would give actual compact preimages. In parallel prove TOTAL T2/Hausdorffness, not merely Hausdorff individual fibres.
+2. **G1C-3D3 — OPEN: actual analytic central node local ring / normalization.** The node is locally modeled by an honest open two-dimensional complex Ω with t=zw, but the formal analytic local-ring identification with CONVERGENT `ℂ{z,w}/(zw)` and analytic normalization into the TWO unchanged original marked projective compact curves has NOT been formalized. Existing `ArithCoh.Mumford.NodeRing` gives POLYNOMIAL quotient xy−t / xy, not the analytic germ or its sheaf.
+3. **G1C-3E3b — OPEN: relative flatness and actual semistability.** Prove the actual original relative holomorphic projection is flat near t=0 using its true ℂ-analytic structure sheaf and genuine local model zw=t; show relative regularity off the central node and exact ordinary-double-point central fibre, plus any stability/genus hypotheses.
+4. **G1C-3F — OPEN: old fixed-t total-fibre comparison.** Prove the original separately built compact sewn fixed-t quotient complex analytic atlas/topology equals the induced analytic fibre of the new corrected full total family, not just that inclusions are separately continuous or both constructions have similar charts.
+5. **G1C-4 — OPEN: physically original metric-dependent global harmonic Dirichlet and Neumann jump.** Identify the physical two-cap boundary harmonic extensions, H¹ trace/normal, signed outward jump, exact metric/conformal/Arakelov factors and zero-mode sector on these ACTUAL globally sewn original curves.
+6. **G2 — OPEN:** real original primed jump spectral determinant, trace ideal/zeta, and shrinking normalized limit factor 1/2.
+7. **G3 — OPEN:** original BFK plus shrinking disk determinant, physical boundary length and zero-mode constants.
+8. **G4 — OPEN:** original A-normalized Fay/period/prime-form/Arakelov metrics and Polyakov–Alvarez anomaly for the SAME relative geometry.
+9. **G5 — OPEN:** global Faltings delta degeneration, genus-one normalization and unconditioned original Wentworth bosonization constant.
+
+**Next mathematical bisection is NOT another ℂ² atlas.** Prioritize a genuine closed globally compact RAW ORIGINAL fixed-curve family across t=0, prove its continuity through the repaired five-source total topology, derive properness and Hausdorffness, and then prove the actual analytic node ring/flatness. Do not repeat old local Fourier or the already imported Mumford polynomial node algebra.
+
+**CERTIFICATION:** Every claim labelled "source-candidate filled" remains UNCOMPILED Lean source, NOT kernel-verified, and may have elaboration or imported dependency errors. No CI or Actions were run.
