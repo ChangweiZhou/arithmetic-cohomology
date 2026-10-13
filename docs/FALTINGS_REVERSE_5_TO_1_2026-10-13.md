@@ -886,3 +886,34 @@ theta/Quillen normalization. A positive C-infinity
 scalar is not itself the full global Hermitian atlas.
 
 Source **U-103**, no Lean/kernel check.
+
+
+## Iteration 104 — gap 5: bisect the LAST original H×V stalk-comap equality
+
+New `OriginalHorizontalVerticalStalkComapCriterion.lean`
+combines the live concurrent affine closed-immersion
+stalk kernel producer (commit c2771e5b), the genuinely
+instantiated meeting-fibre stalk result (iteration 99),
+and the prior actual global ideal-sheaf base-change
+equality.
+
+The old gap was an opaque predicate
+`originalHorizontalVertical_kernelBaseChangeCondition`
+equating a fibre stalk kernel with the surface vertical
+ideal image. We now give an **iff reduction** to one
+precise non-tautological sheaf-stalk assertion:
+`germ_e ((I_v.comap E.ι).ideal(⊤)) =
+ (I_v(x)).map(E.ι.stalkMap_e)`.
+The native fibre stalk kernel is already proved to
+equal the left side. Consequently a proof of that ONE
+quasi-coherent pullback ideal/germ compatibility
+unconditionally discharges the former hKernel;
+the existing actual fibre Artinian/local quotient
+producer then yields finite original local H×V length.
+
+This closes the *bisection/identification* of the
+remaining leaf, NOT the leaf itself. The local
+pullback ideal / germ map compatibility is M.
+
+Source U-104, not compiled; RR, Noether, divisor
+zeta and degeneration remain M.
