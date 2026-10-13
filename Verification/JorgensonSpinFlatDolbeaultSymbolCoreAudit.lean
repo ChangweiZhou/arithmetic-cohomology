@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinFlatDolbeaultSymbolCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalFlatDolbeaultPlane_wave
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinHalfDolbeaultPlane_wave
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalFlatDolbeaultSymbol_re
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalFlatDolbeaultSymbol_im
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalScalarEigenvalue_eq_four_dolbeaultNormSq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinEigenvalue_eq_four_dolbeaultNormSq
