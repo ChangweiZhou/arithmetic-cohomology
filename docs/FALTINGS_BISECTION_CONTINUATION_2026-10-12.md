@@ -2271,3 +2271,63 @@ applies the pinned local-to-global criterion to these concrete previously built 
 **Next bisection:** construct the ACTUAL original open intersection chart T=U∩V (previous iteration 23), and its two true open immersions \`Q_T→Q_U\`, \`Q_T→Q_V\` (iteration 51). Prove both scheme transition maps inherit the earlier triple cocycles and that the original ordered-product inclusions agree on overlaps. Then assemble the true overlap isomorphisms and full descent data without inventing a pre-existing global Sym² as a target.
 
 **Acceptance:** source and separate gap register committed on existing branch, no Lean/Lake/CI/compiler/kernel/axiom run for this new result. The historical checked first-jet/insertion/Cartier checkpoints retain their separately reported narrow scope.
+
+
+## Iteration 52 — genuine pairwise quotient overlap opens and scheme isomorphism for arbitrary original U,V (U)
+
+**Starting head:** \`1f27fcdcb28f88f1ff3858c651ad663171d6b4e1\`.
+**New source commit:** \`f393cc8e61a137fd1d407a0a45f21ffd5f178025\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientOverlap.lean\`.
+
+### Exact geometric bisection and amendment
+
+After iteration 51, the original quotient target transition \`t_{TU}:Q_T→Q_U\` is a genuine **open immersion at source level** for EVERY inclusion T⊆U of actual complex-curve affine opens. To descend two arbitrary curve affines U and V, no pairwise transition \`Q_U→Q_V\` generally exists, but their TRUE common intersection
+\[
+  T=U\cap V\qquad
+  (T\text{ affine by original separatedness, iteration 23})
+\]
+produces two **actual** nested quotient open immersions
+\[
+ Q_T\xrightarrow{\ t_{TU}\ }Q_U,\qquad
+ Q_T\xrightarrow{\ t_{TV}\ }Q_V,\quad
+ Q_W=\operatorname{Spec}\Gamma(W\times_{\mathbf C}W,\mathcal O)^{\tau_W}.
+\]
+The new module constructs the literal Zariski image opens \`I_{TU}=image(t_{TU})\` and \`I_{TV}=image(t_{TV})\`. It uses pinned \`Scheme.Hom.isoOpensRange\` on the SAME original Q_T to construct an actual scheme isomorphism
+\[
+ I_{TU}.toScheme \;\xrightarrow{\;\sim\;}\; I_{TV}.toScheme
+\]
+by \`(t_{TU}.isoOpensRange).symm ≪≫ (t_{TV}.isoOpensRange)\`, not a chosen point-set bijection or a symmetric-polynomial model. The new \`complexFibreOriginalSymmetricOverlapIso_right_fac\` confirms its map to Q_V factors through \`t_{TV}\`. It also proves both source squares
+\[
+ B_T\to B_U\to Q_U = B_T\to Q_T\to Q_U,\qquad
+ B_T\to B_V\to Q_V = B_T\to Q_T\to Q_V
+\]
+as **actual original scheme-morphism equalities**. These are explicit pairwise quotient overlap data, not yet an effective global gluing object.
+
+**Important:** the common open \`T\` is the true **intersection** U∩V; no false disjoint-open affine-curve assumption, universal quotient premise or invented overlying global Sym² is used. The proof is U, not compiled.
+
+### Remaining gaps after iteration 52
+
+| ID | Exact remaining original producer | Status |
+|---|---|---|
+| G-0 | Compile/elaborate/kernel/axiom-audit entire symmetric-quotient source 9–52 | U, not run |
+| J-0, I-0 | Original first-jet and point-insertion two-cokernel filtration narrow endpoints, reported focused-checked | P limited to named endpoints |
+| I-1 | Product-ideal length-two original quotient, derived H¹/Čech/S6/determinant and norm comparison | M |
+| S1c/S1d | Actual original affine ordered-pair atlas and finite q_U | U 17–20 |
+| S2a/S2b | Nested original restriction/glue, affine intersections, invariant norm localization and covers | U 21–30 |
+| S2b-C3/C4 | Original cartesian quotient norm-open and normalized fixed-ring/sheaf localization | U 31–34 |
+| S2b-D1/D2 | True nested quotient target transition, local iso, global injectivity, exact image and full open immersion | U 35–51 |
+| **S2b-D3 pair overlap** | Actual arbitrary U,V quotient overlap opens, comparison isomorphism through true Q_(U∩V) and both ordered-source scheme squares | **U source iteration 52** |
+| **S2b-D3 triple cocycle** | **For U,V,W, prove the pairwise overlap maps agree on the genuine common triple chart Q_(U∩V∩W), independently of choice/order of nesting; construct identity/inversion and actual scheme restriction equalities needed by a gluing datum** | **M — next first leaf** |
+| S2c effective gluing | Construct the global scheme from these actual open immersions and pairwise/triple transition data; prove separatedness and original quotient property | M |
+| S2c diagonal | Original branch/ramification on collision, local quadratic structure compared with actual universal finite flat double D | M |
+| S3,S4 | Descend original finite-flat universal double D, Cartier ideal and degree-two universal family | M |
+| M1–M4 | True smooth normalized global Green O(p), Bergman area and metric insertion/theta descent | M |
+| R1–R4 | Original arithmetic RR horizontal/vertical/infinite/principal | M |
+| V1/H1 | Haar/height/Hodge/component intersection and effectivity/positivity | M |
+| N1,N2 | Original Mumford/Noether/elliptic Quillen η/δ comparison | M |
+| Z1–Z4 | Original divisor↔H⁰/unit and class zeta pole/cover geometry | M |
+| D1–D3 | Faltings 2021 actual semistable plumbing and moving Green/period/δ | M |
+
+**Next bisection:** for three actual original curve affines U,V,W, let R=(U∩V)∩W, also affine by separatedness. Build source-level strict restriction maps \`Q_R→Q_T\` for T=U∩V, U∩W and V∩W, and compare their composites to Q_U,Q_V,Q_W by the already proved STRICT nested transition cocycle. Use these to verify the real pairwise overlap maps satisfy the triple cocycle on the original Q_R open image. Then assemble an effective Scheme.glueData with the real source/target open immersions.
+
+**Acceptance:** source+separate gap ledger committed on same existing branch, no Lean/Lake/CI/kernel proof check, no Parshin edits.
