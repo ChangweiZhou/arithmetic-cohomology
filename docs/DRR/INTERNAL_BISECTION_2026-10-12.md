@@ -823,12 +823,101 @@ integral geometric comparison;
 D7 P2 typechecking, transitive axioms and branch-wide
 integration unrun.
 
-## Current remaining-gap register (post Round 16)
+## Round 17: original double-kernel inclusion reduced to two sheafified ideal actions
+
+Commits on the EXISTING `codex/drr-branch`:
+- `65797a401deb10b7decb5f5944991b1cba4ba073`: source
+  `RequestProject/DRR/Divisor/DoubleKernelActionNaturality.lean`;
+- `d2bf1a0ffe318fcddfdbec42b309422735509c09`: UNRUN
+  focused transitive `#print axioms` source
+  `DoubleKernelActionNaturalityAudit.lean`.
+No Lean compilation, kernel certification or CI was run.
+
+The Round 16 single-divisor conclusion was
+`twistDownTensorIso(E,M) ≫ (N(-E)→N) =
+  originalIdealActionSheaf(E,M)` on ACTUAL sheaf morphisms.
+The new source proves the next, genuinely two-stage link:
+
+1. `originalIdealActionSheaf_naturality` proves, for ANY original
+   coefficient sheaf map `f:N→M`, equality of the two actual maps
+   `I_E⊗N → M`:
+   `sheafTensorMap(id,f) ≫ originalIdealActionSheaf(E,M)
+      = originalIdealActionSheaf(E,N) ≫ f`.
+   The proof uses existing `sheafTensorSection_map`,
+   the exact pure-section normalization of the original multiplication,
+   and `Scheme.Modules.Hom.app_smul`. No global trivialization
+   or arbitrary scalar.
+2. `originalOrderedSheafInjection_firstTensorFactor` uses the
+   original Round 16 equality to identify the geometric
+   composite `N(-F)(-E)→N(-F)→N` after its **first** original
+   tensor-kernel iso with ideal action by E followed by the
+   original inclusion of N(-F) into N.
+3. `originalOrderedSheafInjection_asTensorAction` applies
+   the actual new naturality equality to rewrite this composite
+   as `sheafTensorMap(id, N(-F)→N) ≫
+   originalIdealActionSheaf(E,N)`.
+   This is the original sheaf-inclusion square, not a Picard
+   class formula.
+4. `originalOrderedSheafInjection_doubleTensorAction`
+   precomposes with the **second** true original
+   `twistDownTensorIso(F,N)`, then uses existing
+   `sheafTensorMap_comp` and the single-Cartier
+   normalization to identify the COMPLETE ordered
+   original two-kernel inclusion with the genuine nested action:
+   `I_E⊗(I_F⊗N)
+       →[id⊗originalIdealActionSheaf(F,N)]
+     I_E⊗N
+       →[originalIdealActionSheaf(E,N)] N`.
+   No assumption on kernel/middle H¹; the original
+   modules and their maps are unchanged.
+5. This construction also works in the REVERSED order by
+   interchanging E,F in the same theorem. Together with the
+   Round 15 true original raw-presheaf multiplication symmetry,
+   it narrows the last source-side D2 obstruction to the
+   *triple sheafification associator / two-ideal tensor swap*
+   compatibility with the ORIGINAL iterated tensor
+   line construction. The geometric two-kernel inclusion
+   exchange itself is NOT yet claimed. The existing
+   `doubleTwistDownCommutes` remains frame-constructed,
+   and its equality with the intrinsically normalized
+   `doubleTwistNormalizedSwapIso` is also unproved.
+6. After this source-square, the original GLOBAL finite-flat
+   supported quotient S6 models still need the filtration
+   exchange, graded Koszul signs, two-stage determinant
+   insertion naturality, embedding/presentation independence,
+   and curve *geometric* base change. Class-level RR is not
+   the same as these canonical integral maps.
+
+**Gap list at Round 17 end:**
+D1 P0 prove original universal finite-flat horizontal
+two-Cartier presentation/moving for every L, or true
+derived vertical supported CUBE retaining H¹;
+D2 P0 normalize the triple-sheafification associator
+and original tensor swap of the two now-identified
+nested ideal actions, thereby prove the original
+two-kernel inclusion exchange; then globalize both
+supported quotient filtrations in genuine S6 models
+without invalid affine base-finiteness, prove the graded
+Koszul signed integral insertion square, assemble
+globally canonical integral CUBE/VAR, and verify
+embedding independence plus genuine geometric base change;
+D3 P1 original geometric H⁰(ω⊗L⁻¹), algebraic
+cup/residue trace, H⁰ GAGA and integral S6 lattice;
+D4 P1 true cohomological Quillen metric and
+Bott–Chern anomaly;
+D5 P1 normalization constants (including 2π) and
+the same original-map orientation;
+D6 P1 fixed-map arithmetic numerical Noether;
+D7 P2 all source candidates from this round still
+uncompiled, transitive kernel axioms and entire branch
+integration unverified.
+
+## Current remaining-gap register (post Round 17)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Prove the actual iterated sheafTensor associator realizes the original double-kernel sheaf inclusion-square using the new single-Cartier multiplication normalization and matched tensor braiding; then identify supported S6 quotient determinants/Koszul signs, original two-stage insertion coherence, global graded CUBE/VAR, embedding independence and geometric base change | Round 16 original twistDownTensorIso followed by kernel inclusion identified with true sheafified ideal multiplication (new source UNCOMPILED); Round 15 double multiplication exchange/swap already sourced |
+| D2 | P0 | Normalize the triple sheafification associator and tensor swap of both ORIGINAL nested Cartier ideal actions to obtain the two-kernel inclusion exchange; then compare original GLOBAL S6 finite-flat supported quotients/Koszul signed insertion, canonical graded integral CUBE/VAR, embedding and geometric base change | Round 17 proves sheafified ideal-action naturality and factors the WHOLE original ordered double kernel inclusion as two actual sheafified multiplications; Round 15 raw triple multiplication exchange; all source candidates uncompiled |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
