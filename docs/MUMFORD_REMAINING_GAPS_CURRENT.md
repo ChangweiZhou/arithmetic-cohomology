@@ -1,3 +1,9 @@
+## 2026-10-13: original naturally ordered projective Jacobian
+
+The existing `ProjectiveCoordinateDifferentialMatrix`, `ProjectiveComplementPermutationAction` and `ProjectiveOrderedDifferentialMatrix` are now checked unchanged. Their literal coordinate matrix acts on the actual universal differentials, and its naturally ordered determinant has the required sign and inverse-coordinate exponent. Three producer checks and the ordinary seven-report audit passed with standard Lean axioms. See `MUMFORD_ORIGINAL_ORDERED_PROJECTIVE_JACOBIAN_2026-10-13.md`.
+
+The next geometric join is the original projective Kähler sheaf basis and signed top-exterior coordinates. A source-only, official-Mathlib coefficient-change route has been isolated for the same original constant-ring basis statement; its safe algebra donors are qualified, but neither that new route nor the full ambient sheaf isomorphism has been checked yet. Intrinsic dualizing identification, global canonical Mumford section/orders/descent, and the five analytic GAGA inputs remain open.
+
 ## 2026-10-13: original projective coordinate differentials and signs
 
 Three unchanged existing producers are now checked: `ProjectiveCoordinateDifferentials`, `ProjectiveRatioJacobianDeterminant`, and `ProjectiveComplementOrientation`. They derive the actual two-chart ratio/differential formulas, Jacobian determinant, and complementary-coordinate orientation. All three local checks and the ordinary six-report audit passed; no comparison or sign premise was supplied. See `MUMFORD_ORIGINAL_PROJECTIVE_DIFFERENTIALS_2026-10-13.md`.
