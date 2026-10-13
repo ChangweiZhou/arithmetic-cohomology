@@ -208,13 +208,11 @@ theorem OriginalFixedTwoCurvePlumbing.minusRelative_to_neck_analytic
       rw [hwVal]
       exact old.left_inv hOld
     have hMarkedNZ : P.minus.originalChart x.2.val ≠ 0 := by
-      have hRaw : P.minus.originalChart x.2.val =
-          tz.val.1/tz.val.2 :=
-        (P.fixedMinus_overlap_coordinates x tz
-          (by rw [← hNeck]; rfl)).2 |>.symm
-      rw [hRaw]
-      exact div_ne_zero tz.property.1.1
-        (P.jointNeck_z_ne_zero tz)
+      intro hZero
+      have hSecond := congrArg Prod.snd hZ
+      have hzZero : tz.val.2 = 0 := by
+        simpa only [hZero, div_zero] using hSecond
+      exact (P.jointNeck_z_ne_zero tz) hzZero
     refine ⟨⟨hwTarget,by rw [hInv]; exact hMarked⟩,?_⟩
     change P.minus.originalChart (old.symm w.2) ≠ 0
     rw [hInv]
