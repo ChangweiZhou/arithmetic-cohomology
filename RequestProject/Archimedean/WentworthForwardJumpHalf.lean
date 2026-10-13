@@ -46,7 +46,6 @@ theorem jumpModelZeta_zero
     (zetaZero : ℝ) (hz : zetaZero = -(1 / 2 : ℝ)) :
     jumpModelZetaZero zetaZero = -1 := by
   simp [jumpModelZetaZero, hz]
-  ring
 
 /-- Endpoint logarithm of the zeta determinant of 2|V|.
 The special-value premises are the exact classical Riemann zeta
@@ -82,7 +81,6 @@ theorem jumpModelNormalizedDet_eq_half
   rw [Real.exp_log Real.pi_pos]
   have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
   field_simp [hpi]
-  ring
 
 end ArithCoh.Archimedean.Wentworth
 end
