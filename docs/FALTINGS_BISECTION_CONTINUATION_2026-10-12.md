@@ -1512,3 +1512,54 @@ This is an original map/overlap *normalization* bridge only. It is still source 
 3. **Specific first-jet gap update:** on the strength of that separate focused report, the narrow *original affine first-jet value/derivative surjectivity under a Cartier generator* can be tracked as **reported checked**. Do NOT propagate this status to the square-ideal kernel, length-two quotient, ordered universal degree-two family, original two-point insertion coherence, determinant comparison, global Green metric or full arithmetic RR; the report explicitly excludes those downstream proofs. It also does not certify the new symmetric-square source subtree.
 
 **Current first mathematical gap after iteration 38:** demonstrate that an ORIGINAL norm-basic restriction of \`t_{UV}:Q_U→Q_V\` is a scheme **isomorphism** whenever its source open lies in \`range(r_{UV})\`, using actual localized invariant-ring comparisons and the original source-open inverse. Only then prove target open immersion, quotient overlaps/gluing, global Sym², and universal D descent. All the independent DRR/Green/volume/Noether/zeta/2021 gaps remain explicitly open as tabulated in iteration 38.
+
+
+## Iteration 39 — repository rescan; original nested norm-source isomorphism under image containment (U)
+
+**Starting HEAD:** \`b80e90c765f77e07834d9279739e87063509b9eb\`.
+**Source commit:** \`b0cd605771bd3f585d76ea5c246133d025f080ca\`.
+**Source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedNormSourceIso.lean\`.
+
+### Rescan before iteration 39
+
+- The original \`codex/faltings-branch\` HEAD remained **unchanged** from the iteration-38 audit when this run began. The direct branch tree had 7,455 entries. Iterations 9–38 are all retained in this ledger; the eight iteration-31–38 source candidates are present but have **no checked Lean acceptance**.
+- The branch carries a separate reported **focused Lean-checked** first-jet producer and audit in \`docs/Faltings/FIRST_JET_CHECK_2026-10-13.md\`, with four standard-axiom endpoints. Its checked value/derivative surjectivity does **not** prove length-two square-ideal kernel, universal divisor, determinant insertion or this symmetric quotient construction.
+- \`docs/Faltings/REMAINING_WORK_CHECKPOINT_2026-10-12.md\` records other checked original point-fibre/cohomology sources plus inactive unverified Green/metric and RR drafts. These are not equivalent to certified entire Theorem 1/3 or 2021 degeneration.
+- The scanned branch heads for \`main\`, \`codex/mumford-branch\`, \`codex/drr-branch\` were respectively \`ebf5dd54\`, \`7baa8c33\`, \`6d42d310\`. Their ongoing independently checked work does not replace the real Faltings original symmetric-square quotient open-immersion leaf; no source was copied/merged from these branches. No Parshin paths were touched.
+
+### Exact bisection and code amendment
+
+The remaining gap S2b-D2 from iteration 38 involves t_UV:Q_U→Q_V, with Q_i=Spec Γ(B_i)^τ and original B_U⊂B_V. First distinguish source from quotient. If an actual original target norm-basic open \`D_{B_V}(n_V)\` lies inside the image of the true source open immersion \`r_{UV}:B_U→B_V\`, the **restricted source** map
+\[
+ D_{B_U}(r_{UV}^* n_V).toScheme
+   \longrightarrow D_{B_V}(n_V).toScheme
+\]
+is itself an isomorphism, *before taking invariants*. The new module proves a generic form using the actual \`originalSchemePullbackOpenMap\` and literal open-image containment. It shows the original restricted source map is an open immersion and surjective on the entire underlying scheme, hence a scheme isomorphism by the pinned \`isIso_of_isOpenImmersion_of_opensRange_eq_top\`. The same proof specializes to \`complexFibreOriginalSymmetricNestedNormSourceMap_isIso\`. This is U source, not compiler-checked, but does not postulate a source inverse or use only closed points.
+
+### Remaining gaps after iteration 39
+
+| ID | First unresolved original producer | State |
+|---|---|---|
+| G-0 | Elaborate/kernel-audit new original-symmetric sources 9–39, actual finite-flat D, and check ordinary axioms; retain separate first-jet receipt | U, unchecked |
+| S1c/S1d | Original common-affine pair atlas and genuine local finite quotient with actual swap | U 17–20 |
+| S2a/S2b geometry | Actual nested invariant restrictions/cocycles and affine arbitrary overlaps | U 21–23 |
+| S2b A–C4 | Fixed ring localization, invariant-principal covers, true sheaf metrics/source actions, cartesian quotient norm-square and normalized ring map | U 24–34 |
+| S2b-D1 | Genuine nested quotient transitions t_UV and scheme commuting/triple squares | U 35 |
+| S2b-D2 | Source open immersion, actual norm preimages, and localized q/r/t commutative square | U 36–38 |
+| **S2b-D2 source iso** | Under exact original image containment, prove restricted \`r_n\` is a scheme isomorphism | **U, source candidate iteration 39** |
+| **S2b-D2 equivariant sheaf iso** | **Show restricted \`r_n\` intertwines the actual local scheme swaps, hence its actual Γ map is an equivariant \`ℂ\`-algebra equivalence, inducing an equivalence on literal fixed subalgebras.** | **M — first next mathematical leaf** |
+| S2b-D2 target iso | Transport that fixed-ring equivalence via the iteration-30/34 original normalized localization to derive \`t_n\` is a genuine scheme isomorphism | M |
+| S2b-D2 global open | Establish t_UV open immersion with its exact quotient-open image, using orbit norm-principal cover | M |
+| S2b-D3/S2c | Mixed original U,V quotient overlap/triple descent, separated global Sym² and actual quotient, diagonal ramification | M |
+| S3,S4 | Descend true original finite-flat degree-two D, Cartier line and universal divisor | M |
+| I1–I3 | Original insertion H⁰/H¹/Čech/S6, determinant signs/base change/metrics | M |
+| M1–M4 | Smooth global Green O(p), canonical normalized Bergman/Hodge area, theta/metric insertion | M |
+| R1–R4 | True original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Original Haar/height/Hodge/intersection/positivity | M |
+| N1,N2 | Global Mumford/Noether section and elliptic η/δ/Quillen comparisons (other branches) | M |
+| Z1–Z4 | Original divisor/H0-unit and Green zeta/lattice/cover pole | M |
+| D1–D3 | Faltings 2021 moving semistable plumbing/Green/period/δ | M |
+
+**Next iteration:** restrict the same real original τ_U and τ_V to both original norm opens. Use the previously proved full-source equivariance r_UV≫τ_V=τ_U≫r_UV and literal norm preimage equality; cancel the target norm-open immersion to prove r_n≫τ_V,n=τ_U,n≫r_n. Under the iteration-39 source iso, induce the exact original Γ-ring equivariant isomorphism, then compare invariant localization. Do not mark the quotient t_n an iso until that comparison is actually produced.
+
+**Acceptance:** directly committed on existing Faltings branch; no Lean/Lake/CI/kernel run; no new branch, no Parshin edits.
