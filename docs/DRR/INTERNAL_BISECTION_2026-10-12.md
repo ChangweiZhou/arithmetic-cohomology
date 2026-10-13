@@ -3041,16 +3041,115 @@ geometric/finite model proof chain. No new branch was made.
   permitted.
 
 
-## Current remaining-gap register (post Round 30)
+## Round 31: actual original finite-projective square-zero determinant LATTICE and strict-versus-forced quotient map equality
+
+**Opening bisection, post R30:** The original E/F-to-F/E
+finite-projective total-supported quotient comparison
+`T_strict` was shown in uncompiled source to factor as
+`T_forced ∘ (id+S)` with an actual integral square-zero
+shear `S²=0`. An ordinary mathematical proof showed
+`det_K(id+S_K)=1`. What was **NOT** Lean-formalized
+was this exact scalar in the ORIGINAL
+`IntegralDeterminantData.basis`, its action on the
+genuine `O_K` determinant LATTICE (not just a Picard
+class), or equality of the strict and forced
+E/F↔F/E quotient determinant maps in the same
+normalization. The independent original F/E target
+basis/row graded comparison and published insertion
+equality remained open. D1 and D3–D7 separately open.
+
+**New source commits (same existing `codex/drr-branch`,
+NO compilation, no executed axiom check, no CI):**
+
+- `acdbefc5e54d23cb4f5eb2f10d3e9ce7702765ae`:
+  `SerreLambda/SquareZeroDeterminantCore.lean`.
+- `6793939bb68c554eb76b43894dc7a245af46b6de`:
+  `SerreLambda/SquareZeroIntegralDeterminantScalar.lean`.
+- `2c972a0db04c981f071c718786aa8ba935d1c392`:
+  `DRR/Divisor/OriginalTwoOrderSquareZeroDeterminantLattice.lean`.
+- `271e9b1e2085d3d595ea2bb36980fe4681e46b2c`:
+  `DRR/Divisor/OriginalTwoOrderStrictForcedDeterminantScalar.lean`.
+- `66d569b5e5aed5ee54322f613aac1a526422b41d`:
+  `DRR/Divisor/OriginalTwoOrderStrictForcedDeterminantLattice.lean`.
+- `d38d74a341057c2960e5823cef15a029e6c91ec7`:
+  `DRR/Divisor/OriginalTwoOrderSquareZeroDeterminantAudit.lean`,
+  **17 targeted `#print axioms` probes, ALL UNEXECUTED**.
+
+**Genuine original mathematical source producers in R31:**
+
+| D2 leaf | Exact source result | Status |
+|---|---|---|
+| **31a** A finite-dimensional field square-zero endomorphism has determinant 1 | **SOURCE WRITTEN:** factor `s : V→V` through its ACTUAL range I. Original `inc:I→V` and `core:V→I` satisfy `inc∘core=s` and `core∘inc=0` from `s²=0`. Mathlib PINNED `Matrix.det_one_add_mul_comm` yields `det(1+s)=det(1+0)=1`. No diagonalizability or global integral basis assumption |
+| **31b** Base change preserves the square-zero shear and its exact determinant coordinate | **SOURCE WRITTEN:** `baseChange_squareZero`, `baseChangeEquiv_one_add_shear`, `determinantScalar_one_add_squareZero`. Use the ACTUAL original Steinitz `baseChangeEquiv` and SAME original `IntegralDeterminantData.basis` on the finite-dimensional fraction-field fibre; scalar exactly 1, not chosen by a class identity |
+| **31c** Original concentrated double-Cartier total quotient has the SAME determinant lattice as earlier S6 H0 | **SOURCE WRITTEN:** canonical O_K-linear equivalence from concentrated `H0([H0(Q_EF)→0])` to the true original S6 H0, then `IntegralDeterminantData.pullback`. Literal equality of original integral invertible determinant lattices by `pullback_lattice` |
+| **31d** The actual R30 integral square-zero shear acts trivially on the original TOTAL QUOTIENT determinant lattice | **SOURCE WRITTEN:** specialized scalar-one theorem and actual `integralDeterminantEquiv` with original `canLattice_map_baseChangeEquiv`; `originalTwoOrderSquareZeroDeterminantLatticeMap_refl` asserts equality of genuine O_K-linear maps, not only Picard classes |
+| **31e** Compare the independently sourced STRICT and FORCED quotient-order determinant scalars without falsely equating their target bases | **SOURCE WRITTEN:** construct `originalTwoOrderForcedTargetDetData` by pulling the original E/F determinant data to the F/E quotient via the genuine forced geometric/theta equivalence; `determinantScalar_trans` and the square-zero scalar-one theorem prove strict and forced have the SAME scalar in this normalized target basis (indeed both equal 1) |
+| **31f** Equality of the corresponding true O_K determinant lattice maps | **SOURCE WRITTEN:** `originalTwoOrderStrictForcedDeterminantLattice_agree` uses the two actual `integralDeterminantEquiv`s and source scalar equality, yielding a literal equality of integral lattice maps on every element. The nonzero Snake obstruction Ω may persist as a map; its square-zero shear is determinant-invisible |
+| **31g** Compare forced-transported target determinant datum to INDEPENDENT original F/E datum | **OPEN:** prove and instantiate original same-object determinant BASIS change (ranks/casts) into `originalDoubleSupportedConcentratedDetData C F E...`. No free identification of two basis choices |
+| **31h** Attach the normalized quotient determinant result to BOTH original E/F and F/E finite-flat supported 3×3 row determinant morphisms with the correct graded/Koszul factor permutation and complete degree-one extension-model comparisons | **OPEN** — the quotient determinant equality alone does NOT give signed two-stage insertion equality |
+| **31i** Derive exact equality of BOTH PUBLISHED original `arithmeticTwoStageInsertion` maps under genuine source/quotient order swaps | **OPEN** |
+| **31j** Universal moving/vertical derived support, canonical integral CUBE/VAR, presentation/embedding independence and genuine curve base change | **OPEN**, as well as D3–D7 |
+
+**CRITICAL verification and mathematical distinction:** All new R31
+declarations are **UNCOMPILED Lean source candidates**, even
+where their proof terms have no `sorry`. Source-level
+matrix/API elaboration and transitive axiom issues may
+remain. The actual R31 mathematics shows WHY a square-zero
+quotient shear has determinant 1 on the original finite
+projective generic fibre, and writes the corresponding
+lattice transport; it does NOT certify the Lean files.
+The true two-order quotient-factor GRADED/Koszul
+permutation and original PUBLISHED insertion-map equality
+remain OPEN. A concurrent checked two-omega/Archimedean
+source integration and endpoint review on this branch
+are independent and not counted as verification here.
+
+**Remaining D1–D7 gaps at END of Round 31:**
+
+- **D1 / P0:** original universal horizontal finite-flat
+  two-effective-Cartier presentation for EVERY line L
+  OR genuine vertical supported derived CUBE retaining
+  integral H0/H1 and torsion.
+- **D2 / P0:** complete the ORIGINAL same-object
+  determinant basis transport from the forced-normalized
+  F/E target data to the INDEPENDENT original F/E total
+  quotient data; compare BOTH original E/F and F/E
+  supported finite-flat `rowDeterminantMap`s under
+  this order swap and the R31 determinant-one strict/
+  forced quotient equality; prove the exact
+  quotient-factor **graded/Koszul permutation** with
+  original nonacyclic extension blocks and source/model
+  homotopies. Then derive equality of the TWO
+  PUBLISHED `arithmeticTwoStageInsertion` maps,
+  global canonical integral CUBE/VAR, presentation/
+  embedding independence and true geometric curve
+  base change. The determinant-one ORIGINAL lattice
+  and normalized quotient comparison are now
+  SOURCE WRITTEN, **UNCOMPILED**.
+- **D3 / P1:** original global dualizing H0,
+  Serre residue/cup trace, honest GAGA and original
+  integral S4/S6 determinant-lattice comparison.
+- **D4 / P1:** actual cohomological Quillen norm
+  and Bott–Chern metric anomaly.
+- **D5 / P1:** exact original Deligne/Faltings/
+  Jorgenson/Wentworth constants, 2π, orientation/sign.
+- **D6 / P1:** original fixed-map numerical arithmetic
+  Noether; exclude invalid universal isometry-degree.
+- **D7 / P2:** deferred new-source typechecking,
+  transitive `#print axioms`, complete imports,
+  CI and whole-branch integration.
+
+
+## Current remaining-gap register (post Round 31)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Formalize det_{O_K}(id+S)=1 for the ACTUAL original finite-projective supported H0 quotient and integral LambdaLine determinant, where the R30 E/F-to-F/E strict-versus-theta/geometric correction S has S²=0. Attach this determinant-one shear to BOTH real supported quotient-row integral determinant maps and their full graded/Koszul permutation and independent nonacyclic extension-model homotopies; prove equality of both PUBLISHED arithmeticTwoStageInsertion maps, then integral CUBE/VAR, genuine base change and presentation/embedding independence | Round 30: original full geometric/sheaf Snake naturality, staged/direct theta boundary transport, forced theta quotient connecting naturality; Ω image actually lies in ker reverse δ; forced^{-1}∘(strict−forced) is a SQUARE-ZERO original integral shear, strict=forced∘(id+S), integral inverse id−S; ordinary determinant-one mathematical proof documented but Lean determinant attachment UNCOMPILED and OPEN |
+| D2 | P0 | Attach the NEW R31 square-zero scalar-one / ACTUAL original integral determinant-lattice identity and strict-vs-forced E/F→F/E equality to the INDEPENDENT original F/E target determinant data (genuine same-object basis/rank transport), then BOTH original supported E/F and F/E finite-flat short-exact row determinant maps and their exact graded/Koszul quotient-factor permutation. Retain nonacyclic extension blocks and actual model/source homotopies; prove equality of both published arithmeticTwoStageInsertion maps, global integral CUBE/VAR, genuine base change and embedding/presentation independence | Round 31: field square-zero det=1 via pinned rectangular Sylvester identity; actual original IntegralDeterminantData scalar=1 under base change; original concentrated S6 quotient determinant lattice preserved literally; actual integral shear determinant line map identity; strict/forced original two-order quotient scalars and lattice maps equal in genuine forced-transported target basis. ALL newly added Lean source UNCOMPILED; independent F/E basis and graded exchange still OPEN |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** formalize the ACTUAL determinant-one lemma for the ORIGINAL R30 square-zero integral quotient shear S in the existing finite-projective O_K/IntegralDeterminantData/LambdaLine API. Ordinary mathematics shows det(id+S)=1 after fraction-field base extension, so Ω=0 is NOT required for determinant coherence. Attach that equality to both original geometrically corrected E/F and F/E finite supported row determinants and compute the remaining TRUE graded quotient-factor Koszul permutation, then derive the original PUBLISHED two-order arithmeticTwoStageInsertion equality via existing source/model comparisons. All R30 Lean source remains uncompiled; no axiom audit or CI executed.
+**Next bounded D2 producer:** construct the original **INDEPENDENT F/E target determinant basis-change** between the forced-transported datum and `originalDoubleSupportedConcentratedDetData C F E`, using the genuine O_K-lattice-preserving identity and rank index reindexing. Apply the NEW strict=forced determinant-lattice theorem under that change of basis to compare both real original E/F and F/E finite-flat supported quotient row determinant maps, then compute the exact graded/Koszul supported-factor permutation and attach the existing actual source/model homotopies to BOTH published nonacyclic `arithmeticTwoStageInsertion` maps. NO Lean compilation, axiom execution or CI in R31.
