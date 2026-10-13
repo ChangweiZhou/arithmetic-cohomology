@@ -1,13 +1,13 @@
 module
 
-public import RequestProject.Archimedean.WentworthPlumbingOriginalFullDiskRawMinusMarkedOpenEmbedding
+public import RequestProject.Archimedean.WentworthPlumbingOriginalFullDiskRawMarkedNodeSameSewing
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Constructions.SumProd
 
 set_option autoImplicit false
 
 /-!
-# ORIGINAL PLUS RAW MARKED NODE NEIGHBORHOOD IS OPEN IN THE FULL RAW CARRIER
+# ORIGINAL NEGATIVE RAW MARKED NODE NEIGHBORHOOD IS OPEN IN THE FULL RAW CARRIER
 
 The new full-disk raw family is a closed subset of the ORIGINAL
 full complex base × disjoint sum of TWO fixed compact projective
