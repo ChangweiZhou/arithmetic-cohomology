@@ -523,3 +523,24 @@ by unfolding the native `pullbackChartAdj` as `chartMap` on genuine pulled-back 
 **New narrowed mathematical frontier:** One ORIGINAL native comparison remains before invoking the semilinear scalar theorem directly on H11's `cP,cT,cB`: prove that `quotientH0ToChartSections`, defined via `PNCoh.HR_linearEquiv_of_iso` followed by `H0LinearEquiv`, equals the independently produced `quotientH0ToSections;originalIntrinsicOmegaChartEquiv` map (and squared analogue). Use native degree-zero functoriality `H0AddEquiv_comp_mk₀` rather than simply asserting definitional equality. Then carry the proven Rv-natural diagram through `originalS6ActualLocalGenericKLinear` to meet `semilinearExteriorFrameTransition_toFixedK` and obtain `cP²=cT*cB` in the unmodified original S6 K-reference coordinates, with the repaired common Fin order. Afterwards prove the H4 source/target actual fixed-ideal transport diagrams and deduce literal local atlas independence. G1.10 global norm/Deligne descent and all G2/G3 remain separate.
 
 **Verification:** All sources are uncompiled proof CANDIDATES. No Lean compilation, Lake/Actions, GitHub CI, new branch or axiom audit; no H12 kernel certification or DRR completion claimed.
+
+## 24. 2026-10-12 H13 — actual native S6 H0 chart adapter and fixed reference determinant quadratic
+
+**Current authoritative gap log:** docs/MUMFORD_REMAINING_GAPS_CURRENT.md, H13. Update that living log at the end of every subsequent iteration; this audit is chronological.
+
+The H12 frontier was an actual mathematical interface: the ORIGINAL quotientH0ToChartSections defined using PNCoh.HR_linearEquiv_of_iso and the native H0LinearEquiv was not yet shown equal to the independently constructed intrinsic Cartier section map. H13 builds the connecting proofs rather than declaring rank-equivalent generic spaces identical.
+
+**New source-only modules pushed directly to codex/mumford-branch:**
+
+- OriginalS6NativeH0SheafIsoNaturality.lean, 028c7f1e: compares the exact native derived H0 sheaf morphism to its original section map via the existing degree-zero H0AddEquiv_comp_mk₀ and H0LinearEquiv; no new comparison scalar.
+- OriginalS6NativeH0ChartAdapterComparison.lean, 08510bd5: identifies the original S6 quotient H0-to-chart adapter with intrinsic Cartier sections followed by the same sheaf atlas chart iso; exact original omega and omega² specializations.
+- OriginalS6NativeH0LocalAtlasNaturality.lean, 7baa8c33: proves the native original S6 H0-to-local coefficient comparison equals the genuine intrinsic H0 producer after original Rv tensor cancellation and is natural under arbitrary original omega atlases on the SAME Cartier E.
+- OriginalS6NativeGenericKAtlasNaturality.lean, b6a514f1: builds a genuine K-linear atlas arrow out of the original Fv-linear local change by using sigma_v.symm for both K-actions; proves the exact K-generic ORIGINAL S6 H0 diagram for omega and omega².
+- OriginalS6NativeLocalBasisScalarTransport.lean, 289de5d5: combines original S6 actual integral local bases and H12's semilinear determinant/exterior bridge to identify the original fixed-K basis determinantScalar with algebraMap(Rv,K) of the real geometric exterior transition.
+- OriginalS6HeightOneFixedReferenceQuadratic.lean, 1882ae7a: specializes the comparison to the ACTUAL Q1 omega, Q2 omega² and Cartier B, whose H0 determinants retain the ORIGINAL fixed K-bases. Applies H11 real normalized finite norm-square quadratic to obtain source candidate cP(a,b)^2=cT(a,b)cB(a,b) and rho_v(a)=rho_v(b) for arbitrary original atlases, using H12's fixed Fin-cast normalization rather than independently chosen reindexings.
+
+**Important limitation:** equality of the original K-reference scalar rho_v between atlases does not, by itself, establish equality of the WHOLE local original positive norm map on the fixed Q2 tensor dual(Q1) and Q1 tensor dual(det B) integral ideals. The independent H4 geometric-to-S6 source/target transport maps still need true Rv-linear atlas naturality, with the correct contravariant dual and exact delta normalization. H13 does not postulate or prove the two remaining diagrams.
+
+**Next bisection:** prove the H4 source/target transport naturality directly from original fixed H0 generic-space diagrams, native finiteExteriorDeterminantLattice_wedge/basis_independent, and detIdeal_map_normalized. Apply existing H11 fixed-ideal-map descent consumer; then check triple-atlas and Dedekind height-one global gluing to a genuine integral norm line G1.10. Original Deligne/presentation independence G1.11, Mumford-13 section/vertical orders G2, Quillen/Deligne metric and arithmetic-degree DRR G3 remain OPEN.
+
+**Verification boundary:** H13 source candidates only. NO Lean compilation, Lake, Actions/CI, axiom audit or new branch. Kernel certification and full Mumford/DRR completion are NOT claimed.
