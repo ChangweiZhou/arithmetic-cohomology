@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.FrameTransitionScalarCore
+
 public import RequestProject.Mumford.FiniteNormPositiveRatioNaturality
 public import RequestProject.Mumford.FiniteNormGeometricMultiplication
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
@@ -84,14 +86,6 @@ private theorem frame_expansion (e : X ≃ₗ[R] R) (x : X) :
   apply e.injective
   simp only [map_smul, LinearEquiv.apply_symm_apply,
     smul_eq_mul, mul_one]
-
-/-- The determinant-like transition between two GENUINE free
-rank-one frames under a specified original linear equivalence.
-This is a coefficient in R, not a unit chosen by assumption. -/
-def frameTransitionScalar
-    (e : X ≃ₗ[R] R) (e' : X' ≃ₗ[R] R)
-    (u : X ≃ₗ[R] X') : R :=
-  e' (u (e.symm 1))
 
 /-- **Quadratic transition forced by the ACTUAL norm square.**
 

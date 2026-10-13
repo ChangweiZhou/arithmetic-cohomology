@@ -1,5 +1,12 @@
 # Mumford / DRR — current remaining gaps
 
+## 2026-10-13 checked actual exterior-frame scalar update
+
+The original top-exterior frame coefficient, its scalar extension, and its compatible field transport now have focused kernel checks and three ordinary standard-axiom reports. The ring-level determinant expression is repaired to the genuine basis determinant. Two extracted cores and their audit are checked; the two old import-preserving facades are explicitly uncompiled. See [the scalar integration note](MUMFORD_EXTERIOR_FRAME_SCALAR_2026-10-13.md).
+
+Next: repair and validate the corresponding ring-level intermediates in the semilinear fixed-scalar consumer; validate the actual native H0/local-reference chain with correct scalar restriction; construct the three frame-to-fixed-ideal naturality maps; then assemble both original H4 tensor/inverse-dual transport squares. The original curve specializations, global descent and Mumford/DRR endpoint remain open. This checked result supersedes only the ring-level exterior bridge defect identified in the preceding update.
+
+
 ## 2026-10-13 checked support-H¹ update
 
 The original insertion cokernel now has a checked H¹-vanishing theorem for genuine locally rank-one coefficients on affine closed support, including support finite over an affine base. Quasicoherence, localization and vanishing are derived from the actual frames. Three producers and two ordinary audits passed with seven standard-axiom reports. See [the checked integration note](MUMFORD_SUPPORTED_QUOTIENT_H1_2026-10-13.md).
