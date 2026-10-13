@@ -20,7 +20,7 @@ First, the existing original `sheafifyUnderlyingIso` is the
 COUNIT of the genuine module sheafification adjunction.
 Its naturality is derived directly from the adjunction's
 native `counit.naturality`, rather than a new compatibility
-axiom.
+extra postulate.
 
 Then apply the true sheafification functor to the proved
 presheaf square and use that counit naturality to prove the
