@@ -1,3 +1,7 @@
+## 2026-10-13 iteration-2 final verification boundary
+
+The new original-local whole-map atlas equality is authored (uncompiled) at `OriginalS6ActualPositiveNormAtlasIndependence.originalS6HeightOnePositiveNorm_allAtlases`; the only H11 `hSource`/`hTarget` assumptions have been bypassed using actual K-coordinate injectivity. `Verification/MumfordOriginalS6LocalNormAtlasAudit.lean` stages the exact narrow `#check`/`#print axioms` requests, **not executed**. Parallel commit `aff579f3` reports a **checked original fixed-Fin reference-coordinate core**, but that receipt does not cover the new G1.9 chain. The next mathematical gap is cross-prime generic norm coherence and original Dedekind globalization, followed by intrinsic Deligne choice-independence, Mumford-13 canonical section/orders, GAGA, and Quillen/Noether metric comparison. [Iteration-2 precise source ledger](MUMFORD_REVERSE_BISECTION_ITERATION2_2026-10-13.md).
+
 ## 2026-10-13 iteration 2: source-level unconditional original local S6 norm atlas equality
 
 **Read the full source map and updated reverse gap table:** [MUMFORD_REVERSE_BISECTION_ITERATION2_2026-10-13.md](MUMFORD_REVERSE_BISECTION_ITERATION2_2026-10-13.md).
