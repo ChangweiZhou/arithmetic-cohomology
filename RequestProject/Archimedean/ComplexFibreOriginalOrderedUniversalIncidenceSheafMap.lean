@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.OriginalStructureSheafComposition
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalAffineIncidenceImageEquiv
 import RequestProject.RelativeCanonical.ConormalSheaf
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
@@ -51,29 +52,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Archimedean
-
-/-- Structure maps on ACTUAL sheaves compose exactly as
-the corresponding scheme morphisms, with the genuine
-pushforward-composition natural isomorphism. -/
-theorem originalStructureSheafMap_comp
-    {B D T : Scheme.{0}} (j : B ⟶ D) (i : D ⟶ T) :
-    structureSheafMap (j ≫ i) =
-      structureSheafMap i ≫
-        (Scheme.Modules.pushforward i).map (structureSheafMap j) ≫
-        (Scheme.Modules.pushforwardComp j i).app
-          (SheafOfModules.unit B.ringCatSheaf) := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  apply ModuleCat.hom_ext
-  ext r
-  simpa only [structureSheafMap, Scheme.Modules.Hom.comp_app,
-    Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardComp_hom_app_app,
-    SheafOfModules.unitToPushforwardObjUnit_val_app_apply,
-    CategoryTheory.comp_apply] using
-      congrArg (fun φ : (Γ(T, U) ⟶
-        Γ(B, (j ≫ i) ⁻¹ᵁ U)) => φ.hom r)
-        (Scheme.Hom.comp_app j i U)
 
 /-- A chain of ACTUAL scheme morphisms produces the
 canonical global map from the ideal sheaf of the
