@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibrePartitionCoefficientTest
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLineDbar_apply_of_representative
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_apply_of_representative
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_restrict
+#print axioms ArithCoh.Archimedean.complexFibreLineDbarPresheafHom
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_top
+#print axioms ArithCoh.Archimedean.complexFibrePartitionCoefficientTestLinear
+#print axioms ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_tsupport
