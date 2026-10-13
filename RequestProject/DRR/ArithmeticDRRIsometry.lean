@@ -62,7 +62,7 @@ namespace ArithCoh.DRR.Isometry
 instantiate because a fixed degree cannot vary with the scalar of an
 isomorphism of two identical metrized lines. This does not rule out the
 genuine fixed-scalar number-field theorem in Noether.Comparison. -/
-theorem no_legacy_universal_degree_bridge : ¬ Nonempty IsometryDegreeBridge := by
+theorem no_legacy_universal_degree_bridge : ¬ Nonempty LegacyUniversalDegreeBridge := by
   rintro ⟨B⟩
   exact no_universal_isometryDegreeBridge B
 
@@ -84,6 +84,7 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Constant pinning algebra after explicit DeligneUniversalComparison hypothesis", true)
   , ("Conditional Deligne factorization after composite geometric comparison", true)
   , ("Algebraic exactness after adjusting target by its observed defect (tautology)", true)
+  , ("Conditional (N)-shape algebra for the specified DRR input", true)
   , ("Legacy (N) shape via impossible universal IsometryDegreeBridge", false)
   , ("Fixed-scalar arithmetic Noether with both original defects (Noether.Comparison)", true)
   , ("Node-weighted fixed-scalar assembly (source candidate; unchecked)", false)
@@ -109,7 +110,7 @@ def drrIsometryLedger : List (String × Bool) :=
       A0SpectralData; torsion = a(g) needs Bott–Chern)", false)
   , ("4log(2π) shift = Bose2008−Jorgenson difference, (1−g)-propagated \
       (shift_reconciliation, shift_reconciliation_genus)", true)
-  , ("Degree-detects-defect bridge (IsometryDegreeBridge)", false)
+  , ("Actual arithmetic realization of scoped IsometryDegreeBridge I", false)
   ]
 
 
