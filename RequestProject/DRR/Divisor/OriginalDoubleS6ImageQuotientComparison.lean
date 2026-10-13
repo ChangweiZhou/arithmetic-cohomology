@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.InsertionMaps.ExactRowQuotientCore
 public import RequestProject.DRR.Divisor.OriginalDoubleKernelTotalS6Exact
 public import Mathlib.LinearAlgebra.Isomorphisms
 
@@ -51,35 +52,7 @@ open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 open ArithCoh.DRR.InsertionMaps ArithCoh.SerreLambda
 
-namespace ArithCoh.DRR.InsertionMaps
 
-variable {R : Type*} [CommRing R]
-  {A B C : Type*}
-  [AddCommGroup A] [Module R A]
-  [AddCommGroup B] [Module R B]
-  [AddCommGroup C] [Module R C]
-
-/-- The quotient by the image of the ACTUAL injection in a genuine
-ExactRow is canonically the ACTUAL original row quotient C.
-No quotient splitting or projectivity is used. -/
-def ExactRow.imageQuotientEquiv (E : ExactRow R A B C) :
-    (B ⧸ LinearMap.range E.i) ≃ₗ[R] C :=
-  (Submodule.quotEquivOfEq
-    (LinearMap.range E.i) (LinearMap.ker E.q)
-    (LinearMap.exact_iff.mp E.exact)).trans
-      (E.q.quotKerEquivOfSurjective E.surjective)
-
-/-- On actual quotient classes this canonical map is LITERALLY the
-original row projection; no independent quotient-lattice scalar. -/
-@[simp] theorem ExactRow.imageQuotientEquiv_mk
-    (E : ExactRow R A B C) (b : B) :
-    E.imageQuotientEquiv
-      ((LinearMap.range E.i).mkQ b) = E.q b := by
-  simp only [ExactRow.imageQuotientEquiv,
-    LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
-    LinearMap.quotKerEquivOfSurjective_apply_mk]
-
-end ArithCoh.DRR.InsertionMaps
 
 namespace ArithCoh.DRR.InsertionMaps
 

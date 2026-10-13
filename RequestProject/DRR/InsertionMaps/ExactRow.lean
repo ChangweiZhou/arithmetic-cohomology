@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.InsertionMaps.ExactRowQuotientCore
 public import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
 
 /-!
@@ -26,15 +27,6 @@ variable {R : Type*} [CommRing R]
   {A B C : Type*} [AddCommGroup A] [Module R A]
   [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C]
 
-/-- The actual maps and exactness of a short exact row. -/
-structure ExactRow (R : Type*) [CommRing R] (A B C : Type*)
-    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
-    [AddCommGroup C] [Module R C] where
-  i : A →ₗ[R] B
-  q : B →ₗ[R] C
-  injective : Function.Injective i
-  surjective : Function.Surjective q
-  exact : Function.Exact i q
 
 namespace ExactRow
 
