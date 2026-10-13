@@ -531,3 +531,44 @@ This constructs a useful original **finite invariant quotient chart candidate** 
 **Next source leaf S2a:** use actual original \`U.ι→V.ι\` restriction schemes and equivariant \`B_U→B_V\`, induce ring restriction \`Γ(B_V)→Γ(B_U)\` and prove it commutes with literal \`τ_V.appTop\`, \`τ_U.appTop\`. Only then restrict to \`A^τ\). Full invariant-localization and scheme-gluing claims cannot be made merely from the existence of this ring map.
 
 **Acceptance:** code committed to original existing Faltings branch, no Lean/Lake/CI/axiom report, no new branch. Neither Faltings 1984 RR nor the 2021 degeneration paper is marked complete.
+
+
+## Iteration 21 — nested original affine-chart restriction induces true invariant-ring restriction (U)
+
+**Starting HEAD:** \`2716c03a7118c64b738e57b89c9f8e8cb2310e3a\`.
+**Code commit:** \`71b1cf7bf4780018413dcc72c9e60b5ea3f2f512\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairInvariantRestriction.lean\`.
+
+### Bisection and actual source amendment
+
+This addresses S2a without silently making a global quotient:
+
+1. For any actual curve affine-open inclusion U⊆V, \`Scheme.homOfLE U V\` is a true open immersion and satisfies \`homOfLE≫V.ι=U.ι\`. The source constructs the induced ORIGINAL scheme map \`r_{UV}:B_U=U×_ℂU→B_V=V×_ℂV\` from pinned \`pullback.map\` with both true original projections and the same Spec ℂ base.
+2. Scheme-level equations \`r_{UV}≫pr_i=pr_i≫homOfLE\` and \`r_{UV}≫τ_V=τ_U≫r_{UV}\` are proved from pullback universal properties.
+3. The already existing **real** \`affineSectionPullbackAlgHom\` produces the \`ℂ\`-algebra hom \`ρ_{UV}:Γ(B_V,O)→Γ(B_U,O)\`, induced by the actual scheme morphism and base compatibility; it is NOT a chosen polynomial substitution.
+4. Applying \`appTop\` functoriality to the real scheme-swap equality yields \`ρ_{UV} τ_V^* = τ_U^* ρ_{UV}\`.
+5. A generic canonical \`originalInvolutiveFixedSubalgebra_map\` descends any such equivariant algebra hom to fixed subalgebras. Applied here it produces the true original \`Γ(B_V)^{τ_V}→Γ(B_U)^{τ_U}\` coordinate-ring restriction on nested charts.
+
+This is only the S2a nested-inclusions producer. Overlaps U,V with no nesting, restricted localizations and triple cocycles are separate; existence of invariant-ring homomorphisms is not the gluing theorem. Source remains U (not compiled).
+
+### Remaining gaps after iteration 21
+
+| ID | Exact first missing producer | State |
+|---|---|---|
+| G-0 | Lean elaboration + source-bound kernel/axiom certificates, notably first geometric affine bridge from iterations 17–19 and restriction compatibility here | U, unvalidated |
+| S1c | True original common-affine projective pullback, B affine cover W_U, real B_U≅W_U | U source candidates, iterations 17–19 |
+| S1d | Real finite original q_U with swap invariance | U source candidate, iteration 20 |
+| **S2a nested** | Actual real scheme r_UV, equivariant Γ pullback and literal restriction of true invariant rings | **U source candidate, iteration 21** |
+| **S2a triple composition** | Prove \`r_{UV}≫r_{VW}=r_{UW}\`, and exact *ring* \`ρ_{UW}=ρ_{UV}∘ρ_{VW}\` including fixed-ring restriction, identities | **M, first next leaf** |
+| **S2b arbitrary overlaps** | Cover and identify true W_U∩W_V and mixed-pair swap-invariant affine refinements; prove invariants localized compatibly | M |
+| S2c scheme gluing | Glue local quotient Spec-invariant charts to actual separated Sym², construct real B→Sym² and verify quotient/coequalizer property including ramified diagonal | M |
+| S3,S4 | Descend original finite-flat double relative scheme, Cartier line/ideal and universal degree-two divisor | M |
+| I1–I3 | Real original two-stage sheaf/Cech/S6 exact squares, H¹, connecting maps, determinant signs, Green norm/base change | M |
+| M1–M4 | Global original smooth Hermitian Green O(p), canonical Bergman/Hodge measure, metric insertion/theta curvature/isometry descent | M |
+| R1–R4 | Actual horizontal/vertical/infinity/principal arithmetic RR and global generation | M |
+| V1,H1 | Genuine Haar/effectiveness, original height/intersection/positivity Theorems 2,4,5 | M |
+| N1,N2 | Original same-section Mumford/Noether, elliptic/Quillen/δ normalization, other branches | M |
+| Z1–Z4 | Actual original divisor↔H0/unit, class Green-weighted series/positive pole, global Gaussian and covers | M |
+| D1–D3 | Real 2021 original semistable plumbing, period matrix, uniform moving Green and δ | M |
+
+**Next iteration 22:** use the already pinned \`Scheme.homOfLE_homOfLE\` to prove triple restriction composition, and the generic algebra \`originalInvolutiveFixedSubalgebra_map\` functoriality on the very same original ring maps. Then bisect the true arbitrary-chart overlap descent. No new branch or Lean/CI.
