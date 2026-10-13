@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalS6ReferenceCoordinatesCore
+
 public import RequestProject.Mumford.OriginalS6HeightOneNormReferenceScalars
 public import RequestProject.Mumford.OriginalS6HeightOneFullAtlasPositiveNorm
 public import RequestProject.SerreLambda.IntegralDeterminantLineMaps
@@ -71,77 +73,8 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
-section DeterminantReferenceTransition
-
-variable {R K M : Type*} [CommRing R] [Field K] [Algebra R K]
-  [AddCommGroup M] [Module R M]
-  {n m : ℕ}
-
-/-- The normalized transition between TWO actual local generic
-reference bases, both reindexed to the SAME original S6 p.rank.
-The scalar is not defined using the desired norm map. -/
-noncomputable def originalLocalReferenceChangeScalar
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (c : Module.Basis (Fin m) K (K ⊗[R] M)) : K :=
-  determinantScalar (localReferenceReindex p b)
-    (localReferenceReindex p c)
-      (LinearEquiv.refl K (K ⊗[R] M))
-
-theorem originalLocalReferenceChangeScalar_ne_zero
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (c : Module.Basis (Fin m) K (K ⊗[R] M)) :
-    originalLocalReferenceChangeScalar p b c ≠ 0 :=
-  determinantScalar_ne_zero _ _ _
-
-/-- EXACT determinant-coordinate transformation on the fixed
-original S6 generic basis, including original Fin-index
-reindexing and all determinant signs:
-
-    δ(b,p) = δ(c,p) * g(b,c;p).
-
-The proof is the NATIVE determinantScalar_trans theorem,
-not an ideal-class or free-rank argument. -/
-theorem originalLocalReferenceScalar_change
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (c : Module.Basis (Fin m) K (K ⊗[R] M)) :
-    originalLocalReferenceScalar p b =
-      originalLocalReferenceScalar p c *
-        originalLocalReferenceChangeScalar p b c := by
-  simpa only [originalLocalReferenceScalar,
-    originalLocalReferenceChangeScalar,
-    LinearEquiv.refl_trans] using
-    (determinantScalar_trans
-      (localReferenceReindex p b)
-      (localReferenceReindex p c)
-      p.basis
-      (LinearEquiv.refl K (K ⊗[R] M))
-      (LinearEquiv.refl K (K ⊗[R] M)))
-
-/-- The exact three-frame composition of the original S6
-transition scalars. It preserves the total determinant sign
-of the ordered original reference bases. -/
-theorem originalLocalReferenceChangeScalar_trans
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (c : Module.Basis (Fin m) K (K ⊗[R] M))
-    {q : ℕ}
-    (d : Module.Basis (Fin q) K (K ⊗[R] M)) :
-    originalLocalReferenceChangeScalar p b d =
-      originalLocalReferenceChangeScalar p c d *
-        originalLocalReferenceChangeScalar p b c := by
-  simpa only [originalLocalReferenceChangeScalar,
-    LinearEquiv.refl_trans] using
-    (determinantScalar_trans
-      (localReferenceReindex p b)
-      (localReferenceReindex p c)
-      (localReferenceReindex p d)
-      (LinearEquiv.refl K (K ⊗[R] M))
-      (LinearEquiv.refl K (K ⊗[R] M)))
-
-end DeterminantReferenceTransition
+/-! The original fixed-reference coordinates are re-exported from
+`OriginalS6ReferenceCoordinatesCore`. -/
 
 variable {K : Type} [Field K] [NumberField K]
   (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))

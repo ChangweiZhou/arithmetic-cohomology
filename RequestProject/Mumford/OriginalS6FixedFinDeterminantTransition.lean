@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalS6ReferenceCoordinatesCore
+
 public import RequestProject.Mumford.OriginalS6HeightOneAtlasReferenceScalarBisection
 public import RequestProject.Mumford.OriginalS6HeightOneNormReferenceScalars
 public import Mathlib.LinearAlgebra.Determinant
@@ -63,35 +65,8 @@ open ArithCoh.SerreLambda
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
-section FixedIndexTransition
-
-variable {R K M : Type*}
-  [CommRing R] [Field K] [Algebra R K]
-  [AddCommGroup M] [Module R M]
-  {n : ℕ}
-
-/-- The ACTUAL fixed-original-S6 K-basis transition scalar has
-no sign ambiguity after coherent finite-index normalization.
-
-Both reindexed determinant coordinates use the SAME index
-cast, so the native determinant reindex formula cancels it
-exactly, not merely modulo units or multiplication by ±1. -/
-theorem originalLocalReferenceChangeScalar_fixedFin
-    (p : IntegralDeterminantData R K M)
-    (b c : Module.Basis (Fin n) K (K ⊗[R] M)) :
-    originalLocalReferenceChangeScalar p b c =
-      determinantScalar b c (LinearEquiv.refl K (K ⊗[R] M)) := by
-  have he := canonicalReferenceIndexEquiv_independent p b c
-  change
-    (c.reindex (canonicalReferenceIndexEquiv p c)).det
-      (b.reindex (canonicalReferenceIndexEquiv p b)) =
-    c.det b
-  rw [← he]
-  rw [Module.Basis.det_reindex]
-  simp only [Module.Basis.reindex_apply,
-    Equiv.symm_apply_apply, Function.comp_def]
-
-end FixedIndexTransition
+/-! The original fixed-reference coordinates are re-exported from
+`OriginalS6ReferenceCoordinatesCore`. -/
 
 variable {K : Type} [Field K] [NumberField K]
   (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))

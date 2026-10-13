@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalS6ReferenceCoordinatesCore
+
 public import RequestProject.Mumford.OriginalS6HeightOneReferenceBases
 public import RequestProject.SerreLambda.ArithmeticSerreDeterminant
 public import RequestProject.SerreLambda.IntegralDeterminantLineMaps
@@ -71,105 +73,8 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
-section OriginalReferenceScalar
-
-variable {R K M : Type*}
-  [CommRing R] [Field K] [Algebra R K]
-  [AddCommGroup M] [Module R M]
-  {n : ℕ}
-
-/-- A COHERENT reindexing of the local `Fin n` determinant
-coordinates into the original S6 `Fin p.rank` coordinates.
-The ranks agree because both are bases of the SAME generic
-module, but the equivalence is the identity-order cast
-determined by that equality — not an arbitrary choice of
-index permutation depending on the particular local basis.
-
-The previous implementation used `b.indexEquiv p.basis`,
-which selects an abstract cardinality equivalence for EACH
-atlas and can introduce unrelated determinant signs.
-This canonical cast fixes the missing normalization. -/
-noncomputable def canonicalReferenceIndexEquiv
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M)) :
-    Fin n ≃ Fin p.rank :=
-  Equiv.cast (congrArg Fin (by
-    have h := Fintype.card_congr (b.indexEquiv p.basis)
-    simpa only [Fintype.card_fin] using h))
-
-/-- The true local K-basis in the ORIGINAL S6 determinant
-reference index type. Every atlas of the same finite rank
-uses the SAME order-preserving Fin cast. -/
-noncomputable def localReferenceReindex
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M)) :
-    Module.Basis (Fin p.rank) K (K ⊗[R] M) :=
-  b.reindex (canonicalReferenceIndexEquiv p b)
-
-/-- The resulting index comparison is independent of the local
-geometric basis whenever the finite index type is unchanged.
-This prevents hidden atlas-dependent permutation signs. -/
-theorem canonicalReferenceIndexEquiv_independent
-    (p : IntegralDeterminantData R K M)
-    (b c : Module.Basis (Fin n) K (K ⊗[R] M)) :
-    canonicalReferenceIndexEquiv p b =
-      canonicalReferenceIndexEquiv p c := by
-  -- Both casts depend only on the proposition `n = p.rank`;
-  -- equality proofs are proof-irrelevant.
-  rfl
-
-/-- The non-arbitrary, actual determinant-coordinate scalar
-relating the locally constructed basis b to the ORIGINAL S6
-p.basis, with original Fin index order retained. -/
-noncomputable def originalLocalReferenceScalar
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M)) : K :=
-  determinantScalar (localReferenceReindex p b) p.basis
-    (LinearEquiv.refl K (K ⊗[R] M))
-
-/-- No genuine basis comparison has zero determinant. -/
-theorem originalLocalReferenceScalar_ne_zero
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M)) :
-    originalLocalReferenceScalar p b ≠ 0 :=
-  determinantScalar_ne_zero (localReferenceReindex p b) p.basis
-    (LinearEquiv.refl K (K ⊗[R] M))
-
-/-- Exact determinant coordinate for every tuple, including
-the reindexing sign, without assuming any determinant-line map. -/
-theorem originalLocalReferenceScalar_det
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (x : Fin p.rank → K ⊗[R] M) :
-    p.basis.det x =
-      originalLocalReferenceScalar p b *
-        (localReferenceReindex p b).det x := by
-  simpa only [originalLocalReferenceScalar, LinearEquiv.refl_apply]
-    using (determinantScalar_mul_det
-      (localReferenceReindex p b) p.basis
-      (LinearEquiv.refl K (K ⊗[R] M)) x)
-
-variable {S : Type*}
-  [CommRing S] [Algebra R S] [Algebra S K]
-  [Module S (K ⊗[R] M)]
-  [IsScalarTower S K (K ⊗[R] M)]
-
-/-- Equality of ACTUAL determinant-ideal modules in two reference
-bases. Its coefficient is the ORIGINAL `determinantScalar`,
-not a principal-class witness obtained after forgetting signs. -/
-theorem originalLocalReferenceScalar_detIdeal
-    (p : IntegralDeterminantData R K M)
-    (b : Module.Basis (Fin n) K (K ⊗[R] M))
-    (L : Submodule S (K ⊗[R] M)) :
-    detIdeal p.basis L =
-      Submodule.span S {originalLocalReferenceScalar p b} *
-        detIdeal (localReferenceReindex p b) L := by
-  simpa only [originalLocalReferenceScalar] using
-    (detIdeal_map_normalized
-      (localReferenceReindex p b) p.basis
-      (LinearEquiv.refl K (K ⊗[R] M)) L)
-
-end OriginalReferenceScalar
+/-! The original fixed-reference coordinates are re-exported from
+`OriginalS6ReferenceCoordinatesCore`. -/
 
 variable {K : Type} [Field K] [NumberField K]
   (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
