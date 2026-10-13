@@ -40,7 +40,7 @@ constructs more than a source-level equality of eta constants:
 it connects the genuine physical covering quotient and closed
 scalar operator via a real differential C² core.
 
-This is a source-level candidate; no Lean compilation/CI.
+The graph is defined by the literal homothety transport and its scalar metric factor.
 The twisted anti-invariant restriction and its spin-section
 Dolbeault/Dirac correspondence remain later work.
 -/
@@ -97,10 +97,14 @@ theorem originalCoverPhysicalPlaneWave_eigen
   unfold originalCoverPhysicalPlaneLaplacian
     originalCoverPhysicalLaplacianScale
   rw [flatTorusLaplacian_planeWave]
-  have hλ := ForwardElliptic.originalCoverEigenvalue_eq_reducedRaw_div
+  have hEigen := ForwardElliptic.originalCoverEigenvalue_eq_reducedRaw_div
     c a b hb r n
-  rw [hλ,originalCoverPhysicalLengthSquare_eq_existing]
+  have hK : (originalCoverPhysicalLength c : ℂ)^2 =
+      (ForwardElliptic.originalCoverLengthSquare c : ℂ) := by
+    exact_mod_cast originalCoverPhysicalLengthSquare_eq_existing c
+  rw [hEigen]
   push_cast
+  rw [← hK]
   ring
 
 /-- The actual L² homothety U transports the REDUCED quotient
