@@ -130,9 +130,14 @@ theorem OriginalFixedTwoCurvePlumbing.centralExtendedNodeOpenChart_target :
   change (E.symm.trans
     (s.openPartialHomeomorphSubtypeCoe hs)).target =
       P.centralNodeLocalSet
+  have hSourceAll : E.source = Set.univ := by
+    exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source
+      P.centralLocalIntoExtended
+      P.centralLocalIntoExtended_isOpenEmbedding
   rw [OpenPartialHomeomorph.trans_target,
-    TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
-  exact rfl
+    TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target,
+    OpenPartialHomeomorph.symm_target,hSourceAll]
+  simp
 
 /-- ACTUAL ORIGINAL global smoothing-node coordinates:
 every local point (z,w) of the SAME old marked chart
