@@ -106,10 +106,14 @@ theorem complexFibreOriginalOrderedDoubleFirstSection_fac :
     complexFibreOriginalOrderedDoubleFirstSection C σ ≫
       complexFibreOriginalOrderedDoubleImmersion C σ =
         complexFibreOriginalOrderedDoubleSectionFirst C σ := by
+  letI : IsClosedImmersion (complexFibreOriginalOrderedDoubleImmersion C σ) :=
+    complexFibreOriginalOrderedDoubleImmersion_isClosed C σ
   exact IsClosedImmersion.lift_fac
     (complexFibreOriginalOrderedDoubleImmersion C σ)
     (complexFibreOriginalOrderedDoubleSectionFirst C σ)
     (by
+      change (complexFibreOriginalOrderedDoubleIdeal C σ).subschemeι.ker ≤
+        (complexFibreOriginalOrderedDoubleSectionFirst C σ).ker
       rw [Scheme.IdealSheafData.ker_subschemeι]
       exact complexFibreOriginalOrderedDoubleIdeal_le_first C σ)
 
@@ -119,10 +123,14 @@ theorem complexFibreOriginalOrderedDoubleSecondSection_fac :
     complexFibreOriginalOrderedDoubleSecondSection C σ ≫
       complexFibreOriginalOrderedDoubleImmersion C σ =
         complexFibreOriginalOrderedDoubleSectionSecond C σ := by
+  letI : IsClosedImmersion (complexFibreOriginalOrderedDoubleImmersion C σ) :=
+    complexFibreOriginalOrderedDoubleImmersion_isClosed C σ
   exact IsClosedImmersion.lift_fac
     (complexFibreOriginalOrderedDoubleImmersion C σ)
     (complexFibreOriginalOrderedDoubleSectionSecond C σ)
     (by
+      change (complexFibreOriginalOrderedDoubleIdeal C σ).subschemeι.ker ≤
+        (complexFibreOriginalOrderedDoubleSectionSecond C σ).ker
       rw [Scheme.IdealSheafData.ker_subschemeι]
       exact complexFibreOriginalOrderedDoubleIdeal_le_second C σ)
 
@@ -133,7 +141,7 @@ theorem complexFibreOriginalOrderedDoubleFirstSection_isSection :
       complexFibreOriginalOrderedDoubleToParameters C σ =
         𝟙 (complexFibreOriginalOrderedPairBase C σ) := by
   rw [complexFibreOriginalOrderedDoubleToParameters,
-    Category.assoc,
+    ← Category.assoc,
     complexFibreOriginalOrderedDoubleFirstSection_fac]
   exact complexFibreOriginalOrderedDoubleSectionFirst_isSection C σ
 
@@ -144,7 +152,7 @@ theorem complexFibreOriginalOrderedDoubleSecondSection_isSection :
       complexFibreOriginalOrderedDoubleToParameters C σ =
         𝟙 (complexFibreOriginalOrderedPairBase C σ) := by
   rw [complexFibreOriginalOrderedDoubleToParameters,
-    Category.assoc,
+    ← Category.assoc,
     complexFibreOriginalOrderedDoubleSecondSection_fac]
   exact complexFibreOriginalOrderedDoubleSectionSecond_isSection C σ
 

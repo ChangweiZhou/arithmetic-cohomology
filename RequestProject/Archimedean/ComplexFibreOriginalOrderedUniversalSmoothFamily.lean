@@ -1,5 +1,4 @@
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalDoubleDivisor
-import RequestProject.Archimedean.ComplexFibreCartierEquationExistence
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 /-!
@@ -55,6 +54,9 @@ theorem complexFibreOriginalOrderedDoubleProjection_smoothOne
     (pullback.snd
       (complexFibreMap C σ)
       (complexFibreOriginalOrderedPairToBase C σ))
-  infer_instance
+  letI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
+    smoothOfRelativeDimension_isStableUnderBaseChange 1
+  exact MorphismProperty.pullback_snd _ _
+    (inferInstance : SmoothOfRelativeDimension 1 (complexFibreMap C σ))
 
 end ArithCoh.Archimedean

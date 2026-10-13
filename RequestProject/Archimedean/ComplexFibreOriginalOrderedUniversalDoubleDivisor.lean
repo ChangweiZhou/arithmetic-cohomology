@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.ComplexFibreOriginalTwoPointGlobalDivisor
+import RequestProject.Archimedean.AlgebraicFibres
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.AlgebraicGeometry.Limits
@@ -81,7 +81,7 @@ with the original complex structure morphism. -/
 theorem complexFibreOriginalOrderedPair_baseCoherence :
     complexFibreOriginalOrderedSecond C σ ≫ complexFibreMap C σ =
       complexFibreOriginalOrderedPairToBase C σ := by
-  exact (pullback.condition _ _).symm
+  exact (pullback.condition).symm
 
 /-- The ORIGINAL curve pulled back over the ACTUAL ordered two-point
 parameter scheme, where the length-two relative divisor lives. -/
@@ -144,7 +144,10 @@ theorem complexFibreOriginalOrderedDoubleSectionFirst_isClosed :
   let s := complexFibreOriginalOrderedDoubleSectionFirst C σ
   letI : IsProper (complexFibreMap C σ) :=
     complexFibreMap_isProper C σ
-  letI : IsSeparated π := inferInstance
+  letI : IsSeparated π := by
+    change IsSeparated (pullback.snd (complexFibreMap C σ)
+      (complexFibreOriginalOrderedPairToBase C σ))
+    infer_instance
   have hs : s ≫ π = 𝟙 _ :=
     complexFibreOriginalOrderedDoubleSectionFirst_isSection C σ
   letI : IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
@@ -159,7 +162,10 @@ theorem complexFibreOriginalOrderedDoubleSectionSecond_isClosed :
   let s := complexFibreOriginalOrderedDoubleSectionSecond C σ
   letI : IsProper (complexFibreMap C σ) :=
     complexFibreMap_isProper C σ
-  letI : IsSeparated π := inferInstance
+  letI : IsSeparated π := by
+    change IsSeparated (pullback.snd (complexFibreMap C σ)
+      (complexFibreOriginalOrderedPairToBase C σ))
+    infer_instance
   have hs : s ≫ π = 𝟙 _ :=
     complexFibreOriginalOrderedDoubleSectionSecond_isSection C σ
   letI : IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
@@ -220,6 +226,6 @@ theorem complexFibreOriginalOrderedDoubleIdeal_support :
     (complexFibreOriginalOrderedDoubleIdeal C σ).support =
       (complexFibreOriginalOrderedDoubleSectionFirst C σ).ker.support ⊔
       (complexFibreOriginalOrderedDoubleSectionSecond C σ).ker.support :=
-  Scheme.IdealSheafData.support_mul
+  Scheme.IdealSheafData.support_mul _ _
 
 end ArithCoh.Archimedean
