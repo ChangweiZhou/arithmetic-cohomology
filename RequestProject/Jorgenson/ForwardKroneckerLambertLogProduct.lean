@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Omega
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Real Kronecker Lambert series versus the genuine logarithmic q-product
@@ -46,7 +46,8 @@ coefficients: |q^((m+1)(k+1))/(k+1)| <= q^(m+1)*q^k. -/
 theorem kroneckerLogDoubleTerm_le_geometric
     (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (m k : ℕ) :
     kroneckerLogDoubleTerm q m k ≤ q ^ (m + 1) * q ^ k := by
-  have hn : m + 1 + k ≤ (m + 1) * (k + 1) := by omega
+  have hn : m + 1 + k ≤ (m + 1) * (k + 1) := by
+    nlinarith [Nat.zero_le (m * k)]
   have hpow : q ^ ((m + 1) * (k + 1)) ≤ q ^ (m + 1 + k) :=
     pow_le_pow_of_le_one hq0 hq1 hn
   have hk : (1 : ℝ) ≤ (k + 1 : ℕ) := by
@@ -55,7 +56,7 @@ theorem kroneckerLogDoubleTerm_le_geometric
   have hdiv : q ^ ((m + 1) * (k + 1)) / (k + 1 : ℕ) ≤
       q ^ ((m + 1) * (k + 1)) := by
     apply (div_le_iff₀ hk0).mpr
-    nlinarith [mul_nonneg (pow_nonneg hq0 _)
+    nlinarith [mul_nonneg (pow_nonneg hq0 ((m + 1) * (k + 1)))
       (sub_nonneg.mpr hk)]
   calc
     kroneckerLogDoubleTerm q m k ≤ q ^ ((m + 1) * (k + 1)) := hdiv
@@ -93,9 +94,7 @@ theorem kroneckerLogRow_hasSum (q : ℝ) (hq0 : 0 < q)
   have hqAbs : |q ^ (m + 1)| < 1 := by
     rwa [abs_of_nonneg hqPow0]
   have h := Real.hasSum_pow_div_log_of_abs_lt_one hqAbs
-  convert h using 1 with k
-  unfold kroneckerLogDoubleTerm
-  rw [pow_mul]
+  simpa only [kroneckerLogDoubleTerm, pow_mul, Nat.cast_add, Nat.cast_one] using h
 
 /-- The column is a real geometric series, with the same positive
 integer denominators as the Lambert series. -/

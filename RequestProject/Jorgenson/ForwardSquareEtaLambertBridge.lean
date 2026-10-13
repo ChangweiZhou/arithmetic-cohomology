@@ -64,8 +64,6 @@ theorem eta_q_at_square (n : ℕ) :
     ring_nf
     simp [Complex.I_sq]
   rw [he]
-  push_cast
-  rfl
 
 /-- Each actual eta factor is strictly positive at the square period,
 so its complex modulus is the ordinary positive real factor. -/
@@ -76,7 +74,7 @@ theorem eta_factor_norm_square (n : ℕ) :
   have hq : squareEtaNome ^ (n + 1) < 1 :=
     (pow_le_of_le_one squareEtaNome_pos.le squareEtaNome_lt_one.le
       (by omega)).trans_lt squareEtaNome_lt_one
-  rw [← Complex.ofReal_one, ← Complex.ofReal_sub,
+  rw [← Complex.ofReal_pow, ← Complex.ofReal_one, ← Complex.ofReal_sub,
     Complex.norm_real, Real.norm_of_nonneg (sub_nonneg.mpr hq.le)]
 
 /-- Genuine eta logarithm at i, with no free scalar normalization

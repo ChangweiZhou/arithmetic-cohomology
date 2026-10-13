@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardSquareEtaLambertBridge
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms eta_log_norm_eq_log_product
+#print axioms kroneckerLogDoubleTerm_summable
+#print axioms kroneckerLambert_eq_negativeLogProduct
+#print axioms eta_q_at_square
+#print axioms squareEta_log_norm_eq_log_product
+#print axioms squareEta_log_norm_eq_lambert
