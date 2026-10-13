@@ -86,20 +86,18 @@ theorem originalOmegaAtlasSheafChange_eq_pulledbackCurve :
     originalOmegaAtlasSheafChange C E a b =
       (pullbackChartIso E.ι (lineFrameCocycle a.U a.A) a.cover).symm ≪≫
         (Scheme.Modules.pullback E.ι).mapIso
-          (originalCurveOmegaChangeIso C E a b) ≪≫
+          (originalCurveOmegaChangeIso C a b) ≪≫
         (pullbackChartIso E.ι (lineFrameCocycle b.U b.A) b.cover) := by
   unfold originalOmegaAtlasSheafChange originalCurveOmegaChangeIso
     originalOmegaRestrictedChartIso
-  simp only [Functor.mapIso_comp, Functor.mapIso_symm,
-    Category.assoc]
-  simp
+  simp [Category.assoc]
 
 /-- The true original curve omega sheaf chart comparison
 agrees at the SHEAF level with the two outer actual
 refinement morphisms and the middle inverse original
 frame-gauge iso. Nothing is asserted merely on H0. -/
 theorem originalCurveOmegaChangeIso_refinement_factor :
-    (originalCurveOmegaChangeIso C E a b).hom =
+    (originalCurveOmegaChangeIso C a b).hom =
       ((chartRefinementSheafHom
           a.U (twoAtlasOpens C a b)
           Prod.fst (fun ij => inf_le_left)
@@ -131,7 +129,7 @@ divisor E. The only missing step to the H7 componentwise map
 is the `pullbackChartIso` naturality square. -/
 theorem originalCartierOmegaCurveRefinement_pullback :
     (Scheme.Modules.pullback E.ι).map
-      (originalCurveOmegaChangeIso C E a b).hom =
+      (originalCurveOmegaChangeIso C a b).hom =
     (Scheme.Modules.pullback E.ι).map
       (((chartRefinementSheafHom
           a.U (twoAtlasOpens C a b)
@@ -150,6 +148,6 @@ theorem originalCartierOmegaCurveRefinement_pullback :
           (twoAtlasRightFrames C a b) (twoAtlas_cover C a b)).hom ≫
           (lineFrameIso b.U b.A b.cover).inv)) := by
   exact congrArg (Scheme.Modules.pullback E.ι).map
-    (originalCurveOmegaChangeIso_refinement_factor C E a b)
+    (originalCurveOmegaChangeIso_refinement_factor C a b)
 
 end ArithCoh.Mumford.OriginalS6Divisor
