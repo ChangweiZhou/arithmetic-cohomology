@@ -666,3 +666,16 @@ Thus arbitrary original chart **geometry** reduces to the already drafted nested
 **Next mathematical leaf:** invariant **localization and sheaf gluing** on original overlap T. First prove algebraic lemma for a truly swap-invariant localization by elements of the fixed ring (\`(A^τ)[s^{-1}]≅(A[s^{-1}])^τ\`) with its exact source action; this part is valid without inverting 2. Then attach the actual original W_U∩W_V restrictions using a *produced* invariant principal cover; not every affine overlap is itself principal. Do not confuse abstract module/sheaf cocycles with the represented global Sym² quotient.
 
 **Acceptance:** source committed to existing branch, no Lean compilation, CI or theorem axiom inspection; original global Faltings endpoints are not marked proved.
+
+
+### Post-iteration-23 static integration audit (no compilation)
+
+After the iteration-23 ledger update, commit \`0cbc00d267a7d9b37ab4ea3324927328e5475c89\` corrected a source-level associativity rewrite in the *iteration-22* original triple-restriction proof. This is an unvalidated source repair, **not** a new mathematical closure.
+
+The exact current original-symmetric subtree added during iterations 17–23 contains **seven Lean files with 56 named theorem/definition declarations**. A fresh branch-tree/source scan found:
+- all their direct \`RequestProject.*\` import targets present;
+- no new import cycles among those seven modules;
+- no literal declaration-level \`sorry\`, \`admit\`, or \`axiom\`;
+- matching Lean block-comment open/close markers, and all seven sources end at the expected namespace boundary.
+
+**This is ONLY a lexical/import static audit.** It does not prove the 56 declarations parse or elaborate, does not verify Mathlib lemma application/tactic success, and does not establish kernel/axiom certification. It also does not audit all 7,438 tracked branch-tree entries. At this source-only boundary, G-0 remains open; S2b invariant-localization/gluing remains the first missing quotient producer.
