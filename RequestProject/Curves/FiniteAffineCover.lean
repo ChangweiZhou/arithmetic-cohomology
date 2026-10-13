@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import RequestProject.Curves.FiniteCech
 public import RequestProject.SheafCohomology.H2Vanishing
 public import RequestProject.SheafCohomology.P1SheafCohomology

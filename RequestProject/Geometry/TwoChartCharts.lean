@@ -1,6 +1,8 @@
 module
 
 public import RequestProject.Geometry.TwoChartMorphisms
+public import Mathlib.AlgebraicGeometry.Restrict
+public import Mathlib.Topology.Sheaves.CommRingCat
 
 /-!
 # Chart trivialisations of two-chart sheaves, and the trivial gluing
