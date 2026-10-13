@@ -151,10 +151,12 @@ theorem originalSpinPhysicalGeometricC2Dolbeault_fourierCoeff
     Complex.ofReal_ne_zero.mpr
       (originalCoverPhysicalLength_pos c).ne'
   let E := D.derivatives.toTorus
+  let F := flatComplexContinuousToTorus A B hB
+    (originalSpinPhysicalReducedContinuous c a b hb D.f)
   have hCoeffX :=
-    flatTorus_fourierCoeff_partial0 E.f E.dx E.has_dx k
+    flatTorus_fourierCoeff_partial0 F E.dx E.has_dx k
   have hCoeffY :=
-    flatTorus_fourierCoeff_partial1 E.f E.dy E.has_dy k
+    flatTorus_fourierCoeff_partial1 F E.dy E.has_dy k
   rw [D.reducedDolbeault_of_physical]
   have hValue :
       flatComplexContinuousToTorus A B hB D.reducedDolbeault =
@@ -170,12 +172,12 @@ theorem originalSpinPhysicalGeometricC2Dolbeault_fourierCoeff
     (1/(2*L) : ℂ) *
       ((1-Complex.I*((A/B : ℝ) : ℂ)) *
         (2*(Real.pi:ℂ)*Complex.I*(k 0:ℂ)) *
-          UnitAddTorus.mFourierCoeff E.f k +
+          UnitAddTorus.mFourierCoeff F k +
        (Complex.I/(B:ℂ)) *
         (2*(Real.pi:ℂ)*Complex.I*(k 1:ℂ)) *
-          UnitAddTorus.mFourierCoeff E.f k) =
+          UnitAddTorus.mFourierCoeff F k) =
     originalCoverPhysicalDolbeaultSymbol c a b k *
-      UnitAddTorus.mFourierCoeff E.f k
+      UnitAddTorus.mFourierCoeff F k
   unfold originalCoverPhysicalDolbeaultSymbol
     originalFlatDolbeaultSymbol
   push_cast
