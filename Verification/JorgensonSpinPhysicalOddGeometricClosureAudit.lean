@@ -1,0 +1,4 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalOddGeometricClosure
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOdd_finite_pairs_mem_geometricC2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddGeometricC2Graph_closure_eq
