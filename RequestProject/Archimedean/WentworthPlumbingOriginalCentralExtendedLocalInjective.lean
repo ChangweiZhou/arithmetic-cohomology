@@ -118,7 +118,7 @@ theorem OriginalFixedTwoCurvePlumbing.centralZeroIntoOriginal_injective :
           P.centralPlusBranchToOriginal
             ⟨y.val.val.1,y.val.property.1⟩ := by
         simpa [OriginalFixedTwoCurvePlumbing.centralZeroIntoOriginal,
-          hxw,hyW := hyw] using h
+          hxw,hyw] using h
       have hz := congrArg Subtype.val
         (P.centralPlusBranch_injective hPlus)
       apply Subtype.ext
