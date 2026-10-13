@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinPhysicalCoverCarrier
+
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalExactTwoSheets
 public import Mathlib.Data.Quot
 public import Mathlib.Tactic.Ring
@@ -40,15 +42,6 @@ Uncompiled Lean proof candidates; NO Lean/Lake/CI/new branch.
 @[expose] public noncomputable section
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
-
-/-- Original physical complex-period 2:1 covering quotient. -/
-abbrev OriginalSpinPhysicalCover (c : SpinDoubleCoverKind)
-    (a b : ℝ) (hb : 0 < b) :=
-  ℂ ⧸ originalCoverPhysicalPeriodLattice c a b hb
-
-/-- Actual ORIGINAL base complex-period torus. -/
-abbrev OriginalSpinGeometricBase (a b : ℝ) (hb : 0 < b) :=
-  ℂ ⧸ flatComplexPeriodLattice a b hb.ne'
 
 /-- The nontrivial sign action on the ORIGINAL covering product:
 deck translation on the true physical complex quotient and
