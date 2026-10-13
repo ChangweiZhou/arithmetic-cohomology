@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Curves.LineBundleCech
+public import RequestProject.BaseLinear.SchemeCechComplexCore
 public import RequestProject.Curves.FiniteFreeModel
 
 /-!
@@ -41,18 +42,6 @@ section IntLinear
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A →+ B)
 
-/-- `ker` of `f` as a `ℤ`-linear map is the additive kernel. -/
-def kerIntEquiv : TwoTermH0 f.toIntLinearMap ≃+ f.ker where
-  toFun x := ⟨x.1, x.2⟩
-  invFun x := ⟨x.1, x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-
-/-- `coker` of `f` as a `ℤ`-linear map is the additive cokernel. -/
-def cokerIntEquiv : TwoTermH1 f.toIntLinearMap ≃+ (B ⧸ f.range) :=
-  QuotientAddGroup.quotientAddEquivOfEq (by ext; simp)
-
 lemma isTorsionFree_int_of {M : Type*} [AddCommGroup M]
     (h : ∀ n : ℤ, n ≠ 0 → ∀ m : M, n • m = 0 → m = 0) : Module.IsTorsionFree ℤ M :=
   ⟨fun r hr a b hab => by
@@ -66,24 +55,7 @@ lemma eq_zero_of_isTorsionFree_int {M : Type*} [AddCommGroup M] [Module.IsTorsio
 
 end IntLinear
 
-/-! ### The actual Čech complex of `L` -/
-
 variable {X : Scheme.{u}} (L : X.Modules) (𝔘 : FiniteAffineCover X)
-
-/-- **The actual Čech complex** `C⁰(𝔘, L) → Ž¹(𝔘, L)` of the sheaf `L`, as a two-term
-`ℤ`-linear complex. -/
-def cechComplex :
-    CechC0 (X := X.toTopCat) (modAb L) 𝔘.U →ₗ[ℤ] cechZ1 (X := X.toTopCat) (modAb L) 𝔘.U :=
-  (cechD0Z (X := X.toTopCat) (modAb L) 𝔘.U).toIntLinearMap
-
-/-- `H⁰` of the actual Čech complex is the actual sheaf `H⁰(X, L)`. -/
-def cechComplex_H0_sheaf : TwoTermH0 (cechComplex L 𝔘) ≃+ (modAb L).H' 0 ⊤ :=
-  (kerIntEquiv _).trans (cover_cechH0_equiv 𝔘).symm
-
-/-- `H¹` of the actual Čech complex is the actual sheaf `H¹(X, L)`, for `L` trivialised on `𝔘`. -/
-def cechComplex_H1_sheaf {L : X.Modules} {𝔘 : FiniteAffineCover X} (A : LineBundleAtlas L 𝔘) :
-    TwoTermH1 (cechComplex L 𝔘) ≃+ (modAb L).H' 1 ⊤ :=
-  (cokerIntEquiv _).trans (cover_cechH1_equiv 𝔘 A)
 
 /-- **Finite free models** of the pair `(X, L)` on the cover `𝔘`: finite free two-term complexes
 with a quasi-isomorphism to the actual Čech complex. -/
