@@ -2432,3 +2432,67 @@ The forward direction uses the original exact \`q_V^{-1}D_{Q_V}(Nτ(v))=D_{B_V}(
 **Next bisection:** for actual affine U,V⊆W, use the real original ordered pair open locus \`W_U∩W_V=W_{U∩V}\` proved in iteration 23, and the real image equality for the nested source immersions from iteration 36 to deduce their original source intersection inside B_W. Pullback the three corresponding **quotient** image opens along actual surjective \`q_W\`, apply the saturation theorem and original source intersection, and use surjectivity to conclude exact quotient image intersection. That proves the pairwise-overlap compatibility needed by Mathlib's \`IsLocallyDirected\` colimit gluing.
 
 **Acceptance:** source+updated gap list committed directly to existing Faltings branch; no Lean/Lake/CI/kernel certification.
+
+
+## Iteration 55 — exact intersections of the original invariant quotient-chart images inside any common Q_W (U)
+
+**Starting HEAD:** \`465cc0e166eecab4aa722fd63c0a44c8b304fe92\`.
+**New source commit:** \`4f6121666f070b58bb70dafc532960d76a780e9c\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientImageIntersection.lean\`.
+
+### Backward bisection and ACTUAL geometric source amendment
+
+The missing original gluing condition from iteration 54 was the intersection of **quotient-target** opens for two different true original affine curve opens U,V inside an actual third W. It is invalid to infer this from a formal overlap isomorphism without proving the quotient image is saturated.
+
+This iteration first re-expresses iteration-54 saturation in the EXACT open-immersion range notation of the actual maps:
+\[
+   q_W^{-1}\bigl(t_{AW}.opensRange\bigr)
+       = r_{AW}.opensRange \qquad(A\subseteq W).
+\]
+Here \`r_{AW}:B_A→B_W\`, \`t_{AW}:Q_A→Q_W\`, \`q_W:B_W→Q_W\` are the already constructed genuine ORIGINAL morphisms with their true structure-sheaf rings. The auxiliary quotient-image iSup from iteration 50 is identified with \`t_{AW}.opensRange\` using the exact scheme-point range equality.
+
+For arbitrary original affine U,V⊆W, let T=U∩V (affine by actual complex-curve separatedness, iteration 23). The new \`complexFibreOriginalSymmetricNestedSourceImages_inf\` proves
+\[
+   r_{TW}.opensRange
+      =r_{UW}.opensRange\cap r_{VW}.opensRange
+      \subset B_W
+\]
+as equality of true original **scheme Zariski opens**. Its proof uses the previously established real ordered-pair image formula \`range(r_{AW})=j_W^{-1}(W_A)\` and original \`W_T=W_U∩W_V\` on BOTH genuine projections; it is not a manufactured set-theoretic product point assertion.
+
+Finally, because the actual original fixed-ring quotient \`q_W\` is surjective on ALL underlying prime-spectrum points by the true integral extension and lying-over producer, the three saturation equalities and source open intersection detect the equality of target opens:
+\[
+\boxed{
+  t_{TW}.opensRange
+   = t_{UW}.opensRange \cap t_{VW}.opensRange
+   \quad\text{inside the original }Q_W.
+}
+\]
+This is the first direct SOURCE-LEVEL theorem proving that the overlap of two original symmetric quotient chart images in a common chart is exactly the original affine intersection quotient. No global quotient, nonactual polynomial chart or characteristic-2/point-density shortcut enters.
+
+### Remaining gaps after iteration 55
+
+| ID | Exact missing original proof producer | Status |
+|---|---|---|
+| G-0 | Source-bound Lean compilation, kernel/axiom certification of all symmetric-quotient proof candidates 9–55 | U, unchecked |
+| J-0/I-0 | Original first-jet and two-point short-exact insertion filtration narrow endpoints | Reported focused-checked P; downstream excluded |
+| I-1 | Product-ideal double-point quotient, cohomology H¹/Čech/S6 and determinant signs/metric | M |
+| S1c/S1d | Original affine ordered-pair atlas and finite invariant q_U | U 17–20 |
+| S2a/S2b | Nested original invariant rings, affine curve intersections and norm-principal fixed localization | U 21–30 |
+| S2b-C3/C4 | Original cartesian quotient norm-basic opens, normalized Spec localization, full sheaf/geometric map comparison | U 31–34 |
+| S2b-D1/D2 | Nested quotient transition, local target iso and full open immersion | U 35–51 |
+| S2b-D3 | Pairwise original quotient overlap isos, strict triple common refinement, and original quotient-image saturation | U 52–54 |
+| **S2b-D3 full image intersection** | Actual \`image(Q_(U∩V)→Q_W)=image(Q_U→Q_W)∩image(Q_V→Q_W)\` for arbitrary U,V⊆W, proved through q_W saturation + source images + original surjectivity | **U iteration 55** |
+| **S2c quotient diagram** | **Build the REAL functor indexed by original affine curve opens, mapping U to Q_U and inclusions to the already proved actual t_UV. Establish the locally-directed diagram condition using the exact image intersection equality (iteration 55), then form the true Scheme colimit with canonical open chart immersions.** | **M — next first leaf** |
+| S2c global separatedness/quotient | Prove the glued scheme is separated and has the categorical quotient universal property, with actual original ordered source B→Sym² | M |
+| S2c diagonal | Compare original branch diagonal to collision jet/quadratic ramification and universal length-two divisor | M |
+| S3/S4 | Descend the actual ordered finite-flat double and its Cartier ideal, prove original universal effective degree-two divisor | M |
+| M1–M4 | Global smooth original Green O(p), genus-normalized Bergman and theta/metric insertion | M |
+| R1–R4 | Original horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Original Haar/height/Hodge/component intersection and positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic Quillen/η/δ comparison | M |
+| Z1–Z4 | Original divisor/H⁰/unit arithmetic class pole and covering geometry | M |
+| D1–D3 | Faltings 2021 genuine moving semistable family/Green/period/δ | M |
+
+**Next bisection:** use Mathlib's \`AlgebraicGeometry.Gluing\` locally directed open-immersion functor machinery, with the ACTUAL index category of original affine opens. The order structure is inclusion of opens; the existing nested quotient transition \`t_{UV}\` already has identity/triple compatibility (iteration 35) and \`IsOpenImmersion\` (iteration 51). The newly proved image-intersection \`t_{TW}.opensRange=t_{UW}.opensRange∩t_{VW}.opensRange\` is the decisive local-directedness predecessor. Construct a genuine functor Q and a matching original ordered-pair diagram B with natural q; do not call the colimit \`Sym²\` or assert separatedness/quotient universality until their actual proof gates are met.
+
+**Acceptance:** source and gap ledger committed separately on existing Faltings branch, no Lean/Lake/CI/parser/kernel audit. Parshin untouched.
