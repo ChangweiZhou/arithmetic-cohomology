@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 
-/-! Source-level actual reciprocal-quadratic row sum. The existing cotangent
+/-! Actual reciprocal-quadratic row sum. The existing cotangent
 Mittag-Leffler theorem supplies the sum, then its exponential expression
 produces the eta-series row contribution. No row value is assumed. -/
 
@@ -39,7 +39,7 @@ theorem quadraticRow_hasSum (m : ℝ) (hm : 0 < m) :
         ((m : ℂ) * I - ((n : ℂ) + 1)) =
         -((m : ℂ) ^ 2 + ((n : ℂ) + 1) ^ 2) := by
       ring_nf
-      simp [Complex.I_sq]
+      simp [Complex.I_sq, sub_eq_add_neg]
     rw [he]
     field_simp [hm0, hd]
     <;> ring_nf
