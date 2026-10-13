@@ -12,6 +12,7 @@ frame-built doubleTwistDownCommutes or the global S6 insertion maps.
 -/
 
 #print axioms ArithCoh.DRR.Divisor.originalIdealPresheafSwap
+#print axioms ArithCoh.DRR.Divisor.originalIdealPresheafSwap_symm
 #print axioms ArithCoh.DRR.Divisor.originalDoubleIdealAction
 #print axioms ArithCoh.DRR.Divisor.originalDoubleIdealActionSwapped
 #print axioms ArithCoh.DRR.Divisor.originalDoubleIdealAction_pure
