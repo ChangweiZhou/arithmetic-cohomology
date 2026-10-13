@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.ComplexFibreScalarAreaL2Equivalence
 public import RequestProject.Archimedean.ComplexFibreScalarUnitFormL2Equivalence
 public import RequestProject.Archimedean.ComplexFibreIntegratedGlobalGraph
+public import RequestProject.Archimedean.ComplexFibreScalarGraphCoordinatesCore
 
 /-!
 # The literal scalar closed graph and the original integrated unit-line graph
@@ -37,31 +38,6 @@ local instance complexFibreScalarClosedGraphPointBorelSpace : BorelSpace (Comple
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
-
-abbrev ComplexFibreScalarGraphAmbient :=
-  WithLp 2 (Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth O P A) ×
-    ComplexFibreScalarFormL2 C σ hSmooth P)
-
-/-- Literal smooth scalar pairs, using the existing scalar differential and
-the actual a.e.-class map, before any comparison with the unit-line graph. -/
-def complexFibreScalarGraphCoordinates :
-    complexFibreSmoothScalarSubmodule C σ hSmooth →ₗ[ℂ]
-      ComplexFibreScalarGraphAmbient C σ hSmooth P A :=
-  (WithLp.linearEquiv 2 ℂ _).symm.toLinearMap.comp
-    ((complexFibreSmoothScalarToAreaL2 C σ hSmooth P A).prod
-      ((complexFibreSmoothScalarFormToL2 C σ hSmooth P).comp
-        (complexFibreGlobalScalarDbar C σ hSmooth)))
-
-/-- The closed scalar graph is the closure of its independently specified
-literal smooth pairs, not a graph defined by transport. -/
-def complexFibreScalarClosedGraph :
-    Submodule ℂ (ComplexFibreScalarGraphAmbient C σ hSmooth P A) :=
-  (LinearMap.range (complexFibreScalarGraphCoordinates C σ hSmooth P A)).topologicalClosure
-
-theorem complexFibreScalarClosedGraph_isClosed :
-    IsClosed (complexFibreScalarClosedGraph C σ hSmooth P A :
-      Set (ComplexFibreScalarGraphAmbient C σ hSmooth P A)) :=
-  (LinearMap.range (complexFibreScalarGraphCoordinates C σ hSmooth P A)).isClosed_topologicalClosure
 
 /-- The actual scalar/unit coefficient equivalence expressed on the existing
 integrated smooth energy carrier. -/
