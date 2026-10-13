@@ -1,3 +1,7 @@
+## Checked update: original native H0-to-sections transport
+
+The original scheme base action, `HR_linearEquiv_of_iso`, H0 section equivalence and two native naturality squares now pass their narrow checks. Four producers and two ordinary audits yield eight standard-only reports. The actual sheaf map supplies the cohomology comparison; the square is proved rather than supplied. Five compatibility facades remain uncompiled. The same map's original Cartier-chart/reference specialization is next; global Mumford and DRR gaps remain.
+
 ## Checked update: original scalar-action cohomology carrier
 
 `SheafCohomology/SheafActionCohomologyCore` now checks the original cohomology functor maps, scalar-action module structure and `H'mapR`, with all five ordinary reports standard-only. The five exact-body compatibility facades remain uncompiled. The actual scheme action/cohomology-isomorphism and H0/sections comparison are the next bounded gates; no curve H4 or global Mumford completion follows yet.

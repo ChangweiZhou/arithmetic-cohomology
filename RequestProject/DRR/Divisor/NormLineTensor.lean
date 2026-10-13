@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.DRR.Divisor.PullbackChart
+public import RequestProject.DRR.Divisor.H0LinearSectionsCore
 public import RequestProject.DRR.Divisor.AffineChartSections
 public import RequestProject.DRR.Divisor.NormMultiplicative
 public import RequestProject.ClosedImmersion.ProjectivePushforward
@@ -93,40 +94,8 @@ def affineCommonFrames [CompactSpace X] (F G : X.Modules) (hF : LocallyRankOne F
 
 end Frames
 
-section H0
-
-variable {R : Type} [CommRing R] {Y : Scheme.{0}} (φ : R →+* Γ(Y, ⊤))
-
-/-- Degree-zero cohomology is global sections, with the target written as `Γ(F, ⊤)`. -/
-def H0Sec (F : Y.Modules) : HR φ F 0 ≃+ Γ(F, ⊤) := H0AddEquiv (modAb F) ⊤
-
-/-- `H⁰ ≃ sections` intertwines the `R`-action with multiplication by `φ(r)`. -/
-lemma H0Sec_smul (F : Y.Modules) (r : R) (x : HR φ F 0) :
-    H0Sec φ F (r • x) = baseSec φ ⊤ r • H0Sec φ F x := by
-  have h := H0AddEquiv_comp_mk₀ (⊤ : Y.Opens) (x : (modAb F).H' 0 ⊤) (baseAct φ F r)
-  rw [baseAct_app] at h
-  exact h
-
-variable [Algebra R Γ(Y, ⊤)]
-
-/-- **`H⁰(Y, F) ≅ Γ(Y, F)` as `R`-modules**, `R` acting on sections through `φ`. -/
-def H0LinearEquiv (hφ : ∀ r, algebraMap R Γ(Y, ⊤) r = φ r) (F : Y.Modules) :
-    HR φ F 0 ≃ₗ[R] RestrictScalars R Γ(Y, ⊤) Γ(F, ⊤) where
-  toFun x := (RestrictScalars.addEquiv R Γ(Y, ⊤) Γ(F, ⊤)).symm (H0Sec φ F x)
-  invFun y := (H0Sec φ F).symm (RestrictScalars.addEquiv R Γ(Y, ⊤) Γ(F, ⊤) y)
-  map_add' x y := by simp only [map_add]
-  map_smul' r x := by
-    rw [RingHom.id_apply, H0Sec_smul, ← RestrictScalars.addEquiv_symm_map_algebraMap_smul,
-      hφ, baseSec, resO_refl]
-  left_inv x := by simp
-  right_inv y := by simp
-
-end H0
-
-/-- `RestrictScalars R S M ≃ M` as `S`-modules. -/
-def rsLinearEquiv (R S M : Type*) [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M]
-    [Module S M] : RestrictScalars R S M ≃ₗ[S] M :=
-  { RestrictScalars.addEquiv R S M with map_smul' := fun _ _ => rfl }
+/-! The original H0/sections and scalar-restriction equivalences are re-exported
+unchanged from `H0LinearSectionsCore`. -/
 
 section NormClass
 
