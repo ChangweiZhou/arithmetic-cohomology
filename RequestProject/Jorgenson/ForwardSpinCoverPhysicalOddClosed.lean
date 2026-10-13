@@ -32,7 +32,8 @@ Dolbeault/Dirac graph, which needs the actual flat spin bundle,
 its equivariant section L² identification, and operator factor
 (2*delbar*adjoint(delbar) vs scalar Laplacian) fixed canonically.
 
-No Lean/Lake compilation/CI; SOURCE candidates only.
+The graph and restriction statements below concern the actual scalar operator.
+The intrinsic spin-line Dolbeault comparison is a separate interface.
 -/
 
 @[expose] public noncomputable section
@@ -60,7 +61,7 @@ theorem originalCoverPhysicalClosedLaplacian_graph_eq
 conjugation ambiguity in the Hilbert coefficient comparison. -/
 theorem spinCoverDeckSign_conj
     (c : SpinDoubleCoverKind) (p : ℤ × ℤ) :
-    Complex.conj (spinCoverDeckSign c p) = spinCoverDeckSign c p := by
+    (starRingEnd ℂ) (spinCoverDeckSign c p) = spinCoverDeckSign c p := by
   unfold spinCoverDeckSign
   cases h : (spinDoubleCoverParityEquiv c).symm p with
   | inl q => simp [h]
@@ -185,8 +186,7 @@ theorem originalCoverPhysicalOddClosedGraph_unique
       originalCoverPhysicalOddL2 c a b hb)
     (hp : p ∈ originalCoverPhysicalOddClosedGraphSubmodule c a b hb)
     (hz : p.1=0) : p.2=0 := by
-  have h := (originalCoverPhysicalClosedLaplacian c a b hb).
-    graph_fst_eq_zero_snd hp (by simpa [hz])
+  have h := (originalCoverPhysicalClosedLaplacian c a b hb).graph_fst_eq_zero_snd hp (by simpa [hz])
   exact Subtype.ext h
 
 /-- The original physical closed covering scalar Laplacian,
