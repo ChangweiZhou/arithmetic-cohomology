@@ -4,6 +4,7 @@ public import RequestProject.Mumford.OriginalS6ActualPositiveNormKCoordinate
 public import RequestProject.Mumford.OriginalS6HeightOneFixedReferenceQuadratic
 public import RequestProject.Mumford.OriginalS6ActualTensorFractionAtlas
 import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.RingTheory.Localization.LocalizationLocalization
 
 /-!
 # Original S6 G1.9: actual fixed-ideal norm is independent of omega atlas
@@ -124,6 +125,12 @@ variable {K : Type} [Field K] [NumberField K]
 
 local instance originalPrime : v.asIdeal.IsPrime := v.isPrime
 private abbrev S := Localization.AtPrime v.asIdeal
+
+-- K is the ORIGINAL fraction field of the number-field integer ring;
+-- localizing that ring at v does not change its fraction field.
+local instance originalLocalFractionRing : IsFractionRing (S v) K :=
+  IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
+    v.asIdeal.primeCompl (S v) K
 
 local instance originalCoeffAlgebra : Algebra (𝓞 K) Γ(E.D, ⊤) :=
   originalCartierAlgebra C E
