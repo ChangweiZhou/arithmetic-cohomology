@@ -1,3 +1,7 @@
+## 2026-10-13: original Cartier H0 chart map checked
+
+The native H0-to-chart map on the original finite-flat Cartier divisor is now proved equal to its intrinsic section comparison for a genuine sheaf chart. Chart-change composition and H0 factorization are checked too, with five ordinary standard-axiom reports. The original curve/divisor record cores passed; five atomic compatibility facades remain uncompiled. Actual omega/omega-squared chart construction, reference coordinates and the original fixed-ideal H4 squares are the next attachments. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_CARTIER_H0_CHART_2026-10-13.md`.
+
 ## Checked update: original native H0-to-sections transport
 
 The original scheme base action, `HR_linearEquiv_of_iso`, H0 section equivalence and two native naturality squares now pass their narrow checks. Four producers and two ordinary audits yield eight standard-only reports. The actual sheaf map supplies the cohomology comparison; the square is proved rather than supplied. Five compatibility facades remain uncompiled. The same map's original Cartier-chart/reference specialization is next; global Mumford and DRR gaps remain.

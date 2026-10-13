@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.DRR.MumfordCanonicalDivisorCrossEffect
+public import RequestProject.Mumford.OriginalS6DivisorH0ChartCore
 public import RequestProject.DRR.Divisor.NormLineTensor
 public import RequestProject.DRR.InsertionMaps.DeterminantDataPullback
 
@@ -60,16 +61,7 @@ private noncomputable def originalDivisorAlgebra :
 local instance : Algebra (𝓞 K) Γ(E.D, ⊤) :=
   originalDivisorAlgebra C E
 
-/-- The ORIGINAL H0 of a restricted geometric line as global sections
-of the original finite-flat Cartier divisor. Both sides carry the
-literal O_K action through the original geometric structural map. -/
-noncomputable def quotientH0ToSections (N : C.X.Modules) :
-    HR (baseHom (E.ι ≫ C.f))
-        ((Scheme.Modules.pullback E.ι).obj N) 0
-      ≃ₗ[𝓞 K]
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-        Γ((Scheme.Modules.pullback E.ι).obj N, ⊤) :=
-  H0LinearEquiv (baseHom (E.ι ≫ C.f)) (fun _ => rfl) _
+/-! The original H0/section chart maps are re-exported from `OriginalS6DivisorH0ChartCore`. -/
 
 /-- The original S6 quotient's integral determinant data, with its
 originally selected generic basis. This is NOT a new determinant
@@ -102,51 +94,7 @@ chosen. -/
     (originalQuotientSectionsData C E N hN).lattice =
       (originalQuotientH0Data C E N hN).lattice := rfl
 
-/-- The actual geometry supplies a presentation of a restricted sheaf
-by a chart module. Passing to H0 and then to genuine chart sections
-constructs this integral O_K-linear equivalence. -/
-noncomputable def quotientH0ToChartSections
-    (N : C.X.Modules) {ι : Type} {V : ι → E.D.Opens}
-    (k : ChartCocycle V)
-    (f : (Scheme.Modules.pullback E.ι).obj N ≅ chartModule V k) :
-    HR (baseHom (E.ι ≫ C.f))
-        ((Scheme.Modules.pullback E.ι).obj N) 0
-      ≃ₗ[𝓞 K]
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ(chartModule V k, ⊤) :=
-  (ArithCoh.PNCoh.HR_linearEquiv_of_iso
-      (baseHom (E.ι ≫ C.f)) f 0).trans
-    (H0LinearEquiv (baseHom (E.ι ≫ C.f)) (fun _ => rfl) _)
-
-/-- A chart change acts on the true *coefficient-section* module.
-The map is induced by genuine H0 functoriality and the actual
-geometric sheaf comparison `f`, not an invented norm map. -/
-noncomputable def divisorSectionsToChartSections
-    (N : C.X.Modules) {ι : Type} {V : ι → E.D.Opens}
-    (k : ChartCocycle V)
-    (f : (Scheme.Modules.pullback E.ι).obj N ≅ chartModule V k) :
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ((Scheme.Modules.pullback E.ι).obj N, ⊤)
-      ≃ₗ[𝓞 K]
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ(chartModule V k, ⊤) :=
-  (quotientH0ToSections C E N).symm.trans
-    (quotientH0ToChartSections C E N k f)
-
-/-- The exact relation between the original geometric and chart H0
-coordinates. In particular there is no undetermined comparison scalar
-at this stage. -/
-theorem quotientH0ToChartSections_factor
-    (N : C.X.Modules) {ι : Type} {V : ι → E.D.Opens}
-    (k : ChartCocycle V)
-    (f : (Scheme.Modules.pullback E.ι).obj N ≅ chartModule V k)
-    (x : HR (baseHom (E.ι ≫ C.f))
-      ((Scheme.Modules.pullback E.ι).obj N) 0) :
-    divisorSectionsToChartSections C E N k f
-      (quotientH0ToSections C E N x) =
-    quotientH0ToChartSections C E N k f x := by
-  simp only [divisorSectionsToChartSections, LinearEquiv.trans_apply,
-    LinearEquiv.symm_apply_apply]
+/-! The original H0/section chart maps are re-exported from `OriginalS6DivisorH0ChartCore`. -/
 
 /-- The original S6 determinant coordinates, transported to a genuinely
 geometric chart representation of the original divisor's line sheaf.

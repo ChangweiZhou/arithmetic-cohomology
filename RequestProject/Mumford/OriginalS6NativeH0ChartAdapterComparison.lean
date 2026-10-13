@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Mumford.OriginalS6NativeH0SheafIsoNaturality
+public import RequestProject.Mumford.OriginalS6DivisorH0ChartCore
 public import RequestProject.Mumford.OriginalS6H0IntrinsicAtlasNaturality
 public import RequestProject.Mumford.OriginalS6DivisorSectionCoordinates
 
@@ -67,25 +68,7 @@ local instance originalCoeffAlgebra :
     Algebra (𝓞 K) Γ(E.D, ⊤) :=
   originalCartierAlgebra C E
 
-/-- The actual S6 quotient H0 chart adapter, defined through
-native cohomology on the original module sheaf, equals the
-genuine intrinsic section comparison on the unchanged
-original Cartier divisor E for ANY real sheaf chart f. -/
-theorem quotientH0ToChartSections_eq_intrinsic
-    (N : C.X.Modules)
-    {ι : Type} {V : ι → E.D.Opens}
-    (k : ChartCocycle V)
-    (f : (Scheme.Modules.pullback E.ι).obj N ≅ chartModule V k) :
-    quotientH0ToChartSections C E N k f =
-      (quotientH0ToSections C E N).trans
-        ((originalRestrictedIntrinsicChartEquiv (R := 𝓞 K) f)
-          .restrictScalars (𝓞 K)) := by
-  simpa only [quotientH0ToChartSections, quotientH0ToSections,
-    originalRestrictedIntrinsicChartEquiv, LinearEquiv.trans_assoc]
-    using
-      (originalH0LinearEquiv_natural
-        (baseHom (E.ι ≫ C.f))
-        (fun _ => rfl) f)
+/-! The original Cartier H0-chart comparison is re-exported from `OriginalS6DivisorH0ChartCore`. -/
 
 /-- The NATIVE original S6 omega quotient H0-chart adapter
 and the independently constructed intrinsic original omega

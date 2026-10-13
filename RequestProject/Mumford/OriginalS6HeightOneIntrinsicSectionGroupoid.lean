@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Mumford.OriginalS6AtlasIntrinsicSectionComparison
+public import RequestProject.Mumford.OriginalS6DivisorH0ChartCore
 public import RequestProject.Mumford.OriginalS6HeightOneAtlasChangeGroupoid
 
 /-!
@@ -51,43 +52,7 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
-section AbstractIntrinsicSectionComparison
-
-variable {Y : Scheme.{0}} {R : Type*}
-  [CommRing R] [Algebra R Γ(Y, ⊤)]
-  {L M N : Y.Modules}
-
-/-- The genuine B-linear action of one original sheaf chart
-presentation on the SAME underlying global sections, with an
-explicit restriction-of-scalars to the original arithmetic R. -/
-noncomputable def originalRestrictedIntrinsicChartEquiv (f : L ≅ M) :
-    RestrictScalars R Γ(Y, ⊤) Γ(L, ⊤) ≃ₗ[Γ(Y, ⊤)]
-      RestrictScalars R Γ(Y, ⊤) Γ(M, ⊤) :=
-  (rsLinearEquiv R Γ(Y, ⊤) Γ(L, ⊤)).trans
-    ((appLinearEquiv f ⊤).trans
-      (rsLinearEquiv R Γ(Y, ⊤) Γ(M, ⊤)).symm)
-
-/-- EXACT original chart comparison between two geometrically
-given presentations f,g of the SAME sheaf L. The source and
-target are genuine R-restricted sections, not independent lines. -/
-theorem originalRestrictedIntrinsicChartEquiv_change
-    (f : L ≅ M) (g : L ≅ N) :
-    (originalRestrictedIntrinsicChartEquiv (R := R) f).symm.trans
-      (originalRestrictedIntrinsicChartEquiv (R := R) g) =
-    (rsLinearEquiv R Γ(Y, ⊤) Γ(M, ⊤)).trans
-      ((appLinearEquiv (f.symm ≪≫ g) ⊤).trans
-        (rsLinearEquiv R Γ(Y, ⊤) Γ(N, ⊤)).symm) := by
-  -- The restriction-of-scalars linear equivalences have
-  -- literal identity underlying functions. Only the two
-  -- original sheaf maps remain after erasing their wrappers.
-  apply LinearEquiv.ext
-  intro x
-  change g.hom.app ⊤ (f.inv.app ⊤ x) =
-    ((f.symm ≪≫ g).hom.app ⊤) x
-  rw [Scheme.Modules.Hom.comp_app]
-  rfl
-
-end AbstractIntrinsicSectionComparison
+/-! The exact intrinsic section comparison is re-exported from `OriginalS6DivisorH0ChartCore`. -/
 
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K)
