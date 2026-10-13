@@ -1,6 +1,4 @@
 import RequestProject.RelativeCanonical.GeneratingSectionLineCoordinates
-import RequestProject.ProjectiveFiniteness.ModuleSections
-import RequestProject.TwistGeneration.ChartMapGluing
 
 /-!
 # Detect equality of ACTUAL module SHEAF morphisms on genuine generating sections
@@ -63,7 +61,6 @@ theorem sheafHom_eq_of_cover_generators
     f = g := by
   apply Scheme.Modules.hom_ext
   intro W
-  apply ModuleCat.hom_ext
   ext x
   have hSubcover : W ≤ ⨆ i, W ⊓ U i := by
     simp_rw [inf_comm W]
@@ -72,12 +69,20 @@ theorem sheafHom_eq_of_cover_generators
     ⟨G.presheaf,G.isSheaf⟩
     (fun i => W ⊓ U i) W (fun i => homOfLE inf_le_left)
     hSubcover _ _ (fun i => ?_)
-  have hfW := ConcreteCategory.congr_hom
-    ((Scheme.Modules.Hom.mapPresheaf f).naturality (homOfLE
-      (inf_le_left : W ⊓ U i ≤ W)).op) x
-  have hgW := ConcreteCategory.congr_hom
-    ((Scheme.Modules.Hom.mapPresheaf g).naturality (homOfLE
-      (inf_le_left : W ⊓ U i ≤ W)).op) x
+  have hfW :
+      f.app (W ⊓ U i) (F.presheaf.map (homOfLE inf_le_left).op x) =
+        G.presheaf.map (homOfLE inf_le_left).op (f.app W x) := by
+    simpa only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] using
+      ConcreteCategory.congr_hom
+        ((Scheme.Modules.Hom.mapPresheaf f).naturality (homOfLE
+          (inf_le_left : W ⊓ U i ≤ W)).op) x
+  have hgW :
+      g.app (W ⊓ U i) (F.presheaf.map (homOfLE inf_le_left).op x) =
+        G.presheaf.map (homOfLE inf_le_left).op (g.app W x) := by
+    simpa only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] using
+      ConcreteCategory.congr_hom
+        ((Scheme.Modules.Hom.mapPresheaf g).naturality (homOfLE
+          (inf_le_left : W ⊓ U i ≤ W)).op) x
   change G.presheaf.map (homOfLE inf_le_left).op (f.app W x) =
     G.presheaf.map (homOfLE inf_le_left).op (g.app W x)
   rw [← hfW, ← hgW]
@@ -87,12 +92,20 @@ theorem sheafHom_eq_of_cover_generators
     (F.presheaf.map (homOfLE inf_le_left).op x)
   rw [← hr, Scheme.Modules.Hom.app_smul,
     Scheme.Modules.Hom.app_smul]
-  have hfU := ConcreteCategory.congr_hom
-    ((Scheme.Modules.Hom.mapPresheaf f).naturality (homOfLE
-      (inf_le_right : W ⊓ U i ≤ U i)).op) (s i)
-  have hgU := ConcreteCategory.congr_hom
-    ((Scheme.Modules.Hom.mapPresheaf g).naturality (homOfLE
-      (inf_le_right : W ⊓ U i ≤ U i)).op) (s i)
+  have hfU :
+      f.app (W ⊓ U i) (F.presheaf.map (homOfLE inf_le_right).op (s i)) =
+        G.presheaf.map (homOfLE inf_le_right).op (f.app (U i) (s i)) := by
+    simpa only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] using
+      ConcreteCategory.congr_hom
+        ((Scheme.Modules.Hom.mapPresheaf f).naturality (homOfLE
+          (inf_le_right : W ⊓ U i ≤ U i)).op) (s i)
+  have hgU :
+      g.app (W ⊓ U i) (F.presheaf.map (homOfLE inf_le_right).op (s i)) =
+        G.presheaf.map (homOfLE inf_le_right).op (g.app (U i) (s i)) := by
+    simpa only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] using
+      ConcreteCategory.congr_hom
+        ((Scheme.Modules.Hom.mapPresheaf g).naturality (homOfLE
+          (inf_le_right : W ⊓ U i ≤ U i)).op) (s i)
   rw [hfU, hgU, hfg i]
 
 end ArithCoh.RelativeCanonical

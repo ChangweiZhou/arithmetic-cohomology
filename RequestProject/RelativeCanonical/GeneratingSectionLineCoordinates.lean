@@ -1,6 +1,6 @@
 import RequestProject.RelativeCanonical.SectionFrameIso
-import RequestProject.RelativeCanonical.LineCoordinates
-import RequestProject.TwistGeneration.ChartMapGluing
+import RequestProject.RelativeCanonical.ModuleLineCoordinatesCore
+import RequestProject.TwistGeneration.ChartMapCore
 
 /-!
 # Coordinates normalized by the ACTUAL generating section of a line sheaf
@@ -33,7 +33,7 @@ noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Opposite
-open ArithCoh.Geom
+open ArithCoh.Geom ArithCoh.Curves
 
 namespace ArithCoh.RelativeCanonical
 
@@ -49,6 +49,8 @@ def generatingSectionTrivialOn : ModuleTrivialOn F U where
     let e := sectionFrameCoordinates F U s hs W hW
     let e' := sectionFrameCoordinates F U s hs W' (h.trans hW)
     apply e'.injective
+    change e' (e'.symm (F.presheaf.map (homOfLE h).op x)) = _
+    rw [e'.apply_symm_apply]
     change (F.presheaf.map (homOfLE h).op x) =
       (resO h (e.symm x)) •
         F.presheaf.map (homOfLE (h.trans hW)).op s
@@ -58,7 +60,12 @@ def generatingSectionTrivialOn : ModuleTrivialOn F U where
         F.presheaf.map (homOfLE (h.trans hW)).op s := by
       rw [← ConcreteCategory.comp_apply, ← F.presheaf.map_comp]
       rfl
-    rw [← hrestr, ← F.map_smul]
+    rw [← hrestr]
+    change F.presheaf.map (homOfLE h).op x =
+      X.presheaf.map (homOfLE h).op (e.symm x) •
+        F.presheaf.map (homOfLE h).op
+          (F.presheaf.map (homOfLE hW).op s)
+    rw [← F.map_smul]
     change F.presheaf.map (homOfLE h).op x =
       F.presheaf.map (homOfLE h).op (e (e.symm x))
     rw [e.apply_symm_apply]
