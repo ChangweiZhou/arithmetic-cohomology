@@ -630,3 +630,31 @@ but matching its nonreduced jet/residue determinant
 metric with this off-diagonal family still remains
 M, as do full Green atlas and theta descent.
 No new independent norm definition. Not compiled.
+
+
+## Iteration 96 — gap 3: canonical schematic image of ORIGINAL D₂ inside X_ℂ×Q
+
+The genuinely finite original total base change T_B→T_Q
+(iteration 91) now yields a FINITE map
+`h:D₂→X_ℂ×Q` from the true original doubled
+product-ideal Cartier scheme. The new
+`ComplexFibreOriginalSymmetricIncidenceImage.lean`
+forms the **actual scheme-theoretic image**
+`Z=(ker h).subscheme⊂X_ℂ×Q`, not a
+reduced support or synthetic symmetric-square quadratic.
+
+It derives the closed immersion `Z↪T_Q` and true
+factorization `D₂→Z↪T_Q`. Finiteness implies
+closedness of `range h`, hence the original image
+support equals the actual set-theoretic incidence
+image, and the map `D₂→Z` is surjective on all
+scheme points, not only complex closed points.
+
+This creates a **canonical closed-subschema candidate**
+for the universal effective degree-two divisor;
+critically, it does NOT prove its ideal is invertible
+or that `Z→Q` is finite flat of rank two. Need
+local invariant algebra/image ideal comparison
+along original quotient charts, including the
+diagonal nilpotents, to discharge those obligations.
+Status U, not compiled.
