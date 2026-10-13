@@ -2384,3 +2384,51 @@ This is a substantial **common-refinement triple coherence** producer. The still
 **Next bisection:** begin with pinned Mathlib \`AlgebraicGeometry.Gluing\` /\`Scheme.GlueData\` definitions, not an ad hoc equality of pullbacks. Identify the exact pairwise open overlaps \`Q_T→Q_U,Q_V\`, prove the inverse and identity transitions and the triple cocycle after restriction to the actual common triple Q_R. Then feed them to the genuine scheme gluing constructor. Global separatedness and universal quotient properties remain separate obligations.
 
 **Acceptance:** source+gap update committed on existing Faltings branch only. No Lean/Lake/CI/kernel proof check; no new branch or Parshin edits.
+
+
+## Iteration 54 — saturation of ACTUAL original quotient image by the genuine ordered-source open (U)
+
+**Starting HEAD:** \`b0dfc2c1dd072636355fb77e6fc7695fd6f6f561\`.
+**New source commit:** \`fcd2b6e9fd79471dabe6565fb43a332dbabdf0d3\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedImageSaturation.lean\`.
+
+### Backward bisection and source amendment
+
+The pairwise quotient overlap datum from iteration 52 and the strict triple refinement from iteration 53 cannot be fed into an effective gluing theorem without showing the **intersection of quotient chart images corresponds to the actual intersection of the original curve charts**. A subtle mathematical issue is that quotient-image intersection need not be the image of an arbitrary source intersection unless those source opens are **saturated for the quotient**.
+
+Here saturation is proved from ACTUAL already constructed original geometry, not assumed. For any original nested affine U⊆V let \`r_{UV}:B_U→B_V\` and \`t_{UV}:Q_U→Q_V\` be the genuine original source and finite-invariant-target open immersions, and \`q_V:B_V→Q_V\` the actual quotient chart morphism. The original quotient image open \`I_{UV}\` was constructed in iteration 50 as the union of true invariant norm-principal quotient opens \`D_{Q_V}(Nτ_V(v))\` whose full original inverse images \`D_{B_V}(Nτ_V(v))\` lie inside \`image(r_{UV})\`. The new source proves the genuine scheme-open equality
+\[
+    q_V^{-1}(I_{UV})=\operatorname{image}(r_{UV})\subseteq B_V.
+\]
+
+The forward direction uses the original exact \`q_V^{-1}D_{Q_V}(Nτ(v))=D_{B_V}(Nτ(v))\` (iteration 31) and the literal containment indexed by the original norm witness; the reverse direction lifts a given source point along the genuine open immersion \`r_{UV}\`, applies the ACTUAL scheme equality \`r_{UV}≫q_V=q_U≫t_{UV}\` (iteration 35) and the exact quotient image equality \`range(t_{UV})=I_{UV}\` (iteration 50). The result holds for all underlying scheme points and the full nilpotent-sheaf-defined principal opens, not merely selected complex points.
+
+**This is a source-level candidate**, with no Lean/Lake/kernel/axiom receipt. It does not by itself establish any image-intersection equality or completed global gluing.
+
+### Remaining gaps after iteration 54
+
+| ID | Exact missing original producer | Status |
+|---|---|---|
+| G-0 | Lean/parser/elaborator/kernel/axiom validation of original symmetric-quotient candidates 9–54 | U |
+| J-0/I-0 | Narrow original first-jet and point-insertion cokernel filtration endpoints | Reported focused-checked P only for named endpoints |
+| I-1 | Actual geometric product-ideal length-two cokernel, supported H¹/Čech/S6 and determinant norm | M |
+| S1c/S1d | Original affine pair atlas and real finite local q_U | U 17–20 |
+| S2a/S2b | Original ring restriction/cocycles, fixed localization and norm-stable affine-cover machinery | U 21–30 |
+| S2b-C3/C4 | Cartesian principal quotient opens, normalized Spec localization and exact original localized ring-map comparison | U 31–34 |
+| S2b-D1/D2 | Nested original quotient transitions, local/target iso, global injectivity/image/open immersion | U 35–51 |
+| S2b-D3 | Pairwise original quotient overlap maps/isos and strict common-triple original refinement | U 52–53 |
+| **S2b-D3 saturated images** | \`q_V^{-1}(image(t_{UV}))=image(r_{UV})\` as equality of ACTUAL original scheme opens | **U iteration 54** |
+| **S2b-D3 image intersections** | **For U,V⊆W, prove \`image(Q_{U∩V}→Q_W)=image(Q_U→Q_W)∩image(Q_V→Q_W)\` as actual scheme Zariski opens, using q_W-surjectivity and the just-proved saturation.** | **M — first next leaf** |
+| S2c effective gluing | Build original quotient diagram over all affine opens, prove locally-directed compatibility and construct colimit/global Sym² as a real scheme with open chart maps | M |
+| S2c separated/universality/diagonal | Original separated global quotient, categorical coequalizer and actual diagonal collision/branch normalization | M |
+| S3/S4 | Descend genuine original finite-flat universal D and Cartier ideal as universal effective degree-two divisor | M |
+| M1–M4 | Smooth global original Green O(p), Bergman normalization and metric/theta insertion | M |
+| R1–R4 | Horizontal/vertical/infinite/principal actual arithmetic RR | M |
+| V1/H1 | Haar/height/Hodge/vertical intersection/effectivity positivity | M |
+| N1/N2 | Original Mumford/Noether and elliptic Quillen/η/δ | M |
+| Z1–Z4 | Genuine divisor/H⁰/unit zeta and class pole/cover geometry | M |
+| D1–D3 | Faltings 2021 real semistable family and moving Green/period/δ | M |
+
+**Next bisection:** for actual affine U,V⊆W, use the real original ordered pair open locus \`W_U∩W_V=W_{U∩V}\` proved in iteration 23, and the real image equality for the nested source immersions from iteration 36 to deduce their original source intersection inside B_W. Pullback the three corresponding **quotient** image opens along actual surjective \`q_W\`, apply the saturation theorem and original source intersection, and use surjectivity to conclude exact quotient image intersection. That proves the pairwise-overlap compatibility needed by Mathlib's \`IsLocallyDirected\` colimit gluing.
+
+**Acceptance:** source+updated gap list committed directly to existing Faltings branch; no Lean/Lake/CI/kernel certification.
