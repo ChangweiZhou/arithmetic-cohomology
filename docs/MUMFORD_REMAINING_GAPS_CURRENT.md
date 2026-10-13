@@ -1,3 +1,9 @@
+## 2026-10-13: actual arithmetic conormal determinant lines checked
+
+RankFrameTransitionsCore and DeterminantCocycleCore now certify the original actual frame matrices and determinant/inverse-determinant cocycles. OriginalArithmeticConormalDeterminantLines applies them to the proved frames of the literal global arithmetic conormal. The two globally assembled lines are locally rank one, and their actual transition functions cancel. All three producers and seven ordinary standard-axiom reports passed on the first check.
+
+The two broad compatibility facades preserve imports and declaration bodies but remain UNCOMPILED. The next obligations are actual evaluation and ambient canonical-line attachment, then intrinsic exterior/adjunction identification and the remaining normalized trace, S6 lattice and canonical Mumford section/orders/descent comparisons. See MUMFORD_ACTUAL_CONORMAL_DETERMINANT_LINES_2026-10-13.md.
+
 ## 2026-10-13: original global arithmetic conormal frames checked
 
 OriginalGlobalConormalFrames now derives genuine local free frames of the literal global conormal for the original LCI arithmetic embedding. The map uses the actual embedding kernel, canonical affine restriction/pullback comparisons and the original quotient coordinate map. Ideal quasicoherence is derived by the checked closed-immersion theorem. The regular equations supply the conormal basis; no additional frame, rank or quasicoherence conclusion is assumed.
