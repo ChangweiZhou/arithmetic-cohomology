@@ -175,17 +175,16 @@ noncomputable def originalDoubleSupportedShortComplexIso
     (Iso.refl _)
     (originalOuterCokernelIsoSupport C E F N hN)
     (by
+      -- The original supported injection is by DEFINITION
+      -- e_inner.inv followed by the raw categorical cokernel map.
+      -- Transporting forward through e_inner cancels this inverse.
       change
         (originalInnerCokernelIsoSupport C E F N hN).hom ≫
-          originalInnerSupportToDoubleQuotient C E F N hN =
-        (originalInnerCokernelIsoSupport C E F N hN).inv ≫
-          (originalDoubleRawCokernelShortComplex C E F N).f
-          |>.comp (𝟙 _)
-      -- The literal first raw map is composed after inverse
-      -- of the actual cokernel transport.
-      dsimp [originalInnerSupportToDoubleQuotient,
-        originalDoubleRawCokernelShortComplex]
-      simp only [Category.assoc, Iso.hom_inv_id_assoc, Category.id_comp])
+          ((originalInnerCokernelIsoSupport C E F N hN).inv ≫
+            (originalDoubleRawCokernelShortComplex C E F N).f) =
+        (originalDoubleRawCokernelShortComplex C E F N).f ≫ 𝟙 _
+      rw [← Category.assoc,
+        Iso.hom_inv_id, Category.id_comp, Category.comp_id])
     (by
       -- Check commutativity on the original canonical epi
       -- N -> coker(N(-F)(-E) -> N).
