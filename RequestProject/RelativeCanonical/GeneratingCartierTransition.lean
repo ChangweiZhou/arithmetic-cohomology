@@ -36,7 +36,7 @@ noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open ArithCoh.Geom
+open ArithCoh.Geom ArithCoh.Curves
 
 namespace ArithCoh.RelativeCanonical
 
@@ -80,6 +80,7 @@ theorem regularEquationGeneratingTransition_mul
     generatingSectionTransition_mul_generator I.toModules U.1 s hs
       s' hs' W hWU hWV
   have hring := congrArg (fun z : Γ(I.toModules,W) => I.toModulesι.app W z) hsec
+  dsimp only [s, s'] at hring
   rw [Scheme.Modules.Hom.app_smul,
     I.toModulesι_app_restrict hWU,
     I.toModulesι_app_restrict hWV,

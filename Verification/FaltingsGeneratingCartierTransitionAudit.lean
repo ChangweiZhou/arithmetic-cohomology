@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.GeneratingCartierTransition
+
+#print axioms ArithCoh.RelativeCanonical.regularEquationGeneratingTrivialOn
+#print axioms ArithCoh.RelativeCanonical.regularEquationGeneratingTransition_mul
+#print axioms ArithCoh.RelativeCanonical.regularEquation_cancel_on_open
