@@ -40,6 +40,15 @@ over the chart ring S. Quotients S/I are generally not projective over
 S for an effective Cartier divisor; incorrectly requiring that would
 make this geometric producer inapplicable.
 
+Even projectivity over R is NOT automatic on an arbitrary affine open of
+a globally finite-flat divisor: for R=Z, S=Z[t], the divisor V(t) is
+Spec Z, but after restricting to the affine open D(p), its coordinate
+ring is Z[1/p], not a finite Z-module. Therefore the hypotheses on
+quotient projectivity/determinant data cannot simply be discharged by
+citing finite-flatness of the GLOBAL divisor. Either use an affine chart
+whose supported piece is finite projective over R, or descend the
+comparisons through the original global Čech/S6 supported model.
+
 Source-only candidate. No Lean compilation or executed axiom audit.
 -/
 
