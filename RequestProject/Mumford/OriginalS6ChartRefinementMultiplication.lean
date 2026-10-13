@@ -150,4 +150,59 @@ theorem chartRefinementSections_mul
 
 end ActualChartCoverRestriction
 
+
+section ActualRefinementCoherence
+
+variable {X : Scheme.{0}} {ι κ λ : Type}
+  (U : ι → X.Opens) (V : κ → X.Opens)
+  (W : λ → X.Opens)
+  (τ : κ → ι) (σ : λ → κ)
+  (hτ : ∀ j, V j ≤ U (τ j))
+  (hσ : ∀ k, W k ≤ V (σ k))
+
+/-- The TRUE transition equation remains the literal restriction
+of the ORIGINAL one through two successive affine refinements.
+This is actual composition of structure-sheaf restrictions,
+not equality of two norm lines. -/
+theorem chartCocycleRefines_comp
+    (g : ChartCocycle U) (h : ChartCocycle V)
+    (k : ChartCocycle W)
+    (hg : ChartCocycleRefines U V τ hτ g h)
+    (hh : ChartCocycleRefines V W σ hσ h k) :
+    ChartCocycleRefines U W (τ ∘ σ)
+      (fun j => (hσ j).trans (hτ (σ j))) g k := by
+  intro j j'
+  rw [hh j j', hg (σ j) (σ j'), resO_resO]
+
+/-- **Three-cover coherence on ACTUAL compatible chart sections**:
+restricting U→V→W gives LITERALLY the same section map as
+restricting directly U→W.
+
+Together with `chartRefinementSections_mul` this proves that
+actual chart multiplication is functorial through iterated
+refinements (including triple-overlap refinements), before
+passing to determinant or norm lines. -/
+theorem chartRefinementSections_comp
+    (g : ChartCocycle U) (h : ChartCocycle V)
+    (k : ChartCocycle W)
+    (hg : ChartCocycleRefines U V τ hτ g h)
+    (hh : ChartCocycleRefines V W σ hσ h k) :
+    (chartRefinementSections V W σ hσ h k hh).comp
+      (chartRefinementSections U V τ hτ g h hg) =
+    chartRefinementSections U W (τ ∘ σ)
+      (fun j => (hσ j).trans (hτ (σ j))) g k
+      (chartCocycleRefines_comp U V W τ σ hτ hσ g h k hg hh) := by
+  apply LinearMap.ext
+  intro s
+  apply ChartSec.ext'
+  intro j
+  change resO (inf_le_inf le_rfl (hσ j))
+      (resO (inf_le_inf le_rfl (hτ (σ j)))
+        (s.1 (τ (σ j)))) =
+      resO (inf_le_inf le_rfl ((hσ j).trans (hτ (σ j))))
+        (s.1 (τ (σ j)))
+  rw [resO_resO]
+
+end ActualRefinementCoherence
+
 end ArithCoh.Mumford.OriginalS6Divisor
