@@ -16,9 +16,11 @@ normalization scalar or guessed rank.
 
 The original `IntegralDeterminantData` retains its own index type
 Fin(rank).  The locally derived basis has index Fin(rank B_v).
-Their equivalence is the ACTUAL `Basis.indexEquiv`; we explicitly
-reindex the local basis BEFORE taking a determinant, so the
-permutation sign is not silently thrown away.
+Its equality of rank with the original S6 Fin index is derived
+from the actual bases, and one FIXED order-preserving Fin cast
+is used for all atlases. The earlier independently chosen
+`Basis.indexEquiv` could introduce untracked permutation signs;
+this module now eliminates that ambiguity BEFORE taking a determinant.
 
 Define the true normalized scalar in the unchanged original
 S6 K-vector space by
@@ -76,14 +78,45 @@ variable {R K M : Type*}
   [AddCommGroup M] [Module R M]
   {n : ℕ}
 
-/-- The true transported local K-basis is indexed by the original
-S6 p.rank. `indexEquiv` records the finite index permutation,
-including its determinant sign. -/
+/-- A COHERENT reindexing of the local `Fin n` determinant
+coordinates into the original S6 `Fin p.rank` coordinates.
+The ranks agree because both are bases of the SAME generic
+module, but the equivalence is the identity-order cast
+determined by that equality — not an arbitrary choice of
+index permutation depending on the particular local basis.
+
+The previous implementation used `b.indexEquiv p.basis`,
+which selects an abstract cardinality equivalence for EACH
+atlas and can introduce unrelated determinant signs.
+This canonical cast fixes the missing normalization. -/
+noncomputable def canonicalReferenceIndexEquiv
+    (p : IntegralDeterminantData R K M)
+    (b : Module.Basis (Fin n) K (K ⊗[R] M)) :
+    Fin n ≃ Fin p.rank :=
+  Equiv.cast (congrArg Fin (by
+    have h := Fintype.card_congr (b.indexEquiv p.basis)
+    simpa only [Fintype.card_fin] using h))
+
+/-- The true local K-basis in the ORIGINAL S6 determinant
+reference index type. Every atlas of the same finite rank
+uses the SAME order-preserving Fin cast. -/
 noncomputable def localReferenceReindex
     (p : IntegralDeterminantData R K M)
     (b : Module.Basis (Fin n) K (K ⊗[R] M)) :
     Module.Basis (Fin p.rank) K (K ⊗[R] M) :=
-  b.reindex (b.indexEquiv p.basis)
+  b.reindex (canonicalReferenceIndexEquiv p b)
+
+/-- The resulting index comparison is independent of the local
+geometric basis whenever the finite index type is unchanged.
+This prevents hidden atlas-dependent permutation signs. -/
+theorem canonicalReferenceIndexEquiv_independent
+    (p : IntegralDeterminantData R K M)
+    (b c : Module.Basis (Fin n) K (K ⊗[R] M)) :
+    canonicalReferenceIndexEquiv p b =
+      canonicalReferenceIndexEquiv p c := by
+  -- Both casts depend only on the proposition `n = p.rank`;
+  -- equality proofs are proof-irrelevant.
+  rfl
 
 /-- The non-arbitrary, actual determinant-coordinate scalar
 relating the locally constructed basis b to the ORIGINAL S6
