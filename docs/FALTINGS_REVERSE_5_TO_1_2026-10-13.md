@@ -546,3 +546,42 @@ scheme-map existence and cancellation and feed
 iteration 87's already proved (conditional) colimit cocone.
 
 **Status:** source U-92. No Lean/kernel acceptance.
+
+
+## Iteration 93 — reverse gap 1: actual normalized Γ maps commute on nested principal refinements
+
+The previously constructed original geometric map
+`φ_s:S[1/s]→Γ(D_{B_U}(s),O)` (iteration 88)
+and its invariant-sheaf counterpart (iteration 83)
+agreed at each isolated original fixed principal open.
+Their naturality under RESTRICTION was still open.
+
+New module
+`ComplexFibreOriginalSymmetricFixedPrincipalNaturality.lean`:
+for ANY original fixed coefficients s,t of
+`S=Γ(B_U,O)^τ`, prove the ACTUAL original scheme
+open containment `D_B(s*t)⊆D_B(s)`; define the
+canonical localization homomorphism
+`ρ:S[1/s]→S[1/(s*t)]` using pinned
+`IsLocalization.Away.awayToAwayRight`; define the
+literal sheaf restriction on the true open immersion
+`D_B(s*t)→D_B(s)`.
+
+The source then proves **whole-ring commutativity**
+`res∘φ_s=φ_{s*t}∘ρ` by checking the original
+coefficient normalization on the actual scheme
+open restrictions and extending to arbitrary
+fractions using pinned `IsLocalization.ringHom_ext`.
+This is genuine one-chart Γ presheaf naturality,
+not an independent chart normalization axiom.
+
+**Remaining gap 1:** transport the same compatibility
+across TWO DISTINCT original affine curve opens
+U,V and their intersections; show the resulting
+equalizer is a sheaf on every original glued
+quotient-open W. Then use the gap-2 finite
+surjective target-chart restriction and local
+affine-target Γ factorization to discharge the
+iteration-87 nonaffine colimit consumer.
+
+**Status:** U-93 uncompiled candidate, no kernel receipt.
