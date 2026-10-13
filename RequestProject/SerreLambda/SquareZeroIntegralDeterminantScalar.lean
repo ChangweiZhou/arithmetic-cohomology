@@ -102,7 +102,10 @@ theorem determinantScalar_one_add_squareZero
           (LinearMap.toMatrix p.basis p.basis es.toLinearMap).det := by
             unfold determinantScalar
             rw [Module.Basis.det_apply]
-            rfl
+            apply congrArg Matrix.det
+            ext i j
+            simp only [Module.Basis.toMatrix_apply, LinearMap.toMatrix_apply,
+              LinearEquiv.coe_coe]
       _ = LinearMap.det es.toLinearMap :=
         LinearMap.det_toMatrix p.basis es.toLinearMap
   calc
