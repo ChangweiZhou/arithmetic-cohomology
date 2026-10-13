@@ -98,3 +98,44 @@ structure-sheaf descent). They remain open.
 
 **Validation:** source-only U, no Lean/Lake/CI/kernel; no arbitrary
 new metric or axiom was introduced.
+
+
+## Iteration 80 — gap 3: the ACTUAL original universal double over Q
+
+The existing geometry has the ORIGINAL ordered
+`D₂=V(ker(s₁)ker(s₂)) ⊂ T=X_ℂ×B` for
+`B=X_ℂ×_ℂ X_ℂ`, a genuine finite-flat degree-two
+`d:D₂→B` (source U), the actual involution `τ_D`, and
+its cartesian compatibility with the true base swap `τ_B`.
+The existing glued quotient q:B→Q is finite, surjective and
+swap invariant at source under the original smoothness.
+
+**First reverse missing edge:** the original family must carry
+a REAL, scheme-theoretic map to that same Q and be invariant
+under the original involution. This is not supplied by the
+topological orbit quotient alone.
+
+New source
+`ComplexFibreOriginalOrderedDoubleToSymmetric.lean`:
+construct `h=d≫q:D₂→Q`, derive `τ_D≫h=h` as a literal
+scheme-morphism equality from the original cartesian swap,
+and derive `IsFinite h` from the actual two finite factors.
+Both genuine tautological sections `j₁,j₂:B→D₂` are
+proved to compose with h to the same q:B→Q, including collision.
+
+**Gap-3 remaining:** this map D₂→Q is generally finite
+of generic rank FOUR, not itself the descended universal
+degree-two divisor. Construct the quotient of the actual
+D₂ by τ_D over Q and its canonical closed immersion into
+`X_ℂ×Q`, identify its inverse image under q with the original
+product Cartier ideal scheme (including nilpotent diagonal),
+and prove effective Cartier plus finite-flat RANK TWO on Q.
+Do not incorrectly identify the four-to-one composite with
+the desired descended rank-two map, and do not postulate
+faithfully flat q without proof.
+
+Gap 4's global metric atlas remains M; gap 5's terminal
+theorems remain M. Next, gap 2: scheme-map coequalizer
+gluing; then gap 1: local structure-sheaf descent.
+
+**Validation:** source-only U; no Lean/Lake/CI/kernel.
