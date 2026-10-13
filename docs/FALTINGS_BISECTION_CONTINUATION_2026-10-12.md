@@ -3248,3 +3248,67 @@ This is a new substantial source-level original categorical quotient result **FO
 **Next bisection:** to obtain the full categorical quotient in SCHEMES for arbitrary target Y, avoid the invalid shortcut "every invariant f locally lands in one target affine open." A stable finite-orbit source affine chart need not map into a single affine target without justified affineness/separatedness. Instead use the **true finite integral local maps q_U**, genuine original invariant-principal affine covers and the preimage descent of target affine opens to produce open subquotients. Show f maps each saturated original open into its specified target affine open, get unique local factors, prove their overlap agreements, and glue. Also separately audit global finiteness/cartesian local structure, essential for the saturation mechanism.
 
 **Acceptance:** code and gap ledger committed on existing \`codex/faltings-branch\`, no Lean/Lake/CI/compiler/kernel/axiom check, no new branch, Parshin untouched.
+
+
+## Iteration 70 — global q's true preimage of an actual quotient colimit chart is the original source pair open (U)
+
+**Starting head:** \`0f6f7c42e3c57fd119abbb5baf261f0bf74fd62f\`.
+**New source commit:** \`80385725a7d9d3c632bf7090c30663b876715cf9\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalGlobalSymmetricChartPreimage.lean\`.
+
+### Bisection and source amendment
+
+Iteration 69 adds a source-level unique global AFFINE-target factorization through the actual q:B→𝒬_glued. To extend to arbitrary target schemes and to establish finiteness of q, the essential independent geometric gate is the **cartesian chart locality of the SAME original q**. Merely knowing the quotient target 𝒬_glued is an open chart colimit and the map q restricts to q_U on j_U does not prove q⁻¹(ι_U(Q_U))=j_U(B_U): extra components of the source could lie over the target chart.
+
+Iteration 70 constructs the exact ORIGINAL ZARISKI open equality
+\[
+  q^{-1}\bigl(\iota_U(Q_U)\bigr)
+    = W_U = \operatorname{pr}_1^{-1}(U)\cap\operatorname{pr}_2^{-1}(U)
+    \quad\subset B=X_C\times_\mathbf C X_C.
+\]
+The source proof handles **all scheme points, not only rational/closed pairs**:
+1. Pick an actual B_V chart containing any point b∈B by iteration 18's original pair-open cover. The global q chart equation gives q(b)=ι_V(q_V(b_V)).
+2. If q(b) lies in ι_U(Q_U), the pinned **\`Scheme.IsLocallyDirected.ι_eq_ι_iff\`** for the SAME true quotient colimit diagram (iteration 57) supplies an ACTUAL lower quotient chart T with an actual z∈Q_T mapping to the same q_V(b_V) and the chosen Q_U point. This is not an invented quotient-fibre orbit classification.
+3. Apply the previous original saturated nested image formula **\`q_V^{-1}(range(t_TV))=range(r_TV)\`** from iteration 54 to the SAME local q_V. It yields a true b_T∈B_T mapping to b_V.
+4. Transport through strict original source inclusions \`r_TV≫j_V=j_T\`, \`r_TU≫j_U=j_T\`, giving b∈range(j_U)=W_U.
+5. Conversely, b∈W_U lifts through the genuine original chart j_U and the same global q chart equation ensures q(b)∈ι_U(Q_U).
+6. Conclude equality of Zariski opens on the actual original B; nilpotent-scheme structure is not being inferred from an assertion that all points are closed.
+
+The next **separate** missing producer is the scheme-level **CARTESIAN original local quotient square** from this exact open equality plus the previous original \`B_U≅W_U.toScheme\`, \`j_U≫q=q_U≫ι_U\`:
+\[
+\begin{CD}
+B_U @>{q_U}>> Q_U\\
+@V{j_U}VV @VV{\iota_U}V\\
+B @>{q}>> \mathcal Q_{\rm glued}.
+\end{CD}
+\]
+Use pinned \`IsOpenImmersion.isPullback\` and image/open equalities, not simply a topological equality. Finiteness of global q can then be obtained from actual local q_U once target-open locality/finite morphism stability is verified. Both remain M until produced.
+
+**Validation:** source U, no Lean/Lake/CI/parser/elaboration/kernel/axiom check; a generic colimit and nested saturation API is reused from previously uncompiled U sources.
+
+### Remaining gaps after iteration 70
+
+| ID | Exact first remaining original producer | State |
+|---|---|---|
+| G-0 | Lean/kernel/axiom verification for original symmetric quotient source 9–70 and true universal double | U, unchecked |
+| J-0/I-0 | Original narrow first-jet and point insertion cokernel short-exact producer | Separately reported checked P for exact named endpoints |
+| I-1 | Actual product-ideal/collision length-two quotient, H¹/Čech/S6/determinant/metric | M |
+| S1c–S2b | Original affine product atlas, local finite q_U, invariant norm-principal and mixed/triple overlap | U 17–55 |
+| S2c source/target | Original source and quotient colimit, actual global q with original chart equation, swap invariance and surjectivity | U 56–63 |
+| S2c global affine universal | Original ring equalizer, local affine quotient, global cocone and unique factorization into any affine Spec R | U 64–69 |
+| **S2c global chart OPEN saturation** | q preimage of each genuine quotient colimit chart equals the corresponding original ordered pair Zariski source W_U | **U iteration 70** |
+| **S2c original chart CARTESIAN** | **Show the same original chart commutative q_U/j_U/ι_U/q square is a SCHEME pullback, using the exact preimage equality and pinned open-immersion base-change.** | **M — next leaf** |
+| S2c global q finite/proper | Derive true finite morphism q from its cartesian local q_U pullbacks and target open cover; independently prove quotient target separated/proper | M |
+| S2c arbitrary-target quotient | Use actual chart saturation, local geometric affine target descents and overlap gluing to prove universality for arbitrary target scheme Y | M |
+| S2c diagonal/branch | Original ramified diagonal, collision jets and correct length-two quotient sheaf | M |
+| S3/S4 | Effective Cartier descent of original finite-flat universal double and universal degree-two divisor | M |
+| M1–M4 | Original global smooth Green O(p), canonical Bergman/Hodge measure, theta/determinant metric | M |
+| R1–R4 | Genuine original arithmetic RR horizontal/vertical/infinite/principal and decomposition | M |
+| V1/H1 | Haar/height/Hodge/component intersection/positivity | M |
+| N1/N2 | Mumford/Noether/elliptic η/δ/Quillen | M |
+| Z1–Z4 | Original effective divisor/H⁰-unit zeta/class pole and covers | M |
+| D1–D3 | Faltings 2021 semistable/plumbing moving Green, periods and δ | M |
+
+**Next iteration:** use the EXACT original source scheme j_U with already proved \`range(j_U)=W_U\`, the target open immersion ι_U and iteration-70 equality \`q^{-1}(ι_U.opensRange)=W_U\`. The original commuting j/q square and \`IsOpenImmersion.isPullback\` should construct the actual CARTESIAN square, then apply the local criteria for finiteness, finite presentation as appropriate. Keep global categorical quotient and universal double descent open.
+
+**Acceptance:** source and updated gap table committed on the original existing \`codex/faltings-branch\`, no new branch, Parshin unchanged, no Lean compilation.
