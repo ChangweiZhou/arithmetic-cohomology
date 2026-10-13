@@ -728,3 +728,56 @@ Iteration 24 attacks **A without a quotient assumption**. Let \`A→B\` be a gen
 **Next iteration:** use the already constructed \`τ_U\` and actual coordinate ring \`A_U\` to prove that a norm-like invariant \`h\cdot τ_U(h)\` yields a principal open stable under the ORIGINAL swap; show the corresponding sheaf restriction is an actual localization on affine \`B_U\`. The cover of arbitrary invariant opens will still require a finite-orbit avoidance argument and is not automatic. Do not assert effectivity of the global quotient until the actual principal-cover and gluing comparison are produced.
 
 **Acceptance:** new source committed to existing branch only, no Lean/Lake/CI/kernel or axiom proof receipt.
+
+
+## Iteration 25 — actual original swap-stable affine basic opens from orbit norms (U)
+
+**Starting head:** \`d4d39ed82de9d4f6974d3c86e7132fffbf0eca3c\`.
+**Lean source commit:** \`d76f7c4a0f3111dbc45c108707eef14fa43ee5fd\`.
+**New source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricInvariantNormOpen.lean\`.
+
+### Backward bisection and source amendment
+
+**S2b-B** starts by constructing actual invariant-principal opens, before proving they cover arbitrary original overlap. For real original affine \`U⊆X_C\`, use the already constructed \`B_U=U×_ℂU\`, its genuine scheme involution \`τ_U\` and its true section ring \`A_U=Γ(B_U,⊤)\`. For **every genuine a∈A_U**, iteration 25 constructs the ACTUAL fixed regular function
+\[
+   N_\tau(a)=a\,\tau_U^*(a)\in A_U^{\tau_U}.
+\]
+It then constructs the *true scheme-open* \`D(Nτ(a))\`, with its literal equality
+\[
+ D(N_\tau(a))=D(a)\cap\tau_U^{-1}D(a).
+\]
+This proves the open is swap-stable, including nilpotent/ nonclosed scheme points, without assuming existence of Sym² or equating genus-g affine charts with ℂ[x]. Pinned \`IsAffineOpen.basicOpen\` on actual affine B_U proves this is an affine open, while pinned \`isLocalization_away_of_isAffine\` supplies the **actual structure-sheaf** localization
+\[
+ A_U\to\Gamma(B_U,D(N_\tau(a)))
+\]
+at the same fixed norm.
+
+The module does not assert an arbitrary original overlap is covered by such invariant principal opens. Proving this requires producing an a whose principal basic open stays inside the target invariant open and contains the **whole finite orbit** {p,τ(p)}. That is an actual prime-avoidance/affine open basis problem, not an automatic consequence of \`N_\tau\`.
+
+### Remaining gaps after iteration 25
+
+| ID | First missing producer | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom verification for iterations 9–25 and inherited universal finite-flat geometry | U, unchecked |
+| S1c | Original common-affine and W_U≅B_U covering | U sources 17–19 |
+| S1d | Original finite q_U and genuine swap invariance | U source 20 |
+| S2a | Nested original invariant ring restriction and triple cocycle | U source 21–22 |
+| S2b geometry | True separated-curve affine intersections and original pair-chart overlap isomorphism | U source 23 |
+| **S2b-A** | Fixed-element \`IsLocalization.Away\` and canonical invariant-localization equivalence | U source iteration 24 |
+| **S2b-B1** | True original norm \`Nτ(a)\`, exact basic-open intersection and stability, actual sheaf localization on \`B_U\` | **U source iteration 25** |
+| **S2b-B2** | **Finite-orbit avoidance:** given arbitrary original swap-invariant open O and p∈O, choose actual a with p and τ(p) in D(a) and D(a)⊆O, so p∈D(Nτ(a))⊆O; prove an invariant-principal cover | **M, first next leaf** |
+| S2b-C | Construct the induced original restricted scheme swap \`τ|_{D(Nτ(a))}\`, prove compatible original section algebra involution and apply iteration-24 localization with actual sheaf maps | M |
+| S2b-D | Prove original overlap invariant sheaves and triple quotient-chart gluing | M |
+| S2c | Actual global Sym² quotient scheme and diagonal normalization | M |
+| S3,S4 | Universal original finite-flat double D/ordered base descends with true Cartier ideal and degree-two universal property | M |
+| I1–I3 | Original two-step insertion sheaf/Cech/S6 H0-H1, determinant sign/norm diagrams | M |
+| M1–M4 | Global smooth original Green O(p), canonical Bergman/Hodge area, metric insertion and theta descent | M |
+| R1–R4 | Horizontal/vertical/infinity/principal arithmetic RR geometry | M |
+| V1,H1 | Original Haar, Hodge/theta-height and component intersection/positivity | M |
+| N1,N2 | True original Mumford/Noether and elliptic Quillen δ/η normalizations via dedicated branches | M |
+| Z1–Z4 | Original global divisor↔H0/unit, class lattice zeta pole, Gaussian/reducibles, covers | M |
+| D1–D3 | True Faltings 2021 semistable/plumbing family and uniform Green/period/δ | M |
+
+**Next bisection S2b-B2:** inspect Mathlib's ordinary affine \`Spec\` finite-prime-avoidance and basic-open neighborhood lemmas, rather than repeating the already proved *homogeneous* projective avoidance. If no suitable pinned producer exists, prove from actual ideal \`I(Z)=\{f:D(f)⊆O\}\` and finite prime avoidance to separate the entire two-point orbit. Distinguish the Zariski topology on the scheme from the analytic topology of complex rational points.
+
+**Acceptance:** new Lean source committed to existing branch; no compiler, CI, axiom report or proof acceptance. Original global quotient is not claimed complete.
