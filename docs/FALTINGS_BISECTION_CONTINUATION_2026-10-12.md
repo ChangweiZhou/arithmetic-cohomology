@@ -2649,3 +2649,66 @@ This is a concrete candidate for the necessary global map precursor; it does not
 **Next bisection:** prove \`(BDiagram ⋙ Scheme.forget).IsLocallyDirected\` using the original source-image intersection lemma of iteration 55 and TRUE source injectivity. Then use pinned \`Scheme.IsLocallyDirected.isColimit\` to construct the source diagram colimit. Prove the induced map \`colimit BDiagram→B\` is an isomorphism from the actual covering by j_U, via the source cocone/universal property or a locally directed open-cover comparison. Then the original global q is the resulting map induced by the original source-to-quotient natural transformation.
 
 **Acceptance:** source and separate updated gap list committed to existing Faltings branch, no Lean/Lake/CI/kernel verification or Parshin edits.
+
+
+## Iteration 59 — actual original ordered-pair locally-directed Scheme colimit and canonical ambient B map (U)
+
+**Starting HEAD:** \`d1cd8c7e44678df3fd1e4c7a34f7ae0a271d0d77\`.
+**New source commit:** \`de981deac49d3571fd6bc813f6d5cf464bb7ef79\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalOrderedPairColimit.lean\`.
+
+### Backward bisection and concrete source amendment
+
+The original quotient colimit \`𝒬_glued=colimit Q\` and the compatible true local quotient maps \`q_U:B_U→Q_U\` do not yet give a morphism from the ORIGINAL ambient ordered parameter B without showing \`B=colimit BDiagram\`. The new source tackles the source part independently, using no quotient representability theorem.
+
+For every genuine original affine U,V⊆W, iteration 55 already proves
+\[
+ image(B_{U\cap V}\to B_W)
+   =image(B_U\to B_W)\cap image(B_V\to B_W)
+\]
+as a TRUE scheme open equality. The corresponding \`B_U→B_W\` are genuine open immersions and therefore injective on all underlying scheme points. Together with strict original triple restriction laws (iteration 22), this verifies the pinned \`Functor.IsLocallyDirected.cond\` for the actual \`BDiagram⋙Scheme.forget\`: points of B_U,B_V mapping equally into a third B_W lift to one real point of the original intersection B_(U∩V), whose two projections are exactly the given points.
+
+Pinned \`Scheme.IsLocallyDirected\` then supplies the actual SCHEME colimit
+\[
+  \mathcal B_{\mathrm{glued}}
+      :=\operatorname{colim}_{U\in X_{\mathbf C}.\mathrm{affineOpens}}
+          \bigl(U\times_{\mathbf C}U\bigr)
+\]
+with the genuine canonical source-chart open immersions. The new source constructs the ACTUAL ambient map
+\[
+  \gamma:\mathcal B_{\mathrm{glued}}\to
+      B=X_{\mathbf C}\times_{\mathbf C}X_{\mathbf C}
+\]
+by \`colimit.desc\` on the ORIGINAL j_U cocone from iteration 58, and proves the exact chart restriction equality \`colimit.ι_U≫γ=j_U\` for all true original U.
+
+**Critical boundary:** proving \`γ\` is an **isomorphism of schemes** is still a separate gap. The original W_U open cover of B from iterations 17–19 strongly suggests it: the source colimit maps are jointly covering, the j_U are true opens and their overlap scheme is exactly the original B_(U∩V). But none of those alone is a kernel-checked inverse. This module does not yet construct the global original quotient morphism \`B→𝒬_glued\`, and does not claim symmetric-square quotient universality or global separatedness. Source remains U, uncompiled.
+
+### Remaining gaps after iteration 59
+
+| ID | Exact first mathematical producer | Status |
+|---|---|---|
+| G-0 | Elaborate/kernel/axiom check the original quotient candidate chain 9–59, including source/target colimits | U, no build |
+| J-0/I-0 | Narrow reported checked original first-jet and insertion cokernel-filtered exactness | P only in their proven scopes |
+| I-1 | Actual double-point length-two sheaf quotient, H¹/Čech/S6, determinant graded insertion and metrics | M |
+| S1c/S1d | Original ordered affine pair atlas and true local finite q_U | U 17–20 |
+| S2a/S2b | True original invariant localizations/norm principal coverings/overlaps | U 21–30 |
+| S2b-C3/C4 | Cartesian original quotient principal opens and full normalized original sheaf coefficient comparisons | U 31–34 |
+| S2b-D1/D2 | Genuine nested quotient local/global open-immersion transitions | U 35–51 |
+| S2b-D3 | Actual pair/triple overlap, saturated quotient image intersection | U 52–55 |
+| S2c target gluing | Actual locally-directed \`QDiagram\` and global scheme colimit \`𝒬_glued\` | U 56–57 |
+| S2c source naturality | True original \`BDiagram\`, natural transformation q, ambient j cocone | U 58 |
+| **S2c source colimit** | True locally-directed \`BDiagram\`, \`𝓑_glued=colimit BDiagram\`, its real source chart opens and canonical \`γ:𝓑_glued→B\` with \`γ∘ι_U=j_U\` | **U iteration 59** |
+| **S2c source comparison** | **Prove \`γ\` is an actual SCHEME ISOMORPHISM using the j_U cover of B and equality of true source overlaps, not just surjectivity of γ.** | **M — next first leaf** |
+| S2c global quotient map | Use γ⁻¹ and colimit of actual q natural transformation to construct \`B→𝒬_glued\`, prove all chart restrictions | M |
+| S2c universal/diagonal | Prove global categorical quotient, separatedness, branch diagonal and collision | M |
+| S3/S4 | Descend true universal finite-flat double and Cartier ideal | M |
+| M1–M4 | Global smooth Green metric/Bergman/theta/insertion isometry | M |
+| R1–R4 | Original arithmetic RR horizontal/vertical/infinity/principal | M |
+| V1/H1 | Haar/height/Hodge/intersection/positivity | M |
+| N1/N2 | Original Mumford/Noether/elliptic Quillen/η/δ | M |
+| Z1–Z4 | Original divisor/H⁰/unit zeta pole/cover | M |
+| D1–D3 | Faltings 2021 genuine semistable family and moving Green/period/δ | M |
+
+**Next bisection:** first prove the real \`γ\` is injective on ALL scheme points by colimit locally-directed equality \`Scheme.IsLocallyDirected.ι_eq_ι_iff\` plus the original ambient j_U image/intersection equality. Prove γ surjective from the original W_U cover; then use its source-open local chart equations to prove it is a scheme open immersion (pinned \`IsOpenImmersion.of_forall_source_exists\`) and conclude it is a scheme isomorphism by surjectivity. Only then create the true global ordered quotient morphism.
+
+**Acceptance:** separate code and gap update on current Faltings branch, no Lean/Lake/CI/kernel check, no new branch/Parshin edit.
