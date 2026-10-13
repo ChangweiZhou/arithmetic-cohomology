@@ -1,0 +1,9 @@
+# Original composite ideal restriction and kernel comparison
+
+The two narrow producers `OriginalCompositeIdealRestriction` and `OriginalCompositeIdealKernel` now compile, with five ordinary axiom reports containing only `propext`, `Classical.choice`, and `Quot.sound`.
+
+For actual scheme maps `j : B → D` and `i : D → T`, the retained declaration `originalCompositeIdealToIncidencePushforward` is the original map `I(j ≫ i) → i_* I(j)`. Its `comp_inclusion` theorem computes the literal ambient inclusion square. `originalCompositeIdealKernelIso_inclusion` and `originalCompositeIdealToIncidencePushforward_eq_kernelMap` identify that same map with the canonical composite-kernel arrow. `originalCompositeIdealToIncidencePushforward_epi` derives epimorphy when `i` is a closed immersion, using the actual structure-sheaf epimorphism and kernel–cokernel sequence. No chosen frame, flatness, or supplied map comparison is needed.
+
+This integrates existing incoming declarations through an eight-project-source cut. Names and statements are retained. Local proof normalization repairs pin the actual composition equality, avoid a dependent short-complex rewrite, and align the composite's association in the canonical kernel comparison. The four compatibility facades retain all original imports and every unmoved declaration byte, removing the moved blocks atomically. Those broad facades are explicitly uncompiled; this check does not certify their entire descendant graph.
+
+The already published original point frames, first/last/total quotient H1 vanishing, and literal point inclusion are retained. Validation of the incoming nested-ideal exact row and its product/tensor specialization is the next attachment; no universal rank-two, determinant insertion-order, or final Faltings theorem is claimed here. Detailed source, artifact and compiler receipts remain local.

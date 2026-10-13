@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.OriginalCompositeIdealKernel
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalIncidenceSheafMapCoordinates
 import RequestProject.DRR.Divisor.ClosedUnitEpi
 import Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp
@@ -45,27 +46,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Archimedean
 
-/-- Standard exactness consequence of the genuine
-kernel–cokernel sequence of a composite: if f is epi,
-the canonical induced map ker(f≫g)→ker(g) is epi.
-No use of free/projective module hypotheses. -/
-theorem kernelMap_epi_of_first_epi
-    {C : Type*} [Category C] [Abelian C]
-    {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [Epi f] :
-    Epi (kernel.map (f ≫ g) g f (𝟙 _) (by simp)) := by
-  let k := kernel.map (f ≫ g) g f (𝟙 _) (by simp)
-  have hδ : kernelCokernelCompSequence.δ f g = 0 := by
-    rw [kernelCokernelCompSequence.δ_fac,
-      cokernel.π_of_epi, comp_zero, neg_zero]
-  have hex :
-      (ShortComplex.mk k (kernelCokernelCompSequence.δ f g)
-        (by simp [kernelCokernelCompSequence.δ_fac])).Exact := by
-    simpa only [kernelCokernelCompSequence, k] using
-      (kernelCokernelCompSequence_exact f g).exact 1
-  rw [hδ] at hex
-  exact (ShortComplex.exact_iff_epi (S :=
-    (ShortComplex.mk k (0 : kernel g ⟶ cokernel f) (by simp))) rfl).mp hex
 
 variable {K : Type} [Field K] [NumberField K]
     (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)

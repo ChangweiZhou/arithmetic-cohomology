@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.OriginalCompositeIdealRestriction
 import RequestProject.Archimedean.OriginalStructureSheafComposition
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalAffineIncidenceImageEquiv
 import RequestProject.RelativeCanonical.ConormalSheaf
@@ -53,33 +54,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Archimedean
 
-/-- A chain of ACTUAL scheme morphisms produces the
-canonical global map from the ideal sheaf of the
-composite to pushforward of the ideal of its first leg.
-This is categorical SHEAF data, not a family of
-independent quotient sections. -/
-noncomputable def originalCompositeIdealToIncidencePushforward
-    {B D T : Scheme.{0}} (j : B ⟶ D) (i : D ⟶ T) :
-    immersionIdealSheaf (j ≫ i) ⟶
-      (Scheme.Modules.pushforward i).obj (immersionIdealSheaf j) := by
-  let F := Scheme.Modules.pushforward i
-  let ψ := structureSheafMap j
-  let h := (Scheme.Modules.pushforwardComp j i).app
-      (SheafOfModules.unit B.ringCatSheaf)
-  let w : immersionIdealSheaf (j ≫ i) ⟶
-      F.obj (SheafOfModules.unit D.ringCatSheaf) :=
-    kernel.ι (structureSheafMap (j ≫ i)) ≫ structureSheafMap i
-  have hw : w ≫ F.map ψ = 0 := by
-    have hz : w ≫ F.map ψ ≫ h.hom = 0 := by
-      change (kernel.ι (structureSheafMap (j ≫ i)) ≫
-          structureSheafMap i) ≫
-        F.map ψ ≫ h.hom = 0
-      rw [← Category.assoc, ← originalStructureSheafMap_comp j i]
-      exact kernel.condition (structureSheafMap (j ≫ i))
-    apply (cancel_mono h.hom).mp
-    exact hz
-  exact kernel.lift (F.map ψ) w hw ≫
-    (PreservesKernel.iso F ψ).inv
 
 variable {K : Type} [Field K] [NumberField K]
     (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)

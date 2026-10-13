@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.OriginalCompositeIdealRestriction
 import RequestProject.Archimedean.ComplexFibreOriginalOrderedUniversalIncidenceSheafMap
 import RequestProject.RelativeCanonical.IdealSections
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
@@ -48,35 +49,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Archimedean
 
-/-- The CATEGORICAL original composite ideal restriction
-is characterized by the actual ambient restriction map,
-at every open of the original target T.
-
-This is the missing global map-level comparison, not a
-formal equality of chosen basis coordinates. -/
-theorem originalCompositeIdealToIncidencePushforward_comp_inclusion
-    {B D T : Scheme.{0}} (j : B ⟶ D) (i : D ⟶ T) :
-    originalCompositeIdealToIncidencePushforward j i ≫
-      (Scheme.Modules.pushforward i).map (immersionIdealInclusion j) =
-    immersionIdealInclusion (j ≫ i) ≫ structureSheafMap i := by
-  let F := Scheme.Modules.pushforward i
-  let ψ := structureSheafMap j
-  let h := (Scheme.Modules.pushforwardComp j i).app
-    (SheafOfModules.unit B.ringCatSheaf)
-  let w : immersionIdealSheaf (j ≫ i) ⟶
-      F.obj (SheafOfModules.unit D.ringCatSheaf) :=
-    immersionIdealInclusion (j ≫ i) ≫ structureSheafMap i
-  have hw : w ≫ F.map ψ = 0 := by
-    have hz : w ≫ F.map ψ ≫ h.hom = 0 := by
-      dsimp only [w, immersionIdealInclusion]
-      rw [← Category.assoc, ← originalStructureSheafMap_comp j i]
-      exact kernel.condition (structureSheafMap (j ≫ i))
-    apply (cancel_mono h.hom).mp
-    exact hz
-  change (kernel.lift (F.map ψ) w hw ≫
-      (PreservesKernel.iso F ψ).inv) ≫
-        F.map (kernel.ι ψ) = w
-  rw [Category.assoc, PreservesKernel.iso_inv_ι, kernel.lift_ι]
 
 variable {K : Type} [Field K] [NumberField K]
     (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
