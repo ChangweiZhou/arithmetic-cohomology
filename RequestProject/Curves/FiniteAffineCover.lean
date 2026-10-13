@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Curves.ModuleAbSheaf
+public import RequestProject.RelativeCanonical.ModuleLineCoordinatesCore
 
 public import RequestProject.Curves.FiniteCech
 public import RequestProject.SheafCohomology.H2Vanishing
@@ -92,14 +93,7 @@ end FiniteAffineCover
 
 variable {X : Scheme.{u}}
 
-/-- An `𝒪_X`-module `L` is **free of rank one on the opens inside `U`**: `Γ(X, W)`-linear
-identifications `Γ(L, W) ≃ Γ(X, W)` for `W ≤ U`, compatible with restriction. -/
-structure ModuleTrivialOn (L : X.Modules) (U : X.Opens) where
-  /-- The identification of sections (a local frame of `L` on `U`). -/
-  e : ∀ W : X.Opens, W ≤ U → (Γ(L, W) ≃ₗ[Γ(X, W)] Γ(X, W))
-  /-- Compatibility with restriction. -/
-  res : ∀ (W W' : X.Opens) (hW : W ≤ U) (h : W' ≤ W) (s : Γ(L, W)),
-    e W' (h.trans hW) (L.presheaf.map (homOfLE h).op s) = resO h (e W hW s)
+/-! The original local module-frame record is re-exported from `ModuleLineCoordinatesCore`. -/
 
 namespace ModuleTrivialOn
 
@@ -110,10 +104,6 @@ def toTrivialOn (t : ModuleTrivialOn L U) : TrivialOn (modAb L) U where
   e W hW := (t.e W hW).toAddEquiv
   res W W' hW h s := t.res W W' hW h s
 
-/-- Restriction of a trivialisation to a smaller open. -/
-def mono (t : ModuleTrivialOn L U) {V : X.Opens} (h : V ≤ U) : ModuleTrivialOn L V where
-  e W hW := t.e W (hW.trans h)
-  res W W' hW h' s := t.res W W' (hW.trans h) h' s
 
 end ModuleTrivialOn
 

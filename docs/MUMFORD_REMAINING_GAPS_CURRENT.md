@@ -1,3 +1,7 @@
+## 2026-10-13: original line-frame representation checked
+
+The original `lineFrameIso` and its literal coordinate equation now pass, deriving the chart comparison from the same sheaf's actual sectionwise frames and cover. Three cores and five ordinary standard-axiom reports are checked; five compatibility facades remain uncompiled. Deriving the finite affine frames from LocallyRankOne and specializing the original omega/square maps remain next. Global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_LINE_FRAME_2026-10-13.md`.
+
 ## 2026-10-13: actual pullback chart isomorphism checked
 
 The original `pullbackChartIso` and its actual inverse equations now pass via three exact-body cores, with four ordinary standard-axiom reports. This constructs the genuine geometric comparison for a chart line under an arbitrary scheme morphism. Three atomic compatibility facades remain uncompiled. The actual line-frame cocycle representation and omega/omega-squared specialization are next; global Mumford and full DRR remain open. See `MUMFORD_ORIGINAL_PULLBACK_CHART_2026-10-13.md`.
