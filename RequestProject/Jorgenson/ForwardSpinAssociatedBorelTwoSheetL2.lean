@@ -232,27 +232,35 @@ theorem originalSpinBorelTwoSheetMap_inverse
       originalSpinBorelSecondSheetFlag,hx,
       originalSpinBorelPhysicalLift_over,hd]
 
+/-- TRUE TWO-SHEET SET EQUIVALENCE: the inverse is the original
+geometric cover-to-base map together with the explicit Borel
+first/second sheet flag. This set equivalence is constructed
+SEPARATELY to avoid circular references when proving
+measurability of the inverse map. -/
+noncomputable def originalSpinBorelTwoSheetSetEquiv
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    (OriginalSpinGeometricBase a b hb × Bool) ≃
+      OriginalSpinPhysicalCover c a b hb where
+  toFun := originalSpinBorelTwoSheetMap c a b hb
+  invFun := originalSpinBorelTwoSheetInverse c a b hb
+  left_inv := by
+    intro p
+    apply originalSpinBorelTwoSheetMap_injective c a b hb
+    exact originalSpinBorelTwoSheetMap_inverse c a b hb
+      (originalSpinBorelTwoSheetMap c a b hb p)
+  right_inv := originalSpinBorelTwoSheetMap_inverse c a b hb
+
 /-- Actual BOREL equivalence of the real original base times
 two physical sheets with the independent physical complex
-quotient. Both directions have proved measurability. -/
+quotient. Both directions have proved measurability; neither
+measurability proof invokes this definition recursively. -/
 noncomputable def originalSpinBorelTwoSheetEquiv
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     (OriginalSpinGeometricBase a b hb × Bool) ≃ᵐ
       OriginalSpinPhysicalCover c a b hb where
-  toEquiv :=
-    Equiv.ofBijective (originalSpinBorelTwoSheetMap c a b hb)
-      ⟨originalSpinBorelTwoSheetMap_injective c a b hb,
-        originalSpinBorelTwoSheetMap_surjective c a b hb⟩
+  toEquiv := originalSpinBorelTwoSheetSetEquiv c a b hb
   measurable_toFun := originalSpinBorelTwoSheetMap_measurable c a b hb
-  measurable_invFun := by
-    have hEq :
-        (originalSpinBorelTwoSheetEquiv c a b hb).symm =
-        originalSpinBorelTwoSheetInverse c a b hb := by
-      funext x
-      apply (originalSpinBorelTwoSheetMap_injective c a b hb)
-      rw [Equiv.apply_symm_apply,originalSpinBorelTwoSheetMap_inverse]
-    rw [hEq]
-    exact originalSpinBorelTwoSheetInverse_measurable c a b hb
+  measurable_invFun := originalSpinBorelTwoSheetInverse_measurable c a b hb
 
 /-- Pull back ACTUAL physical normalized Euclidean period-cell
 area along the fully explicit ORIGINAL BOREL two-sheet equivalence.
