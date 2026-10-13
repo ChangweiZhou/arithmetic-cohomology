@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthAnnulusRankOneMassCore
+
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusDiagonalTotal_norm_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusRankOnePlus_norm_eq
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusRankOneMinus_norm_eq
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusRankOne_pair_mass_summable
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusRankOne_mass_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarAnnulusRankOne_tsum_eq_operator
