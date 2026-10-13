@@ -1,0 +1,356 @@
+**This iteration advances both sides, but in different ways.**
+
+On the **mechanism side**, the elliptic curve selected by last round’s real-multiplication construction now has **two explicit sections that span its rationalized Mordell–Weil group over the source function field**. One is provably non-torsion at our actual arithmetic example. This reduces the source-side regulator problem to a descent check and two coefficients—without assuming that the regulator has the desired height.
+
+On the **stress side**, I resolved more of the remaining denominator fibres. The newly computed nodes contribute another
+\[
+\boxed{-28.1986422441\ldots}
+\]
+to the ordinary score comparison. Together with the previous tricuspidal calculation, the identified denominator costs now exceed the entire previously measured moving-cusp boundary saving.
+
+**Neither statement is a completed BMY result. In particular, I have not identified the actual cycle point \(Q_e\) with either explicit section. That distinction is essential to avoid circular reasoning.**
+
+The published Parshin head visible to me remains `42029474`; I used that snapshot together with the supplied Richelot/tricuspidal note. I could not independently inspect a newer formalization receipt for that note, and did not rerun Lean. 
+
+## 1. Mechanism side: the correct elliptic curve has explicit non-torsion points
+
+Last round constructed the primitive divisor \(D_e\) on the actual Prym and identified its quadratic character:
+\[
+\eta(z)=3(z^2-48).
+\]
+The associated elliptic curve is therefore
+\[
+\mathscr E:\qquad
+Y^2=X^3+9\eta(z)^2X
+=X^3+81(z^2-48)^2X.
+\]
+This is the same elliptic component arising from the proposed cycle extraction, not a different calibration family. RESEARCH_NOTE RESEARCH_NOTE
+
+Work over the source function field
+\[
+\mathscr K=\mathbf Q(z,k),\qquad
+k^2=-\frac{z(z^2+144)}{z^2+16}.
+\]
+
+### The first section is particularly simple
+
+Direct substitution gives
+\[
+\boxed{
+R_1=
+\left(-144z,\;108k(z^2+16)\right)
+\in\mathscr E(\mathscr K).
+}
+\tag{1}
+\]
+
+A second section is
+\[
+\boxed{
+\begin{aligned}
+X(R_2)&=-\frac{9216z^3}{(z^2+48)^2},\\
+Y(R_2)&=
+-\frac{864kz(z^2+16)(z^4-32z^2+2304)}
+{(z^2+48)^3}.
+\end{aligned}}
+\tag{2}
+\]
+
+Both identities were checked as rational-function identities using only the displayed equation for \(k^2\).
+
+More importantly, these are not merely two points found by searching:
+
+\[
+\boxed{
+\mathscr E(\mathbf Q(z,k))\otimes\mathbf Q
+=
+\mathbf Q R_1\oplus\mathbf Q R_2.
+}
+\tag{3}
+\]
+
+This is a statement about the **rational span**, not an assertion that \(R_1,R_2\) constitute an integral saturated basis.
+
+## 2. Why the rank-two statement is justified
+
+The proof uses the actual quadratic character from the preceding work.
+
+Adjoin \(\kappa\), with
+\[
+\kappa^2=3(z^2-48).
+\]
+The simultaneous-sign quotient of the parameter cover has equation
+\[
+\mathscr H:\qquad
+Y_H^2=-3z(z^2-48)(z^2+144)(z^2+16),
+\qquad
+Y_H=k\kappa(z^2+16).
+\]
+It is a smooth genus-three curve.
+
+I constructed three rational maps:
+\[
+\mathscr H\longrightarrow E_9,\qquad
+\mathscr H\longrightarrow E_9,\qquad
+\mathscr H\longrightarrow E_{-48},
+\]
+where
+\[
+E_9:y^2=x^3+9x,\qquad
+E_{-48}:y^2=x^3-48x.
+\]
+
+For example, the first is
+\[
+x=-\frac{48z}{z^2-48},
+\qquad
+y=\frac{12Y_H}{(z^2-48)^2}.
+\]
+Its descent to the quadratic twist is exactly \(R_1\).
+
+The pullbacks of \(dx/(2y)\) under the three maps are
+\[
+2(z^2+48)\frac{dz}{Y_H},\qquad
+-48z\frac{dz}{Y_H},\qquad
+-\frac32(z^2-48)\frac{dz}{Y_H}.
+\]
+They are independent: their coefficient matrix has determinant \(13824\). Thus the maps induce a \(\mathbf Q\)-isogeny
+\[
+\boxed{
+J(\mathscr H)\sim_{\mathbf Q}E_9^2\times E_{-48}.
+}
+\tag{4}
+\]
+
+The two elliptic isogeny classes are distinct over \(\mathbf Q\). At the good prime \(5\), exact counts give
+\[
+\#E_9(\mathbf F_5)=8,\qquad
+\#E_{-48}(\mathbf F_5)=2.
+\]
+Their Frobenius traces differ. Since \(\operatorname{End}_{\mathbf Q}(E_9)=\mathbf Z\), the space
+\[
+\operatorname{Hom}_{\mathbf Q}(J(\mathscr H),E_9)\otimes\mathbf Q
+\]
+has dimension two.
+
+Finally, points of \(\mathscr E(\mathscr K)\) correspond, after adjoining \(\kappa\), to maps to \(E_9\) that are anti-invariant under \(\kappa\mapsto-\kappa\). The other relevant quadratic subcover,
+\[
+\kappa^2=3(z^2-48),
+\]
+has genus zero and contributes no nonconstant maps to an elliptic curve. Constant anti-invariant maps are two-torsion and disappear after rationalization. This proves the upper bound of two; the independent sections prove equality.
+
+**No Arakelov inequality, regulator bound, or conjectured cycle identity enters this argument.**
+
+## 3. The first section is non-torsion on our actual arithmetic row
+
+Specialize
+\[
+k=\frac{9184114578}{451080529},
+\qquad
+z^3+k^2z^2+144z+16k^2=0.
+\]
+
+At \(17\), the cubic has a simple root reducing to \(z=0\). Its derivative there is \(144\), a unit. At this degree-one unramified place,
+\[
+v_{17}(k)=1,\qquad v_{17}(z)=2.
+\]
+The twist parameter \(\eta(z)\) is a unit, and \(\mathscr E\) has good reduction.
+
+The point \(R_1\) reduces to the two-torsion point \(T=(0,0)\). Translating by \(T\) gives
+\[
+X(R_1+T)
+=-\frac{9(z^2-48)^2}{16z},
+\]
+\[
+Y(R_1+T)
+=-\frac{27k(z^2-48)^2(z^2+16)}{64z^2}.
+\]
+Their valuations are \(-2\) and \(-3\). Thus the formal parameter \(-X/Y\) has valuation one.
+
+The good \(17\)-adic formal logarithm is injective on this neighbourhood, so \(R_1+T\), and hence \(R_1\), is non-torsion.
+
+**We therefore have an actual non-torsion point on the precise elliptic twist dictated by the real-multiplication divisor.** This does not yet prove that the Ceresa extraction yields that point.
+
+## 4. Its height is independently computable—and the remaining gap is explicit
+
+After identifying \(\mathscr E\) with the fixed curve \(E_9\) over the quadratic extension, the \(x\)-coordinate maps for \(R_1,R_2\) have degrees two and six. Those for \(R_1+R_2\) and \(R_1-R_2\) have degree eight.
+
+The usual canonical-height comparison on the fixed elliptic curve consequently gives
+\[
+\widehat h(R_1)=h(z)+O(1),\qquad
+\widehat h(R_2)=3h(z)+O(1),
+\]
+and
+\[
+\langle R_1,R_2\rangle_{\mathrm{NT}}=O(1).
+\]
+
+For fixed \(a,b\in\mathbf Q\),
+\[
+\boxed{
+\widehat h(aR_1+bR_2)
+=(a^2+3b^2)h(z)+O_{a,b}(1).
+}
+\tag{5}
+\]
+Since the rational map \(z\mapsto k^2\) has degree three,
+\[
+3h(z)=2h(k)+O(1).
+\]
+Thus the leading height is
+\[
+\boxed{\frac23(a^2+3b^2)h(k).}
+\tag{6}
+\]
+
+This gives a concrete, positive height form rather than an unspecified “independent regulator.”
+
+### Where circularity must be excluded
+
+The preceding note defined
+\[
+Q_e(X)=\frac1{64}(u_X)_*(v_X^*D_e),
+\]
+but explicitly left its evaluation unresolved. RESEARCH_NOTE
+
+We still need to establish that the relevant extracted section descends to \(\mathbf Q(z,k)\). **Only then** does (3) imply
+\[
+Q_e=aR_1+bR_2.
+\]
+The coefficients must be obtained from the actual correspondence or Abel–Jacobi calculation. They cannot be chosen by matching the desired BMY contribution.
+
+There are two further restrictions:
+
+* The rank-two theorem does not automatically apply over the larger kernel/reconstruction field, where additional sections may exist.
+* Even a successful identification controls this elliptic component, not the remaining rank-eight part of the projected cycle.
+
+So the front-side progress is precise: **the ambient section problem is solved over a specified field; the actual cycle’s descent and coordinates in that section space remain open.**
+
+## 5. Stress side: two more branches create actual separating nodes
+
+The same arithmetic source has
+\[
+v=9184114578=6\cdot17\cdot90040339.
+\]
+The source curve is smooth at both \(17\) and \(90040339\). Last round resolved only the replacement’s \(q\to2\) branches there, finding three elliptic tails. The other branches were expressly left open. RESEARCH_NOTE RESEARCH_NOTE
+
+At these primes, the six limiting root labels are
+\[
+2,\quad -1,\quad -1\pm3i,\quad \frac{1\pm3i}{5}.
+\]
+
+The coefficient field is unramified there: its already-computed discriminant is supported on \(2,3\) and the three original cusp primes. Including all residue degrees, each of the six labels has normalized weight \(1/6\). 
+
+### The two labels \(\boldsymbol{q=(1\pm3i)/5}\)
+
+At \(q_0=(1+3i)/5\), the replacement’s special quartic has a single ordinary cusp at \([0:1:1]\). Its genus-two normalization is
+\[
+W^2=-72(t^2-1)(t^2+2)(2t^2+1).
+\]
+
+With \(m=q-q_0\), the substitution
+\[
+X=m^3x,\qquad Y=1+m^2y,\qquad Z=1
+\]
+gives a smooth elliptic tail at order \(m^6\).
+
+At the conjugate label, the cusp is at \([0:\tfrac12:1]\), but a first-order recentering is necessary:
+\[
+Y=\frac12+\left(-\frac12-\frac{2i}{3}\right)m+m^2y.
+\]
+Without this correction, the apparent lower-order terms give the wrong local model.
+
+The exact normalization and tail discriminants are units at both rational primes. The overlap is
+\[
+\left(\frac{m^3x}{m^2y}\right)\frac yx=m.
+\]
+Thus each branch has **one separating node of length one**.
+
+The actual curve-involution twist has even order \(-4\), while the central reconstruction scalar is a unit. Therefore these calculations introduce no additional ramified extension that needs to be charged.
+
+Their combined contribution is
+\[
+\boxed{
+D'_{1,\mathrm{new}}
+=\frac13\bigl(\log17+\log90040339\bigr)
+=7.0496605610\ldots .
+}
+\tag{7}
+\]
+The corresponding ordinary-score contribution is
+\[
+\boxed{
+-4D'_{1,\mathrm{new}}
+=-28.1986422441\ldots .
+}
+\tag{8}
+\]
+
+These are new node contributions on the existing global candidate, not a new witness family.
+
+## 6. The large denominator prime is now completely resolved
+
+The other chart calculations give:
+
+| Root labels | Total normalized weight | Replacement reduction at \(90040339\) |
+|---|---:|---|
+| \(q=2\) | \(1/6\) | Three separating nodes, each of normalized length \(1/2\); previous result |
+| \(q=-1\) | \(1/6\) | Smooth |
+| \(q=-1\pm3i\) | \(1/3\) | Smooth |
+| \(q=(1\pm3i)/5\) | \(1/3\) | One separating node of length \(1\) per branch |
+
+Consequently,
+\[
+\boxed{
+D'_0(90040339)=0,\qquad
+D'_1(90040339)=\frac7{12}\log90040339.
+}
+\tag{9}
+\]
+
+At \(17\), the two \(q=-1\pm3i\) charts have discriminant factors divisible by \(17\). **They remain unresolved; I have not assigned them zero contribution.** The other four labels are now handled.
+
+The resulting boundary accounting is:
+
+| Identified contribution | Change in ordinary score |
+|---|---:|
+| Previously established moving-cusp boundary saving | \(+42.4994373792\) |
+| Previous \(q=2\) tricuspidal costs | \(-21.1489816830\) |
+| New \(q=(1\pm3i)/5\) costs | \(-28.1986422441\) |
+| **Subtotal at these specified places** | **\(-6.8481865480\)** |
+
+The first entry is the repository’s completed moving-cusp calculation. 
+
+Thus, **the already identified denominator degeneration now costs more than the entire measured moving-cusp boundary gain**.
+
+This is not a completed BMY rejection. Source contributions at the remaining fixed places, other target reductions, field baselines and rigorous metric errors must still be retained. Nor have I added the previously priced reconstruction different a second time.
+
+## 7. The next critical tasks are narrower now
+
+**Front:** determine the descent of the actual source-side extraction \(Q_e\), then compute its coefficients in the explicit section space. The immediate question is not another general regulator theorem, but whether the geometric construction gives
+\[
+Q_e=aR_1+bR_2,
+\]
+and what \(a,b\) actually are. A zero answer is allowed; non-torsion of \(R_1\) does not prove non-torsion of \(Q_e\).
+
+**Back:** resolve the two exceptional labels above \(17\). The entire \(90040339\) fibre should no longer appear on the gap list. After that remain the previously identified fixed/exceptional models and a rigorous one-sided archimedean enclosure—not another calculation of the already known degree-96 field discriminant.
+
+## Outcome
+
+The two new results are complementary:
+
+\[
+\boxed{
+\begin{aligned}
+\text{Mechanism: }&
+\text{an explicit rank-two section space with a known positive height form};\\
+\text{Stress: }&
+\text{additional actual nodes that reverse the identified boundary subtotal}.
+\end{aligned}}
+\]
+
+**The mechanism calculation has not used BMY to determine a height, and the stress calculation has not used a predicted compensation to determine a node length.** The remaining bridge is the actual cycle correspondence: identifying its section, rather than inferring that identification from the arithmetic behaviour we hope to explain.
+
+RESEARCH_NOTE.md[Research note with proofs and scope boundaries](sandbox:/mnt/data/focused_double_squeeze_20261013/RESEARCH_NOTE.md) · parshin_focused_sections_and_denominator_20261013.zip[Reproducible package: 95 exact checks, inputs, results and hashes](sandbox:/mnt/data/parshin_focused_sections_and_denominator_20261013.zip)
+
+The new results are paper-level deductions supported by exact calculations. No new Lean verification, repository modification, complete BMY score or actual Ceresa-point identification is claimed.
