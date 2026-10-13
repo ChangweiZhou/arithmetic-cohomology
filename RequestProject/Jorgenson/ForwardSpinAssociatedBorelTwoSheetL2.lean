@@ -4,7 +4,6 @@ public import RequestProject.Jorgenson.ForwardSpinAssociatedBorelHalfArea
 public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalL2
 public import RequestProject.Jorgenson.ForwardLpMeasureEquiv
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
-public import Mathlib.MeasureTheory.Constructions.Prod.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.FunProp
 
