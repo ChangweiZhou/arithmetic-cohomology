@@ -95,16 +95,20 @@ theorem positiveAtlasSourceDetTransport_trans
   rw [← TensorProduct.congr_trans]
   congr 1
   · exact exteriorMapEquiv_trans n w w'
-  · have hu : (exteriorMapEquiv n u).symm.trans
-        (exteriorMapEquiv n u').symm =
+  · have hu : (exteriorMapEquiv n u').symm.trans
+        (exteriorMapEquiv n u).symm =
         (exteriorMapEquiv n (u.trans u')).symm := by
       rw [exteriorMapEquiv_trans]
-      simp
-    exact (LinearEquiv.dualMap_trans
-      (exteriorMapEquiv n u').symm
-      (exteriorMapEquiv n u).symm).symm.trans
-      (congrArg LinearEquiv.dualMap (by
-        simpa only [LinearEquiv.symm_trans_apply] using hu))
+      rfl
+    calc
+      ((exteriorMapEquiv n u).symm.dualMap).trans
+          (exteriorMapEquiv n u').symm.dualMap =
+        ((exteriorMapEquiv n u').symm.trans
+          (exteriorMapEquiv n u).symm).dualMap :=
+          LinearEquiv.dualMap_trans
+            (exteriorMapEquiv n u').symm
+            (exteriorMapEquiv n u).symm
+      _ = _ := by rw [hu]
 
 /-- Positive target transport composes; the B-dual map stays
 LITERALLY the identity through every original atlas change. -/
