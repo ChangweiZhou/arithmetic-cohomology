@@ -67,7 +67,7 @@ theorem originalSpinAssociatedFlip_involutive
   apply Prod.ext
   · change x + originalCoverPhysicalDeckPoint c a b hb +
       originalCoverPhysicalDeckPoint c a b hb = x
-    rw [← add_assoc,← two_nsmul,hd,add_zero]
+    rw [add_assoc,← two_nsmul,hd,add_zero]
   · simp
 
 /-- Two original physical cover/fibre points are sign-associated
@@ -101,8 +101,7 @@ theorem originalSpinAssociatedRel_trans
     (hqr : originalSpinAssociatedRel c a b hb q r) :
     originalSpinAssociatedRel c a b hb p r := by
   rcases hpq with hpq | hpq
-  · rw [hpq] at *
-    exact hqr
+  · simpa only [hpq] using hqr
   · rcases hqr with hqr | hqr
     · right; exact hqr.trans hpq
     · left
@@ -114,10 +113,12 @@ def originalSpinAssociatedSetoid
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     Setoid (OriginalSpinPhysicalCover c a b hb × ℂ) where
   r := originalSpinAssociatedRel c a b hb
-  iseqv := ⟨
-    originalSpinAssociatedRel_refl c a b hb,
-    originalSpinAssociatedRel_symm c a b hb,
-    originalSpinAssociatedRel_trans c a b hb⟩
+  iseqv := {
+    refl := originalSpinAssociatedRel_refl c a b hb
+    symm := fun {p q} h => originalSpinAssociatedRel_symm c a b hb p q h
+    trans := fun {p q r} hpq hqr =>
+      originalSpinAssociatedRel_trans c a b hb p q r hpq hqr
+  }
 
 /-- TRUE sign-associated total space over the ORIGINAL geometric
 base, not a restatement of the shifted Fourier coefficient space. -/
@@ -165,8 +166,8 @@ def originalSpinAssociatedProjection
       rcases hpq with hpq | hpq
       · rw [hpq]
       · rw [hpq]
-        exact originalCoverPhysicalToBase_deck_invariant
-          c a b hb p.1)
+        exact (originalCoverPhysicalToBase_deck_invariant
+          c a b hb p.1).symm)
 
 /-- The projection of each original class is the true physical
 cover-to-base quotient map evaluated at its covering coordinate. -/
@@ -209,7 +210,7 @@ theorem originalSpinAssociatedClass_injective_at
   · have hx := congrArg Prod.fst hrel
     have hz : originalCoverPhysicalDeckPoint c a b hb = 0 := by
       apply add_left_cancel (a := x)
-      simpa [originalSpinAssociatedFlip] using hx
+      simpa [originalSpinAssociatedFlip] using hx.symm
     exact (originalCoverPhysicalDeckPoint_ne_zero c a b hb hz).elim
 
 /-- Every class over P(x) has a representative AT THE GIVEN x,
@@ -247,10 +248,13 @@ theorem originalSpinAssociatedFiber_existsUnique
       c a b hb x) (hv.trans hrep.symm)
   · have hrep :
         originalSpinAssociatedClass c a b hb x (-p.2)=t := by
-      rw [hDeck] at hp
-      rw [originalSpinAssociatedClass_deck
-        c a b hb x (-p.2)] at hp
-      simpa only [neg_neg] using hp
+      calc
+        originalSpinAssociatedClass c a b hb x (-p.2) =
+            originalSpinAssociatedClass c a b hb
+              (x + originalCoverPhysicalDeckPoint c a b hb) p.2 := by
+          simpa only [neg_neg] using
+            (originalSpinAssociatedClass_deck c a b hb x (-p.2)).symm
+        _ = t := by simpa only [hDeck] using hp
     refine ⟨-p.2,hrep,?_⟩
     intro v hv
     exact (originalSpinAssociatedClass_injective_at
