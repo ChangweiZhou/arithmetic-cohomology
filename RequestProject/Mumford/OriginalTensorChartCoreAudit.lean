@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.TensorLocalFramesCore
+
+#print axioms ArithCoh.Geom.chartSecMulLinear
+#print axioms ArithCoh.Geom.chartSecMul_res
+#print axioms ArithCoh.RelativeCanonical.chartTensorPresheafMap_bijective
+#print axioms ArithCoh.RelativeCanonical.chartTensorIso
+#print axioms ArithCoh.RelativeCanonical.sheafTensor_locallyRankOne

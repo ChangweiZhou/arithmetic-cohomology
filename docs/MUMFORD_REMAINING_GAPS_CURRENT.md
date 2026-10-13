@@ -1,3 +1,7 @@
+## 2026-10-13: original tensor chart checked
+
+The genuine `chartTensorIso` is now checked from actual section multiplication and local frame bijectivity, and tensor local rank one is derived from the two actual line bundles. Three exact-body cores and ordinary audit5 passed first try. Three compatibility facades remain uncompiled. The same-atlas square Cartier H0 presentation and original omega/reference/H4 attachment remain next. See `MUMFORD_ORIGINAL_TENSOR_CHART_2026-10-13.md`.
+
 ## 2026-10-13: original Cartier H0 chart constructed from geometry
 
 The original C,E,N and `LocallyRankOne N` now produce the finite affine atlas, literal pullback chart isomorphism and native H0 coordinate map. Its intrinsic section square is proved; no chart-comparison input remains. The new producer and ordinary audit4 passed first try. Tensor/squared-line chart normalization and fixed-reference determinant attachments remain next; global Mumford and full DRR remain open. See `MUMFORD_CONSTRUCTED_CARTIER_H0_2026-10-13.md`.
