@@ -1,3 +1,7 @@
+## Checked update: original scalar-action cohomology carrier
+
+`SheafCohomology/SheafActionCohomologyCore` now checks the original cohomology functor maps, scalar-action module structure and `H'mapR`, with all five ordinary reports standard-only. The five exact-body compatibility facades remain uncompiled. The actual scheme action/cohomology-isomorphism and H0/sections comparison are the next bounded gates; no curve H4 or global Mumford completion follows yet.
+
 ## Checked update: actual abelian-sheaf Ext and injective foundations
 
 `SheafCohomology/AbelianSheafExt` derives small Ext and enough injectives for every actual open-site abelian sheaf category, preserving the original coefficient-category Grothendieck instance. Its producer and three-report ordinary audit passed. The exact-body P1 compatibility facade remains uncompiled. Native scalar-action/H0 map checks and the original curve H4 attachment remain the next boundary; the global gaps listed below are unchanged.

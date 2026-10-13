@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+
 public import RequestProject.BaseLinear.SheafAction
 
 /-!
@@ -42,25 +44,6 @@ theorem module_finite_of_exact [IsNoetherianRing R] {A B C : Type*} [AddCommGrou
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-section Maps
-
-variable {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
-  (ρF : SheafRAction R F) (ρG : SheafRAction R G)
-
-/-- A morphism of sheaves commuting with the `R`-actions induces an `R`-linear map on sheaf
-cohomology. -/
-def H'mapR (ψ : F ⟶ G) (hψ : ∀ r, ρF.act r ≫ ψ = ψ ≫ ρG.act r) (q : ℕ) (U : Opens X) :
-    RH ρF q U →ₗ[R] RH ρG q U where
-  toFun := H'map ψ q U
-  map_add' := map_add _
-  map_smul' r x := by
-    change H'map ψ q U (H'map (ρF.act r) q U x) = H'map (ρG.act r) q U (H'map ψ q U x)
-    rw [← H'map_comp, ← H'map_comp, hψ]
-
-lemma H'mapR_apply (ψ : F ⟶ G) (hψ : ∀ r, ρF.act r ≫ ψ = ψ ≫ ρG.act r) (q : ℕ) (U : Opens X)
-    (x : RH ρF q U) : H'mapR ρF ρG ψ hψ q U x = H'map ψ q U x := rfl
-
-end Maps
 
 section ShortExact
 

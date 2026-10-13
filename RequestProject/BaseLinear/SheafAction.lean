@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+
 public import RequestProject.BaseLinear.CechNaturality
 public import RequestProject.SheafCohomology.CoeffLinear
 public import RequestProject.Arith.TwoTermQuasiIso
@@ -126,17 +128,6 @@ theorem cechD0ZR_restrictScalars :
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-/-- `H^q(U, F)` (Mathlib's derived-functor cohomology) with the `R`-module structure given by the
-action of `ρ` by sheaf endomorphisms. -/
-def RH (_ρ : SheafRAction R F) (q : ℕ) (U : Opens X) : Type u := F.H' q U
-
-instance (q : ℕ) (U : Opens X) : AddCommGroup (RH ρ q U) :=
-  inferInstanceAs (AddCommGroup (F.H' q U))
-
-instance (q : ℕ) (U : Opens X) : Module R (RH ρ q U) := ρ.h'Module q U
-
-lemma RH.smul_def {q : ℕ} {U : Opens X} (r : R) (x : RH ρ q U) :
-    r • x = H'map (ρ.act r) q U x := rfl
 
 omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
 lemma H'map_eq_cohomologyPresheafFunctor
