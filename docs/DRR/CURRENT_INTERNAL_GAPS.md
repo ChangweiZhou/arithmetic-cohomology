@@ -1,200 +1,226 @@
-# DRR Internal Gap Register — Current (Round 26)
+# DRR Internal Gap Register — Current (Round 27)
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
-**Existing branch:** `codex/drr-branch`  
-**Last iteration:** Round **26**, October 12–13, 2026.  
-**Certification:** NO Lean compilation, CI or transitive `#print axioms`
-execution in this round. Every new Lean theorem is a
-**COMMITTED, UNVERIFIED SOURCE CANDIDATE**, including proofs
-without `sorry`. Narrow independent core checks from
-another branch contributor do not certify this new source chain.
+**Existing working branch:** `codex/drr-branch`  
+**Last iteration:** Round **27**, October 12–13, 2026.  
+**Trust status:** NO Lean compilation, executed `#print axioms`,
+kernel verification, or CI this round. All newly authored
+Round-27 declarations are **UNVERIFIED source-level proof
+candidates**, even when they contain no `sorry`.
 
-The [cumulative bisection log](INTERNAL_BISECTION_2026-10-12.md)
-keeps the **starting and ending D1–D7 gaps in every iteration**,
-with source commits, source repairs and verification boundaries.
+See the [cumulative D1–D7 bisection log](INTERNAL_BISECTION_2026-10-12.md):
+it records the starting gaps, committed repairs, and ENDING
+gap list **on each iteration**, now through Round 27.
 
-## Current gap list — after Round 26
+## Remaining D1–D7 register
 
-| Gap | Priority | Remaining mathematical producer |
+| Gap | Severity | Concrete missing proof producer |
 |---|---|---|
-| **D1** | **P0** | Prove universal horizontal finite-flat Cartier two-divisor moving/presentation for every original invertible L, or a genuine vertical derived supported CUBE preserving integral H0/H1/torsion. |
-| **D2** | **P0** | Show the new R26 **CHOSEN-split** finite total quotient projection is compatible with the independent R25 **ORIGINAL GEOMETRIC** total finite quotient projection by a real integral chain homotopy preserving the off-diagonal H1 blocks. Transport the newly constructed finite-projective graded 3×3 filtration through BOTH original E/F↔F/E double-kernel and total-cokernel order swaps. Prove the exact supported quotient-factor Koszul permutation and equality of the TWO originally published nonacyclic `arithmeticTwoStageInsertion` maps. Finish integral canonical CUBE/VAR, model/presentation/embedding independence and actual geometric curve base-change. |
-| **D3** | P1 | Original global dualizing H0, genuine residue/cup Serre trace, H0 GAGA and original S4/S6 integral determinant-lattice comparison. |
-| **D4** | P1 | Genuine original Quillen cohomological determinant norm and Bott–Chern anomaly. |
-| **D5** | P1 | Precise 2π, orientation, sign and Deligne/Faltings/Jorgenson/Wentworth constants on the same original map. |
-| **D6** | P1 | Fixed-original-map numerical arithmetic Noether identity; do NOT use the invalid universal isometry-degree bridge. |
-| **D7** | P2 | Typecheck/repair all recent Lean source, execute transitive axiom audit, dependencies/CI and whole-branch integration once compilation is allowed. |
+| **D1** | **P0** | Original universal horizontal two-effective-finite-flat-Cartier moving/presentation for every line L, or a true integral vertical supported derived CUBE preserving H0/H1 and torsion. |
+| **D2** | **P0** | Establish the TWO-ORDER relation of the **forced original geometric-versus-chosen total quotient automorphisms** θ_EF and θ_FE under the real source double-twist and total-cokernel E/F swaps; calculate the corresponding determinant-line unit and supported factor **graded/Koszul permutation**. Use it to prove the exact E/F-versus-F/E equality of the TWO originally published nonacyclic `arithmeticTwoStageInsertion` maps. Then canonical integral CUBE/VAR, original presentation/embedding independence, and genuine geometric curve base change. |
+| **D3** | P1 | Actual original global dualizing H0, geometric Serre residue/cup trace, H0 GAGA and original S4/S6 integral determinant lattice comparisons. |
+| **D4** | P1 | Genuine original cohomological Quillen determinant norm and Bott–Chern metric anomaly. |
+| **D5** | P1 | Same-map Faltings/Deligne/Jorgenson/Wentworth 2π factors, signs and orientation. |
+| **D6** | P1 | Fixed-original-map numerical arithmetic Noether identity; do not invoke the known false universal isometry-degree bridge. |
+| **D7** | P2 | Typecheck/repair every new source module, transitive kernel/axiom audits and full-branch import/CI integration once compilation is permitted. |
 
-## D2 bisection ledger — geometric through finite/projective
+## D2 critical-path evolution
 
-**R19–22 — true original supported geometry.** Original double-kernel
-sheaf/S6 exchange; common global total quotient Q_EF(N); two original
-finite-flat supported sheaf short exact filtrations on that literal
-middle; real O_K-linear supported H0 exact rows, H1(Q_EF)=0, finite
-projectivity of H0(Q_EF) and integral supported H0 determinant
-exchange. These are source-written results.
-Files include `OriginalDoubleKernelExchange.lean`,
+**R19–22: actual geometric quotient and finite-flat supported H0.**
+The original double-kernel inclusion and E/F source
+interchange, original global total quotient Q_EF(N), both
+finite-flat supported short exact rows and the same total
+quotient middle, real O_K-linear H0 exact rows, H1(Q_EF)=0,
+finite-projective H0(Q_EF) and original supported integral
+H0 determinant exchange are written in source.
+Principal files: `OriginalDoubleKernelExchange.lean`,
 `OriginalDoubleSupportedBothShortExact.lean`,
-`OriginalDoubleSupportedH0Projective.lean`, and
+`OriginalDoubleSupportedH0Projective.lean`,
 `OriginalSupportedH0DeterminantExchange.lean`.
 
-**R23 — real nonacyclic original S6 graded source.** Both original
-supported quotient S6 `ExactTwoTerm` rows AND the double-kernel to
-Q_EF total S6 exact row, with actual degree-one exactness,
-original S6 total-quotient finite-projective model and normalized
-cone comparison. A genuine original E/F/F/E double-kernel image
-diamond J≤B,D in BOTH S6 degrees, 3×3 raw-S6 filtration squares
-and quotient-by-image complex equivalences were sourced. The raw
-Čech terms were NOT assumed projective.
-Files include `OriginalDoubleSupportedS6Exact.lean`,
+**R23: actual two-term original S6 source geometry.**
+THREE genuine geometric `ExactTwoTerm` supported/total
+short-exact sequences, including degree-one cycle exactness;
+total Q_EF finite S6 model and normalized cone comparison;
+degreewise E/F and F/E original image-diamond flags and
+3×3 squares; real quotient-by-image complex comparisons.
+No projectivity is asserted for raw Cech terms.
+Principal files: `OriginalDoubleSupportedS6Exact.lean`,
 `OriginalDoubleKernelTotalS6Exact.lean`,
-`OriginalDoubleS6ImageFiltrations.lean` and
+`OriginalDoubleS6ImageFiltrations.lean`,
 `OriginalDoubleS6ImageQuotientComparison.lean`.
 
-**R24 — actual finite-projective two-stage extensions.**
-Apply the genuine `ExtensionModel.middleModel` TWICE, starting with
-the true original double kernel S6 finite model, to obtain
-compatible E/F and F/E ordered nonacyclic finite-projective
-insertion towers; both retain off-diagonal H1 extension blocks.
-The finite-stage injections augment to the real original
-double-kernel S6 source maps. The independently chosen order
-kernel models are compared via the real geometric
-double-twist isomorphism and a chain homotopy; the ambient
-towers have a kernel-square homotopy and a common published
-ambient determinant normalization. Each order's compatible
-finite two-stage determinant is compared in source to the
-existing published `arithmeticTwoStageInsertion`.
-Files include `OriginalTwoStageFiniteTower.lean`,
-`OriginalTwoOrderFiniteTowerComparison.lean` and
+**R24: compatible original finite-projective insertion towers.**
+The genuine `ExtensionModel.middleModel` is applied twice
+from the original double-kernel finite model. E/F and F/E
+independent staged finite towers retain actual nonacyclic
+degree-one extension blocks. Their source-model comparison
+is induced by the real double-twist S6 sheaf swap, and
+their kernel-square commutes up to integral chain homotopy.
+Individual-order staged determinant maps compare in source
+with the PREEXISTING published
+`arithmeticTwoStageInsertion`, and the ambient
+normalization to the same published line is explicit.
+Principal files: `OriginalTwoStageFiniteTower.lean`,
+`OriginalTwoOrderFiniteTowerComparison.lean`,
 `OriginalTwoStageFinitePublishedComparison.lean`.
 
-**R25 — actual finite-projective QUOTIENT-SIDE homotopies.**
-The original direct total-supported finite extension has a
-genuine finite quotient projection to concentrated H0(Q_EF).
-The projective-model comparison transports it to any finite
-projective original ambient model of N, with an integral
-augmentation homotopy to the SAME original geometric
-S6 N→Q_EF map. The E/F and F/E ambient finite quotient
-projections agree up to a genuine chain homotopy and strictly
-on H0. BOTH stage-final finite-flat supported quotient maps
-(Q_F for E/F and Q_E for F/E) factor through that SAME
-geometric total quotient with original S6 augmentation
-homotopies and strict O_K-linear H0 compatibility.
-`originalTwoOrderFiniteSupportedH0Diamond` packages
-these two full integral H0 maps. This is still NOT a
-full graded determinant comparison.
-Files include `OriginalFiniteTotalQuotientProjection.lean`,
+**R25: actual quotient-side projective-model homotopies.**
+The direct original double-kernel extension provides its
+true finite quotient projection onto concentrated H0(Q_EF).
+That projection is transported to arbitrary original
+finite ambient S6 models by the existing projective model
+comparison and original geometric augmentation homotopies.
+Both E/F and F/E final finite-flat quotient projections
+factor through this SAME total quotient; the two original
+outer-supported restriction maps form an exact O_K-linear
+H0 diamond, but this is not the full graded determinant
+exchange. Principal files:
+`OriginalFiniteTotalQuotientProjection.lean`,
 `OriginalTwoOrderFiniteQuotientSquare.lean`,
-`OriginalFiniteSupportedQuotientFactorization.lean`,
-`OriginalFiniteOtherSupportedQuotientFactorization.lean` and
 `OriginalTwoOrderFiniteSupportedH0Diamond.lean`.
 
-**NEW R26 — the first genuine finite-projective 3×3 graded
-determinant filtration on original E/F.**
+**R26: ACTUAL original finite-projective E/F 3×3
+graded determinant filtration.** An integral splitting
+of the genuine original supported H0 exact row yields
+a STRICT finite total-quotient exact `ExactTwoTerm`,
+retaining the real nonacyclic off-diagonal differential.
+Four true finite-projective rows and degree-zero/one
+`FiltrationSquare`s instantiate the old
+`canonicalInsertionMap_filtration`, proving SOURCE-LEVEL
+full graded/Koszul determinant coherence for ONE E/F
+order. Both supported quotient legs match original
+geometric S6 H0 maps. However the R26 total quotient
+arrow uses a CHOSEN splitting and was not proven
+identical to the original R25 GEOMETRIC quotient map.
+Principal files: `OriginalSupportedS6H0Splitting.lean`,
+`OriginalFiniteSplitTotalRow.lean`,
+`OriginalFiniteStageGradedFiltration.lean`,
+`OriginalFiniteStageGradedDeterminant.lean`.
 
-1. `OriginalSupportedS6H0Splitting.lean` constructs the TRUE
-   original E/F and F/E supported quotient
-   `H0_S6(Q_E)×H0_S6(Q_F) ≃ H0_S6(Q_EF)`
-   and reverse-order product equivalences, from the
-   original exact cohomology rows and projectivity of
-   finite-flat support. Their FIRST and LAST maps
-   are identified with the real geometric S6 supported
-   injection/projection, not assumed class-level maps.
-   Their composition compares both original finite-flat
-   supported product coordinates via one total Q_EF.
-   **The splittings are chosen, not canonical.**
-2. `OriginalFiniteSplitTotalRow.lean` takes the
-   ACTUAL projective staged ambient degree-zero term
-   `(M_A.P0 × H0(Q_E)) × H0(Q_F)`, extracts the
-   true stage quotient coordinates, and composes with
-   the geometric integral H0 splitting to obtain a
-   STRICT finite-projective total quotient map to
-   concentrated H0(Q_EF). Its kernel in degree zero
-   is proven equal to the actual composite kernel
-   injection `M_A.P0→M_D.P0`, and the degree-one
-   row is identity on the SAME genuine `M_A.P1`,
-   with empty quotient. Thus
-   `originalFiniteStageTotalExact` is an ACTUAL
-   `ExactTwoTerm` of finite-projective modules,
-   preserving the full original nonacyclic
-   off-diagonal extension differential.
-3. `OriginalFiniteStageGradedFiltration.lean`
-   constructs the FOUR original E/F finite
-   `ExactTwoTerm` sequences: first E stage, second
-   F stage, total E+F, and the genuine concentrated
-   original geometric supported H0 filtration.
-   It proves the ACTUAL two `FiltrationSquare`s
-   in both finite degrees and identifies its
-   first and second finite kernel injections with
-   the ones in the original S6 tower.
-4. `OriginalFiniteStageGradedDeterminant.lean`
-   instantiates the ALREADY PROVED generic
-   `canonicalInsertionMap_filtration` on this
-   real original finite-projective 3×3 diagram.
-   This source theorem is an equality of the
-   FULL graded two-term integral determinant
-   insertion compositions **WITHIN ONE E/F ORDER**,
-   including the inverse degree-one determinant
-   and its Koszul sign, with all projectivity
-   hypotheses derived from the actual geometric
-   quotient support/finite tower.
-5. `OriginalFiniteStageGeometricRowAgreement.lean`
-   proves the new finite quotient row's first
-   and last maps match exactly the ORIGINAL
-   geometric S6 supported H0 maps. It also
-   identifies the two actual finite-stage quotient
-   legs with the same integral supported H0 maps,
-   on the FULL finite degree-zero carriers.
+**NEW R27: the chosen-versus-geometric finite total quotient
+is controlled by a REAL integral O_K automorphism.**
 
-**Critical distinction / next producer:** R26 has
-a real finite-projective 3×3 determinant diagram for
-one order, but its total quotient map is determined
-by a CHOSEN split of the geometric H0 row. R25's
-separately constructed total quotient projection
-is induced by the ACTUAL original geometric sheaf
-map N→Q_EF, via a projective model comparison.
-Their equality or chain homotopy, particularly
-where the ambient H1 and the original extension
-blocks are NONZERO, is NOT automatic from H0
-compatibility. This is the immediate D2 issue.
+1. `OriginalTwoStageStrictKernelComparison.lean`:
+   correct the original staged-to-direct projective-model
+   comparison by subtracting the ACTUAL R24 kernel
+   homotopy. The new `strictifyByHomotopy` is a
+   genuine integral two-term chain map, homotopic
+   to the original, which respects the original
+   double-Cartier finite kernel injection STRICTLY,
+   including degree one. No H1 vanishing.
+2. `OriginalTwoStageStrictTotalQuotient.lean`:
+   postcompose that strict comparison with the TRUE
+   original direct total-supported finiteProjection.
+   The resulting map `q_strict` is integrally
+   homotopic to R25's `q_geometric` and STRICTLY
+   annihilates the finite double-kernel injection.
+   Therefore the original R26 EXACT quotient row
+   forces an explicit O_K-linear endomorphism θ
+   on the SAME original H0_S6(Q_EF), with
+   `q_strict = θ ∘ q_split` in full finite degree zero,
+   and `q_geometric ≃ θ ∘ q_split`
+   as true integral two-term chain maps.
+3. `OriginalTwoStageIntegralQuotientDefectEquiv.lean`:
+   generic H0/H1 quasi-isomorphism rigidity proves
+   a two-term quasi-iso with bijective degree one is
+   bijective degree zero. The corrected comparison's
+   degree-one map is literally identity by the
+   original strict kernel square, so its degree-zero
+   map is an O_K-bijection. Original quotient
+   exactness proves θ injective and surjective
+   over O_K; `originalTwoStageTotalQuotientDefectEquiv`
+   is the resulting actual integral linear equivalence.
+   Do NOT substitute θ=identity.
+4. `OriginalFiniteGeometricQuotientFiltration.lean`:
+   transport BOTH the original finite TOTAL quotient
+   row and the SUPPORTED quotient row by this SAME θ.
+   Generic `ExactRow.transportQuotient`,
+   `transportMiddle` and
+   `FiltrationSquare.transportTotalQuotient`
+   show original exactness and BOTH degreewise
+   filtration squares survive. The new finite
+   total quotient arrow is the actual
+   homotopy-strict original geometric q_strict;
+   the original nonacyclic degree-one block
+   and kernel injection remain UNCHANGED.
+   Transporting only the total arrow, without
+   conjugating the supported row, would be wrong.
+5. `OriginalFiniteGeometricGradedDeterminant.lean`:
+   re-instantiates the OLD proved
+   `canonicalInsertionMap_filtration` on that
+   geometrically corrected TRUE finite-projective
+   E/F 3×3. The resulting integral determinant
+   equality retains the inverse degree-one
+   determinant and Koszul sign for ONE order.
+   No E/F-vs-F/E comparison is asserted.
+6. `OriginalFiniteGeometricDeterminantDefect.lean`:
+   form the RATIO of the two true supported
+   `rowDeterminantMap` equivalences from the
+   original R26 supported row and the θ-transported
+   original R27 row. This is an ACTUAL O_K-linear
+   automorphism of the SAME original total
+   determinant lattice, with an exact triangle.
+   The new scalar `s_geo/s_split` is the explicit
+   ratio of their two genuine nonzero integral
+   exact-row determinant scalars; its coordinate
+   theorem identifies this scalar on every
+   original lattice element. It is not
+   presumed equal to 1 and is NOT a free
+   "coherence factor".
+7. `OriginalFiniteGeometricQuotientDefectAudit.lean`
+   contains **36 unexecuted transitive `#print axioms`
+   probes**. Source-only static repair commits
+   corrected orientations in the general rigidity
+   proof; NO Lean compilation or kernel audit.
 
-## Next bounded iteration
+**Concurrent verification note:** Another contributor
+landed a narrow `ExactRowSplitCore` check in commit
+`59bf6cc6906ba`, separate from the R27 source.
+It does NOT certify any of the new original geometric
+quotient/graded comparison declarations.
 
-- Compare `originalFiniteStageTotalQuotientMap` and
-  `originalFiniteTotalQuotientProjection` **over the same**
-  original finite E/F ambient projective complex, by an
-  actual integral chain homotopy, or identify the exact
-  extension-class obstruction if it does not vanish.
-  Do not infer chain homotopy merely from H0 equality.
-- Transport the genuine finite E/F filtration across
-  the original R24 E/F↔F/E kernel-source model swap,
-  R20 Q_EF↔Q_FE total-cokernel swap, and R25
-  common-total-quotient comparison, preserving
-  both original off-diagonal differential blocks.
-- Normalize the two supported quotient determinant
-  filtrations against the R22 geometric
-  `originalSupportedH0DeterminantExchange`.
-  Calculate the exact **quotient-factor graded Koszul
-  permutation** between the two orders on actual
-  O_K determinant lattices.
-- Use the R24 individual-order published map
-  normalization and the proven ambient/source model
-  homotopies to derive the equality of the TWO original
-  nonacyclic `arithmeticTwoStageInsertion` maps.
-  Only then address canonical graded integral CUBE/VAR,
-  presentation and embedding independence,
-  true curve base change and D1 moving/vertical support.
+## Exact bounded next D2 iteration
 
-## Certification
+1. Construct the **OPPOSITE F/E forced quotient θ_FE**
+   with its own original geometric finite total
+   quotient, then compare it with θ_EF under
+   the REAL original double-kernel sheaf swap and
+   `Q_EF(N)≅Q_FE(N)` cokernel order-change, using the
+   R24 finite kernel/ambient homotopies and the R25
+   actual common-total-quotient H0 diamond.
+2. Compute how the TWO actual supported
+   determinant-line defect automorphisms transform
+   under that order swap, using the R22 supported
+   integral determinant exchange. Do NOT impose
+   `det theta = 1` or discard the correction
+   without the required integral module-map proof.
+3. Calculate the exact original **graded quotient-factor
+   Koszul permutation**, using both geometrically
+   corrected finite 3×3 determinant diagrams and
+   their unchanged original nonacyclic degree-one
+   extension blocks.
+4. Combine that signed identity with the R24 actual
+   double-kernel source map and individual-order
+   `originalTwoStageFiniteInsertion_eq_published`
+   to prove the equality of the TWO original published
+   `arithmeticTwoStageInsertion` maps.
+5. Only afterward complete canonical integral
+   CUBE/VAR, universal D1 moving or derived
+   vertical support, embedding/presentation
+   independence and genuine curve base change.
+   D3–D6 analytic and numerical assembly remain.
 
-Round 26 supplies 28 new `#print axioms` probes in
-`OriginalFiniteStageGradedFiltrationAudit.lean`,
-**UNEXECUTED**. The new proofs are committed but
-UNCOMPILED; no Lean kernel acceptance, transitive
-axiom certification or full CI was performed.
+**Stop line:** R27 addresses the *single-order*
+chosen-split-versus-true-geometric total quotient
+issue, not the remaining relative θ_EF/θ_FE
+determinants and **two-order** graded Koszul
+permutation. These remain genuine mathematical
+gaps, separate from deferred D7 certification.
 
-**Status:** D1 and D2 remain P0. The E/F one-order
-finite-projective graded filtration is now SOURCE-WRITTEN,
-but the true original two-order signed integral DRR
-insertion exchange, CUBE/VAR, metrics and numerical
-assembly remain OPEN.
+## D7 verification
+
+R27 files are committed but **UNCOMPILED**; no
+`#print axioms` execution, project build or CI.
+The new 36-probe audit is for future use when
+the explicit no-compilation restriction is lifted.
