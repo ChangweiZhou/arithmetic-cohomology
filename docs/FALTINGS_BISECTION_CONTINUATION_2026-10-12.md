@@ -1921,3 +1921,54 @@ This iteration constructs:
 **Next bisection:** prove exact original \`q_U:B_U→Spec S_U\` surjectivity/going-up (via its true integral fixed-subalgebra embedding and pinned lying-over theorem), then lift arbitrary target scheme points into B_U; use the original invariant-principal finite-orbit cover of the stable open \`range(r_{UV})⊆B_V\` to produce local target norm-basic opens lying inside it. Their preimages cover Q_U; iteration 45 shows the quotient transition is an isomorphism on each such open. Only then infer global target open immersion and proceed to mixed overlap gluing.
 
 **Acceptance:** source committed to existing Faltings branch without new branch, Parshin edits, Lean/Lake/CI or kernel proof receipt.
+
+
+## Iteration 46 — original local finite invariant quotient q_U is surjective by TRUE integral lying-over (U)
+
+**Starting HEAD:** \`eacbcb660bfbaf270fc9361a65e3f484818ef42c\`.
+**Source commit:** \`92ddfabc12a0656b523d0626adc3a514950f2b8c\`.
+**Module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricQuotientSurjective.lean\`.
+
+### Backward bisection and source amendment
+
+After iteration 45 there is a local isomorphism of the specific **original quotient target** restriction over any invariant norm-basic open whose preimage in original B_V lies inside the open image of B_U→B_V. The next gate to prove full t_UV openness is to cover ALL points of Q_U by those restricted quotient opens. This needs actual **prime-spectrum surjectivity** of the original local quotient q_U:B_U→Q_U, not just finite-ness: without that, a target Q_U point might have no original source point to which the norm-basic orbit avoidance can be applied.
+
+For the genuine original B_U=U×_ℂU, original Γ ring A_U, original involution τ_U, and its fixed subalgebra S_U=A_U^{τ_U}:
+1. The literal \`Subalgebra.val:S_U→A_U\` is injective, since its carrier consists of actual fixed original section-ring elements, not an abstract quotient type.
+2. The *existing explicit original quadratic equation* \`X²-Tr_τ(a)X+Nm_τ(a)=0\` for each a∈A_U proves \`Algebra.IsIntegral S_U A_U\`, hence the literal inclusion ring hom is integral, without assuming A_U reduced, a domain, or finite-free of rank 2.
+3. Apply pinned Mathlib \`RingHom.IsIntegral.comap_surjective\`, which is a genuine *lying-over* theorem for integral injective ring maps. It proves surjectivity on ALL prime spectra of the actual fixed subalgebra.
+4. Transport this along the previously constructed ORIGINAL affine-scheme comparison \`B_U.isoSpec:B_U≅Spec A_U\` and the true q_U definition. The new \`complexFibreOriginalSymmetricPairQuotientChart_surjective\` is a source-level scheme-point surjectivity producer, not a closed-complex-point or analytic-topology assertion.
+
+This is **U uncompiled**, not a verified branch-wide prime-lifting receipt. The next missing leaf is to show the real original open image \`O=range(B_U→B_V)\` is stable under the true scheme transposition τ_V, apply the iteration-27 original invariant-principal open cover to O, and use this new q_U surjectivity and the real q/r/t square to obtain a cover of **all Q_U** by inverse images of quotient invariant norm-basic opens \`D_{Q_V}(n_V)\` with original D_{B_V}(n_V)⊆O.
+
+### Remaining gaps after iteration 46
+
+| ID | Exact first missing original producer | Status |
+|---|---|---|
+| G-0 | Focused Lean elaboration/kernel/axiom certification of source-only symmetric quotient chain 9–46 | U, not run |
+| J-0 | True first-jet Cartier value/derivative surjectivity | Reported narrow checked P, 74942d88 |
+| I-0 | Original complex-point cokernel short exact filtration and projection equations | Reported narrow checked P, b5e3d276 |
+| I-1 | Identify original total insertion quotient with product-ideal degree-two Cartier quotient, cohomology/H¹ and determinant | M |
+| S1c/S1d | Original affine ordered pair atlas and local finite q_U | U 17–20 |
+| S2a/S2b | Nested fixed-ring restriction and cocycles; orbit principal cover and fixed-localization theorem | U 21–30 |
+| S2b-C3/C4 | Cartesian quotient basic-open square, target localization and true localized sheaf map normalization | U 31–34 |
+| S2b-D1 | Genuine original target transition t_UV and cocycles | U 35 |
+| S2b-D2 | True nested source open charts and conditionally isomorphic norm opens; fixed sheaf action | U 36–41 |
+| S2b-D2 rings | Original nested β-natural square, fixed localization map, full normalized comparison and conditional bijection | U 42–44 |
+| S2b-D2 target local | Real original norm-basic target scheme transition t_n is iso under source containment | U 45 |
+| **S2b-D2 lying-over** | q_U onto ALL scheme points, from true original integral injective fixed-coordinate inclusion | **U source added iteration 46** |
+| **S2b-D2 target cover** | **Prove real image O=range(r_UV) stable under original τ_V, produce norm-basic cover of O and prove the corresponding quotient norm-basic preimages cover ALL Q_U using this q_U surjectivity and the actual q/r/t square** | **M — first next leaf** |
+| S2b-D2 global open | Use target cover and local iso to prove t_UV is an actual open immersion with exact image | M |
+| S2b-D3 | Mixed original U,V quotient overlaps, triple descent and effective scheme gluing | M |
+| S2c | Genuine separated global Sym² and universal categorical quotient and diagonal ramification | M |
+| S3/S4 | Descend actual finite-flat original universal double D with Cartier ideal and universal effective divisor | M |
+| M1–M4 | Original global Green O(p), normalized Bergman/Hodge measure, theta/determinant norm comparison | M |
+| R1–R4 | Horizontal/vertical/infinite/principal arithmetic RR | M |
+| V1/H1 | Original Haar/height/Hodge/intersection positivity | M |
+| N1/N2 | Same original Mumford/Noether section and elliptic eta/δ/Quillen | M |
+| Z1–Z4 | Actual divisor↔H0/unit, Green lattice zeta class pole/cover geometry | M |
+| D1–D3 | Faltings 2021 moving semistable plumbing/Green/period/δ | M |
+
+**Next iteration:** prove the original stable-image identity \`τ_V ⁻¹ᵁ (r_UV.opensRange)=r_UV.opensRange\` from original involution and actual equivariance, not from pointwise pair notation. Then use iteration-27 invariant-principal cover to obtain original n∈A_V^τV and norm-basic D(n)⊂O around ANY real source image point. Finally descend this cover via q_U lying over, the real q/r/t square and existing norm-open equalities to Q_U.
+
+**Acceptance:** source committed to same branch, no new branch, Parshin edits, Lean/Lake/CI/kernel or axiom certificate.
