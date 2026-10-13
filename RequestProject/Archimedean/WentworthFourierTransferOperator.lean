@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.WentworthFourierTransferTraceBound
 public import RequestProject.Archimedean.WentworthFourierLpBridge
+public import RequestProject.Archimedean.WentworthFourierTransferScalarWeight
 
 set_option autoImplicit false
 
@@ -36,12 +37,6 @@ open ArithCoh.Archimedean.WentworthFourier
 open ArithCoh.Archimedean.WentworthHilbert
 open ArithCoh.Archimedean.WentworthFourierDomain
 
-/-- Positive singular-value multiplier of one Fourier orientation on
-scalar summation indices: index n represents physical frequency n+1.
-The already checked `twoSidedTransferSymbolWeight` counts both ±n. -/
-def transferAbsWeight (eps : ℝ) (n : ℕ) : ℝ :=
-  (1 / 2 : ℝ) * twoSidedTransferSymbolWeight eps n
-
 /-- Physical positive-frequency multiplier on the *existing* harmonic
 Hilbert space: index zero is the CONSTANT mode and must vanish.
 All n>=1 act on actual Fourier frequency n. -/
@@ -58,11 +53,6 @@ def transferWeight (eps : ℝ) (n : ℕ) : ℝ :=
 
 def transferNormBound (eps : ℝ) : ℝ :=
   2 * eps / (1 - eps)^3
-
-theorem transferAbsWeight_nonneg (eps : ℝ)
-    (heps0 : 0 ≤ eps) (heps1 : eps < 1) (n : ℕ) :
-    0 ≤ transferAbsWeight eps n :=
-  mul_nonneg (by norm_num) (twoSidedTransferSymbolWeight_nonneg eps heps0 heps1 n)
 
 theorem transferNormBound_nonneg (eps : ℝ)
     (heps0 : 0 ≤ eps) (heps1 : eps < 1) :

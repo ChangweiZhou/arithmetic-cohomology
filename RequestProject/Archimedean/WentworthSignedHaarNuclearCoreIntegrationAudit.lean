@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthSignedHaarNuclearCore
+
+#print axioms ArithCoh.Archimedean.WentworthFourierTransferOperator.transferAbsWeight_nonneg
+#print axioms ArithCoh.Archimedean.WentworthForward.signedTwoModeTransfer_norm_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedTwoModeTransfer_summable
+#print axioms ArithCoh.Archimedean.WentworthForward.signedTwoModeTransfer_norm_summable
+#print axioms ArithCoh.Archimedean.WentworthForward.signedTwoModeTransfer_total_norm_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedTwoModeProjector_apply
