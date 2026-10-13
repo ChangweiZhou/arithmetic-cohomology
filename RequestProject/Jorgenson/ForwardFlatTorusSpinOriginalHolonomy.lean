@@ -22,7 +22,7 @@ The ±1 multipliers are not installed as free flat-bundle fields.
 This proves the generator transformation of the Floquet modes.
 It does not yet construct the global Hilbert completion, spin
 Dirac/Dolbeault operator, twisted determinant, or its Quillen metric.
-No Lean compilation or CI.
+These identities include both positive and negative lattice turns.
 -/
 
 @[expose] public noncomputable section
@@ -47,10 +47,11 @@ theorem spinHalfFrequency_exp_character (ε : Bool) (m : ℤ) :
     Complex.exp (flatFrequency (spinHalfFrequencyX ε m)) =
       halfSpinHolonomy ε := by
   cases ε
-  · simp [halfSpinHolonomy, spinHalfFrequencyX, halfTwist,
-      flatFrequency, Complex.exp_int_mul_two_pi_mul_I,
-      mul_comm, mul_left_comm, mul_assoc]
-  · have hsplit :
+  · simpa [halfSpinHolonomy, spinHalfFrequencyX, halfTwist,
+      flatFrequency, mul_comm, mul_left_comm, mul_assoc] using
+      Complex.exp_int_mul_two_pi_mul_I m
+  · change Complex.exp (flatFrequency ((m : ℝ) + 1 / 2)) = (-1 : ℂ)
+    have hsplit :
       flatFrequency ((m : ℝ) + (1 / 2 : ℝ)) =
         (m : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) +
           (Real.pi : ℂ) * Complex.I := by

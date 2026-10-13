@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSpinOriginalHolonomy
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.halfSpinHolonomy_sq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFrequency_exp_character
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfPlaneWave_x_holonomy
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfPlaneWave_y_holonomy
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfPlaneWave_lattice_holonomy
