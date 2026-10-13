@@ -1,10 +1,11 @@
 module
 
-public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalClosedSpectral
+public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalFourierBasis
 public import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricFourier
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Module
 
 /-!
 # The ACTUAL physical covering deck L² involution and closed odd Hilbert sector
@@ -31,7 +32,7 @@ Laplacian preserves these subspaces and package the restricted
 closed operator, then identify it with actual twisted spin
 Dolbeault/Dirac sections and canonical Quillen metric.
 
-No Lean compilation, Lake or CI. Source-level candidates.
+The original geometric carriers and public declarations are retained.
 -/
 
 @[expose] public noncomputable section
@@ -54,8 +55,7 @@ theorem originalCoverDeckTorusL2_involutive
   apply Lp.ext
   have h0 := originalCoverDeckTorusL2_coeFn c
     (originalCoverDeckTorusL2Equiv c f)
-  have h1 := (originalCoverDeckTorus_measurePreserving c).
-    quasiMeasurePreserving.ae
+  have h1 := (originalCoverDeckTorus_measurePreserving c).quasiMeasurePreserving.ae
       (originalCoverDeckTorusL2_coeFn c f)
   filter_upwards [h0,h1] with z hz hz1
   calc
