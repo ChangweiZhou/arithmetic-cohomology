@@ -18,7 +18,7 @@ and the old central marked quotient.
 The prior source has the COMPLETE SAME-POINT equation for the
 actual old negative core/real node model:
   extendedMinusCoreIntoTotal(x)=centralLocalIntoExtended(z,w)
-    iff |z|>R0 and x=(zw,oldMinusMarkedChart.symm z).
+    iff |w|>R0 and x=(zw,oldMinusMarkedChart.symm w).
 This statement includes ALL noncentral and central points.
 
 Thus the preimage of `extendedMinusCoreIntoTotal '' U`
@@ -26,7 +26,7 @@ along the local Ω attachment is LITERALLY the image,
 under the OPEN subtype inclusion Ω_minus↪Ω, of
   nodeMinusCoreCoordinates⁻¹(U).
 The node-to-core original coordinate map is jointly continuous
-on its TRUE Ω_minus domain |z|>R0. Therefore this preimage is OPEN
+on its TRUE Ω_minus domain |w|>R0. Therefore this preimage is OPEN
 in Ω for arbitrary open U, with no assumed quotient openness.
 
 On the original central Quot, every full-disk minus core image
@@ -62,14 +62,14 @@ local instance minusQuotSourceCurveTopology :
   complexRationalPointTopology P.minus.C σ
 local instance minusQuotOtherCurveTopology :
     TopologicalSpace (ComplexRationalPoint P.plus.C σ) :=
-  complexRationalPointTopology P.minus.C σ
+  complexRationalPointTopology P.plus.C σ
 local instance minusQuotCentralTopology :
     TopologicalSpace P.CentralPoints := P.centralTopology
 
 /-- For arbitrary negative ORIGINAL full-disk core subset U,
 the preimage under the TRUE local analytic zw=t node attachment
 is EXACTLY the continuous original core-coordinate pullback
-on Ω_minus with real |z|>R0, and is empty outside Ω_minus. -/
+on Ω_minus with real |w|>R0, and is empty outside Ω_minus. -/
 theorem OriginalFixedTwoCurvePlumbing.extendedMinusCore_nodePreimage_eq
     (U : Set P.ExtendedMinusCore) :
     {zw : P.CentralNodeLocal |
