@@ -1,3 +1,9 @@
+## 2026-10-13: actual regular-equation chart conormal frames checked
+
+The original ListConormalBasis, RegularImmersionConormalChartsCore and ConormalChartFrameCore pass with an ordinary four-report standard-axiom audit. The chart conormal basis and free-sheaf frame are constructed from the actual weakly regular generating equations and the original quotient coordinate map. Only a missing checked PullbackUnit import was needed; mathematical bodies and geometric hypotheses are preserved.
+
+LCIAtlas and ChartAdjunction re-export the exact moved declarations atomically and retain their other imports/bodies. Both broad compatibility facades remain UNCOMPILED. The next source-only cut attaches these frames to the original global arithmetic conormal, deriving ideal quasicoherence rather than assuming it. This checkpoint does not establish global determinant adjunction or the global Mumford isomorphism. See MUMFORD_REGULAR_ATLAS_CONORMAL_FRAMES_2026-10-13.md.
+
 ## 2026-10-13: original regular-sequence conormal basis checked
 
 RegularRelations, ConormalBasis and RegularSequenceBridge passed unchanged, together with four standard-only ordinary audit reports. This validates the actual equation-class basis of the conormal module and the exact bridge from Mathlib weak regularity. The list/regular-atlas/global arithmetic frame attachment remains the next geometric step; no freeness or basis conclusion is supplied as a premise.
