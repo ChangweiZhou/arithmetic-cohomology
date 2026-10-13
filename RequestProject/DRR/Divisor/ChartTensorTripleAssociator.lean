@@ -44,7 +44,7 @@ namespace ArithCoh.DRR.Divisor
 variable {X : Scheme.{0}} {ι : Type} {U : ι → X.Opens}
   (g h k : ChartCocycle U)
 
-private abbrev chartTripleLeftCocycle : ChartCocycle U :=
+abbrev chartTripleLeftCocycle : ChartCocycle U :=
   productChartCocycle (productChartCocycle g h) k
 
 /-- Left-associated original chart tensor isomorphism built from the
