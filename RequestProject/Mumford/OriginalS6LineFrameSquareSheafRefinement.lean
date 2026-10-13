@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Mumford.OriginalS6ChartTensorSheafRefinement
+public import RequestProject.Mumford.OriginalFrameSquaredSheafNaturalityCore
 public import RequestProject.Mumford.OriginalS6LineFrameRefinementSheafIdentity
 public import RequestProject.RelativeCanonical.TensorLocalFrames
 
@@ -72,21 +73,7 @@ variable {X : Scheme.{0}} {F : X.Modules}
 private abbrev AV : ∀ j, ModuleTrivialOn F (V j) :=
   fun j => (A (τ j)).mono (hτ j)
 
-/-- EXACT original construction for a squared line's chart:
-the SAME genuine line-frame isomorphism is tensored with
-itself and then multiplied using the actual sheafified chart
-product, not a separately chosen squared bundle. -/
-noncomputable def originalLineFrameSquareChartIso
-    {η : Type} (W : η → X.Opens)
-    (B : ∀ i, ModuleTrivialOn F (W i))
-    (hW : (⨆ i, W i) = ⊤) :
-    sheafTensor F F ≅
-      chartModule W
-        (productChartCocycle (lineFrameCocycle W B)
-          (lineFrameCocycle W B)) :=
-  sheafTensorIso (lineFrameIso W B hW).symm
-    (lineFrameIso W B hW).symm ≪≫
-      chartTensorIso (fun _ _ => rfl) hW
+/-! Original squared-frame presentation re-exported from the narrow core. -/
 
 /-- The genuine `sheafTensorIso` change of the SAME original
 line is strictly natural under its real frame restriction.

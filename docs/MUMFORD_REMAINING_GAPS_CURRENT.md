@@ -1,3 +1,7 @@
+# Checked update: intrinsic squared-sheaf frame gauge
+
+The actual squared gauge is now proved equal to the intrinsic tensor-sheaf presentation through the same original line sheaf. Its genuine presheaf multiplication square and native sheafification naturality are discharged. Two narrow producers and seven ordinary standard-only reports passed; four compatibility facades remain uncompiled. The arithmetic omega frame, unrelated-cover and integral descent boundaries remain. See [the checked scope](MUMFORD_ORIGINAL_SQUARED_SHEAF_GAUGE_2026-10-13.md).
+
 # Checked update: original native pullback gauge
 
 The genuine native pullbackChartIso now commutes with the forced original frame-gauge sheaf map. The actual pulled coefficient/cocycle and squared whole-section multiplication square also passed, with six ordinary standard-only reports. Three compatibility facades remain uncompiled. Next are the intrinsic squared-sheaf comparison and actual arithmetic omega frames, followed by unrelated-cover and fixed-reference descent. See [the checked scope](MUMFORD_ORIGINAL_NATIVE_GAUGE_PULLBACK_2026-10-13.md).

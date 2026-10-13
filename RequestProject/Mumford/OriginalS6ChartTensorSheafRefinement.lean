@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Mumford.OriginalS6ChartTensorPresheafRefinement
+public import RequestProject.Mumford.OriginalFrameSquaredSheafNaturalityCore
 public import RequestProject.RelativeCanonical.SheafTensor
 public import RequestProject.RelativeCanonical.ChartTensor
 
@@ -60,26 +61,7 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.OriginalS6Divisor
 
-section NativeSheafificationCounit
-
-variable {X : Scheme.{0}}
-
-/-- The ACTUAL counit defining `sheafifyUnderlyingIso`
-is natural with respect to every genuine morphism
-of module sheaves. This is the native adjunction
-naturality, not a separately chosen comparison. -/
-theorem sheafifyUnderlyingIso_natural
-    {M N : X.Modules} (u : M ⟶ N) :
-    (PresheafOfModules.sheafification
-        (𝟙 X.ringCatSheaf.val)).map u.val ≫
-      (sheafifyUnderlyingIso N).hom =
-    (sheafifyUnderlyingIso M).hom ≫ u := by
-  have hn := (PresheafOfModules.sheafificationAdjunction
-    (𝟙 X.ringCatSheaf.val)).counit.naturality u
-  simpa only [sheafifyUnderlyingIso,
-    CategoryTheory.Functor.comp_map, asIso_hom] using hn
-
-end NativeSheafificationCounit
+/-! Original native counit naturality re-exported from the narrow core. -/
 
 section GenuineChartTensorNaturality
 
