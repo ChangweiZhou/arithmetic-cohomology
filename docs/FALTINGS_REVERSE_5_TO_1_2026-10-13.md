@@ -385,3 +385,44 @@ the gap-1 arbitrary-open sheaf descent.
 Gap 5 original vertical local length/RR etc M; gap 4
 full smooth point metric/determinant/theta M; gap 3
 universal Cartier descended scheme M.
+
+
+## Iteration 88 — reverse gap 1: original geometric principal Γ map equals fixed-sheaf Γ map
+
+Iteration 83 had a canonical fixed sheaf map from the full
+`S[1/s]` to original `Γ(D_B(s),O)`, while the genuine
+geometric `q_U` restriction was only normalized and
+compared on the already constructed orbit-norm
+localization `S[1/n]` for `n=aτ(a)`. Simply declaring
+these carriers equal is invalid: the same target opens
+`D(s)=D(s²)` do not mean `S[1/s]` and `S[1/s²]`
+are definitionally the same rings.
+
+**New `ComplexFibreOriginalSymmetricFixedPrincipalGeometricAgreement.lean`:**
+construct the canonical `S`-algebra equivalence
+`S[1/s]≃S[1/s²]` using the actual localization
+universal property; specialize it to the original
+fixed coefficient `n=Nτ(s)=s²`. Compose it with the
+preexisting **geometrically defined** q_U normalized
+restriction ring map into `Γ(D_B(s),O)`. Then prove
+this entire ring map equals the independent original
+fixed-sheaf localization map, using the original
+coefficient normalization and pinned
+`IsLocalization.ringHom_ext`. The equality holds for
+ALL localized sections, not just coefficients in S.
+
+This is a source-level concrete mathematical interface:
+the local original q-induced Γ restriction and the
+local original invariant Γ inclusion now have the same
+canonical normalization for EVERY fixed principal s.
+
+**Next gap-1 producer (M):** verify naturality on arbitrary
+nested principal localizations and common refinements of
+different original affine curve U,V; then identify the
+resulting genuine quasi-coherent/sheaf equalizer on all
+Q opens. The nonaffine local factor/cancellation inputs
+of iteration 87 can then be produced, yielding gap 2.
+
+**Acceptance:** U-88 source; no Lean/Lake/kernel receipt;
+no assertion that full Faltings or nonaffine quotient
+is now kernel-accepted.
