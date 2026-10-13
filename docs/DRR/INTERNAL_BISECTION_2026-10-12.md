@@ -1140,16 +1140,152 @@ certified until Lean typechecks and audits their dependencies.
   axiom probes, whole-branch dependency and CI certification
   (user-requested NO compilation maintained this round).
 
-## Current remaining-gap register (post Round 19)
+## Round 20: ACTUAL global common double-Cartier supported quotient and S6 quotient filtrations
+
+Commits, all to the SAME EXISTING `codex/drr-branch` (NO compilation):
+- `b1350a1d24aeb335667c192acda8ee3462fc999a`:
+  `Divisor/OriginalDoubleSupportedQuotient.lean`;
+- `14f4a88d7c696fa4a02cfd556128efdb884466f0`:
+  `Divisor/OriginalDoubleSupportedCech.lean`;
+- `2f3d33ed74b89063dfe3f7e0de43f1e2e0f2fcb0`:
+  `Divisor/OriginalDoubleSupportedExactSequence.lean`;
+- `3b4229fea8cbc1bbaf43ceccb9c7c345ebcdbbcb`:
+  `Divisor/OriginalDoubleSupportedFiltration.lean`;
+- `56896a5a24acafc39f98c5ef5b0ff019190a0ed4`:
+  `Divisor/OriginalDoubleSupportedCechFiltration.lean`;
+- `4b6cd3f72be61c5cc7c93ff4c176b59cf26ef700`:
+  `Divisor/OriginalDoubleSupportedDiamond.lean`;
+- `d947e740dec0e57cbf039d74a3d7618d161353da`:
+  26 focused `#print axioms` probes in
+  `OriginalDoubleSupportedGeometryAudit.lean`, ALL UNEXECUTED.
+
+**Bisection problem attacked:** previous rounds had actual two-stage
+kernel sheaf/S6 map exchange, but NO GLOBAL common supported quotient
+whose TWO finite-flat quotient filtrations could be compared.
+The previously proposed affine ideal-product quotient lattice is
+not automatically R-finite on arbitrary affine restrictions.
+
+**New genuine original geometry, as UNCOMPILED SOURCE CANDIDATES:**
+
+1. `originalDoubleSupportedQuotient C E F N` is the ACTUAL
+   category-of-O_X-module-sheaves cokernel of
+   `originalOrderedSheafInjection C E F N :
+     N(-F)(-E) → N`.
+   It is NOT a quotient of global H⁰(N), a fabricated Picard
+   class, or a claim that an arbitrary affine restriction is
+   R-finite.
+2. `originalDoubleSupportedQuotientSwap` is the actual
+   `cokernel.mapIso` of the previously constructed
+   E/F original double-kernel source isomorphism
+   OVER THE IDENTITY OF N.
+   `originalDoubleSupportedQuotientSwap_projection`
+   asserts compatibility with the SAME geometric quotient
+   map out of N. This gives one global total quotient
+   Q_{E,F}(N) independent of insertion order up to the
+   explicitly constructed isomorphism.
+3. The ACTUAL original F- and E-restriction sheaf maps
+   `N → restrictQuot F N` and `N → restrictQuot E N`
+   factor through the SAME original total quotient, by
+   the cokernel universal property and the actual quotient
+   order swap. Both factorization identities are included.
+4. `OriginalDoubleSupportedExactSequence.lean`
+   specializes the PINNED Mathlib
+   `kernelCokernelCompSequence_exact` snake-lemma result to
+   the two ACTUAL original Cartier kernel embeddings
+   `N(-F)(-E)→N(-F)→N`. It proves source candidates
+   that both inclusions and their composite are
+   monomorphisms using ORIGINAL
+   `insertionSequence_shortExact`.
+   The resulting canonical long exact original SHEAF
+   sequence relates
+   `coker(N(-F)(-E)→N(-F))`,
+   `coker(N(-F)(-E)→N)`,
+   and `coker(N(-F)→N)`.
+   It does not postulate quotient exactness as a free field.
+5. `originalInnerCokernelIsoSupport` identifies the first
+   cokernel with the **ACTUAL original finite-flat E-supported
+   quotient sheaf of N(-F)**, using uniqueness of cokernels
+   and the already proved `ShortExact.gIsCokernel`.
+   `originalInnerSupportToDoubleQuotient` is the genuine
+   map of that E-supported quotient into the SAME global
+   total quotient. Its projection identity is proved from
+   original categorical cokernel maps.
+6. The concrete supported sheaf sequence
+   `Q_E(N(-F)) → Q_{E,F}(N) → Q_F(N)`
+   has zero composite by original sheaf exactness, not a
+   separately assumed determinant equation. The opposite
+   order `Q_F(N(-E)) → Q_{E,F}(N) → Q_E(N)`
+   is transported through the ACTUAL E/F cokernel isomorphism
+   and its zero composite is also proved as source.
+   Thus both original finite-flat quotient filtrations
+   now have LITERALLY THE SAME middle geometric sheaf.
+7. `OriginalDoubleSupportedCech.lean` and
+   `OriginalDoubleSupportedCechFiltration.lean`
+   pass the same sheaf maps to unchanged
+   `commonCechTruncation` and prove chain-map equalities
+   with BOTH genuine original `curveInsertionExact`
+   ambient restrictions and inclusions. Full original
+   degree-one cycle terms are preserved.
+   In particular the E-support→Q_total square with
+   `N(-F)→N` is an explicit ORIGINAL S6 chain-map square,
+   not an equality asserted only after scalar extension.
+8. Scope/certification boundary: these are ALL UNCOMPILED Lean
+   source candidates. The kernel-cokernel long exact source
+   and one-step monos imply the expected short exact
+   quotient filtration mathematically, but a separately
+   named explicit `ShortExact` theorem for the particular
+   E/F supported pair is NOT YET formalized. Likewise NO
+   globally finite-projective H⁰ producer for Q_total is
+   proved in this round; the actual determinant lattice,
+   Koszul signed quotient exchange and equality of the
+   TWO ORIGINAL `arithmeticTwoStageInsertion` maps remain
+   open. The global projectivity must be obtained from
+   genuine finite-flat E/F supported cohomology, not
+   arbitrary affine section modules.
+9. No Lean compilation, transitive axiom printing, CI
+   or whole-branch import check was run. The new source
+   is NOT accepted kernel-certified formalization.
+
+**Gap list at Round 20 end:**
+- **D1 P0**: prove original universal finite-flat horizontal
+  moving/presentation E,F for every line L, or a genuine
+  vertical supported derived CUBE retaining all H¹/torsion.
+- **D2 P0**: finish explicitly named original SHEAF
+  `ShortExact` for each of the two global supported
+  filtrations; derive H¹(Q_total)=0 and finite
+  projectivity of original H⁰(Q_total), using genuine
+  finite-flat support plus long exact cohomology. Produce
+  ORIGINAL S6 integral determinant data for Q_total,
+  identify its lattice under both filtration maps and
+  prove their graded Koszul-signed exchange, then equality
+  of the original `arithmeticTwoStageInsertion E F`
+  vs `F E` after original source/S6 swap. Finally
+  globally canonical graded integral CUBE/VAR,
+  embedding/presentation independence and genuine
+  geometric curve base change.
+- **D3 P1**: global original H⁰(ω⊗L⁻¹), algebraic
+  cup/residue Serre trace, genuine GAGA and S6
+  integral determinant-lattice comparison.
+- **D4 P1**: attach true cohomological Quillen
+  determinant norms and Bott–Chern anomaly.
+- **D5 P1**: original-map exact constants, Koszul signs,
+  2π and Deligne/Faltings/Jorgenson/Wentworth normalization.
+- **D6 P1**: fixed-map arithmetic numerical Noether,
+  without the impossible universal isometry-degree bridge.
+- **D7 P2**: typechecking and repair of all uncompiled
+  sources, transitive `#print axioms`, and branch
+  integration/dependency certification, all deferred.
+
+## Current remaining-gap register (post Round 20)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Instantiate the ACTUAL double-Cartier supported quotient determinant filtration inside the unchanged global finite-flat S6 H0/lattice models; establish quotient determinant comparison, graded Koszul signs and equality of original two-stage arithmeticInsertion maps, then global canonical integral CUBE/VAR, embedding/presentation independence and genuine curve base change | Round 19 source-only frame associator, local tensor-sheaf Hom extensionality, full original double-kernel sheaf-inclusion and S6 CHAIN-MAP exchange written, UNCOMPILED and not a completed determinant exchange |
+| D2 | P0 | Prove explicitly the original global supported-filtration ShortExact theorem and resulting finite/projective H0 of Q_total; attach ORIGINAL S6 integral determinant data and compare the two E/F filtration lattices with Koszul signs, then equality of genuine two-stage arithmeticInsertion maps, canonical graded integral CUBE/VAR and geometric base change | Round 20 actual common sheaf cokernel, E/F swap, both original supported sheaf and S6 quotient filtrations, pinned kernel-cokernel exact sequence and single-support cokernel identifications; all new sources UNCOMPILED |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** identify the two ORIGINAL global finite-flat supported quotient S6 H0 determinant models with the double Cartier quotient filtrations, preserving H¹ of ambient/kernel and original integral lattices. Produce the actual signed determinant exchange and prove the E/F vs F/E two-stage `arithmeticInsertion` square. The preceding source chain should first undergo non-compiling static API review; no kernel acceptance can be inferred without the user-requested deferred Lean compilation. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
+**Next bounded D2 producer:** upgrade the actual common global sheaf filtration to a named ShortExact diagram; prove the total quotient H0 finite projective and H1=0 from the TWO original finite-flat supports (without any false affine restriction finiteness), then transport that determinant onto BOTH original S6 finite projective support models with the Koszul sign. The source-only Round 20 files remain unverified until later Lean typechecking. **Independent P0 D1:** genuine horizontal moving or supported vertical CUBE for arbitrary line bundles; class identities do not substitute for integral maps.
