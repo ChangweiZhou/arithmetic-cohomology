@@ -158,21 +158,34 @@ theorem originalOmegaIntrinsicH0ToLocalCoefficients_natural :
     (originalOmegaIntrinsicH0ToLocalCoefficients v C E a).trans
       (originalOmegaHeightOneAtlasChange C E a b v) =
       originalOmegaIntrinsicH0ToLocalCoefficients v C E b := by
-  have hQ := originalOmegaIntrinsicH0AtlasMap_natural C E a b
-  have hCancel := algebraModuleBaseChange_natural
-    (R := 𝓞 K) (S := S v) (B := Γ(E.D, ⊤))
-    (originalOmegaAtlasSectionChange C E a b)
+  let Qa := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    (originalOmegaIntrinsicH0AtlasMap C E a)
+  let Qb := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    (originalOmegaIntrinsicH0AtlasMap C E b)
+  let Ca := algebraModuleBaseChange (R := 𝓞 K) (S := S v)
+    (B := Γ(E.D, ⊤)) (P := originalOmegaCoefficientModule C E a)
+  let Cb := algebraModuleBaseChange (R := 𝓞 K) (S := S v)
+    (B := Γ(E.D, ⊤)) (P := originalOmegaCoefficientModule C E b)
+  let Ur := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    ((originalOmegaAtlasSectionChange C E a b).restrictScalars (𝓞 K))
+  let U := originalOmegaHeightOneAtlasChange C E a b v
+  have hCancel : U.trans Cb = Ca.trans Ur :=
+    algebraModuleBaseChange_natural
+      (R := 𝓞 K) (S := S v) (B := Γ(E.D, ⊤))
+      (originalOmegaAtlasSectionChange C E a b)
+  have hQ : Qa.trans Ur = Qb := by
+    simpa only [Qa, Qb, Ur, LinearEquiv.baseChange_trans]
+      using congrArg
+        (fun f => LinearEquiv.baseChange (𝓞 K) (S v) _ _ f)
+        (originalOmegaIntrinsicH0AtlasMap_natural C E a b)
   apply LinearEquiv.ext
   intro x
-  have hQ' := LinearEquiv.congr_fun hQ
-    ((LinearEquiv.baseChange (𝓞 K) (S v) _ _
-      (originalOmegaIntrinsicH0AtlasMap C E a)).symm x)
-  simp only [originalOmegaIntrinsicH0ToLocalCoefficients,
-    LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply]
-  rw [← hCancel]
-  simpa only [LinearEquiv.trans_apply,
-    LinearEquiv.baseChange_trans,
-    LinearEquiv.apply_symm_apply] using hQ'
+  apply Cb.injective
+  change Cb (U (Ca.symm (Qa x))) = Cb (Cb.symm (Qb x))
+  have hc := LinearEquiv.congr_fun hCancel (Ca.symm (Qa x))
+  have hq := LinearEquiv.congr_fun hQ x
+  simpa only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+    using hc.trans hq
 
 /-- The SAME original H0 localization/naturality statement for
 actual omega² coefficient sections of the same Cartier E,
@@ -181,20 +194,33 @@ theorem originalOmegaSquaredIntrinsicH0ToLocalCoefficients_natural :
     (originalOmegaSquaredIntrinsicH0ToLocalCoefficients v C E a).trans
       (originalOmegaSquaredHeightOneAtlasChange C E a b v) =
       originalOmegaSquaredIntrinsicH0ToLocalCoefficients v C E b := by
-  have hQ := originalOmegaSquaredIntrinsicH0AtlasMap_natural C E a b
-  have hCancel := algebraModuleBaseChange_natural
-    (R := 𝓞 K) (S := S v) (B := Γ(E.D, ⊤))
-    (originalOmegaSquaredAtlasSectionChange C E a b)
+  let Qa := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    (originalOmegaSquaredIntrinsicH0AtlasMap C E a)
+  let Qb := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    (originalOmegaSquaredIntrinsicH0AtlasMap C E b)
+  let Ca := algebraModuleBaseChange (R := 𝓞 K) (S := S v)
+    (B := Γ(E.D, ⊤)) (P := originalOmegaSquaredCoefficientModule C E a)
+  let Cb := algebraModuleBaseChange (R := 𝓞 K) (S := S v)
+    (B := Γ(E.D, ⊤)) (P := originalOmegaSquaredCoefficientModule C E b)
+  let Ur := LinearEquiv.baseChange (𝓞 K) (S v) _ _
+    ((originalOmegaSquaredAtlasSectionChange C E a b).restrictScalars (𝓞 K))
+  let U := originalOmegaSquaredHeightOneAtlasChange C E a b v
+  have hCancel : U.trans Cb = Ca.trans Ur :=
+    algebraModuleBaseChange_natural
+      (R := 𝓞 K) (S := S v) (B := Γ(E.D, ⊤))
+      (originalOmegaSquaredAtlasSectionChange C E a b)
+  have hQ : Qa.trans Ur = Qb := by
+    simpa only [Qa, Qb, Ur, LinearEquiv.baseChange_trans]
+      using congrArg
+        (fun f => LinearEquiv.baseChange (𝓞 K) (S v) _ _ f)
+        (originalOmegaSquaredIntrinsicH0AtlasMap_natural C E a b)
   apply LinearEquiv.ext
   intro x
-  have hQ' := LinearEquiv.congr_fun hQ
-    ((LinearEquiv.baseChange (𝓞 K) (S v) _ _
-      (originalOmegaSquaredIntrinsicH0AtlasMap C E a)).symm x)
-  simp only [originalOmegaSquaredIntrinsicH0ToLocalCoefficients,
-    LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply]
-  rw [← hCancel]
-  simpa only [LinearEquiv.trans_apply,
-    LinearEquiv.baseChange_trans,
-    LinearEquiv.apply_symm_apply] using hQ'
+  apply Cb.injective
+  change Cb (U (Ca.symm (Qa x))) = Cb (Cb.symm (Qb x))
+  have hc := LinearEquiv.congr_fun hCancel (Ca.symm (Qa x))
+  have hq := LinearEquiv.congr_fun hQ x
+  simpa only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+    using hc.trans hq
 
 end ArithCoh.Mumford.OriginalS6Divisor
