@@ -81,19 +81,19 @@ theorem originalDualFraction_eq_of_mem_span
     (hd : (d : K) ≠ 0) (he : (e : K) ≠ 0)
     (hmem : (e : K) ∈ Submodule.span R {(d : K)}) :
     originalDualFraction J e f = originalDualFraction J d f := by
-  obtain ⟨r, hr⟩ := (Submodule.mem_span_singleton).mp hmem
+  obtain ⟨r, hcoeff⟩ := (Submodule.mem_span_singleton).mp hmem
   have hde : (r • d : J) = e := by
     apply Subtype.ext
-    simpa only [Submodule.coe_smul] using hr
-  have hr : algebraMap R K r ≠ 0 := by
+    simpa only [Submodule.coe_smul] using hcoeff
+  have hr_nonzero : algebraMap R K r ≠ 0 := by
     intro hz
     apply he
     calc
-      (e : K) = r • (d : K) := hr.symm
+      (e : K) = r • (d : K) := hcoeff.symm
       _ = algebraMap R K r * (d : K) := Algebra.smul_def r (d : K)
       _ = 0 := by rw [hz, zero_mul]
   rw [← hde]
-  exact originalDualFraction_rescale J d f r hr hd
+  exact originalDualFraction_rescale J d f r hr_nonzero hd
 
 /-- Any two nonzero elements of the SAME literal principal ideal
 give the SAME original dual fraction; a single proven generator
@@ -151,7 +151,7 @@ noncomputable def originalTensorDualFraction
     (x : I) (f : Module.Dual R J) :
     originalTensorDualFraction I J d (x ⊗ₜ[R] f) =
       (x : K) * originalDualFraction J d f := by
-  rfl
+  simp only [originalTensorDualFraction, TensorProduct.lift.tmul]
 
 /-- On a genuine dual generator f with f(d)=1, the tensor
 evaluation is exactly the quotient of the ORIGINAL K-values x/d. -/
