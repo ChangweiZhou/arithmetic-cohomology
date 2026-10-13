@@ -820,3 +820,37 @@ categorical scheme quotient.
 
 **Status:** U-101, uncompiled; local factor and
 sheaf descent remain M.
+
+
+## Iteration 102 — gap 1: the true global quotient-chart overlaps are Cartesian
+
+The missing global sheaf equalizer needed an EXACT
+common-refinement SCHEME on two arbitrary original
+quotient charts Q_U,Q_V of the global glued Q.
+Let T=U∩V: previous source proves this is a genuine
+AFFINE original curve open.
+
+New module `ComplexFibreOriginalSymmetricGluedChartIntersection.lean`
+uses the pinned `Scheme.IsLocallyDirected.ι_eq_ι_iff`
+on the already constructed ORIGINAL quotient diagram
+to prove the exact open-image identity
+`range(Q_T→Q)=range(Q_U→Q)∩range(Q_V→Q)`.
+The nontrivial direction finds an original lower-index
+affine quotient chart W from any two coincident colimit
+points, then maps W→T using W⊆U∩V.
+
+Using this equality, original colimit cocone relations,
+and pinned `IsOpenImmersion.isPullback`, it identifies
+the FULL original scheme-theoretic overlap
+`Q_T≅Q_U×_Q Q_V`: not merely equality of complex
+closed-point or reduced supports, but an exact
+cartesian square with actual structure sheaves.
+
+**Remaining gap 1:** use this original overlap
+square and the earlier entire-fraction principal
+naturality (iterations 93/98) to glue actual fixed
+structure-sheaf equalizers on ALL opens of Q,
+then attach the nonaffine scheme-map gluing consumer
+in gap 2. No final quotient theorem is presumed.
+
+**Acceptance:** U-102, uncompiled Lean source.
