@@ -123,7 +123,7 @@ theorem OriginalFixedTwoCurvePlumbing.central_to_oldNeck_source_nonzero
     intro h0
     obtain ⟨old,hOldImage⟩ := hOld
     have hCentral := P.centralLocal_zero_eq ⟨zw,h0⟩
-    rw [← hZw] at hCentral
+    rw [hZw] at hCentral
     rw [← hOldImage] at hCentral
     exact Sum.inl_ne_inr hCentral
   rw [← hCoord] 
@@ -275,10 +275,8 @@ theorem OriginalFixedTwoCurvePlumbing.oldNeck_to_central_actualEqOn
     rfl
   have hOriginalInv :
       (P.jointNeckOpenChartAt base).symm u =
-        P.jointNeckPoint tz := by
-    rw [← hTz]
-    exact (P.jointNeckOpenChartAt base).left_inv
-      (by rw [P.jointNeckOpenChartAt_source]; exact ⟨tz,rfl⟩)
+        P.jointNeckPoint tz :=
+    hTz.symm
   change E (N.symm u) = (u.2,u.1/u.2)
   rw [hLiftInv,hOriginalInv,← hLocal,
     P.centralExtendedNodeOpenChart_apply]
