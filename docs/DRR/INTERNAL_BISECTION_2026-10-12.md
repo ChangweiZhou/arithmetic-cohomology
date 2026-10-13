@@ -912,12 +912,118 @@ D7 P2 all source candidates from this round still
 uncompiled, transitive kernel axioms and entire branch
 integration unverified.
 
-## Current remaining-gap register (post Round 17)
+## Round 18: original frame tensor commutor equals intrinsic symmetry
+
+Commits on the SAME existing `codex/drr-branch`:
+- `db5dd02be7a9ede975e5dc967738ae7c9500070f`:
+  `Divisor/ChartTensorSwapNormalization.lean`,
+  plus `1d89cd788401736ad62a1aebed28586d6b3d6c3e`
+  categorical isomorphism-injectivity source repair;
+- `31fa9db9fc2fcc3afaf6dbd3410413eca4bf3568`:
+  `Divisor/FrameTensorSwapCoherence.lean`;
+- `40887e04715a85e7036b1e232af9f671d4d43f79`:
+  `Divisor/OriginalDoubleTwistSwapAgreement.lean`;
+- `77bb42a49ca858053cd0130369bc8b66b48681da`:
+  `Divisor/ChartTensorAssociativity.lean`;
+- `a802aae3e811bc8ee174b6add070d301eb1b7c62`:
+  focused `FrameTensorCoherenceAudit.lean` containing
+  transitive `#print axioms` probes, **NOT EXECUTED**.
+
+Mathematical results proposed as UNCOMPILED Lean source candidates:
+
+1. `chartTensorProductSections_comm` compares two genuinely
+   original `chartSecMul` maps on every original open. It
+   proves the componentwise multiplication identity
+   `x_i*y_i=y_i*x_i`, with SAME product cocycle.
+2. `originalChartSwapIso` is the EXACT middle
+   `chartTensorIso forward ≪≫ chartTensorIso(reverse).symm`
+   used in the original common-frame
+   `HorizontalIteration.tensorCommLineIso`.
+   `originalChartSwapIso_eq_canonical` derives
+   equality with `canonicalSheafTensorSwap`
+   as an actual original sheaf morphism, using BOTH existing
+   `chartTensorIso_section` normalizations and the genuine
+   `sheafTensorSection_hom_ext` sheafification adjunction.
+   It never assumes that every global tensor-sheaf section is
+   an unsheafified pure tensor.
+3. `tensorCommLineIso_eq_canonical` then transports this
+   identification across the TWO original common-frame
+   `lineFrameIso` maps and cancels the changes using
+   the previously constructed genuine
+   `canonicalSheafTensorSwap_naturality`.
+   Thus the frame-derived commutor and intrinsic symmetric
+   sheafification braiding are proposed to be the SAME
+   original source morphism, not just isomorphic lines.
+4. `doubleTwistDownCommutes_eq_normalized` substitutes that
+   commutor equality into the original double Cartier kernel
+   twist, preserving both original `twistDownTensorIso`
+   maps and frame-built associators. It identifies the
+   older original sheaf iso with
+   `doubleTwistNormalizedSwapIso`, rather than treating
+   them as two free maps differing by an unknown unit.
+   `arithmeticDoubleTwistLambdaEquiv_eq_normalized`
+   carries the same comparison to the original *integral*
+   S6 determinant-line transport using the EXISTING
+   `arithmeticLambdaIsoMap`. This is NOT yet the
+   double-insertion comparison square.
+5. `chartTensorProductSections_assoc` proves the ORIGINAL
+   threefold multiplication `(x*y)*z=x*(y*z)`
+   on every genuine original chart. Both parenthesizations
+   land in the SAME cocycle target
+   `productChartCocycle (productChartCocycle g h) k`,
+   using the explicit `mul_assoc` transition in
+   the alternate parenthesization. This is the exact
+   **local algebraic producer** needed for the remaining
+   global frame-built `tensorAssocLineIso` normalization.
+6. **Precise remaining D2 source problem:** prove that the
+   frame-built `tensorAssocLineIso` maps a double
+   sheafified pure section tensor
+   `(e⊗f)⊗n` to `e⊗(f⊗n)` under the original
+   `sheafTensorSection` units. This requires the
+   sheafification/counit plus chart-coordinate coherence,
+   NOT only the local algebraic associativity above.
+   Combine it with the NOW-COMPARED commutor and the Round 17
+   `originalOrderedSheafInjection_doubleTensorAction`
+   to establish the full original double-kernel sheaf
+   injection square. Then carry it to S6.
+7. **Not proved:** genuine original global supported quotient
+   S6 determinant-line filtration exchange, Koszul signs,
+   complete ordered `arithmeticTwoStageInsertion`
+   comparison, arbitrary original-L moving/vertical CUBE,
+   embedding/presentation or geometric base change,
+   Quillen anomaly and final DRR isometry.
+   No compilation, CI or transitive kernel audit was run.
+   The new source may need mechanical API/proof repairs.
+
+**Gap list at Round 18 end:**
+D1 P0 universal true two-finite-flat-Cartier moving/
+presentation for every original L, or derived vertical
+supported CUBE with H1;
+D2 P0 normalize original FRAME-BUILT THREE-FACTOR
+`tensorAssocLineIso` using the new local chart
+multiplication associativity and real sheafification
+units; combine with now-compared commutor and actual
+double-kernel multiplication to prove the original sheaf
+inclusion exchange; then global S6 supported-quotient
+filtration, graded/Koszul signed two-stage integral
+insertion, global canonical integral CUBE/VAR,
+embedding/presentation independence and genuine
+geometric base change;
+D3 P1 actual dualizing-coefficient H0, algebraic
+Serre residue trace naturality, genuine H0 GAGA and
+integral S6 determinant lattice comparison;
+D4 P1 cohomological Quillen metric/Bott–Chern anomaly;
+D5 P1 actual-map 2π and Deligne/Faltings normalization;
+D6 P1 original fixed-map numerical arithmetic Noether;
+D7 P2 unrun typechecking, transitive axioms and full
+branch integration.
+
+## Current remaining-gap register (post Round 18)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Normalize the triple sheafification associator and tensor swap of both ORIGINAL nested Cartier ideal actions to obtain the two-kernel inclusion exchange; then compare original GLOBAL S6 finite-flat supported quotients/Koszul signed insertion, canonical graded integral CUBE/VAR, embedding and geometric base change | Round 17 proves sheafified ideal-action naturality and factors the WHOLE original ordered double kernel inclusion as two actual sheafified multiplications; Round 15 raw triple multiplication exchange; all source candidates uncompiled |
+| D2 | P0 | Normalize the original FRAME-BASED THREE-FACTOR tensorAssocLineIso against the sheafification unit; combine it with newly compared canonical/frame commutor and original nested action to prove the full double-kernel sheaf inclusion exchange, then supported global S6 quotient/Koszul signed insertion, graded integral CUBE/VAR, embedding independence and geometric base change | Round 18 real chart swap and triple chart associativity, exact frame/canonical commutor comparison and original double-twist integral Lambda transport agreement; source UNCOMPILED |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
