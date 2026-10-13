@@ -1,23 +1,23 @@
-# DRR Internal Gap Register — Current (Round 31)
+# DRR Internal Gap Register — Current (Round 32)
 
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Existing working branch:** `codex/drr-branch`  
-**Last iteration:** Round **31**, October 13, 2026.  
+**Last iteration:** Round **32**, October 13, 2026.  
 **Trust status:** NO Lean compilation, executed `#print axioms`,
 kernel verification, or CI this round. All newly authored
-Round-31 declarations are **UNVERIFIED source-level proof
+Round-32 declarations are **UNVERIFIED source-level proof
 candidates**, even when they contain no `sorry`.
 
 See the [cumulative D1–D7 bisection log](INTERNAL_BISECTION_2026-10-12.md):
 it records the starting gaps, committed repairs, and ENDING
-gap list **on each iteration**, now through Round 31.
+gap list **on each iteration**, now through Round 32.
 
 ## Remaining D1–D7 register
 
 | Gap | Severity | Concrete missing proof producer |
 |---|---|---|
 | **D1** | **P0** | Original universal horizontal two-effective-finite-flat-Cartier moving/presentation for every line L, or a true integral vertical supported derived CUBE preserving H0/H1 and torsion. |
-| **D2** | **P0** | Compare the new R31 strict-versus-forced original O_K-linear quotient determinant-lattice equality (determinant-one square-zero shear) with the INDEPENDENT original F/E total quotient determinant data by its genuine basis/rank transport; then attach BOTH original finite-flat E/F and F/E supported row determinants, compute the exact two-order graded/Koszul permutation retaining the nonacyclic extension blocks, and prove equality of the TWO original published `arithmeticTwoStageInsertion` maps under actual double-kernel/cokernel source swaps. Complete canonical integral CUBE/VAR, presentation/embedding independence and real curve base change. **The square-zero shear scalar/lattice identity is source-written, UNCOMPILED**; Ω=0 is NOT a required determinant premise. |
+| **D2** | **P0** | Attach the R32 original total-quotient determinant-line order equality (now expressed in the independently chosen F/E target basis) to BOTH original E/F and F/E finite-flat supported `rowDeterminantMap` filtrations. Compute the original graded quotient-factor Koszul permutation, preserving actual nonacyclic S6 extension blocks and model comparisons; prove the TWO published `arithmeticTwoStageInsertion` maps agree. Then canonical integral CUBE/VAR, independence and geometric curve base change. The R32 basis/lattice comparison is UNCOMPILED source. |
 | **D3** | P1 | Actual original global dualizing H0, geometric Serre residue/cup trace, H0 GAGA and original S4/S6 integral determinant lattice comparisons. |
 | **D4** | P1 | Genuine original cohomological Quillen determinant norm and Bott–Chern metric anomaly. |
 | **D5** | P1 | Same-map Faltings/Deligne/Jorgenson/Wentworth 2π factors, signs and orientation. |
@@ -375,38 +375,67 @@ complete supported-factor graded insertion exchange are
 NOT being silently identified with those coordinates.
 These remain independent D2 leaf proofs.
 
+## NEW Round 32: independent F/E determinant basis bisection
+
+The branch advanced independently through Round 31 before this
+iteration. That work SOURCE-WROTE the determinant-one
+square-zero shear theorem on the ACTUAL original
+`IntegralDeterminantData` lattice, and the strict-versus-forced
+total quotient LINE map equality. But its target determinant
+basis was transported along the forced geometric order swap,
+rather than being the INDEPENDENT originally chosen F/E basis.
+
+**Round 32** creates
+`OriginalTwoOrderIndependentTargetDeterminant.lean`:
+its `originalTwoOrderForcedToIndependentTargetDeterminant`
+is the genuine integral `integralDeterminantEquiv` between
+those two bases on the SAME original F/E quotient O_K-module,
+induced by the literal IDENTITY module equivalence.
+Neither basis equality nor change-of-basis scalar one is assumed.
+
+`originalTwoOrderStrictForcedIndependentDeterminant_agree`
+then transports the Round-31 source equality into the
+actual independently selected F/E determinant datum.
+This is an integral map equality candidate, not a
+Picard-class assertion.
+
+**Source commits:**
+`9c478dc160228f2dc8160cf487f4467e5ea97b9a`
+and `eada45708b45eeb491c586d904e04f92d0f0c9a3`.
+The latter contains two unexecuted axiom probes.
+
+**Remaining D2 leaves:** (i) identify the corresponding
+two original supported finite-flat ROW determinant
+factorizations, (ii) compute the full graded/Koszul
+quotient-factor permutation, (iii) prove the equality
+of BOTH published nonacyclic two-stage insertion maps,
+(iv) assemble global integral CUBE/VAR and actual
+base change. D1 and D3–D7 remain open.
+
+**Verification:** All new source candidates remain
+UNCOMPILED; no Lean build, kernel check, axiom probe,
+or CI was executed. The independent F/E basis
+comparison has not been certified.
+
 ## Exact bounded next D2 iteration
 
-1. Build the ACTUAL same-object F/E basis comparison
-   between `originalTwoOrderForcedTargetDetData`
-   and the independent
-   `originalDoubleSupportedConcentratedDetData C F E`.
-   Prove its necessary rank equality and `Fin`
-   reindexing, then its `integralDeterminantEquiv`
-   on the original O_K determinant lattice.
-   Do not assume the separately chosen bases are equal.
-2. Transport R31's genuine strict-versus-forced
-   determinant-lattice equality through this F/E basis
-   comparison. Attach the resulting order-change map
-   to BOTH original E/F and F/E finite-flat supported
-   short-exact row determinant maps.
-3. Compute the actual supported quotient-factor
-   **graded/Koszul permutation**, retaining original
-   nonacyclic degree-one extension blocks and
-   actual R24 source/ambient model comparison homotopies.
-4. Use those maps and the previously sourced
-   per-order `originalTwoStageFiniteInsertion_eq_published`
-   to derive the equality of TWO original published
-   nonacyclic `arithmeticTwoStageInsertion` maps,
-   then integral CUBE/VAR, presentation independence,
-   base change and D1 moving/vertical derived support.
-   D3–D6 are separate unresolved obligations.
+1. Prove the original E/F and F/E finite-flat supported
+   `rowDeterminantMap` transport triangles into R32's
+   independently normalized F/E total quotient datum.
+   Use the actual original short exact supported rows,
+   not assumed quotient class identities.
+2. Compute the exact graded quotient-factor Koszul
+   permutation on the two genuine nonacyclic finite
+   projective S6 two-stage extension models.
+3. Combine those lines with the real original source-swap,
+   ambient model-change comparisons and each published
+   `arithmeticTwoStageInsertion` normalization.
+4. Finish canonical integral CUBE/VAR and presentation,
+   embedding and geometric base-change obligations,
+   while D1 and D3–D6 remain independent.
 
 ## D7 verification
 
-No Lean compilation, executed `#print axioms`,
-CI or whole-branch build was performed in Round 31.
-The 17 new probes are UNRUN and all R31
-declarations remain uncompiled source candidates.
-They may require API/elaboration repairs before
-they count as kernel-certified formalization.
+Round 32 source is COMMITTED but UNCOMPILED.
+Two focused `#print axioms` probes remain UNEXECUTED;
+no full branch build or CI occurred.
