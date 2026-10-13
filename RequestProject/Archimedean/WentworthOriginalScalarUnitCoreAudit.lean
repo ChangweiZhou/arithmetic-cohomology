@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarUnitCore
+
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitMetric
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitMetric_unique
+#print axioms ArithCoh.Archimedean.complexFibreGlobalScalarDbar
+#print axioms ArithCoh.Archimedean.complexFibreScalarToUnitCore_injective
+#print axioms ArithCoh.Archimedean.complexFibreScalarToUnitCore_normSq
+#print axioms ArithCoh.Archimedean.complexFibreScalarToUnitCore_dbar
