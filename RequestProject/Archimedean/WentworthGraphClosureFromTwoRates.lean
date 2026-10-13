@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.Normed.Operator.Prod
-public import Mathlib.Tactic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 
@@ -30,7 +32,8 @@ the ORIGINAL minimal geometric DtN graph under the previously
 constructed continuous real-linear Fourier+Q_geom graph map.
 The theorem itself does not assume any operator is self-adjoint.
 
-Source-only candidate; no Lean/lake compilation or audit.
+This file retains the same simultaneous-witness closure statement.
+The bounded integration check status is recorded separately.
 -/
 
 @[expose] public noncomputable section
@@ -86,7 +89,7 @@ theorem mem_closure_of_two_sqrt_rates
         atTop (𝓝 (0 : ℝ)) :=
       tendsto_one_div_add_atTop_nhds_zero_nat
     have hs := (tendsto_const_nhds (x := δ₀)).mul ht
-    simpa only [δ, div_eq_mul_inv, mul_zero] using hs
+    simpa only [δ, div_eq_mul_inv, one_mul, mul_zero] using hs
   have hRateLim : Tendsto (fun m => C * δ m)
       atTop (𝓝 0) := by
     have h := (tendsto_const_nhds (x := C)).mul hδLim
@@ -107,16 +110,18 @@ theorem mem_closure_of_two_sqrt_rates
   have hValueBound (m : ℕ) :
       ‖(p m).1 - v‖ ≤ Real.sqrt (C * δ m) := by
     have hPos : 0 ≤ C * δ m := mul_nonneg hC (hδPos m).le
-    apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mpr
-    rwa [Real.sq_sqrt hPos]
+    apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mp
+    rw [Real.sq_sqrt hPos]
+    exact hValueSq m
   have hNormalBound (m : ℕ) :
       ‖(p m).2 - w‖ ≤
         Real.sqrt (Real.sqrt (C * δ m) * D) := by
     have hPos :
         0 ≤ Real.sqrt (C * δ m) * D :=
       mul_nonneg (Real.sqrt_nonneg _) hD
-    apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mpr
-    rwa [Real.sq_sqrt hPos]
+    apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mp
+    rw [Real.sq_sqrt hPos]
+    exact hNormalSq m
   have hValueNorm : Tendsto (fun m => ‖(p m).1 - v‖)
       atTop (𝓝 0) :=
     squeeze_zero'
