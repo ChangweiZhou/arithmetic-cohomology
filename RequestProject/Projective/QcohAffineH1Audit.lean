@@ -1,0 +1,5 @@
+import RequestProject.Projective.QcohAffineH1
+
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_cechRefinable
+#print axioms ArithCoh.Projective.cech_cocycle_is_coboundary_of_localizesOn
+#print axioms ArithCoh.Projective.H1_subsingleton_of_localizesOn

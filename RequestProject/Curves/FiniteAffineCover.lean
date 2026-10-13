@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Curves.ModuleAbSheaf
+
 public import RequestProject.Curves.FiniteCech
 public import RequestProject.SheafCohomology.H2Vanishing
 public import RequestProject.SheafCohomology.P1SheafCohomology
@@ -89,10 +91,6 @@ end FiniteAffineCover
 /-! ### Trivialisations of `𝒪_X`-modules -/
 
 variable {X : Scheme.{u}}
-
-/-- The abelian sheaf underlying an `𝒪_X`-module. -/
-abbrev modAb (L : X.Modules) : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
-  (SheafOfModules.toSheaf X.ringCatSheaf).obj L
 
 /-- An `𝒪_X`-module `L` is **free of rank one on the opens inside `U`**: `Γ(X, W)`-linear
 identifications `Γ(L, W) ≃ Γ(X, W)` for `W ≤ U`, compatible with restriction. -/
