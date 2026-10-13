@@ -1327,3 +1327,58 @@ This fills S2b-D1 **at U source level**. It does NOT prove \`t_{UV}\` is an open
 **Next bisection:** For the fixed-ring map \`ρ_{UV}:S_V→S_U\`, prove *locally on Q_V* that the image of \`Q_U\` is a union of genuine invariant-principal basic opens, and on each such open \`ρ_{UV}\` becomes an isomorphism of the appropriately localized source/target coordinate rings. Only then invoke the Mathlib local-to-global open-immersion criterion. In particular, use the genuine original swap-stable open W_U⊂B_V and actual invariant-principal finite-orbit avoidance, not a guessed single global denominator.
 
 **Acceptance:** existing branch, new source and separate gap list committed; no Lean/Lake/CI, kernel or axiom receipt; no paper-level Faltings completion claim.
+
+
+## Iteration 36 — actual original nested B_U→B_V is an open immersion with exact pair-locus image (U)
+
+**Starting HEAD:** \`c48c8c7282e2180a7fe043e85a328769aefafe36\`.
+**Source commit:** \`5547d8c9008af2b7747e305f6aec12bb8d6d953d\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedChartOpen.lean\`.
+
+### Backward bisection and source-level amendment
+
+Iteration 35 supplies the genuine quotient target transition \`t_UV:Q_U→Q_V\` and its original q/r/t square. Before proving that \`t_UV\` is an open immersion, the real *source* inclusion \`r_UV:B_U→B_V\` must itself be shown to be an actual open immersion with known image. That does **not** follow merely from two equations of the relative curve projections unless it is attached to the original scheme open atlas.
+
+For true original affine curve opens U⊆V, iteration 36:
+1. Proves the ACTUAL original scheme equation
+\[
+ r_{UV}\gg j_V=j_U:\quad B_U\to B=X_{\mathbf C}\times_{\mathbf C} X_{\mathbf C},
+\]
+where \`j_U,j_V\` are the existing original product-chart open immersions. The equality is checked on BOTH real original B projections, using the preexisting exact \`homOfLE≫V.ι=U.ι\`.
+2. Invokes pinned \`IsOpenImmersion.of_comp\` on \`r_{UV}\gg j_V=j_U\` to deduce **actual open immersion** of the original nested pair charts (not an assumed geometric frame/regularity hypothesis).
+3. Proves its exact underlying image:
+\[
+ \operatorname{range}(r_{UV}) =
+       j_V^{-1}(W_U)\ \subset B_V,
+\quad W_U=\operatorname{pr}_1^{-1}(U)\cap\operatorname{pr}_2^{-1}(U).
+\]
+The reverse inclusion uses the previously constructed scheme-level equality \`range(j_U)=W_U\` and injectivity of the true open immersion \`j_V\`. It therefore includes arbitrary scheme points, not only complex-rational points.
+
+This completes the S2b-D2 *original source openness* prerequisite at U source level. It does **not** prove the induced quotient transition \`t_UV\` is open, because taking invariants of a general scheme-open restriction requires the true invariant principal refinements and their structure sheaf maps.
+
+### Remaining gaps after iteration 36
+
+| ID | Exact next mathematical producer | State |
+|---|---|---|
+| G-0 | Lean/kernel/API/axiom certification of iteration 9–36 code and original double finite flatness | U, not compiled |
+| S1c/S1d | Original W_U≅B_U affine atlas and local finite quotient q_U | U 17–20 |
+| S2a/S2b geometry | Original nested algebra restriction/cocycles and true affine overlap geometry | U 21–23 |
+| S2b-A–C2 | Actual invariant localization, orbit-norm covers and true localized fixed-sheaf comparison | U 24–30 |
+| S2b-C3,C4 | Original cartesian quotient norm-open, target Spec localization and full normalized ring-map comparison | U 31–34 |
+| S2b-D1 | Original quotient target transitions \`t_UV\`, q/r/t squares and triples | U 35 |
+| **S2b-D2 source openness** | Original \`r_UV:B_U→B_V\` is open immersion with exact image \`j_V⁻¹W_U\` | **U iteration 36** |
+| **S2b-D2 quotient openness** | **Use the actual invariant-principal cover of \`range(r_UV)\` and the original normalized quotient localization comparison to prove \`t_UV:Q_U→Q_V\` is a genuine OPEN IMMERSION with correct image, and its local restrictions are isomorphisms** | **M — first next leaf** |
+| S2b-D3 | Build original U,V quotient overlap isomorphisms and triple cocycles; glue schemes + invariant structure sheaves | M |
+| S2c | Global separated \`Sym² X_C\`, actual quotient/coequalizer property and original diagonal ramification | M |
+| S3,S4 | Descend true original finite-flat universal double, its Cartier ideal and universal effective divisor | M |
+| I1–I3 | True original two-order insertion/Čech/S6 H⁰/H¹, connecting maps, signs and arithmetic determinant metric | M |
+| M1–M4 | Global original smooth Green O(p), canonical area and theta/Picard isometry | M |
+| R1–R4 | Original horizontal/vertical/infinity/principal arithmetic RR | M |
+| V1,H1 | Genuine Haar/effectiveness, height/Hodge/intersection positivity | M |
+| N1,N2 | Original global Mumford/Noether, elliptic η/δ/Quillen | M |
+| Z1–Z4 | Actual divisor↔H⁰/unit, Green lattice class pole and cover geometry | M |
+| D1–D3 | Faltings 2021 semistable plumbing and moving Green/period/δ | M |
+
+**Next bisection:** for each actual point of original nested source B_U, choose an invariant norm-basic open of B_V whose entire scheme open lies inside \`range(r_UV)\` using the iteration-27 finite-orbit construction. Use iteration-31 q-basic-open cartesian square and iteration-34 full ring-map normalization to compare the open restriction \`Q_U\` above that norm-open with \`Q_V\)'s actual principal basic open. Prove these restrictions are **isomorphisms of schemes** before invoking any local-global open-immersion criterion.
+
+**Acceptance:** changes on original existing branch only, no Lean/Lake/CI or kernel certificate; neither global Sym² nor Faltings paper endpoints is marked complete.
