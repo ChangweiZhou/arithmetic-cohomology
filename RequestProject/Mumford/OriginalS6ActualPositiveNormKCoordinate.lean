@@ -146,11 +146,12 @@ theorem originalS6HeightOnePositiveNorm_wholeKCoordinate
     (originalBIdeal v C E) eT eP eB hT hP hB
     (originalS6HeightOnePositiveNormOnQuotients C E a v)
     (originalS6HeightOnePositiveNorm_fixedFrameGenerator v C E a) z
-  rw [← originalQ1ActualGenerator_eq_frame v C E a,
-      ← originalBActualGenerator_eq_frame v C E a] at h
+  dsimp only [eT, eP, eB] at h
   rw [originalQ1ActualIdealFrame_generatorK v C E a,
       originalQ2ActualIdealFrame_generatorK v C E a,
       originalBActualIdealFrame_generatorK v C E a] at h
+  rw [← originalQ1ActualGenerator_eq_frame v C E a,
+      ← originalBActualGenerator_eq_frame v C E a] at h
   simpa only [originalS6TargetTensorKCoordinate,
     originalS6SourceTensorKCoordinate,
     originalOmegaLocalPositiveNormScalar] using h
