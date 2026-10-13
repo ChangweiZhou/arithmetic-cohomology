@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.TwistGeneration.ProjectiveDenominators
-public import RequestProject.TwistGeneration.ChartMapGluing
+public import RequestProject.TwistGeneration.ProjectiveTwistMapCore
 
 /-! TP2: constructive extension of an actual coordinate-chart section to an
 actual morphism from a sufficiently negative canonical projective twist. -/

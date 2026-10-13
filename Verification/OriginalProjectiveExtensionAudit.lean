@@ -1,0 +1,8 @@
+import RequestProject.TwistGeneration.ProjectiveExtension
+
+#print axioms ArithCoh.TwistGeneration.finite_denominator_gluing
+#print axioms ArithCoh.Projective.coordinateSection_basicOpen
+#print axioms ArithCoh.Projective.twistMapOfCompatible_app_on_chart
+#print axioms ArithCoh.TwistGeneration.projective_exists_twisted_coefficients
+#print axioms ArithCoh.TwistGeneration.projective_exists_twist_map
+#print axioms ArithCoh.TwistGeneration.projective_exists_eventually_twist_map
