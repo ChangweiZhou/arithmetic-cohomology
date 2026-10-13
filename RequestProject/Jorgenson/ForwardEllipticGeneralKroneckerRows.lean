@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardEllipticPeriodCore
+
 public import RequestProject.Jorgenson.ForwardEllipticCotangentNome
 public import RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadratic
 public import Mathlib.Analysis.Complex.Exponential
@@ -39,19 +41,12 @@ open Complex
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 
-def originalEllipticTau (a b : ℝ) : ℂ :=
-  (a : ℂ) + (b : ℂ) * Complex.I
-
 def originalEllipticNome (a b : ℝ) : ℂ :=
   Complex.exp (2 * (Real.pi : ℂ) * Complex.I *
     originalEllipticTau a b)
 
 /-- Exact positivity needed by Mathlib's actual upper-half-plane
 Dedekind eta product at the original geometric tau. -/
-theorem originalEllipticTau_im (a b : ℝ) :
-    (originalEllipticTau a b).im = b := by
-  simp [originalEllipticTau, Complex.add_im, Complex.mul_im]
-
 theorem originalEllipticNome_norm_lt_one
     (a b : ℝ) (hb : 0 < b) :
     ‖originalEllipticNome a b‖ < 1 := by

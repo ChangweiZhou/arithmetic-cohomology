@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
+
 public import RequestProject.Jorgenson.ForwardSpinCoverHeatDirectSum
 public import RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm
 public import RequestProject.Jorgenson.ForwardHeatZetaInterface
@@ -38,10 +40,6 @@ open ArithCoh.Jorgenson.ForwardHeatZeta
 open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
-
-def spinDoubleCoverIndexEigenvalue (c : SpinDoubleCoverKind) (a b : ℝ)
-    (p : ℤ × ℤ) : ℝ :=
-  spinDoubleCoverEigenvalue c a b p.1 p.2
 
 /-- Every original x/y/diagonal covering has exactly one
 harmonic zero frequency, the lattice origin. -/

@@ -1,0 +1,3 @@
+import RequestProject.Jorgenson.ForwardEllipticPeriodCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau_im
