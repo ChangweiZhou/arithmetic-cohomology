@@ -1563,3 +1563,65 @@ is itself an isomorphism, *before taking invariants*. The new module proves a ge
 **Next iteration:** restrict the same real original τ_U and τ_V to both original norm opens. Use the previously proved full-source equivariance r_UV≫τ_V=τ_U≫r_UV and literal norm preimage equality; cancel the target norm-open immersion to prove r_n≫τ_V,n=τ_U,n≫r_n. Under the iteration-39 source iso, induce the exact original Γ-ring equivariant isomorphism, then compare invariant localization. Do not mark the quotient t_n an iso until that comparison is actually produced.
 
 **Acceptance:** directly committed on existing Faltings branch; no Lean/Lake/CI/kernel run; no new branch, no Parshin edits.
+
+
+## Iteration 40 — exact original restricted scheme-swap equivariance; reconciliation with commit 74942d88 (U)
+
+**Starting branch HEAD for this iteration:** \`929679a1ea0904b3f9f9e0e45a06d7e26ca5835e\`.
+**New source commit:** \`e235b854d46cb58d98d59b47d95fe12e5a6929dc\`.
+**Source:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricNestedNormEquivariance.lean\`.
+
+### Backward bisection and amendment
+
+The iteration-39 map \`r_n:O_U→O_V\` of **the real original source norm-principal subschemes** becomes an isomorphism when the target norm open is contained in the image of the genuine open immersion \`r_{UV}:B_U→B_V\`. To transport that isomorphism into the actual local quotient invariant rings, the ORIGINAL restricted scheme involutions must intertwine *exactly the same map*. Iteration 40:
+1. Takes the previously constructed genuine \`r_{UV}≫τ_V=τ_U≫r_{UV}\`, not a freely postulated algebra action.
+2. Uses the true original norm-open restrictions \`O_U.ι, O_V.ι\`, the *same* restricted \`r_n\`, and actual local scheme swaps \`τ_{U,n},τ_{V,n}\`.
+3. Cancels the true open-immersion \`O_V.ι\` to prove the full scheme-morphism equality
+\[
+       r_n\gg\tau_{V,n}=\tau_{U,n}\gg r_n.
+\]
+4. Applies the original \`Scheme.Hom.comp_appTop\` to derive the literal contravariant structure-sheaf equivariance
+\[
+       r_n^*(\tau_{V,n}^*s)=\tau_{U,n}^*(r_n^*s)
+\]
+for **every** original regular section \`s∈Γ(O_V,⊤)\`, including nilpotent terms.
+
+This is source-level closure of the next **equivariance** predecessor, NOT proof of the target quotient isomorphism. No Lean/Lake/CI was run for this new source.
+
+### Direct check of separately pushed Faltings commit 74942d88
+
+The exact commit \`74942d884a05d49369f0a54d1f7ee473988d65fe\` has parent \`c48c8c7282e2180a7fe043e85a328769aefafe36\`, and is **an ancestor of current \`codex/faltings-branch\`** (GitHub compare shows the current branch ahead with no divergence). It adds only:
+- \`Verification/FaltingsOriginalFirstJetAudit.lean\`, issuing \`#print axioms\` for four \`complexFibrePrincipalOriginalFirstJet_*\` endpoints;
+- \`docs/Faltings/FIRST_JET_CHECK_2026-10-13.md\`, reporting focused Lean 4.28 checks of the **unchanged** original first-jet producer and the companion audit, with ordinary axioms \`propext\`, \`Classical.choice\`, \`Quot.sound\`.
+
+The report's valid scope is the original value/derivative first-jet map, constant evaluation, generator nonzero derivative under its ORIGINAL principal-ideal kernel hypothesis, and first-jet surjectivity under the same genuine Cartier-generator hypothesis. No independent Lean rerun was made in this current iteration, and this source-bound reported check does **not** prove the first-jet kernel equals the square of the original ideal, a length-two quotient, original degree-two universal divisor, determinant insertion, or the newly drafted symmetric-quotient descendants. No cherry-pick is necessary.
+
+### Remaining gaps after iteration 40
+
+| ID | Exact remaining mathematical producer | State |
+|---|---|---|
+| G-0 | Elaborate/kernel-check the new original symmetric-square chain (iterations 9–40) and upstream universal finite-flat divisor | U, unvalidated |
+| J-0 | Original first-jet value/derivative map and surjectivity for a genuine Cartier generator of the evaluation kernel | **Reported focused Lean-checked, commit 74942d88**; no independent rerun here |
+| J-1 | Identify the actual first-jet kernel with the square ideal, construct original length-two quotient, and compare to the collision fibre of the universal double | M |
+| S1c/S1d | Original affine pair atlas and true local finite q_U | U 17–20 |
+| S2a/S2b | Original nested invariant restrictions/triples, affine overlaps, fixed localization and norm-principal coverings | U 21–30 |
+| S2b-C3/C4 | Original cartesian quotient-principal square, target Spec localization and full source-ring comparison | U 31–34 |
+| S2b-D1 | Original nested quotient transition schemes and strict q/r/t triple squares | U 35 |
+| S2b-D2 | Original source r_UV open immersion, norm preimages, localized quotient squares, conditional r_n isomorphism | U 36–39 |
+| **S2b-D2 scheme equivariance** | True \`r_n≫τ_{V,n}=τ_{U,n}≫r_n\` and original Γ-ring equivariance | **U iteration 40** |
+| **S2b-D2 fixed-ring equivalence** | **Under original image containment, transport r_n's actual sheaf-ring isomorphism equivariantly to an equivalence between the original local fixed subalgebras; retain the same source coefficient maps** | **M — next leaf** |
+| S2b-D2 target iso | Use normalized fixed-localization maps to derive t_n genuine scheme isomorphism | M |
+| S2b-D2 global open | Prove t_UV open immersion with the correct invariant quotient image | M |
+| S2b-D3/S2c | Genuine mixed original U,V quotient overlaps and triple gluing; separated global Sym² and diagonal ramification | M |
+| S3/S4 | Descend true original finite-flat universal double, Cartier ideal and universal degree-two divisor | M |
+| I1–I3 | Original insertion sheaf/Čech/S6 H⁰/H¹, signs and metric determinant coherence | M |
+| M1–M4 | Original global smooth Green O(p), Bergman area, theta/Picard descent | M |
+| R1–R4 | True original arithmetic RR horizontal/vertical/infinite/principal generation | M |
+| V1/H1 | Actual Haar/height/Hodge/component intersection/positivity | M |
+| N1/N2 | Original Mumford/Noether section and elliptic η/δ/Quillen comparisons | M |
+| Z1–Z4 | Genuine arithmetic divisor↔H⁰/unit, Green class zeta pole and covers | M |
+| D1–D3 | Original 2021 semistable/plumbing Green, period and δ asymptotics | M |
+
+**Next bisection:** prove the actual \`r_n.appTop\` is a bijective ℂ-algebra map when the same source-image-containment condition holds; combine the iteration-40 scheme-swap equivariance with the existing true localized \`ℂ\`-algebra actions to restrict it to fixed subalgebras. Only after this is attached to the iteration-30 and iteration-34 localization-map normalization should \`t_n\` be claimed a local quotient isomorphism.
+
+**Acceptance:** source and ledger on existing \`codex/faltings-branch\`; source-only U. Independently reported checked first-jet endpoint J-0 recorded accurately and confined to its genuine scope; all other mathematical gaps preserved.
