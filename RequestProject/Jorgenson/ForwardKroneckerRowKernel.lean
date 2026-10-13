@@ -26,14 +26,17 @@ theorem rowGammaGaussian_nonneg {p t x : ℝ} (ht : 0 ≤ t) :
 theorem rowGammaGaussian_integral_x (p : ℝ) {t : ℝ} (ht : 0 < t) :
     (∫ x : ℝ, rowGammaGaussian p t x) =
       Real.sqrt Real.pi * (Real.exp (-t) * t ^ ((p - 1 / 2) - 1)) := by
-  rw [rowGammaGaussian, integral_const_mul, Real.integral_gaussian]
+  simp only [rowGammaGaussian]
+  rw [integral_const_mul, integral_gaussian]
   have hs : Real.sqrt (Real.pi / t) = Real.sqrt Real.pi * t ^ (-(1 / 2 : ℝ)) := by
     rw [Real.sqrt_div Real.pi_pos.le, Real.sqrt_eq_rpow t,
       div_eq_mul_inv, Real.rpow_neg ht.le]
   rw [hs]
   calc
     _ = Real.sqrt Real.pi * Real.exp (-t) * (t ^ (p - 1) * t ^ (-(1 / 2 : ℝ))) := by ring
-    _ = _ := by rw [← Real.rpow_add ht]; congr 2 <;> ring
+    _ = _ := by
+      rw [← Real.rpow_add ht, show p - 1 + -(1 / 2 : ℝ) = (p - 1 / 2) - 1 by ring]
+      ring
 
 theorem rowGammaGaussian_integrable (p : ℝ) (hp : 1 / 2 < p) :
     Integrable (fun z : ℝ × ℝ => rowGammaGaussian p z.1 z.2)
@@ -44,7 +47,7 @@ theorem rowGammaGaussian_integrable (p : ℝ) (hp : 1 / 2 < p) :
   apply (integrable_prod_iff hm.aestronglyMeasurable).mpr
   constructor
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    exact (Real.integrable_exp_neg_mul_sq ht).const_mul (t ^ (p - 1) * Real.exp (-t))
+    exact (integrable_exp_neg_mul_sq ht).const_mul (t ^ (p - 1) * Real.exp (-t))
   · apply ((Real.GammaIntegral_convergent (sub_pos.mpr hp)).const_mul (Real.sqrt Real.pi)).congr
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     rw [show (fun x : ℝ => ‖rowGammaGaussian p t x‖) =

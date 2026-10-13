@@ -15,7 +15,7 @@ theorem reciprocalQuadratic_integrable (p : ℝ) (hp : 1 / 2 < p) :
     Integrable (fun x : ℝ => (1 / (1 + x ^ 2)) ^ p) := by
   have hp0 : 0 < p := lt_trans (by norm_num) hp
   have hgamma : Real.Gamma p ≠ 0 := (Real.Gamma_pos_of_pos hp0).ne'
-  have h := (rowGammaGaussian_integrable p hp).integral_prod_left
+  have h := (rowGammaGaussian_integrable p hp).integral_prod_right
   have hi : Integrable (fun x : ℝ => (1 / (1 + x ^ 2)) ^ p * Real.Gamma p) := by
     apply h.congr
     filter_upwards with x
@@ -27,7 +27,10 @@ theorem reciprocalQuadratic_integral (p : ℝ) (hp : 1 / 2 < p) :
       Real.sqrt Real.pi * Real.Gamma (p - 1 / 2) / Real.Gamma p := by
   have hp0 : 0 < p := lt_trans (by norm_num) hp
   have hgamma : Real.Gamma p ≠ 0 := (Real.Gamma_pos_of_pos hp0).ne'
-  have hswap := integral_integral_swap (rowGammaGaussian_integrable p hp)
+  have hswap := integral_integral_swap
+    (f := fun t x : ℝ => rowGammaGaussian p t x)
+    (μ := volume.restrict (Ioi 0)) (ν := volume)
+    (rowGammaGaussian_integrable p hp)
   have hleft : (∫ t : ℝ in Ioi 0, ∫ x : ℝ, rowGammaGaussian p t x) =
       Real.sqrt Real.pi * Real.Gamma (p - 1 / 2) := by
     calc
