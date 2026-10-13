@@ -186,3 +186,48 @@ gap 4 missing global Green smooth atlas/theta insertion; gap 5
 missing original arithmetic RR/Noether/zeta/semistable major endpoints.
 
 **Acceptance:** new source U, no Lean/Lake/CI/kernel verification.
+
+
+## Iteration 82 — gap 1: ALL true original fixed-principal quotient opens
+
+Bisection starts from the true desired local structure-sheaf equalizer
+for `q:B→Q_glued`. On each original affine pair chart
+`B_U=U×_ℂU`, the existing original invariant sheaf maps
+were proved only for orbit-norm denominators `n=aτ(a)`.
+But an arbitrary principal target open `D(s)` in the ACTUAL
+fixed-ring quotient `Q_U=Spec(A_U^τ)` can be written as an
+existing norm-open: for the **same original coefficient** `a=s`,
+`τ(s)=s`, so `n=s²` and `D(s²)=D(s)`.
+
+New source
+`ComplexFibreOriginalSymmetricFixedPrincipalDescent.lean` constructs:
+
+1. The exact fixed-coefficient identity `N_τ(s)=s²` on
+   `Γ(B_U,O)^τ`, without reducedness or complex closed points.
+2. Equality of the TRUE quotient principal `D_{Q_U}(s)` with
+   the pre-existing orbit-norm target open and equality of its
+   source with `D_{B_U}(s)`, via pinned prime-spectrum and
+   scheme basic-open power formulas.
+3. The honest scheme-theoretic Cartesian restriction square
+   `D_B(s)→D_Q(s)` over the already constructed original q_U.
+4. An exact `IsLocalization.Away s` result for the
+   **original fixed Γ-sheaf** on the actual source D_B(s),
+   using the existing original fixed-localization and an explicit
+   square-denominator clearing lemma. This removes the former
+   artificially norm-shaped restriction on the denominator.
+
+**First remaining gap-1 leaf:** identify the resulting
+`IsLocalization.Away s` universal map with the genuine
+`(q_U|D(s)).appTop` on the SAME original quotient principal open
+and prove restriction compatibility on arbitrary intersections.
+Then glue the local sheaf maps over arbitrary quotient opens,
+including intersections of different original U,V charts;
+use this to close the missing gap-2 nonaffine multi-chart gluing.
+The source does NOT claim all arbitrary sheaf equalizers or the
+complete quotient theorem.
+
+**Remaining earlier gaps:** gap 5 original arithmetic RR/
+Noether/zeta/2021, gap 4 global Green metric/theta, gap 3 genuine
+rank-two Cartier descent, gap 2 target multi-chart descent.
+
+**Validation:** source-only U; Lean/Lake/kernel were not run.
