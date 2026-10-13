@@ -1,8 +1,12 @@
-import RequestProject.RelativeCanonical.OriginalArithmeticConormalDeterminantLines
-import RequestProject.RelativeCanonical.ConormalExteriorFramesCore
-import RequestProject.Archimedean.TopExteriorBasisNaturality
-import RequestProject.Archimedean.ChartCoordinateSheafification
-import RequestProject.Reuse.AnthropicModuleExteriorPower
+module
+
+public import RequestProject.RelativeCanonical.OriginalArithmeticConormalDeterminantLines
+public import RequestProject.RelativeCanonical.ConormalExteriorFramesCore
+public import RequestProject.Archimedean.TopExteriorBasisNaturality
+public import RequestProject.Archimedean.ChartCoordinateSheafification
+public import RequestProject.Reuse.AnthropicModuleExteriorPower
+
+@[expose] public section
 
 /-!
 # The global conormal determinant is the intrinsic top exterior sheaf

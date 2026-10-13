@@ -1,4 +1,8 @@
-import RequestProject.ClosedImmersion.AffineQuasicoherent
+module
+
+public import RequestProject.ClosedImmersion.AffineQuasicoherent
+
+@[expose] public section
 
 /-! The actual affine section comparison, isolated from the unrelated line-bundle
 finiteness declarations. The proof is adapted verbatim from

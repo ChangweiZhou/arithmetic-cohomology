@@ -1,6 +1,10 @@
-import RequestProject.RelativeCanonical.OriginalArithmeticConormalDeterminantLines
-import RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
-import RequestProject.RelativeCanonical.TensorLocalFramesCore
+module
+
+public import RequestProject.RelativeCanonical.OriginalArithmeticConormalDeterminantLines
+public import RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
+public import RequestProject.RelativeCanonical.TensorLocalFramesCore
+
+@[expose] public section
 
 /-! Actual ambient canonical pullback and arithmetic adjunction candidate.
 Intrinsic canonical-line identification and embedding independence remain separate. -/

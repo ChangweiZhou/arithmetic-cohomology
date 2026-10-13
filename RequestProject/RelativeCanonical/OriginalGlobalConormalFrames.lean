@@ -1,7 +1,11 @@
-import RequestProject.Archimedean.ActualAffineConormalSheaf
-import RequestProject.RelativeCanonical.AffineSourceConormal
-import RequestProject.RelativeCanonical.ConormalChartFrameCore
-import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
+module
+
+public import RequestProject.Archimedean.ActualAffineConormalSheaf
+public import RequestProject.RelativeCanonical.AffineSourceConormal
+public import RequestProject.RelativeCanonical.ConormalChartFrameCore
+public import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
+
+@[expose] public section
 
 /-! Actual global conormal frames from the original embedding ideal and regular
 atlas. This consumer reuses the accepted native affine conormal comparison;

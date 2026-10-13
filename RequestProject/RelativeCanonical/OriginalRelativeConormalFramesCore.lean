@@ -1,10 +1,14 @@
-import RequestProject.RelativeCanonical.ConormalChartFrameCore
-import RequestProject.RelativeCanonical.AffineSourceConormal
-import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
-import RequestProject.ClosedImmersion.AffineOpenSectionsCore
-import RequestProject.TwistGeneration.AffineDenominators
-import Mathlib.Algebra.Category.ModuleCat.Kernels
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+module
+
+public import RequestProject.RelativeCanonical.ConormalChartFrameCore
+public import RequestProject.RelativeCanonical.AffineSourceConormal
+public import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
+public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
+public import RequestProject.TwistGeneration.AffineDenominators
+public import Mathlib.Algebra.Category.ModuleCat.Kernels
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+
+@[expose] public section
 
 /-! The original RelativeCanonical conormal chart maps and original arithmetic
 frames. The three comparison bodies are unchanged; the arithmetic ideal's QC

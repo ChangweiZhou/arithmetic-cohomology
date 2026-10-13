@@ -1,4 +1,8 @@
-import RequestProject.RelativeCanonical.OriginalConormalIntrinsicExterior
+module
+
+public import RequestProject.RelativeCanonical.OriginalConormalIntrinsicExterior
+
+@[expose] public section
 
 /-!
 # Strict coherence of the intrinsic conormal determinant under atlas changes

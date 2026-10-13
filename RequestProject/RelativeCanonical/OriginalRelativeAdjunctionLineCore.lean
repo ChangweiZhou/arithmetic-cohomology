@@ -1,8 +1,12 @@
-import RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore
-import RequestProject.RelativeCanonical.DeterminantCocycleCore
-import RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
-import RequestProject.RelativeCanonical.PullbackLocalFramesCore
-import RequestProject.RelativeCanonical.TensorLocalFramesCore
+module
+
+public import RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore
+public import RequestProject.RelativeCanonical.DeterminantCocycleCore
+public import RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
+public import RequestProject.RelativeCanonical.PullbackLocalFramesCore
+public import RequestProject.RelativeCanonical.TensorLocalFramesCore
+
+@[expose] public section
 
 /-! The original RelativeCanonical arithmetic determinant and omegaAdj carriers,
 with their declaration bodies unchanged. Original public facades are retained

@@ -1,8 +1,12 @@
-import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
-import RequestProject.RelativeCanonical.OriginalArithmeticAdjunctionLine
-import RequestProject.RelativeCanonical.OriginalConormalIntrinsicAtlasCoherence
-import RequestProject.Mumford.OriginalFrameGaugeSheafCore
-import RequestProject.Mumford.OriginalS6NativeH0SheafIsoNaturalityCore
+module
+
+public import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
+public import RequestProject.RelativeCanonical.OriginalArithmeticAdjunctionLine
+public import RequestProject.RelativeCanonical.OriginalConormalIntrinsicAtlasCoherence
+public import RequestProject.Mumford.OriginalFrameGaugeSheafCore
+public import RequestProject.Mumford.OriginalS6NativeH0SheafIsoNaturalityCore
+
+@[expose] public section
 
 /-!
 The actual original DRR omegaAdj and the checked intrinsic-conormal presentation
@@ -22,8 +26,8 @@ section ActualNormalGauge
 variable {X : Scheme.{0}} {F : X.Modules} {n : ℕ} {ι : Type}
   (U : ι → X.Opens) (A B : ∀ i, ModuleRankFrameOn F (U i) n)
 
-private def joinedOpens : Bool × ι → X.Opens := fun k => U k.2
-private def joinedFrames : ∀ k, ModuleRankFrameOn F (joinedOpens U k) n :=
+def joinedOpens : Bool × ι → X.Opens := fun k => U k.2
+def joinedFrames : ∀ k, ModuleRankFrameOn F (joinedOpens U k) n :=
   fun k => if k.1 then B k.2 else A k.2
 
 /-- The multiplier on the inverse-determinant line is forced by the two

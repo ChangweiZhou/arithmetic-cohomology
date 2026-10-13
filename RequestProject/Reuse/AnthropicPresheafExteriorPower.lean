@@ -5,8 +5,12 @@ at 6e837e75355538c7f80bab5b956861e86c4eacc2; blob 01739614d64dc080865bb002f8dcc9
 Modified 2026-10-09: narrowed imports to the selected local source closure.
 See Anthropic/{LICENSE,NOTICE,UPSTREAM_ATTRIBUTION.md}.
 -/
-import Mathlib.Algebra.Category.ModuleCat.Presheaf
-import Mathlib.LinearAlgebra.ExteriorPower.Basic
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf
+public import Mathlib.LinearAlgebra.ExteriorPower.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

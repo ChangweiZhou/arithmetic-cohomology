@@ -1,6 +1,10 @@
-import RequestProject.RelativeCanonical.OriginalGlobalConormalFrames
-import RequestProject.RelativeCanonical.DeterminantCocycleCore
-import RequestProject.RelativeCanonical.PullbackLocalFramesCore
+module
+
+public import RequestProject.RelativeCanonical.OriginalGlobalConormalFrames
+public import RequestProject.RelativeCanonical.DeterminantCocycleCore
+public import RequestProject.RelativeCanonical.PullbackLocalFramesCore
+
+@[expose] public section
 
 /-! Actual determinant and inverse-determinant lines assembled from the original
 arithmetic embedding conormal frames. Intrinsic exterior and adjunction comparisons
