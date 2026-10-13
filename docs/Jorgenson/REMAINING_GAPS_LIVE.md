@@ -3,7 +3,7 @@
 **Repository:** `ChangweiZhou/arithmetic-cohomology`  
 **Only work branch:** `jorgenson/branch`  
 **Updated:** 2026-10-12  
-**Latest audited source-edit head:** `eff852b37d3f010f9ed662991ec12165cb9eb16b`
+**Latest audited source-edit head:** `198ba37e250f02930f3e42a446120fabfe384f99`
 
 This is the canonical **cumulative gap log** for subsequent Jorgenson
 iterations. Update it at every iteration. Preserve the history; do not
@@ -42,7 +42,7 @@ proof certification. No new branch is allowed.
 | J06 | First Laurent constant of fully constructed **row expression**, including `2*zeta(2)` and eta cancellation | **Source candidate constructed** (iteration 2) | `ForwardEllipticGeneralRowFinitePart`; exact target `(2pi/b)*(gamma-log 2-log b-2log|eta(tau)|)` |
 | **J07** | ORIGINAL arbitrary-τ Epstein Z² nonzero Dirichlet series equals independently constructed J06 row expression for real s>1, and first Kronecker Laurent constant | **SOURCE CANDIDATE CONSTRUCTED; NOT COMPILED** | `ForwardEllipticOriginalEpsteinSplit.lean` establishes correct simultaneous parity; `ForwardEllipticOriginalEpsteinSummable.lean` proves original absolute Z² Fubini from shifted rows and Gamma p-series; `ForwardEllipticOriginalEpsteinFirstLimit.lean` attaches genuine zero-row/continuum zeta identities and derives the first Kronecker limit. Next leading analytic gap J08 |
 | **J08** | Original arbitrary-τ scalar operator positive spectrum ↔ independent complex Epstein series and area-one theta Mellin, then zeta derivative at zero and `b²*|eta(tau)|^4` RAW scalar determinant | **SOURCE CANDIDATE CONSTRUCTED (iteration 3); NOT COMPILED** | Eight new `ForwardElliptic*` sources culminating in `ForwardEllipticRawScalarDeterminantEta.lean` and `ForwardEllipticOriginalComplexEpstein.lean` derive real/complex Epstein, entire finite part, area zeta, pole-cleared raw/area analytic uniqueness, true original raw spectral determinant; see `ITERATION_3_J08_SCALAR_DETERMINANT_20261012.md` |
-| **J09** | Three original nontrivial elliptic spin determinants, exact physical x/y/diagonal double covers, genuine associated sign line, physical Euclidean C² odd dbar graph and measurable original-base spin-section Hilbert L²; next actual geometric closed associated-line dbar/adjoint and canonical Quillen/Serre norm | **J09d3b3a ORIGINAL BOREL SIGN-LINE MEASURABLE SECTION HILBERT L² UNITARY SOURCE-CANDIDATES CONSTRUCTED IN ITERATION 12; J09d3b3b ACTUAL CLOSED ASSOCIATED dbar GRAPH, HILBERT ADJOINT AND 4*dbar* dbar SCALAR IDENTIFICATION OPEN; J09d2c6b HOLOMORPHIC/SOBOLEV ATLAS OPEN** | Iteration 12 adds eight genuine original-object Borel/L² modules: explicit Borel covering lift by measurable AddCircle Ico representatives for x/y/diagonal including shear; original Borel ±1 deck sign; genuine measurable associated-line sections and pointwise equivariant functions with original Hermitian norm; prove selected sheet has exactly HALF of original physical normalized Euclidean area and selector pushforward σ_*μ_B=2 μ_cover|S; construct actual measurable two-sheet B×Bool↔physical complex-cover equivalence with independent Euclidean-area L² unitary; closed sign-odd Hilbert section submodule and Borel representative for EVERY a.e. class by oddification; AE intertwiner and final original-existing physical odd Hilbert L² ≃ associated measured original sign-section L². UNCOMPILED source candidates; no Lean/Lake/CI. See `ITERATION_12_J09D3B3A_BOREL_SIGN_SECTION_HILBERT_L2_20261012.md` |
+| **J09** | Original x/y/diagonal elliptic complex spin sign-associated line; physical-cover genuine geometric C² odd first-order graph closure, measurable original sign-section Hilbert L², now closed densely-defined original associated-section spin dbar graph and true Hilbert adjoint; remaining full intrinsic holomorphic/Sobolev identification and scalar/Quillen normalization | **J09d3b3b1a/b MEASURED ORIGINAL ASSOCIATED-SIGN C² GRAPH TRANSPORT AND CLOSED OPERATOR SOURCE CANDIDATES NEW IN ITERATION 13; J09d3b3b2a GENUINE DENSE HILBERT ADJOINT/GREEN IDENTITY AND CONJUGATE SYMBOL ON PHYSICAL ODD MODES SOURCE CANDIDATES; J09d3b3b2b FULL 4*dbar†dbar=SCALAR CLOSED GRAPH OPEN; J09d3b3b1c INTRINSIC LOCAL SPIN-LINE DIFFERENTIAL/SOBOLEV AND J09d2c6b HOLOMORPHIC ATLAS OPEN** | Iteration 13 adds six new Lean modules for ACTUAL measured-cover original associated-line graph pair homeomorphism; raw original geometric C² graph transport and closure identity; construction of closed single-valued unbounded associated-section operator from independent physical C² graph; dense physical odd domain by projecting the independently dense full operator domain through the genuine continuous geometric deck projection; measured-section dense domain and Mathlib standard Hilbert adjoint with its bounded pairing domain, true Green identity and closedness; conjugate differentiated symbol on all original spin-odd Fourier Hilbert modes from the complete closed-graph coefficient identity; true continuous local covering-frame coefficients with original ±1 transitions/norm. Still open: global original elliptic holomorphic manifold/line and intrinsic C¹/C²/Sobolev geometric section differential, exact maximal operator domain equality 4*dbar†dbar vs independent old closed scalar odd Laplacian, canonical Quillen/Serre, compact/global degeneration. All UNCOMPILED source candidates. See `ITERATION_13_J09D3B3B_CLOSED_SPIN_ADJOINT_20261012.md` |
 | **J10** | Construct actual elliptic `a(1)=0` anchor in the precise Jorgenson/Faltings/Quillen convention | **OPEN mathematical producer** | Requires J08–J09 plus canonical determinant/Serre frame and factors `2*pi`; scalar eta alone is insufficient |
 | **J11** | Proper compact nonseparating genus-two analytic family from explicit hyperelliptic affine/infinity charts | **OPEN mathematical producer** | `ForwardHyperellipticAffineJacobian`, `InfinityChart`, `ChartOverlapEquiv` are local source candidates; prove atlas gluing, properness, smoothness, genus |
 | **J12** | Transport an **integral symplectic** A/B homology marking, true A/B cycle integrals, A-normalized differentials and exact Fay plumbing shift | **OPEN mathematical producer** | Existing local A-period/Fay/collar sources only partially address this; normalized q can differ from naive t by a constant |
@@ -663,7 +663,7 @@ nine distinct new Mathlib imports exist at
 pinned `v4.28.0`. None is a Lean build
 or proof-elaboration receipt.
 
-### Active mathematical path after iteration 12
+### Active mathematical path after iteration 12 (historical)
 
 **J09d3b3a — NEW UNCOMPILED ORIGINAL BOREL SIGN-LINE HILBERT L² SOURCE CANDIDATES.**
 The ORIGINAL genuine x/y/diagonal physical complex double covering
@@ -775,6 +775,140 @@ declaration names, unbalanced brackets/comments. Two nonexistent
 pinned Mathlib imports removed; remaining 12 distinct Mathlib
 imports exist at v4.28.0. **No Lean/Lake compilation, tests, CI
 or Actions; no kernel/elaboration verification.**
+
+### Active mathematical path after iteration 13
+
+**J09d3b3b1a — NEW UNCOMPILED SOURCE: TRUE ORIGINAL SIGN-LINE MEASURED HILBERT GRAPH TRANSPORT.**
+
+The independent ORIGINAL physical complex-cover odd C² Wirtinger
+derivative graph `G_phys,C²` and the independently previously
+closed odd physical Fourier first-order graph `G_phys,closed`
+remain separate constructions from Iteration 11; their source
+proof establishes `closure(G_phys,C²)=G_phys,closed`.
+The independently measured BOREL original elliptic
+sign-associated-line Hilbert unitary
+`U_c:L²_odd(X_c) ≃ₗᵢ[ℂ] L²(B,E_sign)` was constructed in
+Iteration 12 from TRUE physical double-cover geometry and
+the ORIGINAL base Euclidean-area/factor-TWO disintegration.
+
+Iteration 13 constructs the actual product HOMEOMORPHISM
+`U_c×U_c` in both graph components, and defines the
+RAW ORIGINAL associated section C² graph as the image of
+**genuinely differentiated physical-cover C² data**, NOT
+as a renamed closed Fourier operator. Its source endpoint:
+
+```
+closure( U_c×U_c(G_phys,C²) )
+  = U_c×U_c(G_phys,closed).
+```
+
+**J09d3b3b1b — NEW UNCOMPILED SOURCE: SINGLE-VALUED CLOSED FIRST-ORDER OPERATOR ON REAL ORIGINAL SIGN SECTIONS.**
+
+Independently pull back `G_phys,closed` along
+`U_c.symm×U_c.symm`; use its existing REAL original
+physical Hilbert closedness and graph uniqueness to
+construct a closed complex-linear submodule and a
+single-valued `LinearPMap`
+`originalSpinAssociatedClosedDolbeaultOperator`
+on the genuine measured original associated-sign
+section Hilbert L². Its raw geometric C² transported
+graph is a CORE by the independent previous equality.
+This is a physically differentiated COVER first-order
+operator transported to the actual base line Hilbert
+space; it is **NOT YET** the independently defined
+holomorphic local-spin-section Dolbeault differential.
+
+**J09d3b3b2a — NEW UNCOMPILED SOURCE: DENSE DOMAIN AND STANDARD TRUE HILBERT ADJOINT.**
+
+Density of the physical odd first-order operator is
+not inferred from closedness. The genuine geometric
+physical deck projection `P_-(f)=(f-Deck(f))/2`
+commutes with the FULL physical first-order graph,
+sends its independently dense full Fourier domain
+into the physical ODD closed operator domain and
+is continuous/surjective onto the old true
+odd Hilbert L². Hence the odd domain is DENSE.
+The independent measured-cover sign-section unitary
+transfers that density to the closed sign-section
+first-order `LinearPMap`.
+
+Only THEN does Iteration 13 use Mathlib's existing
+`LinearPMap.adjoint` construction to give the
+genuine maximal Hilbert adjoint, its exact
+continuous-adjoint-functional domain criterion,
+the proper Green pairing
+`⟪D f,g⟫=⟪f,D† g⟫` on operator domains,
+and closedness of `D†`.
+This is not a formal scalar spectral multiplier
+defined as the target norm.
+
+**J09d3b3b2a′ — NEW UNCOMPILED SOURCE: TRUE ADJOINT SPIN EIGENMODES.**
+
+The original physical-quotient ODD Fourier modes are
+independently actual C² geometric spin modes.
+Their real measured-line section vectors
+`v_p=U_c(e_p)` lie in the closed spin dbar
+graph with original differentiated multiplier
+`σ_p`. The full closed-graph Fourier coefficient
+equation, not merely a finite-mode identity,
+gives the bounded Hilbert adjoint functional
+for each v_p. The source concludes
+```
+v_p∈domain(D†),   D†v_p=conj(σ_p)v_p.
+```
+Prior independently constructed original physical
+Euclidean symbol calculations prove
+`4*normSq(σ_p)=λ_scalar,p`. This MODEWISE identity
+does not prove equality of FULL maximal composition
+operator DOMAINS or graphs.
+
+**J09d3b3b1c — FIRST REMAINING INTRINSIC GEOMETRIC CUT, OPEN:**
+Continuous original base spin sections now have
+TRUE local coefficients `f_i(y)=f(sheet_i(y))`,
+their associated local frame reconstruction, and
+real `f_i=g_ij f_j` norm-preserving ±1
+physical-cover transitions from independent
+actual local covering charts. But the project
+still lacks global ORIGINAL elliptic
+`ChartedSpace`/`IsManifold`, holomorphic
+associated line and C¹/C²/W¹,² spin sections
+with independently locally defined Dolbeault
+derivatives. Must prove their closure agrees
+with the measured transported first-order D;
+it cannot be stipulated using that D.
+
+**J09d3b3b2b — NEXT CRITICAL OPERATOR CUT, OPEN:**
+Prove the exact FULL graph/domain identity
+`4*D†D` with the independently constructed
+OLD physical-cover deck-odd CLOSED scalar
+Laplacian transported through U_c.
+The source currently proves the true adjoint
+and its conjugate symbol on genuine odd modes,
+but this alone does not resolve the **maximal
+unbounded operator composition domain**, the
+real metric/Kähler normalization or the
+canonical Quillen determinant-line frame.
+
+**J09e/J10 OPEN:** canonical Serre/Quillen
+spin cohomology determinant line, zero modes,
+canonical normalization, genuine elliptic a(1)=0.
+**J11–J14 OPEN:** proper compact marked genus-two
+plumbing, theta/period transport and compact
+scalar/spin heat/zeta degeneration.
+**J15–J17 OPEN:** global Faltings/Quillen
+metric/curvature, genus-zero determinant,
+one-node recurrence and final Jorgenson/DRR
+bosonization/isometry.
+
+**Certification:** Six newly authored Lean modules
+with 36 declarations this iteration.
+No `sorry`/`admit`/new `axiom`, duplicate
+qualified declaration names, unmatched brackets
+or unclosed comments in a lexical audit; all
+7 distinct new pinned Mathlib v4.28.0 import
+paths exist. NO Lean/Lake compilation,
+tactic/elaboration receipts, tests or CI.
+ALL new results are UNCOMPILED source candidates.
 
 ## Iteration history — append-only
 
@@ -1552,40 +1686,143 @@ or Actions; no kernel/elaboration verification.**
 - **NO Lean/Lake compilation, tests or CI/Actions.
   Every new source theorem remains UNCOMPILED.**
 
+### Iteration 13 — 2026-10-12, current
+
+- Started from `jorgenson/branch` commit
+  `e7e73695cb05b48be0c25ca52fa4ae72cd935db5`.
+  ONLY this existing branch, NO Lean/Lake/tests/CI/Actions.
+- `ForwardSpinAssociatedGeometricC2GraphTransport.lean`:
+  builds genuine original geometric section Hilbert
+  unitary graph-pair HOMEOMORPHISM `U_c×U_c`,
+  transports BOTH entries of the independently
+  differentiated REAL physical-cover odd C²
+  graph, defines the RAW associated spin-section
+  C² graph and separately transported CLOSED
+  physical odd first-order graph, and derives
+  source-level exact graph CLOSURE equality.
+- `ForwardSpinAssociatedClosedDolbeaultFromC2.lean`:
+  constructs the actual original measured
+  sign-line complex-linear closed graph SUBMODULE,
+  independently proves single-valuedness from
+  old physical first-order graph uniqueness,
+  creates a CLOSED associated-sign Hilbert
+  partial linear operator and identifies the
+  transported original geometric C² graph as
+  a dense graph CORE in source.
+- `ForwardSpinCoverPhysicalOddDolbeaultDense.lean`:
+  PROVES source-level dense domain of the
+  ORIGINAL physical deck-odd first-order
+  Fourier operator by showing the continuous
+  true physical deck-odd projection commutes
+  with the independently full graph and maps
+  its OLD dense domain into the true ODD domain.
+  No false closed-implies-dense premise.
+- `ForwardSpinAssociatedClosedDolbeaultAdjoint.lean`:
+  transports physical odd density to the
+  original measured associated-spin Hilbert
+  first-order domain; uses the existing
+  Mathlib `LinearPMap.adjoint` to construct
+  the GENUINE maximal unbounded Hilbert
+  adjoint after the density theorem.
+  Proves SOURCE statements for its actual
+  domain bounded pairing criterion, exact
+  full Hilbert Green identity and closedness.
+- `ForwardSpinAssociatedDolbeaultAdjointModes.lean`:
+  uses the true ORIGINAL physical geometric
+  odd Fourier C² modes, their independent
+  first-order graph coefficients and U_c
+  inner-product preservation to prove every
+  original spin-mode section vector belongs
+  to the maximal adjoint domain and
+  `D†(v_p)=conj(σ_p)*v_p`, NOT just a
+  freely conjugated target multiplier.
+  The FULL 4D†D scalar domain identity
+  remains OPEN.
+- `ForwardSpinAssociatedLocalCoefficientSections.lean`:
+  constructs genuine continuous original
+  elliptic sign-line LOCAL coefficients
+  `f_i(y)=f(sheet_i(y))`, reconstructs the
+  original associated geometric section in
+  each actual covering frame and proves
+  physical-deck ±1 overlap and Hermitian
+  fibre norm compatibility. No claim that
+  arbitrary original global L² sections
+  are smooth or holomorphic.
+- **Source-only audit:** Six new Lean files,
+  36 new declarations; zero explicit
+  `sorry`, `admit`, new `axiom`,
+  duplicate fully qualified declaration
+  names, unbalanced brackets or unclosed
+  comments. All seven distinct new pinned
+  Mathlib `v4.28.0` imports exist.
+  Two syntax/source corrections simplified
+  the adjoint-domain theorem and rewrote
+  Hilbert inner isometry equalities as
+  explicit calculations. NOTHING COMPILED.
+- Detailed handoff:
+  `ITERATION_13_J09D3B3B_CLOSED_SPIN_ADJOINT_20261012.md`.
+- **FIRST remaining original geometric domain GAP
+  J09d3b3b1c/J09d2c6b:** true holomorphic
+  elliptic complex charted manifold,
+  associated smooth/Sobolev spin sections,
+  locally defined intrinsic Dolbeault
+  differential and graph comparison with
+  the closed transported first-order D.
+  **NEXT J09d3b3b2b:** full maximal
+  operator-domain/graph equality
+  `4D†D =` original separately closed
+  scalar odd-cover Laplacian, not just
+  eigenvalues, retaining Euclidean/Kähler
+  and zero-mode conventions. J09e/J10
+  Quillen/Serre and J11–J17 compact/global
+  gap frontiers remain OPEN.
+- NO Lean/Lake compilation, CI/Actions,
+  tests or new branches. Source-level
+  proof claims are NOT kernel certified.
+
 ## Next-iteration protocol
 
-1. Fetch the current existing `jorgenson/branch` and this
-   cumulative APPEND-ONLY remaining-gap ledger. Check
-   concurrent edits. Do NOT start Lean/Lake/tests/CI/Actions
-   or create/merge any branch.
-2. **FIRST J09d3b3b1**: use the actual geometric measured
-   `originalSpinAssociatedSectionL2EquivOriginalPhysicalOdd`
-   from Iteration12 together with Iteration11 source theorem
-   `originalSpinPhysicalOddGeometricC2Graph_closure_eq_closedFourier`.
-   Transport BOTH components of the REAL physical covering
-   geometric C² first-order dbar graph into the actual
-   original associated sign-line Hilbert L². Construct a
-   truly locally defined spin-line C¹/C²/Sobolev dbar graph
-   using the independent original sign-line/complex-chart
-   geometry, then prove its closed operator graph agrees
-   under THAT independently measured section Hilbert unitary.
-   Do not merely define geometric dbar as the desired Fourier
-   operator or identify domains from multiplier equality.
-3. **NEXT J09d3b3b2:** construct a true Hilbert adjoint of
-   the actual closed spin-line dbar, and prove graph
-   `4*dbar* dbar =` independently old physical closed
-   odd scalar Laplacian via the genuine section Hilbert
-   unitary, tracking normalized vs unnormalized original
-   Euclidean-area factor TWO, original metric/Kähler factor
-   FOUR, and spectral zero modes.
-4. **PARALLEL J09d2c6b:** package original complex quotient
-   disk charts and literal lattice-translation holomorphic
-   transition proofs into a global original Mathlib complex
-   `ChartedSpace`/`IsManifold`. Build holomorphic sign
-   associated line and actual C¹/C²/W¹,² section domain.
-   Then handle canonical Quillen/Serre J09e/J10, elliptic
-   a(1)=0 and distinct J11–J17 compact/global gaps.
-5. APPEND new source work and precise remaining gaps to
-   this ledger EVERY iteration, retaining previous entries.
-   Clearly label all uncompiled Lean sources as NOT
-   kernel certified.
+1. Fetch actual current `jorgenson/branch` and this
+   canonical cumulative append-only ledger before editing.
+   NO new branch; NO Lean/Lake compilation, tests or CI/Actions.
+2. **Next critical operator cut J09d3b3b2b:**
+   use the standard dense Hilbert adjoint
+   `originalSpinAssociatedClosedDolbeaultHilbertAdjoint`
+   and the closed first-order original associated
+   `originalSpinAssociatedClosedDolbeaultOperator`.
+   Establish the MAXIMAL composition `D†D` domain
+   and operator graph from the complete original
+   x/y/diagonal ODD Fourier Hilbert mode family,
+   proving operator equality with the independently
+   constructed old physical ODD closed scalar
+   Laplacian after `U_c` transport. Need both
+   domain inclusions and a proof of core/closure
+   equality, not only `4|σ|²=λ` or adjoint
+   eigenvectors. Preserve original scalar
+   zero-mode and Euclidean/Kähler factors.
+3. **In parallel J09d3b3b1c/J09d2c6b:**
+   build the GLOBAL actual original elliptic
+   complex quotient `ChartedSpace`/`IsManifold`
+   from old true disk covering charts and
+   their locally constant period translations.
+   Attach the real holomorphic sign-associated
+   line and independently defined local C¹/C²
+   and Sobolev W¹,² spin-section derivative
+   domains. Use already source-constructed
+   local coefficients and unitary ±1 overlaps,
+   and prove intrinsic section `dbar` graph
+   closure equals the measured transported
+   source geometric C² closure. Do not simply
+   define intrinsic `dbar` as a target graph.
+4. Only after these original geometric operator
+   comparisons pursue J09e/J10 canonical spin
+   Serre/Quillen metric/frame and true elliptic
+   `a(1)=0`, keeping distinct J11–J17
+   marked compact plumbing, spectral
+   asymptotics, global Faltings/Quillen
+   and final recurrence gaps.
+5. At EVERY iteration append the source
+   commit list, status shifts and exact
+   remaining-gap list; retain prior history.
+   Uncompiled sources are NOT Lean kernel
+   certificates.
