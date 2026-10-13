@@ -678,6 +678,45 @@ Actual original mathematical producer:
    `8f9d9cff6bd728b17a24e163c9402775d9e6a365`;
    no newer Mathlib API is assumed in the committed file.
 
+**Round 15 convergence with other work on this SAME existing branch
+(no duplicate reimplementation of that source):**
+
+- Other committed original DRR sources now present:
+  `Divisor/CanonicalTensorSymmetry.lean`,
+  `Divisor/OriginalIdealMultiplicationSymmetry.lean`,
+  `Divisor/DoubleTwistNormalizedSwap.lean` and their
+  unrun `DoubleTwistNormalizedSwapAudit.lean`.
+  These separately construct a normalized sheaf tensor commutor,
+  a coefficient-module multiplication identity, and a normalized
+  double Cartier kernel iso lifted to original S6 lines.
+- `fbbf2fa4462563884373066d3620c3ab6c60abc1`
+  trimmed this round's presheaf multiplication import to its
+  direct original `TwistTensor` producer.
+- `41625f92b817eff4eb6f29f7535aa40247d49971`:
+  new `OriginalIdealCanonicalSwapAgreement.lean`,
+  identifies the independently constructed
+  `originalIdealPresheafSwap` with precisely the
+  canonical presheaf braiding underlying
+  `canonicalSheafTensorSwap`, on original pure
+  sections. It also expresses the full original
+  double multiplication exchange using THAT SAME
+  normalized braiding as the newly committed
+  `doubleTwistNormalizedSwapIso`, not a separate
+  unspecified unit-valued swap.
+- `7b4742b5debfd054d122d5ed0f1886ec31f8feb6`:
+  unrun focused axiom probes for this agreement.
+- **Sharper D2 residual:** multiplication plus its
+  normalized braiding are now matched; what remains is
+  to prove the ACTUAL double `twistDownTensorIso`
+  map and the chart-constructed `tensorAssocLineIso`
+  coherently realize this raw presheaf multiplication
+  on the original kernel-inclusion morphisms.
+  Do not count the `doubleTwistNormalizedSwapIso`
+  as proof of its own inclusion-square naturality.
+- The imported and new modules in both streams are
+  **source-only**, with no Lean compilation or executed
+  kernel audit.
+
 **Gap list at Round 15 end:**
 D1 prove arbitrary-original-L horizontal moving/generation
 or vertical supported CUBE with its H1; D2 identify the original
@@ -699,7 +738,7 @@ typecheck and transitive axiom/branch import audit.
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Bridge the frame-built tensor commutor/associator in doubleTwistDownCommutes to the CANONICAL original sheafified double-ideal multiplication equality, thereby prove actual sheaf injection-square; then identify original S6 supported quotients and graded/Koszul exchange, canonical integral CUBE/VAR and geometric base change | Round 15 original double presheaf multiplication equality, involutive tensor swap and sheafified equality to unchanged coefficient N; uncompiled source candidates, not global kernel coherence |
+| D2 | P0 | Prove the actual double twistDownTensorIso and frame-constructed tensorAssocLineIso respect the NOW-MATCHED canonical braiding and sheafified original double-ideal multiplication, obtaining the genuine two-kernel inclusion-square; then original supported S6 quotient/Koszul exchange, canonical integral CUBE/VAR and geometric base change | Round 15 canonical presheaf/sheaf swap explicitly identified with parallel normalized sheafTensor symmetry, and original double multiplication maps equal; ALL new code uncompiled and global sheaf-kernel comparison remains OPEN |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
