@@ -124,8 +124,12 @@ theorem commonQuotientExchange_inverse
       commonQuotientExchange J C B hJC hJB c b middle qc qb := by
   apply LinearEquiv.ext
   intro x
-  simp only [commonQuotientExchange, LinearEquiv.symm_trans,
-    LinearEquiv.trans_apply]
+  change
+    (commonQuotientDetMap J B hJB b middle qb).symm
+      (commonQuotientDetMap J C hJC c middle qc x) =
+    (commonQuotientDetMap J B hJB b middle qb).symm
+      (commonQuotientDetMap J C hJC c middle qc x)
+  rfl
 
 /-- Three independent integral filtration paths satisfy strict cocycle
 composition. The middle is fixed and all maps are ORIGINAL row determinants;
