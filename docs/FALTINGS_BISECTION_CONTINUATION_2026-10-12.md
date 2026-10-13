@@ -274,3 +274,38 @@ The construction still needs \`B_U≅Spec A_U\` wired into the quotient square, 
 **Critical caution:** Integrality of the affine fixed-ring extension is not yet finiteness, finite flatness, or geometric quotient representability. The original universal finite-flat \`D→B\` and the prospective quotient \`B→Sym² X\` are distinct morphisms. The identity \`τ_D=id\` on the nonreduced diagonal is necessary equivariant data, but not effective descent alone.
 
 **Acceptance:** two source commits on existing branch. No new branch, compiler, CI, or axiom inspection.
+
+
+## Iteration 15 — original diagonal factorization through true U×U (U)
+
+**Starting branch head:** \`936907ef65ee9f89b2d6f2e0be7a5f1300f40721\`.
+**Source commit:** \`f0bada7bace5e6cffe195dd60d0f5ce61496e023\`.
+**New module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricChartDiagonal.lean\`.
+
+### Backward bisection and source amendment
+
+The predecessor left original diagonal coverage unresolved. For EACH actual affine open \`U⊆X_ℂ\`, the new source constructs its literal scheme diagonal \`Δ_U:U→B_U=U×_ℂU\`, proves the two identity projection equations and the original square \`Δ_U≫j_U = i_U≫Δ_X\`. It also proves \`Δ_U≫τ_U=Δ_U\` by true pullback hom-ext, not pointwise arguments. The standard affine-open cover of X can then be reused to place the original diagonal in these chart diagrams. A separate global cover theorem on the scheme B has NOT been constructed and is not claimed.
+
+### Remaining gaps after iteration 15
+
+| ID | First remaining original producer | Status |
+|---|---|---|
+| G-0 | Elaborate/kernel-check all new original curve chart/invariant code and preexisting universal double-source chain; inspect axioms | U; NO check |
+| S1a | Invariant quadratic equation and integral Spec morphism, in an actual supplied affine ring | U, iteration 12 |
+| S1b(i–ii) | Original U×U chart, scheme transposition, true affine coordinate action, integral invariant quotient candidate | U, iterations 13–14 |
+| **S1c(diagonal)** | True \`Δ_U\` factorization over \`Δ_X\` and swap-fixedness as scheme morphisms, for arbitrary original affine U | **U source candidate, iteration 15** |
+| **S1c(off-diagonal)** | **Choose an affine U containing BOTH arbitrary original original curve points p,q, or produce a different stable-affine orbit cover; prove images jointly cover B** | **M — next essential geometric leaf** |
+| **S1d** | Actual \`B_U≅Spec Γ(B_U,O)\`, original invariant quotient finiteness and diagonal ramification comparison with local normalized first-jet quadratic algebra | M |
+| **S2** | Glue quotient charts and invariant structure sheaves across original restrictions and mixed charts to genuine Sym² X and q:B→Sym² X | M |
+| S3,S4 | Effective descent of original D finite-flat relative degree-two Cartier family with canonical universal property | M |
+| I1,I2,I3 | True two-order original sheaf/derived exact insertion squares, H0/H1 connecting maps, Koszul signs and arithmetic base change | M |
+| M1,M2,M3,M4 | Original global smooth Green O(p) metric, canonical area, Green/jet determinant metric isometry, theta/Picard descent | M |
+| R1,R2,R3,R4 | Original horizontal, vertical, infinite and principal-divisor arithmetic RR proof | M |
+| V1,H1 | Haar smoothing, original Hodge/theta-height/surface positivity for Theorems 2/4/5 | M |
+| N1,N2 | Original global Mumford/Noether and normalized elliptic/Quillen terms, owned by separate branches | M |
+| Z1,Z2,Z3,Z4 | Original effective divisor/unit-H0 identification and fixed-class pole, uniform Gaussian estimates, cover geometry | M |
+| D1,D2,D3 | 2021 semistable plumbing family, actual moving Green asymptotics and delta/period normalization | M |
+
+**Further bisection for S1c(off-diagonal):** Original smooth projective geometrically integral complex curve admits a common affine open for a finite set of closed points under appropriate projectivity assumptions, e.g. complement of a positive effective Cartier divisor avoiding those points. Formal proof requires the original projective ample-section point-avoidance lemma (possibly after a power), the open being affine, and actual induced cover of all B-points, including non-closed scheme points. Do not assume two disjoint nonempty Zariski opens on an irreducible curve: such opens generally intersect. The alternative is a genuinely affine invariant chart orbit construction, with mixed pairs explicitly included. No theorem is claimed without that original geometry.
+
+**Acceptance:** iteration 15 code committed, no compiler, CI, new branch, Parshin edits, or axiom certificates.
