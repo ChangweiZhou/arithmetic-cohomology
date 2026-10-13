@@ -139,3 +139,50 @@ theorems remain M. Next, gap 2: scheme-map coequalizer
 gluing; then gap 1: local structure-sheaf descent.
 
 **Validation:** source-only U; no Lean/Lake/CI/kernel.
+
+
+## Iteration 81 — gap 2: real SCHEME quotient factor into one affine open of a nonaffine target
+
+The prior global fixed-ring quotient theorem only handled targets
+`Spec R` and provided true, not merely continuous, scheme morphisms.
+Iterations 73–77 already descend the underlying topological map for
+arbitrary scheme targets. We now solve the next **real scheme-morphism**
+case rather than simply restating that continuous descent.
+
+For any scheme `Y` (not assumed affine), actual affine open `V⊆Y`
+and swap-invariant original `f:B→Y` with `f(B)⊆V`, the new
+`ComplexFibreOriginalSymmetricTargetAffineOpenFactor.lean`:
+
+1. Constructs the literal original restricted `f_V:B→V.toScheme`
+   by the actual `IsOpenImmersion.lift`, with `f_V≫V.ι=f`.
+2. Derives **scheme-level** swap invariance of `f_V` by monicity
+   of the *same* original target open immersion.
+3. Uses `V.toScheme.isoSpec` and the previous genuine global
+   affine quotient factor to construct **an actual scheme morphism**
+   `g:Q_glued→Y` with exact `q≫g=f`, whose image remains in V.
+4. Proves uniqueness of this SCHEME morphism among factors landing
+   in the same V, by lifting a competing factor through V.ι
+   and applying the original affine quotient cancellation.
+
+This is strictly stronger than a factorization of underlying continuous
+maps. It does NOT prove the unrestricted nonaffine quotient when the
+original image meets multiple target affine opens.
+
+**Gap 2 next remaining leaf:** descend actual quotient-scheme
+restrictions `q^{-1}(W)→W` for target chart preimages whose W⊆Q
+need not be affine, with genuine fixed-ring section maps; then glue
+the scheme factors on a finite/locally finite affine cover of Y.
+
+**Gap 1 remains independently essential:** for these restrictions
+prove the true local invariant sheaf comparison (including nested
+quotient charts and arbitrary saturated opens). Reuse existing
+`ComplexFibreOriginalSymmetricOriginalFixedLocalization` and
+`ComplexFibreOriginalSymmetricNormalizedLocalizationAgreement`.
+Once 1 is produced, feed it back into 2; ordering is reverse dependency
+selection, not a claim the mathematical dependencies can be inverted.
+
+Earlier gap 3 remains missing actual degree-two Cartier descent;
+gap 4 missing global Green smooth atlas/theta insertion; gap 5
+missing original arithmetic RR/Noether/zeta/semistable major endpoints.
+
+**Acceptance:** new source U, no Lean/Lake/CI/kernel verification.
