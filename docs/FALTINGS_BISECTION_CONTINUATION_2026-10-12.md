@@ -572,3 +572,44 @@ This is only the S2a nested-inclusions producer. Overlaps U,V with no nesting, r
 | D1–D3 | Real 2021 original semistable plumbing, period matrix, uniform moving Green and δ | M |
 
 **Next iteration 22:** use the already pinned \`Scheme.homOfLE_homOfLE\` to prove triple restriction composition, and the generic algebra \`originalInvolutiveFixedSubalgebra_map\` functoriality on the very same original ring maps. Then bisect the true arbitrary-chart overlap descent. No new branch or Lean/CI.
+
+
+## Iteration 22 — true original nested invariant-ring restriction triple cocycle (U)
+
+**Starting head:** \`8e4b631c42b9e794a51d9cbb09da8f90efc250db\`.
+**Source commit:** \`98127f7b6cfa42f01a9f7a9161b4ed5aaced1f3a\`.
+**New Lean module:** \`RequestProject/Archimedean/ComplexFibreOriginalSymmetricPairInvariantCocycle.lean\`.
+
+### Backward bisection and amendment
+
+The iteration-21 nested restriction \`ρ_{UV}:A_V^{τ_V}→A_U^{τ_U}\` is not sufficient for descent unless it respects identities and triple compositions. The new source:
+1. Proves generic fixed-subalgebra functoriality and identity for actual equivariant \`ℂ\`-algebra maps, using the original maps and subtype equality (not freely selected cocycle scalars).
+2. For real original affine opens U⊆V⊆W, derives \`r_{UW}=r_{VW}∘r_{UV}\` as an equality of actual morphisms \`B_U→B_W\`, by the pre-existing pinned \`Scheme.homOfLE_homOfLE\` and the two real scheme projections.
+3. Uses \`Scheme.Hom.comp_appTop\` to prove the full ORIGINAL \`Γ(B_W)→Γ(B_U)\` restriction composition.
+4. Restricts the result to the actual fixed rings and proves \`ρ_{UW}=ρ_{UV}∘ρ_{VW}\` as \`ℂ\`-algebra homomorphisms.
+
+This is the **nested-inclusion** 1-cocycle only. Arbitrary original U,V overlaps (not nested), invariant-localization, equalizer/sheaf gluing, geometric quotient representability and diagonal ramification remain explicitly unsolved.
+
+### Remaining gaps after iteration 22
+
+| ID | First missing producer / dependency | Status |
+|---|---|---|
+| G-0 | Lean elaboration/kernel/axiom certification of all iteration 9–22 code plus upstream finite-flat D | U source only; no build |
+| S1c | Genuine common-affine and original W_U≅B_U affine-open covering | U source candidates 17–19 |
+| S1d | Genuine original finite q_U and actual τ-invariance on each B_U | U source candidates 20 |
+| S2a | Real original nested r_UV and corresponding equivariant fixed-subalgebra ρ_UV | U source 21 |
+| **S2a triple** | Scheme restriction, full section ring restriction, and fixed-ring restriction identity/triple cocycle | **U source added in iteration 22** |
+| **S2b overlap** | Construct TRUE arbitrary original \`W_U∩W_V\` scheme overlap and affine refinements, prove invariant-localization restrictions and their compatibility on triple overlaps | **M — first next gap** |
+| S2c global Sym² | Effectively glue \`Spec Γ(B_U)^{τ_U}\` to the genuine quotient scheme; exact quotient universal property, normalizations and diagonal ramification | M |
+| S3/S4 | Descend the genuine finite-flat original double D and Cartier ideal, universal degree-two effective divisor | M |
+| I1/I2/I3 | Original two-order exact insertion diagrams, derived H¹ & connecting maps, true determinant signs and arithmetic base change/norm | M |
+| M1/M2/M3/M4 | Original smooth Green sheaf metric, Bergman/Hodge measure, insertion isometry, theta/Picard descent | M |
+| R1/R2/R3/R4 | Horizontal/vertical/infinite/principal arithmetic RR generation and genuine normalizations | M |
+| V1/H1 | Original Haar/effectivity/height/intersection and Hodge positivity | M |
+| N1/N2 | Original global Mumford section, Noether and elliptic δ/eta/Quillen comparisons (dedicated branches) | M |
+| Z1–Z4 | Actual section/divisor/unit lattice, class Green-zeta positive pole, Gaussian/reducible estimates and cover geometry | M |
+| D1–D3 | Faltings 2021 genuine semistable analytic family and uniform Green/period/δ asymptotics | M |
+
+**Next bisection:** Starting from a pair of genuine curve affine opens U,V, the original W_U∩W_V is itself the product-chart locus for \`U∩V\`, but **U∩V is not automatically one of the chosen affine opens without separatedness**. Use the actual original separated curve (properness) and pinned affine-intersection results. Then prove that the original scheme restrictions induce the correct invariant-ring sheaf gluing on this overlap; a map \`ρ_{UV}\` alone is insufficient. Keep mixed-pair neighborhoods and diagonal behavior explicit.
+
+**Acceptance:** code committed to original branch, no Lean/Lake/CI or theorem-axiom checks; no full 1984 or 2021 theorem marked proved.
