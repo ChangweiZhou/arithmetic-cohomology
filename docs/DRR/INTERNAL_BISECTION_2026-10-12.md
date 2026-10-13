@@ -2910,16 +2910,147 @@ do NOT certify this R29 proof chain.
   integration per no-compilation instruction.
 
 
-## Current remaining-gap register (post Round 29)
+## Round 30: TRUE original geometric Snake naturality forces a SQUARE-ZERO integral quotient shear
+
+**Opening D1–D7 bisection / starting frontier (after Round 29).**
+
+D2 had TWO maps on the original finite-projective total Cartier
+quotient `H0_S6(Q_EF(N))`:
+- `T_strict`, descended from the ACTUAL finite E/F→F/E ambient
+  S6 comparison corrected by the original double-kernel
+  inclusion homotopy;
+- `T_forced = theta_EF ≫ geometric_cokernel_swap ≫ theta_FE.symm`,
+  the REAL integral geometric quotient order transition.
+
+They agreed on `ker δ_EF = im(H0 original ambient→H0 Q_EF)`
+but their difference
+`Δ=T_strict-T_forced` could be nonzero on non-torsion
+connecting classes. The R29 remainder was an actual map
+`Ω:im δ_EF⊆H1(original double kernel)→H0(Q_FE)`,
+known to kill torsion. It was NOT justified to assume Ω=0,
+or `H1(doublekernel)=0`, or global surjectivity of
+`H0(N)→H0(Q_EF)`.
+The two-order integral determinant/Koszul permutation and
+the TWO original published insertion map equality were OPEN.
+D1 and D3–D7 remain separately open.
+
+**New source commits, all on EXISTING `codex/drr-branch`; NO Lean
+compilation, transitive axiom execution, or CI:**
+
+- `f2b41cecab00e01cbe20353472c5583b15f53127`:
+  `Divisor/OriginalGeometricDoubleKernelConnectingNaturality.lean`;
+- `e8f232b37915151003bf310bf226e539e29b9a61`:
+  `Divisor/OriginalFiniteGeometricConnectingComparison.lean`;
+- `4b19aa211f8960955bf3ef5a88e2ec83fe70237f`,
+  followed by static source repair
+  `a212ff5a1850805fed55aacd526fd31ad5c1a14d`:
+  `Divisor/OriginalForcedQuotientConnectingNaturality.lean`;
+- `e1e5027fafa0e20b6686ff53de9b3600490e4fee`:
+  `Divisor/OriginalTwoOrderConnectingReverseKernelDefect.lean`;
+- `c4a1157864b21a2bcfbb9bff198da5f918cd68e2`:
+  `Divisor/OriginalTwoOrderSquareZeroQuotientShear.lean`;
+- `c50e82bbf6dcbe32f7c179c2b5f8f765725bafdf`:
+  `Divisor/OriginalTwoOrderIntegralQuotientShearEquiv.lean`;
+- `715a7ea4a9205c7c43ed5789c19667a78b64b412`:
+  `docs/DRR/ROUND30_SQUARE_ZERO_DETERMINANT_NOTE.md`,
+  a concrete ordinary-algebra proof of the remaining
+  determinant-one reduction, explicitly NOT Lean certified;
+- `af0d90d6e9fbf81cbeec17ef4c3bf5e7b5d607c0`:
+  `Divisor/OriginalTwoOrderSquareZeroShearAudit.lean`,
+  **22 focused `#print axioms` probes, ALL UNEXECUTED**.
+
+**R30 D2 leaf bisection — source results and remaining gaps:**
+
+| Leaf | Actual original mathematical statement | Round 30 status |
+|---|---|---|
+| **D2.30a** | The ORIGINAL sheaf-induced E/F/F/E total-kernel `ExactTwoTerm` Snake boundaries commute with the TRUE source double-twist S6 map and geometric total cokernel S6 order swap | **SOURCE WRITTEN** via the original degreewise exact S6 sequences and R29 generic Snake naturality; H1 NOT assumed zero |
+| **D2.30b** | The ORIGINAL staged finite connecting map, after the TRUE theta_EF correction, is the geometric S6 Snake connecting map under the original finite-model H1 augmentation | **SOURCE WRITTEN** through the original R27 homotopy-strict staged/direct short-exact row and exact ExtensionModel augmentation |
+| **D2.30c** | The original finite double-kernel projective lifting carries its H1 map to the genuine geometric E/F source-order H1 map | **SOURCE WRITTEN** using the PREEXISTING projective kernel comparison augmentation homotopy, keeping all H1 torsion |
+| **D2.30d** | The R28 FORCED theta/geometric quotient transition preserves the full original nonacyclic Snake connecting class, including quotient elements outside the image of ambient H0 | **SOURCE WRITTEN** by combining 30a–30c; independent of R29 strict connecting naturality |
+| **D2.30e** | The concrete R29 defect `Ω_EF:im δ_EF→H0(Q_FE)` actually lands in **`ker δ_FE`** | **SOURCE WRITTEN** by subtracting the actual strict and forced connecting naturality equations. Thus its target is the image of reverse ambient H0, not all H0(Q_FE) |
+| **D2.30f** | Let `S = T_forced.symm ∘ (T_strict-T_forced)` on the original integral supported quotient H0. It maps into `ker δ_EF`, kills `ker δ_EF`, and satisfies **`S²=0`** | **SOURCE WRITTEN** as exact O_K-linear map equality on ALL quotient H0 classes. **Ω=0 is NOT assumed** |
+| **D2.30g** | `T_strict = T_forced ∘ (id+S)`, and `id+S` has the explicit O_K-linear inverse `id-S` | **SOURCE WRITTEN** as an integral equivalence, so the REAL strict finite quotient transition is invertible even if the non-torsion Ω is nonzero |
+| **D2.30h** | Over a characteristic-zero fraction field, nilpotence of S gives `det(id+S)=1`; for finite-projective modules over the integral domain O_K the equality descends integrally | **ORDINARY MATHEMATICAL PROOF WRITTEN**, see `docs/DRR/ROUND30_SQUARE_ZERO_DETERMINANT_NOTE.md`; **NOT YET LEAN FORMALIZED** in the ACTUAL integral determinant functor |
+| **D2.30i** | Transfer the determinant-one shear statement through BOTH original geometrically corrected finite-projective E/F and F/E 3×3 filtrations, compute the true supported quotient-factor graded/Koszul permutation and compare BOTH published nonacyclic insertion maps | **OPEN** — these are the next genuine D2 formalization leaves |
+| **D2.30j** | Universal horizontal moving/vertical derived support, integral CUBE/VAR, presentation/embedding independence and true geometric curve base change | **OPEN** together with D1 and D3–D7 |
+
+**Critical NEW mathematical conclusion, and what it does NOT prove.**
+
+The remaining R29 non-torsion connecting-image map Ω does
+**NOT** have to be identically zero merely to obtain determinant
+coherence. The R30 full original connecting naturality shows that
+the actual discrepancy is a SQUARE-ZERO shear on the original
+finite-projective total quotient. Its integral quotient-model
+inverse is explicit: `(id+S)^{-1}=id-S`.
+The ordinary finite-dimensional characteristic-zero argument
+shows mathematically that `det(id+S)=1`, even if Ω≠0:
+base change to the number field, choose a basis adapted to
+`im S⊆ker S`, and descend the determinant scalar to O_K.
+But the project STILL needs a **LEAN CHECKED ORIGINAL
+DETERMINANT-LINE FORMALIZATION** of that lemma using the existing
+`IntegralDeterminantData`/`LambdaLine` API,
+and proof that it matches BOTH ORIGINAL finite-flat supported
+quotient rows with their graded/Koszul factor permutation.
+The full original published `arithmeticTwoStageInsertion`
+E/F-versus-F/E equality is NOT YET established.
+Neither CUBE/VAR nor full DRR is complete.
+
+**Verification / concurrent work.** All R30 new source
+declarations are UNCOMPILED and may need Lean elaboration
+repairs. The 22 axiom probes have NOT been run. Concurrent
+narrow verification of unrelated projective twist/core
+results on the same branch is not certification of this R30
+geometric/finite model proof chain. No new branch was made.
+
+**Remaining D1–D7 gaps at END of Round 30:**
+
+- **D1 / P0:** original universal horizontal two finite-flat
+  Cartier presentation for EVERY invertible line L,
+  OR true integral vertical derived supported CUBE
+  retaining H0/H1/torsion.
+- **D2 / P0:** formally prove **`det_{O_K}(id+S)=1`**
+  on the EXACT original integral determinant line of
+  `H0_S6(Q_EF)` for the R30 square-zero quotient
+  shear `S`; compare the resulting forced-versus-strict
+  quotient determinant equivalence with BOTH original
+  E/F and F/E supported quotient row determinants and
+  their true graded/Koszul permutation, retaining all
+  original nonacyclic extension blocks and independent
+  finite-model homotopies. Then prove equality of the
+  TWO PUBLISHED `arithmeticTwoStageInsertion` maps
+  under actual double-kernel and total quotient swaps,
+  then canonical integral CUBE/VAR, presentation/
+  embedding independence and genuine geometric
+  curve base change.
+  **Ω=0 is no longer a prerequisite for the determinant
+  equality** (its effect is square-zero), though actual
+  chain-map equality Tstrict=Tgeom would require Ω=0.
+- **D3 / P1:** global original dualizing H0, residue/cup
+  Serre trace, genuine GAGA and original S4/S6
+  integral determinant-lattice comparison.
+- **D4 / P1:** genuine cohomological Quillen norms and
+  Bott–Chern anomaly on the original determinant map.
+- **D5 / P1:** same-map Faltings/Deligne/Jorgenson/
+  Wentworth normalization, 2π, signs, orientations.
+- **D6 / P1:** numerical arithmetic Noether for the
+  FIXED original geometric comparison, never the invalid
+  universal isometry-degree bridge.
+- **D7 / P2:** current sources are uncompiled; typecheck,
+  repair elaboration/API issues, run transitive axioms,
+  branch import/CI certification and integration when
+  permitted.
+
+
+## Current remaining-gap register (post Round 30)
 
 | ID | Severity | Mathematical producer still required | Boundary / re-use |
 |---|---|---|---|
 | D1 | P0 | Produce original finite-flat relative Cartier E,F plus O(E-F) ≅ L for every L, or establish vertical supported-CUBE with full H0/H1; avoid treating vertical support as finite flat | explicit two-divisor finite-flat norm calculation (Round 9 source candidate), universal existence OPEN |
-| D2 | P0 | Compute/annihilate the precise **non-torsion** connecting-image obstruction Ω_EF:im(Snake δ_EF)→H0(Q_FE) using original finite extension blocks; identify the genuine two-order strict quotient comparison with both original supported finite-flat filtered maps, compute its integral determinant and exact graded/Koszul quotient-factor permutation, prove equality of BOTH original published nonacyclic arithmeticTwoStageInsertion maps, then integral CUBE/VAR, embedding/presentation independence and geometric curve base change | Round 29: strict original E/F→F/E finite model kernel and FULL degree-zero quotient squares, true Snake connecting naturality on all quotient H0, Δ=Tstrict−Tgeom factors EXACTLY through im δ, explicit Ω=0 iff global transition equality, torsion classes of im δ killed by Ω. All source UNCOMPILED; non-torsion Ω and graded determinant remain open |
+| D2 | P0 | Formalize det_{O_K}(id+S)=1 for the ACTUAL original finite-projective supported H0 quotient and integral LambdaLine determinant, where the R30 E/F-to-F/E strict-versus-theta/geometric correction S has S²=0. Attach this determinant-one shear to BOTH real supported quotient-row integral determinant maps and their full graded/Koszul permutation and independent nonacyclic extension-model homotopies; prove equality of both PUBLISHED arithmeticTwoStageInsertion maps, then integral CUBE/VAR, genuine base change and presentation/embedding independence | Round 30: original full geometric/sheaf Snake naturality, staged/direct theta boundary transport, forced theta quotient connecting naturality; Ω image actually lies in ker reverse δ; forced^{-1}∘(strict−forced) is a SQUARE-ZERO original integral shear, strict=forced∘(id+S), integral inverse id−S; ordinary determinant-one mathematical proof documented but Lean determinant attachment UNCOMPILED and OPEN |
 | D3 | P1 | Globalize actual cotangent/Jacobian coefficient frames into H0(omegaAdj tensor L^-1); prove algebraic cup/residue trace compatibility, H0 algebraization, then S4/S6 determinant GAGA and lattice | local frame comparison already in ComplexFibreActualCotangentSerreComparison; literal H1 integral already in GagaLiteralSerreTrace |
 | D4 | P1 | Define true cohomological Quillen norms, compare Bott–Chern anomaly on actual surface | heat/zeta spectral determinant constructed, but its attachment open |
 | D5 | P1 | Prove Faltings/Deligne/Wentworth constant and 2pi conventions for same actual isomorphism | external calculations assumed complete; DRR transport not completed |
 | D6 | P1 | Ensure no old vacuous degree consumer is used; instantiate the original fixed-scalar Noether map and norms only after D2–D5 | impossible bridge quarantined in assembly and Lemma5; existing Noether.Comparison |
 | D7 | P2 | Typecheck all changed source and audit transitive axioms, coherences, whole-branch imports | No compilation or CI performed |
 
-**Next bounded D2 producer:** compute the actual R29 O_K-linear map Ω_EF from the NON-TORSION image of the original Snake connecting δ_EF to H0(Q_FE), using the existing finite extension upper-right differential and strict E/F↔F/E chain comparison; aim to prove Ω=0 without assuming H1=0 or full H0(N)→H0(Q) surjectivity. Then compare the FULL resulting strict quotient maps with both original finite-flat supported 3×3 filtrations and calculate the real integral determinant / quotient-factor Koszul permutation before proving published arithmeticTwoStageInsertion equality. NO Lean compilation, transitive axiom execution or CI this round.
+**Next bounded D2 producer:** formalize the ACTUAL determinant-one lemma for the ORIGINAL R30 square-zero integral quotient shear S in the existing finite-projective O_K/IntegralDeterminantData/LambdaLine API. Ordinary mathematics shows det(id+S)=1 after fraction-field base extension, so Ω=0 is NOT required for determinant coherence. Attach that equality to both original geometrically corrected E/F and F/E finite supported row determinants and compute the remaining TRUE graded quotient-factor Koszul permutation, then derive the original PUBLISHED two-order arithmeticTwoStageInsertion equality via existing source/model comparisons. All R30 Lean source remains uncompiled; no axiom audit or CI executed.
