@@ -106,4 +106,18 @@ theorem canonicalSheafTensorSwap_naturality
       (𝟙 X.ringCatSheaf.val)).map k)
     (BraidedCategory.braiding_naturality f.val g.val)
 
+/-- Swapping the two original tensor factors twice is literally the
+identity sheaf morphism. The proof uses the pure-section normalization
+and the existing sheafification-adjunction extensionality lemma; it
+does NOT assume that arbitrary global tensor-sheaf sections are pure. -/
+theorem canonicalSheafTensorSwap_twice (F G : X.Modules) :
+    (canonicalSheafTensorSwap F G).hom ≫
+      (canonicalSheafTensorSwap G F).hom =
+        𝟙 (sheafTensor F G) := by
+  apply sheafTensorSection_hom_ext
+  intro W f g
+  rw [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
+  rw [canonicalSheafTensorSwap_tmul, canonicalSheafTensorSwap_tmul]
+  rfl
+
 end ArithCoh.DRR.Divisor
