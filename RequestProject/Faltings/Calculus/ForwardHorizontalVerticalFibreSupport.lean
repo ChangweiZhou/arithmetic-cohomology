@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore
 import RequestProject.Faltings.Calculus.ForwardGeometricCartierMeeting
 import Mathlib.AlgebraicGeometry.Fiber
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
@@ -45,49 +46,6 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- The ACTUAL finite morphism of the original horizontal Cartier
-subscheme to the arithmetic base, already included in the DRR data. -/
-noncomputable def originalHorizontalCartierToBase
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f) :
-    E.D ⟶ Spec (CommRingCat.of (𝓞 K)) :=
-  E.ι ≫ C.f
-
-/-- The original relative effective Cartier model supplies genuine
-finiteness; no new geometric `IsFinite` assumption is needed. -/
-theorem originalHorizontalCartierToBase_isFinite
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f) :
-    IsFinite (originalHorizontalCartierToBase C E) := by
-  change IsFinite (E.ι ≫ C.f)
-  infer_instance
-
-/-- Original finite-place vertical prime as a point of Spec(O_K),
-constructed from the genuine nonzero prime ideal in Mathlib's
-Dedekind-domain height-one spectrum. -/
-noncomputable def originalFiniteBasePrime
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
-    Spec (CommRingCat.of (𝓞 K)) :=
-  ⟨v.asIdeal, v.isPrime⟩
-
-/-- The actual scheme-theoretic meeting of E with a base fibre,
-not a manually chosen point set. -/
-noncomputable abbrev originalHorizontalVerticalMeetingScheme
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K))) : Scheme :=
-  (originalHorizontalCartierToBase C E).fiber v
-
-/-- The actual map from this meeting into the original surface:
-fibre inclusion into E, followed by the already constructed
-horizontal effective Cartier immersion. -/
-noncomputable def originalHorizontalVerticalMeetingImmersion
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K))) :
-    originalHorizontalVerticalMeetingScheme C E v ⟶ C.X :=
-  (originalHorizontalCartierToBase C E).fiberι v ≫ E.ι
 
 /-- The genuine source finite divisor has finite fibres by Mathlib,
 so its vertical-place meeting is an Artinian scheme, including at

@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore
 import RequestProject.Faltings.Calculus.ForwardHorizontalVerticalFibreSupport
 import RequestProject.Faltings.Calculus.ForwardOriginalCartierIdealSupport
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
@@ -54,52 +55,6 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- A genuine nonzero number-field base prime is a CLOSED point
-of Spec(O_K), since O_K is Dedekind of Krull dimension one. -/
-theorem originalFiniteBasePrime_isClosed
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
-    IsClosed ({originalFiniteBasePrime v} :
-      Set (Spec (CommRingCat.of (𝓞 K)))) := by
-  exact (PrimeSpectrum.isClosed_singleton_iff_isMaximal
-    (originalFiniteBasePrime v)).mpr v.isMaximal
-
-/-- Its residue-field point immersion is CLOSED, not merely a map
-of generic topological points. -/
-theorem originalFiniteBasePrime_isClosedImmersion
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
-    IsClosedImmersion
-      ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
-        (originalFiniteBasePrime v)) :=
-  (IsClosedImmersion.isClosed_singleton_iff_isClosedImmersion).mp
-    (originalFiniteBasePrime_isClosed v)
-
-/-- The TRUE fibre inclusion X_v -> X is a closed immersion,
-derived by stable base change of the already proved closed prime
-of the base scheme. -/
-theorem originalVerticalFibre_isClosedImmersion
-    (C : ProjectiveFlatRelativeCurve K)
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
-    IsClosedImmersion
-      (C.f.fiberι (originalFiniteBasePrime v)) := by
-  letI : IsClosedImmersion
-      ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
-        (originalFiniteBasePrime v)) :=
-    originalFiniteBasePrime_isClosedImmersion v
-  change IsClosedImmersion
-    (CategoryTheory.Limits.pullback.fst C.f
-      ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
-        (originalFiniteBasePrime v)))
-  infer_instance
-
-/-- Intrinsic ORIGINAL vertical-fibre ideal sheaf, constructed from
-the genuine closed immersion of the fibre, not supplied as a
-numerical prime-component coefficient. -/
-noncomputable def originalVerticalFibreIdealSheaf
-    (C : ProjectiveFlatRelativeCurve K)
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
-    C.X.IdealSheafData :=
-  (C.f.fiberι (originalFiniteBasePrime v)).ker
 
 /-- Support of the ACTUAL original vertical ideal is precisely
 the arithmetic fibre over the base prime. -/

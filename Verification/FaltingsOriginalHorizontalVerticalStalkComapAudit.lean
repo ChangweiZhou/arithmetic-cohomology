@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_verticalPoint
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_stalkComap
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_meeting_stalkKernel_actual

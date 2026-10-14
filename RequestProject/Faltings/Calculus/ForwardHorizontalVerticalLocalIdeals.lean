@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore
 import RequestProject.Faltings.Calculus.ForwardVerticalFibreIdealSupport
 import RequestProject.Faltings.Calculus.ForwardResidueCorrectedCartier
 
@@ -46,80 +47,6 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- Canonical map from the TRUE meeting W=E_v to the TRUE
-vertical fibre X_v, constructed via the categorical pullback lift.
-This does not posit a separately chosen section or a fake
-identification of their underlying schemes. -/
-noncomputable def originalHorizontalVerticalMeetingToVerticalFibre
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K))) :
-    originalHorizontalVerticalMeetingScheme C E v ⟶ C.f.fiber v := by
-  let j : Spec ((Spec (CommRingCat.of (𝓞 K))).residueField v) ⟶
-      Spec (CommRingCat.of (𝓞 K)) :=
-    (Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField v
-  let left :
-      originalHorizontalVerticalMeetingScheme C E v ⟶ C.X :=
-    originalHorizontalVerticalMeetingImmersion C E v
-  let right :
-      originalHorizontalVerticalMeetingScheme C E v ⟶
-        Spec ((Spec (CommRingCat.of (𝓞 K))).residueField v) :=
-    pullback.snd (E.ι ≫ C.f) j
-  have h : left ≫ C.f = right ≫ j := by
-    simpa only [left, right, j,
-      originalHorizontalVerticalMeetingImmersion,
-      Scheme.Hom.fiberι, originalHorizontalCartierToBase,
-      Category.assoc] using
-      (pullback.condition (E.ι ≫ C.f) j)
-  exact pullback.lift left right h
-
-/-- The vertical-fibre point induced by z and the original direct
-image of z in X COINCIDE, by the universal property. -/
-theorem originalHorizontalVerticalMeeting_verticalPoint
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (z : originalHorizontalVerticalMeetingScheme C E v) :
-    (C.f.fiberι v)
-        (originalHorizontalVerticalMeetingToVerticalFibre C E v z) =
-      originalHorizontalVerticalMeetingImmersion C E v z := by
-  have h :
-      originalHorizontalVerticalMeetingToVerticalFibre C E v ≫
-        C.f.fiberι v =
-      originalHorizontalVerticalMeetingImmersion C E v := by
-    unfold originalHorizontalVerticalMeetingToVerticalFibre
-    simp [Scheme.Hom.fiberι, originalHorizontalVerticalMeetingImmersion]
-  exact congrArg (fun f : originalHorizontalVerticalMeetingScheme C E v ⟶ C.X =>
-    f z) h
-
-/-- Original HORIZONTAL Cartier ideal at each meeting point:
-the kernel of the original E.ι local-ring map. -/
-noncomputable def originalHorizontalVertical_localHorizontalIdeal
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (z : originalHorizontalVerticalMeetingScheme C E v) :
-    Ideal (C.X.presheaf.stalk
-      (originalHorizontalVerticalMeetingImmersion C E v z)) :=
-  RingHom.ker (E.ι.stalkMap
-    ((E.ι ≫ C.f).fiberι v z)).hom
-
-/-- Original VERTICAL fibre ideal at each meeting point, constructed
-from its genuine closed-immersion stalk map, then transported along
-the proved equality of the two original surface points. -/
-noncomputable def originalHorizontalVertical_localVerticalIdeal
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (z : originalHorizontalVerticalMeetingScheme C E v) :
-    Ideal (C.X.presheaf.stalk
-      (originalHorizontalVerticalMeetingImmersion C E v z)) := by
-  let zVertical : C.f.fiber v :=
-    originalHorizontalVerticalMeetingToVerticalFibre C E v z
-  let I : Ideal (C.X.presheaf.stalk ((C.f.fiberι v) zVertical)) :=
-    RingHom.ker ((C.f.fiberι v).stalkMap zVertical).hom
-  exact (originalHorizontalVerticalMeeting_verticalPoint C E v z) ▸ I
 
 /-- The honest local intersection MODULE LENGTH. We preserve the
 possibility `⊤`, rather than disguising it via ENat.toNat.
