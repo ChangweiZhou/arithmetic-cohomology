@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthHaarFinitePresentationIndependence
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_finite_pairing_det_eq_of_rankOne_sum_eq
