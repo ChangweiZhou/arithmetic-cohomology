@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.LCIAtlasCore
+
+#print axioms ArithCoh.Projective.homogeneous_piece_finite
+#print axioms ArithCoh.Projective.standardOpen_covers
+#print axioms ArithCoh.Projective.structureMap_isProper
+#print axioms ArithCoh.Curves.ProjectiveFlatRelativeCurve.proper
+#print axioms ArithCoh.RelativeCanonical.identityRegularImmersionAtlas
