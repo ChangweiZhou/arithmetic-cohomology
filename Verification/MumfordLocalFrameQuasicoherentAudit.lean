@@ -1,0 +1,5 @@
+import RequestProject.ClosedImmersion.LocalFrameQuasicoherent
+
+#print axioms SheafOfModules.presentationUnit
+#print axioms AlgebraicGeometry.Scheme.Modules.presentationOverOfRestrict
+#print axioms ArithCoh.ClosedImmersion.isQuasicoherent_of_localRankOneFrames

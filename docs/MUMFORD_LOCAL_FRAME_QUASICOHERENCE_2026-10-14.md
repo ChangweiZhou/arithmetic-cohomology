@@ -1,0 +1,7 @@
+# Checked reuse: original local frames imply quasi-coherence
+
+The already-published `ClosedImmersion.LocalFrameQuasicoherent.isQuasicoherent_of_localRankOneFrames` has now passed a fresh bounded producer check and ordinary axiom audit. It takes the actual local restriction isomorphisms of the given module sheaf and constructs its quasi-coherent presentation. No compactness, chosen finite atlas, cohomology-vanishing or section-exactness hypothesis is added.
+
+The exact historical FinitePresentation and CoherenceDescent sources were restored first; their bytes match the earlier accepted full-build receipt. The final LocalFrameQuasicoherent source was already published, but no exact prior acceptance receipt was located, so this check validates it explicitly. OpenRestriction was reused from its accepted family. All three producers and the three-declaration audit passed Lean 4.28; the audit reports only `propext`, `Classical.choice` and `Quot.sound`. The three original source files are unchanged.
+
+This supplies a narrow reusable input to the actual finite-flat supported-cohomology row: the original pulled-back local line frames imply quasi-coherence on the genuine support. Closed-immersion/Ext transport and affine higher-cohomology vanishing still require their own exact receiving check. This note does not assert ambient H1 vanishing or a global Mumford/Deligne comparison. The direct four-source route avoids rebuilding the broader finite-affine-atlas and curve-cohomology imports.
