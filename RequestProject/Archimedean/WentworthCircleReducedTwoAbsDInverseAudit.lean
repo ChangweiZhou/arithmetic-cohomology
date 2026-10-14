@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthCircleReducedTwoAbsDInverse
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_reducedTwoAbsDInverse
+#print axioms ArithCoh.Archimedean.WentworthCircle.reducedTwoAbsDInverse_constant_coefficient
+#print axioms ArithCoh.Archimedean.WentworthCircle.reducedTwoAbsDInverse_norm_le
+#print axioms ArithCoh.Archimedean.WentworthCircle.reducedTwoAbsDInverse_mem_domain
+#print axioms ArithCoh.Archimedean.WentworthCircle.twoAbsD_reducedTwoAbsDInverse_of_meanZero
+#print axioms ArithCoh.Archimedean.WentworthCircle.reducedTwoAbsDInverse_mode
+#print axioms ArithCoh.Archimedean.WentworthCircle.reducedTwoAbsDInverse_twoAbsD_of_meanZero
