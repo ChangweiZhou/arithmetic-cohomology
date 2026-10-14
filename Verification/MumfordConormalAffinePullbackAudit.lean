@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.AffinePullback
+
+#print axioms ArithCoh.ClosedImmersion.affinePushforwardSectionsIso
+#print axioms ArithCoh.RelativeCanonical.affinePushforwardSectionsNatIso
+#print axioms ArithCoh.RelativeCanonical.affineTildePullbackIso

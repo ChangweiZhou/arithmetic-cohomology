@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.AffineConormalComparison
+
+#print axioms ArithCoh.RelativeCanonical.quotientTensorConormalEquiv
+#print axioms ArithCoh.RelativeCanonical.quotientTensorConormalEquivOverQuotient
+#print axioms ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso
