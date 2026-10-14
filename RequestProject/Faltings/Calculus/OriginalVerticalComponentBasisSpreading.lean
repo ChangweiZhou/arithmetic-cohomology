@@ -130,6 +130,7 @@ theorem originalRegularModel_componentIdeal_existsMatchedPrincipalBasis
       (C.X.presheaf.stalk (originalVerticalComponentImmersion C x v hx z))
       (RingHom.ker ((originalVerticalComponentImmersion C x v hx).stalkMap z).hom)) :
     let i := originalVerticalComponentImmersion C x v hx
+    letI : IsClosedImmersion i := originalVerticalComponent_isClosedImmersion C x v hx
     letI := C.X.presheaf.algebra_section_stalk ⟨i z,hz⟩
     letI := hU.isLocalization_stalk ⟨i z,hz⟩
     let f := immersionIdealSectionsToNativeStalkKernel i U hU z hz
