@@ -1,0 +1,3 @@
+import RequestProject.SerreLambda.IndependentDeterminantForcedTarget
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataEquiv_eq_forcedTargetBasisChange
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataEquiv_eq_forcedTarget_of_squareZero
