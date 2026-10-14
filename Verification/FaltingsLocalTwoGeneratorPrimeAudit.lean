@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.LocalTwoGeneratorPrime
+
+#print axioms ArithCoh.Faltings.Calculus.local_prime_principal_of_quotient_principal
+#print axioms ArithCoh.Faltings.Calculus.local_prime_principal_of_two_maximal_generators
