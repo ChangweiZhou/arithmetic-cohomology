@@ -1,6 +1,6 @@
 # Faltings: current mathematical and validation gaps
 
-As of 2026-10-14 20:36 UTC. Branch: `codex/faltings-branch`.
+As of 2026-10-14 20:52 UTC. Branch: `codex/faltings-branch`.
 Verified remote proof/publication baseline: [`adcde908ea468ea210794ad09bede65ab14d4015`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/adcde908ea468ea210794ad09bede65ab14d4015).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/adcde908ea468ea210794ad09bede65ab14d4015/docs/FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This update includes the narrowly checked actual vertical-component geometry described below; no whole-branch or CI claim is made.
@@ -11,7 +11,7 @@ The actual horizontal/vertical local stalk, ideal, quotient, residue-field and l
 
 The original height-one point now produces its actual reduced fibre component, literal closed immersion and kernel, original point closure, proper morphism to the intrinsic finite residue field and same-map base factorization. [Exact checked scope](Faltings/ORIGINAL_VERTICAL_COMPONENT_GEOMETRY_2026-10-14.md): producer and audit8 passed. This closes the component-construction/immersion prerequisite of item 1, not regular-to-Cartier or RR.
 
-The first local algebra prerequisite is also checked: [principal maximal ideal implies principal ideal ring](Faltings/LOCAL_PRINCIPAL_MAXIMAL_IDEAL_2026-10-14.md), including nonreduced quotients. The [quotient/Nakayama and two-generator prime-ideal local algebra](Faltings/LOCAL_TWO_GENERATOR_PRIME_2026-10-14.md) is now checked too. Its attachment to the SAME component ideal stalk, original regularity and dimension, and spreading to genuine sheaf frames remain open; this does not close item 1.
+The first local algebra prerequisite is also checked: [principal maximal ideal implies principal ideal ring](Faltings/LOCAL_PRINCIPAL_MAXIMAL_IDEAL_2026-10-14.md), including nonreduced quotients. The [quotient/Nakayama and two-generator prime-ideal local algebra](Faltings/LOCAL_TWO_GENERATOR_PRIME_2026-10-14.md) is now checked too. The [regular-local height-one principal/nonzerodivisor generator step](Faltings/REGULAR_LOCAL_HEIGHT_ONE_GENERATOR_2026-10-14.md) is now checked under explicit genuine regularity and dimension ≤ 2 hypotheses. Attachment of those hypotheses to the original model and of the SAME component ideal to the height-one stalk prime, followed by spreading to genuine sheaf frames, remain open; this does not close item 1.
 
 ## Corrected foundational Riemann–Roch reuse
 
