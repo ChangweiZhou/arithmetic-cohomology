@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleSupportedFiltrationCore
 public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
 
 public import RequestProject.DRR.Divisor.OriginalDoubleSupportedQuotient
@@ -56,31 +57,6 @@ namespace ArithCoh.DRR.Divisor
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- The original F-supported quotient sheaf is the COKERNEL of
-the true original inclusion N(-F) -> N; this follows from the
-previously proved genuine short-exact insertion, not a
-freely chosen isomorphism of line/determinant classes. -/
-noncomputable def originalOuterSupportIsCokernel
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    IsColimit
-      (CokernelCofork.ofπ
-        (insertionSequence F.ι N).g
-        (insertionSequence F.ι N).zero) :=
-  (insertionSequence_shortExact F.ι N hN).gIsCokernel
 
-/-- Likewise the original E-supported quotient sheaf of N(-F)
-is genuinely the cokernel of the INNER kernel inclusion. -/
-noncomputable def originalInnerSupportIsCokernel
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    IsColimit
-      (CokernelCofork.ofπ
-        (insertionSequence E.ι (twistDown F.ι N)).g
-        (insertionSequence E.ι (twistDown F.ι N)).zero) :=
-  (insertionSequence_shortExact E.ι (twistDown F.ι N)
-    (locallyRankOne_twistDown F.ι N F.cartier hN)).gIsCokernel
 
 end ArithCoh.DRR.Divisor

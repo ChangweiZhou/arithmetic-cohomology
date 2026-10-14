@@ -1,0 +1,9 @@
+import RequestProject.DRR.Divisor.OriginalDoubleSupportedShortExactCore
+
+#print axioms ArithCoh.DRR.Divisor.originalInnerCokernelIsoSupport_projection
+#print axioms ArithCoh.DRR.Divisor.originalInnerSupportToDoubleQuotient_projection
+#print axioms ArithCoh.DRR.Divisor.originalOuterCokernelIsoSupport_projection
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedQuotientToLast_projection
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedFiltration_zero
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedShortComplexIso
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedShortExact

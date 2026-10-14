@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleSupportedFiltrationCore
 public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
 
 public import RequestProject.DRR.Divisor.OriginalDoubleKernelExchange
@@ -81,33 +82,7 @@ theorem originalDoubleSupportedQuotientSwap_projection
   change cokernel.π _ ≫ cokernel.map _ _ _ _ _ = cokernel.π _
   simp only [cokernel.map, cokernel.π_desc, Category.id_comp]
 
-/-- The quotient by the ACTUAL double kernel admits a genuine map to
-the original supported F-quotient. Its existence follows from
-the ORIGINAL last-divisor short complex and the universal cokernel,
-not from an assumed finite-flat sum divisor. -/
-def originalDoubleSupportedQuotientToLast
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    originalDoubleSupportedQuotient C E F N ⟶ restrictQuot F.ι N :=
-  cokernel.desc (originalOrderedSheafInjection C E F N)
-    (insertionSequence F.ι N).g
-    (by
-      change ((insertionSequence E.ι (twistDown F.ι N)).f ≫
-        (insertionSequence F.ι N).f) ≫
-          (insertionSequence F.ι N).g = 0
-      rw [Category.assoc, (insertionSequence F.ι N).zero, comp_zero])
 
-/-- The F-restriction of N is literally the composite of the
-global total quotient map and its last-support projection. -/
-theorem originalDoubleSupportedQuotientToLast_projection
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    originalDoubleSupportedQuotientProjection C E F N ≫
-      originalDoubleSupportedQuotientToLast C E F N =
-        (insertionSequence F.ι N).g := by
-  exact cokernel.π_desc _ _ _
 
 /-- The other supported restriction is obtained through the SAME
 actual total global quotient, using the geometric order-swap
