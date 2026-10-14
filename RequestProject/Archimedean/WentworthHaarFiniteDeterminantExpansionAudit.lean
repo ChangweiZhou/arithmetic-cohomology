@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthHaarFiniteDeterminantExpansion
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_finite_det_identity_add_expansion
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_finite_det_sub_one_norm_le_principal_mass
