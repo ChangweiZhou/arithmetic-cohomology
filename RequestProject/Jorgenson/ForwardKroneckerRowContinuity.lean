@@ -42,8 +42,7 @@ theorem actualRealRowKernel_le_fixedExponent (m x s : ℝ)
     actualRealRowKernel m s x ≤
       actualRealRowKernel m ((3 : ℝ) / 4) x := by
   have hm2 : (1 : ℝ) ≤ m ^ 2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hm)
-      (add_nonneg hm (by norm_num : (0 : ℝ) ≤ 1))]
+    nlinarith [sq_nonneg (m - 1)]
   have hd : (1 : ℝ) ≤ m ^ 2 + x ^ 2 := by
     nlinarith [sq_nonneg x]
   have hpos : (0 : ℝ) < 1 / (m ^ 2 + x ^ 2) := by positivity
@@ -145,7 +144,7 @@ theorem actualRealRowResidual_tendsto_one (m : ℝ) (hm : 1 ≤ m) :
   have hzero := actualRealRowKernel_tendsto_one m 0 hm
   have hsum := actualRealRowSum_tendsto_one m hm
   have hint := actualRealRowHalfIntegral_tendsto_one m hm
-  simpa only [actualRealRowResidual] using
+  simpa only [actualRealRowResidual, Nat.cast_add, Nat.cast_one] using
     (hzero.add (tendsto_const_nhds.mul hsum)).sub
       (tendsto_const_nhds.mul hint)
 
@@ -163,7 +162,9 @@ theorem actualSquareKroneckerRemainder_tendsto_one :
     filter_upwards [self_mem_nhdsWithin] with s hs n
     rw [Real.norm_eq_abs]
     exact actualRealRowResidual_majorant ((n : ℝ) + 1) s
-      (by positivity) hs
+      (by
+        have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+        linarith) hs
   have ht :
       Tendsto
         (fun s : ℝ => ∑' n : ℕ,
@@ -174,7 +175,9 @@ theorem actualSquareKroneckerRemainder_tendsto_one :
     tendsto_tsum_of_dominated_convergence
       actualKronecker_majorant_summable
       (fun n => actualRealRowResidual_tendsto_one
-        ((n : ℝ) + 1) (by positivity)) hb
+        ((n : ℝ) + 1) (by
+          have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+          linarith)) hb
   simpa only [actualSquareKroneckerRemainder] using
     (tendsto_const_nhds.mul ht)
 

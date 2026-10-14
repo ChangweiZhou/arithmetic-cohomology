@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardKroneckerRowContinuity
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms actualRealRowKernel_le_fixedExponent
+#print axioms actualRealRowKernel_tendsto_one
+#print axioms actualRealRowSum_tendsto_one
+#print axioms actualRealRowHalfIntegral_tendsto_one
+#print axioms actualRealRowResidual_tendsto_one
+#print axioms actualSquareKroneckerRemainder_tendsto_one
