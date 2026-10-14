@@ -1,5 +1,8 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore
+public import RequestProject.Jorgenson.ForwardOriginalFractionalRowResidualBoundCore
+
 public import RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore
 
 public import RequestProject.Jorgenson.ForwardEllipticOriginalIntegerShift
@@ -48,80 +51,6 @@ open scoped Topology BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- TRUE all-scale fractional shifted Fourier lattice sandwich:
-both tails are literal summable real reciprocal-quadratic rows. -/
-theorem actualFractionalShiftedHalf_sandwich_pos
-    (r p θ : ℝ) (hr : 0 < r) (hp : 1 / 2 < p)
-    (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
-    (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + 1)) ≤
-      (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + θ)) ∧
-    (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + θ)) ≤
-      (∑' n : ℕ, actualRealRowKernel r p (n : ℝ)) := by
-  let f := actualRealRowKernel r p
-  have ha : AntitoneOn f (Ici 0) :=
-    actualRealRowKernel_antitone r p hr (by linarith)
-  have hf : Summable (fun n : ℕ => f (n : ℝ)) :=
-    actualRealRowKernel_summable_pos r p hr hp
-  have ht : Summable (fun n : ℕ => f ((n : ℝ) + 1)) := by
-    simpa only [Nat.cast_add, Nat.cast_one] using
-      (summable_nat_add_iff 1).mpr hf
-  have hright (n : ℕ) :
-      f ((n : ℝ) + θ) ≤ f (n : ℝ) :=
-    ha (Set.mem_Ici.mpr (Nat.cast_nonneg n))
-      (Set.mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) hθ0))
-      (by linarith)
-  have hleft (n : ℕ) :
-      f ((n : ℝ) + 1) ≤ f ((n : ℝ) + θ) :=
-    ha (Set.mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) hθ0))
-      (Set.mem_Ici.mpr (by positivity))
-      (by linarith)
-  have hs : Summable (fun n : ℕ => f ((n : ℝ) + θ)) :=
-    actualPositiveShiftedHalf_summable_pos r p θ hr hp hθ0
-  exact ⟨Summable.tsum_le_tsum hleft ht hs,
-    Summable.tsum_le_tsum hright hs hf⟩
-
-/-- First missing ALL-r spectral bound, independent of a horizontal
-elliptic phase or any eta value: the error is at most 2*f(0). -/
-theorem actualFractionalShiftedRow_uniform_integral_bound_pos
-    (r p θ : ℝ) (hr : 0 < r) (hp : 1 / 2 < p)
-    (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
-    |actualFractionalShiftedRow r p θ -
-        2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel r p x)| ≤
-      2 * (1 / r ^ 2) ^ p := by
-  let f := actualRealRowKernel r p
-  let T : ℝ := ∑' n : ℕ, f ((n : ℝ) + 1)
-  let U : ℝ := ∑' n : ℕ, f (n : ℝ)
-  let J : ℝ := ∫ x : ℝ in Ioi 0, f x
-  let A : ℝ := ∑' n : ℕ, f ((n : ℝ) + θ)
-  let B : ℝ := ∑' n : ℕ, f ((n : ℝ) + (1 - θ))
-  have ha : AntitoneOn f (Ici 0) :=
-    actualRealRowKernel_antitone r p hr (by linarith)
-  have hi : IntegrableOn f (Ioi 0) :=
-    (actualRealRowKernel_integrable_pos r p hr hp).integrableOn
-  have hn : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ f x :=
-    fun x hx => actualRealRowKernel_nonneg r p x
-  have hs : Summable (fun n : ℕ => f (n : ℝ)) :=
-    actualRealRowKernel_summable_pos r p hr hp
-  have hTJ : T ≤ J := ha.tsum_add_one_le_integral hi hn
-  have hJU : J ≤ U := ha.integral_le_tsum hs hn
-  have hUT : U = f 0 + T := by
-    simpa only [U,T] using hs.tsum_eq_zero_add
-  obtain ⟨hTA,hAU⟩ :=
-    actualFractionalShiftedHalf_sandwich_pos r p θ hr hp hθ0 hθ1
-  have hc0 : 0 ≤ 1 - θ := by linarith
-  have hc1 : 1 - θ ≤ 1 := by linarith
-  obtain ⟨hTB,hBU⟩ :=
-    actualFractionalShiftedHalf_sandwich_pos r p (1 - θ)
-      hr hp hc0 hc1
-  change T ≤ A at hTA
-  change A ≤ U at hAU
-  change T ≤ B at hTB
-  change B ≤ U at hBU
-  have hbound : |(A+B)-2*J| ≤ 2*f 0 :=
-    abs_le.mpr ⟨by linarith, by linarith⟩
-  simpa only [actualFractionalShiftedRow, f,
-    actualRealRowKernel, zero_pow, add_zero] using hbound
 
 /-- An exponent-band majorant avoiding the false inference
 f_(r,p) <= f_(r,3/4) at small r. The SECOND exponent 5/4

@@ -1,6 +1,6 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 21:04 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 21:33 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file original complex-neighborhood-zero scaling publication below; no new Lean, setup, cache or CI work was performed for publication.
@@ -113,6 +113,12 @@ For arbitrary real a, b>0 and s>1, every literal original Epstein row indexed by
 Focused session 68202 checked the Core and ordinary audit4 on the first proof attempt, two compiler calls, terminal exit 0 at 2026-10-14 21:03:35 UTC. All four reports use only propext, Classical.choice and Quot.sound; no sorryAx. All original statements/docs are preserved; three bodies byte-exact and the fourth changes only Int.negSucc_coe to official Int.negSucc_eq. Reconciliation covers 42 families/588 artifacts. Capture SHA256: `834e6c6338c7f4b085a3889424987eb9ff91b504650804b3f03fcdd024357e77`.
 
 See [the checked-result note](GENERAL_PERIOD_EPSTEIN_ALL_ROWS_CHECKED_20261014.md). The original summability facade remains explicitly uncompiled, preserving every original import and unmoved byte. This closes entry 2's every-row prerequisite. Actual residual bounds and outer-row convergence, whole-lattice absolute summability, unconditional row equality, general eta finite part and original raw determinant remain open. Raw 4*pi^2/b^2 and actual b^s scaling are unchanged.
+
+## Newly checked all-positive-scale fractional-row residual bound: published
+
+For every r>0, p>1/2 and theta in [0,1], the actual fractional shifted row differs from twice its positive half-line continuum integral by at most 2*(1/r^2)^p. This is the actual two-half-lattice row, including theta endpoints, without supplied convergence or eta assumptions. The original sandwich producer is retained; the repaired residual producer and ordinary audit2 passed in session 27494 at 2026-10-14 21:32:52 UTC. Both exact audit reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 8 families / 112 artifacts. Capture SHA256: `1e492eae2c766920ca6690829fa6667106c7c8b3de687586fdac56baa30b0dc6`.
+
+See [the checked-result note](GENERAL_PERIOD_FRACTIONAL_ROW_BOUND_CHECKED_20261014.md). Both affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier residual-bound-open statements are historical for this fractional-row prerequisite only. Original integer-row attachment and outer convergence, full-lattice summability, unconditional row equality, general eta finite part and raw determinant remain open. This advances existing gap 2 without changing raw 4*pi^2/b^2 or actual b^s scaling.
 
 ## Next mathematical/validation joins
 

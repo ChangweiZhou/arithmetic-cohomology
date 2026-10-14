@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore
+
 public import RequestProject.Jorgenson.ForwardKroneckerActualRowDomination
 public import RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination
 public import Mathlib.Analysis.SumIntegralComparisons
@@ -49,13 +51,6 @@ open scoped BigOperators
 namespace ArithCoh.Jorgenson.ForwardElliptic
 
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- The TWO genuine positive half-lattices associated to a
-fractional shift, with no factor 2 inserted into either half.
-When theta=0 these give one origin term plus two positive tails. -/
-def actualFractionalShiftedRow (r p θ : ℝ) : ℝ :=
-  (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + θ)) +
-  (∑' n : ℕ, actualRealRowKernel r p ((n : ℝ) + (1 - θ)))
 
 /-- The row kernel is decreasing in x on the positive half-line.
 The center r is the ACTUAL transverse Fourier scale. -/
