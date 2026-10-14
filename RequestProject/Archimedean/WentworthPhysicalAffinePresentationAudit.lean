@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.PresentationPointHomeomorph
+import RequestProject.Archimedean.AffineSectionPresentation
+
+#print axioms ArithCoh.Archimedean.presentationPointHomeomorph
+#print axioms ArithCoh.Archimedean.presentationPointHomeomorph_apply
+#print axioms ArithCoh.Archimedean.presentationPointHomeomorph_symm_apply
+#print axioms ArithCoh.Archimedean.affineSection_finitePresentation
+#print axioms ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph
+#print axioms ArithCoh.Archimedean.affineSchemePointPresentationHomeomorph_apply
