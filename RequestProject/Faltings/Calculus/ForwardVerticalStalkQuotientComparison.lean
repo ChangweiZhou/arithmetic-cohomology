@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient
 import RequestProject.Faltings.Calculus.ForwardHorizontalVerticalLocalLength
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Artinian.Module
@@ -58,34 +59,6 @@ open AlgebraicGeometry NumberField ArithCoh.Curves ArithCoh.DRR.Divisor
 
 namespace ArithCoh.Faltings.Calculus
 
-/-- An honest first+third isomorphism theorem:
-a quotient of a quotient by a second ideal equals the quotient by
-the sum of the original kernel and second ideal.
-
-The source ring map is SURJECTIVE, not an artificial statement
-that the desired intersection quotient is already equivalent. -/
-noncomputable def quotientKerSupEquivQuotientMap
-    {A B : Type*} [CommRing A] [CommRing B]
-    (f : A →+* B) (hf : Function.Surjective f)
-    (J : Ideal A) :
-    (A ⧸ (RingHom.ker f ⊔ J)) ≃+* (B ⧸ J.map f) := by
-  let e : A ⧸ RingHom.ker f ≃+* B :=
-    RingHom.quotientKerEquivOfSurjective hf
-  have hComp :
-      e.toRingHom.comp (Ideal.Quotient.mk (RingHom.ker f)) = f := by
-    ext a
-    exact RingHom.quotientKerEquivOfSurjective_apply_mk hf a
-  have hIdeal :
-      J.map f =
-        (J.map (Ideal.Quotient.mk (RingHom.ker f))).map
-          (e : (A ⧸ RingHom.ker f) →+* B) := by
-    rw [Ideal.map_map, hComp]
-  exact
-    (DoubleQuot.quotQuotEquivQuotSup (RingHom.ker f) J).symm.trans
-      (Ideal.quotientEquiv
-        (J.map (Ideal.Quotient.mk (RingHom.ker f)))
-        (J.map f) e hIdeal)
-
 /-- Derived Artinianity of the ORIGINAL two-ideal quotient from
 Artinianity of the second quotient over the true divisor ring,
 via the preceding genuine ring equivalence. No ideal-length
@@ -124,46 +97,6 @@ theorem quotientKerSup_length_ne_top_of_quotientMap
   exact Module.length_ne_top
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- THE ORIGINAL surface-stalk H×V quotient is isomorphic to
-the corresponding quotient of the original horizontal Cartier
-divisor stalk by the image of the VERTICAL fibre ideal.
-
-This is a constructed isomorphism using the genuine DRR
-closed-immersion stalk map and the actual fibre-stalk ideal
-`originalHorizontalVertical_localVerticalIdeal`; there are NO
-synthetic Cartier equations, no arbitrary local intersection
-matrix, no numeric length assumptions, and no residue-degree-one
-shortcut. -/
-noncomputable def originalHorizontalVertical_surfaceQuotientEquivHorizontalQuotient
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (z : originalHorizontalVerticalMeetingScheme C E v) :
-    let x := originalHorizontalVerticalMeetingImmersion C E v z
-    let ez : E.D := (E.ι ≫ C.f).fiberι v z
-    let f : C.X.presheaf.stalk x →+* E.D.presheaf.stalk ez :=
-      (E.ι.stalkMap ez).hom
-    (C.X.presheaf.stalk x ⧸
-      (originalHorizontalVertical_localHorizontalIdeal C E v z ⊔
-        originalHorizontalVertical_localVerticalIdeal C E v z))
-      ≃+*
-    (E.D.presheaf.stalk ez ⧸
-      (originalHorizontalVertical_localVerticalIdeal C E v z).map f) := by
-  dsimp only
-  let ez : E.D := (E.ι ≫ C.f).fiberι v z
-  let f : C.X.presheaf.stalk (E.ι ez) →+* E.D.presheaf.stalk ez :=
-    (E.ι.stalkMap ez).hom
-  have hf : Function.Surjective f :=
-    E.ι.stalkMap_surjective ez
-  change
-    (C.X.presheaf.stalk (E.ι ez) ⧸
-      (RingHom.ker f ⊔
-        originalHorizontalVertical_localVerticalIdeal C E v z)) ≃+*
-    (E.D.presheaf.stalk ez ⧸
-      (originalHorizontalVertical_localVerticalIdeal C E v z).map f)
-  exact quotientKerSupEquivQuotientMap f hf
-    (originalHorizontalVertical_localVerticalIdeal C E v z)
 
 /-- Forward reduction of the genuine H×V module-length gate.
 The former premise `KrullDimLE 0` of the original SURFACE
