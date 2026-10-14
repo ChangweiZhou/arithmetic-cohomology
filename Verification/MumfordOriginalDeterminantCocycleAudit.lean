@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.DeterminantCocycleCore
+
+#print axioms ArithCoh.RelativeCanonical.frameTransitionMatrix_comp
+#print axioms ArithCoh.RelativeCanonical.frameTransitionMatrix_res
+#print axioms ArithCoh.RelativeCanonical.determinantCocycle
+#print axioms ArithCoh.RelativeCanonical.normalDeterminantCocycle
+#print axioms ArithCoh.RelativeCanonical.determinant_normal_transition
