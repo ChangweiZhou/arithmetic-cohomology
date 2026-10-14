@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaMellinCore
+
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinScalingCore
 
 public import RequestProject.Jorgenson.ForwardEllipticOriginalEpsteinSpectralIndex
@@ -49,20 +51,6 @@ namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardFlatTorus
 open ArithCoh.Jorgenson.ForwardHeatZeta
 
-/-- The constructed scalar regularization is identified with
-the positive RAW spectral Mellin on the ACTUAL domain Re(s)>1.
-This consumes independently proved Dirichlet agreements on
-both sides, not a prescribed zeta value. -/
-theorem originalScalarZeta_eq_positiveHeatMellin
-    (a b : ℝ) (hb : 0 < b) {s : ℂ} (hs : 1 < s.re) :
-    originalEllipticScalarZeta a b hb s =
-      mellin (positiveHeatFunction
-        (spinHalfIndexEigenvalue a b false false)) s /
-          Complex.Gamma s := by
-  have hz := originalEllipticScalarZeta_eq_positiveDirichlet a b hb hs
-  have hd := (originalSpinSpectralControl a b hb false false).
-    positive_dirichlet_tsum hs
-  exact hz.trans hd.symm
 
 /-- Spectral zeta / completed theta Mellin equality on the
 ENTIRE complex convergence half-plane. Both objects are obtained
