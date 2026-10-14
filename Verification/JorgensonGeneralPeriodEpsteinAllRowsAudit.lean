@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinAllRowsCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_positiveRow_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_zeroRow_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_negativeRow_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_allRows_summable
