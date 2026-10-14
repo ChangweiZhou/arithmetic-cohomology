@@ -1,0 +1,7 @@
+import RequestProject.ClosedImmersion.SchemeClosedEmbeddingCohomologyCore
+import RequestProject.DRR.Divisor.OriginalDoubleSupportedH0RowCore
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0Row
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0Row_i
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0Row_q

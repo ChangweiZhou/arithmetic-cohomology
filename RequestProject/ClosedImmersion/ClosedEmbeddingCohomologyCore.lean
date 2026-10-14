@@ -15,20 +15,20 @@ set_option maxErrors 10
 namespace ArithCoh.ClosedImmersion
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Topology
 
-local instance (Z : Type u) [TopologicalSpace Z] :
+local instance closedEmbeddingCohomologyHasSheafify (Z : Type u) [TopologicalSpace Z] :
     HasSheafify (Opens.grothendieckTopology Z) AddCommGrpCat.{u} :=
   CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
     (J := Opens.grothendieckTopology Z) (D := AddCommGrpCat.{u})
 
-local instance (Z : Type u) [TopologicalSpace Z] :
+local instance closedEmbeddingCohomologyHasWeakSheafify (Z : Type u) [TopologicalSpace Z] :
     HasWeakSheafify (Opens.grothendieckTopology Z) AddCommGrpCat.{u} :=
   HasSheafify.isRightAdjoint
 
-local instance (X : TopCat.{u}) : Abelian (X.Sheaf AddCommGrpCat.{u}) :=
+local instance closedEmbeddingCohomologyAbelianSheaf (X : TopCat.{u}) : Abelian (X.Sheaf AddCommGrpCat.{u}) :=
   CategoryTheory.sheafIsAbelian (J := Opens.grothendieckTopology X)
     (D := AddCommGrpCat.{u})
 
-local instance (Z : TopCat.{u}) : HasExt.{u} (Z.Sheaf AddCommGrpCat.{u}) :=
+local instance closedEmbeddingCohomologyHasExt (Z : TopCat.{u}) : HasExt.{u} (Z.Sheaf AddCommGrpCat.{u}) :=
   inferInstanceAs (HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology Z)
     AddCommGrpCat.{u}))
 
