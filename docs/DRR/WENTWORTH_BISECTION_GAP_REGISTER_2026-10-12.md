@@ -83,3 +83,7 @@ ChartDbarClosure and ChartSupportedCoefficientTest passed focused validation wit
 ## 2026-10-14 20:48 UTC: original projective frame coordinates
 
 The unchanged ProjectiveTwists.CoordinateRatios and LocalizedDegree sources passed focused checks with five standard-axiom reports. Genuine Proj coordinate sections, ratio units/cocycles and homogeneous localized degree-zero equivalence are restored. These are original prerequisites of coordinate frames and evaluated line-frame transitions, hence the actual finite-frame partition and its literal coefficient-to-test-function map. The next original dependencies are LocalizationRestriction and CoordinateFrame. No arbitrary replacement bundle, global metric or surface-domain identification is inferred.
+
+## 2026-10-14 20:53 UTC: original localization restrictions and coordinate frames
+
+Unchanged LocalizationRestriction and CoordinateFrame passed focused validation and six standard-axiom reports. The actual homogeneous localization restriction identity/composition, fraction formula and degree-preservation, and coordinate frame bijection are restored. These exact shared donors feed both original line-frame geometry for Wentworth and ambient canonical geometry for Mumford, with no substitute interfaces. Next are BasicSectionLocalization and IntersectionFrame. Actual global finite partitions, prescribed metric, surface domain and physical determinant joins remain open.

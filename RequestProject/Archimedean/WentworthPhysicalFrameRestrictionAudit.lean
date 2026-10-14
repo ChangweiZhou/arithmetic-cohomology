@@ -1,0 +1,9 @@
+import RequestProject.ProjectiveTwists.LocalizationRestriction
+import RequestProject.ProjectiveTwists.CoordinateFrame
+
+#print axioms ArithCoh.ProjectiveTwists.awayLocalizationMap_mk
+#print axioms ArithCoh.ProjectiveTwists.localizedDegreeRestriction_val
+#print axioms ArithCoh.ProjectiveTwists.localizedDegreeRestriction_id
+#print axioms ArithCoh.ProjectiveTwists.localizedDegreeRestriction_comp
+#print axioms ArithCoh.ProjectiveTwists.coordinateUnit_zpow_degree
+#print axioms ArithCoh.ProjectiveTwists.coordinateFrameMap_bijective
