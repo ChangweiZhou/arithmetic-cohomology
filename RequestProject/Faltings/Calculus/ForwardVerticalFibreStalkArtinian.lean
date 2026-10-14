@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength
 import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient
 import RequestProject.Faltings.Calculus.ForwardVerticalStalkQuotientComparison
 import RequestProject.Faltings.Calculus.ForwardVerticalFibreIdealSupport
@@ -53,50 +54,7 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 
 namespace ArithCoh.Faltings.Calculus
 
-/-- Actual locally Artinian scheme stalks are Artinian rings.
-Proof: an affine neighborhood of a point has Artinian coordinate
-ring, and its stalk is that ring localized at a prime.
-This is constructed from Mathlib geometry, not a supplied
-stalk-Artinian hypothesis. -/
-theorem originalLocallyArtinianScheme_stalk_isArtinian
-    (W : Scheme) [IsLocallyArtinian W] (z : W) :
-    IsArtinianRing (W.presheaf.stalk z) := by
-  obtain ⟨U, hU, hz, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := z) (by simp)
-  letI : Algebra Γ(W, U) (W.presheaf.stalk z) :=
-    W.presheaf.algebra_section_stalk ⟨z, hz⟩
-  letI : IsLocalization.AtPrime (W.presheaf.stalk z)
-      (hU.primeIdealOf ⟨z, hz⟩).asIdeal :=
-    hU.isLocalization_stalk ⟨z, hz⟩
-  letI : IsArtinianRing Γ(W, U) :=
-    IsLocallyArtinian.isArtinianRing_presheaf_obj ⟨U, hU⟩
-  exact IsArtinianRing.localization_artinian
-    (hU.primeIdealOf ⟨z, hz⟩).asIdeal.primeCompl
-    (W.presheaf.stalk z)
-
 variable {K : Type} [Field K] [NumberField K]
-
-/-- For a TRUE finite-flat horizontal Cartier divisor, the
-ACTUAL finite-place scheme fibre W=(E→S).fiber(v) has ARTINIAN
-local rings at all of its points. In particular no hArtinian
-field may be passed by a caller. -/
-theorem originalHorizontalVerticalMeeting_stalk_isArtinian
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (z : originalHorizontalVerticalMeetingScheme C E
-        (originalFiniteBasePrime v)) :
-    IsArtinianRing
-      ((originalHorizontalVerticalMeetingScheme C E
-        (originalFiniteBasePrime v)).presheaf.stalk z) := by
-  let e := originalHorizontalCartierToBase C E
-  letI : IsFinite e :=
-    originalHorizontalCartierToBase_isFinite C E
-  letI : LocallyQuasiFinite e := inferInstance
-  letI : IsLocallyArtinian (e.fiber (originalFiniteBasePrime v)) :=
-    inferInstance
-  exact originalLocallyArtinianScheme_stalk_isArtinian
-    (e.fiber (originalFiniteBasePrime v)) z
 
 /-- Actual H×V arithmetic local module length is finite
 CONDITIONAL ONLY on the unresolved geometric kernel/base-change

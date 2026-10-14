@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength
 import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore
 import RequestProject.Faltings.Calculus.ForwardVerticalFibreIdealSupport
 import RequestProject.Faltings.Calculus.ForwardResidueCorrectedCartier
@@ -47,22 +48,6 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- The honest local intersection MODULE LENGTH. We preserve the
-possibility `⊤`, rather than disguising it via ENat.toNat.
-The quotient is formed from TWO actual immersion-stalk kernels. -/
-noncomputable def originalHorizontalVertical_localIntersectionLength
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (z : originalHorizontalVerticalMeetingScheme C E v) : ℕ∞ :=
-  Module.length
-    (C.X.presheaf.stalk
-      (originalHorizontalVerticalMeetingImmersion C E v z))
-    (C.X.presheaf.stalk
-      (originalHorizontalVerticalMeetingImmersion C E v z) ⧸
-      (originalHorizontalVertical_localHorizontalIdeal C E v z ⊔
-        originalHorizontalVertical_localVerticalIdeal C E v z))
 
 /-- Swapping the local horizontal and vertical Cartier ideals
 does not change their actual quotient module length. This is
