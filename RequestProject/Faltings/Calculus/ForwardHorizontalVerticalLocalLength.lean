@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalFiniteContribution
 import RequestProject.Faltings.Calculus.ForwardHorizontalVerticalLocalIdeals
 import RequestProject.Faltings.Calculus.FiniteCartierIntersectionArtinian
 import Mathlib.Data.ENat.Basic
@@ -117,42 +118,6 @@ theorem originalHorizontalVertical_localLength_toNat_correct
   exact ((ENat.coe_toNat_eq_self).mpr
     (originalHorizontalVertical_localLength_finite_of_zeroDim
       C E v z hDim)).symm
-
-/-- Actual arithmetic H×V finite contribution:
-sum over the GEOMETRICALLY FINITE fibre E_v, with local
-quotient lengths of the ORIGINAL horizontal and vertical immersion
-ideal stalks, weighted by log #kappa(x_z).
-
-This is a defined source-shaped number, not the assertion that the
-global intersection pairing already agrees with it.
-The two source-geometric checks (zero-dimensionality of the
-local quotients and finite residue fields) are REQUIRED PARAMETERS
-of this definition. It cannot be invoked with infinite local
-module length or non-finite surface residue fields. -/
-noncomputable def originalHorizontalVertical_finiteContribution
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K)))
-    (hZeroDim : ∀ z : originalHorizontalVerticalMeetingScheme C E v,
-      Ring.KrullDimLE 0
-        (C.X.presheaf.stalk
-          (originalHorizontalVerticalMeetingImmersion C E v z) ⧸
-         (originalHorizontalVertical_localHorizontalIdeal C E v z ⊔
-          originalHorizontalVertical_localVerticalIdeal C E v z)))
-    (hResidueFinite : ∀ z : originalHorizontalVerticalMeetingScheme C E v,
-      Finite (C.X.presheaf.stalk
-        (originalHorizontalVerticalMeetingImmersion C E v z) ⧸
-        IsLocalRing.maximalIdeal (C.X.presheaf.stalk
-          (originalHorizontalVerticalMeetingImmersion C E v z)))) : ℝ := by
-  letI : Finite (originalHorizontalVerticalMeetingScheme C E v) :=
-    originalHorizontalVerticalMeeting_finite C E v
-  letI : Fintype (originalHorizontalVerticalMeetingScheme C E v) :=
-    Fintype.ofFinite _
-  exact ∑ z : originalHorizontalVerticalMeetingScheme C E v,
-    ((originalHorizontalVertical_localIntersectionLength C E v z).toNat : ℝ) *
-      Real.log
-        (surfacePointResidueCard C.X
-          (originalHorizontalVerticalMeetingImmersion C E v z) : ℝ)
 
 /-- A conditioned geometric acceptance gate for the above local
 contribution: the module-length arithmetic coefficients are

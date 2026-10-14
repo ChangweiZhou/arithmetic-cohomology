@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalFiniteContribution
 import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore
 import RequestProject.Faltings.Calculus.ForwardGeometricCartierMeeting
 import Mathlib.AlgebraicGeometry.Fiber
@@ -46,21 +47,6 @@ open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- The genuine source finite divisor has finite fibres by Mathlib,
-so its vertical-place meeting is an Artinian scheme, including at
-places of bad reduction. No `topologicalKrullDim` or generic
-disjointness is a premise. -/
-theorem originalHorizontalVerticalMeeting_finite
-    (C : ProjectiveFlatRelativeCurve K)
-    (E : RelEffCartierDivisor C.f)
-    (v : Spec (CommRingCat.of (𝓞 K))) :
-    Finite (originalHorizontalVerticalMeetingScheme C E v) := by
-  letI : IsFinite (originalHorizontalCartierToBase C E) :=
-    originalHorizontalCartierToBase_isFinite C E
-  letI : IsArtinianScheme
-      (originalHorizontalVerticalMeetingScheme C E v) := inferInstance
-  infer_instance
 
 /-- The surface intersection of the original horizontal divisor
 and the whole vertical fibre at v, defined solely by genuine

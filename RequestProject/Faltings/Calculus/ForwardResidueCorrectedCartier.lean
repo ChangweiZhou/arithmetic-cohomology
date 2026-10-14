@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalFiniteContribution
 import RequestProject.Faltings.Calculus.ForwardLocalCartierAdditivity
 
 /-!
@@ -37,15 +38,6 @@ namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
 variable {Z Prime : Type*} [Fintype Z] [Fintype Prime] [DecidableEq Prime]
-
-/-- The ACTUAL residue-field cardinality at a scheme point x.
-For the source's finite intersection points, this quotient field
-must be finite; otherwise Nat.card returns zero, so this
-construction is used only with an explicit finite-residue witness. -/
-noncomputable def surfacePointResidueCard
-    (X : Scheme) (x : X) : ℕ :=
-  Nat.card (X.presheaf.stalk x ⧸
-    IsLocalRing.maximalIdeal (X.presheaf.stalk x))
 
 /-- Arithmetic finite intersection with the CORRECT point-residue
 logarithmic weight, not the base-prime log unless residue degree=1. -/
