@@ -1,0 +1,9 @@
+import RequestProject.ProjectiveTwists.BasicSectionLocalization
+import RequestProject.ProjectiveTwists.IntersectionFrame
+
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_symm
+#print axioms ArithCoh.Projective.awaySection_restrict
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_restrict
+#print axioms ArithCoh.ProjectiveTwists.unitDegreeFrameMap_bijective
+#print axioms ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_degree
+#print axioms ArithCoh.ProjectiveTwists.coordinateFrame_restriction
