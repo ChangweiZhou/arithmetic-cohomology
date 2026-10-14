@@ -42,23 +42,22 @@ theorem actualRealRowKernel_scaling (m p x : ℝ) (hm : 0 < m) :
   have hfactor : 1 / (m ^ 2 + x ^ 2) =
       (1 / m ^ 2) * (1 / (1 + (x / m) ^ 2)) := by
     field_simp [hm.ne', hd, hrec]
-    ring
   have hpow : (1 / m ^ 2) ^ p = m ^ (-2 * p) := by
     calc
       (1 / m ^ 2) ^ p = (m ^ 2) ^ (-p) := by
         rw [one_div, Real.rpow_neg_eq_inv_rpow]
       _ = (m ^ (2 : ℝ)) ^ (-p) := by
-        rw [Real.rpow_natCast]
+        rw [Real.rpow_two]
       _ = m ^ (-2 * p) := by
         rw [← Real.rpow_mul hm.le]
         congr 1
         ring
   unfold actualRealRowKernel
+  simp only [one_pow]
   rw [hfactor, Real.mul_rpow
     (one_div_nonneg.mpr (sq_nonneg m))
     (one_div_nonneg.mpr (by positivity : 0 ≤ 1 + (x / m) ^ 2))]
   rw [hpow]
-  ring
 
 /-- The ORIGINAL continuum row is the m=1 Gamma/Gaussian integral
 scaled by the actual positive x-coordinate parameter m. -/
@@ -71,7 +70,7 @@ theorem actualRealRowKernel_integral_scaled (m p : ℝ)
       (∫ x : ℝ, actualRealRowKernel 1 p x) =
         Real.sqrt Real.pi * Real.Gamma (p - 1 / 2) / Real.Gamma p := by
     have h := reciprocalQuadratic_integral p hp
-    simpa only [actualRealRowKernel, one_pow, one_add] using h
+    simpa only [actualRealRowKernel, one_pow] using h
   simp_rw [actualRealRowKernel_scaling m p _ hm]
   rw [integral_const_mul,
     Measure.integral_comp_div (actualRealRowKernel 1 p) m,
@@ -82,7 +81,9 @@ theorem actualRealRowKernel_integral_scaled (m p : ℝ)
       m ^ (-2 * p) * m =
           m ^ (-2 * p) * m ^ (1 : ℝ) := by rw [Real.rpow_one]
       _ = m ^ (-2 * p + 1) := by rw [← Real.rpow_add hm]
-      _ = m ^ (1 - 2 * p) := by ring
+      _ = m ^ (1 - 2 * p) := by
+        congr 1
+        ring
   rw [← mul_assoc, hscale]
 
 /-- Exact identification with the factor already differentiated in
@@ -118,7 +119,8 @@ theorem actualRealRowKernel_halfIntegral_gammaFactor (m p : ℝ)
       ∫ x : ℝ in Ioi 0, actualRealRowKernel m p x := by
     calc
       _ = ∫ x : ℝ in Ioi 0, actualRealRowKernel m p (-x) := by
-        exact (integral_comp_neg_Ioi 0 _).symm
+        simpa only [neg_zero] using
+          (integral_comp_neg_Ioi 0 (actualRealRowKernel m p)).symm
       _ = _ := setIntegral_congr_fun measurableSet_Ioi
         (fun x hx => actualRealRowKernel_even m p x)
   have heq : 2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel m p x) =
