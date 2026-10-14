@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartL2
+
+#print axioms ArithCoh.Archimedean.test_translation_le_directional_energy
+#print axioms ArithCoh.Archimedean.test_translation_le_dbar_energy
+#print axioms ArithCoh.Archimedean.test_memLp_two
+#print axioms ArithCoh.Archimedean.chartTestL2_norm_sq
+#print axioms ArithCoh.Archimedean.chartTestL2_translation_norm_sq
+#print axioms ArithCoh.Archimedean.chartTestL2_translation_le

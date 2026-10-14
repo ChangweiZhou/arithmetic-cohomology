@@ -53,3 +53,7 @@ The next original dependency is the Rellich-side prefix needed alongside this ch
 ## 2026-10-14 20:01 UTC: original Poincare/translation donors
 
 The unchanged published Imported.EllipticPDE.PoincareInequality and LpTranslation donors passed current focused checks, with five standard-axiom reports in WentworthPhysicalGreenTranslationPrefixAudit. Their actual compact-support/FTC/Haar estimates supply the original ChartDbarTranslation and ChartL2 path to Rellich and the weighted formal adjoint. The current restoration frontier moves to ChartDbarTranslation and ChartL2; Rellich and the global physical Green chain are not thereby certified. Original donor attribution and license headers are unchanged.
+
+## 2026-10-14 20:05 UTC: original chart L2 and translation
+
+The unchanged ChartDbarTranslation and ChartL2 sources passed fresh focused checks with a six-report audit. The original test-function directional/dbar-energy translation estimate, literal chart L2 embedding, norm-square integral and Haar translation isometry are now restored. All reports use only the standard propext, Classical.choice and Quot.sound axioms. The next prerequisites are the original Imported.EllipticPDE.Translation and FrechetKolmogorov donors before ChartRellich. Global weighted adjoint/domain and exterior Green/RQ/determinant attachment remain open.
