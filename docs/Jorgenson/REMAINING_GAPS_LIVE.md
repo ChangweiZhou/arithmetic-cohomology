@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 14:40:24 UTC. Branch: `jorgenson/branch`.
-Verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
+As of 2026-10-14 14:45 UTC. Branch: `jorgenson/branch`.
+Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This is a documentation-only update; no Lean, setup, cache or CI work was performed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file raw heat/Mellin scaling publication described below; no new Lean, setup, cache or CI work was performed for publication.
 
 ## Checked and published; remove from the open queue
 
@@ -11,7 +11,7 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
-## Newly checked after publication: local-only
+## Newly checked raw heat/Mellin scaling: published
 
 At 2026-10-14 14:31:27 UTC, focused run `actual39169` and ordinary audit3 accepted:
 
@@ -20,7 +20,7 @@ At 2026-10-14 14:31:27 UTC, focused run `actual39169` and ordinary audit3 accept
 
 For real a, b>0 and t>0, the actual raw positive heat equals Theta(4πt/b)−1. For complex s with Re(s)>1 its Mellin transform is (4π/b)^(-s) Lambda(s). Audit3 uses only propext, Classical.choice and Quot.sound; source-bound reconciliation covered 51 families/714 artifacts. Capture SHA256: `fa8c241ce634e385fc10727285cb9a87315cadbb6b6db02ca0c0e020aeda9d23`; independent review SHA256: `4940481a869de80aacc6d2dde036134f908263cf107b516a3dfcf57a8e717bf2`.
 
-These two core sources and their publication packet are **local-only at this snapshot**, not in the verified remote baseline. This note publishes their status, not their proof sources or remote acceptance. Their remaining compatibility facades are uncompiled. No Gamma division, raw spectral-zeta identity or near-zero continuation follows merely from the two accepted statements.
+These two core sources and their exact six-file source/facade/audit/note packet are **published with this status update**. See [the positive heat identity Core](../../RequestProject/Jorgenson/ForwardHeatPositiveFunctionIdentityCore.lean), [the raw Mellin scaling Core](../../RequestProject/Jorgenson/ForwardEllipticAreaOneMellinScalingCore.lean) and [the checked-result note](GENERAL_PERIOD_RAW_MELLIN_SCALING_CHECKED_20261014.md). Their two reviewed import-preserving compatibility facades remain explicitly uncompiled. No Gamma division, raw spectral-zeta identity or near-zero continuation follows merely from the two accepted statements.
 
 ## Next mathematical/validation joins
 
@@ -40,4 +40,4 @@ These two core sources and their publication packet are **local-only at this sna
 
 ## Validation/publication boundary
 
-Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through auxiliary theta Mellin is published; the new raw heat/Mellin scaling packet still awaits publication. Aggregate facade/import compatibility and a whole-branch build remain unverified. No new proof execution or publication grant is created by this status refresh.
+Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through raw positive heat/Mellin scaling is published. The next five-declaration positive-Mellin convergence prefix remains source-only and uncompiled. Aggregate facade/import compatibility and a whole-branch build remain unverified. No new proof execution or publication grant is created by this status refresh.

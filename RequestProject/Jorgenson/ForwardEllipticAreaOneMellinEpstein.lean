@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinScalingCore
+
 public import RequestProject.Jorgenson.ForwardEllipticOriginalEpsteinSpectralIndex
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneThetaMellin
 public import Mathlib.Analysis.MellinTransform
@@ -46,60 +48,6 @@ namespace ArithCoh.Jorgenson.ForwardElliptic
 
 open ArithCoh.Jorgenson.ForwardFlatTorus
 open ArithCoh.Jorgenson.ForwardHeatZeta
-
-/-- The ACTUAL positive geometric Fourier heat has precisely the
-original area-one theta with temperature factor 4*pi/b. -/
-theorem originalScalarPositiveHeat_eq_areaTheta
-    (a b t : ℝ) (hb : 0 < b) (ht : 0 < t) :
-    positiveHeatFunction (spinHalfIndexEigenvalue a b false false) t =
-      originalAreaOneEpsteinThetaComplex a b (4*Real.pi*t/b) - 1 := by
-  let S := originalSpinSpectralControl a b hb false false
-  have htime : 0 < 4*Real.pi*t/b := by positivity
-  have hscale : b*(4*Real.pi*t/b)/(4*Real.pi)=t := by
-    field_simp [hb.ne',Real.pi_ne_zero]
-    ring
-  have htheta := originalAreaOneEpsteinTheta_sub_one_eq_positiveHeat
-    a b (4*Real.pi*t/b) hb htime
-  rw [hscale] at htheta
-  have hheat := S.positiveHeatFunction_eq ht
-  calc
-    positiveHeatFunction (spinHalfIndexEigenvalue a b false false) t =
-        ((∑' k : PositiveIndex
-          (spinHalfIndexEigenvalue a b false false),
-          Real.exp (-t*
-            spinHalfIndexEigenvalue a b false false k.val)) : ℝ) :=
-      hheat
-    _ = originalAreaOneEpsteinThetaComplex a b (4*Real.pi*t/b)-1 := by
-      rw [← htheta]
-      simp [originalAreaOneEpsteinThetaComplex]
-
-/-- Genuine Mellin scaling, with the exact positive time dilation:
-the ORIGINAL RAW Euclidean heat uses t; the normalized theta uses
-u=(4*pi/b)*t. Their Mellin factors are NOT interchangeable. -/
-theorem originalScalarPositiveHeat_mellin_eq_completed
-    (a b : ℝ) (hb : 0 < b) {s : ℂ} (hs : 1 < s.re) :
-    mellin (positiveHeatFunction
-      (spinHalfIndexEigenvalue a b false false)) s =
-      (((4*Real.pi/b : ℝ) : ℂ)^(-s)) *
-        originalAreaOneCompletedMellin a b hb s := by
-  let α : ℝ := 4*Real.pi/b
-  have hα : 0 < α := by dsimp [α]; positivity
-  have heq :
-      mellin (positiveHeatFunction
-        (spinHalfIndexEigenvalue a b false false)) s =
-        mellin (fun t : ℝ =>
-          (fun u : ℝ => originalAreaOneEpsteinThetaComplex a b u-1) (α*t)) s := by
-    unfold mellin
-    apply setIntegral_congr_fun measurableSet_Ioi
-    intro t ht
-    simpa [α, mul_div_assoc] using
-      originalScalarPositiveHeat_eq_areaTheta a b t hb ht
-  rw [heq, mellin_comp_mul_left
-    (fun u : ℝ => originalAreaOneEpsteinThetaComplex a b u - 1)
-    s (a := α) hα,
-    (originalAreaOneCompletedMellin_hasMellin a b hb hs).2]
-  simp only [α, Complex.ofReal_div, Complex.ofReal_mul,
-    Complex.ofReal_ofNat, smul_eq_mul]
 
 /-- The constructed scalar regularization is identified with
 the positive RAW spectral Mellin on the ACTUAL domain Re(s)>1.

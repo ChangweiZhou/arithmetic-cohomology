@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatPositiveFunctionIdentityCore
+
 public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
 
 public import RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore
@@ -25,15 +27,6 @@ namespace ArithCoh.Jorgenson.ForwardHeatZeta
 
 variable {ι : Type*} {eigenvalue : ι → ℝ}
 
-theorem SpectralControl.positiveHeatFunction_eq (S : SpectralControl eigenvalue)
-    {t : ℝ} (ht : 0 < t) :
-    positiveHeatFunction eigenvalue t =
-      ((∑' i : PositiveIndex eigenvalue, Real.exp (-t * eigenvalue i.val)) : ℝ) := by
-  have h : spectralTrace eigenvalue t - (Nat.card (ZeroIndex eigenvalue) : ℝ) =
-      ∑' i : PositiveIndex eigenvalue, Real.exp (-t * eigenvalue i.val) := by
-    rw [S.trace_eq_zeroModes_add_positive ht]
-    ring
-  exact congrArg Complex.ofReal h
 
 
 theorem SpectralControl.positiveHeatFunction_continuousOn (S : SpectralControl eigenvalue) :
