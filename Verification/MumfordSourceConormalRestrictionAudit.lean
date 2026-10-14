@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.AffineSourceConormal
+import RequestProject.ClosedImmersion.RestrictionPushforward
+
+#print axioms ArithCoh.RelativeCanonical.affineSourceConormalIso
+#print axioms ArithCoh.ClosedImmersion.restrictPushforwardIso
+#print axioms ArithCoh.ClosedImmersion.pushforwardIsoRestrict
+#print axioms ArithCoh.ClosedImmersion.restrictPushforwardIsoSquare

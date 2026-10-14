@@ -1,0 +1,7 @@
+import RequestProject.ClosedImmersion.AffineBaseChange
+import RequestProject.TwistGeneration.AffineKernels
+
+#print axioms ArithCoh.ClosedImmersion.affineChartPushforwardIso
+#print axioms ArithCoh.TwistGeneration.affineKernelIso
+#print axioms ArithCoh.TwistGeneration.affine_kernel_isQuasicoherent
+#print axioms ArithCoh.TwistGeneration.affine_kernel_isFinitePresentation
