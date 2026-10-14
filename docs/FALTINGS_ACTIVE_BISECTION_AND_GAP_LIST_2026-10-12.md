@@ -59,3 +59,48 @@ The three new, **uncompiled** modules are:
 Each source has an ordinary axiom-audit file, **not executed in this continuation**. These U-classified sources do not supersede the earlier checked proofs; they add new source-level consequences of the checked constructions. The precise missing first mathematical leaf is now **spreading the actual on-component stalk generator to compatible regular principal equations on basic affine neighborhoods**, using the finite-presentation and quasicoherence donors. Then use the pre-existing Vasiu ideal-sheaf frame / invertibility modules and obtain the SAME original positive vertical insertion with the canonical map.
 
 Vertical component H0/H1, finite-field RR, exact arithmetic chi, adjunction/intersection and all terminal RR rules remain open. The other reverse 4→3→2→1 parent gaps are unchanged. No local Lean/Lake/kernel execution or CI acceptance was performed for the new source.
+
+
+## New reverse gap-5 iteration — principal localization and actual sheaf frames, 2026-10-14
+
+This section supersedes the earlier *first missing leaf* description
+"spread the native rank-one stalk basis to a principal localization."
+That source-level step has now been **authored and pushed**. See
+[the scoped proof ledger](Faltings/ORIGINAL_VERTICAL_COMPONENT_PRINCIPAL_SPREAD_2026-10-14.md).
+
+- **U:** `OriginalVerticalComponentBasisSpreading.lean` obtains the
+  original immersion-ideal-module's basis over `Localization (.powers r)`
+  using Mathlib's `Module.FinitePresentation.exists_basis_localizedModule_powers`,
+  with `r` outside the *actual* affine point prime and precise matching
+  of the original native stalk basis. No new finite-presentation or
+  localization theorem is rebuilt.
+- **U:** `OriginalVerticalComponentPrincipalSpecLineFrame.lean` applies
+  the existing Archimedean/Mumford original ideal affine tilde,
+  `principalTildeBasisFrame`, and `freeOneIso` to trivialize the true
+  original immersion ideal sheaf over that principal localization Spec.
+- **U:** `OriginalVerticalComponentPrincipalBasicOpenIso.lean` uses
+  Mathlib's affine basic-open localization to identify that principal
+  Spec with the actual original surface basic-open **as schemes**.
+- **U:** `OriginalVerticalComponentAwayLineFrame.lean` completes the
+  off-component unit-equation case in the existing `IsInvertible`
+  local equation format, then constructs an actual restricted ideal
+  sheaf frame using Vasiu/RelativeCanonical.
+
+**The new first missing gap-5 leaf** is a *single compatibility square*:
+identify the composite original affine Spec localization map to the
+surface with the true basic-open immersion, and transport the source
+line frame along that map while preserving the **same original ideal
+inclusion**. Then derive on-support regular principal equations and
+globally invertible original vertical ideal, not merely a line sheaf
+with an unspecified inclusion. This is narrower than the prior
+"spread the stalk basis" task. Subsequent vertical cohomology,
+H0/H1, finite-field RR, arithmetic chi, adjunction and original
+horizontal/infinite/divisor rules remain mathematically missing.
+Parent gaps 4, 3, 2, 1 and all terminal 1984/2021 assertions
+remain open.
+
+**Validation:** four new module-specific `#print axioms` files were
+committed, but none executed. No `lean`/`lake` is installed in this
+working environment, and no CI receipt was obtained. All the new
+declarations above remain U (source only), not checked/accepted R;
+the prior checked baseline is unchanged.
