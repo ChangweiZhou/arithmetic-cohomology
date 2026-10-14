@@ -79,3 +79,7 @@ The unchanged ChartMetricEnergy source and five-report audit passed focused vali
 ## 2026-10-14 20:44 UTC: original plane graph closure and supported tests
 
 ChartDbarClosure and ChartSupportedCoefficientTest passed focused validation with six standard-axiom reports. Closability is proved for the actual plane test dbar, its graph closure defines a closed densely defined operator with the original on-test action, and genuine supported coefficient tests lie in that graph. This restores the original local prerequisites of ComplexFibrePartitionCoefficientTest. It does not identify the global surface weak domain or the sewn physical jump operator. The actual global partitions, line-metric normalization and physical Green/RQ/determinant joins remain open.
+
+## 2026-10-14 20:48 UTC: original projective frame coordinates
+
+The unchanged ProjectiveTwists.CoordinateRatios and LocalizedDegree sources passed focused checks with five standard-axiom reports. Genuine Proj coordinate sections, ratio units/cocycles and homogeneous localized degree-zero equivalence are restored. These are original prerequisites of coordinate frames and evaluated line-frame transitions, hence the actual finite-frame partition and its literal coefficient-to-test-function map. The next original dependencies are LocalizationRestriction and CoordinateFrame. No arbitrary replacement bundle, global metric or surface-domain identification is inferred.

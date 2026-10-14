@@ -1,0 +1,8 @@
+import RequestProject.ProjectiveTwists.CoordinateRatios
+import RequestProject.ProjectiveTwists.LocalizedDegree
+
+#print axioms ArithCoh.Projective.coordinateSection_val
+#print axioms ArithCoh.Projective.coordinateRatioUnitOn_comp
+#print axioms ArithCoh.Projective.coordinateRatioPower_comp
+#print axioms ArithCoh.ProjectiveTwists.isLocalizedDegree_mul
+#print axioms ArithCoh.ProjectiveTwists.degreeZeroMap_bijective
