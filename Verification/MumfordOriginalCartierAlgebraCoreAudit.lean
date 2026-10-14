@@ -1,0 +1,4 @@
+import RequestProject.Mumford.OriginalS6CartierAlgebraCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra_finite

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalS6CartierAlgebraCore
+
 public import RequestProject.Mumford.OriginalS6CanonicalDivisorNormInput
 public import RequestProject.Mumford.LocalPositiveNormDeterminantIdeal
 public import RequestProject.DRR.Divisor.NormLineProjective
@@ -56,22 +58,9 @@ variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K)
   (E : RelEffCartierDivisor C.f)
 
-/-- The ACTUAL original finite-divisor algebra, whose structural
-R-action is the existing geometric baseHom of E. -/
-noncomputable def originalCartierAlgebra :
-    Algebra (𝓞 K) Γ(E.D, ⊤) :=
-  (baseHom (E.ι ≫ C.f)).toAlgebra
-
-local instance originalCartierAlgebraInstance :
-    Algebra (𝓞 K) Γ(E.D, ⊤) :=
-  originalCartierAlgebra C E
-
-/-- The original finite-flat Cartier algebra B is finite over
-the arithmetic base, directly from its genuine divisor H0. -/
-theorem originalCartierAlgebra_finite :
-    Module.Finite (𝓞 K) Γ(E.D, ⊤) := by
-  exact curve_sections_finite C.toProjectiveFlatRelativeCurve E
-    (fun _ => rfl)
+/-! The same original Cartier algebra and its direct finite-morphism finiteness proof
+are re-exported from OriginalS6CartierAlgebraCore. This broad facade is uncompiled. -/
+attribute [local instance] originalCartierAlgebraInstance
 
 /-- More strongly, the same actual finite-divisor algebra is
 PROJECTIVE over O_K. Its cohomological source is projective by
