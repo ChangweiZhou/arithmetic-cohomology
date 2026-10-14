@@ -40,14 +40,14 @@ theorem actualRealRowResidual_one_cast (m : ℝ) (hm : 1 ≤ m) :
       (actualRealRowKernel m 1 0 : ℂ) = 1 / (m : ℂ) ^ 2 := by
     simp [actualRealRowKernel, Real.rpow_one]
   have hsum :
-      ((∑' n : ℕ, actualRealRowKernel m 1 ((n : ℝ) + 1)) : ℂ) =
+      (((∑' n : ℕ, actualRealRowKernel m 1 ((n : ℝ) + 1)) : ℝ) : ℂ) =
       ∑' n : ℕ, (1 : ℂ) /
         ((m : ℂ) ^ 2 + ((n : ℂ) + 1) ^ 2) := by
     rw [Complex.ofReal_tsum]
     apply tsum_congr
     intro n
     simp only [actualRealRowKernel, Real.rpow_one]
-    push_cast
+    push_cast <;> rfl
   have hint :
       ((2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel m 1 x) : ℝ) : ℂ) =
       (Real.pi : ℂ) / (m : ℂ) := by
@@ -55,8 +55,8 @@ theorem actualRealRowResidual_one_cast (m : ℝ) (hm : 1 ≤ m) :
   unfold kroneckerRowRemainder kroneckerRowSum kroneckerRowIntegral
   rw [← hzero, ← hsum, ← hint]
   simp only [actualRealRowResidual, Complex.ofReal_add,
-    Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat]
-  ring
+    Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat,
+    Nat.cast_add, Nat.cast_one] <;> ring
 
 /-- A value of the ACTUAL real row at s=1, derived from the preceding
 real/complex identification and the cotangent Mittag-Leffler theorem. -/
@@ -76,7 +76,8 @@ theorem actualRealRowResidual_one_eq_nome (m : ℝ) (hm : 1 ≤ m) :
       (actualRealRowResidual m 1 : ℂ) =
         (((2 * Real.pi * Real.exp (-2 * Real.pi * m)) /
           (m * (1 - Real.exp (-2 * Real.pi * m)))) : ℝ) := by
-    convert hc using 1 <;> push_cast
+    simpa only [Complex.ofReal_div, Complex.ofReal_mul,
+      Complex.ofReal_sub, Complex.ofReal_ofNat] using hc
   exact Complex.ofReal_injective hr
 
 end ArithCoh.Jorgenson.ForwardKronecker

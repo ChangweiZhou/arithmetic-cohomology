@@ -50,7 +50,9 @@ theorem actualSquareKroneckerRemainder_one_eq_lambert :
           (squareEtaNome ^ (n + 1) /
             ((n + 1 : ℕ) * (1 - squareEtaNome ^ (n + 1)))) := by
     rw [actualRealRowResidual_one_eq_nome
-      ((n : ℝ) + 1) (by positivity)]
+      ((n : ℝ) + 1) (by
+        have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+        linarith)]
     have hq := kronecker_nome_positiveIndex n
     change Real.exp (-2 * Real.pi * ((n : ℝ) + 1)) =
       squareEtaNome ^ (n + 1) at hq
