@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareEpsteinSpectralSumCore
 public import RequestProject.Jorgenson.ForwardSquareEpsteinOriginalSpectrumIndex
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
@@ -45,87 +46,6 @@ open ArithCoh.Jorgenson.ForwardFlatTorus
 open ArithCoh.Jorgenson.ForwardHeatZeta
 open ArithCoh.Jorgenson.ForwardThetaGaussian
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- The actual original square Epstein series is the punctured
-integral lattice tsum. This uses the independently proved total
-summability, then removes its mathematically zero origin term. -/
-theorem originalSquareEpsteinSeries_eq_punctured
-    (s : ℝ) (hs : 1 < s) :
-    originalSquareEpsteinSeries s =
-      ∑' p : {p : ℤ × ℤ // p ≠ (0,0)},
-        originalSquareEpsteinKernel s p.val := by
-  let T : Set (ℤ × ℤ) := {p | p ≠ (0,0)}
-  have hsum := originalSquareEpsteinKernel_summable s hs
-  have hsplit := hsum.tsum_subtype_add_tsum_subtype_compl T
-  have hzero :
-      (∑' p : Tᶜ, originalSquareEpsteinKernel s p.val) = 0 := by
-    apply tsum_eq_zero
-    intro p
-    have hp : p.val = (0,0) := by
-      have hnp : p.val ∉ T := p.property
-      simpa only [T, Set.mem_setOf_eq, ne_eq, not_not] using hnp
-    simpa only [hp] using
-      originalSquareEpsteinKernel_at_origin s (lt_trans zero_lt_one hs)
-  rw [hzero, add_zero] at hsplit
-  simpa only [originalSquareEpsteinSeries, T] using hsplit.symm
-
-/-- The ORIGINAL spectral positive-mode Dirichlet sum is the
-actual full Epstein integral lattice, times its eigenvalue
-normalization. No eta/Kronecker value is used. -/
-theorem squareSpectrum_inversePower_eq_originalEpstein
-    (s : ℝ) (hs : 1 < s) :
-    (∑' k : PositiveIndex squareEigenvalue,
-        1 / (squareEigenvalue k.val) ^ s) =
-      (4 * Real.pi ^ 2) ^ (-s) * originalSquareEpsteinSeries s := by
-  let C : ℝ := (4 * Real.pi ^ 2) ^ (-s)
-  have hterm (k : PositiveIndex squareEigenvalue) :
-      1 / (squareEigenvalue k.val) ^ s =
-        C * originalSquareEpsteinKernel s
-          (squareFrequencyPairEquiv k.val) :=
-    squarePositiveIndex_inversePower_normalization s k
-  have hreindex :
-      (∑' k : PositiveIndex squareEigenvalue,
-        originalSquareEpsteinKernel s
-          (squareFrequencyPairEquiv k.val)) =
-      (∑' p : {p : ℤ × ℤ // p ≠ (0,0)},
-        originalSquareEpsteinKernel s p.val) :=
-    squarePositiveIndexPairEquiv.tsum_eq
-      (fun p : {p : ℤ × ℤ // p ≠ (0,0)} =>
-        originalSquareEpsteinKernel s p.val)
-  calc
-    (∑' k : PositiveIndex squareEigenvalue,
-      1 / (squareEigenvalue k.val) ^ s) =
-        (∑' k : PositiveIndex squareEigenvalue,
-          C * originalSquareEpsteinKernel s
-            (squareFrequencyPairEquiv k.val)) :=
-      tsum_congr hterm
-    _ = C * (∑' k : PositiveIndex squareEigenvalue,
-        originalSquareEpsteinKernel s
-          (squareFrequencyPairEquiv k.val)) := by
-      rw [tsum_mul_left]
-    _ = C * (∑' p : {p : ℤ × ℤ // p ≠ (0,0)},
-        originalSquareEpsteinKernel s p.val) := by rw [hreindex]
-    _ = (4 * Real.pi ^ 2) ^ (-s) *
-          originalSquareEpsteinSeries s := by
-      rw [← originalSquareEpsteinSeries_eq_punctured s hs]
-      rfl
-
-/-- Original **COMPLEX** square Fourier Dirichlet sum equals its
-actual real positive inverse-power sum on s>1. This is solely
-Mathlib real/complex power compatibility at positive eigenvalues. -/
-theorem squareSpectrum_complexDirichlet_eq_real (s : ℝ) (hs : 1 < s) :
-    (∑' k : PositiveIndex squareEigenvalue,
-      (squareEigenvalue k.val : ℂ) ^ (-(s : ℂ))) =
-    ((∑' k : PositiveIndex squareEigenvalue,
-      1 / (squareEigenvalue k.val) ^ s) : ℂ) := by
-  rw [Complex.ofReal_tsum]
-  apply tsum_congr
-  intro k
-  have hpos :
-      0 ≤ squareEigenvalue k.val :=
-    (flatTorusSpectralControl 0 1 one_ne_zero).eigenvalue_nonneg k.val
-  rw [← Complex.ofReal_cpow hpos (-s), Real.rpow_neg hpos]
-  rfl
 
 /-- Complete original-operator/lattice equality for REAL s>1.
 The previously CHECKED square spectral zeta is not redefined;
