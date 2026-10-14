@@ -1,9 +1,9 @@
 # Wentworth: current mathematical and validation gaps
 
-As of 2026-10-14 21:42 UTC. Branch: `codex/wentworth-branch`.
+As of 2026-10-14 21:51 UTC. Branch: `codex/wentworth-branch`.
 Earlier verified proof/publication baseline: [`07c0d73532c983edfe34687359b82e5e5d4cd46f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/07c0d73532c983edfe34687359b82e5e5d4cd46f).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/07c0d73532c983edfe34687359b82e5e5d4cd46f/docs/DRR/WENTWORTH_BISECTION_GAP_REGISTER_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. The latest previously published prefix is PNTwist at `1df08a4f214c42bcac95a3eb6a0d554c15bd558c`; the chronological updates below record the intervening focused checks. This update adds the checked original AlgebraicFibres producer and six-report standard-axiom audit, retaining the separately checked import-preserving pullback-frame facade and exact donor cores. No broad rebuild or CI work was performed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/07c0d73532c983edfe34687359b82e5e5d4cd46f/docs/DRR/WENTWORTH_BISECTION_GAP_REGISTER_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. The latest previously published prefix is original AlgebraicFibres at `848425bea6ef44ff0a606811443b944aeb3765e3`; the chronological updates below record the intervening focused checks. This update adds the original AffineComplexPoint and AffineSchemePoint producers and six-report standard-axiom audit. No broad rebuild or CI work was performed.
 
 ## Checked and published; remove from the open queue
 
@@ -108,3 +108,10 @@ The original AlgebraicFibres source now passes a bounded producer check and six-
 Checked scope: actual generic and complex scheme fibres of the same arithmetic curve, pullback-pasting comparison, actual base-changed line sheaf, and conditional smooth relative dimension one from an explicit generic-fibre hypothesis. Smoothness is not inferred from flatness. The official Smooth dependency closure was restored by a single bounded vendor-cache retrieval, preserving every prior artifact mapping. No whole-branch build is claimed.
 
 Remaining physical gap: analytic evaluation topology, manifold/compactness construction, finite evaluated frames and partition coefficient tests, prescribed Arakelov metric and global weak-domain/formal-adjoint identification. The algebraic point carrier alone supplies none of these analytic conclusions. Next original donors are AffineComplexPoint and AffineSchemePoint. The compatibility of unrelated broad PNSerreDuality imports has not been checked.
+
+
+### 2026-10-14 21:51 UTC: intrinsic affine point topology checked
+
+The unchanged original AffineComplexPoint and AffineSchemePoint sources passed two bounded producer checks and a six-target standard-axiom audit. Complex algebra points carry the intrinsic topology induced by evaluation of all regular functions into the usual complex numbers; the Hausdorff property follows by separating evaluations. The actual affine scheme points over the prescribed structure morphism are homeomorphic to these section-algebra points, with the scalar structure and over-base condition tied to that same morphism.
+
+This closes the original affine evaluation-topology and point/section equivalence prerequisites only. Finite-presentation coordinates, gluing, dimension-one manifold charts, analytic compactness, evaluated line frames/partitions, and identification with the prescribed Arakelov metric and global operator domain remain separate obligations on the original physical chain. Next original donors are PresentationPointHomeomorph and AffineSectionPresentation.

@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.AffineComplexPoint
+import RequestProject.Archimedean.AffineSchemePoint
+
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.continuous_iff
+#print axioms ArithCoh.Archimedean.AffineComplexPoint.continuous_eval
+#print axioms ArithCoh.Archimedean.spec_affineSectionScalarMap
+#print axioms ArithCoh.Archimedean.affinePoint_over_iff_commutes
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.equivAffineComplexPoint
+#print axioms ArithCoh.Archimedean.AffineSchemePoint.homeomorphAffineComplexPoint
