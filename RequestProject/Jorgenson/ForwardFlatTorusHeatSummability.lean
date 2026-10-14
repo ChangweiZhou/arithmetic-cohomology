@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardFlatTorusFourierModes
 public import RequestProject.Jorgenson.ForwardFiniteLatticeGaussian
 public import Mathlib.Tactic.FieldSimp
@@ -54,20 +55,6 @@ theorem flatTorusEigenvalue_nonneg (a b u v : ℝ) :
     0 ≤ flatTorusEigenvalue a b u v := by
   unfold flatTorusEigenvalue
   positivity
-
-theorem flatTorusEigenvalue_eq_zero_iff (a b u v : ℝ) (hb : b ≠ 0) :
-    flatTorusEigenvalue a b u v = 0 ↔ u = 0 ∧ v = 0 := by
-  constructor
-  · intro h
-    have hu : u = 0 := by
-      by_contra hu
-      exact (ne_of_gt (flatTorusEigenvalue_pos a b u v hb (Or.inl hu))) h
-    have hv : v = 0 := by
-      by_contra hv
-      exact (ne_of_gt (flatTorusEigenvalue_pos a b u v hb (Or.inr hv))) h
-    exact ⟨hu, hv⟩
-  · rintro ⟨rfl, rfl⟩
-    simp [flatTorusEigenvalue]
 
 /-- Absolute convergence of the actual integer-frequency heat exponential
 series, including its constant mode, at every positive time. -/

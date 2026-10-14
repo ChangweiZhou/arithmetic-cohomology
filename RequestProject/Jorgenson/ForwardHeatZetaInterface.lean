@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -37,8 +38,6 @@ structure SpectralControl (eigenvalue : ι → ℝ) where
   trace_le : ∀ t : ℝ, 0 < t → t ≤ time → spectralTrace eigenvalue t ≤ growth / t
 
 def ZeroIndex (eigenvalue : ι → ℝ) := {i : ι // eigenvalue i = 0}
-def PositiveIndex (eigenvalue : ι → ℝ) := {i : ι // eigenvalue i ≠ 0}
-
 theorem SpectralControl.positive_eigenvalue {eigenvalue : ι → ℝ}
     (S : SpectralControl eigenvalue) (i : PositiveIndex eigenvalue) :
     0 < eigenvalue i.val :=

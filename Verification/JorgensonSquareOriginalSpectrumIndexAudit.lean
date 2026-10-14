@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinOriginalSpectrumIndexCore
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+open ArithCoh.Jorgenson.ForwardSquareEpstein
+
+#print axioms flatTorusLaplacian_planeWave
+#print axioms flatTorusFrequencyEigenvalue_zero_iff
+#print axioms squareEigenvalue_eq_originalQuadratic
+#print axioms squareEigenvalue_nonzero_iff_pair_nonzero
+#print axioms squarePositiveIndexPairEquiv
+#print axioms squarePositiveIndex_quadratic_pos
+#print axioms squarePositiveIndex_inversePower_normalization

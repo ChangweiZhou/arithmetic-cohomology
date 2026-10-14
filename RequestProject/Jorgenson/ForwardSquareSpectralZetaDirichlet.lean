@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardSquareZetaRegularization
 public import RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichlet
 public import RequestProject.Jorgenson.ForwardFlatTorusZetaInputs
@@ -16,9 +17,6 @@ namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
 open ArithCoh.Jorgenson.ForwardHeatZeta
 open ArithCoh.Jorgenson.ForwardThetaGaussian
-
-def squareEigenvalue (k : FlatTorusFrequency) : ℝ :=
-  flatTorusEigenvalue 0 1 (k 0) (k 1)
 
 theorem squarePositiveHeat_eq_theta (t : ℝ) :
     positiveHeatFunction squareEigenvalue t = squareThetaComplex (4 * Real.pi * t) - 1 := by

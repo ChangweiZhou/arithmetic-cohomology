@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian
 public import RequestProject.Jorgenson.ForwardFlatTorusHeatSummability
 public import Mathlib.Tactic.FinCases
@@ -16,21 +17,6 @@ namespace ArithCoh.Jorgenson.ForwardFlatTorus
 local instance flatZeroModeMeasureSpace : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 local instance flatZeroModeProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
-
-theorem flatTorusFrequencyEigenvalue_zero_iff (a b : ℝ) (hb : b ≠ 0)
-    (k : FlatTorusFrequency) :
-    flatTorusEigenvalue a b (k 0) (k 1) = 0 ↔ k = 0 := by
-  rw [flatTorusEigenvalue_eq_zero_iff a b _ _ hb]
-  simp only [Int.cast_eq_zero]
-  constructor
-  · rintro ⟨h0, h1⟩
-    funext i
-    fin_cases i
-    · exact h0
-    · exact h1
-  · intro h
-    subst k
-    simp
 
 /-- The full actual closed differential graph has only the constant kernel. -/
 theorem flatTorusClosedLaplacian_zero_graph_iff (a b : ℝ) (hb : b ≠ 0)

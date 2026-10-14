@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardSquareEpsteinLatticeEvenSplit
 public import RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination
 public import Mathlib.Tactic.Ring
@@ -32,16 +33,6 @@ open scoped BigOperators
 namespace ArithCoh.Jorgenson.ForwardSquareEpstein
 
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- Literal original Euclidean square-lattice Dirichlet kernel.
-The real power of the zero quadratic form is zero for s>0. -/
-def originalSquareEpsteinKernel (s : ℝ) (p : ℤ × ℤ) : ℝ :=
-  (1 / ((p.1 : ℝ) ^ 2 + (p.2 : ℝ) ^ 2)) ^ s
-
-/-- The genuine unrestricted square lattice sum, not the target row
-formula or an artificially continued zeta function. -/
-def originalSquareEpsteinSeries (s : ℝ) : ℝ :=
-  ∑' p : ℤ × ℤ, originalSquareEpsteinKernel s p
 
 theorem originalSquareEpsteinKernel_even_first (s : ℝ) (m n : ℤ) :
     originalSquareEpsteinKernel s (-m,n) =

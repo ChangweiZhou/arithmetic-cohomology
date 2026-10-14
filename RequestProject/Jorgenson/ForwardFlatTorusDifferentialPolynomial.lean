@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardFlatTorusFourierBasis
 public import RequestProject.Jorgenson.ForwardFlatTorusTrigPolynomial
 public import Mathlib.Tactic.FinCases
@@ -19,8 +20,6 @@ postulated or defined by a list of eigenvalues here.
 open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
-
-abbrev FlatTorusFrequency := Fin 2 → ℤ
 
 def flatTorusRealLift (z : UnitAddTorus (Fin 2)) (i : Fin 2) : ℝ :=
   Quotient.out (z i)
