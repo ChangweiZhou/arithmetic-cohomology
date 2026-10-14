@@ -1,0 +1,10 @@
+import RequestProject.Mumford.LocalPositiveNormRatioCore
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteNormSquare_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteNormSquare_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localOriginalPositiveNormRatio
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localOriginalPositiveNormRatio_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localOriginalPositiveNormRatio_basis_independent

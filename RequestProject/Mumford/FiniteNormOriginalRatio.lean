@@ -1,5 +1,9 @@
 module
 
+public import RequestProject.Mumford.LocalPositiveNormRatioCore
+
+public import RequestProject.Mumford.PositiveNormRatioCore
+
 public import RequestProject.Mumford.FiniteNormGeometricNaturality
 public import RequestProject.DRR.PairingMaps.Evaluation
 
@@ -42,84 +46,9 @@ open AlgebraicGeometry ArithCoh.Geom ArithCoh.DRR.Divisor
 
 namespace ArithCoh.Mumford.FiniteNormSquare
 
-section CanonicalTensorDualCancellation
+-- CanonicalTensorDualCancellation moved to PositiveNormRatioCore.
 
-variable {R X Y Z : Type*} [CommRing R]
-  [AddCommGroup X] [Module R X]
-  [AddCommGroup Y] [Module R Y] [Module.Invertible R Y]
-  [AddCommGroup Z] [Module R Z] [Module.Invertible R Z]
-
-/-- The canonical "mate" of an integral determinant norm square.
-It is assembled exclusively from the given square, symmetric-monoidal
-tensor associativity, native inverse-line evaluation, and the existing
-canonical cancellation of an invertible line. -/
-def ratioFromNormSquare
-    (s : X ⊗[R] Z ≃ₗ[R] Y ⊗[R] Y) :
-    X ⊗[R] Module.Dual R Y ≃ₗ[R]
-      Y ⊗[R] Module.Dual R Z := by
-  let i : Z ⊗[R] X ≃ₗ[R] Y ⊗[R] Y :=
-    (TensorProduct.comm R Z X).trans s
-  let q : Module.Dual R Z ⊗[R] (Y ⊗[R] Y) ≃ₗ[R] X :=
-    ArithCoh.DRR.PairingMaps.quotient i
-  let evY : Y ⊗[R] Module.Dual R Y ≃ₗ[R] R :=
-    (TensorProduct.comm R Y (Module.Dual R Y)).trans
-      (Module.Invertible.linearEquiv R Y)
-  let a₁ := (q.rTensor (Module.Dual R Y)).symm
-  let a₂ := TensorProduct.assoc R (Module.Dual R Z)
-    (Y ⊗[R] Y) (Module.Dual R Y)
-  let a₃ := (TensorProduct.assoc R Y Y (Module.Dual R Y)).lTensor
-    (Module.Dual R Z)
-  let a₄ := (evY.lTensor Y).lTensor (Module.Dual R Z)
-  let a₅ := (TensorProduct.rid R Y).lTensor (Module.Dual R Z)
-  let a₆ := TensorProduct.comm R (Module.Dual R Z) Y
-  exact (((((a₁.trans a₂).trans a₃).trans a₄).trans a₅).trans a₆)
-
-end CanonicalTensorDualCancellation
-
-section ActualFiniteLocalAlgebra
-
-variable {R B P T : Type*}
-  [CommRing R] [IsLocalRing R]
-  [CommRing B] [Algebra R B] [Module.Finite R B]
-  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
-  [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
-  [Module.Invertible B P]
-  {n : ℕ}
-
-/-- The actual **integral positive finite norm** of P, expressed
-through the determinant of the original product-section module T.
-Both determinant lines are invertible because the finite B-algebra
-and P become free over the local base; no arbitrary determinant-line
-trivialization is an input. -/
-def localOriginalPositiveNormRatio
-    (b : Module.Basis (Fin n) R B)
-    (m : P ⊗[B] P ≃ₗ[B] T) :
-    ((⋀[R]^n T) ⊗[R] Module.Dual R (⋀[R]^n P)) ≃ₗ[R]
-      ((⋀[R]^n P) ⊗[R] Module.Dual R (⋀[R]^n B)) := by
-  letI : Module.Free B P := invertible_free_of_finite_local (R := R) (B := B) P
-  let e : P ≃ₗ[B] B := freeInvertibleFrame (P := P)
-  letI : Module.Invertible R (⋀[R]^n P) :=
-    Module.Invertible.congr (detCoordinate (frameBasis b e))
-  letI : Module.Invertible R (⋀[R]^n B) :=
-    Module.Invertible.congr (detCoordinate b)
-  exact ratioFromNormSquare
-    (localNormSquareAlongMultiplication (P := P) (Q := P) b m)
-
-/-- The positive quotient-line map is the SAME canonical map for
-any two auxiliary local bases of the finite-flat divisor algebra.
-The dual-line cancellation is fixed; only the already proved local
-norm square varies with the basis, and that variation is trivial. -/
-theorem localOriginalPositiveNormRatio_basis_independent
-    (b b' : Module.Basis (Fin n) R B)
-    (m : P ⊗[B] P ≃ₗ[B] T) :
-    localOriginalPositiveNormRatio b' m =
-      localOriginalPositiveNormRatio b m := by
-  unfold localOriginalPositiveNormRatio
-  exact congrArg ratioFromNormSquare
-    (localNormSquareAlongMultiplication_basis_independent
-      (P := P) (Q := P) b b' m)
-
-end ActualFiniteLocalAlgebra
+-- ActualFiniteLocalAlgebra moved to LocalPositiveNormRatioCore.
 
 section ActualAffineDivisor
 

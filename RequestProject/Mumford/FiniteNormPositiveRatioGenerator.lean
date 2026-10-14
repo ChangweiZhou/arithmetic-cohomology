@@ -1,5 +1,9 @@
 module
 
+public import RequestProject.Mumford.LocalPositiveNormRatioCore
+
+public import RequestProject.Mumford.PositiveNormRatioCore
+
 public import RequestProject.Mumford.FiniteNormOriginalRatio
 public import RequestProject.Mumford.FiniteNormGeometricMultiplication
 public import RequestProject.DRR.PairingMaps.Evaluation
@@ -59,122 +63,8 @@ open scoped TensorProduct
 
 namespace ArithCoh.Mumford.FiniteNormSquare
 
-section ActualPositiveRatioUnitNormalization
+-- ActualPositiveRatioUnitNormalization moved to PositiveNormRatioCore.
 
-variable {R X Y Z : Type*}
-  [CommRing R]
-  [AddCommGroup X] [Module R X]
-  [AddCommGroup Y] [Module R Y] [Module.Invertible R Y]
-  [AddCommGroup Z] [Module R Z] [Module.Invertible R Z]
-
-/-- Actual normalized element formula for the constructed POSITIVE
-quotient-line mate of the genuine multiplication norm square.
-Both dual functionals are genuine R-linear maps, not dual
-generators chosen after rationalizing. -/
-theorem ratioFromNormSquare_generator
-    (s : X ⊗[R] Z ≃ₗ[R] Y ⊗[R] Y)
-    (x : X) (y : Y) (z : Z)
-    (fY : Module.Dual R Y) (fZ : Module.Dual R Z)
-    (hs : s (x ⊗ₜ[R] z) = y ⊗ₜ[R] y)
-    (hy : fY y = 1) (hz : fZ z = 1) :
-    ratioFromNormSquare s (x ⊗ₜ[R] fY) =
-      y ⊗ₜ[R] fZ := by
-  let i : Z ⊗[R] X ≃ₗ[R] Y ⊗[R] Y :=
-    (TensorProduct.comm R Z X).trans s
-  let q : Module.Dual R Z ⊗[R] (Y ⊗[R] Y) ≃ₗ[R] X :=
-    ArithCoh.DRR.PairingMaps.quotient i
-  have hi : i (z ⊗ₜ[R] x) = y ⊗ₜ[R] y := by
-    change s (x ⊗ₜ[R] z) = y ⊗ₜ[R] y
-    exact hs
-  have hq : q (fZ ⊗ₜ[R] (y ⊗ₜ[R] y)) = x := by
-    calc
-      q (fZ ⊗ₜ[R] (y ⊗ₜ[R] y)) =
-          q (fZ ⊗ₜ[R] i (z ⊗ₜ[R] x)) := by rw [hi]
-      _ = fZ z • x :=
-        ArithCoh.DRR.PairingMaps.quotient_tmul_insert i z fZ x
-      _ = x := by rw [hz, one_smul]
-  have hInv :
-      (q.rTensor (Module.Dual R Y)).symm (x ⊗ₜ[R] fY) =
-        (fZ ⊗ₜ[R] (y ⊗ₜ[R] y)) ⊗ₜ[R] fY := by
-    apply (q.rTensor (Module.Dual R Y)).injective
-    simp only [LinearEquiv.apply_symm_apply,
-      LinearEquiv.rTensor_tmul, hq]
-  have hEval :
-      ((TensorProduct.comm R Y (Module.Dual R Y)).trans
-        (Module.Invertible.linearEquiv R Y))
-          (y ⊗ₜ[R] fY) = 1 := by
-    change (Module.Invertible.linearEquiv R Y)
-      (fY ⊗ₜ[R] y) = 1
-    change fY y = 1
-    exact hy
-  simp only [ratioFromNormSquare, LinearEquiv.trans_apply]
-  rw [hInv]
-  simp only [TensorProduct.assoc_tmul, LinearEquiv.lTensor_tmul,
-    TensorProduct.comm_tmul, hEval, TensorProduct.rid_tmul,
-    one_smul]
-
-end ActualPositiveRatioUnitNormalization
-
-section ActualGeometricMultiplication
-
-variable {R B P T : Type*}
-  [CommRing R] [IsLocalRing R]
-  [CommRing B] [Algebra R B] [Module.Finite R B]
-  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
-  [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
-  [Module.Invertible B P]
-  {n : ℕ}
-
-/-- The actual local *positive* norm map sends exactly the
-original geometric product-frame determinant generator,
-paired with the true dual P-frame coordinate functional,
-to the coefficient determinant generator paired with
-the true dual B-frame coordinate functional.
-
-All frames come from the original finite B-algebra and
-the actual multiplication m. Their duals are the native
-`detCoordinate` maps evaluated on `detVector`, so the
-coefficient of this positive Q2/Q1 map is precisely ONE. -/
-theorem localOriginalPositiveNormRatio_generator
-    (b : Module.Basis (Fin n) R B)
-    (m : P ⊗[B] P ≃ₗ[B] T) :
-    letI : Module.Free B P :=
-      invertible_free_of_finite_local (R := R) (B := B) P
-    let e := freeInvertibleFrame (B := B) (P := P)
-    let bP := frameBasis b e
-    let bT := (frameBasis b (tensorFrame e e)).map
-      (m.restrictScalars R)
-    localOriginalPositiveNormRatio b m
-      (detVector bT ⊗ₜ[R]
-        (detCoordinate bP).toLinearMap) =
-      detVector bP ⊗ₜ[R] (detCoordinate b).toLinearMap := by
-  letI : Module.Free B P :=
-    invertible_free_of_finite_local (R := R) (B := B) P
-  let e := freeInvertibleFrame (B := B) (P := P)
-  let bP := frameBasis b e
-  let bT := (frameBasis b (tensorFrame e e)).map
-    (m.restrictScalars R)
-  letI : Module.Invertible R (⋀[R]^n P) :=
-    Module.Invertible.congr (detCoordinate bP)
-  letI : Module.Invertible R (⋀[R]^n B) :=
-    Module.Invertible.congr (detCoordinate b)
-  have hSquare :
-      localNormSquareAlongMultiplication b m
-        (detVector bT ⊗ₜ[R] detVector b) =
-          detVector bP ⊗ₜ[R] detVector bP :=
-    localNormSquareAlongMultiplication_generator b m e e
-  change ratioFromNormSquare
-      (localNormSquareAlongMultiplication b m)
-        (detVector bT ⊗ₜ[R] (detCoordinate bP).toLinearMap) =
-      detVector bP ⊗ₜ[R] (detCoordinate b).toLinearMap
-  exact ratioFromNormSquare_generator
-    (localNormSquareAlongMultiplication b m)
-    (detVector bT) (detVector bP) (detVector b)
-    (detCoordinate bP).toLinearMap
-    (detCoordinate b).toLinearMap hSquare
-    (detCoordinate_detVector bP)
-    (detCoordinate_detVector b)
-
-end ActualGeometricMultiplication
+-- ActualGeometricMultiplication moved to LocalPositiveNormRatioCore.
 
 end ArithCoh.Mumford.FiniteNormSquare
