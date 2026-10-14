@@ -1,0 +1,7 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalResidueFields
+
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finite
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidue_finite
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceResidue_card_pow_finrank
