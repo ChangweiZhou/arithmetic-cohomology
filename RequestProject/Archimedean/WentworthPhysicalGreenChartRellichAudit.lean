@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartDpartialEnergy
+
+#print axioms ArithCoh.Archimedean.totallyBounded_chartTestL2
+#print axioms ArithCoh.Archimedean.isCompact_closure_chartTestL2
+#print axioms ArithCoh.Archimedean.chartDpartial_eq_conj_dbar_conj
+#print axioms ArithCoh.Archimedean.test_chartDpartial_energy
+#print axioms ArithCoh.Archimedean.test_localDbar_energy_eq_dpartial
+#print axioms ArithCoh.Archimedean.isCompact_closure_chartTestL2_of_dpartial

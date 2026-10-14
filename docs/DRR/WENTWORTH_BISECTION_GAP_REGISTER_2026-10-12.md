@@ -61,3 +61,7 @@ The unchanged ChartDbarTranslation and ChartL2 sources passed fresh focused chec
 ## 2026-10-14 20:18 UTC: original Rellich donors restored
 
 The unchanged Imported.EllipticPDE.Translation and FrechetKolmogorov donors passed focused checks and five standard-axiom reports. The original Euclidean L2 translation action and finite-cube approximation/total-boundedness estimates are restored. The exact official DomAct.Continuous dependency closure was retrieved in one bounded cache request: 24 artifacts appended, all 25,782 prior qualified mappings unchanged. ChartRellich and ChartDpartialEnergy are the next original targets; the global physical Green/RQ/determinant joins remain open. No whole-branch build is certified.
+
+## 2026-10-14 20:26 UTC: original chart compactness and complementary energy
+
+The unchanged ChartRellich and ChartDpartialEnergy sources passed focused checks and a six-report standard-axiom audit. The actual compact-support test L2 Rellich compactness, complementary derivative conjugation identity, equal dbar/dpartial energies and complementary-energy compactness are now restored. The next original weighted-adjoint step also requires the genuine global partition/line-metric geometry. That side of the original dependency graph remains to be restored or specifically validated; it is not replaced by an abstract operator or assumed partition. The physical Green/RQ/global metric and determinant joins remain open.
