@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentBasisSpreading
+
+-- Source-only; these checks require a separate Lean execution.
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsPrincipalLocalizedBasis
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsBasicOpenBasis
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsMatchedPrincipalBasis
