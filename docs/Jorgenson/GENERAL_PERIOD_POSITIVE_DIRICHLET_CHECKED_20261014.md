@@ -1,0 +1,11 @@
+# Positive inverse-power summability and complex Dirichlet series checked
+
+Five exact original generic declarations passed focused checking and ordinary audit5 on 14 October 2026: positive_inversePower_summable, positiveIndex_countable, positive_dirichlet_hasSum, positive_complexPower_summable and positive_dirichlet_tsum, all in ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl. The audit reports only propext, Classical.choice and Quot.sound, with no sorryAx. This is focused validation, not a whole-branch build.
+
+For the existing SpectralControl object, finite heat-sum integral domination proves inverse-power summability for real p>1 without assuming convergence. Countability and Mathlib's hasSum_mellin then yield the genuine complex positive-index HasSum, summability and tsum equal to the Mellin transform divided by Gamma(s), for Re(s)>1. Gamma cancellation is proved in that half-plane.
+
+All five complete original statements and proof bodies are unchanged. The two checked cores reuse the accepted positive-heat identity and Mellin-convergence donors. Existing definitions retain their owners. The two compatibility facades preserve every original public import and every unmoved declaration; both facades are explicitly uncompiled.
+
+The already checked originalSpinSpectralControl can supply the concrete spectral control. Attaching the actual raw-zeta definition, cutoff and TwoTermExpansion to this generic Dirichlet result remains open. This packet does not establish the genuine near-zero identity Z_raw(s)=b^s*Z_aux(s), the general eta finite part or the raw determinant. The raw eigenvalue remains 4π²/b²*((n−a*m)²+(b*m)²); probability-normalized quotient L² measure does not rescale that operator.
+
+Receiving pin: 4d6a18119918e52a9b7593d47ff7c779deda6033. Original authored provenance: 95ddc3616c2f6fca7d8dc8fdad7186cb158576db. Successful focused run: actual19269, three compiler calls, final 2026-10-14T16:44:43.418381Z. All stage source/terminal/log/stderr/own-marker chains were reconciled; the two new families contribute 28 artifacts, and this packet rehashes the full thirteen-family/182-artifact source-bound prefix. The active marker is absent and both locks were released. Local proof acceptance and remote publication receipts are separate.
