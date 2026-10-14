@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.BaseLinear.SchemeActionCore
-public import RequestProject.BaseLinear.CechLinearCore
+public import RequestProject.BaseLinear.SectionModuleCore
 
 /-! Actual module-sheaf pushforward sections and restriction compatibility.
 These identities apply to every scheme morphism, hence to closed immersions. -/

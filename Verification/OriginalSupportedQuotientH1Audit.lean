@@ -1,0 +1,8 @@
+import RequestProject.DRR.Divisor.SupportedQuotientH1
+
+#print axioms ArithCoh.SheafCoh.H1_equiv_coker_sections
+#print axioms ArithCoh.SheafCoh.sections_g_surjective_of_H1_subsingleton
+#print axioms ArithCoh.ClosedImmersion.pushforwardAb_H1_subsingleton
+#print axioms ArithCoh.DRR.Divisor.restrictQuot_H1_subsingleton
+#print axioms ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton
+#print axioms ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_of_finite
