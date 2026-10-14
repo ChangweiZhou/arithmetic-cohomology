@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentAwayUnitIdeal
+
+-- Source-only audit declarations. Execution and compiler acceptance remain unverified.
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_idealOn_away_eq_top
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_away_exists_affineUnitIdeal
