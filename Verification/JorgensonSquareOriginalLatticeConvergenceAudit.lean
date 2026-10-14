@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinLatticeSummable
+
+open ArithCoh.Jorgenson.ForwardSquareEpstein
+
+#print axioms tsum_int_even_zero_add_two_positive
+#print axioms tsum_int_pair_even_split
+#print axioms originalSquareEpsteinKernel_at_origin
+#print axioms originalSquareEpstein_positive_row_eq_residual
+#print axioms originalSquareEpsteinSeries_eq_realRows
+#print axioms originalSquareEpstein_integralRows_summable
+#print axioms originalSquareEpsteinKernel_summable
+#print axioms originalSquareEpsteinSeries_eq_realRows_unconditional

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 public import Mathlib.Tactic.Ring
@@ -59,8 +60,8 @@ theorem tsum_int_pair_even_split (f : ℤ × ℤ → ℝ)
     (∑' p : ℤ × ℤ, f p) =
       (f (0,0) + 2 * ∑' n : ℕ, f (0, ((n : ℤ) + 1))) +
       2 * (∑' m : ℕ,
-        f (((m : ℤ) + 1),0) +
-          2 * ∑' n : ℕ, f (((m : ℤ) + 1), ((n : ℤ) + 1))) := by
+        (f (((m : ℤ) + 1),0) +
+          2 * ∑' n : ℕ, f (((m : ℤ) + 1), ((n : ℤ) + 1)))) := by
   have hrow (m : ℤ) :
       (∑' n : ℤ, f (m, n)) =
         f (m,0) + 2 * (∑' n : ℕ, f (m, ((n : ℤ) + 1))) := by
@@ -83,14 +84,8 @@ theorem tsum_int_pair_even_split (f : ℤ × ℤ → ℝ)
         (fun m : ℤ => ∑' n : ℤ, f (m,n)) houter hEvenOuter
     _ = (f (0,0) + 2 * ∑' n : ℕ, f (0, ((n : ℤ) + 1))) +
         2 * (∑' m : ℕ,
-          f (((m : ℤ) + 1),0) +
-            2 * ∑' n : ℕ, f (((m : ℤ) + 1), ((n : ℤ) + 1))) := by
-      rw [hrow 0]
-      congr 1
-      apply congrArg
-        (fun x : ℝ => 2 * x)
-      apply tsum_congr
-      intro m
-      exact hrow ((m : ℤ) + 1)
+          (f (((m : ℤ) + 1),0) +
+            2 * ∑' n : ℕ, f (((m : ℤ) + 1), ((n : ℤ) + 1)))) := by
+      simp_rw [hrow]
 
 end ArithCoh.Jorgenson.ForwardSquareEpstein

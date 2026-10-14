@@ -75,6 +75,8 @@ theorem originalSquareEpstein_positive_row_eq_residual (s : ℝ) (m : ℕ) :
   rw [originalSquareEpsteinKernel_positive_row]
   simp_rw [originalSquareEpsteinKernel_positive_row]
   unfold actualRealRowResidual
+  simp only [Int.cast_add, Int.cast_natCast, Int.cast_one,
+    Nat.cast_add, Nat.cast_one]
   ring
 
 /-- **Original-lattice reindexing**, with the zero mode kept explicit.
@@ -87,19 +89,15 @@ theorem originalSquareEpsteinSeries_eq_realRows (s : ℝ) (hs : 0 < s)
       2 * (∑' n : ℕ,
         originalSquareEpsteinKernel s (0,((n : ℤ) + 1))) +
       2 * (∑' m : ℕ,
-        actualRealRowResidual ((m : ℝ) + 1) s +
+        (actualRealRowResidual ((m : ℝ) + 1) s +
           2 * (∫ x : ℝ in Ioi 0,
-            actualRealRowKernel ((m : ℝ) + 1) s x)) := by
+            actualRealRowKernel ((m : ℝ) + 1) s x))) := by
   have h := tsum_int_pair_even_split
     (originalSquareEpsteinKernel s) hsum
     (originalSquareEpsteinKernel_even_first s)
     (originalSquareEpsteinKernel_even_second s)
   rw [originalSquareEpsteinSeries, h,
     originalSquareEpsteinKernel_at_origin s hs]
-  simp only [zero_add]
-  congr 1
-  apply tsum_congr
-  intro m
-  exact originalSquareEpstein_positive_row_eq_residual s m
+  simp only [zero_add, originalSquareEpstein_positive_row_eq_residual]
 
 end ArithCoh.Jorgenson.ForwardSquareEpstein

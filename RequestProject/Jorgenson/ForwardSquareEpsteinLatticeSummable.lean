@@ -54,7 +54,9 @@ theorem originalSquareEpsteinKernel_positiveSecond_le (s : ℝ)
     originalSquareEpsteinKernel s (m,((n : ℤ) + 1)) ≤
       (1 / ((n : ℝ) + 1)) ^ s := by
   let a : ℝ := (n : ℝ) + 1
-  have ha : 1 ≤ a := by dsimp [a]; positivity
+  have ha : 1 ≤ a := by
+    dsimp [a]
+    exact le_add_of_nonneg_left (Nat.cast_nonneg n)
   have ha0 : 0 < a := lt_of_lt_of_le zero_lt_one ha
   have hq : a ≤ a ^ 2 := by nlinarith [sq_nonneg (a - 1)]
   have hd : a ≤ (m : ℝ) ^ 2 + a ^ 2 :=
@@ -109,7 +111,7 @@ theorem originalSquareEpstein_integralRows_summable (s : ℝ) (hs : 1 < s) :
     rw [abs_of_nonneg (by positivity : 0 ≤ (n : ℝ) + 1)]
     rw [show 1 - 2 * s = -(2 * s - 1) by ring,
       Real.rpow_neg (by positivity : 0 ≤ (n : ℝ) + 1)]
-    rfl
+    simp only [one_div]
   have hfull : Summable (fun n : ℕ =>
       ((n : ℝ) + 1) ^ (1 - 2 * s) *
         (rowGammaFactor s / 2)) := hbase.mul_right _
@@ -119,7 +121,8 @@ theorem originalSquareEpstein_integralRows_summable (s : ℝ) (hs : 1 < s) :
         ((n : ℝ) + 1) ^ (1 - 2 * s) *
           (rowGammaFactor s / 2) / 2 := by
     have h := actualRealRowKernel_halfIntegral_gammaFactor
-      ((n : ℝ) + 1) s (by positivity) (by linarith)
+      ((n : ℝ) + 1) s
+      (le_add_of_nonneg_left (Nat.cast_nonneg n)) (by linarith)
     apply (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).2
     nlinarith
   have hhalf : Summable (fun n : ℕ =>
@@ -176,9 +179,9 @@ theorem originalSquareEpsteinSeries_eq_realRows_unconditional
       2 * (∑' n : ℕ,
         originalSquareEpsteinKernel s (0,((n : ℤ) + 1))) +
       2 * (∑' m : ℕ,
-        actualRealRowResidual ((m : ℝ) + 1) s +
+        (actualRealRowResidual ((m : ℝ) + 1) s +
           2 * (∫ x : ℝ in Ioi 0,
-            actualRealRowKernel ((m : ℝ) + 1) s x)) :=
+            actualRealRowKernel ((m : ℝ) + 1) s x))) :=
   originalSquareEpsteinSeries_eq_realRows s
     (lt_trans zero_lt_one hs)
     (originalSquareEpsteinKernel_summable s hs)
