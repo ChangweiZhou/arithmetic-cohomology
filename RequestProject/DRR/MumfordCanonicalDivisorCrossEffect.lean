@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.OriginalOmegaCarriersCore
+
 public import RequestProject.Mumford.CriticalPathUnitSerre
 public import RequestProject.DRR.Divisor.CurveInsertionMaps
 public import RequestProject.DRR.PairingMaps.Evaluation
@@ -62,18 +64,6 @@ namespace ArithCoh.DRR.MumfordCanonicalDivisor
 
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K)
-
-/-- The ORIGINAL relative dualizing sheaf squared, not a new
-abstract determinant or a formal variable representing omega². -/
-def omegaSquaredSheaf : C.X.Modules :=
-  sheafTensor (omegaLine C).sheaf (omegaLine C).sheaf
-
-/-- The actual original tensor product is invertible, by the proved
-sheaf tensor local-frame construction. -/
-theorem omegaSquared_locallyRankOne :
-    LocallyRankOne (omegaSquaredSheaf C) :=
-  sheafTensor_locallyRankOne (omegaLine C).sheaf (omegaLine C).sheaf
-    (omegaLine C).rankOne (omegaLine C).rankOne
 
 /-- The ORIGINAL integral S6 determinant of omega tensor omega. -/
 abbrev omegaSquaredLambdaLine :=
@@ -212,3 +202,6 @@ noncomputable def serreNormalizedCanonicalDivisorCrossEffect :
     (canonicalDivisorCrossEffect C E hCanon hSquare)
 
 end ArithCoh.DRR.MumfordCanonicalDivisor
+
+/-! Uncompiled compatibility facade: original imports and unmoved declarations retained;
+original carrier declarations re-exported from OriginalOmegaCarriersCore. -/

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.OriginalOmegaCarriersCore
+
 public import RequestProject.DRR.HorizontalIteration.Iteration
 public import RequestProject.DRR.HorizontalIteration.Serre
 public import RequestProject.DRR.HorizontalIteration.TensorCancellation
@@ -34,9 +36,6 @@ variable {K : Type} [Field K] [NumberField K]
 
 def unitLine (C : ProjectiveFlatRelativeCurve K) : CurveLine C :=
   ⟨SheafOfModules.unit C.X.ringCatSheaf, locallyRankOne_unit C.X⟩
-
-def omegaLine (C : LCIProjectiveFlatRelativeCurve K) : CurveLine C.toProjectiveFlatRelativeCurve :=
-  ⟨omegaAdj C, omegaAdj_locallyRankOne C⟩
 
 def serreUnitIso (C : LCIProjectiveFlatRelativeCurve K) :
     arithmeticSerreTarget C (unitLine C.toProjectiveFlatRelativeCurve).sheaf
@@ -167,3 +166,6 @@ theorem relativeRR_down (C : LCIProjectiveFlatRelativeCurve K)
     abel
 
 end ArithCoh.DRR.HorizontalIteration
+
+/-! Uncompiled compatibility facade: original imports and unmoved declarations retained;
+original carrier declarations re-exported from OriginalOmegaCarriersCore. -/

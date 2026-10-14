@@ -1,0 +1,11 @@
+import RequestProject.Mumford.OriginalOmegaNativeH0Core
+
+#print axioms ArithCoh.DRR.HorizontalIteration.omegaLine
+#print axioms ArithCoh.DRR.MumfordCanonicalDivisor.omegaSquaredSheaf
+#print axioms ArithCoh.DRR.MumfordCanonicalDivisor.omegaSquared_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmega_nativeSections_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquared_nativeSections_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmega_nativeH0_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquared_nativeH0_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmega_nativeH0_projective
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquared_nativeH0_projective

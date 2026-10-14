@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.OriginalOmegaCarriersCore
+
 public import RequestProject.DRR.Divisor.NormLineTensor
 
 /-!
@@ -25,11 +27,6 @@ open ArithCoh.DRR.Divisor
 namespace ArithCoh.DRR.HorizontalIteration
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- A genuine line bundle, together with its local rank-one proof. -/
-structure CurveLine (C : ProjectiveFlatRelativeCurve K) where
-  sheaf : C.X.Modules
-  rankOne : LocallyRankOne sheaf
 
 variable (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
 
@@ -126,3 +123,6 @@ def downUpIso (N : CurveLine C) : (N.up C E |>.down C E).sheaf ≅ N.sheaf :=
   twistDown_twistUp_iso C E N.sheaf N.rankOne
 
 end ArithCoh.DRR.HorizontalIteration
+
+/-! Uncompiled compatibility facade: original imports and unmoved declarations retained;
+original carrier declarations re-exported from OriginalOmegaCarriersCore. -/
