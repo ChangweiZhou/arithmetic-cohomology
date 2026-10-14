@@ -65,3 +65,9 @@ The unchanged Imported.EllipticPDE.Translation and FrechetKolmogorov donors pass
 ## 2026-10-14 20:26 UTC: original chart compactness and complementary energy
 
 The unchanged ChartRellich and ChartDpartialEnergy sources passed focused checks and a six-report standard-axiom audit. The actual compact-support test L2 Rellich compactness, complementary derivative conjugation identity, equal dbar/dpartial energies and complementary-energy compactness are now restored. The next original weighted-adjoint step also requires the genuine global partition/line-metric geometry. That side of the original dependency graph remains to be restored or specifically validated; it is not replaced by an abstract operator or assumed partition. The physical Green/RQ/global metric and determinant joins remain open.
+
+## 2026-10-14 20:33 UTC: original cutoff energy and exact geometric reuse
+
+The unchanged ChartSmoothCompactLocalization and ChartCutoffEnergy sources passed focused checks with six standard-axiom reports. Genuine compact smooth localization, original dbar product/cutoff energy bounds and localized test L2 compactness are restored. ChartMetricEnergy is the next analytic prerequisite for original line-metric local bounds.
+
+Twelve original geometric prerequisite families were reused from existing current checked donor receipts: exact source/config hashes and all 168 artifact hashes were verified, with 12 source files copied unchanged. This was donor-only reuse with zero setup/compiler calls, not a new proof or broad restoration. Global partition construction, prescribed Arakelov metric, genuine weak domain and sewn physical Green/RQ/determinant identification remain open.

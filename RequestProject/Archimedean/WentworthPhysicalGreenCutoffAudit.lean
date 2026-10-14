@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartCutoffEnergy
+
+#print axioms ArithCoh.Archimedean.exists_smoothCompactSupport_tsupport_subset_eqOn_ball
+#print axioms ArithCoh.Archimedean.chartTestMul_energy
+#print axioms ArithCoh.Archimedean.exists_chartTestCutoff_energy_bound
+#print axioms ArithCoh.Archimedean.chartTestCutoff_norm_le
+#print axioms ArithCoh.Archimedean.chartTestCutoff_support_zero
+#print axioms ArithCoh.Archimedean.isCompact_closure_chartTestCutoff
