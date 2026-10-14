@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalOmegaCoefficientH0Core
+
 public import RequestProject.Mumford.OriginalS6CartierAlgebraProjectiveCore
 
 public import RequestProject.Mumford.OriginalS6CartierAlgebraCore
@@ -66,70 +68,6 @@ attribute [local instance] originalCartierAlgebraInstance
 
 variable (a : AffineCommonFrames (omegaLine C).sheaf (omegaLine C).sheaf)
 
-/-- The original dualizing coefficient module P on the actual finite
-Cartier divisor, in the original S6 quotient chart coordinates. -/
-abbrev originalOmegaCoefficientModule :=
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ(chartModule (originalDivisorOpens C E a)
-        (originalOmegaCocycle C E a), ⊤)
-
-/-- The genuine product-sheaf coefficient module T, with the SAME
-original dualizing atlas and the original squared cocycle. -/
-abbrev originalOmegaSquaredCoefficientModule :=
-    RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ(chartModule (originalDivisorOpens C E a)
-        (originalOmegaSquaredCocycle C E a), ⊤)
-
-/-- Original omega|E sections form a finite O_K-module, without a
-new global free-basis premise. -/
-theorem originalOmegaCoefficient_finite :
-    Module.Finite (𝓞 K) (originalOmegaCoefficientModule C E a) := by
-  exact curve_chart_finite C.toProjectiveFlatRelativeCurve E
-    (fun _ => rfl) (omegaLine C).sheaf (omegaLine C).rankOne
-    (originalOmegaCocycle C E a)
-    (originalOmegaRestrictedChartIso C E a)
-
-/-- Original omega²|E coefficient sections are likewise finite
-over O_K, proved from the ACTUAL tensor-squared sheaf. -/
-theorem originalOmegaSquaredCoefficient_finite :
-    Module.Finite (𝓞 K) (originalOmegaSquaredCoefficientModule C E a) := by
-  exact curve_chart_finite C.toProjectiveFlatRelativeCurve E
-    (fun _ => rfl) (omegaSquaredSheaf C)
-    (omegaSquared_locallyRankOne C)
-    (originalOmegaSquaredCocycle C E a)
-    (originalOmegaSquaredRestrictedChartIso C E a)
-
-/-- The true original omega|E H0 module is finite projective
-over O_K. Transport across the genuine H0-to-chart section
-equivalence, not across a determinant-class identity. -/
-theorem originalOmegaCoefficient_projective :
-    Module.Projective (𝓞 K) (originalOmegaCoefficientModule C E a) := by
-  haveI : Module.Projective (𝓞 K)
-      (HR (baseHom (E.ι ≫ C.f))
-        ((Scheme.Modules.pullback E.ι).obj (omegaLine C).sheaf) 0) :=
-    curveAcyclicQuotient_projective C.toProjectiveFlatRelativeCurve E
-      (omegaLine C).sheaf (omegaLine C).rankOne
-  exact Module.Projective.of_equiv
-    (quotientH0ToChartSections C E (omegaLine C).sheaf
-      (originalOmegaCocycle C E a)
-      (originalOmegaRestrictedChartIso C E a))
-
-/-- Exactly the same finite-projective argument for the actual
-omega²|E coefficient module; H1 does not enter because E is finite
-flat over the base. -/
-theorem originalOmegaSquaredCoefficient_projective :
-    Module.Projective (𝓞 K)
-      (originalOmegaSquaredCoefficientModule C E a) := by
-  haveI : Module.Projective (𝓞 K)
-      (HR (baseHom (E.ι ≫ C.f))
-        ((Scheme.Modules.pullback E.ι).obj (omegaSquaredSheaf C)) 0) :=
-    curveAcyclicQuotient_projective C.toProjectiveFlatRelativeCurve E
-      (omegaSquaredSheaf C) (omegaSquared_locallyRankOne C)
-  exact Module.Projective.of_equiv
-    (quotientH0ToChartSections C E (omegaSquaredSheaf C)
-      (originalOmegaSquaredCocycle C E a)
-      (originalOmegaSquaredRestrictedChartIso C E a))
-
 /-- The actual dualizing coefficient module is invertible over the
 finite divisor algebra B. The original affine cover of E and its
 true compactness follow from its original arithmetic atlas. -/
@@ -192,3 +130,5 @@ theorem originalOmegaTensorCoefficient_projective :
     ((originalOmegaCoefficientMultiplication C E a).symm.restrictScalars (𝓞 K))
 
 end ArithCoh.Mumford.OriginalS6Divisor
+
+/-! Uncompiled compatibility facade: original imports and unmoved declarations retained; focused core declarations re-exported above. -/

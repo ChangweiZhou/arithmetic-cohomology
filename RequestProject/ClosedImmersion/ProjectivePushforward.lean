@@ -1,4 +1,6 @@
 module
+
+public import RequestProject.Mumford.OriginalOmegaDivisorChartsCore
 public import RequestProject.ClosedImmersion.GlobalCoherence
 public import RequestProject.ClosedImmersion.ProjectiveChartModules
 public import RequestProject.ClosedImmersion.DerivedTransport
@@ -60,11 +62,6 @@ theorem arithmeticCurve_isSeparated : C.X.IsSeparated := by
   rw [← terminal.comp_from C.f]
   infer_instance
 
-/-- Quasi-compactness of the actual arithmetic curve follows from properness over the affine base. -/
-theorem arithmeticCurve_compactSpace : CompactSpace C.X := by
-  haveI := C.proper
-  exact QuasiCompact.compactSpace_of_compactSpace C.f
-
 /-- Actual coherent pushforward for a line bundle on the given arithmetic curve. -/
 theorem arithmeticCurve_pushforward_isFinitePresentation
     (L : C.X.Modules) {𝔘 : FiniteAffineCover C.X} (A : LineBundleAtlas L 𝔘) :
@@ -101,3 +98,5 @@ def arithmeticCurve_sheafH_linearEquiv (L : C.X.Modules) (q : ℕ) :
 end ArithmeticCurve
 
 end ArithCoh.ClosedImmersion
+
+/-! Uncompiled compatibility facade: original imports and unmoved declarations retained; focused core declarations re-exported above. -/

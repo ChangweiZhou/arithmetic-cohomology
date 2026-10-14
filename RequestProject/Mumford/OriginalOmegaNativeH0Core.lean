@@ -18,7 +18,7 @@ namespace ArithCoh.Mumford.OriginalS6Divisor
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
 
-local instance : Algebra (𝓞 K) Γ(E.D, ⊤) := (baseHom (E.ι ≫ C.f)).toAlgebra
+local instance originalOmegaNativeCartierAlgebra : Algebra (𝓞 K) Γ(E.D, ⊤) := (baseHom (E.ι ≫ C.f)).toAlgebra
 
 /-- Actual omega-restriction sections, with the literal divisor-algebra action. -/
 theorem originalOmega_nativeSections_invertible :

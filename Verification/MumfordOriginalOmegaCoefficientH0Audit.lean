@@ -1,0 +1,14 @@
+import RequestProject.Mumford.OriginalOmegaCoefficientH0Core
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaFrames
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaRestrictedChartIso
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredRestrictedChartIso
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaChartMultiplication
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaH0ToCoefficient
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredH0ToCoefficient
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaH0ToCoefficient_eq_intrinsic
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredH0ToCoefficient_eq_intrinsic
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaCoefficient_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredCoefficient_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaCoefficient_projective
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredCoefficient_projective
