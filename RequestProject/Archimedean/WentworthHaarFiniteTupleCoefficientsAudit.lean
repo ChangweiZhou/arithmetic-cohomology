@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthHaarFiniteTupleCoefficients
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haarFiniteDeterminantCoefficient_eq_principal_sum
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_finite_det_eq_sum_tuple_coefficients
