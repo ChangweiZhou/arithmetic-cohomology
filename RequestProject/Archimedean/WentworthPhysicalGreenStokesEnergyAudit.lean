@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartDbarEnergy
+
+#print axioms ArithCoh.Archimedean.test_directional_integration_by_parts
+#print axioms ArithCoh.Archimedean.test_localDbar_integration_by_parts
+#print axioms ArithCoh.Archimedean.chartIntegrationPair_stokes
+#print axioms ArithCoh.Archimedean.chartDirectional_comm
+#print axioms ArithCoh.Archimedean.integral_chartDirectional_mul_conj_symm
+#print axioms ArithCoh.Archimedean.test_localDbar_energy
