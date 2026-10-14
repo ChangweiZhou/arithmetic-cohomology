@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPrincipalSpecLineFrame
+
+-- Source-only; not a compiler or kernel receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_affineIdealSectionsTildeIso
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_principalSpecIdealLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsPrincipalSpecLineFrame
