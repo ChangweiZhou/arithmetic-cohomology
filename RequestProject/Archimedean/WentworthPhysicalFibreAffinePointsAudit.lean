@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreAffinePoints
+
+#print axioms ArithCoh.Archimedean.complexFibreMap_locallyOfFiniteType
+#print axioms ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_injective
+#print axioms ArithCoh.Archimedean.complexFibreAffineSections_finitePresentation
+#print axioms ArithCoh.Archimedean.complexFibreAffinePointHomeomorph
+#print axioms ArithCoh.Archimedean.complexFibreAffinePointHomeomorph_apply
