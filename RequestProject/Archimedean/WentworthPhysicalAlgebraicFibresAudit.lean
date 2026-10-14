@@ -1,0 +1,9 @@
+import RequestProject.RelativeCanonical.PullbackLocalFrames
+import RequestProject.Archimedean.AlgebraicFibres
+
+#print axioms ArithCoh.RelativeCanonical.pullback_locallyRankOne
+#print axioms ArithCoh.RelativeCanonical.pnTwist_locallyRankOne
+#print axioms ArithCoh.Archimedean.complexFibreDirectIso_hom_fst
+#print axioms ArithCoh.Archimedean.complexFibreMap_smoothOfRelativeDimensionOne
+#print axioms ArithCoh.Archimedean.complexLineDirectBaseChangeIso
+#print axioms ArithCoh.Archimedean.ComplexRationalPoint.toArithmetic_over

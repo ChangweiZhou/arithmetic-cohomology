@@ -1,9 +1,9 @@
 # Wentworth: current mathematical and validation gaps
 
-As of 2026-10-14 19:17 UTC. Branch: `codex/wentworth-branch`.
-Verified remote proof/publication baseline: [`07c0d73532c983edfe34687359b82e5e5d4cd46f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/07c0d73532c983edfe34687359b82e5e5d4cd46f).
+As of 2026-10-14 21:42 UTC. Branch: `codex/wentworth-branch`.
+Earlier verified proof/publication baseline: [`07c0d73532c983edfe34687359b82e5e5d4cd46f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/07c0d73532c983edfe34687359b82e5e5d4cd46f).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/07c0d73532c983edfe34687359b82e5e5d4cd46f/docs/DRR/WENTWORTH_BISECTION_GAP_REGISTER_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. The latest update includes a bounded exact three-source Green-chart prerequisite recheck and ordinary seven-report audit. No broad rebuild or CI work was performed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/07c0d73532c983edfe34687359b82e5e5d4cd46f/docs/DRR/WENTWORTH_BISECTION_GAP_REGISTER_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. The latest previously published prefix is PNTwist at `1df08a4f214c42bcac95a3eb6a0d554c15bd558c`; the chronological updates below record the intervening focused checks. This update adds the checked original AlgebraicFibres producer and six-report standard-axiom audit, retaining the separately checked import-preserving pullback-frame facade and exact donor cores. No broad rebuild or CI work was performed.
 
 ## Checked and published; remove from the open queue
 
@@ -99,3 +99,12 @@ Unchanged CoordinateOverlap and FiniteChartTrivial passed focused checks with si
 ## 2026-10-14 21:04 UTC: original projective twist carrier
 
 The unchanged PNTwist producer passed with four standard-axiom reports for its actual standard-chart restriction, section restriction, overlap transition and zero-twist unit isomorphism. The original projective twist carrier and its prerequisite closure are now executable for exact cross-branch reuse, including Mumford's ambient canonical path and Wentworth's pullback/evaluated-frame geometry. Original PullbackLocalFrames and the complex-fibre atlas/finite-partition chain remain to be restored or specifically validated. This does not establish the physical global metric/domain or determinant joins.
+
+
+### 2026-10-14: original algebraic fibre and pullback-frame interface checked
+
+The original AlgebraicFibres source now passes a bounded producer check and six-target standard-axiom audit. The original PullbackLocalFrames imports are preserved by a checked facade reexporting the exact previously checked PullbackLocalFramesCore and ProjectiveCanonicalLineCore declarations; no duplicate definitions or weakened interfaces were substituted. Native core provenance is Faltings for the pullback core and Mumford for the canonical core, with exact source/config/artifact-qualified reuse. The facade passed its own producer before the final retained-facade AlgebraicFibres/audit round.
+
+Checked scope: actual generic and complex scheme fibres of the same arithmetic curve, pullback-pasting comparison, actual base-changed line sheaf, and conditional smooth relative dimension one from an explicit generic-fibre hypothesis. Smoothness is not inferred from flatness. The official Smooth dependency closure was restored by a single bounded vendor-cache retrieval, preserving every prior artifact mapping. No whole-branch build is claimed.
+
+Remaining physical gap: analytic evaluation topology, manifold/compactness construction, finite evaluated frames and partition coefficient tests, prescribed Arakelov metric and global weak-domain/formal-adjoint identification. The algebraic point carrier alone supplies none of these analytic conclusions. Next original donors are AffineComplexPoint and AffineSchemePoint. The compatibility of unrelated broad PNSerreDuality imports has not been checked.
