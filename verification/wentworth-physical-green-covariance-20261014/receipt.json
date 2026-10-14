@@ -1,0 +1,23 @@
+{
+  "status": "covariance passed; Stokes passed; DbarEnergy blocked before compiler",
+  "source_pin": "0e52d1e69a7d59df6543a15d48eda119b6a186af",
+  "checked_sources": {
+    "RequestProject/Archimedean/ChartWirtingerCovariance.lean": "0dd425da98f89ed8ac650c70b4f35c07123024cf031a4aad5ed2fab4a4449617",
+    "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d",
+    "RequestProject/Archimedean/ChartStokes.lean": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d"
+  },
+  "covariance_compiler_calls": 3,
+  "covariance_audit_reports": 6,
+  "stokes_compiler_calls": 1,
+  "stokes_energy_audit_reports": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "covariance_capture_sha256": "7d72dddc07a77d823942428a57daac46c3545b24b665048dbb607e2f295afdc5",
+  "stokes_terminal_sha256": "d24853540be82f6ef9ef4dcae2fe6bc68e71ea400b5577b435630068f7c3b6f9",
+  "energy_blocker": "Mathlib.Analysis.Analytic.IteratedFDeriv: target out-of-date; own-header no-build setup exit 3; no Energy compiler call",
+  "whole_branch_build": false,
+  "compiled_artifacts_published": false
+}

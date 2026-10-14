@@ -1,0 +1,64 @@
+{
+  "status": "PASSED_EXACT_THREE_SOURCE_PREFIX_AND_ORDINARY_AUDIT",
+  "checked_at_utc": "2026-10-14T19:16:31.871833+00:00",
+  "source_branch": "codex/wentworth-branch",
+  "source_pin": "0e52d1e69a7d59df6543a15d48eda119b6a186af",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "limits": {
+    "seconds_per_source": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "maximum_heartbeats": 200000
+  },
+  "compiler_calls": 4,
+  "audit_reports": 7,
+  "audit_allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources": [
+    {
+      "source": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "source_sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "exit_code": 0,
+      "compiler_seconds": 8.929291441003443,
+      "compiler_log_sha256": "fd15ce6cfa5df5b6cd0c39830802a4a01b98e2fa2b2ed1bbe863a21f973e3b3e",
+      "actual_imports_sha256": "c20996f3174b35ce8123696bf04cb814f31f7b1c826ea5aec4c1cea6db75edd4"
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "source_sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "exit_code": 0,
+      "compiler_seconds": 7.303603404012392,
+      "compiler_log_sha256": "24b721046c8c3738b65fc967773829f036a955f30d7e79fbaf20acfed9279329",
+      "actual_imports_sha256": "8c078cea12752a7e01739234362fa8e263f42e7372e12fe9884a2cf9353b6265"
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartForms.lean",
+      "source_sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "exit_code": 0,
+      "compiler_seconds": 5.610935700999107,
+      "compiler_log_sha256": "070fddc580a4e98487dd40739c01f00939b9cda4fa6115a9263809b142fd2e42",
+      "actual_imports_sha256": "af557e413dfefbafa162169b3cd9558f4299f6be33397cb3ee2507a1663d00dc"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthPhysicalGreenChartPrefixAudit.lean",
+      "source_sha256": "88885acd896d7cd94bff5aa6e24f5aceae783424a0cb54300e9da38a416c40a1",
+      "exit_code": 0,
+      "compiler_seconds": 6.977847777001443,
+      "compiler_log_sha256": "fa2b40eaa04c69e36ad9a29b518c027c35f44b07d380b8f95dba2c3502a13e2d",
+      "actual_imports_sha256": "2ffa6e6037163dc113bdb1c6d92cbc10f20a80927b19c05a5d5246b81f2af670"
+    }
+  ],
+  "round_receipt_sha256": "ee257d262c7bb096620a7a9c1862e94914db9d40308df0d1285e202351c0aa00",
+  "scope": "Restored the exact TestFunctionDerivative -> ChartWirtinger -> ChartForms prefix on the existing original physical Green dependency chain. The three source bodies were unchanged from both the existing branch and their exact historical successes.",
+  "warning": "ChartForms reports one non-failing unused simp argument map_mul at line 73; unchanged historical source was retained.",
+  "not_established": [
+    "Current executable acceptance of ComplexFibreScalarExteriorGreenBulk or the full exterior continuation closure",
+    "The geometric mean-zero relative RQ receiver",
+    "Global Arakelov metric/outward-normal identification",
+    "Primed-zeta/Fredholm or normalized limiting factor 1/2"
+  ]
+}
