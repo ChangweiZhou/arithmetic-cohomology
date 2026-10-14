@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.ConormalBasis
+
+#print axioms ArithCoh.RelativeCanonical.regularEquationFamily_relations
+#print axioms ArithCoh.RelativeCanonical.familyClass_linearIndependent
+#print axioms ArithCoh.RelativeCanonical.regularConormalBasis

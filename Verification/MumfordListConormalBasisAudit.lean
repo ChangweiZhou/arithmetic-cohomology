@@ -1,0 +1,4 @@
+import RequestProject.RelativeCanonical.ListConormalBasis
+
+#print axioms ArithCoh.RelativeCanonical.regularEquationFamily_of_isWeaklyRegular
+#print axioms ArithCoh.RelativeCanonical.listConormalBasis
