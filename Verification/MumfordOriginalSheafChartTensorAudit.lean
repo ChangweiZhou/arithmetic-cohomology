@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.ChartTensorCore
+
+#print axioms ArithCoh.RelativeCanonical.sheafTensor
+#print axioms ArithCoh.RelativeCanonical.sheafTensorHomEquiv
+#print axioms ArithCoh.RelativeCanonical.chartTensorPresheafMap
+#print axioms ArithCoh.RelativeCanonical.chartTensorPresheafMap_bijective
+#print axioms ArithCoh.RelativeCanonical.chartTensorIso

@@ -1,0 +1,4 @@
+import RequestProject.RelativeCanonical.TensorLocalFramesCore
+
+#print axioms ArithCoh.RelativeCanonical.chartModule_locallyRankOne
+#print axioms ArithCoh.RelativeCanonical.sheafTensor_locallyRankOne
