@@ -91,3 +91,7 @@ Unchanged LocalizationRestriction and CoordinateFrame passed focused validation 
 ## 2026-10-14 20:57 UTC: original basic sections and intersection frames
 
 Unchanged BasicSectionLocalization and IntersectionFrame passed focused checks with six standard-axiom reports. Actual Proj basic-section localization/restriction and product-open coordinate-frame bijections/restrictions are restored on their original interfaces. The next original shared donors are CoordinateOverlap and FiniteChartTrivial, then PNTwist. These are prerequisites for actual evaluated line-frame transitions and finite partitions, not completion of the global metric, surface-domain or physical determinant identifications.
+
+## 2026-10-14 21:01 UTC: original frame overlap and trivial cocycle
+
+Unchanged CoordinateOverlap and FiniteChartTrivial passed focused checks with six standard-axiom reports. Actual ratio-unit values, integer-power frame transition/cocycle formulas and the trivial-cocycle sheaf equivalence are restored. The next original shared target is PNTwist with its literal standard-chart restriction/transition maps. The global evaluated frame/finite-partition, metric/domain and physical Green/determinant joins remain open.
