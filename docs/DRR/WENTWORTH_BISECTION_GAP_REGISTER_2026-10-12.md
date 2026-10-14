@@ -43,3 +43,9 @@ The reconciled completed sewing/rank-one/finite-determinant/reduced-inverse pack
 The original ChartWirtingerCovariance and ChartComplementaryWirtingerCovariance sources now have fresh successful focused checks. WentworthPhysicalGreenCovarianceAudit prints six reports, all confined to propext, Classical.choice and Quot.sound. Actual one-form and complementary two-form pullback covariance is derived from the real derivative and analytic coordinate map, retaining the original orientation. ChartStokes also has a fresh successful focused check.
 
 The initial ChartDbarEnergy setup blocker was resolved by a bounded official Symmetric/IteratedFDeriv cache retrieval, appending exactly eight artifacts while preserving all 25,774 previous mappings. At 19:50 UTC ChartDbarEnergy and the six-report Stokes/energy audit both passed focused validation. The audit is confined to propext, Classical.choice and Quot.sound. This closes that local restoration dependency; no entire physical-chain acceptance follows. The physical Green weighted-adjoint chain, geometric RQ attachment, outward-normal/global metric and physical primed-zeta/Fredholm comparison remain open. No broad build is certified.
+
+## 2026-10-14 19:54 UTC: original flat formal adjoint
+
+ChartDbarAdjoint and the four-report WentworthPhysicalGreenFlatAdjointAudit passed exact focused checks. The genuine flat Hermitian pairing is conjugate-linear in its first argument; integration by parts derives formal adjoint −∂ and the exact composite −Δ/4. All four reports use only propext, Classical.choice and Quot.sound.
+
+The next original dependency is the Rellich-side prefix needed alongside this checked adjoint by ChartDpartialEnergy. Global weighted adjoint/domain, exterior Green attachment and physical determinant comparison are still open. No whole-branch build is claimed.

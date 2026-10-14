@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ChartDbarAdjoint
+
+#print axioms ArithCoh.Archimedean.chartHermitianPair_directional
+#print axioms ArithCoh.Archimedean.chartDbar_formalAdjoint
+#print axioms ArithCoh.Archimedean.chartDpartial_dbar
+#print axioms ArithCoh.Archimedean.chartDbar_adjoint_comp
