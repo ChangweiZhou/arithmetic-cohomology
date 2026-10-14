@@ -1,0 +1,6 @@
+import RequestProject.SerreLambda.IntegralDeterminantDataBasisChange
+
+#print axioms ArithCoh.SerreLambda.integralDeterminantData_rank_eq
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataTargetBasis_detIdeal
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataBasisChange
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataBasisChange_apply
