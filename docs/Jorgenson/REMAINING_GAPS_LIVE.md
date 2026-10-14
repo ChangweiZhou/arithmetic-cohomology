@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 14:45 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 15:08 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file raw heat/Mellin scaling publication described below; no new Lean, setup, cache or CI work was performed for publication.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file positive-heat Mellin convergence publication below; no new Lean, setup, cache or CI work was performed for publication.
 
 ## Checked and published; remove from the open queue
 
@@ -20,7 +20,13 @@ At 2026-10-14 14:31:27 UTC, focused run `actual39169` and ordinary audit3 accept
 
 For real a, b>0 and t>0, the actual raw positive heat equals Theta(4πt/b)−1. For complex s with Re(s)>1 its Mellin transform is (4π/b)^(-s) Lambda(s). Audit3 uses only propext, Classical.choice and Quot.sound; source-bound reconciliation covered 51 families/714 artifacts. Capture SHA256: `fa8c241ce634e385fc10727285cb9a87315cadbb6b6db02ca0c0e020aeda9d23`; independent review SHA256: `4940481a869de80aacc6d2dde036134f908263cf107b516a3dfcf57a8e717bf2`.
 
-These two core sources and their exact six-file source/facade/audit/note packet are **published with this status update**. See [the positive heat identity Core](../../RequestProject/Jorgenson/ForwardHeatPositiveFunctionIdentityCore.lean), [the raw Mellin scaling Core](../../RequestProject/Jorgenson/ForwardEllipticAreaOneMellinScalingCore.lean) and [the checked-result note](GENERAL_PERIOD_RAW_MELLIN_SCALING_CHECKED_20261014.md). Their two reviewed import-preserving compatibility facades remain explicitly uncompiled. No Gamma division, raw spectral-zeta identity or near-zero continuation follows merely from the two accepted statements.
+These two core sources and their exact six-file source/facade/audit/note packet were published at [`17443e2c`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/17443e2c587738892856c2c9ada8d388e1e88dee). See [the positive heat identity Core](../../RequestProject/Jorgenson/ForwardHeatPositiveFunctionIdentityCore.lean), [the raw Mellin scaling Core](../../RequestProject/Jorgenson/ForwardEllipticAreaOneMellinScalingCore.lean) and [the checked-result note](GENERAL_PERIOD_RAW_MELLIN_SCALING_CHECKED_20261014.md). Their two reviewed import-preserving compatibility facades remain explicitly uncompiled. No Gamma division, raw spectral-zeta identity or near-zero continuation follows merely from the two accepted statements.
+
+## Newly checked positive-heat Mellin convergence: published
+
+Focused run `actual31901`, final 2026-10-14 15:05:06 UTC, and ordinary audit5 accepted the five original generic declarations for positive-gap heat decay, positive-heat continuity, the small-time O(t^(-1)) bound, exponential decay at infinity and genuine MellinConvergent on Re(s)>1. All five complete statements and proof bodies are unchanged. The audit reports only propext, Classical.choice and Quot.sound; source-bound reconciliation covered eleven families/154 artifacts. Capture SHA256: `65bf1ed58f348824eb64d2acd64e81a47df52ff993bf1629679f6ffefea8d79d`; independent review SHA256: `822dcfe8bb162af0d1258ea0d5cf69bd779e32dd852e738d6c0c1fbcb7556c23`.
+
+The exact six-file source/facade/audit/note packet is published with this update. See [the positive Mellin convergence Core](../../RequestProject/Jorgenson/ForwardHeatPositiveMellinConvergenceCore.lean) and [the checked-result note](GENERAL_PERIOD_POSITIVE_MELLIN_CONVERGENCE_CHECKED_20261014.md). The three reviewed import-preserving compatibility facades remain explicitly uncompiled. Applying these generic facts to the already checked actual spectral control does not assume inverse-power summability or a two-term expansion. The next authored inverse-power/complex-Dirichlet receiver remains unvalidated.
 
 ## Next mathematical/validation joins
 
@@ -40,4 +46,4 @@ These two core sources and their exact six-file source/facade/audit/note packet 
 
 ## Validation/publication boundary
 
-Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through raw positive heat/Mellin scaling is published. The next five-declaration positive-Mellin convergence prefix remains source-only and uncompiled. Aggregate facade/import compatibility and a whole-branch build remain unverified. No new proof execution or publication grant is created by this status refresh.
+Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through raw positive heat/Mellin scaling and the generic positive-heat Mellin convergence prefix is published. The immediate authored inverse-power/complex-Dirichlet receiver remains unvalidated. Aggregate facade/import compatibility and a whole-branch build remain unverified. No new proof execution or publication grant is created by this status refresh.

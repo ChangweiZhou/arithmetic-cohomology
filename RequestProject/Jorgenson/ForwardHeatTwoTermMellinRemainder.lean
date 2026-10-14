@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatPositiveMellinConvergenceCore
+
 public import RequestProject.Jorgenson.ForwardHeatPositiveFunctionIdentityCore
 
 public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
@@ -29,12 +31,6 @@ variable {ι : Type*} {eigenvalue : ι → ℝ}
 
 
 
-theorem SpectralControl.positiveHeatFunction_continuousOn (S : SpectralControl eigenvalue) :
-    ContinuousOn (positiveHeatFunction eigenvalue) (Ioi 0) := by
-  have h : ContinuousOn
-      (fun t => spectralTrace eigenvalue t - (Nat.card (ZeroIndex eigenvalue) : ℝ)) (Ioi 0) :=
-    S.trace_continuousOn.sub continuousOn_const
-  exact Complex.continuous_ofReal.comp_continuousOn h
 
 def twoTermHeatRemainder (eigenvalue : ι → ℝ) (E : TwoTermExpansion eigenvalue)
     (a : ℝ) (t : ℝ) : ℂ :=

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatPositiveMellinConvergenceCore
+
 public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
 
 public import RequestProject.Jorgenson.ForwardHeatSpectralCounting
@@ -21,13 +23,5 @@ variable {ι : Type*} {eigenvalue : ι → ℝ}
 
 
 
-theorem SpectralControl.exists_positive_heat_decay (S : SpectralControl eigenvalue) :
-    ∃ gap > 0, ∀ t : ℝ, 1 ≤ t →
-      (∑' i : PositiveIndex eigenvalue, Real.exp (-t * eigenvalue i.val)) ≤
-        Real.exp (-(t-1)*gap) *
-          (∑' i : PositiveIndex eigenvalue, Real.exp (-eigenvalue i.val)) := by
-  obtain ⟨gap,hgap,hbound⟩ := S.exists_positive_gap
-  refine ⟨gap,hgap,fun t ht => ?_⟩
-  simpa only [neg_mul,one_mul] using S.positive_heat_decay hbound (by norm_num : (0 : ℝ) < 1) ht
 
 end ArithCoh.Jorgenson.ForwardHeatZeta
