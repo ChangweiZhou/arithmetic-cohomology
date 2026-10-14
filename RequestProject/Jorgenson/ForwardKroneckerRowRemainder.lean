@@ -21,7 +21,8 @@ leaves exactly
 The right side is an exponentially decaying, explicit eta-product row.
 Neither a Kronecker finite part nor an eta determinant value is assumed.
 This module does not yet prove uniform convergence in the zeta parameter
-or the full sum over m. Source-level candidate; no Lean compilation.
+or the full sum over m. Its continuum normalization is attached by
+ForwardKroneckerActualRowAtOne.
 -/
 
 @[expose] public noncomputable section
@@ -59,11 +60,12 @@ theorem kroneckerRowRemainder_eq (m : ℝ) (hm : 0 < m) :
     nlinarith [Real.pi_pos]
   have hq : (1 : ℂ) - (kroneckerNome m : ℂ) ≠ 0 := by
     exact_mod_cast (sub_pos.mpr hq1).ne'
+  dsimp only [kroneckerNome] at hq
   have hrow := (quadraticRow_hasSum m hm).tsum_eq
   unfold kroneckerRowRemainder kroneckerRowSum
     kroneckerRowIntegral kroneckerNome
   rw [hrow]
-  field_simp [hm0, hq]
-  ring
+  generalize hnome : (Real.exp (-2 * Real.pi * m) : ℂ) = q at hq ⊢
+  field_simp [hm0, hq] <;> ring
 
 end ArithCoh.Jorgenson.ForwardKronecker

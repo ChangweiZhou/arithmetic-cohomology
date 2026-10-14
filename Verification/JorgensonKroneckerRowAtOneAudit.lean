@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms quadraticRow_hasSum
+#print axioms kroneckerRowRemainder_eq
+#print axioms actualRealRowKernel_one_integral_unit
+#print axioms actualRealRowKernel_one_integral_full
+#print axioms actualRealRowKernel_one_even
+#print axioms actualRealRowKernel_one_integral_half

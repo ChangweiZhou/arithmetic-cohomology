@@ -21,7 +21,8 @@ half-line integral and the full real-line integral from evenness.
 These are prerequisites for identifying the actual real row with
 the already staged complex cotangent Mittag-Leffler row formula.
 
-No Lean compilation or kernel audit. Source-level candidate.
+The actual continuum normalization is proved from the original integral;
+validation status is recorded separately in the accompanying audit note.
 -/
 
 @[expose] public noncomputable section
@@ -40,7 +41,7 @@ theorem actualRealRowKernel_one_integral_unit :
   simp_rw [heq]
   rw [h]
   norm_num [Real.Gamma_one, Real.Gamma_one_half_eq,
-    Real.sq_sqrt Real.pi_pos.le]
+    Real.sq_sqrt Real.pi_pos.le, Real.mul_self_sqrt Real.pi_pos.le]
 
 /-- The actual continuum contribution to the m-th square Epstein row
 is pi/m. All dependence on m is via the proved scaling substitution. -/
@@ -51,15 +52,16 @@ theorem actualRealRowKernel_one_integral_full (m : ℝ)
       actualRealRowKernel m 1 x =
         (1 / m ^ 2) * actualRealRowKernel 1 1 (x / m) := by
     simp only [actualRealRowKernel, Real.rpow_one]
-    field_simp [hm.ne']
-    ring
+    have hd : m ^ 2 + x ^ 2 ≠ 0 :=
+      ne_of_gt (add_pos_of_pos_of_nonneg (sq_pos_of_pos hm) (sq_nonneg x))
+    have hs : 1 + (x / m) ^ 2 ≠ 0 := by positivity
+    field_simp [hm.ne', hd, hs] <;> ring
   simp_rw [heq]
   rw [integral_const_mul,
     Measure.integral_comp_div (actualRealRowKernel 1 1) m,
     abs_of_pos hm, smul_eq_mul,
     actualRealRowKernel_one_integral_unit]
-  field_simp [hm.ne']
-  ring
+  field_simp [hm.ne'] <;> ring
 
 /-- The actual row kernel at p=1 is even; this is not an assumption
 about a hypothetical model heat trace. -/
@@ -84,7 +86,7 @@ theorem actualRealRowKernel_one_integral_half (m : ℝ)
     calc
       (∫ x : ℝ in Iic 0, f x) =
           ∫ x : ℝ in Ioi 0, f (-x) := by
-            exact (integral_comp_neg_Ioi 0 f).symm
+            simpa only [neg_zero] using (integral_comp_neg_Ioi 0 f).symm
       _ = _ := by
         apply setIntegral_congr_fun measurableSet_Ioi
         intro x hx
