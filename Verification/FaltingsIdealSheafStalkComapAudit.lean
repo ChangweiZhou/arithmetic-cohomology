@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.IdealSheafStalkComap
+#print axioms ArithCoh.Faltings.Calculus.idealSheaf_comap_germ_on_affineSource
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_stalkKernel_germ_at_equal_point
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_comap_germ_eq_stalkKernel_image
