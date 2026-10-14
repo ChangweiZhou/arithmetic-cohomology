@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticPoleClearedAnalyticCore
+
 public import RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinCore
 
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinEpstein
@@ -53,13 +55,6 @@ theorem originalAreaOneThetaFEPair_symm
   congr 1 <;> simp
 
 
-/-- F is an entire function supplied by the actual theta
-Poisson functional equation, not by analytic continuation
-of a conjectural spectral special value. -/
-theorem originalAreaOneCompletedMellin₀_differentiable
-    (a b : ℝ) (hb : 0 < b) :
-    Differentiable ℂ (originalAreaOneCompletedMellin₀ a b hb) :=
-  (originalAreaOneThetaFEPair a b hb).differentiable_Λ₀
 
 theorem originalAreaOneCompletedMellin₀_functional_equation
     (a b : ℝ) (hb : 0 < b) (s : ℂ) :
