@@ -1,0 +1,8 @@
+import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
+
+#print axioms ArithCoh.RelativeCanonical.pnTwist_locallyRankOne
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormalDeterminant
+#print axioms ArithCoh.RelativeCanonical.arithmeticNormalDeterminant
+#print axioms ArithCoh.RelativeCanonical.arithmeticAmbientCanonical_locallyRankOne
+#print axioms ArithCoh.RelativeCanonical.omegaAdj
+#print axioms ArithCoh.RelativeCanonical.omegaAdj_locallyRankOne
