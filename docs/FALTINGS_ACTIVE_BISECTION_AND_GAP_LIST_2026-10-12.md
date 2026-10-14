@@ -1,6 +1,6 @@
 # Faltings: current mathematical and validation gaps
 
-As of 2026-10-14 19:49 UTC. Branch: `codex/faltings-branch`.
+As of 2026-10-14 20:13 UTC. Branch: `codex/faltings-branch`.
 Verified remote proof/publication baseline: [`adcde908ea468ea210794ad09bede65ab14d4015`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/adcde908ea468ea210794ad09bede65ab14d4015).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/adcde908ea468ea210794ad09bede65ab14d4015/docs/FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This update includes the narrowly checked actual vertical-component geometry described below; no whole-branch or CI claim is made.
@@ -10,6 +10,8 @@ This is the authoritative current register; earlier “current”, “next” an
 The actual horizontal/vertical local stalk, ideal, quotient, residue-field and length chain now feeds the exact finite sum. [OriginalHorizontalVerticalFiniteContribution.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/adcde908ea468ea210794ad09bede65ab14d4015/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalFiniteContribution.lean) proves `originalHorizontalVertical_finiteContribution_actual` at the baseline. This closes the stated local finite-contribution task; it does not construct a regular surface's component, its self-intersection or the volume-exact arithmetic Euler-characteristic row.
 
 The original height-one point now produces its actual reduced fibre component, literal closed immersion and kernel, original point closure, proper morphism to the intrinsic finite residue field and same-map base factorization. [Exact checked scope](Faltings/ORIGINAL_VERTICAL_COMPONENT_GEOMETRY_2026-10-14.md): producer and audit8 passed. This closes the component-construction/immersion prerequisite of item 1, not regular-to-Cartier or RR.
+
+The first local algebra prerequisite is also checked: [principal maximal ideal implies principal ideal ring](Faltings/LOCAL_PRINCIPAL_MAXIMAL_IDEAL_2026-10-14.md), including nonreduced quotients. Quotient/Nakayama attachment to the actual prime stalk, regularity and dimension remain open; this does not close item 1.
 
 ## Corrected foundational Riemann–Roch reuse
 
