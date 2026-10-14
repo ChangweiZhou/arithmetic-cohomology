@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalS6CartierAlgebraProjectiveCore
+
 public import RequestProject.Mumford.OriginalS6CartierAlgebraCore
 
 public import RequestProject.Mumford.OriginalS6CanonicalDivisorNormInput
@@ -61,22 +63,6 @@ variable {K : Type} [Field K] [NumberField K]
 /-! The same original Cartier algebra and its direct finite-morphism finiteness proof
 are re-exported from OriginalS6CartierAlgebraCore. This broad facade is uncompiled. -/
 attribute [local instance] originalCartierAlgebraInstance
-
-/-- More strongly, the same actual finite-divisor algebra is
-PROJECTIVE over O_K. Its cohomological source is projective by
-finite flatness and the unit sheaf; the integral H0-to-sections
-equivalence transports that projectivity to the actual B. -/
-theorem originalCartierAlgebra_projective :
-    Module.Projective (𝓞 K) Γ(E.D, ⊤) := by
-  haveI := curve_unit_H0_finite C.toProjectiveFlatRelativeCurve E
-  haveI : Module.Projective (𝓞 K)
-      (HR (baseHom (E.ι ≫ C.f))
-        (SheafOfModules.unit E.D.ringCatSheaf) 0) :=
-    H0_projective E (SheafOfModules.unit E.D.ringCatSheaf)
-      (locallyRankOne_unit E.D)
-  exact Module.Projective.of_equiv
-    ((H0LinearEquiv (baseHom (E.ι ≫ C.f)) (fun _ => rfl)
-      (SheafOfModules.unit E.D.ringCatSheaf)).trans (unitSecEquiv E))
 
 variable (a : AffineCommonFrames (omegaLine C).sheaf (omegaLine C).sheaf)
 
