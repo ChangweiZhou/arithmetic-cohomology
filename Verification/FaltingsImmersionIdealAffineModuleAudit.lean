@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.ImmersionIdealAffineModule
+
+#print axioms ArithCoh.Faltings.Calculus.immersionIdealSectionsIso
+#print axioms ArithCoh.Faltings.Calculus.immersionIdealSectionsIso_inv_inclusion
+#print axioms ArithCoh.Faltings.Calculus.immersionIdealSections_finitePresentation
