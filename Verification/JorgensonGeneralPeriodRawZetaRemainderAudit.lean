@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinMellinRemainderAnalyticCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.twoTermHeatRemainder_locallyIntegrableOn
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder_norm_le
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder_isBigO_zero
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.twoTermHeatRemainder_isBigO_exp
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.twoTermHeatRemainder_mellinConvergent
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.twoTermHeatRemainder_mellin_differentiableAt
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder_differentiableAt

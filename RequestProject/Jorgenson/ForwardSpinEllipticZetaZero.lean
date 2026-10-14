@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalSpinMellinRemainderAnalyticCore
+
 public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
 
 public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControl
@@ -53,18 +55,6 @@ namespace ArithCoh.Jorgenson.ForwardFlatTorus
 open ArithCoh.Jorgenson.ForwardHeatZeta
 
 
-/-- The genuine heat-Mellin remainder is differentiable all the way
-across zero, on the open half-plane Re(s)>-1. -/
-theorem originalSpinMellinRemainder_differentiableAt
-    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
-    {s : ℂ} (hs : -1 < s.re) :
-    DifferentiableAt ℂ (originalSpinMellinRemainder a b hb ε δ) s := by
-  have h := (originalSpinSpectralControl a b hb ε δ).
-    twoTermHeatRemainder_mellin_differentiableAt
-      (originalSpinTwoTermExpansion a b hb ε δ)
-      (a := (1 : ℝ)) (by norm_num) (by norm_num)
-      (s := s) (by simpa using hs)
-  exact h
 
 /-- The ACTUAL regularized spin zeta near s=0. The factor
 s/Gamma(s+1) is the removable-at-zero normalization of 1/Gamma(s),
