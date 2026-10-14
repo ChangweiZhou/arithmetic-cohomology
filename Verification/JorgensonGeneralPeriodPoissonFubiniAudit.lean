@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticPoissonFubiniCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualQuadratic
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualCoercivity
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualCoercivity_pos
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualQuadratic_coercive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussian_le_isotropic
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussian_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonA
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonB
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonA_pos
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonB_pos
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonA_mul_bsq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinOriginalHeatExponent_eq_PoissonQuadratic
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDualPoissonExponent_eq_originalMetric
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinPoissonJacobian_real_eq_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinPoissonJacobian_complex_eq_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonKernel
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonMixedKernel
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualKernel
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhase_norm_one
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonMixedKernel_norm
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonMixedKernel_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualKernel_norm
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualKernel_summable

@@ -1,0 +1,15 @@
+# Original general-period two-stage heat Poisson identity checked
+
+On 14 October 2026, ForwardSpinEllipticTwoStagePoissonCore passed focused checking, followed by four ordinary axiom reports using only propext, Classical.choice, and Quot.sound, with no sorryAx. Independent acceptance rehashed the complete 12-family, 168-artifact donor closure. This is exact focused validation, not a full branch build.
+
+The four checked public results are originalSpinPoisson_firstRow, originalSpinPoisson_secondRow, spinHalfHeat_eq_complexDoubleSum, and spinHalfFourierHeat_twoStagePoisson. They apply the actual shifted/modulated one-dimensional Gaussian Poisson formula twice, first in n with A=4*pi*t/b^2 and then in m with B=4*pi*t and frequency -a*l. The true dual center is k+a*l. Independently checked Gaussian norm majorants justify both Fubini rearrangements. The final exact coefficient is b/(4*pi*t), multiplying the literal original dual Gaussian with exponential phase exp(2*pi*i*(k*halfTwist(epsilon)+l*halfTwist(delta))).
+
+All 13 original declaration signatures and all five private definition bodies are unchanged. The proof-only normalizations use forward cast-real exponential identities, direct exponent comparison without the excluded holonomy theorem, the correct mixed-sum interchange orientation, and explicitly typed final dual-sum interchange/product equalities. The failed inference-timeout source and complete run evidence were preserved. The successful check retained the original 200000 heartbeat limit and the existing 180-second, 6500-MiB, single-thread protocol.
+
+The original ForwardSpinEllipticTwoStagePoisson module remains an explicitly uncompiled compatibility facade, preserving all six original public imports and adding the checked Core. Its inherited broad cover and holonomy chains are not certified by this packet. The checked Core uses only the already accepted narrow Gaussian, heat-summability, algebra, and Fubini donors.
+
+The next work is to qualify the exact pairedOriginalSpinHeat_eq_original reindexing donor and the original ThetaPoisson reciprocal/time-change receiver. The quarter-turn integer indexing and b/(4*pi) time normalization must remain literal. This packet does not establish the later theta equation or determinant.
+
+The raw differential spectrum remains 4*pi^2/b^2*((n-a*m)^2+(b*m)^2). Probability normalization of quotient L2 measure does not rescale that operator. The auxiliary unit-area eigenvalue is b times the raw eigenvalue, an analytic normalization rather than a newly constructed area-one geometric operator. The later actual near-zero continuation Z_raw(s)=b^s*Z_aux(s), and hence the target b^2*norm(eta(a+i*b))^4, remain separate. No physical area-one operator, intrinsic Dolbeault, Quillen, or geometric family claim is made.
+
+Source pin: 95ddc3616c2f6fca7d8dc8fdad7186cb158576db. Successful run: actual77096, final compiler terminal 2026-10-14T12:17:14.104059Z, verification/general-period-two-stage02/CAPTURE.json. This note supersedes old candidate prose only for the exact accepted Core. All external publication remains held.

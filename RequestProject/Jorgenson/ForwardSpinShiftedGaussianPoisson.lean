@@ -90,9 +90,10 @@ theorem shiftedModulatedGaussian_poisson
     dsimp [C,B]
     field_simp [hA0]
     ring_nf
-    simp [Complex.I_sq]
-    ring
+    simp [Complex.I_sq] <;> ring
   have hp := Complex.tsum_exp_neg_quadratic hAcomplex B
+  have hhalf : (((1 / 2 : ℝ) : ℂ)) = (1 / 2 : ℂ) := by norm_num
+  rw [← hhalf] at hp
   calc
     (∑' n : ℤ, shiftedModulatedGaussian A u v n) =
         Complex.exp C *

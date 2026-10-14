@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSmoothClosure
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusHasPartial0
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusHasPartial1
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusC2Derivatives
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Laplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPullback_eq_vec
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Laplacian_pullback
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Laplacian_eq_differentialValue
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorus_fourierCoeff_eq_inner
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Laplacian_fourierCoeff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Laplacian_mem_closed_graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_hasPartial0
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_hasPartial1
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomialC2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomialC2_laplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusC2Graph_closure

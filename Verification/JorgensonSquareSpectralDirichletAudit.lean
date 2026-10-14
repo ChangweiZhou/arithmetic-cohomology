@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.ForwardSquareSpectralZetaDirichletCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.spectralTrace
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.ZeroIndex
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.positiveHeatFunction
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFrequency_zero_card
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusSpectral_zero_card
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareTorusFourierHeat_eq_gaussian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveHeat_eq_theta
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareFourierHeat_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveHeat_hasSum
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveIndex_inversePower_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveHeat_mellin
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareRegularizedZeta_hasSum
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareRegularizedZeta_dirichlet

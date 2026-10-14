@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardKroneckerRowExpressionFinitePart
+
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.kronecker_double_arg_tendsto_one
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.kronecker_real_zeta_regular_tendsto
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.kronecker_gamma_factor_slope_tendsto
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.originalKroneckerZetaPoleTerm_subtraction
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.originalKroneckerZetaPoleTerm_finitePart
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.square_zeta_two_argument_tendsto
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.squareKroneckerRowExpression_finitePart

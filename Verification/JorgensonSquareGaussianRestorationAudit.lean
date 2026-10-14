@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.ForwardSquareGaussianPoissonCore
+
+open ArithCoh.Jorgenson.ForwardThetaGaussian
+
+#print axioms shiftedGaussian_summable
+#print axioms hurwitzGaussian_uniform
+#print axioms shiftedGaussian_tsum_uniform
+#print axioms finiteLatticeProduct_hasSum
+#print axioms finiteLatticeGaussian
+#print axioms finiteLatticeGaussian_eq_product
+#print axioms finiteLatticeGaussian_summable
+#print axioms finiteLatticeGaussian_tsum_product
+#print axioms finiteLatticeGaussian_tsum_uniform
+#print axioms zeroShiftGaussian_poisson
+#print axioms finiteLatticeGaussian_two_poisson
+#print axioms finiteLatticeGaussian_zero_antitone
+#print axioms finiteLatticeGaussian_two_smallTime

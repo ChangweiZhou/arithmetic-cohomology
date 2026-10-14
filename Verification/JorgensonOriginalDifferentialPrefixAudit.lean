@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.ForwardFlatTorusDifferentialPolynomial
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPullback
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_pullback
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_laplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_complete_eigenmodes
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_x
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_y
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_x
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_y
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xx
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_yy
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xy
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_polynomial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusRealLift
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusRealLift_spec
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPullback_realLift
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialValue
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_pullback
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialValue_polynomial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_eq

@@ -1,0 +1,21 @@
+import RequestProject.Jorgenson.ForwardFlatTorusPeriodCell
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_continuous
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPeriodLattice
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPeriodLattice_mem_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_surjective
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv_mk
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinatesHom_isOpenMap
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv_continuous
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientEquiv_isOpenMap
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodCoordinatePiHomeomorph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPeriodCell
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatNormalizedPeriodCellMeasure
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatNormalizedPeriodCellMeasure_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinates_period_map
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoordinates_map_normalized_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientArea
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_map_area

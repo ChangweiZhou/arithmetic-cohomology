@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinFirstKroneckerLimitCore
+import RequestProject.Jorgenson.ForwardSquareCompletedMellinEpsteinCore
+
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.originalSquareEpstein_firstKroneckerLimit
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareMellinScale
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareMellinScale_one
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareEpstein_positive_scale_factor
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareCompletedMellin_eq_originalEpstein

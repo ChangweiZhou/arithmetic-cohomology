@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore
+
 public import RequestProject.Jorgenson.ForwardEllipticOriginalEpsteinFirstLimit
 public import RequestProject.Jorgenson.ForwardSpinCoverOriginalDirichlet
 public import RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadratic
@@ -47,13 +49,6 @@ def originalEllipticFrequencyPairEquiv : (Fin 2 → ℤ) ≃ (ℤ × ℤ) :=
 
 theorem originalEllipticFrequencyPairEquiv_apply (k : Fin 2 → ℤ) :
     originalEllipticFrequencyPairEquiv k = (k 0,k 1) := rfl
-
-theorem originalUntwistedSpinEigenvalue_eq_flat
-    (a b : ℝ) (k : Fin 2 → ℤ) :
-    spinHalfIndexEigenvalue a b false false k =
-      flatTorusEigenvalue a b (k 0) (k 1) := by
-  simp [spinHalfIndexEigenvalue,spinHalfEigenvalue,
-    spinHalfFrequencyX,spinHalfFrequencyY,halfTwist]
 
 /-- The original zero mode is **exactly** integer frequency (0,0).
 No fictitious zero-mode-free scalar operator is substituted. -/

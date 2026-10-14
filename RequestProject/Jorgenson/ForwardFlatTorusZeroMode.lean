@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore
+
 public import RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore
 public import RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian
 public import RequestProject.Jorgenson.ForwardFlatTorusHeatSummability
@@ -56,11 +58,4 @@ theorem flatTorusClosedLaplacian_zero_graph_iff (a b : ℝ) (hb : b ≠ 0)
     · simp [hk]
 
 /-- Exact zero multiplicity of the computed complete spectral enumeration. -/
-theorem flatTorusFrequency_zero_card (a b : ℝ) (hb : b ≠ 0) :
-    Nat.card {k : FlatTorusFrequency // flatTorusEigenvalue a b (k 0) (k 1) = 0} = 1 := by
-  letI : Unique {k : FlatTorusFrequency // flatTorusEigenvalue a b (k 0) (k 1) = 0} :=
-    { default := ⟨0, (flatTorusFrequencyEigenvalue_zero_iff a b hb 0).mpr rfl⟩
-      uniq := fun k => Subtype.ext ((flatTorusFrequencyEigenvalue_zero_iff a b hb k).mp k.property) }
-  exact Nat.card_unique
-
 end ArithCoh.Jorgenson.ForwardFlatTorus

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore
+
 public import RequestProject.Jorgenson.ForwardFlatTorusFourierModes
 public import RequestProject.Jorgenson.ForwardFlatTorusHeatSummability
 public import Lean.Elab.Tactic.Omega
@@ -38,21 +40,6 @@ This module supplies the differentiated half-spin modes and their spectral gap.
 @[expose] public noncomputable section
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
-
-/-- A literal half-integral Floquet character shift. -/
-def halfTwist (ε : Bool) : ℝ := if ε then 1 / 2 else 0
-
-def spinHalfFrequencyX (ε : Bool) (m : ℤ) : ℝ :=
-  (m : ℝ) + halfTwist ε
-
-def spinHalfFrequencyY (δ : Bool) (n : ℤ) : ℝ :=
-  (n : ℝ) + halfTwist δ
-
-/-- Genuine original differentiated operator's Fourier eigenvalue,
-not a newly postulated spectral number. -/
-def spinHalfEigenvalue (a b : ℝ) (ε δ : Bool) (m n : ℤ) : ℝ :=
-  flatTorusEigenvalue a b
-    (spinHalfFrequencyX ε m) (spinHalfFrequencyY δ n)
 
 def spinHalfPlaneWave (ε δ : Bool) (m n : ℤ) (x y : ℝ) : ℂ :=
   flatPlaneWave (spinHalfFrequencyX ε m)

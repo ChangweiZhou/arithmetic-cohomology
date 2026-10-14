@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
+
 public import RequestProject.Jorgenson.ForwardSpinCoverSpectralControl
 public import RequestProject.Jorgenson.ForwardSpinEllipticZetaDirichlet
 public import RequestProject.Jorgenson.ForwardFlatTorusZeroMode
@@ -51,15 +53,6 @@ namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
 open ArithCoh.Jorgenson.ForwardHeatZeta
 
-/-- Exactly one harmonic scalar mode survives on the ordinary
-elliptic torus, including arbitrary nonsquare period tau=a+i*b. -/
-theorem originalUntwistedZeroIndex_card_one
-    (a b : ℝ) (hb : 0 < b) :
-    Nat.card (ZeroIndex (spinHalfIndexEigenvalue a b false false)) = 1 := by
-  have hz := flatTorusFrequency_zero_card a b hb.ne'
-  simpa only [spinHalfIndexEigenvalue, spinHalfEigenvalue,
-    spinHalfFrequencyX, spinHalfFrequencyY, halfTwist,
-    add_zero] using hz
 
 /-- The genuine covering zeta's regular part is built from its
 ACTUAL index-two covering heat function and zero-mode-subtracted

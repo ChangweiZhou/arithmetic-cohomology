@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
+
 public import RequestProject.Jorgenson.ForwardHeatZetaInterface
 
 public import Mathlib.Tactic.Ring
@@ -17,17 +19,7 @@ namespace ArithCoh.Jorgenson.ForwardHeatZeta
 
 variable {ι : Type*} {eigenvalue : ι → ℝ}
 
-def BoundedIndex (eigenvalue : ι → ℝ) (R : ℝ) := {i : ι // eigenvalue i ≤ R}
 
-theorem SpectralControl.boundedIndex_finite (S : SpectralControl eigenvalue) (R : ℝ) :
-    Finite (BoundedIndex eigenvalue R) := by
-  have hs := (S.heat_summable 1 (by norm_num)).subtype {i | eigenvalue i ≤ R}
-  have hconst : Summable (fun _ : BoundedIndex eigenvalue R => Real.exp (-R)) := by
-    apply Summable.of_nonneg_of_le (fun _ => (Real.exp_pos _).le) _ hs
-    intro i
-    apply Real.exp_le_exp.mpr
-    simpa only [neg_mul,one_mul,Function.comp_apply] using neg_le_neg i.property
-  exact Finite.of_summable_const (Real.exp_pos _) hconst
 
 theorem SpectralControl.boundedIndex_heat_bound (S : SpectralControl eigenvalue)
     (R : ℝ) {t : ℝ} (ht : 0 < t) :

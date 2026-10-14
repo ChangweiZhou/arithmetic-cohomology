@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore
+
 public import RequestProject.Jorgenson.ForwardHeatZetaInterface
 public import RequestProject.Jorgenson.ForwardFlatTorusHeatGrowth
 public import RequestProject.Jorgenson.ForwardSquareTorusHeatExpansion
@@ -45,10 +47,5 @@ def squareTorusHeatExpansion :
 theorem squareTorusHeatExpansion_coefficients :
     squareTorusHeatExpansion.leading = 1 / (4 * Real.pi) ∧
       squareTorusHeatExpansion.constantTerm = 0 := ⟨rfl, rfl⟩
-
-theorem flatTorusSpectral_zero_card (a b : ℝ) (hb : b ≠ 0) :
-    Nat.card (ZeroIndex (fun k : FlatTorusFrequency =>
-      flatTorusEigenvalue a b (k 0) (k 1))) = 1 :=
-  flatTorusFrequency_zero_card a b hb
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

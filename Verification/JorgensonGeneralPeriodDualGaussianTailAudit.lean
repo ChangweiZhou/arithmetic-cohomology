@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianTailCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalDualNonzero_integer_norm_ge_one
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualQuadratic_nonzero_gap
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualHeatTail
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualHeatTail_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualHeatTail_exponential_bound

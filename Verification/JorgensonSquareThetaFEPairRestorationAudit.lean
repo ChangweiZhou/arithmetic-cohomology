@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.ForwardSquareThetaFEPairCore
+
+open ArithCoh.Jorgenson.ForwardThetaGaussian
+
+#print axioms squareGaussian_largeTime
+#print axioms squareGaussian_smallTime_twoTerm
+#print axioms squareThetaReal
+#print axioms squareThetaComplex
+#print axioms squareThetaReal_ge_one
+#print axioms squareThetaReal_continuousOn
+#print axioms squareThetaComplex_continuousOn
+#print axioms squareThetaComplex_exp_decay
+#print axioms squareThetaComplex_rapid_decay
+#print axioms squareThetaComplex_reciprocity
+#print axioms squareThetaFEPair

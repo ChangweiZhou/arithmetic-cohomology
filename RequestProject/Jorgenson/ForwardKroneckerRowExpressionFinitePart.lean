@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore
 public import RequestProject.Jorgenson.ForwardKroneckerZetaPoleGamma
 public import RequestProject.Jorgenson.ForwardKroneckerActualRemainderEta
 public import RequestProject.Jorgenson.ForwardKroneckerRowContinuity
@@ -41,13 +42,6 @@ open scoped Topology BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardKronecker
 
-/-- A genuine explicit analytic expression built from the original
-real rows, actual Mathlib Riemann zeta and actual Gamma quotient. -/
-def squareKroneckerRowExpression (s : ℝ) : ℂ :=
-  2 * riemannZeta ((2 * s : ℝ) : ℂ) +
-    originalKroneckerZetaPoleTerm s +
-      (actualSquareKroneckerRemainder s : ℂ)
-
 /-- At s=1 the UNPOLED outer term has its standard nonzero special
 value, derived from the actual zeta function's analyticity at 2. -/
 theorem square_zeta_two_argument_tendsto :
@@ -76,9 +70,17 @@ theorem squareKroneckerRowExpression_finitePart :
         4 * Real.pi * Real.log ‖ModularForm.eta Complex.I‖ : ℝ) : ℂ))) := by
   have hζ := square_zeta_two_argument_tendsto
   have hP := originalKroneckerZetaPoleTerm_finitePart
-  have hR := Complex.continuous_ofReal.tendsto.comp
+  have hR := (Complex.continuous_ofReal.tendsto (actualSquareKroneckerRemainder 1)).comp
     actualSquareKroneckerRemainder_tendsto_one
-  have htotal := ((tendsto_const_nhds.mul hζ).add hP).add hR
+  have hRright := hR.mono_left (nhdsWithin_mono (1 : ℝ)
+    (show Ioi (1 : ℝ) ⊆ Ici ((3 : ℝ) / 4) from by
+      intro s hs
+      change (1 : ℝ) < s at hs
+      change (3 : ℝ) / 4 ≤ s
+      linarith))
+  have htwo : Tendsto (fun _ : ℝ => (2 : ℂ))
+      (𝓝[>] (1 : ℝ)) (𝓝 (2 : ℂ)) := tendsto_const_nhds
+  have htotal := ((htwo.mul hζ).add hP).add hRright
   have heq (s : ℝ) :
       squareKroneckerRowExpression s -
         (Real.pi : ℂ) / ((s : ℂ) - 1) =

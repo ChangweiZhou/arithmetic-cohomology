@@ -1,5 +1,9 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
+
+public import RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore
+
 public import RequestProject.Jorgenson.ForwardHeatSpectralGap
 public import Mathlib.Analysis.MellinTransform
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
@@ -21,9 +25,6 @@ namespace ArithCoh.Jorgenson.ForwardHeatZeta
 
 variable {ι : Type*} {eigenvalue : ι → ℝ}
 
-def positiveHeatFunction (eigenvalue : ι → ℝ) (t : ℝ) : ℂ :=
-  Complex.ofReal (spectralTrace eigenvalue t - (Nat.card (ZeroIndex eigenvalue) : ℝ))
-
 theorem SpectralControl.positiveHeatFunction_eq (S : SpectralControl eigenvalue)
     {t : ℝ} (ht : 0 < t) :
     positiveHeatFunction eigenvalue t =
@@ -34,17 +35,6 @@ theorem SpectralControl.positiveHeatFunction_eq (S : SpectralControl eigenvalue)
     ring
   exact congrArg Complex.ofReal h
 
-theorem SpectralControl.trace_continuousOn (S : SpectralControl eigenvalue) :
-    ContinuousOn (spectralTrace eigenvalue) (Ioi 0) := by
-  intro t ht
-  have hc : ContinuousOn (spectralTrace eigenvalue) (Ici (t / 2)) := by
-    apply continuousOn_tsum (fun i => (show Continuous (fun u : ℝ => Real.exp (-u * eigenvalue i))
-      from by fun_prop).continuousOn) (S.heat_summable (t / 2) (half_pos ht))
-    intro i u hu
-    rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    apply Real.exp_le_exp.mpr
-    exact mul_le_mul_of_nonneg_right (neg_le_neg hu) (S.eigenvalue_nonneg i)
-  exact (hc.continuousAt (Ici_mem_nhds (half_lt_self ht))).continuousWithinAt
 
 theorem SpectralControl.positiveHeatFunction_continuousOn (S : SpectralControl eigenvalue) :
     ContinuousOn (positiveHeatFunction eigenvalue) (Ioi 0) := by

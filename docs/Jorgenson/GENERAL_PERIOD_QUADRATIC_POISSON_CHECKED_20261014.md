@@ -1,0 +1,14 @@
+# General-period quadratic and shifted Gaussian donors checked
+
+The first general-period donor cut passed on 14 October 2026: `ForwardEllipticOriginalSpectrumQuadraticCore` and `ForwardSpinShiftedGaussianPoisson`, followed by thirteen ordinary axiom reports using only the standard Lean axioms. This is first current validation of these previously source-only general-period producers. It is not a full branch build. The companion `ForwardEllipticOriginalSpectrumQuadratic` facade preserves every old public import and remains explicitly uncompiled.
+
+For arbitrary real a and b>0, the existing raw Fourier eigenvalue is exactly
+`4*pi^2/b^2 * ((n-a*m)^2+(b*m)^2)`. Its actual complex period norm, the shifted-row expression, and its sole zero frequency are proved. The existing auxiliary `originalUnitAreaEigenvalue` is defined as b times that raw eigenvalue; its formula is arithmetic. Probability-normalized L2 measure does not change the raw geometric differential operator, and no separate physical area-one operator is constructed here.
+
+The genuine shifted/modulated Poisson theorem is proved from Mathlib's existing `Complex.tsum_exp_neg_quadratic`: for A>0 and real u,v, the translated Gaussian with phase v transforms into the centered-at-v Gaussian with phase u and the exact A^(-1/2) factor. Its unmodulated specialization is also checked. This is the actual donor applied twice in the authored general-period theta proof; square-lattice factorization is not substituted.
+
+Nine original quadratic declarations were moved with names and statements preserved. Only the redundant final `ring` was removed after `field_simp` closed `originalUnitAreaEigenvalue_formula`. The Poisson source preserves all four complete statements and imports, with an explicit real-half/complex-half cast identity and goal-safe final tactic chaining. Exact original snapshots, movement, failed first attempt and all proof-only deltas are retained locally. This acceptance supersedes the preserved source prose saying the two checked producers are uncompiled; it does not certify the broad facade.
+
+The immediate original receivers remain the two-stage Poisson/Fubini theorem and `originalAreaOneEpsteinTheta_reciprocal`, with the exact relation `Theta(a,b,s)=Heat_raw(b*s/(4*pi))`. The independently defined raw heat-Mellin continuation must then be matched to the auxiliary area-normalized theta continuation: `Z_raw(s)=b^s*Z_aux(s)`, both on the Dirichlet region and genuinely near zero. Those receiving results, shifted-row eta finite part, and `originalEllipticScalarDeterminant_eq_eta` with value `b^2*norm(eta(a+i*b))^4` remain unvalidated in this cut. No modular, family, spin-metric or Quillen identification is assumed.
+
+Sources are based on Jorgenson head `95ddc3616c2f6fca7d8dc8fdad7186cb158576db`. This completed packet is protected locally; external publication remains held.

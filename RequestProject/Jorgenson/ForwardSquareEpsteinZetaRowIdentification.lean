@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardSquareEpsteinLatticeSummable
-public import RequestProject.Jorgenson.ForwardKroneckerRowExpressionFinitePart
+public import RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Tactic.Ring
@@ -50,18 +50,18 @@ theorem originalSquareEpstein_zeroRow_term (s : ℝ) (n : ℕ) :
     (1 / a ^ 2) ^ s = (a ^ 2) ^ (-s) := by
       simpa only [one_div] using (Real.rpow_neg_eq_inv_rpow (a ^ 2) s).symm
     _ = a ^ (-(2 * s)) := by
-      rw [← Real.rpow_natCast a 2, ← Real.rpow_mul ha]
+      rw [← Real.rpow_two, ← Real.rpow_mul ha]
       congr 1
       ring
     _ = 1 / a ^ (2 * s) := by
       rw [Real.rpow_neg ha]
-      rfl
+      simp only [one_div]
 
 /-- No new zeta continuation is defined. The actual zero-index
 square-lattice row is Mathlib's existing Riemann zeta at 2s. -/
 theorem originalSquareEpstein_zeroRow_eq_zeta (s : ℝ) (hs : 1 < s) :
     ((∑' n : ℕ,
-      originalSquareEpsteinKernel s (0,((n : ℤ) + 1))) : ℂ) =
+      originalSquareEpsteinKernel s (0,((n : ℤ) + 1)) : ℝ) : ℂ) =
       riemannZeta ((2 * s : ℝ) : ℂ) := by
   have hreal : 1 < 2 * s := by linarith
   have hz := zeta_eq_tsum_one_div_nat_add_one_cpow
@@ -72,7 +72,7 @@ theorem originalSquareEpstein_zeroRow_eq_zeta (s : ℝ) (hs : 1 < s) :
   intro n
   rw [originalSquareEpstein_zeroRow_term]
   have hbase : 0 ≤ (n : ℝ) + 1 := by positivity
-  simp only [Complex.ofReal_div, Complex.ofReal_one,
+  simp only [one_div, Complex.ofReal_inv, Complex.ofReal_div, Complex.ofReal_one,
     Complex.ofReal_cpow hbase (2 * s), Complex.ofReal_add,
     Complex.ofReal_natCast, Complex.ofReal_ofNat, Complex.ofReal_mul]
 
@@ -84,7 +84,8 @@ theorem originalSquareEpstein_continuumTerm_eq_gamma (s : ℝ)
       actualRealRowKernel ((n : ℝ) + 1) s x) =
       ((n : ℝ) + 1) ^ (1 - 2 * s) * (rowGammaFactor s / 2) := by
   exact actualRealRowKernel_halfIntegral_gammaFactor
-    ((n : ℝ) + 1) s (by positivity) (by linarith)
+    ((n : ℝ) + 1) s
+    (le_add_of_nonneg_left (Nat.cast_nonneg n)) (by linarith)
 
 /-- Actual positively indexed continuum rows, with all factors,
 are the Riemann zeta of 2s-1 times the exact Gamma quotient.
@@ -92,7 +93,7 @@ The input s>1 is precisely the absolute-convergence region. -/
 theorem originalSquareEpstein_continuumRows_eq_zeta (s : ℝ) (hs : 1 < s) :
     ((∑' n : ℕ,
       2 * (∫ x : ℝ in Ioi 0,
-        actualRealRowKernel ((n : ℝ) + 1) s x)) : ℂ) =
+        actualRealRowKernel ((n : ℝ) + 1) s x) : ℝ) : ℂ) =
       ((rowGammaFactor s / 2 : ℝ) : ℂ) *
         riemannZeta ((2 * s - 1 : ℝ) : ℂ) := by
   have hsZ : 1 < 2 * s - 1 := by linarith
@@ -100,7 +101,7 @@ theorem originalSquareEpstein_continuumRows_eq_zeta (s : ℝ) (hs : 1 < s) :
     (s := ((2 * s - 1 : ℝ) : ℂ))
     (by simpa only [Complex.ofReal_re] using hsZ)
   have hpow :
-      ((∑' n : ℕ, ((n : ℝ) + 1) ^ (1 - 2 * s)) : ℂ) =
+      ((∑' n : ℕ, ((n : ℝ) + 1) ^ (1 - 2 * s) : ℝ) : ℂ) =
         riemannZeta ((2 * s - 1 : ℝ) : ℂ) := by
     rw [hz, Complex.ofReal_tsum]
     apply tsum_congr
@@ -108,7 +109,7 @@ theorem originalSquareEpstein_continuumRows_eq_zeta (s : ℝ) (hs : 1 < s) :
     have hn : 0 ≤ (n : ℝ) + 1 := by positivity
     rw [show 1 - 2 * s = -(2 * s - 1) by ring,
       Real.rpow_neg hn]
-    simp only [Complex.ofReal_div, Complex.ofReal_one,
+    simp only [one_div, Complex.ofReal_inv, Complex.ofReal_div, Complex.ofReal_one,
       Complex.ofReal_cpow hn (2 * s - 1), Complex.ofReal_add,
       Complex.ofReal_natCast, Complex.ofReal_ofNat,
       Complex.ofReal_sub, Complex.ofReal_mul]
@@ -134,15 +135,15 @@ theorem originalSquareEpsteinSeries_eq_rowExpression
     (by linarith : (3 : ℝ) / 4 ≤ s)
   have hI := (originalSquareEpstein_integralRows_summable s hs).mul_left 2
   have hadd :
-      (∑' m : ℕ, actualRealRowResidual ((m : ℝ) + 1) s +
+      (∑' m : ℕ, (actualRealRowResidual ((m : ℝ) + 1) s +
         2 * (∫ x : ℝ in Ioi 0,
-          actualRealRowKernel ((m : ℝ) + 1) s x)) =
+          actualRealRowKernel ((m : ℝ) + 1) s x))) =
       (∑' m : ℕ, actualRealRowResidual ((m : ℝ) + 1) s) +
       (∑' m : ℕ, 2 * (∫ x : ℝ in Ioi 0,
         actualRealRowKernel ((m : ℝ) + 1) s x)) :=
     hR.tsum_add hI
   rw [hsplit, hadd]
-  push_cast
+  simp only [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat]
   rw [originalSquareEpstein_zeroRow_eq_zeta s hs,
     originalSquareEpstein_continuumRows_eq_zeta s hs]
   unfold squareKroneckerRowExpression

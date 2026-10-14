@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore
 public import RequestProject.Jorgenson.ForwardKroneckerGammaFactor
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -33,11 +34,6 @@ open scoped Topology
 
 namespace ArithCoh.Jorgenson.ForwardKronecker
 
-/-- The actual analytic factor occurring after integration of the
-real Epstein row, with the known Riemann-zeta function. -/
-def originalKroneckerZetaPoleTerm (s : ℝ) : ℂ :=
-  (rowGammaFactor s : ℂ) * riemannZeta ((2 * s - 1 : ℝ) : ℂ)
-
 /-- The map s -> 2s-1 preserves the one-sided limit at s=1. -/
 theorem kronecker_double_arg_tendsto_one :
     Tendsto (fun s : ℝ => 2 * s - 1)
@@ -48,7 +44,8 @@ theorem kronecker_double_arg_tendsto_one :
     convert h.tendsto.mono_left nhdsWithin_le_nhds using 1 <;> ring
   have he : ∀ᶠ s in 𝓝[>] (1 : ℝ), 2 * s - 1 ∈ Ioi (1 : ℝ) := by
     filter_upwards [self_mem_nhdsWithin] with s hs
-    dsimp
+    change (1 : ℝ) < s at hs
+    change (1 : ℝ) < 2 * s - 1
     linarith
   exact tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hc he
 
@@ -73,7 +70,12 @@ theorem kronecker_gamma_factor_slope_tendsto :
       (𝓝[>] (1 : ℝ)) (𝓝 (-4 * Real.pi * Real.log 2)) := by
   have h := (hasDerivAt_iff_tendsto_slope_left_right.mp
     rowGammaFactor_hasDerivAt_one).2
-  simpa only [slope_def_field] using h
+  have he : slope rowGammaFactor 1 =
+      (fun s : ℝ => (rowGammaFactor s - rowGammaFactor 1) / (s - 1)) := by
+    funext s
+    exact slope_def_field rowGammaFactor 1 s
+  rw [he] at h
+  exact h
 
 /-- A literal cancellation of the first-order pole, valid for real s≠1.
 It does not presume that either factor has a separately assigned value
@@ -112,7 +114,7 @@ theorem originalKroneckerZetaPoleTerm_finitePart :
       (𝓝[>] (1 : ℝ)) (𝓝 (2 * Real.pi : ℂ)) := by
     have h := rowGammaFactor_hasDerivAt_one.continuousAt.tendsto.mono_left
       (nhdsWithin_le_nhds : (𝓝[>] (1 : ℝ)) ≤ 𝓝 (1 : ℝ))
-    have h' := Complex.continuous_ofReal.tendsto.comp h
+    have h' := (Complex.continuous_ofReal.tendsto (rowGammaFactor 1)).comp h
     simpa only [rowGammaFactor_one, Complex.ofReal_mul, Complex.ofReal_ofNat] using h'
   have hz := kronecker_real_zeta_regular_tendsto
   have hdiff : Tendsto
@@ -121,7 +123,7 @@ theorem originalKroneckerZetaPoleTerm_finitePart :
       (𝓝[>] (1 : ℝ))
       (𝓝 ((-2 * Real.pi * Real.log 2 : ℝ) : ℂ)) := by
     have h := (kronecker_gamma_factor_slope_tendsto.div_const 2)
-    have hh := Complex.continuous_ofReal.tendsto.comp h
+    have hh := (Complex.continuous_ofReal.tendsto (-4 * Real.pi * Real.log 2 / 2)).comp h
     convert hh using 1 <;> push_cast <;> ring
   have htotal := (hR.mul hz).add hdiff
   have hident : ∀ᶠ s in 𝓝[>] (1 : ℝ),

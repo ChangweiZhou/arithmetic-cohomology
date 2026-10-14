@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinPairedHeatCore
+
 public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
 
 public import RequestProject.Jorgenson.ForwardSpinCoverParityIndex
@@ -44,13 +46,6 @@ open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-/-- Actual full Fourier scalar/spin heat sum indexed by pairs of
-integers. This differs from the original closed-torus spin heat
-only by the canonical Fin 2 frequency index equivalence. -/
-def pairedOriginalSpinHeat (a b t : ℝ) (ε δ : Bool) : ℝ :=
-  ∑' p : ℤ × ℤ,
-    Real.exp (-t * spinHalfEigenvalue a b ε δ p.1 p.2)
-
 theorem pairedOriginalSpinHeat_summable (a b t : ℝ)
     (hb : b ≠ 0) (ht : 0 < t) (ε δ : Bool) :
     Summable (fun p : ℤ × ℤ =>
@@ -60,17 +55,6 @@ theorem pairedOriginalSpinHeat_summable (a b t : ℝ)
     (finTwoArrowEquiv ℤ).symm.injective
   simpa only [spinHalfIndexEigenvalue, finTwoArrowEquiv_symm_apply]
     using h'
-
-theorem pairedOriginalSpinHeat_eq_original (a b t : ℝ)
-    (ε δ : Bool) :
-    pairedOriginalSpinHeat a b t ε δ =
-      spinHalfFourierHeat a b ε δ t := by
-  unfold pairedOriginalSpinHeat spinHalfFourierHeat
-  have h := (finTwoArrowEquiv ℤ).tsum_eq
-    (fun p : ℤ × ℤ =>
-      Real.exp (-t * spinHalfEigenvalue a b ε δ p.1 p.2))
-  simpa only [spinHalfIndexEigenvalue,
-    finTwoArrowEquiv_apply] using h.symm
 
 /-- The REAL heat trace of a concrete index-two cover, defined from
 the original cover Fourier eigenvalues, not as scalar+spin by fiat. -/

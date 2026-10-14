@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadraticCore
+import RequestProject.Jorgenson.ForwardSpinShiftedGaussianPoisson
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticPeriodFrequency
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticQuadratic
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticQuadratic_eq_normSq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticEigenvalue_eq_normSq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticQuadratic_as_shiftedRow
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticQuadratic_eq_zero_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticEigenvalue_formula
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalUnitAreaEigenvalue
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalUnitAreaEigenvalue_formula
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.shiftedModulatedGaussian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.shiftedModulatedFourierGaussian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.shiftedModulatedGaussian_poisson
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.shiftedRealGaussian_poisson

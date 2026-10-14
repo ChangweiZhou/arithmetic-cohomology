@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
+
 public import RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm
 public import RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichlet
 public import Mathlib.Tactic.FinCases
@@ -36,42 +38,6 @@ open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-/-- Genuine original twisted spectral control. Every field is
-produced by the original eigenvalues, coercivity and heat trace
-two-term theorem. No abstract postulated spectral constant. -/
-def originalSpinSpectralControl (a b : ℝ) (hb : 0 < b)
-    (ε δ : Bool) :
-    SpectralControl (spinHalfIndexEigenvalue a b ε δ) where
-  eigenvalue_nonneg := fun k => by
-    unfold spinHalfIndexEigenvalue spinHalfEigenvalue
-    exact flatTorusEigenvalue_nonneg a b
-      (spinHalfFrequencyX ε (k 0))
-      (spinHalfFrequencyY δ (k 1))
-  heat_summable := fun t ht =>
-    spinHalfFourierHeat_summable a b t hb.ne' ht ε δ
-  time := 1
-  time_pos := zero_lt_one
-  growth := b/(4*Real.pi)+originalSpinHeatErrorConstant a b
-  growth_nonneg := by positivity
-  trace_le := fun t ht ht1 => by
-    let K : ℝ := originalSpinHeatErrorConstant a b
-    have hK : 0 ≤ K := originalSpinHeatErrorConstant_nonneg a b hb
-    have herror := spinHalfFourierHeat_twoTerm a b t hb ht ht1 ε δ
-    have hUpper : spinHalfFourierHeat a b ε δ t ≤
-        (b/(4*Real.pi))/t + K*t := by
-      have hh := (abs_le.mp herror).2
-      dsimp [K] at *
-      nlinarith
-    have htSq : t^2 ≤ 1 := by nlinarith
-    have htK : K*t ≤ K/t := by
-      apply (le_div_iff₀ ht).mpr
-      nlinarith [mul_le_mul_of_nonneg_left htSq hK]
-    change spinHalfFourierHeat a b ε δ t ≤
-      (b/(4*Real.pi)+K)/t
-    calc
-      _ ≤ (b/(4*Real.pi))/t+K*t := hUpper
-      _ ≤ (b/(4*Real.pi))/t+K/t := by linarith
-      _ = _ := by ring
 
 /-- Original nontrivial elliptic spin sectors have EMPTY zero
 eigenspaces; the only odd-character zero mode is the untwisted

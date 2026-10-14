@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinZetaRowIdentification
+
+open ArithCoh.Jorgenson.ForwardKronecker
+open ArithCoh.Jorgenson.ForwardSquareEpstein
+
+#print axioms originalKroneckerZetaPoleTerm
+#print axioms squareKroneckerRowExpression
+#print axioms originalSquareEpstein_zeroRow_term
+#print axioms originalSquareEpstein_zeroRow_eq_zeta
+#print axioms originalSquareEpstein_continuumTerm_eq_gamma
+#print axioms originalSquareEpstein_continuumRows_eq_zeta
+#print axioms originalSquareEpsteinSeries_eq_rowExpression

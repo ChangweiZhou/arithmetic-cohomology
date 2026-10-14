@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticTwoStagePoissonCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoisson_firstRow
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoisson_secondRow
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfHeat_eq_complexDoubleSum
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_twoStagePoisson
