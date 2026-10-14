@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.LpTranslation
+
+#print axioms EllipticPdes.Analysis.sq_intervalIntegral_le
+#print axioms EllipticPdes.Analysis.poincare_1d
+#print axioms EllipticPdes.Analysis.integral_sq_sub_translation_le_fderiv_apply
+#print axioms EllipticPdes.Analysis.integral_sq_sub_translation_le_norm_fderiv
+#print axioms EllipticPdes.Analysis.integral_sq_sub_translation_le

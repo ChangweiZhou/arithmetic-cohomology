@@ -49,3 +49,7 @@ The initial ChartDbarEnergy setup blocker was resolved by a bounded official Sym
 ChartDbarAdjoint and the four-report WentworthPhysicalGreenFlatAdjointAudit passed exact focused checks. The genuine flat Hermitian pairing is conjugate-linear in its first argument; integration by parts derives formal adjoint −∂ and the exact composite −Δ/4. All four reports use only propext, Classical.choice and Quot.sound.
 
 The next original dependency is the Rellich-side prefix needed alongside this checked adjoint by ChartDpartialEnergy. Global weighted adjoint/domain, exterior Green attachment and physical determinant comparison are still open. No whole-branch build is claimed.
+
+## 2026-10-14 20:01 UTC: original Poincare/translation donors
+
+The unchanged published Imported.EllipticPDE.PoincareInequality and LpTranslation donors passed current focused checks, with five standard-axiom reports in WentworthPhysicalGreenTranslationPrefixAudit. Their actual compact-support/FTC/Haar estimates supply the original ChartDbarTranslation and ChartL2 path to Rellich and the weighted formal adjoint. The current restoration frontier moves to ChartDbarTranslation and ChartL2; Rellich and the global physical Green chain are not thereby certified. Original donor attribution and license headers are unchanged.
