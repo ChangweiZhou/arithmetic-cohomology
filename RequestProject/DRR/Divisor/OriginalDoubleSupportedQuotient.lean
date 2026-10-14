@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
+
 public import RequestProject.DRR.Divisor.OriginalDoubleKernelExchange
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
@@ -44,23 +46,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 namespace ArithCoh.DRR.Divisor
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- The actual global module-sheaf quotient of the ORIGINAL geometric
-double kernel inclusion, not an abstract line or a quotient of
-cohomology groups. It retains all source/target geometry and all H¹. -/
-def originalDoubleSupportedQuotient
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) : C.X.Modules :=
-  cokernel (originalOrderedSheafInjection C E F N)
-
-/-- The true quotient map N -> originalDoubleSupportedQuotient. -/
-def originalDoubleSupportedQuotientProjection
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    N ⟶ originalDoubleSupportedQuotient C E F N :=
-  cokernel.π (originalOrderedSheafInjection C E F N)
 
 /-- The two ORIGINAL orders of double Cartier insertion give
 canonically isomorphic GLOBAL quotient SHEAVES: use the actual

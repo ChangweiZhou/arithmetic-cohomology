@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
+
 public import RequestProject.DRR.Divisor.OriginalDoubleSupportedQuotient
 public import Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp
 
@@ -53,92 +55,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 namespace ArithCoh.DRR.Divisor
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- The original first geometric inclusion A=N(-F)(-E) -> B=N(-F). -/
-def originalDoubleKernelInnerMap
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    twistDown E.ι (twistDown F.ι N) ⟶ twistDown F.ι N :=
-  (insertionSequence E.ι (twistDown F.ι N)).f
-
-/-- The original last geometric inclusion B=N(-F) -> N. -/
-def originalDoubleKernelOuterMap
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    twistDown F.ι N ⟶ N :=
-  (insertionSequence F.ι N).f
-
-/-- Both original kernels compose to the original double-Cartier
-inclusion, on the ACTUAL original module sheaves. -/
-theorem originalDoubleKernelInnerOuter_comp
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    originalDoubleKernelInnerMap C E F N ≫
-      originalDoubleKernelOuterMap C E F N =
-        originalOrderedSheafInjection C E F N := rfl
-
-/-- The INNER original geometric Cartier inclusion is a monomorphism,
-as the source map of the already constructed original short exact
-insertion sequence. This uses the genuine locally-rank-one hypothesis
-of the original coefficient line. -/
-theorem originalDoubleKernelInnerMap_mono
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    Mono (originalDoubleKernelInnerMap C E F N) :=
-  (insertionSequence_shortExact E.ι (twistDown F.ι N)
-    (locallyRankOne_twistDown F.ι N F.cartier hN)).mono_f
-
-/-- The OUTER original Cartier kernel inclusion is a monomorphism
-from the same proved original sheaf exactness theorem. -/
-theorem originalDoubleKernelOuterMap_mono
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    Mono (originalDoubleKernelOuterMap C E F N) :=
-  (insertionSequence_shortExact F.ι N hN).mono_f
-
-/-- Therefore the original geometric DOUBLE Cartier inclusion
-N(-F)(-E) -> N is itself mono. -/
-theorem originalOrderedSheafInjection_mono
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    Mono (originalOrderedSheafInjection C E F N) := by
-  rw [← originalDoubleKernelInnerOuter_comp C E F N]
-  letI := originalDoubleKernelInnerMap_mono C E F N hN
-  letI := originalDoubleKernelOuterMap_mono C E F N hN
-  infer_instance
-
-/-- The ACTUAL kernel-cokernel long sequence of the two ORIGINAL
-Cartier sheaf inclusions. Its middle cokernel is definitionally
-the global double-supported quotient constructed in the
-preceding module; its endpoints are the genuine one-step
-Cartier cokernels. -/
-noncomputable def originalDoubleSupportedKernelCokernelSequence
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    ComposableArrows C.X.Modules 5 :=
-  kernelCokernelCompSequence
-    (originalDoubleKernelInnerMap C E F N)
-    (originalDoubleKernelOuterMap C E F N)
-
-/-- Genuine EXACTNESS of the ORIGINAL global sequence of kernels
-and cokernels, specialized from the actual pinned Mathlib
-snake-lemma theorem. No quotient determinant is supplied
-as a hypothesis. -/
-theorem originalDoubleSupportedKernelCokernelSequence_exact
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    (originalDoubleSupportedKernelCokernelSequence C E F N).Exact :=
-  kernelCokernelCompSequence_exact
-    (originalDoubleKernelInnerMap C E F N)
-    (originalDoubleKernelOuterMap C E F N)
 
 /-- The original F-supported quotient sheaf is the COKERNEL of
 the true original inclusion N(-F) -> N; this follows from the

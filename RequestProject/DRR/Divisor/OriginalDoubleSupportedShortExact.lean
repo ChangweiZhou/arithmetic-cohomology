@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
+
 public import RequestProject.DRR.Divisor.OriginalDoubleSupportedDiamond
 public import RequestProject.DRR.Divisor.OriginalDoubleSupportedExactSequence
 public import Mathlib.CategoryTheory.Abelian.CommSq
@@ -58,66 +60,6 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical
 namespace ArithCoh.DRR.Divisor
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- THE three consecutive ORIGINAL cokernel objects/morphisms of the
-pinned kernel-cokernel sequence of the actual Cartesian
-insertion embeddings, with no separately specified exactness datum. -/
-noncomputable def originalDoubleRawCokernelShortComplex
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) : ShortComplex C.X.Modules :=
-  (originalDoubleSupportedKernelCokernelSequence_exact C E F N).sc 3
-
-/-- The first raw cokernel map is MONO, as a consequence of the
-ORIGINAL geometric N(-F)->N being mono and the pinned
-pullback/cokernel theorem. The original inclusion square is a
-genuine pullback since its left vertical is identity and
-right vertical is the actual mono N(-F)->N. -/
-theorem originalDoubleRawCokernel_mono
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    Mono (originalDoubleRawCokernelShortComplex C E F N).f := by
-  letI := originalDoubleKernelOuterMap_mono C E F N hN
-  have hp : IsPullback
-      (originalDoubleKernelInnerMap C E F N)
-      (𝟙 (twistDown E.ι (twistDown F.ι N)))
-      (originalDoubleKernelOuterMap C E F N)
-      (originalOrderedSheafInjection C E F N) :=
-    IsPullback.of_vert_isIso_mono ⟨by
-      rw [originalDoubleKernelInnerOuter_comp, Category.id_comp]⟩
-  change Mono (cokernel.map
-    (originalDoubleKernelInnerMap C E F N)
-    (originalOrderedSheafInjection C E F N)
-    (𝟙 _) (originalDoubleKernelOuterMap C E F N) _)
-  exact Abelian.mono_cokernel_map_of_isPullback hp
-
-/-- The last ORIGINAL cokernel map is EPI: this is the endpoint
-instance of the PINNED kernel-cokernel composition exact sequence,
-not a user-supplied surjectivity assumption. -/
-theorem originalDoubleRawCokernel_epi
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) :
-    Epi (originalDoubleRawCokernelShortComplex C E F N).g := by
-  change Epi ((kernelCokernelCompSequence
-    (originalDoubleKernelInnerMap C E F N)
-    (originalDoubleKernelOuterMap C E F N)).map' 4 5)
-  infer_instance
-
-/-- The RAW cokernel filtration is SHORT EXACT. Exactness is
-the PINNED mathematical snake-lemma result, monicity follows
-from the actual pullback, and epicity from the genuine last
-cokernel map. No desired determinant equality is hypothesized. -/
-theorem originalDoubleRawCokernel_shortExact
-    (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f)
-    (N : C.X.Modules) (hN : LocallyRankOne N) :
-    (originalDoubleRawCokernelShortComplex C E F N).ShortExact := by
-  letI := originalDoubleRawCokernel_mono C E F N hN
-  letI := originalDoubleRawCokernel_epi C E F N
-  refine ShortComplex.ShortExact.mk' ?_ inferInstance inferInstance
-  exact (originalDoubleSupportedKernelCokernelSequence_exact C E F N).exact 3
 
 /-- The ORIGINAL second one-step supported F-quotient is the
 actual categorical cokernel of N(-F)->N, with its

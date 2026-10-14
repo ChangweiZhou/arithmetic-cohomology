@@ -1,0 +1,7 @@
+import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
+
+#print axioms ArithCoh.DRR.Divisor.originalDoubleKernelInnerOuter_comp
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedKernelCokernelSequence_exact
+#print axioms ArithCoh.DRR.Divisor.originalDoubleRawCokernel_mono
+#print axioms ArithCoh.DRR.Divisor.originalDoubleRawCokernel_epi
+#print axioms ArithCoh.DRR.Divisor.originalDoubleRawCokernel_shortExact

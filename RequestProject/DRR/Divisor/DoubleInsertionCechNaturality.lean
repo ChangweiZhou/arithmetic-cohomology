@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.Divisor.OriginalDoubleInsertionCokernelCore
+
 public import RequestProject.DRR.Divisor.CurveInsertionH0Naturality
 public import RequestProject.DRR.Divisor.DoubleTwistCommutation
 
@@ -37,14 +39,6 @@ open ArithCoh.SerreLambda ArithCoh.DRR.InsertionMaps
 namespace ArithCoh.DRR.Divisor
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- ORIGINAL geometric inclusion N(-F)(-E) → N: insert E into
-N(-F), then insert F into N. -/
-def originalOrderedSheafInjection (C : ProjectiveFlatRelativeCurve K)
-    (E F : RelEffCartierDivisor C.f) (N : C.X.Modules) :
-    twistDown E.ι (twistDown F.ι N) ⟶ N :=
-  (insertionSequence E.ι (twistDown F.ι N)).f ≫
-    (insertionSequence F.ι N).f
 
 /-- The SAME original composite inclusion on the actual S6 Čech
 truncation, with its original degree-one cycle module. -/
