@@ -1,6 +1,6 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 19:49 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 20:18 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file original complex-neighborhood-zero scaling publication below; no new Lean, setup, cache or CI work was performed for publication.
@@ -81,6 +81,14 @@ The actual independently constructed completed Mellin finite part is Lambda0(1)-
 The finite-part Core passed in focused stage general-period-finitepart-scale02-1. After retaining that producer, session 82327 checked the repaired scale Core and ordinary audit8, terminal exit 0 at 2026-10-14 19:46:53 UTC with two compiler calls. All eight theorem reports use only propext, Classical.choice and Quot.sound; no sorryAx. Every original statement/doc/context is preserved. Three initial proof-tail deltas, three joined projections and two later local typing/algebra repairs are explicitly recorded; all failed attempts remain retained. Reconciliation covers 66 families/924 artifacts. Capture SHA256: `a577b68711ab6814759f4261a884cfbb6c21179403a56571356dc3bdaceaed59`; independent review SHA256: `bbd83ae1a8f4d612b234894e9ac876305c385cbd3ea46228faeb1e78f392479b`.
 
 The exact two-Core/audit/facade/note packet is published with this update. See [the checked-result note](GENERAL_PERIOD_FINITE_PART_SCALE_CHECKED_20261014.md). The import-preserving finite-part facade remains explicitly uncompiled; its unmoved Epstein/Kronecker declarations are not newly accepted. This supplies the independent analytic finite-part and Gamma-scale derivative inputs to entry 2 below. Actual general Epstein convergence/row identification/first limit and eta evaluation remain open, followed by entry 3's derivative transfer and original raw determinant. The raw 4*pi^2/b^2 spectrum and actual b^s scaling are unchanged.
+
+## Newly checked original Epstein lattice and simultaneous-negation split: published
+
+The literal original Z-indexed shifted row and general Epstein Z² kernel/series are now checked, together with nonnegativity, origin removal for positive exponent, simultaneous negation and actual positive/zero-row identities. The generic Fubini split uses only (m,n)->(-m,-n), never false separate-axis evenness. The final original row-split statement retains its explicit whole-lattice summability assumption. Unconditional convergence is not claimed.
+
+The row definition passed in stage general-period-epstein-split01-1. Retaining it, session 50156 checked the repaired split Core and ordinary audit7 in two compiler calls, terminal exit 0 at 2026-10-14 20:13:42 UTC. All seven reports use only propext, Classical.choice and Quot.sound; no sorryAx. All ten original statements/docs are preserved, nine bodies byte-exact; the final conditional row-split body has beta reduction, two multiplication congruences and a goal-safe reflexivity close. Reconciliation covers 34 families/476 artifacts. Capture SHA256: `7ddf60a5a9dc2edad897cd60d926258c07b63bfee371d63ced45dd731e6f5257`; independent acceptance-review record SHA256: `955f1b48b26f950bb9a3a1ebdcded4fb05a3d52b5926867daf21ebf350d8ad8d`.
+
+See [the checked-result note](GENERAL_PERIOD_EPSTEIN_SPLIT_CHECKED_20261014.md). Both original integer-shift and Epstein-split compatibility facades remain explicitly uncompiled, preserving all original imports and unmoved bytes. This advances entry 2's original-object row attachment only. Actual all-positive-scale shifted-row convergence, whole-lattice absolute summability, unconditional row identification, general eta finite part and raw determinant remain open. The raw 4*pi^2/b^2 spectrum and actual b^s scaling are unchanged.
 
 ## Next mathematical/validation joins
 

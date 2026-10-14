@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore
+
 public import RequestProject.Jorgenson.ForwardEllipticFractionalShiftContinuity
 public import RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
@@ -48,11 +50,6 @@ open scoped Topology BigOperators
 namespace ArithCoh.Jorgenson.ForwardElliptic
 
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- ACTUAL integer-frequency reciprocal-quadratic row, not a
-definition by fractional summation or its eta limit. -/
-def originalRealIntegerShiftRow (r p u : ℝ) : ℝ :=
-  ∑' n : ℤ, actualRealRowKernel r p ((n : ℝ) + u)
 
 /-- A half-lattice with positive fractional center is summable,
 using the genuine unshifted spectral kernel as its majorant. -/
