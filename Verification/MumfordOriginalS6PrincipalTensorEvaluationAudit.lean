@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalS6PrincipalTensorEvaluation
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalDualFraction_rescale
+#print axioms ArithCoh.Mumford.FiniteNormSquare.principalTensorEvaluation_tmul
+#print axioms ArithCoh.Mumford.FiniteNormSquare.principalTensorEvaluation_injective
+#print axioms ArithCoh.Mumford.FiniteNormSquare.principalPositiveNormMap_evaluation
