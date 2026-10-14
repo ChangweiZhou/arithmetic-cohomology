@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticRawAuxiliaryScalingCore
+
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneZetaDerivative
 public import RequestProject.Jorgenson.ForwardSpinCoverDeterminantRatio
 public import Mathlib.Analysis.Complex.CauchyIntegral
@@ -163,39 +165,7 @@ theorem originalAreaOnePoleCleared_differentiableOn
   simpa only [originalAreaOnePoleCleared,div_eq_mul_inv] using
     ((hC.mul hN).mul hG).differentiableWithinAt
 
-/-- Complex-positive real scaling identity, with NO unjustified
-general complex logarithm product rule. Both real bases are >0:
-  ((4*pi)/b)^(-s) = b^s*(4*pi)^(-s). -/
-theorem originalEllipticRawAreaPowerScaling
-    (b : ℝ) (hb : 0 < b) (s : ℂ) :
-    (((4*Real.pi/b : ℝ) : ℂ)^(-s)) =
-      ((b : ℂ)^s) * ((4*(Real.pi : ℂ))^(-s)) := by
-  have h4 : (0 : ℝ) ≤ 4*Real.pi := by positivity
-  have hden : (0 : ℝ) ≤ b := hb.le
-  rw [Complex.ofReal_div,
-    Complex.div_cpow_ofReal_nonneg h4 hden (-s)]
-  rw [Complex.cpow_neg,Complex.cpow_neg]
-  have hbn : (b : ℂ)^s ≠ 0 :=
-    (Complex.cpow_ne_zero_iff).mpr
-      (Or.inl (Complex.ofReal_ne_zero.mpr hb.ne'))
-  field_simp [hbn]
-  ring
 
-/-- Independently constructed RAW and AREA ONE zetas agree in their
-common complex Dirichlet half-plane after TRUE metric scaling. -/
-theorem originalScalarZeta_eq_areaOneZeta_onDirichlet
-    (a b : ℝ) (hb : 0 < b)
-    {s : ℂ} (hs : 1 < s.re) :
-    originalEllipticScalarZeta a b hb s =
-      (b : ℂ)^s * originalAreaOneRegularizedZeta a b hb s := by
-  have hs0 : s ≠ 0 := by
-    intro hz
-    rw [hz] at hs
-    norm_num at hs
-  rw [originalScalarZeta_eq_areaOneCompleted a b hb hs,
-    originalAreaOneRegularizedZeta_eq_completed a b hb hs0,
-    originalEllipticRawAreaPowerScaling b hb s]
-  ring
 
 /-- Pole-cleared equality over the entire *complex open set*
 Re(s)>1, proved by the genuinely original positive Fourier

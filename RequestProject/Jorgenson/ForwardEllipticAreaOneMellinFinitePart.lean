@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinCore
+
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinEpstein
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -50,16 +52,6 @@ theorem originalAreaOneThetaFEPair_symm
   unfold originalAreaOneThetaFEPair WeakFEPair.symm
   congr 1 <;> simp
 
-/-- Identity between the constructed entire Mellin part F and
-the original completed Mellin, with BOTH correct simple poles. -/
-theorem originalAreaOneCompletedMellin_eq_regularPart
-    (a b : ℝ) (hb : 0 < b) (s : ℂ) :
-    originalAreaOneCompletedMellin a b hb s =
-      originalAreaOneCompletedMellin₀ a b hb s -
-        1/s - 1/(1-s) := by
-  simp [originalAreaOneCompletedMellin,
-    originalAreaOneCompletedMellin₀, WeakFEPair.Λ,
-    originalAreaOneThetaFEPair]
 
 /-- F is an entire function supplied by the actual theta
 Poisson functional equation, not by analytic continuation

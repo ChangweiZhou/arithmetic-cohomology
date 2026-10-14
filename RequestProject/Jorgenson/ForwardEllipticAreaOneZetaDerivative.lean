@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticAuxiliaryZetaCore
+
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinFinitePartEta
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
@@ -41,39 +43,12 @@ open Complex
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardFlatTorus
 
-/-- Constructed area-one zeta from the ACTUAL area-one
-completed Mellin regular part; no determinant value is imposed. -/
-def originalAreaOneRegularizedZeta
-    (a b : ℝ) (hb : 0 < b) (s : ℂ) : ℂ :=
-  (4*(Real.pi : ℂ))^(-s) *
-    (s*originalAreaOneCompletedMellin₀ a b hb s -
-      1 - s/(1-s)) / Complex.Gamma (s+1)
 
 theorem originalAreaOneRegularizedZeta_zero
     (a b : ℝ) (hb : 0 < b) :
     originalAreaOneRegularizedZeta a b hb 0 = -1 := by
   simp [originalAreaOneRegularizedZeta,Complex.Gamma_one]
 
-/-- The removable zero regularization is identical, when s!=0,
-to its original theta Mellin /Gamma expression. -/
-theorem originalAreaOneRegularizedZeta_eq_completed
-    (a b : ℝ) (hb : 0 < b) {s : ℂ} (hs : s ≠ 0) :
-    originalAreaOneRegularizedZeta a b hb s =
-      (4*(Real.pi : ℂ))^(-s) *
-        originalAreaOneCompletedMellin a b hb s /
-          Complex.Gamma s := by
-  rw [originalAreaOneRegularizedZeta,
-    originalAreaOneCompletedMellin_eq_regularPart,
-    Complex.Gamma_add_one s hs]
-  have he :
-      s*originalAreaOneCompletedMellin₀ a b hb s -
-          1 - s/(1-s) =
-      s*(originalAreaOneCompletedMellin₀ a b hb s -
-          1/s - 1/(1-s)) := by
-    rw [mul_sub,mul_sub,mul_one_div_cancel hs,mul_one_div]
-  rw [he, ← mul_assoc,
-    mul_comm ((4*(Real.pi : ℂ))^(-s)) s,
-    mul_assoc,mul_div_mul_left _ _ hs]
 
 /-- The ORIGINAL constructed entire Mellin part is symmetric,
 so the finite part at s=1 controls its true value at s=0. -/

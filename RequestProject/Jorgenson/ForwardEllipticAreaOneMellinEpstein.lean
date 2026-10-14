@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinCore
+
 public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaMellinCore
 
 public import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinScalingCore
@@ -52,17 +54,6 @@ open ArithCoh.Jorgenson.ForwardFlatTorus
 open ArithCoh.Jorgenson.ForwardHeatZeta
 
 
-/-- Spectral zeta / completed theta Mellin equality on the
-ENTIRE complex convergence half-plane. Both objects are obtained
-from their ORIGINAL, independent Fourier-heat definitions. -/
-theorem originalScalarZeta_eq_areaOneCompleted
-    (a b : ℝ) (hb : 0 < b) {s : ℂ} (hs : 1 < s.re) :
-    originalEllipticScalarZeta a b hb s =
-      (((4*Real.pi/b : ℝ) : ℂ)^(-s)) *
-        originalAreaOneCompletedMellin a b hb s /
-          Complex.Gamma s := by
-  rw [originalScalarZeta_eq_positiveHeatMellin a b hb hs,
-    originalScalarPositiveHeat_mellin_eq_completed a b hb hs]
 
 /-- The EXACT factorization of the raw Euclidean Fourier eigenvalue:
   4*pi²/b² = (4*pi/b)*(pi/b).
