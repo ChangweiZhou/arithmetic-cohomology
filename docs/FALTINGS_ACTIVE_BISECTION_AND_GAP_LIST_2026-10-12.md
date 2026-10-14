@@ -44,3 +44,18 @@ Construct the genuine semistable analytic/plumbing family and its period/residue
 
 The exact local finite-contribution packet is checked/published, with no omitted completed packet found in the reconciled publication inventory. Historical universal-double and global/metric source candidates still need their own validation or construction. The actual height-one component geometry is now focused-checked; the next work is regular-to-Cartier and the genuine same-inclusion line attachment, not another generic exactness theorem. No whole-branch build or end-to-end 1984/2021 completion is claimed.
 
+
+
+## Post-baseline source-only continuation — 2026-10-14, after 8c417d79
+
+New bounded original-component reverse work is logged at
+[ORIGINAL_VERTICAL_COMPONENT_CARTIER_REVERSE_CONTINUATION_2026-10-14.md](Faltings/ORIGINAL_VERTICAL_COMPONENT_CARTIER_REVERSE_CONTINUATION_2026-10-14.md).
+The three new, **uncompiled** modules are:
+
+- `OriginalVerticalComponentStalkRankOne.lean`: actual native immersion kernel singleton basis and corresponding **same-affine-kernel localized** basis, reusing the checked regular local generator and Mathlib's `Ideal.basisSpanSingleton`.
+- `OriginalVerticalComponentIdealSheafDonor.lean`: the original immersion ideal sheaf's quasicoherence by the existing Mumford/Archimedean closed-immersion theorem, and affine finite presentation by the already accepted original projective Noetherianity and ideal-module sections theorem.
+- `OriginalVerticalComponentAwayUnitIdeal.lean`: exact unit ideal of the original component immersion on all affine opens outside its support and existence of such an affine neighborhood at each off-support surface point.
+
+Each source has an ordinary axiom-audit file, **not executed in this continuation**. These U-classified sources do not supersede the earlier checked proofs; they add new source-level consequences of the checked constructions. The precise missing first mathematical leaf is now **spreading the actual on-component stalk generator to compatible regular principal equations on basic affine neighborhoods**, using the finite-presentation and quasicoherence donors. Then use the pre-existing Vasiu ideal-sheaf frame / invertibility modules and obtain the SAME original positive vertical insertion with the canonical map.
+
+Vertical component H0/H1, finite-field RR, exact arithmetic chi, adjunction/intersection and all terminal RR rules remain open. The other reverse 4→3→2→1 parent gaps are unchanged. No local Lean/Lake/kernel execution or CI acceptance was performed for the new source.
