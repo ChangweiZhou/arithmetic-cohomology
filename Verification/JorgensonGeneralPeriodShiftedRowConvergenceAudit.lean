@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_integrable_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_summable_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualPositiveShiftedHalf_summable_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualNegativeShiftedHalf_eq_complement
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_summable_pos

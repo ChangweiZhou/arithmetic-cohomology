@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore
+
 public import RequestProject.Jorgenson.ForwardEllipticOriginalIntegerShift
 public import RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -46,52 +48,6 @@ open scoped Topology BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- The ORIGINAL real reciprocal-quadratic row is integrable for
-every positive scale r, not just r>=1. -/
-theorem actualRealRowKernel_integrable_pos
-    (r p : ℝ) (hr : 0 < r) (hp : 1 / 2 < p) :
-    Integrable (actualRealRowKernel r p) := by
-  have hunit : Integrable (actualRealRowKernel 1 p) := by
-    simpa only [actualRealRowKernel, one_pow, one_add] using
-      reciprocalQuadratic_integrable p hp
-  have hscaled : Integrable (fun x : ℝ =>
-      actualRealRowKernel 1 p (x / r)) :=
-    hunit.comp_div hr.ne'
-  have heq :
-      actualRealRowKernel r p =
-        (fun x : ℝ =>
-          r ^ (-2 * p) * actualRealRowKernel 1 p (x / r)) := by
-    funext x
-    exact actualRealRowKernel_scaling r p x hr
-  rw [heq]
-  exact hscaled.const_mul _
-
-/-- Genuine half-line summability at arbitrary positive r, obtained
-from the monotone-integrable Mathlib comparison. -/
-theorem actualRealRowKernel_summable_pos
-    (r p : ℝ) (hr : 0 < r) (hp : 1 / 2 < p) :
-    Summable (fun n : ℕ => actualRealRowKernel r p (n : ℝ)) := by
-  have ha := actualRealRowKernel_antitone r p hr (by linarith : 0 ≤ p)
-  exact ha.summable_of_integrableOn_Ioi_zero
-    (actualRealRowKernel_integrable_pos r p hr hp).integrableOn
-    (fun x hx => actualRealRowKernel_nonneg r p x)
-
-/-- Any positive real shift of the original integer half-lattice
-is summable at every r>0. -/
-theorem actualPositiveShiftedHalf_summable_pos
-    (r p θ : ℝ) (hr : 0 < r) (hp : 1 / 2 < p)
-    (hθ : 0 ≤ θ) :
-    Summable (fun n : ℕ =>
-      actualRealRowKernel r p ((n : ℝ) + θ)) := by
-  have hf := actualRealRowKernel_summable_pos r p hr hp
-  have ha := actualRealRowKernel_antitone r p hr (by linarith : 0 ≤ p)
-  apply Summable.of_nonneg_of_le
-    (fun n => actualRealRowKernel_nonneg r p ((n : ℝ) + θ))
-    (fun n => ha (Set.mem_Ici.mpr (Nat.cast_nonneg n))
-      (Set.mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) hθ))
-      (le_add_of_nonneg_right hθ))
-    hf
 
 /-- TRUE all-scale fractional shifted Fourier lattice sandwich:
 both tails are literal summable real reciprocal-quadratic rows. -/

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore
+
 public import RequestProject.Jorgenson.ForwardEllipticAllModuliRowTannery
 public import RequestProject.Jorgenson.ForwardEllipticOriginalRowEta
 public import RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne
@@ -41,40 +43,6 @@ open scoped Topology BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- Summability of the ORIGINAL two-sided real integer row for
-arbitrary u and r>0, derived from its actual half-lattice
-summability plus integer translation by floor u. -/
-theorem originalRealIntegerShiftRow_summable_pos
-    (r p u : ℝ) (hr : 0 < r) (hp : 1 / 2 < p) :
-    Summable (fun n : ℤ =>
-      actualRealRowKernel r p ((n : ℝ) + u)) := by
-  let θ := Int.fract u
-  let k := ⌊u⌋
-  have hθ0 : 0 ≤ θ := Int.fract_nonneg _
-  have hpos := actualPositiveShiftedHalf_summable_pos
-    r p θ hr hp hθ0
-  have hneg0 := actualPositiveShiftedHalf_summable_pos
-    r p (1-θ) hr hp (by linarith)
-  have hneg : Summable (fun n : ℕ =>
-      actualRealRowKernel r p
-        (((-((n : ℤ) + 1) : ℤ) : ℝ) + θ)) := by
-    convert hneg0 using 1
-    ext n
-    exact (actualNegativeShiftedHalf_eq_complement r p θ n).symm
-  have hfrac : Summable (fun n : ℤ =>
-      actualRealRowKernel r p ((n : ℝ) + θ)) :=
-    Summable.of_nat_of_neg_add_one hpos hneg
-  have hshift : Summable (fun n : ℤ =>
-      actualRealRowKernel r p (((n+k : ℤ) : ℝ) + θ)) := by
-    exact (Equiv.addRight k).summable_iff.mpr hfrac
-  convert hshift using 1
-  ext n
-  congr 1
-  have hfloor := Int.fract_add_floor u
-  dsimp [k, θ]
-  push_cast
-  linarith
 
 /-- The actual reciprocal-quadratic real Fourier coefficient at
 spectral exponent ONE is literally the real cast of the COMPLEX

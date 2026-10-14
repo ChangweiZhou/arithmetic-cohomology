@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore
+
 public import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore
 
 public import RequestProject.Jorgenson.ForwardEllipticFractionalShiftContinuity
@@ -70,22 +72,6 @@ theorem actualPositiveShiftedHalf_summable
       · exact Set.mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) hθ)
       · exact le_add_of_nonneg_right hθ)
     hf
-
-/-- The true negative integer Fourier modes are the reflected
-second positive half-lattice, by EVENNESS of the actual
-reciprocal-quadratic kernel (not evenness of shifted f). -/
-theorem actualNegativeShiftedHalf_eq_complement
-    (r p θ : ℝ) (n : ℕ) :
-    actualRealRowKernel r p
-      (((-((n : ℤ) + 1) : ℤ) : ℝ) + θ) =
-    actualRealRowKernel r p ((n : ℝ) + (1 - θ)) := by
-  have hx :
-      (((-((n : ℤ) + 1) : ℤ) : ℝ) + θ =
-        -((n : ℝ) + (1 - θ)) := by
-    push_cast
-    ring
-  rw [hx]
-  exact actualRealRowKernel_even r p _
 
 /-- ACTUAL integer row at a fractional center equals the two
 genuine half-lattice tsums. The two summability premises are
