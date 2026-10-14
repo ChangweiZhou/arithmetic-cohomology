@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
+
 public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
 
 public import RequestProject.Jorgenson.ForwardSpinCoverSpectralControl
@@ -63,15 +65,6 @@ def originalCoverMellinRemainder (c : SpinDoubleCoverKind)
     (spinDoubleCoverIndexEigenvalue c a b)
     (spinDoubleCoverTwoTermExpansion c a b hb) 1) s
 
-/-- The scalar regularized zeta is constructed separately from the
-actual untwisted half-characteristic zero-mode-containing heat
-trace. Its small-time subtraction includes the unique scalar zero
-mode, and consequently it has Z(0)=-1, not zero. -/
-def originalEllipticScalarZeta (a b : ℝ) (hb : 0 < b)
-    (s : ℂ) : ℂ :=
-  (s*(originalSpinMellinRemainder a b hb false false s +
-      (((b/(4*Real.pi) : ℝ) : ℂ))/(s-1))-1)/
-    Complex.Gamma (s+1)
 
 /-- The COVERING torus is a genuine scalar surface with twice
 the area but still exactly one harmonic zero mode. -/

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
+
 public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControl
 public import RequestProject.Jorgenson.ForwardHeatTwoTermMellinRemainder
 public import Mathlib.Analysis.MellinTransform
@@ -50,13 +52,6 @@ namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
 open ArithCoh.Jorgenson.ForwardHeatZeta
 
-/-- Actual subtracted heat, rather than an arbitrary analytic
-function claimed to be the spectral continuation. -/
-def originalSpinMellinRemainder (a b : ℝ) (hb : 0 < b)
-    (ε δ : Bool) (s : ℂ) : ℂ :=
-  mellin (twoTermHeatRemainder
-    (spinHalfIndexEigenvalue a b ε δ)
-    (originalSpinTwoTermExpansion a b hb ε δ) 1) s
 
 /-- The genuine heat-Mellin remainder is differentiable all the way
 across zero, on the open half-plane Re(s)>-1. -/

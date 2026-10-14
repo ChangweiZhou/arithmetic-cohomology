@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore
+
 public import RequestProject.Jorgenson.ForwardHeatSpectralControlCore
 
 public import RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore
@@ -38,20 +40,6 @@ theorem SpectralControl.trace_nonneg {eigenvalue : ι → ℝ}
   tsum_nonneg (fun _ => (Real.exp_pos _).le)
 
 
-/-- The precise remaining two-term expansion obligation. The coefficient
-`constantTerm` is the coefficient of t^0, not the coefficient of t^1. -/
-structure TwoTermExpansion (eigenvalue : ι → ℝ) where
-  leading : ℝ
-  constantTerm : ℝ
-  exponent : ℝ
-  exponent_pos : 0 < exponent
-  time : ℝ
-  time_pos : 0 < time
-  errorConstant : ℝ
-  errorConstant_nonneg : 0 ≤ errorConstant
-  remainder : ∀ t : ℝ, 0 < t → t ≤ time →
-    |spectralTrace eigenvalue t - leading / t - constantTerm| ≤
-      errorConstant * t ^ exponent
 
 /-- Continuation is an explicit further analytic obligation. It refers to
 the whole positive spectrum and the actual constant term of the expansion.

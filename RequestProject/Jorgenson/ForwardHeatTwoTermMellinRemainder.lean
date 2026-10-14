@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore
+
 public import RequestProject.Jorgenson.ForwardHeatPositiveMellinConvergenceCore
 
 public import RequestProject.Jorgenson.ForwardHeatPositiveFunctionIdentityCore
@@ -32,10 +34,6 @@ variable {ι : Type*} {eigenvalue : ι → ℝ}
 
 
 
-def twoTermHeatRemainder (eigenvalue : ι → ℝ) (E : TwoTermExpansion eigenvalue)
-    (a : ℝ) (t : ℝ) : ℂ :=
-  positiveHeatFunction eigenvalue t - (Ioc 0 a).indicator
-    (fun u : ℝ => Complex.ofReal (E.leading / u + E.constantTerm - (Nat.card (ZeroIndex eigenvalue) : ℝ))) t
 
 private theorem locallyIntegrableOn_indicator
     {f : ℝ → ℂ} {s k : Set ℝ} (hf : LocallyIntegrableOn f s) (hk : MeasurableSet k) :
