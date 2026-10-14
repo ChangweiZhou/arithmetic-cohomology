@@ -95,3 +95,7 @@ Unchanged BasicSectionLocalization and IntersectionFrame passed focused checks w
 ## 2026-10-14 21:01 UTC: original frame overlap and trivial cocycle
 
 Unchanged CoordinateOverlap and FiniteChartTrivial passed focused checks with six standard-axiom reports. Actual ratio-unit values, integer-power frame transition/cocycle formulas and the trivial-cocycle sheaf equivalence are restored. The next original shared target is PNTwist with its literal standard-chart restriction/transition maps. The global evaluated frame/finite-partition, metric/domain and physical Green/determinant joins remain open.
+
+## 2026-10-14 21:04 UTC: original projective twist carrier
+
+The unchanged PNTwist producer passed with four standard-axiom reports for its actual standard-chart restriction, section restriction, overlap transition and zero-twist unit isomorphism. The original projective twist carrier and its prerequisite closure are now executable for exact cross-branch reuse, including Mumford's ambient canonical path and Wentworth's pullback/evaluated-frame geometry. Original PullbackLocalFrames and the complex-fibre atlas/finite-partition chain remain to be restored or specifically validated. This does not establish the physical global metric/domain or determinant joins.
