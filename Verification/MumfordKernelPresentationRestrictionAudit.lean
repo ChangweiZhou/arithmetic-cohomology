@@ -1,0 +1,6 @@
+import RequestProject.TwistGeneration.AffineKernelPresentationCore
+import RequestProject.TwistGeneration.RestrictionKernelsCore
+
+#print axioms ArithCoh.TwistGeneration.affineKernelPresentation
+#print axioms ArithCoh.TwistGeneration.restrict_preservesFiniteLimits
+#print axioms ArithCoh.TwistGeneration.restrictKernelIso

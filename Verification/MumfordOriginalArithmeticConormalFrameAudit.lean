@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore
+
+#print axioms ArithCoh.ClosedImmersion.affineOpenSectionsLinearIso
+#print axioms ArithCoh.RelativeCanonical.RegularImmersionAtlas.globalConormalChartIso
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormalFrame
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormal_locallyFree
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormal_rank

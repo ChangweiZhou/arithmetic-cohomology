@@ -1,0 +1,5 @@
+import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
+
+#print axioms ArithCoh.TwistGeneration.kernel_isQuasicoherent
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_pushforward_isQuasicoherent_of_isQuasicoherent
+#print axioms ArithCoh.RelativeCanonical.immersionIdealSheaf_isQuasicoherent_of_isClosedImmersion
