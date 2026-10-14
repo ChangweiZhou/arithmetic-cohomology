@@ -1,6 +1,6 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 19:09 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 19:49 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file original complex-neighborhood-zero scaling publication below; no new Lean, setup, cache or CI work was performed for publication.
@@ -73,6 +73,14 @@ For arbitrary real a and real b with 0<b, `originalScalarZeta_eventuallyEq_scale
 The exact six-file source/facade/audit/note packet is published with this update. See [the pole-cleared analytic Core](../../RequestProject/Jorgenson/ForwardOriginalEllipticPoleClearedAnalyticCore.lean), [the near-zero scaling Core](../../RequestProject/Jorgenson/ForwardOriginalEllipticNearZeroScalingCore.lean) and [the checked-result note](GENERAL_PERIOD_RAW_NEAR_ZERO_SCALING_CHECKED_20261014.md). Both reviewed import-preserving facades remain explicitly uncompiled. The two new families contain 28 artifacts; reconciliation covers 66 families/924 artifacts. Capture SHA256: `ecc79b734b3e9f406f9a14ed146105811768063abf87d76cc9bdb154e8d4f7f0`; independent review SHA256: `bc1433b32a47d3907e44d9584f531674ff8a4eb331040cdc146c88abec7a25a9`.
 
 This closes the existing continuation entry 1 below. Historical metric-scaling comments mean auxiliary analytic normalization only; no geometric area-one operator is established or required. The actual general finite-part/eta evaluation, zero-derivative computation/transfer and raw determinant remain open, as do spin/Quillen/family endpoints.
+
+## Newly checked original finite part and Gamma-scale derivative: published
+
+The actual independently constructed completed Mellin finite part is Lambda0(1)-1, with a full complex-neighborhood limit at one. The original theta pair is self-dual and its regular part satisfies the actual functional equation. For arbitrary real b>0, the actual scale (pi/b)^(-s)*Gamma(s) has derivative -(log(pi/b)+EulerGamma)/(pi/b) at one and the corresponding real-right slope limit. No eta value or Laurent coefficient is supplied as a premise.
+
+The finite-part Core passed in focused stage general-period-finitepart-scale02-1. After retaining that producer, session 82327 checked the repaired scale Core and ordinary audit8, terminal exit 0 at 2026-10-14 19:46:53 UTC with two compiler calls. All eight theorem reports use only propext, Classical.choice and Quot.sound; no sorryAx. Every original statement/doc/context is preserved. Three initial proof-tail deltas, three joined projections and two later local typing/algebra repairs are explicitly recorded; all failed attempts remain retained. Reconciliation covers 66 families/924 artifacts. Capture SHA256: `a577b68711ab6814759f4261a884cfbb6c21179403a56571356dc3bdaceaed59`; independent review SHA256: `bbd83ae1a8f4d612b234894e9ac876305c385cbd3ea46228faeb1e78f392479b`.
+
+The exact two-Core/audit/facade/note packet is published with this update. See [the checked-result note](GENERAL_PERIOD_FINITE_PART_SCALE_CHECKED_20261014.md). The import-preserving finite-part facade remains explicitly uncompiled; its unmoved Epstein/Kronecker declarations are not newly accepted. This supplies the independent analytic finite-part and Gamma-scale derivative inputs to entry 2 below. Actual general Epstein convergence/row identification/first limit and eta evaluation remain open, followed by entry 3's derivative transfer and original raw determinant. The raw 4*pi^2/b^2 spectrum and actual b^s scaling are unchanged.
 
 ## Next mathematical/validation joins
 

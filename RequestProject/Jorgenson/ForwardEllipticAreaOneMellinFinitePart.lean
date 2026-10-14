@@ -1,5 +1,8 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalEllipticMellinFinitePartCore
+public import RequestProject.Jorgenson.ForwardOriginalEllipticMellinScaleDerivativeCore
+
 public import RequestProject.Jorgenson.ForwardOriginalEllipticPoleClearedAnalyticCore
 
 public import RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinCore
@@ -45,136 +48,17 @@ open scoped Topology
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardFlatTorus
 
-/-- The original normalized theta functional-equation pair is
-self-dual: its f/g kernels, 1 pole data and epsilon are identical. -/
-theorem originalAreaOneThetaFEPair_symm
-    (a b : ℝ) (hb : 0 < b) :
-    (originalAreaOneThetaFEPair a b hb).symm =
-      originalAreaOneThetaFEPair a b hb := by
-  unfold originalAreaOneThetaFEPair WeakFEPair.symm
-  congr 1 <;> simp
 
 
 
-theorem originalAreaOneCompletedMellin₀_functional_equation
-    (a b : ℝ) (hb : 0 < b) (s : ℂ) :
-    originalAreaOneCompletedMellin₀ a b hb (1-s) =
-      originalAreaOneCompletedMellin₀ a b hb s := by
-  have h := (originalAreaOneThetaFEPair a b hb).
-    functional_equation₀ s
-  rw [originalAreaOneThetaFEPair_symm a b hb] at h
-  simpa only [originalAreaOneThetaFEPair,
-    Complex.ofReal_one,one_smul] using h
 
-/-- The ACTUAL finite part is a value of the independently
-constructed entire Mellin integral. -/
-def originalAreaOneCompletedFinitePart
-    (a b : ℝ) (hb : 0 < b) : ℂ :=
-  originalAreaOneCompletedMellin₀ a b hb 1 - 1
 
-/-- Genuine analytic finite part, with no input at s=1. -/
-theorem originalAreaOneCompletedMellin_finitePart
-    (a b : ℝ) (hb : 0 < b) :
-    Tendsto
-      (fun s : ℂ =>
-        originalAreaOneCompletedMellin a b hb s - 1/(s-1))
-      (𝓝 (1 : ℂ))
-      (𝓝 (originalAreaOneCompletedFinitePart a b hb)) := by
-  have he (s : ℂ) :
-      originalAreaOneCompletedMellin a b hb s - 1/(s-1) =
-      originalAreaOneCompletedMellin₀ a b hb s - 1/s := by
-    rw [originalAreaOneCompletedMellin_eq_regularPart,
-      show (1:ℂ)-s = -(s-1) by ring,div_neg]
-    ring
-  simp_rw [he]
-  simpa [originalAreaOneCompletedFinitePart] using
-    (((originalAreaOneCompletedMellin₀_differentiable a b hb).
-      continuous.continuousAt).sub
-      ((show ContinuousAt (fun _ : ℂ => (1 : ℂ)) 1
-        from continuousAt_const).div continuousAt_id one_ne_zero)).tendsto
 
-/-- The exact original area-one Mellin Gamma factor. pi/b is
-positive; using complex powers of arbitrary products without this
-positivity would invalidate the normalization. -/
-def originalEllipticMellinScale (b : ℝ) (s : ℂ) : ℂ :=
-  (((Real.pi/b : ℝ) : ℂ)^(-s)) * Complex.Gamma s
 
-theorem originalEllipticMellinScale_one (b : ℝ) :
-    originalEllipticMellinScale b 1 =
-      (((Real.pi/b : ℝ) : ℂ))⁻¹ := by
-  simp [originalEllipticMellinScale,Complex.Gamma_one,
-    Complex.cpow_neg_one]
 
-/-- Actual complex derivative of (pi/b)^(-s) at one, including
-the negative complex logarithm and the inverse scale. -/
-theorem originalEllipticPiOverBNegPower_hasDerivAt_one
-    (b : ℝ) (hb : 0 < b) :
-    HasDerivAt
-      (fun s : ℂ => (((Real.pi/b : ℝ) : ℂ)^(-s)))
-      (-(Complex.log (((Real.pi/b : ℝ) : ℂ))) /
-        (((Real.pi/b : ℝ) : ℂ))) 1 := by
-  let P : ℂ := (((Real.pi/b : ℝ) : ℂ))
-  have hP : P ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (by dsimp [P]; positivity)
-  have hneg : HasDerivAt (fun s : ℂ => -s) (-1) 1 :=
-    (hasDerivAt_id (1:ℂ)).neg
-  have hpow := hneg.const_cpow (c := P) (Or.inl hP)
-  convert hpow using 1
-  · simp [Complex.cpow_neg_one,div_eq_mul_inv]
-    ring
 
-/-- Exact scale derivative, calculated from the ACTUAL Gamma
-derivative at one and the independently positive real period b. -/
-theorem originalEllipticMellinScale_hasDerivAt_one
-    (b : ℝ) (hb : 0 < b) :
-    HasDerivAt (originalEllipticMellinScale b)
-      (-(Complex.log (((Real.pi/b : ℝ) : ℂ)) +
-        (Real.eulerMascheroniConstant : ℂ)) /
-          (((Real.pi/b : ℝ) : ℂ))) 1 := by
-  have h := (originalEllipticPiOverBNegPower_hasDerivAt_one b hb).mul
-    Complex.hasDerivAt_Gamma_one
-  let P : ℂ := (((Real.pi/b : ℝ) : ℂ))
-  have hP : P ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (by dsimp [P]; positivity)
-  convert h using 1
-  · simp [originalEllipticMellinScale,Complex.Gamma_one,
-      Complex.cpow_neg_one]
-    field_simp [hP]
-    ring
 
-/-- Transport a real exponent approaching one from above to the
-punctured COMPLEX one-neighborhood used by complex derivatives. -/
-theorem originalRealAboveOne_to_complexPunctured :
-    Tendsto (fun s : ℝ => (s : ℂ))
-      (𝓝[>] (1 : ℝ)) (𝓝[≠] (1 : ℂ)) := by
-  have ht : Tendsto (fun s : ℝ => (s : ℂ))
-      (𝓝[>] (1 : ℝ)) (𝓝 (1 : ℂ)) :=
-    Complex.continuous_ofReal.continuousAt.tendsto.mono_left
-      nhdsWithin_le_nhds
-  have hn : ∀ᶠ s in 𝓝[>] (1 : ℝ),
-      (s : ℂ) ∈ ({1}ᶜ : Set ℂ) := by
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    change (s : ℂ) ≠ 1
-    exact_mod_cast ne_of_gt hs
-  exact tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-    (fun s : ℝ => (s : ℂ)) ht hn
 
-/-- Genuine divided difference of the actual b-scaled Gamma
-factor, not an inserted derivative value. -/
-theorem originalEllipticMellinScale_realSlope_tendsto
-    (b : ℝ) (hb : 0 < b) :
-    Tendsto
-      (fun s : ℝ =>
-        (originalEllipticMellinScale b (s : ℂ) -
-          originalEllipticMellinScale b 1) / ((s : ℂ)-1))
-      (𝓝[>] (1 : ℝ))
-      (𝓝 (-(Complex.log (((Real.pi/b : ℝ) : ℂ)) +
-        (Real.eulerMascheroniConstant : ℂ)) /
-          (((Real.pi/b : ℝ) : ℂ)))) := by
-  have h := (originalEllipticMellinScale_hasDerivAt_one b hb).
-    tendsto_slope.comp originalRealAboveOne_to_complexPunctured
-  simpa only [slope_def_field,Function.comp_def,div_eq_mul_inv,
-    mul_comm] using h
 
 /-- Original area-one completed Mellin has exactly the pole
 coefficient ONE: G_b(1)*(pi/b)=1. The identity is obtained
