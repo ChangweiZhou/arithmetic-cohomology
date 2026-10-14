@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ChartSupportedCoefficientTest
+
+#print axioms ArithCoh.Archimedean.chartDbar_closable
+#print axioms ArithCoh.Archimedean.chartDbarClosedOperator_isClosed
+#print axioms ArithCoh.Archimedean.chartDbarClosedOperator_denseDomain
+#print axioms ArithCoh.Archimedean.chartDbarClosedOperator_onTest
+#print axioms ArithCoh.Archimedean.chartCoefficientTest_closedGraph_mem
+#print axioms ArithCoh.Archimedean.chartSupportedCoefficientTest_tsupport

@@ -75,3 +75,7 @@ Twelve original geometric prerequisite families were reused from existing curren
 ## 2026-10-14 20:39 UTC: original compact-chart metric energy
 
 The unchanged ChartMetricEnergy source and five-report audit passed focused validation. Positive continuous chart weights on fixed compact supports now supply proved positive lower/upper comparison constants, weighted graph bounds and Rellich compactness on the actual chart test L2 carrier. The hypotheses remain explicit: these local weight bounds do not identify the prescribed global Arakelov metric or its closed weak domain. Original global partition/line-metric and sewn Green/RQ/determinant obligations remain open.
+
+## 2026-10-14 20:44 UTC: original plane graph closure and supported tests
+
+ChartDbarClosure and ChartSupportedCoefficientTest passed focused validation with six standard-axiom reports. Closability is proved for the actual plane test dbar, its graph closure defines a closed densely defined operator with the original on-test action, and genuine supported coefficient tests lie in that graph. This restores the original local prerequisites of ComplexFibrePartitionCoefficientTest. It does not identify the global surface weak domain or the sewn physical jump operator. The actual global partitions, line-metric normalization and physical Green/RQ/determinant joins remain open.
