@@ -1,0 +1,4 @@
+import RequestProject.Mumford.OriginalS6CanonicalIdealTensorEvaluation
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_injective_of_principalIdeals
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_principalConjugate

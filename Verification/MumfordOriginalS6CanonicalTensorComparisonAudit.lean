@@ -1,0 +1,7 @@
+import RequestProject.Mumford.OriginalS6CanonicalTensorComparison
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_eq_of_generator
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_principal_eq
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_principal_injective
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_ofEq
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_principalPositiveNorm

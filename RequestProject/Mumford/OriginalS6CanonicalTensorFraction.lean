@@ -152,6 +152,7 @@ noncomputable def originalTensorDualFraction
     originalTensorDualFraction I J d (x ⊗ₜ[R] f) =
       (x : K) * originalDualFraction J d f := by
   simp only [originalTensorDualFraction, TensorProduct.lift.tmul]
+  rfl
 
 /-- On a genuine dual generator f with f(d)=1, the tensor
 evaluation is exactly the quotient of the ORIGINAL K-values x/d. -/
