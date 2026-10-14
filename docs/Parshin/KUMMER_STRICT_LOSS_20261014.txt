@@ -1,0 +1,167 @@
+Kummer contact account and strict loss for the existing replacement
+=================================================================
+
+Source: RESEARCH_NOTE (5).md and
+parshin_kummer_and_strict_switch_loss_20261014.zip.
+Preceding Parshin head: dfa0c7f69162740212711cc1f6860f2f4e3dd343.
+The attachment is retained byte-for-byte with its manifest; its original
+RESULTS.json flags describe the supplied computation, not this new Lean build.
+See the separate focused verification receipt for this package's build.
+
+Principal results
+-----------------
+
+1. Exact Kummer coordinate for the actual elliptic section's double.
+
+The rational identities retain every constant, including -3/64. For
+  A=z^2-48, B=z^2+16, C=z^2+144,
+  N=(z^2-16z-48)(z^2+16z-48), w=-zC/B,
+Lean proves
+  w^2-432=A^3/B^2,
+  x(P)=-48z/A,
+  x(2P)=-3N^2/(64zABC).
+
+ActualKummerPoint constructs P in Mathlib's actual Weierstrass point group
+over the previously constructed RM function field, proves its equation and
+nonsingularity, and calculates the abscissa of the ACTUAL group-law double.
+ActualContact proves that P's coordinates are the scaled coordinates of the
+previous actual R1 point, and connects the contact formula below to 2P.
+The fixed curve's discriminant is -2^6*3^6; it has valuation zero under the
+tame unit conditions. A full twist-isomorphism/canonical-height library is
+not manufactured by this coordinate identification.
+
+2. Universal local contact formula, not a finite-depth sampling theorem.
+
+ValuationTheorem.exact_local_contact uses an actual Mathlib AddValuation
+on a characteristic-zero field with values in WithTop R. Its only tame
+unit assumptions are ord(2)=ord(3)=0. It assumes z,A,B,C are nonzero and
+k^2=w(z), as required to define the displayed point away from the singular
+parameter fibres. It proves
+  (1/2) max(0,-ord(x(2P)))
+    = |ord(k)| + (1/6) max(0,ord(k^4-432)).
+
+There are no hypotheses bounding the valuation depth or ramification, and
+no supplied case-classification hypothesis. Lean derives the negative-z
+case and all five integral cases using the nonarchimedean valuation laws,
+the unit differences 64,192,128, and exact polynomial identities for N.
+Numerator nonvanishing is proved in each pole case. The integral non-pole
+case also handles N=0: the truncated coordinate contribution is then zero.
+The real order function maps the valuation of zero to zero solely to
+implement this truncation; every multiplicative/division calculation is
+guarded by nonzero proofs. The point-at-infinity coefficient remains
+undefined, and the theorem proves 2P has the displayed finite abscissa.
+
+The good-reduction Neron local-height interpretation is a stated external
+mathematical input, not a new implementation of Neron theory in Mathlib.
+After that interpretation and normalization v(p)=1, the formula becomes
+lambda_nu(2P)/log p=|v_nu(k)|+(1/6)max(0,v_nu(k^4-432)).
+It sees hyperelliptic contact, zeros of k and separating cusp lengths;
+zeros of k are not relabelled as source hyperelliptic contact.
+
+Root independence is proved: two choices z,z' satisfying the source
+relation with the same k give the same local contribution.
+
+3. Finite poles: coprime, degree eight/seven and tame separation.
+
+PoleCertificates proves the numerator and denominator degrees 8 and 7,
+and rational polynomial coprimality. It proves the pole polynomial is
+coprime to its actual derivative. Integer Bezout identities with scalars
+2^48*3^6 and 2^34*3^5 certify no cancellation and no repeated finite pole
+over any field of characteristic different from 2 and 3. The four integer
+Bezout polynomials are independently recomputed from exact gcdex data.
+
+The supplied script reproduces the exact resultant and discriminant
+exponents (2^216*3^23 and 2^118*3^13). Lean verifies the required coprimality
+and no-common-zero certificates, not these Sylvester determinant values.
+The degree difference records the simple pole at infinity.
+
+4. Exact rational and global ledger, retaining every exceptional term.
+
+GlobalAccount proves from actual valuations and an integer Bezout identity
+that the orders of coprime positive integers u,v cannot both be positive.
+For k=v/u it derives, rather than assumes, the local integer-order account
+  lambda(2P)/log p = ord(u)+ord(v)+(1/6)ord(v^4-432u^4)
+under the same tame conditions and away from the zero cusp numerator.
+It proves weighted summation and normalized place collapse. Composing this
+with the separately supplied canonical-height quadratic law and Neron
+global decomposition gives
+  4 hhat(P)=log|u|_(6)+log|v|_(6)+(1/6)log|Delta|_(6)
+              + Lambda_{2,3,infinity}(2P).
+The final term remains explicit. No conjugate archimedean contribution is
+discarded and no full canonical height is inferred from the finite sum.
+
+The row's primitive parameters and complete cusp-numerator identity are
+Lean checked. Its exact good-prime logarithmic expression is formalized;
+the supplied checker evaluates that expression to 55.242617247498266.
+That decimal is the finite contribution, not a canonical or Ceresa height.
+Transferring this account to Q_e remains conditional on the actual
+geometric identity and canonical-height normalization; c is not fitted.
+
+5. Strict loss from the full-orbit stable-chart ledger.
+
+StrictSwitchLoss verifies the full-orbit weights, cusp saving N/2 and
+denominator loss 7n/3. The family boundary inequality is derived from
+the source good-prime cusp total, the target's unmixed quarter and
+three denominator labels, and nonnegative remaining target boundary.
+The proper stable models and full-orbit interpretation are explicit
+geometric inputs; scalar ledger proofs are not presented as their construction.
+
+In the positive chamber Delta=v^4-432u^4>0 with u,v>0, Lean proves
+  (1/2)log Delta-(7/3)log v < -(1/3)log v.
+It proves that the positive primitive rational parameter height is log v
+there, and retains the exceptional-prime error
+  E_S=4D_{source,S}+(7/3)V_S_exceptional.
+The favorable exceptional cusp subtraction is explicitly allowed before
+being dropped in an upper bound. Prime multiplicities are retained;
+no radical/ABC estimate or probabilistic factorization assumption is used.
+
+full_family_strict_loss composes the primitive chart ledger, product-formula
+partitions, bounded exceptional error, ordinary Noether identity, degree-64
+isogeny height bound and source/target analytic bounds. Its conclusion is
+  T(target)-T(source) <= -(1/3)h(k)+C,
+  C=Ebound+6 log64+4(sourceUpper-targetLower).
+Equal-field terms cancel; nondecreasing field discriminant strengthens the
+same upper bound. All self-intersections in this statement are ordinary.
+
+The bound is family- and chamber-specific. C has not been numerically
+evaluated. The theorem does not reject the particular finite row, prove
+genus-three BMY, or exclude different replacements, non-full-orbit
+specializations, exceptional-prime concentration or approaching the real cusp.
+
+Verification and reproduction
+-----------------------------
+Passed: 11/11 focused compilation/audit steps, 101 named theorems and
+236 kernel-checked declarations (200 theorem declarations with auxiliaries).
+These counts concern this new namespace, not cumulative repository totals.
+Only propext, Quot.sound and Classical.choice occur in the axiom closure.
+No sorry, native_decide proof or new axiom is used.
+
+Run with Lean v4.28.0 and Python with SymPy 1.14.0:
+  python scripts/check_kummer_pole_certificates.py
+  python scripts/verify_kummer_strict_loss.py
+
+The verification receipt records all nine implementation modules, umbrella
+and kernel audit, source SHA256 hashes, checked declaration counts and
+axiom closure. No full repository build is claimed. The supplied checker's
+RESULTS.json is reproduced byte-identically: 27 named groups, 5,562 exact
+valuation tests and 580 exact chamber integer tests. Those samples are
+controls; the valuation theorem is proved universally in Lean.
+
+External mathematical inputs and remaining boundary
+---------------------------------------------------
+The Neron height interpretation, canonical-height quadratic law and global
+place decomposition remain standard external elliptic-height theory.
+The proper stable-chart interpretations, compact smooth source family,
+fixed-degree Faltings-height isogeny comparison and uniform analytic bounds
+remain geometric/analytic inputs. No extra axiom declaring them true is added.
+
+Wilms's Corollary 1.2 was checked against the primary source:
+https://arxiv.org/html/1605.00847v3#S1.SS1
+It states delta(X)>-2g log(2*pi^4), giving the stated genus-three lower bound
+in that convention. The Lean score theorem accepts targetLower explicitly,
+so project normalization changes are retained in the constant.
+
+The preceding dyadic-versus-rational specialization warning remains in
+force. This package does not identify an actual Ceresa/Poincare extraction,
+determine its coefficient c, construct the unfinished 2/3 stable models,
+compute target periods or assert a completed genus-three BMY theorem.
