@@ -71,3 +71,7 @@ The unchanged ChartRellich and ChartDpartialEnergy sources passed focused checks
 The unchanged ChartSmoothCompactLocalization and ChartCutoffEnergy sources passed focused checks with six standard-axiom reports. Genuine compact smooth localization, original dbar product/cutoff energy bounds and localized test L2 compactness are restored. ChartMetricEnergy is the next analytic prerequisite for original line-metric local bounds.
 
 Twelve original geometric prerequisite families were reused from existing current checked donor receipts: exact source/config hashes and all 168 artifact hashes were verified, with 12 source files copied unchanged. This was donor-only reuse with zero setup/compiler calls, not a new proof or broad restoration. Global partition construction, prescribed Arakelov metric, genuine weak domain and sewn physical Green/RQ/determinant identification remain open.
+
+## 2026-10-14 20:39 UTC: original compact-chart metric energy
+
+The unchanged ChartMetricEnergy source and five-report audit passed focused validation. Positive continuous chart weights on fixed compact supports now supply proved positive lower/upper comparison constants, weighted graph bounds and Rellich compactness on the actual chart test L2 carrier. The hypotheses remain explicit: these local weight bounds do not identify the prescribed global Arakelov metric or its closed weak domain. Original global partition/line-metric and sewn Green/RQ/determinant obligations remain open.

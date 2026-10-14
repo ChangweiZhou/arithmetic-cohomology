@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ChartMetricEnergy
+
+#print axioms ArithCoh.Archimedean.integrable_weighted_test_norm_sq
+#print axioms ArithCoh.Archimedean.chartWeightedNormSq_bounds
+#print axioms ArithCoh.Archimedean.exists_positive_chart_weight_bounds
+#print axioms ArithCoh.Archimedean.exists_chartWeightedGraph_bounds
+#print axioms ArithCoh.Archimedean.isCompact_closure_chartTestL2_of_weighted
