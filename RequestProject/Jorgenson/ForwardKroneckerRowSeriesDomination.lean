@@ -20,7 +20,8 @@ series and continuum sums both have a pole there.
 Continuity of this renormalized series at p=1 is still a separate
 dominated-convergence theorem: uniform summability alone is not a
 proof that each summand is continuous in p.
-Source-level Lean candidate; no compilation or kernel audit requested.
+The bound is constructed from the original row-residual theorem and the
+ordinary real p-series test.
 -/
 
 @[expose] public noncomputable section
@@ -49,8 +50,7 @@ theorem actualRealRowResidual_majorant (m p : ℝ)
     |actualRealRowResidual m p| ≤ 1 / m ^ ((3 : ℝ) / 2) := by
   have hm0 : 0 < m := lt_of_lt_of_le zero_lt_one hm
   have hm2 : (1 : ℝ) ≤ m ^ 2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hm)
-      (add_nonneg hm (by norm_num : (0 : ℝ) ≤ 1))]
+    nlinarith [sq_nonneg (m - 1)]
   have hq0 : 0 < 1 / m ^ 2 := by positivity
   have hq1 : 1 / m ^ 2 ≤ (1 : ℝ) := by
     apply (div_le_iff₀ (by positivity : 0 < m ^ 2)).mpr
@@ -64,14 +64,13 @@ theorem actualRealRowResidual_majorant (m p : ℝ)
           (m ^ 2) ^ (-((3 : ℝ) / 4)) := by
             rw [one_div, Real.rpow_neg_eq_inv_rpow]
       _ = (m ^ (2 : ℝ)) ^ (-((3 : ℝ) / 4)) := by
-            rw [Real.rpow_natCast]
+            rw [Real.rpow_two]
       _ = m ^ (-((3 : ℝ) / 2)) := by
             rw [← Real.rpow_mul hm0.le]
             congr 1
             ring
       _ = 1 / m ^ ((3 : ℝ) / 2) := by
-            rw [Real.rpow_neg hm0.le]
-            rfl
+            simpa only [one_div] using Real.rpow_neg hm0.le ((3 : ℝ) / 2)
   exact (actualRealRowResidual_abs_le m p hm (by linarith)).trans
     (hside.trans_eq hpow)
 
@@ -96,15 +95,19 @@ theorem actualRealRowResidual_abs_summable (p : ℝ)
     (fun n => abs_nonneg _)
     (fun n => by
       exact actualRealRowResidual_majorant
-        ((n : ℝ) + 1) p (by positivity) hp)
+        ((n : ℝ) + 1) p (by
+          have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+          linarith) hp)
     actualKronecker_majorant_summable
 
 theorem actualRealRowResidual_summable (p : ℝ)
     (hp : (3 : ℝ) / 4 ≤ p) :
     Summable (fun n : ℕ =>
       actualRealRowResidual ((n : ℝ) + 1) p) := by
-  have h := actualRealRowResidual_abs_summable p hp
-  simpa only [Real.norm_eq_abs] using h.of_norm
+  have hnorm : Summable (fun n : ℕ =>
+      ‖actualRealRowResidual ((n : ℝ) + 1) p‖) := by
+    simpa only [Real.norm_eq_abs] using actualRealRowResidual_abs_summable p hp
+  exact hnorm.of_norm
 
 /-- An absolutely convergent actual row-correction function on p>=3/4. -/
 def actualSquareKroneckerRemainder (p : ℝ) : ℝ :=
