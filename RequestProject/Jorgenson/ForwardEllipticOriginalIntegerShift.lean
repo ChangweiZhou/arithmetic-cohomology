@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore
+
 public import RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore
 
 public import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore
@@ -114,29 +116,6 @@ theorem originalRealIntegerShiftRow_eq_fractional
       apply tsum_congr
       intro n
       exact actualNegativeShiftedHalf_eq_complement r p θ n
-
-/-- Integer-periodicity of the literal full Z row: this is a
-reindexing via an actual equivalence, so no dubious conditional
-rearrangement of a Fourier series is involved. -/
-theorem originalRealIntegerShiftRow_add_integer
-    (r p u : ℝ) (k : ℤ) :
-    originalRealIntegerShiftRow r p (u + (k : ℝ)) =
-      originalRealIntegerShiftRow r p u := by
-  unfold originalRealIntegerShiftRow
-  calc
-    (∑' n : ℤ,
-       actualRealRowKernel r p ((n : ℝ) + (u + (k : ℝ)))) =
-      (∑' n : ℤ,
-       actualRealRowKernel r p (((n+k : ℤ) : ℝ) + u)) := by
-        apply tsum_congr
-        intro n
-        congr 1
-        push_cast
-        ring
-    _ = ∑' n : ℤ, actualRealRowKernel r p ((n : ℝ) + u) := by
-      simpa only [Equiv.coe_addRight] using
-        (Equiv.addRight k).tsum_eq
-          (fun n : ℤ => actualRealRowKernel r p ((n : ℝ) + u))
 
 /-- Full original Fourier integer-frequency sum at ARBITRARY
 real shift. This closes the exact floor/fract integer

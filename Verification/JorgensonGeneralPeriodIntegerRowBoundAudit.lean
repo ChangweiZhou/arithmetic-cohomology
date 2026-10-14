@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_add_integer
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_eq_fract_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_bound_pos

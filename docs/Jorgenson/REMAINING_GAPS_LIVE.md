@@ -1,6 +1,6 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 21:33 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 21:44 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
 This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file original complex-neighborhood-zero scaling publication below; no new Lean, setup, cache or CI work was performed for publication.
@@ -119,6 +119,14 @@ See [the checked-result note](GENERAL_PERIOD_EPSTEIN_ALL_ROWS_CHECKED_20261014.m
 For every r>0, p>1/2 and theta in [0,1], the actual fractional shifted row differs from twice its positive half-line continuum integral by at most 2*(1/r^2)^p. This is the actual two-half-lattice row, including theta endpoints, without supplied convergence or eta assumptions. The original sandwich producer is retained; the repaired residual producer and ordinary audit2 passed in session 27494 at 2026-10-14 21:32:52 UTC. Both exact audit reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 8 families / 112 artifacts. Capture SHA256: `1e492eae2c766920ca6690829fa6667106c7c8b3de687586fdac56baa30b0dc6`.
 
 See [the checked-result note](GENERAL_PERIOD_FRACTIONAL_ROW_BOUND_CHECKED_20261014.md). Both affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier residual-bound-open statements are historical for this fractional-row prerequisite only. Original integer-row attachment and outer convergence, full-lattice summability, unconditional row equality, general eta finite part and raw determinant remain open. This advances existing gap 2 without changing raw 4*pi^2/b^2 or actual b^s scaling.
+
+## Newly checked arbitrary-shift original integer-row residual bound: published
+
+For every r>0, p>1/2 and real shift u, the actual original integer-frequency shifted row differs from twice its positive half-line continuum integral by at most 2*(1/r^2)^p. Integer-periodicity is proved by a Z equivalence, and floor/fract plus the actual summable positive/negative half rows attach the arbitrary shift to the checked fractional-row estimate. No supplied convergence or eta premise is imposed.
+
+Session 15219 checked the core and ordinary audit3 on the first attempt, exactly two compiler calls, terminal exit 0 at 2026-10-14 21:43:28 UTC. All three reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 10 families / 140 artifacts. Capture SHA256: `5ae29e51db58908dd781b410cac430d9f894d2dda97a10a5d036818506a8af6f`.
+
+See [the checked-result note](GENERAL_PERIOD_INTEGER_ROW_BOUND_CHECKED_20261014.md). Both affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier integer-row-attachment and residual-bound-open statements are historical for this prerequisite. Outer convergence, full-lattice summability, unconditional row equality, general eta finite part and raw determinant remain open. This advances existing gap 2 without changing raw 4*pi^2/b^2 or actual b^s scaling.
 
 ## Next mathematical/validation joins
 
