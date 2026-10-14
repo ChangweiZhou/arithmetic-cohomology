@@ -108,4 +108,50 @@ theorem originalRegularModel_componentIdeal_existsBasicOpenBasis
     simpa only [hU.fromSpec_primeIdealOf] using h
   exact ⟨r, hy, hb⟩
 
+
+/-- The stronger *matched* version: for any specified basis of the
+ORIGINAL stalk kernel, the produced principal-localized basis has
+literally that basis as its image under the existing localized germ
+map. In particular, this is not merely an unrelated projective
+rank-one module in an auxiliary localization. -/
+theorem originalRegularModel_componentIdeal_existsMatchedPrincipalBasis
+    (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+    (hregular : ∀ y : C.X,
+      ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+        ringKrullDim (C.X.presheaf.stalk y))
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (hx : C.f x.1 = originalFiniteBasePrime v)
+    (U : C.X.Opens) (hU : IsAffineOpen U)
+    (z : originalVerticalComponentScheme C x v hx)
+    (hz : originalVerticalComponentImmersion C x v hx z ∈ U)
+    (b : Basis Unit
+      (C.X.presheaf.stalk (originalVerticalComponentImmersion C x v hx z))
+      (RingHom.ker ((originalVerticalComponentImmersion C x v hx).stalkMap z).hom)) :
+    let i := originalVerticalComponentImmersion C x v hx
+    letI := C.X.presheaf.algebra_section_stalk ⟨i z,hz⟩
+    letI := hU.isLocalization_stalk ⟨i z,hz⟩
+    let f := immersionIdealSectionsToNativeStalkKernel i U hU z hz
+    ∃ (r : Γ(C.X,U))
+      (hr : r ∈ (hU.primeIdealOf ⟨i z,hz⟩).asIdeal.primeCompl)
+      (b' : Basis Unit (Localization (.powers r))
+        (LocalizedModule (.powers r) Γ(immersionIdealSheaf i,U))),
+      ∀ j, (LocalizedModule.lift (.powers r) f
+        (fun s => IsLocalizedModule.map_units f
+          ⟨s.1, SetLike.le_def.mp (Submonoid.powers_le.mpr hr) s.2⟩))
+          (b' j) = b j := by
+  let i := originalVerticalComponentImmersion C x v hx
+  letI : IsClosedImmersion i := originalVerticalComponent_isClosedImmersion C x v hx
+  letI := C.X.presheaf.algebra_section_stalk ⟨i z,hz⟩
+  letI := hU.isLocalization_stalk ⟨i z,hz⟩
+  let S := (hU.primeIdealOf ⟨i z,hz⟩).asIdeal.primeCompl
+  let f := immersionIdealSectionsToNativeStalkKernel i U hU z hz
+  letI : IsLocalizedModule S f :=
+    immersionIdealSectionsToNativeStalkKernel_isLocalizedModule i U hU z hz
+  letI : Module.FinitePresentation Γ(C.X,U) Γ(immersionIdealSheaf i,U) :=
+    originalVerticalComponent_idealSheaf_affineFinitePresentation C x v hx U hU
+  exact Module.FinitePresentation.exists_basis_localizedModule_powers
+    S f (C.X.presheaf.stalk (i z)) b
+
 end ArithCoh.Faltings.Calculus
