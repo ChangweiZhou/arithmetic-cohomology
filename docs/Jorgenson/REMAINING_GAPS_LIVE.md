@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 21:44 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-14 22:15 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the checked six-file original complex-neighborhood-zero scaling publication below; no new Lean, setup, cache or CI work was performed for publication.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the eight-path original general Epstein full-lattice publication below, following focused source-bound producer checks and ordinary audit7. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -127,6 +127,14 @@ For every r>0, p>1/2 and real shift u, the actual original integer-frequency shi
 Session 15219 checked the core and ordinary audit3 on the first attempt, exactly two compiler calls, terminal exit 0 at 2026-10-14 21:43:28 UTC. All three reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 10 families / 140 artifacts. Capture SHA256: `5ae29e51db58908dd781b410cac430d9f894d2dda97a10a5d036818506a8af6f`.
 
 See [the checked-result note](GENERAL_PERIOD_INTEGER_ROW_BOUND_CHECKED_20261014.md). Both affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier integer-row-attachment and residual-bound-open statements are historical for this prerequisite. Outer convergence, full-lattice summability, unconditional row equality, general eta finite part and raw determinant remain open. This advances existing gap 2 without changing raw 4*pi^2/b^2 or actual b^s scaling.
+
+## Newly checked original general Epstein full-lattice convergence: published
+
+For arbitrary real a, b>0 and real s>1, the literal original Epstein Z² kernel is summable and its zero-plus-two-positive-row decomposition is unconditional. Actual residual and independently evaluated Gamma-continuum terms give summable positive outer rows with every b factor retained. Negative rows use simultaneous negation and integer reindexing. The accepted every-row theorem and nonnegative-product summability supply genuine full-lattice Fubini without a supplied convergence or eta premise.
+
+Session 74358 supplied the retained majorants producer; session 9529 checked the repaired full-lattice producer and ordinary audit7, terminal exit 0 at 2026-10-14 22:15:15 UTC. All seven reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 48 families / 672 artifacts. Capture SHA256: `e1f3e79ffc8cfdef7d8e9fe6e3fc76fd8c829bdb3b582019674c9d1fff9ef9dc`.
+
+See [the checked-result note](GENERAL_PERIOD_OUTER_SUMMABILITY_CHECKED_20261014.md). All three affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier outer/full-lattice-convergence and unconditional-row-split-open statements are historical for real s>1. Existing gap 2 still requires the actual general eta finite part and analytic-continuation joins; derivative transfer and raw determinant remain open. Raw 4*pi²/b² and actual b^s scaling are unchanged.
 
 ## Next mathematical/validation joins
 

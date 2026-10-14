@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore
+
 public import RequestProject.Jorgenson.ForwardEllipticFractionalShiftBound
 public import RequestProject.Jorgenson.ForwardKroneckerRowContinuity
 public import Mathlib.Analysis.Normed.Group.Tannery
@@ -47,11 +49,6 @@ open scoped Topology BigOperators
 namespace ArithCoh.Jorgenson.ForwardElliptic
 
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- Original geometric transverse m-frequency, without dropping
-the imaginary period b. -/
-def originalPositiveFrequencyScale (b : ℝ) (m : ℕ) : ℝ :=
-  ((m + 1 : ℕ) : ℝ) * b
 
 /-- The actual Fourier shift -m*a reduced to a fractional period.
 This is an explicit original-object expression, not arbitrary

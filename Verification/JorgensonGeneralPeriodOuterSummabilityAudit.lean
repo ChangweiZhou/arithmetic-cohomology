@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSummabilityCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalAllScaleReciprocalPower_factor
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_residualRows_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRows_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_positiveOuter_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_negativeOuter_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinSeries_row_split

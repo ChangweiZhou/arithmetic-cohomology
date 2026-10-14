@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore
+
 public import RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore
 
 public import RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore
@@ -147,16 +149,6 @@ theorem originalRealIntegerShiftRow_uniform_majorant
   rw [originalRealIntegerShiftRow_eq_fract r p u hr (by linarith)]
   exact actualFractionalShiftedRow_uniform_power_majorant
     r p (Int.fract u) hr hp (Int.fract_nonneg _) (Int.fract_lt_one _).le
-
-/-- The same actual m-th Fourier residual using the genuine
-Z-index sum, instead of the fractionalized shorthand. -/
-def originalIntegerSpectralRowResidual
-    (a b p : ℝ) (m : ℕ) : ℝ :=
-  originalRealIntegerShiftRow
-    (originalPositiveFrequencyScale b m) p
-    (-(((m + 1 : ℕ) : ℝ) * a)) -
-  2 * (∫ x : ℝ in Ioi 0,
-    actualRealRowKernel (originalPositiveFrequencyScale b m) p x)
 
 /-- True original m-row equals its independently constructed
 fractional-frequency representative; the integer floor-shift
