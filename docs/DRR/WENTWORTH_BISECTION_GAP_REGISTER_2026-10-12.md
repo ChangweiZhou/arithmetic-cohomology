@@ -57,3 +57,7 @@ The unchanged published Imported.EllipticPDE.PoincareInequality and LpTranslatio
 ## 2026-10-14 20:05 UTC: original chart L2 and translation
 
 The unchanged ChartDbarTranslation and ChartL2 sources passed fresh focused checks with a six-report audit. The original test-function directional/dbar-energy translation estimate, literal chart L2 embedding, norm-square integral and Haar translation isometry are now restored. All reports use only the standard propext, Classical.choice and Quot.sound axioms. The next prerequisites are the original Imported.EllipticPDE.Translation and FrechetKolmogorov donors before ChartRellich. Global weighted adjoint/domain and exterior Green/RQ/determinant attachment remain open.
+
+## 2026-10-14 20:18 UTC: original Rellich donors restored
+
+The unchanged Imported.EllipticPDE.Translation and FrechetKolmogorov donors passed focused checks and five standard-axiom reports. The original Euclidean L2 translation action and finite-cube approximation/total-boundedness estimates are restored. The exact official DomAct.Continuous dependency closure was retrieved in one bounded cache request: 24 artifacts appended, all 25,782 prior qualified mappings unchanged. ChartRellich and ChartDpartialEnergy are the next original targets; the global physical Green/RQ/determinant joins remain open. No whole-branch build is certified.

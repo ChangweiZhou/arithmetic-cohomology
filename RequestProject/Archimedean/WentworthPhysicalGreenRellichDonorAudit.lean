@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.Imported.EllipticPDE.FrechetKolmogorov
+
+#print axioms MeasureTheory.coeFn_transL2
+#print axioms MeasureTheory.norm_sq_transL2_sub
+#print axioms EllipticPdes.Analysis.FrechetKolmogorov.norm_sq_sub_avg_le_const
+#print axioms EllipticPdes.Analysis.totallyBounded_of_lipschitz_translation
+#print axioms EllipticPdes.Analysis.transL2_sub_le_of_tendsto
