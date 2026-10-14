@@ -1,0 +1,7 @@
+import RequestProject.Mumford.OriginalOmegaCoefficientTensorCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaCoefficient_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredCoefficient_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaCoefficientMultiplication
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaTensorCoefficient_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaTensorCoefficient_projective

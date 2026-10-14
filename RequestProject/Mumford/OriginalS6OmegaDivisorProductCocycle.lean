@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalOmegaChartProductCore
+
 public import RequestProject.Mumford.OriginalS6OmegaDivisorFrameSquare
 public import RequestProject.Mumford.OriginalOmegaDivisorChartGaugeEquiv
 
@@ -51,30 +53,6 @@ variable {K : Type} [Field K] [NumberField K]
   (E : RelEffCartierDivisor C.f)
   (a : AffineCommonFrames (omegaLine C).sheaf (omegaLine C).sheaf)
 
-/-- The original squared dualizing-sheaf chart is LITERALLY the
-product cocycle on the same true finite-divisor cover.
-Proved from actual transition equations, not a chosen isomorphism
-between two independently postulated line bundles. -/
-theorem originalOmegaSquaredCocycle_eq_product :
-    originalOmegaSquaredCocycle C E a =
-      productChartCocycle (originalOmegaCocycle C E a)
-        (originalOmegaCocycle C E a) := by
-  apply chartCocycle_ext
-  intro i j
-  exact originalOmegaChartProduct_transitions C E a i j
-
-/-- The original geometric section-multiplication equivalence
-on omega|E with itself is, on EVERY pure tensor, exactly the
-underlying existing `chartSecMul` (coordinatewise product)
-on the actual finite-divisor chart sections. The target cocycle
-is identified by the preceding true geometric theorem. -/
-theorem originalOmegaChartMultiplication_tmul
-    (s t : RestrictScalars (𝓞 K) Γ(E.D, ⊤)
-      Γ(chartModule (originalDivisorOpens C E a)
-        (originalOmegaCocycle C E a), ⊤)) :
-    originalOmegaChartMultiplication C E a
-      (s ⊗ₜ[Γ(E.D, ⊤)] t) =
-      chartSecMul (originalOmegaChartProduct_transitions C E a) s t := by
-  rfl
-
 end ArithCoh.Mumford.OriginalS6Divisor
+
+/-! Uncompiled compatibility facade; original imports retained and exact product-cocycle/pure-tensor declarations re-exported from the focused core. -/

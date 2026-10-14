@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Mumford.OriginalOmegaCoefficientTensorCore
+
 public import RequestProject.Mumford.OriginalOmegaCoefficientH0Core
 
 public import RequestProject.Mumford.OriginalS6CartierAlgebraProjectiveCore
@@ -67,67 +69,6 @@ are re-exported from OriginalS6CartierAlgebraCore. This broad facade is uncompil
 attribute [local instance] originalCartierAlgebraInstance
 
 variable (a : AffineCommonFrames (omegaLine C).sheaf (omegaLine C).sheaf)
-
-/-- The actual dualizing coefficient module is invertible over the
-finite divisor algebra B. The original affine cover of E and its
-true compactness follow from its original arithmetic atlas. -/
-theorem originalOmegaCoefficient_invertible :
-    Module.Invertible Γ(E.D, ⊤) (originalOmegaCoefficientModule C E a) := by
-  letI := a.fintype
-  exact rs_chartSec_invertible (𝓞 K)
-    (originalOmegaDivisorOpens_cover C E a)
-    (originalOmegaDivisorOpens_compact C E a)
-    (originalOmegaCocycle C E a)
-
-/-- The tensor-squared coefficient module is invertible over the
-SAME finite-divisor algebra. No independent line-bundle isomorphism
-is supplied. -/
-theorem originalOmegaSquaredCoefficient_invertible :
-    Module.Invertible Γ(E.D, ⊤)
-      (originalOmegaSquaredCoefficientModule C E a) := by
-  letI := a.fintype
-  exact rs_chartSec_invertible (𝓞 K)
-    (originalOmegaDivisorOpens_cover C E a)
-    (originalOmegaDivisorOpens_compact C E a)
-    (originalOmegaSquaredCocycle C E a)
-
-/-- The genuine multiplication between these newly derived modules
-is the EXACT original S6 chart-section multiplication, without
-a new norm map or chosen determinant ratio. -/
-noncomputable def originalOmegaCoefficientMultiplication :
-    (originalOmegaCoefficientModule C E a ⊗[Γ(E.D, ⊤)]
-      originalOmegaCoefficientModule C E a) ≃ₗ[Γ(E.D, ⊤)]
-        originalOmegaSquaredCoefficientModule C E a :=
-  originalOmegaChartMultiplication C E a
-
-
-/-- The original B-balanced tensor product of omega|E with itself is
-finite over O_K. The equivalence is the ACTUAL original chart
-multiplication, not a hypothetical tensor/determinant comparison. -/
-theorem originalOmegaTensorCoefficient_finite :
-    Module.Finite (𝓞 K)
-      (originalOmegaCoefficientModule C E a ⊗[Γ(E.D, ⊤)]
-        originalOmegaCoefficientModule C E a) := by
-  haveI : Module.Finite (𝓞 K)
-      (originalOmegaSquaredCoefficientModule C E a) :=
-    originalOmegaSquaredCoefficient_finite C E a
-  exact Module.Finite.equiv
-    ((originalOmegaCoefficientMultiplication C E a).symm.restrictScalars (𝓞 K))
-
-/-- The same actual B-balanced original coefficient tensor is
-PROJECTIVE over the Dedekind base. This follows from the genuine
-omega-squared geometric H0 and the actual multiplication equivalence,
-so it retains the torsion-free lattice needed for subsequent
-height-one localization and top exterior descent. -/
-theorem originalOmegaTensorCoefficient_projective :
-    Module.Projective (𝓞 K)
-      (originalOmegaCoefficientModule C E a ⊗[Γ(E.D, ⊤)]
-        originalOmegaCoefficientModule C E a) := by
-  haveI : Module.Projective (𝓞 K)
-      (originalOmegaSquaredCoefficientModule C E a) :=
-    originalOmegaSquaredCoefficient_projective C E a
-  exact Module.Projective.of_equiv
-    ((originalOmegaCoefficientMultiplication C E a).symm.restrictScalars (𝓞 K))
 
 end ArithCoh.Mumford.OriginalS6Divisor
 

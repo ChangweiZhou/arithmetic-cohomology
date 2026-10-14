@@ -1,0 +1,4 @@
+import RequestProject.Mumford.OriginalOmegaChartProductCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredCocycle_eq_product
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaChartMultiplication_tmul
