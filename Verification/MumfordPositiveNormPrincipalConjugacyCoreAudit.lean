@@ -1,0 +1,10 @@
+import RequestProject.Mumford.PositiveNormPrincipalConjugacyCore
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.dualSelf_eq_smul_id
+#print axioms ArithCoh.Mumford.FiniteNormSquare.tensorDualSelf_tmul_isScalar
+#print axioms ArithCoh.Mumford.FiniteNormSquare.tensorDualSelf_linearMap_ext
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveFrameTensor
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveSourceCoordinates_frame
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveTargetCoordinates_frame
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveMap_coordinateConjugacy
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveMap_principalConjugacy

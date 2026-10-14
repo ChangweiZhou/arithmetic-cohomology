@@ -1,0 +1,4 @@
+import RequestProject.Mumford.LocalPositiveNormPrincipalEvaluation
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localOriginalPositiveNormRatio_principalConjugacy
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localOriginalPositiveNormRatio_principalEvaluation
