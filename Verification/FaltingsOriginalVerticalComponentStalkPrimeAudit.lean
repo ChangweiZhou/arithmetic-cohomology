@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentStalkPrime
+
+#print axioms ArithCoh.Faltings.Calculus.originalHeightOne_affinePrime_height
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_stalkKernel_prime_height
