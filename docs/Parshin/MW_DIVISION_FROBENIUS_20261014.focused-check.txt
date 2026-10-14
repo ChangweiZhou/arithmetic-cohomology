@@ -1,0 +1,99 @@
+check_coefficients.py
+{
+  "scope": "Coefficient controls only. Roth-Ridout and geometric realization are paper inputs.",
+  "checks": {
+    "stable_boundary_coefficient": true,
+    "finite_Kummer_coefficient": true,
+    "section_height_scaling": true,
+    "separating_delta_source": true,
+    "separating_delta_target": true,
+    "cusp_metric_gain": true,
+    "cusp_total_proximity": true,
+    "cusp_required_ratio": true,
+    "odd_modulus_factorization": true,
+    "signed_row": true
+  }
+}
+
+check_frobenius.py
+{
+  "specializations": 38,
+  "distinct_primes": [
+    11,
+    19,
+    23,
+    31,
+    43,
+    47,
+    59,
+    67,
+    71,
+    79,
+    83,
+    103,
+    107
+  ],
+  "combined_odd_modulus": 176715,
+  "exact_assertions": 467
+}
+
+source generator
+Generated 38 actual group/divisor rows over 13 primes
+
+RequestProject/Parshin/MWDivisionFrobenius/FiniteDivision.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Amplification.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/SublinearBounds.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/FiniteBridge.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/CoefficientDiagnostic.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/FrobeniusField.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/ParameterArithmetic.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/StreamLoss.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/RationalFiniteness.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Application.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/DyadicDiagnostic.lean
+
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P11.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P19.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P23.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P31.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P43.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P47.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P59.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P67.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P71.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P79.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P83.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P103.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/Primes/P107.lean
+Reused successful focused compilation with matching source hash from 2026-10-14T20:23:10.250439+00:00
+RequestProject/Parshin/MWDivisionFrobenius/DyadicRows.lean
+
+RequestProject/Parshin/MWDivisionFrobenius.lean
+
+RequestProject/Parshin/MWDivisionFrobenius/KernelAudit.lean
+MW_DIVISION_FROBENIUS_DECLARATIONS 3938
+MW_DIVISION_FROBENIUS_THEOREMS_WITH_AUXILIARIES 2981
+MW_DIVISION_FROBENIUS_AXIOMS [propext, Quot.sound, Classical.choice]
+MW_DIVISION_FROBENIUS_KERNEL_PASSED

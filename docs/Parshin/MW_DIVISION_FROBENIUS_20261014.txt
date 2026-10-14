@@ -1,0 +1,199 @@
+Mordell-Weil division, fixed-stream loss and signed Frobenius diagnostics
+======================================================================
+
+Source: RESEARCH_NOTE (6).md and parshin_mw_division_frobenius_20261014.zip.
+Preceding Parshin head: 5363f202ecd89d80c015873873e1658f9ce5d504.
+The source archive, nine-entry manifest and byte-identical generated outputs
+are retained under sources/mw_division_frobenius_20261014. Attached mathematical
+claims and historical workflow descriptions are source material, not extra
+instructions overriding the user's request to formalize and publish.
+
+What passed
+-----------
+27 distinct module/audit entries are verified: eleven general modules,
+thirteen prime modules, the dyadic-row module, umbrella and kernel audit.
+The baseline's 25 steps were freshly compiled. The dyadic extension added
+four fresh steps; its final receipt reuses 23 unchanged successful compilation
+entries after checking their source hashes. The final audit covers the entire
+enlarged package. No full repository build is claimed.
+
+58 general named lemmas and 714 instantiated row certificates are checked:
+772 named theorems, 3,938 kernel-checked declarations, including 2,981 theorem
+declarations with generated auxiliaries. These are formal declaration counts,
+not counts of independent research discoveries. Only propext, Quot.sound and
+Classical.choice occur in the axiom closure. No sorry, native_decide proof or
+new axiom is used.
+
+Both supplied checker outputs reproduce byte-for-byte: 467 finite assertions
+for 38 ordinary irreducible specializations over 13 primes, plus ten scalar
+coefficient controls. Both source generators reproduce the formal source.
+
+1. Genuine finite division and its quantifiers
+---------------------------------------------
+FiniteDivision constructs Gamma/m Gamma as a quotient by the range of the
+actual multiplication linear map on a finitely generated additive group.
+The quotient is finitely generated and killed by m, hence finite. Lean then
+constructs a finite set of representatives and proves
+  for every P in Gamma, P=mQ+R with Q in Gamma and R in that finite set.
+Division does not leave Gamma, and coset finiteness is not an extra assumption.
+
+Amplification proves that taking a maximum over a finite inverse-target set
+preserves the ONE rootwise Roth coefficient. Target separation and the number
+of targets may enlarge the additive constant; no m^2 factor multiplies the
+coefficient. weak_from_inverse_targets makes the rootwise approximation and
+etale inverse-branch comparison separate hypotheses.
+
+The translated canonical-height inequality is derived from nonnegativity
+and the parallelogram identity. Quadratic scaling supplies the m^-2 factor.
+A square-root height-comparison error is absorbed explicitly, and a division
+factor m>=2 is chosen AFTER epsilon and BEFORE P varies. Additive constants
+may depend arbitrarily on that fixed m and its finitely many representatives.
+
+division_amplified_approximation derives
+  for every epsilon>0, there exists C such that
+  proximity(P) <= epsilon*parameterHeight(P)+C
+on the admissible points. Its coefficient A in the weak Roth/pullback estimate
+is independent of m; that uniformity is explicit and essential.
+
+Boundary: the project has not newly formalized Roth, Ridout, Mordell-Weil,
+the multiplication morphism's etaleness, actual local Weil functions or
+canonical-height theory. Their precise weak approximation, pullback and height
+laws remain mathematical inputs. The group-theoretic and quantitative division
+deduction is proved; no epsilon approximation conclusion is assumed.
+
+2. From common proximity to all-chamber stream loss
+--------------------------------------------------
+SublinearBounds proves closure of quantified sublinear bounds under fixed
+linear combinations and logarithmic domination. It also proves that the
+quantified bound gives genuine little-o on every filter where height tends
+to infinity.
+
+ParameterArithmetic proves, with no real chamber restriction, the exact
+logarithmic identities for u>0, v!=0 and Delta=v^4-432u^4!=0:
+  H=log max(u,|v|)=max(log u,log|v|),
+  log|k|=log|v|-log u,
+  log|Delta|=4 log u+log|k^4-432|.
+The errors of log u and log|v| relative to H are bounded by |log|k||.
+Thus fixed-place proximity control yields log u=H+o(H), log|v|=H+o(H)
+and log|Delta|=4H+o(H). Subtracting the fixed-S valuation contributions
+gives V_S=H+o(H) and Delta_S=4H+o(H).
+
+Fixed stable-family local-Weil and separating-delta growth inequalities imply
+the source fixed-prime and analytic costs are sublinear in the SAME height.
+Application.fixed_place_control_implies_loss composes these consequences
+with the all-depth full-orbit chart ledger, ordinary Noether identity,
+degree-64 Faltings-height comparison and the target delta lower bound:
+  T(target)-T(source) <= (-1/3+epsilon) H + C_epsilon.
+The actual stable-model, metric-growth and analytic realizations are explicit
+inputs. They are not replaced by assumed bounded or sublinear source costs.
+Equal field terms cancel; nondecreasing normalized field discriminant cannot
+improve the upper bound.
+
+There is no compact real chamber and no bounded-exceptional-cost hypothesis
+in the new deduction. Curves, the group, targets, places and their comparison
+constants are fixed; no uniformity in varying this data is claimed. The
+full-orbit and smooth generic replacement restrictions remain in force.
+
+RationalFiniteness gives an elementary Northcott proof for actual rational
+parameters using their primitive numerator and denominator. The negative
+leading coefficient forces bounded height whenever relative gain is nonnegative.
+It follows that only finitely many rational parameters can have nonnegative
+gain. Finiteness of the corresponding point set additionally uses finite fibres
+of the parameter map. Neither result gives an effective numerical cutoff.
+
+The formal common Kummer account yields a finite contribution (8/3)H+o(H).
+Combining it with the independently supplied section-height leading form and
+the exact global account derives Lambda_{2,3,infinity}=o(H). The remainder is
+not set to zero. The real-cusp coefficients 4/9,1/9 and the combined gate
+-(1/3)H+(5/6)L are checked, including the necessary leading ratio 2/5.
+
+Boundary: the fixed quartic parameter curves' group/morphism realizations,
+proper stable families, their local model metrics, analytic degeneration laws
+and full-orbit applicability have not all been constructed anew in Lean.
+The logical theorem consumes these independent inputs and derives the loss.
+No new Hilbert-irreducibility theorem for the subgroup is asserted.
+
+3. Signed finite arithmetic in actual elliptic groups
+----------------------------------------------------
+FiniteBridge proves a coordinate-law bridge to Mathlib's actual nonsingular
+Weierstrass point group for E:y^2=x^3+9x, including negative points, subtraction,
+scalar multiples and sums of point lists.
+
+For every one of the 38 rows, the prime modules construct actual E(Fp) points
+and the actual sum S of the displayed source quotient images, including the
+two infinity images T=(4,-10). Every listed source plane equation is checked;
+the complete image list agrees with the quotient formulas. Four complete
+plane censuses are independently kernel checked. The remaining source counts
+are reproduced by the supplied exact checker; exhaustive plane enumeration
+is not claimed as a Lean theorem in those other rows.
+
+Every row has kernel-checked source/RM parameter identities, the ordered-Prym
+Euler character, the Frobenius scalar arithmetic, the reported Cartier/RM
+matrix comparison and an actual point-group equality
+  chi_t*epsilon ( [2N_C]T - [4]S ) = [2d]P.
+The exact order of P and the order after multiplying by d are proved in the
+actual elliptic group. The odd coefficient modulus divides that latter order.
+
+The primes are 11,19,23,31,43,47,59,67,71,79,83,103,107. In the old p=43,z=2
+example, chi_t=-1 corrects the sign: the corrected point is (17,11)=[4]P.
+This does not assign a cycle coefficient by fitting heights or costs.
+
+The reported Cartier matrices are constructed from exact source polynomial
+coefficients by the generator and checked arithmetically in Lean. Actual
+Cartier coefficient extraction, Fp/Fp^2 counts, ordinarity and Frobenius
+polynomial irreducibility are reproduced by the original checker. Their
+identification with actual Prym cohomology/endormorphisms is not asserted.
+
+FrobeniusField proves the algebraic up-to-sign identity in a commutative domain:
+  FV=p, F^4+bF^2+p^2=0, 8p-4b=2d^2, e^2=2
+  imply 2(F+V)=d e or 2(F+V)=-d e, for F!=0.
+Only AFTER that algebraic identity does its sign-determination lemma use an
+image that distinguishes the two possible signs. A differential comparison
+alone is not treated as a proof of equality of arbitrary endomorphisms.
+Instantiating the domain with the actual ordinary irreducible Frobenius
+endomorphism algebra remains the Tate/geometric input.
+
+4. Correct dyadic coefficient diagnostic
+--------------------------------------
+Each row gives a conditional coefficient congruence. DyadicDiagnostic and
+DyadicRows improve the integral version: BOTH the geometric shadow identity
+and the cleared coefficient identity may hold only after multiplication by
+independent powers of two. The resulting two-primary errors cancel modulo
+the odd section-order component. No rationalization of a finite torsion
+group is used.
+
+Under those actual specialization and coefficient identities, c=a/2^r must
+satisfy
+  a = 2^(r+1) modulo each displayed odd modulus.
+Their lcm is 176715=3^3*5*7*11*17. Lean proves combination of these congruences
+and also proves arbitrarily large integral alternatives to 2 satisfy the same
+combined modulus. Thus finite congruences do not prove c=2.
+
+The package does not define Q_e to be the summable finite divisor. The actual
+Ceresa/Poincare comparison, Prym functoriality and normalization remain unproved.
+No finite torsion class is declared nonzero after tensoring with Q.
+
+Reproduction and remaining scope
+-------------------------------
+With Lean v4.28.0 and a Python environment containing SymPy 1.14.0:
+  python scripts/generate_mw_frobenius_rows.py
+  python scripts/generate_mw_dyadic_rows.py
+  python scripts/verify_mw_division_frobenius.py
+The default verification freshly recompiles all package modules. The optional
+--reuse-verified mode accepts only unchanged prior implementation-source hashes,
+compiles additions and rechecks the complete final axiom/declaration closure.
+
+Primary references are retained in the attachment's SOURCES.md. The separating
+Faltings-delta coefficient was checked against de Jong's introduction:
+https://arxiv.org/html/1207.2353
+The author page for the classical elliptic height and Siegel division argument:
+https://www.math.brown.edu/johsilve/AECHome.html
+Roth, Ridout, the stable-family logarithmic growth, the isogeny comparison and
+the uniform delta lower bound remain external mathematical inputs, not new axioms.
+
+No effective rejection of the selected finite row, evaluated Ceresa regulator,
+new global stress row or general genus-three BMY theorem is claimed. The fixed
+Mordell-Weil generator loses asymptotically under the stated input realizations;
+varying the parameter curve, targets, exceptional set or moduli family is outside
+that fixed-data conclusion. The target cycle and complementary regulator remain
+substantive future work.
