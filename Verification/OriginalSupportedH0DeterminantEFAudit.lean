@@ -1,0 +1,8 @@
+import RequestProject.DRR.Divisor.OriginalSupportedH0DeterminantEFCore
+#print axioms ArithCoh.DRR.Divisor.acyclicDeterminantData
+#print axioms ArithCoh.DRR.Divisor.curveAcyclicQuotientData
+#print axioms ArithCoh.DRR.Divisor.originalInnerSupportedH0DetData
+#print axioms ArithCoh.DRR.Divisor.originalOuterSupportedH0DetData
+#print axioms ArithCoh.DRR.Divisor.originalInnerSupportedH0DetData_lattice
+#print axioms ArithCoh.DRR.Divisor.originalOuterSupportedH0DetData_lattice
+#print axioms ArithCoh.DRR.Divisor.originalSupportedH0DeterminantEF
