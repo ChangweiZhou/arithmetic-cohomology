@@ -1,0 +1,5 @@
+import RequestProject.SerreLambda.SquareZeroIntegralDeterminantLatticeCore
+
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataAutomorphism
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataAutomorphism_apply
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataAutomorphism_one_add_squareZero
