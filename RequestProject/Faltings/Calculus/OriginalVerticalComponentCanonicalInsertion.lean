@@ -99,7 +99,7 @@ theorem originalRegularModel_verticalCanonicalInsertion_normalization
       originalRegularModel_verticalIdealTensorInclusion
         C hregular hdim x v hx N hN := by
   unfold originalRegularModel_verticalCanonicalInsertion
-  rw [Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
 
 /-- On the original sheafification image of a pure tensor, this
 multiplication is induced by the literal original ideal inclusion.
