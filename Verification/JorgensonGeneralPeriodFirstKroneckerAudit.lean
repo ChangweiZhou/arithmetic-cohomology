@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinFirstLimitCore
+
+#check ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEllipticKroneckerRowExpression_finitePart
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEllipticKroneckerRowExpression_finitePart
+#check ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_firstKroneckerLimit
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_firstKroneckerLimit

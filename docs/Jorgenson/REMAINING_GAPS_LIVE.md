@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-15 08:36 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 08:50 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the genuine signed-phase, actual residual, complex Fubini and actual eta-product chain through the original all-period spectral remainder value and limit, with five focused audits. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the actual general-period row-expression finite part and literal Epstein first Kronecker limit, checked together with audit2. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -184,10 +184,20 @@ Twelve selected source-bound terminals and five audits (6+2+2+4+4 standard-only 
 
 The full spectral finite part/first Kronecker limit, remaining Epstein/eta continuation join, auxiliary derivative, derivative transfer and raw determinant remain separate. The prior checked originalScalarZeta_eventuallyEq_scaledAreaAtZero and actual b^s scaling are unchanged. No whole-branch build or new analytic-continuation result is certified.
 
+## Newly checked literal general Epstein first Kronecker limit
+
+For every real a and b>0, the actual row-expression finite part and the literal original general Epstein Z² series satisfy, as real s tends to 1 from above,
+
+`E_(a+i*b)(s) - (pi/b)/(s-1) -> (2*pi/b)*(EulerGamma-log2-logb-2*log(norm eta(a+i*b)))`.
+
+The genuine full zero-row pi²/3 cancels the actual remainder's -pi²/3; the continuum pole pi/b and logb scale remain. The Epstein statement follows from the already checked identity of the independent lattice sum with its row expression on s>1. No desired special value or convergence premise is inserted.
+
+Session 1176 passed both original theorems and audit2 under standard bounds. Statements/hypotheses are byte-exact; only typed limit/basepoint and guarded algebra elaboration were repaired. See [the checked note](GENERAL_PERIOD_FIRST_KRONECKER_LIMIT_CHECKED_20261015.md) and [the exact receipt](../../verification/jorgenson-general-period-first-kronecker-20261015/receipt.json). Both exact-move compatibility facades remain explicitly uncompiled. Completed-Mellin eta identification, auxiliary derivative, derivative transfer and raw determinant remain separate. The prior checked near-zero identity and b^s scaling retain their status.
+
 ## Next mathematical/validation joins
 
 1. **Closed by the checked publication above:** actual pole-cleared complex continuation on Re(s)>-1 and cancellation on a genuine complex neighborhood of zero, yielding originalScalarZeta_eventuallyEq_scaledAreaAtZero for arbitrary real a and 0<b. This entry retains its original number for traceability; the next open critical-path entry is 2.
-2. Complete/validate the general Epstein eta finite-part identification and first Kronecker limit. The actual arbitrary-period spectral remainder eta value and limit are checked above, together with the actual row decomposition, convergence and shifted complex Fubini/Tannery inputs. Combining these with the independently checked zero row, scaled continuum pole and completed Mellin normalization remains the next join.
+2. **Real first Kronecker limit now checked:** the literal general Epstein series has the exact eta finite part as real s tends to 1 from above, using the actual zero row, scaled continuum pole and general-period remainder. The next open join is identifying the independently constructed completed Mellin finite part with this Kronecker limit and its normalized eta value. No new complex continuation or derivative is supplied by the real-right limit alone.
 3. Use the now-checked genuine complex-neighborhood-zero identity, once the general auxiliary eta derivative is checked, to validate the zero-derivative transfer and derive the original raw determinant b²|eta(a+i b)|⁴. The continuation premise is closed; the general eta derivative and final raw determinant remain open.
 4. Finish the actual spin geometry: elliptic periods and sign-associated holomorphic lines, cover/quotient L² disintegration, intrinsic C¹/C²/Sobolev Dolbeault operator/domain and Hilbert-adjoint comparison, scalar-versus-4 dbar†dbar scale, canonical Serre/Quillen determinant frame, zero-mode norm and exact 2π factors. Existing authored spin graph/adjoint candidates remain unvalidated except for specifically accepted subresults.
 5. Construct the actual elliptic a(1)=0 anchor in the Jorgenson/Faltings/Quillen convention. Scalar eta alone does not establish its canonical frame or metric.
