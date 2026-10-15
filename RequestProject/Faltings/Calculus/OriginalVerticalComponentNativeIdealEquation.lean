@@ -17,14 +17,16 @@ On a domain, provided I is not zero, its basis generator is regular
 and the equation is exactly I = (t). There is no independent equation
 parameter or nonzerodivisor assumption.
 
-This source-only algebraic bridge can be used at the actual original
-vertical-component affine charts after the sheaf/isomorphism square.
+This algebraic bridge applies to the actual original vertical-component
+affine charts after the sheaf/isomorphism square. Verification status is
+recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -41,7 +43,7 @@ theorem originalNativeIdeal_span_of_unitBasis
     have hw := b.sum_repr w
     have hcoeff : (b.repr w) () * ((b () : I) : R) = a := by
       have heq := congrArg (fun u : I => (u : R)) hw
-      simpa [w, Fintype.sum_unit, smul_eq_mul] using heq
+      simpa [w, Fintype.sum_unique, smul_eq_mul] using heq
     exact Ideal.mem_span_singleton'.mpr ⟨(b.repr w) (), hcoeff⟩
   · apply Ideal.span_le.mpr
     intro t ht

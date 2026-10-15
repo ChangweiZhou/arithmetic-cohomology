@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeIdealEquation
-public import RequestProject.RelativeCanonical.LineCoordinates
+public import RequestProject.RelativeCanonical.LocalLineFramesCore
 public import RequestProject.Faltings.Calculus.ImmersionIdealAffineModule
 
 /-!
@@ -19,13 +19,14 @@ The second additionally shows it is regular when O(U) is a domain and
 the true ideal is nonzero. Neither theorem inserts a Cartier frame or
 nonzerodivisor as an extra hypothesis.
 
-Source-level candidate; no Lean kernel verification.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Faltings.Calculus
@@ -52,10 +53,11 @@ noncomputable def originalImmersionIdeal_nativeBasisOfLineFrame
 comparison, local freeness of its ideal sheaf yields a principal
 equation for the original scheme-theoretic ideal. -/
 theorem originalImmersionIdeal_principalEquationOfLineFrame
+    [QuasiCompact i]
     (e : (immersionIdealSheaf i).restrict U.ι ≅
       SheafOfModules.unit U.toScheme.ringCatSheaf) :
     ∃ t : Γ(Y,U), i.ker.ideal ⟨U,hU⟩ = Ideal.span {t} := by
-  let b := originalImmersionIdeal_nativeBasisOfLineFrame i U hU e
+  let b := originalImmersionIdeal_nativeBasisOfLineFrame i U e
   let t : Γ(Y,U) := (b () : RingHom.ker (i.app U).hom)
   refine ⟨t, ?_⟩
   rw [Scheme.Hom.ker_apply]
@@ -66,13 +68,14 @@ affine coordinate ring is a domain and the original component
 ideal is nonzero. The equation was constructed from the basis of
 the original kernel, so no regular element was postulated. -/
 theorem originalImmersionIdeal_regularEquationOfLineFrame
+    [QuasiCompact i]
     [IsDomain Γ(Y,U)]
     (hne : i.ker.ideal ⟨U,hU⟩ ≠ ⊥)
     (e : (immersionIdealSheaf i).restrict U.ι ≅
       SheafOfModules.unit U.toScheme.ringCatSheaf) :
     ∃ t : Γ(Y,U), t ∈ nonZeroDivisors Γ(Y,U) ∧
       i.ker.ideal ⟨U,hU⟩ = Ideal.span {t} := by
-  let b := originalImmersionIdeal_nativeBasisOfLineFrame i U hU e
+  let b := originalImmersionIdeal_nativeBasisOfLineFrame i U e
   have hkernel : RingHom.ker (i.app U).hom ≠ ⊥ := by
     simpa only [Scheme.Hom.ker_apply] using hne
   refine ⟨(b () : RingHom.ker (i.app U).hom),

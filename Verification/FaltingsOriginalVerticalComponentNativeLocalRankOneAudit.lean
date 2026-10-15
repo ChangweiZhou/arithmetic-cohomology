@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_away_hasNativeSheafLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentImmersionIdeal_locallyRankOne
