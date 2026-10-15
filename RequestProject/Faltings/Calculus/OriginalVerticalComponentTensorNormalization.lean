@@ -27,6 +27,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
   NumberField TopologicalSpace Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical
+open MonoidalCategory
 open scoped TensorProduct
 
 namespace ArithCoh.Faltings.Calculus
@@ -43,21 +44,20 @@ theorem originalSheafTensor_leftUnit_section
   have hAdj :
       sheafTensorHomEquiv (SheafOfModules.unit X.ringCatSheaf) M M
         (sheafTensorLeftUnitIso M).hom =
-      (CategoryTheory.MonoidalCategory.leftUnitor M.val).hom := by
+      (λ_ M.val).hom := by
     let A := PresheafOfModules.sheafificationAdjunction
       (𝟙 X.ringCatSheaf.val)
     change A.homEquiv _ _
       ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).map
-        (CategoryTheory.MonoidalCategory.leftUnitor M.val).hom ≫
+        (λ_ M.val).hom ≫
           A.counit.app M) =
-        (CategoryTheory.MonoidalCategory.leftUnitor M.val).hom
+        (λ_ M.val).hom
     exact (A.homEquiv _ M).apply_symm_apply
-      (CategoryTheory.MonoidalCategory.leftUnitor M.val).hom
+      (λ_ M.val).hom
   have h := ArithCoh.SerreLambda.sheafTensorSection_post
     (sheafTensorLeftUnitIso M).hom W (r ⊗ₜ[Γ(X,W)] s)
   rw [hAdj] at h
-  change _ = ((CategoryTheory.MonoidalCategory.leftUnitor
-    (M.val.obj (op W))).hom)
+  change _ = ((λ_ (M.val.obj (op W))).hom)
       (r ⊗ₜ[Γ(X,W)] s) at h
   simpa only [ModuleCat.MonoidalCategory.leftUnitor_hom_apply] using h
 
