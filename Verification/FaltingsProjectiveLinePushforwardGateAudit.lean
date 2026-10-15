@@ -1,0 +1,26 @@
+import RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore
+
+#print axioms ArithCoh.Curves.ModuleTrivialOn.overIsoUnit
+#print axioms ArithCoh.Curves.ModuleTrivialOn.restrict
+#print axioms ArithCoh.Curves.FiniteAffineCover.comapIso
+#print axioms ArithCoh.Curves.FiniteAffineCover.atlasComapIso
+#print axioms ArithCoh.Curves.FiniteAffineCover.onAffineOpen
+#print axioms ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen
+#print axioms ArithCoh.ClosedImmersion.lineBundleQuasicoherentData
+#print axioms ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation
+#print axioms ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent
+#print axioms ArithCoh.ClosedImmersion.exists_finiteAffineAtlas
+#print axioms ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas
+#print axioms ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas
+#print axioms ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso
+#print axioms ArithCoh.ClosedImmersion.affineSourceAtlas
+#print axioms ArithCoh.ClosedImmersion.affineSourceModule_finite
+#print axioms ArithCoh.ClosedImmersion.affineChartModule_finite
+#print axioms ArithCoh.ClosedImmersion.affineChartModule_finitePresentation
+#print axioms ArithCoh.ClosedImmersion.affineChartTildeIso
+#print axioms ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation
+#print axioms ArithCoh.ClosedImmersion.finiteTildePresentation
+#print axioms ArithCoh.ClosedImmersion.finiteAffineOverPresentation
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation
+#print axioms ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian
+#print axioms ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation
