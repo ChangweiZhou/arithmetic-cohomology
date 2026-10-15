@@ -1,0 +1,9 @@
+import RequestProject.Mumford.LocalCanonicalLatticeSpanCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.localCanonicalLattice_span_originalGenerators
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.genericTensorEquiv_maps_localCanonicalLattice
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.genericTensorEquiv_baseChange_maps_localCanonicalLattice
+
+#print ArithCoh.Mumford.OriginalS6Divisor.localCanonicalLattice_span_originalGenerators
+#print ArithCoh.Mumford.OriginalS6Divisor.genericTensorEquiv_maps_localCanonicalLattice
+#print ArithCoh.Mumford.OriginalS6Divisor.genericTensorEquiv_baseChange_maps_localCanonicalLattice

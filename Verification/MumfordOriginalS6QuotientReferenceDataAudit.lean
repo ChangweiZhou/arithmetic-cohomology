@@ -1,0 +1,15 @@
+import RequestProject.Mumford.OriginalS6QuotientReferenceDataCore
+
+#print axioms ArithCoh.DRR.MumfordCanonicalDivisor.omegaDivisorQuotient
+#print axioms ArithCoh.DRR.MumfordCanonicalDivisor.omegaSquaredDivisorQuotient
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalQuotientH0Data
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.omegaQuotient_eq_originalS6H0Data
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.omegaSquaredQuotient_eq_originalS6H0Data
+
+#print ArithCoh.DRR.MumfordCanonicalDivisor.omegaDivisorQuotient
+#print ArithCoh.DRR.MumfordCanonicalDivisor.omegaSquaredDivisorQuotient
+#print ArithCoh.Mumford.OriginalS6Divisor.originalQuotientH0Data
+#print ArithCoh.Mumford.OriginalS6Divisor.omegaQuotient_eq_originalS6H0Data
+#print ArithCoh.Mumford.OriginalS6Divisor.omegaSquaredQuotient_eq_originalS6H0Data
+#print ArithCoh.DRR.Divisor.acyclicDeterminantData
+#print ArithCoh.DRR.Divisor.curveAcyclicQuotientData

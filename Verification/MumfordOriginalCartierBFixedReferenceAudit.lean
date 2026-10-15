@@ -1,0 +1,5 @@
+import RequestProject.Mumford.OriginalCartierBFixedReferenceCore
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierBGlobalDetData
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalBLocalGeneric_fixedReference_detIdeal
+#print ArithCoh.Mumford.OriginalS6Divisor.originalCartierBGlobalDetData
+#print ArithCoh.Mumford.OriginalS6Divisor.originalBLocalGeneric_fixedReference_detIdeal

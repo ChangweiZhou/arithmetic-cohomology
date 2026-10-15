@@ -1,0 +1,7 @@
+import RequestProject.Mumford.OriginalOmegaFixedReferenceLocalLatticeCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaLocalGeneric_fixedReference_detIdeal
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredLocalGeneric_fixedReference_detIdeal
+
+#print ArithCoh.Mumford.OriginalS6Divisor.originalOmegaLocalGeneric_fixedReference_detIdeal
+#print ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredLocalGeneric_fixedReference_detIdeal

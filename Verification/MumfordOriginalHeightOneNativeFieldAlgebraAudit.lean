@@ -1,0 +1,16 @@
+import RequestProject.Mumford.OriginalHeightOneNativeFieldAlgebraCore
+
+open ArithCoh.Mumford.OriginalS6Divisor
+
+#print axioms originalHeightOneNumberFieldAlgebra
+#print axioms originalHeightOneNumberFieldAlgebra_map
+#print axioms originalHeightOneNumberFieldAlgebra_base
+#print axioms originalHeightOneNumberFieldAlgebra_tower
+#print axioms originalHeightOneNumberFieldAlgebra_smul
+#print axioms originalHeightOneNativeFieldAlgEquiv
+#print axioms originalHeightOneNativeFieldAlgEquiv_toRingEquiv
+#print axioms originalHeightOneNativeFieldAlgEquiv_apply
+#print axioms originalHeightOneNativeFieldAlgEquiv_coeff
+#print axioms originalHeightOneNativeFieldAlgEquiv_base
+#print originalHeightOneNumberFieldAlgebra_tower
+#print originalHeightOneNativeFieldAlgEquiv_toRingEquiv

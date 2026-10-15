@@ -1,0 +1,4 @@
+import RequestProject.Mumford.LocalCanonicalLatticeActualMapCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.actualGenericMap_maps_localCanonicalLattice
+#print ArithCoh.Mumford.OriginalS6Divisor.actualGenericMap_maps_localCanonicalLattice

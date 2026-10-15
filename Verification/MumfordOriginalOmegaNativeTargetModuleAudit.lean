@@ -1,0 +1,9 @@
+import RequestProject.Mumford.OriginalOmegaNativeTargetModuleCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.linearEquivTargetModule
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaNativeGenericTargetModule
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredNativeGenericTargetModule
+
+#print ArithCoh.Mumford.OriginalS6Divisor.linearEquivTargetModule
+#print ArithCoh.Mumford.OriginalS6Divisor.originalOmegaNativeGenericTargetModule
+#print ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredNativeGenericTargetModule

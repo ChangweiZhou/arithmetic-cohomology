@@ -1,0 +1,12 @@
+import RequestProject.Mumford.OriginalHeightOneFractionNativeActionCore
+
+open ArithCoh.Mumford.OriginalS6Divisor
+
+#print axioms originalHeightOneToNumberField
+#print axioms originalHeightOneNativeFractionMap_base
+#print axioms originalHeightOneToNumberField_base
+#print axioms originalHeightOneFractionEquiv_native_map
+#print axioms originalHeightOneFractionEquiv_native_apply
+#print axioms originalHeightOneFractionEquiv_native_smul
+#print originalHeightOneFractionEquiv_native_map
+#print originalHeightOneFractionEquiv_native_smul

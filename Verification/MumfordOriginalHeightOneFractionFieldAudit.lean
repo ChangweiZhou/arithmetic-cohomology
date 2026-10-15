@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalHeightOneFractionFieldCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneFractionEquiv
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneFractionEquiv_base
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneFractionEquiv_injective
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneFractionEquiv_surjective
