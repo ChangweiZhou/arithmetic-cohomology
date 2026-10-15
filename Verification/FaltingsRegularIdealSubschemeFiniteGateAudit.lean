@@ -1,0 +1,5 @@
+import RequestProject.TwistGeneration.RegularIdealSubschemeFiniteCore
+
+#print axioms ArithCoh.TwistGeneration.regularIdealSubscheme_isLocallyArtinian
+#print axioms ArithCoh.TwistGeneration.regularIdealSubscheme_isArtinian
+#print axioms ArithCoh.TwistGeneration.regularIdealSubscheme_toAffine_isFinite

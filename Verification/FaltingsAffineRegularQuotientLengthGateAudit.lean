@@ -1,0 +1,5 @@
+import RequestProject.TwistGeneration.AffineRegularQuotientLengthCore
+
+#print axioms ArithCoh.TwistGeneration.affine_section_ringKrullDim_le_one
+#print axioms ArithCoh.TwistGeneration.affine_regular_quotient_isFiniteLength
+#print axioms ArithCoh.TwistGeneration.affine_regular_quotient_isArtinianRing
