@@ -1,0 +1,473 @@
+{
+  "status": "passed_current_executable_recovery",
+  "branch": "codex/wentworth-branch",
+  "source_pin": "c5cb2c7e357141669f02eac4cf3e600795c54738",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+  "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+  "gates": [
+    {
+      "binding_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/BINDING_PHYSICAL_COMPLEX_FIBRE_SMOOTH_20261015T0355.json",
+      "binding_sha256": "a166012c67813b8bbd287440a089d2510a2a3368f8dae8b4264c20aaf4602924",
+      "capture_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355/PROOF_TERMINAL_CAPTURE.json",
+      "capture_sha256": "6cf0f72ede5fd4b3ce8992af51618997e20e17218a9e53c169ec1b7cc5051e68",
+      "actual_session": 55375,
+      "source_compiler_calls": 1,
+      "audit_calls": 1,
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_W2158.json",
+      "official_manifest_sha256": "f1d3683df13a59483a4f16d06e9b0497c82b77ec6954042fb2894237a3881c13"
+    },
+    {
+      "binding_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/BINDING_ACTUAL_LOCAL_CHART_20261015T0446.json",
+      "binding_sha256": "08e8e84a2580437c8c29df022825a24dd0cf2baf7a88becabf3cb76f5f0536d3",
+      "capture_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446/PROOF_TERMINAL_CAPTURE.json",
+      "capture_sha256": "d890e9a73d30850f9f5f5cbd0f48684218014828a2eb98bf031170d7f9fdc4b9",
+      "actual_session": 84519,
+      "source_compiler_calls": 7,
+      "audit_calls": 1,
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_W_LOCALCHART.json",
+      "official_manifest_sha256": "11caf084d20f704f053db91bc8c2b74e10758a5cd683c81b7d51571b6a401272"
+    }
+  ],
+  "source_compiler_calls": 8,
+  "audit_calls": 2,
+  "audit_reports": 3,
+  "audited_endpoints": [
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibre_exists_affinePoint_submersivePresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibre_exists_affineLocalChart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "terminals": [
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "source_sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-1/TERMINAL.json",
+      "terminal_sha256": "da2bd2aa892aefcf99f7966423372242aad66a2098616471bab4d82fe90fc6e5",
+      "completed": "2026-10-15T04:02:36.508960+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.4573757210018812,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-1/setup.log",
+          "stdout_sha256": "a2776d538679a7f46069574cf35db93ace617c522d0117a6008c22590367627d",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-1/setup.stderr",
+          "stderr_sha256": "cd4130f38d2e7ed4f5aea0c57c8ea9da983ad7edc111001f08d48ea1f9af12b6"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.419338296007481,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-1/compiler.log",
+          "stdout_sha256": "5c639ba421eda024e7a4ad555b5a03f2d94e59eb52b3393ea854a94565cb742f",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthPhysicalComplexFibreSmoothPresentationAudit.lean",
+      "source_sha256": "6c7661ee7d4ebf8177c4292f8eed11b6d891e5bd732398af963061eb164995e4",
+      "audit": true,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-2/TERMINAL.json",
+      "terminal_sha256": "86ad077543f36d8f5a68f2a873308553b5d6e13222841fb056e1421e011cc5f8",
+      "completed": "2026-10-15T04:02:44.581646+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.4993754769966472,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-2/setup.log",
+          "stdout_sha256": "3683c8dd95850389c2acb421568350f17b47a0db091cf1e7caadc49c871dcb0d",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-2/setup.stderr",
+          "stderr_sha256": "7f143f8207805d86684602475f8385e2e11d1ed150135b2216d03297bcbd7c82"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 3.8551580230123363,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-2/compiler.log",
+          "stdout_sha256": "0abf219d9591eb26721a9c8777afb139473df379bf0dd4306b89f02162416ec0",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-complex-fibre-smooth20261015T0355-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "source_sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-1/TERMINAL.json",
+      "terminal_sha256": "ddd1aa54badd40fcaf76fdd4cee23be28984b6d4b1a296941c2949c905acb8f4",
+      "completed": "2026-10-15T05:01:56.191270+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.1860959089972312,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-1/setup.log",
+          "stdout_sha256": "97addbf43e21a6a6836c0854385cd7277829b107e3bca015c5a4c8bfe93ad502",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-1/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.885391340008937,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-1/compiler.log",
+          "stdout_sha256": "3074c1d2206e643ef1168255eaa7f26231573e25c7d3f19fa037d2a271ac986b",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "source_sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-2/TERMINAL.json",
+      "terminal_sha256": "6ace4af42c5291c6a91b28fc93401643b9ae373dfe52b21d56725e2b2e152338",
+      "completed": "2026-10-15T05:02:04.614130+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.2364069339964772,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-2/setup.log",
+          "stdout_sha256": "bda7575dbe4bd6bdadfb4257479dc8585308d9a328fc4f36dbea3d531c09cc52",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-2/setup.stderr",
+          "stderr_sha256": "58dd2bfd4a2aab8cff77b6c26e68ff167c823873307b925d4a506435750062a3"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 6.117290645997855,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-2/compiler.log",
+          "stdout_sha256": "9a3221f134c8580927604014e2ec7c019f22abc7beb508e9c0ebe10f7ce43ae3",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/PresentationComplement.lean",
+      "source_sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-3/TERMINAL.json",
+      "terminal_sha256": "28ee273c548ec93037cf0c097e8b957fe2c84096274dcf3e9c371a87c400fc1c",
+      "completed": "2026-10-15T05:02:13.262823+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.3110512379935244,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-3/setup.log",
+          "stdout_sha256": "4a5fe0e4b098a6b8a58f9412cf94066e2975989202041ceefd8c9703861618c2",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-3/setup.stderr",
+          "stderr_sha256": "6fd5338bca43ed3ba4ee35c36d1671bf1e2884c53e8c5d17d52b7c88f0835c17"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 6.227438895002706,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-3/compiler.log",
+          "stdout_sha256": "332db90e07f71736b7cf899bcfa6b8c4499feb241f99288237aac28a60faf99c",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-3/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "source_sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-4/TERMINAL.json",
+      "terminal_sha256": "675970f70c2b03bf75a564b5ba176b53819b326f67e2f70744b5e1ccb0a6a0c3",
+      "completed": "2026-10-15T05:02:23.964351+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.240492926997831,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-4/setup.log",
+          "stdout_sha256": "2c3a0b2c7a928a64aff3b9727e186ebedab8d4cd38ef184641e3c31f9d5193a1",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-4/setup.stderr",
+          "stderr_sha256": "1f6a3c3e5839353e45389ac09bead24ea5ef8b7f6be02ab7904c079dc5781eda"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 8.34679534699535,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-4/compiler.log",
+          "stdout_sha256": "2ba7bc9de703be074054da7a24238421fab9c9dcacc25ab51fe0651ced698629",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-4/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "source_sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-5/TERMINAL.json",
+      "terminal_sha256": "d12f96791daf0bd809bc59671f462e00ab28f24f604f5affb834bf614340bd55",
+      "completed": "2026-10-15T05:02:27.974157+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 0.8452786629932234,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-5/setup.log",
+          "stdout_sha256": "0ffab4c8d8f02141c6057a9cb50a85b1a85f1030910a17c4ff7399a8234ef2da",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-5/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 2.7217258449963992,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-5/compiler.log",
+          "stdout_sha256": "6f75eff905f686bc376a3467ab479cde08fd2e77a419da9d5367cfb73daf447c",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-5/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "source_sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-6/TERMINAL.json",
+      "terminal_sha256": "ff3c17146dce964ffe4d1304916aba5dbb1b362be2e9dd89b34cc8dd7efbfe7f",
+      "completed": "2026-10-15T05:02:36.597654+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.4184565630130237,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-6/setup.log",
+          "stdout_sha256": "426fc1c57ceff16bcaa0d0a615fea7f37af7d13c539dc426123127e751ce8bf2",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-6/setup.stderr",
+          "stderr_sha256": "9d05bb98a94a8ab36c619b0ac92ee18447ae1b596922284264fd276b6d56cd16"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 6.126101578993257,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-6/compiler.log",
+          "stdout_sha256": "57923745dc9cfed8291b3ed7b20ea93e5d8d2eb06231487542fe6a32a92925cb",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-6/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "source_sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "audit": false,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-7/TERMINAL.json",
+      "terminal_sha256": "71f5d382ff664a24061ff07ed46ea3bf5d873a0df9e2543a7e1e0d3c371f3078",
+      "completed": "2026-10-15T05:02:45.674476+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.5671739069948671,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-7/setup.log",
+          "stdout_sha256": "d19b5c770a15f96c1fa51baa105dcd6f98d7e073ddd1b4b51fa551325b52dbd5",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-7/setup.stderr",
+          "stderr_sha256": "5c0e412fd48ec14f412f162822aa55e31bcec069c4e7fc13cfe2580c79fef0c7"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.8490640460076975,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-7/compiler.log",
+          "stdout_sha256": "ceace293e0c13bf7c01818c6101e07a662593b51b8bf293d9e61d9c4430f958f",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-7/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreLocalChartAudit.lean",
+      "source_sha256": "2b32e4bf6bf972ef5b02ab18d5484f1ff0962dee5cc534e6600ecc202cc81707",
+      "audit": true,
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-8/TERMINAL.json",
+      "terminal_sha256": "a317232f6c16e78b12d129092fc39a3b31ea41948ea490c032de4180bf84e46f",
+      "completed": "2026-10-15T05:02:56.008342+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.4348116090113763,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-8/setup.log",
+          "stdout_sha256": "cd5db4fe84a2aabbd51a3ac2834518780370e6290990bf5d8f974ab553ea0855",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-8/setup.stderr",
+          "stderr_sha256": "d44ffae1820a38556d7d96898fcaf60afc6b31714daf1f514169b04cbb9e8e23"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.971655610992457,
+          "stdout_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-8/compiler.log",
+          "stdout_sha256": "6f16fc0abe29cbdb717b036508fe724ef8fec4de764146c315f249428c275eb6",
+          "stderr_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart20261015T0446-8/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "retained_current_families": [
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.ComplexFibreSmoothPresentation.json",
+      "family_sha256": "62f58cf52ac7d422924205e79792237411668a5a4fa5a5e22abdeca60c91854a",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.PolynomialDerivative.json",
+      "family_sha256": "4c66796d16439feae9e06df8b1215d5a5e20af3d8632ee20c0b375a2bb2701fd",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.PolynomialJacobian.json",
+      "family_sha256": "2b611fee47cd1d347b97e8e3b31939f339b95947674d3b28a2c06fca0a1a4ef6",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/PresentationComplement.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.PresentationComplement.json",
+      "family_sha256": "db31bdcc25f2016724960ac2c068ae7c37ccf666836c7537467eb0901e92052f",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.PolynomialComplementImplicit.json",
+      "family_sha256": "72c7fa820b233e25ec0fc38ba17edc08f517eb27151002fa3ec7d53647010cb0",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.ImplicitZeroSliceChart.json",
+      "family_sha256": "c8cf779b6bb591e6f8dde4c78d81aede3ed5f8c0c0f7071946ae50f2885011f8",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.PolynomialZeroLocusChart.json",
+      "family_sha256": "f9ab65eb785e32e8f42c5f37b9a39e818e31a6ec1b4eed1f224f16cff61f8b44",
+      "artifact_count": 14
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "family_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/accepted-families/RequestProject.Archimedean.ComplexFibreLocalChart.json",
+      "family_sha256": "9477cb849a29fd040c593ce0ea306b02fba0416eb66d3a9dbb2cf9f3e75ead9b",
+      "artifact_count": 14
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "historical_acceptance": {
+    "preserved": true,
+    "exact_chart_source_receipts": [
+      {
+        "module": "RequestProject.Archimedean.PolynomialDerivative",
+        "source_sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialDerivative.json",
+        "historical_receipt_sha256": "abce3d5569ddad660c2e25f5814bb8bd72ff55f26e98efa60cf7fa5d7dc27a43",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.PolynomialJacobian",
+        "source_sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialJacobian.json",
+        "historical_receipt_sha256": "52aba3e79813d88ab4f67a4612d0dd79561c726ff9a740c7a674c3379fc43e70",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.PresentationComplement",
+        "source_sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.PresentationComplement.json",
+        "historical_receipt_sha256": "da924d0f82cc1c585e46f55b7a440f93b80f791d7162ab5f0c4f028e8f011452",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.PolynomialComplementImplicit",
+        "source_sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialComplementImplicit.json",
+        "historical_receipt_sha256": "aa3e775ba1b853fd5a6eb60c93dd019384262a547a00a482c5f965e7293afe2c",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.ImplicitZeroSliceChart",
+        "source_sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.ImplicitZeroSliceChart.json",
+        "historical_receipt_sha256": "d32f785c81758c4a369fa2247d35cbac8b024e80c6feba92002ef40b483056d4",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.PolynomialZeroLocusChart",
+        "source_sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.PolynomialZeroLocusChart.json",
+        "historical_receipt_sha256": "ffb4cbfd59287347f889946cc1c6513194a8a982e13e250a37217437a9799f73",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreLocalChart",
+        "source_sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+        "historical_receipt_path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/verification/focused-runs/receipts/RequestProject.Archimedean.ComplexFibreLocalChart.json",
+        "historical_receipt_sha256": "ecd3b3aa6d2460fa568cd642e59bff48a479279225761e1acca5cef8baa84585",
+        "historical_exit_code": 0,
+        "historical_recorded_input_digest_recomputed": true
+      }
+    ],
+    "smooth_receiver_historical_review_sha256": "ab3f0ca4c78b6e4e183f67bd28e30ce3d1612f5accef6413463af95672fa8ca5",
+    "reason_for_rebuilding": "The exact successful historical sources lacked current executable artifacts. These focused calls recover the current source/import/config-qualified executable chain; missing artifacts do not revoke or create historical mathematical acceptance.",
+    "historical_closure_caveat": "Historical recorded input digests are preserved. The current source boundary includes the later PullbackLocalFramesCore extraction; historical broad input closure is not asserted byte-identical to the current closure."
+  },
+  "official_artifact_restore": {
+    "receipt_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-local-chart-preflight-20261015T0417/local-five-cache-admission/RECEIPT.json",
+    "receipt_sha256": "eb380e6776b545580148ec4b17a4ba980588534c94342872b285853a60ae1c09",
+    "manifest_path": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_W_LOCALCHART.json",
+    "manifest_sha256": "11caf084d20f704f053db91bc8c2b74e10758a5cd683c81b7d51571b6a401272",
+    "old_entries_unchanged": 26054,
+    "new_import_facets": 20,
+    "new_entries": 26074,
+    "output_files": 65,
+    "expanded_bytes": 3102237,
+    "network_or_compiler_calls": 0,
+    "cache_key_provenance_sha256": "13594e09e7a3b9f468c0d9bddb6e135a35d73ae8532a8c37f34795a30dc876b6",
+    "no_new_cache_key_recomputation": true
+  },
+  "scope": "An affine open U of the original complexFibre C \u03c3, an actual ComplexFibreAffinePoint q mapping to p, and an OpenPartialHomeomorph of that actual affine point space into \u2102; q belongs to its source, maps to 0, and all actual section evaluations of the inverse are AnalyticOnNhd throughout its open target.",
+  "explicit_hypothesis": "SmoothOfRelativeDimension 1 (genericFibreMap C)",
+  "not_claimed": [
+    "global analytic point topology",
+    "affine-open inclusion openness into global carrier",
+    "overlap compatibility",
+    "charted-space gluing",
+    "IsManifold",
+    "analytic compactness",
+    "Dolbeault/current or spectral conclusion"
+  ],
+  "unchanged_existing_sources_reuploaded": false,
+  "whole_branch_build": false,
+  "new_mathematical_closure_claimed": false
+}

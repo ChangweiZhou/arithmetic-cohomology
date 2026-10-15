@@ -1,0 +1,29 @@
+@ArithCoh.Archimedean.complexFibre_exists_affinePoint_submersivePresentation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ U,
+        ∃ (_ : AlgebraicGeometry.IsAffineOpen U),
+          ∃ q,
+            ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U q = p ∧
+              ∃ ι ρ, ∃ (x : Finite ρ) (_ : Finite ι), ∃ P, P.dimension = 1
+@ArithCoh.Archimedean.complexFibre_exists_affineLocalChart : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ∃ U,
+        ∃ (_ : AlgebraicGeometry.IsAffineOpen U),
+          ∃ q e,
+            ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U q = p ∧
+              q ∈ e.source ∧
+                ↑e q = 0 ∧
+                  ∀ (s : ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U))),
+                    AnalyticOnNhd ℂ
+                      (fun z =>
+                        ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+                          (ArithCoh.Archimedean.complexFibreMap C σ) (↑e.symm z) s)
+                      e.target
+'ArithCoh.Archimedean.complexFibre_exists_affinePoint_submersivePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibre_exists_affineLocalChart' depends on axioms: [propext, Classical.choice, Quot.sound]
