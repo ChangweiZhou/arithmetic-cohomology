@@ -1,0 +1,240 @@
+@ArithCoh.Archimedean.complexRationalPointLift : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ↑p default ∈ U → ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U
+@ArithCoh.Archimedean.complexRationalPointLift_inclusion : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (U : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hp : ↑p default ∈ U),
+  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U
+      (ArithCoh.Archimedean.complexRationalPointLift C σ U p hp) =
+    p
+@ArithCoh.Archimedean.complexRationalPointLift_eq : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (U : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hp : ↑p default ∈ U)
+  (q : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U),
+  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U q = p →
+    ArithCoh.Archimedean.complexRationalPointLift C σ U p hp = q
+@ArithCoh.Archimedean.complexLineTransitionAt : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          {L : C.X.Modules} →
+            {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens} →
+              ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U →
+                ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V →
+                  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) → ↑p default ∈ U → ↑p default ∈ V → ℂ
+@ArithCoh.Archimedean.complexLineTransitionAt_eq_evaluated : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hA : ↑p default ∈ U) (hB : ↑p default ∈ V)
+  (W : (ArithCoh.Archimedean.complexFibre C σ).Opens) (hU : W ≤ U) (hV : W ≤ V)
+  (q : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W),
+  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ W q = p →
+    ArithCoh.Archimedean.complexLineTransitionAt C σ A B p hA hB =
+      ArithCoh.Archimedean.AffineSchemePoint.evaluatedLineTransition (ArithCoh.Archimedean.complexFibreMap C σ) A B W hU
+        hV q
+@ArithCoh.Archimedean.complexLineTransitionAt_ne_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hA : ↑p default ∈ U) (hB : ↑p default ∈ V),
+  ArithCoh.Archimedean.complexLineTransitionAt C σ A B p hA hB ≠ 0
+@ArithCoh.Archimedean.complexLineTransitionAt_self : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hA : ↑p default ∈ U),
+  ArithCoh.Archimedean.complexLineTransitionAt C σ A A p hA hA = 1
+@ArithCoh.Archimedean.complexLineTransitionAt_mul_reverse : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hA : ↑p default ∈ U) (hB : ↑p default ∈ V),
+  ArithCoh.Archimedean.complexLineTransitionAt C σ A B p hA hB *
+      ArithCoh.Archimedean.complexLineTransitionAt C σ B A p hB hA =
+    1
+@ArithCoh.Archimedean.complexLineTransitionAt_comp : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L : C.X.Modules}
+  {U V T : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (A : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) U)
+  (B : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) V)
+  (D : ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Archimedean.complexLine C σ L) T)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hA : ↑p default ∈ U) (hB : ↑p default ∈ V) (hD : ↑p default ∈ T),
+  ArithCoh.Archimedean.complexLineTransitionAt C σ A B p hA hB *
+      ArithCoh.Archimedean.complexLineTransitionAt C σ B D p hB hD =
+    ArithCoh.Archimedean.complexLineTransitionAt C σ A D p hA hD
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (L : C.X.Modules) →
+              ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L →
+                ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L → ℂ → ℂ
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_at : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ),
+  let φi := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i;
+  let φj := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j;
+  ∀ (hz : z ∈ (φi.symm.trans φj).source),
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z =
+      ArithCoh.Archimedean.complexLineTransitionAt C σ i.frame j.frame (↑φi.symm z) ⋯ ⋯
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_zero_off_overlap : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ∀
+    z ∉
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source,
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z = 0
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_ne_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ∀
+    z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source,
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z ≠ 0
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  let φi := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i;
+  let φj := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j;
+  ∀ (hi : p ∈ φi.source) (hj : p ∈ φj.source),
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j (↑φi p) =
+      ArithCoh.Archimedean.complexLineTransitionAt C σ i.frame j.frame p ⋯ ⋯
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_self : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ∀ z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target,
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i i z = 1
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_mul_reverse_transport : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j);
+  z ∈ T.source →
+    ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z *
+        ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L j i (↑T z) =
+      1
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_comp_transport : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j k : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ),
+  have φi := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i;
+  have φj := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j;
+  have φk := ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L k;
+  z ∈ (φi.symm.trans φj).source →
+    ↑φi.symm z ∈ φk.source →
+      ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z *
+          ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L j k (↑(φi.symm.trans φj) z) =
+        ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i k z
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_restrict_source_subset : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  {W : (ArithCoh.Archimedean.complexFibre C σ).Opens},
+  W ≤ i.frameOpen →
+    W ≤ j.frameOpen →
+      ∀ (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth i.center).affineOpen)
+        (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth j.center).affineOpen)
+        (hi₀ :
+          Topology.IsOpenEmbedding
+            (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₀))
+        (hi₁ :
+          Topology.IsOpenEmbedding
+            (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₁))
+        (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W),
+        have d₀ :=
+          ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth i.center).chart;
+        have d₁ :=
+          ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth j.center).chart;
+        (d₀.symm.trans d₁).source ⊆
+          ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eqOn_commonPrincipal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {W : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (hU : W ≤ i.frameOpen) (hV : W ≤ j.frameOpen)
+  (i₀ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth i.center).affineOpen)
+  (i₁ : W ≤ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth j.center).affineOpen)
+  (hi₀ :
+    Topology.IsOpenEmbedding
+      (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₀))
+  (hi₁ :
+    Topology.IsOpenEmbedding
+      (ArithCoh.Archimedean.AffineSchemePoint.mapOfLE (ArithCoh.Archimedean.complexFibreMap C σ) i₁))
+  (r : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ W),
+  have d₀ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₀ hi₀ r
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth i.center).chart;
+  have d₁ :=
+    ArithCoh.Archimedean.AffineSchemePoint.restrictChart (ArithCoh.Archimedean.complexFibreMap C σ) i₁ hi₁ r
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth j.center).chart;
+  Set.EqOn
+    (ArithCoh.Archimedean.AffineSchemePoint.lineTransitionInChart (ArithCoh.Archimedean.complexFibreMap C σ) i.frame
+      j.frame W hU hV d₀)
+    (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j) (d₀.symm.trans d₁).source
+@ArithCoh.Archimedean.complexFibreLineFrameCoefficient_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  have T :=
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j);
+  AnalyticOnNhd ℂ (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j) T.source
+'ArithCoh.Archimedean.complexRationalPointLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointLift_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointLift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt_eq_evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt_mul_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexLineTransitionAt_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eq_zero_off_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_mul_reverse_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_comp_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_restrict_source_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_eqOn_commonPrincipal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineFrameCoefficient_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
