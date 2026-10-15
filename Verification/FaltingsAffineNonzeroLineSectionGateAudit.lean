@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalFiniteFieldAffineNonzeroLineSection
+
+#print axioms ArithCoh.Faltings.Calculus.originalAffine_lineSheafSections_invertible
+#print axioms ArithCoh.Faltings.Calculus.originalAffine_lineSheaf_exists_nonzero_section

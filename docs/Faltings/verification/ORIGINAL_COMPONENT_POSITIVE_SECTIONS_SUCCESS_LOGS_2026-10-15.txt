@@ -1,0 +1,243 @@
+SOURCE-BOUND SUCCESSFUL EXECUTIONS
+
+Producer entries contain exact selected success lines with original line numbers.
+They are excerpts, not complete compiler logs. Full log SHA256 pins are recorded.
+Audit entries contain the complete exact compiler logs.
+Replay job counts are not a whole-branch build or CI claim.
+No failed-stage logs are included.
+
+SOURCE: RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean
+SOURCE SHA256: db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4
+TERMINAL SHA256: 1a06f82db35b310aeef1e2239c2d2813dca4aba1734b926f02682d08672c653a
+FULL COMPILER LOG SHA256: 4870d4027185d5110fe3aff60d9887b4cf8f5515174fa4b6f7e489f28774d338
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2500: ⚠ [2383/2383] Built RequestProject.TwistGeneration.FiniteDenominatorGluingCore (4.0s)
+2505: Build completed successfully (2383 jobs).
+
+SOURCE: RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean
+SOURCE SHA256: 94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846
+TERMINAL SHA256: 6bd7a12b76e4142bd1c3916ef7c2f8d9f1efe61300c470def4e27da63a143b02
+FULL COMPILER LOG SHA256: 2ec32c43e7cf1fe6702c37fc00341614ab1792a104b1a3543c06bbc0ae568c95
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2635: ℹ [2508/2508] Built RequestProject.TwistGeneration.CoordinateBasicOpenCore (4.7s)
+2637: Build completed successfully (2508 jobs).
+
+SOURCE: RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean
+SOURCE SHA256: 9b86723cb3ea1ebf26440eb75aebbcf0af086b609717ac1ecc867b912afdf636
+TERMINAL SHA256: d630977d8e67b69732040fd433a1018c3818f213ed3b5be5d6a12a04cd5ab708
+FULL COMPILER LOG SHA256: 3585e81ceca32d44641a0997a4c79f4bf7b963751f8778f46f308dc8cc15358f
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2707: ⚠ [2553/2553] Built RequestProject.TwistGeneration.ProjectiveDenominatorsCore (7.2s)
+2712: Build completed successfully (2553 jobs).
+
+SOURCE: RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.lean
+SOURCE SHA256: 923e0c9b44dd2b66d4ddd8d5ae9371a0303515a90a9986f91938cfe09cb62710
+TERMINAL SHA256: acdec3044c629705bc54618457358e260e058293a025171a2db9463bf14eeea3
+FULL COMPILER LOG SHA256: b7349ec286d9874d3e913691175793c0667a906f3d9daa42e82d374eab935cf9
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+3051: ℹ [2905/2905] Built RequestProject.Faltings.Calculus.OriginalFiniteFieldActualAffineLineSections (4.0s)
+3053: Build completed successfully (2905 jobs).
+
+SOURCE: RequestProject/Faltings/Calculus/OriginalFiniteFieldAffineNonzeroLineSection.lean
+SOURCE SHA256: 902707afbb41333f24a7bdc35d752ef4cbb6d087aa55d94dc053a1e0472032d6
+TERMINAL SHA256: f10425d412240c6124b18726adb5096aa8f3afc146d2748c34981ea08e4ef455
+FULL COMPILER LOG SHA256: 476b387ae4387f2d304616754aeff9d27824fd8c4e6b36f4477ef905220e40d3
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+3053: ℹ [2906/2906] Built RequestProject.Faltings.Calculus.OriginalFiniteFieldAffineNonzeroLineSection (4.1s)
+3055: Build completed successfully (2906 jobs).
+
+SOURCE: Verification/FaltingsAffineNonzeroLineSectionGateAudit.lean
+SOURCE SHA256: b29a787d119c7652616e6a34893fa988e585746f3e4a14ddf99d1d3145170dfc
+TERMINAL SHA256: 90b94782d10ef669fff668de806e848b1997a788f2f1d08b81666a55c660e10e
+FULL COMPILER LOG SHA256: 29b00fc9f4349220f2b20a6bba3c7669e5aad81d123ec2f6d60acc1238e7d279
+EXIT CODE: 0
+FULL AUDIT LOG BEGIN
+'ArithCoh.Faltings.Calculus.originalAffine_lineSheafSections_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Calculus.originalAffine_lineSheaf_exists_nonzero_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL AUDIT LOG END
+
+SOURCE: RequestProject/TwistGeneration/PreimageTwistedSectionsCore.lean
+SOURCE SHA256: 724f3bf72f03887f3d946eff891ac430c49320a99cbc4b700a0f4336c4bfe48c
+TERMINAL SHA256: 6ea1ee142f9d24071064cf14b60a7d089fb13b4e8ac98e1d57325af2ae520fcf
+FULL COMPILER LOG SHA256: 6bea997df8147abbdca7a744b7f8a24789b0d6aef2c0670f5b1ba21efa3e30bc
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2657: ℹ [2519/2519] Built RequestProject.TwistGeneration.PreimageTwistedSectionsCore (6.7s)
+2659: Build completed successfully (2519 jobs).
+
+SOURCE: Verification/FaltingsPreimageTwistedSectionsGateAudit.lean
+SOURCE SHA256: ae07488253c97732f74c2bd334d3194de15e42e936f1b35f7c8aaa54a5844066
+TERMINAL SHA256: 756241c7854f0c10ecd53c91edf99862ad8269e12077781e66051343ee6fb3c4
+FULL COMPILER LOG SHA256: aeb68c83eb8a698f76c0e5c16cc4f815ed46c5c2de0ed5f799e00bed6b773585
+EXIT CODE: 0
+FULL AUDIT LOG BEGIN
+'ArithCoh.Geom.moduleChart_isSheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartRestrictIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartGlobalOfCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartGlobalOfCompatible_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.resO_appLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.appLE_resO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.ChartCocycle.comap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.pushforwardCoefficients_preimage_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.preimageTwistedGlobalOfCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.preimageTwistedGlobalOfCompatible_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.preimageTwistedGlobalOfCompatible_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FULL AUDIT LOG END
+
+SOURCE: RequestProject/TwistGeneration/TwistedModuleCore.lean
+SOURCE SHA256: a2910bf781b0ac7d6ab1db23725f6e9f2874c81781df8b22efa10e2676cefff3
+TERMINAL SHA256: 90f6c4f75792f06ff9a4b1e72d6b2ba4f16ab9ca01a2d34745396d725e6767c8
+FULL COMPILER LOG SHA256: b1b782ea4e387a079ff3c6f97dff1c5e8d46471a42ab934b317e300462506a24
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2653: ℹ [2517/2517] Built RequestProject.TwistGeneration.TwistedModuleCore (30s)
+2655: Build completed successfully (2517 jobs).
+
+SOURCE: RequestProject/TwistGeneration/PreimageChartCocycleCore.lean
+SOURCE SHA256: 192e67730febe3352357d11bbe7af366beeefb1b2403417c57679528b0afd2be
+TERMINAL SHA256: f41d54c463e1a2dfb302a14d9a8c106b40623f33898d962325c81bf5d4f7f211
+FULL COMPILER LOG SHA256: 9c6af4a0269c39746e035bf2fb9d7e55c54b2b84ff03b834a847a09c00c90255
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2583: ℹ [2462/2462] Built RequestProject.TwistGeneration.PreimageChartCocycleCore (3.6s)
+2585: Build completed successfully (2462 jobs).
+
+SOURCE: RequestProject/TwistGeneration/ModuleChartTensorCore.lean
+SOURCE SHA256: 6714a7003e3b6cf279959452eb509e6c2d35d90bfc1c57d3a380a0fe5d6779a4
+TERMINAL SHA256: c4dc4b72290d2f01cc80d4dbe419948bcae437f51b51b6a672456da0cb1b6899
+FULL COMPILER LOG SHA256: c96a47b31a61d10967e96b63c846cf886c942b3c161ebb8de7bcd7c43e2bece8
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2693: ℹ [2542/2542] Built RequestProject.TwistGeneration.ModuleChartTensorCore (7.0s)
+2695: Build completed successfully (2542 jobs).
+
+SOURCE: Verification/FaltingsModuleChartTensorGateAudit.lean
+SOURCE SHA256: 8a38833a1ac56ea70328ee56e6ec95e0079f3bca6664be87a2bdb5a0e34c08c1
+TERMINAL SHA256: 5ec3e2b0d3d3e62679ffb804dfc91c71a621252fd9901b4a6135be6b055e8f98
+FULL COMPILER LOG SHA256: d05f6b9f372fbd2a9182e8c8681abfc1b3cc7815ddf6cfe1ad3c0dd57b843826
+EXIT CODE: 0
+FULL AUDIT LOG BEGIN
+'ArithCoh.Geom.moduleChartMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartMulLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartMul_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartMul_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartTensorPresheafMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartTensorPresheafMap_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartTensorPresheafMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartTensorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartModule_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Geom.moduleChartUnitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+FULL AUDIT LOG END
+
+SOURCE: RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean
+SOURCE SHA256: ee518ff8146039c13b37e7173cafaec825e6ccb1187e0da4b1c8cb18e57d5cfd
+TERMINAL SHA256: 529e615bccfda54e1cbbdc6bd8351896f46935512a5527d86f5183d5e1e85359
+FULL COMPILER LOG SHA256: 8913445eaec8d0dee6ac5e9835f7a455dc9f99d3b004a3515bf96609bb2e570b
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+3932: ℹ [3804/3804] Built RequestProject.Faltings.Calculus.OriginalVerticalComponentIntegral (4.5s)
+3934: Build completed successfully (3804 jobs).
+
+SOURCE: Verification/FaltingsOriginalVerticalComponentIntegralGateAudit.lean
+SOURCE SHA256: cbea32f2bb6a0d75ebe57026eecd1b03f5f13d08ac9dff0436b040c0647ffb16
+TERMINAL SHA256: af977eb783b736aed50e5afff86ee783a5db25f6637062daa581c7c419410399
+FULL COMPILER LOG SHA256: 3578048a8fc035852dfb7899c10543b132d81247ded2bbc4976bc4d1d2c68283
+EXIT CODE: 0
+FULL AUDIT LOG BEGIN
+'ArithCoh.Faltings.Calculus.originalVerticalComponent_irreducibleSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Calculus.originalVerticalComponent_isIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL AUDIT LOG END
+
+SOURCE: Verification/FaltingsOriginalVerticalComponentPositiveSectionsGateAudit.lean
+SOURCE SHA256: a245dcbe983b827b031f8c4136b586e26213b64aa1b15d9d276b9cde8ac3d19d
+TERMINAL SHA256: 4cbd706b3cd715a3d08527bad6059a02ad184c2f5e3d8254a71eee7b90ecd204
+FULL COMPILER LOG SHA256: 99ee158690907b65ba93e0a030bada50ce3e8fcf6b8648b5f41865dde86fab79
+EXIT CODE: 0
+FULL AUDIT LOG BEGIN
+'ArithCoh.TwistGeneration.line_restrict_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.TwistGeneration.exists_nonzero_line_section_on_affine_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.TwistGeneration.preimageProjectiveTwistedModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.TwistGeneration.exists_eventually_nonzero_preimage_twisted_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Calculus.originalVerticalComponent_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Calculus.originalVerticalComponent_eventually_nonzero_twisted_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Calculus.originalUnit_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.Calculus.originalVerticalComponent_common_nonzero_twisted_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL AUDIT LOG END
+
+SOURCE: RequestProject/TwistGeneration/NonzeroPreimageTwistedSectionsCore.lean
+SOURCE SHA256: 96faf672351d5595bdc708135469f44b98d193ee419e535ca96118eda296cbf3
+TERMINAL SHA256: af0939a3b742d425af8198794c98c0fb19eb0f9f841d1dbc32419805b4372060
+FULL COMPILER LOG SHA256: 1b90272c3553b0a776ab9ad60de55713710105b59fd5233a5f1381ebe33d8364
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+3145: ℹ [2952/2952] Built RequestProject.TwistGeneration.NonzeroPreimageTwistedSectionsCore (4.0s)
+3147: Build completed successfully (2952 jobs).
+
+SOURCE: RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean
+SOURCE SHA256: c251cfae362914db9f54c337d9559a73e7029e7274ea3668d28cc0b87c7f35f5
+TERMINAL SHA256: d03ce822f12334596eea895fd971b5a3ae6260b85c0cf630e8a7588b3951e9d5
+FULL COMPILER LOG SHA256: ae2177ff815c43006d040f1c401a066056db52e98b4e529e05f5b007f5ac7a69
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+4289: ℹ [4073/4073] Built RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections (5.8s)
+4291: Build completed successfully (4073 jobs).
+
+SOURCE: RequestProject/BaseLinear/SchemeActionCore.lean
+SOURCE SHA256: 28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8
+TERMINAL SHA256: 019cec1bebd14564d7f71dc4dcb57ccdea3f4417f911a127e315f89e3a219f0f
+FULL COMPILER LOG SHA256: 55182c0fbd32df8bfe19d4fe9874374db6974780038e270b76597f413b29d1b7
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2699: ℹ [2578/2578] Built RequestProject.BaseLinear.SchemeActionCore (4.9s)
+2701: Build completed successfully (2578 jobs).
+
+SOURCE: RequestProject/DRR/Divisor/AffineChartSectionsCore.lean
+SOURCE SHA256: aadf020fea29df2bb48cf9639bddadb30968d1a558263ee543af389832d04466
+TERMINAL SHA256: 7dcd8237642c34f018efae81bc75394f37ca0dc944e52c59aeeab5b069655af4
+FULL COMPILER LOG SHA256: c934e96b9411d327f84b436f591af20b0f948348a2cf7e6a751cf55362a9e14b
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2966: ℹ [2832/2832] Built RequestProject.DRR.Divisor.AffineChartSectionsCore (11s)
+2968: Build completed successfully (2832 jobs).
+
+SOURCE: RequestProject/DRR/Divisor/H0LinearSectionsCore.lean
+SOURCE SHA256: c222625352cf7fbba24566ec74cbf09d4e7ad4435724bda0f2bdb47b182a3c8e
+TERMINAL SHA256: ccaf365ddbff3e6650cfab603b5acf45f2374ed1fd25e33ff15df3438ef6c682
+FULL COMPILER LOG SHA256: 215168e0334fddede23488af4f1da0560803be966ca9620219c24b2281ebf2bb
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2704: ℹ [2581/2581] Built RequestProject.DRR.Divisor.H0LinearSectionsCore (7.1s)
+2706: Build completed successfully (2581 jobs).
+
+SOURCE: RequestProject/SheafCohomology/SheafActionCohomologyCore.lean
+SOURCE SHA256: b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761
+TERMINAL SHA256: edbbe91b5cb8f83f3d4013563096742a72e14bfdf292d59c85f5b8eb583ad89d
+FULL COMPILER LOG SHA256: cd7844f4677a42867e8ba222233b7c744b009073fc28e94b139385e237b55494
+EXIT CODE: 0
+EXACT PRODUCER SUCCESS EXCERPT
+2157: ℹ [2039/2039] Built RequestProject.SheafCohomology.SheafActionCohomologyCore (17s)
+2159: Build completed successfully (2039 jobs).

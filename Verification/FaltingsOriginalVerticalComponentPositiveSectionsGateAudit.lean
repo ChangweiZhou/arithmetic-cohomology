@@ -1,0 +1,10 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections
+
+#print axioms ArithCoh.TwistGeneration.line_restrict_locallyRankOne
+#print axioms ArithCoh.TwistGeneration.exists_nonzero_line_section_on_affine_open
+#print axioms ArithCoh.TwistGeneration.preimageProjectiveTwistedModule
+#print axioms ArithCoh.TwistGeneration.exists_eventually_nonzero_preimage_twisted_section
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_nonempty
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_eventually_nonzero_twisted_section
+#print axioms ArithCoh.Faltings.Calculus.originalUnit_locallyRankOne
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_common_nonzero_twisted_sections

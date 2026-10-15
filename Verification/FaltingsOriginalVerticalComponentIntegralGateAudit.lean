@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentIntegral
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_irreducibleSpace
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_isIntegral

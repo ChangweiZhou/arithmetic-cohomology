@@ -1,8 +1,8 @@
 module
 
-public import RequestProject.DRR.Divisor.AffineChartSections
-public import RequestProject.ClosedImmersion.FiniteLineBundleAtlas
-public import RequestProject.RelativeCanonical.LineCoordinates
+public import RequestProject.DRR.Divisor.AffineChartSectionsCore
+public import RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore
+public import RequestProject.RelativeCanonical.LocalLineFramesCore
 public import RequestProject.RelativeCanonical.LineRepresentationCore
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
@@ -33,7 +33,7 @@ sheaf on the original zero-cycle Z to its actual coordinate ring.
 It does NOT assume Z is reduced, regular or a disjoint collection
 of field-valued points.
 
-SOURCE ONLY — Lean/Lake/kernel/CI were not run.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
@@ -66,12 +66,12 @@ theorem originalAffine_lineSheafSections_invertible
   have hQS (j : 𝔘.ι) : IsQuasiSeparated (𝔘.U j : Set X) :=
     (𝔘.isAffine j).isQuasiSeparated
   have hInter (j k : 𝔘.ι) : IsCompact ((𝔘.U j ⊓ 𝔘.U k : X.Opens) : Set X) :=
-    (isAffineOpen_inf_of_isSeparated (𝔘.isAffine j) (𝔘.isAffine k)).isCompact
+    (hCompact j).inter_of_isOpen (hCompact k) (𝔘.U j).isOpen (𝔘.U k).isOpen
   let g : ChartCocycle 𝔘.U := lineFrameCocycle 𝔘.U A
   haveI : Module.Invertible Γ(X, ⊤) (ChartSec 𝔘.U g ⊤) :=
     chartSec_invertible (Y := X) (V := 𝔘.U)
       𝔘.covers hCompact hQS hInter g
-  let e : Γ(chartModule 𝔘.U g, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(L, ⊤) :=
+  let e : ChartSec 𝔘.U g ⊤ ≃ₗ[Γ(X, ⊤)] Γ(L, ⊤) :=
     appLinearEquiv (lineFrameIso 𝔘.U A 𝔘.covers) ⊤
   exact Module.Invertible.congr e
 
