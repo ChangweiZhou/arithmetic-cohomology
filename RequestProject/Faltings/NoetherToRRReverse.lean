@@ -92,6 +92,31 @@ theorem rr_of_three_local_insertion_rules_global
   rw [hSum, rrQuadratic] at h
   exact h
 
+/-- Metric Serre duality as a consequence of RR. Evaluating the RR formula
+    at `d = omega` gives `chi omega = chiO`, so with `hZero : chi 0 = chiO`
+    we obtain `chi 0 = chi omega`. This eliminates `hMetricSerre` as an
+    independent hypothesis. -/
+theorem metric_serre_of_rr_global
+    (I : AdditiveIntersection D) (omega : D) (chi : D → ℝ) (chiO : ℝ)
+    (horizontal vertical infinite : D → Prop)
+    (hZero : chi 0 = chiO)
+    (hHorizontal : ∀ d c, horizontal c →
+      chi (d + c) - chi d = I.pair c (2 • d + c - omega) / 2)
+    (hVertical : ∀ d c, vertical c →
+      chi (d + c) - chi d = I.pair c (2 • d + c - omega) / 2)
+    (hInfinite : ∀ d c, infinite c →
+      chi (d + c) - chi d = I.pair c (2 • d + c - omega) / 2)
+    (hDecompose : ∀ d : D, ∃ xs : List D,
+      (∀ c ∈ xs, horizontal c ∨ vertical c ∨ infinite c) ∧ xs.sum = d) :
+    chi 0 = chi omega := by
+  have hRR := rr_of_three_local_insertion_rules_global
+    I omega chi chiO horizontal vertical infinite
+    hZero hHorizontal hVertical hInfinite hDecompose
+  have hOmega : chi omega = I.pair omega (omega - omega) / 2 + chiO := hRR omega
+  rw [sub_self, I.zero_right] at hOmega
+  rw [hOmega]
+  simp [hZero]
+
 /-- Reverse §6-to-§4 endpoint. An independently constructed Noether
 formula for chi(omega), together with METRIC Serre's chi(O)=chi(omega),
 fixes the absolute constant in the full divisor RR induction.
