@@ -1,0 +1,8 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPrincipalOpenSquare
+
+-- Unexecuted #print axioms source probe; not a Lean/kernel/CI receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationToSurface
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_range
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationOverOpenIso
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationOverOpenIso_hom_ι
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_originalSheafSquare
