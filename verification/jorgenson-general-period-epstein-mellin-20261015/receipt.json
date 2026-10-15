@@ -1,0 +1,385 @@
+{
+  "status": "passed",
+  "source_pin": "d3ba6209bddd5451adcf68c1f7225d5835b76ee7",
+  "branch": "jorgenson/branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "accepted_sessions": [
+    49541,
+    71158
+  ],
+  "captures": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "423a82cc6666d30355ea1d85d33b53e32fd51e9eaa415028a1eeb2402684b115",
+      "actual_session": 49541,
+      "gate_exit": 1
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "c07b41a48bc01d05071a91385e6a3b1fbb76b607ef3ea6b92f3d0675f5a3f1bc",
+      "actual_session": 71158,
+      "gate_exit": 0
+    }
+  ],
+  "acceptance_scope": "The first capture retains only its successful spectral-index producer and audit3; its failed completed-Mellin producer is superseded by the successful receiver-only second capture.",
+  "bindings": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-epstein-mellin20261015T0453-repair01.json",
+      "sha256": "a048459bc18b99314b643c3670222b8d3078557c7f97321860ffca8b9cc70631"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-epstein-mellin20261015T0502-repair02.json",
+      "sha256": "376bb0c1b49c79b3dbf3f093e79ac1ab9f9c5741fd7191fdbdc2a484e1bc8946"
+    }
+  ],
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticEpsteinSpectralIndexCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-1/TERMINAL.json",
+      "sha256": "8c7cc7f9d91bdc5e0e9f15e5a160745a87ec78b61f9d4256bad11a7f072bba42",
+      "passed": true,
+      "source_sha256": "5afb80ed20b55771a27c982a58c3f78f10748786b8aeaa383fc720f6a5eca0aa",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticEpsteinSpectralIndexCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.585353959002532,
+          "terminal": "2026-10-15T04:59:55.516844+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-1/setup.log",
+          "log_sha256": "408983eda09cb3af0d3edbcebff2ea18cb2bd783bb8365e6a2b4368fd23b60f9",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-1/setup.stderr",
+          "stderr_sha256": "b9f5f0b8c1d0d1b03bef8f92f60f37a4f2abde126bac863827f5360b83ba9bbb"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticEpsteinSpectralIndexCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.918808108996018,
+          "terminal": "2026-10-15T05:00:02.728371+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-1/compiler.log",
+          "log_sha256": "ab081982ac1ec32e9a97467a2ebd396244892267ae27087f1693dd666b20a88c",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:00:02.739713+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodEpsteinSpectralIndexAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/TERMINAL.json",
+      "sha256": "7ae6f3367119251c782ae70cebc56bacff5793d966257a0ce7d490e75099bef1",
+      "passed": true,
+      "source_sha256": "667fa1f963f9a886bdfa7b3bdd49884dea887e79059137892b32a3ffb53081ef",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodEpsteinSpectralIndexAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5928128569939872,
+          "terminal": "2026-10-15T05:00:04.560446+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/setup.log",
+          "log_sha256": "341f43e7f14d76bbefa8ea88b61e64fed216a9d8f7f6914cc4e7c661f90098b2",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/setup.stderr",
+          "stderr_sha256": "701dc80bb28952ccae2261f2665af6470aa903fa84f614ff4d53be01e20487b9"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodEpsteinSpectralIndexAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.5289097810018575,
+          "terminal": "2026-10-15T05:00:14.581058+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/compiler.log",
+          "log_sha256": "50bfa9ab251fd54e4671dba76bbc464eed86292434ab021879ae656a2c6c144e",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:00:14.584166+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticCompletedMellinEpsteinCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-1/TERMINAL.json",
+      "sha256": "8bacf63776973cb8fe793cbe7be67baf33d1ddacbb650aa1a18ff0226c469c1c",
+      "passed": true,
+      "source_sha256": "726ad60867d42e65c12377a911a4b83d09ad5473fcda788bf4ce2fce2c9255f5",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticCompletedMellinEpsteinCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4657819860003656,
+          "terminal": "2026-10-15T05:13:55.784878+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-1/setup.log",
+          "log_sha256": "d2bc451f7dce70474a7122fc28b0c769883bc0d71f17afebe10e5358ca2fdd5a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-1/setup.stderr",
+          "stderr_sha256": "88e48f824320aee3703cb9bccf5c344af9efb13a3c4fcf19e954d0ee24b728f4"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinEpsteinCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.42023341699678,
+          "terminal": "2026-10-15T05:14:02.502098+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-1/compiler.log",
+          "log_sha256": "12e7a493a3e3c13c28bfb97be9dca528fb7f063d166d3f2a7018105da43324c4",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:14:02.510900+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodCompletedMellinEpsteinAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/TERMINAL.json",
+      "sha256": "613c526d1df4fac76a1c1d6ef7f260cfd3b140b0daf70b6166990c7de99a71df",
+      "passed": true,
+      "source_sha256": "51528df3e4a0f8efa7ce903a623936b129292a663f2c8fe8f35cd11b8e4ab7e2",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodCompletedMellinEpsteinAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4394309089984745,
+          "terminal": "2026-10-15T05:14:04.171045+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/setup.log",
+          "log_sha256": "c87407cb99f9ec4b0ddc033a9c4d8dabd8577f6ecf3467871234fd5294ab478a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/setup.stderr",
+          "stderr_sha256": "f93e1a46f24018e1965ce5a0825e24382fbe216c121ef6184983ea3a72844871"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/setup.log",
+            "Verification/JorgensonGeneralPeriodCompletedMellinEpsteinAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.405382608005311,
+          "terminal": "2026-10-15T05:14:11.844736+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/compiler.log",
+          "log_sha256": "9f8426c62a0a93cf3a0f815ca0e56d2f428e66fad5113048dde7186fdee77f80",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0502-repair02-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:14:11.847542+00:00"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalUntwistedEigenvalue_ne_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalScalarPositiveSpectrum_eq_Epstein",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_eq_originalEpstein_real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalRawEigenvalueScale_cpow_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_eq_Epstein_real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "statements": [
+    {
+      "name": "originalEllipticFrequencyPairEquiv",
+      "statement_sha256": "89b4cc61d001d49b701c7c842ddb0d5b2f6a90f66e6e71f7b4a63fecc13be905",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalEllipticFrequencyPairEquiv_apply",
+      "statement_sha256": "97e3d8e85c2bd46921adca9efab2c4216c4d431534ac9f5bdd5264805d83e062",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalUntwistedEigenvalue_ne_zero_iff",
+      "statement_sha256": "90a573a92b1c260cc8b89c960d711f290d89c160d505cbc1459acc4fd3bd598b",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScalarPositiveIndexPairEquiv",
+      "statement_sha256": "5a623fe5ee6b71cdef34fff79b47413ef45c5ce2070363806900addad2cfcf07",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScalarPositiveIndex_quadratic_pos",
+      "statement_sha256": "a901cb01d5fb1147464ecbff85be984da9fb8fcf09d729286229cd2d5ceeaec4",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScalarPositiveIndex_inversePower",
+      "statement_sha256": "24eb9e0f5c0c9a0507a1e8a088b3033bde50424968373e7f615fc6c3705936f6",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalGeneralEpsteinSeries_eq_punctured",
+      "statement_sha256": "5b5652e981914fad2cc8e672e40ef130d9156976ed455d474721606722a12b57",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScalarPositiveSpectrum_eq_Epstein",
+      "statement_sha256": "7b897e5ad897f3790367a900e6c4d39d230b96c7e90efe10f73dc58afdea390e",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalEllipticScalarZeta_eq_originalEpstein_real",
+      "statement_sha256": "ca2456001465133f1749cd528801354ebdb682075401caf0811b2284df3b16e3",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalRawEigenvalueScale_cpow_factor",
+      "statement_sha256": "56dd3ed75cc60ec8dac8e639c679ddc88559c33c55bac2b107abeee1d00685c5",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalAreaOneCompletedMellin_eq_Epstein_real",
+      "statement_sha256": "5f2eb54fc2c99b3fb1c428503c13d9016a7435c1c3327b64cdc0b66050f40e7d",
+      "byte_exact_from_original": true
+    }
+  ],
+  "two_definition_blocks_byte_exact": true,
+  "compatibility_facades": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticOriginalEpsteinSpectralIndex.lean",
+      "preimage_sha256": "f13db8a159b8c5cd836cef61471b601916587f3c0c716f5f53bd44ffbd64b5a0",
+      "facade_sha256": "6a7b7f90510298bc8583cefa8b6e886e7a93ff21f03269d9cca08f36522caa10",
+      "moved_names": [
+        "originalEllipticFrequencyPairEquiv",
+        "originalEllipticFrequencyPairEquiv_apply",
+        "originalUntwistedEigenvalue_ne_zero_iff",
+        "originalScalarPositiveIndexPairEquiv",
+        "originalScalarPositiveIndex_quadratic_pos",
+        "originalScalarPositiveIndex_inversePower",
+        "originalGeneralEpsteinSeries_eq_punctured",
+        "originalScalarPositiveSpectrum_eq_Epstein",
+        "originalEllipticScalarZeta_eq_originalEpstein_real"
+      ],
+      "removed_original_block_sha256": "985c6e025a5756797bd3460ea64e762f8c71ccbd0b5da7e186a3bc54327ffcb0",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "4ad495663acadb54e3ad2f847f5c59ec946d5242f7d17befcf41db670621a774"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticAreaOneMellinEpstein.lean",
+      "preimage_sha256": "7bb295b538b734ae550de939b77e3348d50352c57879dc598500b3e06476ea8e",
+      "facade_sha256": "f3f921ee859a0e70be3964f2620dc176ee3af10bce1e1b6db3aea8f6b8ee7fa0",
+      "moved_names": [
+        "originalRawEigenvalueScale_cpow_factor",
+        "originalAreaOneCompletedMellin_eq_Epstein_real"
+      ],
+      "removed_original_block_sha256": "d051c0bb94d85c01a4373fc2d8dda9d29bfdaa7da61b26040adbd3a53f8fdffc",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "e98bc6fc37a0f53ca4503356d33b70cc51ccd47f539f5b6ec5043382e77792b5"
+    }
+  ],
+  "failed_attempts_preserved": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0427/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "7d56d425d3f3a5fee1b0c1807dbca5df2348b809073f55d18bf47f3afefc8729",
+      "actual_session": 48357
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin20261015T0453-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "423a82cc6666d30355ea1d85d33b53e32fd51e9eaa415028a1eeb2402684b115",
+      "actual_session": 49541,
+      "failed_receiver_terminal_sha256": "0e65e38fc861317ff30464dd6c119f965d11df4deeb5a83f8fb4ddedbf94a449"
+    }
+  ],
+  "reviewed_proof_diffs": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin-repair01-20261015T0452/elaboration-only.diff",
+      "sha256": "a6c90e31cb21988850e0624bc5ddc5cb220183856377c502d0602f972091661d"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-epstein-mellin-repair02-20261015T0501/real-product-cast.diff",
+      "sha256": "853f897ef309507b3a50709823bab14ebd4e7ff2cadef3855b70659092ac89e1"
+    }
+  ],
+  "scope": "Actual positive scalar spectrum with exactly its single zero mode removed equals the original punctured Epstein lattice, and the independently constructed area-one completed Mellin equals (pi/b)^(-s)*Gamma(s)*E(a,b,s) for arbitrary real a, b>0, and real s>1.",
+  "raw_spectrum_scale": "4*pi^2/b^2",
+  "prior_near_zero_identity_preserved": "originalScalarZeta_eventuallyEq_scaledAreaAtZero",
+  "new_eta_or_continuation_claim": false,
+  "whole_branch_build": false
+}

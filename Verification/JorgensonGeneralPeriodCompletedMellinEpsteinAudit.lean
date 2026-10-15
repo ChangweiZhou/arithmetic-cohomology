@@ -1,0 +1,4 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinEpsteinCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRawEigenvalueScale_cpow_factor
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_eq_Epstein_real

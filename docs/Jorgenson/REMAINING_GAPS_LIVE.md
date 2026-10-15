@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-15 04:13 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 05:14 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update records the actual original general Epstein series-to-row-expression identity below, following its focused source-bound producer check and ordinary audit1. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update records the actual scalar-spectrum/Epstein index and independent completed-Mellin attachment below, following two focused producer checks and ordinary audits3+2. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -151,6 +151,14 @@ For arbitrary real a, b>0 and real s>1, the independent original Z² Epstein ser
 Session 52658 checked one Core and ordinary audit1, terminal exit 0 at 2026-10-15 04:13:45 UTC. The audit uses only propext, Classical.choice and Quot.sound. Three original definition blocks and the complete original theorem statement/hypotheses are unchanged. The narrowly recorded proof repair normalizes the existing transverse-frequency definition/Nat casts and retains real-tsum casts until the accepted zeta rewrites. Capture SHA256: `105aecbb894ab7be840a58a1a93ff2b626db06a5fd4c2616acae231b14efa97a`.
 
 See [the checked-result note](GENERAL_PERIOD_ROW_EXPRESSION_CHECKED_20261015.md). Four import-preserving compatibility facades remain explicitly uncompiled; only their moved declaration is removed, with every unmoved byte preserved. This closes gap 2's full real-half-plane row-expression attachment. The first Kronecker limit, actual general eta finite part, remaining original-Epstein/eta analytic-continuation joins, auxiliary eta derivative, derivative transfer and raw determinant remain open. The specific previously checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity retains its prior checked status. Raw 4*pi²/b² and actual b^s scaling are unchanged.
+
+## Newly checked actual spectrum-to-Epstein and completed-Mellin attachment
+
+For arbitrary real a, b>0 and real s>1, the actual positive scalar index is equivalent to the punctured Z² lattice, including all negative Fourier modes and removing exactly one harmonic zero. The independently heat-regularized scalar zeta equals (4*pi²/b²)^(-s) times the original Epstein series. The independent area-one completed theta Mellin equals (pi/b)^(-s)*Gamma(s) times that same series. Every normalization factor is retained; no eta identity or desired equality is assumed.
+
+The accepted spectral-index producer/audit3 from session49541 is retained, and receiver-only session71158 passed the completed-Mellin producer/audit2 at 2026-10-15 05:14 UTC. All five reports use only propext, Classical.choice and Quot.sound. Two original definitions and nine theorem statements are unchanged. See [the checked note](GENERAL_PERIOD_EPSTEIN_MELLIN_CHECKED_20261015.md) and [exact receipt](../../verification/jorgenson-general-period-epstein-mellin-20261015/receipt.json). Both owner compatibility facades preserve imports and unmoved bytes and remain explicitly uncompiled.
+
+This closes the actual spectral-index and completed-Mellin attachment in the real convergence region. The actual general eta finite part, first Kronecker limit, remaining Epstein/eta continuation joins, auxiliary eta derivative, derivative transfer and raw determinant remain open. The previously checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity retains its exact earlier status and b^s scaling. No whole-branch build or new analytic continuation is certified.
 
 ## Next mathematical/validation joins
 

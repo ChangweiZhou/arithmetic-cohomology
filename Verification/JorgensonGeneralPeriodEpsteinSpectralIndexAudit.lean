@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticEpsteinSpectralIndexCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalUntwistedEigenvalue_ne_zero_iff
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarPositiveSpectrum_eq_Epstein
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_eq_originalEpstein_real
