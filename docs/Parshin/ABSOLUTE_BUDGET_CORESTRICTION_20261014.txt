@@ -1,0 +1,168 @@
+ABSOLUTE BUDGET AND KUMMER CORESTRICTION — 2026-10-14
+
+Result and normalization
+
+This package formalizes the algebraic, valuation, norm, different-account and
+finite-certificate content of RESEARCH_NOTE (8).md and the accompanying ZIP.
+The retained score in THIS note is S=T-3d_K, where d_K is log absolute
+discriminant divided by the field degree. It is not the older field variable
+whose coefficient was 3/4. The code uses a separate score definition.
+
+Given the stated geometric Hodge-height realization, stable boundary ledgers
+and separating-delta asymptotics, ordinary Noether gives the separate scores
+
+  T_source = 4H/3 - 10 ell/9 + O(1),
+  T_target = H - 5 ell/18 + O(1).
+
+For ell >= 2H-C, the target field-free upper budget is 4H/9+O(1).
+A nonnegative retained absolute score therefore requires d_K<=4H/27+O(1).
+The previous positive relative gain remains compatible with a negative
+absolute target score. It is not itself the budget available to pay for fields.
+
+On the actual N(q)^2=k^2 D(q) parameter cover, the code proves F=R0 U^2 and
+identifies R0 with the retained reconstruction inventory. The previously proved
+inventory scalar square witness is used directly. For an actual finite field
+extension, Algebra.norm then proves the explicit nonzero square-class relation
+
+  [Norm(sigma)] = [-Delta Bhom(v,u)].
+
+The resultant-to-field-norm identification is an explicit input to this theorem.
+The exact resultants themselves are independently reproduced by the source
+checker. The norm is over the specified base Q(i); no second rational norm is
+applied, and no inclusion of the norm quadratic field into M is asserted.
+
+Formal modules and arithmetic content
+
+AbsoluteBudget derives the ordinary score identities, 4/9 and 4/27 budgets,
+costed gate, compressed cusp gate, square-part condition and even-part fraction
+65/81. It retains all remainder constants. Its absolute score is derived from
+separate Noether/Hodge/boundary/delta inputs, not assumed as a final inequality.
+
+HodgeComparison makes the independent geometric input precise: a descended
+Hodge power on P1 has a height realization with a bounded metric discrepancy.
+It proves the normalized error bound and preservation under weighted averages.
+It does not infer bounded height difference from equal degrees on the
+positive-genus q-cover. Actual Hodge descent and metric extension are not
+constructed in Lean here.
+
+SquareWitness proves the actual-cover square identity, retained inventory
+identity, norm-expression square witness and homogeneous u^22 square correction.
+NormCorestriction uses Mathlib Algebra.norm and preserves genuine nonzero square
+classes. ActualCorestriction composes these identities for the retained scalar,
+under the displayed domain and norm-identification hypotheses.
+
+NewtonCubic proves the single cubic root valuation using an actual AddValuation,
+not a sampled Newton polygon. ActualSourceCubic derives the depressed source
+cubic and proves that ord(k^4-432)=N>0, with 2 and 3 units, forces the shifted
+root order N/3. The parameter-unit condition is itself deduced from positive
+cusp order. Integral completion normalization then forces inertia divisible by
+3 whenever 3 does not divide N.
+
+NormParity proves the weighted parity lower bound for EVERY finite index set,
+including negative prime-ideal orders. It proves invariance under actual
+valuation of a nonzero square-class change. An odd norm order forces weighted
+odd-order mass at least one. These universal results cover, and are stronger
+than, the 3375 finite parity controls in the source checker.
+
+DifferentAccounts and AggregatedCost sum local different lower bounds over all
+completions. They derive the masses 16/24=2/3 and 2/48=1/24, then combine the two
+stages of one tower. The quadratic argument uses residue-degree sum two at the
+primes of Q(i); it does not assume that L is unramified on this support.
+Local different-exponent laws, norm-valuation identities and realization of
+these masses as different-ideal contributions remain explicit arithmetic
+inputs. The final desired BMY inequality is not an input.
+
+NumberFieldTower instantiates the actual Mathlib discriminant/different tower
+for number fields, proves its normalized logarithmic equality, and proves
+monotonicity under field extension. Application propagates a bound from the
+specified reconstruction field to every containing field using that theorem.
+These are actual number-field statements, not merely scalar tower interfaces.
+
+QuadraticDegree proves that odd corestricted order excludes a split square,
+proves irreducibility of X^2-sigma from nonsquareness, and obtains the quadratic
+and absolute 48-dimensional algebra ranks from coefficient-field degree 24.
+The particular labelled field and its completions are not instantiated as a
+computed maximal-order field in this package.
+
+SquarePart proves the exact exponent decomposition into twice the extracted
+square part plus odd mass. The outside-S height estimate and disjoint-support
+inclusion then give the odd-contact lower bound and the necessary 65/81 even
+fraction. No upper bound for square parts, ABC or squarefree-value conjecture
+is assumed or proved.
+
+CertifiedSupport defines the actual C3 and O2 supports as finite sets of prime
+divisors with the prescribed padicValNat conditions. A checked factor/cofactor
+certificate proves the exact padicValNat order and membership in those sets.
+Partial log-products are rigorously bounded by the full supports; no complete
+factorization of the integers is needed or assumed.
+
+Prime and row certificates
+
+The source's 121 trial/Pocklington prime certificates are reproduced exactly by
+its checker. Lean independently proves all 121 Nat.Prime statements using small
+trial proofs or full Lucas/Pratt certificates. The complete Lucas factor lists
+require 29 additional auxiliary primes, for 150 actual primality theorems.
+The generated full lists and witnesses are retained in LUCAS_CERTIFICATES.json.
+Their generation may use SymPy; their correctness is not trusted. Kernel-checked
+factor products, recursively proved primality, and explicit binary
+square-and-reduce proofs establish the Lucas criterion. Huge powers are not
+expanded into enormous integers. FastPrimality also proves the binary modular
+exponentiation specification and the finite Lucas certificate theorem.
+
+The nine row modules use the actual primitive rational parameters with indices
+7,9,10,11,13,20,40,60,80. They check the congruences at 5 and 19, actual Delta
+and contact-factor values, exact factor products, distinct certified supports,
+exact full-integer padicValNat orders, membership in the C3/O2 support sets,
+and conservative partial log-product field bounds. Contact orders are taken
+on the product of all three factors, so overlap is not mistaken for odd order.
+Uncertified source cofactors receive no primality or squarefreeness assertion.
+
+For each row Lean checks
+
+  v^72 |Delta|^20 < u^80 C^144 B_*^9.
+
+MainExpressionLog converts this exact integer inequality into negativity of
+
+  H - 5 ell/18 - 2 log C - (log B_*)/8.
+
+No decimal logarithm is used in the proof. The resulting main-expression
+negativity bounds the true score only after its unevaluated remainder is added.
+An additional lemma states the effective-error condition needed for an actual
+finite rejection. None of the nine rows is claimed as a complete BMY score.
+
+Reproduction and verification
+
+Run in a Python environment containing SymPy:
+
+  caffeinate -i /private/tmp/parshin-focused-venv/bin/python \
+      scripts/verify_absolute_budget_corestriction.py
+
+The runner verifies the attachment manifest, executes the exact source checker
+in a temporary copy, requires byte-identical field_account_results.json,
+regenerates the 19 Lean certificate files and Lucas JSON byte-identically,
+compiles the focused package, and audits every new declaration. Optional
+--reuse-verified requires identical source hashes for every reused successful
+compile; the umbrella and namespace audit are always fresh. A checkpoint can
+preserve a successful compilation prefix for a later repair.
+
+The source checker reproduces 191 assertion groups, 121 primality certificates,
+3375 finite weighted-parity controls and nine exact sign certificates. These
+191 groups are not 191 geometric theorems. The verification JSON records actual
+Lean theorem/declaration counts, commands, hashes, timings and audit output.
+Only propext, Quot.sound and Classical.choice are permitted. No full repository
+build is claimed.
+
+Remaining realization boundary
+
+The actual descended Hodge line and metric comparison, proper stable models,
+full exceptional-place modulus, chosen labelled degree-24 coefficient field,
+actual norm-resultant identification, completion valuations and local different
+laws still need their geometric/arithmetic realizations. The Lean consequences
+from these independently stated inputs are proved; the inputs are not hidden
+axioms or fitted to the desired BMY bound.
+
+No maximal-order discriminant, effective finite Arakelov remainder, complete
+finite BMY score, Ceresa/Poincare identity or normalization coefficient c is
+computed. The lower field bound concerns fields containing this specified
+L-based reconstruction tower. It is not a lower bound over all possible
+smaller fields of definition after a hypothetical descent.
