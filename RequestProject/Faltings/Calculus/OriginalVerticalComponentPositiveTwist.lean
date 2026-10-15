@@ -1,7 +1,7 @@
 module
 
-public import RequestProject.Faltings.Calculus.OriginalVerticalComponentGlobalCartier
-public import RequestProject.DRR.Divisor.PositiveTwist
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne
+public import RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore
 
 /-!
 # Native vertical Cartier positive twist, reusing the DRR cocycle machinery
@@ -9,7 +9,7 @@ public import RequestProject.DRR.Divisor.PositiveTwist
 The real original vertical component C_v is not finite flat over O_K,
 so it cannot be passed into the DRR horizontal RelEffCartierDivisor
 structure. Its SAME original immersion kernel has instead been
-constructed as an invertible ideal sheaf in GlobalCartier.
+proved locally rank one as its native immersionIdealSheaf.
 
 DRR's *generic* CommonFrames / inverse-cocycle construction does not
 require finiteness or flatness over the arithmetic base. This module
@@ -23,7 +23,7 @@ N -> N(C_v) and its original vertical cohomological/arithmetic
 determinant exact sequence. A bare Picard-line isomorphism does not
 establish the arithmetic chi increment.
 
-SOURCE ONLY; no Lean/Lake/kernel receipt.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
@@ -49,10 +49,10 @@ noncomputable def originalRegularModel_verticalCommonFrames
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
     ArithCoh.DRR.Divisor.CommonFrames N
-      ((originalVerticalComponentImmersion C x v hx).ker.toModules) :=
+      (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx)) :=
   ArithCoh.DRR.Divisor.commonFrames N
-    ((originalVerticalComponentImmersion C x v hx).ker.toModules)
-    hN (originalRegularModel_componentIdeal_toModules_locallyRankOne
+    (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
+    hN (originalRegularModel_componentImmersionIdeal_locallyRankOne
       C hregular hdim x v hx)
 
 /-- N(C_v) built by the existing inverse ideal-cocycle tensor recipe.
@@ -99,7 +99,7 @@ noncomputable def originalRegularModel_verticalPositiveTwist_cancel
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    sheafTensor ((originalVerticalComponentImmersion C x v hx).ker.toModules)
+    sheafTensor (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
       (originalRegularModel_verticalPositiveTwist C hregular hdim x v hx N hN) ≅ N :=
   (originalRegularModel_verticalCommonFrames C hregular hdim x v hx N hN).tensorInvGFIso
 
