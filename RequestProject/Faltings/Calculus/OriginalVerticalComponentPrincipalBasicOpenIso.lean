@@ -15,14 +15,14 @@ This is the scheme-geometric bridge; transport of the original
 ideal-sheaf pullback over the comparison iso and verification of
 the original inclusion remain the next leaf.
 
-Source only, without Lean/kernel receipt.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
-open ArithCoh.Curves
+open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Faltings.Calculus
 

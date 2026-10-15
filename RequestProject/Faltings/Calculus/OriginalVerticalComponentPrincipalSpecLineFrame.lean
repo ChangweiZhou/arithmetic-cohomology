@@ -2,8 +2,8 @@ module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentBasisSpreading
 public import RequestProject.Archimedean.PrincipalTildeBasisFrame
-public import RequestProject.Archimedean.ActualAffineConormalSheaf
-public import RequestProject.RelativeCanonical.LineCoordinates
+public import RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore
+public import RequestProject.RelativeCanonical.LocalLineFramesCore
 
 /-!
 # Native original Faltings component: sheaf line frame on the principal Spec
@@ -21,20 +21,21 @@ Spec. The final identification with the embedded basic open of the
 original surface, and the global inversion/twist normalization,
 remain separate geometric gluing tasks.
 
-Source only; no Lean/Lake/kernel acceptance.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
 
-private def unitEquivFinOne : Unit ≃ Fin 1 where
+def unitEquivFinOne : Unit ≃ Fin 1 where
   toFun := fun _ => 0
   invFun := fun _ => ()
   left_inv := fun _ => Subsingleton.elim _ _
@@ -56,7 +57,7 @@ noncomputable def originalVerticalComponent_affineIdealSectionsTildeIso
   letI : IsClosedImmersion i := originalVerticalComponent_isClosedImmersion C x v hx
   letI : (immersionIdealSheaf i).IsQuasicoherent :=
     originalVerticalComponent_idealSheaf_isQuasicoherent C x v hx
-  exact ArithCoh.Archimedean.originalIdealAffineTildeIso i U hU ≪≫
+  exact ArithCoh.RelativeCanonical.idealAffineTildeIso i U hU ≪≫
     (tilde.functor Γ(C.X,U)).mapIso (immersionIdealSectionsIso i U).symm
 
 /-- A rank-one basis on the produced principal localization is already

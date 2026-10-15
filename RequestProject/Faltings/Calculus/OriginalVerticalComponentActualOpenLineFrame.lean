@@ -17,13 +17,14 @@ The ideal-inclusion regular equation and the corresponding original
 IdealSheafData.IsInvertible witness still require comparison with
 i.ker.toModules, which is not silently identified here.
 
-Source only. No kernel, Lean or CI verification.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Faltings.Calculus

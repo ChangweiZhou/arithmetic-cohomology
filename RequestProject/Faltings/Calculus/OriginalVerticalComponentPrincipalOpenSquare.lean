@@ -16,7 +16,7 @@ The isomorphism is over the surface: its defining equation is the equality
 of the *original morphisms*, not only their underlying point sets.
 
 No replacement arithmetic model or Cartier-ideal equation is assumed.
-Source candidate; no Lean/Lake/kernel execution.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
@@ -35,6 +35,14 @@ noncomputable def originalAffinePrincipalLocalizationToSurface
     Spec (CommRingCat.of (Localization (.powers r))) ⟶ X :=
   Spec.map (CommRingCat.ofHom
     (algebraMap Γ(X,U) (Localization (.powers r)))) ≫ hU.fromSpec
+
+/-- The named composite inherits the two existing open-immersion instances. -/
+instance originalAffinePrincipalLocalizationToSurface_isOpenImmersion
+    (X : Scheme.{0}) (U : X.Opens) (hU : IsAffineOpen U)
+    (r : Γ(X,U)) :
+    IsOpenImmersion (originalAffinePrincipalLocalizationToSurface X U hU r) := by
+  unfold originalAffinePrincipalLocalizationToSurface
+  infer_instance
 
 /-- The image of the very same localization-to-surface morphism is
 exactly the genuine original surface basic open, including its embedding
