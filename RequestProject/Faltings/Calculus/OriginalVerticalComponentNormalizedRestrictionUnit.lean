@@ -1,6 +1,7 @@
 module
 
-public import RequestProject.Faltings.Calculus.OriginalVerticalComponentOriginalSupportedAmplitude
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeSubscheme
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist
 public import RequestProject.SerreLambda.PullbackUnitCoherence
 public import RequestProject.DRR.Divisor.ClosedUnitEpi
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
