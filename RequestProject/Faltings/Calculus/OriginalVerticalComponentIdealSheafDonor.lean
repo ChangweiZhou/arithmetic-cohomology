@@ -1,5 +1,7 @@
-import RequestProject.Faltings.Calculus.OriginalVerticalComponentStalkRankOne
-import RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent
+module
+
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentStalkRankOne
+public import RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore
 
 /-!
 # Original Faltings component: genuine ideal sheaf and finite-presentation donor
@@ -13,10 +15,10 @@ proved projective-surface Noetherianity.  This gives the two precise
 global prerequisites for spreading the rank-one stalk generators to
 Cartier frames.  Neither a local equation nor invertibility is assumed.
 
-This is a source-only donor integration. No compilation receipt.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -35,7 +37,7 @@ theorem originalVerticalComponent_idealSheaf_isQuasicoherent
     (immersionIdealSheaf (originalVerticalComponentImmersion C x v hx)).IsQuasicoherent := by
   let i := originalVerticalComponentImmersion C x v hx
   letI : IsClosedImmersion i := originalVerticalComponent_isClosedImmersion C x v hx
-  exact ArithCoh.Archimedean.originalClosedImmersionIdeal_isQuasicoherent i
+  exact ArithCoh.RelativeCanonical.immersionIdealSheaf_isQuasicoherent_of_isClosedImmersion i
 
 /-- On every original surface affine chart, the SAME ideal sheaf's
 section module has finite presentation.  No affine-total-surface

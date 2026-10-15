@@ -21,13 +21,14 @@ Converting this basis of localized genuine ideal-module sections to a
 regular equation and a frame of the actual ideal sheaf on every subopen
 is the remaining step toward globally invertible ideal sheaf.
 
-Source candidate: no Lean/kernel/CI execution claimed.
+Verification status is recorded in the accompanying focused receipt.
 -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 
 namespace ArithCoh.Faltings.Calculus
@@ -105,6 +106,7 @@ theorem originalRegularModel_componentIdeal_existsBasicOpenBasis
   have hy : i z ∈ C.X.basicOpen r := by
     have h := hp
     rw [← hU.fromSpec_preimage_basicOpen r] at h
+    change hU.fromSpec (hU.primeIdealOf ⟨i z,hz⟩) ∈ C.X.basicOpen r at h
     simpa only [hU.fromSpec_primeIdealOf] using h
   exact ⟨r, hy, hb⟩
 
@@ -134,6 +136,8 @@ theorem originalRegularModel_componentIdeal_existsMatchedPrincipalBasis
     letI := C.X.presheaf.algebra_section_stalk ⟨i z,hz⟩
     letI := hU.isLocalization_stalk ⟨i z,hz⟩
     let f := immersionIdealSectionsToNativeStalkKernel i U hU z hz
+    letI : IsLocalizedModule (hU.primeIdealOf ⟨i z,hz⟩).asIdeal.primeCompl f :=
+      immersionIdealSectionsToNativeStalkKernel_isLocalizedModule i U hU z hz
     ∃ (r : Γ(C.X,U))
       (hr : r ∈ (hU.primeIdealOf ⟨i z,hz⟩).asIdeal.primeCompl)
       (b' : Basis Unit (Localization (.powers r))
