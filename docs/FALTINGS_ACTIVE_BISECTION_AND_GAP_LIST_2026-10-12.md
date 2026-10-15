@@ -276,3 +276,83 @@ UNCOMPILED. No local Lean/Lake/kernel/CI receipt, no upgrade of U
 to R, no new branch or bulk import. First practical blocker is an
 actual bounded typecheck before relying on the derived proofs.
 The higher parent gaps 4,3,2,1 are unchanged.
+
+
+## Next reverse gap-5 iteration — any original C_v line + actual Cartier-point Euler (2026-10-14)
+
+See [scoped source/donor/verification ledger](Faltings/ORIGINAL_VERTICAL_FINITE_FIELD_RR_CARTIER_POINT_REVERSE_2026-10-14.md).
+This iteration advances the genuine finite-field RR *leaf* from the
+earlier special positive-twist Euler formula; it DOES NOT claim the
+finite-field RR theorem itself.
+
+**Source U (UNCOMPILED) — exact original geometric finiteness:**
+
+- `OriginalVerticalComponentAnyLineFiniteness.lean` proves (source)
+  all-degree finite O_K-cohomology for **every actual locally
+  rank-one L on the literal original vertical component C_v**,
+  not merely i^*N(C_v). It uses the same original closed immersion
+  `C_v→C.X→P^d_{O_K}`, derived properness/compactness/
+  separatedness, existing finite affine atlases, closed-immersion
+  finite-presentation pushforward and projective coherent finiteness.
+- `OriginalVerticalComponentResidueFactorization.lean` extracts
+  the already corrected, correctly typed original
+  `O_K→κ(v)→Γ(C_v)` factorization to a SMALL geometric import
+  without duplicating the original supported cohomology module.
+- `OriginalVerticalComponentAnyLineResidue.lean` gives
+  `Module.Finite κ(v) H^q(C_v,L)` and actual finite k-field
+  cardinal powers for EVERY line. It defines the genuine
+  arithmetic genus `p_a(C_v) := 1−χ(C_v,O_Cv)`,
+  **without assuming h⁰(O_Cv)=1** or smoothness.
+- `OriginalVerticalComponentAnyLineLogEuler.lean` proves
+  `log|H⁰(L)|−log|H¹(L)| =
+    (h⁰(L)−h¹(L)) log(absNorm v)` for every such L.
+
+**Source U — the non-tautological actual Cartier zero-cycle step:**
+
+- `OriginalFiniteFieldSixTermEuler.lean` proves alternating
+  finrank identity for the ACTUAL five k-linear maps in a
+  six-term exact sequence, via pinned Mathlib rank-nullity.
+- `OriginalFiniteFieldSheafEulerExact.lean` instantiates
+  the already developed DRR `H'mapR/extConnR` exactness to
+  get genuine sheaf Euler-dimension additivity, with H¹ of
+  the quotient retained unless separately proved zero.
+- `OriginalVerticalComponentCartierPointEuler.lean`: for an
+  ACTUAL affine Cartier zero-cycle `a:Z→C_v` (its real
+  immersion ideal locally rank one, not presumed at every
+  singular point), derives
+  `χ(C_v,L)−χ(C_v,L(-Z))=dim_{κ(v)}H⁰(Z,a^*L)`.
+  **Only** the affine support Z has H¹=0; H¹ of the
+  full proper C_v is retained.
+- `OriginalVerticalComponentCartierPointLogEuler.lean`
+  converts that true insertion to
+  `Δ(log|H⁰|−log|H¹|)=dim_{κ(v)}H⁰(Z,a^*L)·log(absNorm v)`.
+
+**Source U — donor for degree independence:**
+
+- `OriginalFiniteFieldSemilocalLineDegree.lean` directly
+  reuses pinned Mathlib `Subsingleton (Pic A)` for semilocal
+  rings to show that a genuine invertible A-module M has
+  `finrank_k M=finrank_k A`. It does **not** assume the
+  actual `Γ(Z,a^*L)` has been proved invertible yet.
+
+**New smallest genuine finite-field RR leaf:**
+show for the actual finite affine zero-cycle `Z` that
+`A=Γ(Z,O_Z)` is semilocal and
+`Γ(Z,a^*L)` is invertible as an **A-module**, preserving
+the SAME base-k action. Then derive
+`dim_k H⁰(Z,a^*L)=dim_k Γ(Z,O_Z)=deg_k Z`.
+Next prove enough actual Cartier cycles represent all
+line bundles on the possibly singular C_v. Only then
+assemble `χ(C_v,L)=deg L+1−p_a(C_v)`.
+Afterwards remain genuine surface adjunction, original
+vertical intersection metric/determinant and global RR;
+the wider gaps 4→3→2→1 remain untouched.
+
+**Validation:** all nine new Lean source modules are
+UNCOMPILED U, with nine unexecuted axiom probes.
+The invalid auxiliary Mathlib import in the
+rank-nullity source was repaired against the PINNED
+Mathlib tree, and heavy imports of the new finite-field
+branch were narrowed. No kernel/CI receipt was obtained,
+no full RR certified, no fake degree defined from Euler,
+and no donor branch was bulk-merged.
