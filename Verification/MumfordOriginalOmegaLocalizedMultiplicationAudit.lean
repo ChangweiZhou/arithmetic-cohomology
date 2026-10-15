@@ -1,0 +1,9 @@
+import RequestProject.Mumford.OriginalOmegaLocalizedMultiplicationCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPOverLocalB_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTOverLocalB_invertible
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaLocalizedMultiplication
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaLocalizedMultiplication_tmul
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaH0ToLocalAlgebraSections
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredH0ToLocalAlgebraSections
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFiniteLocalAlgebra_finite

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.PairingMaps.ExtendedInsertionCore
+
 public import RequestProject.DRR.PairingMaps.Evaluation
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 
@@ -54,20 +56,6 @@ theorem dualExtension_one_tmul [Module.Invertible R M] (f : Module.Dual R M) :
   rw [dualExtension_tmul_apply, one_mul, Module.Dual.baseChange_apply_tmul]
   rw [Algebra.smul_def]
   ring
-
-/-- The line insertion over `S` is the scalar extension of the original
-integral map, using the canonical tensor/base-change comparison. -/
-def extendedInsertion (i : A ⊗[R] C ≃ₗ[R] B) :
-    (S ⊗[R] A) ⊗[S] (S ⊗[R] C) ≃ₗ[S] S ⊗[R] B :=
-  (TensorProduct.AlgebraTensorModule.distribBaseChange R S A C).symm.trans
-    (LinearEquiv.baseChange R S _ _ i)
-
-@[simp] theorem extendedInsertion_tmul (i : A ⊗[R] C ≃ₗ[R] B)
-    (s t : S) (a : A) (c : C) :
-    extendedInsertion S i ((s ⊗ₜ[R] a) ⊗ₜ[S] (t ⊗ₜ[R] c)) =
-      (s * t) ⊗ₜ[R] i (a ⊗ₜ[R] c) := by
-  change (t * s) ⊗ₜ[R] i (a ⊗ₜ[R] c) = _
-  rw [mul_comm]
 
 /-- Scalar extension followed by actual dual evaluation commutes with
 cancellation of the insertion. Both inverse/dual conventions are retained. -/
@@ -214,3 +202,5 @@ theorem crossEffect_baseChange
     rw [hx, hy]
 
 end ArithCoh.DRR.PairingMaps
+
+/-! Uncompiled compatibility facade: original imports and all unmoved evaluation/dual/quotient declarations retained; original insertion declarations re-exported from focused core. -/

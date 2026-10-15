@@ -1,0 +1,8 @@
+import RequestProject.Mumford.AlgebraModuleBaseChange
+import RequestProject.DRR.PairingMaps.ExtendedInsertionCore
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_tmul
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_symm_tmul
+#print axioms ArithCoh.DRR.PairingMaps.extendedInsertion
+#print axioms ArithCoh.DRR.PairingMaps.extendedInsertion_tmul

@@ -1,0 +1,3 @@
+import RequestProject.Mumford.OriginalOmegaLocalNormWrapperBridgeCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaLocalPositiveNormExterior_eq_localRatio

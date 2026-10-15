@@ -12,7 +12,6 @@ retains its formula on pure tensors. This is needed to identify the
 scalar-extended finite-algebra norm square with original R-module
 determinant base change.
 
-This source is pending a focused kernel check.
 -/
 
 @[expose] public section
