@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.Algebra.Exact.Sequence
 
 /-!
 # Genuine Euler-rank identity for a finite-field six-term exact sequence
