@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-15 08:50 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 09:13 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the actual general-period row-expression finite part and literal Epstein first Kronecker limit, checked together with audit2. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update identifies the independently constructed actual completed Mellin finite part with its general-period eta value, checked with six focused theorem reports. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -194,10 +194,22 @@ The genuine full zero-row pi²/3 cancels the actual remainder's -pi²/3; the con
 
 Session 1176 passed both original theorems and audit2 under standard bounds. Statements/hypotheses are byte-exact; only typed limit/basepoint and guarded algebra elaboration were repaired. See [the checked note](GENERAL_PERIOD_FIRST_KRONECKER_LIMIT_CHECKED_20261015.md) and [the exact receipt](../../verification/jorgenson-general-period-first-kronecker-20261015/receipt.json). Both exact-move compatibility facades remain explicitly uncompiled. Completed-Mellin eta identification, auxiliary derivative, derivative transfer and raw determinant remain separate. The prior checked near-zero identity and b^s scaling retain their status.
 
+## Newly checked actual completed-Mellin eta finite part
+
+For every real a and b>0, the independently constructed entire regular-part value satisfies
+
+`Lambda0_(a,b)(1)-1 = EulerGamma-log(4*pi)-logb-4*log(norm eta(a+i*b))`.
+
+The checked algebra first subtracts the actual pole with coefficient one. The independently proved literal Epstein first Kronecker limit, true Gamma-scale derivative at one and uniqueness of the complex finite-part limit then identify this existing value; no eta constant is inserted into its definition. The positive-real logarithm identities retain the exact log(4*pi) and minus-logb terms.
+
+Session 75285 passed both checked cores and audit6 under standard per-target bounds. All six theorem statements and the Laurent-constant definition signature are unchanged; the exact definition body is retained. Proof-only preflight normalization is recorded. See [the checked note](GENERAL_PERIOD_COMPLETED_MELLIN_ETA_CHECKED_20261015.md) and [the exact receipt](../../verification/jorgenson-general-period-completed-mellin-eta-20261015/receipt.json). Both original compatibility owners remain explicitly uncompiled, preserving their original imports and every unmoved byte.
+
+The already checked actual near-zero raw/auxiliary identity and b^s scaling remain accepted. General auxiliary-zeta derivative, derivative transfer, raw determinant, geometric area-one metric and spin/Quillen/family endpoints are not supplied by this packet. Earlier sections describing the finite-part eta join as open are historical and superseded by this result.
+
 ## Next mathematical/validation joins
 
 1. **Closed by the checked publication above:** actual pole-cleared complex continuation on Re(s)>-1 and cancellation on a genuine complex neighborhood of zero, yielding originalScalarZeta_eventuallyEq_scaledAreaAtZero for arbitrary real a and 0<b. This entry retains its original number for traceability; the next open critical-path entry is 2.
-2. **Real first Kronecker limit now checked:** the literal general Epstein series has the exact eta finite part as real s tends to 1 from above, using the actual zero row, scaled continuum pole and general-period remainder. The next open join is identifying the independently constructed completed Mellin finite part with this Kronecker limit and its normalized eta value. No new complex continuation or derivative is supplied by the real-right limit alone.
+2. **Actual completed-Mellin eta finite part now checked:** the independently constructed entire regular-part value Lambda0(1)-1 equals EulerGamma-log(4*pi)-logb-4*log(norm eta(a+i*b)), for all real a and b>0. Limit uniqueness joins the actual complex finite-part limit to the independently checked real first Kronecker limit, with the true Gamma scale and pole coefficient one. The general auxiliary-zeta derivative, derivative transfer to the raw scalar zeta and raw determinant remain entry 3's next open joins.
 3. Use the now-checked genuine complex-neighborhood-zero identity, once the general auxiliary eta derivative is checked, to validate the zero-derivative transfer and derive the original raw determinant b²|eta(a+i b)|⁴. The continuation premise is closed; the general eta derivative and final raw determinant remain open.
 4. Finish the actual spin geometry: elliptic periods and sign-associated holomorphic lines, cover/quotient L² disintegration, intrinsic C¹/C²/Sobolev Dolbeault operator/domain and Hilbert-adjoint comparison, scalar-versus-4 dbar†dbar scale, canonical Serre/Quillen determinant frame, zero-mode norm and exact 2π factors. Existing authored spin graph/adjoint candidates remain unvalidated except for specifically accepted subresults.
 5. Construct the actual elliptic a(1)=0 anchor in the Jorgenson/Faltings/Quillen convention. Scalar eta alone does not establish its canonical frame or metric.
