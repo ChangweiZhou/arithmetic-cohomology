@@ -1,5 +1,12 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalSpinCoverHeatDirectSumCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+Only the moved declarations are checked in the imported source-bound cores.
+Original imports and all unmoved bytes are preserved; retained historical
+commentary and remaining proof bodies are not newly validated here. -/
+
 public import RequestProject.Jorgenson.ForwardSpinPairedHeatCore
 
 public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
@@ -45,86 +52,5 @@ Lean source candidate only, no compilation, CI or new branch.
 open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
-
-theorem pairedOriginalSpinHeat_summable (a b t : ℝ)
-    (hb : b ≠ 0) (ht : 0 < t) (ε δ : Bool) :
-    Summable (fun p : ℤ × ℤ =>
-      Real.exp (-t * spinHalfEigenvalue a b ε δ p.1 p.2)) := by
-  have h := spinHalfFourierHeat_summable a b t hb ht ε δ
-  have h' := h.comp_injective
-    (finTwoArrowEquiv ℤ).symm.injective
-  simpa only [spinHalfIndexEigenvalue, finTwoArrowEquiv_symm_apply]
-    using h'
-
-/-- The REAL heat trace of a concrete index-two cover, defined from
-the original cover Fourier eigenvalues, not as scalar+spin by fiat. -/
-def spinDoubleCoverHeat (c : SpinDoubleCoverKind)
-    (a b t : ℝ) : ℝ :=
-  ∑' p : ℤ × ℤ,
-    Real.exp (-t *
-      spinDoubleCoverEigenvalue c a b p.1 p.2)
-
-/-- A general TRUE parity reindex, including summability on the
-two original branches. Does not assume the resulting sum value. -/
-private theorem cover_tsum_parity (E :
-    Sum (ℤ × ℤ) (ℤ × ℤ) ≃ (ℤ × ℤ))
-    (f : ℤ × ℤ → ℝ)
-    (hEven : Summable (fun p : ℤ × ℤ => f (E (.inl p))))
-    (hOdd : Summable (fun p : ℤ × ℤ => f (E (.inr p)))) :
-    (∑' p : ℤ × ℤ, f p) =
-      (∑' p : ℤ × ℤ, f (E (.inl p))) +
-      (∑' p : ℤ × ℤ, f (E (.inr p))) := by
-  calc
-    (∑' p : ℤ × ℤ, f p) =
-        ∑' s : Sum (ℤ × ℤ) (ℤ × ℤ), f (E s) :=
-      (E.tsum_eq f).symm
-    _ = _ := by
-      simpa only [Function.comp_def] using hEven.tsum_sum hOdd
-
-/-- The ACTUAL covering heat trace has all frequencies exactly
-once, and is the direct sum of ordinary scalar and nontrivial
-elliptic half-characteristic heat traces. No cover determinant
-or Kronecker value is supplied as an input. -/
-theorem spinDoubleCoverHeat_eq_scalar_add_spin
-    (c : SpinDoubleCoverKind) (a b t : ℝ)
-    (hb : b ≠ 0) (ht : 0 < t) :
-    spinDoubleCoverHeat c a b t =
-      spinHalfFourierHeat a b false false t +
-        spinHalfFourierHeat a b
-          (spinCoverEpsilon c) (spinCoverDelta c) t := by
-  let E := spinDoubleCoverParityEquiv c
-  let f : ℤ × ℤ → ℝ := fun p =>
-    Real.exp (-t * spinDoubleCoverEigenvalue c a b p.1 p.2)
-  have hEven (p : ℤ × ℤ) :
-      f (E (.inl p)) =
-        Real.exp (-t * spinHalfEigenvalue a b false false p.1 p.2) := by
-    dsimp only [f,E]
-    rw [spinDoubleCoverEven_mode]
-  have hOdd (p : ℤ × ℤ) :
-      f (E (.inr p)) =
-        Real.exp (-t * spinHalfEigenvalue a b
-          (spinCoverEpsilon c) (spinCoverDelta c) p.1 p.2) := by
-    dsimp only [f,E]
-    rw [spinDoubleCoverOdd_mode]
-  have he : Summable (fun p : ℤ × ℤ => f (E (.inl p))) := by
-    simpa only [hEven] using
-      (pairedOriginalSpinHeat_summable a b t hb ht false false)
-  have ho : Summable (fun p : ℤ × ℤ => f (E (.inr p))) := by
-    simpa only [hOdd] using
-      (pairedOriginalSpinHeat_summable a b t hb ht
-        (spinCoverEpsilon c) (spinCoverDelta c))
-  calc
-    spinDoubleCoverHeat c a b t =
-        (∑' p : ℤ × ℤ, f p) := rfl
-    _ = (∑' p : ℤ × ℤ, f (E (.inl p))) +
-        (∑' p : ℤ × ℤ, f (E (.inr p))) :=
-      cover_tsum_parity E f he ho
-    _ = pairedOriginalSpinHeat a b t false false +
-        pairedOriginalSpinHeat a b t
-          (spinCoverEpsilon c) (spinCoverDelta c) := by
-      simp_rw [hEven,hOdd]
-      rfl
-    _ = _ := by rw [pairedOriginalSpinHeat_eq_original,
-       pairedOriginalSpinHeat_eq_original]
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
