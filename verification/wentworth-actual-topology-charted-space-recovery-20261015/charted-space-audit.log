@@ -1,0 +1,211 @@
+@ArithCoh.Archimedean.complexRationalPointEquivGlobal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          ArithCoh.Archimedean.ComplexRationalPoint C σ ≃
+            ArithCoh.Archimedean.GlobalSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.complexRationalPointTopology : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → TopologicalSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          ArithCoh.Archimedean.ComplexRationalPoint C σ ≃ₜ
+            ArithCoh.Archimedean.GlobalSchemePoint (ArithCoh.Archimedean.complexFibreMap C σ)
+@ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal_apply_point : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ((ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal C σ) p).point = p
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.homeomorphGlobal_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) (p : ArithCoh.Archimedean.ComplexFibreAffinePoint C σ U),
+  (ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal C σ)
+      (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U p) =
+    ArithCoh.Archimedean.AffineSchemePoint.toGlobalPoint (ArithCoh.Archimedean.complexFibreMap C σ) U p
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.mem_range_toComplexRationalPoint_iff : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  p ∈ Set.range (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U) ↔ ↑p default ∈ U
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.isOpenEmbedding_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    Topology.IsOpenEmbedding (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    Continuous (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)
+@ArithCoh.Archimedean.ComplexFibreAffinePoint.isOpenMap_toComplexRationalPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (U : (ArithCoh.Archimedean.complexFibre C σ).Opens),
+  AlgebraicGeometry.IsAffineOpen U →
+    IsOpenMap (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ U)
+@ArithCoh.Archimedean.complexRationalPoint_exists_affine : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ U q, ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ (↑U) q = p
+@ArithCoh.Archimedean.complexRationalPoint_isOpen_iff : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (S : Set (ArithCoh.Archimedean.ComplexRationalPoint C σ)),
+  IsOpen S ↔
+    ∀ (U : ↑(ArithCoh.Archimedean.complexFibre C σ).affineOpens),
+      IsOpen (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ ↑U ⁻¹' S)
+@ArithCoh.Archimedean.ComplexFibreRegularChartData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → ArithCoh.Archimedean.ComplexRationalPoint C σ → Type
+@ArithCoh.Archimedean.ComplexFibreRegularChartData.analytic_inverse_evaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {p : ArithCoh.Archimedean.ComplexRationalPoint C σ} (self : ArithCoh.Archimedean.ComplexFibreRegularChartData C σ p)
+  (a : ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op self.affineOpen))),
+  AnalyticOnNhd ℂ
+    (fun z =>
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+        (↑self.chart.symm z) a)
+    self.chart.target
+@ArithCoh.Archimedean.complexFibreRegularChartData_nonempty : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      Nonempty (ArithCoh.Archimedean.ComplexFibreRegularChartData C σ p)
+@ArithCoh.Archimedean.complexFibreChosenChart : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ComplexFibreRegularChartData C σ p
+@ArithCoh.Archimedean.complexFibreGlobalChartAt : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              OpenPartialHomeomorph (ArithCoh.Archimedean.ComplexRationalPoint C σ) ℂ
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).source =
+    ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen ''
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.source
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_target : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).target =
+    (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_symm : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).symm =
+    ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen ∘
+      ↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (q :
+    ArithCoh.Archimedean.ComplexFibreAffinePoint C σ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen),
+  ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p)
+      (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen q) =
+    ↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart q
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_regularCoordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (q :
+    ArithCoh.Archimedean.ComplexFibreAffinePoint C σ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen),
+  ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p)
+      (ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen q) =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) q
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).coordinate -
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).center
+        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).coordinate
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_mem_source : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  p ∈ (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).source
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_center : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ↑(ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p) p = 0
+@ArithCoh.Archimedean.complexFibreGlobalChartAt_sources_cover : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  ⋃ p, (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p).source = Set.univ
+@ArithCoh.Archimedean.complexFibreChartedSpace : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ChartedSpace ℂ (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.complexFibreChartedSpace_atlas : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  ChartedSpace.atlas = Set.range (ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth)
+@ArithCoh.Archimedean.complexFibreChartedSpace_chartAt : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ChartedSpace.chartAt p = ArithCoh.Archimedean.complexFibreGlobalChartAt C σ hSmooth p
+'ArithCoh.Archimedean.complexRationalPointEquivGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPointHomeomorphGlobal_apply_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.homeomorphGlobal_toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.mem_range_toComplexRationalPoint_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.isOpenEmbedding_toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.continuous_toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreAffinePoint.isOpenMap_toComplexRationalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_exists_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexRationalPoint_isOpen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreRegularChartData_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreChosenChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_regularCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_mem_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreGlobalChartAt_sources_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreChartedSpace_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreChartedSpace_chartAt' depends on axioms: [propext, Classical.choice, Quot.sound]
