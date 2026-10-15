@@ -1,0 +1,139 @@
+DIVISOR COMPLETENESS AND RELATIVE CUSP ESCAPE — 2026-10-14
+
+Scope
+
+This package formalizes the algebraic and comparison content of the supplied
+RESEARCH_NOTE (7).md and its cusp_escape_20261014 ZIP. It reproduces all four
+exact source checkers. It does not assert that a genus-three BMY counterexample
+has been constructed. The attached documents are mathematical source material;
+statements about the geometry are not silently promoted to Lean axioms.
+
+Mathematical change
+
+Fixed Mordell-Weil streams from the previous package force sublinear cusp
+proximity. The new approximants vary the square class, have an exponent-two
+error bound and can satisfy any prescribed finite congruence neighbourhoods.
+The divisor-completeness argument upgrades the former upper comparison gate
+to an equality with bounded two-sided remainder:
+
+  target ordinary score - source ordinary score
+       = -H/3 + (5/6)L + O(1).
+
+Consequently L >= 2H-C forces relative gain >= 4H/3-C', tending to infinity.
+This lower bound does not use Roth. Actual stable-chart, spreading-out,
+separating-delta and isogeny estimates are explicit hypotheses of the Lean
+application; their geometric realization is not constructed in this package.
+
+Formal content
+
+DivisorSaturation uses rational finitely supported divisors on an arbitrary set
+of closed points with positive residue-degree weights. It proves effective
+zero-degree vanishing and exact equality of an effective lower divisor of the
+same degree. From H>=H0, D0>=0, D1>=S0, deg H0=deg S0=9 and the Petri total
+36 it derives the three exact divisor equalities, not just their numerical
+sum. Thus no additional point of support can remain. The application to the
+actual proper parameter curve B and the Petri Cartier divisor is geometric
+input. This is not a new construction of that curve or of its stable models.
+
+ParameterCertificates checks the explicit cusp pullback identity and Bezout
+certificates for the parameter cover, smoothness polynomial, distinct target
+contact roots, disjointness and contact-norm polynomial. The certificates hold
+in every characteristic-zero field. SymPy generates rational witnesses; Lean
+checks the polynomial identities using ring and linear_combination.
+
+HyperellipticV2, V3 and V4 check the explicit rational HSS input values and first
+jets, the raw HSS coefficient jets, the five double-conic equations and their
+first derivatives. Unit certificates prove the nonvanishing of the listed X4,
+conic, branch-discriminant, projection-resultant and reconstruction-jet
+remainders. The cubic branch for V3 has a simple point at infinity and its
+projection is unramified there. Identification of the branch discriminant and
+projection resultant with these listed remainders is independently reproduced
+by the original exact checker; it is not newly proved using Mathlib resultant
+and discriminant definitions. BranchBezoutV2/V3/V4 supply an independent Lean
+proof of the required finite branch separability and projection disjointness:
+explicit polynomial Bezout identities prove actual IsCoprime statements, and
+Lean identifies the actual branch derivative and proves Mathlib Separable.
+BranchIdentification identifies these actual polynomials with the HSS
+Gjet and conic coefficients and derives separability/disjointness for those
+coefficient polynomials. Thus the smoothness algebra does not depend on the
+external discriminant calculation. These algebraic certificates do not themselves
+construct a proper weighted stable family or its canonical Petri lattice.
+
+NormProduct checks the factor-product arithmetic, the constant 2^104*3^54 and
+the rational simplification of the exact norm expression. The eight factor
+resultants and the field-norm interpretation are reproduced by the source
+checker. Lean does not redefine a polynomial product as a field norm. The
+metric chi18 comparison retains its unspecified fixed nonzero scalar.
+
+UnimodularApproximation proves the matrix inverse over an arbitrary
+commutative ring, positive representatives in 1,...,M for all classes modulo M,
+and bounded simultaneous congruence solutions. It proves invariance of common
+divisors, cancellation <=M, unit cancellation of primitive residue vectors,
+preservation of local ratios and the bound 4M^2/u^2 from the two standard
+successive-convergent linear-form error bounds. The existence, determinant,
+error and divergence laws of the infinite classical continued-fraction stream
+are explicit inputs to this construction, not a newly formalized infinite
+stream for 432^(1/4). No equidistribution assertion is used.
+
+FullOrbitCertificates uses actual polynomials over ZMod 5 and ZMod 19. It
+proves irreducibility of the source cubic modulo 5, the simple root 15 of the
+source cubic modulo 19, and irreducibility of the normalized Prym quartic
+modulo 19. For the quartic it exhausts all linear roots and all quadratic
+coefficient possibilities, then uses polynomial factorization/degree facts
+to conclude actual irreducibility. The passage from these witnesses to the
+number-field orbit and the real embedding argument remains the cover
+interpretation in the note.
+
+ApproximationRows independently checks all 84 primitive rational parameters,
+congruences at 5 and 19, nonzero source discriminants, bounded combination and
+cancellation coefficients, and exact error inequalities against a rational
+260-digit enclosure of the quartic cusp. It also proves the integer inequality
+for every one of the 78 positive main-expression rows. Real logarithms in the
+source output remain diagnostics. The modulus 95 establishes the stated
+residues; the larger modulus controlling the entire geometric exceptional
+set is not computed here.
+
+ContactRow checks the three old-row contact values and exact factor products,
+and the total orders 19, 12 and 4 at 2, 3 and 17. Primality of the large listed
+factors is retained from the previous source inventory, not reproved.
+
+CuspLogarithm proves the quartic-root error transfer and the logarithmic
+proximity estimate from an exponent-two error bound. RelativeGain and
+Application prove the tame ledger equality, ordinary Noether comparison,
+two-sided cusp expansion, 4H/3-C lower bound, divergence, fixed-stream exclusion,
+common-field discriminant cancellation and the Kummer allowance L/6+O(1).
+These deductions retain every geometric/analytic input as a named hypothesis.
+
+Verification
+
+Run with a Python environment containing SymPy (the local focused environment
+was /private/tmp/parshin-focused-venv/bin/python):
+
+  caffeinate -i /private/tmp/parshin-focused-venv/bin/python \
+      scripts/verify_divisor_cusp_escape.py
+
+The runner verifies the archive manifest, reruns the four exact checkers in a
+temporary copy, requires byte-identical JSON outputs, regenerates all ten
+certificate files byte-identically, compiles the seventeen modules and umbrella,
+and audits every declaration in the new namespace. The optional
+--reuse-verified flag reuses only successful compilations with identical source
+hashes; the umbrella and full namespace audit are always freshly checked. A
+checkpoint records successful prefixes if a later compilation needs repair. Only propext,
+Classical.choice and Quot.sound are allowed. No full repository build is
+claimed. Exact counts, source hashes, commands, elapsed times and the actual
+audit output are in DIVISOR_CUSP_ESCAPE_20261014.verification.json; compiler
+output is retained in the focused-check.txt file.
+
+Limits and interpretation
+
+There are 647 reproduced source assertions (21+8+610+8). In the last diagnostic
+row H is about 109.452, L/H about 1.86377, and (-H/3+5L/6)/H about 1.21981.
+These are parameter and main-expression diagnostics, not full BMY scores.
+
+The central new stress is positive unbounded RELATIVE gain on changing square
+classes. It can coexist with both absolute scores remaining negative. On a
+common stable field the field term cancels; comparison with a smaller source
+field introduces a different cost that may absorb the gain. No new maximal
+order field discriminant, complete finite numerical score, proper 2/3 stable
+model, normalized cycle coefficient c or actual Ceresa/Poincare specialization
+identity is established by this package.

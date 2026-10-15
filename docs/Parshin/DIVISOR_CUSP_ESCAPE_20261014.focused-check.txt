@@ -1,0 +1,161 @@
+check_divisor_completeness.py
+passed 7*q**2 + 8*q - 8
+passed q**3 + 8*q**2 + 10*q + 12
+passed q**4 + 2*q**2 - 4*q + 2
+
+check_global_norm.py
+V2 -1586874322944*(13783175*w**2 - 79509600*w - 4368681216)
+V3 103997395628457984*(1649*w**3 + 73024*w**2 - 5136048*w + 60466176)
+V4 1586874322944*(5035825*w**4 - 314015840*w**3 + 7264941568*w**2 - 73569669120*w + 279595597824)
+q2 -1259712*w
+A 6499837226778624*w**2
+D 308869363629433714916909631944934899109044964039492321665001579184573502386963658884201938048516096
+p -43873901280755712*(w**2 - 432)
+h 1924919213593497705768793820626944*(w**2 - 432)**2
+norm constant -1/1179416784240278610623255051684396595710558977382053576704
+
+check_escape.py
+{
+  "checks": 610,
+  "rows": 84,
+  "selected": [
+    {
+      "index": 5,
+      "height": 9.47247384058159,
+      "L_over_H": 0.2435050886553491,
+      "main_expression_over_H": -0.1304124261205424
+    },
+    {
+      "index": 10,
+      "height": 11.219211906286688,
+      "L_over_H": 0.9343047863363317,
+      "main_expression_over_H": 0.4452539886136098
+    },
+    {
+      "index": 20,
+      "height": 24.791349711445275,
+      "L_over_H": 1.375582192771107,
+      "main_expression_over_H": 0.8129851606425891
+    },
+    {
+      "index": 40,
+      "height": 56.96614063958554,
+      "L_over_H": 1.7261767211250705,
+      "main_expression_over_H": 1.1051472676042255
+    },
+    {
+      "index": 60,
+      "height": 83.16370841429324,
+      "L_over_H": 1.7936760298482084,
+      "main_expression_over_H": 1.1613966915401737
+    },
+    {
+      "index": 80,
+      "height": 104.99694632526277,
+      "L_over_H": 1.856334525681339,
+      "main_expression_over_H": 1.2136121047344492
+    }
+  ]
+}
+
+check_current_row.py
+{
+  "checks": 8,
+  "tame_contact": 17.74063835193572
+}
+
+generator
+ParameterCertificates 7
+NormProduct 3
+passed 7*q**2 + 8*q - 8
+passed q**3 + 8*q**2 + 10*q + 12
+passed q**4 + 2*q**2 - 4*q + 2
+HyperellipticV2 51
+HyperellipticV3 53
+HyperellipticV4 51
+BranchBezoutV2 10
+BranchBezoutV3 10
+BranchBezoutV4 10
+ApproximationRows 247
+ContactRow 9
+
+RequestProject/Parshin/DivisorCuspEscape/DivisorSaturation.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/RelativeGain.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/UnimodularApproximation.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/CuspLogarithm.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/Application.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/ParameterCertificates.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/NormProduct.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/HyperellipticV2.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/HyperellipticV3.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/HyperellipticV4.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/FullOrbitCertificates.lean
+Reused successful compilation with matching source hash: 2026-10-15T01:05:10.108284+00:00
+RequestProject/Parshin/DivisorCuspEscape/ApproximationRows.lean
+
+RequestProject/Parshin/DivisorCuspEscape/ContactRow.lean
+
+RequestProject/Parshin/DivisorCuspEscape/BranchBezoutV2.lean
+
+RequestProject/Parshin/DivisorCuspEscape/BranchBezoutV3.lean
+RequestProject/Parshin/DivisorCuspEscape/BranchBezoutV3.lean:19:31: warning: unused variable `y`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+RequestProject/Parshin/DivisorCuspEscape/BranchBezoutV4.lean
+
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:14:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.branch2_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:17:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.projection2_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:31:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.branch3_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:34:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.projection3_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:48:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.branch4_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Parshin/DivisorCuspEscape/BranchIdentification.lean:51:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.DivisorCuspEscape.BranchIdentification.projection4_identification`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+RequestProject/Parshin/DivisorCuspEscape.lean
+
+RequestProject/Parshin/DivisorCuspEscape/KernelAudit.lean
+DIVISOR_CUSP_ESCAPE_DECLARATIONS 1921
+DIVISOR_CUSP_ESCAPE_THEOREMS_WITH_AUXILIARIES 1779
+DIVISOR_CUSP_ESCAPE_AXIOMS [propext, Quot.sound, Classical.choice]
+DIVISOR_CUSP_ESCAPE_KERNEL_PASSED
