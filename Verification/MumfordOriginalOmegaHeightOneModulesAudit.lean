@@ -1,0 +1,10 @@
+import RequestProject.Mumford.OriginalOmegaHeightOneModulesCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalBAtPrime_free
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPAtPrime_free
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTAtPrime_free
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalBAtPrime_basis
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPAtPrime_basis
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTAtPrime_basis
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaH0ToLocalSections
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalOmegaSquaredH0ToLocalSections
