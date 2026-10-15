@@ -356,3 +356,18 @@ Mathlib tree, and heavy imports of the new finite-field
 branch were narrowed. No kernel/CI receipt was obtained,
 no full RR certified, no fake degree defined from Euler,
 and no donor branch was bulk-merged.
+
+
+**Same-iteration donor refinement (2026-10-14):** the generic
+`OriginalFiniteFieldSemilocalLineDegree` source now also proves
+`originalFiniteField_finiteAlgebraInvertible_finrank_eq`:
+for ANY finite-dimensional k-algebra A over a *finite* field k,
+Mathlib's `IsArtinianRing.of_finite` makes A Artinian, so its
+maximal spectrum is finite; the pinned Picard-triviality theorem
+then produces `M ≃ₗ[k] A` for ANY genuine invertible A-module M.
+**Do not continue rebuilding a separate semilocality proof.**
+The first open geometric leaf is only the SAME original
+`A=Γ(Z,O_Z)` being finite as a κ(v)-algebra and the SAME
+`M=Γ(Z,a^*L)` being invertible over that A, including the
+original k-scalar identification. This theorem remains source U
+until Lean compiles and the focused audit executes.
