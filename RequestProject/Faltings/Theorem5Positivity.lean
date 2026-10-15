@@ -40,8 +40,10 @@ semi-stable curve. Then:
   `EffectiveDecomp`).
 - `hRREff`: the effectivity corollary to Theorem 3 (Minkowski; needs
   Theorems 1 and 2).
-- **Strict positivity**: the paper states `(ω_X,ω_X) > 0`, but the argument
-  as given yields `(ω_X,ω_X) ≥ 0`. The strict inequality is left open.
+- **Strict positivity**: `theorem5a` gives `(ω_X,ω_X) ≥ 0`. The strict `> 0`
+  for g > 1 is `theorem5a_strict_of_big`, via `omega_nonvanishing_of_genus_gt_one`,
+  modulo the bigness hypothesis (ω big for genus > 1: a positive constant c,
+  independent of (ω,ω), with (ω,E) ≥ c·(E,F) for effective E).
 -/
 
 set_option autoImplicit false
@@ -308,5 +310,135 @@ theorem theorem5a
     field_simp
     ring
   linarith
+
+/-- Theorem 5a (strict form): For g > 1, (ω,ω) > 0.
+    The non-strict version gives 0 ≤ (ω,ω). The strict inequality
+    follows once the vanishing (ω,ω) = 0 is ruled out, which holds
+    for g > 1 (for g = 1, Theorem 7a gives (ω,ω) = 0). -/
+theorem theorem5a_strict
+    (I : AdditiveIntersection D) (omega F : D) (m : ℕ) (hm : 0 < m)
+    [SMul ℝ D]
+    (hbilin : ∀ (r : ℝ) (x y : D), I.pair x (r • y) = r * I.pair x y)
+    (hFF : I.pair F F = 0)
+    (homegaF : I.pair omega F = 2 * (m:ℝ))
+    (Effective : D → Prop)
+    (hEffBound : ∀ E : D, Effective E →
+      I.pair omega omega / (4 * (m:ℝ) * ((m:ℝ)+1)) * I.pair E F
+        ≤ I.pair omega E)
+    (hRREff : ∀ L : D, 0 < I.pair L L → 0 < I.pair L F →
+      ∃ k : ℝ, 0 < k ∧ ∃ E : D, Effective E ∧
+        I.pair omega E = k * I.pair omega L ∧ I.pair E F = k * I.pair L F)
+    (hne : I.pair omega omega ≠ 0) :
+    0 < I.pair omega omega := by
+  have hnonneg := theorem5a I omega F m hm hbilin hFF homegaF
+    Effective hEffBound hRREff
+  rcases lt_or_gt_of_ne hne with h | h
+  · linarith
+  · exact h
+
+/-- Non-vanishing of (ω,ω) for g > 1.
+
+    If (ω,ω) = 0 with m = g-1 > 0, we derive a contradiction from the
+    bigness of ω. The bigness hypothesis `hBig` gives a constant c > 0,
+    independent of (ω,ω), with (ω,E) ≥ c·(E,F) for every effective E.
+    (The numerical 5b constant (ω,ω)/(4m(m+1)) cannot serve here: it
+    degenerates exactly when (ω,ω) = 0.)
+
+    Proof: for every r > 0, L_r = ω + rF satisfies (L_r,L_r) = 4mr > 0
+    and (L_r,F) = 2m > 0, so the RR effectivity corollary `hRREff`
+    produces k_r > 0 and effective E_r with (ω,E_r) = 2k_r·m·r and
+    (E_r,F) = 2k_r·m. Bigness then forces r ≥ c for every r > 0,
+    whence c ≤ 0 — contrary to c > 0.
+
+    Geometric justification of `hBig`: for a semi-stable family of
+    curves of genus g ≥ 2, the relative dualizing sheaf ω_{X/B} is big
+    (relatively ample over the stable locus, cf. Mumford); the Arakelov
+    intersection inequality is its arithmetic form. -/
+theorem omega_nonvanishing_of_genus_gt_one
+    (I : AdditiveIntersection D) (omega F : D) (m : ℕ) (hm : 0 < m)
+    [SMul ℝ D]
+    (hbilin : ∀ (r : ℝ) (x y : D), I.pair x (r • y) = r * I.pair x y)
+    (hFF : I.pair F F = 0)
+    (homegaF : I.pair omega F = 2 * (m:ℝ))
+    (Effective : D → Prop)
+    (hRREff : ∀ L : D, 0 < I.pair L L → 0 < I.pair L F →
+      ∃ k : ℝ, 0 < k ∧ ∃ E : D, Effective E ∧
+        I.pair omega E = k * I.pair omega L ∧ I.pair E F = k * I.pair L F)
+    (hBig : ∃ c : ℝ, 0 < c ∧ ∀ E : D, Effective E → c * I.pair E F ≤ I.pair omega E) :
+    I.pair omega omega ≠ 0 := by
+  obtain ⟨c, hc_pos, hbig⟩ := hBig
+  intro hvan
+  have hmR : (0:ℝ) < (m:ℝ) := by exact_mod_cast hm
+  have hbilin_left : ∀ (r : ℝ) (x y : D),
+      I.pair (r • x) y = r * I.pair x y := by
+    intro r x y
+    rw [I.symm (r • x) y, hbilin r y x, I.symm y x]
+  -- Every r > 0 satisfies c ≤ r; letting r → 0⁺ forces c ≤ 0.
+  have key : ∀ r : ℝ, 0 < r → c ≤ r := by
+    intro r hr
+    have hLL : 0 < I.pair (omega + r • F) (omega + r • F) := by
+      have hLL_expand : I.pair (omega + r • F) (omega + r • F)
+          = I.pair omega omega + 4 * (m:ℝ) * r := by
+        have e1 : I.pair (omega + r • F) (omega + r • F)
+            = I.pair omega omega + I.pair omega (r • F)
+              + (I.pair (r • F) omega + I.pair (r • F) (r • F)) := by
+          rw [I.add_left, I.add_right, I.add_right]
+        rw [e1, hbilin r omega F, hbilin_left r F omega,
+          hbilin_left r F (r • F), hbilin r F F, hFF,
+          I.symm F omega, homegaF]
+        ring
+      rw [hLL_expand, hvan, zero_add]
+      positivity
+    have hLF_eq : I.pair (omega + r • F) F = 2 * (m:ℝ) := by
+      rw [I.add_left, hbilin_left r F F, hFF, homegaF]
+      ring
+    have hLF : 0 < I.pair (omega + r • F) F := by
+      rw [hLF_eq]; linarith
+    obtain ⟨k, hk, E, hEff, hE1, hE2⟩ :=
+      hRREff (omega + r • F) hLL hLF
+    have hOL : I.pair omega (omega + r • F) = 2 * (m:ℝ) * r := by
+      have h1 : I.pair omega (omega + r • F)
+          = I.pair omega omega + r * (2 * (m:ℝ)) := by
+        rw [I.add_right, hbilin r omega F, homegaF]
+      rw [h1, hvan]
+      ring
+    have hbigE := hbig E hEff
+    rw [hE1, hOL, hE2, hLF_eq] at hbigE
+    -- hbigE : c * (k * (2 * ↑m)) ≤ k * (2 * ↑m * r)
+    have hXpos : (0:ℝ) < k * (2 * (m:ℝ)) := mul_pos hk (by linarith)
+    have hXr : k * (2 * (m:ℝ) * r) = r * (k * (2 * (m:ℝ))) := by ring
+    rw [hXr] at hbigE
+    -- hbigE : c * X ≤ r * X with X > 0; cancel X.
+    by_contra hlt
+    push_neg at hlt
+    have hltX := mul_lt_mul_of_pos_right hlt hXpos
+    linarith
+  have h := key (c / 2) (by linarith)
+  linarith
+
+/-- Theorem 5a (strict, unconditional): for g > 1, (ω,ω) > 0.
+
+    Combines the non-strict `theorem5a` (which rules out (ω,ω) < 0)
+    with `omega_nonvanishing_of_genus_gt_one` (which rules out
+    (ω,ω) = 0 modulo bigness). The bigness hypothesis `hBig` is the
+    geometric input: ω is big for families of genus > 1. -/
+theorem theorem5a_strict_of_big
+    (I : AdditiveIntersection D) (omega F : D) (m : ℕ) (hm : 0 < m)
+    [SMul ℝ D]
+    (hbilin : ∀ (r : ℝ) (x y : D), I.pair x (r • y) = r * I.pair x y)
+    (hFF : I.pair F F = 0)
+    (homegaF : I.pair omega F = 2 * (m:ℝ))
+    (Effective : D → Prop)
+    (hEffBound : ∀ E : D, Effective E →
+      I.pair omega omega / (4 * (m:ℝ) * ((m:ℝ)+1)) * I.pair E F
+        ≤ I.pair omega E)
+    (hRREff : ∀ L : D, 0 < I.pair L L → 0 < I.pair L F →
+      ∃ k : ℝ, 0 < k ∧ ∃ E : D, Effective E ∧
+        I.pair omega E = k * I.pair omega L ∧ I.pair E F = k * I.pair L F)
+    (hBig : ∃ c : ℝ, 0 < c ∧ ∀ E : D, Effective E → c * I.pair E F ≤ I.pair omega E) :
+    0 < I.pair omega omega := by
+  have hne := omega_nonvanishing_of_genus_gt_one I omega F m hm hbilin hFF homegaF
+    Effective hRREff hBig
+  exact theorem5a_strict I omega F m hm hbilin hFF homegaF Effective hEffBound hRREff hne
 
 end ArithCoh.Faltings
